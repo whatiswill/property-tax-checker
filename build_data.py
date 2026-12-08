@@ -56,7 +56,7 @@ ZIP_NAMES = {
     "55771": "Orr", "55779": "Saginaw", "55782": "Soudan", "55790": "Tower", "55792": "Virginia",
     "55802": "Duluth", "55803": "Duluth", "55804": "Duluth", "55805": "Duluth", "55806": "Duluth",
     "55807": "Duluth", "55808": "Duluth", "55810": "Duluth / Proctor", "55811": "Duluth / Hermantown",
-    "55812": "Duluth",
+    "55812": "Duluth", "55781": "Side Lake", "55796": "Winton", "55798": "Wright", "56669": "Kabetogama",
 }
 
 
