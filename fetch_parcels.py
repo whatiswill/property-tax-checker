@@ -132,6 +132,67 @@ def fetch_extra(src: dict, fh, page: int = 1000) -> int:
     return n
 
 
+BECKER_DB = "https://gis-server.co.becker.mn.us/data/gis/BeckerParcels.zip"
+
+
+def mdb_rows(db: Path, table: str):
+    """Rows of one table of an Access database, read with mdbtools' mdb-export."""
+    import csv
+    import subprocess
+    proc = subprocess.Popen(["mdb-export", str(db), table], stdout=subprocess.PIPE, text=True, errors="replace")
+    yield from csv.DictReader(proc.stdout)
+    proc.wait()
+
+
+def becker_rows(db: Path) -> list[dict]:
+    """Becker County posts its whole parcel database. One row per parcel with a single house:
+    size, year built, style, newest good sale, city. Owner names are never read out."""
+    from datetime import datetime
+    houses: dict[str, list] = {}
+    for r in mdb_rows(db, "CAMA_ResBldg"):
+        try:
+            area = int(float(r.get("Area") or 0))
+        except ValueError:
+            area = 0
+        if area > 0:
+            houses.setdefault(r["PIN"], []).append((area, r.get("YearBuilt"), r.get("Style")))
+    sales: dict[str, tuple] = {}
+    for r in mdb_rows(db, "Sales_Info"):
+        try:
+            when = datetime.strptime((r.get("Sale_Date") or "")[:8], "%m/%d/%y").date().isoformat()
+            price = int(float(r.get("Sale_Price") or 0))
+        except ValueError:
+            continue
+        good = (r.get("NUT_WWW_Descr") or "").strip().lower() == "good sale" and (r.get("Multi_Sale") or "0") in ("0", "")
+        if good and price > 0 and when > sales.get(r["PIN"], ("",))[0]:
+            sales[r["PIN"]] = (when, price)
+    cities = {r["PIN2"]: (r.get("SACity") or "").strip().title() for r in mdb_rows(db, "GeneralInfo")}
+    out = []
+    for pin, blds in houses.items():
+        if len(blds) != 1:  # two houses on one parcel cannot be compared per square foot
+            continue
+        area, year, style = blds[0]
+        when, price = sales.get(pin, (None, None))
+        out.append({"PIN": pin, "FIN_SQ_FT": area, "YEAR_BUILT": year, "DWELL_TYPE": style, "SALE_DATE": when,
+                    "SALE_VALUE": price, "CTU_NAME": cities.get(pin) or None})
+    return out
+
+
+def fetch_becker(fh) -> int:
+    import io
+    import tempfile
+    import zipfile
+    with urllib.request.urlopen(urllib.request.Request(BECKER_DB, headers={"User-Agent": "Mozilla/5.0 " + UA["User-Agent"]}),
+                                timeout=600) as r:
+        blob = r.read()
+    with tempfile.TemporaryDirectory() as tmp:
+        zipfile.ZipFile(io.BytesIO(blob)).extractall(tmp)
+        rows = becker_rows(next(Path(tmp).glob("*.mdb")))
+    for row in rows:
+        fh.write(json.dumps(row) + "\n")
+    return len(rows)
+
+
 def file_stem(county: str) -> str:
     return county.lower().replace(" ", "-")
 
@@ -157,6 +218,10 @@ def main() -> None:
             with (args.out / "extra" / f"{file_stem(c)}.jsonl").open("w") as fh:
                 for src in EXTRAS[c]:
                     print(f"  {src['city']} home sizes: {fetch_extra(src, fh)} rows")
+        if c == "Becker":
+            (args.out / "extra").mkdir(exist_ok=True)
+            with (args.out / "extra" / "becker.jsonl").open("w") as fh:
+                print(f"  Becker County parcel database: {fetch_becker(fh)} houses")
 
 
 if __name__ == "__main__":

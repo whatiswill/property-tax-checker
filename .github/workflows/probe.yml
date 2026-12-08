@@ -3,27 +3,46 @@ name: probe-fields
 on:
   push:
     branches: [claude/project-thread-00cjnp]
-    paths: [.github/workflows/probe.yml]
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq mdbtools >/dev/null
+      - run: python fetch_parcels.py --out raw --counties Becker
       - run: |
-          sudo apt-get install -y -qq mdbtools >/dev/null
-          curl -sSL -A "Mozilla/5.0" -o b.zip https://gis-server.co.becker.mn.us/data/gis/BeckerParcels.zip
-          ls -la b.zip && unzip -o b.zip && ls -la
-          DB=$(ls *.mdb *.accdb 2>/dev/null | head -1); echo "DB $DB"
-          for t in $(mdb-tables -1 "$DB"); do
-            n=$(mdb-count "$DB" "$t" 2>/dev/null)
-            echo "TABLE $t rows $n"
-            mdb-export "$DB" "$t" 2>/dev/null | head -1 | sed 's/^/  COLS /'
-            mdb-export "$DB" "$t" 2>/dev/null | python3 -c "
-          import csv,sys,re
-          r=csv.DictReader(sys.stdin); bad=re.compile(r'own|name|mail|taxpayer|buyer|seller|grant|contract',re.I)
-          rows=[x for _,x in zip(range(4000),r)]
-          for x in rows[1000:1003]: print('  ROW',{k:v for k,v in x.items() if v not in ('',None) and not bad.search(k)})
-          n=len(rows) or 1
-          print('  FILL',{k:round(sum(1 for x in rows if x[k] not in ('','0','0.00'))/n,2) for k in (rows[0] if rows else {}) if not bad.search(k)})
+          head -c 600 raw/becker.jsonl; echo; head -3 raw/extra/becker.jsonl; wc -l raw/becker.jsonl raw/extra/becker.jsonl
+          rm -rf site/data && python build_data.py --raw raw --out site/data
+          python3 - <<'PY'
+          import json, collections, glob, random
+          d = json.load(open("site/data/index.json"))
+          for c in d["counties"] + d["skipped"]: print("IDX", json.dumps(c)[:1500])
+          rows = [json.loads(l) for l in open("raw/becker.jsonl")]
+          print("STATE years", collections.Counter((r.get("TAX_YEAR"), r.get("MKT_YEAR")) for r in rows).most_common(4))
+          print("STATE use", collections.Counter(r.get("USECLASS1") for r in rows).most_common(12))
+          random.seed(3)
+          for f in glob.glob("site/data/becker/*.json")[:3]:
+              h = json.load(open(f)); print("FILE", f, len(h)); [print("  ", x) for x in random.sample(h, min(4, len(h)))]
+          allh = [x for f in glob.glob("site/data/becker/*.json") for x in json.load(open(f))]
+          print("TOTAL", len(allh), "with sale", sum(1 for x in allh if x[8]), "types", collections.Counter(x[6] for x in allh).most_common(8))
+          emv = {str(r.get("COUNTY_PIN")).replace(".", "").replace("-", ""): r.get("EMV_TOTAL") for r in rows}
+          import subprocess, csv, io, zipfile, urllib.request
+          PY
+      - run: |
+          curl -sSL -A "Mozilla/5.0" -o b.zip https://gis-server.co.becker.mn.us/data/gis/BeckerParcels.zip && unzip -oq b.zip
+          mdb-export BeckerParcels.mdb CAMA_Values | python3 -c "
+          import csv,sys,json,collections
+          emv={}
+          for l in open('raw/becker.jsonl'):
+              r=json.loads(l); emv[''.join(ch for ch in str(r.get('COUNTY_PIN')) if ch.isalnum())]=r.get('EMV_TOTAL')
+          yrs=collections.Counter(); same=collections.Counter()
+          for r in csv.DictReader(sys.stdin):
+              yrs[r['Tax_Year']]+=1
+              e=emv.get(r['PIN'])
+              if e and float(r['Val_Total'])>0: same[(r['Tax_Year'], abs(float(r['Val_Total'])-e)<1)]+=1
+          print('CAMA years',sorted(yrs.items())); print('MATCH state emv by year',sorted(same.items()))
           "
-          done
+          mdb-export BeckerParcels.mdb CAMA_ResBldg | python3 -c "
+          import csv,sys,collections
+          rows=list(csv.DictReader(sys.stdin)); print('OCC',collections.Counter(r['Occ'] for r in rows).most_common(12)); print('STYLE',collections.Counter(r['Style'] for r in rows).most_common(12))"
