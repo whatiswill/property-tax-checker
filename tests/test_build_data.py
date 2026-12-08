@@ -177,3 +177,15 @@ def test_stearns_size_is_first_floor_times_stories():
          {"PARCEL": "01.1", "SALEDATE": "5/20/2062 12:00:00 AM", "SALEPRICE": "$1.00"}])
     assert rows == [{"PIN": "01.1", "FIN_SQ_FT": 1500, "YEAR_BUILT": 1990, "DWELL_TYPE": "1.5 story", "SALE_DATE": "2024-11-18",
                      "SALE_VALUE": 180000, "CTU_NAME": "Albany", "ADDR": "12 OAK ST", "EMV_TOTAL": 200500}]
+
+
+def test_county_published_without_a_big_city_that_has_no_sizes(tmp_path, monkeypatch):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    rows = [row(f"A{i}", 100 + i, "Oak", "Sartell", 200000, 1500, 1990) for i in range(600)]
+    rows += [row(f"B{i}", 100 + i, "Elm", "Saint Cloud", 200000, None, 0) for i in range(1200)]
+    write(raw / "stearns.jsonl", rows)
+    monkeypatch.chdir(tmp_path)
+    county = build_data.build(raw, tmp_path / "out")["counties"][0]
+    assert county["except"] == ["Saint Cloud"] and "partial" not in county and county["size_note"]
+    assert [c["name"] for c in county["cities"]] == ["Sartell"]
