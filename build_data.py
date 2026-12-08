@@ -264,6 +264,16 @@ def covered_cities(homes: list[dict]) -> set[str]:
     return {c for c in total if c and good[c] >= 500 and good[c] / total[c] >= MIN_WITH_SIZE}
 
 
+def uncovered_cities(homes: list[dict]) -> set[str]:
+    """Large cities with almost no home sizes (a city that keeps its own records, like St. Cloud)."""
+    total: dict[str, int] = {}
+    good: dict[str, int] = {}
+    for h in homes:
+        total[h["city"]] = total.get(h["city"], 0) + 1
+        good[h["city"]] = good.get(h["city"], 0) + sized(h)
+    return {c for c in total if c and total[c] >= 1000 and good[c] / total[c] < 0.2}
+
+
 def write_county(homes: list[dict], out: Path) -> list[dict]:
     """One file per city for homes that have size and age; returns the city list."""
     out.mkdir(parents=True, exist_ok=True)
@@ -331,6 +341,13 @@ def write_finder(out: Path, index: dict) -> int:
 MIN_WITH_SIZE = 0.6  # publish a county only if most houses have size and year built
 
 
+# Shown with every result in the county, where the size is worked out rather than published as one number.
+SIZE_NOTES = {
+    "stearns": "Stearns County publishes each home's first-floor area and number of stories. "
+               "Sizes here are first floor times stories, so they can differ a little from the county's record card.",
+}
+
+
 def build(raw: Path, out: Path) -> dict:
     index = {"built": date.today().isoformat(), "fields": ROW, "counties": [], "skipped": []}
     report_path = Path("data_report.json")
@@ -340,6 +357,13 @@ def build(raw: Path, out: Path) -> dict:
         q = quality(homes)
         report[path.stem] = {**raw_report(path), **q}
         name = path.stem.replace("-", " ").title()
+        # A county that is well covered apart from one or two big cities is published without them.
+        skip = uncovered_cities(homes)
+        rest = [h for h in homes if h["city"] not in skip]
+        if skip and len(skip) <= 3 and len(rest) >= 500 and quality(rest)["with_size"] >= 0.8:
+            homes, q = rest, quality(rest)
+        else:
+            skip = set()
         partial = q["homes"] < 500 or q["with_size"] < MIN_WITH_SIZE
         if partial:  # the county as a whole is too thin; some of its cities may still be fine
             keep = covered_cities(homes)
@@ -350,7 +374,9 @@ def build(raw: Path, out: Path) -> dict:
             print(f"skip {name}: {q}")
             continue
         index["counties"].append({"name": name, "slug": path.stem, "cities": cities, **q,
-                                  **({"partial": True} if partial else {})})
+                                  **({"partial": True} if partial else {}),
+                                  **({"except": sorted(skip)} if skip else {}),
+                                  **({"size_note": SIZE_NOTES[path.stem]} if path.stem in SIZE_NOTES else {})})
         print(f"ok   {name}: {q}, {len(cities)} cities")
     # A run over only some counties keeps the others it published before.
     out.mkdir(parents=True, exist_ok=True)

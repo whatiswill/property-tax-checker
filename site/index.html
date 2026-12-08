@@ -281,6 +281,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
   <div class="card">
     <div class="top">
       <div class="verdict" id="verdict"></div>
+      <p class="fine" id="sizenote" hidden></p>
       <div class="stripbox">
         <h2>Your home among similar homes</h2>
         <div class="fig"><svg id="strip" role="img" aria-label="County value per square foot of similar homes, your home marked"></svg></div>
@@ -391,8 +392,8 @@ function setReview(countySlug,countyName){
 async function loadIndex(){
   try{
     index=await getJSON('data/index.json');buckets=index.find_buckets||1000;
-    /* A county marked partial covers only the cities listed, so it stays in the "not listed" choices. */
-    const names=index.counties.map(c=>c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.name),full=index.counties.filter(c=>!c.partial).map(c=>c.name);
+    /* A county marked partial covers only the cities listed, and one with "except" leaves those cities out, so both stay in the "not listed" choices. */
+    const names=index.counties.map(c=>c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>!c.partial&&!c.except).map(c=>c.name);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
     $('mode').textContent=`Covers ${names.slice(0,-1).join(', ')} and ${names[names.length-1]} counties. Updated ${when}.`;
     $('otherCounty').insertAdjacentHTML('beforeend',MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join(''));
@@ -492,6 +493,7 @@ let last=null,lastHome=null;const ro=new ResizeObserver(()=>last&&drawStrip(last
 const FIRST=5;
 function render(you,r,m){
   last=r;lastHome={...m,addr:you.addr};
+  const note=((index&&index.counties.find(c=>c.name===m.county))||{}).size_note;$('sizenote').hidden=!note;$('sizenote').textContent=note||'';
   const words={over:'Worth a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate;
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
