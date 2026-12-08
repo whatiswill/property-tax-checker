@@ -1,0 +1,64 @@
+name: probe-fields
+# Temporary: runs only on this working branch, never on main.
+on:
+  push:
+    branches: [claude/project-thread-00cjnp]
+    paths: [.github/workflows/probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, re, urllib.parse, urllib.request
+          def get(url, params=None, t=25):
+              if params: url += "?" + urllib.parse.urlencode(params)
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 parcel data probe"}), timeout=t) as r:
+                      return json.load(r)
+              except Exception as e:
+                  return {"error": str(e)[:100]}
+          SIZE = re.compile(r"sq_?f|sqft|living|fin_|finish|gla|bldg_?area|floor_?area|above|tla", re.I)
+          KEEP = re.compile(r"sq|sf|area|living|fin|gla|bldg|build|year|yr|emv|value|mkt|sale|addr|zip|city|class|style", re.I)
+          seen = set()
+          def scan(url, title, owner):
+              if not url or url in seen: return
+              seen.add(url)
+              root = get(url, {"f": "json"})
+              if "error" in root and isinstance(root["error"], str): print("  ERR", url, root["error"]); return
+              layers = (root.get("layers") or []) + (root.get("tables") or [])
+              if not layers and root.get("fields"): layers = [None]
+              for ly in layers[:40]:
+                  lu = url if ly is None else f"{url}/{ly['id']}"
+                  info = root if ly is None else get(lu, {"f": "json"})
+                  names = [f["name"] for f in info.get("fields") or []]
+                  if any(SIZE.search(n) for n in names):
+                      cnt = get(lu + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count")
+                      print("HIT", json.dumps({"title": title, "owner": owner, "url": lu, "layer": info.get("name"), "count": cnt, "fields": [n for n in names if KEEP.search(n)][:50]}))
+          # 1. ArcGIS Online search, any service type
+          for q in ["Becker County parcels", "Becker County Minnesota", "Detroit Lakes parcels", "Detroit Lakes Minnesota", "Becker County assessor",
+                    "Becker County tax parcel", "Lake Park Minnesota parcels", "Frazee parcels"]:
+              d = get("https://www.arcgis.com/sharing/rest/search", {"q": q + ' (type:"Feature Service" OR type:"Map Service")', "f": "json", "num": 30})
+              print("Q", q, d.get("total", d.get("error")))
+              for it in d.get("results", []):
+                  print("  ITEM", it.get("title"), "|", it.get("owner"), "|", it.get("url"))
+                  scan(it.get("url"), it.get("title"), it.get("owner"))
+          # 2. Guessed county and city servers
+          for base in ["https://gis.co.becker.mn.us/arcgis/rest/services", "https://gis.co.becker.mn.us/server/rest/services",
+                       "https://maps.co.becker.mn.us/arcgis/rest/services", "https://beckercountygis.co.becker.mn.us/arcgis/rest/services",
+                       "https://gis.co.becker.mn.us/arcgisweb/rest/services", "https://www.co.becker.mn.us/arcgis/rest/services",
+                       "https://gis.cityofdetroitlakes.com/arcgis/rest/services", "https://gis.ci.detroit-lakes.mn.us/arcgis/rest/services"]:
+              d = get(base, {"f": "json"}, 15)
+              print("SERVER", base, "folders", d.get("folders"), "services", [s["name"] + "/" + s["type"] for s in d.get("services", [])][:40], d.get("error"))
+              todo = [(base, s) for s in d.get("services", [])]
+              for fo in d.get("folders") or []:
+                  dd = get(f"{base}/{fo}", {"f": "json"}, 15)
+                  print("  FOLDER", fo, [s["name"] + "/" + s["type"] for s in dd.get("services", [])][:40])
+                  todo += [(base, s) for s in dd.get("services", [])]
+              for b, s in todo:
+                  if s["type"] in ("MapServer", "FeatureServer"): scan(f"{b}/{s['name']}/{s['type']}", s["name"], "server")
+          # 3. Organisations on ArcGIS Online named Becker
+          d = get("https://www.arcgis.com/sharing/rest/search", {"q": 'owner:*becker* (type:"Feature Service")', "f": "json", "num": 50})
+          for it in d.get("results", []): print("  OWNERITEM", it.get("title"), "|", it.get("owner"), "|", it.get("url"))
+          PY
