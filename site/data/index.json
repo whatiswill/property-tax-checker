@@ -129,6 +129,110 @@
    "with_sale": 0.619
   },
   {
+   "name": "Becker",
+   "slug": "becker",
+   "cities": [
+    {
+     "name": "Audubon",
+     "file": "audubon.json",
+     "homes": 743
+    },
+    {
+     "name": "Callaway",
+     "file": "callaway.json",
+     "homes": 209
+    },
+    {
+     "name": "Detroit Lakes",
+     "file": "detroit-lakes.json",
+     "homes": 5810
+    },
+    {
+     "name": "Frazee",
+     "file": "frazee.json",
+     "homes": 1269
+    },
+    {
+     "name": "Hitterdal",
+     "file": "hitterdal.json",
+     "homes": 17
+    },
+    {
+     "name": "Lake Park",
+     "file": "lake-park.json",
+     "homes": 946
+    },
+    {
+     "name": "Menahga",
+     "file": "menahga.json",
+     "homes": 249
+    },
+    {
+     "name": "Ogema",
+     "file": "ogema.json",
+     "homes": 320
+    },
+    {
+     "name": "Osage",
+     "file": "osage.json",
+     "homes": 458
+    },
+    {
+     "name": "Park Rapids",
+     "file": "park-rapids.json",
+     "homes": 295
+    },
+    {
+     "name": "Pelican Rapids",
+     "file": "pelican-rapids.json",
+     "homes": 68
+    },
+    {
+     "name": "Ponsford",
+     "file": "ponsford.json",
+     "homes": 134
+    },
+    {
+     "name": "Richwood",
+     "file": "richwood.json",
+     "homes": 1
+    },
+    {
+     "name": "Rochert",
+     "file": "rochert.json",
+     "homes": 331
+    },
+    {
+     "name": "Royal Oaks",
+     "file": "royal-oaks.json",
+     "homes": 1
+    },
+    {
+     "name": "Ulen",
+     "file": "ulen.json",
+     "homes": 25
+    },
+    {
+     "name": "Waubun",
+     "file": "waubun.json",
+     "homes": 122
+    },
+    {
+     "name": "White Earth",
+     "file": "white-earth.json",
+     "homes": 1
+    },
+    {
+     "name": "Wolf Lake",
+     "file": "wolf-lake.json",
+     "homes": 7
+    }
+   ],
+   "homes": 12566,
+   "with_size": 0.879,
+   "with_sale": 0.48
+  },
+  {
    "name": "Carver",
    "slug": "carver",
    "cities": [
@@ -1244,12 +1348,6 @@
   {
    "name": "Aitkin",
    "homes": 14263,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Becker",
-   "homes": 12377,
    "with_size": 0.0,
    "with_sale": 0.0
   },

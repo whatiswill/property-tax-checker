@@ -51,6 +51,53 @@
   "with_sale": 0.619,
   "with_size": 0.986
  },
+ "becker": {
+  "filled": {
+   "ANUMBER": 0.59,
+   "EMV_TOTAL": 0.95,
+   "LAT": 1.0,
+   "POSTCOMM": 0.6,
+   "ST_NAME": 0.6
+  },
+  "homes": 12566,
+  "rows": 35759,
+  "useclass_top": [
+   [
+    "Res 1 Unit",
+    13673
+   ],
+   [
+    "Srr",
+    6875
+   ],
+   [
+    "Agricultural",
+    4673
+   ],
+   [
+    "",
+    1952
+   ],
+   [
+    "Rural Vacant Land",
+    1806
+   ],
+   [
+    "Co Admin-TaxForf",
+    1631
+   ],
+   [
+    "Res V Land",
+    1402
+   ],
+   [
+    "Commercial",
+    988
+   ]
+  ],
+  "with_sale": 0.48,
+  "with_size": 0.879
+ },
  "carver": {
   "filled": {
    "ANUMBER": 0.89,
