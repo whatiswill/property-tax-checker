@@ -407,7 +407,8 @@ let matches=[],active=-1,seq=0,picked=null;
 const parseQ=v=>{const m=/^\s*(\d+)\s*(.*)$/.exec(v);return m?{num:+m[1],rest:norm(m[2])}:null};
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
-  const b=await loadBucket(q.num),toks=q.rest?q.rest.split(' '):[],out=[];
+  const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
+  toks=(q.rest?q.rest.split(' '):[]).filter(t=>!/^(MN|MINNESOTA|USA|US|\d{5}(-\d{4})?|\d{4})$/.test(t)),out=[];
   for(const [addr,ki] of b.r){
     if(parseInt(addr,10)!==q.num)continue;
     const [path,city,county]=b.k[ki].split('|');
