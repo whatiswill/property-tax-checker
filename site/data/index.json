@@ -1008,6 +1008,339 @@
    "with_sale": 0.729
   },
   {
+   "name": "Stearns",
+   "slug": "stearns",
+   "cities": [
+    {
+     "name": "Albany",
+     "file": "albany.json",
+     "homes": 877
+    },
+    {
+     "name": "Albany Twp",
+     "file": "albany-twp.json",
+     "homes": 203
+    },
+    {
+     "name": "Ashley Twp",
+     "file": "ashley-twp.json",
+     "homes": 39
+    },
+    {
+     "name": "Avon",
+     "file": "avon.json",
+     "homes": 590
+    },
+    {
+     "name": "Avon Twp",
+     "file": "avon-twp.json",
+     "homes": 718
+    },
+    {
+     "name": "Belgrade",
+     "file": "belgrade.json",
+     "homes": 250
+    },
+    {
+     "name": "Brockway Twp",
+     "file": "brockway-twp.json",
+     "homes": 836
+    },
+    {
+     "name": "Brooten",
+     "file": "brooten.json",
+     "homes": 262
+    },
+    {
+     "name": "Clearwater",
+     "file": "clearwater.json",
+     "homes": 137
+    },
+    {
+     "name": "Cold Spring",
+     "file": "cold-spring.json",
+     "homes": 1526
+    },
+    {
+     "name": "Collegeville Twp",
+     "file": "collegeville-twp.json",
+     "homes": 774
+    },
+    {
+     "name": "Crow Lake Twp",
+     "file": "crow-lake-twp.json",
+     "homes": 76
+    },
+    {
+     "name": "Crow River Twp",
+     "file": "crow-river-twp.json",
+     "homes": 52
+    },
+    {
+     "name": "Eden Lake Twp",
+     "file": "eden-lake-twp.json",
+     "homes": 722
+    },
+    {
+     "name": "Eden Valley",
+     "file": "eden-valley.json",
+     "homes": 128
+    },
+    {
+     "name": "Elrosa",
+     "file": "elrosa.json",
+     "homes": 85
+    },
+    {
+     "name": "Fair Haven Twp",
+     "file": "fair-haven-twp.json",
+     "homes": 535
+    },
+    {
+     "name": "Farming Twp",
+     "file": "farming-twp.json",
+     "homes": 190
+    },
+    {
+     "name": "Freeport",
+     "file": "freeport.json",
+     "homes": 272
+    },
+    {
+     "name": "Getty Twp",
+     "file": "getty-twp.json",
+     "homes": 36
+    },
+    {
+     "name": "Greenwald",
+     "file": "greenwald.json",
+     "homes": 90
+    },
+    {
+     "name": "Grove Twp",
+     "file": "grove-twp.json",
+     "homes": 66
+    },
+    {
+     "name": "Holding Twp",
+     "file": "holding-twp.json",
+     "homes": 262
+    },
+    {
+     "name": "Holdingford",
+     "file": "holdingford.json",
+     "homes": 269
+    },
+    {
+     "name": "Kimball",
+     "file": "kimball.json",
+     "homes": 368
+    },
+    {
+     "name": "Krain Twp",
+     "file": "krain-twp.json",
+     "homes": 156
+    },
+    {
+     "name": "Lake George Twp",
+     "file": "lake-george-twp.json",
+     "homes": 34
+    },
+    {
+     "name": "Lake Henry Twp",
+     "file": "lake-henry-twp.json",
+     "homes": 20
+    },
+    {
+     "name": "Lesauk Twp",
+     "file": "lesauk-twp.json",
+     "homes": 520
+    },
+    {
+     "name": "Luxemburg Twp",
+     "file": "luxemburg-twp.json",
+     "homes": 100
+    },
+    {
+     "name": "Lynden Twp",
+     "file": "lynden-twp.json",
+     "homes": 645
+    },
+    {
+     "name": "Maine Prairie Twp",
+     "file": "maine-prairie-twp.json",
+     "homes": 644
+    },
+    {
+     "name": "Melrose",
+     "file": "melrose.json",
+     "homes": 1063
+    },
+    {
+     "name": "Melrose Twp",
+     "file": "melrose-twp.json",
+     "homes": 205
+    },
+    {
+     "name": "Millwood Twp",
+     "file": "millwood-twp.json",
+     "homes": 305
+    },
+    {
+     "name": "Munson Twp",
+     "file": "munson-twp.json",
+     "homes": 770
+    },
+    {
+     "name": "New Munich",
+     "file": "new-munich.json",
+     "homes": 118
+    },
+    {
+     "name": "North Fork Twp",
+     "file": "north-fork-twp.json",
+     "homes": 26
+    },
+    {
+     "name": "Oak Twp",
+     "file": "oak-twp.json",
+     "homes": 106
+    },
+    {
+     "name": "Paynesville",
+     "file": "paynesville.json",
+     "homes": 858
+    },
+    {
+     "name": "Paynesville Twp",
+     "file": "paynesville-twp.json",
+     "homes": 761
+    },
+    {
+     "name": "Raymond Twp",
+     "file": "raymond-twp.json",
+     "homes": 25
+    },
+    {
+     "name": "Rice",
+     "file": "rice.json",
+     "homes": 1
+    },
+    {
+     "name": "Richmond",
+     "file": "richmond.json",
+     "homes": 555
+    },
+    {
+     "name": "Rockville",
+     "file": "rockville.json",
+     "homes": 222
+    },
+    {
+     "name": "Roscoe",
+     "file": "roscoe.json",
+     "homes": 43
+    },
+    {
+     "name": "Saint Augusta",
+     "file": "saint-augusta.json",
+     "homes": 1
+    },
+    {
+     "name": "Saint Joseph",
+     "file": "saint-joseph.json",
+     "homes": 28
+    },
+    {
+     "name": "Sartell",
+     "file": "sartell.json",
+     "homes": 4415
+    },
+    {
+     "name": "Sauk Centre",
+     "file": "sauk-centre.json",
+     "homes": 1432
+    },
+    {
+     "name": "Sauk Centre Twp",
+     "file": "sauk-centre-twp.json",
+     "homes": 357
+    },
+    {
+     "name": "South Haven",
+     "file": "south-haven.json",
+     "homes": 11
+    },
+    {
+     "name": "Spring Hill Twp",
+     "file": "spring-hill-twp.json",
+     "homes": 25
+    },
+    {
+     "name": "St Augusta",
+     "file": "st-augusta.json",
+     "homes": 26
+    },
+    {
+     "name": "St Cloud",
+     "file": "st-cloud.json",
+     "homes": 1488
+    },
+    {
+     "name": "St Joseph",
+     "file": "st-joseph.json",
+     "homes": 1705
+    },
+    {
+     "name": "St Joseph Twp",
+     "file": "st-joseph-twp.json",
+     "homes": 295
+    },
+    {
+     "name": "St Martin",
+     "file": "st-martin.json",
+     "homes": 117
+    },
+    {
+     "name": "St Martin Twp",
+     "file": "st-martin-twp.json",
+     "homes": 57
+    },
+    {
+     "name": "St Stephen",
+     "file": "st-stephen.json",
+     "homes": 288
+    },
+    {
+     "name": "St Wendel Twp",
+     "file": "st-wendel-twp.json",
+     "homes": 683
+    },
+    {
+     "name": "Waite Park",
+     "file": "waite-park.json",
+     "homes": 1574
+    },
+    {
+     "name": "Wakefield Twp",
+     "file": "wakefield-twp.json",
+     "homes": 1095
+    },
+    {
+     "name": "Zion Twp",
+     "file": "zion-twp.json",
+     "homes": 32
+    }
+   ],
+   "homes": 33430,
+   "with_size": 0.902,
+   "with_sale": 0.07,
+   "except": [
+    "Saint Cloud"
+   ],
+   "size_note": "Stearns County publishes each home's first-floor area and number of stories. Sizes here are first floor times stories, so they can differ a little from the county's record card."
+  },
+  {
    "name": "Wabasha",
    "slug": "wabasha",
    "cities": [
@@ -1564,12 +1897,6 @@
   {
    "name": "Rice",
    "homes": 18872,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Stearns",
-   "homes": 48316,
    "with_size": 0.0,
    "with_sale": 0.0
   },

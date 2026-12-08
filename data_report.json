@@ -596,6 +596,55 @@
   "with_sale": 0.729,
   "with_size": 0.879
  },
+ "stearns": {
+  "filled": {
+   "ANUMBER": 0.82,
+   "CTU_NAME": 0.36,
+   "EMV_TOTAL": 0.96,
+   "LAT": 1.0,
+   "POSTCOMM": 0.83,
+   "ST_NAME": 0.83,
+   "ZIP": 0.83
+  },
+  "homes": 48318,
+  "rows": 73242,
+  "useclass_top": [
+   [
+    "1a/1b/4bb Residential Single Unit",
+    44758
+   ],
+   [
+    "2a/1b/4bb Agricultural",
+    9974
+   ],
+   [
+    "3a Commercial Land And Building",
+    3593
+   ],
+   [
+    "4c12 Seasonal Residential Recreation",
+    3076
+   ],
+   [
+    "",
+    2976
+   ],
+   [
+    "4b4 Unimproved Residential Land",
+    2041
+   ],
+   [
+    "5e Municipal-Public Service-Other",
+    1059
+   ],
+   [
+    "2b/1b Rural Vacant Land",
+    909
+   ]
+  ],
+  "with_sale": 0.049,
+  "with_size": 0.625
+ },
  "wabasha": {
   "filled": {
    "ANUMBER": 0.64,
