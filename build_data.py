@@ -1,24 +1,17 @@
-"""Build the checker's data files from the Twin Cities metro parcel dataset.
+"""Build the checker's data files from parcel rows saved by fetch_parcels.py.
 
-The MetroGIS "Metro Regional Parcel Dataset" (free, from the Minnesota
-Geospatial Commons) holds every parcel in the seven metro counties with the
-county's estimated market value, the last sale, year built and finished square
-feet. Its GeoPackage download is a SQLite file, so the standard library reads
-it without any GIS tools.
+Reads raw/<county>.jsonl, keeps houses and townhomes, checks that the county
+publishes enough of what the comparison needs (size and year built), and writes
+site/data/<county>/<city>.json plus site/data/index.json. The page downloads only
+the city a visitor picks. No owner names are written.
 
-Run (in GitHub Actions, which can reach the state's download server):
-    python taxcheck/build_data.py --gpkg parcels.gpkg --county Dakota --out site/data
-
-Writes one small JSON file per city plus an index, so the page only downloads
-the city a visitor types. No names of owners are written: only the address and
-the numbers the county publishes.
+    python build_data.py --raw raw --out site/data
 """
 from __future__ import annotations
 
 import argparse
 import json
 import re
-import sqlite3
 from datetime import date
 from pathlib import Path
 
@@ -65,80 +58,99 @@ def sale_iso(value) -> str:
     return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
 
 
-def find_table(con: sqlite3.Connection) -> str:
-    """The parcel layer is the feature table that has an EMV_TOTAL column."""
-    rows = con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
-    for (name,) in rows:
-        if name.startswith(("gpkg_", "rtree_", "sqlite_")):
-            continue
-        cols = {r[1].upper() for r in con.execute(f'PRAGMA table_info("{name}")')}
-        if "EMV_TOTAL" in cols and "CTU_NAME" in cols:
-            return name
-    raise SystemExit("No parcel table with EMV_TOTAL found in the GeoPackage")
+def clean_home(r: dict) -> dict | None:
+    """One parcel row (standard field names) -> a home record, or None if it isn't a usable house."""
+    use = str(r.get("use") or "")
+    if not RES_USE.search(use) or SKIP_USE.search(use):
+        return None
+    emv, sqft, num = to_int(r.get("emv")), to_int(r.get("sqft")), to_int(r.get("num"))
+    if emv < 20_000 or not num or not r.get("street"):
+        return None
+    street = " ".join(str(r[p]).strip() for p in ("pre", "street", "suffix") if r.get(p) and str(r[p]).strip())
+    return {
+        "pin": str(r.get("pin") or ""),
+        "addr": f"{num} {street}".upper(),
+        "city": str(r.get("city") or "").strip().title(),
+        "sqft": sqft,
+        "year": to_int(r.get("year")),
+        "emv": emv,
+        "tax": to_int(r.get("tax")),
+        "type": str(r.get("dwell") or "").strip().lower()[:24],
+        "sale": sale_iso(r.get("sale_date")),
+        "price": to_int(r.get("sale_value")),
+    }
 
 
-def read_homes(gpkg: Path, county: str) -> list[dict]:
-    con = sqlite3.connect(str(gpkg))
-    table = find_table(con)
-    cols = {r[1].upper(): r[1] for r in con.execute(f'PRAGMA table_info("{table}")')}
-    pick = {k: cols.get(v) for k, v in FIELDS.items()}
-    select = ", ".join(f'"{c}"' if c else "NULL" for c in pick.values())
+def read_jsonl(path: Path) -> list[dict]:
+    """Rows written by fetch_parcels.py use the state standard's field names."""
+    std = {v: k for k, v in FIELDS.items()}
     homes = []
-    for row in con.execute(f'SELECT {select} FROM "{table}"'):
-        r = dict(zip(pick.keys(), row))
-        if county and str(r["county"] or "").strip().lower() != county.lower():
+    for line in path.read_text().splitlines():
+        if not line.strip():
             continue
-        use = str(r["use"] or "")
-        if not RES_USE.search(use) or SKIP_USE.search(use):
-            continue
-        emv, sqft, num = to_int(r["emv"]), to_int(r["sqft"]), to_int(r["num"])
-        if emv < 20_000 or sqft < 300 or not num or not r["street"]:
-            continue
-        street = " ".join(str(p).strip() for p in (r["pre"], r["street"], r["suffix"]) if p and str(p).strip())
-        homes.append({
-            "pin": str(r["pin"] or ""),
-            "addr": f"{num} {street}".upper(),
-            "city": str(r["city"] or "").strip().title(),
-            "sqft": sqft,
-            "year": to_int(r["year"]),
-            "emv": emv,
-            "tax": to_int(r["tax"]),
-            "type": str(r["dwell"] or "").strip().lower()[:24],
-            "sale": sale_iso(r["sale_date"]),
-            "price": to_int(r["sale_value"]),
-        })
-    con.close()
+        raw = json.loads(line)
+        h = clean_home({std[k]: v for k, v in raw.items() if k in std})
+        if h:
+            homes.append(h)
     return homes
+
+
+def quality(homes: list[dict]) -> dict:
+    """Share of houses with the numbers the comparison needs."""
+    n = len(homes) or 1
+    return {
+        "homes": len(homes),
+        "with_size": round(sum(1 for h in homes if h["sqft"] >= 300 and h["year"] > 1800) / n, 3),
+        "with_sale": round(sum(1 for h in homes if h["price"] > 0 and h["sale"]) / n, 3),
+    }
 
 
 ROW = ["pin", "addr", "sqft", "year", "emv", "tax", "type", "sale", "price"]
 
 
-def write_site_data(homes: list[dict], out: Path, county: str) -> dict:
+def write_county(homes: list[dict], out: Path) -> list[dict]:
+    """One file per city for homes that have size and age; returns the city list."""
     out.mkdir(parents=True, exist_ok=True)
     by_city: dict[str, list[dict]] = {}
     for h in homes:
-        by_city.setdefault(h["city"], []).append(h)
-    index = {"county": county, "built": date.today().isoformat(), "fields": ROW, "cities": []}
+        if h["sqft"] >= 300 and h["year"] > 1800 and h["city"]:
+            by_city.setdefault(h["city"], []).append(h)
+    cities = []
     for city, rows in sorted(by_city.items()):
         rows.sort(key=lambda h: h["addr"])
-        name = slug(city)
-        (out / f"{name}.json").write_text(
-            json.dumps([[h[k] for k in ROW] for h in rows], separators=(",", ":")))
-        index["cities"].append({"name": city, "file": f"{name}.json", "homes": len(rows)})
+        (out / f"{slug(city)}.json").write_text(json.dumps([[h[k] for k in ROW] for h in rows], separators=(",", ":")))
+        cities.append({"name": city, "file": f"{slug(city)}.json", "homes": len(rows)})
+    return cities
+
+
+MIN_WITH_SIZE = 0.6  # publish a county only if most houses have size and year built
+
+
+def build(raw: Path, out: Path) -> dict:
+    index = {"built": date.today().isoformat(), "fields": ROW, "counties": [], "skipped": []}
+    for path in sorted(raw.glob("*.jsonl")):
+        homes = read_jsonl(path)
+        q = quality(homes)
+        name = path.stem.replace("-", " ").title()
+        if q["homes"] < 500 or q["with_size"] < MIN_WITH_SIZE:
+            index["skipped"].append({"name": name, **q})
+            print(f"skip {name}: {q}")
+            continue
+        cities = write_county(homes, out / path.stem)
+        index["counties"].append({"name": name, "slug": path.stem, "cities": cities, **q})
+        print(f"ok   {name}: {q}, {len(cities)} cities")
+    out.mkdir(parents=True, exist_ok=True)
     (out / "index.json").write_text(json.dumps(index, indent=1))
     return index
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gpkg", type=Path, required=True)
-    ap.add_argument("--county", default="Dakota")
+    ap.add_argument("--raw", type=Path, default=Path("raw"))
     ap.add_argument("--out", type=Path, default=Path("site/data"))
     args = ap.parse_args()
-    homes = read_homes(args.gpkg, args.county)
-    index = write_site_data(homes, args.out / slug(args.county), args.county)
-    print(f"{len(homes)} homes in {len(index['cities'])} cities written to {args.out}")
+    index = build(args.raw, args.out)
+    print(f"{len(index['counties'])} counties published, {len(index['skipped'])} skipped")
 
 
 if __name__ == "__main__":

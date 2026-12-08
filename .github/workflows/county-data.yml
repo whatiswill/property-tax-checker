@@ -1,33 +1,39 @@
 name: county-data
-# Weekly: pull the free metro parcel data and rebuild the checker's per-city files.
+# Weekly: pull Minnesota's open parcel data and rebuild the checker's per-city files.
 on:
   schedule:
     - cron: "17 9 * * 1"   # Mondays, about 3-4 AM Central
   workflow_dispatch:
+    inputs:
+      counties:
+        description: "Comma-separated counties, or all"
+        default: "all"
   push:
     branches: [main]
-    paths: [build_data.py, fetch_parcels.sh, .github/workflows/county-data.yml]
+    paths: [build_data.py, fetch_parcels.py, .github/workflows/county-data.yml]
 permissions:
   contents: write
 concurrency: county-data
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      # A push only re-checks a few counties; the weekly run does every county.
+      COUNTIES: ${{ github.event_name == 'push' && 'Dakota,Clay,Becker' || inputs.counties || 'all' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pytest && python -m pytest tests -q
       - name: Download parcels
-        run: ./fetch_parcels.sh parcels.gpkg
-        env:
-          PARCELS_URL: ${{ vars.PARCELS_URL }}
-      - name: Build Dakota County files
-        run: python build_data.py --gpkg parcels.gpkg --county Dakota --out site/data
+        run: python fetch_parcels.py --out raw --counties "$COUNTIES"
+      - name: Build site data
+        run: python build_data.py --raw raw --out site/data
       - name: Save if changed
         run: |
           git config user.name "county-data robot"
           git config user.email "actions@users.noreply.github.com"
           git add site/data
           git diff --cached --quiet && echo "No change" && exit 0
-          git commit -m "Weekly Dakota County data refresh" && git push
+          git commit -m "County data refresh ($COUNTIES)" && git push
