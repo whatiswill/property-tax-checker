@@ -1,6 +1,7 @@
 /* Cloudflare Pages Function: GET /api/packet-code
    Sends the packet code to the browser as a script, in one of two cases:
      ?sample=1          the sample packet (made-up homes), free for anyone
+     ?check=1           a plain-text self-test of the Stripe key (shows nothing secret)
      ?session=cs_...    a real packet, only after Stripe confirms that Checkout Session was paid.
    Which home the packet is for comes from the session itself (client_reference_id, set by the checker
    before payment), so a paid session opens that one home and nothing else.
@@ -24,8 +25,22 @@ export function unpackHome(ref){
   return {county,file,pin};
 }
 
+/* ?check=1 says, in plain words and without showing anything secret, whether the Stripe key is set and accepted. */
+async function check(env){
+  const text=t=>new Response(t+'\n',{headers:{'content-type':'text/plain; charset=utf-8','cache-control':'private, no-store','x-robots-tag':'noindex'}});
+  if(!env.STRIPE_KEY)return text('No Stripe key found. Add the STRIPE_KEY secret in Cloudflare, then redeploy.');
+  try{
+    const r=await fetch('https://api.stripe.com/v1/checkout/sessions?limit=1',{headers:{authorization:'Bearer '+env.STRIPE_KEY}});
+    if(r.ok)return text('Payment check is ready: Stripe accepted the key.');
+    if(r.status===401)return text('Stripe did not recognise the key. Check that it was pasted in full.');
+    if(r.status===403)return text('Stripe accepted the key, but it may not read Checkout Sessions. Set that permission to Read.');
+    return text('Stripe answered with an unexpected error ('+r.status+'). Try again in a minute.');
+  }catch{return text('Could not reach Stripe. Try again in a minute.')}
+}
+
 export async function onRequestGet({request,env}){
   const q=new URL(request.url).searchParams,session=q.get('session');
+  if(q.get('check'))return check(env);
   if(!session)return run({home:null,label:'Sample packet · made-up homes'});
   const back=' <a href="./">Check your address</a> or <a href="packet.html?sample=1">see a sample</a>.';
   if(!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(session))return say('That packet link is not valid.'+back);
