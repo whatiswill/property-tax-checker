@@ -1,0 +1,31 @@
+name: gemini-mockups
+# Design mockups from Gemini. Edit mockups/prompts.txt on a claude/* branch (or run by hand);
+# images are saved to mockups/out/ on the same branch. Never touches site/.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [mockups/prompts.txt]
+permissions:
+  contents: write
+concurrency: gemini-mockups-${{ github.ref }}
+jobs:
+  mockups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ask Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python .github/scripts/gemini_mockups.py mockups/prompts.txt mockups/out
+      - name: Save images to this branch
+        run: |
+          git config user.name "gemini-mockups"
+          git config user.email "actions@users.noreply.github.com"
+          git add mockups/out
+          git diff --cached --quiet && exit 0
+          git commit -m "Gemini mockups [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
