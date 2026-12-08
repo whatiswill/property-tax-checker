@@ -331,6 +331,13 @@ def write_finder(out: Path, index: dict) -> int:
 MIN_WITH_SIZE = 0.6  # publish a county only if most houses have size and year built
 
 
+# Shown with every result in the county, where the size is worked out rather than published as one number.
+SIZE_NOTES = {
+    "stearns": "Stearns County publishes each home's first-floor area and number of stories. "
+               "Sizes here are first floor times stories, so they can differ a little from the county's record card.",
+}
+
+
 def build(raw: Path, out: Path) -> dict:
     index = {"built": date.today().isoformat(), "fields": ROW, "counties": [], "skipped": []}
     report_path = Path("data_report.json")
@@ -350,7 +357,8 @@ def build(raw: Path, out: Path) -> dict:
             print(f"skip {name}: {q}")
             continue
         index["counties"].append({"name": name, "slug": path.stem, "cities": cities, **q,
-                                  **({"partial": True} if partial else {})})
+                                  **({"partial": True} if partial else {}),
+                                  **({"size_note": SIZE_NOTES[path.stem]} if path.stem in SIZE_NOTES else {})})
         print(f"ok   {name}: {q}, {len(cities)} cities")
     # A run over only some counties keeps the others it published before.
     out.mkdir(parents=True, exist_ok=True)

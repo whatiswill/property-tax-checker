@@ -164,3 +164,16 @@ def test_county_database_fills_by_parcel_number(tmp_path, monkeypatch):
     assert [(c["name"], c["homes"]) for c in index["counties"][0]["cities"]] == [("Detroit Lakes", 600)]
     home = json.loads((tmp_path / "out" / "becker" / "detroit-lakes.json").read_text())[0]
     assert home[1:9] == ["100 125TH AVE", 1500, 1980, 260000, 1900, "1 story frame", "2024-06-01", 250000]
+
+
+def test_stearns_size_is_first_floor_times_stories():
+    """Stearns publishes first-floor area and stories; one house per parcel, newest value, good sales only."""
+    b = lambda pin, first, sty, kind="SINGLE FAMILY": {"PRDISP": pin, "BLDGTYPE": kind, "FIRSTFLOOR": first, "BL_STY": sty, "YEARBUILT": 1990}
+    rows = fetch_parcels.stearns_rows(
+        [b("01.1", 1000, 1.5), b("01.2", 900, 1.0), b("01.2", 400, 1.0), b("01.3", 800, 1.0, "MOBILE HOME"), b("01.4", None, 2.0)],
+        [{"PIN": "01.1", "StreetAddress": "12 OAK ST ", "City": "ALBANY"}],
+        [{"Pin": "01.1", "TaxYear": 2026, "TotalEmv": "$190,000.00"}, {"Pin": "01.1", "TaxYear": 2027, "TotalEmv": "$200,500.00"}],
+        [{"PARCEL": "01.1", "SALEDATE": "11/18/2024 12:00:00 AM", "SALEPRICE": "$180,000.00"},
+         {"PARCEL": "01.1", "SALEDATE": "5/20/2062 12:00:00 AM", "SALEPRICE": "$1.00"}])
+    assert rows == [{"PIN": "01.1", "FIN_SQ_FT": 1500, "YEAR_BUILT": 1990, "DWELL_TYPE": "1.5 story", "SALE_DATE": "2024-11-18",
+                     "SALE_VALUE": 180000, "CTU_NAME": "Albany", "ADDR": "12 OAK ST", "EMV_TOTAL": 200500}]

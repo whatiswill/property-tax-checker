@@ -7,15 +7,17 @@ service's query endpoint, one county at a time, with only a rough parcel centre 
 one JSON-lines file per county. No owner names are requested.
 
     python fetch_parcels.py --out raw            # every county in the service
-    python fetch_parcels.py --out raw --counties Dakota,Clay,Becker
+    python fetch_parcels.py --out raw --counties Dakota,Clay,Becker,Stearns
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 import urllib.parse
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 SERVICE = ("https://enterprise.gisdata.mn.gov/aghost/rest/services/"
@@ -214,6 +216,88 @@ def fetch_becker(fh) -> int:
     return len(rows)
 
 
+STEARNS = "https://gis.stearnscountymn.gov/arcgis/rest/services/DataFi/DataFi_Tables/MapServer/"
+STEARNS_TYPES = {"SINGLE FAMILY", "SINGLE FAMILY AGRICULTURAL", "SEASONAL REC"}
+
+
+def table_rows(url: str, fields: list[str], where: str = "1=1", oid: str = "OBJECTID", page: int = 2000):
+    """Every row of a public ArcGIS table, paged by object id (works where offsets are not supported)."""
+    last = -1
+    while True:
+        data = get_json(url + "/query", {"where": f"({where}) AND {oid} > {last}", "outFields": ",".join(fields + [oid]),
+                                         "returnGeometry": "false", "orderByFields": oid,
+                                         "resultRecordCount": page, "f": "json"})
+        feats = data.get("features", [])
+        for f in feats:
+            yield f["attributes"]
+        if not feats:
+            return
+        last = feats[-1]["attributes"][oid]
+
+
+def dollars(text) -> int:
+    try:
+        return int(float(re.sub(r"[^0-9.]", "", str(text or "")) or 0))
+    except ValueError:
+        return 0
+
+
+def stearns_rows(buildings, addresses, values, sales) -> list[dict]:
+    """Stearns County publishes each house's first-floor area and story count, not a total.
+    Size here is first floor x stories (a 1.5-story house counts half its upper floor), the
+    usual above-ground measure. One row per parcel with a single house. Owner names are never read."""
+    from datetime import datetime
+    houses: dict[str, list] = {}
+    for r in buildings:
+        houses.setdefault(r.get("PRDISP"), []).append(r)
+    addr: dict[str, tuple | None] = {}
+    for r in addresses:
+        pin, a = r.get("PIN"), (str(r.get("StreetAddress") or "").strip(), str(r.get("City") or "").strip().title())
+        if a[0]:
+            addr[pin] = a if addr.get(pin, a) == a else None  # two addresses on one parcel: leave it out
+    val: dict[str, tuple] = {}
+    for r in values:
+        year, total = int(r.get("TaxYear") or 0), dollars(r.get("TotalEmv"))
+        if total > 0 and year > val.get(r.get("Pin"), (0,))[0]:
+            val[r.get("Pin")] = (year, total)
+    newest = max((v[0] for v in val.values()), default=0)
+    sold: dict[str, tuple] = {}
+    for r in sales:
+        try:
+            when = datetime.strptime(str(r.get("SALEDATE") or "").split(" ")[0], "%m/%d/%Y").date().isoformat()
+        except ValueError:
+            continue
+        price = dollars(r.get("SALEPRICE"))
+        if price > 0 and when <= datetime.now().date().isoformat() and when > sold.get(r.get("PARCEL"), ("",))[0]:
+            sold[r.get("PARCEL")] = (when, price)
+    out = []
+    for pin, blds in houses.items():
+        b = blds[0]
+        if not pin or len(blds) != 1 or b.get("BLDGTYPE") not in STEARNS_TYPES:
+            continue
+        first, stories = b.get("FIRSTFLOOR") or 0, b.get("BL_STY") or 0
+        if first <= 0 or not 1 <= stories <= 3:
+            continue
+        a = addr.get(pin) or ("", "")
+        when, price = sold.get(pin, (None, None))
+        v = val.get(pin, (0, 0))
+        out.append({"PIN": pin, "FIN_SQ_FT": round(first * stories), "YEAR_BUILT": b.get("YEARBUILT"),
+                    "DWELL_TYPE": f"{stories:g} story", "SALE_DATE": when, "SALE_VALUE": price,
+                    "CTU_NAME": a[1] or None, "ADDR": a[0] or None, "EMV_TOTAL": v[1] if v[0] == newest else None})
+    return out
+
+
+def fetch_stearns(fh) -> int:
+    rows = stearns_rows(
+        table_rows(STEARNS + "31", ["PRDISP", "BLDGTYPE", "FIRSTFLOOR", "BL_STY", "YEARBUILT"]),
+        table_rows(STEARNS + "8", ["PIN", "StreetAddress", "City"]),
+        table_rows(STEARNS + "20", ["Pin", "TaxYear", "TotalEmv"], "TaxYear >= %d" % (date.today().year)),
+        table_rows(STEARNS + "17", ["PARCEL", "SALEDATE", "SALEPRICE"], "MKTVALID = '00' AND QU = 'G'"))
+    for row in rows:
+        fh.write(json.dumps(row) + "\n")
+    return len(rows)
+
+
 def file_stem(county: str) -> str:
     return county.lower().replace(" ", "-")
 
@@ -243,6 +327,10 @@ def main() -> None:
             (args.out / "extra").mkdir(exist_ok=True)
             with (args.out / "extra" / "becker.jsonl").open("w") as fh:
                 print(f"  Becker County parcel database: {fetch_becker(fh)} houses")
+        if c == "Stearns":
+            (args.out / "extra").mkdir(exist_ok=True)
+            with (args.out / "extra" / "stearns.jsonl").open("w") as fh:
+                print(f"  Stearns County building tables: {fetch_stearns(fh)} houses")
 
 
 if __name__ == "__main__":

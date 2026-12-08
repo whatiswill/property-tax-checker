@@ -1,41 +1,18 @@
-import json, re, sys, urllib.parse, urllib.request
-BAD = re.compile(r"OWN|TAXPAY|MAIL|TAX_ADD|NAME|BUYER|SELLER|GRANT", re.I)
-def get(url, **p):
-    p["f"] = "json"
-    u = url + "?" + urllib.parse.urlencode(p)
-    try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=120) as r:
-            return json.load(r)
-    except Exception as e:
-        return {"error": str(e)}
-def layer(url, n=1000, where="1=1"):
-    print("\n=====", url)
-    meta = get(url)
-    if "error" in meta: print("ERR", meta["error"]); return
-    fields = [f["name"] for f in meta.get("fields") or []]
-    print(meta.get("name"), "| maxRecordCount", meta.get("maxRecordCount"))
-    print("FIELDS", fields)
-    print("COUNT", get(url + "/query", where=where, returnCountOnly="true"))
-    safe = [f for f in fields if not BAD.search(f)]
-    d = get(url + "/query", where=where, outFields=",".join(safe), returnGeometry="false", resultRecordCount=n)
-    rows = [f["attributes"] for f in d.get("features", [])]
-    if not rows: print("NO ROWS", str(d)[:400]); return
-    fill = {f: sum(1 for r in rows if r.get(f) not in (None, "", 0, " ", "0")) for f in safe}
-    print("FILL of", len(rows), fill)
-    for r in rows[:3] + rows[len(rows)//2:len(rows)//2+3]: print(json.dumps(r)[:1500])
-def folder(url):
-    print("\n#####", url)
-    d = get(url)
-    print(json.dumps(d)[:3000])
-C = "https://map.claycountymn.gov/arcgis/rest/services/"
-S = "https://gis.stearnscountymn.gov/arcgis/rest/services/"
-H = "https://gis.chisagocountymn.gov/arcgis/rest/services/"
-for t in (29, 20, 7, 15, 30, 10):
-    layer(S + "DataFi/DataFi_Tables/MapServer/%d" % t)
-layer(S + "DataFi/DataFi_Tables/MapServer/31", where="BL_STY > 1")
-layer(S + "DataFi/DataFi_Tables/MapServer/17", where="MKTVALID IS NOT NULL")
-print(get(S + "DataFi/DataFi_Tables/MapServer/31/query", where="1=1", groupByFieldsForStatistics="BLDGTYPE", outStatistics=json.dumps([{"statisticType":"count","onStatisticField":"OBJECTID","outStatisticFieldName":"n"}])))
-print(get(S + "DataFi/DataFi_Tables/MapServer/31/query", where="1=1", groupByFieldsForStatistics="TAXYR,BLSEQNO", outStatistics=json.dumps([{"statisticType":"count","onStatisticField":"OBJECTID","outStatisticFieldName":"n"}])))
-folder(H + "AssessmentInformation/TaxParcels/MapServer")
-for t in (0, 1, 2):
-    layer(H + "AssessmentInformation/TaxParcels/MapServer/%d" % t)
+import json, statistics, collections
+idx = json.load(open("site/data/index.json"))
+c = next((c for c in idx["counties"] if c["slug"] == "stearns"), None)
+print("INDEX", json.dumps({k: v for k, v in (c or {}).items() if k != "cities"}))
+print("CITIES", [(x["name"], x["homes"]) for x in (c or {}).get("cities", [])])
+print("SKIPPED", [s for s in idx["skipped"] if s["name"] == "Stearns"])
+print("REPORT", json.load(open("data_report.json")).get("stearns"))
+extra = [json.loads(l) for l in open("raw/extra/stearns.jsonl")]
+print("EXTRA rows", len(extra), "with value", sum(1 for e in extra if e["EMV_TOTAL"]), "with addr", sum(1 for e in extra if e["ADDR"]), "with sale", sum(1 for e in extra if e["SALE_VALUE"]))
+by = collections.defaultdict(list)
+for e in extra:
+    if e["EMV_TOTAL"]: by[e["DWELL_TYPE"]].append(e["EMV_TOTAL"] / e["FIN_SQ_FT"])
+for k, v in sorted(by.items(), key=lambda kv: -len(kv[1]))[:12]: print("STORY", k, len(v), round(statistics.median(v)))
+raw = [json.loads(l) for l in open("raw/stearns.jsonl")]
+print("STATE rows", len(raw), "sample pins", [r.get("COUNTY_PIN") for r in raw[:5]], "use", collections.Counter(r.get("USECLASS1") for r in raw).most_common(8))
+import glob
+for f in sorted(glob.glob("site/data/stearns/*.json"))[:40:8]:
+    for h in json.load(open(f))[:3]: print("HOME", f.split("/")[-1], h)
