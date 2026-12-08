@@ -1,4 +1,106 @@
 {
+ "anoka": {
+  "filled": {
+   "ANUMBER": 0.91,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 0.98,
+   "FIN_SQ_FT": 0.85,
+   "LAT": 1.0,
+   "POSTCOMM": 1.0,
+   "SALE_VALUE": 0.58,
+   "ST_NAME": 0.91,
+   "YEAR_BUILT": 0.85
+  },
+  "homes": 120062,
+  "rows": 140221,
+  "useclass_top": [
+   [
+    "1a RESIDENTIAL SINGLE UNIT",
+    120965
+   ],
+   [
+    "Residential 1 To 3 Units",
+    3176
+   ],
+   [
+    "3a COMMERCIAL PREFERENTIAL",
+    2805
+   ],
+   [
+    "Municipal-Public Service-Other",
+    2082
+   ],
+   [
+    "",
+    2022
+   ],
+   [
+    "3a INDUSTIAL PREFERENTIAL",
+    1662
+   ],
+   [
+    "2a AGRICULTURAL",
+    1458
+   ],
+   [
+    "Residential Duplex/Triplex",
+    1051
+   ]
+  ],
+  "with_sale": 0.619,
+  "with_size": 0.986
+ },
+ "carver": {
+  "filled": {
+   "ANUMBER": 0.89,
+   "CTU_NAME": 0.99,
+   "EMV_TOTAL": 0.96,
+   "FIN_SQ_FT": 0.8,
+   "LAT": 1.0,
+   "POSTCOMM": 0.9,
+   "SALE_VALUE": 0.79,
+   "ST_NAME": 0.9,
+   "YEAR_BUILT": 0.8
+  },
+  "homes": 38654,
+  "rows": 47886,
+  "useclass_top": [
+   [
+    "1a/1b/4bb Residential Single Unit",
+    37552
+   ],
+   [
+    "2a/1b/4bb Agricultural",
+    2361
+   ],
+   [
+    "4b4 Unimproved Residential Land",
+    1767
+   ],
+   [
+    "5e Municipal-Public Service-Other",
+    1641
+   ],
+   [
+    "5e Common Area",
+    1281
+   ],
+   [
+    "3a Commercial Land And Building",
+    862
+   ],
+   [
+    "3a Industrial Land And Building",
+    389
+   ],
+   [
+    "",
+    302
+   ]
+  ],
+  "with_sale": 0.898,
+  "with_size": 0.965
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
@@ -143,6 +245,108 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "ramsey": {
+  "filled": {
+   "ANUMBER": 0.93,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 0.97,
+   "FIN_SQ_FT": 0.86,
+   "LAT": 1.0,
+   "POSTCOMM": 0.97,
+   "SALE_VALUE": 0.72,
+   "ST_NAME": 0.97,
+   "YEAR_BUILT": 0.91
+  },
+  "homes": 146900,
+  "rows": 172178,
+  "useclass_top": [
+   [
+    "1a/1b/4bb Residential Single Unit",
+    142411
+   ],
+   [
+    "1a/1b/4b1 Residential 1-3 Units",
+    6759
+   ],
+   [
+    "",
+    4608
+   ],
+   [
+    "3a Commercial Land And Building",
+    4576
+   ],
+   [
+    "4a Apartment 4 Or More Units",
+    2556
+   ],
+   [
+    "5e Municipal-Public Service-Other",
+    2010
+   ],
+   [
+    "4b4 Unimproved Residential Land",
+    1882
+   ],
+   [
+    "3a Industrial Land And Building",
+    1594
+   ]
+  ],
+  "with_sale": 0.775,
+  "with_size": 0.99
+ },
+ "scott": {
+  "filled": {
+   "ANUMBER": 0.9,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 0.98,
+   "FIN_SQ_FT": 0.81,
+   "LAT": 1.0,
+   "POSTCOMM": 0.9,
+   "SALE_VALUE": 0.83,
+   "ST_NAME": 0.9,
+   "YEAR_BUILT": 0.81
+  },
+  "homes": 51070,
+  "rows": 61696,
+  "useclass_top": [
+   [
+    "201 1a/4bb(1) Residential Single Unit",
+    49682
+   ],
+   [
+    "206 4b(4) Unimproved Residential Land",
+    2595
+   ],
+   [
+    "101 2a Agricultural",
+    2306
+   ],
+   [
+    "958 5e Municipal-Public Service-Other",
+    1351
+   ],
+   [
+    "234 3a Industrial Preferential",
+    1123
+   ],
+   [
+    "233 3a Commercial Preferential",
+    1112
+   ],
+   [
+    "961 Common Area",
+    710
+   ],
+   [
+    "205 4a Apartment 4 Or More Units",
+    268
+   ]
+  ],
+  "with_sale": 0.908,
+  "with_size": 0.96
+ },
  "sherburne": {
   "filled": {
    "ANUMBER": 0.8,
@@ -237,6 +441,57 @@
   ],
   "with_sale": 0.729,
   "with_size": 0.879
+ },
+ "wabasha": {
+  "filled": {
+   "ANUMBER": 0.64,
+   "CTU_NAME": 0.97,
+   "EMV_TOTAL": 0.94,
+   "FIN_SQ_FT": 0.57,
+   "LAT": 1.0,
+   "POSTCOMM": 0.97,
+   "SALE_VALUE": 0.14,
+   "ST_NAME": 0.64,
+   "YEAR_BUILT": 0.57
+  },
+  "homes": 8431,
+  "rows": 17323,
+  "useclass_top": [
+   [
+    "Residential",
+    8245
+   ],
+   [
+    "Agricultural",
+    3268
+   ],
+   [
+    "Res 1-3 Unimpr Land",
+    976
+   ],
+   [
+    "Comm Land & Bldgs",
+    737
+   ],
+   [
+    "Seasonal Res Rec",
+    544
+   ],
+   [
+    "Rural Vacant Land",
+    522
+   ],
+   [
+    "",
+    499
+   ],
+   [
+    "Municipal Pub-Other",
+    333
+   ]
+  ],
+  "with_sale": 0.223,
+  "with_size": 0.934
  },
  "washington": {
   "filled": {
