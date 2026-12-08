@@ -30,14 +30,12 @@ def folder(url):
 C = "https://map.claycountymn.gov/arcgis/rest/services/"
 S = "https://gis.stearnscountymn.gov/arcgis/rest/services/"
 H = "https://gis.chisagocountymn.gov/arcgis/rest/services/"
-layer(C + "CLAY_PINHISTORY/MapServer/0")
-layer(C + "CLAY_PINHISTORY/MapServer/0", where="RESFLRAREA > 0")
-layer(C + "ParcelSales/ParcelSales/FeatureServer/0")
-layer(C + "Administrative/Tax_Parcels/FeatureServer/1")
-folder(S + "DataFi/DataFi_Tables/MapServer")
-layer(S + "DataFi/DataFi_Tables/MapServer/31")
-layer(S + "DataFi/DataFi_Tables/MapServer/17")
-layer(S + "DataFi/DataFi_Tables/MapServer/8")
-folder(S + "Assessor")
-folder(H + "DynamicData/MapServer")
-folder(H + "AssessmentInformation")
+for t in (29, 20, 7, 15, 30, 10):
+    layer(S + "DataFi/DataFi_Tables/MapServer/%d" % t)
+layer(S + "DataFi/DataFi_Tables/MapServer/31", where="BL_STY > 1")
+layer(S + "DataFi/DataFi_Tables/MapServer/17", where="MKTVALID IS NOT NULL")
+print(get(S + "DataFi/DataFi_Tables/MapServer/31/query", where="1=1", groupByFieldsForStatistics="BLDGTYPE", outStatistics=json.dumps([{"statisticType":"count","onStatisticField":"OBJECTID","outStatisticFieldName":"n"}])))
+print(get(S + "DataFi/DataFi_Tables/MapServer/31/query", where="1=1", groupByFieldsForStatistics="TAXYR,BLSEQNO", outStatistics=json.dumps([{"statisticType":"count","onStatisticField":"OBJECTID","outStatisticFieldName":"n"}])))
+folder(H + "AssessmentInformation/TaxParcels/MapServer")
+for t in (0, 1, 2):
+    layer(H + "AssessmentInformation/TaxParcels/MapServer/%d" % t)
