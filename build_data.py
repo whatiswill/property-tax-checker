@@ -24,6 +24,7 @@ FIELDS = {
     "suffix": "ST_POS_TYP",
     "city": "CTU_NAME",
     "post": "POSTCOMM",
+    "zip": "ZIP",
     "county": "CO_NAME",
     "emv": "EMV_TOTAL",
     "tax": "TOTAL_TAX",
@@ -41,6 +42,31 @@ FIELDS = {
 # Houses and townhomes only; apartments, farms and commercial land use other rules.
 RES_USE = re.compile(r"res|condo|town|^1\d\d\b", re.I)  # some counties publish class codes (100 = residential)
 SKIP_USE = re.compile(r"apart|commercial|industrial|agri|vacant|exempt", re.I)
+
+
+# Some counties publish no city names, only ZIP codes. A visitor then picks their ZIP,
+# shown with its post office name where we know it (St. Louis County's are listed here).
+ZIP_NAMES = {
+    "55602": "Brimson", "55616": "Two Harbors", "55702": "Alborn", "55703": "Angora", "55705": "Aurora",
+    "55706": "Babbitt", "55708": "Biwabik", "55710": "Britt", "55711": "Brookston", "55713": "Buhl",
+    "55717": "Canyon", "55719": "Chisholm", "55720": "Cloquet", "55723": "Cook", "55724": "Cotton",
+    "55725": "Crane Lake", "55731": "Ely", "55732": "Embarrass", "55733": "Esko", "55734": "Eveleth",
+    "55736": "Floodwood", "55738": "Forbes", "55741": "Gilbert", "55746": "Hibbing", "55750": "Hoyt Lakes",
+    "55751": "Iron", "55758": "Kinney", "55763": "Makinen", "55765": "Meadowlands", "55768": "Mountain Iron",
+    "55771": "Orr", "55779": "Saginaw", "55782": "Soudan", "55790": "Tower", "55792": "Virginia",
+    "55802": "Duluth", "55803": "Duluth", "55804": "Duluth", "55805": "Duluth", "55806": "Duluth",
+    "55807": "Duluth", "55808": "Duluth", "55810": "Duluth / Proctor", "55811": "Duluth / Hermantown",
+    "55812": "Duluth", "55781": "Side Lake", "55796": "Winton", "55798": "Wright", "56669": "Kabetogama",
+}
+
+
+def zip_area(value) -> str:
+    """'55811-1234' or 55811 -> 'Duluth / Hermantown (55811)'; unknown ZIPs -> 'ZIP 55xxx'; junk -> ''."""
+    m = re.match(r"\s*(\d{5})", str(value if value is not None else ""))
+    if not m or m.group(1) == "00000":
+        return ""
+    z = m.group(1)
+    return f"{ZIP_NAMES[z]} ({z})" if z in ZIP_NAMES else f"ZIP {z}"
 
 
 def slug(text: str) -> str:
@@ -76,7 +102,7 @@ def clean_home(r: dict) -> dict | None:
     return {
         "pin": str(r.get("pin") or ""),
         "addr": f"{num} {street}".upper(),
-        "city": str(r.get("city") or r.get("post") or "").strip().title(),
+        "city": str(r.get("city") or r.get("post") or "").strip().title() or zip_area(r.get("zip")),
         "sqft": sqft,
         "year": to_int(r.get("year")),
         "emv": emv,
@@ -115,7 +141,7 @@ def raw_report(path: Path) -> dict:
         r = json.loads(line)
         n += 1
         use[str(r.get("USECLASS1") or "")[:40]] += 1
-        for k in ("EMV_TOTAL", "ANUMBER", "ST_NAME", "FIN_SQ_FT", "YEAR_BUILT", "SALE_VALUE", "CTU_NAME", "POSTCOMM", "LAT"):
+        for k in ("EMV_TOTAL", "ANUMBER", "ST_NAME", "FIN_SQ_FT", "YEAR_BUILT", "SALE_VALUE", "CTU_NAME", "POSTCOMM", "ZIP", "LAT"):
             if r.get(k) not in (None, "", 0, "0"):
                 have[k] += 1
     return {"rows": n, "useclass_top": use.most_common(8), "filled": {k: round(v / (n or 1), 2) for k, v in have.items()}}

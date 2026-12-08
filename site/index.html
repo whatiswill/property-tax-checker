@@ -552,7 +552,7 @@ for(const form of document.querySelectorAll('form[data-signup]')){
 
 /* A shared link (#home=county/city/address) opens straight to that result. */
 async function fromHash(){
-  const m=/^#home=([a-z0-9-]+)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(location.hash);if(!m||!index)return;
+  const m=/^#home=([a-z0-9.-]+)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(location.hash);if(!m||!index)return;
   const county=index.counties.find(c=>c.slug===m[1]),city=county&&county.cities.find(c=>c.file===m[2]+'.json');if(!city)return;
   try{const homes=await loadCityFile(`${m[1]}/${city.file}`),you=homes.find(h=>slug(h.addr)===m[3]);
     if(you)await choose({addr:you.addr,path:`${m[1]}/${city.file}`,city:city.name,county:county.name},true)}catch{}

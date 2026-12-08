@@ -1,6 +1,6 @@
 # Fair Assessment Check
 
-Free "Is my home over-assessed?" checker for Minnesota homeowners, starting with Dakota County.
+Free "Is my home over-assessed?" checker for Minnesota homeowners, covering eight counties so far.
 
 - `site/` is the whole website (static; hosted on Cloudflare Pages, output folder `site`, no build command).
 - `.github/workflows/county-data.yml` runs every Monday: downloads the free Metro Regional Parcel Dataset (`fetch_parcels.sh`), builds one JSON file per city (`build_data.py`) into `site/data/dakota/`, and commits it, which redeploys the site.

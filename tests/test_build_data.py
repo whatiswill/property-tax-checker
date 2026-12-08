@@ -83,6 +83,24 @@ def test_parcel_center_and_location(tmp_path, monkeypatch):
     assert (h["lat"], h["lon"]) == (46.8739, -96.7695)
 
 
+def test_zip_stands_in_when_county_has_no_city_names(tmp_path, monkeypatch):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    rows = []
+    for i in range(600):
+        r = row(str(i), i + 1, "Oak", None, 200000 + i, 1400, 1960)
+        r["ZIP"] = "55811-1234" if i < 300 else (55999 if i < 590 else None)
+        rows.append(r)
+    write(raw / "st.-louis.jsonl", rows)
+    monkeypatch.chdir(tmp_path)
+    index = build_data.build(raw, tmp_path / "out")
+    cities = {c["name"]: c["homes"] for c in index["counties"][0]["cities"]}
+    assert cities == {"Duluth / Hermantown (55811)": 300, "ZIP 55999": 290}
+    assert (tmp_path / "out" / "st.-louis" / "duluth-hermantown-55811.json").exists()
+
+
+def test_zip_area_ignores_junk():
+    assert build_data.zip_area("") == "" and build_data.zip_area("00000") == "" and build_data.zip_area(None) == ""
 def test_address_finder(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     raw = tmp_path / "raw"
