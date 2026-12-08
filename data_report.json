@@ -1,0 +1,292 @@
+{
+ "crow-wing": {
+  "filled": {
+   "ANUMBER": 0.58,
+   "EMV_TOTAL": 0.99,
+   "LAT": 1.0,
+   "POSTCOMM": 0.59,
+   "ST_NAME": 0.58
+  },
+  "homes": 14055,
+  "rows": 75417,
+  "useclass_top": [
+   [
+    "201",
+    25724
+   ],
+   [
+    "151",
+    22520
+   ],
+   [
+    "209",
+    4512
+   ],
+   [
+    "115",
+    4007
+   ],
+   [
+    "101",
+    3262
+   ],
+   [
+    "233",
+    2649
+   ],
+   [
+    "206",
+    2410
+   ],
+   [
+    "960",
+    2305
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "dakota": {
+  "filled": {
+   "ANUMBER": 0.88,
+   "CTU_NAME": 0.96,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 0.84,
+   "LAT": 1.0,
+   "POSTCOMM": 0.88,
+   "SALE_VALUE": 0.58,
+   "ST_NAME": 0.88,
+   "YEAR_BUILT": 0.84
+  },
+  "homes": 128487,
+  "rows": 154315,
+  "useclass_top": [
+   [
+    "Residential",
+    108432
+   ],
+   [
+    "Residential-Townhouse",
+    22755
+   ],
+   [
+    "Exempt",
+    6937
+   ],
+   [
+    "",
+    5787
+   ],
+   [
+    "Commercial-Preferred",
+    2435
+   ],
+   [
+    "Ag-Green Acres",
+    1939
+   ],
+   [
+    "Ag",
+    1287
+   ],
+   [
+    "Ag-Ag Preserve",
+    1122
+   ]
+  ],
+  "with_sale": 0.671,
+  "with_size": 0.973
+ },
+ "otter-tail": {
+  "filled": {
+   "ANUMBER": 0.58,
+   "LAT": 1.0,
+   "POSTCOMM": 0.58,
+   "ST_NAME": 0.58
+  },
+  "homes": 0,
+  "rows": 67309,
+  "useclass_top": [
+   [
+    "1a/1b/4bb Residential Single Unit",
+    22562
+   ],
+   [
+    "4c12 Seasonal Residential Recreation",
+    15850
+   ],
+   [
+    "2a/1b/4bb Agricultural",
+    11113
+   ],
+   [
+    "2b/1b Rural Vacant Land",
+    3239
+   ],
+   [
+    "",
+    2666
+   ],
+   [
+    "4b4 Unimproved Residential Land",
+    2620
+   ],
+   [
+    "3a Commercial Land And Building",
+    1833
+   ],
+   [
+    "2a Actively Farming",
+    719
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "sherburne": {
+  "filled": {
+   "ANUMBER": 0.8,
+   "LAT": 1.0,
+   "ST_NAME": 0.8,
+   "YEAR_BUILT": 0.74
+  },
+  "homes": 0,
+  "rows": 44761,
+  "useclass_top": [
+   [
+    "Residential 1 Unit",
+    32360
+   ],
+   [
+    "Unimproved Residential Land",
+    2991
+   ],
+   [
+    "",
+    1916
+   ],
+   [
+    "Agricultural",
+    1862
+   ],
+   [
+    "Commercial Preferred",
+    1119
+   ],
+   [
+    "Non-Comm Seasonal Residential Recreation",
+    811
+   ],
+   [
+    "Municipal - All Other",
+    739
+   ],
+   [
+    "Rural Vacant Land",
+    471
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "st.-louis": {
+  "filled": {
+   "ANUMBER": 0.52,
+   "EMV_TOTAL": 0.99,
+   "FIN_SQ_FT": 0.54,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.45,
+   "ST_NAME": 0.52,
+   "YEAR_BUILT": 0.46
+  },
+  "homes": 83988,
+  "rows": 186323,
+  "useclass_top": [
+   [
+    "Residential 1 Unit",
+    64185
+   ],
+   [
+    "Rural Vacant Land",
+    25382
+   ],
+   [
+    "Non-Comm Seasonal Residential Recreation",
+    16544
+   ],
+   [
+    "Non-Homestead Qualifying Single Res Unit",
+    13666
+   ],
+   [
+    "Tax Forfeited County Administered/PILT",
+    10122
+   ],
+   [
+    "Municipal - All Other",
+    6888
+   ],
+   [
+    "Unimproved Residential Land",
+    5662
+   ],
+   [
+    "Commercial Preferred",
+    4918
+   ]
+  ],
+  "with_sale": 0.729,
+  "with_size": 0.879
+ },
+ "washington": {
+  "filled": {
+   "ANUMBER": 0.86,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 0.8,
+   "LAT": 1.0,
+   "POSTCOMM": 0.86,
+   "SALE_VALUE": 0.8,
+   "ST_NAME": 0.86,
+   "YEAR_BUILT": 0.81
+  },
+  "homes": 97729,
+  "rows": 119096,
+  "useclass_top": [
+   [
+    "100",
+    98522
+   ],
+   [
+    "140",
+    3730
+   ],
+   [
+    "958",
+    2753
+   ],
+   [
+    "300",
+    2413
+   ],
+   [
+    "200",
+    2063
+   ],
+   [
+    "962",
+    1932
+   ],
+   [
+    "305",
+    1053
+   ],
+   [
+    "966",
+    952
+   ]
+  ],
+  "with_sale": 0.892,
+  "with_size": 0.97
+ }
+}

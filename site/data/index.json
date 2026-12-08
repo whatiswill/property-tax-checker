@@ -9,7 +9,9 @@
   "tax",
   "type",
   "sale",
-  "price"
+  "price",
+  "lat",
+  "lon"
  ],
  "counties": [
   {
@@ -618,14 +620,6 @@
    "with_sale": 0.908
   },
   {
-   "name": "St. Louis",
-   "slug": "st.-louis",
-   "cities": [],
-   "homes": 83961,
-   "with_size": 0.879,
-   "with_sale": 0.729
-  },
-  {
    "name": "Wabasha",
    "slug": "wabasha",
    "cities": [
@@ -773,9 +767,202 @@
    "homes": 8431,
    "with_size": 0.934,
    "with_sale": 0.223
+  },
+  {
+   "name": "Washington",
+   "slug": "washington",
+   "cities": [
+    {
+     "name": "Afton",
+     "file": "afton.json",
+     "homes": 1103
+    },
+    {
+     "name": "Bayport",
+     "file": "bayport.json",
+     "homes": 933
+    },
+    {
+     "name": "Baytown Township",
+     "file": "baytown-township.json",
+     "homes": 793
+    },
+    {
+     "name": "Birchwood Village",
+     "file": "birchwood-village.json",
+     "homes": 358
+    },
+    {
+     "name": "Cottage Grove",
+     "file": "cottage-grove.json",
+     "homes": 14175
+    },
+    {
+     "name": "Dellwood",
+     "file": "dellwood.json",
+     "homes": 407
+    },
+    {
+     "name": "Denmark Township",
+     "file": "denmark-township.json",
+     "homes": 623
+    },
+    {
+     "name": "Forest Lake",
+     "file": "forest-lake.json",
+     "homes": 6647
+    },
+    {
+     "name": "Grant",
+     "file": "grant.json",
+     "homes": 1486
+    },
+    {
+     "name": "Grey Cloud Island Township",
+     "file": "grey-cloud-island-township.json",
+     "homes": 109
+    },
+    {
+     "name": "Hastings",
+     "file": "hastings.json",
+     "homes": 2
+    },
+    {
+     "name": "Hugo",
+     "file": "hugo.json",
+     "homes": 6503
+    },
+    {
+     "name": "Lake Elmo",
+     "file": "lake-elmo.json",
+     "homes": 4814
+    },
+    {
+     "name": "Lake Saint Croix Beach",
+     "file": "lake-saint-croix-beach.json",
+     "homes": 489
+    },
+    {
+     "name": "Lakeland",
+     "file": "lakeland.json",
+     "homes": 705
+    },
+    {
+     "name": "Lakeland Shores",
+     "file": "lakeland-shores.json",
+     "homes": 121
+    },
+    {
+     "name": "Mahtomedi",
+     "file": "mahtomedi.json",
+     "homes": 2719
+    },
+    {
+     "name": "Marine On Saint Croix",
+     "file": "marine-on-saint-croix.json",
+     "homes": 335
+    },
+    {
+     "name": "May Township",
+     "file": "may-township.json",
+     "homes": 1113
+    },
+    {
+     "name": "Newport",
+     "file": "newport.json",
+     "homes": 1254
+    },
+    {
+     "name": "Oak Park Heights",
+     "file": "oak-park-heights.json",
+     "homes": 1287
+    },
+    {
+     "name": "Oakdale",
+     "file": "oakdale.json",
+     "homes": 9419
+    },
+    {
+     "name": "Pine Springs",
+     "file": "pine-springs.json",
+     "homes": 141
+    },
+    {
+     "name": "Saint Marys Point",
+     "file": "saint-marys-point.json",
+     "homes": 163
+    },
+    {
+     "name": "Saint Paul Park",
+     "file": "saint-paul-park.json",
+     "homes": 1793
+    },
+    {
+     "name": "Scandia",
+     "file": "scandia.json",
+     "homes": 1610
+    },
+    {
+     "name": "Stillwater",
+     "file": "stillwater.json",
+     "homes": 6909
+    },
+    {
+     "name": "Stillwater Township",
+     "file": "stillwater-township.json",
+     "homes": 739
+    },
+    {
+     "name": "West Lakeland Township",
+     "file": "west-lakeland-township.json",
+     "homes": 1369
+    },
+    {
+     "name": "White Bear Lake",
+     "file": "white-bear-lake.json",
+     "homes": 95
+    },
+    {
+     "name": "Willernie",
+     "file": "willernie.json",
+     "homes": 218
+    },
+    {
+     "name": "Woodbury",
+     "file": "woodbury.json",
+     "homes": 26318
+    }
+   ],
+   "homes": 97729,
+   "with_size": 0.97,
+   "with_sale": 0.892
   }
  ],
  "skipped": [
+  {
+   "name": "Crow Wing",
+   "homes": 14055,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Otter Tail",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Sherburne",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "St. Louis",
+   "homes": 83988,
+   "with_size": 0.879,
+   "with_sale": 0.729
+  },
   {
    "name": "Aitkin",
    "homes": 14263,
@@ -839,12 +1026,6 @@
   {
    "name": "Cook",
    "homes": 5002,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Crow Wing",
-   "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
@@ -981,12 +1162,6 @@
    "with_sale": 0.0
   },
   {
-   "name": "Otter Tail",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
    "name": "Pennington",
    "homes": 0,
    "with_size": 0.0,
@@ -1029,12 +1204,6 @@
    "with_sale": 0.0
   },
   {
-   "name": "Sherburne",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
    "name": "Stearns",
    "homes": 48316,
    "with_size": 0.0,
@@ -1060,12 +1229,6 @@
   },
   {
    "name": "Waseca",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Washington",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
