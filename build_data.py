@@ -36,6 +36,7 @@ FIELDS = {
     "sale_date": "SALE_DATE",
     "sale_value": "SALE_VALUE",
     "homestead": "HOMESTEAD",
+    "full": "ADDR_FULL",
     "lat": "LAT",
     "lon": "LON",
 }
@@ -100,6 +101,9 @@ def clean_home(r: dict) -> dict | None:
     if emv < 20_000 or not num or not r.get("street"):
         return None
     street = " ".join(str(r[p]).strip() for p in ("pre", "street", "suffix", "post_dir") if r.get(p) and str(r[p]).strip())
+    full = re.match(r"\s*(\d+)\s+(\S.*)", str(r.get("full") or ""))
+    if full and int(full.group(1)) == num:
+        street = " ".join(full.group(2).split())
     return {
         "pin": str(r.get("pin") or ""),
         "addr": f"{num} {street}".upper(),
@@ -192,9 +196,11 @@ def fill_size(raw: dict, extra: dict) -> None:
         raw["EMV_TOTAL"] = hit["EMV_TOTAL"]
     if hit.get("SALE_DATE") and not raw.get("SALE_VALUE"):
         raw["SALE_DATE"], raw["SALE_VALUE"] = hit["SALE_DATE"], hit.get("SALE_VALUE")
-    for k in ("CTU_NAME", "DWELL_TYPE"):
+    for k in ("CTU_NAME", "DWELL_TYPE", "TOTAL_TAX"):
         if hit.get(k) and not raw.get(k):
             raw[k] = hit[k]
+    if hit.get("PIN") and hit.get("ADDR"):  # the county's own spelling of the address
+        raw["ADDR_FULL"] = hit["ADDR"]
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -268,6 +274,15 @@ def write_county(homes: list[dict], out: Path) -> list[dict]:
         if sized(h) and h["city"]:
             by_city.setdefault(h["city"], []).append(h)
     cities = []
+    # A handful of homes under a misspelt city ("Detoit Lakes") join the city they meant.
+    import difflib
+    big = [c for c, rows in by_city.items() if len(rows) >= 50]
+    for city in [c for c, rows in by_city.items() if len(rows) < 5]:
+        near = difflib.get_close_matches(city, big, n=1, cutoff=0.85)
+        if near:
+            for h in by_city.pop(city):
+                h["city"] = near[0]
+                by_city[near[0]].append(h)
     for city, rows in sorted(by_city.items()):
         rows.sort(key=lambda h: h["addr"])
         (out / f"{slug(city)}.json").write_text(json.dumps([[h[k] for k in ROW] for h in rows], separators=(",", ":")))

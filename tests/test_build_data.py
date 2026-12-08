@@ -143,3 +143,24 @@ def test_city_table_fills_missing_sizes(tmp_path, monkeypatch):
 def test_addr_key_matches_spelling_variants():
     assert build_data.addr_key("3194 11th Avenue South") == build_data.addr_key("3194 11 AVE S ")
     assert build_data.addr_key("Main St") == ""
+
+
+def test_county_database_fills_by_parcel_number(tmp_path, monkeypatch):
+    """Becker posts its own parcel database; rows are joined on the parcel number."""
+    raw = tmp_path / "raw"
+    (raw / "extra").mkdir(parents=True)
+    rows, extra = [], []
+    for i in range(600):
+        r = row(f"03.{i:04d}.000", 100 + i, "125", None, 200000, 0, 0)
+        r.update(ST_POS_TYP=None, CO_NAME="Becker", TOTAL_TAX=None, DWELL_TYPE=None)
+        rows.append(r)
+        extra.append({"PIN": f"03{i:04d}000", "FIN_SQ_FT": 1500, "YEAR_BUILT": "1980", "DWELL_TYPE": "1 Story Frame",
+                      "SALE_DATE": "2024-06-01", "SALE_VALUE": 250000, "EMV_TOTAL": 260000, "TOTAL_TAX": 1900,
+                      "CTU_NAME": "Detroit Lakes" if i else "Detoit Lakes", "ADDR": f"{100 + i} 125TH AVE"})
+    write(raw / "becker.jsonl", rows)
+    write(raw / "extra" / "becker.jsonl", extra)
+    monkeypatch.chdir(tmp_path)
+    index = build_data.build(raw, tmp_path / "out")
+    assert [(c["name"], c["homes"]) for c in index["counties"][0]["cities"]] == [("Detroit Lakes", 600)]
+    home = json.loads((tmp_path / "out" / "becker" / "detroit-lakes.json").read_text())[0]
+    assert home[1:9] == ["100 125TH AVE", 1500, 1980, 260000, 1900, "1 story frame", "2024-06-01", 250000]

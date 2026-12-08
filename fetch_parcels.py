@@ -146,7 +146,7 @@ def mdb_rows(db: Path, table: str):
 
 def becker_rows(db: Path) -> list[dict]:
     """Becker County posts its whole parcel database. One row per parcel with a single house:
-    size, year built, style, newest good sale, city. Owner names are never read out."""
+    size, year built, style, newest good sale, city, address, current value and tax. Owner names are never read out."""
     from datetime import datetime
     houses: dict[str, list] = {}
     for r in mdb_rows(db, "CAMA_ResBldg"):
@@ -166,15 +166,36 @@ def becker_rows(db: Path) -> list[dict]:
         good = (r.get("NUT_WWW_Descr") or "").strip().lower() == "good sale" and (r.get("Multi_Sale") or "0") in ("0", "")
         if good and price > 0 and when > sales.get(r["PIN"], ("",))[0]:
             sales[r["PIN"]] = (when, price)
-    cities = {r["PIN2"]: (r.get("SACity") or "").strip().title() for r in mdb_rows(db, "GeneralInfo")}
+    info = {r["PIN2"]: ((r.get("SACity") or "").strip().title(), (r.get("SAAddress") or "").strip())
+            for r in mdb_rows(db, "GeneralInfo")}
+    values: dict[str, tuple] = {}  # newest tax year's value: the current assessment
+    for r in mdb_rows(db, "CAMA_Values"):
+        try:
+            year, total = int(r["Tax_Year"]), int(float(r.get("Val_Total") or 0))
+        except ValueError:
+            continue
+        if total > 0 and year > values.get(r["PIN"], (0,))[0]:
+            values[r["PIN"]] = (year, total)
+    newest = max((v[0] for v in values.values()), default=0)
+    taxes: dict[str, tuple] = {}
+    for r in mdb_rows(db, "TaxInfo"):
+        try:
+            year, tax = int(r["TaxYear"]), int(float(r.get("TaxAmtLevied") or 0))
+        except ValueError:
+            continue
+        if tax > 0 and year > taxes.get(r["PIN2"], (0,))[0]:
+            taxes[r["PIN2"]] = (year, tax)
     out = []
     for pin, blds in houses.items():
         if len(blds) != 1:  # two houses on one parcel cannot be compared per square foot
             continue
         area, year, style = blds[0]
         when, price = sales.get(pin, (None, None))
+        city, addr = info.get(pin, ("", ""))
+        val = values.get(pin, (0, 0))
         out.append({"PIN": pin, "FIN_SQ_FT": area, "YEAR_BUILT": year, "DWELL_TYPE": style, "SALE_DATE": when,
-                    "SALE_VALUE": price, "CTU_NAME": cities.get(pin) or None})
+                    "SALE_VALUE": price, "CTU_NAME": city or None, "ADDR": addr or None,
+                    "EMV_TOTAL": val[1] if val[0] == newest else None, "TOTAL_TAX": taxes.get(pin, (0, None))[1]})
     return out
 
 
