@@ -101,3 +101,15 @@ def test_zip_stands_in_when_county_has_no_city_names(tmp_path, monkeypatch):
 
 def test_zip_area_ignores_junk():
     assert build_data.zip_area("") == "" and build_data.zip_area("00000") == "" and build_data.zip_area(None) == ""
+def test_address_finder(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    write(raw / "clay.jsonl", [row(str(i), 1000 + i, "Oak", "MOORHEAD", 300000 + i, 1800, 1995) for i in range(600)])
+    out = tmp_path / "data"
+    index = build_data.build(raw, out)
+    assert index["find_buckets"] == 1000
+    bucket = json.loads((out / "find" / "5.json").read_text())   # 1005 % 1000
+    assert bucket["k"] == ["clay/moorhead.json|Moorhead|Clay"]
+    assert bucket["r"] == [["1005 OAK LN", 0]]
+    assert len(list((out / "find").glob("*.json"))) == 600

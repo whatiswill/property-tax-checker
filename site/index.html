@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Is my home over-assessed? | Fair Assessment Check</title>
 <meta name="description" content="Free check for Minnesota homeowners: compare your county assessed value with similar homes nearby, using the county's own public numbers.">
 <meta name="theme-color" content="#0f2c4c">
@@ -19,10 +19,12 @@
  --over:#c2410c;--over-soft:#fff3ec;--some:#b45309;--some-soft:#fff8eb;--ok:#15803d;--ok-soft:#ecf8f0;--dot:#94a8c4;
  --r:12px;--shadow:0 1px 2px rgb(15 28 43/.06),0 8px 24px rgb(15 28 43/.08)}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--brand)}a:hover{color:var(--brand-d)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
 .band{padding:56px 0}
 h1,h2,h3{color:var(--ink);letter-spacing:-.02em;margin:0}
 h1{font-size:clamp(32px,7vw,52px);line-height:1.08;font-weight:700;text-wrap:balance}
@@ -50,16 +52,18 @@ h3{font-size:17px;line-height:1.3;font-weight:600}
 /* Check form card, overlapping the hero */
 .askcard{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);padding:22px;margin-top:-64px;position:relative}
 .askcard h2{font-size:18px;margin-bottom:4px}
-.askcard .mode{font-size:13px;color:var(--mute);margin:0 0 16px;display:flex;align-items:center;gap:8px}
-.askcard .mode::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 3px var(--ok-soft)}
-form.ask{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.askcard .mode{font-size:13px;color:var(--mute);margin:0;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.askcard .lead{font-size:14px;color:var(--mute);margin:0 0 16px}
+.askcard .mode::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 3px var(--ok-soft);margin-top:6px}
+form.ask{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 label.f{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--ink)}
 input,select,button{font:inherit;font-size:16px;min-height:50px;border-radius:10px}
 input,select{border:1px solid #cbd5e1;background:#fff;color:var(--ink);padding:0 14px;width:100%;transition:border-color .15s,box-shadow .15s}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
 input:focus,select:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px rgb(29 91 214/.15)}
 input::placeholder{color:#94a3b8}
-button{border:0;background:var(--brand);color:#fff;font-weight:600;padding:0 24px;cursor:pointer;transition:background .15s}
+button{border:0;background:var(--brand);color:#fff;font-weight:600;padding:0 24px;cursor:pointer;transition:background .15s,opacity .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button[disabled]{opacity:.7;cursor:progress}
 button:hover{background:var(--brand-d)}
 :focus-visible{outline:3px solid #8fb4f5;outline-offset:2px}
 .err{color:var(--over);font-size:15px;min-height:0}.err:not(:empty){margin-top:12px;background:var(--over-soft);border-radius:8px;padding:10px 12px}
@@ -101,19 +105,22 @@ tr.you td{font-weight:600;color:var(--ink);background:var(--brand-soft)}
 
 /* How it works */
 .steps3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;counter-reset:s;list-style:none;padding:0;margin:0}
-.steps3 li{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff;counter-increment:s}
-.steps3 li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:15px;margin-bottom:12px}
+.steps3 li{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 20px;background:#fff;counter-increment:s;box-shadow:0 1px 2px rgb(15 28 43/.04)}
+.steps3 li::before{content:"0" counter(s);display:inline-grid;place-items:center;min-width:42px;height:34px;padding:0 8px;border-radius:8px;background:var(--brand);color:#fff;font-weight:700;font-size:15px;margin-bottom:14px;letter-spacing:.02em}
+.steps3 .ic{position:absolute;top:20px;right:20px;width:34px;height:34px;color:var(--brand)}
 .steps3 p{margin:6px 0 0;font-size:15px;color:var(--mute)}
 
 /* What to do + sign-up */
 .tint{background:var(--tint);border-block:1px solid var(--line)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 ol.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:t}
 ol.steps li{position:relative;padding:0 0 18px 46px;counter-increment:t}
 ol.steps li::before{content:counter(t);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
 ol.steps li:not(:last-child)::after{content:"";position:absolute;left:14.5px;top:34px;bottom:4px;width:1px;background:#cbd5e1}
 ol.steps b{color:var(--ink);font-weight:600}
-.signup{background:var(--navy);color:#fff;border-radius:16px;padding:26px;align-self:start;box-shadow:var(--shadow)}
+.narrow{max-width:780px}
+.remind-band{padding:48px 0}
+.signup{background:var(--navy);color:#fff;border-radius:16px;padding:26px;box-shadow:var(--shadow);display:grid;gap:4px 40px;grid-template-columns:minmax(0,1fr)}
+.signup .copy p{margin-bottom:0}.signup form{margin-top:16px}
 .signup h2{color:#fff;font-size:22px}
 .signup p{color:#c8d6e8;margin:10px 0 18px}
 .signup form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -128,24 +135,85 @@ footer .logo{margin-bottom:14px}
 footer p{margin:0 0 10px;max-width:75ch;line-height:1.65}
 footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.1);padding-top:16px;margin-top:20px}
 
+
+/* Address search */
+.combo{position:relative}
+.combo input{padding-left:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") no-repeat 14px center}
+.sug{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgb(15 28 43/.16);max-height:min(340px,50vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sug li{padding:10px 12px;border-radius:8px;cursor:pointer;min-height:48px;display:grid;align-content:center;line-height:1.3}
+.sug li b{color:var(--ink);font-weight:600;font-size:16px}
+.sug li span{font-size:13px;color:var(--mute);font-weight:400}
+.sug li[aria-selected=true],.sug li:hover{background:var(--brand-soft)}
+.sug li.info{cursor:default;min-height:0;font-size:13px;color:var(--mute);background:none}
+.askfoot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:flex-start;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.linkbtn{background:none;color:var(--brand);font-weight:500;font-size:14px;min-height:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;border-radius:4px}
+.linkbtn:hover{background:none;color:var(--brand-d)}
+.other{margin-top:16px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:16px}
+.other h3{font-size:16px}.other p{margin:4px 0 14px;font-size:14px;color:var(--mute)}
+.other form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.other .note{margin:10px 0 0}
+.note:empty{display:none}
+
+/* Result extras */
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:14px 22px;border-top:1px solid var(--line)}
+.ghost{background:#fff;color:var(--ink);border:1px solid #cbd5e1;font-weight:500;font-size:15px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.ghost:hover{background:var(--tint)}
+.ghost svg{width:18px;height:18px;flex:none}
+.inline-signup{margin-top:20px;background:var(--brand-soft);border:1px solid #cfdef8;border-radius:16px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px 32px}
+.inline-signup h3{font-size:18px}.inline-signup p{margin:4px 0 0;font-size:14px;color:var(--body)}
+.inline-signup form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.inline-signup .note{margin:8px 0 0}
+.more{display:block;width:100%;margin-top:12px}
+tr.extra{display:none}table.all tr.extra{display:table-row}
+
+/* Questions */
+.faq{display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:#fff}
+.faq summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:600;color:var(--ink);position:relative;min-height:56px;display:flex;align-items:center;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{margin:0;padding:0 18px 18px;color:var(--body)}
+footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+
+@media print{
+ .nav,.hero,.askcard,#how,#faq,.remind-band,.inline-signup,.actions,.more{display:none!important}
+ body{font-size:12px;color:#000}#result{display:block;padding-top:0}.band{padding:16px 0}
+ .card,.scroll{box-shadow:none;break-inside:avoid}.tint{background:none;border:0}
+ footer{background:none;color:#333;padding:12px 0}footer .logo{color:#000}footer .logo svg{display:none}footer .fine{color:#333;border-color:#ccc}
+ .fig{min-height:150px}a{color:inherit;text-decoration:none}
+ #result .card{animation:none}
+}
+
 @media(min-width:720px){
- .wrap{padding:0 32px}.band{padding:72px 0}
+ .wrap{padding:0 max(32px,env(safe-area-inset-right)) 0 max(32px,env(safe-area-inset-left))}.band{padding:72px 0}
  .hero{padding:64px 0 120px}
  .askcard{padding:28px;margin-top:-80px}
- form.ask{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
+ form.ask{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ .other form{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;align-items:end}
+ .inline-signup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:22px 26px}
+ .inline-signup form{grid-template-columns:minmax(0,1fr) auto}
  .nums{grid-template-columns:repeat(4,minmax(0,1fr))}
  .steps3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
- .cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
  .signup form{grid-template-columns:minmax(0,1fr) auto}
+ .signup{padding:36px 40px}
+ .hero .wrap{text-align:center}.hero .lede{margin-inline:auto}.hero .checks{justify-content:center}
 }
 @media(min-width:960px){
+ .signup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.signup form{margin-top:0}
  .top{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
  .verdict{border-bottom:0;border-right:1px solid var(--line)}
  .nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media(max-width:719px){
  .nav nav{display:none}
+ .hero{background:linear-gradient(180deg,#eaf1fb 0,#f5f8fc 100%);color:var(--body);border-bottom:1px solid var(--line)}
+ .hero h1{color:var(--ink)}.hero .lede{color:var(--body)}.hero .eyebrow{background:#fff;color:var(--brand);border:1px solid #d6e3f8}
+ .hero .checks{color:var(--ink)}.hero .checks svg{color:var(--ok)}
+ .askcard{box-shadow:0 1px 2px rgb(15 28 43/.06),0 10px 30px rgb(15 28 43/.10)}
  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-weight:600;color:var(--ink);margin-bottom:4px}.stack td:first-child::before{content:none}
+ tr.extra{display:none!important}table.all tr.extra{display:grid!important}
+ .actions .ghost{flex:1;justify-content:center}
 }
 @media(prefers-reduced-motion:no-preference){#result .card{animation:rise .35s ease-out}@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
@@ -153,14 +221,19 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".1"/><path d="M8 15.5 16 9l8 6.5V24H8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.5 18.5 2.6 2.6 4.8-5" fill="none" stroke="#63d0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" fill-opacity=".18"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+ <symbol id="i-homes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21V11l5-4 5 4v10z"/><path d="M12 21V8.5L17 4.5l5 4V21z"/><path d="M1 21h22M6 21v-4h2v4M16 21v-4h2v4"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="4.5" y="12" width="3.2" height="9" rx=".6"/><rect x="10.4" y="8" width="3.2" height="13" rx=".6"/><rect x="16.3" y="4" width="3.2" height="17" rx=".6" fill="currentColor" fill-opacity=".2"/></symbol>
+ <symbol id="i-print" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.5 7V2.5h9V7M5.5 14.5h-3V7h15v7.5h-3"/><path d="M5.5 11.5h9v6h-9z"/></symbol>
+ <symbol id="i-share" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5V2.5M6.5 5.5 10 2l3.5 3.5M4.5 9.5v8h11v-8"/></symbol>
 </defs></svg>
 
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#"><svg><use href="#mark"/></svg>Fair Assessment Check</a>
-  <nav aria-label="Page"><a href="#how">How it works</a><a href="#next">What to do</a><a href="#remind">Reminders</a></nav>
+  <a class="logo" href="#top"><svg><use href="#mark"/></svg>Fair Assessment Check</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#next">What to do</a><a href="#faq">Questions</a><a href="#remind">Reminders</a></nav>
 </div></header>
 
-<section class="hero"><div class="wrap">
+<section class="hero" id="top"><div class="wrap">
   <span class="eyebrow">For Minnesota homeowners · Free</span>
   <h1>Is your home valued too high?</h1>
   <p class="lede">Your county puts a value on your home every year, and your property tax follows it. See how your value compares with similar homes near you, using the county's own public numbers.</p>
@@ -175,16 +248,31 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
 <div class="wrap">
   <div class="askcard">
     <h2>Check your home</h2>
-    <p class="mode" id="mode">Preview with made-up demo homes. The live version uses Minnesota counties' public data.</p>
-    <form class="ask" id="ask" autocomplete="off">
-      <label class="f">Street address<input id="addr" list="addrs" placeholder="e.g. 14 Demo Pine Ct" required></label>
-      <label class="f">County<select id="county"></select></label>
-      <label class="f">City<select id="city"></select></label>
-      <button type="submit">Check my home</button>
-      <datalist id="addrs"></datalist>
+    <p class="lead">Start typing your address, then pick your home from the list.</p>
+    <form class="ask" id="ask" autocomplete="off" novalidate>
+      <label class="f" for="addr">Street address
+        <span class="combo">
+          <input id="addr" type="text" inputmode="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. 123 Main St" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+          <ul class="sug" id="sug" role="listbox" aria-label="Matching homes" hidden></ul>
+        </span>
+      </label>
+      <button type="submit" id="go">Check my home</button>
     </form>
-    <div class="err" id="err" role="status"></div>
-    <div class="pick" id="pick"></div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="askfoot">
+      <p class="mode" id="mode">Loading county data…</p>
+      <button type="button" class="linkbtn" id="otherBtn" aria-expanded="false" aria-controls="other">My county isn't listed</button>
+    </div>
+    <div class="other" id="other" hidden>
+      <h3>Not covered yet? Tell us your county.</h3>
+      <p>We add counties as their public records allow. Leave your email and we'll write once when yours is ready.</p>
+      <form data-signup="other">
+        <label class="f">Your county<select id="otherCounty" required><option value="">Choose a county</option></select></label>
+        <label class="f">Email<input type="email" placeholder="you@example.com" required autocomplete="email" inputmode="email"></label>
+        <button type="submit">Tell me</button>
+      </form>
+      <p class="note" role="status"></p>
+    </div>
   </div>
 </div>
 
@@ -199,25 +287,35 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
       </div>
     </div>
     <p class="why" id="why"></p>
+    <div class="actions">
+      <button type="button" class="ghost" id="printBtn"><svg aria-hidden="true"><use href="#i-print"/></svg>Print or save</button>
+      <button type="button" class="ghost" id="shareBtn"><svg aria-hidden="true"><use href="#i-share"/></svg><span id="shareTxt">Share this result</span></button>
+    </div>
+  </div>
+  <div class="inline-signup">
+    <div><h3>Get a reminder when your 2027 notice arrives</h3>
+    <p>One email in March, with a free checklist for asking the county to take a second look.</p></div>
+    <div><form data-signup="result"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
+    <p class="note" role="status"></p></div>
   </div>
   <div class="tablehead">
     <h2>The similar homes we compared</h2>
     <p>The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.</p>
   </div>
   <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Address</th><th class="n">Sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody></tbody></table></div>
+  <button type="button" class="ghost more" id="more" hidden></button>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
   <div class="sec-head"><h2>How it works</h2><p>A plain comparison you can explain to your assessor, built only from public county records.</p></div>
   <ol class="steps3">
-    <li><h3>Find your home</h3><p>We look up your address in your county's public property records.</p></li>
-    <li><h3>Compare with neighbors</h3><p>We line you up against the 25 nearest homes of the same type, size and age.</p></li>
-    <li><h3>See where you stand</h3><p>You see your county value per square foot next to theirs, and the rough tax difference.</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><h3>Find your home</h3><p>We look up your address in your county's public property records.</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-homes"/></svg><h3>Compare with neighbors</h3><p>We line you up against the 25 nearest homes of the same type, size and age.</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg><h3>See where you stand</h3><p>You see your county value per square foot next to theirs, and the rough tax difference.</p></li>
   </ol>
 </div></section>
 
-<section class="band tint" id="next"><div class="wrap cols">
-  <div>
+<section class="band tint" id="next"><div class="wrap narrow">
     <h2>What to do if yours looks high</h2>
     <ol class="steps">
       <li><b>Watch for your 2027 valuation notice this spring, usually in March.</b> It shows the value for taxes paid in 2028.</li>
@@ -225,104 +323,148 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
       <li><b>Still too high?</b> Go to your city or township's board of appeal (or the county's open book meeting) in April or May, then the county board in June. Each step needs the one before it.</li>
       <li><b>Taxes you pay in 2027</b> can only be changed through the Minnesota Tax Court, by April 30, 2027. Homesteads can use its simpler small claims division.</li>
     </ol>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap narrow">
+  <div class="sec-head"><h2>Common questions</h2></div>
+  <div class="faq">
+    <details><summary>Is this really free?</summary><p>Yes. The check is free and you don't need an account. Leaving your email for a reminder is optional.</p></details>
+    <details><summary>Where do the numbers come from?</summary><p>From the public property records each county publishes: the county's estimated market value, finished square feet, year built and recorded sales. We refresh them weekly. We don't add our own estimates.</p></details>
+    <details><summary>What counts as a "similar home"?</summary><p>A home of the same type, close to yours in finished size and age. We take the 25 nearest ones and compare county value per square foot, which is the kind of comparison an assessor can check.</p></details>
+    <details><summary>If mine is higher, did the county make a mistake?</summary><p>Not necessarily. A newer kitchen, a bigger lot, a finished basement or a lake view can all be good reasons. A higher number is a reason to ask questions, not proof of an error.</p></details>
+    <details><summary>Could asking for a review raise my value?</summary><p>It's uncommon, but a review looks at your home fresh, and a board can lower a value, leave it, or raise it. If your records overstate your home (wrong square footage, a bedroom that isn't there), a review usually helps.</p></details>
+    <details><summary>Why isn't my county here?</summary><p>Some counties don't publish home size or age in their open records yet, and without those a fair comparison isn't possible. Use "My county isn't listed" near the top and we'll tell you when yours is added.</p></details>
+    <details><summary>Is this an appraisal or legal advice?</summary><p>No. It's a comparison of public county numbers. We aren't appraisers or lawyers, and we aren't affiliated with any county.</p></details>
   </div>
+</div></section>
+
+<section class="band remind-band"><div class="wrap">
   <div class="signup" id="remind">
-    <h2>Get a reminder when notices arrive</h2>
-    <p>One email in March when 2027 notices land, with a free checklist for asking the county to take a second look. No spam, unsubscribe any time.</p>
-    <form id="signup"><input type="email" id="email" placeholder="you@example.com" required aria-label="Email address"><button type="submit">Remind me</button></form>
-    <p class="note" id="signupNote">In this preview, sign-ups are not saved.</p>
+    <div class="copy"><h2>Get a reminder when notices arrive</h2>
+    <p>One email in March when 2027 notices land, with a free checklist for asking the county to take a second look. No spam, unsubscribe any time.</p></div>
+    <div>
+    <form data-signup="footer"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
+    <p class="note" role="status">We only use your email for these reminders.</p></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <a class="logo" href="#"><svg><use href="#mark"/></svg>Fair Assessment Check</a>
+  <a class="logo" href="#top"><svg><use href="#mark"/></svg>Fair Assessment Check</a>
   <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, a Minnesota attorney or licensed appraiser can give you an opinion on your home's value.</p>
   <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota county public parcel records.</p>
 </div></footer>
 
+<script src="compare.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-/* Reminder sign-ups go to MailerLite. Paste the form's action URL here once the account exists. */
+const {money,esc,median,FIELDS,toHome,norm,miles,compare}=FAC;
+/* Reminder sign-ups go to MailerLite (the form's action URL). */
 const SIGNUP_URL='https://assets.mailerlite.com/jsonp/2856025/forms/206307922678908755/subscribe';
-const money=n=>'$'+Math.round(n).toLocaleString('en-US');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length?(s.length%2?s[m]:(s[m-1]+s[m])/2):0};
-const FIELDS=['pin','addr','sqft','year','emv','tax','type','sale','price','lat','lon'];
-const toHome=r=>Object.fromEntries(FIELDS.map((k,i)=>[k,r[i]]));
-const norm=s=>String(s).toUpperCase().replace(/[.,#]/g,' ').replace(/\b(STREET)\b/g,'ST').replace(/\b(AVENUE)\b/g,'AVE').replace(/\b(LANE)\b/g,'LN').replace(/\b(COURT)\b/g,'CT').replace(/\b(DRIVE)\b/g,'DR').replace(/\b(ROAD)\b/g,'RD').replace(/\bCIRCLE\b/g,'CIR').replace(/\bTRAIL\b/g,'TRL').replace(/\bPLACE\b/g,'PL').replace(/\bBOULEVARD\b/g,'BLVD').replace(/\bPARKWAY\b/g,'PKWY').replace(/\bTERRACE\b/g,'TER').replace(/\bNORTH\b/g,'N').replace(/\bSOUTH\b/g,'S').replace(/\bEAST\b/g,'E').replace(/\bWEST\b/g,'W').replace(/\bSAINT\b/g,'ST').replace(/\s+/g,' ').trim();
+/* "100 BELMONT ROAD" reads better as "100 Belmont Road"; compass letters stay capital. */
+const nice=s=>String(s).toLowerCase().replace(/(^|[\s\-\/])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Ne|Nw|Se|Sw|N|S|E|W)\b(?=\s|$)/g,m=>m.toUpperCase()).replace(/\bMc([a-z])/g,(m,a)=>'Mc'+a.toUpperCase());
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const saleDate=d=>{const t=new Date(d+'T12:00');return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',year:'numeric'})};
+const MN=['Aitkin','Anoka','Becker','Beltrami','Benton','Big Stone','Blue Earth','Brown','Carlton','Carver','Cass','Chippewa','Chisago','Clay','Clearwater','Cook','Cottonwood','Crow Wing','Dakota','Dodge','Douglas','Faribault','Fillmore','Freeborn','Goodhue','Grant','Hennepin','Houston','Hubbard','Isanti','Itasca','Jackson','Kanabec','Kandiyohi','Kittson','Koochiching','Lac qui Parle','Lake','Lake of the Woods','Le Sueur','Lincoln','Lyon','Mahnomen','Marshall','Martin','McLeod','Meeker','Mille Lacs','Morrison','Mower','Murray','Nicollet','Nobles','Norman','Olmsted','Otter Tail','Pennington','Pine','Pipestone','Polk','Pope','Ramsey','Red Lake','Redwood','Renville','Rice','Rock','Roseau','Scott','Sherburne','Sibley','St. Louis','Stearns','Steele','Stevens','Swift','Todd','Traverse','Wabasha','Wadena','Waseca','Washington','Watonwan','Wilkin','Winona','Wright','Yellow Medicine'];
 
-/* Demo homes: made-up streets and numbers so the preview works without county data. */
-function demoCity(){
-  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const streets=['DEMO PINE CT','DEMO MAPLE LN','DEMO BIRCH DR','DEMO CEDAR AVE','DEMO ASPEN WAY'];
-  const rows=[];
-  for(let i=0;i<120;i++){
-    const sqft=Math.round(1300+rnd()*1700),year=Math.round(1972+rnd()*40);
-    const ppsf=175+(year-1972)*0.9+(rnd()-0.5)*40;
-    let emv=Math.round(sqft*ppsf/100)*100;
-    const st=streets[i%5],num=2+2*Math.floor(i/5);
-    if(st==='DEMO PINE CT'&&num===14)emv=Math.round(emv*1.16/100)*100;
-    if(st==='DEMO MAPLE LN'&&num===8)emv=Math.round(emv*0.97/100)*100;
-    const sold=rnd()<0.18;const m=1+Math.floor(rnd()*12);
-    rows.push(['DEMO'+i,num+' '+st,sqft,year,emv,Math.round(emv*0.0112),'single family',sold?`2026-${String(m).padStart(2,'0')}-15`:'',sold?Math.round(emv*(0.97+rnd()*0.1)/100)*100:0]);
-  }
-  return rows;
-}
+let index=null,buckets=1000,ready=null;
+const cityCache=new Map(),bucketCache=new Map();
+const getJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()};
+const loadCityFile=path=>{if(!cityCache.has(path))cityCache.set(path,getJSON('data/'+path).then(rows=>rows.map(toHome)).catch(e=>{cityCache.delete(path);throw e}));return cityCache.get(path)};
+const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,getJSON(`data/find/${b}.json`).catch(()=>({k:[],r:[]})));return bucketCache.get(b)};
 
-let index=null,cityHomes=new Map(),demo=true;
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
-const county=()=>index.counties.find(c=>c.slug===$('county').value);
-function fillCities(){
-  const c=county();
-  $('city').innerHTML=c.cities.map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('');
-  const r=REVIEW[c.slug];
+function setReview(countySlug,countyName){
+  const r=REVIEW[countySlug];
   $('review').innerHTML=r?`<b>Ask the county for a free review.</b> ${esc(r[0])} takes questions and appeals on its <a href="${r[1]}">review page</a>. Bring the similar homes above.`
-   :`<b>Ask your assessor for a free review.</b> The office named on your ${esc(c.name)} County valuation notice will look again, free. Bring the similar homes above.`;
+   :`<b>Ask your assessor for a free review.</b> The office named on your ${esc(countyName)} County valuation notice will look again, free. Bring the similar homes above.`;
 }
 async function loadIndex(){
-  try{const r=await fetch('data/index.json');if(!r.ok)throw 0;index=await r.json();demo=!index.counties.length;if(demo)throw 0}
-  catch{index={counties:[{name:'Demo',slug:'demo',cities:[{name:'Demo City',file:null,homes:120}]}]};demo=true}
-  $('county').innerHTML=index.counties.map(c=>`<option value="${esc(c.slug)}">${esc(c.name)} County</option>`).join('');
-  fillCities();
-  if(demo){$('pick').innerHTML=['14 DEMO PINE CT','8 DEMO MAPLE LN','12 DEMO MAPLE LN'].map(a=>`<button type="button" data-a="${a}">${a.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}</button>`).join('')}
-  else{$('addr').placeholder='e.g. 123 Main St';$('mode').textContent=`${index.counties.length} Minnesota counties · data updated ${new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`;$('signupNote').textContent=SIGNUP_URL?'We only use your email for these reminders.':'Sign-ups open soon.'}
-  await loadCity();
-}
-async function loadCity(){
-  const c=county(),name=$('city').value,key=c.slug+'/'+name;
-  if(cityHomes.has(key))return cityHomes.get(key);
-  const f=c.cities.find(x=>x.name===name);
-  const rows=demo?demoCity():await (await fetch(`data/${c.slug}/${f.file}`)).json();
-  const homes=rows.map(toHome);cityHomes.set(key,homes);
-  $('addrs').innerHTML=homes.slice(0,400).map(h=>`<option value="${esc(h.addr)}">`).join('');
-  return homes;
+  try{
+    index=await getJSON('data/index.json');buckets=index.find_buckets||1000;
+    const names=index.counties.map(c=>c.name);
+    const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    $('mode').textContent=`Covers ${names.slice(0,-1).join(', ')} and ${names[names.length-1]} counties. Updated ${when}.`;
+    $('otherCounty').insertAdjacentHTML('beforeend',MN.filter(n=>!names.includes(n)).map(n=>`<option>${esc(n)}</option>`).join(''));
+  }catch{
+    $('mode').textContent='County data did not load.';
+    $('err').textContent='We could not load the county data. Please check your connection and refresh the page.';
+  }
 }
 
-/* The comparison. Kept simple so a homeowner can explain it to the county. */
-const miles=(a,b)=>{const dy=(a.lat-b.lat)*69,dx=(a.lon-b.lon)*69*Math.cos(a.lat*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)};
-function compare(you,homes){
-  const near=(pct,yrs)=>homes.filter(h=>h.pin!==you.pin&&h.type===you.type&&Math.abs(h.sqft-you.sqft)<=you.sqft*pct&&Math.abs(h.year-you.year)<=yrs);
-  let comps=near(.2,15);if(comps.length<8)comps=near(.3,25);if(comps.length<5)return null;
-  /* Prefer the closest similar homes: same neighbourhood beats same city. */
-  const located=!!(you.lat&&you.lon);let radius=0;
-  if(located){
-    comps=comps.filter(h=>h.lat&&h.lon);comps.forEach(h=>h.mi=miles(you,h));comps.sort((a,b)=>a.mi-b.mi);
-    comps=comps.slice(0,25);if(comps.length<5)return null;radius=comps[comps.length-1].mi;
+/* Address search: one box. Type a house number and street; matches come from a small per-number file. */
+let matches=[],active=-1,seq=0,picked=null;
+const parseQ=v=>{const m=/^\s*(\d+)\s*(.*)$/.exec(v);return m?{num:+m[1],rest:norm(m[2])}:null};
+async function findMatches(v){
+  const q=parseQ(v);if(!q)return null;
+  const b=await loadBucket(q.num),toks=q.rest?q.rest.split(' '):[],out=[];
+  for(const [addr,ki] of b.r){
+    if(parseInt(addr,10)!==q.num)continue;
+    const [path,city,county]=b.k[ki].split('|');
+    const st=norm(addr).split(' ').slice(1),hay=[...st,...norm(city).split(' ')];
+    if(toks.every(t=>hay.some(h=>h.startsWith(t))))out.push({addr,path,city,county,inStreet:toks.every(t=>st.some(h=>h.startsWith(t)))?0:1});
   }
-  const p=h=>h.emv/h.sqft,yp=p(you),ps=comps.map(p);
-  const pct=ps.filter(x=>x<yp).length/ps.length;
-  const mid=median(ps),typical=mid*you.sqft,gap=you.emv-typical;
-  const cutoff=new Date();cutoff.setMonth(cutoff.getMonth()-24);
-  const sold=comps.filter(h=>h.price>0&&h.sale&&new Date(h.sale+'T12:00')>=cutoff);
-  const saleMid=sold.length>=3?median(sold.map(h=>h.price/h.sqft)):0;
-  const rate=you.tax>0?you.tax/you.emv:0.0115;
-  const verdict=pct>=0.75&&gap>=10000?'over':pct>=0.5&&gap>0?'some':'fine';
-  if(!located)comps.sort((a,b)=>Math.abs(a.sqft-you.sqft)+Math.abs(a.year-you.year)*20-(Math.abs(b.sqft-you.sqft)+Math.abs(b.year-you.year)*20));
-  return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,rate,verdict};
+  /* Street-name matches first; a typed city name only narrows. */
+  out.sort((a,b)=>a.inStreet-b.inStreet||a.addr.localeCompare(b.addr)||a.city.localeCompare(b.city));
+  return out;
 }
+function showSug(html){const s=$('sug');s.innerHTML=html;s.hidden=!html;$('addr').setAttribute('aria-expanded',html?'true':'false')}
+function renderSug(){
+  if(!matches.length){showSug('');return}
+  const shown=matches.slice(0,8);
+  showSug(shown.map((m,i)=>`<li role="option" id="sug${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(nice(m.addr))}</b><span>${esc(m.city)} · ${esc(m.county)} County</span></li>`).join('')
+   +(matches.length>8?`<li class="info" role="presentation">${matches.length-8} more. Keep typing the street name to narrow it down.</li>`:''));
+  $('addr').setAttribute('aria-activedescendant',active>=0?'sug'+active:'');
+  if(active>=0)$('sug'+active)?.scrollIntoView({block:'nearest'});
+}
+async function onType(){
+  picked=null;$('err').textContent='';const v=$('addr').value,my=++seq;
+  if(!v.trim()){matches=[];showSug('');return}
+  if(!parseQ(v)){matches=[];showSug('<li class="info" role="presentation">Start with your house number, like 123 Main St.</li>');return}
+  const found=await findMatches(v);if(my!==seq)return;
+  matches=found||[];active=-1;
+  if(matches.length)renderSug();
+  else showSug(`<li class="info" role="presentation">No match yet. Check the house number and street, or your county may not be covered.</li>`);
+}
+function busy(on){const b=$('go');b.disabled=on;b.textContent=on?'Checking…':'Check my home'}
+function notFound(){
+  $('err').innerHTML='We could not find that address. Check the house number and street name. If your county is not in the list below, <button type="button" class="linkbtn" id="errOther">tell us your county</button> and we will let you know when it is added.';
+}
+async function submit(e){
+  e&&e.preventDefault();$('err').textContent='';
+  const v=$('addr').value;
+  if(!v.trim()){$('err').textContent='Type your street address first, like 123 Main St.';$('addr').focus();return}
+  if(!parseQ(v)){$('err').textContent='Start with your house number, like 123 Main St.';$('addr').focus();return}
+  let m=picked||(active>=0?matches[active]:null);
+  if(!m){
+    busy(true);const my=++seq;let found;
+    try{found=await findMatches(v)}finally{busy(false)}
+    if(my!==seq)return;matches=found||[];active=-1;
+    if(!matches.length){showSug('');notFound();return}
+    if(matches.length>1){renderSug();$('err').textContent='More than one home matches. Pick yours from the list.';$('addr').focus();return}
+    m=matches[0];
+  }
+  await choose(m);
+}
+async function choose(m,quiet){
+  picked=m;matches=[];showSug('');$('addr').value=nice(m.addr);$('addr').blur();$('err').textContent='';
+  busy(true);
+  try{
+    const homes=await loadCityFile(m.path);
+    const you=homes.find(h=>h.addr===m.addr)||homes.find(h=>norm(h.addr)===norm(m.addr));
+    if(!you){notFound();return}
+    const r=compare(you,homes);
+    if(!r){$('result').style.display='none';$('err').textContent='There are not enough similar homes near this one to compare fairly. This happens with unusual or very new homes.';return}
+    render(you,r,m);
+    history.replaceState(null,'','#home='+m.path.replace(/\.json$/,'')+'/'+slug(m.addr));
+    if(!quiet)$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  }catch{
+    $('err').textContent='That did not load. Please check your connection and try again.';
+  }finally{busy(false)}
+}
+
 
 function drawStrip(r){
   const s=$('strip'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
@@ -330,47 +472,92 @@ function drawStrip(r){
   const y0=H*0.52,small=W<520;
   let g=`<line x1="16" x2="${W-16}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>`;
   r.ps.forEach((v,i)=>{g+=`<circle cx="${x(v)}" cy="${y0+((i%5)-2)*7}" r="5" fill="var(--dot)"/>`});
-  const mx=x(r.mid);g+=`<line x1="${mx}" x2="${mx}" y1="${y0-34}" y2="${y0+34}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${mx}" y="${y0+54}" text-anchor="middle" font-size="13" fill="var(--mute)">typical ${money(r.mid)}</text>`;
+  const mx=x(r.mid);g+=`<line x1="${mx}" x2="${mx}" y1="${y0-34}" y2="${y0+34}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${Math.min(Math.max(mx,52),W-52)}" y="${y0+54}" text-anchor="middle" font-size="13" fill="var(--mute)">typical ${money(r.mid)}</text>`;
   const yx=x(r.yp),col=r.verdict==='over'?'var(--over)':r.verdict==='some'?'var(--some)':'var(--ok)';
-  g+=`<circle cx="${yx}" cy="${y0}" r="10" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${Math.min(Math.max(yx,40),W-40)}" y="${y0-24}" text-anchor="middle" font-size="14" font-weight="800" fill="${col}">You ${money(r.yp)}</text>`;
+  g+=`<circle cx="${yx}" cy="${y0}" r="10" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${Math.min(Math.max(yx,40),W-40)}" y="${y0-24}" text-anchor="middle" font-size="14" font-weight="700" fill="${col}">You ${money(r.yp)}</text>`;
   if(!small){g+=`<text x="16" y="${H-6}" font-size="13" fill="var(--mute)">lower value per sq ft</text><text x="${W-16}" y="${H-6}" font-size="13" text-anchor="end" fill="var(--mute)">higher</text>`}
   s.innerHTML=g;
 }
-let last=null;const ro=new ResizeObserver(()=>last&&drawStrip(last));ro.observe($('strip'));
+let last=null,lastHome=null;const ro=new ResizeObserver(()=>last&&drawStrip(last));ro.observe($('strip'));
 
-async function check(e){
-  e&&e.preventDefault();$('err').textContent='';
-  const homes=await loadCity(),q=norm($('addr').value);
-  const you=homes.find(h=>norm(h.addr)===q)||homes.find(h=>norm(h.addr).startsWith(q));
-  if(!q||!you){$('err').textContent='We could not find that address in this city. Try just the house number and street name, like "123 Main St".';return}
-  const r=compare(you,homes);
-  if(!r){$('err').textContent='There are not enough similar homes nearby to compare fairly. This happens with unusual or very new homes.';return}
-  last=r;
+const FIRST=5;
+function render(you,r,m){
+  last=r;lastHome={...m,addr:you.addr};
   const words={over:'Worth a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate;
-  $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(you.addr)}</div><div class="sub">${esc($('city').value)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
+  $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
    <div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(r.typical)}</b><span>If valued like the typical similar home</span></div>
    <div><b>${r.gap>0?money(r.gap):'$0'}</b><span>Difference</span></div><div><b>${yearly>=1?'about '+money(yearly):'$0'}</b><span>Rough tax difference a year</span></div></div>`;
   const higher=Math.round(r.pct*100);
   $('legend').textContent=r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
   $('why').textContent=r.verdict==='fine'?`Your home is valued at or below most similar homes nearby (higher than ${higher}% of them). An appeal is unlikely to lower it.`
-   :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${$('city').value}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review.`;
-  const rows=[you,...r.comps.slice(0,8)];
-  $('comps').tBodies[0].innerHTML=rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(h.addr)}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
+   :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review.`;
+  const rows=[you,...r.comps];
+  $('comps').classList.remove('all');
+  $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
+  const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
+  setReview(m.path.split('/')[0],m.county);
   $('result').style.display='block';drawStrip(r);
-  $('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
-$('ask').addEventListener('submit',check);
-$('city').addEventListener('change',()=>loadCity());
-$('county').addEventListener('change',()=>{fillCities();loadCity()});
-$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('addr').value=b.dataset.a;check()});
-$('signup').addEventListener('submit',async e=>{e.preventDefault();const note=$('signupNote'),email=$('email').value.trim();
-  if(!SIGNUP_URL){note.textContent='Thanks. Sign-ups open soon; in this preview nothing was saved.';return}
-  const body=new FormData();body.append('fields[email]',email);body.append('ml-submit','1');body.append('anticsrf','true');
-  try{await fetch(SIGNUP_URL,{method:'POST',body,mode:'no-cors'});note.textContent='Thanks. Check your inbox to confirm, and we will remind you in March.';$('email').value=''}
-  catch{note.textContent='That did not go through. Please try again in a minute.'}});
-loadIndex();
+$('more').addEventListener('click',()=>{const on=$('comps').classList.toggle('all');$('more').textContent=on?'Show fewer':`Show all ${last.comps.length} similar homes`;$('more').setAttribute('aria-expanded',on)});
+
+/* Search box events */
+let timer=0;
+$('addr').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(onType,120)});
+$('addr').addEventListener('focus',()=>{if(matches.length&&!picked)renderSug()});
+$('addr').addEventListener('keydown',e=>{
+  const open=!$('sug').hidden&&matches.length,n=Math.min(matches.length,8);
+  if(e.key==='ArrowDown'&&open){e.preventDefault();active=(active+1)%n;renderSug()}
+  else if(e.key==='ArrowUp'&&open){e.preventDefault();active=(active-1+n)%n;renderSug()}
+  else if(e.key==='Escape'){showSug('')}
+});
+$('sug').addEventListener('pointerdown',e=>e.preventDefault());
+$('sug').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)choose(matches[+li.dataset.i])});
+document.addEventListener('click',e=>{if(!e.target.closest('.combo'))showSug('')});
+$('ask').addEventListener('submit',submit);
+
+/* "My county isn't listed" */
+function toggleOther(open){const o=$('other');o.hidden=open===undefined?!o.hidden:!open;$('otherBtn').setAttribute('aria-expanded',!o.hidden);if(!o.hidden){o.scrollIntoView({block:'nearest',behavior:'smooth'});$('otherCounty').focus({preventScroll:true})}}
+$('otherBtn').addEventListener('click',()=>toggleOther());
+$('err').addEventListener('click',e=>{if(e.target.id==='errOther')toggleOther(true)});
+
+/* Print and share */
+$('printBtn').addEventListener('click',()=>{$('comps').classList.add('all');window.print()});
+$('shareBtn').addEventListener('click',async()=>{
+  const url=location.href,t=$('shareTxt'),done=msg=>{t.textContent=msg;setTimeout(()=>t.textContent='Share this result',2500)};
+  try{
+    if(navigator.share){await navigator.share({title:'Fair Assessment Check',text:'County value compared with similar homes nearby',url})}
+    else{await navigator.clipboard.writeText(url);done('Link copied')}
+  }catch(err){if(err&&err.name==='AbortError')return;try{await navigator.clipboard.writeText(url);done('Link copied')}catch{done('Copy the page address to share')}}
+});
+
+/* Sign-ups: three forms, one handler. The "city" field tells us where interest is. */
+for(const form of document.querySelectorAll('form[data-signup]')){
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const note=form.parentElement.querySelector('.note')||form.nextElementSibling,input=form.querySelector('input[type=email]'),btn=form.querySelector('button'),email=input.value.trim(),kind=form.dataset.signup;
+    if(!/^\S+@\S+\.\S+$/.test(email)){note.textContent='Please enter a valid email address.';input.focus();return}
+    let where='';
+    if(kind==='other'){const c=$('otherCounty').value;if(!c){note.textContent='Please choose your county.';$('otherCounty').focus();return}where=c+' County (not covered yet)'}
+    else if(lastHome)where=`${lastHome.city} (${lastHome.county} County)`;
+    const body=new FormData();body.append('fields[email]',email);if(where)body.append('fields[city]',where);body.append('ml-submit','1');body.append('anticsrf','true');
+    const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+    try{await fetch(SIGNUP_URL,{method:'POST',body,mode:'no-cors'});
+      note.textContent=kind==='other'?'Thanks. Check your inbox to confirm, and we will write when your county is added.':'Thanks. Check your inbox to confirm, and we will remind you in March.';input.value=''}
+    catch{note.textContent='That did not go through. Please try again in a minute.'}
+    finally{btn.disabled=false;btn.textContent=label}
+  });
+}
+
+/* A shared link (#home=county/city/address) opens straight to that result. */
+async function fromHash(){
+  const m=/^#home=([a-z0-9.-]+)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(location.hash);if(!m||!index)return;
+  const county=index.counties.find(c=>c.slug===m[1]),city=county&&county.cities.find(c=>c.file===m[2]+'.json');if(!city)return;
+  try{const homes=await loadCityFile(`${m[1]}/${city.file}`),you=homes.find(h=>slug(h.addr)===m[3]);
+    if(you)await choose({addr:you.addr,path:`${m[1]}/${city.file}`,city:city.name,county:county.name},true)}catch{}
+}
+loadIndex().then(fromHash);
 }
 </script>
 </body>
