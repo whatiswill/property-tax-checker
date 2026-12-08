@@ -98,7 +98,7 @@ ul.box li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:
 <script src="compare.js"></script>
 <script>
 {
-/* This page is only a shell. The packet code comes from /api/packet.js, which sends it for the sample or
+/* This page is only a shell. The packet code comes from /api/packet-code, which sends it for the sample or
    after Stripe confirms the payment; the paid session id is kept in this browser so the buyer can come back. */
 const q=new URLSearchParams(location.search),get=()=>{try{return localStorage.getItem('fac_session')}catch{return null}};
 let session=q.get('paid');

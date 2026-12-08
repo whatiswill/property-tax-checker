@@ -1,4 +1,4 @@
-/* The packet itself. This code is not part of the public site: the function in api/packet.js sends it to the
+/* The packet itself. This code is not part of the public site: the function in functions/api/packet-code.js sends it to the
    browser only for the sample home or after Stripe confirms a payment, with the home fixed by the server.
    It must stay one self-contained function, because it is sent as text (packetApp.toString()). */
 export function packetApp(FAC,cfg){
