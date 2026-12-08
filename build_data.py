@@ -149,6 +149,44 @@ def write_county(homes: list[dict], out: Path) -> list[dict]:
     return cities
 
 
+FIND_BUCKETS = 1000  # address finder: one small file per (house number % 1000)
+
+
+def write_finder(out: Path, index: dict) -> int:
+    """Address finder for the site's single search box.
+
+    Reads the published city files and writes out/find/<house number % 1000>.json as
+    {"k": ["<county slug>/<city file>|<City>|<County>", ...], "r": [[address, k index], ...]}.
+    The page fetches one bucket once the visitor has typed a house number.
+    """
+    buckets: dict[int, dict] = {}
+    for county in index["counties"]:
+        for city in county["cities"]:
+            path = out / county["slug"] / city["file"]
+            if not path.exists():
+                continue
+            key = f"{county['slug']}/{city['file']}|{city['name']}|{county['name']}"
+            for row in json.loads(path.read_text()):
+                addr = row[1]
+                digits = addr.split(" ", 1)[0]
+                digits = "".join(ch for ch in digits if ch.isdigit())
+                if not digits:
+                    continue
+                b = buckets.setdefault(int(digits) % FIND_BUCKETS, {"k": [], "ki": {}, "r": []})
+                if key not in b["ki"]:
+                    b["ki"][key] = len(b["k"])
+                    b["k"].append(key)
+                b["r"].append([addr, b["ki"][key]])
+    find = out / "find"
+    find.mkdir(parents=True, exist_ok=True)
+    for old in find.glob("*.json"):
+        old.unlink()
+    for n, b in buckets.items():
+        b["r"].sort()
+        (find / f"{n}.json").write_text(json.dumps({"k": b["k"], "r": b["r"]}, separators=(",", ":")))
+    return sum(len(b["r"]) for b in buckets.values())
+
+
 MIN_WITH_SIZE = 0.6  # publish a county only if most houses have size and year built
 
 
@@ -181,7 +219,9 @@ def build(raw: Path, out: Path) -> dict:
         index["skipped"] += [c for c in prev.get("skipped", [])
                              if c["name"].lower().replace(" ", "-") not in done]
         index["counties"].sort(key=lambda c: c["name"])
+    index["find_buckets"] = FIND_BUCKETS
     old.write_text(json.dumps(index, indent=1))
+    write_finder(out, index)
     report_path.write_text(json.dumps(report, indent=1, sort_keys=True))
     return index
 
