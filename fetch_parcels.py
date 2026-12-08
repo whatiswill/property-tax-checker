@@ -292,7 +292,7 @@ def fetch_stearns(fh) -> int:
         table_rows(STEARNS + "31", ["PRDISP", "BLDGTYPE", "FIRSTFLOOR", "BL_STY", "YEARBUILT"]),
         table_rows(STEARNS + "8", ["PIN", "StreetAddress", "City"]),
         table_rows(STEARNS + "20", ["Pin", "TaxYear", "TotalEmv"], "TaxYear >= %d" % (date.today().year)),
-        table_rows(STEARNS + "17", ["PARCEL", "SALEDATE", "SALEPRICE"], "QU = 'G'"))
+        table_rows(STEARNS + "17", ["PARCEL", "SALEDATE", "SALEPRICE"], "MKTVALID = '00' AND QU = 'G'"))
     for row in rows:
         fh.write(json.dumps(row) + "\n")
     return len(rows)
