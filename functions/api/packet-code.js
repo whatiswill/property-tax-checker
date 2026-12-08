@@ -55,6 +55,6 @@ export async function onRequestGet({request,env}){
   const rightLink=env.PAYMENT_LINK?s.payment_link===env.PAYMENT_LINK:s.amount_total>=3900;
   if(s.payment_status!=='paid'||!rightLink||(!s.livemode&&env.ALLOW_TEST!=='1'))return say('That purchase has not been paid.'+back);
   const home=unpackHome(s.client_reference_id);
-  if(!home)return say('Thank you, your payment went through, but we could not tell which home it was for. Please reply to your receipt email with your address and we will send your packet.');
-  return run({home,label:'Your packet · keep this link to open it again'});
+  if(!home)return say('Thank you, your payment went through, but we could not tell which home it was for. Please email <a href="mailto:hello@fairassessmentcheck.com">hello@fairassessmentcheck.com</a> with your address and we will send your packet.');
+  return run({home,label:'Your packet · bookmark this page to open it again'});
 }

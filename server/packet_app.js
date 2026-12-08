@@ -116,7 +116,7 @@ async function load(){
     if(want){
       const index=await (await fetch('data/index.json')).json();built=index.built;
       c=index.counties.find(x=>x.slug===want.county);const city=c&&c.cities.find(x=>x.file===want.file);
-      if(!city)return fail('We could not find the county and city for this packet. Please contact us and we will sort it out.');
+      if(!city)return fail('We could not find the county and city for this packet. Please email hello@fairassessmentcheck.com and we will sort it out.');
       cityName=city.name;homes=(await (await fetch(`data/${c.slug}/${city.file}`)).json()).map(toHome);
       you=homes.find(h=>String(h.pin)===String(want.pin));
     }else{
@@ -124,7 +124,7 @@ async function load(){
       c={name:'Demo',slug:'demo'};cityName='Demo City';built='demo data';homes=demoCity().map(toHome);you=homes.find(h=>h.addr==='14 DEMO PINE CT');
     }
   }catch{return fail('We could not load the county data. Please try again in a minute.')}
-  if(!you)return fail('We could not find the home for this packet. Please contact us and we will sort it out.');
+  if(!you)return fail('We could not find the home for this packet. Please email hello@fairassessmentcheck.com and we will sort it out.');
   const r=compare(you,homes);
   if(!r)return fail('There are not enough similar homes nearby to build a fair comparison for this home.');
   /* Homes without map points are not cut to the nearest 25 by the comparison; keep the printed list to 25. */
