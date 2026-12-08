@@ -7,36 +7,44 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 90
     steps:
       - run: |
           python3 - <<'PY'
-          import json, re, urllib.parse, urllib.request
-          from collections import Counter
-          def get(url, params=None):
-              if params: url += "?" + urllib.parse.urlencode(params)
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "parcel data probe"}), timeout=60) as r:
-                      return json.load(r)
-              except Exception as e:
-                  return {"error": str(e)[:80]}
-          PRIVATE = re.compile(r"own|mail|taxpayer|name|grantor|grantee|buyer|seller", re.I)
-          for url in ["https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Assessing_Department_Parcel_Data_2026/FeatureServer/0",
-                      "https://services.arcgis.com/t2tplTEKxuL7eSvF/arcgis/rest/services/Cadastral_AGOL/FeatureServer/0",
-                      "https://services.arcgis.com/t2tplTEKxuL7eSvF/arcgis/rest/services/OpenData_TaxParcels/FeatureServer/0"]:
-              info = get(url, {"f": "json"})
-              names = [f["name"] for f in info.get("fields", []) if not PRIVATE.search(f["name"])]
-              print("LAYER", url.split("/services/")[1], "max", info.get("maxRecordCount"), "geom", info.get("geometryType"), "edit", (info.get("editingInfo") or {}).get("lastEditDate"))
-              print("FIELDS", ",".join(names))
-              rows = []
-              for off in (0, 5000, 11000):
-                  d = get(url + "/query", {"where": "1=1", "outFields": ",".join(names), "returnGeometry": "false", "resultOffset": off, "resultRecordCount": 1000, "f": "json"})
-                  rows += [f["attributes"] for f in d.get("features", [])]
-              n = len(rows) or 1
-              print("FILL", json.dumps({k: round(sum(1 for r in rows if r.get(k) not in (None, "", 0, "0", " ")) / n, 2) for k in names}))
-              for k in names:
-                  if re.search(r"use|class|type|city|style|homestead|year$|yr$|tax_?year|asmt", k, re.I):
-                      print("TOP", k, Counter(str(r.get(k))[:30] for r in rows).most_common(10))
-              for r in rows[:3] + rows[1500:1503]:
-                  print("ROW", json.dumps(r))
+          import json, time, urllib.parse, urllib.request
+          def get(url, params, tries=5):
+              url += "?" + urllib.parse.urlencode(params)
+              for i in range(tries):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "parcel data probe"}), timeout=120) as r:
+                          d = json.load(r)
+                      if "error" in d: raise RuntimeError(d["error"])
+                      return d
+                  except Exception as e:
+                      print("retry", i, str(e)[:80]); time.sleep(5 * (i + 1))
+              return {}
+          def dump(name, url, where, fields, page, order):
+              n = off = 0
+              with open(name, "w") as fh:
+                  while True:
+                      d = get(url + "/query", {"where": where, "outFields": fields, "returnGeometry": "false", "orderByFields": order,
+                                               "resultOffset": off, "resultRecordCount": page, "f": "json"})
+                      fs = d.get("features", [])
+                      for f in fs: fh.write(json.dumps(f["attributes"]) + "\n")
+                      n += len(fs); off += len(fs)
+                      if not fs or not d.get("exceededTransferLimit"): break
+              print("DUMP", name, n)
+          AG = "https://services.arcgis.com/"
+          dump("mpls.jsonl", AG + "afSMGVsC7QlRK1kZ/arcgis/rest/services/Assessing_Department_Parcel_Data_2026/FeatureServer/0", "1=1",
+               "HOUSE_NO,ADRSTR,UNITNO,ZIP1,ADDRESSFORMATTED,PROPERTYTYPE,TOTALVALUE,BUILDINGUSE,YEARBUILT,ABOVEGROUNDAREA,BASEMENTAREA,X,Y", 1000, "ObjectId")
+          dump("moorhead.jsonl", AG + "t2tplTEKxuL7eSvF/arcgis/rest/services/Cadastral_AGOL/FeatureServer/0", "1=1",
+               "PID,Land_Address,City,ZIP,Class,Year_Built,Style_Code,Architectural_Code,Total_Living_Area_SqFt", 2000, "OBJECTID")
+          dump("moorhead_tax.jsonl", AG + "t2tplTEKxuL7eSvF/arcgis/rest/services/OpenData_TaxParcels/FeatureServer/0", "1=1",
+               "PID,BLDG_NUM,STREETTYPE,SUFFIX_DIR,UNIT_INFO,CLASS,TAX_YEAR,CITY,ZIP,EMV_TOTAL,TOTAL_TAX", 2000, "OBJECTID")
+          ST = "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/MapServer/0"
+          F = "county_pin,anumberpre,anumber,anumbersuf,st_pre_mod,st_pre_dir,st_pre_typ,st_name,st_pos_typ,st_pos_dir,st_pos_mod,sub_type1,sub_id1,zip,ctu_name,postcomm,emv_total,tax_year,mkt_year,total_tax,useclass1,xuseclass1,dwell_type,year_built,sale_date,sale_value"
+          dump("clay.jsonl", ST, "co_name='Clay'", F, 2000, "county_pin")
+          dump("hennepin_mpls.jsonl", ST, "co_name='Hennepin' AND ctu_name='Minneapolis'", F, 2000, "county_pin")
           PY
+      - uses: actions/upload-artifact@v4
+        with: { name: probe, path: "*.jsonl" }
