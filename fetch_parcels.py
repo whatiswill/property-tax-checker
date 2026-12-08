@@ -20,7 +20,7 @@ from pathlib import Path
 
 SERVICE = ("https://enterprise.gisdata.mn.gov/aghost/rest/services/"
            "us_mn_state_mngeo/plan_parcels_open/MapServer/0")
-WANT = ["COUNTY_PIN", "ANUMBER", "ST_PRE_DIR", "ST_NAME", "ST_POS_TYP", "CTU_NAME", "POSTCOMM", "ZIP", "CO_NAME",
+WANT = ["COUNTY_PIN", "ANUMBER", "ST_PRE_DIR", "ST_NAME", "ST_POS_TYP", "ST_POS_DIR", "SUB_ID1", "CTU_NAME", "POSTCOMM", "ZIP", "CO_NAME",
         "EMV_TOTAL", "TOTAL_TAX", "FIN_SQ_FT", "YEAR_BUILT", "USECLASS1", "DWELL_TYPE",
         "SALE_DATE", "SALE_VALUE", "HOMESTEAD"]
 UA = {"User-Agent": "property-tax-checker data robot"}
@@ -95,6 +95,47 @@ def fetch_county(service: str, fields: dict[str, str], county: str, out: Path, p
     return n
 
 
+# Some cities publish home sizes themselves when their county does not send them to the
+# state. Each source is a public ArcGIS table; only address, size, year built and (where the
+# city is also the assessor) its current value are read.
+EXTRAS = {
+    "Hennepin": [{
+        "city": "Minneapolis",
+        "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/"
+               "Assessing_Department_Parcel_Data_2026/FeatureServer/0",
+        "addr": "ADDRESSFORMATTED", "sqft": "ABOVEGROUNDAREA", "year": "YEARBUILT", "emv": "TOTALVALUE",
+        "order": "ObjectId"}],
+    "Clay": [{
+        "city": "Moorhead",
+        "url": "https://services.arcgis.com/t2tplTEKxuL7eSvF/arcgis/rest/services/Cadastral_AGOL/FeatureServer/0",
+        "addr": "Land_Address", "sqft": "Total_Living_Area_SqFt", "year": "Year_Built", "order": "OBJECTID"}],
+}
+
+
+def fetch_extra(src: dict, fh, page: int = 1000) -> int:
+    """Append one city's address, size and year-built rows to an open file."""
+    n, offset = 0, 0
+    while True:
+        data = get_json(src["url"] + "/query", {
+            "where": f"{src['sqft']} > 0", "outFields": ",".join(src[k] for k in ("addr", "sqft", "year", "emv") if k in src),
+            "returnGeometry": "false", "orderByFields": src["order"], "resultOffset": offset,
+            "resultRecordCount": page, "f": "json"})
+        feats = data.get("features", [])
+        for f in feats:
+            a = f["attributes"]
+            fh.write(json.dumps({"CITY": src["city"], "ADDR": a.get(src["addr"]), "FIN_SQ_FT": a.get(src["sqft"]),
+                                 "YEAR_BUILT": a.get(src["year"]), "EMV_TOTAL": a.get(src.get("emv"))}) + "\n")
+        n += len(feats)
+        offset += len(feats)
+        if not feats or not data.get("exceededTransferLimit"):
+            break
+    return n
+
+
+def file_stem(county: str) -> str:
+    return county.lower().replace(" ", "-")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path("raw"))
@@ -109,8 +150,13 @@ def main() -> None:
         [c.strip() for c in args.counties.split(",") if c.strip()]
     print(f"{len(names)} counties:", ", ".join(names))
     for c in names:
-        n = fetch_county(args.service, fields, c, args.out / f"{c.lower().replace(' ', '-')}.jsonl")
+        n = fetch_county(args.service, fields, c, args.out / f"{file_stem(c)}.jsonl")
         print(f"{c}: {n} parcels")
+        if c in EXTRAS:
+            (args.out / "extra").mkdir(exist_ok=True)
+            with (args.out / "extra" / f"{file_stem(c)}.jsonl").open("w") as fh:
+                for src in EXTRAS[c]:
+                    print(f"  {src['city']} home sizes: {fetch_extra(src, fh)} rows")
 
 
 if __name__ == "__main__":
