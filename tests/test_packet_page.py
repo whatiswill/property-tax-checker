@@ -1,6 +1,8 @@
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parents[1] / "site"
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+APP = ROOT / "server" / "packet_app.js"
 
 
 def test_checker_and_packet_share_one_comparison():
@@ -12,11 +14,39 @@ def test_checker_and_packet_share_one_comparison():
 
 
 def test_packet_keeps_the_legal_lines():
-    html = (SITE / "packet.html").read_text()
+    html = APP.read_text()
     assert "not an appraisal" in html and "not legal advice" in html
     assert "not affiliated with any county" in html
     assert "We do not file, appear or speak for you" in html
     lowered = html.lower()
     for phrase in ("is worth $", "should be valued at", "fair value", "you will save"):
         assert phrase not in lowered
-    assert 'name="robots" content="noindex"' in html  # draft: stays out of search until reviewed
+    assert 'name="robots" content="noindex"' in (SITE / "packet.html").read_text()
+
+
+def test_packet_is_only_sent_after_payment():
+    # The letters live in the server function, not in the public site folder.
+    for f in SITE.glob("*.*"):
+        if f.suffix in (".html", ".js"):
+            text = f.read_text()
+            assert "Board of Appeal and Equalization" not in text, f.name
+            assert "sk_live" not in text and "sk_test" not in text and "rk_live" not in text, f.name
+    fn = (ROOT / "functions" / "api" / "packet-code.js").read_text()
+    assert "payment_status!=='paid'" in fn and "env.STRIPE_KEY" in fn
+    assert "sk_live" not in fn and "rk_live" not in fn  # the key comes from Cloudflare, never the repo
+
+
+def test_selling_is_off_until_will_says_go():
+    js = (SITE / "compare.js").read_text()
+    assert "SELLING=false" in js  # flip to true only on Will's say-so
+    assert "BUY_URL='https://buy.stripe.com/" in js
+    index = (SITE / "index.html").read_text()
+    assert 'id="buy" hidden' in index  # the buy card starts hidden and shows only when selling is on
+    assert "sk_live" not in js + index and "sk_test" not in js + index  # no secret keys, ever
+
+
+def test_packet_code_copy_is_up_to_date():
+    import sys
+    sys.path.insert(0, str(ROOT / "server"))
+    from build_packet_code import build
+    assert (ROOT / "server" / "packet_code.js").read_text() == build(), "run: python server/build_packet_code.py"

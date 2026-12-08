@@ -45,6 +45,11 @@ function compare(you,homes){
   if(!located)comps.sort((a,b)=>Math.abs(a.sqft-you.sqft)+Math.abs(a.year-you.year)*20-(Math.abs(b.sqft-you.sqft)+Math.abs(b.year-you.year)*20));
   return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,rate,verdict};
 }
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare};
+/* The paid review packet. SELLING stays false until Will says go: while it is false the checker shows no
+   buy button and packet.html is an unlinked draft. BUY_URL is the Stripe Payment Link ($39, one time); after
+   payment Stripe sends the buyer to packet.html?paid=<checkout session id>, and the Cloudflare function in
+   functions/api/packet-code.js confirms the payment with Stripe before it sends the packet. */
+const SELLING=false,PRICE='$39',BUY_URL='https://buy.stripe.com/9B614m4e78We6d12KY5Rm00';
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL};
 })();
 if(typeof module!=='undefined')module.exports=FAC;
