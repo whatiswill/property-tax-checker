@@ -20,7 +20,7 @@ from pathlib import Path
 
 SERVICE = ("https://enterprise.gisdata.mn.gov/aghost/rest/services/"
            "us_mn_state_mngeo/plan_parcels_open/MapServer/0")
-WANT = ["COUNTY_PIN", "ANUMBER", "ST_PRE_DIR", "ST_NAME", "ST_POS_TYP", "CTU_NAME", "CO_NAME",
+WANT = ["COUNTY_PIN", "ANUMBER", "ST_PRE_DIR", "ST_NAME", "ST_POS_TYP", "CTU_NAME", "POSTCOMM", "CO_NAME",
         "EMV_TOTAL", "TOTAL_TAX", "FIN_SQ_FT", "YEAR_BUILT", "USECLASS1", "DWELL_TYPE",
         "SALE_DATE", "SALE_VALUE", "HOMESTEAD"]
 UA = {"User-Agent": "property-tax-checker data robot"}

@@ -23,6 +23,7 @@ FIELDS = {
     "street": "ST_NAME",
     "suffix": "ST_POS_TYP",
     "city": "CTU_NAME",
+    "post": "POSTCOMM",
     "county": "CO_NAME",
     "emv": "EMV_TOTAL",
     "tax": "TOTAL_TAX",
@@ -36,7 +37,7 @@ FIELDS = {
 }
 
 # Houses and townhomes only; apartments, farms and commercial land use other rules.
-RES_USE = re.compile(r"res", re.I)
+RES_USE = re.compile(r"res|condo|town|^1\d\d\b", re.I)  # some counties publish class codes (100 = residential)
 SKIP_USE = re.compile(r"apart|commercial|industrial|agri|vacant|exempt", re.I)
 
 
@@ -73,7 +74,7 @@ def clean_home(r: dict) -> dict | None:
     return {
         "pin": str(r.get("pin") or ""),
         "addr": f"{num} {street}".upper(),
-        "city": str(r.get("city") or "").strip().title(),
+        "city": str(r.get("city") or r.get("post") or "").strip().title(),
         "sqft": sqft,
         "year": to_int(r.get("year")),
         "emv": emv,
@@ -140,6 +141,9 @@ def build(raw: Path, out: Path) -> dict:
             print(f"skip {name}: {q}")
             continue
         cities = write_county(homes, out / path.stem)
+        if not cities:
+            index["skipped"].append({"name": name, **q})
+            continue
         index["counties"].append({"name": name, "slug": path.stem, "cities": cities, **q})
         print(f"ok   {name}: {q}, {len(cities)} cities")
     # A run over only some counties keeps the others it published before.

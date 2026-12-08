@@ -55,3 +55,11 @@ def test_partial_run_keeps_other_counties(tmp_path):
                                                 "skipped": []}))
     index = build_data.build(raw, out)
     assert [c["name"] for c in index["counties"]] == ["Anoka", "Clay"]
+
+
+def test_class_codes_and_post_city(tmp_path):
+    r = row("9", 409, "Quixote", None, 500000, 2754, 1975, use="100")
+    r["POSTCOMM"] = "Lakeland"
+    write(tmp_path / "w.jsonl", [r, row("8", 1, "Mill", "X", 90000, 0, 0, use="300")])
+    homes = build_data.read_jsonl(tmp_path / "w.jsonl")
+    assert len(homes) == 1 and homes[0]["city"] == "Lakeland"
