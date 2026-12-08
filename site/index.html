@@ -3,93 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Is my home over-assessed?</title>
-<meta name="claude:search" content="A free checker that compares a home's county assessed value with similar homes nearby and says whether it may be worth appealing. Type an address, see a verdict, the gap in dollars, a strip chart of similar homes and next steps, styled like a printed property valuation notice.">
+<title>Is my home over-assessed? | Fair Assessment Check</title>
+<meta name="description" content="Free check for Minnesota homeowners: compare your county assessed value with similar homes nearby, using the county's own public numbers.">
+<meta name="theme-color" content="#0f2c4c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2c4c'/%3E%3Cpath d='M8 15.5 16 9l8 6.5V24H8z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='m12.5 18.5 2.6 2.6 4.8-5' fill='none' stroke='%2363d0a6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain, calm, trustworthy; a neighbour who reads tax notices for fun.
-   IDEA: the county's own valuation notice, filled in and stamped with an answer.
-   PICTURE: the answer card with a big stamped verdict and a strip of similar homes, your home marked.
-   COLOUR and TYPE: notice-paper white, deep lake blue fields, one signal orange for "over"; Public Sans.
-   LAYOUT: one column form on top, result card below; on wide screens the verdict sits beside the strip. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a24);--paper:light-dark(#f4f7f9,#10242f);--ink:light-dark(#0d1b24,#e8eef2);--mute:light-dark(#50626e,#9fb1bc);--lake:light-dark(#0b3d5c,#7cc4ea);--lakefield:#0b3d5c;--sig:light-dark(#d9480f,#ff8a4c);--ok:light-dark(#1f6f43,#6fd39b);--line:light-dark(#d5dee4,#24404f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Look: calm, orderly, professional. White pages, deep navy for trust, one blue for actions,
+   result colours only where they mean something (red-orange over, amber a little high, green in line).
+   Mobile first: everything is one column until 720px. */
+:root{color-scheme:light;
+ --bg:#ffffff;--tint:#f5f7fa;--card:#ffffff;--ink:#0f1c2b;--body:#334155;--mute:#64748b;--line:#e2e8f0;
+ --navy:#0f2c4c;--navy2:#163b63;--brand:#1d5bd6;--brand-d:#1748ad;--brand-soft:#eaf1fd;
+ --over:#c2410c;--over-soft:#fff3ec;--some:#b45309;--some-soft:#fff8eb;--ok:#15803d;--ok-soft:#ecf8f0;--dot:#94a8c4;
+ --r:12px;--shadow:0 1px 2px rgb(15 28 43/.06),0 8px 24px rgb(15 28 43/.08)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1040px;margin:0 auto}
-header.band{background:var(--lakefield);color:#fff;padding-bottom:clamp(36px,5vw,64px)}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance}
-h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
-.brand{font-weight:800;font-size:15px;color:#ffb38a;margin-bottom:18px}
-.lede{font-size:17px;max-width:60ch;margin:0;color:#d6e6f0}
-.demo{display:inline-block;margin-top:14px;font-size:13px;background:#ffffff1f;border-radius:4px;padding:4px 8px;color:#fff}
-form.ask{margin-top:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;max-width:960px}
-label.f{display:grid;gap:4px;font-size:13px;color:#d6e6f0}
-input,select,button{font:inherit;font-size:16px;min-height:48px;border-radius:6px}
-input,select{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
-header input,header select{border-color:transparent}
-button{border:0;background:var(--sig);color:#fff;font-weight:800;padding:0 22px;cursor:pointer;align-self:end}
-header button{background:#ff8a4c;color:#10242f}
-:focus-visible{outline:3px solid #ffb38a;outline-offset:2px}
-.hint{font-size:13px;color:#d6e6f0;margin:8px 0 0}
-#result{display:none}
-.card{border:1px solid var(--line);background:var(--paper);border-radius:8px;overflow:hidden}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0}
-.verdict{padding:24px;border-right:1px solid var(--line)}
-.stamp{display:inline-block;border:3px solid currentColor;border-radius:6px;padding:6px 12px;font-weight:800;font-size:clamp(22px,3.4vw,30px);line-height:1.1;transform:rotate(-2deg);margin:6px 0 14px}
-.stamp.over{color:var(--sig)}.stamp.some{color:var(--lake)}.stamp.fine{color:var(--ok)}
-.addr{font-weight:800;font-size:17px}.sub{color:var(--mute);font-size:14px}
-.nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;margin-top:16px}
-.nums b{display:block;font-size:clamp(22px,3vw,28px);line-height:1.1;white-space:nowrap}
-.nums span{font-size:13px;color:var(--mute)}
-.stripbox{padding:24px}
-.fig{position:relative;min-height:190px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.legend{font-size:13px;color:var(--mute);margin-top:6px}
-.why{padding:0 24px 20px;margin:0;color:var(--ink)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:13px;color:var(--mute);font-weight:600}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}a:hover{color:var(--brand-d)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.band{padding:56px 0}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.08;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(22px,4vw,28px);line-height:1.2;font-weight:700;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;font-weight:600}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.sec-head{max-width:640px;margin-bottom:28px}.sec-head p{margin:10px 0 0;color:var(--mute)}
+
+/* Top bar */
+.nav{background:var(--navy);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.logo svg{width:28px;height:28px;flex:none}
+.nav nav{display:flex;gap:22px;font-size:14px}.nav nav a{color:#c8d6e8;text-decoration:none}.nav nav a:hover{color:#fff}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--navy) 0,var(--navy2) 100%);color:#fff;padding:44px 0 96px}
+.hero h1{color:#fff}
+.hero .eyebrow{background:rgb(255 255 255/.1);color:#cfe0f5}
+.lede{font-size:18px;max-width:58ch;margin:16px 0 0;color:#c8d6e8}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:#e2ebf6}
+.checks li{display:flex;align-items:center;gap:8px}
+.checks svg{width:18px;height:18px;flex:none;color:#63d0a6}
+
+/* Check form card, overlapping the hero */
+.askcard{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);padding:22px;margin-top:-64px;position:relative}
+.askcard h2{font-size:18px;margin-bottom:4px}
+.askcard .mode{font-size:13px;color:var(--mute);margin:0 0 16px;display:flex;align-items:center;gap:8px}
+.askcard .mode::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 3px var(--ok-soft)}
+form.ask{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--ink)}
+input,select,button{font:inherit;font-size:16px;min-height:50px;border-radius:10px}
+input,select{border:1px solid #cbd5e1;background:#fff;color:var(--ink);padding:0 14px;width:100%;transition:border-color .15s,box-shadow .15s}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+input:focus,select:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px rgb(29 91 214/.15)}
+input::placeholder{color:#94a3b8}
+button{border:0;background:var(--brand);color:#fff;font-weight:600;padding:0 24px;cursor:pointer;transition:background .15s}
+button:hover{background:var(--brand-d)}
+:focus-visible{outline:3px solid #8fb4f5;outline-offset:2px}
+.err{color:var(--over);font-size:15px;min-height:0}.err:not(:empty){margin-top:12px;background:var(--over-soft);border-radius:8px;padding:10px 12px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick:not(:empty){margin-top:14px}
+.pick::before{content:"Try an example:";font-size:13px;color:var(--mute);width:100%}
+.pick:empty::before{content:none}
+.pick button{background:var(--tint);color:var(--ink);font-weight:500;min-height:38px;font-size:14px;padding:0 14px;border:1px solid var(--line)}
+.pick button:hover{background:var(--brand-soft);border-color:#c7d8f7}
+
+/* Result */
+#result{display:none;padding-top:40px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.top{display:grid;grid-template-columns:minmax(0,1fr)}
+.verdict{padding:22px;border-bottom:1px solid var(--line);border-top:4px solid var(--brand)}
+.verdict.v-over{border-top-color:var(--over)}.verdict.v-some{border-top-color:var(--some)}.verdict.v-fine{border-top-color:var(--ok)}
+.kicker{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 6px}
+.addr{font-weight:700;font-size:20px;color:var(--ink);line-height:1.25}.sub{color:var(--mute);font-size:14px;margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-weight:600;font-size:16px;margin:16px 0 4px}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.badge.over{color:var(--over);background:var(--over-soft)}.badge.some{color:var(--some);background:var(--some-soft)}.badge.fine{color:var(--ok);background:var(--ok-soft)}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;margin-top:16px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.nums>div{background:var(--tint);padding:12px 14px}
+.nums b{display:block;font-size:clamp(19px,5vw,24px);line-height:1.2;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums span{font-size:13px;color:var(--mute);line-height:1.35;display:block;margin-top:2px}
+.stripbox{padding:22px}
+.stripbox h2{font-size:17px}
+.fig{position:relative;min-height:180px;margin-top:6px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:Inter,system-ui,sans-serif}
+.legend{font-size:13px;color:var(--mute);margin:4px 0 0}
+.why{padding:16px 22px;margin:0;color:var(--body);background:var(--tint);border-top:1px solid var(--line)}
+.tablehead{margin:36px 0 12px}.tablehead p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em;background:var(--tint)}
 td.n,th.n{text-align:right;white-space:nowrap}
-tr.you td{font-weight:800;background:light-dark(#fff1ea,#2a1a12)}
-.scroll{overflow-x:auto}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-ol.steps{padding-left:22px;margin:0}ol.steps li{margin-bottom:10px}
-.signup{background:var(--lakefield);color:#fff;border-radius:8px;padding:24px}
-.signup p{color:#d6e6f0;margin:0 0 14px}
-.signup form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-.signup button{background:#ff8a4c;color:#10242f}
+tr.you td{font-weight:600;color:var(--ink);background:var(--brand-soft)}
+
+/* How it works */
+.steps3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps3 li{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff;counter-increment:s}
+.steps3 li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:15px;margin-bottom:12px}
+.steps3 p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+
+/* What to do + sign-up */
+.tint{background:var(--tint);border-block:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+ol.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:t}
+ol.steps li{position:relative;padding:0 0 18px 46px;counter-increment:t}
+ol.steps li::before{content:counter(t);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+ol.steps li:not(:last-child)::after{content:"";position:absolute;left:14.5px;top:34px;bottom:4px;width:1px;background:#cbd5e1}
+ol.steps b{color:var(--ink);font-weight:600}
+.signup{background:var(--navy);color:#fff;border-radius:16px;padding:26px;align-self:start;box-shadow:var(--shadow)}
+.signup h2{color:#fff;font-size:22px}
+.signup p{color:#c8d6e8;margin:10px 0 18px}
+.signup form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.signup input{border-color:transparent}
+.signup button{background:#fff;color:var(--navy)}.signup button:hover{background:#e6eefb}
+.signup .note{color:#9fb4cd;margin:12px 0 0;font-size:13px}
 .note{font-size:13px;color:var(--mute)}
-.signup .note{color:#d6e6f0;margin-top:10px}
-footer{border-top:1px solid var(--line)}
-.err{color:#ffd2bd;font-size:15px;margin-top:10px;min-height:1.4em}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pick button{background:#ffffff26;color:#fff;font-weight:600;min-height:40px;font-size:15px;padding:0 12px}
-@media(max-width:900px){form.ask{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.ask label:first-child{grid-column:1/-1}}
-@media(max-width:760px){.top,.cols{grid-template-columns:minmax(0,1fr)}.verdict{border-right:0;border-bottom:1px solid var(--line)}form.ask{grid-template-columns:minmax(0,1fr)}button{width:100%}.signup form{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.stamp{animation:thud .35s ease-out}@keyframes thud{from{transform:rotate(-2deg) scale(1.4);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}}
+
+/* Footer */
+footer{background:#0b2038;color:#9fb4cd;font-size:14px;padding:40px 0}
+footer .logo{margin-bottom:14px}
+footer p{margin:0 0 10px;max-width:75ch;line-height:1.65}
+footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.1);padding-top:16px;margin-top:20px}
+
+@media(min-width:720px){
+ .wrap{padding:0 32px}.band{padding:72px 0}
+ .hero{padding:64px 0 120px}
+ .askcard{padding:28px;margin-top:-80px}
+ form.ask{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
+ .nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .steps3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
+ .signup form{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(min-width:960px){
+ .top{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+ .verdict{border-bottom:0;border-right:1px solid var(--line)}
+ .nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:719px){
+ .nav nav{display:none}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-weight:600;color:var(--ink);margin-bottom:4px}.stack td:first-child::before{content:none}
+}
+@media(prefers-reduced-motion:no-preference){#result .card{animation:rise .35s ease-out}@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<header class="band"><div class="wrap">
-  <div class="brand">Fair Assessment Check</div>
-  <h1>Is your home valued too high?</h1>
-  <p class="lede">Your county sets a value on every home each year, and your property tax follows it. Type your address to see how your county value compares with similar homes near you, using the county's own public numbers. Free, about ten seconds.</p>
-  <span class="demo" id="mode">Preview with made-up demo homes. The live version uses Minnesota counties' public data.</span>
-  <form class="ask" id="ask" autocomplete="off">
-    <label class="f">Street address<input id="addr" list="addrs" placeholder="e.g. 14 Demo Pine Ct" required></label>
-    <label class="f">County<select id="county"></select></label>
-    <label class="f">City<select id="city"></select></label>
-    <button type="submit">Check my home</button>
-    <datalist id="addrs"></datalist>
-  </form>
-  <div class="err" id="err" role="status"></div>
-  <div class="pick" id="pick"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".1"/><path d="M8 15.5 16 9l8 6.5V24H8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.5 18.5 2.6 2.6 4.8-5" fill="none" stroke="#63d0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" fill-opacity=".18"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#"><svg><use href="#mark"/></svg>Fair Assessment Check</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#next">What to do</a><a href="#remind">Reminders</a></nav>
 </div></header>
 
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">For Minnesota homeowners · Free</span>
+  <h1>Is your home valued too high?</h1>
+  <p class="lede">Your county puts a value on your home every year, and your property tax follows it. See how your value compares with similar homes near you, using the county's own public numbers.</p>
+  <ul class="checks">
+    <li><svg><use href="#tick"/></svg>County public records</li>
+    <li><svg><use href="#tick"/></svg>No sign-up needed</li>
+    <li><svg><use href="#tick"/></svg>About ten seconds</li>
+  </ul>
+</div></section>
+
 <main>
-<section class="band" id="result" aria-live="polite"><div class="wrap">
+<div class="wrap">
+  <div class="askcard">
+    <h2>Check your home</h2>
+    <p class="mode" id="mode">Preview with made-up demo homes. The live version uses Minnesota counties' public data.</p>
+    <form class="ask" id="ask" autocomplete="off">
+      <label class="f">Street address<input id="addr" list="addrs" placeholder="e.g. 14 Demo Pine Ct" required></label>
+      <label class="f">County<select id="county"></select></label>
+      <label class="f">City<select id="city"></select></label>
+      <button type="submit">Check my home</button>
+      <datalist id="addrs"></datalist>
+    </form>
+    <div class="err" id="err" role="status"></div>
+    <div class="pick" id="pick"></div>
+  </div>
+</div>
+
+<section id="result" aria-live="polite"><div class="wrap">
   <div class="card">
     <div class="top">
       <div class="verdict" id="verdict"></div>
@@ -101,12 +200,23 @@ footer{border-top:1px solid var(--line)}
     </div>
     <p class="why" id="why"></p>
   </div>
-  <h2 style="margin-top:32px">The similar homes we compared</h2>
-  <p class="note">The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.</p>
+  <div class="tablehead">
+    <h2>The similar homes we compared</h2>
+    <p>The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.</p>
+  </div>
   <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Address</th><th class="n">Sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
-<section class="band" style="background:var(--paper)"><div class="wrap cols">
+<section class="band" id="how"><div class="wrap">
+  <div class="sec-head"><h2>How it works</h2><p>A plain comparison you can explain to your assessor, built only from public county records.</p></div>
+  <ol class="steps3">
+    <li><h3>Find your home</h3><p>We look up your address in your county's public property records.</p></li>
+    <li><h3>Compare with neighbors</h3><p>We line you up against the 25 nearest homes of the same type, size and age.</p></li>
+    <li><h3>See where you stand</h3><p>You see your county value per square foot next to theirs, and the rough tax difference.</p></li>
+  </ol>
+</div></section>
+
+<section class="band tint" id="next"><div class="wrap cols">
   <div>
     <h2>What to do if yours looks high</h2>
     <ol class="steps">
@@ -116,7 +226,7 @@ footer{border-top:1px solid var(--line)}
       <li><b>Taxes you pay in 2027</b> can only be changed through the Minnesota Tax Court, by April 30, 2027. Homesteads can use its simpler small claims division.</li>
     </ol>
   </div>
-  <div class="signup">
+  <div class="signup" id="remind">
     <h2>Get a reminder when notices arrive</h2>
     <p>One email in March when 2027 notices land, with a free checklist for asking the county to take a second look. No spam, unsubscribe any time.</p>
     <form id="signup"><input type="email" id="email" placeholder="you@example.com" required aria-label="Email address"><button type="submit">Remind me</button></form>
@@ -125,8 +235,10 @@ footer{border-top:1px solid var(--line)}
 </div></section>
 </main>
 
-<footer class="band"><div class="wrap note">
-  This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, a Minnesota attorney or licensed appraiser can give you an opinion on your home's value. Fair Assessment Check is independent and not affiliated with any county or government office.
+<footer><div class="wrap">
+  <a class="logo" href="#"><svg><use href="#mark"/></svg>Fair Assessment Check</a>
+  <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, a Minnesota attorney or licensed appraiser can give you an opinion on your home's value.</p>
+  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota county public parcel records.</p>
 </div></footer>
 
 <script>
@@ -175,8 +287,8 @@ async function loadIndex(){
   catch{index={counties:[{name:'Demo',slug:'demo',cities:[{name:'Demo City',file:null,homes:120}]}]};demo=true}
   $('county').innerHTML=index.counties.map(c=>`<option value="${esc(c.slug)}">${esc(c.name)} County</option>`).join('');
   fillCities();
-  if(demo){$('pick').innerHTML=['14 DEMO PINE CT','8 DEMO MAPLE LN','12 DEMO MAPLE LN'].map(a=>`<button type="button" data-a="${a}">Try ${a.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}</button>`).join('')}
-  else{$('mode').textContent=`Using county public data for ${index.counties.length} Minnesota counties, updated ${index.built}.`;$('signupNote').textContent=SIGNUP_URL?'We only use your email for these reminders.':'Sign-ups open soon.'}
+  if(demo){$('pick').innerHTML=['14 DEMO PINE CT','8 DEMO MAPLE LN','12 DEMO MAPLE LN'].map(a=>`<button type="button" data-a="${a}">${a.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}</button>`).join('')}
+  else{$('addr').placeholder='e.g. 123 Main St';$('mode').textContent=`${index.counties.length} Minnesota counties · data updated ${new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`;$('signupNote').textContent=SIGNUP_URL?'We only use your email for these reminders.':'Sign-ups open soon.'}
   await loadCity();
 }
 async function loadCity(){
@@ -216,11 +328,11 @@ function drawStrip(r){
   const s=$('strip'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const all=[...r.ps,r.yp],lo=Math.min(...all)*0.97,hi=Math.max(...all)*1.03,x=v=>16+(v-lo)/(hi-lo)*(W-32);
   const y0=H*0.52,small=W<520;
-  let g=`<line x1="16" x2="${W-16}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="2"/>`;
-  r.ps.forEach((v,i)=>{g+=`<circle cx="${x(v)}" cy="${y0+((i%5)-2)*7}" r="5" fill="var(--lake)" opacity=".55"/>`});
-  const mx=x(r.mid);g+=`<line x1="${mx}" x2="${mx}" y1="${y0-34}" y2="${y0+34}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${mx}" y="${y0+54}" text-anchor="middle" font-size="13" fill="var(--mute)">typical ${money(r.mid)}</text>`;
-  const yx=x(r.yp),col=r.verdict==='over'?'var(--sig)':r.verdict==='some'?'var(--lake)':'var(--ok)';
-  g+=`<circle cx="${yx}" cy="${y0}" r="10" fill="${col}" stroke="var(--bg)" stroke-width="3"/><text x="${Math.min(Math.max(yx,40),W-40)}" y="${y0-24}" text-anchor="middle" font-size="14" font-weight="800" fill="${col}">You ${money(r.yp)}</text>`;
+  let g=`<line x1="16" x2="${W-16}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>`;
+  r.ps.forEach((v,i)=>{g+=`<circle cx="${x(v)}" cy="${y0+((i%5)-2)*7}" r="5" fill="var(--dot)"/>`});
+  const mx=x(r.mid);g+=`<line x1="${mx}" x2="${mx}" y1="${y0-34}" y2="${y0+34}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${mx}" y="${y0+54}" text-anchor="middle" font-size="13" fill="var(--mute)">typical ${money(r.mid)}</text>`;
+  const yx=x(r.yp),col=r.verdict==='over'?'var(--over)':r.verdict==='some'?'var(--some)':'var(--ok)';
+  g+=`<circle cx="${yx}" cy="${y0}" r="10" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${Math.min(Math.max(yx,40),W-40)}" y="${y0-24}" text-anchor="middle" font-size="14" font-weight="800" fill="${col}">You ${money(r.yp)}</text>`;
   if(!small){g+=`<text x="16" y="${H-6}" font-size="13" fill="var(--mute)">lower value per sq ft</text><text x="${W-16}" y="${H-6}" font-size="13" text-anchor="end" fill="var(--mute)">higher</text>`}
   s.innerHTML=g;
 }
@@ -230,14 +342,14 @@ async function check(e){
   e&&e.preventDefault();$('err').textContent='';
   const homes=await loadCity(),q=norm($('addr').value);
   const you=homes.find(h=>norm(h.addr)===q)||homes.find(h=>norm(h.addr).startsWith(q));
-  if(!q||!you){$('err').textContent='We could not find that address in this city. Try just the number and street, like "14 Demo Pine Ct".';return}
+  if(!q||!you){$('err').textContent='We could not find that address in this city. Try just the house number and street name, like "123 Main St".';return}
   const r=compare(you,homes);
   if(!r){$('err').textContent='There are not enough similar homes nearby to compare fairly. This happens with unusual or very new homes.';return}
   last=r;
   const words={over:'Worth a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate;
-  $('verdict').innerHTML=`<div class="addr">${esc(you.addr)}</div><div class="sub">${esc($('city').value)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
-   <div class="stamp ${r.verdict}">${words[r.verdict]}</div>
+  $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(you.addr)}</div><div class="sub">${esc($('city').value)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
+   <div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(r.typical)}</b><span>If valued like the typical similar home</span></div>
    <div><b>${r.gap>0?money(r.gap):'$0'}</b><span>Difference</span></div><div><b>${yearly>=1?'about '+money(yearly):'$0'}</b><span>Rough tax difference a year</span></div></div>`;
   const higher=Math.round(r.pct*100);
