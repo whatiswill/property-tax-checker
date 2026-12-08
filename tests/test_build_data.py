@@ -189,3 +189,19 @@ def test_county_published_without_a_big_city_that_has_no_sizes(tmp_path, monkeyp
     county = build_data.build(raw, tmp_path / "out")["counties"][0]
     assert county["except"] == ["Saint Cloud"] and "partial" not in county and county["size_note"]
     assert [c["name"] for c in county["cities"]] == ["Sartell"]
+
+
+def test_isanti_and_steele_rows():
+    assert fetch_parcels.isanti_rows([
+        {"PIN": "010010100", "FIN_SQ_FT": 1092, "YEAR_BUILT": 1976, "SALE_DATE": "10/27/2014", "SALE_VALUE": 165206,
+         "City": "ISANTI", "PropertyAddress": "26999  TUCKER TRL NE"},
+        {"PIN": "2", "FIN_SQ_FT": 0}]) == [
+        {"PIN": "010010100", "FIN_SQ_FT": 1092, "YEAR_BUILT": 1976, "SALE_DATE": "2014-10-27", "SALE_VALUE": 165206,
+         "CTU_NAME": "Isanti", "ADDR": "26999 TUCKER TRL NE"}]
+    day = 86400000
+    sale = lambda pin, when, price, size, reject=None: {"PIN": pin, "SALE_DATE": when * day, "ADJUSTED_SALE_AMOUNT": price,
+                                                        "COUNTY_REJECT_CODE": reject, "YEARBUILT": 1988,
+                                                        "TOTAL_LIVING_AREA": size, "PROPERTY_ADDRESS": "   12 OAK ST"}
+    rows = fetch_parcels.steele_rows([sale("1", 19000, 250000, 2125), sale("1", 20000, 15000, 2125, "R"), sale("2", 19000, 0, 0)])
+    assert rows == [{"PIN": "1", "FIN_SQ_FT": 2125, "YEAR_BUILT": 1988, "SALE_DATE": "2022-01-08", "SALE_VALUE": 250000,
+                     "ADDR": "12 OAK ST"}]

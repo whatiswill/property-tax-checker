@@ -5,7 +5,9 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -u fetch_parcels.py --out raw --counties Isanti,Steele
+      - run: python3 build_data.py --raw raw --out site/data
       - run: python3 -u .github/scripts/probe.py
