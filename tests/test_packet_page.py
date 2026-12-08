@@ -43,3 +43,10 @@ def test_selling_is_off_until_will_says_go():
     index = (SITE / "index.html").read_text()
     assert 'id="buy" hidden' in index  # the buy card starts hidden and shows only when selling is on
     assert "sk_live" not in js + index and "sk_test" not in js + index  # no secret keys, ever
+
+
+def test_packet_code_copy_is_up_to_date():
+    import sys
+    sys.path.insert(0, str(ROOT / "server"))
+    from build_packet_code import build
+    assert (ROOT / "server" / "packet_code.js").read_text() == build(), "run: python server/build_packet_code.py"

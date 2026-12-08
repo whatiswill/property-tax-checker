@@ -8,11 +8,12 @@
      STRIPE_KEY     a restricted Stripe key with read access to Checkout Sessions only
      PAYMENT_LINK   optional: the plink_... id of the $39 payment link, to accept only that link
      ALLOW_TEST     optional: "1" lets Stripe test-mode sessions through (previews only) */
-import {packetApp} from '../../server/packet_app.js';
+import {PACKET_CODE} from '../../server/packet_code.js';
 
 const js=(body,status=200)=>new Response(body,{status,headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'private, no-store','x-robots-tag':'noindex'}});
 const say=html=>js(`document.getElementById('msg').innerHTML=${JSON.stringify(html)};`);
-const run=cfg=>js(`(${packetApp.toString()})(FAC,${JSON.stringify(cfg)});`);
+const run=cfg=>js(`(()=>{${PACKET_CODE}
+packetApp(FAC,${JSON.stringify(cfg)})})();`);
 
 /* The checker packs "county|city file|parcel id" as hex, because Stripe allows only letters, digits, - and _ here. */
 export function unpackHome(ref){

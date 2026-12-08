@@ -104,6 +104,7 @@ const q=new URLSearchParams(location.search),get=()=>{try{return localStorage.ge
 let session=q.get('paid');
 if(session){try{localStorage.setItem('fac_session',session)}catch{}}
 else if(!q.get('sample'))session=get();
+addEventListener('error',()=>{const d=document.getElementById('doc');if(d.hidden)document.getElementById('msg').textContent='Something went wrong building your packet. Please reload, or reply to your receipt email and we will help.'});
 const s=document.createElement('script');
 s.src='api/packet-code?'+(session?'session='+encodeURIComponent(session):'sample=1');
 s.onerror=()=>{document.getElementById('msg').textContent='We could not load your packet. Please reload this page in a minute.'};
