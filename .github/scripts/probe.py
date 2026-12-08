@@ -1,18 +1,35 @@
-import json, statistics, collections
-idx = json.load(open("site/data/index.json"))
-c = next((c for c in idx["counties"] if c["slug"] == "stearns"), None)
-print("INDEX", json.dumps({k: v for k, v in (c or {}).items() if k != "cities"}))
-print("CITIES", [(x["name"], x["homes"]) for x in (c or {}).get("cities", [])])
-print("SKIPPED", [s for s in idx["skipped"] if s["name"] == "Stearns"])
-print("REPORT", json.load(open("data_report.json")).get("stearns"))
+import json, collections, sys
+sys.path.insert(0, ".")
+import build_data, fetch_parcels as fp
+from pathlib import Path
+S = fp.STEARNS
+st = lambda t, f, w="1=1": fp.get_json(S + t + "/query", {"where": w, "groupByFieldsForStatistics": f, "f": "json",
+    "outStatistics": json.dumps([{"statisticType": "count", "onStatisticField": "OBJECTID", "outStatisticFieldName": "n"}])})
+print("VAL YEARS", [(f["attributes"]) for f in st("20", "TaxYear")["features"]])
+print("SALES MKT", [(f["attributes"]) for f in st("17", "MKTVALID,QU")["features"]])
+print("STY", sorted([(f["attributes"]["BL_STY"], f["attributes"]["n"]) for f in st("31", "BL_STY")["features"]], key=lambda x: -x[1])[:15])
+homes = build_data.read_jsonl(Path("raw/stearns.jsonl"))
+tot, good = collections.Counter(), collections.Counter()
+for h in homes:
+    tot[h["city"]] += 1; good[h["city"]] += build_data.sized(h)
+print("CITY sized/total", sorted([(c, good[c], tot[c]) for c in tot], key=lambda x: -x[2])[:45])
+raw = {build_data.pin_key(json.loads(l)["COUNTY_PIN"]): json.loads(l) for l in open("raw/stearns.jsonl")}
+vals = collections.defaultdict(dict)
+for r in fp.table_rows(S + "20", ["Pin", "TaxYear", "TotalEmv"], "TaxYear >= 2025"):
+    vals[build_data.pin_key(r["Pin"])][r["TaxYear"]] = fp.dollars(r["TotalEmv"])
+eq = collections.Counter(); n = 0
 extra = [json.loads(l) for l in open("raw/extra/stearns.jsonl")]
-print("EXTRA rows", len(extra), "with value", sum(1 for e in extra if e["EMV_TOTAL"]), "with addr", sum(1 for e in extra if e["ADDR"]), "with sale", sum(1 for e in extra if e["SALE_VALUE"]))
-by = collections.defaultdict(list)
+have = collections.Counter()
 for e in extra:
-    if e["EMV_TOTAL"]: by[e["DWELL_TYPE"]].append(e["EMV_TOTAL"] / e["FIN_SQ_FT"])
-for k, v in sorted(by.items(), key=lambda kv: -len(kv[1]))[:12]: print("STORY", k, len(v), round(statistics.median(v)))
-raw = [json.loads(l) for l in open("raw/stearns.jsonl")]
-print("STATE rows", len(raw), "sample pins", [r.get("COUNTY_PIN") for r in raw[:5]], "use", collections.Counter(r.get("USECLASS1") for r in raw).most_common(8))
-import glob
-for f in sorted(glob.glob("site/data/stearns/*.json"))[:40:8]:
-    for h in json.load(open(f))[:3]: print("HOME", f.split("/")[-1], h)
+    k = build_data.pin_key(e["PIN"]); v = vals.get(k, {})
+    have[tuple(sorted(y for y in v if v[y] > 0))] += 1
+    s = build_data.to_int((raw.get(k) or {}).get("EMV_TOTAL"))
+    if s:
+        n += 1
+        for y, x in v.items():
+            if x == s: eq[y] += 1
+print("HOUSE years with value", have.most_common(8))
+print("STATE value equals county year", n, dict(eq))
+sz = [h for h in homes if build_data.sized(h)]
+print("PPSF outliers <60", sum(1 for h in sz if h["emv"] / h["sqft"] < 60), ">600", sum(1 for h in sz if h["emv"] / h["sqft"] > 600), "of", len(sz))
+print("USE of sized", collections.Counter(h["type"] for h in sz).most_common(8))
