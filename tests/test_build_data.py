@@ -81,3 +81,17 @@ def test_parcel_center_and_location(tmp_path, monkeypatch):
     write(tmp_path / "clay.jsonl", [r])
     h = build_data.read_jsonl(tmp_path / "clay.jsonl")[0]
     assert (h["lat"], h["lon"]) == (46.8739, -96.7695)
+
+
+def test_address_finder(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    write(raw / "clay.jsonl", [row(str(i), 1000 + i, "Oak", "MOORHEAD", 300000 + i, 1800, 1995) for i in range(600)])
+    out = tmp_path / "data"
+    index = build_data.build(raw, out)
+    assert index["find_buckets"] == 1000
+    bucket = json.loads((out / "find" / "5.json").read_text())   # 1005 % 1000
+    assert bucket["k"] == ["clay/moorhead.json|Moorhead|Clay"]
+    assert bucket["r"] == [["1005 OAK LN", 0]]
+    assert len(list((out / "find").glob("*.json"))) == 600
