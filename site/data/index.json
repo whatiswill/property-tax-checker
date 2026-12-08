@@ -1,0 +1,209 @@
+{
+ "built": "2026-12-08",
+ "fields": [
+  "pin",
+  "addr",
+  "sqft",
+  "year",
+  "emv",
+  "tax",
+  "type",
+  "sale",
+  "price"
+ ],
+ "counties": [
+  {
+   "name": "Dakota",
+   "slug": "dakota",
+   "cities": [
+    {
+     "name": "Apple Valley",
+     "file": "apple-valley.json",
+     "homes": 15174
+    },
+    {
+     "name": "Burnsville",
+     "file": "burnsville.json",
+     "homes": 14830
+    },
+    {
+     "name": "Castle Rock Township",
+     "file": "castle-rock-township.json",
+     "homes": 473
+    },
+    {
+     "name": "Coates",
+     "file": "coates.json",
+     "homes": 52
+    },
+    {
+     "name": "Douglas Township",
+     "file": "douglas-township.json",
+     "homes": 247
+    },
+    {
+     "name": "Eagan",
+     "file": "eagan.json",
+     "homes": 18339
+    },
+    {
+     "name": "Empire",
+     "file": "empire.json",
+     "homes": 969
+    },
+    {
+     "name": "Eureka Township",
+     "file": "eureka-township.json",
+     "homes": 505
+    },
+    {
+     "name": "Farmington",
+     "file": "farmington.json",
+     "homes": 7186
+    },
+    {
+     "name": "Greenvale Township",
+     "file": "greenvale-township.json",
+     "homes": 268
+    },
+    {
+     "name": "Hampton",
+     "file": "hampton.json",
+     "homes": 220
+    },
+    {
+     "name": "Hampton Township",
+     "file": "hampton-township.json",
+     "homes": 294
+    },
+    {
+     "name": "Hastings",
+     "file": "hastings.json",
+     "homes": 6560
+    },
+    {
+     "name": "Inver Grove Heights",
+     "file": "inver-grove-heights.json",
+     "homes": 9069
+    },
+    {
+     "name": "Lakeville",
+     "file": "lakeville.json",
+     "homes": 22911
+    },
+    {
+     "name": "Lilydale",
+     "file": "lilydale.json",
+     "homes": 131
+    },
+    {
+     "name": "Marshan Township",
+     "file": "marshan-township.json",
+     "homes": 396
+    },
+    {
+     "name": "Mendota",
+     "file": "mendota.json",
+     "homes": 72
+    },
+    {
+     "name": "Mendota Heights",
+     "file": "mendota-heights.json",
+     "homes": 3690
+    },
+    {
+     "name": "Miesville",
+     "file": "miesville.json",
+     "homes": 51
+    },
+    {
+     "name": "New Trier",
+     "file": "new-trier.json",
+     "homes": 33
+    },
+    {
+     "name": "Nininger Township",
+     "file": "nininger-township.json",
+     "homes": 311
+    },
+    {
+     "name": "Northfield",
+     "file": "northfield.json",
+     "homes": 414
+    },
+    {
+     "name": "Randolph",
+     "file": "randolph.json",
+     "homes": 158
+    },
+    {
+     "name": "Randolph Township",
+     "file": "randolph-township.json",
+     "homes": 285
+    },
+    {
+     "name": "Ravenna Township",
+     "file": "ravenna-township.json",
+     "homes": 824
+    },
+    {
+     "name": "Rosemount",
+     "file": "rosemount.json",
+     "homes": 9134
+    },
+    {
+     "name": "Sciota Township",
+     "file": "sciota-township.json",
+     "homes": 156
+    },
+    {
+     "name": "South Saint Paul",
+     "file": "south-saint-paul.json",
+     "homes": 6334
+    },
+    {
+     "name": "Sunfish Lake",
+     "file": "sunfish-lake.json",
+     "homes": 193
+    },
+    {
+     "name": "Vermillion",
+     "file": "vermillion.json",
+     "homes": 154
+    },
+    {
+     "name": "Vermillion Township",
+     "file": "vermillion-township.json",
+     "homes": 411
+    },
+    {
+     "name": "Waterford Township",
+     "file": "waterford-township.json",
+     "homes": 194
+    },
+    {
+     "name": "West Saint Paul",
+     "file": "west-saint-paul.json",
+     "homes": 5040
+    }
+   ],
+   "homes": 128487,
+   "with_size": 0.973,
+   "with_sale": 0.671
+  }
+ ],
+ "skipped": [
+  {
+   "name": "Becker",
+   "homes": 12377,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Clay",
+   "homes": 18847,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  }
+ ]
+}
