@@ -3,7 +3,7 @@
 "Parcels, Compiled from Opt-In Open Data Counties" (MnGeo) holds the 50-odd
 counties that publish their parcel data openly, mapped to the state parcel
 standard (EMV_TOTAL, SALE_VALUE, FIN_SQ_FT ...). This pages through the
-service's query endpoint, one county at a time, without geometry, and writes
+service's query endpoint, one county at a time, with only a rough parcel centre for location, and writes
 one JSON-lines file per county. No owner names are requested.
 
     python fetch_parcels.py --out raw            # every county in the service
@@ -57,6 +57,18 @@ def counties(service: str, co: str) -> list[str]:
     return sorted({(f["attributes"][co] or "").strip() for f in data.get("features", [])} - {""})
 
 
+def center(geom: dict | None) -> tuple[float, float] | None:
+    """Rough middle of a parcel (average of its outline points), or the point itself."""
+    if not geom:
+        return None
+    if "x" in geom and "y" in geom:
+        return round(geom["x"], 5), round(geom["y"], 5)
+    pts = [p for ring in geom.get("rings", []) for p in ring]
+    if not pts:
+        return None
+    return round(sum(p[0] for p in pts) / len(pts), 5), round(sum(p[1] for p in pts) / len(pts), 5)
+
+
 def fetch_county(service: str, fields: dict[str, str], county: str, out: Path, page: int = 2000) -> int:
     co = fields["CO_NAME"]
     out_fields = ",".join(fields.values())
@@ -65,12 +77,17 @@ def fetch_county(service: str, fields: dict[str, str], county: str, out: Path, p
     with out.open("w") as fh:
         while True:
             data = get_json(service + "/query", {
-                "where": f"{co}='{county}'", "outFields": out_fields, "returnGeometry": "false",
+                "where": f"{co}='{county}'", "outFields": out_fields, "returnGeometry": "true",
+                "outSR": 4326, "geometryPrecision": 5, "maxAllowableOffset": 0.001,
                 "orderByFields": fields.get("COUNTY_PIN", co), "resultOffset": offset,
                 "resultRecordCount": page, "f": "json"})
             feats = data.get("features", [])
             for f in feats:
-                fh.write(json.dumps({back[k]: v for k, v in f["attributes"].items() if k in back}) + "\n")
+                rec = {back[k]: v for k, v in f["attributes"].items() if k in back}
+                pt = center(f.get("geometry"))
+                if pt:
+                    rec["LON"], rec["LAT"] = pt
+                fh.write(json.dumps(rec) + "\n")
             n += len(feats)
             offset += len(feats)
             if not feats or not data.get("exceededTransferLimit"):

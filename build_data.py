@@ -34,6 +34,8 @@ FIELDS = {
     "sale_date": "SALE_DATE",
     "sale_value": "SALE_VALUE",
     "homestead": "HOMESTEAD",
+    "lat": "LAT",
+    "lon": "LON",
 }
 
 # Houses and townhomes only; apartments, farms and commercial land use other rules.
@@ -82,6 +84,8 @@ def clean_home(r: dict) -> dict | None:
         "type": str(r.get("dwell") or "").strip().lower()[:24],
         "sale": sale_iso(r.get("sale_date")),
         "price": to_int(r.get("sale_value")),
+        "lat": round(float(r.get("lat") or 0), 4),
+        "lon": round(float(r.get("lon") or 0), 4),
     }
 
 
@@ -99,6 +103,24 @@ def read_jsonl(path: Path) -> list[dict]:
     return homes
 
 
+def raw_report(path: Path) -> dict:
+    """What a county's raw rows look like, to explain why it was skipped."""
+    from collections import Counter
+    n = 0
+    use: Counter = Counter()
+    have: Counter = Counter()
+    for line in path.read_text().splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        n += 1
+        use[str(r.get("USECLASS1") or "")[:40]] += 1
+        for k in ("EMV_TOTAL", "ANUMBER", "ST_NAME", "FIN_SQ_FT", "YEAR_BUILT", "SALE_VALUE", "CTU_NAME", "POSTCOMM", "LAT"):
+            if r.get(k) not in (None, "", 0, "0"):
+                have[k] += 1
+    return {"rows": n, "useclass_top": use.most_common(8), "filled": {k: round(v / (n or 1), 2) for k, v in have.items()}}
+
+
 def quality(homes: list[dict]) -> dict:
     """Share of houses with the numbers the comparison needs."""
     n = len(homes) or 1
@@ -109,7 +131,7 @@ def quality(homes: list[dict]) -> dict:
     }
 
 
-ROW = ["pin", "addr", "sqft", "year", "emv", "tax", "type", "sale", "price"]
+ROW = ["pin", "addr", "sqft", "year", "emv", "tax", "type", "sale", "price", "lat", "lon"]
 
 
 def write_county(homes: list[dict], out: Path) -> list[dict]:
@@ -132,9 +154,12 @@ MIN_WITH_SIZE = 0.6  # publish a county only if most houses have size and year b
 
 def build(raw: Path, out: Path) -> dict:
     index = {"built": date.today().isoformat(), "fields": ROW, "counties": [], "skipped": []}
+    report_path = Path("data_report.json")
+    report = json.loads(report_path.read_text()) if report_path.exists() else {}
     for path in sorted(raw.glob("*.jsonl")):
         homes = read_jsonl(path)
         q = quality(homes)
+        report[path.stem] = {**raw_report(path), **q}
         name = path.stem.replace("-", " ").title()
         if q["homes"] < 500 or q["with_size"] < MIN_WITH_SIZE:
             index["skipped"].append({"name": name, **q})
@@ -157,6 +182,7 @@ def build(raw: Path, out: Path) -> dict:
                              if c["name"].lower().replace(" ", "-") not in done]
         index["counties"].sort(key=lambda c: c["name"])
     old.write_text(json.dumps(index, indent=1))
+    report_path.write_text(json.dumps(report, indent=1, sort_keys=True))
     return index
 
 

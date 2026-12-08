@@ -4,6 +4,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_data  # noqa: E402
+import fetch_parcels  # noqa: E402
+import os
+
 
 
 def row(pin, num, street, city, emv, sqft, year, use="Res 1 unit", sale=None, price=None, pre=None):
@@ -33,19 +36,22 @@ def test_arcgis_epoch_dates():
     assert build_data.sale_iso(1355443200000) == "2012-12-14"
 
 
-def test_publishes_good_counties_and_skips_thin_ones(tmp_path):
+def test_publishes_good_counties_and_skips_thin_ones(tmp_path, monkeypatch):
     raw = tmp_path / "raw"
     raw.mkdir()
     write(raw / "clay.jsonl", [row(str(i), i + 1, "Oak", "MOORHEAD", 300000 + i, 1500 + i, 1990) for i in range(600)])
     write(raw / "becker.jsonl", [row(str(i), i + 1, "Elm", "DETROIT LAKES", 250000, 0, 0) for i in range(600)])
+    monkeypatch.chdir(tmp_path)
     index = build_data.build(raw, tmp_path / "out")
     assert [c["name"] for c in index["counties"]] == ["Clay"]
+    assert json.loads((tmp_path / "data_report.json").read_text())["becker"]["rows"] == 600
     assert index["skipped"][0]["name"] == "Becker"
     rows = json.loads((tmp_path / "out" / "clay" / "moorhead.json").read_text())
     assert len(rows) == 600 and len(rows[0]) == len(build_data.ROW)
 
 
-def test_partial_run_keeps_other_counties(tmp_path):
+def test_partial_run_keeps_other_counties(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     raw = tmp_path / "raw"
     raw.mkdir()
     write(raw / "clay.jsonl", [row(str(i), i + 1, "Oak", "MOORHEAD", 300000, 1500, 1990) for i in range(600)])
@@ -63,3 +69,15 @@ def test_class_codes_and_post_city(tmp_path):
     write(tmp_path / "w.jsonl", [r, row("8", 1, "Mill", "X", 90000, 0, 0, use="300")])
     homes = build_data.read_jsonl(tmp_path / "w.jsonl")
     assert len(homes) == 1 and homes[0]["city"] == "Lakeland"
+
+
+def test_parcel_center_and_location(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert fetch_parcels.center({"rings": [[[-93.2, 44.8], [-93.1, 44.8], [-93.1, 44.9], [-93.2, 44.9]]]}) == (-93.15, 44.85)
+    assert fetch_parcels.center({"x": -93.123456789, "y": 44.5}) == (-93.12346, 44.5)
+    assert fetch_parcels.center(None) is None
+    r = row("1", 101, "Oak", "MOORHEAD", 350000, 1800, 1995)
+    r["LAT"], r["LON"] = 46.87391, -96.76951
+    write(tmp_path / "clay.jsonl", [r])
+    h = build_data.read_jsonl(tmp_path / "clay.jsonl")[0]
+    assert (h["lat"], h["lon"]) == (46.8739, -96.7695)

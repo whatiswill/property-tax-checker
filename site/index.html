@@ -102,8 +102,8 @@ footer{border-top:1px solid var(--line)}
     <p class="why" id="why"></p>
   </div>
   <h2 style="margin-top:32px">The similar homes we compared</h2>
-  <p class="note">Same city, about the same size and age. Values are the county's estimated market value; sales are from county records.</p>
-  <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Address</th><th class="n">Sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.</p>
+  <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Address</th><th class="n">Sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band" style="background:var(--paper)"><div class="wrap cols">
@@ -137,7 +137,7 @@ const SIGNUP_URL='';
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length?(s.length%2?s[m]:(s[m-1]+s[m])/2):0};
-const FIELDS=['pin','addr','sqft','year','emv','tax','type','sale','price'];
+const FIELDS=['pin','addr','sqft','year','emv','tax','type','sale','price','lat','lon'];
 const toHome=r=>Object.fromEntries(FIELDS.map((k,i)=>[k,r[i]]));
 const norm=s=>String(s).toUpperCase().replace(/[.,#]/g,' ').replace(/\b(STREET)\b/g,'ST').replace(/\b(AVENUE)\b/g,'AVE').replace(/\b(LANE)\b/g,'LN').replace(/\b(COURT)\b/g,'CT').replace(/\b(DRIVE)\b/g,'DR').replace(/\b(ROAD)\b/g,'RD').replace(/\bCIRCLE\b/g,'CIR').replace(/\bTRAIL\b/g,'TRL').replace(/\bPLACE\b/g,'PL').replace(/\bBOULEVARD\b/g,'BLVD').replace(/\bPARKWAY\b/g,'PKWY').replace(/\bTERRACE\b/g,'TER').replace(/\bNORTH\b/g,'N').replace(/\bSOUTH\b/g,'S').replace(/\bEAST\b/g,'E').replace(/\bWEST\b/g,'W').replace(/\bSAINT\b/g,'ST').replace(/\s+/g,' ').trim();
 
@@ -190,9 +190,16 @@ async function loadCity(){
 }
 
 /* The comparison. Kept simple so a homeowner can explain it to the county. */
+const miles=(a,b)=>{const dy=(a.lat-b.lat)*69,dx=(a.lon-b.lon)*69*Math.cos(a.lat*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)};
 function compare(you,homes){
   const near=(pct,yrs)=>homes.filter(h=>h.pin!==you.pin&&h.type===you.type&&Math.abs(h.sqft-you.sqft)<=you.sqft*pct&&Math.abs(h.year-you.year)<=yrs);
   let comps=near(.2,15);if(comps.length<8)comps=near(.3,25);if(comps.length<5)return null;
+  /* Prefer the closest similar homes: same neighbourhood beats same city. */
+  const located=!!(you.lat&&you.lon);let radius=0;
+  if(located){
+    comps=comps.filter(h=>h.lat&&h.lon);comps.forEach(h=>h.mi=miles(you,h));comps.sort((a,b)=>a.mi-b.mi);
+    comps=comps.slice(0,25);if(comps.length<5)return null;radius=comps[comps.length-1].mi;
+  }
   const p=h=>h.emv/h.sqft,yp=p(you),ps=comps.map(p);
   const pct=ps.filter(x=>x<yp).length/ps.length;
   const mid=median(ps),typical=mid*you.sqft,gap=you.emv-typical;
@@ -201,8 +208,8 @@ function compare(you,homes){
   const saleMid=sold.length>=3?median(sold.map(h=>h.price/h.sqft)):0;
   const rate=you.tax>0?you.tax/you.emv:0.0115;
   const verdict=pct>=0.75&&gap>=10000?'over':pct>=0.5&&gap>0?'some':'fine';
-  comps.sort((a,b)=>Math.abs(a.sqft-you.sqft)+Math.abs(a.year-you.year)*20-(Math.abs(b.sqft-you.sqft)+Math.abs(b.year-you.year)*20));
-  return {comps,ps,yp,pct,mid,typical,gap,sold,saleMid,rate,verdict};
+  if(!located)comps.sort((a,b)=>Math.abs(a.sqft-you.sqft)+Math.abs(a.year-you.year)*20-(Math.abs(b.sqft-you.sqft)+Math.abs(b.year-you.year)*20));
+  return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,rate,verdict};
 }
 
 function drawStrip(r){
@@ -234,11 +241,11 @@ async function check(e){
    <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(r.typical)}</b><span>If valued like the typical similar home</span></div>
    <div><b>${r.gap>0?money(r.gap):'$0'}</b><span>Difference</span></div><div><b>${yearly>=1?'about '+money(yearly):'$0'}</b><span>Rough tax difference a year</span></div></div>`;
   const higher=Math.round(r.pct*100);
-  $('legend').textContent=`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
+  $('legend').textContent=r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
   $('why').textContent=r.verdict==='fine'?`Your home is valued at or below most similar homes nearby (higher than ${higher}% of them). An appeal is unlikely to lower it.`
-   :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} similar homes`:`Per square foot, your home is valued higher than ${higher}% of ${r.comps.length} similar homes`)+` in ${$('city').value}.`+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review.`;
+   :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${$('city').value}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review.`;
   const rows=[you,...r.comps.slice(0,8)];
-  $('comps').tBodies[0].innerHTML=rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(h.addr)}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none'}</td></tr>`).join('');
+  $('comps').tBodies[0].innerHTML=rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(h.addr)}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   $('result').style.display='block';drawStrip(r);
   $('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
