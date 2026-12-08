@@ -113,3 +113,33 @@ def test_address_finder(tmp_path, monkeypatch):
     assert bucket["k"] == ["clay/moorhead.json|Moorhead|Clay"]
     assert bucket["r"] == [["1005 OAK LN", 0]]
     assert len(list((out / "find").glob("*.json"))) == 600
+
+
+def test_city_table_fills_missing_sizes(tmp_path, monkeypatch):
+    """Hennepin sends no home sizes to the state; Minneapolis publishes its own."""
+    raw = tmp_path / "raw"
+    (raw / "extra").mkdir(parents=True)
+    rows, extra = [], []
+    for i in range(700):
+        r = row(str(i), 100 + i, "Lincoln", "Minneapolis", 300000, 0, 1950)
+        r.update(ST_POS_TYP="Street", ST_POS_DIR="Northeast")
+        rows.append(r)
+        # the city leaves the quadrant off; the year built confirms the match
+        extra.append({"CITY": "Minneapolis", "ADDR": f"{100 + i} LINCOLN ST ", "FIN_SQ_FT": 1200,
+                      "YEAR_BUILT": 1950 if i else 1999, "EMV_TOTAL": 310000})
+    rows[1]["SUB_ID1"] = "204"                                             # a unit: never matched
+    rows += [row(f"e{i}", i + 1, "Elm", "Edina", 500000, 0, 1960) for i in range(600)]  # no city table
+    write(raw / "hennepin.jsonl", rows)
+    write(raw / "extra" / "hennepin.jsonl", extra)
+    monkeypatch.chdir(tmp_path)
+    index = build_data.build(raw, tmp_path / "out")
+    county = index["counties"][0]
+    assert county["partial"] is True
+    assert [(c["name"], c["homes"]) for c in county["cities"]] == [("Minneapolis", 698)]
+    home = json.loads((tmp_path / "out" / "hennepin" / "minneapolis.json").read_text())[0]
+    assert home[1] == "102 LINCOLN STREET NORTHEAST" and home[2] == 1200 and home[4] == 310000
+
+
+def test_addr_key_matches_spelling_variants():
+    assert build_data.addr_key("3194 11th Avenue South") == build_data.addr_key("3194 11 AVE S ")
+    assert build_data.addr_key("Main St") == ""

@@ -22,6 +22,7 @@ FIELDS = {
     "pre": "ST_PRE_DIR",
     "street": "ST_NAME",
     "suffix": "ST_POS_TYP",
+    "post_dir": "ST_POS_DIR",
     "city": "CTU_NAME",
     "post": "POSTCOMM",
     "zip": "ZIP",
@@ -98,7 +99,7 @@ def clean_home(r: dict) -> dict | None:
     emv, sqft, num = to_int(r.get("emv")), to_int(r.get("sqft")), to_int(r.get("num"))
     if emv < 20_000 or not num or not r.get("street"):
         return None
-    street = " ".join(str(r[p]).strip() for p in ("pre", "street", "suffix") if r.get(p) and str(r[p]).strip())
+    street = " ".join(str(r[p]).strip() for p in ("pre", "street", "suffix", "post_dir") if r.get(p) and str(r[p]).strip())
     return {
         "pin": str(r.get("pin") or ""),
         "addr": f"{num} {street}".upper(),
@@ -115,14 +116,84 @@ def clean_home(r: dict) -> dict | None:
     }
 
 
+STREET_WORDS = {
+    "AVENUE": "AVE", "AV": "AVE", "STREET": "ST", "STR": "ST", "DRIVE": "DR", "LANE": "LN", "ROAD": "RD",
+    "COURT": "CT", "CIRCLE": "CIR", "PLACE": "PL", "BOULEVARD": "BLVD", "PARKWAY": "PKWY", "TERRACE": "TER",
+    "TRAIL": "TRL", "HIGHWAY": "HWY", "NORTH": "N", "SOUTH": "S", "EAST": "E", "WEST": "W",
+    "NORTHEAST": "NE", "NORTHWEST": "NW", "SOUTHEAST": "SE", "SOUTHWEST": "SW",
+}
+
+
+def addr_key(text) -> str:
+    """'3194 11th Avenue S' and '3194 11 AVE S' -> the same key, so two sources can be matched."""
+    words = re.sub(r"[^A-Z0-9 ]", " ", str(text or "").upper()).split()
+    if not words or not words[0].isdigit():
+        return ""
+    words = [re.sub(r"^(\d+)(ST|ND|RD|TH)$", r"\1", STREET_WORDS.get(w, w)) for w in words]
+    return " ".join([str(int(words[0]))] + sorted(words[1:]))
+
+
+def load_extra(path: Path) -> dict:
+    """Home sizes a city publishes itself: {(CITY, address key): (sq ft, year built, value or 0)}.
+
+    An address that appears twice (condo units, two houses on a lot) is left out.
+    """
+    sizes: dict = {}
+    if not path.exists():
+        return sizes
+    for line in path.read_text().splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        key = (str(r.get("CITY") or "").upper(), addr_key(r.get("ADDR")))
+        if key[1]:
+            sizes[key] = None if key in sizes else (to_int(r.get("FIN_SQ_FT")), to_int(r.get("YEAR_BUILT")),
+                                                         to_int(r.get("EMV_TOTAL")))
+    return {k: v for k, v in sizes.items() if v}
+
+
+DIRECTIONS = {"N", "S", "E", "W", "NE", "NW", "SE", "SW"}
+
+
+def fill_size(raw: dict, extra: dict) -> None:
+    """Where the county row has no home size, take it from the city's own table (matched on address).
+
+    Units in a shared building are left alone: the city's row at that address may be the whole building.
+    """
+    if not extra or to_int(raw.get("FIN_SQ_FT")) > 0 or str(raw.get("SUB_ID1") or "").strip():
+        return
+    addr = " ".join(str(raw.get(k) or "") for k in ("ANUMBER", "ST_PRE_DIR", "ST_NAME", "ST_POS_TYP", "ST_POS_DIR"))
+    key = addr_key(addr)
+    if not key:
+        return
+    # Some city tables leave the quadrant off ("2959 LINCOLN ST" for Lincoln St NE). Accept that
+    # looser match only when both sources agree on the year the house was built.
+    loose = " ".join(w for w in key.split() if w not in DIRECTIONS)
+    year = to_int(raw.get("YEAR_BUILT"))
+    for city in (raw.get("CTU_NAME"), raw.get("POSTCOMM")):
+        city = str(city or "").strip().upper()
+        hit = extra.get((city, key))
+        if not hit and loose != key:
+            hit = extra.get((city, loose))
+            hit = hit if hit and year and hit[1] == year else None
+        if hit:
+            raw["FIN_SQ_FT"] = hit[0]
+            raw["YEAR_BUILT"] = year or hit[1]
+            if hit[2]:  # the city assesses its own homes; its value is the current one
+                raw["EMV_TOTAL"] = hit[2]
+            return
+
+
 def read_jsonl(path: Path) -> list[dict]:
     """Rows written by fetch_parcels.py use the state standard's field names."""
     std = {v: k for k, v in FIELDS.items()}
+    extra = load_extra(path.parent / "extra" / path.name)
     homes = []
     for line in path.read_text().splitlines():
         if not line.strip():
             continue
         raw = json.loads(line)
+        fill_size(raw, extra)
         h = clean_home({std[k]: v for k, v in raw.items() if k in std})
         if h:
             homes.append(h)
@@ -152,7 +223,7 @@ def quality(homes: list[dict]) -> dict:
     n = len(homes) or 1
     return {
         "homes": len(homes),
-        "with_size": round(sum(1 for h in homes if h["sqft"] >= 300 and h["year"] > 1800) / n, 3),
+        "with_size": round(sum(1 for h in homes if sized(h)) / n, 3),
         "with_sale": round(sum(1 for h in homes if h["price"] > 0 and h["sale"]) / n, 3),
     }
 
@@ -160,12 +231,28 @@ def quality(homes: list[dict]) -> dict:
 ROW = ["pin", "addr", "sqft", "year", "emv", "tax", "type", "sale", "price", "lat", "lon"]
 
 
+def sized(h: dict) -> bool:
+    return h["sqft"] >= 300 and h["year"] > 1800
+
+
+def covered_cities(homes: list[dict]) -> set[str]:
+    """Cities where most houses have a size, for a county that as a whole does not."""
+    total: dict[str, int] = {}
+    good: dict[str, int] = {}
+    for h in homes:
+        total[h["city"]] = total.get(h["city"], 0) + 1
+        good[h["city"]] = good.get(h["city"], 0) + sized(h)
+    return {c for c in total if c and good[c] >= 500 and good[c] / total[c] >= MIN_WITH_SIZE}
+
+
 def write_county(homes: list[dict], out: Path) -> list[dict]:
     """One file per city for homes that have size and age; returns the city list."""
     out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.json"):  # a city that dropped out must not linger
+        old.unlink()
     by_city: dict[str, list[dict]] = {}
     for h in homes:
-        if h["sqft"] >= 300 and h["year"] > 1800 and h["city"]:
+        if sized(h) and h["city"]:
             by_city.setdefault(h["city"], []).append(h)
     cities = []
     for city, rows in sorted(by_city.items()):
@@ -225,15 +312,17 @@ def build(raw: Path, out: Path) -> dict:
         q = quality(homes)
         report[path.stem] = {**raw_report(path), **q}
         name = path.stem.replace("-", " ").title()
-        if q["homes"] < 500 or q["with_size"] < MIN_WITH_SIZE:
+        partial = q["homes"] < 500 or q["with_size"] < MIN_WITH_SIZE
+        if partial:  # the county as a whole is too thin; some of its cities may still be fine
+            keep = covered_cities(homes)
+            homes = [h for h in homes if h["city"] in keep]
+        cities = write_county(homes, out / path.stem) if homes else []
+        if not cities:
             index["skipped"].append({"name": name, **q})
             print(f"skip {name}: {q}")
             continue
-        cities = write_county(homes, out / path.stem)
-        if not cities:
-            index["skipped"].append({"name": name, **q})
-            continue
-        index["counties"].append({"name": name, "slug": path.stem, "cities": cities, **q})
+        index["counties"].append({"name": name, "slug": path.stem, "cities": cities, **q,
+                                  **({"partial": True} if partial else {})})
         print(f"ok   {name}: {q}, {len(cities)} cities")
     # A run over only some counties keeps the others it published before.
     out.mkdir(parents=True, exist_ok=True)

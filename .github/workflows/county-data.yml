@@ -17,10 +17,10 @@ concurrency: county-data
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     env:
       # A push only re-checks a few counties; the weekly run does every county.
-      COUNTIES: ${{ github.event_name == 'push' && 'Dakota,Washington,St. Louis,Otter Tail,Sherburne,Crow Wing' || inputs.counties || 'all' }}
+      COUNTIES: ${{ github.event_name == 'push' && 'Hennepin,Clay' || inputs.counties || 'all' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

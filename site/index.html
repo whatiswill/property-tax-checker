@@ -384,10 +384,11 @@ function setReview(countySlug,countyName){
 async function loadIndex(){
   try{
     index=await getJSON('data/index.json');buckets=index.find_buckets||1000;
-    const names=index.counties.map(c=>c.name);
+    /* A county marked partial covers only the cities listed, so it stays in the "not listed" choices. */
+    const names=index.counties.map(c=>c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.name),full=index.counties.filter(c=>!c.partial).map(c=>c.name);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
     $('mode').textContent=`Covers ${names.slice(0,-1).join(', ')} and ${names[names.length-1]} counties. Updated ${when}.`;
-    $('otherCounty').insertAdjacentHTML('beforeend',MN.filter(n=>!names.includes(n)).map(n=>`<option>${esc(n)}</option>`).join(''));
+    $('otherCounty').insertAdjacentHTML('beforeend',MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join(''));
   }catch{
     $('mode').textContent='County data did not load.';
     $('err').textContent='We could not load the county data. Please check your connection and refresh the page.';
