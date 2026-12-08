@@ -13,6 +13,234 @@
  ],
  "counties": [
   {
+   "name": "Anoka",
+   "slug": "anoka",
+   "cities": [
+    {
+     "name": "Andover",
+     "file": "andover.json",
+     "homes": 11207
+    },
+    {
+     "name": "Anoka",
+     "file": "anoka.json",
+     "homes": 4719
+    },
+    {
+     "name": "Bethel",
+     "file": "bethel.json",
+     "homes": 180
+    },
+    {
+     "name": "Blaine",
+     "file": "blaine.json",
+     "homes": 23356
+    },
+    {
+     "name": "Centerville",
+     "file": "centerville.json",
+     "homes": 1397
+    },
+    {
+     "name": "Circle Pines",
+     "file": "circle-pines.json",
+     "homes": 1869
+    },
+    {
+     "name": "Columbia Heights",
+     "file": "columbia-heights.json",
+     "homes": 6474
+    },
+    {
+     "name": "Columbus",
+     "file": "columbus.json",
+     "homes": 1554
+    },
+    {
+     "name": "Coon Rapids",
+     "file": "coon-rapids.json",
+     "homes": 20317
+    },
+    {
+     "name": "East Bethel",
+     "file": "east-bethel.json",
+     "homes": 4182
+    },
+    {
+     "name": "Fridley",
+     "file": "fridley.json",
+     "homes": 7850
+    },
+    {
+     "name": "Ham Lake",
+     "file": "ham-lake.json",
+     "homes": 5621
+    },
+    {
+     "name": "Hilltop",
+     "file": "hilltop.json",
+     "homes": 30
+    },
+    {
+     "name": "Lexington",
+     "file": "lexington.json",
+     "homes": 533
+    },
+    {
+     "name": "Lino Lakes",
+     "file": "lino-lakes.json",
+     "homes": 7698
+    },
+    {
+     "name": "Linwood Township",
+     "file": "linwood-township.json",
+     "homes": 2034
+    },
+    {
+     "name": "Nowthen",
+     "file": "nowthen.json",
+     "homes": 1469
+    },
+    {
+     "name": "Oak Grove",
+     "file": "oak-grove.json",
+     "homes": 3305
+    },
+    {
+     "name": "Ramsey",
+     "file": "ramsey.json",
+     "homes": 10034
+    },
+    {
+     "name": "Saint Francis",
+     "file": "saint-francis.json",
+     "homes": 2559
+    },
+    {
+     "name": "Spring Lake Park",
+     "file": "spring-lake-park.json",
+     "homes": 1992
+    }
+   ],
+   "homes": 120062,
+   "with_size": 0.986,
+   "with_sale": 0.619
+  },
+  {
+   "name": "Carver",
+   "slug": "carver",
+   "cities": [
+    {
+     "name": "Benton Township",
+     "file": "benton-township.json",
+     "homes": 186
+    },
+    {
+     "name": "Camden Township",
+     "file": "camden-township.json",
+     "homes": 232
+    },
+    {
+     "name": "Carver",
+     "file": "carver.json",
+     "homes": 2417
+    },
+    {
+     "name": "Chanhassen",
+     "file": "chanhassen.json",
+     "homes": 9234
+    },
+    {
+     "name": "Chaska",
+     "file": "chaska.json",
+     "homes": 8525
+    },
+    {
+     "name": "Cologne",
+     "file": "cologne.json",
+     "homes": 777
+    },
+    {
+     "name": "Dahlgren Township",
+     "file": "dahlgren-township.json",
+     "homes": 402
+    },
+    {
+     "name": "Hamburg",
+     "file": "hamburg.json",
+     "homes": 193
+    },
+    {
+     "name": "Hancock Township",
+     "file": "hancock-township.json",
+     "homes": 67
+    },
+    {
+     "name": "Hollywood Township",
+     "file": "hollywood-township.json",
+     "homes": 240
+    },
+    {
+     "name": "Laketown Township",
+     "file": "laketown-township.json",
+     "homes": 539
+    },
+    {
+     "name": "Mayer",
+     "file": "mayer.json",
+     "homes": 861
+    },
+    {
+     "name": "New Germany",
+     "file": "new-germany.json",
+     "homes": 162
+    },
+    {
+     "name": "Norwood Young America",
+     "file": "norwood-young-america.json",
+     "homes": 1271
+    },
+    {
+     "name": "San Francisco Township",
+     "file": "san-francisco-township.json",
+     "homes": 279
+    },
+    {
+     "name": "Victoria",
+     "file": "victoria.json",
+     "homes": 4567
+    },
+    {
+     "name": "Waconia",
+     "file": "waconia.json",
+     "homes": 4789
+    },
+    {
+     "name": "Waconia Township",
+     "file": "waconia-township.json",
+     "homes": 338
+    },
+    {
+     "name": "Watertown",
+     "file": "watertown.json",
+     "homes": 1521
+    },
+    {
+     "name": "Watertown Township",
+     "file": "watertown-township.json",
+     "homes": 357
+    },
+    {
+     "name": "Young America Township",
+     "file": "young-america-township.json",
+     "homes": 179
+    }
+   ],
+   "homes": 38453,
+   "with_size": 0.966,
+   "with_sale": 0.898
+  },
+  {
    "name": "Dakota",
    "slug": "dakota",
    "cities": [
@@ -190,9 +418,370 @@
    "homes": 128487,
    "with_size": 0.973,
    "with_sale": 0.671
+  },
+  {
+   "name": "Ramsey",
+   "slug": "ramsey",
+   "cities": [
+    {
+     "name": "Arden Hills",
+     "file": "arden-hills.json",
+     "homes": 2755
+    },
+    {
+     "name": "Falcon Heights",
+     "file": "falcon-heights.json",
+     "homes": 1294
+    },
+    {
+     "name": "Gem Lake",
+     "file": "gem-lake.json",
+     "homes": 208
+    },
+    {
+     "name": "Lauderdale",
+     "file": "lauderdale.json",
+     "homes": 650
+    },
+    {
+     "name": "Little Canada",
+     "file": "little-canada.json",
+     "homes": 3084
+    },
+    {
+     "name": "Maplewood",
+     "file": "maplewood.json",
+     "homes": 11824
+    },
+    {
+     "name": "Mounds View",
+     "file": "mounds-view.json",
+     "homes": 3593
+    },
+    {
+     "name": "New Brighton",
+     "file": "new-brighton.json",
+     "homes": 6642
+    },
+    {
+     "name": "North Oaks",
+     "file": "north-oaks.json",
+     "homes": 1966
+    },
+    {
+     "name": "North Saint Paul",
+     "file": "north-saint-paul.json",
+     "homes": 3746
+    },
+    {
+     "name": "Roseville",
+     "file": "roseville.json",
+     "homes": 11225
+    },
+    {
+     "name": "Saint Anthony",
+     "file": "saint-anthony.json",
+     "homes": 607
+    },
+    {
+     "name": "Saint Paul",
+     "file": "saint-paul.json",
+     "homes": 71204
+    },
+    {
+     "name": "Shoreview",
+     "file": "shoreview.json",
+     "homes": 9712
+    },
+    {
+     "name": "Spring Lake Park",
+     "file": "spring-lake-park.json",
+     "homes": 69
+    },
+    {
+     "name": "Vadnais Heights",
+     "file": "vadnais-heights.json",
+     "homes": 4673
+    },
+    {
+     "name": "White Bear Lake",
+     "file": "white-bear-lake.json",
+     "homes": 7661
+    },
+    {
+     "name": "White Bear Township",
+     "file": "white-bear-township.json",
+     "homes": 4452
+    }
+   ],
+   "homes": 146866,
+   "with_size": 0.99,
+   "with_sale": 0.775
+  },
+  {
+   "name": "Scott",
+   "slug": "scott",
+   "cities": [
+    {
+     "name": "Belle Plaine",
+     "file": "belle-plaine.json",
+     "homes": 2353
+    },
+    {
+     "name": "Belle Plaine Township",
+     "file": "belle-plaine-township.json",
+     "homes": 212
+    },
+    {
+     "name": "Blakeley Township",
+     "file": "blakeley-township.json",
+     "homes": 110
+    },
+    {
+     "name": "Cedar Lake Township",
+     "file": "cedar-lake-township.json",
+     "homes": 1001
+    },
+    {
+     "name": "Credit River",
+     "file": "credit-river.json",
+     "homes": 1965
+    },
+    {
+     "name": "Elko New Market",
+     "file": "elko-new-market.json",
+     "homes": 1750
+    },
+    {
+     "name": "Helena Township",
+     "file": "helena-township.json",
+     "homes": 553
+    },
+    {
+     "name": "Jackson Township",
+     "file": "jackson-township.json",
+     "homes": 206
+    },
+    {
+     "name": "Jordan",
+     "file": "jordan.json",
+     "homes": 1956
+    },
+    {
+     "name": "Louisville Township",
+     "file": "louisville-township.json",
+     "homes": 415
+    },
+    {
+     "name": "New Market Township",
+     "file": "new-market-township.json",
+     "homes": 1195
+    },
+    {
+     "name": "New Prague",
+     "file": "new-prague.json",
+     "homes": 1507
+    },
+    {
+     "name": "Prior Lake",
+     "file": "prior-lake.json",
+     "homes": 9855
+    },
+    {
+     "name": "Saint Lawrence Township",
+     "file": "saint-lawrence-township.json",
+     "homes": 151
+    },
+    {
+     "name": "Sand Creek Township",
+     "file": "sand-creek-township.json",
+     "homes": 404
+    },
+    {
+     "name": "Savage",
+     "file": "savage.json",
+     "homes": 10329
+    },
+    {
+     "name": "Shakopee",
+     "file": "shakopee.json",
+     "homes": 13702
+    },
+    {
+     "name": "Spring Lake Township",
+     "file": "spring-lake-township.json",
+     "homes": 1323
+    }
+   ],
+   "homes": 50934,
+   "with_size": 0.962,
+   "with_sale": 0.908
+  },
+  {
+   "name": "St. Louis",
+   "slug": "st.-louis",
+   "cities": [],
+   "homes": 83961,
+   "with_size": 0.879,
+   "with_sale": 0.729
+  },
+  {
+   "name": "Wabasha",
+   "slug": "wabasha",
+   "cities": [
+    {
+     "name": "Bellechester",
+     "file": "bellechester.json",
+     "homes": 18
+    },
+    {
+     "name": "Chester Township",
+     "file": "chester-township.json",
+     "homes": 68
+    },
+    {
+     "name": "Elgin",
+     "file": "elgin.json",
+     "homes": 396
+    },
+    {
+     "name": "Elgin Township",
+     "file": "elgin-township.json",
+     "homes": 186
+    },
+    {
+     "name": "Gillford Township",
+     "file": "gillford-township.json",
+     "homes": 92
+    },
+    {
+     "name": "Glasgow Township",
+     "file": "glasgow-township.json",
+     "homes": 48
+    },
+    {
+     "name": "Greenfield Township",
+     "file": "greenfield-township.json",
+     "homes": 741
+    },
+    {
+     "name": "Hammond",
+     "file": "hammond.json",
+     "homes": 51
+    },
+    {
+     "name": "Highland Township",
+     "file": "highland-township.json",
+     "homes": 76
+    },
+    {
+     "name": "Hyde Park Township",
+     "file": "hyde-park-township.json",
+     "homes": 65
+    },
+    {
+     "name": "Kellogg",
+     "file": "kellogg.json",
+     "homes": 203
+    },
+    {
+     "name": "Lake City",
+     "file": "lake-city.json",
+     "homes": 1906
+    },
+    {
+     "name": "Lake Township",
+     "file": "lake-township.json",
+     "homes": 159
+    },
+    {
+     "name": "Mazeppa",
+     "file": "mazeppa.json",
+     "homes": 325
+    },
+    {
+     "name": "Mazeppa Township",
+     "file": "mazeppa-township.json",
+     "homes": 232
+    },
+    {
+     "name": "Millville",
+     "file": "millville.json",
+     "homes": 66
+    },
+    {
+     "name": "Minneiska",
+     "file": "minneiska.json",
+     "homes": 31
+    },
+    {
+     "name": "Minneiska Township",
+     "file": "minneiska-township.json",
+     "homes": 108
+    },
+    {
+     "name": "Mount Pleasant Township",
+     "file": "mount-pleasant-township.json",
+     "homes": 84
+    },
+    {
+     "name": "Oakwood Township",
+     "file": "oakwood-township.json",
+     "homes": 64
+    },
+    {
+     "name": "Pepin Township",
+     "file": "pepin-township.json",
+     "homes": 186
+    },
+    {
+     "name": "Plainview",
+     "file": "plainview.json",
+     "homes": 1160
+    },
+    {
+     "name": "Plainview Township",
+     "file": "plainview-township.json",
+     "homes": 71
+    },
+    {
+     "name": "Wabasha",
+     "file": "wabasha.json",
+     "homes": 1101
+    },
+    {
+     "name": "Watopa Township",
+     "file": "watopa-township.json",
+     "homes": 51
+    },
+    {
+     "name": "West Albany Township",
+     "file": "west-albany-township.json",
+     "homes": 83
+    },
+    {
+     "name": "Zumbro Falls",
+     "file": "zumbro-falls.json",
+     "homes": 76
+    },
+    {
+     "name": "Zumbro Township",
+     "file": "zumbro-township.json",
+     "homes": 228
+    }
+   ],
+   "homes": 8431,
+   "with_size": 0.934,
+   "with_sale": 0.223
   }
  ],
  "skipped": [
+  {
+   "name": "Aitkin",
+   "homes": 14263,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
   {
    "name": "Becker",
    "homes": 12377,
@@ -200,8 +789,308 @@
    "with_sale": 0.0
   },
   {
+   "name": "Benton",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Big Stone",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Carlton",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Cass",
+   "homes": 24651,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Chippewa",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Chisago",
+   "homes": 19860,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
    "name": "Clay",
    "homes": 18847,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Clearwater",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Cook",
+   "homes": 5002,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Crow Wing",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Dodge",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Douglas",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Fillmore",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Grant",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Hennepin",
+   "homes": 288456,
+   "with_size": 0.0,
+   "with_sale": 0.934
+  },
+  {
+   "name": "Houston",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Isanti",
+   "homes": 13982,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Itasca",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Jackson",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Koochiching",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Lac Qui Parle",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Lake Of The Woods",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Lake",
+   "homes": 7589,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Lyon",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Marshall",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Mcleod",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Mille Lacs",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Morrison",
+   "homes": 10095,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Mower",
+   "homes": 13297,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Murray",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Norman",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Olmsted",
+   "homes": 49870,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Otter Tail",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Pennington",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Pipestone",
+   "homes": 3071,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Polk",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Pope",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Red Lake",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Renville",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Rice",
+   "homes": 18872,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Sherburne",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Stearns",
+   "homes": 48316,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Steele",
+   "homes": 11527,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Stevens",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Traverse",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Waseca",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Washington",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Wilkin",
+   "homes": 1527,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Winona",
+   "homes": 14252,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Wright",
+   "homes": 53993,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Yellow Medicine",
+   "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   }
