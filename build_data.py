@@ -53,6 +53,9 @@ def to_int(value) -> int:
 
 def sale_iso(value) -> str:
     """Sale dates come as 'YYYY-MM-DD', 'YYYYMMDD' or a datetime string."""
+    if isinstance(value, (int, float)) and value > 1e11:  # ArcGIS dates are epoch milliseconds
+        from datetime import datetime, timezone
+        return datetime.fromtimestamp(value / 1000, tz=timezone.utc).date().isoformat()
     text = str(value or "").strip()
     m = re.match(r"(\d{4})-?(\d{2})-?(\d{2})", text)
     return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""

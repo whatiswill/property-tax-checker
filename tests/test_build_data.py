@@ -29,6 +29,10 @@ def test_cleans_rows(tmp_path):
     assert homes[0]["city"] == "Moorhead" and homes[0]["sale"] == "2025-08-15"
 
 
+def test_arcgis_epoch_dates():
+    assert build_data.sale_iso(1355443200000) == "2012-12-14"
+
+
 def test_publishes_good_counties_and_skips_thin_ones(tmp_path):
     raw = tmp_path / "raw"
     raw.mkdir()
