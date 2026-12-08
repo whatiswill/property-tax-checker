@@ -204,18 +204,35 @@ function render(you,r,shown,c,cityName,built){
    <p class="foot">${DISCLAIMER}</p>`;
   bind();
 }
+/* Which home, and has it been paid for? Kept in this browser only. */
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 async function load(){
   const q=new URLSearchParams(location.search),fail=t=>{$('msg').innerHTML=t};
+  let want=q.get('county')?{county:q.get('county'),city:q.get('city'),file:q.get('file'),pin:q.get('pin')}:null;
+  const session=q.get('paid'),sample=!!q.get('sample');if(sample)want=null;
+  if(FAC.SELLING){
+    const paid=store.get('fac_paid')||{};
+    if(session&&/^cs_/.test(session)){
+      /* Back from Stripe: the checker saved which home this is before sending the buyer to pay. */
+      want=store.get('fac_packet');
+      if(!want)return fail('Thank you, your payment went through. We could not tell which home it was for on this device. <a href="./">Look up your address again</a> and your packet will open.');
+      paid[want.pin]=session;store.set('fac_paid',paid);history.replaceState(null,'','packet.html');
+    }else if(!want&&!sample){
+      const last=store.get('fac_packet');if(last&&paid[last.pin])want=last;
+    }
+    if(want&&!paid[want.pin])return fail(`The review packet for a home is ${FAC.PRICE}. <a href="./">Check your address</a> to see if it would help, or <a href="packet.html?sample=1">see a sample</a>.`);
+    document.querySelector('.draft').textContent=want?'Your packet · saved on this device':'Sample packet · made-up homes';
+  }
   let homes,c,cityName,built,you;
   try{
-    if(q.get('county')){
+    if(want){
       const index=await (await fetch('data/index.json')).json();built=index.built;
-      c=index.counties.find(x=>x.slug===q.get('county'));const city=c&&c.cities.find(x=>x.name===q.get('city'));
+      c=index.counties.find(x=>x.slug===want.county);const city=c&&c.cities.find(x=>x.file===want.file||x.name===want.city);
       if(!city)return fail('We could not find that county and city. <a href="./">Start from the checker</a>.');
       cityName=city.name;homes=(await (await fetch(`data/${c.slug}/${city.file}`)).json()).map(toHome);
-      you=homes.find(h=>String(h.pin)===q.get('pin'));
+      you=homes.find(h=>String(h.pin)===String(want.pin));
     }else{
-      /* No address given: show the made-up demo home so the packet can be previewed. */
+      /* No home given: show the made-up demo home as a sample. */
       c={name:'Demo',slug:'demo'};cityName='Demo City';built='demo data';homes=demoCity().map(toHome);you=homes.find(h=>h.addr==='14 DEMO PINE CT');
     }
   }catch{return fail('We could not load the county data. Please try again in a minute.')}
