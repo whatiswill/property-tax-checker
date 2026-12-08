@@ -101,19 +101,22 @@ tr.you td{font-weight:600;color:var(--ink);background:var(--brand-soft)}
 
 /* How it works */
 .steps3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;counter-reset:s;list-style:none;padding:0;margin:0}
-.steps3 li{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:#fff;counter-increment:s}
-.steps3 li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:15px;margin-bottom:12px}
+.steps3 li{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 20px;background:#fff;counter-increment:s;box-shadow:0 1px 2px rgb(15 28 43/.04)}
+.steps3 li::before{content:"0" counter(s);display:inline-grid;place-items:center;min-width:42px;height:34px;padding:0 8px;border-radius:8px;background:var(--brand);color:#fff;font-weight:700;font-size:15px;margin-bottom:14px;letter-spacing:.02em}
+.steps3 .ic{position:absolute;top:20px;right:20px;width:34px;height:34px;color:var(--brand)}
 .steps3 p{margin:6px 0 0;font-size:15px;color:var(--mute)}
 
 /* What to do + sign-up */
 .tint{background:var(--tint);border-block:1px solid var(--line)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 ol.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:t}
 ol.steps li{position:relative;padding:0 0 18px 46px;counter-increment:t}
 ol.steps li::before{content:counter(t);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
 ol.steps li:not(:last-child)::after{content:"";position:absolute;left:14.5px;top:34px;bottom:4px;width:1px;background:#cbd5e1}
 ol.steps b{color:var(--ink);font-weight:600}
-.signup{background:var(--navy);color:#fff;border-radius:16px;padding:26px;align-self:start;box-shadow:var(--shadow)}
+.narrow{max-width:780px}
+.remind-band{padding:48px 0}
+.signup{background:var(--navy);color:#fff;border-radius:16px;padding:26px;box-shadow:var(--shadow);display:grid;gap:4px 40px;grid-template-columns:minmax(0,1fr)}
+.signup .copy p{margin-bottom:0}.signup form{margin-top:16px}
 .signup h2{color:#fff;font-size:22px}
 .signup p{color:#c8d6e8;margin:10px 0 18px}
 .signup form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -135,16 +138,22 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
  form.ask{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end}
  .nums{grid-template-columns:repeat(4,minmax(0,1fr))}
  .steps3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
- .cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
  .signup form{grid-template-columns:minmax(0,1fr) auto}
+ .signup{padding:36px 40px}
+ .hero .wrap{text-align:center}.hero .lede{margin-inline:auto}.hero .checks{justify-content:center}
 }
 @media(min-width:960px){
+ .signup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.signup form{margin-top:0}
  .top{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
  .verdict{border-bottom:0;border-right:1px solid var(--line)}
  .nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media(max-width:719px){
  .nav nav{display:none}
+ .hero{background:linear-gradient(180deg,#eaf1fb 0,#f5f8fc 100%);color:var(--body);border-bottom:1px solid var(--line)}
+ .hero h1{color:var(--ink)}.hero .lede{color:var(--body)}.hero .eyebrow{background:#fff;color:var(--brand);border:1px solid #d6e3f8}
+ .hero .checks{color:var(--ink)}.hero .checks svg{color:var(--ok)}
+ .askcard{box-shadow:0 1px 2px rgb(15 28 43/.06),0 10px 30px rgb(15 28 43/.10)}
  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-weight:600;color:var(--ink);margin-bottom:4px}.stack td:first-child::before{content:none}
 }
 @media(prefers-reduced-motion:no-preference){#result .card{animation:rise .35s ease-out}@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}}
@@ -153,6 +162,9 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".1"/><path d="M8 15.5 16 9l8 6.5V24H8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.5 18.5 2.6 2.6 4.8-5" fill="none" stroke="#63d0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" fill-opacity=".18"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+ <symbol id="i-homes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21V11l5-4 5 4v10z"/><path d="M12 21V8.5L17 4.5l5 4V21z"/><path d="M1 21h22M6 21v-4h2v4M16 21v-4h2v4"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="4.5" y="12" width="3.2" height="9" rx=".6"/><rect x="10.4" y="8" width="3.2" height="13" rx=".6"/><rect x="16.3" y="4" width="3.2" height="17" rx=".6" fill="currentColor" fill-opacity=".2"/></symbol>
 </defs></svg>
 
 <header class="nav"><div class="wrap">
@@ -210,14 +222,13 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
 <section class="band" id="how"><div class="wrap">
   <div class="sec-head"><h2>How it works</h2><p>A plain comparison you can explain to your assessor, built only from public county records.</p></div>
   <ol class="steps3">
-    <li><h3>Find your home</h3><p>We look up your address in your county's public property records.</p></li>
-    <li><h3>Compare with neighbors</h3><p>We line you up against the 25 nearest homes of the same type, size and age.</p></li>
-    <li><h3>See where you stand</h3><p>You see your county value per square foot next to theirs, and the rough tax difference.</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><h3>Find your home</h3><p>We look up your address in your county's public property records.</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-homes"/></svg><h3>Compare with neighbors</h3><p>We line you up against the 25 nearest homes of the same type, size and age.</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg><h3>See where you stand</h3><p>You see your county value per square foot next to theirs, and the rough tax difference.</p></li>
   </ol>
 </div></section>
 
-<section class="band tint" id="next"><div class="wrap cols">
-  <div>
+<section class="band tint" id="next"><div class="wrap narrow">
     <h2>What to do if yours looks high</h2>
     <ol class="steps">
       <li><b>Watch for your 2027 valuation notice this spring, usually in March.</b> It shows the value for taxes paid in 2028.</li>
@@ -225,12 +236,15 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
       <li><b>Still too high?</b> Go to your city or township's board of appeal (or the county's open book meeting) in April or May, then the county board in June. Each step needs the one before it.</li>
       <li><b>Taxes you pay in 2027</b> can only be changed through the Minnesota Tax Court, by April 30, 2027. Homesteads can use its simpler small claims division.</li>
     </ol>
-  </div>
+</div></section>
+
+<section class="band remind-band"><div class="wrap">
   <div class="signup" id="remind">
-    <h2>Get a reminder when notices arrive</h2>
-    <p>One email in March when 2027 notices land, with a free checklist for asking the county to take a second look. No spam, unsubscribe any time.</p>
+    <div class="copy"><h2>Get a reminder when notices arrive</h2>
+    <p>One email in March when 2027 notices land, with a free checklist for asking the county to take a second look. No spam, unsubscribe any time.</p></div>
+    <div>
     <form id="signup"><input type="email" id="email" placeholder="you@example.com" required aria-label="Email address"><button type="submit">Remind me</button></form>
-    <p class="note" id="signupNote">In this preview, sign-ups are not saved.</p>
+    <p class="note" id="signupNote">In this preview, sign-ups are not saved.</p></div>
   </div>
 </div></section>
 </main>
