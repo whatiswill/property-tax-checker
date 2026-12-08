@@ -36,6 +36,7 @@ FIELDS = {
     "sale_date": "SALE_DATE",
     "sale_value": "SALE_VALUE",
     "homestead": "HOMESTEAD",
+    "full": "ADDR_FULL",
     "lat": "LAT",
     "lon": "LON",
 }
@@ -100,6 +101,9 @@ def clean_home(r: dict) -> dict | None:
     if emv < 20_000 or not num or not r.get("street"):
         return None
     street = " ".join(str(r[p]).strip() for p in ("pre", "street", "suffix", "post_dir") if r.get(p) and str(r[p]).strip())
+    full = re.match(r"\s*(\d+)\s+(\S.*)", str(r.get("full") or ""))
+    if full and int(full.group(1)) == num:
+        street = " ".join(full.group(2).split())
     return {
         "pin": str(r.get("pin") or ""),
         "addr": f"{num} {street}".upper(),
@@ -133,55 +137,70 @@ def addr_key(text) -> str:
     return " ".join([str(int(words[0]))] + sorted(words[1:]))
 
 
-def load_extra(path: Path) -> dict:
-    """Home sizes a city publishes itself: {(CITY, address key): (sq ft, year built, value or 0)}.
+def pin_key(value) -> str:
+    """'03.0525.000' and '030525000' -> the same key."""
+    return re.sub(r"[^0-9A-Z]", "", str(value or "").upper())
 
-    An address that appears twice (condo units, two houses on a lot) is left out.
+
+def load_extra(path: Path) -> dict:
+    """Home facts a city or county publishes itself, keyed by ("PIN", parcel number) or
+    (CITY, address key). Each value is the source row.
+
+    A key that appears twice (condo units, two houses on a lot) is left out.
     """
-    sizes: dict = {}
+    found: dict = {}
     if not path.exists():
-        return sizes
+        return found
     for line in path.read_text().splitlines():
         if not line.strip():
             continue
         r = json.loads(line)
-        key = (str(r.get("CITY") or "").upper(), addr_key(r.get("ADDR")))
+        key = ("PIN", pin_key(r["PIN"])) if r.get("PIN") else (str(r.get("CITY") or "").upper(), addr_key(r.get("ADDR")))
         if key[1]:
-            sizes[key] = None if key in sizes else (to_int(r.get("FIN_SQ_FT")), to_int(r.get("YEAR_BUILT")),
-                                                         to_int(r.get("EMV_TOTAL")))
-    return {k: v for k, v in sizes.items() if v}
+            found[key] = None if key in found else r
+    return {k: v for k, v in found.items() if v}
 
 
 DIRECTIONS = {"N", "S", "E", "W", "NE", "NW", "SE", "SW"}
 
 
 def fill_size(raw: dict, extra: dict) -> None:
-    """Where the county row has no home size, take it from the city's own table (matched on address).
+    """Where the state row has no home size, take it from the local source: by parcel number
+    when the source has one, otherwise by address.
 
     Units in a shared building are left alone: the city's row at that address may be the whole building.
     """
-    if not extra or to_int(raw.get("FIN_SQ_FT")) > 0 or str(raw.get("SUB_ID1") or "").strip():
+    if not extra or to_int(raw.get("FIN_SQ_FT")) > 0:
         return
-    addr = " ".join(str(raw.get(k) or "") for k in ("ANUMBER", "ST_PRE_DIR", "ST_NAME", "ST_POS_TYP", "ST_POS_DIR"))
-    key = addr_key(addr)
-    if not key:
-        return
-    # Some city tables leave the quadrant off ("2959 LINCOLN ST" for Lincoln St NE). Accept that
-    # looser match only when both sources agree on the year the house was built.
-    loose = " ".join(w for w in key.split() if w not in DIRECTIONS)
     year = to_int(raw.get("YEAR_BUILT"))
-    for city in (raw.get("CTU_NAME"), raw.get("POSTCOMM")):
-        city = str(city or "").strip().upper()
-        hit = extra.get((city, key))
-        if not hit and loose != key:
-            hit = extra.get((city, loose))
-            hit = hit if hit and year and hit[1] == year else None
-        if hit:
-            raw["FIN_SQ_FT"] = hit[0]
-            raw["YEAR_BUILT"] = year or hit[1]
-            if hit[2]:  # the city assesses its own homes; its value is the current one
-                raw["EMV_TOTAL"] = hit[2]
-            return
+    hit = extra.get(("PIN", pin_key(raw.get("COUNTY_PIN"))))
+    if not hit and not str(raw.get("SUB_ID1") or "").strip():
+        addr = " ".join(str(raw.get(k) or "") for k in ("ANUMBER", "ST_PRE_DIR", "ST_NAME", "ST_POS_TYP", "ST_POS_DIR"))
+        key = addr_key(addr)
+        # Some city tables leave the quadrant off ("2959 LINCOLN ST" for Lincoln St NE). Accept that
+        # looser match only when both sources agree on the year the house was built.
+        loose = " ".join(w for w in key.split() if w not in DIRECTIONS)
+        for city in (raw.get("CTU_NAME"), raw.get("POSTCOMM")) if key else ():
+            city = str(city or "").strip().upper()
+            hit = extra.get((city, key))
+            if not hit and loose != key:
+                hit = extra.get((city, loose))
+                hit = hit if hit and year and to_int(hit.get("YEAR_BUILT")) == year else None
+            if hit:
+                break
+    if not hit:
+        return
+    raw["FIN_SQ_FT"] = to_int(hit.get("FIN_SQ_FT"))
+    raw["YEAR_BUILT"] = year or to_int(hit.get("YEAR_BUILT"))
+    if to_int(hit.get("EMV_TOTAL")):  # the source's own current value
+        raw["EMV_TOTAL"] = hit["EMV_TOTAL"]
+    if hit.get("SALE_DATE") and not raw.get("SALE_VALUE"):
+        raw["SALE_DATE"], raw["SALE_VALUE"] = hit["SALE_DATE"], hit.get("SALE_VALUE")
+    for k in ("CTU_NAME", "DWELL_TYPE", "TOTAL_TAX"):
+        if hit.get(k) and not raw.get(k):
+            raw[k] = hit[k]
+    if hit.get("PIN") and hit.get("ADDR"):  # the county's own spelling of the address
+        raw["ADDR_FULL"] = hit["ADDR"]
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -255,6 +274,15 @@ def write_county(homes: list[dict], out: Path) -> list[dict]:
         if sized(h) and h["city"]:
             by_city.setdefault(h["city"], []).append(h)
     cities = []
+    # A handful of homes under a misspelt city ("Detoit Lakes") join the city they meant.
+    import difflib
+    big = [c for c, rows in by_city.items() if len(rows) >= 50]
+    for city in [c for c, rows in by_city.items() if len(rows) < 5]:
+        near = difflib.get_close_matches(city, big, n=1, cutoff=0.85)
+        if near:
+            for h in by_city.pop(city):
+                h["city"] = near[0]
+                by_city[near[0]].append(h)
     for city, rows in sorted(by_city.items()):
         rows.sort(key=lambda h: h["addr"])
         (out / f"{slug(city)}.json").write_text(json.dumps([[h[k] for k in ROW] for h in rows], separators=(",", ":")))
