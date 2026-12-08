@@ -243,6 +243,21 @@
    "with_sale": 0.898
   },
   {
+   "name": "Clay",
+   "slug": "clay",
+   "cities": [
+    {
+     "name": "Moorhead",
+     "file": "moorhead.json",
+     "homes": 11453
+    }
+   ],
+   "homes": 19343,
+   "with_size": 0.592,
+   "with_sale": 0.0,
+   "partial": true
+  },
+  {
    "name": "Dakota",
    "slug": "dakota",
    "cities": [
@@ -420,6 +435,21 @@
    "homes": 128487,
    "with_size": 0.973,
    "with_sale": 0.671
+  },
+  {
+   "name": "Hennepin",
+   "slug": "hennepin",
+   "cities": [
+    {
+     "name": "Minneapolis",
+     "file": "minneapolis.json",
+     "homes": 76065
+    }
+   ],
+   "homes": 369184,
+   "with_size": 0.206,
+   "with_sale": 0.931,
+   "partial": true
   },
   {
    "name": "Ramsey",
@@ -1260,12 +1290,6 @@
    "with_sale": 0.0
   },
   {
-   "name": "Clay",
-   "homes": 18847,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
    "name": "Clearwater",
    "homes": 0,
    "with_size": 0.0,
@@ -1300,12 +1324,6 @@
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
-  },
-  {
-   "name": "Hennepin",
-   "homes": 288456,
-   "with_size": 0.0,
-   "with_sale": 0.934
   },
   {
    "name": "Houston",

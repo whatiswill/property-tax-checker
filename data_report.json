@@ -101,6 +101,56 @@
   "with_sale": 0.898,
   "with_size": 0.965
  },
+ "clay": {
+  "filled": {
+   "ANUMBER": 0.8,
+   "CTU_NAME": 0.96,
+   "EMV_TOTAL": 0.96,
+   "LAT": 1.0,
+   "POSTCOMM": 0.81,
+   "ST_NAME": 0.81,
+   "YEAR_BUILT": 0.24,
+   "ZIP": 0.81
+  },
+  "homes": 19343,
+  "rows": 31478,
+  "useclass_top": [
+   [
+    "100 Res 1 Unit",
+    18459
+   ],
+   [
+    "200 Agricultural",
+    4375
+   ],
+   [
+    "",
+    1216
+   ],
+   [
+    "958 Muni Srvc Other",
+    1073
+   ],
+   [
+    "300 Commercial",
+    1071
+   ],
+   [
+    "140 Res V Land",
+    727
+   ],
+   [
+    "200 Agricultural/211 Rural Vacant Land",
+    562
+   ],
+   [
+    "110 Apt 4+ Units",
+    470
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.592
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
@@ -198,6 +248,57 @@
   ],
   "with_sale": 0.671,
   "with_size": 0.973
+ },
+ "hennepin": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 0.95,
+   "LAT": 1.0,
+   "POSTCOMM": 1.0,
+   "SALE_VALUE": 0.87,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.94,
+   "ZIP": 1.0
+  },
+  "homes": 369184,
+  "rows": 447044,
+  "useclass_top": [
+   [
+    "Residential",
+    276191
+   ],
+   [
+    "Condominium (also Market Rate Cooperativ",
+    47254
+   ],
+   [
+    "Townhouse",
+    27941
+   ],
+   [
+    "Condo - Garage/Miscellaneous",
+    14226
+   ],
+   [
+    "Vacant Land - Residential",
+    12765
+   ],
+   [
+    "Double Bungalow",
+    12373
+   ],
+   [
+    "Commercial",
+    11287
+   ],
+   [
+    "Residential Lake Shore",
+    8025
+   ]
+  ],
+  "with_sale": 0.931,
+  "with_size": 0.206
  },
  "otter-tail": {
   "filled": {
