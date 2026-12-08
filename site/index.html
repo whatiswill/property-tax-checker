@@ -507,8 +507,10 @@ function render(you,r,m){
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
   const [cs,file]=m.path.split('/'),offer=FAC.SELLING&&r.verdict!=='fine';$('buy').hidden=!offer;
-  if(offer){$('buyPrice').textContent=FAC.PRICE;$('buyBtn').href=FAC.BUY_URL;
-    $('buyBtn').onclick=()=>{try{localStorage.setItem('fac_packet',JSON.stringify({county:cs,file,pin:String(you.pin)}))}catch{}}}
+  if(offer){$('buyPrice').textContent=FAC.PRICE;
+    /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
+    const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref}
   setReview(m.path.split('/')[0],m.county);
   $('result').style.display='block';drawStrip(r);
 }
