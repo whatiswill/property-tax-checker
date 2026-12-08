@@ -1,0 +1,45 @@
+name: probe-fields
+# Temporary: runs only on this working branch, never on main.
+on:
+  push:
+    branches: [claude/project-thread-00cjnp]
+    paths: [.github/workflows/probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, re, urllib.parse, urllib.request
+          def get(url, params=None):
+              if params: url += "?" + urllib.parse.urlencode(params)
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "parcel data probe"}), timeout=40) as r:
+                      return json.load(r)
+              except Exception as e:
+                  return {"error": str(e)[:80]}
+          SIZE = re.compile(r"sq|sf|area|living|fin|gla|bldg|build|year|yr|emv|value|mkt|sale|addr|zip|city", re.I)
+          QUERIES = ["Minneapolis assessing parcel data", "Minneapolis assessor parcels", "Hennepin County parcels",
+                     "Olmsted County parcels", "Rochester Minnesota parcels", "Stearns County parcels",
+                     "Wright County Minnesota parcels", "Clay County Minnesota parcels", "Moorhead parcels",
+                     "Becker County Minnesota parcels", "Sherburne County parcels", "Chisago County parcels",
+                     "Rice County Minnesota parcels", "Crow Wing County parcels", "Otter Tail County parcels",
+                     "St. Cloud Minnesota parcels", "Minnesota CAMA residential building", "Minnesota assessor residential characteristics"]
+          seen = set()
+          for q in QUERIES:
+              d = get("https://www.arcgis.com/sharing/rest/search", {"q": q + ' type:"Feature Service"', "f": "json", "num": 12})
+              print("Q", q, d.get("total", d.get("error")))
+              for it in d.get("results", []):
+                  url = it.get("url")
+                  if not url or url in seen: continue
+                  seen.add(url)
+                  root = get(url, {"f": "json"})
+                  layers = (root.get("layers") or []) + (root.get("tables") or [])
+                  for ly in layers[:4]:
+                      info = get(f"{url}/{ly['id']}", {"f": "json"})
+                      names = [f["name"] for f in info.get("fields") or []]
+                      if not any(re.search(r"sq_?f|sqft|living|fin_|gla|area", n, re.I) for n in names): continue
+                      cnt = get(f"{url}/{ly['id']}/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count")
+                      print("HIT", json.dumps({"title": it.get("title"), "owner": it.get("owner"), "url": f"{url}/{ly['id']}", "layer": ly.get("name"), "count": cnt, "fields": [n for n in names if SIZE.search(n)][:60]}))
+          PY
