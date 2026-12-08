@@ -36,29 +36,40 @@ jobs:
                   if any(SIZE.search(n) for n in names):
                       cnt = get(lu + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count")
                       print("HIT", json.dumps({"title": title, "owner": owner, "url": lu, "layer": info.get("name"), "count": cnt, "fields": [n for n in names if KEEP.search(n)][:50]}))
-          # 1. ArcGIS Online search, any service type
-          for q in ["Becker County parcels", "Becker County Minnesota", "Detroit Lakes parcels", "Detroit Lakes Minnesota", "Becker County assessor",
-                    "Becker County tax parcel", "Lake Park Minnesota parcels", "Frazee parcels"]:
-              d = get("https://www.arcgis.com/sharing/rest/search", {"q": q + ' (type:"Feature Service" OR type:"Map Service")', "f": "json", "num": 30})
-              print("Q", q, d.get("total", d.get("error")))
-              for it in d.get("results", []):
-                  print("  ITEM", it.get("title"), "|", it.get("owner"), "|", it.get("url"))
-                  scan(it.get("url"), it.get("title"), it.get("owner"))
-          # 2. Guessed county and city servers
-          for base in ["https://gis.co.becker.mn.us/arcgis/rest/services", "https://gis.co.becker.mn.us/server/rest/services",
-                       "https://maps.co.becker.mn.us/arcgis/rest/services", "https://beckercountygis.co.becker.mn.us/arcgis/rest/services",
-                       "https://gis.co.becker.mn.us/arcgisweb/rest/services", "https://www.co.becker.mn.us/arcgis/rest/services",
-                       "https://gis.cityofdetroitlakes.com/arcgis/rest/services", "https://gis.ci.detroit-lakes.mn.us/arcgis/rest/services"]:
-              d = get(base, {"f": "json"}, 15)
-              print("SERVER", base, "folders", d.get("folders"), "services", [s["name"] + "/" + s["type"] for s in d.get("services", [])][:40], d.get("error"))
-              todo = [(base, s) for s in d.get("services", [])]
+          def show(lu):
+              info = get(lu, {"f": "json"})
+              names = [f["name"] for f in info.get("fields") or [] if not re.search(r"own|taxpayer|tp_?name|mail|buyer|seller|grant|tax_add|tax_name", f["name"], re.I)]
+              cnt = get(lu + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}, 60).get("count")
+              print("LAYER", lu, "|", info.get("name"), "| count", cnt, "| err", info.get("error"))
+              print("  FIELDS", ",".join(names))
+              d = get(lu + "/query", {"where": "1=1", "outFields": ",".join(names) or "*", "returnGeometry": "false", "resultOffset": 3000, "resultRecordCount": 600, "f": "json"}, 90)
+              rows = [f["attributes"] for f in d.get("features", [])]
+              if not rows: print("  NOROWS", str(d)[:200]); return
+              n = len(rows)
+              print("  FILL", json.dumps({k: round(sum(1 for r in rows if r.get(k) not in (None, "", 0, "0", " ")) / n, 2) for k in names if any(r.get(k) not in (None, "", 0, "0", " ") for r in rows)}))
+              for r in rows[:2] + rows[300:302]: print("  ROW", json.dumps({k: v for k, v in r.items() if v not in (None, "", " ")})[:1500])
+          def walk(base):
+              d = get(base, {"f": "json"}, 20)
+              print("SERVER", base, "folders", d.get("folders"), "services", [s["name"] + "/" + s["type"] for s in d.get("services", [])], d.get("error"))
+              todo = list(d.get("services", []))
               for fo in d.get("folders") or []:
-                  dd = get(f"{base}/{fo}", {"f": "json"}, 15)
-                  print("  FOLDER", fo, [s["name"] + "/" + s["type"] for s in dd.get("services", [])][:40])
-                  todo += [(base, s) for s in dd.get("services", [])]
-              for b, s in todo:
-                  if s["type"] in ("MapServer", "FeatureServer"): scan(f"{b}/{s['name']}/{s['type']}", s["name"], "server")
-          # 3. Organisations on ArcGIS Online named Becker
-          d = get("https://www.arcgis.com/sharing/rest/search", {"q": 'owner:*becker* (type:"Feature Service")', "f": "json", "num": 50})
-          for it in d.get("results", []): print("  OWNERITEM", it.get("title"), "|", it.get("owner"), "|", it.get("url"))
+                  dd = get(f"{base}/{fo}", {"f": "json"}, 20)
+                  print("  FOLDER", fo, [s["name"] + "/" + s["type"] for s in dd.get("services", [])])
+                  todo += dd.get("services", [])
+              for s in todo:
+                  if s["type"] not in ("MapServer", "FeatureServer"): continue
+                  u = f"{base}/{s['name']}/{s['type']}"
+                  root = get(u, {"f": "json"}, 20)
+                  for ly in (root.get("layers") or []) + (root.get("tables") or []):
+                      info = get(f"{u}/{ly['id']}", {"f": "json"}, 20)
+                      names = [f["name"] for f in info.get("fields") or []]
+                      flag = "SIZE" if any(SIZE.search(n) for n in names) else ""
+                      if flag or re.search(r"parcel|cama|assess|tax|building|dwell|resid|sale", ly.get("name", ""), re.I):
+                          print("  LYR", flag, f"{u}/{ly['id']}", "|", ly.get("name"), "|", ",".join(n for n in names if KEEP.search(n))[:400])
+          walk("https://gis-server.co.becker.mn.us/arcgis/rest/services")
+          show("https://gis-server.co.becker.mn.us/arcgis/rest/services/AGO/TaxParcels/FeatureServer/0")
+          pr = "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_prism_minnesota/FeatureServer"
+          root = get(pr, {"f": "json"}, 60)
+          print("PRISM", root.get("serviceDescription", "")[:1500], [(l["id"], l["name"]) for l in (root.get("layers") or []) + (root.get("tables") or [])], root.get("error"))
+          for l in (root.get("layers") or []) + (root.get("tables") or []): show(f"{pr}/{l['id']}")
           PY
