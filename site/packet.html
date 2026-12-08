@@ -105,7 +105,7 @@ let session=q.get('paid');
 if(session){try{localStorage.setItem('fac_session',session)}catch{}}
 else if(!q.get('sample'))session=get();
 const s=document.createElement('script');
-s.src='api/packet.js?'+(session?'session='+encodeURIComponent(session):'sample=1');
+s.src='api/packet-code?'+(session?'session='+encodeURIComponent(session):'sample=1');
 s.onerror=()=>{document.getElementById('msg').textContent='We could not load your packet. Please reload this page in a minute.'};
 document.body.append(s);
 }

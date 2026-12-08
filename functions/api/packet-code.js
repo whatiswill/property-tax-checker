@@ -1,4 +1,4 @@
-/* Cloudflare Pages Function: GET /api/packet.js
+/* Cloudflare Pages Function: GET /api/packet-code
    Sends the packet code to the browser as a script, in one of two cases:
      ?sample=1          the sample packet (made-up homes), free for anyone
      ?session=cs_...    a real packet, only after Stripe confirms that Checkout Session was paid.
@@ -8,7 +8,7 @@
      STRIPE_KEY     a restricted Stripe key with read access to Checkout Sessions only
      PAYMENT_LINK   optional: the plink_... id of the $39 payment link, to accept only that link
      ALLOW_TEST     optional: "1" lets Stripe test-mode sessions through (previews only) */
-import {packetApp} from '../_packet_app.js';
+import {packetApp} from '../../server/packet_app.js';
 
 const js=(body,status=200)=>new Response(body,{status,headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'private, no-store','x-robots-tag':'noindex'}});
 const say=html=>js(`document.getElementById('msg').innerHTML=${JSON.stringify(html)};`);

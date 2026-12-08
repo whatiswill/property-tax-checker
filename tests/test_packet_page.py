@@ -2,7 +2,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-APP = ROOT / "functions" / "_packet_app.js"
+APP = ROOT / "server" / "packet_app.js"
 
 
 def test_checker_and_packet_share_one_comparison():
@@ -31,7 +31,7 @@ def test_packet_is_only_sent_after_payment():
             text = f.read_text()
             assert "Board of Appeal and Equalization" not in text, f.name
             assert "sk_live" not in text and "sk_test" not in text and "rk_live" not in text, f.name
-    fn = (ROOT / "functions" / "api" / "packet.js").read_text()
+    fn = (ROOT / "functions" / "api" / "packet-code.js").read_text()
     assert "payment_status!=='paid'" in fn and "env.STRIPE_KEY" in fn
     assert "sk_live" not in fn and "rk_live" not in fn  # the key comes from Cloudflare, never the repo
 
