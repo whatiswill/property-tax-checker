@@ -142,8 +142,17 @@ def build(raw: Path, out: Path) -> dict:
         cities = write_county(homes, out / path.stem)
         index["counties"].append({"name": name, "slug": path.stem, "cities": cities, **q})
         print(f"ok   {name}: {q}, {len(cities)} cities")
+    # A run over only some counties keeps the others it published before.
     out.mkdir(parents=True, exist_ok=True)
-    (out / "index.json").write_text(json.dumps(index, indent=1))
+    done = {p.stem for p in raw.glob("*.jsonl")}
+    old = out / "index.json"
+    if old.exists():
+        prev = json.loads(old.read_text())
+        index["counties"] += [c for c in prev.get("counties", []) if c["slug"] not in done]
+        index["skipped"] += [c for c in prev.get("skipped", [])
+                             if c["name"].lower().replace(" ", "-") not in done]
+        index["counties"].sort(key=lambda c: c["name"])
+    old.write_text(json.dumps(index, indent=1))
     return index
 
 

@@ -43,3 +43,15 @@ def test_publishes_good_counties_and_skips_thin_ones(tmp_path):
     assert index["skipped"][0]["name"] == "Becker"
     rows = json.loads((tmp_path / "out" / "clay" / "moorhead.json").read_text())
     assert len(rows) == 600 and len(rows[0]) == len(build_data.ROW)
+
+
+def test_partial_run_keeps_other_counties(tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    write(raw / "clay.jsonl", [row(str(i), i + 1, "Oak", "MOORHEAD", 300000, 1500, 1990) for i in range(600)])
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "index.json").write_text(json.dumps({"counties": [{"name": "Anoka", "slug": "anoka", "cities": []}],
+                                                "skipped": []}))
+    index = build_data.build(raw, out)
+    assert [c["name"] for c in index["counties"]] == ["Anoka", "Clay"]
