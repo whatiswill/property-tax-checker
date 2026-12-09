@@ -1,0 +1,11 @@
+name: probe
+on:
+  push:
+    branches: [claude/project-thread-00cjnp]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u .github/scripts/probe.py
