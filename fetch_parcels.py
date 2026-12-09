@@ -1220,9 +1220,10 @@ def fetch_xml_oh(name: str):
         locations = list(zip_xml(full, "Parcel Location.xml", ["Parcel Number U", "Principal", "Number", "PreDirection",
                                                                 "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         print(f"  {county}: {len(dwellings)} dwelling rows (sample {dwellings[:1]}), {len(locations)} address rows; "
-              f"principal sample {[a['Principal'] for a in locations[:3]]}")
+              f"sample {locations[1000:1003]}")
         short = open_zip(short_url)
         sheet = next(n for n in short.namelist() if n.lower().endswith(".xlsx") and "layout" not in n.lower())
+        print(f"  {county} short file sample: {list(zip_xlsx(short, sheet, ['Parcel Number', 'Parcel Number U', 'Land Use Code', 'Location Address', 'Location City State Zip']))[2000:2003]}")
         parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
                                           "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
         return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
@@ -1264,9 +1265,18 @@ def richland_rows(parcels, dwellings, values, sales, points):
         if year >= worth.get(v["PARID"], (0, 0))[0]:
             worth[v["PARID"]] = (year, dollars(v.get("APRTOT")))
     sold = latest_sale(sales, "PARID", "SALEDT", "PRICE")
+    seen = {"parcels": 0, "with a dwelling": 0, "with a point": 0, "with a value": 0, "samples": []}
     for p in parcels:
         pin = p["PARID"]
         b = bldg.get(pin)
+        seen["parcels"] += 1
+        seen["with a dwelling"] += bool(b)
+        seen["with a point"] += pin_key(pin) in points
+        seen["with a value"] += pin in worth
+        if seen["parcels"] in (5000, 5001):
+            seen["samples"].append((p, b, pin_key(pin)))
+        if seen["parcels"] % 20000 == 0:
+            print(f"  Richland so far: {seen}")
         if not b or not p.get("ADRNO", "").strip("0"):
             continue
         street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF")) if x)
