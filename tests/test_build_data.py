@@ -375,6 +375,11 @@ def test_ohio_tax_estimates():
     assert fetch_parcels.clermont_place("LOVELANDCITY-MIAMITWP-LOVELANDCSD") == "Loveland"
     assert fetch_parcels.clermont_place("GOSHEN TWP / GOSHEN LSD") == "Goshen Township"
     assert fetch_parcels.clermont_place("BATAVIA VILL/CLE NESTRN LSD") == "Batavia"
+    assert fetch_parcels.clermont_place("BATAVIA TWP BATAVIA LSD") == "Batavia Township"
+    assert fetch_parcels.clermont_place("WAS TWP") == "Washington Township"
+    assert fetch_parcels.union_city("PLAIN CITY OH") == "PLAIN CITY"
+    assert fetch_parcels.union_city("MARYSVILLE 9107") == "MARYSVILLE"
+    assert fetch_parcels.union_city("OH") == ""
     rows = [r for r in fetch_parcels.union_rows([{"ParcelNo": "1", "Address": "26057 STOKES RD", "city": "EAST LIBERTY",
             "ZipCode": "EAST LIBERTY OH 43319", "PARCELCLASS": "510", "appraisedTotalValue": 283430, "LivingArea": 1792,
             "yearBuilt": "1908", "netTax1H": 1425.27, "netTax2H": 1425.27, "saleDate": 1637539200000, "salePrice": 215000.0,

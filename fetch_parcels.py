@@ -665,13 +665,17 @@ def greene_rows(rows):
                      price=r.get("Sale_Price") if r.get("Valid_Sale") else 0, pt=r.get("_pt"))
 
 
+CLERMONT_SHORT = {"WAS": "WASHINGTON", "WAY": "WAYNE", "WMSBG": "WILLIAMSBURG", "WMSBURG": "WILLIAMSBURG"}
+
+
 def clermont_place(district) -> str:
     """'GOSHEN TWP / GOSHEN LSD' -> 'Goshen Township'; 'LOVELANDCITY-MIAMITWP-LOVELANDCSD' -> 'Loveland';
-    'BATAVIA VILL/CLE NESTRN LSD' -> 'Batavia'."""
+    'BATAVIA VILL/CLE NESTRN LSD' -> 'Batavia'; 'BATAVIA TWP BATAVIA LSD' -> 'Batavia Township'; 'WAS TWP' -> 'Washington Township'."""
     d = re.split(r"\s*[-/]\s*", " ".join(str(district or "").upper().split()))[0]
-    d = re.sub(r"\s*(CITY|VILLAGE|VILL|VIL|CORP)$", "", d).strip()
-    d = re.sub(r"\s*(TWP|TOWNSHIP)$", " TOWNSHIP", d)
-    return d.title()
+    m = re.match(r"(.+?)\s*(TWP|TOWNSHIP|CITY|VILLAGE|VILL|VIL|CORP)\b", d)
+    name, kind = (m.group(1).strip(), m.group(2)) if m else (d, "")
+    name = CLERMONT_SHORT.get(name, name)
+    return (name + (" TOWNSHIP" if kind in ("TWP", "TOWNSHIP") else "")).title()
 
 
 def clermont_rows(rows):
@@ -684,10 +688,37 @@ def clermont_rows(rows):
                      price=r.get("PRICE") if str(r.get("SALETYPE") or "").upper() == "LAND & BUILDING" else 0, pt=r.get("_pt"))
 
 
+UNION_FIX = {"MARSYVILLE": "MARYSVILLE", "IRWON": "IRWIN", "MT VICTORY": "MOUNT VICTORY"}
+
+
+def union_city(city) -> str:
+    """The county types the city by hand: 'PLAIN CITY OH', 'DUBLIN OHIO', 'MARYSVILLE 9107', 'MARSYVILLE'."""
+    c = re.sub(r"[^A-Z ]", " ", str(city or "").upper())
+    c = " ".join(re.sub(r"\b(OH|OHIO)\b", " ", c).split())
+    return UNION_FIX.get(c, c)
+
+
 def union_rows(rows):
+    """A city the county left blank or cut short ('OH', 'WEST') takes the city most homes in its ZIP use."""
+    from collections import Counter
+    rows = list(rows)
+    seen: Counter = Counter()
+    by_zip: dict[str, Counter] = {}
     for r in rows:
         z = re.search(r"(\d{5})\s*$", str(r.get("ZipCode") or ""))
-        yield oh_row("Union", r.get("ParcelNo"), r.get("Address"), r.get("city"), z.group(1) if z else "",
+        r["_zip"], r["_city"] = (z.group(1) if z else ""), union_city(r.get("city"))
+        seen[r["_city"]] += 1
+        if r["_zip"] and r["_city"]:
+            by_zip.setdefault(r["_zip"], Counter())[r["_city"]] += 1
+    for r in rows:
+        best = by_zip.get(r["_zip"])
+        top = best.most_common(1)[0][0] if best else ""
+        city = r["_city"]
+        if top and (not city or seen[city] < 20 and top.startswith(city) or seen[city] < 5):
+            city = top
+        if not city:
+            continue
+        yield oh_row("Union", r.get("ParcelNo"), r.get("Address"), city, r["_zip"],
                      r.get("PARCELCLASS"), r.get("appraisedTotalValue"), r.get("LivingArea"), r.get("yearBuilt"),
                      tax=float(r.get("netTax1H") or 0) + float(r.get("netTax2H") or 0), sale_ms=r.get("saleDate"),
                      price=r.get("salePrice") if r.get("isValidSale") else 0, pt=r.get("_pt"))
