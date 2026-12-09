@@ -1079,7 +1079,7 @@ def slash_date(text) -> str | None:
     return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m and int(m.group(3)) > 1950 else None
 
 
-# Brown, Logan and Fayette give no city for a home, only its taxing district ('17-LAKE TWP BELLEFT CORP').
+# Brown, Logan, Fayette and Clinton give no city for a home, only its taxing district ('17-LAKE TWP BELLEFT CORP').
 # These tables turn each district number into the village, city or township it covers.
 def _spread(groups: dict[str, str]) -> dict[str, str]:
     return {code: place for place, codes in groups.items() for code in codes.split()}
@@ -1108,6 +1108,13 @@ DISTRICT_PLACES = {
         "Octa": "050 090", "Jefferson Township": "060 070", "Jeffersonville": "080", "Madison Township": "100 110",
         "Marion Township": "120 125", "New Holland": "130", "Paint Township": "140 150", "Bloomingburg": "160",
         "Perry Township": "170 180", "Union Township": "190", "Washington Court House": "210 215", "Wayne Township": "220"}),
+    "Clinton": _spread({
+        "Adams Township": "010 015", "Chester Township": "020 030 035", "Clark Township": "050 060 070", "Lynchburg": "065",
+        "Martinsville": "080", "Green Township": "090 100 110", "New Vienna": "120", "Jefferson Township": "130 140 150 160",
+        "Midland": "170", "Liberty Township": "180 190", "Port William": "200", "Marion Township": "210", "Blanchester": "220",
+        "Richland Township": "230 240", "Sabina": "250", "Union Township": "260 270 280", "Wilmington": "285 290",
+        "Vernon Township": "300", "Clarksville": "310", "Washington Township": "320 330", "Wayne Township": "340 345 350 355",
+        "Wilson Township": "360 370 380"}),
 }
 
 
