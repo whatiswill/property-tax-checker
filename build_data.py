@@ -58,6 +58,11 @@ ZIP_NAMES = {
     "55771": "Orr", "55779": "Saginaw", "55782": "Soudan", "55790": "Tower", "55792": "Virginia",
     "55802": "Duluth", "55803": "Duluth", "55804": "Duluth", "55805": "Duluth", "55806": "Duluth",
     "55807": "Duluth", "55808": "Duluth", "55810": "Duluth / Proctor", "55811": "Duluth / Hermantown",
+    # Fairfield County, Ohio
+    "43130": "Lancaster", "43147": "Pickerington", "43110": "Canal Winchester", "43112": "Carroll", "43105": "Baltimore",
+    "43046": "Millersport", "43107": "Bremen", "43148": "Pleasantville", "43154": "Stoutsville", "43155": "Sugar Grove",
+    "43157": "Thurston", "43102": "Amanda", "43136": "Lithopolis", "43150": "Rushville", "43068": "Reynoldsburg",
+    "43062": "Pataskala", "43076": "Thornville", "43113": "Circleville", "43138": "Logan",
     "55812": "Duluth", "55781": "Side Lake", "55796": "Winton", "55798": "Wright", "56669": "Kabetogama",
 }
 
@@ -354,6 +359,10 @@ MIN_WITH_SIZE = 0.6  # publish a county only if most houses have size and year b
 
 # Shown with every result in the county, where the size is worked out rather than published as one number.
 SIZE_NOTES = {
+    "delaware-oh": "Delaware County values here are the county's proposed 2026 values until its final 2026 roll is posted. "
+                   "Check the number against the county's notice.",
+    "cuyahoga-oh": "Cuyahoga County publishes each home's age rather than the year it was built, "
+                   "so the year shown can be off by one.",
     "hamilton-oh": "Hamilton County's public file can show last year's value until the county posts its 2026 update "
                    "(expected in December). Check the number against your Value Change Notice.",
     "stearns": "Stearns County publishes each home's first-floor area and number of stories. "
