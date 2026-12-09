@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Look: calm, orderly, professional. White pages, deep navy for trust, one blue for actions,
    result colours only where they mean something (red-orange over, amber a little high, green in line).
@@ -330,6 +330,102 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
 .fig{min-height:150px}
 input,button{min-height:52px}
 @media(max-width:719px){.nav .wrap{height:60px}.logo svg{width:36px;height:31px}.hero h1{font-size:32px;line-height:1.15}.band{padding:36px 0}.askcard{padding:20px}}
+
+/* Phone look of its own (Dec 9): one dark tool on top, the result printed like a receipt,
+   display type + mono figures, fewer boxes. Wide screens are unchanged. */
+.skyline{display:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:719px){
+ :root{--disp:"Bricolage Grotesque",Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--paper:#f3f1ed}
+ body{background:var(--paper)}
+ h1,h2,.addr{font-family:var(--disp);letter-spacing:-.025em}
+ /* One dark block: header, headline, address box, then a row of homes standing on the line where the page begins */
+ .nav{border:0;box-shadow:none}
+ .hero{background:#26282c;border:0;padding:18px 0 22px;color:#d4d6da}
+ .hero .eyebrow{background:none;border:0;padding:0;margin:0 0 14px;border-radius:0;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7fd3e6}
+ .hero h1{color:#fff;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.035em}
+ .hero .lede{color:#b9bcc2;font-size:16px;margin-top:14px}
+ .askwrap{background:#26282c;padding-bottom:0;max-width:none}
+ .askcard{background:none;border:0;box-shadow:none;border-radius:0;padding:4px 0 0;margin:0}
+ form.ask label.f{color:#a9acb2;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;gap:10px}
+ form.ask{gap:0!important}
+ form.ask input{min-height:60px;border:0;border-radius:14px 14px 0 0;font:500 18px Inter,system-ui,sans-serif;background-color:#fff;padding-left:48px;background-position:16px 50%}
+ form.ask input:focus{box-shadow:inset 0 0 0 2px var(--teal)}
+ form.ask #go{min-height:58px;border-radius:0 0 14px 14px;font-size:17px;letter-spacing:.01em}
+ .askfoot{border-color:rgb(255 255 255/.1)!important;margin-top:16px}
+ .askcard .mode{color:#a9acb2}.askcard .mode::before{box-shadow:0 0 0 3px rgb(21 128 61/.3);background:#4ade80}
+ .cov summary,.askcard .linkbtn{color:#7fd3e6}.cov p{color:#d4d6da}
+ .other{margin-top:18px}.other h3{font-family:var(--disp)}
+ form.ask .sug{font:400 16px/1.4 Inter,system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+ .err:not(:empty){margin-top:14px}
+ .skyline{display:block;width:100%;height:auto;margin:18px 0 -1px}
+ .askwrap{border-bottom:2px solid #26282c}
+ @media(prefers-reduced-motion:no-preference){
+  .skyline g{transform-box:fill-box;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*28ms + .15s)}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+ }
+ /* The result, printed like a receipt */
+ #result{padding-top:34px}
+ #result .card{position:relative;overflow:visible;border:0;border-radius:2px;box-shadow:0 1px 0 rgb(0 0 0/.04),0 18px 40px -18px rgb(38 40 44/.35);margin-block:10px}
+ #result .card::before,#result .card::after{content:"";position:absolute;left:0;right:0;height:10px;background:linear-gradient(135deg,#fff 33%,transparent 33.5%) 0 0/14px 14px,linear-gradient(225deg,#fff 33%,transparent 33.5%) 0 0/14px 14px}
+ #result .card::before{top:-9px;transform:scaleY(-1)}#result .card::after{bottom:-9px}
+ .verdict{display:flex;flex-direction:column;align-items:flex-start;border:0!important;padding:22px 20px 20px;border-bottom:2px dashed #d4d4d8!important}
+ .verdict>*{width:100%}
+ .kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;color:#8b8f96;padding-bottom:12px;margin-bottom:14px;border-bottom:1px dashed #d4d4d8}
+ .addr{font-size:26px;line-height:1.1;font-weight:800}
+ .sub{font:500 13px/1.5 var(--mono);color:#6b6f76;margin-top:6px}
+ .badge{width:auto!important;border:2.5px solid currentColor;background:none!important;border-radius:6px;padding:6px 12px;font:600 13px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;transform:rotate(-2.5deg);margin:18px 0 4px 2px}
+ .badge .dot{display:none}
+ .headline{font-size:18px;margin-top:12px}
+ .nums{order:5;display:block;background:none;border:0;border-radius:0;margin-top:18px;overflow:visible}
+ .nums>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;background:none;padding:11px 0;border-bottom:1px dashed #d4d4d8}
+ .nums span{order:-1;margin:0;font-size:14px;color:var(--body);line-height:1.35}
+ .nums b{font:600 17px/1.2 var(--mono);letter-spacing:-.02em;flex:none}
+ .bigfig{order:6;background:none!important;border:0!important;border-top:4px double var(--ink)!important;border-radius:0;padding:14px 0 0;margin-top:2px}
+ .bigfig b{font:600 42px/1 var(--mono);letter-spacing:-.05em}
+ .bigfig span{font-size:16px;margin-top:6px}.bigfig em{font:500 12px/1.5 var(--mono);color:#6b6f76;margin-top:8px}
+ .stripbox{padding:20px}
+ .stripbox h2{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8b8f96}
+ .fig{min-height:170px}.fig text{font-family:var(--mono)}
+ @media(prefers-reduced-motion:no-preference){#strip .hs{transform-box:fill-box;transform-origin:50% 100%;animation:grow .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*22ms + .35s)}#strip .hs.you{animation-delay:.9s}}
+ .legend{font-size:12px}
+ .why{background:none;border-top:2px dashed #d4d4d8;font-size:15px;padding:16px 20px}
+ .sizenote{border-top:1px dashed #d4d4d8;padding:12px 20px}
+ .teaser{background:none;border-top:2px dashed #d4d4d8;padding:16px 20px}
+ .actions{padding:0 20px 22px!important;border:0!important;background:none!important;gap:8px}
+ .actions .ghost{border-radius:10px;border-color:#d4d4d8;background:#fff}
+ .tablehead h2{font-size:24px}.tablehead p{font-size:13px}
+ .scroll{border:0;border-radius:2px;box-shadow:0 1px 0 rgb(0 0 0/.05)}
+ .stack td.n{font-family:var(--mono);font-size:14px;letter-spacing:-.02em}
+ @media(prefers-reduced-motion:no-preference){
+  #result .card{animation:print .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes print{from{clip-path:inset(-12px -30px 100% -30px);transform:translateY(-6px)}to{clip-path:inset(-12px -30px -60px -30px);transform:none}}
+ }
+ /* Packet: a solid teal block, not another card */
+ .packet-band{background:#0e7490;padding:44px 0;border:0}
+ .packet{background:none;border:0;box-shadow:none;border-radius:0;padding:0;color:#d6eef3}
+ .packet h2{color:#fff;font-size:34px;font-weight:800;line-height:1.05}
+ .p-tag{background:none;padding:0;border-radius:0;font:600 11px/1.3 var(--mono);letter-spacing:.14em;color:#a5e3f0;margin-bottom:12px}
+ .p-price{color:#bfe6ef;margin:14px 0 18px}.p-price b{font:600 56px/1 var(--mono);letter-spacing:-.06em;color:#fff}
+ .p-list{color:#fff}.p-list li{border-top:1px solid rgb(255 255 255/.18);padding-top:10px}.p-list svg{color:#a5e3f0}
+ .p-buy{background:rgb(0 0 0/.16);border-radius:14px}
+ .p-buy h3{color:#fff;font-family:var(--disp)}
+ .p-buy input{border:0}.p-buy button{background:#26282c}.p-buy button:hover{background:#000}
+ .p-buy .note,.p-small{color:#bfe6ef}
+ /* Steps and questions: lines and big numbers, not bubbles and boxes */
+ .tint{background:var(--paper);border:0}
+ #next h2,#faq h2{font-size:30px;font-weight:800;line-height:1.05}
+ ol.steps li{padding:16px 0 16px 52px;border-top:1px solid #dcd9d3}
+ ol.steps li::before{content:counter(t,decimal-leading-zero);background:none;width:auto;height:auto;top:15px;border-radius:0;color:var(--teal);font:600 20px/1.2 var(--mono);letter-spacing:-.04em}
+ ol.steps li:not(:last-child)::after{display:none}
+ .faq{gap:0;border-bottom:1px solid #dcd9d3}
+ .faq details{border:0;border-top:1px solid #dcd9d3;border-radius:0;background:none}
+ .faq summary{padding:18px 40px 18px 0;border-radius:0}
+ .faq summary::after{content:"+";border:0;width:auto;height:auto;right:2px;transform:translateY(-50%);font:500 26px/1 var(--mono);color:var(--teal);transition:transform .2s}
+ .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+ .faq details p{padding:0 0 18px}
+ #faq{background:var(--paper)}
+}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -365,7 +461,7 @@ input,button{min-height:52px}
 </div></section>
 
 <main>
-<div class="wrap">
+<div class="wrap askwrap">
   <div class="askcard">
     <form class="ask" id="ask" autocomplete="off" novalidate>
       <label class="f" for="addr">Enter your address
@@ -392,6 +488,7 @@ input,button{min-height:52px}
       <p class="note" role="status"></p>
     </div>
   </div>
+  <svg class="skyline" viewBox="0 0 390 64" aria-hidden="true"><g style="--i:0" opacity="0.24"><path d="M2.8 45.75 7.8 42 12.8 45.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.8 49.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:1" opacity="0.19"><path d="M18.4 51.75 23.4 48 28.4 51.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.4 55.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:2" opacity="0.23"><path d="M34.0 46.75 39.0 43 44.0 46.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.0 50.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:3" opacity="0.28"><path d="M49.6 52.75 54.6 49 59.6 52.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M54.6 56.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:4" opacity="0.22"><path d="M65.2 44.75 70.2 41 75.2 44.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70.2 48.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:5" opacity="0.27"><path d="M80.8 48.75 85.8 45 90.8 48.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M85.8 52.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:6" opacity="0.17"><path d="M96.4 42.75 101.4 39 106.4 42.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M101.4 46.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:7" opacity="0.19"><path d="M112.0 45.75 117.0 42 122.0 45.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.0 49.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:8" opacity="0.18"><path d="M127.6 42.75 132.6 39 137.6 42.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M132.6 46.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:9" opacity="0.23"><path d="M143.2 44.75 148.2 41 153.2 44.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M148.2 48.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:10" opacity="0.17"><path d="M158.8 50.75 163.8 47 168.8 50.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M163.8 54.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:11" opacity="0.30"><path d="M174.4 38.75 179.4 35 184.4 38.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M179.4 42.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:12" opacity="0.22"><path d="M190.0 51.75 195.0 48 200.0 51.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M195.0 55.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:13" opacity="0.19"><path d="M205.6 38.75 210.6 35 215.6 38.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M210.6 42.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:14" opacity="0.24"><path d="M221.2 46.75 226.2 43 231.2 46.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M226.2 50.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:15" opacity="0.20"><path d="M236.8 42.75 241.8 39 246.8 42.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M241.8 46.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:16" opacity="0.30"><path d="M252.4 50.75 257.4 47 262.4 50.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.4 54.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:17" opacity="1"><path d="M266.0 29.25 273.0 24 280.0 29.25" fill="none" stroke="#ff5a4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M273.0 33.25V64" stroke="#ff5a4e" stroke-width="3.4" stroke-linecap="round"/></g><g style="--i:18" opacity="0.19"><path d="M283.6 46.75 288.6 43 293.6 46.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M288.6 50.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:19" opacity="0.21"><path d="M299.2 44.75 304.2 41 309.2 44.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M304.2 48.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:20" opacity="0.27"><path d="M314.8 51.75 319.8 48 324.8 51.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M319.8 55.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:21" opacity="0.21"><path d="M330.4 47.75 335.4 44 340.4 47.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M335.4 51.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:22" opacity="0.29"><path d="M346.0 52.75 351.0 49 356.0 52.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M351.0 56.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:23" opacity="0.28"><path d="M361.6 49.75 366.6 46 371.6 49.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M366.6 53.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:24" opacity="0.19"><path d="M377.2 45.75 382.2 42 387.2 45.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M382.2 49.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g></svg>
 </div>
 
 <section id="result" aria-live="polite"><div class="wrap">
@@ -416,8 +513,8 @@ input,button{min-height:52px}
     <div class="teaser" id="teaser" hidden><p id="teaserTxt"><b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.</p><a class="p-btn" href="#remind" id="teaserBtn">Remind me about my $39 packet</a></div>
     <div class="buy" id="buy" hidden>
       <div><h3>Ask your county for a second look, with your numbers ready</h3>
-      <p>A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.</p>
-      <p class="note"><span id="buyPrice"></span> one time. Full refund within 30 days if it isn't useful. Not an appraisal, not legal advice, not affiliated with any county. <a href="packet.html?sample=1">See a sample packet</a>.</p></div>
+      <p id="buyWhat">A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.</p>
+      <p class="note"><span id="buyPrice"></span> one time. Full refund within 30 days if it isn't useful. Not an appraisal, not legal advice, not affiliated with any county. <a id="buySample" href="packet.html?sample=1">See a sample packet</a>.</p></div>
       <a class="btn" id="buyBtn" href="#">Get my packet</a>
     </div>
     <div class="actions">
@@ -639,8 +736,23 @@ async function choose(m,quiet){
 }
 
 
+/* Phones: each similar home is a little logo house, stacked where values bunch up, on a ruler of value per sq ft. */
+function drawHouses(r,s,W,H){
+  const all=[...r.ps,r.yp],lo=Math.min(...all)*0.97,hi=Math.max(...all)*1.03,x=v=>14+(v-lo)/(hi-lo)*(W-28);
+  const y0=H-34,lv=16,maxL=Math.max(2,Math.floor((y0-56)/lv)),col=r.verdict==='over'?'var(--over)':r.verdict==='some'?'var(--some)':'var(--ok)';
+  const house=(cx,base,w,h,c,sw)=>`<path d="M${cx-w} ${base-h+w*.8} ${cx} ${base-h} ${cx+w} ${base-h+w*.8}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/><path d="M${cx} ${base-h+w*.8+3.2}V${base-1}" stroke="${c}" stroke-width="${sw+1}" stroke-linecap="round"/>`;
+  let g='';for(let t=0;t<=10;t++){const tx=14+t*(W-28)/10;g+=`<line x1="${tx}" x2="${tx}" y1="${y0+3}" y2="${y0+(t%5?7:11)}" stroke="#b9bcc2" stroke-width="1"/>`}
+  g+=`<line x1="10" x2="${W-10}" y1="${y0}" y2="${y0}" stroke="#26282c" stroke-width="1.5"/>`;
+  const placed=[];
+  [...r.ps].sort((a,b)=>a-b).forEach((v,i)=>{const cx=x(v);let l=0;while(l<maxL&&placed.some(p=>p.l===l&&Math.abs(p.x-cx)<11.5))l++;placed.push({x:cx,l});
+    g+=`<g class="hs" style="--i:${i}">${house(cx,y0-2-l*lv,5.2,14,'#8b8f96',2.2)}</g>`});
+  const mx=x(r.mid);g+=`<line x1="${mx}" x2="${mx}" y1="${y0-maxL*lv-8}" y2="${y0+12}" stroke="#6b6f76" stroke-dasharray="2 3"/><text x="${Math.min(Math.max(mx,46),W-46)}" y="${H-4}" text-anchor="middle" font-size="12" fill="#6b6f76" font-family="IBM Plex Mono,ui-monospace,monospace">typical ${money(r.mid)}</text>`;
+  const yx=x(r.yp);g+=`<line x1="${yx}" x2="${yx}" y1="${y0}" y2="40" stroke="${col}" stroke-width="2"/><g class="hs you">${house(yx,40,8,18,col,3)}</g><text x="${Math.min(Math.max(yx,44),W-44)}" y="13" text-anchor="middle" font-size="13" font-weight="600" fill="${col}" font-family="IBM Plex Mono,ui-monospace,monospace">You ${money(r.yp)}</text>`;
+  s.innerHTML=g;
+}
 function drawStrip(r){
   const s=$('strip'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  if(innerWidth<720&&W>=240)return drawHouses(r,s,W,H);
   const all=[...r.ps,r.yp],lo=Math.min(...all)*0.97,hi=Math.max(...all)*1.03,x=v=>16+(v-lo)/(hi-lo)*(W-32);
   const y0=H*0.52,small=W<520;
   let g=`<line x1="16" x2="${W-16}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>`;
@@ -687,6 +799,10 @@ function drawMap(you,r){
   $('mapnote').textContent='Tap a dot on the map to see that home.';
   $('mapYou').querySelector('i').style.background=col;
 }
+/* The gap counts up once on phones, like a till; the final figure is what's in the page for screen readers and print. */
+function countUp(el,to){if(!el||innerWidth>=720||matchMedia('(prefers-reduced-motion: reduce)').matches||to<1000)return;
+  el.setAttribute('aria-hidden','true');el.insertAdjacentHTML('afterend',`<i class="vh">${money(to)}</i>`);
+  const t0=performance.now(),d=650,step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=money(Math.round(to*e/100)*100);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 let last=null,lastHome=null,lastYou=null;const ro=new ResizeObserver(()=>{if(last){drawStrip(last);drawMap(lastYou,last)}});ro.observe($('strip'));
 
 const FIRST=5;
@@ -731,8 +847,9 @@ function render(you,r,m){
    <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`Valued higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
    <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
+  if(!oh)countUp($('verdict').querySelector('.bigfig b'),Math.abs(gap100));
   const higher=Math.round(r.pct*100);
-  $('legend').textContent=r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
+  $('legend').textContent=innerWidth<720?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by county value per sq ft.`:r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
   if(oh)$('why').textContent=ohWhy(you,r,oh);else
   $('why').textContent=r.verdict==='fine'?`Your home is valued at or below most similar homes nearby (higher than ${higher}% of them). An appeal is unlikely to lower it.`
    :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review. A higher number isn't proof of an error.`;
@@ -741,9 +858,11 @@ function render(you,r,m){
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
-  const [cs,file]=m.path.split('/'),mn=stateOf(cs)==='MN',offer=FAC.SELLING&&mn&&r.verdict!=='fine';$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||r.verdict==='fine';
+  const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
   setReminder(mn?'MN':'OH');
   if(offer){$('buyPrice').textContent=FAC.PRICE;
+    $('buyWhat').textContent=mn?"A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.":(FAC.ownSaleGap(you)>=10000?`County records show this home sold on ${esc(you.sale)} for ${money(you.price)}, below the auditor's value. A recent open-market purchase is the evidence Ohio boards weigh most. `:"Recent sales of similar homes near you point below the auditor's value, which is the kind of evidence Ohio boards accept. ")+"A printable packet made for this home: recent sales of similar homes, your county's Board of Revision steps and dates, a worksheet for the complaint form, and a statement to sign. You file it yourself; we never file or speak for you, and no reduction is promised.";
+    $('buySample').href='packet.html?sample=1'+(mn?'':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref}
