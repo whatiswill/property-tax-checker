@@ -39,6 +39,7 @@ FIELDS = {
     "full": "ADDR_FULL",
     "lat": "LAT",
     "lon": "LON",
+    "vy": "VALUE_YEAR",  # assessment year the value is for (January 1 or 2 of that year), where the source says
 }
 
 # Houses and townhomes only; apartments, farms and commercial land use other rules.
@@ -122,6 +123,7 @@ def clean_home(r: dict) -> dict | None:
         "price": to_int(r.get("sale_value")),
         "lat": round(float(r.get("lat") or 0), 4),
         "lon": round(float(r.get("lon") or 0), 4),
+        "vy": to_int(r.get("vy")),
     }
 
 
@@ -197,8 +199,9 @@ def fill_size(raw: dict, extra: dict) -> None:
         return
     raw["FIN_SQ_FT"] = to_int(hit.get("FIN_SQ_FT"))
     raw["YEAR_BUILT"] = year or to_int(hit.get("YEAR_BUILT"))
-    if to_int(hit.get("EMV_TOTAL")):  # the source's own current value
+    if to_int(hit.get("EMV_TOTAL")):  # the source's own current value, and its year where the source gives one
         raw["EMV_TOTAL"] = hit["EMV_TOTAL"]
+        raw["VALUE_YEAR"], raw["MKT_YEAR"], raw["TAX_YEAR"] = hit.get("VALUE_YEAR"), None, None
     if hit.get("SALE_DATE") and not raw.get("SALE_VALUE"):
         raw["SALE_DATE"], raw["SALE_VALUE"] = hit["SALE_DATE"], hit.get("SALE_VALUE")
     for k in ("CTU_NAME", "DWELL_TYPE", "TOTAL_TAX"):
@@ -206,6 +209,16 @@ def fill_size(raw: dict, extra: dict) -> None:
             raw[k] = hit[k]
     if hit.get("PIN") and hit.get("ADDR"):  # the county's own spelling of the address
         raw["ADDR_FULL"] = hit["ADDR"]
+
+
+def row_value_year(raw: dict) -> int:
+    """The assessment year a row's value is for (its January 1 or 2 valuation date), or 0 if the row doesn't say.
+    Minnesota's standard has MKT_YEAR (that year) and TAX_YEAR (the year the taxes are paid, one later)."""
+    for k, back in (("VALUE_YEAR", 0), ("MKT_YEAR", 0), ("TAX_YEAR", 1)):
+        y = to_int(raw.get(k))
+        if 1990 < y < 2100:
+            return y - back
+    return 0
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -218,6 +231,7 @@ def read_jsonl(path: Path) -> list[dict]:
             continue
         raw = json.loads(line)
         fill_size(raw, extra)
+        raw["VALUE_YEAR"] = row_value_year(raw)
         h = clean_home({std[k]: v for k, v in raw.items() if k in std})
         if h:
             homes.append(h)
@@ -377,12 +391,62 @@ SIZE_NOTES = {
 }
 
 
+# Where a county's file carries no year, or carries one that needs reading, the year we confirmed for it.
+# Each entry: (assessment year, how we know). A county missing here with no year in its rows shows
+# "year not stated" on the site and its packet leaves the county value for the owner to copy in.
+VALUE_YEARS = {
+    "franklin-oh": (2026, "The Auditor's nightly parcel file has no year column. It is the current roll, posted after "
+                          "the tax year 2026 values were set."),
+    "summit-oh": (2026, "The Fiscal Office's file labels its values tax year 2027, the year it is now working on. They "
+                        "were set in the 2026 reappraisal; homes recalculated after September 2026 are left out."),
+    "union-oh": (2026, "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year "
+                       "2026 values were set."),
+}
+# Ohio counties with no county-wide reappraisal or update for tax year 2026 (the state's schedule: reappraised 2024,
+# next update 2027, or reappraised or updated 2025). Their files may label values an earlier year, or no year; that
+# value carries forward and is the one a tax year 2026 complaint is about, unless the auditor changed that one home.
+# The site says "carried into 2026" rather than calling it a 2026 value, and the packet tells the owner to confirm it.
+CARRIED_INTO = {slug: 2026 for slug in (
+    "lorain-oh", "erie-oh", "muskingum-oh", "ottawa-oh", "brown-oh", "fayette-oh", "williams-oh",  # reappraised 2024
+    "clark-oh", "logan-oh", "carroll-oh", "fairfield-oh", "medina-oh", "holmes-oh")}  # reappraised or updated 2025
+# Who published the values, as a homeowner would name them.
+SOURCES = {"summit-oh": "Summit County Fiscal Office", "goodhue": "Goodhue County", "becker": "Becker County"}
+
+
+def source_name(stem: str, name: str, state: str) -> str:
+    if stem in SOURCES:
+        return SOURCES[stem]
+    if state == "OH":
+        return f"{name} County Auditor"
+    return f"{name} County, via the State of Minnesota's parcel data"
+
+
+def same_year(stem: str, homes: list[dict]) -> tuple[list[dict], dict]:
+    """Keep only homes valued for the county's main year, so a home is never compared with values from another year.
+    Returns the homes kept and the county's year facts for index.json."""
+    from collections import Counter
+    years = Counter(h["vy"] for h in homes if h["vy"])
+    if not years:
+        if stem in VALUE_YEARS:
+            y, why = VALUE_YEARS[stem]
+            return homes, {"value_year": y, "year_basis": why}
+        return homes, {}
+    y, n = years.most_common(1)[0]
+    kept = [h for h in homes if h["vy"] in (0, y)]
+    facts = {"other_year_dropped": len(homes) - len(kept)} if len(kept) < len(homes) else {}
+    if n / max(len(kept), 1) >= 0.9:  # nearly every home kept states the year
+        facts.update(value_year=y, year_basis="Stated in the county's file.")
+    if stem in VALUE_YEARS:  # a year we checked by hand wins over the file's own label
+        facts.update(value_year=VALUE_YEARS[stem][0], year_basis=VALUE_YEARS[stem][1])
+    return kept, facts
+
+
 def build(raw: Path, out: Path) -> dict:
     index = {"built": date.today().isoformat(), "fields": ROW, "counties": [], "skipped": []}
     report_path = Path("data_report.json")
     report = json.loads(report_path.read_text()) if report_path.exists() else {}
     for path in sorted(raw.glob("*.jsonl")):
-        homes = read_jsonl(path)
+        homes, years = same_year(path.stem, read_jsonl(path))
         if path.stem in COUNTY_TAX_RATE:
             for h in homes:
                 if not h["tax"]:
@@ -406,7 +470,13 @@ def build(raw: Path, out: Path) -> dict:
             index["skipped"].append({"name": name, "slug": path.stem, **q})
             print(f"skip {name}: {q}")
             continue
-        index["counties"].append({"name": name, "slug": path.stem, "state": state, "cities": cities, **q,
+        if years.get("value_year"):
+            years["pay_year"] = years["value_year"] + 1  # both states: a year's value sets the next year's taxes
+        if path.stem in CARRIED_INTO and years.get("value_year", 0) <= CARRIED_INTO[path.stem]:
+            years["carried_into"] = CARRIED_INTO[path.stem]
+        years["source"] = source_name(path.stem, name, state)
+        report[path.stem].update(years)
+        index["counties"].append({"name": name, "slug": path.stem, "state": state, "cities": cities, **q, **years,
                                   **({"partial": True} if partial else {}),
                                   **({"except": sorted(skip)} if skip else {}),
                                   **({"size_note": SIZE_NOTES[path.stem]} if path.stem in SIZE_NOTES else {})})

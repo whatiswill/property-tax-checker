@@ -63,8 +63,13 @@ const salesGap=(you,r)=>r&&r.saleMid>0?you.emv-r.saleMid*you.sqft:0;
    the auditor's value is the strongest evidence an Ohio board accepts. Returns how far below the value it was. */
 const OH_OWN_SINCE='2024-01-01';
 const ownSaleGap=you=>you.price>0&&you.sale&&you.sale>=OH_OWN_SINCE?you.emv-you.price:0;
-const sells=(countySlug,state,r,you)=>!!r&&(state==='OH'
-  ?SELL_IN.includes(countySlug)&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
+/* The Ohio packet is for the tax year 2026 value (complaints January 1 to March 31, 2027). It is sold only where the
+   county's data is confirmed to hold that year's values (index.json value_year), or an earlier value that carries into
+   it because the county made no county-wide change that year (carried_into). Pass standsFor(county) as valueYear. */
+const OH_TAX_YEAR=2026;
+const standsFor=c=>c?c.carried_into||c.value_year||0:0;
+const sells=(countySlug,state,r,you,valueYear)=>!!r&&(state==='OH'
+  ?SELL_IN.includes(countySlug)&&valueYear===OH_TAX_YEAR&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine');
 /* Ad tracking. Off while ADS.id is empty. Fill in the Google Ads tag id (AW-...) and the label of each conversion
    action from Google Ads > Goals > Conversions. Only these three events go to Google: an address was checked, the
@@ -98,6 +103,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
 })();
 if(typeof module!=='undefined')module.exports=FAC;
