@@ -1238,11 +1238,6 @@
      "homes": 925
     },
     {
-     "name": "Berlin Township",
-     "file": "berlin-township.json",
-     "homes": 14
-    },
-    {
      "name": "Birmingham",
      "file": "birmingham.json",
      "homes": 42
@@ -1258,24 +1253,9 @@
      "homes": 45
     },
     {
-     "name": "Florence Township",
-     "file": "florence-township.json",
-     "homes": 28
-    },
-    {
-     "name": "Groton Township",
-     "file": "groton-township.json",
-     "homes": 2
-    },
-    {
      "name": "Huron",
      "file": "huron.json",
      "homes": 5158
-    },
-    {
-     "name": "Huron Township",
-     "file": "huron-township.json",
-     "homes": 10
     },
     {
      "name": "Kelleys Island",
@@ -1288,19 +1268,9 @@
      "homes": 1
     },
     {
-     "name": "Margaretta Township",
-     "file": "margaretta-township.json",
-     "homes": 12
-    },
-    {
      "name": "Milan",
      "file": "milan.json",
-     "homes": 986
-    },
-    {
-     "name": "Milan Township",
-     "file": "milan-township.json",
-     "homes": 10
+     "homes": 985
     },
     {
      "name": "Monroeville",
@@ -1313,19 +1283,14 @@
      "homes": 112
     },
     {
-     "name": "Oxford Township",
-     "file": "oxford-township.json",
-     "homes": 6
-    },
-    {
      "name": "Sandusky",
      "file": "sandusky.json",
-     "homes": 13731
+     "homes": 13728
     },
     {
      "name": "Vermilion",
      "file": "vermilion.json",
-     "homes": 3688
+     "homes": 3687
     },
     {
      "name": "Vickery",
@@ -1338,7 +1303,7 @@
      "homes": 525
     }
    ],
-   "homes": 28078,
+   "homes": 27991,
    "with_size": 0.998,
    "with_sale": 0.42
   },
@@ -3175,6 +3140,111 @@
    "with_sale": 0.461
   },
   {
+   "name": "Ottawa",
+   "slug": "ottawa-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Clay Center",
+     "file": "clay-center.json",
+     "homes": 98
+    },
+    {
+     "name": "Curtice",
+     "file": "curtice.json",
+     "homes": 670
+    },
+    {
+     "name": "Elmore",
+     "file": "elmore.json",
+     "homes": 850
+    },
+    {
+     "name": "Fremont",
+     "file": "fremont.json",
+     "homes": 1
+    },
+    {
+     "name": "Genoa",
+     "file": "genoa.json",
+     "homes": 1339
+    },
+    {
+     "name": "Graytown",
+     "file": "graytown.json",
+     "homes": 419
+    },
+    {
+     "name": "Gypsum",
+     "file": "gypsum.json",
+     "homes": 41
+    },
+    {
+     "name": "Lacarne",
+     "file": "lacarne.json",
+     "homes": 30
+    },
+    {
+     "name": "Lakeside Marblehead",
+     "file": "lakeside-marblehead.json",
+     "homes": 3299
+    },
+    {
+     "name": "Lindsey",
+     "file": "lindsey.json",
+     "homes": 1
+    },
+    {
+     "name": "Martin",
+     "file": "martin.json",
+     "homes": 297
+    },
+    {
+     "name": "Middle Bass",
+     "file": "middle-bass.json",
+     "homes": 210
+    },
+    {
+     "name": "Millbury",
+     "file": "millbury.json",
+     "homes": 216
+    },
+    {
+     "name": "Oak Harbor",
+     "file": "oak-harbor.json",
+     "homes": 2496
+    },
+    {
+     "name": "Port Clinton",
+     "file": "port-clinton.json",
+     "homes": 4553
+    },
+    {
+     "name": "Put In Bay",
+     "file": "put-in-bay.json",
+     "homes": 610
+    },
+    {
+     "name": "Rocky Ridge",
+     "file": "rocky-ridge.json",
+     "homes": 77
+    },
+    {
+     "name": "Williston",
+     "file": "williston.json",
+     "homes": 155
+    },
+    {
+     "name": "Woodville",
+     "file": "woodville.json",
+     "homes": 47
+    }
+   ],
+   "homes": 15419,
+   "with_size": 0.999,
+   "with_sale": 0.389
+  },
+  {
    "name": "Ramsey",
    "slug": "ramsey",
    "cities": [
@@ -3525,16 +3595,6 @@
    "state": "OH",
    "cities": [
     {
-     "name": "Adams",
-     "file": "adams.json",
-     "homes": 9
-    },
-    {
-     "name": "Adams Clyde",
-     "file": "adams-clyde.json",
-     "homes": 10
-    },
-    {
      "name": "Alvada",
      "file": "alvada.json",
      "homes": 138
@@ -3542,7 +3602,7 @@
     {
      "name": "Attica",
      "file": "attica.json",
-     "homes": 629
+     "homes": 591
     },
     {
      "name": "Bascom",
@@ -3557,32 +3617,12 @@
     {
      "name": "Bettsville",
      "file": "bettsville.json",
-     "homes": 271
-    },
-    {
-     "name": "Big Spring",
-     "file": "big-spring.json",
-     "homes": 13
-    },
-    {
-     "name": "Big Spring New",
-     "file": "big-spring-new.json",
-     "homes": 26
-    },
-    {
-     "name": "Bloom",
-     "file": "bloom.json",
-     "homes": 1
-    },
-    {
-     "name": "Bloom Buckeye",
-     "file": "bloom-buckeye.json",
-     "homes": 25
+     "homes": 249
     },
     {
      "name": "Bloomville",
      "file": "bloomville.json",
-     "homes": 498
+     "homes": 483
     },
     {
      "name": "Burgoon",
@@ -3595,19 +3635,9 @@
      "homes": 116
     },
     {
-     "name": "Clinton",
-     "file": "clinton.json",
-     "homes": 132
-    },
-    {
      "name": "Clyde",
      "file": "clyde.json",
      "homes": 81
-    },
-    {
-     "name": "Eden",
-     "file": "eden.json",
-     "homes": 76
     },
     {
      "name": "Flat Rock",
@@ -3617,72 +3647,17 @@
     {
      "name": "Fostoria",
      "file": "fostoria.json",
-     "homes": 3921
-    },
-    {
-     "name": "Fostoria H",
-     "file": "fostoria-h.json",
-     "homes": 16
+     "homes": 3746
     },
     {
      "name": "Green Springs",
      "file": "green-springs.json",
-     "homes": 405
-    },
-    {
-     "name": "Hopewell",
-     "file": "hopewell.json",
-     "homes": 16
-    },
-    {
-     "name": "Hopewell Hopewell",
-     "file": "hopewell-hopewell.json",
-     "homes": 37
-    },
-    {
-     "name": "Hopewell Old",
-     "file": "hopewell-old.json",
-     "homes": 6
-    },
-    {
-     "name": "Jackson",
-     "file": "jackson.json",
-     "homes": 28
+     "homes": 375
     },
     {
      "name": "Kansas",
      "file": "kansas.json",
      "homes": 159
-    },
-    {
-     "name": "Liberty",
-     "file": "liberty.json",
-     "homes": 15
-    },
-    {
-     "name": "Liberty Old",
-     "file": "liberty-old.json",
-     "homes": 8
-    },
-    {
-     "name": "Liberty Old Fort 2015",
-     "file": "liberty-old-fort-2015.json",
-     "homes": 19
-    },
-    {
-     "name": "Loudon",
-     "file": "loudon.json",
-     "homes": 13
-    },
-    {
-     "name": "Loudon Hopewell",
-     "file": "loudon-hopewell.json",
-     "homes": 26
-    },
-    {
-     "name": "Loudon New",
-     "file": "loudon-new.json",
-     "homes": 1
     },
     {
      "name": "Mc Cutchenville",
@@ -3692,7 +3667,7 @@
     {
      "name": "New Riegel",
      "file": "new-riegel.json",
-     "homes": 345
+     "homes": 340
     },
     {
      "name": "New Washington",
@@ -3705,29 +3680,9 @@
      "homes": 35
     },
     {
-     "name": "Pleasant Clyde",
-     "file": "pleasant-clyde.json",
-     "homes": 2
-    },
-    {
-     "name": "Pleasant Old",
-     "file": "pleasant-old.json",
-     "homes": 67
-    },
-    {
-     "name": "Reed",
-     "file": "reed.json",
-     "homes": 2
-    },
-    {
-     "name": "Reed Seneca",
-     "file": "reed-seneca.json",
-     "homes": 8
-    },
-    {
      "name": "Republic",
      "file": "republic.json",
-     "homes": 555
+     "homes": 482
     },
     {
      "name": "Risingsun",
@@ -3735,59 +3690,104 @@
      "homes": 10
     },
     {
-     "name": "Scipio Seneca",
-     "file": "scipio-seneca.json",
-     "homes": 16
-    },
-    {
-     "name": "Seneca",
-     "file": "seneca.json",
-     "homes": 53
-    },
-    {
-     "name": "Seneca Hopewell",
-     "file": "seneca-hopewell.json",
-     "homes": 6
-    },
-    {
-     "name": "Seneca New",
-     "file": "seneca-new.json",
-     "homes": 4
-    },
-    {
      "name": "Sycamore",
      "file": "sycamore.json",
      "homes": 33
     },
     {
-     "name": "Thompson",
-     "file": "thompson.json",
-     "homes": 14
-    },
-    {
      "name": "Tiffin",
      "file": "tiffin.json",
-     "homes": 8382
-    },
-    {
-     "name": "Tiffin H",
-     "file": "tiffin-h.json",
-     "homes": 11
-    },
-    {
-     "name": "Venice Buckeye",
-     "file": "venice-buckeye.json",
-     "homes": 1
-    },
-    {
-     "name": "Venice Seneca",
-     "file": "venice-seneca.json",
-     "homes": 27
+     "homes": 7476
     }
    ],
-   "homes": 16847,
+   "homes": 14894,
    "with_size": 0.999,
-   "with_sale": 0.417
+   "with_sale": 0.418
+  },
+  {
+   "name": "Shelby",
+   "slug": "shelby-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Anna",
+     "file": "anna.json",
+     "homes": 1062
+    },
+    {
+     "name": "Botkins",
+     "file": "botkins.json",
+     "homes": 574
+    },
+    {
+     "name": "Fort Loramie",
+     "file": "fort-loramie.json",
+     "homes": 888
+    },
+    {
+     "name": "Houston",
+     "file": "houston.json",
+     "homes": 254
+    },
+    {
+     "name": "Jackson Center",
+     "file": "jackson-center.json",
+     "homes": 595
+    },
+    {
+     "name": "Kettlersville",
+     "file": "kettlersville.json",
+     "homes": 52
+    },
+    {
+     "name": "Maplewood",
+     "file": "maplewood.json",
+     "homes": 135
+    },
+    {
+     "name": "Minster",
+     "file": "minster.json",
+     "homes": 32
+    },
+    {
+     "name": "New Bremen",
+     "file": "new-bremen.json",
+     "homes": 3
+    },
+    {
+     "name": "New Knoxville",
+     "file": "new-knoxville.json",
+     "homes": 2
+    },
+    {
+     "name": "Pemberton",
+     "file": "pemberton.json",
+     "homes": 45
+    },
+    {
+     "name": "Piqua",
+     "file": "piqua.json",
+     "homes": 41
+    },
+    {
+     "name": "Port Jefferson",
+     "file": "port-jefferson.json",
+     "homes": 106
+    },
+    {
+     "name": "Russia",
+     "file": "russia.json",
+     "homes": 405
+    },
+    {
+     "name": "Sidney",
+     "file": "sidney.json",
+     "homes": 7687
+    }
+   ],
+   "homes": 11886,
+   "with_size": 1.0,
+   "with_sale": 0.523
   },
   {
    "name": "St. Louis",
@@ -5251,13 +5251,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Shelby",
-   "slug": "shelby-oh",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Crow Wing",
    "homes": 14055,
