@@ -513,16 +513,19 @@ const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,
 const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))||{}).state||'MN';
 const countyLabel=(countySlug,name)=>`${name} County${stateOf(countySlug)==='OH'?', OH':''}`;
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
-const OH_STEPS={'franklin-oh':`
-      <li><b>Check your home's record first.</b> Look your home up on the <a href="https://property.franklincountyauditor.com/">Franklin County Auditor's site</a> and check the size, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
-      <li><b>File a free complaint by March 31, 2027.</b> The Franklin County Board of Revision takes complaints about 2026 values (form DTE 1) online, by mail or in person until March 31, 2027. You give your own opinion of your home's value. <a href="https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions">How to file</a>.</li>
+const ohSteps=(county,site,how,deadline)=>`
+      <li><b>Check your home's record first.</b> Look your home up on the <a href="${site}">${county} County Auditor's site</a> and check the size, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
+      <li><b>File a free complaint by ${deadline}.</b> The ${county} County Board of Revision takes complaints about 2026 values (form DTE 1) until ${deadline}. You give your own opinion of your home's value. <a href="${how}">How to file</a>.</li>
       <li><b>Bring evidence the board can use.</b> The board decides your home's market value as of January 1, 2026. Recent sales of similar homes, an appraisal, or photos and repair estimates carry the most weight. The similar homes above help you find them.</li>
-      <li><b>Make it count.</b> Ohio generally allows one complaint per home until the next county-wide update, unless something changes, such as a sale or damage. If you disagree with the board's decision, its letter explains how to appeal.</li>`};
+      <li><b>Make it count.</b> Ohio generally allows one complaint per home until the next county-wide update, unless something changes, such as a sale or damage. If you disagree with the board's decision, its letter explains how to appeal.</li>`;
+const OH_STEPS={
+  'franklin-oh':ohSteps('Franklin','https://property.franklincountyauditor.com/','https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions','March 31, 2027'),
+  'hamilton-oh':ohSteps('Hamilton','https://hcauditor.org/','https://hcauditor.org/','March 31, 2027')};
 let mnSteps=null;
 function setSteps(countySlug){
   const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
   st.innerHTML=OH_STEPS[countySlug]||mnSteps;
-  $('stepsNote').textContent=OH_STEPS[countySlug]?"Ohio's steps, for Franklin County homes.":"Minnesota's steps, for Minnesota homes.";
+  $('stepsNote').textContent=OH_STEPS[countySlug]?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
@@ -539,7 +542,7 @@ async function loadIndex(){
     const names=index.counties.map(c=>c.state==='OH'?`${c.name} (Ohio)`:c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>!c.partial&&!c.except).map(c=>c.name);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
     const mn=index.counties.filter(c=>(c.state||'MN')==='MN').length,oh=index.counties.filter(c=>c.state==='OH');
-    $('mode').textContent=`${mn} Minnesota counties${oh.length?` and ${oh.map(c=>c.name+' County').join(', ')}, Ohio`:''}, updated ${when}.`;
+    $('mode').textContent=`${mn} Minnesota ${oh.length>1?`and ${oh.length} Ohio counties`:oh.length?`counties and ${oh[0].name} County, Ohio`:'counties'}, updated ${when}.`;
     $('covList').textContent=`${names.slice(0,-1).join(', ')} and ${names[names.length-1]}.`;$('covWrap').hidden=false;
     $('otherCounty').insertAdjacentHTML('beforeend','<optgroup label="Minnesota">'+MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join('')
       +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another state">Another state</option></optgroup>');

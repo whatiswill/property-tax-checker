@@ -266,3 +266,25 @@ def test_franklin_oh_rows_build_into_homes(tmp_path, monkeypatch):
 def test_county_name_and_state():
     assert build_data.county_name("st.-louis") == ("St. Louis", "MN")
     assert build_data.county_name("franklin-oh") == ("Franklin", "OH")
+
+
+def test_hamilton_oh_rows():
+    parcels = [{"parcel_number": "0010001000200", "prop_class_code": 510, "area_description": "MT WASHINGTON 00",
+                "location_house_number": 2319, "location_street_direction": None, "location_street_name": "SUSSEX",
+                "location_street_suffix": "AVE", "location_zip": None, "tax_district_desc": "CINTI CORP-CINTI CSD",
+                "homestead_flag": "N", "transfer_date": "2005-12-01 00:00:00", "sale_amount": 116000,
+                "total_market_value": 182490, "annual_taxes": 3790.54, "active_flag": "Y"},
+               {"parcel_number": "5000001000100", "prop_class_code": 510, "area_description": "ANDERSON 01",
+                "location_house_number": 10, "location_street_name": "ELM", "location_street_suffix": "ST",
+                "tax_district_desc": "ANDERSON TWP-FOREST HILLS LSD", "total_market_value": 300000, "sale_amount": 0},
+               {"parcel_number": "0010001000900", "prop_class_code": 401, "location_house_number": 1,
+                "location_street_name": "MAIN", "tax_district_desc": "CINTI CORP-CINTI CSD", "total_market_value": 9e6}]
+    bldg = [{"PARCELID": "0010001000200", "LIVE_FSQFT": 1643, "YEARBUILT": 1936},
+            {"PARCELID": "5000001000100", "LIVE_FSQFT": 2000, "YEARBUILT": 1990},
+            {"PARCELID": "5000001000100", "LIVE_FSQFT": 900, "YEARBUILT": 1990}]  # two buildings: left out
+    rows = fetch_parcels.hamilton_oh_rows(parcels, bldg)
+    assert len(rows) == 1
+    r = rows[0]
+    assert r["CTU_NAME"] == "Cincinnati (Mt Washington)" and r["FIN_SQ_FT"] == 1643 and r["SALE_DATE"] == "2005-12-01"
+    assert fetch_parcels.ohio_place("NORWOOD CORP-NORWOOD CSD", None) == "Norwood"
+    assert build_data.county_name("hamilton-oh") == ("Hamilton", "OH")

@@ -110,11 +110,12 @@ function render(you,r,shown,c,cityName,built){
 }
 /* Ohio: one Board of Revision complaint (form DTE 1) instead of Minnesota's boards. Rules from Ohio R.C. 5715.19 and the
    county's filing page; recheck each season. The packet explains the public form; it never fills it in or files it. */
-const OH={'franklin-oh':{county:'Franklin County',year:2026,deadline:'March 31, 2027',nextYears:'2026 to 2028',
-  auditor:'https://property.franklincountyauditor.com/',filing:'https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions'}};
+const OH={'franklin-oh':{county:'Franklin County',year:2026,deadline:'March 31, 2027',
+  auditor:'https://property.franklincountyauditor.com/',filing:'https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions'},
+  'hamilton-oh':{county:'Hamilton County',year:2026,deadline:'March 31, 2027',auditor:'https://hcauditor.org/',filing:'https://hcauditor.org/'}};
 const OH_DISCLAIMER='Fair Assessment Check gives you public county numbers and general self-help information so you can ask for a review yourself. It is not an appraisal, not an opinion of what your home is worth, and not legal advice. We do not file, appear or speak for you, and we are not affiliated with any county, city or government office. Deadlines and rules can change; check the Board of Revision\'s instructions and the form itself. For advice about your situation, talk to an Ohio attorney or a licensed appraiser.';
 function renderOH(you,r,shown,c,cityName,built){
-  const o=OH[c.slug]||OH['franklin-oh'],Y=o.year,n=r.comps.length,below=r.ps.filter(x=>x<r.yp).length,county=c.slug==='demo'?'Demo County':o.county;
+  const o=OH[c.slug]||{...OH['franklin-oh'],...(c.slug==='demo'?{}:{county:c.name+' County',auditor:'https://www.google.com/search?q='+encodeURIComponent(c.name+' County Ohio auditor'),filing:'https://www.google.com/search?q='+encodeURIComponent(c.name+' County Ohio board of revision complaint')})},Y=o.year,n=r.comps.length,below=r.ps.filter(x=>x<r.yp).length,county=c.slug==='demo'?'Demo County':o.county;
   const addr=esc(title(you.addr))+', '+esc(cityName),emv=money(you.emv);
   const where=r.located?`nearest first, all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}`:`in ${esc(cityName)}`;
   const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
@@ -148,7 +149,7 @@ function renderOH(you,r,shown,c,cityName,built){
    <li><b>Go to the hearing.</b> Hearings are short. Follow the notice on whether to attend in person or another way. Use the three-minute script in the checklists.</li>
    <li><b>Read the decision.</b> The board mails its decision. If you disagree, the letter explains how to appeal to the Ohio Board of Tax Appeals or the county court of common pleas. The deadline to appeal is short, so act on it right away.</li>
    </ol>
-   <p><b>Things to know.</b> The board decides your home's market value as of January 1, ${Y}. It can lower the value, leave it or raise it. Ohio generally allows one complaint per home for the years ${o.nextYears}, unless something changes, such as a sale, damage or a big improvement, so make this one count. Your school district may be told about your complaint and may respond. Keep paying your property taxes on time while the complaint is open.</p>
+   <p><b>Things to know.</b> The board decides your home's market value as of January 1, ${Y}. It can lower the value, leave it or raise it. Ohio generally allows one complaint per home until the next county-wide update, unless something changes, such as a sale, damage or a big improvement, so make this one count. Your school district may be told about your complaint and may respond. Keep paying your property taxes on time while the complaint is open.</p>
    <p class="foot">${OH_DISCLAIMER}</p>`;
 
   const rows=[you,...shown];
