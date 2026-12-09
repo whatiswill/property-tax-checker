@@ -84,7 +84,7 @@ def one(name, fh):
         if b"Standard Jet DB" in body[:40] or b"Standard ACE DB" in body[:40] or body[:4] in (b"\xd0\xcf\x11\xe0", b"Rar!", b"7z\xbc\xaf"):
             return
         for m in list(re.finditer(rb"[\w.-]+\.zip", body))[:14]:
-            print("  zip context:", body[max(0, m.start() - 220):m.end() + 60].decode("latin-1").replace("\n", " ")[:330])
+            print("  zip context:", body[max(0, m.start() - 220):m.end() + 400].decode("latin-1").replace("\n", " ")[:700])
         if body.lstrip()[:1] == b"{" and b'"features"' in body[:400]:
             try:
                 for f in json.loads(body).get("features", [])[:200]:
