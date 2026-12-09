@@ -80,6 +80,11 @@ def one(name, fh):
             print("  ---- page break")
     else:
         body = fh.read(3_000_000)
+        print("  magic:", body[:16])
+        if b"Standard Jet DB" in body[:40] or b"Standard ACE DB" in body[:40] or body[:4] in (b"\xd0\xcf\x11\xe0", b"Rar!", b"7z\xbc\xaf"):
+            return
+        for m in list(re.finditer(rb"[\w.-]+\.zip", body))[:14]:
+            print("  zip context:", body[max(0, m.start() - 220):m.end() + 60].decode("latin-1").replace("\n", " ")[:330])
         if body.lstrip()[:1] == b"{" and b'"features"' in body[:400]:
             try:
                 for f in json.loads(body).get("features", [])[:200]:
@@ -98,7 +103,7 @@ def one(name, fh):
             for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page, re.I | re.S):
                 if href not in seen and len(seen) < 250:
                     seen.add(href)
-                    print("  link:", href[:200], "|", " ".join(re.sub(r"<[^>]+>", " ", label).split())[:80])
+                    print("  link:", href[:500], "|", " ".join(re.sub(r"<[^>]+>", " ", label).split())[:80])
         else:
             print("  first bytes:", body[:1500])
             found = sorted(set(re.findall(rb"https?://[^\"'\\ <>]+(?:FeatureServer|MapServer)(?:/\d+)?", body)))
