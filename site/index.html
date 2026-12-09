@@ -100,9 +100,13 @@ button:hover{background:var(--brand-d)}
 .fig text{font-family:Inter,system-ui,sans-serif}
 .legend{font-size:13px;color:var(--mute);margin:4px 0 0}
 .mapbox{margin-top:18px}.mapbox h3{font-size:15px;margin:0 0 8px}
-.map{position:relative;height:280px;border-radius:12px;overflow:hidden;background:#e8edf3;border:1px solid var(--line)}
-.map img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;pointer-events:none}
+.map{position:relative;height:300px;border-radius:14px;overflow:hidden;background:#eef1f4;border:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.map img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;pointer-events:none;filter:grayscale(1) brightness(1.06) contrast(.88);opacity:.9}
+.map img[src=""],.map img:not([src]){display:none}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
+.map circle.c{cursor:pointer;transition:r .15s}.map circle.c:hover,.map circle.c.on{r:10}
+.map .you-tag{font:700 12px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.mapnote{font-size:14px;margin:8px 0 0;min-height:1.4em;color:var(--ink)}
 .map .attr{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.85);font-size:11px;padding:1px 6px;color:#333}
 .map .attr a{color:inherit}
 .mapkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:8px 0 0;padding:0;list-style:none}
@@ -399,6 +403,7 @@ input,button{min-height:52px}
         <div class="mapbox" id="mapbox" hidden>
           <h3>Where those homes are</h3>
           <div class="map" id="map" role="img" aria-label="Map of your home and the similar homes nearby, colored by county value per square foot"></div>
+          <p class="mapnote" id="mapnote">Tap a dot to see the home and its county value per sq ft.</p>
           <ul class="mapkey"><li><i style="background:#94a8c4"></i>Valued lower per sq ft than yours</li><li><i style="background:#0e7490"></i>Valued higher per sq ft than yours</li><li id="mapYou"><i></i>Your home</li></ul>
         </div>
       </div>
@@ -636,9 +641,9 @@ function drawMap(you,r){
   const px=(lat,lon,z)=>{const n=256*2**z,s=Math.sin(lat*Math.PI/180);return [(lon+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
   let z=17,xy;
   for(;z>10;z--){xy=pts.map(h=>px(h.lat,h.lon,z));const xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1]);
-    if(Math.max(...xs)-Math.min(...xs)<=W-56&&Math.max(...ys)-Math.min(...ys)<=H-56)break}
+    if(Math.max(...xs)-Math.min(...xs)<=W-70&&Math.max(...ys)-Math.min(...ys)<=H-80)break}
   xy=pts.map(h=>px(h.lat,h.lon,z));
-  const xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1]),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2,x0=cx-W/2,y0=cy-H/2;
+  const xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1]),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2-8,x0=cx-W/2,y0=cy-H/2;
   let tiles='';const max=2**z;
   for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+W)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+H)/256);ty++){
     if(ty<0||ty>=max)continue;
@@ -646,10 +651,16 @@ function drawMap(you,r){
   const col=r.verdict==='over'?'var(--over)':r.verdict==='some'?'var(--some)':'var(--ok)',yp=you.emv/you.sqft;
   let dots='';
   pts.forEach((h,i)=>{if(h===you)return;const [x,y]=xy[i],hi=h.emv/h.sqft>yp;
-    dots+=`<circle cx="${x-x0}" cy="${y-y0}" r="7" fill="${hi?'#0e7490':'#94a8c4'}" stroke="#fff" stroke-width="2"><title>${esc(nice(h.addr))}: ${money(h.emv/h.sqft)} per sq ft</title></circle>`});
+    dots+=`<circle class="c" data-i="${i}" cx="${x-x0}" cy="${y-y0}" r="7.5" fill="${hi?'#0e7490':'#8a9bb4'}" stroke="#fff" stroke-width="2.5" style="filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))"><title>${esc(nice(h.addr))}: ${money(h.emv/h.sqft)} per sq ft</title></circle>`});
   const [ux,uy]=xy[0];
-  dots+=`<circle cx="${ux-x0}" cy="${uy-y0}" r="11" fill="${col}" stroke="#fff" stroke-width="3"><title>Your home: ${money(yp)} per sq ft</title></circle>`;
+  dots+=`<circle cx="${ux-x0}" cy="${uy-y0}" r="20" fill="${col}" opacity=".18"/><circle cx="${ux-x0}" cy="${uy-y0}" r="11" fill="${col}" stroke="#fff" stroke-width="3" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))"><title>Your home: ${money(yp)} per sq ft</title></circle>
+   <text class="you-tag" x="${ux-x0}" y="${uy-y0-18}" text-anchor="middle" fill="${col}">You</text>`;
   el.innerHTML=tiles+`<svg aria-hidden="true">${dots}</svg><span class="attr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>`;
+  el.querySelector('svg').addEventListener('click',e=>{const c=e.target.closest('circle.c');if(!c)return;
+    el.querySelectorAll('circle.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+    const h=pts[+c.dataset.i],d=h.emv/h.sqft;
+    $('mapnote').innerHTML=`<b>${esc(nice(h.addr))}</b> · ${h.sqft.toLocaleString()} sq ft · ${money(h.emv)} · <b>${money(d)}</b>/sq ft, ${d>yp?money(d-yp)+' more':money(yp-d)+' less'} than yours`});
+  $('mapnote').textContent='Tap a dot to see the home and its county value per sq ft.';
   $('mapYou').querySelector('i').style.background=col;
 }
 let last=null,lastHome=null,lastYou=null;const ro=new ResizeObserver(()=>{if(last){drawStrip(last);drawMap(lastYou,last)}});ro.observe($('strip'));
