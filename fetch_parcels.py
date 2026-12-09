@@ -1057,7 +1057,6 @@ STANDALONE.update({"Summit OH": fetch_summit_oh, "Stark OH": fetch_stark_oh})
 
 # ---- Ohio auditor sites that post the same two download files (same layout in every county) -------------------
 SHARED_DOWNLOADS = {
-    "Logan OH": "realestate.logancountyohio.gov",
     "Ottawa OH": "auditor.co.ottawa.oh.us",
     "Erie OH": "auditor.eriecounty.oh.gov",
     "Muskingum OH": "www.muskingumcountyauditor.org",
@@ -1180,6 +1179,125 @@ def fetch_database_oh(name: str):
 
 
 STANDALONE.update({name: fetch_database_oh(name) for name in SHARED_DATABASE})
+
+
+# Counties on the same system whose full export is a zip of XML files. Each auditor names the two links differently.
+SHARED_XML = {
+    "Seneca OH": ("https://senecacountyauditoroh.gov/api/Media?p=Documents/GIS.zip",
+                  "https://senecacountyauditoroh.gov/api/Media?p=Documents/PublicRecords.zip"),
+    "Brown OH": ("https://realestate.browncountyauditor.org/api/Document/ExtractExcel.zip",
+                 "https://realestate.browncountyauditor.org/api/Document/ExtractXML.zip"),
+    "Logan OH": ("https://realestate.logancountyohio.gov/api/Document/GISExtract.zip",
+                 "https://realestate.logancountyohio.gov/api/Document/PublicRecordsXML.zip"),
+}
+
+
+def zip_xml(z, member: str, want: list[str]):
+    """Rows of one XML file inside a zip as dicts with the spreadsheet headings ('Living_Area' -> 'Living Area').
+    A row's values may be attributes or child elements; only the wanted ones are kept."""
+    import xml.etree.ElementTree as ET
+    name = next(n for n in z.namelist() if n.lower() == member.lower())
+    row_tag = member.rsplit(".", 1)[0].replace(" ", "_")
+    with z.open(name) as f:
+        for _, el in ET.iterparse(f, events=("end",)):
+            if el.tag.split("}")[-1] != row_tag:
+                continue
+            got = {k.replace("_", " "): v for k, v in el.attrib.items()}
+            for child in el:
+                got[child.tag.split("}")[-1].replace("_", " ")] = child.text
+            yield {w: got.get(w) for w in want}
+            el.clear()
+
+
+def fetch_xml_oh(name: str):
+    def run(out: Path) -> int:
+        county = name[:-3]
+        short_url, full_url = SHARED_XML[name]
+        points = ohio_points(county)
+        print(f"  {county} map points: {len(points)}; sample keys {list(points)[:3]}")
+        full = open_zip(full_url)
+        dwellings = list(zip_xml(full, "Parcel Dwelling.xml", ["Parcel Number U", "Living Area", "Year Built"]))
+        locations = list(zip_xml(full, "Parcel Location.xml", ["Parcel Number U", "Principal", "Number", "PreDirection",
+                                                                "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
+        print(f"  {county}: {len(dwellings)} dwelling rows (sample {dwellings[:1]}), {len(locations)} address rows; "
+              f"principal sample {[a['Principal'] for a in locations[:3]]}")
+        short = open_zip(short_url)
+        sheet = next(n for n in short.namelist() if n.lower().endswith(".xlsx") and "layout" not in n.lower())
+        parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
+                                          "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
+        return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
+    return run
+
+
+STANDALONE.update({name: fetch_xml_oh(name) for name in SHARED_XML})
+
+
+# ---- Richland: fixed-width files in the auditor's public folder, with a layout sheet that says where each column is
+RICHLAND_LAYOUT = "https://docs.google.com/spreadsheets/d/1SRP64yOHPq3Eq6Pg0LzjigazAn_SiiUAIByx08ksfAQ/export?format=csv"
+RICHLAND_FILES = {"PARDAT": "1bXKT_R_P2PaifswzoEvzJoq3SJeTFhcA", "DWELDAT": "1Sgfn0gK6mojFoa-TQOD9f75N7LkqvSgb",
+                  "APRVAL": "1r2UzzleAj-tLKTWkoGm6dDCoEzMkoJyF", "SALES": "1-XTyNZKYd9C9c2Yj2dzMrkJqhOwZcF95"}
+
+
+def fixed_layout(csv_text: str) -> dict[str, dict[str, tuple[int, int]]]:
+    """Layout sheet rows (file, table, column, start, length, ...) -> table -> column -> (start index, length)."""
+    import csv
+    import io
+    out: dict[str, dict[str, tuple[int, int]]] = {}
+    for r in csv.reader(io.StringIO(csv_text)):
+        if len(r) > 4 and r[1].strip() and r[3].strip().isdigit() and r[4].strip().isdigit():
+            out.setdefault(r[1].strip(), {})[r[2].strip()] = (int(r[3]) - 1, int(r[4]))
+    return out
+
+
+def fixed_rows(lines, columns: dict[str, tuple[int, int]], want: list[str]):
+    """Only the wanted columns are cut out of each line; the rest (owner names included) is never read."""
+    cut = [(w, *columns[w]) for w in want]
+    for line in lines:
+        yield {w: line[a:a + n].strip() for w, a, n in cut}
+
+
+def richland_rows(parcels, dwellings, values, sales, points):
+    bldg = one_building(dwellings, "PARID", "SFLA", "YRBLT")
+    worth: dict[str, tuple[int, int]] = {}
+    for v in values:
+        year = dollars(v.get("TAXYR"))
+        if year >= worth.get(v["PARID"], (0, 0))[0]:
+            worth[v["PARID"]] = (year, dollars(v.get("APRTOT")))
+    sold = latest_sale(sales, "PARID", "SALEDT", "PRICE")
+    for p in parcels:
+        pin = p["PARID"]
+        b = bldg.get(pin)
+        if not b or not p.get("ADRNO", "").strip("0"):
+            continue
+        street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF")) if x)
+        row = download_row("Richland", pin, p["ADRNO"].lstrip("0"), street, p.get("CITYNAME"), p.get("ZIP1"), p.get("LUC"),
+                           worth.get(pin, (0, 0))[1], b[0], b[1], sold.get(pin), points.get(pin_key(pin)))
+        if row:
+            yield row
+
+
+def fetch_richland_oh(out: Path) -> int:
+    def get(url):
+        return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800)
+
+    def table(name, want):
+        import io
+        with get(f"https://drive.usercontent.google.com/download?id={RICHLAND_FILES[name]}&export=download&confirm=t") as r:
+            yield from fixed_rows(io.TextIOWrapper(r, encoding="latin-1", newline=""), layout[name], want)
+    with get(RICHLAND_LAYOUT) as r:
+        layout = fixed_layout(r.read().decode("utf-8", "replace"))
+    print("  Richland layout tables:", sorted(layout)[:60])
+    points = ohio_points("Richland")
+    print(f"  Richland map points: {len(points)}; sample keys {list(points)[:3]}")
+    dwellings = list(table("DWELDAT", ["PARID", "SFLA", "YRBLT"]))
+    values = list(table("APRVAL", ["PARID", "TAXYR", "APRTOT"]))
+    sales = list(table("SALES", ["PARID", "SALEDT", "PRICE"]))
+    print(f"  Richland: {len(dwellings)} dwellings {dwellings[:1]}, {len(values)} values {values[:1]}, {len(sales)} sales {sales[:1]}")
+    parcels = table("PARDAT", ["PARID", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "CITYNAME", "ZIP1", "LUC"])
+    return write_rows(out, richland_rows(parcels, dwellings, values, sales, points))
+
+
+STANDALONE["Richland OH"] = fetch_richland_oh
 
 
 # Built but not published yet: left out of the weekly run until they are ready.
