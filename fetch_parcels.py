@@ -978,36 +978,54 @@ def slash_date(text) -> str | None:
     return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m and int(m.group(3)) > 1950 else None
 
 
-def shared_rows(county: str, parcels, dwellings, points):
+def shared_rows(county: str, parcels, dwellings, points, locations=()):
+    """locations (the full export's address table) fills in homes whose short-file address has no city."""
     bldg = one_building(({k: str(v if v is not None else "") for k, v in d.items()} for d in dwellings),
                         "Parcel Number U", "Living Area", "Year Built")
+    where = {}
+    for a in locations:
+        num = str(a.get("Number") or "").strip()
+        if str(a.get("Principal")).upper() == "YES" and num.isdigit() and a.get("City"):
+            street = " ".join(str(a.get(k) or "").strip() for k in ("PreDirection", "Street", "StreetSuffix", "PostDirection"))
+            where[str(a.get("Parcel Number U") or "").strip()] = (num, street, a.get("City"), pin_text(a.get("ZipCode"))[:5])
+    seen = {"parcels": 0, "with a dwelling": 0, "with an address": 0, "kept": 0}
     for p in parcels:
         pin = str(p.get("Parcel Number U") or "").strip()
         b = bldg.get(pin)
+        seen["parcels"] += 1
+        if not b:
+            continue
+        seen["with a dwelling"] += 1
         m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(p.get("Location Address") or "").split()))
         c = re.match(r"(.+?)\s+OH\s+(\d{5})", " ".join(str(p.get("Location City State Zip") or "").split()))
-        if not b or not m or not c:
+        addr = (m.group(1), m.group(2), c.group(1), c.group(2)) if m and c else where.get(pin)
+        if not addr:
             continue
+        seen["with an address"] += 1
         when, price = slash_date(p.get("Date Conveyed")), dollars(p.get("Consideration"))
         sale = (when, price) if when and price > 1000 and str(p.get("Valid Sale")).lower() == "true" else None
-        row = download_row(county, p.get("Parcel Number") or pin, m.group(1), m.group(2), c.group(1), c.group(2),
+        row = download_row(county, p.get("Parcel Number") or pin, *addr,
                            p.get("Land Use Code"), p.get("Appraised Total 100"), b[0], b[1], sale, points.get(pin_key(pin)))
         if row:
+            seen["kept"] += 1
             row["TOTAL_TAX"] = float(p.get("Current Tax") or 0)
             yield row
+    print(f"  {county}: {seen}")
 
 
 def fetch_shared_oh(name: str):
     def run(out: Path) -> int:
         county, host = name[:-3], SHARED_DOWNLOADS[name]
         points = ohio_points(county)
-        print(f"  {county} map points: {len(points)}")
-        dwellings = list(zip_xlsx(open_zip(f"https://{host}/api/Document/PublicRecordsExcel.zip"), "Parcel Dwelling.xlsx",
-                                  ["Parcel Number U", "Living Area", "Year Built"]))
+        print(f"  {county} map points: {len(points)}; sample keys {list(points)[:3]}")
+        full = open_zip(f"https://{host}/api/Document/PublicRecordsExcel.zip")
+        dwellings = list(zip_xlsx(full, "Parcel Dwelling.xlsx", ["Parcel Number U", "Living Area", "Year Built"]))
+        locations = list(zip_xlsx(full, "Parcel Location.xlsx", ["Parcel Number U", "Principal", "Number", "PreDirection",
+                                                                  "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
                            ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
                             "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
-        return write_rows(out, shared_rows(county, parcels, dwellings, points))
+        return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
     return run
 
 
@@ -1037,7 +1055,12 @@ def main() -> None:
     print(f"{len(names)} counties:", ", ".join(names))
     for c in names:
         dest = args.out / f"{file_stem(c)}.jsonl"
-        n = STANDALONE[c](dest) if c in STANDALONE else fetch_county(args.service, fields, c, dest)
+        try:
+            n = STANDALONE[c](dest) if c in STANDALONE else fetch_county(args.service, fields, c, dest)
+        except Exception as e:  # one county's server being down should not stop the others
+            print(f"{c}: FAILED {e!r}")
+            dest.unlink(missing_ok=True)
+            continue
         print(f"{c}: {n} parcels")
         if c in EXTRAS:
             (args.out / "extra").mkdir(exist_ok=True)
