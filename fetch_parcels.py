@@ -1373,7 +1373,7 @@ def sheet_date(value) -> str | None:
     if re.fullmatch(r"\d{5}(\.\d+)?", text):
         return (date(1899, 12, 30) + timedelta(days=int(float(text)))).isoformat()
     m = re.match(r"(\d{4})-(\d{2})-(\d{2})", text)
-    return m.group(0) if m else slash_date(text)
+    return m.group(0) if m else slash_date(re.sub(r"^(\d{1,2})-(\d{1,2})-(\d{4})", r"\1/\2/\3", text))
 
 
 def whole(value) -> str:
