@@ -423,8 +423,88 @@ def fetch_goodhue(out: Path) -> int:
     return len(rows)
 
 
+# Franklin County, Ohio (Columbus). The county auditor publishes every parcel nightly as a shapefile whose
+# table already carries address, class, appraised value, finished living area, year built, last sale and a
+# State Plane point. Only the table is read (no outlines); owner and mailing names are never copied out.
+FRANKLIN_OH = "https://apps.franklincountyauditor.com/GIS_Shapefiles/CurrentExtracts/"
+FRANKLIN_OH_CLASSES = {"510": "single family", "511": "single family", "512": "single family", "550": "condo"}
+FRANKLIN_OH_FIELDS = ["PARCELID", "CVTTXDSCRP", "CLASSCD", "SITEADDRES", "ZIPCD", "SALEDATE", "SALEPRICE",
+                      "HOMSTD", "RESFLRAREA", "RESYRBLT", "TOTVALUEBA", "X_COORD", "Y_COORD"]
+
+
+def ohio_place(district: str, zipcode) -> str:
+    """'CITY OF DUBLIN' -> 'Dublin', 'WASHINGTON TWP' -> 'Washington Township'. Columbus is too big for one
+    file, so its homes are grouped by ZIP: 'Columbus (43214)'."""
+    d = " ".join(str(district or "").upper().split())
+    d = re.split(r"\s+-\s+|\s*/\s*", d)[0]
+    d = re.sub(r"^(CITY|VILLAGE|TOWNSHIP) OF ", "", d)
+    d = re.sub(r"\s+(TWP|TOWNSHIP)\b.*$", " TOWNSHIP", d)
+    d = re.sub(r"\s+(CORP|CORPORATION)\b.*$", "", d).strip()
+    if not d:
+        return ""
+    if d == "COLUMBUS":
+        z = re.match(r"\s*(\d{5})", str(zipcode or ""))
+        return f"Columbus ({z.group(1)})" if z else "Columbus"
+    return d.title()
+
+
+def franklin_oh_rows(records, to_lonlat) -> list[dict]:
+    """Shapefile table rows -> rows in the Minnesota standard's field names that build_data.py reads."""
+    out = []
+    for r in records:
+        kind = FRANKLIN_OH_CLASSES.get(str(r.get("CLASSCD") or "").strip())
+        m = re.match(r"\s*(\d+)\s+(\S.*)$", str(r.get("SITEADDRES") or ""))
+        if not kind or not m or "-" in m.group(2)[:3]:  # '872 - 874 SUMMIT ST' is a range, not one house
+            continue
+        sale = r.get("SALEDATE")
+        price = int(r.get("SALEPRICE") or 0)
+        lon, lat = to_lonlat(r.get("X_COORD"), r.get("Y_COORD"))
+        out.append({"COUNTY_PIN": str(r.get("PARCELID") or "").strip(), "ANUMBER": m.group(1),
+                    "ST_NAME": " ".join(m.group(2).split()), "CTU_NAME": ohio_place(r.get("CVTTXDSCRP"), r.get("ZIPCD")),
+                    "ZIP": str(r.get("ZIPCD") or "")[:5], "CO_NAME": "Franklin",
+                    "EMV_TOTAL": int(r.get("TOTVALUEBA") or 0), "FIN_SQ_FT": int(r.get("RESFLRAREA") or 0),
+                    "YEAR_BUILT": int(r.get("RESYRBLT") or 0), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                    "SALE_DATE": sale.isoformat() if sale and price > 0 else None, "SALE_VALUE": price or None,
+                    "HOMESTEAD": "Y" if str(r.get("HOMSTD") or "").upper() == "Y" else "N",
+                    "LON": lon, "LAT": lat})
+    return out
+
+
+def fetch_franklin_oh(out: Path) -> int:
+    import io
+    import tempfile
+    import zipfile
+    import shapefile  # pyshp
+    from pyproj import Transformer
+    html = urllib.request.urlopen(urllib.request.Request(FRANKLIN_OH, headers=UA), timeout=120).read().decode("utf8", "replace")
+    name = sorted(re.findall(r'HREF="[^"]*/(\d{8}_Parcel_Polygons\.zip)"', html, re.I))[-1]
+    print(f"  Franklin County, Ohio: {name}")
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(urllib.request.Request(FRANKLIN_OH + name, headers=UA), timeout=1800) as r:
+            while chunk := r.read(1 << 20):
+                tmp.write(chunk)
+        tmp.seek(0)
+        z = zipfile.ZipFile(tmp)
+        dbf = next(n for n in z.namelist() if n.lower().endswith(".dbf"))
+        reader = shapefile.Reader(dbf=io.BytesIO(z.read(dbf)))
+        want = [f for f in FRANKLIN_OH_FIELDS if f in {f[0] for f in reader.fields[1:]}]
+        proj = Transformer.from_crs("EPSG:3735", "EPSG:4326", always_xy=True)  # Ohio South, US feet
+
+        def to_lonlat(x, y):
+            if not x or not y:
+                return None, None
+            lon, lat = proj.transform(float(x), float(y))
+            return round(lon, 5), round(lat, 5)
+
+        rows = franklin_oh_rows((rec.as_dict() for rec in reader.iterRecords(fields=want)), to_lonlat)
+    with out.open("w") as fh:
+        for row in rows:
+            fh.write(json.dumps(row) + "\n")
+    return len(rows)
+
+
 # Counties that are not in the state parcel file at all: their rows come whole from local sources.
-STANDALONE = {"Goodhue": fetch_goodhue}
+STANDALONE = {"Goodhue": fetch_goodhue, "Franklin OH": fetch_franklin_oh}
 
 
 def file_stem(county: str) -> str:

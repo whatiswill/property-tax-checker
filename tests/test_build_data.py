@@ -225,3 +225,40 @@ def test_goodhue_rows_build_into_homes(tmp_path, monkeypatch):
     home = json.loads((tmp_path / "out" / "goodhue" / "red-wing.json").read_text())[0]
     assert home[:9] == ["550000001", "101 MAIN ST", 1556, 1997, 457000, 0, "1.5 story", "2006-08-30", 327500]
     assert home[9:] == [44.5, -92.5]
+
+
+def test_ohio_place_names():
+    assert fetch_parcels.ohio_place("CITY OF DUBLIN", "43017") == "Dublin"
+    assert fetch_parcels.ohio_place("WASHINGTON TWP", "43016") == "Washington Township"
+    assert fetch_parcels.ohio_place("VILLAGE OF OBETZ", "43207") == "Obetz"
+    assert fetch_parcels.ohio_place("CITY OF COLUMBUS", "43202-1010") == "Columbus (43202)"
+
+
+def test_franklin_oh_rows_build_into_homes(tmp_path, monkeypatch):
+    from datetime import date
+    base = {"CVTTXDSCRP": "CITY OF COLUMBUS", "ZIPCD": "43202", "HOMSTD": "N", "X_COORD": 1823726.0,
+            "Y_COORD": 738685.0, "OWNERNME1": "SOMEONE"}
+    recs = [dict(base, PARCELID=f"010-{i:06d}", CLASSCD="510", SITEADDRES=f"{i + 2} W PACEMONT RD",
+                 RESFLRAREA=1000 + i, RESYRBLT=1925, TOTVALUEBA=300000 + i * 10,
+                 SALEDATE=date(2025, 5, 1) if i == 0 else date(2021, 10, 25), SALEPRICE=310000 if i == 0 else 0)
+            for i in range(600)]
+    recs.append(dict(base, PARCELID="010-000001", CLASSCD="520", SITEADDRES="872 - 874 SUMMIT ST",
+                     RESFLRAREA=2218, RESYRBLT=1900, TOTVALUEBA=422400, SALEDATE=None, SALEPRICE=0))
+    rows = fetch_parcels.franklin_oh_rows(recs, lambda x, y: (-83.0, 40.0))
+    assert len(rows) == 600 and "OWNERNME1" not in rows[0] and not any("SOMEONE" in json.dumps(r) for r in rows)
+    assert rows[0]["SALE_DATE"] == "2025-05-01" and rows[1]["SALE_DATE"] is None
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    write(raw / "franklin-oh.jsonl", rows)
+    monkeypatch.chdir(tmp_path)
+    index = build_data.build(raw, tmp_path / "out")
+    c = index["counties"][0]
+    assert (c["name"], c["slug"], c["state"]) == ("Franklin", "franklin-oh", "OH")
+    assert c["cities"][0]["name"] == "Columbus (43202)"
+    first = json.loads((tmp_path / "out" / "franklin-oh" / "columbus-43202.json").read_text())[0]
+    assert first[1] == "10 W PACEMONT RD" or first[1].endswith("W PACEMONT RD")
+
+
+def test_county_name_and_state():
+    assert build_data.county_name("st.-louis") == ("St. Louis", "MN")
+    assert build_data.county_name("franklin-oh") == ("Franklin", "OH")
