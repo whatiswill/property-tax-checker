@@ -1312,6 +1312,9 @@ def fetch_xml_oh(name: str):
                                                           "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         # Only the parcel number, year and taxing district are read from the parcel table; its owner columns never are.
         places = {}
+        if county not in DISTRICT_PLACES and sum(1 for a in locations if a.get("City")) < len(locations) / 4:
+            print(f"  {county} gives no cities; its districts: "
+                  f"{dict(Counter(d.get('District') for d in latest_year(table('Parcel', ['Parcel Number U', 'Tax Year', 'District']))))}")
         if county in DISTRICT_PLACES:
             districts = latest_year(table("Parcel", ["Parcel Number U", "Tax Year", "District"]))
             places = {d["Parcel Number U"]: district_place(county, d.get("District")) for d in districts}
