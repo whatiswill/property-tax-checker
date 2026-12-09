@@ -232,6 +232,10 @@ def test_ohio_place_names():
     assert fetch_parcels.ohio_place("WASHINGTON TWP", "43016") == "Washington Township"
     assert fetch_parcels.ohio_place("VILLAGE OF OBETZ", "43207") == "Obetz"
     assert fetch_parcels.ohio_place("CITY OF COLUMBUS", "43202-1010") == "Columbus (43202)"
+    assert fetch_parcels.ohio_place("COLUMBUS-HILLIARD CSD", "43026") == "Columbus (43026)"
+    assert fetch_parcels.ohio_place("COLS-PRAIRIE TWP", "43228") == "Columbus (43228)"
+    assert fetch_parcels.ohio_place("DUBLIN-WASH TWP", "43017") == "Dublin"
+    assert fetch_parcels.ohio_place("GROVE CITY-PLEASANT TWP", "43123") == "Grove City"
 
 
 def test_franklin_oh_rows_build_into_homes(tmp_path, monkeypatch):

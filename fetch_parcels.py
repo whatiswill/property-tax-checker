@@ -433,16 +433,18 @@ FRANKLIN_OH_FIELDS = ["PARCELID", "CVTTXDSCRP", "CLASSCD", "SITEADDRES", "ZIPCD"
 
 
 def ohio_place(district: str, zipcode) -> str:
-    """'CITY OF DUBLIN' -> 'Dublin', 'WASHINGTON TWP' -> 'Washington Township'. Columbus is too big for one
-    file, so its homes are grouped by ZIP: 'Columbus (43214)'."""
+    """Tax district -> the place a homeowner would name. 'CITY OF DUBLIN' -> 'Dublin', 'WASHINGTON TWP' ->
+    'Washington Township', 'DUBLIN-WASH TWP' -> 'Dublin', 'GROVE CITY-PLEASANT TWP' -> 'Grove City'.
+    Columbus (also 'COLUMBUS-HILLIARD CSD', 'COLS-PRAIRIE TWP') is too big for one file, so its homes are
+    grouped by ZIP: 'Columbus (43214)'."""
     d = " ".join(str(district or "").upper().split())
-    d = re.split(r"\s+-\s+|\s*/\s*", d)[0]
+    d = re.split(r"\s*[-/]\s*", d)[0]
     d = re.sub(r"^(CITY|VILLAGE|TOWNSHIP) OF ", "", d)
     d = re.sub(r"\s+(TWP|TOWNSHIP)\b.*$", " TOWNSHIP", d)
     d = re.sub(r"\s+(CORP|CORPORATION)\b.*$", "", d).strip()
     if not d:
         return ""
-    if d == "COLUMBUS":
+    if d in ("COLUMBUS", "COLS"):
         z = re.match(r"\s*(\d{5})", str(zipcode or ""))
         return f"Columbus ({z.group(1)})" if z else "Columbus"
     return d.title()
@@ -453,6 +455,7 @@ def franklin_oh_rows(records, to_lonlat) -> list[dict]:
     out = []
     for r in records:
         kind = FRANKLIN_OH_CLASSES.get(str(r.get("CLASSCD") or "").strip())
+        # Addresses can carry a stray unit token ('10 E WEBER $403 RD UNIT 403'); words starting with $ are dropped.
         m = re.match(r"\s*(\d+)\s+(\S.*)$", str(r.get("SITEADDRES") or ""))
         if not kind or not m or "-" in m.group(2)[:3]:  # '872 - 874 SUMMIT ST' is a range, not one house
             continue
@@ -460,7 +463,8 @@ def franklin_oh_rows(records, to_lonlat) -> list[dict]:
         price = int(r.get("SALEPRICE") or 0)
         lon, lat = to_lonlat(r.get("X_COORD"), r.get("Y_COORD"))
         out.append({"COUNTY_PIN": str(r.get("PARCELID") or "").strip(), "ANUMBER": m.group(1),
-                    "ST_NAME": " ".join(m.group(2).split()), "CTU_NAME": ohio_place(r.get("CVTTXDSCRP"), r.get("ZIPCD")),
+                    "ST_NAME": " ".join(w for w in m.group(2).split() if not w.startswith("$")),
+                    "CTU_NAME": ohio_place(r.get("CVTTXDSCRP"), r.get("ZIPCD")),
                     "ZIP": str(r.get("ZIPCD") or "")[:5], "CO_NAME": "Franklin",
                     "EMV_TOTAL": int(r.get("TOTVALUEBA") or 0), "FIN_SQ_FT": int(r.get("RESFLRAREA") or 0),
                     "YEAR_BUILT": int(r.get("RESYRBLT") or 0), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,

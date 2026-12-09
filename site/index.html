@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Is my home over-assessed? | Fair Assessment Check</title>
-<meta name="description" content="Free check for Minnesota homeowners: compare your county assessed value with similar homes nearby, using the county's own public numbers.">
+<meta name="description" content="Free check for Minnesota and Ohio homeowners: compare your county assessed value with similar homes nearby, using the county's own public numbers.">
 <meta name="theme-color" content="#26282c">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta property="og:title" content="Is your home valued too high? | Fair Assessment Check">
-<meta property="og:description" content="Free check for Minnesota homeowners: compare your county value with similar homes nearby, using public county records.">
+<meta property="og:description" content="Free check for Minnesota and Ohio homeowners: compare your county value with similar homes nearby, using public county records.">
 <meta property="og:image" content="https://fairassessmentcheck.com/brand/share.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -336,7 +336,7 @@ input,button{min-height:52px}
 
 <section class="hero" id="top"><div class="wrap">
   <div class="hero-copy">
-  <span class="eyebrow">For Minnesota homeowners</span>
+  <span class="eyebrow">For Minnesota and Ohio homeowners</span>
   <h1>Is your home assessed too high?</h1>
   <p class="lede">Compare your county's assessed value with 25 similar nearby homes. Free, no sign-up.</p>
   
@@ -438,7 +438,7 @@ input,button{min-height:52px}
 
 <section class="band tint" id="next"><div class="wrap narrow">
     <h2>What to do if yours looks high</h2>
-    <ol class="steps">
+    <ol class="steps" id="steps">
       <li><b>Watch for your 2027 valuation notice this spring, usually in March.</b> It shows the value for taxes paid in 2028.</li>
       <li id="review"><b>Ask your assessor for a free review.</b> The office named on your valuation notice will look again, free. Bring the similar homes above.</li>
       <li><b>Still too high?</b> Go to your city or township's board of appeal (or the county's open book meeting) in April or May, then the county board in June. Each step needs the one before it.</li>
@@ -464,8 +464,8 @@ input,button{min-height:52px}
 
 <footer><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
-  <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, a Minnesota attorney or licensed appraiser can give you an opinion on your home's value.</p>
-  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota county public parcel records.</p>
+  <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, an attorney or licensed appraiser can give you an opinion on your home's value.</p>
+  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota and Ohio county public parcel records.</p>
 </div></footer>
 
 <script src="compare.js"></script>
@@ -487,9 +487,24 @@ const getJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);retur
 const loadCityFile=path=>{if(!cityCache.has(path))cityCache.set(path,getJSON('data/'+path).then(rows=>rows.map(toHome)).catch(e=>{cityCache.delete(path);throw e}));return cityCache.get(path)};
 const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,getJSON(`data/find/${b}.json`).catch(()=>({k:[],r:[]})));return bucketCache.get(b)};
 
+/* Which state a county is in (index.json says; older entries are Minnesota). */
+const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))||{}).state||'MN';
+const countyLabel=(countySlug,name)=>`${name} County${stateOf(countySlug)==='OH'?', OH':''}`;
+/* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
+const OH_STEPS={'franklin-oh':`
+      <li><b>Check your home's record first.</b> Look your home up on the <a href="https://property.franklincountyauditor.com/">Franklin County Auditor's site</a> and check the size, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
+      <li><b>File a free complaint by March 31, 2027.</b> The Franklin County Board of Revision takes complaints about 2026 values (form DTE 1) online, by mail or in person until March 31, 2027. You give your own opinion of your home's value. <a href="https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions">How to file</a>.</li>
+      <li><b>Bring evidence the board can use.</b> The board decides your home's market value as of January 1, 2026. Recent sales of similar homes, an appraisal, or photos and repair estimates carry the most weight. The similar homes above help you find them.</li>
+      <li><b>Make it count.</b> Ohio generally allows one complaint per home until the next county-wide update, unless something changes, such as a sale or damage. If you disagree with the board's decision, its letter explains how to appeal.</li>`};
+let mnSteps=null;
+function setSteps(countySlug){
+  const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
+  st.innerHTML=OH_STEPS[countySlug]||mnSteps;
+}
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
 function setReview(countySlug,countyName){
+  setSteps(countySlug);if(OH_STEPS[countySlug])return;
   const r=REVIEW[countySlug];
   $('review').innerHTML=r?`<b>Ask the county for a free review.</b> ${esc(r[0])} takes questions and appeals on its <a href="${r[1]}">review page</a>. Bring the similar homes above.`
    :`<b>Ask your assessor for a free review.</b> The office named on your ${esc(countyName)} County valuation notice will look again, free. Bring the similar homes above.`;
@@ -498,9 +513,10 @@ async function loadIndex(){
   try{
     index=await getJSON('data/index.json');buckets=index.find_buckets||1000;
     /* A county marked partial covers only the cities listed, and one with "except" leaves those cities out, so both stay in the "not listed" choices. */
-    const names=index.counties.map(c=>c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>!c.partial&&!c.except).map(c=>c.name);
+    const names=index.counties.map(c=>c.state==='OH'?`${c.name} (Ohio)`:c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>!c.partial&&!c.except).map(c=>c.name);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    $('mode').textContent=`${index.counties.length} Minnesota counties, updated ${when}.`;
+    const mn=index.counties.filter(c=>(c.state||'MN')==='MN').length,oh=index.counties.filter(c=>c.state==='OH');
+    $('mode').textContent=`${mn} Minnesota counties${oh.length?` and ${oh.map(c=>c.name+' County').join(', ')}, Ohio`:''}, updated ${when}.`;
     $('covList').textContent=`${names.slice(0,-1).join(', ')} and ${names[names.length-1]}.`;$('covWrap').hidden=false;
     $('otherCounty').insertAdjacentHTML('beforeend',MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join(''));
   }catch{
@@ -515,7 +531,7 @@ const parseQ=v=>{const m=/^\s*(\d+)\s*(.*)$/.exec(v);return m?{num:+m[1],rest:no
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
-  toks=(q.rest?q.rest.split(' '):[]).filter(t=>!/^(MN|MINNESOTA|USA|US|\d{5}(-\d{4})?|\d{4})$/.test(t)),out=[];
+  toks=(q.rest?q.rest.split(' '):[]).filter(t=>!/^(MN|MINNESOTA|OH|OHIO|USA|US|\d{5}(-\d{4})?|\d{4})$/.test(t)),out=[];
   for(const [addr,ki] of b.r){
     if(parseInt(addr,10)!==q.num)continue;
     const [path,city,county]=b.k[ki].split('|');
@@ -530,7 +546,7 @@ function showSug(html){const s=$('sug');s.innerHTML=html;s.hidden=!html;$('addr'
 function renderSug(){
   if(!matches.length){showSug('');return}
   const shown=matches.slice(0,8);
-  showSug(shown.map((m,i)=>`<li role="option" id="sug${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(nice(m.addr))}</b><span>${esc(m.city)} · ${esc(m.county)} County</span></li>`).join('')
+  showSug(shown.map((m,i)=>`<li role="option" id="sug${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(nice(m.addr))}</b><span>${esc(m.city)} · ${esc(countyLabel(m.path.split('/')[0],m.county))}</span></li>`).join('')
    +(matches.length>8?`<li class="info" role="presentation">${matches.length-8} more. Keep typing the street name to narrow it down.</li>`:''));
   $('addr').setAttribute('aria-activedescendant',active>=0?'sug'+active:'');
   if(active>=0)$('sug'+active)?.scrollIntoView({block:'nearest'});
@@ -616,7 +632,7 @@ function render(you,r,m){
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
-  const [cs,file]=m.path.split('/'),offer=FAC.SELLING&&r.verdict!=='fine';$('buy').hidden=!offer;$('teaser').hidden=FAC.SELLING||r.verdict==='fine';
+  const [cs,file]=m.path.split('/'),mn=stateOf(cs)==='MN',offer=FAC.SELLING&&mn&&r.verdict!=='fine';$('buy').hidden=!offer;$('teaser').hidden=FAC.SELLING||!mn||r.verdict==='fine';
   if(offer){$('buyPrice').textContent=FAC.PRICE;
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -667,7 +683,7 @@ for(const form of document.querySelectorAll('form[data-signup]')){
     if(!/^\S+@\S+\.\S+$/.test(email)){note.textContent='Please enter a valid email address.';input.focus();return}
     let where='';
     if(kind==='other'){const c=$('otherCounty').value;if(!c){note.textContent='Please choose your county.';$('otherCounty').focus();return}where=c+' County (not covered yet)'}
-    else if(lastHome)where=`${lastHome.city} (${lastHome.county} County)`;
+    else if(lastHome)where=`${lastHome.city} (${countyLabel(lastHome.path.split('/')[0],lastHome.county)})`;
     const body=new FormData();body.append('fields[email]',email);if(where)body.append('fields[city]',where);body.append('ml-submit','1');body.append('anticsrf','true');
     const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
     try{await fetch(SIGNUP_URL,{method:'POST',body,mode:'no-cors'});
