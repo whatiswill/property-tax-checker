@@ -385,3 +385,19 @@ def test_ohio_tax_estimates():
             "yearBuilt": "1908", "netTax1H": 1425.27, "netTax2H": 1425.27, "saleDate": 1637539200000, "salePrice": 215000.0,
             "isValidSale": 1, "_pt": (-83.5, 40.3)}]) if r]
     assert rows[0]["ZIP"] == "43319" and rows[0]["TOTAL_TAX"] == 2850.54 and rows[0]["SALE_VALUE"] == 215000
+
+
+def test_fixed_width_and_xml_exports():
+    import io
+    import zipfile
+    rows = list(fetch_parcels.fixed_rows(["A1   SMIT1500"], {"PARID": (0, 5), "OWN1": (5, 4), "SFLA": (9, 4)}, ["PARID", "SFLA"]))
+    assert rows == [{"PARID": "A1", "SFLA": "1500"}]
+    line = "0014215903000".ljust(69) + "1003".rjust(10) + " " * 6 + "RD".ljust(8) + "E".ljust(8) + " " * 6 + "GANGES".ljust(50) + "SHILOH".ljust(130) + "44878" + " " * 16 + "511"
+    home = next(fetch_parcels.fixed_rows([line], fetch_parcels.RICHLAND_COLUMNS["PARDAT"], list(fetch_parcels.RICHLAND_COLUMNS["PARDAT"])))
+    assert (home["ADRNO"], home["ADRSTR"], home["ADRSUF"], home["CITYNAME"], home["ZIP1"], home["LUC"]) == ("1003", "GANGES", "RD", "SHILOH", "44878", "511")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("Parcel Dwelling.xml", '<Parcel_Dwellings><Parcel_Dwelling Parcel_Number_U="1" Living_Area="1200"><Year_Built>1990</Year_Built>'
+                                           '<Owner_Name>X</Owner_Name></Parcel_Dwelling></Parcel_Dwellings>')
+    got = list(fetch_parcels.zip_xml(zipfile.ZipFile(buf), "Parcel Dwelling.xml", ["Parcel Number U", "Living Area", "Year Built"]))
+    assert got == [{"Parcel Number U": "1", "Living Area": "1200", "Year Built": "1990"}]

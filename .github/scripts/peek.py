@@ -47,6 +47,26 @@ def one(name, fh):
             if info.filename.lower().endswith((".csv", ".txt", ".xlsx")) and info.file_size < 600e6:
                 with z.open(info) as inner:
                     one(info.filename, io.BytesIO(inner.read()) if info.filename.lower().endswith(".xlsx") else inner)
+            elif info.filename.lower().endswith((".sqlite", ".db", ".sqlite3")) and info.file_size < 9e9:
+                import os, sqlite3
+                with tempfile.TemporaryDirectory() as d:
+                    path = z.extract(info, d)
+                    con = sqlite3.connect(path)
+                    for (table,) in con.execute("select name from sqlite_master where type='table' order by name").fetchall()[:120]:
+                        cur = con.execute(f'select * from "{table}" limit 1')
+                        names = [c[0] for c in cur.description]
+                        print("  table:", table, "|", " | ".join(names)[:1500])
+                        if re.search(r"dwell|sale|parcel$|address|value", table, re.I):
+                            show(names, cur.fetchall())
+                    con.close()
+            elif info.filename.lower().endswith(".xml"):
+                with z.open(info) as inner:
+                    head = inner.read(200000).decode("utf-8", "replace")
+                tags = []
+                for t in re.findall(r"<([A-Za-z_][\w.-]*)", head):
+                    if t not in tags:
+                        tags.append(t)
+                print("  xml tags:", " | ".join(tags)[:3000])
             elif info.filename.lower().endswith(".dbf"):
                 import shapefile
                 r = shapefile.Reader(dbf=io.BytesIO(z.read(info)))
@@ -59,8 +79,23 @@ def one(name, fh):
             print(page.extract_text())
             print("  ---- page break")
     else:
-        body = fh.read(3000)
-        print("  first bytes:", body[:1500])
+        body = fh.read(3_000_000)
+        if b"<a " in body.lower() or b"<html" in body[:2000].lower():
+            page = body.decode("latin-1")
+            title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
+            print("  page:", " ".join(title.group(1).split())[:150] if title else "")
+            seen = set()
+            for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page, re.I | re.S):
+                if href not in seen and len(seen) < 250:
+                    seen.add(href)
+                    print("  link:", href[:200], "|", " ".join(re.sub(r"<[^>]+>", " ", label).split())[:80])
+        else:
+            print("  first bytes:", body[:1500])
+            found = sorted(set(re.findall(rb"https?://[^\"'\\ <>]+(?:FeatureServer|MapServer)(?:/\d+)?", body)))
+            for u in found[:80]:
+                print("  service:", u.decode("latin-1"))
+            for i in sorted(set(re.findall(rb'"itemId"\s*:\s*"([0-9a-f]{32})"', body)))[:60]:
+                print("  item:", i.decode())
 
 
 def layer(url):
@@ -113,7 +148,66 @@ def county_sites():
         sys.stdout.flush()
 
 
+def auditor_contacts():
+    """The public directory of Ohio county auditors: each office's listed email, phone and site (from its contact card)."""
+    def get(u):
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r:
+            return r.read().decode("utf-8", "replace")
+    slugs = []
+    for pg in range(1, 8):
+        try:
+            page = get(f"https://caao.org/auditors-directory/pg/{pg}/")
+        except Exception as e:
+            print(" page", pg, "FAILED", repr(e)[:80])
+            continue
+        for sl in re.findall(r"auditors-directory/name/([a-z-]+)/", page):
+            if sl not in slugs:
+                slugs.append(sl)
+    for sl in slugs:
+        try:
+            card = get(f"https://caao.org/auditors-directory/name/{sl}/vcard/").replace("\n ", "")
+            keep = [ln.strip() for ln in card.splitlines() if re.match(r"(EMAIL|TEL|URL|TITLE|ORG)", ln)]
+            print(f" {sl} | " + " | ".join(keep)[:500])
+        except Exception as e:
+            print(f" {sl} | FAILED {repr(e)[:80]}")
+        sys.stdout.flush()
+
+
+def richland_layout():
+    """Richland County posts fixed-width files with a layout sheet: print the columns of the tables a home needs,
+    and the size of each data file (first line only, owner-like columns hidden)."""
+    def get(u, n=None):
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300) as r:
+            return r.read(n) if n else r.read()
+    rows = list(csv.reader(io.StringIO(get("https://docs.google.com/spreadsheets/d/1SRP64yOHPq3Eq6Pg0LzjigazAn_SiiUAIByx08ksfAQ/export?format=csv").decode("utf-8", "replace"))))
+    layout = {}
+    for r in rows:
+        if len(r) > 4 and r[1] and r[3].strip().isdigit() and r[4].strip().isdigit():
+            layout.setdefault(r[1].strip(), []).append((r[2].strip(), int(r[3]), int(r[4])))
+    print(" tables:", " ".join(sorted(layout)))
+    files = {"PARDAT": "1bXKT_R_P2PaifswzoEvzJoq3SJeTFhcA", "DWELL": "1Sgfn0gK6mojFoa-TQOD9f75N7LkqvSgb",
+             "APRVAL": "1r2UzzleAj-tLKTWkoGm6dDCoEzMkoJyF", "SALES": "1-XTyNZKYd9C9c2Yj2dzMrkJqhOwZcF95",
+             "ASMT": "19zORww066KPH0jETYQQRbxzS-nzPjgSn"}
+    for table, fid in files.items():
+        cols = layout.get(table, [])
+        print(" table", table, ":", " | ".join(f"{c}@{a}+{n}" for c, a, n in cols)[:4000])
+        try:
+            body = get(f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t", 20000)
+            lines = body.decode("latin-1").splitlines()[:3]
+            print("  first bytes kind:", repr(body[:15]), "line lengths:", [len(x) for x in lines])
+            for ln in lines[1:3] or lines[:1]:
+                show([c for c, _, _ in cols], [[ln[a - 1:a - 1 + n].strip() for _, a, n in cols]])
+        except Exception as e:
+            print("  FAILED", repr(e)[:200])
+
+
 for url in open(sys.argv[1]).read().split():
+    if url == "richland-layout":
+        richland_layout()
+        continue
+    if url == "ohio-auditor-contacts":
+        auditor_contacts()
+        continue
     if url == "ohio-county-sites":
         county_sites()
         continue
@@ -133,7 +227,7 @@ for url in open(sys.argv[1]).read().split():
                 while chunk := r.read(1 << 20):
                     tmp.write(chunk)
             tmp.seek(0)
-            one(url.split("?")[0], tmp)
+            one(url if url.lower().endswith((".zip", ".xlsx", ".csv", ".pdf")) else url.split("?")[0], tmp)
     except Exception as e:
         print(" FAILED", repr(e)[:300])
     sys.stdout.flush()

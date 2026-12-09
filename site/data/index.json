@@ -235,6 +235,161 @@
    "state": "MN"
   },
   {
+   "name": "Brown",
+   "slug": "brown-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Aberdeen",
+     "file": "aberdeen.json",
+     "homes": 240
+    },
+    {
+     "name": "Bethel",
+     "file": "bethel.json",
+     "homes": 1
+    },
+    {
+     "name": "Buford",
+     "file": "buford.json",
+     "homes": 1
+    },
+    {
+     "name": "Byrd Township",
+     "file": "byrd-township.json",
+     "homes": 84
+    },
+    {
+     "name": "Clark Township",
+     "file": "clark-township.json",
+     "homes": 369
+    },
+    {
+     "name": "Eagle Township",
+     "file": "eagle-township.json",
+     "homes": 215
+    },
+    {
+     "name": "Fayetteville",
+     "file": "fayetteville.json",
+     "homes": 69
+    },
+    {
+     "name": "Franklin Township",
+     "file": "franklin-township.json",
+     "homes": 550
+    },
+    {
+     "name": "Georgetown",
+     "file": "georgetown.json",
+     "homes": 812
+    },
+    {
+     "name": "Green Township",
+     "file": "green-township.json",
+     "homes": 273
+    },
+    {
+     "name": "Hamersville",
+     "file": "hamersville.json",
+     "homes": 108
+    },
+    {
+     "name": "Higginsport",
+     "file": "higginsport.json",
+     "homes": 26
+    },
+    {
+     "name": "Huntington Township",
+     "file": "huntington-township.json",
+     "homes": 138
+    },
+    {
+     "name": "Jackson Township",
+     "file": "jackson-township.json",
+     "homes": 605
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 117
+    },
+    {
+     "name": "Lake Waynoka",
+     "file": "lake-waynoka.json",
+     "homes": 12
+    },
+    {
+     "name": "Lewis Township",
+     "file": "lewis-township.json",
+     "homes": 321
+    },
+    {
+     "name": "Lynchburg",
+     "file": "lynchburg.json",
+     "homes": 1
+    },
+    {
+     "name": "Mount Orab",
+     "file": "mount-orab.json",
+     "homes": 1032
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 1194
+    },
+    {
+     "name": "Pike Township",
+     "file": "pike-township.json",
+     "homes": 412
+    },
+    {
+     "name": "Pleasant Township",
+     "file": "pleasant-township.json",
+     "homes": 253
+    },
+    {
+     "name": "Ripley",
+     "file": "ripley.json",
+     "homes": 300
+    },
+    {
+     "name": "Russellville",
+     "file": "russellville.json",
+     "homes": 125
+    },
+    {
+     "name": "Sardinia",
+     "file": "sardinia.json",
+     "homes": 154
+    },
+    {
+     "name": "Scott Township",
+     "file": "scott-township.json",
+     "homes": 240
+    },
+    {
+     "name": "Sterling Township",
+     "file": "sterling-township.json",
+     "homes": 602
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 152
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 218
+    }
+   ],
+   "homes": 10817,
+   "with_size": 0.797,
+   "with_sale": 0.334
+  },
+  {
    "name": "Carver",
    "slug": "carver",
    "cities": [
@@ -459,6 +614,126 @@
    "homes": 60187,
    "with_size": 1.0,
    "with_sale": 0.661
+  },
+  {
+   "name": "Clinton",
+   "slug": "clinton-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Adams Township",
+     "file": "adams-township.json",
+     "homes": 606
+    },
+    {
+     "name": "Blanchester",
+     "file": "blanchester.json",
+     "homes": 1172
+    },
+    {
+     "name": "Chester Township",
+     "file": "chester-township.json",
+     "homes": 610
+    },
+    {
+     "name": "Clark Township",
+     "file": "clark-township.json",
+     "homes": 306
+    },
+    {
+     "name": "Clarksville",
+     "file": "clarksville.json",
+     "homes": 145
+    },
+    {
+     "name": "Green Township",
+     "file": "green-township.json",
+     "homes": 297
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 187
+    },
+    {
+     "name": "Liberty Township",
+     "file": "liberty-township.json",
+     "homes": 181
+    },
+    {
+     "name": "Lynchburg",
+     "file": "lynchburg.json",
+     "homes": 1
+    },
+    {
+     "name": "Marion Township",
+     "file": "marion-township.json",
+     "homes": 346
+    },
+    {
+     "name": "Martinsville",
+     "file": "martinsville.json",
+     "homes": 126
+    },
+    {
+     "name": "Midland",
+     "file": "midland.json",
+     "homes": 85
+    },
+    {
+     "name": "New Vienna",
+     "file": "new-vienna.json",
+     "homes": 279
+    },
+    {
+     "name": "Port William",
+     "file": "port-william.json",
+     "homes": 45
+    },
+    {
+     "name": "Richland Township",
+     "file": "richland-township.json",
+     "homes": 284
+    },
+    {
+     "name": "Sabina",
+     "file": "sabina.json",
+     "homes": 689
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 1004
+    },
+    {
+     "name": "Vernon Township",
+     "file": "vernon-township.json",
+     "homes": 551
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 549
+    },
+    {
+     "name": "Wayne Township",
+     "file": "wayne-township.json",
+     "homes": 138
+    },
+    {
+     "name": "Wilmington",
+     "file": "wilmington.json",
+     "homes": 3308
+    },
+    {
+     "name": "Wilson Township",
+     "file": "wilson-township.json",
+     "homes": 98
+    }
+   ],
+   "homes": 11441,
+   "with_size": 0.962,
+   "with_sale": 0.405
   },
   {
    "name": "Cuyahoga",
@@ -1063,6 +1338,96 @@
    "size_note": "Delaware County values here are the county's proposed 2026 values until its final 2026 roll is posted. Check the number against the county's notice."
   },
   {
+   "name": "Erie",
+   "slug": "erie-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Amherst",
+     "file": "amherst.json",
+     "homes": 1
+    },
+    {
+     "name": "Bellevue",
+     "file": "bellevue.json",
+     "homes": 217
+    },
+    {
+     "name": "Berlin Heights",
+     "file": "berlin-heights.json",
+     "homes": 925
+    },
+    {
+     "name": "Birmingham",
+     "file": "birmingham.json",
+     "homes": 42
+    },
+    {
+     "name": "Castalia",
+     "file": "castalia.json",
+     "homes": 1422
+    },
+    {
+     "name": "Collins",
+     "file": "collins.json",
+     "homes": 45
+    },
+    {
+     "name": "Huron",
+     "file": "huron.json",
+     "homes": 5158
+    },
+    {
+     "name": "Kelleys Island",
+     "file": "kelleys-island.json",
+     "homes": 714
+    },
+    {
+     "name": "Lorain",
+     "file": "lorain.json",
+     "homes": 1
+    },
+    {
+     "name": "Milan",
+     "file": "milan.json",
+     "homes": 985
+    },
+    {
+     "name": "Monroeville",
+     "file": "monroeville.json",
+     "homes": 249
+    },
+    {
+     "name": "Norwalk",
+     "file": "norwalk.json",
+     "homes": 112
+    },
+    {
+     "name": "Sandusky",
+     "file": "sandusky.json",
+     "homes": 13728
+    },
+    {
+     "name": "Vermilion",
+     "file": "vermilion.json",
+     "homes": 3687
+    },
+    {
+     "name": "Vickery",
+     "file": "vickery.json",
+     "homes": 129
+    },
+    {
+     "name": "Wakeman",
+     "file": "wakeman.json",
+     "homes": 525
+    }
+   ],
+   "homes": 27991,
+   "with_size": 0.998,
+   "with_sale": 0.42
+  },
+  {
    "name": "Fairfield",
    "slug": "fairfield-oh",
    "state": "OH",
@@ -1126,6 +1491,111 @@
    "homes": 51581,
    "with_size": 1.0,
    "with_sale": 0.668
+  },
+  {
+   "name": "Fayette",
+   "slug": "fayette-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Bloomingburg",
+     "file": "bloomingburg.json",
+     "homes": 274
+    },
+    {
+     "name": "Concord Township",
+     "file": "concord-township.json",
+     "homes": 268
+    },
+    {
+     "name": "Green Township",
+     "file": "green-township.json",
+     "homes": 98
+    },
+    {
+     "name": "Greenfield",
+     "file": "greenfield.json",
+     "homes": 3
+    },
+    {
+     "name": "Jasper Township",
+     "file": "jasper-township.json",
+     "homes": 104
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 355
+    },
+    {
+     "name": "Jeffersonville",
+     "file": "jeffersonville.json",
+     "homes": 339
+    },
+    {
+     "name": "Leesburg",
+     "file": "leesburg.json",
+     "homes": 1
+    },
+    {
+     "name": "Madison Township",
+     "file": "madison-township.json",
+     "homes": 325
+    },
+    {
+     "name": "Marion Township",
+     "file": "marion-township.json",
+     "homes": 172
+    },
+    {
+     "name": "Milledgeville",
+     "file": "milledgeville.json",
+     "homes": 49
+    },
+    {
+     "name": "Mount Sterling",
+     "file": "mount-sterling.json",
+     "homes": 2
+    },
+    {
+     "name": "New Holland",
+     "file": "new-holland.json",
+     "homes": 38
+    },
+    {
+     "name": "Octa",
+     "file": "octa.json",
+     "homes": 17
+    },
+    {
+     "name": "Paint Township",
+     "file": "paint-township.json",
+     "homes": 186
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 273
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 1020
+    },
+    {
+     "name": "Washington Court House",
+     "file": "washington-court-house.json",
+     "homes": 4562
+    },
+    {
+     "name": "Wayne Township",
+     "file": "wayne-township.json",
+     "homes": 381
+    }
+   ],
+   "homes": 8479,
+   "with_size": 0.999,
+   "with_sale": 0.551
   },
   {
    "name": "Franklin",
@@ -2495,6 +2965,531 @@
    "with_sale": 0.468
   },
   {
+   "name": "Logan",
+   "slug": "logan-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Belle Center",
+     "file": "belle-center.json",
+     "homes": 300
+    },
+    {
+     "name": "Bellefontaine",
+     "file": "bellefontaine.json",
+     "homes": 3733
+    },
+    {
+     "name": "Bloomfield Township",
+     "file": "bloomfield-township.json",
+     "homes": 76
+    },
+    {
+     "name": "Bokescreek Township",
+     "file": "bokescreek-township.json",
+     "homes": 119
+    },
+    {
+     "name": "De Graff",
+     "file": "de-graff.json",
+     "homes": 415
+    },
+    {
+     "name": "Harrison Township",
+     "file": "harrison-township.json",
+     "homes": 413
+    },
+    {
+     "name": "Huntsville",
+     "file": "huntsville.json",
+     "homes": 155
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 614
+    },
+    {
+     "name": "Lake Township",
+     "file": "lake-township.json",
+     "homes": 219
+    },
+    {
+     "name": "Lakeview",
+     "file": "lakeview.json",
+     "homes": 347
+    },
+    {
+     "name": "Lewistown",
+     "file": "lewistown.json",
+     "homes": 3
+    },
+    {
+     "name": "Liberty Township",
+     "file": "liberty-township.json",
+     "homes": 387
+    },
+    {
+     "name": "Mcarthur Township",
+     "file": "mcarthur-township.json",
+     "homes": 431
+    },
+    {
+     "name": "Miami Township",
+     "file": "miami-township.json",
+     "homes": 131
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 436
+    },
+    {
+     "name": "North Lewisburg",
+     "file": "north-lewisburg.json",
+     "homes": 1
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 250
+    },
+    {
+     "name": "Pleasant Township",
+     "file": "pleasant-township.json",
+     "homes": 189
+    },
+    {
+     "name": "Quincy",
+     "file": "quincy.json",
+     "homes": 137
+    },
+    {
+     "name": "Richland Township",
+     "file": "richland-township.json",
+     "homes": 693
+    },
+    {
+     "name": "Ridgeway",
+     "file": "ridgeway.json",
+     "homes": 34
+    },
+    {
+     "name": "Rushcreek Township",
+     "file": "rushcreek-township.json",
+     "homes": 384
+    },
+    {
+     "name": "Rushsylvania",
+     "file": "rushsylvania.json",
+     "homes": 165
+    },
+    {
+     "name": "Russells Point",
+     "file": "russells-point.json",
+     "homes": 616
+    },
+    {
+     "name": "Stokes Township",
+     "file": "stokes-township.json",
+     "homes": 1880
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 198
+    },
+    {
+     "name": "Valley Hi",
+     "file": "valley-hi.json",
+     "homes": 26
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 912
+    },
+    {
+     "name": "West Liberty",
+     "file": "west-liberty.json",
+     "homes": 533
+    },
+    {
+     "name": "West Mansfield",
+     "file": "west-mansfield.json",
+     "homes": 227
+    },
+    {
+     "name": "Zane Township",
+     "file": "zane-township.json",
+     "homes": 348
+    },
+    {
+     "name": "Zanesfield",
+     "file": "zanesfield.json",
+     "homes": 82
+    }
+   ],
+   "homes": 15042,
+   "with_size": 0.961,
+   "with_sale": 0.402
+  },
+  {
+   "name": "Lorain",
+   "slug": "lorain-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Amherst",
+     "file": "amherst.json",
+     "homes": 7724
+    },
+    {
+     "name": "Avon",
+     "file": "avon.json",
+     "homes": 8202
+    },
+    {
+     "name": "Avon Lake",
+     "file": "avon-lake.json",
+     "homes": 9572
+    },
+    {
+     "name": "Columbia Station",
+     "file": "columbia-station.json",
+     "homes": 4010
+    },
+    {
+     "name": "Elyria",
+     "file": "elyria.json",
+     "homes": 19666
+    },
+    {
+     "name": "Grafton",
+     "file": "grafton.json",
+     "homes": 4505
+    },
+    {
+     "name": "Kipton",
+     "file": "kipton.json",
+     "homes": 93
+    },
+    {
+     "name": "Lagrange",
+     "file": "lagrange.json",
+     "homes": 2324
+    },
+    {
+     "name": "Litchfield",
+     "file": "litchfield.json",
+     "homes": 90
+    },
+    {
+     "name": "Lorain",
+     "file": "lorain.json",
+     "homes": 21798
+    },
+    {
+     "name": "Medina",
+     "file": "medina.json",
+     "homes": 23
+    },
+    {
+     "name": "New London",
+     "file": "new-london.json",
+     "homes": 162
+    },
+    {
+     "name": "North Ridgeville",
+     "file": "north-ridgeville.json",
+     "homes": 14392
+    },
+    {
+     "name": "Nova",
+     "file": "nova.json",
+     "homes": 27
+    },
+    {
+     "name": "Oberlin",
+     "file": "oberlin.json",
+     "homes": 2800
+    },
+    {
+     "name": "Sheffield Lake",
+     "file": "sheffield-lake.json",
+     "homes": 3441
+    },
+    {
+     "name": "Sheffield Village",
+     "file": "sheffield-village.json",
+     "homes": 1241
+    },
+    {
+     "name": "Spencer",
+     "file": "spencer.json",
+     "homes": 28
+    },
+    {
+     "name": "Sullivan",
+     "file": "sullivan.json",
+     "homes": 66
+    },
+    {
+     "name": "Valley City",
+     "file": "valley-city.json",
+     "homes": 35
+    },
+    {
+     "name": "Vermilion",
+     "file": "vermilion.json",
+     "homes": 2750
+    },
+    {
+     "name": "Wakeman",
+     "file": "wakeman.json",
+     "homes": 239
+    },
+    {
+     "name": "Wellington",
+     "file": "wellington.json",
+     "homes": 3412
+    }
+   ],
+   "homes": 106606,
+   "with_size": 1.0,
+   "with_sale": 0.461
+  },
+  {
+   "name": "Muskingum",
+   "slug": "muskingum-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Adamsville",
+     "file": "adamsville.json",
+     "homes": 226
+    },
+    {
+     "name": "Blue Rock",
+     "file": "blue-rock.json",
+     "homes": 271
+    },
+    {
+     "name": "Chandlersville",
+     "file": "chandlersville.json",
+     "homes": 345
+    },
+    {
+     "name": "Cumberland",
+     "file": "cumberland.json",
+     "homes": 12
+    },
+    {
+     "name": "Dresden",
+     "file": "dresden.json",
+     "homes": 974
+    },
+    {
+     "name": "Duncan Falls",
+     "file": "duncan-falls.json",
+     "homes": 459
+    },
+    {
+     "name": "East Fultonham",
+     "file": "east-fultonham.json",
+     "homes": 78
+    },
+    {
+     "name": "Frazeysburg",
+     "file": "frazeysburg.json",
+     "homes": 628
+    },
+    {
+     "name": "Fultonham",
+     "file": "fultonham.json",
+     "homes": 9
+    },
+    {
+     "name": "Gratiot",
+     "file": "gratiot.json",
+     "homes": 32
+    },
+    {
+     "name": "Heath",
+     "file": "heath.json",
+     "homes": 10
+    },
+    {
+     "name": "Hopewell",
+     "file": "hopewell.json",
+     "homes": 288
+    },
+    {
+     "name": "Mcconnelsville",
+     "file": "mcconnelsville.json",
+     "homes": 20
+    },
+    {
+     "name": "Mount Perry",
+     "file": "mount-perry.json",
+     "homes": 184
+    },
+    {
+     "name": "Nashport",
+     "file": "nashport.json",
+     "homes": 1626
+    },
+    {
+     "name": "New Concord",
+     "file": "new-concord.json",
+     "homes": 913
+    },
+    {
+     "name": "Newark",
+     "file": "newark.json",
+     "homes": 21
+    },
+    {
+     "name": "Norwich",
+     "file": "norwich.json",
+     "homes": 369
+    },
+    {
+     "name": "Philo",
+     "file": "philo.json",
+     "homes": 506
+    },
+    {
+     "name": "Roseville",
+     "file": "roseville.json",
+     "homes": 712
+    },
+    {
+     "name": "Trinway",
+     "file": "trinway.json",
+     "homes": 111
+    },
+    {
+     "name": "White Cottage",
+     "file": "white-cottage.json",
+     "homes": 30
+    },
+    {
+     "name": "Zanesville",
+     "file": "zanesville.json",
+     "homes": 16827
+    }
+   ],
+   "homes": 24661,
+   "with_size": 1.0,
+   "with_sale": 0.446
+  },
+  {
+   "name": "Ottawa",
+   "slug": "ottawa-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Clay Center",
+     "file": "clay-center.json",
+     "homes": 98
+    },
+    {
+     "name": "Curtice",
+     "file": "curtice.json",
+     "homes": 670
+    },
+    {
+     "name": "Elmore",
+     "file": "elmore.json",
+     "homes": 850
+    },
+    {
+     "name": "Fremont",
+     "file": "fremont.json",
+     "homes": 1
+    },
+    {
+     "name": "Genoa",
+     "file": "genoa.json",
+     "homes": 1339
+    },
+    {
+     "name": "Graytown",
+     "file": "graytown.json",
+     "homes": 419
+    },
+    {
+     "name": "Gypsum",
+     "file": "gypsum.json",
+     "homes": 41
+    },
+    {
+     "name": "Lacarne",
+     "file": "lacarne.json",
+     "homes": 30
+    },
+    {
+     "name": "Lakeside Marblehead",
+     "file": "lakeside-marblehead.json",
+     "homes": 3299
+    },
+    {
+     "name": "Lindsey",
+     "file": "lindsey.json",
+     "homes": 1
+    },
+    {
+     "name": "Martin",
+     "file": "martin.json",
+     "homes": 297
+    },
+    {
+     "name": "Middle Bass",
+     "file": "middle-bass.json",
+     "homes": 210
+    },
+    {
+     "name": "Millbury",
+     "file": "millbury.json",
+     "homes": 216
+    },
+    {
+     "name": "Oak Harbor",
+     "file": "oak-harbor.json",
+     "homes": 2496
+    },
+    {
+     "name": "Port Clinton",
+     "file": "port-clinton.json",
+     "homes": 4553
+    },
+    {
+     "name": "Put In Bay",
+     "file": "put-in-bay.json",
+     "homes": 610
+    },
+    {
+     "name": "Rocky Ridge",
+     "file": "rocky-ridge.json",
+     "homes": 77
+    },
+    {
+     "name": "Williston",
+     "file": "williston.json",
+     "homes": 155
+    },
+    {
+     "name": "Woodville",
+     "file": "woodville.json",
+     "homes": 47
+    }
+   ],
+   "homes": 15419,
+   "with_size": 0.999,
+   "with_sale": 0.389
+  },
+  {
    "name": "Ramsey",
    "slug": "ramsey",
    "cities": [
@@ -2595,6 +3590,151 @@
    "state": "MN"
   },
   {
+   "name": "Richland",
+   "slug": "richland-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "44827",
+     "file": "44827.json",
+     "homes": 1
+    },
+    {
+     "name": "Ashland",
+     "file": "ashland.json",
+     "homes": 58
+    },
+    {
+     "name": "Bellville",
+     "file": "bellville.json",
+     "homes": 1885
+    },
+    {
+     "name": "Butler",
+     "file": "butler.json",
+     "homes": 497
+    },
+    {
+     "name": "Crestline",
+     "file": "crestline.json",
+     "homes": 225
+    },
+    {
+     "name": "Fredericktown",
+     "file": "fredericktown.json",
+     "homes": 16
+    },
+    {
+     "name": "Galion",
+     "file": "galion.json",
+     "homes": 160
+    },
+    {
+     "name": "Greenwich",
+     "file": "greenwich.json",
+     "homes": 74
+    },
+    {
+     "name": "Lexington",
+     "file": "lexington.json",
+     "homes": 2270
+    },
+    {
+     "name": "Lucas",
+     "file": "lucas.json",
+     "homes": 814
+    },
+    {
+     "name": "Mansfield",
+     "file": "mansfield.json",
+     "homes": 19823
+    },
+    {
+     "name": "Ontario",
+     "file": "ontario.json",
+     "homes": 359
+    },
+    {
+     "name": "Perrysville",
+     "file": "perrysville.json",
+     "homes": 163
+    },
+    {
+     "name": "Plymouth",
+     "file": "plymouth.json",
+     "homes": 391
+    },
+    {
+     "name": "Savannah",
+     "file": "savannah.json",
+     "homes": 4
+    },
+    {
+     "name": "Shelby",
+     "file": "shelby.json",
+     "homes": 3556
+    },
+    {
+     "name": "Shiloh",
+     "file": "shiloh.json",
+     "homes": 510
+    },
+    {
+     "name": "Sugar Creek",
+     "file": "sugar-creek.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 43019",
+     "file": "zip-43019.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 44822",
+     "file": "zip-44822.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 44837",
+     "file": "zip-44837.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 44902",
+     "file": "zip-44902.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 44903",
+     "file": "zip-44903.json",
+     "homes": 5
+    },
+    {
+     "name": "ZIP 44904",
+     "file": "zip-44904.json",
+     "homes": 2
+    },
+    {
+     "name": "ZIP 44905",
+     "file": "zip-44905.json",
+     "homes": 2
+    },
+    {
+     "name": "ZIP 44906",
+     "file": "zip-44906.json",
+     "homes": 2
+    },
+    {
+     "name": "ZIP 44907",
+     "file": "zip-44907.json",
+     "homes": 1
+    }
+   ],
+   "homes": 37563,
+   "with_size": 1.0,
+   "with_sale": 0.839
+  },
+  {
    "name": "Scott",
    "slug": "scott",
    "cities": [
@@ -2693,6 +3833,206 @@
    "with_size": 0.96,
    "with_sale": 0.908,
    "state": "MN"
+  },
+  {
+   "name": "Seneca",
+   "slug": "seneca-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Alvada",
+     "file": "alvada.json",
+     "homes": 138
+    },
+    {
+     "name": "Attica",
+     "file": "attica.json",
+     "homes": 591
+    },
+    {
+     "name": "Bascom",
+     "file": "bascom.json",
+     "homes": 87
+    },
+    {
+     "name": "Bellevue",
+     "file": "bellevue.json",
+     "homes": 387
+    },
+    {
+     "name": "Bettsville",
+     "file": "bettsville.json",
+     "homes": 249
+    },
+    {
+     "name": "Bloomville",
+     "file": "bloomville.json",
+     "homes": 483
+    },
+    {
+     "name": "Burgoon",
+     "file": "burgoon.json",
+     "homes": 1
+    },
+    {
+     "name": "Carey",
+     "file": "carey.json",
+     "homes": 116
+    },
+    {
+     "name": "Clyde",
+     "file": "clyde.json",
+     "homes": 81
+    },
+    {
+     "name": "Flat Rock",
+     "file": "flat-rock.json",
+     "homes": 17
+    },
+    {
+     "name": "Fostoria",
+     "file": "fostoria.json",
+     "homes": 3746
+    },
+    {
+     "name": "Green Springs",
+     "file": "green-springs.json",
+     "homes": 375
+    },
+    {
+     "name": "Kansas",
+     "file": "kansas.json",
+     "homes": 159
+    },
+    {
+     "name": "Mc Cutchenville",
+     "file": "mc-cutchenville.json",
+     "homes": 75
+    },
+    {
+     "name": "New Riegel",
+     "file": "new-riegel.json",
+     "homes": 340
+    },
+    {
+     "name": "New Washington",
+     "file": "new-washington.json",
+     "homes": 5
+    },
+    {
+     "name": "Old Fort",
+     "file": "old-fort.json",
+     "homes": 35
+    },
+    {
+     "name": "Republic",
+     "file": "republic.json",
+     "homes": 482
+    },
+    {
+     "name": "Risingsun",
+     "file": "risingsun.json",
+     "homes": 10
+    },
+    {
+     "name": "Sycamore",
+     "file": "sycamore.json",
+     "homes": 33
+    },
+    {
+     "name": "Tiffin",
+     "file": "tiffin.json",
+     "homes": 7476
+    }
+   ],
+   "homes": 14894,
+   "with_size": 0.999,
+   "with_sale": 0.418
+  },
+  {
+   "name": "Shelby",
+   "slug": "shelby-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Anna",
+     "file": "anna.json",
+     "homes": 1062
+    },
+    {
+     "name": "Botkins",
+     "file": "botkins.json",
+     "homes": 574
+    },
+    {
+     "name": "Fort Loramie",
+     "file": "fort-loramie.json",
+     "homes": 888
+    },
+    {
+     "name": "Houston",
+     "file": "houston.json",
+     "homes": 254
+    },
+    {
+     "name": "Jackson Center",
+     "file": "jackson-center.json",
+     "homes": 595
+    },
+    {
+     "name": "Kettlersville",
+     "file": "kettlersville.json",
+     "homes": 52
+    },
+    {
+     "name": "Maplewood",
+     "file": "maplewood.json",
+     "homes": 135
+    },
+    {
+     "name": "Minster",
+     "file": "minster.json",
+     "homes": 32
+    },
+    {
+     "name": "New Bremen",
+     "file": "new-bremen.json",
+     "homes": 3
+    },
+    {
+     "name": "New Knoxville",
+     "file": "new-knoxville.json",
+     "homes": 2
+    },
+    {
+     "name": "Pemberton",
+     "file": "pemberton.json",
+     "homes": 45
+    },
+    {
+     "name": "Piqua",
+     "file": "piqua.json",
+     "homes": 41
+    },
+    {
+     "name": "Port Jefferson",
+     "file": "port-jefferson.json",
+     "homes": 106
+    },
+    {
+     "name": "Russia",
+     "file": "russia.json",
+     "homes": 405
+    },
+    {
+     "name": "Sidney",
+     "file": "sidney.json",
+     "homes": 7687
+    }
+   ],
+   "homes": 11886,
+   "with_size": 1.0,
+   "with_sale": 0.523
   },
   {
    "name": "St. Louis",
@@ -4156,13 +5496,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Logan",
-   "slug": "logan-oh",
-   "homes": 91,
-   "with_size": 0.978,
-   "with_sale": 0.374
-  },
   {
    "name": "Crow Wing",
    "homes": 14055,
