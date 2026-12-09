@@ -1,33 +1,15 @@
-import json, re, urllib.parse, urllib.request
-BAD = re.compile(r"OWN|TAXPAY|MAIL|TAX_?ADD|NAME|BUYER|SELLER|GRANT|TP_|CONTACT|PHONE|EMAIL|RECIP|TXADR|OWADR|HMADDR|HM2|ALTERNATE", re.I)
-def post(url, **p):
-    p["f"] = "json"
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, data=urllib.parse.urlencode(p).encode(), headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as r:
-            return json.load(r)
-    except Exception as e:
-        return {"_err": str(e)[:100]}
-def layer(url, where="1=1", n=300):
-    print("\n=====", url, where)
-    meta = post(url)
-    fields = [f["name"] for f in meta.get("fields") or []]
-    print(meta.get("name"), "| max", meta.get("maxRecordCount"), "| geom", meta.get("geometryType"), "| err", meta.get("_err"), "| edit", meta.get("editingInfo"))
-    print("FIELDS", fields)
-    print("COUNT", post(url + "/query", where=where, returnCountOnly="true").get("count"))
-    safe = [f for f in fields if not BAD.search(f) and "SHAPE" not in f.upper() and not re.search(r"LEGAL|DOCINFO|URL", f, re.I)]
-    d = post(url + "/query", where=where, outFields=",".join(safe), returnGeometry="false", resultRecordCount=n)
-    rows = [f["attributes"] for f in d.get("features", [])]
-    if not rows: print("NO ROWS", str(d)[:300]); return
-    print("FILL of", len(rows), {f: c for f in safe if (c := sum(1 for r in rows if r.get(f) not in (None, "", 0, " ", "0")))})
-    for r in rows[:2] + rows[len(rows)//2:len(rows)//2+2]: print(json.dumps({k: v for k, v in r.items() if v not in (None, "", " ", 0)})[:1500])
-def folder(url):
-    d = post(url); print("\n#####", url, json.dumps({k: d.get(k) for k in ("folders", "services", "layers", "tables", "_err")})[:2500])
-P = "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_prism_minnesota/MapServer/0"
-m = post(P)
-print("PRISM FIELDS", [(f["name"], f["type"][13:]) for f in m.get("fields", [])])
-cf = next((f["name"] for f in m.get("fields", []) if re.search(r"^CO_?NAME|COUNTY_?NAME|^COUNTY$", f["name"], re.I)), None)
-print("county field", cf)
-layer(P, where=f"{cf}='Goodhue'" if cf else "1=1", n=300)
-A = "https://services8.arcgis.com/81iGvYZfKpMfrgYJ/arcgis/rest/services/Soft_Parcels_City_of_RedWing_WFL1/FeatureServer"
-for pin in (380010201, 380010501, 250010101):
-    print("PIN", pin)
+import json, collections, sys
+sys.path.insert(0, ".")
+import build_data
+from pathlib import Path
+idx = json.load(open("site/data/index.json"))
+c = next((c for c in idx["counties"] if c["slug"] == "goodhue"), None)
+print("INDEX", json.dumps({k: v for k, v in (c or {}).items() if k != "cities"}), sum(x["homes"] for x in (c or {}).get("cities", [])), "homes")
+print("CITIES", [(x["name"], x["homes"]) for x in (c or {}).get("cities", [])])
+print("TOTAL", sum(x["homes"] for k in idx["counties"] for x in k["cities"]))
+raw = [json.loads(l) for l in open("raw/goodhue.jsonl")]
+print("RAW", len(raw), "with pt", sum(1 for r in raw if r["LAT"]), collections.Counter(r["USECLASS1"] for r in raw).most_common(8))
+homes = build_data.read_jsonl(Path("raw/goodhue.jsonl"))
+pp = sorted(h["emv"] / h["sqft"] for h in homes if build_data.sized(h))
+print("PPSF p10/p50/p90", [round(pp[int(len(pp) * q)]) for q in (0.1, 0.5, 0.9)], collections.Counter(h["type"] for h in homes).most_common(8))
+for h in homes[:3] + homes[5000:5003]: print("HOME", h)

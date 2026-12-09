@@ -205,3 +205,23 @@ def test_isanti_and_steele_rows():
     rows = fetch_parcels.steele_rows([sale("1", 19000, 250000, 2125), sale("1", 20000, 15000, 2125, "R"), sale("2", 19000, 0, 0)])
     assert rows == [{"PIN": "1", "FIN_SQ_FT": 2125, "YEAR_BUILT": 1988, "SALE_DATE": "2022-01-08", "SALE_VALUE": 250000,
                      "ADDR": "12 OAK ST"}]
+
+
+def test_goodhue_rows_build_into_homes(tmp_path, monkeypatch):
+    """A county outside the state file: parcels and appraisal rows become state-format rows."""
+    parcels = [{"PIN": f"55{i:07d}", "C0HSENO1": str(100 + i), "C0STRNM": "MAIN", "C0STRTP": "ST", "C0STRDIR": None,
+                "C0CITY": "RED WING", "C0ZIP": 55066, "C0SALEDT": "30-AUG-2006", "C0SALPRC": 327500,
+                "_pt": (-92.5, 44.5)} for i in range(600)]
+    appraisal = [{"APPRCL": int(f"55{i:07d}"), "LIVE_SQ_FT": 1556, "YR_BUILT": 1997, "ESTTOTVAL": 457000,
+                  "TPCLS1_DSC": "1A/1B/4BB RESIDENTIAL SINGLE UNIT", "STORIES": 1.5} for i in range(600)]
+    appraisal.append(dict(appraisal[0]))  # two houses on the first parcel: left out
+    rows = fetch_parcels.goodhue_rows(parcels, appraisal)
+    assert len(rows) == 599 and rows[0]["COUNTY_PIN"] == "550000001"
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    write(raw / "goodhue.jsonl", rows)
+    monkeypatch.chdir(tmp_path)
+    build_data.build(raw, tmp_path / "out")
+    home = json.loads((tmp_path / "out" / "goodhue" / "red-wing.json").read_text())[0]
+    assert home[:9] == ["550000001", "101 MAIN ST", 1556, 1997, 457000, 0, "1.5 story", "2006-08-30", 327500]
+    assert home[9:] == [44.5, -92.5]
