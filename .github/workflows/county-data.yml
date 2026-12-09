@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 300
     env:
       # A push only re-checks a few counties; the weekly run does every county.
-      COUNTIES: ${{ github.event_name == 'push' && 'Isanti,Steele' || inputs.counties || 'all' }}
+      COUNTIES: ${{ github.event_name == 'push' && 'Isanti,Steele,Goodhue' || inputs.counties || 'all' }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref_name }}" }   # newest commit, so a queued run saves cleanly
