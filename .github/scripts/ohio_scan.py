@@ -61,6 +61,44 @@ def service_layers(url):
     return [f"{url}/{l['id']}" for l in (meta.get("layers") or []) + (meta.get("tables") or [])][:25]
 
 
+def crawl(root):
+    """Every layer of one county-run ArcGIS server (or every dataset of one open-data hub) with a size-like field."""
+    if "/rest/services" not in root:
+        feed = get(root.rstrip("/") + "/api/feed/dcat-us/1.1.json", timeout=120)
+        urls = sorted({d.get("accessURL") for ds in feed.get("dataset") or [] for d in ds.get("distribution") or []
+                       if re.search(r"/(FeatureServer|MapServer)/\d+", d.get("accessURL") or "")})
+        print(f"== hub {root}: {len(urls)} layers", feed.get("error", ""))
+        for u in urls[:300]:
+            try:
+                look(re.sub(r"(/\d+).*$", r"\1", u))
+            except Exception as e:
+                print("   err", u, str(e)[:80])
+        return
+    top = get(root, {"f": "json"})
+    print(f"== server {root}", top.get("error", ""), "folders:", len(top.get("folders") or []))
+    services = list(top.get("services") or [])
+    for folder in (top.get("folders") or [])[:60]:
+        services += get(f"{root}/{folder}", {"f": "json"}).get("services") or []
+    n = 0
+    for sv in services[:200]:
+        if sv.get("type") not in ("MapServer", "FeatureServer"):
+            continue
+        for l in service_layers(f"{root}/{sv['name']}/{sv['type']}"):
+            try:
+                n += bool(look(l))
+            except Exception as e:
+                print("   err", l, str(e)[:80])
+    print(f"   {len(services)} services, {n} layers with a size-like field")
+    sys.stdout.flush()
+
+
+ROOTS = [u for u in open("probe/request.txt").read().split() if u.startswith("http")]
+if ROOTS:
+    for root in ROOTS:
+        crawl(root)
+    sys.exit(0)
+
+
 print("== Statewide item")
 item = get("https://www.arcgis.com/sharing/rest/content/items/26ab5fad8d5d4258a7492a14de83bc0e", {"f": "json"})
 print(item.get("title"), item.get("url"), item.get("modified"))
