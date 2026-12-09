@@ -414,3 +414,9 @@ def test_governmax_rows():
     row = list(fetch_parcels.governmax_rows("Williams", parcels, dwellings, points, {"061-010-00-007.001": "Bryan"}))[0]
     assert (row["ANUMBER"], row["ST_NAME"], row["CTU_NAME"], row["FIN_SQ_FT"], row["YEAR_BUILT"]) == ("6100", "COUNTY RD", "Bryan", 1710, 1976)
     assert (row["SALE_DATE"], row["SALE_VALUE"], row["TOTAL_TAX"]) == ("2020-06-29", 250000, 4031.48)
+
+
+def test_place_finder_prefers_village_over_township():
+    square = lambda a, b: [[[a, a], [b, a], [b, b], [a, b], [a, a]]]
+    find = fetch_parcels.place_finder([("Bryan", square(1, 2)), ("Pulaski Township", square(0, 4))])
+    assert find((1.5, 1.5)) == "Bryan" and find((3, 3)) == "Pulaski Township" and find((9, 9)) == "" and find(None) == ""

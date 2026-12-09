@@ -1423,6 +1423,78 @@ def fetch_governmax_oh(name: str):
 STANDALONE.update({name: fetch_governmax_oh(name) for name in GOVERNMAX})
 
 
+# ---- Place names from Census boundaries, for counties whose files give no city for a home.
+TIGER_PLACES = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer"
+
+
+def census_areas(points) -> list[tuple[str, list]]:
+    """Cities and villages first, then townships, that touch the box around the county's map points:
+    (name, rings). A township's name gets ' Township' so it cannot be mistaken for a village of the same name."""
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    box = f"{min(xs)},{min(ys)},{max(xs)},{max(ys)}"
+    areas = []
+    for layer in (4, 1):  # 4 = incorporated places, 1 = county subdivisions (townships)
+        feats = get_json(f"{TIGER_PLACES}/{layer}/query", {
+            "geometry": box, "geometryType": "esriGeometryEnvelope", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
+            "outFields": "BASENAME,LSADC", "returnGeometry": "true", "outSR": 4326, "geometryPrecision": 5, "f": "json"}).get("features", [])
+        for f in feats:
+            a = f.get("attributes", {})
+            name = str(a.get("BASENAME") or "").strip()
+            if name and (f.get("geometry") or {}).get("rings"):
+                areas.append((name + (" Township" if layer == 1 and str(a.get("LSADC")) == "44" else ""), f["geometry"]["rings"]))
+    return areas
+
+
+def inside(pt, rings) -> bool:
+    x, y, hit = pt[0], pt[1], False
+    for ring in rings:
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                hit = not hit
+    return hit
+
+
+def place_finder(areas):
+    """A function from a map point to the first area holding it ('' if none); boxes are checked before outlines."""
+    boxed = []
+    for name, rings in areas:
+        xs = [p[0] for r in rings for p in r]
+        ys = [p[1] for r in rings for p in r]
+        boxed.append((name, rings, min(xs), min(ys), max(xs), max(ys)))
+
+    def find(pt) -> str:
+        if not pt:
+            return ""
+        for name, rings, x1, y1, x2, y2 in boxed:
+            if x1 <= pt[0] <= x2 and y1 <= pt[1] <= y2 and inside(pt, rings):
+                return name
+        return ""
+    return find
+
+
+# ---- Files an auditor emailed in answer to a records request. Only the columns the checker needs were copied
+# into the repository (received/<county>/); the owner columns of the originals were left out.
+def fetch_received_governmax(name: str):
+    def run(out: Path) -> int:
+        import csv
+        county = name[:-3]
+        folder = Path(__file__).parent / "received" / file_stem(name)
+        with open(folder / "parcels.csv", newline="") as f:
+            parcels = list(csv.DictReader(f))
+        with open(folder / "dwellings.csv", newline="") as f:
+            dwellings = list(csv.DictReader(f))
+        points = ohio_points(county)
+        find = place_finder(census_areas(list(points.values())))
+        places = {whole(p["mpropertyNumber"]): find(points.get(pin_key(p["mpropertyNumber"]))) for p in parcels}
+        from collections import Counter
+        print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), places {Counter(places.values()).most_common(60)}")
+        return write_rows(out, governmax_rows(county, parcels, dwellings, points, places))
+    return run
+
+
+STANDALONE["Williams OH"] = fetch_received_governmax("Williams OH")
+
+
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
 # that do not match the files, so the positions below were read off the files themselves (start index, length).
 RICHLAND_FILES = {"PARDAT": "1bXKT_R_P2PaifswzoEvzJoq3SJeTFhcA", "DWELDAT": "1Sgfn0gK6mojFoa-TQOD9f75N7LkqvSgb",
