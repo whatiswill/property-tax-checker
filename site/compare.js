@@ -70,15 +70,23 @@ const sells=(countySlug,state,r,you)=>!!r&&(state==='OH'
    action from Google Ads > Goals > Conversions. Only these three events go to Google: an address was checked, the
    buy button was shown, a paid packet opened (with the Stripe session id so a reload doesn't count twice). Never
    the address, the email or the home. */
-const ADS={id:'',check:'',offer:'',purchase:''};
+const ADS={tag:'GTM-KTDBQF95',id:'',check:'',offer:'',purchase:''};
 let gtagReady=false;
+/* Google's tag, as Google Ads gave it. It loads on every page so Google can tie an ad click to a later purchase;
+   Google counts a purchase when the paid packet page (/packet?paid=...) loads. */
+function loadTag(){
+  if(gtagReady||!ADS.tag||typeof document==='undefined')return;gtagReady=true;
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ADS.tag;document.head.append(s);
+  gtag('js',new Date());if(ADS.id)gtag('config',ADS.id);
+}
 function track(kind,extra){
   if(!ADS.id||!ADS[kind]||typeof document==='undefined')return;
-  if(!gtagReady){gtagReady=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
-    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ADS.id;document.head.append(s);
-    gtag('js',new Date());gtag('config',ADS.id)}
-  gtag('event','conversion',Object.assign({send_to:ADS.id+'/'+ADS[kind]},extra||{}));
+  loadTag();gtag('event','conversion',Object.assign({send_to:ADS.id+'/'+ADS[kind]},extra||{}));
 }
+/* A packet link with ?paid= waits until the server has confirmed the payment (packet.html calls loadTag then),
+   so an unpaid or mistyped link is never counted as a sale. */
+if(typeof location!=='undefined'&&!/[?&]paid=/.test(location.search))loadTag();
 /* The ad's utm_ codes ride along to Stripe, so each payment shows which campaign and county it came from.
    Kept for this visit only; Stripe accepts letters, digits, - and _ (150 characters). */
 const UTM=['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
@@ -90,6 +98,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,sells,salesGap,ownSaleGap,ADS,track,utmQuery};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
 })();
 if(typeof module!=='undefined')module.exports=FAC;

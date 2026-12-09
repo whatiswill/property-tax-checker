@@ -109,7 +109,10 @@ addEventListener('error',()=>{const d=document.getElementById('doc');if(d.hidden
 const s=document.createElement('script');
 s.src='api/packet-code?'+(session?'session='+encodeURIComponent(session):'sample=1'+(q.get('state')==='oh'?'&state=oh':''));
 /* A fresh arrival from Stripe (?paid=...) counts once as an ad purchase, after the server has confirmed the payment. */
-s.onload=()=>{if(q.get('paid')&&window.FAC_PAID)FAC.track('purchase',{value:39,currency:'USD',transaction_id:q.get('paid')})};
+s.onload=()=>{if(q.get('paid')&&window.FAC_PAID){
+  /* Google's purchase rule looks for "packet?paid=" in the address, with or without .html. */
+  if(location.pathname.endsWith('packet.html'))history.replaceState(null,'',location.pathname.replace(/\.html$/,'')+location.search);
+  FAC.loadTag();FAC.track('purchase',{value:39,currency:'USD',transaction_id:q.get('paid')})}};
 s.onerror=()=>{document.getElementById('msg').textContent='We could not load your packet. Please reload this page in a minute.'};
 document.body.append(s);
 }
