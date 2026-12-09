@@ -1521,7 +1521,7 @@ def fixed_rows(lines, columns: dict[str, tuple[int, int]], want: list[str]):
         yield {w: line[a:a + n].strip() for w, a, n in cut}
 
 
-def richland_rows(parcels, dwellings, values, sales, points, county="Richland"):
+def richland_rows(parcels, dwellings, values, sales, points, county="Richland", find=None):
     bldg = one_building(dwellings, "PARID", "SFLA", "YRBLT")
     worth: dict[str, tuple[int, int]] = {}
     for v in values:
@@ -1542,7 +1542,8 @@ def richland_rows(parcels, dwellings, values, sales, points, county="Richland"):
         if not b or not p.get("ADRNO", "").strip("0"):
             continue
         street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF"), p.get("ADRSUF2")) if x)
-        row = download_row(county, pin, p["ADRNO"].lstrip("0"), street, p.get("CITYNAME"), p.get("ZIP1"), p.get("LUC"),
+        city = p.get("CITYNAME") or (find(points.get(pin_key(pin))) if find else "")
+        row = download_row(county, pin, p["ADRNO"].lstrip("0"), street, city, p.get("ZIP1"), p.get("LUC"),
                            worth.get(pin, (0, 0))[1], b[0], b[1], sold.get(pin), points.get(pin_key(pin)))
         if row:
             seen["kept"] += 1
@@ -1631,7 +1632,10 @@ def fetch_clt_oh(name: str):
               f"{len(sales)} sales {sales[1000:1002]}")
         parcels = newest(list(table("PARDAT", "PARDAT")))
         print(f"  {county} parcels sample {parcels[2000:2003]}")
-        return write_rows(out, richland_rows(parcels, dwellings, values, sales, points, county))
+        find = None
+        if sum(1 for p in parcels if p.get("CITYNAME")) < len(parcels) / 2:  # the file leaves the city blank: use the map
+            find = place_finder(census_areas(list(points.values())))
+        return write_rows(out, richland_rows(parcels, dwellings, values, sales, points, county, find))
     return run
 
 
