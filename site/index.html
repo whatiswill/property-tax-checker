@@ -94,6 +94,7 @@ button:hover{background:var(--brand-d)}
 .nums>div{background:var(--tint);padding:12px 14px}
 .nums b{display:block;font-size:clamp(19px,5vw,24px);line-height:1.2;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nums span{font-size:13px;color:var(--mute);line-height:1.35;display:block;margin-top:2px}
+.nums .vy{display:block;font:500 11.5px/1.4 var(--mono);color:var(--mute);margin-top:2px}
 .stripbox{padding:22px}
 .stripbox h2{font-size:17px}
 .fig{position:relative;min-height:180px;margin-top:6px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -613,6 +614,10 @@ const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,
 
 /* Which state a county is in (index.json says; older entries are Minnesota). */
 const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))||{}).state||'MN';
+/* The assessment year of a county's values (index.json value_year), shown under every county value. */
+const countyOf=countySlug=>(index&&index.counties.find(c=>c.slug===countySlug))||{};
+const yearTag=countySlug=>{const c=countyOf(countySlug),y=c.value_year,k=c.carried_into;
+  return `<small class="vy">${k&&k!==y?`Carried into ${k} · no county-wide change`:y?`${y} value · for ${y+1} taxes`:'Year not stated by county'}</small>`};
 const countyLabel=(countySlug,name)=>`${name} County${stateOf(countySlug)==='OH'?', OH':''}`;
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
 const ohSteps=(county,site,how,deadline,window)=>`
@@ -833,7 +838,7 @@ function ohTop(you,r,oh){
   const fig=oh.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${oh.kind==='own'?'your purchase price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>`;
   const second=oh.kind==='own'?`<div><b>${money(you.price)}</b><span>Your purchase, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:oh.kind==='few'?(r.located?`<div><b>${oh.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
   return `<div class="badge ${oh.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
-   <div class="nums"><div><b>${money(you.emv)}</b><span>Auditor's value</span></div>${second}</div>`;
+   <div class="nums"><div><b>${money(you.emv)}</b><span>Auditor's value${yearTag(r.county)}</span></div>${second}</div>`;
 }
 function ohWhy(you,r,oh){
   const rule=' Ohio Boards of Revision decide on sales or an appraisal, not on other homes\' auditor values, and a board can raise a value as well as lower it.';
@@ -857,15 +862,16 @@ function ohSales(you,r){
 function render(you,r,m){
   const oh=stateOf(m.path.split('/')[0])==='OH'?ohSales(you,r):null;
   if(oh){r.auditorVerdict=r.auditorVerdict||r.verdict;r.verdict=oh.verdict}
-  last=r;lastYou=you;lastHome={...m,addr:you.addr};
-  const note=((index&&index.counties.find(c=>c.slug===m.path.split('/')[0]))||{}).size_note;$('sizenote').hidden=!note;$('sizenote').textContent=note||'';
+  last=r;lastYou=you;lastHome={...m,addr:you.addr};r.county=m.path.split('/')[0];
+  const cty=countyOf(r.county),note=[cty.source?`Values: ${cty.source}${cty.value_year?`, ${cty.value_year} assessment`:', year not stated'}${cty.carried_into&&cty.carried_into!==cty.value_year?`. The county made no county-wide change for ${cty.carried_into}, so this value carries into ${cty.carried_into} unless the auditor changed your home`:cty.value_year?` (taxes payable ${cty.value_year+1})`:''}.`:'',cty.size_note||''].join(' ').trim();
+  $('sizenote').hidden=!note;$('sizenote').textContent=note;
   const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
    ${oh?ohTop(you,r,oh):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
    <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`Valued higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
    <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>
-   <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
+   <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value${yearTag(r.county)}</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
   if(!oh)countUp($('verdict').querySelector('.bigfig b'),Math.abs(gap100));
   const higher=Math.round(r.pct*100);
   $('legend').textContent=innerWidth<720?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by county value per sq ft.`:r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
@@ -877,7 +883,7 @@ function render(you,r,m){
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
-  const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
+  const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,FAC.standsFor(countyOf(cs)));$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
   setReminder(mn?'MN':FAC.SELL_IN.includes(cs)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
   if(offer){const ownBuy=!mn&&FAC.ownSaleGap(you)>=10000;
     $('buyBtn').textContent=`Get my ${FAC.PRICE} packet`;

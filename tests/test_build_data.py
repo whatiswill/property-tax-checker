@@ -403,6 +403,37 @@ def test_fixed_width_and_xml_exports():
     assert got == [{"Parcel Number U": "1", "Living Area": "1200", "Year Built": "1990"}]
 
 
+def test_value_year_comes_with_each_county(tmp_path, monkeypatch):
+    """Each county's values carry their assessment year, and homes valued for another year are left out of comparisons."""
+    rows = [{**row(str(i), 100 + i, "Oak", "MOORHEAD", 300000 + i, 1800, 1995), "MKT_YEAR": 2026} for i in range(600)]
+    rows.append({**row("old", 999, "Oak", "MOORHEAD", 250000, 1800, 1995), "MKT_YEAR": 2025})
+    rows.append({**row("pay", 998, "Oak", "MOORHEAD", 250000, 1800, 1995), "TAX_YEAR": 2027})  # pay year 2027 = 2026 value
+    monkeypatch.chdir(tmp_path)
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    write(raw / "clay.jsonl", rows)
+    out = tmp_path / "out"
+    index = build_data.build(raw, out)
+    clay = index["counties"][0]
+    assert clay["value_year"] == 2026 and clay["pay_year"] == 2027 and clay["other_year_dropped"] == 1
+    assert "Minnesota" in clay["source"]
+    homes = json.loads((out / "clay" / "moorhead.json").read_text())
+    assert "999 OAK LN" not in {h[1] for h in homes} and "998 OAK LN" in {h[1] for h in homes}
+
+
+def test_county_with_no_year_says_so():
+    homes = [{"vy": 0}] * 10
+    assert build_data.same_year("nowhere-oh", homes) == (homes, {})
+    kept, facts = build_data.same_year("franklin-oh", homes)
+    assert facts["value_year"] == 2026 and "no year column" in facts["year_basis"]
+
+
+def test_summit_2027_label_holds_2026_reappraisal_values():
+    v = {"TAXYR": "2027", "COSTDATE": "19-JUN-2026"}
+    assert fetch_parcels.summit_value_year(v) == 2026
+    assert fetch_parcels.summit_value_year({**v, "COSTDATE": "05-NOV-2026"}) == 2027
+
+
 def test_governmax_rows():
     parcels = [{"mpropertyNumber": "061-010-00-007.001", "mlocStrDir": " ", "mlocStrNo": 6100.0, "mlocStrName": "COUNTY",
                 "mlocStrSuffix": "RD", "mlocStrSuffixDir": "", "mlocCity": " ", "mlocZipCode": " ", "mClassificationId": 511.0,
@@ -428,3 +459,13 @@ def test_clt_table_reads_header_rows_and_fixed_width():
     assert list(fp.clt_table(lines, "DWELL")) == [{"PARID": "0100", "SFLA": "1,200", "YRBLT": "1960", "TAXYR": "2025"}]
     fixed = "010010000100".ljust(59) + " 1960 ".ljust(448) + "   1680  " + "x" * 50
     assert list(fp.clt_table(iter([fixed]), "DWELL")) == [{"PARID": "010010000100", "YRBLT": "1960", "SFLA": "1680"}]
+
+
+def test_value_that_carries_forward_is_not_called_a_2026_value():
+    """A county with no county-wide change for 2026 keeps its file's own year; the carry is a separate fact."""
+    assert build_data.CARRIED_INTO["muskingum-oh"] == 2026 and "franklin-oh" not in build_data.CARRIED_INTO
+    import subprocess
+    js = ("const F=require('./site/compare.js');"
+          "console.log(F.standsFor({value_year:2025,carried_into:2026}),F.standsFor({value_year:2025}),F.standsFor({}))")
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1])
+    assert out.stdout.split() == ["2026", "2025", "0"]

@@ -102,11 +102,13 @@
    ],
    "homes": 6147,
    "with_size": 0.999,
-   "with_sale": 0.429
+   "with_sale": 0.429,
+   "source": "Adams County Auditor"
   },
   {
    "name": "Anoka",
    "slug": "anoka",
+   "state": "MN",
    "cities": [
     {
      "name": "Andover",
@@ -217,7 +219,10 @@
    "homes": 120062,
    "with_size": 0.986,
    "with_sale": 0.619,
-   "state": "MN"
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Anoka County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Ashtabula",
@@ -442,11 +447,13 @@
    ],
    "homes": 27455,
    "with_size": 0.99,
-   "with_sale": 0.7
+   "with_sale": 0.7,
+   "source": "Ashtabula County Auditor"
   },
   {
    "name": "Becker",
    "slug": "becker",
+   "state": "MN",
    "cities": [
     {
      "name": "Audubon",
@@ -544,10 +551,14 @@
      "homes": 7
     }
    ],
-   "homes": 12566,
-   "with_size": 0.879,
-   "with_sale": 0.48,
-   "state": "MN"
+   "homes": 11658,
+   "with_size": 0.947,
+   "with_sale": 0.517,
+   "other_year_dropped": 908,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Becker County"
   },
   {
    "name": "Brown",
@@ -702,7 +713,12 @@
    ],
    "homes": 10817,
    "with_size": 0.797,
-   "with_sale": 0.334
+   "with_sale": 0.334,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "carried_into": 2026,
+   "source": "Brown County Auditor"
   },
   {
    "name": "Carroll",
@@ -872,11 +888,17 @@
    ],
    "homes": 8386,
    "with_size": 0.991,
-   "with_sale": 0.324
+   "with_sale": 0.324,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "carried_into": 2026,
+   "source": "Carroll County Auditor"
   },
   {
    "name": "Carver",
    "slug": "carver",
+   "state": "MN",
    "cities": [
     {
      "name": "Benton Township",
@@ -987,7 +1009,7 @@
    "homes": 38654,
    "with_size": 0.965,
    "with_sale": 0.898,
-   "state": "MN"
+   "source": "Carver County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Clark",
@@ -1087,11 +1109,14 @@
    ],
    "homes": 43199,
    "with_size": 1.0,
-   "with_sale": 0.87
+   "with_sale": 0.87,
+   "carried_into": 2026,
+   "source": "Clark County Auditor"
   },
   {
    "name": "Clay",
    "slug": "clay",
+   "state": "MN",
    "cities": [
     {
      "name": "Moorhead",
@@ -1102,8 +1127,11 @@
    "homes": 19343,
    "with_size": 0.592,
    "with_sale": 0.0,
-   "partial": true,
-   "state": "MN"
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Clay County, via the State of Minnesota's parcel data",
+   "partial": true
   },
   {
    "name": "Clermont",
@@ -1198,7 +1226,8 @@
    ],
    "homes": 60187,
    "with_size": 1.0,
-   "with_sale": 0.661
+   "with_sale": 0.661,
+   "source": "Clermont County Auditor"
   },
   {
    "name": "Clinton",
@@ -1318,7 +1347,11 @@
    ],
    "homes": 11441,
    "with_size": 0.962,
-   "with_sale": 0.405
+   "with_sale": 0.405,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Clinton County Auditor"
   },
   {
    "name": "Cuyahoga",
@@ -1418,7 +1451,7 @@
     {
      "name": "Euclid",
      "file": "euclid.json",
-     "homes": 15670
+     "homes": 15669
     },
     {
      "name": "Fairview Park",
@@ -1621,14 +1654,19 @@
      "homes": 141
     }
    ],
-   "homes": 379632,
+   "homes": 379631,
    "with_size": 1.0,
    "with_sale": 0.652,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Cuyahoga County Auditor",
    "size_note": "Cuyahoga County publishes each home's age rather than the year it was built, so the year shown can be off by one."
   },
   {
    "name": "Dakota",
    "slug": "dakota",
+   "state": "MN",
    "cities": [
     {
      "name": "Apple Valley",
@@ -1804,7 +1842,10 @@
    "homes": 128487,
    "with_size": 0.973,
    "with_sale": 0.671,
-   "state": "MN"
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Dakota County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Delaware",
@@ -1920,6 +1961,7 @@
    "homes": 77831,
    "with_size": 0.968,
    "with_sale": 0.713,
+   "source": "Delaware County Auditor",
    "size_note": "Delaware County values here are the county's proposed 2026 values until its final 2026 roll is posted. Check the number against the county's notice."
   },
   {
@@ -2010,7 +2052,12 @@
    ],
    "homes": 27991,
    "with_size": 0.998,
-   "with_sale": 0.42
+   "with_sale": 0.42,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "carried_into": 2026,
+   "source": "Erie County Auditor"
   },
   {
    "name": "Fairfield",
@@ -2075,7 +2122,9 @@
    ],
    "homes": 51581,
    "with_size": 1.0,
-   "with_sale": 0.668
+   "with_sale": 0.668,
+   "carried_into": 2026,
+   "source": "Fairfield County Auditor"
   },
   {
    "name": "Fayette",
@@ -2180,7 +2229,12 @@
    ],
    "homes": 8479,
    "with_size": 0.999,
-   "with_sale": 0.551
+   "with_sale": 0.551,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "carried_into": 2026,
+   "source": "Fayette County Auditor"
   },
   {
    "name": "Franklin",
@@ -2645,11 +2699,16 @@
    ],
    "homes": 345754,
    "with_size": 0.987,
-   "with_sale": 0.722
+   "with_sale": 0.722,
+   "value_year": 2026,
+   "year_basis": "The Auditor's nightly parcel file has no year column. It is the current roll, posted after the tax year 2026 values were set.",
+   "pay_year": 2027,
+   "source": "Franklin County Auditor"
   },
   {
    "name": "Goodhue",
    "slug": "goodhue",
+   "state": "MN",
    "cities": [
     {
      "name": "Bellechester",
@@ -2750,7 +2809,7 @@
    "homes": 15205,
    "with_size": 0.999,
    "with_sale": 0.47,
-   "state": "MN"
+   "source": "Goodhue County"
   },
   {
    "name": "Greene",
@@ -2845,7 +2904,11 @@
    ],
    "homes": 53412,
    "with_size": 1.0,
-   "with_sale": 0.802
+   "with_sale": 0.802,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Greene County Auditor"
   },
   {
    "name": "Hamilton",
@@ -3386,11 +3449,13 @@
    "homes": 232886,
    "with_size": 1.0,
    "with_sale": 0.666,
+   "source": "Hamilton County Auditor",
    "size_note": "Hamilton County's public file can show last year's value until the county posts its 2026 update (expected in December). Check the number against your Value Change Notice."
   },
   {
    "name": "Hennepin",
    "slug": "hennepin",
+   "state": "MN",
    "cities": [
     {
      "name": "Minneapolis",
@@ -3401,8 +3466,8 @@
    "homes": 369184,
    "with_size": 0.206,
    "with_sale": 0.931,
-   "partial": true,
-   "state": "MN"
+   "source": "Hennepin County, via the State of Minnesota's parcel data",
+   "partial": true
   },
   {
    "name": "Holmes",
@@ -3572,11 +3637,17 @@
    ],
    "homes": 7874,
    "with_size": 1.0,
-   "with_sale": 0.374
+   "with_sale": 0.374,
+   "value_year": 2025,
+   "pay_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "source": "Holmes County Auditor",
+   "carried_into": 2026
   },
   {
    "name": "Isanti",
    "slug": "isanti",
+   "state": "MN",
    "cities": [
     {
      "name": "Bethel",
@@ -3657,7 +3728,7 @@
    "homes": 13982,
    "with_size": 0.881,
    "with_sale": 0.755,
-   "state": "MN"
+   "source": "Isanti County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Licking",
@@ -3817,7 +3888,8 @@
    ],
    "homes": 56433,
    "with_size": 1.0,
-   "with_sale": 0.468
+   "with_sale": 0.468,
+   "source": "Licking County Auditor"
   },
   {
    "name": "Logan",
@@ -3987,7 +4059,12 @@
    ],
    "homes": 15042,
    "with_size": 0.961,
-   "with_sale": 0.402
+   "with_sale": 0.402,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "carried_into": 2026,
+   "source": "Logan County Auditor"
   },
   {
    "name": "Lorain",
@@ -4017,7 +4094,7 @@
     {
      "name": "Elyria",
      "file": "elyria.json",
-     "homes": 19666
+     "homes": 19665
     },
     {
      "name": "Grafton",
@@ -4110,9 +4187,14 @@
      "homes": 3412
     }
    ],
-   "homes": 106606,
+   "homes": 106605,
    "with_size": 1.0,
-   "with_sale": 0.461
+   "with_sale": 0.461,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "carried_into": 2026,
+   "source": "Lorain County Auditor"
   },
   {
    "name": "Medina",
@@ -4327,7 +4409,9 @@
    ],
    "homes": 61983,
    "with_size": 1.0,
-   "with_sale": 0.0
+   "with_sale": 0.0,
+   "carried_into": 2026,
+   "source": "Medina County Auditor"
   },
   {
    "name": "Muskingum",
@@ -4452,7 +4536,12 @@
    ],
    "homes": 24661,
    "with_size": 1.0,
-   "with_sale": 0.446
+   "with_sale": 0.446,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "carried_into": 2026,
+   "source": "Muskingum County Auditor"
   },
   {
    "name": "Ottawa",
@@ -4627,11 +4716,17 @@
    ],
    "homes": 19494,
    "with_size": 0.999,
-   "with_sale": 0.405
+   "with_sale": 0.405,
+   "value_year": 2025,
+   "pay_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "source": "Ottawa County Auditor",
+   "carried_into": 2026
   },
   {
    "name": "Ramsey",
    "slug": "ramsey",
+   "state": "MN",
    "cities": [
     {
      "name": "Arden Hills",
@@ -4727,7 +4822,10 @@
    "homes": 146900,
    "with_size": 0.99,
    "with_sale": 0.775,
-   "state": "MN"
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Ramsey County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Richland",
@@ -4872,11 +4970,13 @@
    ],
    "homes": 37563,
    "with_size": 1.0,
-   "with_sale": 0.839
+   "with_sale": 0.839,
+   "source": "Richland County Auditor"
   },
   {
    "name": "Scott",
    "slug": "scott",
+   "state": "MN",
    "cities": [
     {
      "name": "Belle Plaine",
@@ -4972,7 +5072,10 @@
    "homes": 51070,
    "with_size": 0.96,
    "with_sale": 0.908,
-   "state": "MN"
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Scott County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Seneca",
@@ -5167,7 +5270,11 @@
    ],
    "homes": 16847,
    "with_size": 0.999,
-   "with_sale": 0.417
+   "with_sale": 0.417,
+   "value_year": 2025,
+   "pay_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "source": "Seneca County Auditor"
   },
   {
    "name": "Shelby",
@@ -5327,11 +5434,16 @@
    ],
    "homes": 14304,
    "with_size": 1.0,
-   "with_sale": 0.514
+   "with_sale": 0.514,
+   "value_year": 2025,
+   "pay_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "source": "Shelby County Auditor"
   },
   {
    "name": "St. Louis",
    "slug": "st.-louis",
+   "state": "MN",
    "cities": [
     {
      "name": "Alborn (55702)",
@@ -5582,7 +5694,10 @@
    "homes": 83988,
    "with_size": 0.879,
    "with_sale": 0.729,
-   "state": "MN"
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "St. Louis County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Stark",
@@ -5752,11 +5867,16 @@
    ],
    "homes": 123349,
    "with_size": 1.0,
-   "with_sale": 0.538
+   "with_sale": 0.539,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Stark County Auditor"
   },
   {
    "name": "Stearns",
    "slug": "stearns",
+   "state": "MN",
    "cities": [
     {
      "name": "Albany",
@@ -6082,15 +6202,16 @@
    "homes": 33430,
    "with_size": 0.902,
    "with_sale": 0.07,
+   "source": "Stearns County, via the State of Minnesota's parcel data",
    "except": [
     "Saint Cloud"
    ],
-   "size_note": "Stearns County publishes each home's first-floor area and number of stories. Sizes here are first floor times stories, so they can differ a little from the county's record card.",
-   "state": "MN"
+   "size_note": "Stearns County publishes each home's first-floor area and number of stories. Sizes here are first floor times stories, so they can differ a little from the county's record card."
   },
   {
    "name": "Steele",
    "slug": "steele",
+   "state": "MN",
    "cities": [
     {
      "name": "Aurora Township",
@@ -6160,7 +6281,7 @@
     {
      "name": "Owatonna City",
      "file": "owatonna-city.json",
-     "homes": 7246
+     "homes": 7248
     },
     {
      "name": "Owatonna Township",
@@ -6180,8 +6301,8 @@
    ],
    "homes": 11529,
    "with_size": 0.879,
-   "with_sale": 0.62,
-   "state": "MN"
+   "with_sale": 0.621,
+   "source": "Steele County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Summit",
@@ -6191,17 +6312,17 @@
     {
      "name": "Akron",
      "file": "akron.json",
-     "homes": 84015
+     "homes": 83998
     },
     {
      "name": "Aurora",
      "file": "aurora.json",
-     "homes": 1496
+     "homes": 1495
     },
     {
      "name": "Barberton",
      "file": "barberton.json",
-     "homes": 13757
+     "homes": 13755
     },
     {
      "name": "Bath",
@@ -6241,7 +6362,7 @@
     {
      "name": "Cuyahoga Falls",
      "file": "cuyahoga-falls.json",
-     "homes": 16395
+     "homes": 16392
     },
     {
      "name": "Doylestown",
@@ -6271,7 +6392,7 @@
     {
      "name": "Lakemore",
      "file": "lakemore.json",
-     "homes": 477
+     "homes": 476
     },
     {
      "name": "Macedonia",
@@ -6306,7 +6427,7 @@
     {
      "name": "Northfield",
      "file": "northfield.json",
-     "homes": 7757
+     "homes": 7755
     },
     {
      "name": "Norton",
@@ -6316,7 +6437,7 @@
     {
      "name": "Peninsula",
      "file": "peninsula.json",
-     "homes": 909
+     "homes": 908
     },
     {
      "name": "Richfield",
@@ -6336,7 +6457,7 @@
     {
      "name": "Tallmadge",
      "file": "tallmadge.json",
-     "homes": 6105
+     "homes": 6101
     },
     {
      "name": "Twinsburg",
@@ -6346,7 +6467,7 @@
     {
      "name": "Uniontown",
      "file": "uniontown.json",
-     "homes": 4911
+     "homes": 4910
     },
     {
      "name": "Wadsworth",
@@ -6354,9 +6475,14 @@
      "homes": 72
     }
    ],
-   "homes": 180168,
+   "homes": 180135,
    "with_size": 1.0,
    "with_sale": 0.86,
+   "other_year_dropped": 33,
+   "value_year": 2026,
+   "year_basis": "The Fiscal Office's file labels its values tax year 2027, the year it is now working on. They were set in the 2026 reappraisal; homes recalculated after September 2026 are left out.",
+   "pay_year": 2027,
+   "source": "Summit County Fiscal Office",
    "size_note": "Summit County values here come from the county's December 2026 appraisal file, after its 2026 reappraisal. Check the number against the county's notice."
   },
   {
@@ -6467,11 +6593,16 @@
    ],
    "homes": 21612,
    "with_size": 0.994,
-   "with_sale": 0.607
+   "with_sale": 0.607,
+   "value_year": 2026,
+   "year_basis": "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year 2026 values were set.",
+   "pay_year": 2027,
+   "source": "Union County Auditor"
   },
   {
    "name": "Wabasha",
    "slug": "wabasha",
+   "state": "MN",
    "cities": [
     {
      "name": "Bellechester",
@@ -6617,11 +6748,15 @@
    "homes": 8431,
    "with_size": 0.934,
    "with_sale": 0.223,
-   "state": "MN"
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Wabasha County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Washington",
    "slug": "washington",
+   "state": "MN",
    "cities": [
     {
      "name": "Afton",
@@ -6787,7 +6922,10 @@
    "homes": 97729,
    "with_size": 0.97,
    "with_sale": 0.892,
-   "state": "MN"
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Washington County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Williams",
@@ -6902,7 +7040,9 @@
    ],
    "homes": 12137,
    "with_size": 1.0,
-   "with_sale": 0.487
+   "with_sale": 0.487,
+   "carried_into": 2026,
+   "source": "Williams County Auditor"
   }
  ],
  "skipped": [
