@@ -420,3 +420,11 @@ def test_place_finder_prefers_village_over_township():
     square = lambda a, b: [[[a, a], [b, a], [b, b], [a, b], [a, a]]]
     find = fetch_parcels.place_finder([("Bryan", square(1, 2)), ("Pulaski Township", square(0, 4))])
     assert find((1.5, 1.5)) == "Bryan" and find((3, 3)) == "Pulaski Township" and find((9, 9)) == "" and find(None) == ""
+
+
+def test_clt_table_reads_header_rows_and_fixed_width():
+    import fetch_parcels as fp
+    lines = iter(['"PARID","JUR","OWN1","SFLA","YRBLT","TAXYR"\n', '"0100","04","SOMEONE","1,200","1960","2025"\n'])
+    assert list(fp.clt_table(lines, "DWELL")) == [{"PARID": "0100", "SFLA": "1,200", "YRBLT": "1960", "TAXYR": "2025"}]
+    fixed = "010010000100".ljust(59) + " 1960 ".ljust(448) + "   1680  " + "x" * 50
+    assert list(fp.clt_table(iter([fixed]), "DWELL")) == [{"PARID": "010010000100", "YRBLT": "1960", "SFLA": "1680"}]

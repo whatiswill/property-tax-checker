@@ -1108,6 +1108,12 @@ DISTRICT_PLACES = {
         "Octa": "050 090", "Jefferson Township": "060 070", "Jeffersonville": "080", "Madison Township": "100 110",
         "Marion Township": "120 125", "New Holland": "130", "Paint Township": "140 150", "Bloomingburg": "160",
         "Perry Township": "170 180", "Union Township": "190", "Washington Court House": "210 215", "Wayne Township": "220"}),
+    "Carroll": _spread({
+        "Augusta Township": "01 02", "Brown Township": "03 04 05 06", "Malvern": "07", "Minerva": "08", "Center Township": "09",
+        "Carrollton": "10 36", "East Township": "11", "Fox Township": "12 13 14", "Harrison Township": "15 16 37",
+        "Lee Township": "17 18", "Loudon Township": "19 20 21", "Monroe Township": "22 23", "Dellroy": "24",
+        "Orange Township": "25", "Leesville": "26", "Sherrodsville": "27 35", "Perry Township": "28 29",
+        "Rose Township": "30 31", "Magnolia": "32", "Union Township": "33", "Washington Township": "34"}),
     "Clinton": _spread({
         "Adams Township": "010 015", "Chester Township": "020 030 035", "Clark Township": "050 060 070", "Lynchburg": "065",
         "Martinsville": "080", "Green Township": "090 100 110", "New Vienna": "120", "Jefferson Township": "130 140 150 160",
@@ -1567,11 +1573,37 @@ def fetch_richland_oh(out: Path) -> int:
 STANDALONE["Richland OH"] = fetch_richland_oh
 
 
-# Ashtabula and Clark post the same kind of fixed-width files as Richland, zipped. (zip address, name of the dwelling file)
+# Ashtabula and Clark post the same tables as Richland, zipped, mostly comma-separated with a header row. (zip address, name of the dwelling file)
 CLT_ZIPS = {
     "Ashtabula OH": ("https://auditor.ashtabulacounty.gov/dnn/cltdat2025.zip", "DWELDAT"),
     "Clark OH": ("https://drive.usercontent.google.com/download?id=18fz3fRM2clT3bgKQPGUaaiFTkv7qR1mF&export=download&confirm=t", "DWELL"),
 }
+
+
+CLT_WANT = {
+    "PARDAT": ["PARID", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "ADRSUF2", "CITYNAME", "ZIP1", "LUC", "TAXYR"],
+    "DWELL": ["PARID", "SFLA", "YRBLT", "TAXYR"],
+    "APRVAL": ["PARID", "TAXYR", "APRTOT"],
+    "SALES": ["PARID", "SALEDT", "PRICE"],
+}
+# Ashtabula's dwelling file has no header row and no commas; these positions were read off the file itself.
+CLT_FIXED = {"PARID": (0, 30), "YRBLT": (59, 6), "SFLA": (507, 9)}
+
+
+def clt_table(lines, kind: str):
+    """One county table: comma-separated with a header row, or (dwellings only) fixed-width. Only the wanted
+    columns are kept; owner names and everything else are dropped as each line is read."""
+    import csv
+    import itertools
+    first = next(lines, "")
+    rest = itertools.chain([first], lines)
+    if first.lstrip().startswith('"PARID"') or first.upper().startswith("PARID,"):
+        for r in csv.DictReader(rest):
+            yield {w: (r.get(w) or "").strip() for w in CLT_WANT[kind]}
+    elif kind == "DWELL":
+        yield from fixed_rows(rest, CLT_FIXED, list(CLT_FIXED))
+    else:
+        raise ValueError(f"{kind} file has no header row")
 
 
 def fetch_clt_oh(name: str):
@@ -1581,25 +1613,23 @@ def fetch_clt_oh(name: str):
         url, dwelling_file = CLT_ZIPS[name]
         z = open_zip(url)
 
-        def table(member, columns):
+        def table(member, kind):
             real = next(n for n in z.namelist() if n.upper() == member + ".DAT")
             with z.open(real) as f:
-                yield from fixed_rows(io.TextIOWrapper(f, encoding="latin-1", newline=""), RICHLAND_COLUMNS[columns],
-                                      list(RICHLAND_COLUMNS[columns]))
-        for member in (dwelling_file, "PARDAT", "APRVAL", "SALES"):  # shows whether the positions fit this county's files
-            with z.open(next(n for n in z.namelist() if n.upper() == member + ".DAT")) as f:
-                first = [f.readline().decode("latin-1") for _ in range(3)]
-            print(f"  {county} {member}: line lengths {[len(x) for x in first]}; numbers at "
-                  f"{[(m.start(), m.group()) for m in re.finditer(r'[0-9][0-9.]*', first[0][:330 if member != dwelling_file else 900])][:70]}")
+                yield from clt_table(io.TextIOWrapper(f, encoding="latin-1", newline=""), kind)
+
+        def newest(rows):  # a file that repeats parcels once per tax year: keep the latest year only
+            top = max((r.get("TAXYR") or "" for r in rows), default="")
+            return [r for r in rows if (r.get("TAXYR") or "") == top]
         points = ohio_points(county)
-        dwellings = [d for d in table(dwelling_file, "DWELDAT") if d["PARID"]]
+        dwellings = newest([d for d in table(dwelling_file, "DWELL") if d["PARID"]])
         values = list(table("APRVAL", "APRVAL"))
         sales = list(table("SALES", "SALES"))
         sizes = sorted(dollars(d["SFLA"]) for d in dwellings)
         print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings (middle size "
               f"{sizes[len(sizes) // 2] if sizes else 0}, sample {dwellings[:2]}), {len(values)} values {values[:2]}, "
-              f"{len(sales)} sales {sales[:2]}")
-        parcels = list(table("PARDAT", "PARDAT"))
+              f"{len(sales)} sales {sales[1000:1002]}")
+        parcels = newest(list(table("PARDAT", "PARDAT")))
         print(f"  {county} parcels sample {parcels[2000:2003]}")
         return write_rows(out, richland_rows(parcels, dwellings, values, sales, points, county))
     return run
