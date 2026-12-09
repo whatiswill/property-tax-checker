@@ -211,7 +211,7 @@ for url in open(sys.argv[1]).read().split():
     if url == "value-years":
         import subprocess
         sys.stdout.flush()
-        subprocess.run([sys.executable, ".github/scripts/value_years.py"])
+        subprocess.run([sys.executable, ".github/scripts/value_years.py", *[a for a in open(sys.argv[1]).read().split() if a.startswith("only:")]])
         continue
     if url == "ohio-county-sites":
         county_sites()

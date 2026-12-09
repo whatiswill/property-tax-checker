@@ -39,6 +39,7 @@ FIELDS = {
     "full": "ADDR_FULL",
     "lat": "LAT",
     "lon": "LON",
+    "vy": "VALUE_YEAR",  # assessment year the value is for (January 1 or 2 of that year), where the source says
 }
 
 # Houses and townhomes only; apartments, farms and commercial land use other rules.
@@ -122,6 +123,7 @@ def clean_home(r: dict) -> dict | None:
         "price": to_int(r.get("sale_value")),
         "lat": round(float(r.get("lat") or 0), 4),
         "lon": round(float(r.get("lon") or 0), 4),
+        "vy": to_int(r.get("vy")),
     }
 
 

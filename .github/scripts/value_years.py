@@ -61,6 +61,28 @@ def csv_years(name, z, member, top=8):
             say(f"  {h}:", c.most_common(top))
 
 
+def summit_dates():
+    """When did each Summit value last change? If none changed after the 2026 reappraisal was certified,
+    the file's tax year 2027 rows still hold the tax year 2026 values."""
+    say("\n===== Summit OH value change dates")
+    z = fp.open_zip(fp.SUMMIT_OH + "SC704_APRVAL_7.zip")
+    real = next(n for n in z.namelist() if n.lower() == "sc704_aprval.csv")
+    with z.open(real) as raw:
+        rd = csv.reader(io.TextIOWrapper(raw, encoding="latin-1", newline=""))
+        header = [h.strip() for h in next(rd)]
+        say(" columns:", " | ".join(header))
+        rows = list(rd)
+    say(" first row:", dict(zip(header, rows[0])))
+    for i, h in enumerate(header):
+        if re.search(r"date|dt|chg|reas|why|flag|mkt|cert|yr", h, re.I) and not HIDE.search(h):
+            c = Counter()
+            for r in rows:
+                v = r[i].strip() if i < len(r) else ""
+                m = re.match(r"(\d{1,2})-([A-Z]{3})-(\d{2,4})$", v.upper())
+                c[f"{m.group(3)}-{m.group(2)}" if m else v[:12]] += 1
+            say(f"  {h}:", c.most_common(25))
+
+
 def summit():
     say("\n===== Summit OH (downloads)")
     z = fp.open_zip(fp.SUMMIT_OH + "SC704_APRVAL_7.zip")
@@ -141,6 +163,7 @@ def minnesota():
 
 
 JOBS = [
+    ("Summit dates", summit_dates),
     ("Franklin OH", franklin),
     ("Cuyahoga OH", lambda: layer("Cuyahoga OH", fp.OHIO_LAYERS["Cuyahoga OH"][1][0][0], "total_res_liv_area > 0")),
     ("Summit OH", summit),
@@ -151,7 +174,7 @@ JOBS = [
 ]
 
 if __name__ == "__main__":
-    only = set(sys.argv[1:])
+    only = {a[5:].replace("_", " ") for a in sys.argv[1:]}
     for name, job in JOBS:
         if only and name not in only:
             continue
