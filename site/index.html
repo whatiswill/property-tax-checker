@@ -413,7 +413,7 @@ input,button{min-height:52px}
     </div>
     <p class="why" id="why"></p>
     <p class="sizenote" id="sizenote" hidden></p>
-    <div class="teaser" id="teaser" hidden><p><b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.</p><a class="p-btn" href="#remind">Remind me about my $39 packet</a></div>
+    <div class="teaser" id="teaser" hidden><p id="teaserTxt"><b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.</p><a class="p-btn" href="#remind" id="teaserBtn">Remind me about my $39 packet</a></div>
     <div class="buy" id="buy" hidden>
       <div><h3>Ask your county for a second look, with your numbers ready</h3>
       <p>A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.</p>
@@ -437,19 +437,19 @@ input,button{min-height:52px}
 <section class="band packet-band" id="packet"><div class="wrap">
   <div class="packet" id="remind">
     <div class="p-copy">
-      <span class="p-tag">Minnesota homes · coming March 2027</span>
+      <span class="p-tag" id="pTag">Coming in 2027</span>
       <h2>Your appeal packet</h2>
-      <p class="p-price"><b>$39</b> one-time payment</p>
+      <p class="p-price" id="pPrice"><b>$39</b> one-time payment</p>
       <ul class="p-list">
         <li><svg aria-hidden="true"><use href="#tick"/></svg>Printable home comparison</li>
-        <li><svg aria-hidden="true"><use href="#tick"/></svg>Ready-to-sign assessor and review board letters</li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><span id="pLetters">Ready-to-sign letters for your county</span></li>
         <li><svg aria-hidden="true"><use href="#tick"/></svg>County steps and deadlines</li>
       </ul>
     </div>
     <div class="p-buy">
-      <h3>Get a reminder in March</h3>
+      <h3 id="pHead">Get an email when it's ready</h3>
       <form data-signup="footer"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
-      <p class="note" role="status">One email when it's ready. No spam.</p>
+      <p class="note" role="status" id="pNote">One email when it's ready. No spam.</p>
       <p class="p-small">30-day refund. You file it yourself; no reduction guaranteed. Not an appraisal, not legal advice, not affiliated with any county.</p>
     </div>
   </div>
@@ -521,6 +521,19 @@ const ohSteps=(county,site,how,deadline,window)=>`
 const OH_STEPS={
   'franklin-oh':ohSteps('Franklin','https://property.franklincountyauditor.com/','https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions','March 31, 2027','online, by mail or in person until March 31, 2027'),
   'hamilton-oh':ohSteps('Hamilton','https://hcauditor.org/','https://hcauditor.org/bor.asp','March 31, 2027','by mail from January 1 to March 31, 2027')};
+/* The reminder box follows the state of the home just checked. Minnesota: values arrive in March.
+   Ohio: March 31 is the deadline, so the email is "packet ready" plus a nudge before the deadline. Nothing is for sale in Ohio. */
+const REMIND={
+  '':{tag:'Coming in 2027',price:true,letters:'Ready-to-sign letters for your county',head:"Get an email when it's ready",note:"One email when it's ready. No spam."},
+  MN:{tag:'Minnesota homes · coming March 2027',price:true,letters:'Ready-to-sign assessor and review board letters',head:'Get a reminder in March',note:"One email when it's ready. No spam.",
+      teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
+  OH:{tag:'Ohio homes · not for sale yet',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get an email when the Ohio packet is ready',note:'One email when it is ready, and one before the March 31 complaint deadline. No spam.',
+      teaser:'<b>Ohio complaints are due March 31, 2027.</b> An appeal packet for Ohio homes is in the works.',btn:'Email me when it is ready'}};
+function setReminder(state){
+  const r=REMIND[state]||REMIND[''];
+  $('pTag').textContent=r.tag;$('pPrice').hidden=!r.price;$('pLetters').textContent=r.letters;$('pHead').textContent=r.head;$('pNote').textContent=r.note;
+  if(r.teaser){$('teaserTxt').innerHTML=r.teaser;$('teaserBtn').textContent=r.btn}
+}
 let mnSteps=null;
 function setSteps(countySlug){
   const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
@@ -696,7 +709,8 @@ function render(you,r,m){
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
-  const [cs,file]=m.path.split('/'),mn=stateOf(cs)==='MN',offer=FAC.SELLING&&mn&&r.verdict!=='fine';$('buy').hidden=!offer;$('teaser').hidden=FAC.SELLING||!mn||r.verdict==='fine';
+  const [cs,file]=m.path.split('/'),mn=stateOf(cs)==='MN',offer=FAC.SELLING&&mn&&r.verdict!=='fine';$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||r.verdict==='fine';
+  setReminder(mn?'MN':'OH');
   if(offer){$('buyPrice').textContent=FAC.PRICE;
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -751,7 +765,7 @@ for(const form of document.querySelectorAll('form[data-signup]')){
     const body=new FormData();body.append('fields[email]',email);if(where)body.append('fields[city]',where);body.append('ml-submit','1');body.append('anticsrf','true');
     const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
     try{await fetch(SIGNUP_URL,{method:'POST',body,mode:'no-cors'});
-      note.textContent=kind==='other'?'Thanks. Check your inbox to confirm, and we will write when your county is added.':lastHome&&stateOf(lastHome.path.split('/')[0])==='OH'?'Thanks. Check your inbox to confirm, and we will write when the Ohio packet is ready.':'Thanks. Check your inbox to confirm, and we will remind you in March.';input.value=''}
+      note.textContent=kind==='other'?'Thanks. Check your inbox to confirm, and we will write when your county is added.':lastHome&&stateOf(lastHome.path.split('/')[0])==='OH'?'Thanks. Check your inbox to confirm. We will write when the Ohio packet is ready, and before the March 31 deadline.':'Thanks. Check your inbox to confirm, and we will remind you in March.';input.value=''}
     catch{note.textContent='That did not go through. Please try again in a minute.'}
     finally{btn.disabled=false;btn.textContent=label}
   });
