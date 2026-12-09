@@ -617,15 +617,19 @@ const ohSteps=(county,site,how,deadline,window)=>`
       <li><b>Make it count.</b> Ohio generally allows one complaint per home until the next county-wide update, unless something changes, such as a sale or damage. If you disagree with the board's decision, its letter explains how to appeal.</li>`;
 const OH_STEPS={
   'franklin-oh':ohSteps('Franklin','https://property.franklincountyauditor.com/','https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions','March 31, 2027','online, by mail or in person until March 31, 2027'),
+  'cuyahoga-oh':ohSteps('Cuyahoga','https://myplace.cuyahogacounty.gov/','https://www.cuyahogacounty.gov/bor','March 31, 2027','from January 1 to March 31, 2027'),
+  'summit-oh':ohSteps('Summit','https://propertyaccess.summitoh.net/search/commonsearch.aspx?mode=realprop','https://fiscaloffice.summitoh.net/index.php/board-of-revision-complaint','March 31, 2027','from January 1 to March 31, 2027'),
+  'stark-oh':ohSteps('Stark','https://realestate.starkcountyohio.gov/','https://starkcountyohio.gov/government/offices/auditor/relief_and_appeals/board_of_revision_property_value_complaint.php','March 31, 2027','from January 1 to March 31, 2027'),
+  'union-oh':ohSteps('Union','https://beacon.schneidercorp.com/Application.aspx?App=UnionCountyOH&PageType=Search','https://www.unioncountyohio.gov/board-of-revision-bor','March 31, 2027','from January 1 to March 31, 2027'),
   'hamilton-oh':ohSteps('Hamilton','https://hcauditor.org/','https://hcauditor.org/bor.asp','March 31, 2027','by mail from January 1 to March 31, 2027')};
 /* The reminder box follows the state of the home just checked. Minnesota: values arrive in March.
-   Ohio: March 31 is the deadline, so the email is "packet ready" plus a nudge before the deadline. Nothing is for sale in Ohio. */
+   Ohio: March 31 is the deadline, so the email is "packet ready" plus a nudge before the deadline. The Ohio packet is sold only where FAC.sells says so. */
 const REMIND={
   '':{tag:'Coming in 2027',price:true,letters:'Ready-to-sign letters for your county',head:"Get an email when it's ready",note:"One email when it's ready. No spam."},
   MN:{tag:'Minnesota homes · coming March 2027',price:true,letters:'Ready-to-sign assessor and review board letters',head:'Get a reminder in March',note:"One email when it's ready. No spam.",
       teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
-  OH:{tag:'Ohio homes · not for sale yet',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get an email when the Ohio packet is ready',note:'One email when it is ready, and one before the March 31 complaint deadline. No spam.',
-      teaser:'<b>Ohio complaints are due March 31, 2027.</b> An appeal packet for Ohio homes is in the works.',btn:'Email me when it is ready'}};
+  OH:{tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get a reminder before the Ohio deadline',note:'One email before the March 31 complaint deadline, and one if a packet opens for your county. No spam.',
+      teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'}};
 function setReminder(state){
   const r=REMIND[state]||REMIND[''];
   $('pTag').textContent=r.tag;$('pPrice').hidden=!r.price;$('pLetters').textContent=r.letters;$('pHead').textContent=r.head;$('pNote').textContent=r.note;
