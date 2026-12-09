@@ -935,7 +935,7 @@ STANDALONE.update({"Summit OH": fetch_summit_oh, "Stark OH": fetch_stark_oh})
 
 # Built but not published yet: left out of the weekly run until they are ready. Hamilton needs map points
 # (so homes are compared with their nearest neighbours), its condos grouped, and its 2026 values posted.
-PAUSED = {"Hamilton OH"}
+PAUSED = {"Hamilton OH", "Summit OH", "Stark OH"}  # Summit and Stark: built, not yet checked
 
 
 def file_stem(county: str) -> str:
