@@ -47,6 +47,17 @@ def one(name, fh):
             if info.filename.lower().endswith((".csv", ".txt", ".xlsx")) and info.file_size < 600e6:
                 with z.open(info) as inner:
                     one(info.filename, io.BytesIO(inner.read()) if info.filename.lower().endswith(".xlsx") else inner)
+            elif info.filename.lower().endswith((".sqlite", ".db", ".sqlite3")) and info.file_size < 4e9:
+                import os, sqlite3
+                with tempfile.TemporaryDirectory() as d:
+                    path = z.extract(info, d)
+                    con = sqlite3.connect(path)
+                    for (table,) in con.execute("select name from sqlite_master where type='table' order by name").fetchall()[:80]:
+                        cur = con.execute(f'select * from "{table}" limit 2')
+                        names = [c[0] for c in cur.description]
+                        print("  table:", table, con.execute(f'select count(*) from "{table}"').fetchone()[0], "rows")
+                        show(names, cur.fetchall())
+                    con.close()
             elif info.filename.lower().endswith(".dbf"):
                 import shapefile
                 r = shapefile.Reader(dbf=io.BytesIO(z.read(info)))
