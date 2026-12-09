@@ -1,17 +1,106 @@
 
-===== https://www.mcauditor.org/downloads/gis_filedownload.cfm
- FAILED <HTTPError 403: 'Forbidden'>
+===== https://loraincountyauditor.gov/api/Document/Public%20RecordsSqlite.zip
+ status 200 application/x-zip-compressed None
+ in zip: extract.db 4689952768
+ in zip: File Layout.xlsx 36664
+ sheet Sheet 1 1446 rows
+  columns: File Name | Field Name | Field Type | Description
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "bigint", "Description": "The unique identifier of the extract"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "tinyint", "Description": "County Number"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "varchar", "Description": "County Name"}
 
-===== https://www.mcauditor.org/downloads/downloads.cfm
- FAILED <HTTPError 403: 'Forbidden'>
+===== https://loraincountyauditor.gov/api/Document/GISExtract.zip
+ status 200 application/x-zip-compressed None
+ in zip: File Layout.xlsx 5336
+ sheet Sheet 1 54 rows
+  columns: File Name | Field Name | Field Type | Description
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "bigint", "Description": "The unique identifier of the extract"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "int", "Description": "The unique identifier for the parcel"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "nvarchar", "Description": "The parcel number"}
+ in zip: Parcel GIS.xlsx 44273514
+ sheet Sheet 1 172010 rows
+  columns: Extract ID | Property ID | Parcel Number | Parcel Number U | Tax Year | District Code | District Name | District | Land Use Code | Land Use Name | Land Use | Class | School District | Acres | Listed Name | Deed Volume | Deed Page | Date Conveyed | Consideration | Valid Sale | Appraised Land 100 | Appraised Improvement 100 | Appraised Total 100 | Taxable Land 100 | Taxable Improvement 100 | Taxable Total 100 | Has CAUV | Has Exemption | Has Abatement | Current Tax | Prior Tax | Paid | Has Contract | Legal Description | Location Address | Location City State Zip | Owner Contact Name | Owner Contact Address | Owner Contact City | Owner Contact State | Owner Contact ZipCode | Owner Contact Country | Taxpayer Contact Name | Taxpayer Contact Address | Taxpayer Contact City | Taxpayer Contact State | Taxpayer Contact ZipCode | Taxpayer Contact Country | Neighborhood Code | Neighborhood Name | Neighborhood | Auditor Link | Treasurer Link
+  row: {"Extract ID": 365, "Property ID": 2, "Parcel Number": "01-00-001-102-004", "Parcel Number U": "0100001102004", "Tax Year": 2025, "District Code": 16, "District Name": "(hidden)", "District": "16-BROWNHELM TWP/VERMILION CTY/VERMILION LSD", "Land Use Code": 500, "Land Use Name": "(hidden)", "Land Use": "500-RESIDENTIAL VACANT LAND", "Class": "Residential", "School District": "VERMILION LSD", "Acres": 0, "Listed Name": "(hidden)", "Deed Volume": "", "Deed Page": "", "Date Conveyed": "4/9/2008 12:00:00 AM", "Consideration": 310000, "Valid Sale": "True", "Appraised Land 100": 74790, "Appraised Improvement 100": 0, "Appraised Total 100": 74790, "Taxable Land 100": 74790, "Taxable Improvement 100": 0, "Taxable Total 100": 74790, "Has CAUV": "NO", "Has Exemption": "NO", "Has Abatement": "NO", "Current Tax": 1286.14, "Prior Tax": 0, "Paid": 1950.49, "Has Contract": "NO", "Legal Description": "(hidden)", "Location Address": "EDGEWATER DR", "Location City State Zip": "VERMILION OH 44089", "Owner Contact Name": "(hidden)", "Owner Contact Address": "(hidden)", "Owner Contact City": "(hidden)", "Owner Contact State": "(hidden)", "Owner Contact ZipCode": "(hidden)", "Owner Contact Country": "(hidden)", "Taxpayer Contact Name": "(hidden)", "Taxpayer Contact Address": "(hidden)", "Taxpayer Contact City": "(hidden)", "Taxpayer Contact State": "(hidden)", "Taxpayer Contact ZipCode": "(hidden)", "Taxpayer Contact Country": "(hidden)", "Neighborhood Code": 20100, "Neighborhood Name": "(hidden)", "Neighborhood": "20100-VERMILION/LAKEFRONT", "Auditor Link": "https://loraincountyauditor.gov/RealEstate/Default/lookup?number=01-00-001-102-004", "Treasurer Link": ""}
+  row: {"Extract ID": 365, "Property ID": 3, "Parcel Number": "01-00-001-102-005", "Parcel Number U": "0100001102005", "Tax Year": 2025, "District Code": 16, "District Name": "(hidden)", "District": "16-BROWNHELM TWP/VERMILION CTY/VERMILION LSD", "Land Use Code": 500, "Land Use Name": "(hidden)", "Land Use": "500-RESIDENTIAL VACANT LAND", "Class": "Residential", "School District": "VERMILION LSD", "Acres": 0, "Listed Name": "(hidden)", "Deed Volume": 20190708797, "Deed Page": "", "Date Conveyed": "3/27/2019 12:00:00 AM", "Consideration": 0, "Valid Sale": "False", "Appraised Land 100": 149570, "Appraised Improvement 100": 0, "Appraised Total 100": 149570, "Taxable Land 100": 149570, "Taxable Improvement 100": 0, "Taxable Total 100": 149570, "Has CAUV": "NO", "Has Exemption": "NO", "Has Abatement": "NO", "Current Tax": 2442.08, "Prior Tax": 0, "Paid": 2377.3, "Has Contract": "NO", "Legal Description": "(hidden)", "Location Address": "EDGEWATER DR", "Location City State Zip": "VERMILION OH 44089", "Owner Contact Name": "(hidden)", "Owner Contact Address": "(hidden)", "Owner Contact City": "(hidden)", "Owner Contact State": "(hidden)", "Owner Contact ZipCode": "(hidden)", "Owner Contact Country": "(hidden)", "Taxpayer Contact Name": "(hidden)", "Taxpayer Contact Address": "(hidden)", "Taxpayer Contact City": "(hidden)", "Taxpayer Contact State": "(hidden)", "Taxpayer Contact ZipCode": "(hidden)", "Taxpayer Contact Country": "(hidden)", "Neighborhood Code": 20100, "Neighborhood Name": "(hidden)", "Neighborhood": "20100-VERMILION/LAKEFRONT", "Auditor Link": "https://loraincountyauditor.gov/RealEstate/Default/lookup?number=01-00-001-102-005", "Treasurer Link": ""}
+  row: {"Extract ID": 365, "Property ID": 4, "Parcel Number": "01-00-001-102-006", "Parcel Number U": "0100001102006", "Tax Year": 2025, "District Code": 16, "District Name": "(hidden)", "District": "16-BROWNHELM TWP/VERMILION CTY/VERMILION LSD", "Land Use Code": 510, "Land Use Name": "(hidden)", "Land Use": "510-SINGLE FAMILY DWELLING", "Class": "Residential", "School District": "VERMILION LSD", "Acres": 0, "Listed Name": "(hidden)", "Deed Volume": 20190708797, "Deed Page": "", "Date Conveyed": "3/27/2019 12:00:00 AM", "Consideration": 0, "Valid Sale": "False", "Appraised Land 100": 135980, "Appraised Improvement 100": 304030, "Appraised Total 100": 440010, "Taxable Land 100": 135980, "Taxable Improvement 100": 304030, "Taxable Total 100": 440010, "Has CAUV": "NO", "Has Exemption": "NO", "Has Abatement": "NO", "Current Tax": 7183.92, "Prior Tax": 0, "Paid": 6993.36, "Has Contract": "NO", "Legal Description": "(hidden)", "Location Address": "4366 EDGEWATER DR", "Location City State Zip": "VERMILION OH 44089", "Owner Contact Name": "(hidden)", "Owner Contact Address": "(hidden)", "Owner Contact City": "(hidden)", "Owner Contact State": "(hidden)", "Owner Contact ZipCode": "(hidden)", "Owner Contact Country": "(hidden)", "Taxpayer Contact Name": "(hidden)", "Taxpayer Contact Address": "(hidden)", "Taxpayer Contact City": "(hidden)", "Taxpayer Contact State": "(hidden)", "Taxpayer Contact ZipCode": "(hidden)", "Taxpayer Contact Country": "(hidden)", "Neighborhood Code": 20100, "Neighborhood Name": "(hidden)", "Neighborhood": "20100-VERMILION/LAKEFRONT", "Auditor Link": "https://loraincountyauditor.gov/RealEstate/Default/lookup?number=01-00-001-102-006", "Treasurer Link": ""}
 
-===== https://www.mcrealestate.org/
- status 200 text/html; charset=utf-8 300
-  page: 
+===== https://auditor.co.ottawa.oh.us/api/Document/Public%20RecordsSqlite.zip
+ FAILED <HTTPError 500: 'Internal Server Error'>
 
-===== https://www.butlercountyauditor.org/
- status 200 text/html; charset=UTF-8 143514
-  page: Butler County Auditor OH - Nancy Nix
+===== https://www.richlandcountyoh.gov/departments/auditor/camadata
+ status 200 text/html; charset=utf-8 78140
+  page: Richland County Ohio - Cama Data
+  link: / | 
+  link: javascript:void(0) | Departments
+  link: /rcalerts | RC Alerts
+  link: https://www.richlandcountyoh.gov/departments/stateofthecounty | State of the County
+  link: https://www.richlandcountyoh.gov | Home
+  link: https://www.richlandcountyoh.gov/departments/ | Groups
+  link: https://www.richlandcountyoh.gov/departments/auditor | Auditor
+  link: https://www.richlandcountyoh.gov/departments/auditor/BORFiling | BOR Filing
+  link: https://www.richlandcountyoh.gov/departments/auditor/specialassessmentscertified | Special Assessments Certified
+  link: https://www.richlandcountyoh.gov/departments/auditor/camadata | Cama Data
+  link: https://beacon.schneidercorp.com/Application.aspx?AppID=1067&amp;LayerID=25465&amp;PageTypeID=1&amp;PageID=10346 | County Map
+  link: https://www.richlandcountyoh.gov/departments/auditor/doglicense | Dog License
+  link: https://www.richlandcountyoh.gov/departments/auditor/financial | Financial (AOS)
+  link: /FormsandDocuments | Forms and Documents
+  link: https://beacon.schneidercorp.com/Application.aspx?AppID=1067&amp;LayerID=25465&amp;PageTypeID=2&amp;PageID=10347 | Property Search
+  link: https://www.richlandcountyoh.gov/departments/auditor/RealEstate | Real Estate
+  link: https://www.richlandcountyoh.gov/departments/auditor/boardofrevision | Board of Revision
+  link: https://www.richlandcountyoh.gov/departments/auditor/currentagriculturalusevalue | Current Agricultural Use Value
+  link: https://www.richlandcountyoh.gov/departments/auditor/valuation | Valuation
+  link: https://www.richlandcountyoh.gov/departments/auditor/TaxRates | Tax Rates
+  link: https://billpay.forte.net/richlandcoohtax/ | Property Tax Payments
+  link: https://ohioauditor.gov/ | State Website
+  link: https://www.richlandcountyoh.gov/departments/auditor/settlement | Settlement
+  link: mailto:auditor@richlandcountyoh.gov | auditor@richlandcountyoh.gov
+  link: tel:+1419-774-5501  | 419-774-5501
+  link: https://www.google.com/maps/?daddr=50 Park Avenue East Mansfield, Ohio, 44902-1861 | 
+  link: https://drive.google.com/drive/folders/1MylkuKvxVIUXKwyX5wogy6TSzD84Ihev | Cama Update File
+  link: https://drive.google.com/drive/folders/1G1_2he_nGb54nqrYpzc_ydVGRN9wpBDd | Current Charge
+  link: https://drive.google.com/drive/folders/1_3AxSbDx__knCxPQuO4wSgPUEZozcqTv | Shape Files
+  link: /media/Departments/Auditor/LandUseReferenceCodes.pdf | Land Use Reference Codes
+  link: https://www.evogov.com/ | Website By EvoGov
+
+===== https://gis-lakeohgis.opendata.arcgis.com/pages/data-download
+ status 200 text/html; charset=utf-8 63671
+  page: Data Download
+
+===== https://wcts.warrencountyohio.gov/GIS
+ status 200 text/html; charset=utf-8 None
+  page: - Technology Services
+  link: /home | 
+  link: / | Home
+  link: https://maps.warrencountyohio.gov/wcgis/webmap/index.html?config=auditor | ONLINE MAPPING
+  link: https://support.microsoft.com/en-us/microsoft-edge/view-and-delete-browser-history-in-microsoft-edge-00cf7943-a9e1-975a-a33d-ac10ce454ca4 | Microsoft Edge Windows 10
+  link: https://support.mozilla.org/en-US/kb/delete-browsing-search-download-history-firefox | Firefox
+  link: https://support.google.com/chrome/answer/95589?hl=en | Google Chrome
+  link: https://help.opera.com/en/latest/security-and-privacy/ | Opera
+  link: https://auditor.warrencountyohio.gov/PropertySearch/ | Real Estate Property Search
+  link: https://engineer.warrencountyohio.gov/Information/Monuments/Index | Monument Data Search
+  link: https://vote.warrencountyohio.gov/doc/Maps/Voter_Precincts1.pdf | Board of Elections Related Maps (PDF)
+  link: /docs/Gis/ZoningMap.pdf | Zoning (PDF)
+  link: /docs/Gis/1867_Map.pdf | 1867 Map (PDF)
+  link: /docs/Gis/Geodetic_Control_Point.pdf | Geodetic Control Point (PDF)
+  link: /docs/Gis/PublicLand_Survey.pdf | Public Land Survey (PDF)
+  link: /docs/Gis/2020_RoadMap.pdf | 2020 Road Map
+  link: /docs/Gis/School_District.pdf | School District (PDF)
+  link: /docs/Gis/State_Tax_Districts.pdf | State Tax Districts of Warren County (PDF)
+  link: https://help.warrencountyohio.gov/TDClient/277/WCTSPortal/Requests/ServiceCatalog/Category/1379/Map-or-Data-Request-Public-Non-County | Map or Data Request
+  link: https://www.google.com/maps/place/500+Justice+Dr,+Lebanon,+OH+45036/%4039.4240569,-84.200978,17z/data=!3m1!4b1!4m5!3m4!1s0x8840f6a779399365:0x1affa9fa4f0efd56!8m2!3d39.4240569!4d-84.1987893 | 406 Justice Drive
+  link: https://help.warrencountyohio.gov | Help Desk
+  link: /docs//Publications//Newsletters\092026_WCTS_Newsletter.pdf | September 2026 WCTS Newsletter
+  link: /docs//Publications//Newsletters\082026_WCTS_Newsletter.pdf | August 2026 WCTS Newsletter
+  link: /docs//Publications//Newsletters\072026_WCTS_Newsletter.pdf | July 2026 WCTS Newsletter
+  link: /docs//Publications//Newsletters\062026_WCTS_Newsletter.pdf | June 2026 WCTS Newsletter
+  link: /docs//Publications//Newsletters\052026_WCTS_Newsletter.pdf | May 2026 WCTS Newsletter
+  link: /docs//Publications//Newsletters\042026_WCTS_Newsletter.pdf | April 2026 WCTS Newsletter
+  link: /docs//Publications//Newsletters\032026_WCTS_Newsletter.pdf | March 2026 WCTS Newsletter
+  link: /docs//Publications//Newsletters\022026_WCTS_Newsletter.pdf | February 2026 WCTS Newsletter
+
+===== https://auditor.bcohio.gov/real_estate/maps_/index.php
+ status 200 text/html; charset=UTF-8 67919
+  page: GIS Mapping
   link: https://auditor.bcohio.gov/index.php | 
   link: https://auditor.bcohio.gov/auditors_office/index.php | About
   link: https://auditor.bcohio.gov/auditors_office/meet_nancy.php | Meet Nancy
@@ -108,398 +197,253 @@
   link: https://auditor.bcohio.gov/contact_us/faqs/index.php | Frequently Asked Questions
   link: https://www.facebook.com/butlercountyauditor/ | 
   link: https://www.youtube.com/@ButlerCountyAuditorNancyNix | 
-  link: https://treasurer.bcohio.gov/pay_taxes/index.php | Pay Taxes (Treasurer)
-  link: https://experience.arcgis.com/experience/e652fad9fe6846e9a909503fdefbb5b8 | Your Neighborhood Sales Dashboard
-  link: https://auditor.bcohio.gov/enotify/index.php | NOTIFY ME
-  link: https://auditor.bcohio.gov/news_detail_T2_R69.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R68.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R64.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R59.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R58.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R57.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R56.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R55.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R54.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R50.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R49.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R48.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R46.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R45.php | 
-  link: news_detail_T2_R44.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R43.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R42.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R40.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R38.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R37.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R36.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R35.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R34.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R33.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R32.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R29.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R28.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R26.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R25.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R17.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R16.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R2.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R9.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R3.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R10.php | 
-  link: https://auditor.bcohio.gov/news_detail_T2_R21.php | 
-  link: https://auditor.bcohio.gov/calendar.php | See All Events
+  link: tel:+15138873154 | P: 513-887-3154
+  link: mailto:RealEstate@bcohio.gov | realestate@bcohio.gov
+  link: https://auditor.bcohio.gov/./ | Home
+  link: mailto:eversk@bceo.org | Eversk@bceo.org
+  link: https://www.facebook.com/sharer/sharer.php?u=http://auditor.bcohio.gov/real_estate/maps_/index.php | Facebook
+  link: https://www.twitter.com/intent/tweet?url=http://auditor.bcohio.gov/real_estate/maps_/index.php | 
+  link: https://www.reddit.com/submit?url=http://auditor.bcohio.gov/real_estate/maps_/index.php | Reddit
+  link: https://userway.org | website accessibility
   link: https://maps.app.goo.gl/1bPyAkoUgABUjPkm6 | Butler County Auditor
-  link: tel:+15138873154 | 513-887-3154
   link: https://butlercountyohio.docupet.com/en_US/homesafe | Homesafe 24/7 Lost Pet Service:
   link: tel:+18772396072 | 1-877-239-6072 , option 1
   link: https://www.revize.com | revize.,
-  link: https://cms3.revize.com/revize/security/index.jsp?webspace=butlercountyauditor&filename=/index.php | Login
-  link: https://www.facebook.com/sharer/sharer.php?u=http://auditor.bcohio.gov/ | Facebook
-  link: https://www.twitter.com/intent/tweet?url=http://auditor.bcohio.gov/ | 
-  link: https://www.reddit.com/submit?url=http://auditor.bcohio.gov/ | Reddit
+  link: https://cms3.revize.com/revize/security/index.jsp?webspace=butlercountyauditor&filename=/real_estate/maps_/index.php | Login
+
+===== https://auditor.bcohio.gov/auditors_office/public_records/index.php
+ status 200 text/html; charset=UTF-8 60513
+  page: Public Records
+  link: https://auditor.bcohio.gov/index.php | 
+  link: https://auditor.bcohio.gov/auditors_office/index.php | About
+  link: https://auditor.bcohio.gov/auditors_office/meet_nancy.php | Meet Nancy
+  link: https://auditor.bcohio.gov/auditors_office/resources/index.php | Communications
+  link: https://www.facebook.com/butlercountyauditor | Facebook Page
+  link: https://auditor.bcohio.gov/newslist.php | News List
+  link: https://auditor.bcohio.gov/auditors_office/resources/request_a_speaker/index.php | Request a Speaker
+  link: https://auditor.bcohio.gov/auditors_office/job_postings/index.php | Job Postings
+  link: https://www.bcohio.gov/board_of_commissioners/job_postings.php | Job Postings | Butler County Government
+  link: https://auditor.bcohio.gov/auditors_office/new_page_(3)/index.php | Public Meetings
+  link: https://auditor.bcohio.gov/real_estate/real_estate/board_of_revision/index.php | Board of Revision
+  link: https://auditor.bcohio.gov/financial/budget_commission/index.php | Budget Commission
+  link: https://codes.ohio.gov/ohio-revised-code/section-121.22 | Public Meetings | Ohio Revised Code 121.22
+  link: https://auditor.bcohio.gov/real_estate/taxes/tifs___rids/tax_incentive_review_council_(tirc)/index.php | Tax Incentive Review Council
+  link: https://auditor.bcohio.gov/auditors_office/public_records/index.php | Public Records
+  link: https://codes.ohio.gov/ohio-revised-code/section-149.43 | Public Records | Ohio Revised Code 149.43
+  link: https://auditor.bcohio.gov/Documents/Auditors Office/Public Records Policy Apr 17 2026.pdf | Public Records Policy
+  link: https://auditor.bcohio.gov/auditors_office/public_records/records_request_form/index.php | Records Request Form
+  link: https://auditor.bcohio.gov/real_estate/index.php | Real Estate
+  link: https://propertysearch.bcohio.gov/forms/htmlframe.aspx?mode=content/home.htm | Property Search
+  link: https://auditor.bcohio.gov/real_estate/appraisal/index.php | Appraisal
+  link: https://auditor.bcohio.gov/Documents/Real Estate/2026 FAQ values taxes NN June 30 (002).pdf | 2026 Property Value & Tax FAQ
+  link: https://auditor.bcohio.gov/real_estate/appraisal/damaged_or_destroyed_property/index.php | Destroyed or Damaged Property
+  link: https://codes.ohio.gov/ohio-revised-code/section-5717.01 | Appeal BOR Decision to BTA | Ohio Revised Code 5717.01
+  link: https://codes.ohio.gov/ohio-revised-code/chapter-5715 | BOR | Ohio Revised Code 5715
+  link: https://files.bcohio.gov/s/GPBrRPQsiNqCznR | Case Listing
+  link: https://auditor.bcohio.gov/Documents/Real Estate/Board of Revision filing period begins/BOR_Guidelines_Rules Revised Apr26.pdf | Rules of Practice and Procedure
+  link: https://auditor.bcohio.gov/real_estate/cauv_agriculture/index.php | Current Agricultural Use Value
+  link: https://codes.ohio.gov/ohio-revised-code/section-5713.30 | Agricultural Land Definitions | Ohio Revised Code 5713.30
+  link: https://tax.ohio.gov/government/real-state/cauv | CAUV Information | Ohio Department of Taxation
+  link: https://auditor.bcohio.gov/real_estate/deed_transfer_conveyance/index.php | Deed Transfer
+  link: https://auditor.bcohio.gov/Documents/Real Estate/Deed Transfer ConveyanceForms/Transfer_and_Conveyance_Fee_Calculator.xlsx | Conveyance Fee Calculator
+  link: https://auditor.bcohio.gov/Documents/Real Estate/Deed Transfer ConveyanceForms/Conveyance Standards Effective November 23, 2026.pdf | Conveyance Standards
+  link: https://auditor.bcohio.gov/real_estate/deed_transfer_conveyance/miami_university_(college_land_parcels).php | Miami University College Land Parcels
+  link: https://recorder.bcohio.gov/property_alert/ | Property Alert | Butler County Recorder
+  link: https://auditor.bcohio.gov/real_estate/deed_transfer_conveyance/splits_plats_combinations/index.php | Splits/Plats/Combinations
+  link: https://auditor.bcohio.gov/real_estate/maps_/index.php | GIS Mapping
+  link: https://experience.arcgis.com/experience/021981b10d4142429efda3e031944fb0/page/Page?views=Information | GIS Viewer
+  link: https://experience.arcgis.com/experience/1a0204fe51364d4b82c6ceb2c66c8969 | Tax Map | Butler County Engineer
+  link: https://auditor.bcohio.gov/real_estate/homestead_new/index.php | Homestead Exemption
+  link: https://auditor.bcohio.gov/real_estate/homestead_new/local_piggyback_homestead_exemption/index.php | Homestead Legislative Updates
+  link: https://auditor.bcohio.gov/real_estate/manufactured_homes/index.php | Manufactured Home
+  link: https://auditor.bcohio.gov/Documents/Real Estate/Manufactured Homes/Manufactured Home Transfer Steps.pdf | Title Transfer Procedure
+  link: https://auditor.bcohio.gov/real_estate/owner_occupancy_credit/index.php | Owner-Occupancy Tax Reduction
+  link: https://auditor.bcohio.gov/real_estate/rental_registration/index.php | Rental Registration
+  link: https://auditor.bcohio.gov/real_estate/taxes/index.php | Taxes
+  link: https://auditor.bcohio.gov/real_estate/taxes/abatements___exemptions/index.php | Abatements & Exemptions
+  link: https://auditor.bcohio.gov/real_estate/taxes/forfeited_land_sale/index.php | Forfeited Land Sale
+  link: https://auditor.bcohio.gov/real_estate/taxes/how_to_calculate_taxes/index.php | How to Calculate Taxes
+  link: https://auditor.bcohio.gov/Documents/Real Estate/Taxes/2026 ICC FAQ July Auditor  Treasurer Combined LS3.pdf | Inflation Cap Credit Guide
+  link: https://auditor.bcohio.gov/real_estate/taxes/pay_taxes/index.php | Payment Information
+  link: https://auditor.bcohio.gov/Documents/Real Estate/Property Tax Reform Guide Jan2026.pdf | Property Tax Reform Guide
+  link: https://auditor.bcohio.gov/real_estate/real_estate_reports/index.php | Reports & Publications
+  link: https://auditor.bcohio.gov/real_estate/taxes/tifs___rids/index.php | Residential Incentive District & Tax Incentive Financing
+  link: https://auditor.bcohio.gov/real_estate/taxes/special_assessments/index.php | Special Assessments
+  link: https://auditor.bcohio.gov/real_estate/taxes/levies/index.php | Tax Levies
+  link: https://auditor.bcohio.gov/real_estate/taxes/tax_rates/index.php | Tax Rates
+  link: https://auditor.bcohio.gov/real_estate/taxes/where_your_tax_dollars_go.php | Where Your Tax Dollars Go
+  link: https://experience.arcgis.com/experience/e652fad9fe6846e9a909503fdefbb5b8/page/Home | Your Neighborhood Sales Dashboard
+  link: https://auditor.bcohio.gov/licensing/index.php | Licensing
+  link: https://auditor.bcohio.gov/licensing/dog_license/index.php | Dog License
+  link: https://www.doglicenses.us/OH/Butler/ | Purchase or Renew Dog License Online
+  link: https://auditor.bcohio.gov/licensing/dog_license/dog_of_the_month.php | Dog of the Month Application
+  link: https://www.doglicenses.us/OH/Butler/cs.php?f[0]=ljn | Found a Dog? Online License Search
+  link: https://auditor.bcohio.gov/licensing/dog_license/dangerous_dog_registration.php | Dangerous Dog Registration
+  link: https://auditor.bcohio.gov/licensing/dog_license/kennel_license.php | Kennel License
+  link: https://auditor.bcohio.gov/licensing/junk_yard_license/index.php | Junk Yard License
+  link: https://codes.ohio.gov/ohio-revised-code/chapter-4737 | Chapter 4737 | Ohio Revised Code
+  link: https://auditor.bcohio.gov/licensing/retail_cigarette_dealer_license/index.php | Retail Cigarette Dealer License
+  link: https://auditor.bcohio.gov/Documents/Licensing/Retail Cigarette Dealer License/Proration Chart 2026-2027.xlsx | License Fee Proration Chart
+  link: https://tax.ohio.gov/help-center/faqs/cigarettes/cigarettes?TaxType=Cigarette%20Tax | Cigarette Tax Information | Ohio Department of Taxation
+  link: https://auditor.bcohio.gov/licensing/vendor_license/index.php | Vendor License
+  link: https://businesssearch.ohiosos.gov/ | Business Search | Ohio Secretary of State
+  link: https://gateway.ohio.gov/home | Ohio Business Gateway
+  link: https://auditor.bcohio.gov/licensing/vendor_license/sales_tax/index.php | Sales Tax
+  link: https://www.ohiosos.gov/businesses/information-on-starting-and-maintaining-a-business/starting-a-business/ | Starting a Business | Ohio Secretary of State
+  link: https://auditor.bcohio.gov/weights_measures/index.php | Weights & Measures
+  link: https://auditor.bcohio.gov/weights_measures/complaint_form.php | Consumer Complaint Form
+  link: https://auditor.bcohio.gov/weights_measures/consumer_tips.php | Consumer Tips
+  link: https://auditor.bcohio.gov/financial/index.php | Finance
+  link: https://codes.ohio.gov/ohio-revised-code/section-5705.27 | Budget Commission | Ohio Revised Code 5705.27
+  link: https://files.bcohio.gov/login?redirect_url=/apps/files/?dir%3D/Butler%2520County%2520Web%2520Portal%26fileid%3D325143 | Web Portal
+  link: https://ess.bcohio.gov/ess/default.aspx | Employee Self-Service
+  link: https://auditor.bcohio.gov/financial/ex___un/index.php | Excess Proceeds & Unclaimed Funds
+  link: https://files.bcohio.gov/s/xCepSTTo8SfnS5o | Excess Proceeds | Butler County
+  link: https://files.bcohio.gov/s/bnSJ8fMPBoEWPjn | Unclaimed Funds | Butler County
+  link: https://com.ohio.gov/divisions-and-programs/unclaimed-funds/unclaimed-funds | Unclaimed Funds | Ohio Department of Commerce
+  link: https://auditor.bcohio.gov/financial/income_tax_and_payroll_information_for_businesses/index.php | Tax Information for Businesses
+  link: https://tax.ohio.gov/help-center/the-finder/the-finder | The Finder | Ohio Department of Taxation
+  link: https://auditor.bcohio.gov/contact_us/index.php | Contact & Resources
+  link: https://auditor.bcohio.gov/contact_us/accessibility_assistance.php | Accessibility Assistance
+  link: https://auditor.bcohio.gov/contact_us/forms___reports/index.php | Forms Center
+  link: https://butlerohsmartfile.tylerhost.net/butleroh_sf | SmartFile Login
+  link: https://auditor.bcohio.gov/contact_us/faqs/index.php | Frequently Asked Questions
+  link: https://www.facebook.com/butlercountyauditor/ | 
+  link: https://www.youtube.com/@ButlerCountyAuditorNancyNix | 
+  link: tel:+15138873154 | P: 513-887-3154
+  link: mailto:Auditor@bcohio.gov | Auditor@bcohio.gov
+  link: https://auditor.bcohio.gov/./ | Home
+  link: mailto:auditor@bcohio.gov | Auditor@bcohio.gov
+  link: tel:5138873154 | 513-887-3154
+  link: https://www.facebook.com/sharer/sharer.php?u=http://auditor.bcohio.gov/auditors_office/public_records/index.php | Facebook
+  link: https://www.twitter.com/intent/tweet?url=http://auditor.bcohio.gov/auditors_office/public_records/index.php | 
+  link: https://www.reddit.com/submit?url=http://auditor.bcohio.gov/auditors_office/public_records/index.php | Reddit
   link: https://userway.org | website accessibility
+  link: https://maps.app.goo.gl/1bPyAkoUgABUjPkm6 | Butler County Auditor
+  link: https://butlercountyohio.docupet.com/en_US/homesafe | Homesafe 24/7 Lost Pet Service:
+  link: tel:+18772396072 | 1-877-239-6072 , option 1
+  link: https://www.revize.com | revize.,
+  link: https://cms3.revize.com/revize/security/index.jsp?webspace=butlercountyauditor&filename=/auditors_office/public_records/index.php | Login
 
-===== https://auditor.warrencountyohio.gov/Index.cshtml
- status 200 text/html; charset=utf-8 None
-  page: Home Page - Warren County Auditor
-  link: https://www.warrencountyohio.gov | Warren County Ohio
-  link: /Index.cshtml | Home
-  link: /RealEstate/GenInfo/Index | General Information
-  link: /RealEstate/RealEstateForms/Index | Real Estate Forms
-  link: https://engineer.warrencountyohio.gov/doc/Operations/Regulations_Standards/Conveyance_Standards09.pdf | Adopted Conveyance Standards
-  link: /RealEstate/AppraisalProcess/Index | The Appraisal Process
-  link: /RealEstate/BoardOfRevision/Index | Board of Revision (BOR)
-  link: /RealEstate/CAUV/Index | CAUV
-  link: /RealEstate/AgriculturalDistricts/Index | Agricultural Districts
-  link: /RealEstate/CertifiedForestlands/Index | Certified Forestlands
-  link: /RealEstate/DamagedOrDestroyedBuilding/Index | Damaged or Destroyed Building
-  link: /RealEstate/HomesteadExemption/Index | Homestead Exemption
-  link: /RealEstate/ManufacturedMobileHome/Index | Ohio Manufactured & Mobile Home Housing Laws
-  link: /RealEstate/Definitions/Index | Definitions
-  link: /RealEstate/Taxation/Index | Methods of Taxation
-  link: /RealEstate/Other/Index | Other Changes
-  link: /RealEstate/TaxRelief/Index | Tax Relief
-  link: /RealEstate/Forms/Index | Forms
-  link: https://www.warrencountyohio.gov/Treasurer/Payments/Rates/Index | Rates of Taxation
-  link: /Documents/RealEstateForms/Rental_Property_Reg.pdf | Residential Rental Property Registration
-  link: /RealEstate/OwnerOccupancyCredit/Index | Owner Occupancy Credit
-  link: /RealEstate/TransfersAndConveyance/Index | Transfers/Conveyance
-  link: /RealEstate/FAQ/Index | Frequently Asked Questions
-  link: /Licensing/DogLicensingInfo/Index | Dog Licensing Information
-  link: /Licensing/DogLicensingFAQ/Index | Dog Licensing FAQ's
-  link: https://www.doglicenses.us/OH/Warren/cs.php?f[0]=ljn | Dog License Search (Determine a dog's ownership by it's license number)
-  link: /Licensing/DogKennelInformation/Index | Kennel Licensing Information
-  link: /Documents/Dog/Ken_Lic.pdf | Kennel Licensing Application
-  link: /Licensing/DogAgents/Index | Local Authorized Licensing Agents
-  link: /Licensing/DogTransfer/Index | Transfer the Ownership of a dog
-  link: http://www.homelesspets.org | Warren County Humane Association
-  link: /Documents/Dog/AddressChangeOfOwner.pdf | Report a change of address
-  link: /Documents/Dog/DeceasedDog.pdf | Report a deceased dog
-  link: /Documents/Dog/DogNoLongerOwned.pdf | Report that you no longer own a dog
-  link: /Licensing/CigaretteGenInfo/Index | General Information
-  link: /Documents/Cigarette/Cig_App.pdf | Cigarette License Application
-  link: /Licensing/VendorGenInfo/Index | General Information
-  link: /Licensing/VendorTaxableAndNonTaxable/Index | Taxable and Non-Taxable Situations
-  link: /GeneralInformation/AuditorBio/Index | Auditor's Biography
-  link: /GeneralInformation/Duties/Index | Duties and Responsibilities
-  link: /GeneralInformation/FormerAuditor/Index | Former Auditors
-  link: /GeneralInformation/Request/Index | Request a Speaker
-  link: https://www.youtube.com/watch?v=0MObftp_qX8&list=PL2gx0TArCveYCsCR2J1eEQmARrcbJiYXl | Property Value Videos
-  link: /Departments/Finance/Index | Finances, Payroll & Accounting
-  link: /Departments/AuditorDistributions/Index | Auditor Distributions
-  link: /Departments/VendorForms/Index | New Vendor Forms
-  link: https://wcts.warrencountyohio.gov/GIS | Geographical Information Systems
-  link: /Departments/Weights/Index | Weights and Measures
-  link: http://www.caao.org/ | Ohio County Auditor's Assn.
-  link: http://tax.ohio.gov/ | Ohio Department of Taxation
-  link: https://gateway.ohio.gov/ | Ohio Business Gateway
-  link: https://auditor.warrencountyohio.gov/PropertySearch/ | 
-  link: https://auditor.warrencountyohio.gov/PropertySearch/Calculator/Index | 
-  link: /Documents/Home/ElectionResults.pdf | November 3, 2026 Election Results
-  link: https://www.warrencountyohio.gov/Holidays/ | Holidays
-  link: /Index | Home
-  link: /Disclaimer/Dis/Index | Disclaimer
-  link: https://www.google.com/maps/place/406+Justice+Drive,+Lebanon,+OH/@39.42562,-84.201483,19z/data=!4m5!3m4!1s0x8840f41e0186ed67:0xb94682690916b607!8m2!3d39.4256759!4d-84.2019712 | Directions
-
-===== https://www.warrencountyauditor.org/
- status 200 text/html; charset=UTF-8 1050
-  page: warrencountyauditor.org
-  link: /terms.html | Terms of Service
-  link: /privacy.html | Privacy Policy
-
-===== https://www.lakecountyohio.gov/gis/
+===== https://caao.org/auditors-directory/
  status 200 text/html; charset=UTF-8 None
-  page: Home - Geographic Information System (GIS)
-  link: https://www.lakecountyohio.gov/ | 
-  link: https://www.lakecountyohio.gov/departments/ | Departments
-  link: https://www.lakecountyohio.gov/elected-officials/ | Elected Officials
-  link: https://www.lakecountyohio.gov/communities/ | Communities
-  link: https://www.lakecountyohio.gov/terms-of-use/ | Terms Of Use
-  link: https://www.lakecountyohio.gov/privacy-policy/ | Privacy Policy
-  link: https://www.lakecountyohio.gov/accessibility-statement/ | Accessibility Statement
-  link: https://app.maptionnaire.com/p/8z3392kfp2sa | Comprehensive Plan
-  link: https://www.lakecountyohio.gov/business-development | Do Business with Lake
-  link: https://www.lakecountyohio.gov/commissioners-office/public-safety-center-updates/ | Public Safety Center Updates
-  link: https://lookup.boe.ohio.gov/vtrapp/lake/vtrlookup.aspx | Registration Status
-  link: https://olvr.ohiosos.gov/ | Register
-  link: https://lakecountyohio.docupet.com/en_US/ | Dog License
-  link: https://payments.municipay.com/oh_lake/search | Property Tax
-  link: https://auditor.lakecountyohio.gov/search/commonsearch.aspx?mode=realprop | Property Search
-  link: https://lakecountyoh.municipalonlinepayments.com/lakecountyoh | Utilities
-  link: https://phoenix.lakecountyohio.gov/probate/home.page.2 | Marriage License
-  link: https://opportunity.lakecountyohio.gov/career/ | Lake County Careers
-  link: https://www.lakecountyohio.gov/jobs-family-services/public-assistance/ | Public Assistance
-  link: https://www.lakecountyohio.gov/senior-services/268-2/phone-pal-program | Senior Volunteer
-  link: https://www.lakecountyohio.gov/departments | Departments
-  link: https://www.lakecountyohio.gov/gis/ | Home
-  link: https://www.lakecountyohio.gov/gis/2022/08/18/news-and-notices/ | News and Notices
-  link: https://www.lakecountyohio.gov/gis/gis-day/ | GIS Day
-  link: https://gis.lakecountyohio.gov/lakenavigator3/ | Lake Navigator 3.0
-  link: https://www.lakecountyohio.gov/gis/lake-gis-navigator-help/ | LakeNavigator 3.0 Help
-  link: https://www.lakecountyohio.gov/gis/gis-data-download/ | GIS Data Download
-  link: https://arcg.is/1HCP49 | Lake County GIS Hub
-  link: https://www.lakecountyohio.gov/gis/addressing-and-public-safety/ | Addressing and Public Safety
-  link: https://experience.arcgis.com/experience/1035fff0a7534de0813faf21c5d8638d | NEW LAKE NAV 4.0 BETA
-  link: https://www.lakecountyohio.gov/gis/the-gis-board/ | The GIS Board
-  link: https://www.lakecountyohio.gov/gis/faq/ | FAQ
-  link: https://gis.lakecountyohio.gov/lakepublicaccess/lcpas.htm | Lake Public Access
-  link: https://www.lakecountyohio.gov/gis/contact-us/ | Contact Us
-  link: https://gis.lakecountyohio.gov/LakeNav4Beta | 
-  link: https://gis-lakeohgis.opendata.arcgis.com/pages/data-download | 
-  link: https://storymaps.arcgis.com/stories/08ebc0ecd24745f2b5a06d63f0b3c9b8 | 
-  link: https://wpassets.lakecountyohio.gov/wp-content/uploads/sites/17/2025/09/30145531/CarolineMapSubmit.jpg | 
-  link: https://wpassets.lakecountyohio.gov/wp-content/uploads/sites/17/2025/09/30145532/RyanMapSubmit.jpg | 
-  link: https://www.lakecountyohio.gov/gis/2025/07/14/public-notice-5/ | PUBLIC NOTICE
-  link: https://www.lakecountyohio.gov/gis/2024/12/16/public-notice-4/ | PUBLIC NOTICE
-  link: https://www.lakecountyohio.gov/gis/2024/09/26/public-notice-3/ | PUBLIC NOTICE
-  link: https://www.lakecountyohio.gov/gis/2024/08/22/public-notice-2/ | PUBLIC NOTICE
-  link: https://www.lakecountyohio.gov/gis/2024/05/06/public-notice/ | PUBLIC NOTICE
-  link: https://www.lakecountyohio.gov/gis/2023/12/14/updates-to-lake-navigator/ | UPDATES TO LAKE NAVIGATOR
-  link: https://www.lakecountyohio.gov/gis/category/geographic-information-systems/ | GEOGRAPHIC INFORMATION SYSTEMS
-  link: https://www.lakecountyohio.gov/gis/2023/07/12/new-oblique-imagery-viewer/ | New Oblique/ Imagery Viewer
-  link: https://www.lakecountyohio.gov/gis/category/data/ | DATA
-  link: https://www.lakecountyohio.gov/gis/category/imagery/ | IMAGERY
-  link: /cdn-cgi/l/email-protection | [email&#160;protected]
-  link: http://www.gis.com/content/what-gis | here
-  link: https://maps.google.com/maps?q=105+main+st+painesville+ohio&amp;hl=en&amp;sll=37.0625,-95.677068&amp;sspn=33.626896,55.634766&amp;vpsrc=0&amp;hnear=105+Main+St,+Painesville,+Ohio+44077&amp;t=m&amp;z=1 | Lake County Administration Building
-  link: https://www.lakecountyohio.gov/LinkClick.aspx?link=3444&amp;tabid=1522&amp;portalid=41&amp;mid=3551 | click here
+  page: Directory of County Auditors &#8211; CAAO
+  link: https://caao.org/wp-login.php | Member Log In
+  link: tel:6142282226 | (614) 228-2226
+  link: https://www.facebook.com/caaohio/ | 
+  link: https://twitter.com/caao_ohio | 
+  link: https://www.instagram.com/caao_ohio/?hl=en | 
+  link: https://caao.org | CAAO
+  link: https://caao.org/auditors-directory/ | Directory
+  link: https://caao.org/dog-licenses/ | Dog Licenses
+  link: https://caao.org/dangerous-dog-tags/ | Dangerous Dog Tags
+  link: https://caao.org/real-estate/ | Real Estate
+  link: https://caao.org/weights-measures/ | Weights &#038; Measures
+  link: https://caao.org/fiscal-responsibility/ | Fiscal Responsibility
+  link: https://caao.org/other/ | Other
+  link: https://caao.org/about-caao/ | About CAAO
+  link: https://caao.org/about-caao/caao-officers/ | CAAO Officers
+  link: https://caao.org/about-caao/caao-officers/caao-committees/ | CAAO Committees
+  link: https://caao.org/about-caao/business-partners/ | Business Partners
+  link: https://caao.org/about-caao/contact-us/ | Contact Us
+  link: https://caao.org/about-caao/calendarevents/ | Calendar/Events
+  link: https://caao.org/summer-2026-conference/ | Summer 2026 Conference
+  link: https://caao.org/legislative/ | Legislative
+  link: https://caao.org/legislative/caao-legislative-update/ | CAAO Legislative Update
+  link: https://caao.org/legislative/propertytaxreform/ | Property Tax Reform Solutions
+  link: https://caao.org/auditors-directory/char/A/ | A
+  link: https://caao.org/auditors-directory/char/B/ | B
+  link: https://caao.org/auditors-directory/char/C/ | C
+  link: https://caao.org/auditors-directory/char/D/ | D
+  link: https://caao.org/auditors-directory/char/E/ | E
+  link: https://caao.org/auditors-directory/char/F/ | F
+  link: https://caao.org/auditors-directory/char/G/ | G
+  link: https://caao.org/auditors-directory/char/H/ | H
+  link: https://caao.org/auditors-directory/char/J/ | J
+  link: https://caao.org/auditors-directory/char/K/ | K
+  link: https://caao.org/auditors-directory/char/L/ | L
+  link: https://caao.org/auditors-directory/char/M/ | M
+  link: https://caao.org/auditors-directory/char/N/ | N
+  link: https://caao.org/auditors-directory/char/O/ | O
+  link: https://caao.org/auditors-directory/char/P/ | P
+  link: https://caao.org/auditors-directory/char/R/ | R
+  link: https://caao.org/auditors-directory/char/S/ | S
+  link: https://caao.org/auditors-directory/char/T/ | T
+  link: https://caao.org/auditors-directory/char/U/ | U
+  link: https://caao.org/auditors-directory/char/V/ | V
+  link: https://caao.org/auditors-directory/char/W/ | W
+  link: https://caao.org/auditors-directory/name/adams-county/ | Adams County
+  link: http://adamscountyauditor.org | http://adamscountyauditor.org
+  link: https://caao.org/auditors-directory/name/allen-county/ | Allen County
+  link: http://www.allencountyohauditor.com | http://www.allencountyohauditor.com
+  link: https://caao.org/auditors-directory/name/ashland-county/ | Ashland County
+  link: http://www.ashlandcounty.org/auditor/ | http://www.ashlandcounty.org/auditor/
+  link: https://caao.org/auditors-directory/name/ashtabula-county/ | Ashtabula County
+  link: https://auditor.ashtabulacounty.us/dnn | 
+  link: https://caao.org/auditors-directory/name/athens-county/ | Athens County
+  link: http://www.athenscountyauditor.org | http://www.athenscountyauditor.org
+  link: https://caao.org/auditors-directory/name/auglaize-county/ | Auglaize County
+  link: https://auditoraccess.auglaizecounty.org | https://auditoraccess.auglaizecounty.org
+  link: https://caao.org/auditors-directory/name/belmont-county/ | Belmont County
+  link: http://belmontcountyauditor.org/ | http://belmontcountyauditor.org/
+  link: https://caao.org/auditors-directory/name/brown-county/ | Brown County
+  link: https://realestate.browncountyauditor.org/ | https://realestate.browncountyauditor.org/
+  link: https://caao.org/auditors-directory/name/butler-county/ | Butler County
+  link: http://www.butlercountyauditor.org | http://www.butlercountyauditor.org
+  link: https://caao.org/auditors-directory/name/carroll-county/ | Carroll County
+  link: http://www.carrollcountyohio.us | www.carrollcountyohio.us
+  link: https://caao.org/auditors-directory/name/champaign-county/ | Champaign County
+  link: https://auditor.co.champaign.oh.us | https://auditor.co.champaign.oh.us
+  link: https://caao.org/auditors-directory/name/clark-county/ | Clark County
+  link: http://www.clarkcountyauditor.org | http://www.clarkcountyauditor.org
+  link: https://caao.org/auditors-directory/name/clermont-county/ | Clermont County
+  link: http://www.clermontauditor.org | http://www.clermontauditor.org
+  link: https://caao.org/auditors-directory/name/clinton-county/ | Clinton County
+  link: http://clintoncountyauditor.org | clintoncountyauditor.org
+  link: https://caao.org/auditors-directory/name/columbiana-county/ | Columbiana County
+  link: http://oh-columbiana-auditor.publicaccessnow.com | http://oh-columbiana-auditor.publicaccessnow.com
+  link: https://caao.org/auditors-directory/pg/2/ | Page 2
+  link: https://caao.org/auditors-directory/pg/3/ | Page 3
+  link: https://caao.org/auditors-directory/pg/5/ | Page 5
+  link: https://caao.org/auditors-directory/pg/6/ | Page 6
 
-===== https://www.lakecountyohio.gov/auditor/
+===== https://caao.org/auditors-directory/name/lake-county/
  status 200 text/html; charset=UTF-8 None
-  page: Home - Auditor
-  link: https://www.lakecountyohio.gov/ | 
-  link: https://www.lakecountyohio.gov/departments/ | Departments
-  link: https://www.lakecountyohio.gov/elected-officials/ | Elected Officials
-  link: https://www.lakecountyohio.gov/communities/ | Communities
-  link: https://www.lakecountyohio.gov/terms-of-use/ | Terms Of Use
-  link: https://www.lakecountyohio.gov/privacy-policy/ | Privacy Policy
-  link: https://www.lakecountyohio.gov/accessibility-statement/ | Accessibility Statement
-  link: https://app.maptionnaire.com/p/8z3392kfp2sa | Comprehensive Plan
-  link: https://www.lakecountyohio.gov/business-development | Do Business with Lake
-  link: https://www.lakecountyohio.gov/commissioners-office/public-safety-center-updates/ | Public Safety Center Updates
-  link: https://lookup.boe.ohio.gov/vtrapp/lake/vtrlookup.aspx | Registration Status
-  link: https://olvr.ohiosos.gov/ | Register
-  link: https://lakecountyohio.docupet.com/en_US/ | Dog License
-  link: https://payments.municipay.com/oh_lake/search | Property Tax
-  link: https://auditor.lakecountyohio.gov/search/commonsearch.aspx?mode=realprop | Property Search
-  link: https://lakecountyoh.municipalonlinepayments.com/lakecountyoh | Utilities
-  link: https://phoenix.lakecountyohio.gov/probate/home.page.2 | Marriage License
-  link: https://opportunity.lakecountyohio.gov/career/ | Lake County Careers
-  link: https://www.lakecountyohio.gov/jobs-family-services/public-assistance/ | Public Assistance
-  link: https://www.lakecountyohio.gov/senior-services/268-2/phone-pal-program | Senior Volunteer
-  link: https://www.lakecountyohio.gov/departments | Departments
-  link: https://www.lakecountyohio.gov/auditor/ | Home
-  link: https://auditor.lakecountyohio.gov/ | Property Search
-  link: https://www.lakecountyohio.gov/auditor/appraisal-and-revaluation/ | Appraisal and Revaluation
-  link: https://www.lakecountyohio.gov/auditor/agricultural-district/ | Agricultural District
-  link: https://www.lakecountyohio.gov/auditor/cauv/ | CAUV
-  link: https://www.lakecountyohio.gov/auditor/documents-and-forms/ | Documents and Forms
-  link: https://www.lakecountyohio.gov/auditor/forestry/ | Forestry
-  link: https://www.lakecountyohio.gov/auditor/sexennial-and-triennial-revaluations/ | Sexennial and Triennial Revaluations
-  link: https://www.lakecountyohio.gov/auditor/rental-registration/ | Rental Registration
-  link: https://www.lakecountyohio.gov/auditor/real-estate-taxes-2/ | Real Estate &amp; Taxes
-  link: https://www.lakecountyohio.gov/auditor/homestead-exemption/ | Homestead Exemption
-  link: https://webapps.lakecountyohio.gov/LCLevyCalculator/ | Levy Calculator
-  link: https://www.lakecountyohio.gov/auditor/license/ | License
-  link: https://www.lakecountyohio.gov/auditor/manufactured-home-transfer-procedure/ | Manufactured Home Transfer Procedure
-  link: https://www.lakecountyohio.gov/auditor/owner-occupancy/ | Owner Occupancy
-  link: https://webapps.lakecountyohio.gov/FindLCPropertyTaxes/ | Property Tax Estimator
-  link: https://www.lakecountyohio.gov/auditor/real-estate-taxes/ | Real Estate Tax Rates and Special Assessments
-  link: https://www.lakecountyohio.gov/auditor/real-estate-transfer-procedures/ | Real Estate Transfer Procedures
-  link: https://www.lakecountyohio.gov/auditor/split-and-combination-procedures/ | Split and Combination Procedures
-  link: https://www.lakecountyohio.gov/auditor/administration/ | Administration
-  link: https://www.lakecountyohio.gov/auditor/about-us/ | About Us
-  link: https://www.lakecountyohio.gov/auditor/contact-us/ | Contact Us
-  link: https://www.lakecountyohio.gov/auditor/taxes-and-levies/ | Estate Taxes
-  link: https://www.lakecountyohio.gov/auditor/financial-reports/ | Financial Reports
-  link: https://www.lakecountyohio.gov/auditor/news/ | News and Media
-  link: https://www.lakecountyohio.gov/auditor/ohio-check-book/ | Ohio Check Book
-  link: https://www.lakecountyohio.gov/auditor/?page_id=693 | Public Notice
-  link: https://www.lakecountyohio.gov/auditor/weights-and-measures/ | Weights and Measures
-  link: https://www.lakecountyohio.gov/auditor/board-of-revision-2/ | Board of Revision
-  link: https://www.lakecountyohio.gov/auditor/board-of-revision/ | Complaint Against Value
-  link: https://www.lakecountyohio.gov/auditor/budget-commission-notices-and-minutes/ | Budget Commission Notices and Minutes
-  link: https://www.lakecountyohio.gov/auditor/agendas-minutes-2026/ | Agendas and Minutes â 2026
-  link: https://www.lakecountyohio.gov/auditor/budget-commission-notices-and-minutes/agenda-and-minutes-2025/ | Agendas and Minutes â 2025
-  link: https://www.lakecountyohio.gov/auditor/agendas-and-minutes-2024/ | Agendas and Minutes -2024
-  link: https://www.lakecountyohio.gov/auditor/frequently-asked-questions-faq/ | Frequently Asked Questions
-  link: https://www.lakecountyohio.gov/auditor/accounting-faq/ | Accounting Department
-  link: https://www.lakecountyohio.gov/auditor/board-of-revision-3/ | Board of Revision Department
-  link: https://www.lakecountyohio.gov/auditor/cauv-current-agricultural-use-value-faq/ | CAUV (Current Agricultural Use Value) Department
-  link: https://www.lakecountyohio.gov/auditor/dog-license-faq/ | Dog License Department
-  link: https://www.lakecountyohio.gov/auditor/homestead-exemption-faq/ | Homestead Exemption Department
-  link: https://www.lakecountyohio.gov/auditor/mobile-home-faq/ | Mobile Home Department
-  link: https://www.lakecountyohio.gov/auditor/owner-occupancy-credit-faq/ | Owner Occupancy Credit Department
-  link: https://www.lakecountyohio.gov/auditor/public-records-faq/ | Public Records Department
-  link: https://www.lakecountyohio.gov/auditor/real-estate-department-faq/ | Real Estate Department
-  link: https://www.lakecountyohio.gov/auditor/splits-and-combinations-faq/ | Splits and Combinations Department
-  link: https://www.lakecountyohio.gov/auditor/vendors-and-cigarettes-license-faq/ | Vendorâs and Cigarettes License Department
-  link: https://www.lakecountyohio.gov/auditor/weights-and-measurers-faq/ | Weights and Measurers Department
-  link: https://lakeohgis.maps.arcgis.com/apps/instant/lookup/index.html?appid=cf8b3a967c074940ab8c2efedbc852e5 | Tax and Value Comparison Dashboard
-  link: https://lakecountyrec.wpengine.com/e-recording/ | https://lakecountyrec.wpengine.com/e-recording/
-  link: /cdn-cgi/l/email-protection | [email&#160;protected]
-  link: https://www.lakecountyohio.gov/auditor/document/a-practical-guide-to-weights-and-measures/ | A Practical Guide to Weights and Measures
-  link: https://www.lakecountyohio.gov/auditor/document/application-for-retail-cigarette-license/ | Application for Retail Cigarette License
-  link: https://www.lakecountyohio.gov/auditor/document/application-for-vendors-license/ | Application for Vendors License
-  link: https://www.lakecountyohio.gov/auditor/document/563/ | BOR Instructions and Rules of Procedure 2023-2024
-  link: https://www.lakecountyohio.gov/auditor/document/cig-40-cigarette-license/ | CIG 40 &#8211; Cigarette License
-  link: https://www.lakecountyohio.gov/auditor/document/data-correction-form/ | Data Correction Form
-  link: https://www.lakecountyohio.gov/auditor/document/dte-100-real-property-conveyance-fee-statement-of-value-and-receipt/ | DTE 100 &#8211; Real Property Conveyance Fee Statement of Value and Receipt
-  link: https://www.lakecountyohio.gov/auditor/document/dte-100-ex-statement-of-reason-for-exemption-from-real-property-conveyance-fee/ | DTE 100 EX &#8211; Statement of Reason for Exemption from Real Property Conveyan
-  link: https://www.lakecountyohio.gov/auditor/document/dte-100m-mobile-home-conveyance-form/ | DTE 100M &#8211; Mobile Home Conveyance Form
-  link: https://www.lakecountyohio.gov/auditor/document/dte-100mex-mobile-home-exempt-conveyance-form/ | DTE 100MEX &#8211; Mobile Home Exempt Conveyance form
+  page: Lake County &raquo; Directory of County Auditors &#8211; CAAO
+  link: https://caao.org/wp-login.php | Member Log In
+  link: tel:6142282226 | (614) 228-2226
+  link: https://www.facebook.com/caaohio/ | 
+  link: https://twitter.com/caao_ohio | 
+  link: https://www.instagram.com/caao_ohio/?hl=en | 
+  link: https://caao.org | CAAO
+  link: https://caao.org/auditors-directory/ | Directory
+  link: https://caao.org/dog-licenses/ | Dog Licenses
+  link: https://caao.org/dangerous-dog-tags/ | Dangerous Dog Tags
+  link: https://caao.org/real-estate/ | Real Estate
+  link: https://caao.org/weights-measures/ | Weights &#038; Measures
+  link: https://caao.org/fiscal-responsibility/ | Fiscal Responsibility
+  link: https://caao.org/other/ | Other
+  link: https://caao.org/about-caao/ | About CAAO
+  link: https://caao.org/about-caao/caao-officers/ | CAAO Officers
+  link: https://caao.org/about-caao/caao-officers/caao-committees/ | CAAO Committees
+  link: https://caao.org/about-caao/business-partners/ | Business Partners
+  link: https://caao.org/about-caao/contact-us/ | Contact Us
+  link: https://caao.org/about-caao/calendarevents/ | Calendar/Events
+  link: https://caao.org/summer-2026-conference/ | Summer 2026 Conference
+  link: https://caao.org/legislative/ | Legislative
+  link: https://caao.org/legislative/caao-legislative-update/ | CAAO Legislative Update
+  link: https://caao.org/legislative/propertytaxreform/ | Property Tax Reform Solutions
+  link: https://caao.org/auditors-directory/name/lake-county/vcard/ | Add to Address Book.
+  link: https://caao.org/auditors-directory/name/lake-county/ | Lake County
+  link: http://www.lakecountyohio.gov | 
 
-===== https://loraincountyauditor.gov/links
+===== https://caao.org/auditors-directory/name/lake-county/vcard/
+ status 200 application/octet-stream None
+  first bytes: b'BEGIN:VCARD\nVERSION:3.0\nFN;CHARSET=UTF-8:Lake County\nN;CHARSET=UTF-8:;;;;\nPROFILE:VCARD\nPHOTO;ENCODING=B;TYPE=JPEG:/9j/4AAQSkZJRgABAQAAAQABAAD//gA7Q1JFQVRPUjogZ2Qt\n anBlZyB2MS4wICh1c2luZyBJSkcgSlBFRyB2NjIpLCBxdWFsaXR5ID0gOTAK/9sAQwADAgIDAgI\n DAwMDBAMDBAUIBQUEBAUKBwcGCAwKDAwLCgsLDQ4SEA0OEQ4LCxAWEBETFBUVFQwPFxgWFBgSFB\n UU/9sAQwEDBAQFBAUJBQUJFA0LDRQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUF\n BQUFBQUFBQUFBQUFBQU/8AAEQgEOAN5AwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAAB\n AgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCN\n CscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpan\n N0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1\n tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkK\n C//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJ\n y0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eo\n KDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5\n OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8A8CBxgU4McU3144pRnn0r6lo88mVsdqcG+aog\n xFPBz1NS0UiRTTw3tzUQOT7U7d754qLFpkob2oDfnTFbJwacCOxpWC5IDye9OzTAeM5xRnmkO4/\n r3pecntSbgR70vX8aVh3FQ4xTwc9+KjwOKeq4FAxw5p3Qe9NxxnoaTPPSmFxG5x/Ooyc8VM3TNR\n HpQBHimn3p7dMHrTTzxTAbjPPel7Gl2+1AByOc0yg69aUdTxTfen+9ACq2O3WnnH/1qaccUvf0+\n lS0Ug+go+nT1oBwPelHNQWhQOeRTwOMk5pppR0pDHAdqd60wngf407PNA0OXgZoK4yRxSA5GCaf\n 15oGAzSk8UE9O+KQHmkAZxmjAPvRzml6CgBQOafnIFRnr/jTgc89qCRxOT34ozg4oBx0NB96QCE\n 8U0nA+tBJI9xSE5570CFJJ+tNp'
+
+===== https://www.co.trumbull.oh.us/Auditor/GIS
  status 200 text/html; charset=utf-8 None
-  page: Home - County Auditor Website, Lorain County, Ohio
-  link: / | 
-  link: /Search | Search
-  link: /RealEstate/EagleView | EagleView Map
-  link: /Contents/ContentItems/499vqcx70975m04f5b18mmr5w6 | 2024 Tax Information
-  link: /appraisal | Appraisal
-  link: /board-of-revision | Board of Revision
-  link: /BOR | BOR
-  link: /budget-commission | Budget Commission
-  link: /cauv-agricultural-district | CAUV / Agricultural District
-  link: /Disclaimer | Disclaimer
-  link: /dog-licensing | Dog Licensing
-  link: /driving-directions | Driving Directions
-  link: /employment | Employment
-  link: /financial-reports | Financial Reports
-  link: /gis-tax-map | GIS / Tax Map
-  link: /homestead-exemption-local | Homestead Exemption - Local
-  link: /homestead-exemption-ohio | Homestead Exemption - Ohio
-  link: /licensing | Licensing
-  link: /links | Links
-  link: /owner-occupancy-tax-reduction | Owner Occupancy Tax Reduction
-  link: /public-records-policy | Public Records Policy
-  link: /real-estate-transfers | Real Estate Transfers
-  link: /rental-property | Rental Property
-  link: /tax-rates | Tax Rates
-  link: /tax-settlement | Tax Settlement
-  link: /tax-surplus-unclaimed-funds | Tax Surplus / Unclaimed Funds
-  link: /weights-and-measures | Weights and Measures
-  link: /forms | Forms
-  link: /DelinquentList | Delinquent List
-  link: /RealEstate/NeighborhoodReport | Neighborhood Report
-  link: /RealEstate/SalesReport | Sales Report
-  link: /ConveyanceFee | Conveyance Fee Calculator
-  link: /TaxEstimator | Tax Estimator
-  link: https://loraincountyauditor.gov/api/Document/GISExtract.zip | Condensed Real Estate Data (Excel format)
-  link: http://loraincountyauditor.gov/api/Document/PublicRecordsXML.zip | Full Real Estate Data (CAMA &amp; Tax in XML format)
-  link: https://loraincountyauditor.gov/api/Document/Public%20RecordsSqlite.zip | Full Real Estate Data (SQLLite format)
-  link: https://amherstohio.org/ | City of Amherst
-  link: https://www.cityofavon.com/ | City of Avon
-  link: https://www.avonlake.org/ | City of Avon Lake
-  link: https://www.cityofelyria.org/ | City of Elyria
-  link: https://villageofgrafton.org/ | Village of Grafton
-  link: https://lagrangeohio.net/ | Village of LaGrange
-  link: https://www.cityoflorain.org/ | City of Lorain
-  link: https://www.nridgeville.org/ | City of North Ridgeville
-  link: https://cityofoberlin.com/ | City of Oberlin
-  link: https://sheffieldvillage.com/ | Sheffield Village
-  link: https://www.sheffieldlake.net/ | City of Sheffield Lake
-  link: https://www.cityofvermilionohio.gov/Home | City of Vermilion
-  link: https://www.villageofwellington.com/ | Village of Wellington
-  link: https://www.voteloraincountyohio.gov/ | Board of Elections
-  link: https://www.childrenservices.org/ | Childrens Services
-  link: https://www.loraincountyohio.gov/clerk | Clerk of Courts
-  link: https://www.loraincountyohio.gov/170/Commissioners | County Commissioners
-  link: https://www.loraincountyohio.gov/269/Dog-Kennel | Dog Kennel (Pound)
-  link: https://engineer.loraincounty.com/engineer/ | Engineer
-  link: https://www.lcdjfs.com/ | Job &amp; Family Services
-  link: https://probate.loraincounty.com/probate/ | Probate Court
-  link: https://www.lcprosecutor.com/ | Prosecutor
-  link: https://www.loraincountyhealth.com/ | Public Health
-  link: https://www.loraincountyrecorder.gov/ | Recorder
-  link: https://www.loraincountyohio.gov/307/Records-Retention-Center | Records Retention Center
-  link: https://loraincountysheriff.com/ | Sheriff
-  link: https://loraincountytreasurer.gov/ | Treasurer (Pay Taxes)
-  link: https://www.loraincountyveterans.com/ | Veterans Service Commission
-  link: https://www.amherstk12.org/ | Amherst EVSD
-  link: https://www.avonlocalschools.org/ | Avon LSD
-  link: https://www.avonlakecityschools.org/ | Avon Lake CSD
-  link: https://www.clearview.k12.oh.us/ | Clearview LSD
-  link: https://www.columbia.k12.oh.us/ | Columbia LSD
-  link: http://www.elyriaschools.org/ | Elyria CSD
-  link: https://www.firelandsschools.org/ | Firelands LSD
-  link: https://www.keystonelocalschools.org/ | Keystone LSD
-  link: https://www.lorainschools.org/ | Lorain CSD
-  link: https://www.midviewk12.org/ | Midview LSD
-  link: https://www.nrcs.net/ | North Ridgeville CSD
-  link: https://www.oberlinschools.net/ | Oberlin CSD
-  link: https://www.sheffieldschools.org/ | Sheffield - Sheffield Lake CSD
-  link: https://www.vermilionschools.org/ | Vermilion LSD
-  link: https://www.wellingtonvillageschools.org/ | Wellington EVSD
-  link: https://www.blackriverschools.org/ | Black River LSD (Ashland County)
-  link: https://www.mapleton.k12.oh.us/ | Mapleton LSD (Ashland County)
-  link: https://www.nlschools.org/ | New London LSD (Huron County)
-  link: https://www.ofcs.net/ | Olmsted Falls CSD (Cuyahoga County)
-  link: https://www.strongnet.org/ | Strongsville CSD (Cuyahoga County)
-  link: https://amhersttownship.us/ | Amherst Township
-  link: https://www.brownhelm.us/ | Brownhelm Township
-  link: https://www.brightontownshipohio.us/ | Brighton Township
-  link: https://www.camdentwp.us/ | Camden Township
-  link: https://www.carlisletownship.com/ | Carlisle Township
-  link: https://www.columbiatwp.us/ | Columbia Township
-  link: https://www.eatontownship.org/ | Eaton Township
-  link: https://sites.google.com/view/elyriatownship/home | Elyria Township
-  link: https://www.graftontwp.us/ | Grafton Township
-  link: https://www.henriettaohio.org/home.html | Henrietta Township
-  link: http://www.huntingtontwp.org/ | Huntington Township
-  link: https://www.lagrangetownshipohio.net/ | LaGrange Township
-  link: https://www.newrussiatownship-oh.gov/ | New Russia Township
-  link: https://www.penfieldtownship.com/home | Penfield Township
-  link: https://www.pittsfieldtwp.us/ | Pittsfield Township
-  link: http://www.rochesterohio.com/ | Rochester Township
-  link: https://sites.google.com/view/sheffieldtownship/ | Sheffield Township
-  link: https://www.wellingtontownship.org/ | Wellington Township
-  link: tel:440-329-5207 | 440-329-5207
-  link: tel:440-329-5223 | 440-329-5223
-  link: mailto:auditor@lcauditor.com | auditor@lcauditor.com
-  link: /Login | o
-  link: http://www.issgweb.com | ISSG Inc
-
-===== https://www.mahoningcountyoh.gov/158/Auditor
- FAILED <HTTPError 404: 'Not Found'>
-
-===== https://downloads.ddti.net/ClarkOH/
- FAILED <HTTPError 404: 'Not Found'>
-
-===== https://downloads.ddti.net/PrebleOH/
- FAILED <HTTPError 404: 'Not Found'>
-
-===== https://downloads.ddti.net/
- status 200 text/html 703
-  page: IIS Windows Server
-  link: http://go.microsoft.com/fwlink/?linkid=66138&amp;clcid=0x409 | 
-
-===== https://www.co.wood.oh.us/auditor/
- FAILED URLError(OSError(113, 'No route to host'))
-
-===== https://www.co.trumbull.oh.us/Auditor
- status 200 text/html; charset=utf-8 None
-  page: Home - Auditor Trumbull County
+  page: GIS/Tax Map - Auditor Trumbull County
   link: /Commissioners/Contact | Contact us
   link: tel:330-675-2420 | (330) 675-2420
   link: https://goo.gl/maps/CyWxT1K6AT3QX1MWA | 160 High Street NW, Warren OH
@@ -535,61 +479,78 @@
   link: /Auditor/2026 RFP Auditor CAMA Tax System Upgrade - Trumbull County Revised.pdf | CAMA RFP
   link: /Auditor/CAMA RFP AMENDMENT 1.pdf | Amendment 1
   link: /Auditor/CAMA RFP AMENDMENT 2.pdf | Amendment 2
-  link: /auditor/2025 1st Half Delinquent Assessments-1.pdf | Addendum to Tax List & Duplicate for Delinquent Charges after June 1st
-  link: /Auditor/Local-Government-Revenue-Impact | Local Government Revenue Impact page
-  link: https://checkbook.ohio.gov/ | Ohio Checkbook
-  link: https://www.co.trumbull.oh.us/Treasurer/ | Treasurer
+  link: https://goo.gl/maps/JKNWHmokWikWmLUN8 | 160 High Street NW Warren, OH 44481
+  link: tel:3306752473 | (330) 675-2473
+  link: /auditor/GIS/Conveyance_Standards.pdf | Conveyance Standards
+  link: /auditor/GIS/GIS Map Form.pdf | Custom Map Request
+  link: /auditor/GIS/DOCUMENT SUBMISSION FORM_GIS.pdf | Document Submission Form
+  link: /auditor/GIS/DIGITAL SURVEY SUBMISSION COVER SHEET.pdf | Surveyors Digital Submission
+  link: /auditor/GIS/SURVEY ESCROW AGREEMENT.docx | Survey Escrow Agreement
+  link: https://www.co.trumbull.oh.us/archives/ | Archives
+  link: https://www.tcchd.org/ | Board of Health
+  link: https://www.co.trumbull.oh.us/BuildingInspection/ | Building Inspection
+  link: https://www.co.trumbull.oh.us/engineer/ | Engineer
+  link: https://www.co.trumbull.oh.us/planning/ | Planning Commission
+  link: https://www.co.trumbull.oh.us/recorder/ | Recorder
+  link: https://www.co.trumbull.oh.us/SWCD/ | Soil & Water
   link: /Index | County Home
   link: http://caao.org/ | County Auditors' Association of Ohio
   link: https://codes.ohio.gov/ohio-revised-code | Ohio Revised Code
   link: http://treasurer.co.trumbull.oh.us/ | Trumbull County Treasurer
   link: https://goo.gl/maps/VcFMwqfehXWeEMKp9 | 160 High Street NW Warren, Ohio 44481
 
-===== https://www.portagecounty-oh.gov/auditor
- FAILED <HTTPError 403: 'Forbidden'>
-
-===== https://www.miamicountyohioauditor.gov/
- FAILED <HTTPError 403: 'Forbidden'>
-
-===== https://www.co.wayne.oh.us/auditor
- FAILED URLError(TimeoutError(110, 'Connection timed out'))
-
-===== https://www.richlandcountyoh.gov/departments/auditor
- status 200 text/html; charset=utf-8 94629
-  page: Richland County Ohio - Auditor
+===== https://www.mahoningcountyoh.gov/
+ status 200 text/html; charset=utf-8 None
+  page: Mahoning County, OH | Official Website
   link: / | 
-  link: javascript:void(0) | Departments
-  link: /rcalerts | RC Alerts
-  link: https://www.richlandcountyoh.gov/departments/stateofthecounty | State of the County
-  link: https://www.richlandcountyoh.gov | Home
-  link: https://www.richlandcountyoh.gov/departments/ | Groups
-  link: https://www.richlandcountyoh.gov/departments/auditor | Auditor
-  link: https://www.richlandcountyoh.gov/departments/auditor/BORFiling | BOR Filing
-  link: https://www.richlandcountyoh.gov/departments/auditor/specialassessmentscertified | Special Assessments Certified
-  link: https://www.richlandcountyoh.gov/departments/auditor/camadata | Cama Data
-  link: https://beacon.schneidercorp.com/Application.aspx?AppID=1067&amp;LayerID=25465&amp;PageTypeID=1&amp;PageID=10346 | County Map
-  link: https://www.richlandcountyoh.gov/departments/auditor/doglicense | Dog License
-  link: https://www.richlandcountyoh.gov/departments/auditor/financial | Financial (AOS)
-  link: /FormsandDocuments | Forms and Documents
-  link: https://beacon.schneidercorp.com/Application.aspx?AppID=1067&amp;LayerID=25465&amp;PageTypeID=2&amp;PageID=10347 | Property Search
-  link: https://www.richlandcountyoh.gov/departments/auditor/RealEstate | Real Estate
-  link: https://www.richlandcountyoh.gov/departments/auditor/boardofrevision | Board of Revision
-  link: https://www.richlandcountyoh.gov/departments/auditor/currentagriculturalusevalue | Current Agricultural Use Value
-  link: https://www.richlandcountyoh.gov/departments/auditor/valuation | Valuation
-  link: https://www.richlandcountyoh.gov/departments/auditor/TaxRates | Tax Rates
-  link: https://billpay.forte.net/richlandcoohtax/ | Property Tax Payments
-  link: https://ohioauditor.gov/ | State Website
-  link: https://www.richlandcountyoh.gov/departments/auditor/settlement | Settlement
-  link: mailto:auditor@richlandcountyoh.gov | auditor@richlandcountyoh.gov
-  link: tel:+1419-774-5501  | 419-774-5501
-  link: https://www.google.com/maps/?daddr=50 Park Avenue East Mansfield, Ohio, 44902-1861 | 
-  link: https://www.richlandcountyoh.gov/media/Departments/Auditor/NewsReleases/OwnerOccupancy.pdf | Owner Occupancy
-  link: https://www.richlandcountyoh.gov/media/Departments/Auditor/NewsReleases/TaxReliefHomesteadExemption.pdf | Tax Relief Homestead Exemption
-  link: https://www.richlandcountyoh.gov/media/Departments/Auditor/NewsReleases/2026TaxYearValues.pdf | 2026 Tax Year Values
-  link: https://www.richlandcountyoh.gov/media/Departments/Auditor/NewsReleases/House%20Bill%20129.pdf | House Bill 129.pdf
-  link: https://www.richlandcountyoh.gov/media/Departments/Auditor/NewsReleases/House%20Bill%20186.pdf | House Bill 186.pdf
-  link: https://www.richlandcountyoh.gov/media/Departments/Auditor/NewsReleases/House%20Bill%20335.pdf | House Bill 335.pdf
-  link: https://www.evogov.com/ | Website By EvoGov
+  link: /27/Government | Government
+  link: /31/Safety-Judicial | Safety &amp; Judicial
+  link: /101/Community-Services | Community Services
+  link: /9/How-Do-I | How Do I...
+  link: /Search/Results | 
+  link: /219/Making-A-Payment | Pay Online
+  link: /161/GIS | County Maps
+  link: /AgendaCenter/Board-of-County-Commissioners-2 | BMCC Agendas
+  link: /925/Record-Searches | Record Searches
+  link: /list.aspx | Stay Informed
+  link: /jobs | Employment
+  link: https://auditor.mahoningcountyoh.gov/search | Property Search Maps, Property &amp; Land Search
+  link: /229/Dog-Warden | Dog warden
+  link: https://portal-ohmahoning.tylertech.cloud/Portal/ | PROBATE COURT Records Case Search
+  link: https://ecourts.mahoningcountyoh.gov/eservices | Clerk of Courts Case Search
+  link: /218/Treasurer | Treasurer Real Estate, Property and Manufactured Homes Tax
+  link: /calendar.aspx?view=list&year=2026&amp;month=12&amp;day=8&amp;CID=36,22,14,50,23 | 8
+  link: /calendar.aspx?view=list&year=2026&amp;month=12&amp;day=14&amp;CID=36,22,14,50,23 | 14
+  link: /calendar.aspx?view=list&year=2026&amp;month=12&amp;day=22&amp;CID=36,22,14,50,23 | 22
+  link: /Calendar.aspx?EID=2808 | Commissioners&#39; Board Meeting
+  link: /Calendar.aspx?EID=2809 | Commissioners&#39; Staff Meeting
+  link: /Calendar.aspx?EID=2571 | Sheriff Sale
+  link: /Calendar.aspx?EID=2596 | Mahoning County SWMD Policy Committee Meeting
+  link: /Calendar.aspx?EID=2572 | Sheriff Sale
+  link: /Calendar.aspx?EID=2807 | Special Meeting of the Mahoning County Budget Commission
+  link: /calendar.aspx?CID=36,22,14,50,23 | View All
+  link: https://exploremahoning.com/ | 
+  link: https://www.elocallink.tv/m/v/Redesign4/?pid=w1wp4wz12&fp=ohmahco23_wel_iwd | 
+  link: https://www.mahoningcountyoh.gov/FormCenter/Contact-Forms-5/Contact-Us-45 | Contact Us
+  link: /QuickLinks.aspx?CID=18 | Quick Links
+  link: https://www.medmutual.com/Individuals-and-Families/Transparency-In-Qualified-Health-Coverage.aspx | Transparency In Coverage
+  link: https://mahoningoh-auditor.pivotpoint.us/Search | Property Search
+  link: http://ecourts.mahoningcountyoh.gov/eservices/home.page.2 | General Case Search
+  link: /250/Residential | Recycling
+  link: /762/Unclaimed-Funds | Unclaimed Funds
+  link: http://www.voterfind.com/mahoningoh/vtrlookup.aspx | Registered to Vote?
+  link: /QuickLinks.aspx?CID=45 | Site Links
+  link: /sitemap | Site Map
+  link: /accessibility | Accessibility
+  link: /DocumentCenter/View/49213/Mahoning-County-ADA-Transition-Plan-Signed-100224 | ADA Transition Plan
+  link: /copyright | Copyright Notices
+  link: https://connect.civicplus.com/referral | CivicPlus&reg;
 
-===== https://www.co.geauga.oh.us/Departments/Auditor
- FAILED <HTTPError 500: 'Internal Server Error'>
+===== https://auditor.mahoningcountyoh.gov/
+ FAILED <HTTPError 403: 'Forbidden'>
+
+===== https://www.mcohio.org/government/elected_officials/auditor/index.php
+ FAILED <HTTPError 403: 'Forbidden'>
+
+===== https://www.medinacountyauditor.org/download-data.htm
+ FAILED URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)'))
