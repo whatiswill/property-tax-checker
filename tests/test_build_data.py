@@ -225,3 +225,66 @@ def test_goodhue_rows_build_into_homes(tmp_path, monkeypatch):
     home = json.loads((tmp_path / "out" / "goodhue" / "red-wing.json").read_text())[0]
     assert home[:9] == ["550000001", "101 MAIN ST", 1556, 1997, 457000, 0, "1.5 story", "2006-08-30", 327500]
     assert home[9:] == [44.5, -92.5]
+
+
+def test_ohio_place_names():
+    assert fetch_parcels.ohio_place("CITY OF DUBLIN", "43017") == "Dublin"
+    assert fetch_parcels.ohio_place("WASHINGTON TWP", "43016") == "Washington Township"
+    assert fetch_parcels.ohio_place("VILLAGE OF OBETZ", "43207") == "Obetz"
+    assert fetch_parcels.ohio_place("CITY OF COLUMBUS", "43202-1010") == "Columbus (43202)"
+    assert fetch_parcels.ohio_place("COLUMBUS-HILLIARD CSD", "43026") == "Columbus (43026)"
+    assert fetch_parcels.ohio_place("COLS-PRAIRIE TWP", "43228") == "Columbus (43228)"
+    assert fetch_parcels.ohio_place("DUBLIN-WASH TWP", "43017") == "Dublin"
+    assert fetch_parcels.ohio_place("GROVE CITY-PLEASANT TWP", "43123") == "Grove City"
+
+
+def test_franklin_oh_rows_build_into_homes(tmp_path, monkeypatch):
+    from datetime import date
+    base = {"CVTTXDSCRP": "CITY OF COLUMBUS", "ZIPCD": "43202", "HOMSTD": "N", "X_COORD": 1823726.0,
+            "Y_COORD": 738685.0, "OWNERNME1": "SOMEONE"}
+    recs = [dict(base, PARCELID=f"010-{i:06d}", CLASSCD="510", SITEADDRES=f"{i + 2} W PACEMONT RD",
+                 RESFLRAREA=1000 + i, RESYRBLT=1925, TOTVALUEBA=300000 + i * 10,
+                 SALEDATE=date(2025, 5, 1) if i == 0 else date(2021, 10, 25), SALEPRICE=310000 if i == 0 else 0)
+            for i in range(600)]
+    recs.append(dict(base, PARCELID="010-000001", CLASSCD="520", SITEADDRES="872 - 874 SUMMIT ST",
+                     RESFLRAREA=2218, RESYRBLT=1900, TOTVALUEBA=422400, SALEDATE=None, SALEPRICE=0))
+    rows = fetch_parcels.franklin_oh_rows(recs, lambda x, y: (-83.0, 40.0))
+    assert len(rows) == 600 and "OWNERNME1" not in rows[0] and not any("SOMEONE" in json.dumps(r) for r in rows)
+    assert rows[0]["SALE_DATE"] == "2025-05-01" and rows[1]["SALE_DATE"] is None
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    write(raw / "franklin-oh.jsonl", rows)
+    monkeypatch.chdir(tmp_path)
+    index = build_data.build(raw, tmp_path / "out")
+    c = index["counties"][0]
+    assert (c["name"], c["slug"], c["state"]) == ("Franklin", "franklin-oh", "OH")
+    assert c["cities"][0]["name"] == "Columbus (43202)"
+    first = json.loads((tmp_path / "out" / "franklin-oh" / "columbus-43202.json").read_text())[0]
+    assert first[1] == "10 W PACEMONT RD" or first[1].endswith("W PACEMONT RD")
+
+
+def test_county_name_and_state():
+    assert build_data.county_name("st.-louis") == ("St. Louis", "MN")
+    assert build_data.county_name("franklin-oh") == ("Franklin", "OH")
+
+
+def test_hamilton_oh_rows():
+    parcels = [{"parcel_number": "0010001000200", "prop_class_code": 510, "area_description": "MT WASHINGTON 00",
+                "location_house_number": 2319, "location_street_direction": None, "location_street_name": "SUSSEX",
+                "location_street_suffix": "AVE", "location_zip": None, "tax_district_desc": "CINTI CORP-CINTI CSD",
+                "homestead_flag": "N", "transfer_date": "2005-12-01 00:00:00", "sale_amount": 116000,
+                "total_market_value": 182490, "annual_taxes": 3790.54, "active_flag": "Y"},
+               {"parcel_number": "5000001000100", "prop_class_code": 510, "area_description": "ANDERSON 01",
+                "location_house_number": 10, "location_street_name": "ELM", "location_street_suffix": "ST",
+                "tax_district_desc": "ANDERSON TWP-FOREST HILLS LSD", "total_market_value": 300000, "sale_amount": 0},
+               {"parcel_number": "0010001000900", "prop_class_code": 401, "location_house_number": 1,
+                "location_street_name": "MAIN", "tax_district_desc": "CINTI CORP-CINTI CSD", "total_market_value": 9e6}]
+    bldg = [{"PARCELID": "0010001000200", "LIVE_FSQFT": 1643, "YEARBUILT": 1936},
+            {"PARCELID": "5000001000100", "LIVE_FSQFT": 2000, "YEARBUILT": 1990},
+            {"PARCELID": "5000001000100", "LIVE_FSQFT": 900, "YEARBUILT": 1990}]  # two buildings: left out
+    rows = fetch_parcels.hamilton_oh_rows(parcels, bldg)
+    assert len(rows) == 1
+    r = rows[0]
+    assert r["CTU_NAME"] == "Cincinnati (Mt Washington)" and r["FIN_SQ_FT"] == 1643 and r["SALE_DATE"] == "2005-12-01"
+    assert fetch_parcels.ohio_place("NORWOOD CORP-NORWOOD CSD", None) == "Norwood"
+    assert build_data.county_name("hamilton-oh") == ("Hamilton", "OH")

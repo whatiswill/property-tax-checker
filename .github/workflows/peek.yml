@@ -1,0 +1,25 @@
+name: peek
+# Shows the column names and a few rows of public data files (cloud sessions can't reach most county sites).
+# List URLs in probe/peek.txt on a claude/* branch; the result lands in probe/peek-out.txt. Owner-like columns are hidden.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [probe/peek.txt]
+permissions:
+  contents: write
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q openpyxl pyshp
+      - run: python .github/scripts/peek.py probe/peek.txt > probe/peek-out.txt 2>&1 || true
+      - run: |
+          git config user.name "peek"
+          git config user.email "actions@users.noreply.github.com"
+          git add probe/peek-out.txt
+          git commit -m "Peek output [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -41,7 +41,7 @@ async function check(env){
 export async function onRequestGet({request,env}){
   const q=new URL(request.url).searchParams,session=q.get('session');
   if(q.get('check'))return check(env);
-  if(!session)return run({home:null,label:'Sample packet · made-up homes'});
+  if(!session)return run({home:null,label:'Sample packet · made-up homes',sampleState:q.get('state')==='oh'?'OH':'MN'});
   const back=' <a href="./">Check your address</a> or <a href="packet.html?sample=1">see a sample</a>.';
   if(!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(session))return say('That packet link is not valid.'+back);
   if(!env.STRIPE_KEY)return say('Packets are not on sale yet.'+back);

@@ -423,8 +423,175 @@ def fetch_goodhue(out: Path) -> int:
     return len(rows)
 
 
+# Franklin County, Ohio (Columbus). The county auditor publishes every parcel nightly as a shapefile whose
+# table already carries address, class, appraised value, finished living area, year built, last sale and a
+# State Plane point. Only the table is read (no outlines); owner and mailing names are never copied out.
+FRANKLIN_OH = "https://apps.franklincountyauditor.com/GIS_Shapefiles/CurrentExtracts/"
+FRANKLIN_OH_CLASSES = {"510": "single family", "511": "single family", "512": "single family", "550": "condo"}
+FRANKLIN_OH_FIELDS = ["PARCELID", "CVTTXDSCRP", "CLASSCD", "SITEADDRES", "ZIPCD", "SALEDATE", "SALEPRICE",
+                      "HOMSTD", "RESFLRAREA", "RESYRBLT", "TOTVALUEBA", "X_COORD", "Y_COORD"]
+
+
+def ohio_place(district: str, zipcode) -> str:
+    """Tax district -> the place a homeowner would name. 'CITY OF DUBLIN' -> 'Dublin', 'WASHINGTON TWP' ->
+    'Washington Township', 'DUBLIN-WASH TWP' -> 'Dublin', 'GROVE CITY-PLEASANT TWP' -> 'Grove City'.
+    Columbus (also 'COLUMBUS-HILLIARD CSD', 'COLS-PRAIRIE TWP') is too big for one file, so its homes are
+    grouped by ZIP: 'Columbus (43214)'."""
+    d = " ".join(str(district or "").upper().split())
+    d = re.split(r"\s*[-/]\s*", d)[0]
+    d = re.sub(r"^(CITY|VILLAGE|TOWNSHIP) OF ", "", d)
+    d = re.sub(r"\s+(TWP|TOWNSHIP)\b.*$", " TOWNSHIP", d)
+    d = re.sub(r"\s+(CORP|CORPORATION)\b.*$", "", d).strip()
+    if not d:
+        return ""
+    d = {"CINTI": "CINCINNATI"}.get(d, d)
+    if d in ("COLUMBUS", "COLS"):
+        z = re.match(r"\s*(\d{5})", str(zipcode or ""))
+        return f"Columbus ({z.group(1)})" if z else "Columbus"
+    return d.title()
+
+
+def franklin_oh_rows(records, to_lonlat) -> list[dict]:
+    """Shapefile table rows -> rows in the Minnesota standard's field names that build_data.py reads."""
+    out = []
+    for r in records:
+        kind = FRANKLIN_OH_CLASSES.get(str(r.get("CLASSCD") or "").strip())
+        # Addresses can carry a stray unit token ('10 E WEBER $403 RD UNIT 403'); words starting with $ are dropped.
+        m = re.match(r"\s*(\d+)\s+(\S.*)$", str(r.get("SITEADDRES") or ""))
+        if not kind or not m or "-" in m.group(2)[:3]:  # '872 - 874 SUMMIT ST' is a range, not one house
+            continue
+        sale = r.get("SALEDATE")
+        price = int(r.get("SALEPRICE") or 0)
+        lon, lat = to_lonlat(r.get("X_COORD"), r.get("Y_COORD"))
+        out.append({"COUNTY_PIN": str(r.get("PARCELID") or "").strip(), "ANUMBER": m.group(1),
+                    "ST_NAME": " ".join(w for w in m.group(2).split() if not w.startswith("$")),
+                    "CTU_NAME": ohio_place(r.get("CVTTXDSCRP"), r.get("ZIPCD")),
+                    "ZIP": str(r.get("ZIPCD") or "")[:5], "CO_NAME": "Franklin",
+                    "EMV_TOTAL": int(r.get("TOTVALUEBA") or 0), "FIN_SQ_FT": int(r.get("RESFLRAREA") or 0),
+                    "YEAR_BUILT": int(r.get("RESYRBLT") or 0), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                    "SALE_DATE": sale.isoformat() if sale and price > 0 else None, "SALE_VALUE": price or None,
+                    "HOMESTEAD": "Y" if str(r.get("HOMSTD") or "").upper() == "Y" else "N",
+                    "LON": lon, "LAT": lat})
+    return out
+
+
+def fetch_franklin_oh(out: Path) -> int:
+    import io
+    import tempfile
+    import zipfile
+    import shapefile  # pyshp
+    from pyproj import Transformer
+    html = urllib.request.urlopen(urllib.request.Request(FRANKLIN_OH, headers=UA), timeout=120).read().decode("utf8", "replace")
+    name = sorted(re.findall(r'HREF="[^"]*/(\d{8}_Parcel_Polygons\.zip)"', html, re.I))[-1]
+    print(f"  Franklin County, Ohio: {name}")
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(urllib.request.Request(FRANKLIN_OH + name, headers=UA), timeout=1800) as r:
+            while chunk := r.read(1 << 20):
+                tmp.write(chunk)
+        tmp.seek(0)
+        z = zipfile.ZipFile(tmp)
+        dbf = next(n for n in z.namelist() if n.lower().endswith(".dbf"))
+        reader = shapefile.Reader(dbf=io.BytesIO(z.read(dbf)))
+        want = [f for f in FRANKLIN_OH_FIELDS if f in {f[0] for f in reader.fields[1:]}]
+        proj = Transformer.from_crs("EPSG:3735", "EPSG:4326", always_xy=True)  # Ohio South, US feet
+
+        def to_lonlat(x, y):
+            if not x or not y:
+                return None, None
+            lon, lat = proj.transform(float(x), float(y))
+            return round(lon, 5), round(lat, 5)
+
+        rows = franklin_oh_rows((rec.as_dict() for rec in reader.iterRecords(fields=want)), to_lonlat)
+    with out.open("w") as fh:
+        for row in rows:
+            fh.write(json.dumps(row) + "\n")
+    return len(rows)
+
+
+# Hamilton County, Ohio (Cincinnati). The auditor posts two free spreadsheets: every parcel with its address,
+# class, market value, taxes and last sale, and a building table with finished living area and year built.
+# They are joined by parcel number. Neither has a map point, so homes are compared within their own
+# neighbourhood file. Owner and mailing columns are never read.
+HAMILTON_OH = "https://hcauditor.org/download/revalue/"
+HAMILTON_OH_TAX = ["parcel_number", "prop_class_code", "area_description", "location_house_number",
+                   "location_street_direction", "location_street_name", "location_street_suffix", "location_zip",
+                   "tax_district_desc", "homestead_flag", "transfer_date", "sale_amount", "total_market_value",
+                   "annual_taxes", "active_flag"]
+HAMILTON_OH_BLDG = ["PARCELID", "LIVE_FSQFT", "YEARBUILT"]
+
+
+def digits(value) -> str:
+    """Parcel numbers arrive as text in one file and as a number in another: '0010001000200' and 10001000200."""
+    return re.sub(r"\D", "", pin_text(value)).lstrip("0")
+
+
+def hamilton_oh_rows(parcels, buildings) -> list[dict]:
+    """Tax-file rows + building rows -> rows in the Minnesota standard's field names.
+    A parcel with two buildings is left out. Cincinnati is split by the auditor's neighbourhood name."""
+    size: dict[str, dict | None] = {}
+    for b in buildings:
+        key = digits(b.get("PARCELID"))
+        if key:
+            size[key] = None if key in size else b
+    out = []
+    for r in parcels:
+        kind = FRANKLIN_OH_CLASSES.get(pin_text(r.get("prop_class_code")))
+        b = size.get(digits(r.get("parcel_number")))
+        num = pin_text(r.get("location_house_number"))
+        if not kind or not b or not num.isdigit() or str(r.get("active_flag") or "Y").upper() == "N":
+            continue
+        place = ohio_place(r.get("tax_district_desc"), None)
+        if place == "Cincinnati":
+            hood = re.sub(r"[\s\d]+$", "", str(r.get("area_description") or "")).strip().title()
+            place = f"Cincinnati ({hood})" if hood else "Cincinnati"
+        when = str(r.get("transfer_date") or "")[:10]
+        price = int(float(r.get("sale_amount") or 0))
+        out.append({"COUNTY_PIN": str(r.get("parcel_number")).strip(), "ANUMBER": num,
+                    "ST_PRE_DIR": r.get("location_street_direction"), "ST_NAME": r.get("location_street_name"),
+                    "ST_POS_TYP": r.get("location_street_suffix"), "CTU_NAME": place,
+                    "ZIP": pin_text(r.get("location_zip"))[:5], "CO_NAME": "Hamilton",
+                    "EMV_TOTAL": int(float(r.get("total_market_value") or 0)),
+                    "TOTAL_TAX": float(r.get("annual_taxes") or 0),
+                    "FIN_SQ_FT": int(float(b.get("LIVE_FSQFT") or 0)), "YEAR_BUILT": int(float(b.get("YEARBUILT") or 0)),
+                    "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                    "SALE_DATE": when if price > 0 and re.match(r"\d{4}-\d\d-\d\d", when) else None,
+                    "SALE_VALUE": price or None,
+                    "HOMESTEAD": "Y" if str(r.get("homestead_flag") or "").upper() == "Y" else "N"})
+    return out
+
+
+def xlsx_rows(url: str, want: list[str]):
+    """Rows of the first sheet of a spreadsheet on the web, as dicts holding only the wanted columns."""
+    import tempfile
+    import openpyxl
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800) as r:
+            while chunk := r.read(1 << 20):
+                tmp.write(chunk)
+        tmp.seek(0)
+        rows = openpyxl.load_workbook(tmp, read_only=True).worksheets[0].iter_rows(values_only=True)
+        header = [str(h or "").strip() for h in next(rows)]
+        keep = [(i, h) for i, h in enumerate(header) if h in want]
+        for row in rows:
+            yield {h: row[i] if i < len(row) else None for i, h in keep}
+
+
+def fetch_hamilton_oh(out: Path) -> int:
+    buildings = list(xlsx_rows(HAMILTON_OH + "bldginfo.xlsx", HAMILTON_OH_BLDG))
+    rows = hamilton_oh_rows(xlsx_rows(HAMILTON_OH + "Monthly_tax_information.xlsx", HAMILTON_OH_TAX), buildings)
+    with out.open("w") as fh:
+        for row in rows:
+            fh.write(json.dumps(row, default=str) + "\n")
+    return len(rows)
+
+
 # Counties that are not in the state parcel file at all: their rows come whole from local sources.
-STANDALONE = {"Goodhue": fetch_goodhue}
+STANDALONE = {"Goodhue": fetch_goodhue, "Franklin OH": fetch_franklin_oh, "Hamilton OH": fetch_hamilton_oh}
+
+
+# Built but not published yet: left out of the weekly run until they are ready. Hamilton needs map points
+# (so homes are compared with their nearest neighbours), its condos grouped, and its 2026 values posted.
+PAUSED = {"Hamilton OH"}
 
 
 def file_stem(county: str) -> str:
@@ -441,7 +608,7 @@ def main() -> None:
     fields = field_map(args.service)
     missing = [w for w in WANT if w not in fields]
     print("Fields missing from service:", missing or "none")
-    names = sorted(set(counties(args.service, fields["CO_NAME"])) | set(STANDALONE)) if args.counties == "all" else \
+    names = sorted((set(counties(args.service, fields["CO_NAME"])) | set(STANDALONE)) - PAUSED) if args.counties == "all" else \
         [c.strip() for c in args.counties.split(",") if c.strip()]
     print(f"{len(names)} counties:", ", ".join(names))
     for c in names:

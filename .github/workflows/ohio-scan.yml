@@ -1,0 +1,24 @@
+name: ohio-scan
+# Looks for free public Ohio parcel data with home size (cloud sessions can't reach these servers).
+# Edit probe/request.txt on a claude/* branch to run; the findings land in probe/ohio-scan.txt.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [probe/request.txt]
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python .github/scripts/ohio_scan.py > probe/ohio-scan.txt 2>&1 || true
+      - run: |
+          git config user.name "ohio-scan"
+          git config user.email "actions@users.noreply.github.com"
+          git add probe/ohio-scan.txt
+          git commit -m "Ohio scan output [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

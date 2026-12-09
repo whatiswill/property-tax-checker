@@ -1,0 +1,24 @@
+name: screenshot
+# Phone screenshots of the checker with real map tiles (cloud sessions cannot load map tiles). Edit mockups/shots/request.txt on a claude/* branch to run.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [mockups/shots/request.txt]
+permissions:
+  contents: write
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: (cd site && python3 -m http.server 8765 &) && sleep 2 && node .github/scripts/shoot.js
+      - run: |
+          git config user.name "screenshot"
+          git config user.email "actions@users.noreply.github.com"
+          git add mockups/shots/*.png
+          git commit -m "Screenshots [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

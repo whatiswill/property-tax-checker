@@ -338,11 +338,24 @@ def write_finder(out: Path, index: dict) -> int:
     return sum(len(b["r"]) for b in buckets.values())
 
 
+STATES = {"oh": "OH"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+
+
+def county_name(stem: str) -> tuple[str, str]:
+    """'st.-louis' -> ('St. Louis', 'MN'); 'franklin-oh' -> ('Franklin', 'OH')."""
+    head, _, tail = stem.rpartition("-")
+    if head and tail in STATES:
+        return head.replace("-", " ").title(), STATES[tail]
+    return stem.replace("-", " ").title(), "MN"
+
+
 MIN_WITH_SIZE = 0.6  # publish a county only if most houses have size and year built
 
 
 # Shown with every result in the county, where the size is worked out rather than published as one number.
 SIZE_NOTES = {
+    "hamilton-oh": "Hamilton County's public file can show last year's value until the county posts its 2026 update "
+                   "(expected in December). Check the number against your Value Change Notice.",
     "stearns": "Stearns County publishes each home's first-floor area and number of stories. "
                "Sizes here are first floor times stories, so they can differ a little from the county's record card.",
 }
@@ -356,7 +369,7 @@ def build(raw: Path, out: Path) -> dict:
         homes = read_jsonl(path)
         q = quality(homes)
         report[path.stem] = {**raw_report(path), **q}
-        name = path.stem.replace("-", " ").title()
+        name, state = county_name(path.stem)
         # A county that is well covered apart from one or two big cities is published without them.
         skip = uncovered_cities(homes)
         rest = [h for h in homes if h["city"] not in skip]
@@ -370,10 +383,10 @@ def build(raw: Path, out: Path) -> dict:
             homes = [h for h in homes if h["city"] in keep]
         cities = write_county(homes, out / path.stem) if homes else []
         if not cities:
-            index["skipped"].append({"name": name, **q})
+            index["skipped"].append({"name": name, "slug": path.stem, **q})
             print(f"skip {name}: {q}")
             continue
-        index["counties"].append({"name": name, "slug": path.stem, "cities": cities, **q,
+        index["counties"].append({"name": name, "slug": path.stem, "state": state, "cities": cities, **q,
                                   **({"partial": True} if partial else {}),
                                   **({"except": sorted(skip)} if skip else {}),
                                   **({"size_note": SIZE_NOTES[path.stem]} if path.stem in SIZE_NOTES else {})})
@@ -386,7 +399,9 @@ def build(raw: Path, out: Path) -> dict:
         prev = json.loads(old.read_text())
         index["counties"] += [c for c in prev.get("counties", []) if c["slug"] not in done]
         index["skipped"] += [c for c in prev.get("skipped", [])
-                             if c["name"].lower().replace(" ", "-") not in done]
+                             if c.get("slug", c["name"].lower().replace(" ", "-")) not in done]
+        for c in index["counties"]:
+            c.setdefault("state", "MN")
         index["counties"].sort(key=lambda c: c["name"])
     index["find_buckets"] = FIND_BUCKETS
     old.write_text(json.dumps(index, indent=1))

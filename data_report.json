@@ -299,6 +299,33 @@
   "with_sale": 0.671,
   "with_size": 0.973
  },
+ "franklin-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 0.99,
+   "LAT": 0.98,
+   "SALE_VALUE": 0.72,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.99,
+   "ZIP": 0.99
+  },
+  "homes": 345754,
+  "rows": 346506,
+  "useclass_top": [
+   [
+    "Res single family",
+    299722
+   ],
+   [
+    "Res condo",
+    46784
+   ]
+  ],
+  "with_sale": 0.722,
+  "with_size": 0.987
+ },
  "goodhue": {
   "filled": {
    "ANUMBER": 1.0,
@@ -349,6 +376,32 @@
   ],
   "with_sale": 0.47,
   "with_size": 0.999
+ },
+ "hamilton-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "SALE_VALUE": 0.67,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 234158,
+  "rows": 234439,
+  "useclass_top": [
+   [
+    "Res single family",
+    213938
+   ],
+   [
+    "Res condo",
+    20501
+   ]
+  ],
+  "with_sale": 0.666,
+  "with_size": 1.0
  },
  "hennepin": {
   "filled": {

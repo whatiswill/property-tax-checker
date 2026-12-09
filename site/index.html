@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Is my home over-assessed? | Fair Assessment Check</title>
-<meta name="description" content="Free check for Minnesota homeowners: compare your county assessed value with similar homes nearby, using the county's own public numbers.">
+<meta name="description" content="Free check for Minnesota and Ohio homeowners: compare your county assessed value with similar homes nearby, using the county's own public numbers.">
 <meta name="theme-color" content="#26282c">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta property="og:title" content="Is your home valued too high? | Fair Assessment Check">
-<meta property="og:description" content="Free check for Minnesota homeowners: compare your county value with similar homes nearby, using public county records.">
+<meta property="og:description" content="Free check for Minnesota and Ohio homeowners: compare your county value with similar homes nearby, using public county records.">
 <meta property="og:image" content="https://fairassessmentcheck.com/brand/share.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -99,6 +99,20 @@ button:hover{background:var(--brand-d)}
 .fig{position:relative;min-height:180px;margin-top:6px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fig text{font-family:Inter,system-ui,sans-serif}
 .legend{font-size:13px;color:var(--mute);margin:4px 0 0}
+.mapbox{margin-top:8px}
+.duo.has-map{display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:12px;align-items:center}
+@media(min-width:720px){.duo.has-map{grid-template-columns:minmax(0,1fr) 240px;gap:18px}}
+.map{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eef1f4;border:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.map img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;pointer-events:none;filter:grayscale(1) brightness(1.06) contrast(.88);opacity:.9}
+.map img[src=""],.map img:not([src]){display:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map circle.c{cursor:pointer}.map circle.c.on{stroke:#111827;stroke-width:3px}
+.map .you-tag{font:700 12px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.mapnote{font-size:13px;margin:0;min-height:1.4em;color:var(--mute)}.mapnote b{color:var(--ink)}
+.map .attr{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.85);font-size:9px;padding:0 4px;color:#444;border-top-left-radius:6px}
+.map .attr a{color:inherit}
+.mapkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:8px 0 0;padding:0;list-style:none}
+.mapkey i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .why{padding:16px 22px;margin:0;color:var(--body);background:var(--tint);border-top:1px solid var(--line)}
 .tablehead{margin:36px 0 12px}.tablehead p{margin:6px 0 0;font-size:14px;color:var(--mute)}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
@@ -336,7 +350,7 @@ input,button{min-height:52px}
 
 <section class="hero" id="top"><div class="wrap">
   <div class="hero-copy">
-  <span class="eyebrow">For Minnesota homeowners</span>
+  <span class="eyebrow">For Minnesota and Ohio homeowners</span>
   <h1>Is your home assessed too high?</h1>
   <p class="lede">Compare your county's assessed value with 25 similar nearby homes. Free, no sign-up.</p>
   
@@ -386,8 +400,15 @@ input,button{min-height:52px}
       <div class="verdict" id="verdict"></div>
       <div class="stripbox">
         <h2>Your home among similar homes</h2>
-        <div class="fig"><svg id="strip" role="img" aria-label="County value per square foot of similar homes, your home marked"></svg></div>
+        <div class="duo" id="duo">
+          <div class="fig"><svg id="strip" role="img" aria-label="County value per square foot of similar homes, your home marked"></svg></div>
+          <div class="map" id="map" role="img" aria-label="Map of your home and the similar homes nearby, colored by county value per square foot" hidden></div>
+        </div>
         <p class="legend" id="legend"></p>
+        <div class="mapbox" id="mapbox" hidden>
+          <p class="mapnote" id="mapnote">Tap a dot on the map to see that home.</p>
+          <ul class="mapkey"><li id="mapYou"><i></i>You</li><li><i style="background:#8a9bb4"></i>Lower per sq ft</li><li><i style="background:#0e7490"></i>Higher</li></ul>
+        </div>
       </div>
     </div>
     <p class="why" id="why"></p>
@@ -416,7 +437,7 @@ input,button{min-height:52px}
 <section class="band packet-band" id="packet"><div class="wrap">
   <div class="packet" id="remind">
     <div class="p-copy">
-      <span class="p-tag">Coming March 2027</span>
+      <span class="p-tag">Minnesota homes · coming March 2027</span>
       <h2>Your appeal packet</h2>
       <p class="p-price"><b>$39</b> one-time payment</p>
       <ul class="p-list">
@@ -438,7 +459,8 @@ input,button{min-height:52px}
 
 <section class="band tint" id="next"><div class="wrap narrow">
     <h2>What to do if yours looks high</h2>
-    <ol class="steps">
+    <p class="fine" id="stepsNote">These are Minnesota's steps. Check an Ohio home and you'll see Ohio's here instead.</p>
+    <ol class="steps" id="steps">
       <li><b>Watch for your 2027 valuation notice this spring, usually in March.</b> It shows the value for taxes paid in 2028.</li>
       <li id="review"><b>Ask your assessor for a free review.</b> The office named on your valuation notice will look again, free. Bring the similar homes above.</li>
       <li><b>Still too high?</b> Go to your city or township's board of appeal (or the county's open book meeting) in April or May, then the county board in June. Each step needs the one before it.</li>
@@ -464,8 +486,8 @@ input,button{min-height:52px}
 
 <footer><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
-  <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, a Minnesota attorney or licensed appraiser can give you an opinion on your home's value.</p>
-  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota county public parcel records.</p>
+  <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, an attorney or licensed appraiser can give you an opinion on your home's value.</p>
+  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota and Ohio county public parcel records.</p>
 </div></footer>
 
 <script src="compare.js"></script>
@@ -487,9 +509,28 @@ const getJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);retur
 const loadCityFile=path=>{if(!cityCache.has(path))cityCache.set(path,getJSON('data/'+path).then(rows=>rows.map(toHome)).catch(e=>{cityCache.delete(path);throw e}));return cityCache.get(path)};
 const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,getJSON(`data/find/${b}.json`).catch(()=>({k:[],r:[]})));return bucketCache.get(b)};
 
+/* Which state a county is in (index.json says; older entries are Minnesota). */
+const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))||{}).state||'MN';
+const countyLabel=(countySlug,name)=>`${name} County${stateOf(countySlug)==='OH'?', OH':''}`;
+/* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
+const ohSteps=(county,site,how,deadline,window)=>`
+      <li><b>Check your home's record first.</b> Look your home up on the <a href="${site}">${county} County Auditor's site</a> and check the size, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
+      <li><b>File a free complaint by ${deadline}.</b> The ${county} County Board of Revision takes complaints about 2026 values (form DTE 1) ${window}. You give your own opinion of your home's value. <a href="${how}">How to file</a>.</li>
+      <li><b>Bring evidence the board can use.</b> The board decides your home's market value as of January 1, 2026. Recent sales of similar homes, an appraisal, or photos and repair estimates carry the most weight. A comparison with homes that haven't sold is usually not enough on its own, so use the sales in the list above as your starting point.</li>
+      <li><b>Make it count.</b> Ohio generally allows one complaint per home until the next county-wide update, unless something changes, such as a sale or damage. If you disagree with the board's decision, its letter explains how to appeal.</li>`;
+const OH_STEPS={
+  'franklin-oh':ohSteps('Franklin','https://property.franklincountyauditor.com/','https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions','March 31, 2027','online, by mail or in person until March 31, 2027'),
+  'hamilton-oh':ohSteps('Hamilton','https://hcauditor.org/','https://hcauditor.org/bor.asp','March 31, 2027','by mail from January 1 to March 31, 2027')};
+let mnSteps=null;
+function setSteps(countySlug){
+  const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
+  st.innerHTML=OH_STEPS[countySlug]||mnSteps;
+  $('stepsNote').textContent=OH_STEPS[countySlug]?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+}
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
 function setReview(countySlug,countyName){
+  setSteps(countySlug);if(OH_STEPS[countySlug])return;
   const r=REVIEW[countySlug];
   $('review').innerHTML=r?`<b>Ask the county for a free review.</b> ${esc(r[0])} takes questions and appeals on its <a href="${r[1]}">review page</a>. Bring the similar homes above.`
    :`<b>Ask your assessor for a free review.</b> The office named on your ${esc(countyName)} County valuation notice will look again, free. Bring the similar homes above.`;
@@ -498,11 +539,13 @@ async function loadIndex(){
   try{
     index=await getJSON('data/index.json');buckets=index.find_buckets||1000;
     /* A county marked partial covers only the cities listed, and one with "except" leaves those cities out, so both stay in the "not listed" choices. */
-    const names=index.counties.map(c=>c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>!c.partial&&!c.except).map(c=>c.name);
+    const names=index.counties.map(c=>c.state==='OH'?`${c.name} (Ohio)`:c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>!c.partial&&!c.except).map(c=>c.name);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    $('mode').textContent=`${index.counties.length} Minnesota counties, updated ${when}.`;
+    const mn=index.counties.filter(c=>(c.state||'MN')==='MN').length,oh=index.counties.filter(c=>c.state==='OH');
+    $('mode').textContent=`${mn} Minnesota ${oh.length>1?`and ${oh.length} Ohio counties`:oh.length?`counties and ${oh[0].name} County, Ohio`:'counties'}, updated ${when}.`;
     $('covList').textContent=`${names.slice(0,-1).join(', ')} and ${names[names.length-1]}.`;$('covWrap').hidden=false;
-    $('otherCounty').insertAdjacentHTML('beforeend',MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join(''));
+    $('otherCounty').insertAdjacentHTML('beforeend','<optgroup label="Minnesota">'+MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join('')
+      +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another state">Another state</option></optgroup>');
   }catch{
     $('mode').textContent='County data did not load.';
     $('err').textContent='We could not load the county data. Please check your connection and refresh the page.';
@@ -515,7 +558,7 @@ const parseQ=v=>{const m=/^\s*(\d+)\s*(.*)$/.exec(v);return m?{num:+m[1],rest:no
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
-  toks=(q.rest?q.rest.split(' '):[]).filter(t=>!/^(MN|MINNESOTA|USA|US|\d{5}(-\d{4})?|\d{4})$/.test(t)),out=[];
+  toks=(q.rest?q.rest.split(' '):[]).filter(t=>!/^(MN|MINNESOTA|OH|OHIO|USA|US|\d{5}(-\d{4})?|\d{4})$/.test(t)),out=[];
   for(const [addr,ki] of b.r){
     if(parseInt(addr,10)!==q.num)continue;
     const [path,city,county]=b.k[ki].split('|');
@@ -530,7 +573,7 @@ function showSug(html){const s=$('sug');s.innerHTML=html;s.hidden=!html;$('addr'
 function renderSug(){
   if(!matches.length){showSug('');return}
   const shown=matches.slice(0,8);
-  showSug(shown.map((m,i)=>`<li role="option" id="sug${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(nice(m.addr))}</b><span>${esc(m.city)} · ${esc(m.county)} County</span></li>`).join('')
+  showSug(shown.map((m,i)=>`<li role="option" id="sug${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(nice(m.addr))}</b><span>${esc(m.city)} · ${esc(countyLabel(m.path.split('/')[0],m.county))}</span></li>`).join('')
    +(matches.length>8?`<li class="info" role="presentation">${matches.length-8} more. Keep typing the street name to narrow it down.</li>`:''));
   $('addr').setAttribute('aria-activedescendant',active>=0?'sug'+active:'');
   if(active>=0)$('sug'+active)?.scrollIntoView({block:'nearest'});
@@ -587,19 +630,55 @@ function drawStrip(r){
   const all=[...r.ps,r.yp],lo=Math.min(...all)*0.97,hi=Math.max(...all)*1.03,x=v=>16+(v-lo)/(hi-lo)*(W-32);
   const y0=H*0.52,small=W<520;
   let g=`<line x1="16" x2="${W-16}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>`;
-  r.ps.forEach((v,i)=>{g+=`<circle cx="${x(v)}" cy="${y0+((i%5)-2)*7}" r="5" fill="var(--dot)"/>`});
+  const tight=W<240;
+  r.ps.forEach((v,i)=>{g+=`<circle cx="${x(v)}" cy="${y0+((i%5)-2)*(tight?8:7)}" r="${tight?3.5:5}" fill="var(--dot)"/>`});
   const mx=x(r.mid);g+=`<line x1="${mx}" x2="${mx}" y1="${y0-34}" y2="${y0+34}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${Math.min(Math.max(mx,52),W-52)}" y="${y0+54}" text-anchor="middle" font-size="13" fill="var(--mute)">typical ${money(r.mid)}</text>`;
   const yx=x(r.yp),col=r.verdict==='over'?'var(--over)':r.verdict==='some'?'var(--some)':'var(--ok)';
-  g+=`<circle cx="${yx}" cy="${y0}" r="10" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${Math.min(Math.max(yx,40),W-40)}" y="${y0-24}" text-anchor="middle" font-size="14" font-weight="700" fill="${col}">You ${money(r.yp)}</text>`;
+  g+=`<circle cx="${yx}" cy="${y0}" r="${tight?8:10}" fill="${col}" stroke="#fff" stroke-width="${tight?2.5:3}"/><text x="${Math.min(Math.max(yx,40),W-40)}" y="${y0-24}" text-anchor="middle" font-size="14" font-weight="700" fill="${col}">You ${money(r.yp)}</text>`;
   if(!small){g+=`<text x="16" y="${H-6}" font-size="13" fill="var(--mute)">lower value per sq ft</text><text x="${W-16}" y="${H-6}" font-size="13" text-anchor="end" fill="var(--mute)">higher</text>`}
   s.innerHTML=g;
 }
-let last=null,lastHome=null;const ro=new ResizeObserver(()=>last&&drawStrip(last));ro.observe($('strip'));
+/* A small street map of the similar homes, colored by whether the county values them lower or higher per sq ft
+   than yours. Plain map tiles, no map library: pick the closest zoom that fits every home, then lay the tiles under the dots. */
+const TILE='https://tile.openstreetmap.org/';
+function drawMap(you,r){
+  const box=$('mapbox'),el=$('map'),pts=[you,...r.comps].filter(h=>h.lat&&h.lon);
+  /* Shelved for now (Will, Dec 2026): the map shows only on wide screens and only with ?map=1 in the address. */
+  const mapOn=innerWidth>=720&&new URLSearchParams(location.search).get('map')==='1';
+  const off=!mapOn||!r.located||pts.length<3||pts[0]!==you;box.hidden=el.hidden=off;$('duo').classList.toggle('has-map',!off);if(off)return;
+  const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+  const px=(lat,lon,z)=>{const n=256*2**z,s=Math.sin(lat*Math.PI/180);return [(lon+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
+  /* Zoomed in on your home and the ten or so nearest similar homes (the list is nearest first); the rest fall off the edge. */
+  const near=pts.slice(0,Math.min(11,pts.length));let z=18,xy,xs,ys;
+  for(;z>11;z--){xy=near.map(h=>px(h.lat,h.lon,z));xs=xy.map(p=>p[0]);ys=xy.map(p=>p[1]);
+    if(Math.max(...xs)-Math.min(...xs)<=W-34&&Math.max(...ys)-Math.min(...ys)<=H-46)break}
+  const x0=(Math.max(...xs)+Math.min(...xs))/2-W/2,y0=(Math.max(...ys)+Math.min(...ys))/2-H/2-6;
+  xy=pts.map(h=>px(h.lat,h.lon,z));
+  let tiles='';const max=2**z;
+  for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+W)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+H)/256);ty++){
+    if(ty<0||ty>=max)continue;
+    tiles+=`<img alt="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="${TILE}${z}/${((tx%max)+max)%max}/${ty}.png" style="left:${Math.round(tx*256-x0)}px;top:${Math.round(ty*256-y0)}px">`}
+  const col=r.verdict==='over'?'var(--over)':r.verdict==='some'?'var(--some)':'var(--ok)',yp=you.emv/you.sqft;
+  let dots='';
+  pts.forEach((h,i)=>{if(h===you)return;const [x,y]=xy[i],hi=h.emv/h.sqft>yp;
+    dots+=`<circle class="c" data-i="${i}" cx="${x-x0}" cy="${y-y0}" r="5.5" fill="${hi?'#0e7490':'#8a9bb4'}" stroke="#fff" stroke-width="2" style="filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))"><title>${esc(nice(h.addr))}: ${money(h.emv/h.sqft)} per sq ft</title></circle>`});
+  const [ux,uy]=xy[0];
+  dots+=`<circle cx="${ux-x0}" cy="${uy-y0}" r="15" fill="${col}" opacity=".18"/><circle cx="${ux-x0}" cy="${uy-y0}" r="8" fill="${col}" stroke="#fff" stroke-width="3" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))"><title>Your home: ${money(yp)} per sq ft</title></circle>
+   <text class="you-tag" x="${ux-x0}" y="${uy-y0-13}" text-anchor="middle" fill="${col}">You</text>`;
+  el.innerHTML=tiles+`<svg aria-hidden="true">${dots}</svg><span class="attr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span>`;
+  el.querySelector('svg').addEventListener('click',e=>{const c=e.target.closest('circle.c');if(!c)return;
+    el.querySelectorAll('circle.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+    const h=pts[+c.dataset.i],d=h.emv/h.sqft;
+    $('mapnote').innerHTML=`<b>${esc(nice(h.addr))}</b> · ${h.sqft.toLocaleString()} sq ft · ${money(h.emv)} · <b>${money(d)}</b>/sq ft, ${d>yp?money(d-yp)+' more':money(yp-d)+' less'} than yours`});
+  $('mapnote').textContent='Tap a dot on the map to see that home.';
+  $('mapYou').querySelector('i').style.background=col;
+}
+let last=null,lastHome=null,lastYou=null;const ro=new ResizeObserver(()=>{if(last){drawStrip(last);drawMap(lastYou,last)}});ro.observe($('strip'));
 
 const FIRST=5;
 function render(you,r,m){
-  last=r;lastHome={...m,addr:you.addr};
-  const note=((index&&index.counties.find(c=>c.name===m.county))||{}).size_note;$('sizenote').hidden=!note;$('sizenote').textContent=note||'';
+  last=r;lastYou=you;lastHome={...m,addr:you.addr};
+  const note=((index&&index.counties.find(c=>c.slug===m.path.split('/')[0]))||{}).size_note;$('sizenote').hidden=!note;$('sizenote').textContent=note||'';
   const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
@@ -616,13 +695,13 @@ function render(you,r,m){
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
-  const [cs,file]=m.path.split('/'),offer=FAC.SELLING&&r.verdict!=='fine';$('buy').hidden=!offer;$('teaser').hidden=FAC.SELLING||r.verdict==='fine';
+  const [cs,file]=m.path.split('/'),mn=stateOf(cs)==='MN',offer=FAC.SELLING&&mn&&r.verdict!=='fine';$('buy').hidden=!offer;$('teaser').hidden=FAC.SELLING||!mn||r.verdict==='fine';
   if(offer){$('buyPrice').textContent=FAC.PRICE;
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref}
   setReview(m.path.split('/')[0],m.county);
-  $('result').style.display='block';drawStrip(r);
+  $('result').style.display='block';drawStrip(r);drawMap(you,r);
 }
 $('more').addEventListener('click',()=>{const on=$('comps').classList.toggle('all');$('more').textContent=on?'Show fewer':`Show all ${last.comps.length} similar homes`;$('more').setAttribute('aria-expanded',on)});
 
@@ -666,12 +745,12 @@ for(const form of document.querySelectorAll('form[data-signup]')){
     const note=form.parentElement.querySelector('.note')||form.nextElementSibling,input=form.querySelector('input[type=email]'),btn=form.querySelector('button'),email=input.value.trim(),kind=form.dataset.signup;
     if(!/^\S+@\S+\.\S+$/.test(email)){note.textContent='Please enter a valid email address.';input.focus();return}
     let where='';
-    if(kind==='other'){const c=$('otherCounty').value;if(!c){note.textContent='Please choose your county.';$('otherCounty').focus();return}where=c+' County (not covered yet)'}
-    else if(lastHome)where=`${lastHome.city} (${lastHome.county} County)`;
+    if(kind==='other'){const c=$('otherCounty').value;if(!c){note.textContent='Please choose your county.';$('otherCounty').focus();return}where=(c.startsWith('Another')?c:c+' County')+' (not covered yet)'}
+    else if(lastHome)where=`${lastHome.city} (${countyLabel(lastHome.path.split('/')[0],lastHome.county)})`;
     const body=new FormData();body.append('fields[email]',email);if(where)body.append('fields[city]',where);body.append('ml-submit','1');body.append('anticsrf','true');
     const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
     try{await fetch(SIGNUP_URL,{method:'POST',body,mode:'no-cors'});
-      note.textContent=kind==='other'?'Thanks. Check your inbox to confirm, and we will write when your county is added.':'Thanks. Check your inbox to confirm, and we will remind you in March.';input.value=''}
+      note.textContent=kind==='other'?'Thanks. Check your inbox to confirm, and we will write when your county is added.':lastHome&&stateOf(lastHome.path.split('/')[0])==='OH'?'Thanks. Check your inbox to confirm, and we will write when the Ohio packet is ready.':'Thanks. Check your inbox to confirm, and we will remind you in March.';input.value=''}
     catch{note.textContent='That did not go through. Please try again in a minute.'}
     finally{btn.disabled=false;btn.textContent=label}
   });

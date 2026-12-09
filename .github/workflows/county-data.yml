@@ -1,5 +1,5 @@
 name: county-data
-# Weekly: pull Minnesota's open parcel data and rebuild the checker's per-city files.
+# Weekly: pull Minnesota's open parcel data (and Franklin County, Ohio's) and rebuild the checker's per-city files.
 on:
   schedule:
     - cron: "17 9 * * 1"   # Mondays, about 3-4 AM Central
@@ -20,14 +20,14 @@ jobs:
     timeout-minutes: 300
     env:
       # A push only re-checks a few counties; the weekly run does every county.
-      COUNTIES: ${{ github.event_name == 'push' && 'Isanti,Steele,Goodhue' || inputs.counties || 'all' }}
+      COUNTIES: ${{ github.event_name == 'push' && 'Franklin OH' || inputs.counties || 'all' }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref_name }}" }   # newest commit, so a queued run saves cleanly
       - run: sudo apt-get install -y -qq mdbtools   # reads Becker County's Access database
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pytest && python -m pytest tests -q
+      - run: pip install pytest pyshp pyproj openpyxl && python -m pytest tests -q
       - name: Download parcels
         run: python fetch_parcels.py --out raw --counties "$COUNTIES"
       - name: Build site data
