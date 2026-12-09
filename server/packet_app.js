@@ -8,6 +8,8 @@ const {money,esc,toHome,demoCity,compare,ownSaleGap}=FAC;
 const YEAR=2027;
 const DISCLAIMER='Fair Assessment Check gives you public county numbers and general self-help information so you can ask for a review yourself. It is not an appraisal, not an opinion of what your home is worth, and not legal advice. We do not file, appear or speak for you, and we are not affiliated with any county, city or government office. Deadlines and rules can change; check your valuation notice and your county. For advice about your situation, talk to a Minnesota attorney or a licensed appraiser.';
 const EXHIBIT_NOTE='Prepared by the owner from public county records using Fair Assessment Check. This is a comparison of county numbers, not an appraisal and not an opinion of value. Differences can have good reasons, such as condition, updates, lot or view.';
+/* The brand mark (site/brand/logo.svg), drawn inline so it prints. It goes on the cover only: the letters are the owner's own. */
+const BRAND='<p style="display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:700;font-size:15px;color:#26282c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 28" width="34" height="30" aria-hidden="true"><path d="M3.5 12.5 16 3.5l12.5 9" fill="none" stroke="#26282c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 17v7M25 17v7" stroke="#26282c" stroke-width="4.2" stroke-linecap="round"/><path d="M16 17v7" stroke="#ff5a4e" stroke-width="4.2" stroke-linecap="round"/></svg>Fair Assessment Check</p>';
 const title=s=>String(s).toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
 const dist=h=>h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi';
 /* A fill-in spot: shows what the owner typed, or a blank line to write on after printing. */
@@ -39,7 +41,7 @@ function render(you,r,shown,c,cityName,built){
   const compLine=`Per finished square foot, my home is valued higher than ${below} of the ${n} similar homes ${r.located?'nearest to it':'in '+esc(cityName)}, using the county's own values (Exhibit 1). The median for those homes is ${money(r.mid)} per square foot, against ${money(r.yp)} for mine.`;
   const facts=`<p data-if="facts">${f('facts')}</p>`;
 
-  $('cover').innerHTML=`<p class="kick">Review packet · ${YEAR} valuation</p><h1>${addr}</h1>
+  $('cover').innerHTML=`${BRAND}<p class="kick">Review packet · ${YEAR} valuation</p><h1>${addr}</h1>
    <p class="small">${county} · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} finished sq ft · built ${you.year}</p>
    <div class="nums"><div><b>${emv}</b><span>County value in our data</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
    <div><b>${money(r.mid)}</b><span>Median per sq ft, ${n} similar homes</span></div><div><b>${below} of ${n}</b><span>Similar homes valued lower per sq ft</span></div></div>
@@ -145,7 +147,7 @@ function renderOH(you,r,shown,c,cityName,built){
   if(lab('ask'))lab('ask').firstChild.textContent='Your opinion of your home\'s market value (your choice)';
   $('letterC').hidden=true;
 
-  $('cover').innerHTML=`<p class="kick">Review packet · Ohio · tax year ${Y} value</p><h1>${addr}</h1>
+  $('cover').innerHTML=`${BRAND}<p class="kick">Review packet · Ohio · tax year ${Y} value</p><h1>${addr}</h1>
    <p class="small">${esc(county)}, Ohio · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} finished sq ft · built ${you.year}</p>
    <div class="nums"><div><b>${emv}</b><span>Auditor's value in our data</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
    ${r.saleMid?`<div><b>${money(r.saleMid)}</b><span>Median sale price per sq ft, ${sold.length} similar homes sold in 2 years</span></div>`:`<div><b>${sold.length}</b><span>Similar homes with a sale in the last 2 years</span></div>`}
