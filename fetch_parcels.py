@@ -788,11 +788,32 @@ def pin_key(value) -> str:
 
 
 def ohio_points(county: str) -> dict[str, tuple[float, float]]:
-    pts = {}
-    for r in table_rows(OHIO_PARCELS, ["LocalParcelID"], f"County = '{county}'", geom=True):
-        if r.get("_pt") and r.get("LocalParcelID"):
-            pts[pin_key(r["LocalParcelID"])] = r["_pt"]
-    return pts
+    """Parcel number -> (lon, lat) for one county, from the state layer. Asks for each parcel's centre point only
+    (lighter than outlines, and outlines of some counties fail on the server); pages shrink if a page fails."""
+    pts, last, page = {}, -1, 2000
+    while True:
+        params = {"where": f"County = '{county}' AND OBJECTID > {last}", "outFields": "OBJECTID,LocalParcelID",
+                  "orderByFields": "OBJECTID", "resultRecordCount": page, "returnGeometry": "false",
+                  "returnCentroid": "true", "outSR": 4326, "f": "json"}
+        try:
+            feats = get_json(OHIO_PARCELS + "/query", params, tries=2).get("features", [])
+        except Exception:
+            if page <= 50:
+                last += 50  # skip a stretch the server cannot return
+                continue
+            page //= 4
+            continue
+        if not feats:
+            return pts
+        if not pts and not any(f.get("centroid") for f in feats):  # server gave no centre points: use outlines
+            return {pin_key(r["LocalParcelID"]): r["_pt"]
+                    for r in table_rows(OHIO_PARCELS, ["LocalParcelID"], f"County = '{county}'", geom=True)
+                    if r.get("_pt") and r.get("LocalParcelID")}
+        for f in feats:
+            c, pid = f.get("centroid"), f["attributes"].get("LocalParcelID")
+            if c and pid:
+                pts[pin_key(pid)] = (round(c["x"], 5), round(c["y"], 5))
+        last = feats[-1]["attributes"]["OBJECTID"]
 
 
 def oracle_date(text) -> str | None:
@@ -1051,7 +1072,7 @@ STANDALONE.update({name: fetch_shared_oh(name) for name in SHARED_DOWNLOADS})
 
 
 # Built but not published yet: left out of the weekly run until they are ready.
-PAUSED: set[str] = set()
+PAUSED: set[str] = set(SHARED_DOWNLOADS)  # their full-export downloads fail (server error) or lack addresses
 
 
 def file_stem(county: str) -> str:
