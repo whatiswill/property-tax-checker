@@ -42,7 +42,7 @@ def one(name, fh):
         text(fh, name)
     elif low.endswith(".zip"):
         z = zipfile.ZipFile(fh)
-        for info in z.infolist()[:40]:
+        for info in z.infolist()[:150]:
             print(" in zip:", info.filename, info.file_size)
             if info.filename.lower().endswith((".csv", ".txt", ".xlsx")) and info.file_size < 600e6:
                 with z.open(info) as inner:
@@ -66,8 +66,10 @@ def one(name, fh):
                 for t in re.findall(r"<([A-Za-z_][\w.-]*)", head):
                     if t not in tags:
                         tags.append(t)
+                if "Manufactured" in info.filename or "OilGas" in info.filename:
+                    continue
                 print("  xml tags:", " | ".join(tags)[:3000])
-                if re.search(r"dwelling|location|district|parcel\.xml|land\.xml|tax", info.filename, re.I) and len(tags) > 2:
+                if re.search(r"^Parcel( Dwelling| Location| Value| Appraisal| Characteristic)?\.xml$|district|subdivision|township|school", info.filename, re.I) and len(tags) > 1:
                     import xml.etree.ElementTree as ET
                     n = 0
                     with z.open(info) as inner:
