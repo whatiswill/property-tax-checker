@@ -366,6 +366,312 @@
    "state": "MN"
   },
   {
+   "name": "Cuyahoga",
+   "slug": "cuyahoga-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Bay Village",
+     "file": "bay-village.json",
+     "homes": 6258
+    },
+    {
+     "name": "Beachwood",
+     "file": "beachwood.json",
+     "homes": 3533
+    },
+    {
+     "name": "Bedford",
+     "file": "bedford.json",
+     "homes": 4257
+    },
+    {
+     "name": "Bedford Heights",
+     "file": "bedford-heights.json",
+     "homes": 2707
+    },
+    {
+     "name": "Bentleyville",
+     "file": "bentleyville.json",
+     "homes": 322
+    },
+    {
+     "name": "Berea",
+     "file": "berea.json",
+     "homes": 6270
+    },
+    {
+     "name": "Bratenahl",
+     "file": "bratenahl.json",
+     "homes": 732
+    },
+    {
+     "name": "Brecksville",
+     "file": "brecksville.json",
+     "homes": 5350
+    },
+    {
+     "name": "Broadview Heights",
+     "file": "broadview-heights.json",
+     "homes": 7299
+    },
+    {
+     "name": "Brook Park",
+     "file": "brook-park.json",
+     "homes": 7176
+    },
+    {
+     "name": "Brooklyn",
+     "file": "brooklyn.json",
+     "homes": 3537
+    },
+    {
+     "name": "Brooklyn Heights",
+     "file": "brooklyn-heights.json",
+     "homes": 605
+    },
+    {
+     "name": "Chagrin Falls",
+     "file": "chagrin-falls.json",
+     "homes": 1664
+    },
+    {
+     "name": "Chagrin Falls Townsh",
+     "file": "chagrin-falls-townsh.json",
+     "homes": 36
+    },
+    {
+     "name": "Cleveland",
+     "file": "cleveland.json",
+     "homes": 82013
+    },
+    {
+     "name": "Cleveland Heights",
+     "file": "cleveland-heights.json",
+     "homes": 13397
+    },
+    {
+     "name": "Cuyahoga Heights",
+     "file": "cuyahoga-heights.json",
+     "homes": 169
+    },
+    {
+     "name": "East Cleveland",
+     "file": "east-cleveland.json",
+     "homes": 2428
+    },
+    {
+     "name": "Euclid",
+     "file": "euclid.json",
+     "homes": 15670
+    },
+    {
+     "name": "Fairview Park",
+     "file": "fairview-park.json",
+     "homes": 6262
+    },
+    {
+     "name": "Garfield Heights",
+     "file": "garfield-heights.json",
+     "homes": 9999
+    },
+    {
+     "name": "Gates Mills",
+     "file": "gates-mills.json",
+     "homes": 913
+    },
+    {
+     "name": "Glenwillow",
+     "file": "glenwillow.json",
+     "homes": 225
+    },
+    {
+     "name": "Highland Heights",
+     "file": "highland-heights.json",
+     "homes": 3501
+    },
+    {
+     "name": "Highland Hills",
+     "file": "highland-hills.json",
+     "homes": 150
+    },
+    {
+     "name": "Hunting Valley",
+     "file": "hunting-valley.json",
+     "homes": 184
+    },
+    {
+     "name": "Independence",
+     "file": "independence.json",
+     "homes": 2975
+    },
+    {
+     "name": "Lakewood",
+     "file": "lakewood.json",
+     "homes": 12070
+    },
+    {
+     "name": "Linndale",
+     "file": "linndale.json",
+     "homes": 16
+    },
+    {
+     "name": "Lyndhurst",
+     "file": "lyndhurst.json",
+     "homes": 6376
+    },
+    {
+     "name": "Maple Heights",
+     "file": "maple-heights.json",
+     "homes": 9435
+    },
+    {
+     "name": "Mayfield",
+     "file": "mayfield.json",
+     "homes": 1225
+    },
+    {
+     "name": "Mayfield Heights",
+     "file": "mayfield-heights.json",
+     "homes": 6034
+    },
+    {
+     "name": "Middleburg Heights",
+     "file": "middleburg-heights.json",
+     "homes": 5737
+    },
+    {
+     "name": "Moreland Hills",
+     "file": "moreland-hills.json",
+     "homes": 1389
+    },
+    {
+     "name": "Newburgh Heights",
+     "file": "newburgh-heights.json",
+     "homes": 469
+    },
+    {
+     "name": "North Olmsted",
+     "file": "north-olmsted.json",
+     "homes": 11783
+    },
+    {
+     "name": "North Randall",
+     "file": "north-randall.json",
+     "homes": 138
+    },
+    {
+     "name": "North Royalton",
+     "file": "north-royalton.json",
+     "homes": 10542
+    },
+    {
+     "name": "Oakwood",
+     "file": "oakwood.json",
+     "homes": 1263
+    },
+    {
+     "name": "Olmsted Falls",
+     "file": "olmsted-falls.json",
+     "homes": 3549
+    },
+    {
+     "name": "Olmsted Township",
+     "file": "olmsted-township.json",
+     "homes": 3774
+    },
+    {
+     "name": "Orange",
+     "file": "orange.json",
+     "homes": 1476
+    },
+    {
+     "name": "Parma",
+     "file": "parma.json",
+     "homes": 28676
+    },
+    {
+     "name": "Parma Heights",
+     "file": "parma-heights.json",
+     "homes": 6360
+    },
+    {
+     "name": "Pepper Pike",
+     "file": "pepper-pike.json",
+     "homes": 2673
+    },
+    {
+     "name": "Richmond Heights",
+     "file": "richmond-heights.json",
+     "homes": 3568
+    },
+    {
+     "name": "Rocky River",
+     "file": "rocky-river.json",
+     "homes": 7816
+    },
+    {
+     "name": "Seven Hills",
+     "file": "seven-hills.json",
+     "homes": 5164
+    },
+    {
+     "name": "Shaker Heights",
+     "file": "shaker-heights.json",
+     "homes": 8199
+    },
+    {
+     "name": "Solon",
+     "file": "solon.json",
+     "homes": 7973
+    },
+    {
+     "name": "South Euclid",
+     "file": "south-euclid.json",
+     "homes": 8775
+    },
+    {
+     "name": "Strongsville",
+     "file": "strongsville.json",
+     "homes": 16100
+    },
+    {
+     "name": "University Heights",
+     "file": "university-heights.json",
+     "homes": 3916
+    },
+    {
+     "name": "Valley View",
+     "file": "valley-view.json",
+     "homes": 727
+    },
+    {
+     "name": "Walton Hills",
+     "file": "walton-hills.json",
+     "homes": 969
+    },
+    {
+     "name": "Warrensville Heights",
+     "file": "warrensville-heights.json",
+     "homes": 3660
+    },
+    {
+     "name": "Westlake",
+     "file": "westlake.json",
+     "homes": 11959
+    },
+    {
+     "name": "Woodmere",
+     "file": "woodmere.json",
+     "homes": 141
+    }
+   ],
+   "homes": 379632,
+   "with_size": 1.0,
+   "with_sale": 0.652,
+   "size_note": "Cuyahoga County publishes each home's age rather than the year it was built, so the year shown can be off by one."
+  },
+  {
    "name": "Dakota",
    "slug": "dakota",
    "cities": [
@@ -544,6 +850,187 @@
    "with_size": 0.973,
    "with_sale": 0.671,
    "state": "MN"
+  },
+  {
+   "name": "Delaware",
+   "slug": "delaware-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Ashley",
+     "file": "ashley.json",
+     "homes": 624
+    },
+    {
+     "name": "Centerburg",
+     "file": "centerburg.json",
+     "homes": 232
+    },
+    {
+     "name": "Columbus",
+     "file": "columbus.json",
+     "homes": 1880
+    },
+    {
+     "name": "Croton",
+     "file": "croton.json",
+     "homes": 3
+    },
+    {
+     "name": "Delaware",
+     "file": "delaware.json",
+     "homes": 20610
+    },
+    {
+     "name": "Dublin",
+     "file": "dublin.json",
+     "homes": 2422
+    },
+    {
+     "name": "Galena",
+     "file": "galena.json",
+     "homes": 5311
+    },
+    {
+     "name": "Johnstown",
+     "file": "johnstown.json",
+     "homes": 175
+    },
+    {
+     "name": "Lewis Center",
+     "file": "lewis-center.json",
+     "homes": 10310
+    },
+    {
+     "name": "Marengo",
+     "file": "marengo.json",
+     "homes": 72
+    },
+    {
+     "name": "Marysville",
+     "file": "marysville.json",
+     "homes": 45
+    },
+    {
+     "name": "New Albany",
+     "file": "new-albany.json",
+     "homes": 35
+    },
+    {
+     "name": "Ostrander",
+     "file": "ostrander.json",
+     "homes": 1568
+    },
+    {
+     "name": "Plain City",
+     "file": "plain-city.json",
+     "homes": 19
+    },
+    {
+     "name": "Powell",
+     "file": "powell.json",
+     "homes": 14465
+    },
+    {
+     "name": "Prospect",
+     "file": "prospect.json",
+     "homes": 38
+    },
+    {
+     "name": "Radnor",
+     "file": "radnor.json",
+     "homes": 449
+    },
+    {
+     "name": "Richwood",
+     "file": "richwood.json",
+     "homes": 29
+    },
+    {
+     "name": "Sunbury",
+     "file": "sunbury.json",
+     "homes": 6059
+    },
+    {
+     "name": "Waldo",
+     "file": "waldo.json",
+     "homes": 32
+    },
+    {
+     "name": "Westerville",
+     "file": "westerville.json",
+     "homes": 10924
+    }
+   ],
+   "homes": 77831,
+   "with_size": 0.968,
+   "with_sale": 0.713,
+   "size_note": "Delaware County values here are the county's proposed 2026 values until its final 2026 roll is posted. Check the number against the county's notice."
+  },
+  {
+   "name": "Fairfield",
+   "slug": "fairfield-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Amanda (43102)",
+     "file": "amanda-43102.json",
+     "homes": 2
+    },
+    {
+     "name": "Baltimore (43105)",
+     "file": "baltimore-43105.json",
+     "homes": 1827
+    },
+    {
+     "name": "Bremen (43107)",
+     "file": "bremen-43107.json",
+     "homes": 104
+    },
+    {
+     "name": "Canal Winchester (43110)",
+     "file": "canal-winchester-43110.json",
+     "homes": 2427
+    },
+    {
+     "name": "Carroll (43112)",
+     "file": "carroll-43112.json",
+     "homes": 301
+    },
+    {
+     "name": "Lancaster (43130)",
+     "file": "lancaster-43130.json",
+     "homes": 22584
+    },
+    {
+     "name": "Lithopolis (43136)",
+     "file": "lithopolis-43136.json",
+     "homes": 1392
+    },
+    {
+     "name": "Millersport (43046)",
+     "file": "millersport-43046.json",
+     "homes": 347
+    },
+    {
+     "name": "Pickerington (43147)",
+     "file": "pickerington-43147.json",
+     "homes": 21178
+    },
+    {
+     "name": "Reynoldsburg (43068)",
+     "file": "reynoldsburg-43068.json",
+     "homes": 1274
+    },
+    {
+     "name": "Thornville (43076)",
+     "file": "thornville-43076.json",
+     "homes": 139
+    }
+   ],
+   "homes": 51581,
+   "with_size": 1.0,
+   "with_sale": 0.668
   },
   {
    "name": "Franklin",
@@ -1016,6 +1503,101 @@
    "state": "MN"
   },
   {
+   "name": "Greene",
+   "slug": "greene-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Alpha",
+     "file": "alpha.json",
+     "homes": 60
+    },
+    {
+     "name": "Beavercreek",
+     "file": "beavercreek.json",
+     "homes": 13
+    },
+    {
+     "name": "Bellbrook",
+     "file": "bellbrook.json",
+     "homes": 3840
+    },
+    {
+     "name": "Bowersville",
+     "file": "bowersville.json",
+     "homes": 126
+    },
+    {
+     "name": "Cedarville",
+     "file": "cedarville.json",
+     "homes": 912
+    },
+    {
+     "name": "Clifton",
+     "file": "clifton.json",
+     "homes": 44
+    },
+    {
+     "name": "Dayton",
+     "file": "dayton.json",
+     "homes": 18427
+    },
+    {
+     "name": "Fairborn",
+     "file": "fairborn.json",
+     "homes": 10779
+    },
+    {
+     "name": "Jamestown",
+     "file": "jamestown.json",
+     "homes": 2201
+    },
+    {
+     "name": "Sabina",
+     "file": "sabina.json",
+     "homes": 9
+    },
+    {
+     "name": "South Charleston",
+     "file": "south-charleston.json",
+     "homes": 13
+    },
+    {
+     "name": "South Solon",
+     "file": "south-solon.json",
+     "homes": 2
+    },
+    {
+     "name": "Spring Valley",
+     "file": "spring-valley.json",
+     "homes": 718
+    },
+    {
+     "name": "Waynesville",
+     "file": "waynesville.json",
+     "homes": 61
+    },
+    {
+     "name": "Wilberforce",
+     "file": "wilberforce.json",
+     "homes": 144
+    },
+    {
+     "name": "Xenia",
+     "file": "xenia.json",
+     "homes": 13398
+    },
+    {
+     "name": "Yellow Springs",
+     "file": "yellow-springs.json",
+     "homes": 1774
+    }
+   ],
+   "homes": 53412,
+   "with_size": 1.0,
+   "with_sale": 0.802
+  },
+  {
    "name": "Hennepin",
    "slug": "hennepin",
    "cities": [
@@ -1115,6 +1697,166 @@
    "with_size": 0.881,
    "with_sale": 0.755,
    "state": "MN"
+  },
+  {
+   "name": "Licking",
+   "slug": "licking-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Alexandria",
+     "file": "alexandria.json",
+     "homes": 828
+    },
+    {
+     "name": "Brownsville",
+     "file": "brownsville.json",
+     "homes": 54
+    },
+    {
+     "name": "Buckeye Lake",
+     "file": "buckeye-lake.json",
+     "homes": 750
+    },
+    {
+     "name": "Centerburg",
+     "file": "centerburg.json",
+     "homes": 192
+    },
+    {
+     "name": "Croton",
+     "file": "croton.json",
+     "homes": 370
+    },
+    {
+     "name": "Etna",
+     "file": "etna.json",
+     "homes": 3332
+    },
+    {
+     "name": "Frazeysburg",
+     "file": "frazeysburg.json",
+     "homes": 240
+    },
+    {
+     "name": "Glenford",
+     "file": "glenford.json",
+     "homes": 158
+    },
+    {
+     "name": "Granville",
+     "file": "granville.json",
+     "homes": 4408
+    },
+    {
+     "name": "Gratiot",
+     "file": "gratiot.json",
+     "homes": 49
+    },
+    {
+     "name": "Heath",
+     "file": "heath.json",
+     "homes": 3193
+    },
+    {
+     "name": "Hebron",
+     "file": "hebron.json",
+     "homes": 2167
+    },
+    {
+     "name": "Homer",
+     "file": "homer.json",
+     "homes": 45
+    },
+    {
+     "name": "Hopewell",
+     "file": "hopewell.json",
+     "homes": 27
+    },
+    {
+     "name": "Jacksontown",
+     "file": "jacksontown.json",
+     "homes": 69
+    },
+    {
+     "name": "Johnstown",
+     "file": "johnstown.json",
+     "homes": 4251
+    },
+    {
+     "name": "Kirkersville",
+     "file": "kirkersville.json",
+     "homes": 132
+    },
+    {
+     "name": "Millersport",
+     "file": "millersport.json",
+     "homes": 40
+    },
+    {
+     "name": "Mt Perry",
+     "file": "mt-perry.json",
+     "homes": 35
+    },
+    {
+     "name": "Mt Vernon",
+     "file": "mt-vernon.json",
+     "homes": 5
+    },
+    {
+     "name": "Nashport",
+     "file": "nashport.json",
+     "homes": 196
+    },
+    {
+     "name": "New Albany",
+     "file": "new-albany.json",
+     "homes": 28
+    },
+    {
+     "name": "Newark",
+     "file": "newark.json",
+     "homes": 21208
+    },
+    {
+     "name": "Pataskala",
+     "file": "pataskala.json",
+     "homes": 8335
+    },
+    {
+     "name": "Reynoldsburg",
+     "file": "reynoldsburg.json",
+     "homes": 3507
+    },
+    {
+     "name": "St Louisville",
+     "file": "st-louisville.json",
+     "homes": 595
+    },
+    {
+     "name": "Summit Station",
+     "file": "summit-station.json",
+     "homes": 64
+    },
+    {
+     "name": "Sunbury",
+     "file": "sunbury.json",
+     "homes": 44
+    },
+    {
+     "name": "Thornville",
+     "file": "thornville.json",
+     "homes": 951
+    },
+    {
+     "name": "Utica",
+     "file": "utica.json",
+     "homes": 1134
+    }
+   ],
+   "homes": 56433,
+   "with_size": 1.0,
+   "with_sale": 0.468
   },
   {
    "name": "Ramsey",
