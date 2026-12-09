@@ -348,7 +348,9 @@ def steele_rows(rows) -> list[dict]:
 
 
 def fetch_layer(fh, url: str, fields: list[str], where: str, shape) -> int:
-    oid = get_json(url, {"f": "json"}).get("objectIdField") or "OBJECTID"
+    meta = get_json(url, {"f": "json"})
+    oid = meta.get("objectIdField") or next(
+        (f["name"] for f in meta.get("fields", []) if f.get("type") == "esriFieldTypeOID"), "OBJECTID")
     rows = shape(table_rows(url, fields, where, oid))
     for row in rows:
         fh.write(json.dumps(row) + "\n")
