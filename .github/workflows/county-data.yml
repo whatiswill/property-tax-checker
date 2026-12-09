@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref_name }}" }   # newest commit, so a queued run saves cleanly
-      - run: sudo apt-get install -y -qq mdbtools   # reads Becker County's Access database
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq mdbtools   # reads Becker County's Access database
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pytest pyshp pyproj openpyxl && python -m pytest tests -q

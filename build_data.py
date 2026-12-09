@@ -361,7 +361,7 @@ def write_finder(out: Path, index: dict) -> int:
 # "about $X a year" line is not far off. Fairfield: 35% x the median Class 1 effective rate on the Treasurer's
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
-COUNTY_TAX_RATE = {"richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017}
+COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017}
 STATES = {"oh": "OH"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 
 
@@ -402,6 +402,13 @@ VALUE_YEARS = {
     "union-oh": (2026, "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year "
                        "2026 values were set."),
 }
+# Ohio counties with no county-wide reappraisal or update for tax year 2026 (the state's schedule: reappraised 2024,
+# next update 2027, or reappraised or updated 2025). Their files may label values an earlier year, or no year; that
+# value carries forward and is the one a tax year 2026 complaint is about, unless the auditor changed that one home.
+# The site says "carried into 2026" rather than calling it a 2026 value, and the packet tells the owner to confirm it.
+CARRIED_INTO = {slug: 2026 for slug in (
+    "lorain-oh", "erie-oh", "muskingum-oh", "ottawa-oh", "brown-oh", "fayette-oh", "williams-oh",  # reappraised 2024
+    "clark-oh", "logan-oh", "carroll-oh", "fairfield-oh", "medina-oh", "holmes-oh")}  # reappraised or updated 2025
 # Who published the values, as a homeowner would name them.
 SOURCES = {"summit-oh": "Summit County Fiscal Office", "goodhue": "Goodhue County", "becker": "Becker County"}
 
@@ -465,6 +472,8 @@ def build(raw: Path, out: Path) -> dict:
             continue
         if years.get("value_year"):
             years["pay_year"] = years["value_year"] + 1  # both states: a year's value sets the next year's taxes
+        if path.stem in CARRIED_INTO and years.get("value_year", 0) <= CARRIED_INTO[path.stem]:
+            years["carried_into"] = CARRIED_INTO[path.stem]
         years["source"] = source_name(path.stem, name, state)
         report[path.stem].update(years)
         index["counties"].append({"name": name, "slug": path.stem, "state": state, "cities": cities, **q, **years,

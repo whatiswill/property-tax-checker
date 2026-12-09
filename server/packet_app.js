@@ -18,10 +18,10 @@ const f=(k,hint)=>`<span data-f="${k}" data-hint="${esc(hint||'')}"></span>`;
    match, the letters quote the value from our data; where they don't, or the year is unknown, the owner copies the
    figure from the notice or the county's site and the comparison is labelled with its own year. */
 function years(c,want){
-  const vy=c.value_year||0,match=vy===want;
-  const tag=vy?`${vy} assessment · taxes payable ${vy+1}`:'year not stated in the county data';
+  const vy=c.value_year||0,carried=c.carried_into===want&&vy!==want,match=vy===want||carried;
+  const tag=carried?`carried into ${want}, no county-wide change that year`:vy?`${vy} assessment · taxes payable ${vy+1}`:'year not stated in the county data';
   const box=document.getElementById('curBox');if(box)box.hidden=match;
-  return {vy,match,tag,say:vy?`${vy} assessment (taxes payable ${vy+1})`:'',ofYear:vy?`${vy} `:''};
+  return {vy:carried?want:vy,match,tag,say:carried?`value carried into ${want} (the county made no county-wide change that year)`:vy?`${vy} assessment (taxes payable ${vy+1})`:'',ofYear:vy?`${vy} `:''};
 }
 function bind(){
   const paint=()=>{const v={};document.querySelectorAll('[data-k]').forEach(i=>v[i.dataset.k]=i.value.trim());
@@ -150,7 +150,32 @@ const OH={'franklin-oh':{county:'Franklin County',year:2026,deadline:'March 31, 
  'union-oh':{county:'Union County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://beacon.schneidercorp.com/Application.aspx?App=UnionCountyOH&PageType=Search',filing:'https://www.unioncountyohio.gov/board-of-revision-bor',
   how:'The Union County board takes complaints after January 1 and on or before March 31, 2027. You can start one from your home\'s page on the county\'s property search (the "Petition to Board of Revision" button), or send a notarized form by email, fax or mail to the Auditor\'s Office, ATTN: Board of Revision, 233 W. 6th St., Marysville, OH 43040.',
-  evidence:'Send your supporting papers with your complaint. For a recent purchase the county asks for the closing statement, purchase contract and deed. The board treats a sale as recent if it closed within 24 months of January 1 of the tax year.',mediation:''}};
+  evidence:'Send your supporting papers with your complaint. For a recent purchase the county asks for the closing statement, purchase contract and deed. The board treats a sale as recent if it closed within 24 months of January 1 of the tax year.',mediation:''},
+ 'lorain-oh':{county:'Lorain County',year:2026,deadline:'March 31, 2027',checked:true,
+  auditor:'https://loraincountyauditor.gov/Search',filing:'https://loraincountyauditor.gov/board-of-revision',
+  how:'The Lorain County board takes complaints after January 1 and until March 31, 2027. The printed form must be signed and notarized. Mail it to the Lorain County Auditor, 226 Middle Ave., Room 200, Elyria, OH 44035-5641, or bring it in. The postmark date counts as the filing date.',
+  evidence:'Send your evidence with your complaint if you can. Your hearing notice gives any later cut-off.',mediation:'',
+  carry:'Lorain County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
+ 'clark-oh':{county:'Clark County',year:2026,deadline:'March 31, 2027',checked:true,
+  auditor:'https://clarkcountyauditor.org/',filing:'https://clarkcountyauditor.org/Posts',
+  how:'The Clark County board takes complaints from January 1 to March 31, 2027. Bring the printed form to the Auditor\'s Office, 31 N. Limestone Street (A.B. Graham Building), Springfield, or mail it; the postmark date counts. Fill in every line: the board can dismiss a form that is incomplete. Check the form\'s own instructions for whether it must be notarized.',
+  evidence:'Send your evidence with your complaint. The county says evidence must be specific to your property, and that if you rely on an appraisal the appraiser should be able to testify. You get at least 20 days\' notice of your hearing.',mediation:'',
+  carry:'Clark County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
+ 'erie-oh':{county:'Erie County',year:2026,deadline:'March 31, 2027',checked:true,
+  auditor:'https://auditor.eriecounty.oh.gov/Search',filing:'https://auditor.eriecounty.oh.gov/board-of-revision',
+  how:'The Erie County board takes complaints after January 1; the form must be in the Auditor\'s office, 247 Columbus Ave., Room 210, Sandusky, OH 44870, by 4:00 PM on March 31, 2027, or carry a U.S. Postal Service postmark by that date. Check the form\'s own instructions for whether it must be notarized.',
+  evidence:'The board must have all your evidence at least 5 business days before your hearing. It does not accept listings, broker or Realtor opinions of value, one-page appraisals or appraisals made for a loan, and it does not count foreclosure, sheriff, auction, bank-owned or family sales. Check each sale in Exhibit 1 against that list before you use it.',mediation:'',
+  carry:'Erie County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
+ 'muskingum-oh':{county:'Muskingum County',year:2026,deadline:'March 31, 2027',checked:true,
+  auditor:'https://www.muskingumcountyauditor.org/Search',filing:'https://www.muskingumcountyauditor.org/real-estate-board-of-revision',
+  how:'The Muskingum County board takes complaints from January 1 to March 31, 2027. File the form with the County Auditor, 401 Main Street (County Courthouse), Zanesville. Check the form\'s own instructions for whether it must be notarized, and call the office at (740) 455-7109 if you want to file another way.',
+  evidence:'Send your evidence with your complaint if you can. The board says it can consider sales of similar properties, independent appraisals and repair estimates, and that it does not consider how much your taxes rose or the difference between your value and a neighbor\'s. You get at least ten days\' notice of your hearing.',mediation:'',
+  carry:'Muskingum County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
+ 'ottawa-oh':{county:'Ottawa County',year:2026,deadline:'March 31, 2027',checked:true,
+  auditor:'https://auditor.co.ottawa.oh.us/Search',filing:'https://auditor.co.ottawa.oh.us/board-of-revision',
+  how:'The Ottawa County board takes complaints from January 1 to March 31, 2027. File the form with the County Auditor, 315 Madison Street, Room 202, Port Clinton, OH 43452. Check the form\'s own instructions for whether it must be notarized, and call (419) 734-6740 if you want to file another way.',
+  evidence:'The county asks for evidence that supports the value you put on the form, such as photos or an appraisal, when you file. At the hearing you may present recent appraisals or sales of similar properties.',mediation:'',
+  carry:'Ottawa County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'}};
 const OH_DISCLAIMER='Fair Assessment Check gives you public county numbers and general self-help information so you can ask for a review yourself. It is not an appraisal, not an opinion of what your home is worth, and not legal advice. We do not file, appear or speak for you, and we are not affiliated with any county, city or government office. Deadlines and rules can change; check the Board of Revision\'s instructions and the form itself. For advice about your situation, talk to an Ohio attorney or a licensed appraiser.';
 const OH_SALES_NOTE='Prepared by the owner from public county records using Fair Assessment Check. This is a list of recorded sales, not an appraisal and not an opinion of value. The sales are not adjusted for differences between homes, such as condition, updates, lot or location.';
 function renderOH(you,r,shown,c,cityName,built){
@@ -197,7 +222,7 @@ function renderOH(you,r,shown,c,cityName,built){
   $('steps').innerHTML=`<p class="kick">Part 1</p><h2>Your steps and dates</h2>
    <p>In Ohio you ask the county Board of Revision to change your home's value by filing a complaint on form DTE 1. There is no filing fee. The owner of the home, or the owner's spouse, can file and speak at the hearing without a lawyer. If the home is owned by a company or a trust, talk to an Ohio attorney before filing, because a complaint filed by the wrong person can be dismissed.</p>
    <ol>
-   <li><b>Check your home's record first.</b> Look your home up on the <a href="${o.auditor}">${esc(o.county)} Auditor's site</a>. If the size, bedrooms, baths or condition are wrong, send the letter to the auditor in this packet. A wrong record is the easiest thing to fix.</li>
+   <li><b>Check your home's record first.</b> Look your home up on the <a href="${o.auditor}">${esc(o.county)} Auditor's site</a>. If the size, bedrooms, baths or condition are wrong, send the letter to the auditor in this packet. A wrong record is the easiest thing to fix.${o.carry?' '+o.carry:''}</li>
    <li><b>Decide whether your evidence is strong enough.</b> You have to prove the value; the board does not have to disprove it. The strongest evidence is your own purchase of the home in an open-market sale within about two years of January 1, ${Y}, or an appraisal by an Ohio-licensed appraiser that gives the value as of January 1, ${Y}. Recent sales of similar homes${sold.length?' (Exhibit 1)':''}, dated photos and contractor repair estimates can support your case. A complaint that only says the value or the taxes went up too much, or that neighbors are valued lower, usually fails.</li>
    <li><b>File form DTE 1 by ${o.deadline}.</b> This is the deadline for complaints about tax year ${Y} values. ${o.how} If you mail it, a U.S. Postal Service postmark on or before the deadline counts; a private postage-meter date does not. Use the worksheet in this packet to prepare your answers. <a href="${o.filing}">The board's filing instructions</a>.</li>
    <li><b>Send all your evidence on time.</b> ${o.evidence} Give the board everything you want considered. Evidence you hold back usually cannot be used later in an appeal.</li>

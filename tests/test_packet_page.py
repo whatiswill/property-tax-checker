@@ -55,9 +55,9 @@ def test_packet_code_copy_is_up_to_date():
 def test_ohio_is_off_until_switched_on_and_says_what_ohio_boards_accept():
     js = (SITE / "compare.js").read_text()
     # Ohio counties on sale: only ones whose Board of Revision rules and 2026 values were checked.
-    assert "SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh']," in js
+    assert "SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh']," in js
     app = (ROOT / "server" / "packet_app.js").read_text()
-    for slug in ("franklin-oh", "cuyahoga-oh", "summit-oh", "stark-oh", "union-oh"):
+    for slug in ("franklin-oh", "cuyahoga-oh", "summit-oh", "stark-oh", "union-oh", "lorain-oh", "clark-oh", "erie-oh", "muskingum-oh", "ottawa-oh"):
         assert f"'{slug}':{{county:" in app  # every county on sale has its own checked filing details
     app = APP.read_text()
     oh = app[app.index("function renderOH("):app.index("async function load(")]
@@ -80,4 +80,4 @@ def test_packet_quotes_our_value_only_when_the_years_match():
     assert 'data-k="cur"' in (SITE / "packet.html").read_text()
     js = (SITE / "compare.js").read_text()
     assert "valueYear===OH_TAX_YEAR" in js and "OH_TAX_YEAR=2026" in js
-    assert "countyOf(cs).value_year" in (SITE / "index.html").read_text()
+    assert "FAC.standsFor(countyOf(cs))" in (SITE / "index.html").read_text()

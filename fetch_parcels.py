@@ -1128,6 +1128,12 @@ DISTRICT_PLACES = {
         "Octa": "050 090", "Jefferson Township": "060 070", "Jeffersonville": "080", "Madison Township": "100 110",
         "Marion Township": "120 125", "New Holland": "130", "Paint Township": "140 150", "Bloomingburg": "160",
         "Perry Township": "170 180", "Union Township": "190", "Washington Court House": "210 215", "Wayne Township": "220"}),
+    "Carroll": _spread({
+        "Augusta Township": "01 02", "Brown Township": "03 04 05 06", "Malvern": "07", "Minerva": "08", "Center Township": "09",
+        "Carrollton": "10 36", "East Township": "11", "Fox Township": "12 13 14", "Harrison Township": "15 16 37",
+        "Lee Township": "17 18", "Loudon Township": "19 20 21", "Monroe Township": "22 23", "Dellroy": "24",
+        "Orange Township": "25", "Leesville": "26", "Sherrodsville": "27 35", "Perry Township": "28 29",
+        "Rose Township": "30 31", "Magnolia": "32", "Union Township": "33", "Washington Township": "34"}),
     "Clinton": _spread({
         "Adams Township": "010 015", "Chester Township": "020 030 035", "Clark Township": "050 060 070", "Lynchburg": "065",
         "Martinsville": "080", "Green Township": "090 100 110", "New Vienna": "120", "Jefferson Township": "130 140 150 160",
@@ -1275,6 +1281,10 @@ SHARED_XML = {
                    "https://clintoncountyauditor.org/api/Document/PublicRecordsXML.zip"),
     "Muskingum OH": ("https://www.muskingumcountyauditor.org/api/Document/GISExtract.zip",
                      "https://www.muskingumcountyauditor.org/api/Document/PublicRecordsExtract.zip"),
+    "Carroll OH": ("https://realestate.carrollcountyauditor.us/api/Document/GISExtract.zip",
+                   "https://www.carrollcountyauditor.us/api/Document/PublicRecords.zip"),
+    "Holmes OH": ("https://www.holmescountyauditor.org/api/Document/GISExtract.zip",
+                  "https://www.holmescountyauditor.org/api/Document/PublicRecordsXml.zip"),
     # Knox (knoxcountyauditor.org/cama-download) has the same two files behind buttons the robot cannot read.
 }
 
@@ -1356,6 +1366,162 @@ def fetch_xml_oh(name: str):
 STANDALONE.update({name: fetch_xml_oh(name) for name in SHARED_XML})
 
 
+# ---- Counties on the "Governmax" system post two spreadsheets: one row per parcel, one row per dwelling.
+# Medina posts them on its open-data site. Owner columns in the parcel sheet are never read.
+GOVERNMAX = {
+    "Medina OH": ("https://www.arcgis.com/sharing/rest/content/items/a2ad473fc83d42d18492800ade250d50/data",
+                  "https://www.arcgis.com/sharing/rest/content/items/fa18fe7492174a2bb8c7957fa78a5605/data"),
+}
+GOVERNMAX_PARCEL = ["mpropertyNumber", "mlocStrDir", "mlocStrNo", "mlocStrName", "mlocStrSuffix", "mlocStrSuffixDir", "mlocCity",
+                    "mlocZipCode", "mClassificationId", "MKT_Tot_Total", "SaleDate", "ValidSale", "SaleAmount", "AnnualTax",
+                    "mtaxsetCode", "Par_Deleted"]
+GOVERNMAX_DWELLING = ["PropertyNumber", "CardNumber", "FinishedLivingArea", "YearBuilt"]
+
+
+def sheet_date(value) -> str | None:
+    """A spreadsheet date as a date, a day count since 1900, or text -> '2020-06-29'."""
+    from datetime import date, datetime, timedelta
+    if isinstance(value, (datetime, date)):
+        return value.strftime("%Y-%m-%d")
+    text = str(value or "").strip()
+    if re.fullmatch(r"\d{5}(\.\d+)?", text):
+        return (date(1899, 12, 30) + timedelta(days=int(float(text)))).isoformat()
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", text)
+    return m.group(0) if m else slash_date(text)
+
+
+def whole(value) -> str:
+    """Spreadsheets hand back 6100.0 for a house number: '6100'."""
+    text = str(value if value is not None else "").strip()
+    return text[:-2] if text.endswith(".0") else text
+
+
+def governmax_rows(county, parcels, dwellings, points, places=None):
+    places = places or {}
+    bldg = one_building(({"pin": whole(d.get("PropertyNumber")), "size": whole(d.get("FinishedLivingArea")),
+                          "year": whole(d.get("YearBuilt"))} for d in dwellings), "pin", "size", "year")
+    seen = {"parcels": 0, "with a dwelling": 0, "with a place": 0, "kept": 0}
+    for p in parcels:
+        pin = whole(p.get("mpropertyNumber"))
+        if not pin or str(p.get("Par_Deleted") or "N").strip().upper() == "Y":
+            continue
+        seen["parcels"] += 1
+        b = bldg.get(pin)
+        if not b:
+            continue
+        seen["with a dwelling"] += 1
+        pt = points.get(pin_key(pin))
+        city = " ".join(str(p.get("mlocCity") or "").split()) or places.get(pin, "")
+        if not city:
+            continue
+        seen["with a place"] += 1
+        street = " ".join(x for x in (str(p.get(k) or "").strip() for k in
+                                      ("mlocStrDir", "mlocStrName", "mlocStrSuffix", "mlocStrSuffixDir")) if x)
+        when, price = sheet_date(p.get("SaleDate")), dollars(p.get("SaleAmount"))
+        sale = (when, price) if when and price > 1000 and str(p.get("ValidSale") or "").strip().upper() in ("Y", "YES", "TRUE", "1") else None
+        row = download_row(county, pin, whole(p.get("mlocStrNo")), street, city, whole(p.get("mlocZipCode"))[:5],
+                           whole(p.get("mClassificationId")), whole(p.get("MKT_Tot_Total")), b[0], b[1], sale, pt)
+        if row:
+            seen["kept"] += 1
+            try:
+                row["TOTAL_TAX"] = float(p.get("AnnualTax") or 0)
+            except ValueError:
+                pass
+            yield row
+    print(f"  {county}: {seen}")
+
+
+def fetch_governmax_oh(name: str):
+    def run(out: Path) -> int:
+        county = name[:-3]
+        parcel_url, dwelling_url = GOVERNMAX[name]
+        points = ohio_points(county)
+        dz = open_zip(dwelling_url)
+        dwellings = list(zip_xlsx(dz, next(n for n in dz.namelist() if n.lower().endswith(".xlsx")), GOVERNMAX_DWELLING))
+        pz = open_zip(parcel_url)
+        parcels = list(zip_xlsx(pz, next(n for n in pz.namelist() if n.lower().endswith(".xlsx")), GOVERNMAX_PARCEL))
+        print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings {dwellings[:1]}, "
+              f"{len(parcels)} parcels; pins {[whole(p.get('mpropertyNumber')) for p in parcels[1000:1003]]}; "
+              f"{sum(1 for p in parcels if str(p.get('mlocCity') or '').strip())} with a city")
+        return write_rows(out, governmax_rows(county, parcels, dwellings, points))
+    return run
+
+
+STANDALONE.update({name: fetch_governmax_oh(name) for name in GOVERNMAX})
+
+
+# ---- Place names from Census boundaries, for counties whose files give no city for a home.
+TIGER_PLACES = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer"
+
+
+def census_areas(points) -> list[tuple[str, list]]:
+    """Cities and villages first, then townships, that touch the box around the county's map points:
+    (name, rings). A township's name gets ' Township' so it cannot be mistaken for a village of the same name."""
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    box = f"{min(xs)},{min(ys)},{max(xs)},{max(ys)}"
+    areas = []
+    for layer in (4, 1):  # 4 = incorporated places, 1 = county subdivisions (townships)
+        feats = get_json(f"{TIGER_PLACES}/{layer}/query", {
+            "geometry": box, "geometryType": "esriGeometryEnvelope", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
+            "outFields": "BASENAME,LSADC", "returnGeometry": "true", "outSR": 4326, "geometryPrecision": 5, "f": "json"}).get("features", [])
+        for f in feats:
+            a = f.get("attributes", {})
+            name = str(a.get("BASENAME") or "").strip()
+            if name and (f.get("geometry") or {}).get("rings"):
+                areas.append((name + (" Township" if layer == 1 and str(a.get("LSADC")) == "44" else ""), f["geometry"]["rings"]))
+    return areas
+
+
+def inside(pt, rings) -> bool:
+    x, y, hit = pt[0], pt[1], False
+    for ring in rings:
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                hit = not hit
+    return hit
+
+
+def place_finder(areas):
+    """A function from a map point to the first area holding it ('' if none); boxes are checked before outlines."""
+    boxed = []
+    for name, rings in areas:
+        xs = [p[0] for r in rings for p in r]
+        ys = [p[1] for r in rings for p in r]
+        boxed.append((name, rings, min(xs), min(ys), max(xs), max(ys)))
+
+    def find(pt) -> str:
+        if not pt:
+            return ""
+        for name, rings, x1, y1, x2, y2 in boxed:
+            if x1 <= pt[0] <= x2 and y1 <= pt[1] <= y2 and inside(pt, rings):
+                return name
+        return ""
+    return find
+
+
+# ---- Files an auditor emailed in answer to a records request. Only the columns the checker needs were copied
+# into the repository (received/<county>/); the owner columns of the originals were left out.
+def fetch_received_governmax(name: str):
+    def run(out: Path) -> int:
+        import csv
+        county = name[:-3]
+        folder = Path(__file__).parent / "received" / file_stem(name)
+        with open(folder / "parcels.csv", newline="") as f:
+            parcels = list(csv.DictReader(f))
+        with open(folder / "dwellings.csv", newline="") as f:
+            dwellings = list(csv.DictReader(f))
+        points = ohio_points(county)
+        find = place_finder(census_areas(list(points.values())))
+        places = {whole(p["mpropertyNumber"]): find(points.get(pin_key(p["mpropertyNumber"]))) for p in parcels}
+        from collections import Counter
+        print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), places {Counter(places.values()).most_common(60)}")
+        return write_rows(out, governmax_rows(county, parcels, dwellings, points, places))
+    return run
+
+
+STANDALONE["Williams OH"] = fetch_received_governmax("Williams OH")
+
+
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
 # that do not match the files, so the positions below were read off the files themselves (start index, length).
 RICHLAND_FILES = {"PARDAT": "1bXKT_R_P2PaifswzoEvzJoq3SJeTFhcA", "DWELDAT": "1Sgfn0gK6mojFoa-TQOD9f75N7LkqvSgb",
@@ -1376,7 +1542,7 @@ def fixed_rows(lines, columns: dict[str, tuple[int, int]], want: list[str]):
         yield {w: line[a:a + n].strip() for w, a, n in cut}
 
 
-def richland_rows(parcels, dwellings, values, sales, points):
+def richland_rows(parcels, dwellings, values, sales, points, county="Richland", find=None):
     bldg = one_building(dwellings, "PARID", "SFLA", "YRBLT")
     worth: dict[str, tuple[int, int]] = {}
     for v in values:
@@ -1397,12 +1563,13 @@ def richland_rows(parcels, dwellings, values, sales, points):
         if not b or not p.get("ADRNO", "").strip("0"):
             continue
         street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF"), p.get("ADRSUF2")) if x)
-        row = download_row("Richland", pin, p["ADRNO"].lstrip("0"), street, p.get("CITYNAME"), p.get("ZIP1"), p.get("LUC"),
+        city = p.get("CITYNAME") or (find(points.get(pin_key(pin))) if find else "")
+        row = download_row(county, pin, p["ADRNO"].lstrip("0"), street, city, p.get("ZIP1"), p.get("LUC"),
                            worth.get(pin, (0, 0))[1], b[0], b[1], sold.get(pin), points.get(pin_key(pin)))
         if row:
             seen["kept"] += 1
             yield row
-    print(f"  Richland: {seen}")
+    print(f"  {county}: {seen}")
 
 
 def fetch_richland_oh(out: Path) -> int:
@@ -1426,6 +1593,74 @@ def fetch_richland_oh(out: Path) -> int:
 
 
 STANDALONE["Richland OH"] = fetch_richland_oh
+
+
+# Ashtabula and Clark post the same tables as Richland, zipped, mostly comma-separated with a header row. (zip address, name of the dwelling file)
+CLT_ZIPS = {
+    "Ashtabula OH": ("https://auditor.ashtabulacounty.gov/dnn/cltdat2025.zip", "DWELDAT"),
+    "Clark OH": ("https://drive.usercontent.google.com/download?id=18fz3fRM2clT3bgKQPGUaaiFTkv7qR1mF&export=download&confirm=t", "DWELL"),
+}
+
+
+CLT_WANT = {
+    "PARDAT": ["PARID", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "ADRSUF2", "CITYNAME", "ZIP1", "LUC", "TAXYR"],
+    "DWELL": ["PARID", "SFLA", "YRBLT", "TAXYR"],
+    "APRVAL": ["PARID", "TAXYR", "APRTOT"],
+    "SALES": ["PARID", "SALEDT", "PRICE"],
+}
+# Ashtabula's dwelling file has no header row and no commas; these positions were read off the file itself.
+CLT_FIXED = {"PARID": (0, 30), "YRBLT": (59, 6), "SFLA": (507, 9)}
+
+
+def clt_table(lines, kind: str):
+    """One county table: comma-separated with a header row, or (dwellings only) fixed-width. Only the wanted
+    columns are kept; owner names and everything else are dropped as each line is read."""
+    import csv
+    import itertools
+    first = next(lines, "")
+    rest = itertools.chain([first], lines)
+    if first.lstrip().startswith('"PARID"') or first.upper().startswith("PARID,"):
+        for r in csv.DictReader(rest):
+            yield {w: (r.get(w) or "").strip() for w in CLT_WANT[kind]}
+    elif kind == "DWELL":
+        yield from fixed_rows(rest, CLT_FIXED, list(CLT_FIXED))
+    else:
+        raise ValueError(f"{kind} file has no header row")
+
+
+def fetch_clt_oh(name: str):
+    def run(out: Path) -> int:
+        import io
+        county = name[:-3]
+        url, dwelling_file = CLT_ZIPS[name]
+        z = open_zip(url)
+
+        def table(member, kind):
+            real = next(n for n in z.namelist() if n.upper() == member + ".DAT")
+            with z.open(real) as f:
+                yield from clt_table(io.TextIOWrapper(f, encoding="latin-1", newline=""), kind)
+
+        def newest(rows):  # a file that repeats parcels once per tax year: keep the latest year only
+            top = max((r.get("TAXYR") or "" for r in rows), default="")
+            return [r for r in rows if (r.get("TAXYR") or "") == top]
+        points = ohio_points(county)
+        dwellings = newest([d for d in table(dwelling_file, "DWELL") if d["PARID"]])
+        values = list(table("APRVAL", "APRVAL"))
+        sales = list(table("SALES", "SALES"))
+        sizes = sorted(dollars(d["SFLA"]) for d in dwellings)
+        print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings (middle size "
+              f"{sizes[len(sizes) // 2] if sizes else 0}, sample {dwellings[:2]}), {len(values)} values {values[:2]}, "
+              f"{len(sales)} sales {sales[1000:1002]}")
+        parcels = newest(list(table("PARDAT", "PARDAT")))
+        print(f"  {county} parcels sample {parcels[2000:2003]}")
+        find = None
+        if sum(1 for p in parcels if p.get("CITYNAME")) < len(parcels) / 2:  # the file leaves the city blank: use the map
+            find = place_finder(census_areas(list(points.values())))
+        return write_rows(out, richland_rows(parcels, dwellings, values, sales, points, county, find))
+    return run
+
+
+STANDALONE.update({name: fetch_clt_oh(name) for name in CLT_ZIPS})
 
 
 # Built but not published yet: left out of the weekly run until they are ready.

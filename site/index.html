@@ -616,8 +616,8 @@ const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,
 const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))||{}).state||'MN';
 /* The assessment year of a county's values (index.json value_year), shown under every county value. */
 const countyOf=countySlug=>(index&&index.counties.find(c=>c.slug===countySlug))||{};
-const yearTag=countySlug=>{const y=countyOf(countySlug).value_year;
-  return `<small class="vy">${y?`${y} value · for ${y+1} taxes`:'Year not stated by county'}</small>`};
+const yearTag=countySlug=>{const c=countyOf(countySlug),y=c.value_year,k=c.carried_into;
+  return `<small class="vy">${k&&k!==y?`Carried into ${k} · no county-wide change`:y?`${y} value · for ${y+1} taxes`:'Year not stated by county'}</small>`};
 const countyLabel=(countySlug,name)=>`${name} County${stateOf(countySlug)==='OH'?', OH':''}`;
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
 const ohSteps=(county,site,how,deadline,window)=>`
@@ -631,6 +631,11 @@ const OH_STEPS={
   'summit-oh':ohSteps('Summit','https://propertyaccess.summitoh.net/search/commonsearch.aspx?mode=realprop','https://fiscaloffice.summitoh.net/index.php/board-of-revision-complaint','March 31, 2027','from January 1 to March 31, 2027'),
   'stark-oh':ohSteps('Stark','https://realestate.starkcountyohio.gov/','https://starkcountyohio.gov/government/offices/auditor/relief_and_appeals/board_of_revision_property_value_complaint.php','March 31, 2027','from January 1 to March 31, 2027'),
   'union-oh':ohSteps('Union','https://beacon.schneidercorp.com/Application.aspx?App=UnionCountyOH&PageType=Search','https://www.unioncountyohio.gov/board-of-revision-bor','March 31, 2027','from January 1 to March 31, 2027'),
+  'lorain-oh':ohSteps('Lorain','https://loraincountyauditor.gov/Search','https://loraincountyauditor.gov/board-of-revision','March 31, 2027','from January 1 to March 31, 2027'),
+  'clark-oh':ohSteps('Clark','https://clarkcountyauditor.org/','https://clarkcountyauditor.org/Posts','March 31, 2027','from January 1 to March 31, 2027'),
+  'erie-oh':ohSteps('Erie','https://auditor.eriecounty.oh.gov/Search','https://auditor.eriecounty.oh.gov/board-of-revision','March 31, 2027','from January 1 to March 31, 2027'),
+  'muskingum-oh':ohSteps('Muskingum','https://www.muskingumcountyauditor.org/Search','https://www.muskingumcountyauditor.org/real-estate-board-of-revision','March 31, 2027','from January 1 to March 31, 2027'),
+  'ottawa-oh':ohSteps('Ottawa','https://auditor.co.ottawa.oh.us/Search','https://auditor.co.ottawa.oh.us/board-of-revision','March 31, 2027','from January 1 to March 31, 2027'),
   'hamilton-oh':ohSteps('Hamilton','https://hcauditor.org/','https://hcauditor.org/bor.asp','March 31, 2027','by mail from January 1 to March 31, 2027')};
 /* The reminder box follows the state of the home just checked. Minnesota: values arrive in March.
    Ohio: March 31 is the deadline, so the email is "packet ready" plus a nudge before the deadline. The Ohio packet is sold only where FAC.sells says so. */
@@ -856,7 +861,7 @@ function render(you,r,m){
   const oh=stateOf(m.path.split('/')[0])==='OH'?ohSales(you,r):null;
   if(oh){r.auditorVerdict=r.auditorVerdict||r.verdict;r.verdict=oh.verdict}
   last=r;lastYou=you;lastHome={...m,addr:you.addr};r.county=m.path.split('/')[0];
-  const cty=countyOf(r.county),note=[cty.source?`Values: ${cty.source}${cty.value_year?`, ${cty.value_year} assessment (taxes payable ${cty.value_year+1})`:', year not stated'}.`:'',cty.size_note||''].join(' ').trim();
+  const cty=countyOf(r.county),note=[cty.source?`Values: ${cty.source}${cty.value_year?`, ${cty.value_year} assessment`:', year not stated'}${cty.carried_into&&cty.carried_into!==cty.value_year?`. The county made no county-wide change for ${cty.carried_into}, so this value carries into ${cty.carried_into} unless the auditor changed your home`:cty.value_year?` (taxes payable ${cty.value_year+1})`:''}.`:'',cty.size_note||''].join(' ').trim();
   $('sizenote').hidden=!note;$('sizenote').textContent=note;
   const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
@@ -876,7 +881,7 @@ function render(you,r,m){
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
-  const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,countyOf(cs).value_year);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
+  const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,FAC.standsFor(countyOf(cs)));$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
   setReminder(mn?'MN':FAC.SELL_IN.includes(cs)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
   if(offer){const ownBuy=!mn&&FAC.ownSaleGap(you)>=10000;
     $('buyBtn').textContent=`Get my ${FAC.PRICE} packet`;

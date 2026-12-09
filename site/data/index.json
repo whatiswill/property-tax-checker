@@ -127,7 +127,234 @@
    "homes": 120062,
    "with_size": 0.986,
    "with_sale": 0.619,
-   "state": "MN"
+   "state": "MN",
+   "source": "Anoka County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "Ashtabula",
+   "slug": "ashtabula-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Andover",
+     "file": "andover.json",
+     "homes": 266
+    },
+    {
+     "name": "Andover Township",
+     "file": "andover-township.json",
+     "homes": 415
+    },
+    {
+     "name": "Andover Twp",
+     "file": "andover-twp.json",
+     "homes": 1
+    },
+    {
+     "name": "Ashtabula",
+     "file": "ashtabula.json",
+     "homes": 4934
+    },
+    {
+     "name": "Ashtabula Township",
+     "file": "ashtabula-township.json",
+     "homes": 1823
+    },
+    {
+     "name": "Austinburg",
+     "file": "austinburg.json",
+     "homes": 2
+    },
+    {
+     "name": "Austinburg Township",
+     "file": "austinburg-township.json",
+     "homes": 708
+    },
+    {
+     "name": "Cherry Valley Township",
+     "file": "cherry-valley-township.json",
+     "homes": 123
+    },
+    {
+     "name": "Colebrook Township",
+     "file": "colebrook-township.json",
+     "homes": 151
+    },
+    {
+     "name": "Conneaut",
+     "file": "conneaut.json",
+     "homes": 3419
+    },
+    {
+     "name": "Denmark Township",
+     "file": "denmark-township.json",
+     "homes": 122
+    },
+    {
+     "name": "Dorset Township",
+     "file": "dorset-township.json",
+     "homes": 159
+    },
+    {
+     "name": "Geneva",
+     "file": "geneva.json",
+     "homes": 1714
+    },
+    {
+     "name": "Geneva Township",
+     "file": "geneva-township.json",
+     "homes": 700
+    },
+    {
+     "name": "Geneva-On-The-Lake",
+     "file": "geneva-on-the-lake.json",
+     "homes": 561
+    },
+    {
+     "name": "Harpersfield Township",
+     "file": "harpersfield-township.json",
+     "homes": 769
+    },
+    {
+     "name": "Hartsgrove Township",
+     "file": "hartsgrove-township.json",
+     "homes": 319
+    },
+    {
+     "name": "Jefferson",
+     "file": "jefferson.json",
+     "homes": 810
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 589
+    },
+    {
+     "name": "Kingsville",
+     "file": "kingsville.json",
+     "homes": 2
+    },
+    {
+     "name": "Kingsville Township",
+     "file": "kingsville-township.json",
+     "homes": 474
+    },
+    {
+     "name": "Kinsman",
+     "file": "kinsman.json",
+     "homes": 1
+    },
+    {
+     "name": "Lenox Township",
+     "file": "lenox-township.json",
+     "homes": 292
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 349
+    },
+    {
+     "name": "Morgan Township",
+     "file": "morgan-township.json",
+     "homes": 194
+    },
+    {
+     "name": "New Lyme Township",
+     "file": "new-lyme-township.json",
+     "homes": 179
+    },
+    {
+     "name": "North Kingsville",
+     "file": "north-kingsville.json",
+     "homes": 1056
+    },
+    {
+     "name": "Orwell",
+     "file": "orwell.json",
+     "homes": 280
+    },
+    {
+     "name": "Orwell Township",
+     "file": "orwell-township.json",
+     "homes": 269
+    },
+    {
+     "name": "Pierpont",
+     "file": "pierpont.json",
+     "homes": 2
+    },
+    {
+     "name": "Pierpont Township",
+     "file": "pierpont-township.json",
+     "homes": 204
+    },
+    {
+     "name": "Plymouth Township",
+     "file": "plymouth-township.json",
+     "homes": 638
+    },
+    {
+     "name": "Richmond Township",
+     "file": "richmond-township.json",
+     "homes": 133
+    },
+    {
+     "name": "Roaming Shores",
+     "file": "roaming-shores.json",
+     "homes": 936
+    },
+    {
+     "name": "Rock Creek",
+     "file": "rock-creek.json",
+     "homes": 181
+    },
+    {
+     "name": "Rome",
+     "file": "rome.json",
+     "homes": 4
+    },
+    {
+     "name": "Rome Township",
+     "file": "rome-township.json",
+     "homes": 279
+    },
+    {
+     "name": "Saybrook Township",
+     "file": "saybrook-township.json",
+     "homes": 2636
+    },
+    {
+     "name": "Sheffield Township",
+     "file": "sheffield-township.json",
+     "homes": 381
+    },
+    {
+     "name": "Trumbull Township",
+     "file": "trumbull-township.json",
+     "homes": 307
+    },
+    {
+     "name": "Wayne Township",
+     "file": "wayne-township.json",
+     "homes": 87
+    },
+    {
+     "name": "Williamsfield Township",
+     "file": "williamsfield-township.json",
+     "homes": 360
+    },
+    {
+     "name": "Windsor Township",
+     "file": "windsor-township.json",
+     "homes": 354
+    }
+   ],
+   "homes": 27455,
+   "with_size": 0.99,
+   "with_sale": 0.7,
+   "source": "Ashtabula County Auditor"
   },
   {
    "name": "Becker",
@@ -392,7 +619,181 @@
    ],
    "homes": 10817,
    "with_size": 0.797,
-   "with_sale": 0.334
+   "with_sale": 0.334,
+   "carried_into": 2026,
+   "source": "Brown County Auditor"
+  },
+  {
+   "name": "Carroll",
+   "slug": "carroll-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Amsterdam",
+     "file": "amsterdam.json",
+     "homes": 40
+    },
+    {
+     "name": "Augusta",
+     "file": "augusta.json",
+     "homes": 1
+    },
+    {
+     "name": "Augusta Township",
+     "file": "augusta-township.json",
+     "homes": 242
+    },
+    {
+     "name": "Bowerston",
+     "file": "bowerston.json",
+     "homes": 31
+    },
+    {
+     "name": "Brown Township",
+     "file": "brown-township.json",
+     "homes": 1293
+    },
+    {
+     "name": "Carrollton",
+     "file": "carrollton.json",
+     "homes": 1423
+    },
+    {
+     "name": "Center Township",
+     "file": "center-township.json",
+     "homes": 283
+    },
+    {
+     "name": "Dellroy",
+     "file": "dellroy.json",
+     "homes": 167
+    },
+    {
+     "name": "East Canton",
+     "file": "east-canton.json",
+     "homes": 1
+    },
+    {
+     "name": "East Rochester",
+     "file": "east-rochester.json",
+     "homes": 21
+    },
+    {
+     "name": "East Township",
+     "file": "east-township.json",
+     "homes": 106
+    },
+    {
+     "name": "Fox Township",
+     "file": "fox-township.json",
+     "homes": 160
+    },
+    {
+     "name": "Harrison Township",
+     "file": "harrison-township.json",
+     "homes": 537
+    },
+    {
+     "name": "Kensington",
+     "file": "kensington.json",
+     "homes": 19
+    },
+    {
+     "name": "Lee Township",
+     "file": "lee-township.json",
+     "homes": 209
+    },
+    {
+     "name": "Leesville",
+     "file": "leesville.json",
+     "homes": 58
+    },
+    {
+     "name": "Loudon Township",
+     "file": "loudon-township.json",
+     "homes": 200
+    },
+    {
+     "name": "Magnolia",
+     "file": "magnolia.json",
+     "homes": 105
+    },
+    {
+     "name": "Malvern",
+     "file": "malvern.json",
+     "homes": 590
+    },
+    {
+     "name": "Mechanicstown",
+     "file": "mechanicstown.json",
+     "homes": 26
+    },
+    {
+     "name": "Mineral City",
+     "file": "mineral-city.json",
+     "homes": 3
+    },
+    {
+     "name": "Minerva",
+     "file": "minerva.json",
+     "homes": 581
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 723
+    },
+    {
+     "name": "Orange Township",
+     "file": "orange-township.json",
+     "homes": 297
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 254
+    },
+    {
+     "name": "Rose Township",
+     "file": "rose-township.json",
+     "homes": 236
+    },
+    {
+     "name": "Salineville",
+     "file": "salineville.json",
+     "homes": 16
+    },
+    {
+     "name": "Scio",
+     "file": "scio.json",
+     "homes": 25
+    },
+    {
+     "name": "Sherrodsville",
+     "file": "sherrodsville.json",
+     "homes": 197
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 304
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 154
+    },
+    {
+     "name": "Waynesburg",
+     "file": "waynesburg.json",
+     "homes": 9
+    }
+   ],
+   "homes": 8386,
+   "with_size": 0.991,
+   "with_sale": 0.324,
+   "carried_into": 2026,
+   "source": "Carroll County Auditor"
   },
   {
    "name": "Carver",
@@ -507,7 +908,110 @@
    "homes": 38654,
    "with_size": 0.965,
    "with_sale": 0.898,
-   "state": "MN"
+   "state": "MN",
+   "source": "Carver County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "Clark",
+   "slug": "clark-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Catawba",
+     "file": "catawba.json",
+     "homes": 90
+    },
+    {
+     "name": "Cedarville",
+     "file": "cedarville.json",
+     "homes": 1
+    },
+    {
+     "name": "Clifton",
+     "file": "clifton.json",
+     "homes": 18
+    },
+    {
+     "name": "Donnelsville",
+     "file": "donnelsville.json",
+     "homes": 97
+    },
+    {
+     "name": "Enon",
+     "file": "enon.json",
+     "homes": 1885
+    },
+    {
+     "name": "Fairborn",
+     "file": "fairborn.json",
+     "homes": 685
+    },
+    {
+     "name": "London",
+     "file": "london.json",
+     "homes": 26
+    },
+    {
+     "name": "Mechanicsburg",
+     "file": "mechanicsburg.json",
+     "homes": 186
+    },
+    {
+     "name": "Medway",
+     "file": "medway.json",
+     "homes": 1053
+    },
+    {
+     "name": "New Carlisle",
+     "file": "new-carlisle.json",
+     "homes": 4928
+    },
+    {
+     "name": "North Hampton",
+     "file": "north-hampton.json",
+     "homes": 130
+    },
+    {
+     "name": "South Charleston",
+     "file": "south-charleston.json",
+     "homes": 1352
+    },
+    {
+     "name": "South Solon",
+     "file": "south-solon.json",
+     "homes": 11
+    },
+    {
+     "name": "South Vienna",
+     "file": "south-vienna.json",
+     "homes": 960
+    },
+    {
+     "name": "Springfield",
+     "file": "springfield.json",
+     "homes": 31497
+    },
+    {
+     "name": "Tremont City",
+     "file": "tremont-city.json",
+     "homes": 116
+    },
+    {
+     "name": "Urbana",
+     "file": "urbana.json",
+     "homes": 19
+    },
+    {
+     "name": "Yellow Springs",
+     "file": "yellow-springs.json",
+     "homes": 87
+    }
+   ],
+   "homes": 43199,
+   "with_size": 1.0,
+   "with_sale": 0.87,
+   "carried_into": 2026,
+   "source": "Clark County Auditor"
   },
   {
    "name": "Clay",
@@ -523,7 +1027,8 @@
    "with_size": 0.592,
    "with_sale": 0.0,
    "partial": true,
-   "state": "MN"
+   "state": "MN",
+   "source": "Clay County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Clermont",
@@ -618,7 +1123,8 @@
    ],
    "homes": 60187,
    "with_size": 1.0,
-   "with_sale": 0.661
+   "with_sale": 0.661,
+   "source": "Clermont County Auditor"
   },
   {
    "name": "Clinton",
@@ -738,7 +1244,8 @@
    ],
    "homes": 11441,
    "with_size": 0.962,
-   "with_sale": 0.405
+   "with_sale": 0.405,
+   "source": "Clinton County Auditor"
   },
   {
    "name": "Cuyahoga",
@@ -1348,7 +1855,8 @@
    "homes": 77831,
    "with_size": 0.968,
    "with_sale": 0.713,
-   "size_note": "Delaware County values here are the county's proposed 2026 values until its final 2026 roll is posted. Check the number against the county's notice."
+   "size_note": "Delaware County values here are the county's proposed 2026 values until its final 2026 roll is posted. Check the number against the county's notice.",
+   "source": "Delaware County Auditor"
   },
   {
    "name": "Erie",
@@ -1438,7 +1946,9 @@
    ],
    "homes": 27991,
    "with_size": 0.998,
-   "with_sale": 0.42
+   "with_sale": 0.42,
+   "carried_into": 2026,
+   "source": "Erie County Auditor"
   },
   {
    "name": "Fairfield",
@@ -1503,7 +2013,9 @@
    ],
    "homes": 51581,
    "with_size": 1.0,
-   "with_sale": 0.668
+   "with_sale": 0.668,
+   "carried_into": 2026,
+   "source": "Fairfield County Auditor"
   },
   {
    "name": "Fayette",
@@ -1608,7 +2120,9 @@
    ],
    "homes": 8479,
    "with_size": 0.999,
-   "with_sale": 0.551
+   "with_sale": 0.551,
+   "carried_into": 2026,
+   "source": "Fayette County Auditor"
   },
   {
    "name": "Franklin",
@@ -2182,7 +2696,8 @@
    "homes": 15205,
    "with_size": 0.999,
    "with_sale": 0.47,
-   "state": "MN"
+   "state": "MN",
+   "source": "Goodhue County"
   },
   {
    "name": "Greene",
@@ -2822,7 +3337,8 @@
    "homes": 232886,
    "with_size": 1.0,
    "with_sale": 0.666,
-   "size_note": "Hamilton County's public file can show last year's value until the county posts its 2026 update (expected in December). Check the number against your Value Change Notice."
+   "size_note": "Hamilton County's public file can show last year's value until the county posts its 2026 update (expected in December). Check the number against your Value Change Notice.",
+   "source": "Hamilton County Auditor"
   },
   {
    "name": "Hennepin",
@@ -2840,6 +3356,108 @@
    "with_sale": 0.931,
    "source": "Hennepin County, via the State of Minnesota's parcel data",
    "partial": true
+  },
+  {
+   "name": "Holmes",
+   "slug": "holmes-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Baltic",
+     "file": "baltic.json",
+     "homes": 240
+    },
+    {
+     "name": "Big Prairie",
+     "file": "big-prairie.json",
+     "homes": 426
+    },
+    {
+     "name": "Brinkhaven",
+     "file": "brinkhaven.json",
+     "homes": 40
+    },
+    {
+     "name": "Coshocton",
+     "file": "coshocton.json",
+     "homes": 3
+    },
+    {
+     "name": "Dundee",
+     "file": "dundee.json",
+     "homes": 457
+    },
+    {
+     "name": "Fredericksburg",
+     "file": "fredericksburg.json",
+     "homes": 327
+    },
+    {
+     "name": "Glenmont",
+     "file": "glenmont.json",
+     "homes": 168
+    },
+    {
+     "name": "Holmesville",
+     "file": "holmesville.json",
+     "homes": 422
+    },
+    {
+     "name": "Killbuck",
+     "file": "killbuck.json",
+     "homes": 466
+    },
+    {
+     "name": "Lakeville",
+     "file": "lakeville.json",
+     "homes": 239
+    },
+    {
+     "name": "Loudonville",
+     "file": "loudonville.json",
+     "homes": 121
+    },
+    {
+     "name": "Millersburg",
+     "file": "millersburg.json",
+     "homes": 3870
+    },
+    {
+     "name": "Nashville",
+     "file": "nashville.json",
+     "homes": 4
+    },
+    {
+     "name": "Shreve",
+     "file": "shreve.json",
+     "homes": 175
+    },
+    {
+     "name": "Sugarcreek",
+     "file": "sugarcreek.json",
+     "homes": 467
+    },
+    {
+     "name": "Walnut Creek",
+     "file": "walnut-creek.json",
+     "homes": 3
+    },
+    {
+     "name": "Wilmot",
+     "file": "wilmot.json",
+     "homes": 56
+    },
+    {
+     "name": "Winesburg",
+     "file": "winesburg.json",
+     "homes": 1
+    }
+   ],
+   "homes": 7485,
+   "with_size": 1.0,
+   "with_sale": 0.371,
+   "carried_into": 2026,
+   "source": "Holmes County Auditor"
   },
   {
    "name": "Isanti",
@@ -2924,7 +3542,8 @@
    "homes": 13982,
    "with_size": 0.881,
    "with_sale": 0.755,
-   "state": "MN"
+   "state": "MN",
+   "source": "Isanti County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Licking",
@@ -3084,7 +3703,8 @@
    ],
    "homes": 56433,
    "with_size": 1.0,
-   "with_sale": 0.468
+   "with_sale": 0.468,
+   "source": "Licking County Auditor"
   },
   {
    "name": "Logan",
@@ -3254,7 +3874,9 @@
    ],
    "homes": 15042,
    "with_size": 0.961,
-   "with_sale": 0.402
+   "with_sale": 0.402,
+   "carried_into": 2026,
+   "source": "Logan County Auditor"
   },
   {
    "name": "Lorain",
@@ -3379,7 +4001,226 @@
    ],
    "homes": 106606,
    "with_size": 1.0,
-   "with_sale": 0.461
+   "with_sale": 0.461,
+   "carried_into": 2026,
+   "source": "Lorain County Auditor"
+  },
+  {
+   "name": "Medina",
+   "slug": "medina-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Akron",
+     "file": "akron.json",
+     "homes": 40
+    },
+    {
+     "name": "Barberton",
+     "file": "barberton.json",
+     "homes": 15
+    },
+    {
+     "name": "Brunswick",
+     "file": "brunswick.json",
+     "homes": 15475
+    },
+    {
+     "name": "Brunswick Hills",
+     "file": "brunswick-hills.json",
+     "homes": 2
+    },
+    {
+     "name": "Burbank",
+     "file": "burbank.json",
+     "homes": 58
+    },
+    {
+     "name": "Chippewa Lake",
+     "file": "chippewa-lake.json",
+     "homes": 1083
+    },
+    {
+     "name": "Columbia Station",
+     "file": "columbia-station.json",
+     "homes": 12
+    },
+    {
+     "name": "Copley",
+     "file": "copley.json",
+     "homes": 22
+    },
+    {
+     "name": "Creston",
+     "file": "creston.json",
+     "homes": 101
+    },
+    {
+     "name": "Doylestown",
+     "file": "doylestown.json",
+     "homes": 99
+    },
+    {
+     "name": "Fairlawn",
+     "file": "fairlawn.json",
+     "homes": 2
+    },
+    {
+     "name": "Hinckley",
+     "file": "hinckley.json",
+     "homes": 3047
+    },
+    {
+     "name": "Homer",
+     "file": "homer.json",
+     "homes": 2
+    },
+    {
+     "name": "Homerville",
+     "file": "homerville.json",
+     "homes": 315
+    },
+    {
+     "name": "Lafayette",
+     "file": "lafayette.json",
+     "homes": 1
+    },
+    {
+     "name": "Lafayette Twp",
+     "file": "lafayette-twp.json",
+     "homes": 1
+    },
+    {
+     "name": "Litchfield",
+     "file": "litchfield.json",
+     "homes": 1084
+    },
+    {
+     "name": "Lodi",
+     "file": "lodi.json",
+     "homes": 1515
+    },
+    {
+     "name": "Medina",
+     "file": "medina.json",
+     "homes": 21848
+    },
+    {
+     "name": "Meidna",
+     "file": "meidna.json",
+     "homes": 1
+    },
+    {
+     "name": "Montville Twp",
+     "file": "montville-twp.json",
+     "homes": 1
+    },
+    {
+     "name": "Norton",
+     "file": "norton.json",
+     "homes": 15
+    },
+    {
+     "name": "Rittman",
+     "file": "rittman.json",
+     "homes": 211
+    },
+    {
+     "name": "Seville",
+     "file": "seville.json",
+     "homes": 2470
+    },
+    {
+     "name": "Sharon",
+     "file": "sharon.json",
+     "homes": 29
+    },
+    {
+     "name": "Sharon Center",
+     "file": "sharon-center.json",
+     "homes": 60
+    },
+    {
+     "name": "Sharon Ctr",
+     "file": "sharon-ctr.json",
+     "homes": 11
+    },
+    {
+     "name": "Sharon Twp",
+     "file": "sharon-twp.json",
+     "homes": 1
+    },
+    {
+     "name": "Spencer",
+     "file": "spencer.json",
+     "homes": 998
+    },
+    {
+     "name": "Strongsville",
+     "file": "strongsville.json",
+     "homes": 15
+    },
+    {
+     "name": "Sullivan",
+     "file": "sullivan.json",
+     "homes": 7
+    },
+    {
+     "name": "Valley City",
+     "file": "valley-city.json",
+     "homes": 1986
+    },
+    {
+     "name": "W Salem",
+     "file": "w-salem.json",
+     "homes": 1
+    },
+    {
+     "name": "Wadsworth",
+     "file": "wadsworth.json",
+     "homes": 10810
+    },
+    {
+     "name": "Wadsworth Twp",
+     "file": "wadsworth-twp.json",
+     "homes": 1
+    },
+    {
+     "name": "Wellington",
+     "file": "wellington.json",
+     "homes": 21
+    },
+    {
+     "name": "West Salem",
+     "file": "west-salem.json",
+     "homes": 85
+    },
+    {
+     "name": "Westfield",
+     "file": "westfield.json",
+     "homes": 3
+    },
+    {
+     "name": "Westfield Center",
+     "file": "westfield-center.json",
+     "homes": 510
+    },
+    {
+     "name": "Westfield Ctr",
+     "file": "westfield-ctr.json",
+     "homes": 12
+    },
+    {
+     "name": "Westfield Township",
+     "file": "westfield-township.json",
+     "homes": 1
+    }
+   ],
+   "homes": 61983,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "carried_into": 2026,
+   "source": "Medina County Auditor"
   },
   {
    "name": "Muskingum",
@@ -3504,7 +4345,9 @@
    ],
    "homes": 24661,
    "with_size": 1.0,
-   "with_sale": 0.446
+   "with_sale": 0.446,
+   "carried_into": 2026,
+   "source": "Muskingum County Auditor"
   },
   {
    "name": "Ottawa",
@@ -3609,7 +4452,9 @@
    ],
    "homes": 15419,
    "with_size": 0.999,
-   "with_sale": 0.389
+   "with_sale": 0.389,
+   "carried_into": 2026,
+   "source": "Ottawa County Auditor"
   },
   {
    "name": "Ramsey",
@@ -3709,7 +4554,8 @@
    "homes": 146900,
    "with_size": 0.99,
    "with_sale": 0.775,
-   "state": "MN"
+   "state": "MN",
+   "source": "Ramsey County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Richland",
@@ -3854,7 +4700,8 @@
    ],
    "homes": 37563,
    "with_size": 1.0,
-   "with_sale": 0.839
+   "with_sale": 0.839,
+   "source": "Richland County Auditor"
   },
   {
    "name": "Scott",
@@ -3954,7 +4801,8 @@
    "homes": 51070,
    "with_size": 0.96,
    "with_sale": 0.908,
-   "state": "MN"
+   "state": "MN",
+   "source": "Scott County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Seneca",
@@ -4069,7 +4917,8 @@
    ],
    "homes": 14894,
    "with_size": 0.999,
-   "with_sale": 0.418
+   "with_sale": 0.418,
+   "source": "Seneca County Auditor"
   },
   {
    "name": "Shelby",
@@ -4154,7 +5003,8 @@
    ],
    "homes": 11886,
    "with_size": 1.0,
-   "with_sale": 0.523
+   "with_sale": 0.523,
+   "source": "Shelby County Auditor"
   },
   {
    "name": "St. Louis",
@@ -4409,7 +5259,8 @@
    "homes": 83988,
    "with_size": 0.879,
    "with_sale": 0.729,
-   "state": "MN"
+   "state": "MN",
+   "source": "St. Louis County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Stark",
@@ -4917,7 +5768,8 @@
     "Saint Cloud"
    ],
    "size_note": "Stearns County publishes each home's first-floor area and number of stories. Sizes here are first floor times stories, so they can differ a little from the county's record card.",
-   "state": "MN"
+   "state": "MN",
+   "source": "Stearns County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Steele",
@@ -5012,7 +5864,8 @@
    "homes": 11529,
    "with_size": 0.879,
    "with_sale": 0.62,
-   "state": "MN"
+   "state": "MN",
+   "source": "Steele County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Summit",
@@ -5457,7 +6310,8 @@
    "homes": 8431,
    "with_size": 0.934,
    "with_sale": 0.223,
-   "state": "MN"
+   "state": "MN",
+   "source": "Wabasha County, via the State of Minnesota's parcel data"
   },
   {
    "name": "Washington",
@@ -5627,7 +6481,125 @@
    "homes": 97729,
    "with_size": 0.97,
    "with_sale": 0.892,
-   "state": "MN"
+   "state": "MN",
+   "source": "Washington County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "Williams",
+   "slug": "williams-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Blakeslee",
+     "file": "blakeslee.json",
+     "homes": 40
+    },
+    {
+     "name": "Brady Township",
+     "file": "brady-township.json",
+     "homes": 261
+    },
+    {
+     "name": "Bridgewater Township",
+     "file": "bridgewater-township.json",
+     "homes": 522
+    },
+    {
+     "name": "Bryan",
+     "file": "bryan.json",
+     "homes": 2889
+    },
+    {
+     "name": "Center Township",
+     "file": "center-township.json",
+     "homes": 987
+    },
+    {
+     "name": "Edgerton",
+     "file": "edgerton.json",
+     "homes": 657
+    },
+    {
+     "name": "Edon",
+     "file": "edon.json",
+     "homes": 314
+    },
+    {
+     "name": "Florence Township",
+     "file": "florence-township.json",
+     "homes": 294
+    },
+    {
+     "name": "Holiday City",
+     "file": "holiday-city.json",
+     "homes": 9
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 547
+    },
+    {
+     "name": "Madison Township",
+     "file": "madison-township.json",
+     "homes": 288
+    },
+    {
+     "name": "Mill Creek Township",
+     "file": "mill-creek-township.json",
+     "homes": 230
+    },
+    {
+     "name": "Montpelier",
+     "file": "montpelier.json",
+     "homes": 1415
+    },
+    {
+     "name": "Northwest Township",
+     "file": "northwest-township.json",
+     "homes": 449
+    },
+    {
+     "name": "Pioneer",
+     "file": "pioneer.json",
+     "homes": 548
+    },
+    {
+     "name": "Pulaski Township",
+     "file": "pulaski-township.json",
+     "homes": 708
+    },
+    {
+     "name": "Springfield Township",
+     "file": "springfield-township.json",
+     "homes": 355
+    },
+    {
+     "name": "St. Joseph Township",
+     "file": "st-joseph-township.json",
+     "homes": 222
+    },
+    {
+     "name": "Stryker",
+     "file": "stryker.json",
+     "homes": 452
+    },
+    {
+     "name": "Superior Township",
+     "file": "superior-township.json",
+     "homes": 411
+    },
+    {
+     "name": "West Unity",
+     "file": "west-unity.json",
+     "homes": 535
+    }
+   ],
+   "homes": 12137,
+   "with_size": 1.0,
+   "with_sale": 0.487,
+   "carried_into": 2026,
+   "source": "Williams County Auditor"
   }
  ],
  "skipped": [
