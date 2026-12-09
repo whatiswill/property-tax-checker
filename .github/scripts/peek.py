@@ -101,6 +101,10 @@ def one(name, fh):
             page = body.decode("latin-1")
             title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
             print("  page:", " ".join(title.group(1).split())[:150] if title else "")
+            for hit in sorted(set(re.findall(r"[\w:/.?=%&-]*(?:\.zip|api/Document|api/Media\?p=Documents)[\w:/.?=%&-]*", page)))[:40]:
+                print("  file mention:", hit[:300])
+            for src in sorted(set(re.findall(r"<script[^>]+src=[\"']([^\"']+)", page)))[:30]:
+                print("  script:", src[:200])
             seen = set()
             for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page, re.I | re.S):
                 if href not in seen and len(seen) < 250:
