@@ -848,6 +848,15 @@ def one_building(rows, pin: str, size: str, year: str) -> dict[str, tuple[int, i
     return out
 
 
+# Summit's file cuts city names at 11 letters and leaves some blank; the ZIP code fills the blanks.
+SUMMIT_NAMES = {"CUYAHOGA FA": "Cuyahoga Falls", "MUNROE FALL": "Munroe Falls", "BOSTON HEIG": "Boston Heights",
+                "CANAL FULTO": "Canal Fulton", "COVENTRY TO": "Coventry Township", "MARSHALLVIL": "Marshallville",
+                "NORTH CANTO": "North Canton", "E BARBERTON": "Barberton"}
+SUMMIT_ZIPS = {"44056": "Macedonia", "44067": "Northfield", "44087": "Twinsburg", "44223": "Cuyahoga Falls",
+               "44224": "Stow", "44236": "Hudson", "44278": "Tallmadge", "44286": "Richfield", "44312": "Akron",
+               "44321": "Copley", "44333": "Fairlawn"}
+
+
 def summit_rows(parcels, dwellings, values, sales, points):
     """Summit's parcel file has more values than headings after the notes columns, so ZIP and city are read
     from where they actually sit (under the USER2 and UDATE1 headings)."""
@@ -864,7 +873,9 @@ def summit_rows(parcels, dwellings, values, sales, points):
             continue
         zipcode = p.get("USER2", "")
         street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF")) if x)
-        yield download_row("Summit", p["PARCEL"], p.get("ADRNO"), street, p.get("UDATE1"),
+        city = p.get("UDATE1", "").strip().upper()
+        city = SUMMIT_NAMES.get(city, city) or SUMMIT_ZIPS.get(zipcode, "")
+        yield download_row("Summit", p["PARCEL"], p.get("ADRNO"), street, city,
                            zipcode if re.fullmatch(r"\d{5}", zipcode) else "", p.get("LUC"),
                            worth.get(p["PARCEL"], (0, 0))[1], b[0], b[1], sold.get(p["PARCEL"]),
                            points.get(pin_key(p["PARCEL"])))
@@ -891,8 +902,8 @@ def stark_address(text) -> tuple[str, str, str, str]:
     if not m:
         return "", "", "", ""
     words = m.group(2).split()
-    take = 2 if len(words) > 3 and words[-2] in TWO_WORD_TOWNS else 1
-    if len(words) <= take:
+    take = 2 if len(words) > 2 and words[-2] in TWO_WORD_TOWNS else 1
+    if len(words) <= take or words[-1] in TWO_WORD_TOWNS:
         return "", "", "", ""
     return m.group(1), " ".join(words[:-take]), " ".join(words[-take:]), m.group(3)
 

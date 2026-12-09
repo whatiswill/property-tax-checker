@@ -361,6 +361,8 @@ MIN_WITH_SIZE = 0.6  # publish a county only if most houses have size and year b
 SIZE_NOTES = {
     "delaware-oh": "Delaware County values here are the county's proposed 2026 values until its final 2026 roll is posted. "
                    "Check the number against the county's notice.",
+    "summit-oh": "Summit County values here come from the county's December 2026 appraisal file, after its 2026 "
+                 "reappraisal. Check the number against the county's notice.",
     "cuyahoga-oh": "Cuyahoga County publishes each home's age rather than the year it was built, "
                    "so the year shown can be off by one.",
     "hamilton-oh": "Hamilton County's public file can show last year's value until the county posts its 2026 update "

@@ -339,6 +339,7 @@ def test_summit_and_stark_rows():
     assert (r["EMV_TOTAL"], r["FIN_SQ_FT"], r["YEAR_BUILT"], r["SALE_DATE"], r["SALE_VALUE"]) == (120000, 1040, 1965, "2004-05-10", 92000)
     assert fetch_parcels.stark_address(" 2558 PROSPECT ST NE CANTON OH 44721 ") == ("2558", "PROSPECT ST NE", "CANTON", "44721")
     assert fetch_parcels.stark_address("100 MAIN ST N NORTH CANTON OH 44720")[2] == "NORTH CANTON"
+    assert fetch_parcels.stark_address("9 BROADWAY EAST SPARTA OH 44626")[1:3] == ("BROADWAY", "EAST SPARTA")
     rows = [r for r in fetch_parcels.stark_rows(
         [{"PARCEL_ID": "10000016", "ROLL_TYPE": "RP_OH", "SITUS_ADDRESS": " 12 OAK AVE NW CANTON OH 44708 ",
           "USE_CODE": "510", "APPR_TOTAL_VAL": "80100"}],
