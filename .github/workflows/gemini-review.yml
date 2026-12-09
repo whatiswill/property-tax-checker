@@ -1,0 +1,31 @@
+name: gemini-review
+# Design review from Gemini. Put screenshots and request.txt in mockups/review/ on a claude/* branch;
+# the review is saved to mockups/review/gemini-review.md on the same branch. Never touches site/.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [mockups/review/request.txt]
+permissions:
+  contents: write
+concurrency: gemini-review-${{ github.ref }}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ask Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python .github/scripts/gemini_review.py mockups/review
+      - name: Save review to this branch
+        run: |
+          git config user.name "gemini-review"
+          git config user.email "actions@users.noreply.github.com"
+          git add mockups/review/gemini-review.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Gemini review [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

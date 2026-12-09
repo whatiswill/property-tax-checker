@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Is my home over-assessed? | Fair Assessment Check</title>
 <meta name="description" content="Free check for Minnesota homeowners: compare your county assessed value with similar homes nearby, using the county's own public numbers.">
-<meta name="theme-color" content="#0f2c4c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2c4c'/%3E%3Cpath d='M8 15.5 16 9l8 6.5V24H8z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='m12.5 18.5 2.6 2.6 4.8-5' fill='none' stroke='%2363d0a6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#26282c">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta property="og:title" content="Is your home valued too high? | Fair Assessment Check">
+<meta property="og:description" content="Free check for Minnesota homeowners: compare your county value with similar homes nearby, using public county records.">
+<meta property="og:image" content="https://fairassessmentcheck.com/brand/share.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +22,7 @@
 :root{color-scheme:light;
  --bg:#ffffff;--tint:#f5f7fa;--card:#ffffff;--ink:#0f1c2b;--body:#334155;--mute:#64748b;--line:#e2e8f0;
  --navy:#0f2c4c;--navy2:#163b63;--brand:#1d5bd6;--brand-d:#1748ad;--brand-soft:#eaf1fd;
- --over:#c2410c;--over-soft:#fff3ec;--some:#b45309;--some-soft:#fff8eb;--ok:#15803d;--ok-soft:#ecf8f0;--dot:#94a8c4;
+ --over:#b91c1c;--over-soft:#fff3ec;--some:#b45309;--some-soft:#fff8eb;--ok:#15803d;--ok-soft:#ecf8f0;--dot:#94a8c4;
  --r:12px;--shadow:0 1px 2px rgb(15 28 43/.06),0 8px 24px rgb(15 28 43/.08)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
@@ -37,7 +43,7 @@ h3{font-size:17px;line-height:1.3;font-weight:600}
 .nav{background:var(--navy);color:#fff}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:-.01em}
-.logo svg{width:28px;height:28px;flex:none}
+.logo svg{width:42px;height:36px;flex:none}
 .nav nav{display:flex;gap:22px;font-size:14px}.nav nav a{color:#c8d6e8;text-decoration:none}.nav nav a:hover{color:#fff}
 
 /* Hero */
@@ -193,7 +199,6 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
  .other form{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;align-items:end}
  .inline-signup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:22px 26px}
  .inline-signup form{grid-template-columns:minmax(0,1fr) auto}
- .nums{grid-template-columns:repeat(4,minmax(0,1fr))}
  .steps3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
  .signup form{grid-template-columns:minmax(0,1fr) auto}
  .signup{padding:36px 40px}
@@ -217,32 +222,114 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:no-preference){#result .card{animation:rise .35s ease-out}@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}}
 .buy{display:grid;gap:14px;align-items:center;margin:0 22px 22px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--brand-soft)}.buy[hidden]{display:none}.buy p{margin:6px 0 0}.buy .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}.buy .btn:hover{background:var(--brand-d);color:#fff}@media(min-width:720px){.buy{grid-template-columns:minmax(0,1fr) auto}}
+
+/* Dec 9 pass: plain-words headline on the result, calmer coverage line, tighter phone layout */
+.headline{margin:10px 0 0;font-size:19px;line-height:1.35;font-weight:600;color:var(--ink);text-wrap:balance}
+.bigfig{margin-top:16px;padding:14px 16px;border-radius:12px;border-left:4px solid var(--ok);background:var(--ok-soft)}
+.bigfig b{display:block;font-size:clamp(30px,8vw,38px);line-height:1.1;font-weight:700;color:var(--ok);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bigfig span{display:block;font-weight:600;color:var(--ink);margin-top:2px}.bigfig em{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:4px}
+.bigfig.hi{border-color:var(--over);background:var(--over-soft)}.bigfig.hi b{color:var(--over)}
+.v-some .bigfig.hi{border-color:var(--some);background:var(--some-soft)}.v-some .bigfig.hi b{color:var(--some)}
+.nums{margin-top:12px}
+.askcard .mode{display:block;position:relative;padding-left:18px}.askcard .mode::before{position:absolute;left:0;top:0}
+.sample{display:none}
+@media(min-width:960px){
+ .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;text-align:left}
+ .hero .lede{margin-inline:0}.hero .checks{justify-content:flex-start}
+ .sample{display:block;background:#fff;color:var(--body);border-radius:16px;padding:22px 24px;box-shadow:0 20px 50px rgb(0 0 0/.25);transform:rotate(.6deg)}
+ .sample .s-h{margin:0 0 8px;font-size:20px;line-height:1.3;font-weight:700;color:var(--ink);text-wrap:balance}
+ .sample svg{width:100%;height:auto;display:block;font-family:Inter,system-ui,sans-serif}
+ .s-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;border-top:1px solid var(--line);padding-top:14px}
+ .s-row .badge{margin:0;font-size:14px;padding:5px 12px}.s-gap{font-size:14px;color:var(--mute)}.s-gap b{color:var(--over);font-size:18px}
+}
+.lede .short{display:none}@media(max-width:719px){.lede .short{display:inline}}
+.cov{display:inline}.cov summary{display:inline;cursor:pointer;color:var(--brand);text-decoration:underline;text-underline-offset:3px;margin-left:4px;list-style:none}
+.cov summary::-webkit-details-marker{display:none}.cov[open] summary{display:none}.cov p{display:inline;margin:0 0 0 4px}
+.sizenote{margin:0;padding:12px 22px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:719px){
+ .hero{padding:26px 0 80px}.hero .eyebrow{margin-bottom:12px;font-size:12px;padding:4px 10px}
+ .hero .lede{font-size:17px;margin-top:10px}.lede .long{display:none}
+ .hero .checks{display:none}.hero{padding-bottom:84px}
+ .checks{margin-top:14px;gap:6px 16px;font-size:13px}.checks svg{width:16px;height:16px}
+ .askcard{padding:18px;margin-top:-60px}.askcard .lead{margin-bottom:12px}
+ .askfoot{margin-top:14px;padding-top:12px}
+ .stack tr{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
+ .stack td:nth-child(7){order:1}.stack td:nth-child(4),.stack td:nth-child(5),.stack td:nth-child(6){order:2}
+ .stack td{padding-inline-start:0;display:block}.stack td::before{float:none;display:block;width:auto;margin:0;font-size:12px;line-height:1.3}
+ .stack td:first-child{grid-column:1/-1}.stack td.n{white-space:normal}
+ .stack tr.you{background:var(--brand-soft)}.stack tr.you td{background:none}
+ .actions{display:grid;grid-template-columns:1fr 1fr}.actions #againBtn{grid-column:1/-1}
+ .headline{font-size:18px}
+}
+
+/* Brand: charcoal and coral (logo K). Buttons are charcoal so the warm result colors keep their meaning. */
+:root{--navy:#26282c;--navy2:#34373c;--brand:#26282c;--brand-d:#000;--brand-soft:#f4f4f5;--coral:#ef4b3f;--coral-soft:#fdeeec}
+a{color:#b8352c}a:hover{color:#8f2921}.linkbtn{color:#b8352c}.linkbtn:hover{color:#8f2921}
+.hero{background:linear-gradient(180deg,#26282c 0,#34373c 100%)}footer{background:#1c1d20}
+.lede,.nav nav a,.signup p{color:#d4d6da}.signup .note,footer{color:#a9acb2}
+.hero .eyebrow{background:rgb(255 255 255/.08);color:#ffb4ad}.checks svg{color:#ff8a80}
+input:focus,select:focus{border-color:#26282c;box-shadow:0 0 0 4px rgb(239 75 63/.18)}
+:focus-visible{outline-color:#ff9c94}
+.steps3 li::before{background:var(--coral)}.steps3 .ic{color:var(--coral)}
+.sug li[aria-selected=true],.sug li:hover{background:var(--coral-soft)}
+.inline-signup{background:#f6f6f7;border-color:#e4e4e7}
+.verdict{border-top-color:var(--coral)}
+@media(max-width:719px){.hero{background:linear-gradient(180deg,#f7f3f2 0,#fbfaf9 100%)}.hero .eyebrow{background:#fff;color:#b8352c;border:1px solid #f3d6d2}}
+
+/* Third color: deep teal for links, steps and focus. Coral stays the brand mark; orange/red stay for "looks high". */
+:root{--teal:#0e7490;--teal-d:#0b5d74;--teal-soft:#e6f4f7}
+:root{--brand:#0e7490;--brand-d:#0b5d74;--brand-soft:#e6f4f7}.cov summary{color:var(--teal)}
+.nav .wrap{height:72px}.logo{font-size:18px;gap:12px}
+a,.linkbtn{color:var(--teal)}a:hover,.linkbtn:hover{color:var(--teal-d)}
+.steps3 li::before{background:var(--teal)}.steps3 .ic{color:var(--teal)}
+ol.steps li::before{background:var(--teal)}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgb(14 116 144/.18)}:focus-visible{outline-color:#5fb7cc}
+.sug li[aria-selected=true],.sug li:hover{background:var(--teal-soft)}
+.inline-signup{background:var(--teal-soft);border-color:#c5e4ec}
+.signup{background:linear-gradient(135deg,#0e7490,#0b5d74)}.signup button{color:var(--teal-d)}
+.hero .eyebrow{color:#7fd3e6}.checks svg{color:#7fd3e6}
+tr.you td,.stack tr.you{background:var(--teal-soft)}
+.verdict{border-top-color:var(--teal)}
+@media(max-width:719px){.hero{background:linear-gradient(180deg,#eef7f9 0,#f8fbfc 100%)}.hero .eyebrow{color:var(--teal);border-color:#c5e4ec}.hero .checks svg{color:var(--teal)}}
+
+/* Gemini review fixes: brick red for "looks high" so it doesn't blur with the coral logo; roomier home list on phones */
+:root{--over:#b91c1c;--over-soft:#fef2f2}
+@media(max-width:719px){form.ask{gap:16px}.stack td::before{font-size:13px}.stack td{padding:4px 0}.stack tr{padding:14px}.stack tbody tr:nth-child(even):not(.you){background:#fafafa}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".1"/><path d="M8 15.5 16 9l8 6.5V24H8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.5 18.5 2.6 2.6 4.8-5" fill="none" stroke="#63d0a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="mark" viewBox="0 0 32 28"><path d="M3.5 12.5 16 3.5l12.5 9" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 17v7M25 17v7" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/><path d="M16 17v7" stroke="#ff5a4e" stroke-width="4.2" stroke-linecap="round"/></symbol>
  <symbol id="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" fill-opacity=".18"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
  <symbol id="i-homes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21V11l5-4 5 4v10z"/><path d="M12 21V8.5L17 4.5l5 4V21z"/><path d="M1 21h22M6 21v-4h2v4M16 21v-4h2v4"/></symbol>
  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="4.5" y="12" width="3.2" height="9" rx=".6"/><rect x="10.4" y="8" width="3.2" height="13" rx=".6"/><rect x="16.3" y="4" width="3.2" height="17" rx=".6" fill="currentColor" fill-opacity=".2"/></symbol>
+ <symbol id="i-search" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></symbol>
  <symbol id="i-print" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.5 7V2.5h9V7M5.5 14.5h-3V7h15v7.5h-3"/><path d="M5.5 11.5h9v6h-9z"/></symbol>
  <symbol id="i-share" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5V2.5M6.5 5.5 10 2l3.5 3.5M4.5 9.5v8h11v-8"/></symbol>
 </defs></svg>
 
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#top"><svg><use href="#mark"/></svg>Fair Assessment Check</a>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
   <nav aria-label="Page"><a href="#how">How it works</a><a href="#next">What to do</a><a href="#faq">Questions</a><a href="#remind">Reminders</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
+  <div class="hero-copy">
   <span class="eyebrow">For Minnesota homeowners · Free</span>
   <h1>Is your home valued too high?</h1>
-  <p class="lede">Your county puts a value on your home every year, and your property tax follows it. See how your value compares with similar homes near you, using the county's own public numbers.</p>
+  <p class="lede"><span class="long">Your county puts a value on your home every year, and your property tax follows it. See how your county value compares with similar homes near you, using the county's own public numbers.</span><span class="short">Compare your county value with similar homes nearby. Free, from public county records.</span></p>
   <ul class="checks">
     <li><svg><use href="#tick"/></svg>County public records</li>
     <li><svg><use href="#tick"/></svg>No sign-up needed</li>
     <li><svg><use href="#tick"/></svg>About ten seconds</li>
   </ul>
+  </div>
+  <aside class="sample" aria-label="Example result">
+    <p class="kicker">Example result</p>
+    <p class="s-h">Valued higher per sq ft than 84% of similar homes nearby</p>
+    <svg viewBox="0 0 340 92" aria-hidden="true"><line x1="16" x2="324" y1="44" y2="44" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="40" r="5" fill="#94a8c4"/><circle cx="52" cy="48" r="5" fill="#94a8c4"/><circle cx="70" cy="32" r="5" fill="#94a8c4"/><circle cx="86" cy="44" r="5" fill="#94a8c4"/><circle cx="104" cy="52" r="5" fill="#94a8c4"/><circle cx="118" cy="36" r="5" fill="#94a8c4"/><circle cx="134" cy="46" r="5" fill="#94a8c4"/><circle cx="150" cy="40" r="5" fill="#94a8c4"/><circle cx="162" cy="54" r="5" fill="#94a8c4"/><circle cx="178" cy="32" r="5" fill="#94a8c4"/><circle cx="192" cy="44" r="5" fill="#94a8c4"/><circle cx="208" cy="50" r="5" fill="#94a8c4"/><circle cx="224" cy="38" r="5" fill="#94a8c4"/><circle cx="240" cy="46" r="5" fill="#94a8c4"/><circle cx="258" cy="40" r="5" fill="#94a8c4"/><circle cx="276" cy="52" r="5" fill="#94a8c4"/><line x1="150" x2="150" y1="14" y2="74" stroke="#64748b" stroke-dasharray="3 4"/><text x="150" y="90" text-anchor="middle" font-size="12" fill="#64748b">typical</text><circle cx="300" cy="44" r="10" fill="#b91c1c" stroke="#fff" stroke-width="3"/><text x="300" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">You</text></svg>
+    <div class="s-row"><span class="badge over"><span class="dot"></span>Take a closer look</span><span class="s-gap"><b>$53,900</b> above typical</span></div>
+  </aside>
 </div></section>
 
 <main>
@@ -261,7 +348,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
     </form>
     <div class="err" id="err" role="alert"></div>
     <div class="askfoot">
-      <p class="mode" id="mode">Loading county data…</p>
+      <div class="mode"><span id="mode">Loading county data…</span><details class="cov" id="covWrap" hidden><summary>See which</summary><p id="covList"></p></details></div>
       <button type="button" class="linkbtn" id="otherBtn" aria-expanded="false" aria-controls="other">My county isn't listed</button>
     </div>
     <div class="other" id="other" hidden>
@@ -281,7 +368,6 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
   <div class="card">
     <div class="top">
       <div class="verdict" id="verdict"></div>
-      <p class="fine" id="sizenote" hidden></p>
       <div class="stripbox">
         <h2>Your home among similar homes</h2>
         <div class="fig"><svg id="strip" role="img" aria-label="County value per square foot of similar homes, your home marked"></svg></div>
@@ -289,6 +375,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
       </div>
     </div>
     <p class="why" id="why"></p>
+    <p class="sizenote" id="sizenote" hidden></p>
     <div class="buy" id="buy" hidden>
       <div><h3>Ask your county for a second look, with your numbers ready</h3>
       <p>A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.</p>
@@ -296,8 +383,9 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
       <a class="btn" id="buyBtn" href="#">Get my packet</a>
     </div>
     <div class="actions">
-      <button type="button" class="ghost" id="printBtn"><svg aria-hidden="true"><use href="#i-print"/></svg>Print or save</button>
-      <button type="button" class="ghost" id="shareBtn"><svg aria-hidden="true"><use href="#i-share"/></svg><span id="shareTxt">Share this result</span></button>
+      <button type="button" class="ghost" id="printBtn"><svg aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+      <button type="button" class="ghost" id="shareBtn"><svg aria-hidden="true"><use href="#i-share"/></svg><span id="shareTxt">Share</span></button>
+      <button type="button" class="ghost" id="againBtn"><svg aria-hidden="true"><use href="#i-search"/></svg>Check another home</button>
     </div>
   </div>
   <div class="inline-signup">
@@ -358,7 +446,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 </main>
 
 <footer><div class="wrap">
-  <a class="logo" href="#top"><svg><use href="#mark"/></svg>Fair Assessment Check</a>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
   <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, a Minnesota attorney or licensed appraiser can give you an opinion on your home's value.</p>
   <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota county public parcel records.</p>
 </div></footer>
@@ -395,7 +483,8 @@ async function loadIndex(){
     /* A county marked partial covers only the cities listed, and one with "except" leaves those cities out, so both stay in the "not listed" choices. */
     const names=index.counties.map(c=>c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>!c.partial&&!c.except).map(c=>c.name);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    $('mode').textContent=`Covers ${names.slice(0,-1).join(', ')} and ${names[names.length-1]} counties. Updated ${when}.`;
+    $('mode').textContent=`${index.counties.length} Minnesota counties, updated ${when}.`;
+    $('covList').textContent=`${names.slice(0,-1).join(', ')} and ${names[names.length-1]}.`;$('covWrap').hidden=false;
     $('otherCounty').insertAdjacentHTML('beforeend',MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join(''));
   }catch{
     $('mode').textContent='County data did not load.';
@@ -494,14 +583,15 @@ const FIRST=5;
 function render(you,r,m){
   last=r;lastHome={...m,addr:you.addr};
   const note=((index&&index.counties.find(c=>c.name===m.county))||{}).size_note;$('sizenote').hidden=!note;$('sizenote').textContent=note||'';
-  const words={over:'Worth a closer look',some:'A little on the high side',fine:'Looks in line'};
-  const yearly=Math.max(r.gap,0)*r.rate;
+  const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
+  const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
    <div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
-   <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(r.typical)}</b><span>If valued like the typical similar home</span></div>
-   <div><b>${r.gap>0?money(r.gap):'$0'}</b><span>Difference</span></div><div><b>${yearly>=1?'about '+money(yearly):'$0'}</b><span>Rough tax difference a year</span></div></div>`;
+   <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`Valued higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
+   <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+' a year in property tax':'Little or no tax difference'}</em>`:''}</div>
+   <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`;
   const higher=Math.round(r.pct*100);
-  $('legend').textContent=r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
+  $('legend').textContent=r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
   $('why').textContent=r.verdict==='fine'?`Your home is valued at or below most similar homes nearby (higher than ${higher}% of them). An appeal is unlikely to lower it.`
    :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review.`;
   const rows=[you,...r.comps];
@@ -540,9 +630,12 @@ $('otherBtn').addEventListener('click',()=>toggleOther());
 $('err').addEventListener('click',e=>{if(e.target.id==='errOther')toggleOther(true)});
 
 /* Print and share */
+$('againBtn').addEventListener('click',()=>{$('addr').value='';picked=null;history.replaceState(null,'',location.pathname);$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('addr').focus({preventScroll:true}),350)});
+/* On a phone the keyboard covers half the screen: lift the search box to the top so the matches show above it. */
+$('addr').addEventListener('focus',()=>{if(innerWidth<720)setTimeout(()=>{const y=$('addr').getBoundingClientRect().top+scrollY-70;if(Math.abs(y-scrollY)>40)scrollTo({top:y,behavior:'smooth'})},250)});
 $('printBtn').addEventListener('click',()=>{$('comps').classList.add('all');window.print()});
 $('shareBtn').addEventListener('click',async()=>{
-  const url=location.href,t=$('shareTxt'),done=msg=>{t.textContent=msg;setTimeout(()=>t.textContent='Share this result',2500)};
+  const url=location.href,t=$('shareTxt'),done=msg=>{t.textContent=msg;setTimeout(()=>t.textContent='Share',2500)};
   try{
     if(navigator.share){await navigator.share({title:'Fair Assessment Check',text:'County value compared with similar homes nearby',url})}
     else{await navigator.clipboard.writeText(url);done('Link copied')}
