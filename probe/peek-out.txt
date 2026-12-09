@@ -2,6 +2,12 @@
 ===== https://www.knoxcountyauditor.org/cama-download
  status 200 text/html; charset=utf-8 None
   page: Knox County Auditor - Knox County Auditor&#x27;s Office
+  script: /PTSTheme/js/bootstrap.min.js?v=myVq7pDJoUUnBMcHOOhbupPKt7TS3QxSWcdl929Vhl0
+  script: /PTSTheme/js/jquery.min.js?v=T-aPohYXbm0fRYDpJLr-zJ9RmYTswGsahAoIsNiMld4
+  script: /PTSTheme/js/kendo.all.min.js?v=6uZGQYKazqUdTXy2Y2eDosNPKyyq8-Rfh0FmEifI7os
+  script: /PTSTheme/js/slick.min.js?v=4aUsCgb6n2XgFbAufsRj_WISEanSrkS2ZgWXkA6Sf7s
+  script: /PTSTheme/js/theme.js?v=biAFogdkNK1lhIyemYKu4XnDJ_nOQwh7-_xgM8BN35Y
+  script: /PTSTheme/telerik-license.js?v=0B3RG6dtymQR-STQNKYlHcOV2azZurd7apEssbKLXag
   link: / | 
   link: /agricultural-district | Agricultural District
   link: /board-of-revision | Board of Revision
@@ -56,51 +62,3 @@
   link: mailto:auditor@knoxcounty.oh.gov | auditor@knoxcounty.oh.gov
   link: /Login | o
   link: http://www.issgweb.com | ISSG Inc
-
-===== https://www.muskingumcountyauditor.org/api/Document/PublicRecordsXML.zip
- FAILED <HTTPError 500: 'Internal Server Error'>
-
-===== https://www.muskingumcountyauditor.org/api/Document/PublicRecordsRequest.zip
- FAILED <HTTPError 500: 'Internal Server Error'>
-
-===== https://www.muskingumcountyauditor.org/api/Document/PublicRecordsExtract.zip
- status 200 application/x-zip-compressed None
- in zip: County.xlsx 4112
- sheet Sheet 1 2 rows
-  columns: Extract ID | County Number | County Name | Auditor Name | Treasurer Name | Current Parcel Tax Year | Current ManufacturedHome Tax Year | Current PublicUtility Tax Year | Date | Parcel First Half Close | Parcel Second Half Close | ManufacturedHome First Half Close | ManufacturedHome Second Half Close
-  row: {"Extract ID": 14642, "County Number": 60, "County Name": "(hidden)", "Auditor Name": "(hidden)", "Treasurer Name": "(hidden)", "Current Parcel Tax Year": 2025, "Current ManufacturedHome Tax Year": 2026, "Current PublicUtility Tax Year": 2025, "Date": "12/8/2026 10:00:18 PM", "Parcel First Half Close": "2/20/2026 12:00:00 AM", "Parcel Second Half Close": "7/29/2026 12:00:00 AM", "ManufacturedHome First Half Close": "2/20/2026 12:00:00 AM", "ManufacturedHome Second Half Close": "7/29/2026 12:00:00 AM"}
-  row: {}
-  row: {}
- in zip: File Layout.xlsx 40594
- sheet Sheet 1 1648 rows
-  columns: File Name | Field Name | Field Type | Description
-  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "bigint", "Description": "The unique identifier of the extract"}
-  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "tinyint", "Description": "County Number"}
-  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "varchar", "Description": "County Name"}
- in zip: ManufacturedHome Appraisal.xlsx 312536
- sheet Sheet 1 5220 rows
-  columns: Extract ID | Property ID | Registration Number | Registration Number U | Tax Year | Land Use Code | Land Use | Class | Neighborhood Code | Neighborhood | Has Homestead | Has Owner Occupancy | Total Appraised Improvement | Has Exemption
-  row: {"Extract ID": 14642, "Property ID": 74201, "Registration Number": 4, "Registration Number U": "4", "Tax Year": 2025, "Land Use Code": 1, "Land Use": "1-LIKE REAL", "Class": "Manufactured Homes", "Neighborhood Code": 41600, "Neighborhood": "41600-FALLS TWP", "Has Homestead": "NO", "Has Owner Occupancy": "(hidden)", "Total Appraised Improvement": 0, "Has Exemption": "NO"}
-  row: {"Extract ID": 14642, "Property ID": 74208, "Registration Number": 11, "Registration Number U": "11", "Tax Year": 2025, "Land Use Code": 1, "Land Use": "1-LIKE REAL", "Class": "Manufactured Homes", "Neighborhood Code": 41600, "Neighborhood": "41600-FALLS TWP", "Has Homestead": "NO", "Has Owner Occupancy": "(hidden)", "Total Appraised Improvement": 0, "Has Exemption": "NO"}
-  row: {"Extract ID": 14642, "Property ID": 74200, "Registration Number": 3, "Registration Number U": "3", "Tax Year": 2025, "Land Use Code": 1, "Land Use": "1-LIKE REAL", "Class": "Manufactured Homes", "Neighborhood Code": 41600, "Neighborhood": "41600-FALLS TWP", "Has Homestead": "NO", "Has Owner Occupancy": "(hidden)", "Total Appraised Improvement": 0, "Has Exemption": "NO"}
- in zip: ManufacturedHome Characteristic.xlsx 261825
- sheet Sheet 1 8874 rows
-  columns: Extract ID | Property ID | Registration Number | Registration Number U | Tax Year | Type | Characteristic
-  row: {"Extract ID": 14642, "Property ID": 74392, "Registration Number": 196, "Registration Number U": "196", "Tax Year": 2025, "Type": "Neighborhood", "Characteristic": "Electricity"}
-  row: {"Extract ID": 14642, "Property ID": 74392, "Registration Number": 196, "Registration Number U": "196", "Tax Year": 2025, "Type": "Public Utilities", "Characteristic": "STREET LEVEL"}
-  row: {"Extract ID": 14642, "Property ID": 74392, "Registration Number": 196, "Registration Number U": "196", "Tax Year": 2025, "Type": "Public Utilities", "Characteristic": "FLAT"}
- in zip: ManufacturedHome Delinquent List.xlsx 68861
- sheet Sheet 1 1007 rows
-  columns: Extract ID | Property ID | Registration Number | Registration Number U | Tax Year | District Code | District Name | School District | Polsub Type | Polsub Code | Polsub Name | Owner Name | Amount
-  row: {"Extract ID": 14642, "Property ID": 74213, "Registration Number": 16, "Registration Number U": "16", "Tax Year": 2025, "District Code": 51, "District Name": "(hidden)", "School District": "EAST MUSKINGUM LSD", "Polsub Type": "(hidden)", "Polsub Code": "(hidden)", "Polsub Name": "(hidden)", "Owner Name": "(hidden)", "Amount": 276.73}
-  row: {"Extract ID": 14642, "Property ID": 74226, "Registration Number": 29, "Registration Number U": "29", "Tax Year": 2025, "District Code": 66, "District Name": "(hidden)", "School District": "EAST MUSKINGUM LSD", "Polsub Type": "(hidden)", "Polsub Code": "(hidden)", "Polsub Name": "(hidden)", "Owner Name": "(hidden)", "Amount": 1334.77}
-  row: {"Extract ID": 14642, "Property ID": 74226, "Registration Number": 29, "Registration Number U": "29", "Tax Year": 2025, "District Code": 66, "District Name": "(hidden)", "School District": "EAST MUSKINGUM LSD", "Polsub Type": "(hidden)", "Polsub Code": "(hidden)", "Polsub Name": "(hidden)", "Owner Name": "(hidden)", "Amount": 1334.77}
- in zip: ManufacturedHome Distribution.xlsx 7027087
- sheet Sheet 1 83576 rows
-  columns: Extract ID | Property ID | Registration Number | Registration Number U | Tax Year | Assessment Type | Group | Group Order | District Code | District | Class | Land Use Code | Land Use | Polsub Name | Levy Year | Levy Name | Tax Rate | Effective Rate | Amount | Prior Tax Rate | Prior Effective Rate | Prior Amount
-  row: {"Extract ID": 14642, "Property ID": 74198, "Registration Number": 1, "Registration Number U": "1", "Tax Year": 2025, "Assessment Type": "Property Taxes", "Group": "COUNTY", "Group Order": 1, "District Code": 70, "District": "70-WASHINGTON TWP TRI VALLEY SD", "Class": "Manufactured Homes", "Land Use Code": 1, "Land Use": "1-LIKE REAL", "Polsub Name": "(hidden)", "Levy Year": "", "Levy Name": "(hidden)", "Tax Rate": 2.15, "Effective Rate": 2.15, "Amount": 2.84, "Prior Tax Rate": 2.15, "Prior Effective Rate": 2.15, "Prior Amount": 2.84}
-  row: {"Extract ID": 14642, "Property ID": 74198, "Registration Number": 1, "Registration Number U": "1", "Tax Year": 2025, "Assessment Type": "Property Taxes", "Group": "COUNTY", "Group Order": 1, "District Code": 70, "District": "70-WASHINGTON TWP TRI VALLEY SD", "Class": "Manufactured Homes", "Land Use Code": 1, "Land Use": "1-LIKE REAL", "Polsub Name": "(hidden)", "Levy Year": 1994, "Levy Name": "(hidden)", "Tax Rate": 0.5, "Effective Rate": 0.136553, "Amount": 0.18, "Prior Tax Rate": 0.5, "Prior Effective Rate": 0.136305, "Prior Amount": 0.18}
-  row: {"Extract ID": 14642, "Property ID": 74198, "Registration Number": 1, "Registration Number U": "1", "Tax Year": 2025, "Assessment Type": "Property Taxes", "Group": "COUNTY", "Group Order": 1, "District Code": 70, "District": "70-WASHINGTON TWP TRI VALLEY SD", "Class": "Manufactured Homes", "Land Use Code": 1, "Land Use": "1-LIKE REAL", "Polsub Name": "(hidden)", "Levy Year": 1994, "Levy Name": "(hidden)", "Tax Rate": 2, "Effective Rate": 0.546212, "Amount": 0.72, "Prior Tax Rate": 2, "Prior Effective Rate": 0.545222, "Prior Amount": 0.72}
-
-===== https://www.muskingumcountyauditor.org/api/Document/ExtractXML.zip
- FAILED <HTTPError 500: 'Internal Server Error'>
