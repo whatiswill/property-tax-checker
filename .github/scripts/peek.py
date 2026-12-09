@@ -208,6 +208,11 @@ for url in open(sys.argv[1]).read().split():
     if url == "ohio-auditor-contacts":
         auditor_contacts()
         continue
+    if url == "value-years":
+        import subprocess
+        sys.stdout.flush()
+        subprocess.run([sys.executable, ".github/scripts/value_years.py"])
+        continue
     if url == "ohio-county-sites":
         county_sites()
         continue
