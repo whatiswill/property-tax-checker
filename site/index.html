@@ -514,8 +514,8 @@ const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))|
 const countyLabel=(countySlug,name)=>`${name} County${stateOf(countySlug)==='OH'?', OH':''}`;
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
 const ohSteps=(county,site,how,deadline,window)=>`
-      <li><b>Check your home's record first.</b> Look your home up on the <a href="${site}">${county} County Auditor's site</a> and check the size, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
-      <li><b>File a free complaint by ${deadline}.</b> The ${county} County Board of Revision takes complaints about 2026 values (form DTE 1) ${window}. You give your own opinion of your home's value. <a href="${how}">How to file</a>.</li>
+      <li><b>Check your home's record first.</b> Look your home up on the ${site?`<a href="${site}">${county} County Auditor's site</a>`:`${county} County Auditor's website`} and check the size, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
+      <li><b>File a free complaint by ${deadline}.</b> The ${county} County Board of Revision takes complaints about 2026 values (form DTE 1) ${window}. You give your own opinion of your home's value. ${how?`<a href="${how}">How to file</a>.`:`The ${county} County Auditor's website has the form and filing instructions.`}</li>
       <li><b>Bring evidence the board can use.</b> The board decides your home's market value as of January 1, 2026. Recent sales of similar homes, an appraisal, or photos and repair estimates carry the most weight. A comparison with homes that haven't sold is usually not enough on its own, so use the sales in the list above as your starting point.</li>
       <li><b>Make it count.</b> Ohio generally allows one complaint per home until the next county-wide update, unless something changes, such as a sale or damage. If you disagree with the board's decision, its letter explains how to appeal.</li>`;
 const OH_STEPS={
@@ -524,13 +524,14 @@ const OH_STEPS={
 let mnSteps=null;
 function setSteps(countySlug){
   const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
-  st.innerHTML=OH_STEPS[countySlug]||mnSteps;
-  $('stepsNote').textContent=OH_STEPS[countySlug]?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+  const oh=stateOf(countySlug)==='OH',c=index&&index.counties.find(x=>x.slug===countySlug);
+  st.innerHTML=OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
+  $('stepsNote').textContent=oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
 function setReview(countySlug,countyName){
-  setSteps(countySlug);if(OH_STEPS[countySlug])return;
+  setSteps(countySlug);if(stateOf(countySlug)==='OH')return;
   const r=REVIEW[countySlug];
   $('review').innerHTML=r?`<b>Ask the county for a free review.</b> ${esc(r[0])} takes questions and appeals on its <a href="${r[1]}">review page</a>. Bring the similar homes above.`
    :`<b>Ask your assessor for a free review.</b> The office named on your ${esc(countyName)} County valuation notice will look again, free. Bring the similar homes above.`;

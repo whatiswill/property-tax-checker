@@ -288,3 +288,34 @@ def test_hamilton_oh_rows():
     assert r["CTU_NAME"] == "Cincinnati (Mt Washington)" and r["FIN_SQ_FT"] == 1643 and r["SALE_DATE"] == "2005-12-01"
     assert fetch_parcels.ohio_place("NORWOOD CORP-NORWOOD CSD", None) == "Norwood"
     assert build_data.county_name("hamilton-oh") == ("Hamilton", "OH")
+
+
+def test_ohio_layer_rows():
+    lick = list(fetch_parcels.licking_rows([{"Parcel": "010-017838-05.003", "SiteAddress": "10838 SMOKE RD SW",
+        "SitePostalCity": "ETNA", "SitePostalZip": "43062", "LUC": 511, "MarketTotalValue": 367100, "LivingAreaSqFt": 1770,
+        "YearBuilt": 1987, "T1Date": 1660622400000, "T1SaleAmount": 0, "T1Valid": "N", "_pt": (-82.7, 39.9)}]))[0]
+    assert lick["ANUMBER"] == "10838" and lick["CTU_NAME"] == "Etna" and lick["SALE_VALUE"] is None and lick["LAT"] == 39.9
+    cuy = list(fetch_parcels.cuyahoga_rows([{"parcel_id": "00219048", "parcel_addr": "1451", "parcel_predir": "W",
+        "parcel_street": "77", "parcel_suffix": "ST", "parcel_city": "CLEVELAND", "parcel_zip": 44102, "tax_luc": "5100",
+        "tax_market_total": 126600, "net_tax_total": 2905.92, "total_res_liv_area": 1400, "max_age": 106,
+        "res_bldg_count": 1, "cur_tax_year": 2026, "last_transfer_date": 555739200000, "last_sales_amount": 7500}]))[0]
+    assert cuy["ST_NAME"] == "W 77 ST" and cuy["YEAR_BUILT"] == 1920 and cuy["SALE_DATE"] == "1987-08-12"
+    assert fetch_parcels.oh_kind("5500") == "condo" and fetch_parcels.oh_kind(401) is None
+    dela = list(fetch_parcels.delaware_rows(
+        [{"PARCEL_NO": "31723009051000", "FullAddress": "5210 TRALEE LN WESTERVILLE, OH 43082", "ClassCode": "510",
+          "CurrentValue": 560200, "ProposedValue": 610600, "FinishedLivingArea": 3422}],
+        [{"ADDR1": "5210 TRALEE LN", "ADDR2": "WESTERVILLE, OH 43082", "MARKET_TOT": 560200, "ANNUALTAX": 11000.5,
+          "YRBUILT": 2005, "SALE_DATE": 1280880000000, "SALE_AMNT": 329420, "SQFT": 3422}]))[0]
+    assert dela["EMV_TOTAL"] == 610600 and dela["YEAR_BUILT"] == 2005 and dela["CTU_NAME"] == "Westerville"
+    assert dela["ST_NAME"] == "TRALEE LN" and dela["SALE_VALUE"] == 329420
+    fair = list(fetch_parcels.fairfield_rows([
+        {"PARID": "1", "PADDR1": "6450 WINCHESTER RD NW", "MADDR1": "6450 WINCHESTER RD NW", "MZIP1": "43112", "MAPNUM": "1200",
+         "LUC": "511", "APPRVAL": 364690, "SFLA": 2012, "YRBLT": 1979},
+        {"PARID": "2", "PADDR1": "6460 WINCHESTER RD NW", "MADDR1": "PO BOX 9", "MZIP1": "90210", "MAPNUM": "1200",
+         "LUC": "510", "APPRVAL": 300000, "SFLA": 1800, "YRBLT": 1980}]))
+    assert [r["ZIP"] for r in fair] == ["43112", "43112"]
+    gr = list(fetch_parcels.greene_rows([{"Parcel_Number": "L35-0002-0005-0-0004-00", "Property_Address": "84 S EAST ST",
+        "Address_City": "BELLBROOK", "Address_ZipCode": "45305", "Land_Use_Code": "510", "Appraised_Total": 156790.0,
+        "Living_Area": 1200, "Year_Built": "1956", "Total_Taxes": 3717.67, "Sale_Date": 1118275200000, "Sale_Price": 103000.0,
+        "Valid_Sale": 1, "Card": 1}]))[0]
+    assert gr["YEAR_BUILT"] == 1956 and gr["TOTAL_TAX"] == 3717.67
