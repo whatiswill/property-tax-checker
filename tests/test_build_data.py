@@ -385,3 +385,18 @@ def test_ohio_tax_estimates():
             "yearBuilt": "1908", "netTax1H": 1425.27, "netTax2H": 1425.27, "saleDate": 1637539200000, "salePrice": 215000.0,
             "isValidSale": 1, "_pt": (-83.5, 40.3)}]) if r]
     assert rows[0]["ZIP"] == "43319" and rows[0]["TOTAL_TAX"] == 2850.54 and rows[0]["SALE_VALUE"] == 215000
+
+
+def test_fixed_width_and_xml_exports():
+    import io
+    import zipfile
+    layout = fetch_parcels.fixed_layout("File Name,Table Name,Column Name,Position,Length\nX.DAT,DWELDAT,PARID,1,5\n,DWELDAT,OWN1,6,4\n,DWELDAT,SFLA,10,4\n")
+    assert layout["DWELDAT"]["SFLA"] == (9, 4)
+    rows = list(fetch_parcels.fixed_rows(["A1   SMIT1500"], layout["DWELDAT"], ["PARID", "SFLA"]))
+    assert rows == [{"PARID": "A1", "SFLA": "1500"}]
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("Parcel Dwelling.xml", '<Parcel_Dwellings><Parcel_Dwelling Parcel_Number_U="1" Living_Area="1200"><Year_Built>1990</Year_Built>'
+                                           '<Owner_Name>X</Owner_Name></Parcel_Dwelling></Parcel_Dwellings>')
+    got = list(fetch_parcels.zip_xml(zipfile.ZipFile(buf), "Parcel Dwelling.xml", ["Parcel Number U", "Living Area", "Year Built"]))
+    assert got == [{"Parcel Number U": "1", "Living Area": "1200", "Year Built": "1990"}]
