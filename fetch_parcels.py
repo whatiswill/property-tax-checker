@@ -1057,8 +1057,6 @@ STANDALONE.update({"Summit OH": fetch_summit_oh, "Stark OH": fetch_stark_oh})
 
 # ---- Ohio auditor sites that post the same two download files (same layout in every county) -------------------
 SHARED_DOWNLOADS = {
-    "Ottawa OH": "auditor.co.ottawa.oh.us",
-    "Erie OH": "auditor.eriecounty.oh.gov",
     "Muskingum OH": "www.muskingumcountyauditor.org",
 }
 
@@ -1081,16 +1079,34 @@ def slash_date(text) -> str | None:
     return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m and int(m.group(3)) > 1950 else None
 
 
-def shared_rows(county: str, parcels, dwellings, points, locations=()):
-    """locations (the full export's address table) fills in homes whose short-file address has no city."""
+def district_place(text) -> str:
+    """'01-BYRD TWP-EASTERN LSD' -> 'Byrd Township'; 'GEORGETOWN VILLAGE-GEORGETOWN EVSD' -> 'Georgetown'.
+    Used where a county's files give no city: the taxing district names the township, village or city."""
+    parts = [x.strip() for x in str(text or "").upper().split("-") if x.strip()]
+    if parts and re.fullmatch(r"[A-Z]?\d+[A-Z]?", parts[0]):
+        parts = parts[1:]
+    if not parts:
+        return ""
+    words = re.sub(r"\b(\w+ )?(LSD|CSD|EVSD|EVS|EXVSD|JVSD|SD|LOCAL|SCHOOLS?)\b.*$", "", parts[0]).split() or parts[0].split()[:1]
+    township = any(w in ("TWP", "TWP.", "TOWNSHIP", "TP") for w in words)
+    words = [w for w in words if w not in ("TWP", "TWP.", "TOWNSHIP", "TP", "VILL", "VILL.", "VILLAGE", "VLG", "CORP", "CORP.", "CITY", "OF")]
+    return (" ".join(words).title() + (" Township" if township else "")).strip()
+
+
+def shared_rows(county: str, parcels, dwellings, points, locations=(), places=None):
+    """locations (the full export's address table) fills in homes whose short-file address has no city;
+    places (parcel -> township or village, from the taxing district) names the place where neither file does."""
+    places = places or {}
     bldg = one_building(({k: str(v if v is not None else "") for k, v in d.items()} for d in dwellings),
                         "Parcel Number U", "Living Area", "Year Built")
     where = {}
     for a in locations:
         num = str(a.get("Number") or "").strip()
-        if str(a.get("Principal")).upper() in ("YES", "TRUE", "1") and num.isdigit() and a.get("City"):
+        key = str(a.get("Parcel Number U") or "").strip()
+        city = a.get("City") or places.get(key)
+        if str(a.get("Principal")).upper() in ("YES", "TRUE", "1") and num.isdigit() and city:
             street = " ".join(str(a.get(k) or "").strip() for k in ("PreDirection", "Street", "StreetSuffix", "PostDirection"))
-            where[str(a.get("Parcel Number U") or "").strip()] = (num, street, a.get("City"), pin_text(a.get("ZipCode"))[:5])
+            where[key] = (num, street, city, pin_text(a.get("ZipCode"))[:5])
     seen = {"parcels": 0, "with a dwelling": 0, "with an address": 0, "kept": 0}
     for p in parcels:
         pin = str(p.get("Parcel Number U") or "").strip()
@@ -1102,6 +1118,8 @@ def shared_rows(county: str, parcels, dwellings, points, locations=()):
         m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(p.get("Location Address") or "").split()))
         c = re.match(r"(.+?)\s+OH\s+(\d{5})", " ".join(str(p.get("Location City State Zip") or "").split()))
         addr = (m.group(1), m.group(2), c.group(1), c.group(2)) if m and c else where.get(pin)
+        if not addr and m and places.get(pin):
+            addr = (m.group(1), m.group(2), places[pin], "")
         if not addr:
             continue
         seen["with an address"] += 1
@@ -1189,7 +1207,24 @@ SHARED_XML = {
                  "https://realestate.browncountyauditor.org/api/Document/ExtractXML.zip"),
     "Logan OH": ("https://realestate.logancountyohio.gov/api/Document/GISExtract.zip",
                  "https://realestate.logancountyohio.gov/api/Document/PublicRecordsXML.zip"),
+    "Erie OH": ("https://auditor.eriecounty.oh.gov/api/Document/GISExtract.zip",
+                "https://auditor.eriecounty.oh.gov/api/Document/PublicRecordsRequest.zip"),
+    "Fayette OH": ("https://www.fayettecountyauditor.org/api/Document/GIS.zip",
+                   "https://www.fayettecountyauditor.org/api/Document/PublicRecordsRequest.zip"),
+    "Ottawa OH": ("https://auditor.co.ottawa.oh.us/api/Document/GISExtract.zip",
+                  "https://auditor.co.ottawa.oh.us/api/Document/PublicRecordsExtract.zip"),
+    "Shelby OH": ("https://shelby-auditor-public.issg.io/api/Document/ExtractExcel.zip",
+                  "https://shelby-auditor-public.issg.io/api/Document/ExtractXML.zip"),
 }
+
+
+def latest_year(rows):
+    """The export repeats each parcel for several tax years: keep each parcel's newest year only."""
+    rows = list(rows)
+    newest: dict[str, int] = {}
+    for r in rows:
+        newest[r["Parcel Number U"]] = max(newest.get(r["Parcel Number U"], 0), dollars(r.get("Tax Year")))
+    return [r for r in rows if dollars(r.get("Tax Year")) == newest[r["Parcel Number U"]]]
 
 
 def zip_xml(z, member: str, want: list[str]):
@@ -1211,43 +1246,42 @@ def zip_xml(z, member: str, want: list[str]):
 
 def fetch_xml_oh(name: str):
     def run(out: Path) -> int:
+        from collections import Counter
         county = name[:-3]
         short_url, full_url = SHARED_XML[name]
         points = ohio_points(county)
-        print(f"  {county} map points: {len(points)}; sample keys {list(points)[:3]}")
         full = open_zip(full_url)
-        dwellings = list(zip_xml(full, "Parcel Dwelling.xml", ["Parcel Number U", "Living Area", "Year Built"]))
-        locations = list(zip_xml(full, "Parcel Location.xml", ["Parcel Number U", "Principal", "Number", "PreDirection",
-                                                                "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
-        print(f"  {county}: {len(dwellings)} dwelling rows (sample {dwellings[:1]}), {len(locations)} address rows; "
-              f"sample {locations[1000:1003]}")
+        dwellings = latest_year(zip_xml(full, "Parcel Dwelling.xml", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"]))
+        locations = latest_year(zip_xml(full, "Parcel Location.xml", ["Parcel Number U", "Tax Year", "Principal", "Number", "PreDirection",
+                                                                        "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
+        # Only the parcel number, year and taxing district are read from the parcel table; its owner columns never are.
+        districts = latest_year(zip_xml(full, "Parcel.xml", ["Parcel Number U", "Tax Year", "District"]))
+        places = {d["Parcel Number U"]: district_place(d.get("District")) for d in districts}
+        print(f"  {county}: {len(points)} map points, {len(dwellings)} dwellings, {len(locations)} addresses "
+              f"({sum(1 for a in locations if a.get('City'))} with a city); districts "
+              f"{sorted(Counter((d.get('District'), places[d['Parcel Number U']]) for d in districts).items(), key=lambda kv: -kv[1])[:70]}")
         short = open_zip(short_url)
         sheet = next(n for n in short.namelist() if n.lower().endswith(".xlsx") and "layout" not in n.lower())
-        print(f"  {county} short file sample: {list(zip_xlsx(short, sheet, ['Parcel Number', 'Parcel Number U', 'Land Use Code', 'Location Address', 'Location City State Zip']))[2000:2003]}")
         parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
                                           "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
-        return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
+        return write_rows(out, shared_rows(county, parcels, dwellings, points, locations, places))
     return run
 
 
 STANDALONE.update({name: fetch_xml_oh(name) for name in SHARED_XML})
 
 
-# ---- Richland: fixed-width files in the auditor's public folder, with a layout sheet that says where each column is
-RICHLAND_LAYOUT = "https://docs.google.com/spreadsheets/d/1SRP64yOHPq3Eq6Pg0LzjigazAn_SiiUAIByx08ksfAQ/export?format=csv"
+# ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
+# that do not match the files, so the positions below were read off the files themselves (start index, length).
 RICHLAND_FILES = {"PARDAT": "1bXKT_R_P2PaifswzoEvzJoq3SJeTFhcA", "DWELDAT": "1Sgfn0gK6mojFoa-TQOD9f75N7LkqvSgb",
                   "APRVAL": "1r2UzzleAj-tLKTWkoGm6dDCoEzMkoJyF", "SALES": "1-XTyNZKYd9C9c2Yj2dzMrkJqhOwZcF95"}
-
-
-def fixed_layout(csv_text: str) -> dict[str, dict[str, tuple[int, int]]]:
-    """Layout sheet rows (file, table, column, start, length, ...) -> table -> column -> (start index, length)."""
-    import csv
-    import io
-    out: dict[str, dict[str, tuple[int, int]]] = {}
-    for r in csv.reader(io.StringIO(csv_text)):
-        if len(r) > 4 and r[1].strip() and r[3].strip().isdigit() and r[4].strip().isdigit():
-            out.setdefault(r[1].strip(), {})[r[2].strip()] = (int(r[3]) - 1, int(r[4]))
-    return out
+RICHLAND_COLUMNS = {
+    "PARDAT": {"PARID": (0, 30), "ADRNO": (69, 10), "ADRSUF": (85, 8), "ADRSUF2": (93, 8), "ADRDIR": (101, 6),
+               "ADRSTR": (107, 50), "CITYNAME": (157, 50), "ZIP1": (287, 5), "LUC": (308, 4)},
+    "DWELDAT": {"PARID": (0, 30), "YRBLT": (58, 5), "SFLA": (506, 7)},
+    "APRVAL": {"PARID": (0, 30), "TAXYR": (36, 5), "APRTOT": (73, 12)},
+    "SALES": {"PARID": (0, 30), "SALEDT": (509, 9), "PRICE": (518, 11)},
+}
 
 
 def fixed_rows(lines, columns: dict[str, tuple[int, int]], want: list[str]):
@@ -1262,48 +1296,47 @@ def richland_rows(parcels, dwellings, values, sales, points):
     worth: dict[str, tuple[int, int]] = {}
     for v in values:
         year = dollars(v.get("TAXYR"))
-        if year >= worth.get(v["PARID"], (0, 0))[0]:
+        if v["PARID"] and year >= worth.get(v["PARID"], (0, 0))[0]:
             worth[v["PARID"]] = (year, dollars(v.get("APRTOT")))
     sold = latest_sale(sales, "PARID", "SALEDT", "PRICE")
-    seen = {"parcels": 0, "with a dwelling": 0, "with a point": 0, "with a value": 0, "samples": []}
+    seen = {"parcels": 0, "with a dwelling": 0, "with a point": 0, "with a value": 0, "kept": 0}
     for p in parcels:
         pin = p["PARID"]
+        if not pin:
+            continue
         b = bldg.get(pin)
         seen["parcels"] += 1
         seen["with a dwelling"] += bool(b)
         seen["with a point"] += pin_key(pin) in points
         seen["with a value"] += pin in worth
-        if seen["parcels"] in (5000, 5001):
-            seen["samples"].append((p, b, pin_key(pin)))
-        if seen["parcels"] % 20000 == 0:
-            print(f"  Richland so far: {seen}")
         if not b or not p.get("ADRNO", "").strip("0"):
             continue
-        street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF")) if x)
+        street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF"), p.get("ADRSUF2")) if x)
         row = download_row("Richland", pin, p["ADRNO"].lstrip("0"), street, p.get("CITYNAME"), p.get("ZIP1"), p.get("LUC"),
                            worth.get(pin, (0, 0))[1], b[0], b[1], sold.get(pin), points.get(pin_key(pin)))
         if row:
+            seen["kept"] += 1
             yield row
+    print(f"  Richland: {seen}")
 
 
 def fetch_richland_oh(out: Path) -> int:
     def get(url):
         return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800)
 
-    def table(name, want):
+    def table(name):
         import io
         with get(f"https://drive.usercontent.google.com/download?id={RICHLAND_FILES[name]}&export=download&confirm=t") as r:
-            yield from fixed_rows(io.TextIOWrapper(r, encoding="latin-1", newline=""), layout[name], want)
-    with get(RICHLAND_LAYOUT) as r:
-        layout = fixed_layout(r.read().decode("utf-8", "replace"))
-    print("  Richland layout tables:", sorted(layout)[:60])
+            yield from fixed_rows(io.TextIOWrapper(r, encoding="latin-1", newline=""), RICHLAND_COLUMNS[name],
+                                  list(RICHLAND_COLUMNS[name]))
     points = ohio_points("Richland")
-    print(f"  Richland map points: {len(points)}; sample keys {list(points)[:3]}")
-    dwellings = list(table("DWELDAT", ["PARID", "SFLA", "YRBLT"]))
-    values = list(table("APRVAL", ["PARID", "TAXYR", "APRTOT"]))
-    sales = list(table("SALES", ["PARID", "SALEDT", "PRICE"]))
-    print(f"  Richland: {len(dwellings)} dwellings {dwellings[:1]}, {len(values)} values {values[:1]}, {len(sales)} sales {sales[:1]}")
-    parcels = table("PARDAT", ["PARID", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "CITYNAME", "ZIP1", "LUC"])
+    dwellings = [d for d in table("DWELDAT") if d["PARID"]]
+    values = list(table("APRVAL"))
+    sales = list(table("SALES"))
+    sizes = sorted(dollars(d["SFLA"]) for d in dwellings)
+    print(f"  Richland: {len(points)} map points, {len(dwellings)} dwellings (middle size {sizes[len(sizes) // 2] if sizes else 0}, "
+          f"sample {dwellings[:2]}), {len(values)} values, {len(sales)} sales")
+    parcels = table("PARDAT")
     return write_rows(out, richland_rows(parcels, dwellings, values, sales, points))
 
 

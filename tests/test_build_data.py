@@ -390,10 +390,11 @@ def test_ohio_tax_estimates():
 def test_fixed_width_and_xml_exports():
     import io
     import zipfile
-    layout = fetch_parcels.fixed_layout("File Name,Table Name,Column Name,Position,Length\nX.DAT,DWELDAT,PARID,1,5\n,DWELDAT,OWN1,6,4\n,DWELDAT,SFLA,10,4\n")
-    assert layout["DWELDAT"]["SFLA"] == (9, 4)
-    rows = list(fetch_parcels.fixed_rows(["A1   SMIT1500"], layout["DWELDAT"], ["PARID", "SFLA"]))
+    rows = list(fetch_parcels.fixed_rows(["A1   SMIT1500"], {"PARID": (0, 5), "OWN1": (5, 4), "SFLA": (9, 4)}, ["PARID", "SFLA"]))
     assert rows == [{"PARID": "A1", "SFLA": "1500"}]
+    line = "0014215903000".ljust(69) + "1003".rjust(10) + " " * 6 + "RD".ljust(8) + "E".ljust(8) + " " * 6 + "GANGES".ljust(50) + "SHILOH".ljust(130) + "44878" + " " * 16 + "511"
+    home = next(fetch_parcels.fixed_rows([line], fetch_parcels.RICHLAND_COLUMNS["PARDAT"], list(fetch_parcels.RICHLAND_COLUMNS["PARDAT"])))
+    assert (home["ADRNO"], home["ADRSTR"], home["ADRSUF"], home["CITYNAME"], home["ZIP1"], home["LUC"]) == ("1003", "GANGES", "RD", "SHILOH", "44878", "511")
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
         z.writestr("Parcel Dwelling.xml", '<Parcel_Dwellings><Parcel_Dwelling Parcel_Number_U="1" Living_Area="1200"><Year_Built>1990</Year_Built>'
