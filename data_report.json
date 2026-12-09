@@ -1,4 +1,27 @@
 {
+ "adams-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.43,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 6147,
+  "rows": 6252,
+  "useclass_top": [
+   [
+    "Res single family",
+    6252
+   ]
+  ],
+  "with_sale": 0.429,
+  "with_size": 0.999
+ },
  "anoka": {
   "filled": {
    "ANUMBER": 0.91,
@@ -842,7 +865,6 @@
   "with_size": 0.206
  },
  "holmes-oh": {
-  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -852,26 +874,22 @@
    "SALE_VALUE": 0.37,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "ZIP": 0.95
   },
-  "homes": 7485,
-  "pay_year": 2026,
-  "rows": 7488,
-  "source": "Holmes County Auditor",
+  "homes": 7874,
+  "rows": 7878,
   "useclass_top": [
    [
     "Res single family",
-    7459
+    7669
    ],
    [
     "Res condo",
-    29
+    209
    ]
   ],
-  "value_year": 2025,
-  "with_sale": 0.371,
-  "with_size": 1.0,
-  "year_basis": "Stated in the county's file."
+  "with_sale": 0.374,
+  "with_size": 1.0
  },
  "isanti": {
   "filled": {
@@ -1074,36 +1092,31 @@
   "year_basis": "Stated in the county's file."
  },
  "ottawa-oh": {
-  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.39,
+   "SALE_VALUE": 0.41,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "ZIP": 0.79
   },
-  "homes": 15419,
-  "pay_year": 2026,
-  "rows": 15425,
-  "source": "Ottawa County Auditor",
+  "homes": 19494,
+  "rows": 19500,
   "useclass_top": [
    [
     "Res single family",
-    15027
+    17779
    ],
    [
     "Res condo",
-    398
+    1721
    ]
   ],
-  "value_year": 2025,
-  "with_sale": 0.389,
-  "with_size": 0.999,
-  "year_basis": "Stated in the county's file."
+  "with_sale": 0.405,
+  "with_size": 0.999
  },
  "otter-tail": {
   "filled": {
@@ -1301,26 +1314,22 @@
    "SALE_VALUE": 0.42,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "ZIP": 0.88
   },
-  "homes": 14894,
-  "pay_year": 2026,
-  "rows": 14925,
-  "source": "Seneca County Auditor",
+  "homes": 16847,
+  "rows": 16887,
   "useclass_top": [
    [
     "Res single family",
-    14854
+    16481
    ],
    [
     "Res condo",
-    71
+    406
    ]
   ],
-  "value_year": 2025,
-  "with_sale": 0.418,
-  "with_size": 0.999,
-  "year_basis": "Stated in the county's file."
+  "with_sale": 0.417,
+  "with_size": 0.999
  },
  "shelby-oh": {
   "filled": {
@@ -1329,29 +1338,25 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.52,
+   "SALE_VALUE": 0.51,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "ZIP": 0.83
   },
-  "homes": 11886,
-  "pay_year": 2026,
-  "rows": 11896,
-  "source": "Shelby County Auditor",
+  "homes": 14304,
+  "rows": 14314,
   "useclass_top": [
    [
     "Res single family",
-    11694
+    14112
    ],
    [
     "Res condo",
     202
    ]
   ],
-  "value_year": 2025,
-  "with_sale": 0.523,
-  "with_size": 1.0,
-  "year_basis": "Stated in the county's file."
+  "with_sale": 0.514,
+  "with_size": 1.0
  },
  "sherburne": {
   "filled": {
