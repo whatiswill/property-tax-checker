@@ -1,25 +1,99 @@
 
-===== https://www.arcgis.com/sharing/rest/content/items/e652fad9fe6846e9a909503fdefbb5b8/data?f=json
+===== https://services6.arcgis.com/B46Y85jouykB6S9l/arcgis/rest/services/Tax_Comparison_Data_2025/FeatureServer/0
+ name: Parcels with Tax Comparison | max rows per page: 2000
+ rows: 109942
+  columns: OBJECTID | A_NHBR_CODE | OBJECTID_1 | F2023___100__MARKET_VALUE | PIN | PIN_NODASH | G_FULLADDRESS | G_FULLCITY | G_COMM | G_COMM_CODE | A_TAX_DIST | A_SCHL_DIST | A_SUBLOT | A_LOT | A_TRACT | A_SUB_NAME | A_OWNER_NAME | G_O_FLADDRESS | G_O_FLCITY | A_ACRES | T_ACRES | A_VAL_TOTAL | A_VAL_LAND | A_VAL_BLDG | A_VAL_CAUV | A_PROP_CLASS | A_YEAR_BUILT | A_SALE_DATE | A_SALE_AMOUNT | A_LEGAL_DESC | G_AUDITOR_LNK | G_TAXMAP_LNK | G_SURVEY_LNK | G_PLAT_LNK | G_Y_COORD_DD | G_X_COORD_DD | PARID | F2024__100__MARKET_VALUE | F__CHANGE___VALUE | F2023___TOTAL_TAXES_CHARGED | F2024___TOTAL_TAXES_CHARGED | F__CHANGE___TAXES_CHARGED | NBHD | NBHD_Tax_Change | NBHD_Market_Change | Shape__Area | Shape__Length
+  row: {"OBJECTID": 5001, "A_NHBR_CODE": "01R07000", "OBJECTID_1": 5054, "F2023___100__MARKET_VALUE": 66500, "PIN": "01-B-112-A-05-011-0", "PIN_NODASH": "01B112A050110", "G_FULLADDRESS": "1948 CLYDE RD", "G_FULLCITY": "MADISON, OH 44057", "G_COMM": "Madison Township", "G_COMM_CODE": "MA", "A_TAX_DIST": "01", "A_SCHL_DIST": "Madison Local School District", "A_SUBLOT": "(hidden)", "A_LOT": null, "A_TRACT": null, "A_SUB_NAME": "(hidden)", "A_OWNER_NAME": "(hidden)", "G_O_FLADDRESS": "1948 CLYDE RD", "G_O_FLCITY": "MADISON, OH 44057", "A_ACRES": 0.132, "T_ACRES": null, "A_VAL_TOTAL": 91230, "A_VAL_LAND": 27440, "A_VAL_BLDG": 63790, "A_VAL_CAUV": 0, "A_PROP_CLASS": 510, "A_YEAR_BUILT": 1946, "A_SALE_DATE": 1433808000000, "A_SALE_AMOUNT": 56600, "A_LEGAL_DESC": "(hidden)", "G_AUDITOR_LNK": "https://auditor.lakecountyohio.gov/Datalets/Datalet.aspx?UseSearch=no&pin=01B112A050110", "G_TAXMAP_LNK": "https://gis.lakecountyohio.gov/LakePublicAccess/archiveTaxMapOpen.asp?mode=5&pinVol=01B&pinPage=112&pinSubPage1=A&pinSubPage2=05", "G_SURVEY_LNK": "https://gis.lakecountyohio.gov/LakePublicAccess/surveyMapOpen.asp?mode=5&pinVol=01B&pinPage=112&pinSubPage1=A&pinSubPage2=05", "G_PLAT_LNK": "E-72", "G_Y_COORD_DD": 41.82122957, "G_X_COORD_DD": -81.07783252, "PARID": "01B112A050110", "F2024__100__MARKET_VALUE": 91230, "F__CHANGE___VALUE": 0.3718796992481203, "F2023___TOTAL_TAXES_CHARGED": 1404.6, "F2024___TOTAL_TAXES_CHARGED": 1557.16, "F__CHANGE___TAXES_CHARGED": 0.10861455218567577, "NBHD": "01R07000", "NBHD_Tax_Change": 0.1532286121976503, "NBHD_Market_Change": 0.4155544206938054, "Shape__Area": 972.015625, "Shape__Length": 134.60308556287046}
+  row: {"OBJECTID": 5002, "A_NHBR_CODE": "01R07000", "OBJECTID_1": 5055, "F2023___100__MARKET_VALUE": 22170, "PIN": "01-B-112-A-05-012-0", "PIN_NODASH": "01B112A050120", "G_FULLADDRESS": "CLYDE RD", "G_FULLCITY": "MADISON, OH 44057", "G_COMM": "Madison Township", "G_COMM_CODE": "MA", "A_TAX_DIST": "01", "A_SCHL_DIST": "Madison Local School District", "A_SUBLOT": "(hidden)", "A_LOT": null, "A_TRACT": null, "A_SUB_NAME": "(hidden)", "A_OWNER_NAME": "(hidden)", "G_O_FLADDRESS": "1958 CLYDE RD", "G_O_FLCITY": "MADISON, OH 44057", "A_ACRES": 0.132, "T_ACRES": null, "A_VAL_TOTAL": 27440, "A_VAL_LAND": 27440, "A_VAL_BLDG": 0, "A_VAL_CAUV": 0, "A_PROP_CLASS": 500, "A_YEAR_BUILT": null, "A_SALE_DATE": 1695945600000, "A_SALE_AMOUNT": 164000, "A_LEGAL_DESC": "(hidden)", "G_AUDITOR_LNK": "https://auditor.lakecountyohio.gov/Datalets/Datalet.aspx?UseSearch=no&pin=01B112A050120", "G_TAXMAP_LNK": "https://gis.lakecountyohio.gov/LakePublicAccess/archiveTaxMapOpen.asp?mode=5&pinVol=01B&pinPage=112&pinSubPage1=A&pinSubPage2=05", "G_SURVEY_LNK": "https://gis.lakecountyohio.gov/LakePublicAccess/surveyMapOpen.asp?mode=5&pinVol=01B&pinPage=112&pinSubPage1=A&pinSubPage2=05", "G_PLAT_LNK": "E-72", "G_Y_COORD_DD": 41.82109272, "G_X_COORD_DD": -81.07782879, "PARID": "01B112A050120", "F2024__100__MARKET_VALUE": 27440, "F__CHANGE___VALUE": 0.2377086152458277, "F2023___TOTAL_TAXES_CHARGED": 478.14, "F2024___TOTAL_TAXES_CHARGED": 478.4, "F__CHANGE___TAXES_CHARGED": 0.000543773790103298, "NBHD": "01R07000", "NBHD_Tax_Change": 0.1532286121976503, "NBHD_Market_Change": 0.4155544206938054, "Shape__Area": 921.83984375, "Shape__Length": 132.47467447452073}
+
+===== https://www.arcgis.com/sharing/rest/content/items/041af7c0cf2f48168846bb0fa8dab6c1/data?f=json
  status 200 application/json;charset=utf-8 None
   page: 
 
-===== https://www.arcgis.com/sharing/rest/content/items/021981b10d4142429efda3e031944fb0/data?f=json
- status 200 application/json;charset=utf-8 None
-  first bytes: b'{"pages":{"page_0":{"id":"page_0","mode":"FIT_WINDOW","type":"NORMAL","layout":{"LARGE":"layout_0","MEDIUM":"layout_10","SMALL":"layout_28"},"isDefault":true,"isVisible":true,"label":"Page","bodyBackgroundColor":"var(--danger)"}},"layouts":{"layout_0":{"type":"FIXED","content":{"0":{"type":"WIDGET","bbox":{"left":"30.4%","right":"0.0%","top":"8.7%","bottom":"0.1%","width":"69.6%","height":"91.2%"},"widgetId":"widget_1","setting":{"autoProps":{"left":true,"right":false,"top":true,"bottom":false},"hCenter":false,"vCenter":false,"heightMode":"fixed","aspectRatio":1}},"3":{"type":"WIDGET","widgetId":"widget_5","bbox":{"left":"53.4%","right":"33.4%","top":"2.0%","bottom":"93.3%","width":"13.2%","height":"4.7%"},"setting":{"autoProps":{"right":false,"left":true,"top":false,"bottom":true},"vCenter":false,"hCenter":false}},"4":{"type":"WIDGET","widgetId":"widget_6","bbox":{"left":"78.3%","right":"12.2%","top":"2.0%","bottom":"93.3%","width":"9.5%","height":"4.7%"},"setting":{"autoProps":{"right":false,"left":true,"top":false,"bottom":true},"vCenter":false,"hCenter":false}},"5":{"type":"WIDGET","widgetId":"widget_7","bbox":{"left":"89.2%","right":"1.3%","top":"2.0%","bottom":"93.3%","width":"9.5%","height":"4.7%"},"setting":{"autoProps":{"right":false,"left":true,"top":false,"bottom":true},"vCenter":false,"hCenter":false}},"6":{"type":"WIDGET","widgetId":"widget_9","bbox":{"left":"67.6%","right":"23.1%","top":"2.0%","bottom":"93.3%","width":"9.3%","height":"4.7%"},"setting":{"autoProp'
-  item: 041af7c0cf2f48168846bb0fa8dab6c1
-
-===== https://www.arcgis.com/sharing/rest/content/items/cf8b3a967c074940ab8c2efedbc852e5/data?f=json
- status 200 application/json;charset=utf-8 None
-  first bytes: b'{"source":"8f483bc1de854f7783495ffe96ef1ea8","folderId":"e3fce4c1bfde41e6942bf63bde36bead","values":{"webmap":"56d203f9eb4c427682822d442af11b8a","type":"webmap","fullAppSettings":true,"landingPage":false,"landingPageConfig":{"titleText":"","subtitleText":"","descriptionText":"","entryButtonText":"","alignment":"center","backgroundType":"color","textColor":"#FFFFFF","entryButtonColor":"#0079C1","backgroundColor":"#0079C1","iconImage":null,"iconImageScale":"m","backgroundImageSrc":null},"splashButtonText":"Enter","title":"Auditor - Tax Comparison Look Up 2025","searchConfiguration":{"searchAllEnabled":true,"allPlaceholder":"Search by parcel, address or owner","sources":[{"_uid":"24a6852ca47","displayField":"PIN","exactMatch":false,"layer":{"url":"https://services6.arcgis.com/B46Y85jouykB6S9l/arcgis/rest/services/Tax_Comparison_Data_2025/FeatureServer","id":"194995e251c-layer-7"},"maxResults":6,"maxSuggestions":6,"name":"Parcel Number","outFields":["PIN_NODASH"],"searchFields":["PIN_NODASH"],"placeholder":"Parcel Number","suggestionsEnabled":true,"minSuggestCharacters":1,"withinViewEnabled":false,"zoomScale":5749,"popupTemplate":{"popupElements":[{"type":"fields","description":"","fieldInfos":[{"fieldName":"PIN","isEditable":true,"label":"PIN","visible":true},{"fieldName":"A_OWNER_NAME","isEditable":true,"label":"Owner Name","visible":true},{"fieldName":"G_FULLADDRESS","isEditable":true,"label":"Full Street Address","visible":true},{"fieldName":"A_ACRES","isEditable":true,"label'
-  service: https://services6.arcgis.com/B46Y85jouykB6S9l/arcgis/rest/services/Tax_Comparison_Data_2025/FeatureServer
-
-===== https://www.arcgis.com/sharing/rest/content/items/1035fff0a7534de0813faf21c5d8638d/data?f=json
+===== https://www.arcgis.com/sharing/rest/content/items/56d203f9eb4c427682822d442af11b8a/data?f=json
  status 200 application/json;charset=utf-8 None
   page: 
 
-===== https://maps.warrencountyohio.gov/wcgis/webmap/index.html?config=auditor
- status 200 text/html None
-  page: Warren County GIS
-
-===== https://maps.warrencountyohio.gov/arcgis/rest/services?f=json
- FAILED <HTTPError 404: 'Not Found'>
+===== https://services6.arcgis.com/B46Y85jouykB6S9l/arcgis/rest/services?f=json
+ status 200 application/json; charset=utf-8 39786
+  first bytes: b'{"currentVersion":12,"services":[{"name":"Active_Pending_Locations","type":"FeatureServer","url":"https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Active_Pending_Locations/FeatureServer"},{"name":"Active_Pending_Locations_Pts","type":"FeatureServer","url":"https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Active_Pending_Locations_Pts/FeatureServer"},{"name":"Address_Authorities","type":"FeatureServer","url":"https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Address_Authorities/FeatureServer"},{"name":"Adjacent_Parcels_with_the_Same_Owner__WFL1","type":"FeatureServer","url":"https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Adjacent_Parcels_with_the_Same_Owner__WFL1/FeatureServer"},{"name":"April_8_Road_Status_LC","type":"FeatureServer","url":"https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/April_8_Road_Status_LC/FeatureServer"},{"name":"ArchiveTaxMapRef","type":"FeatureServer","url":"https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ArchiveTaxMapRef/FeatureServer"},{"name":"Attachment_test2_WFL1","type":"FeatureServer","url":"https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Attachment_test2_WFL1/FeatureServer"},{"name":"Auditor_CandDParcels","type":"FeatureServer","url":"https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Auditor_CandDParcels/FeatureServer"},{"name":"BA_Reports_LakeCounty","type":"FeatureServer","url":"https://services6.arc'
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Active_Pending_Locations/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Active_Pending_Locations_Pts/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Address_Authorities/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Adjacent_Parcels_with_the_Same_Owner__WFL1/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/April_8_Road_Status_LC/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ArchiveTaxMapRef/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Attachment_test2_WFL1/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Auditor_CandDParcels/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/BA_Reports_LakeCounty/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/BMPData/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/BOE_SchoolDistricts_WFL1/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/BZA_cases_all2/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Bike_Crash/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Bike_Trails/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/BorderParcels/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/BorderParcels_withSameOwner/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Buffer_of_Restaurants/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Businesses_AGOL_0/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/CAUVAgDistrictParcels_2026/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/CLOSED_BOR/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/COVIDSummaryData_csv/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Cases_current/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Cdstrl_Subdivision_WithPlats_02_MostRecent/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/CitizenProblemReports/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Companion_Parcel_Finder_WFL1/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ConcordRidgePhotoPoints/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Current_Zoning_2024/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Dispatch_Common_Place_Names/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ENG_ConstructionGeoForm/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ENG_ConstructionProjectsService/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ENG_DrainageLayers_PainesvilleTwp/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ESZ_Line_Notes_/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ESZ_Maps_WFL1/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Eastlake__Timberlake__Lakeline_Hydrants_WFL1/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Eclipse_Alerts_2024/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Eclipse_Gathering_Points/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Emergency_Geocoded/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Eng_Notes/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Equity_Map_Layer_Details/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/EstablishmentLocations/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ExternalAgencies_82150fa6fa714d02996b9d57355703c7/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/ExternalAgencies_Submit_82150fa6fa714d02996b9d57355703c7/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/FINAL_REVAL_LAYERS_PUBLISH_2024/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/FieldSeekerService_Request_View/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Food_Facilities/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/GatheringInfo_EclipsePlanning/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/GeoprocessingTest/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/HD_COVID19BusinessComplaints_LCGHD_View/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/HD_COVID19_BusinessComplaints/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/HD_Correction_2023/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/HD_WaterQuality_3/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/HD_WaterQuality_4/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Hydrants_WFL1/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Hydrants_WFL2/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/IncidentLocations_d68230ce2953447dafa5fd48b5ae2df7/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Influence_Factors/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/InfrastructureProjects_82150fa6fa714d02996b9d57355703c7/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/InfrastructureProjects_edit_07a2290e936741ad9aec1ab2a6121204/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/InfrastructureProjects_edit_82150fa6fa714d02996b9d57355703c7/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/InfrastructureProjects_external_82150fa6fa714d02996b9d57355703c7/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/InfrastructureProjects_public_82150fa6fa714d02996b9d57355703c7/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Invasive_Speci_2023/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/LCSW_Billing2026_Publish/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/LMI____50_5_/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/LakeGIS_SDE_HIST_OHIO_HISTORICAL_MARKERS1/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/LakeGIS_WilloughbyCityData_2023_WFL1/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/LakeSeniorData_Publish/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_Ashtabula_Wineries/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_County_Boundary/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_County_Centerlines_LBRS/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_County_Jurisdictions/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_County_Offices_Survey123/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_County_Ohio_Boundary/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_County_Parks_and_Recreation_Layer_Group/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_County_Road_Centerlines/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_County_School_Boundaries2/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_TaxDistricts_Jurisdictions/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/Lake_Tran_Data/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/MOSQ_Centerlines/FeatureServer
+  service: https://services6.arcgis.com/B46Y85jouykB6S9l/ArcGIS/rest/services/MOSQ_Edits/FeatureServer
