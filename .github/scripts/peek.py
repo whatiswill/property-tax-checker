@@ -2,7 +2,7 @@
 import csv, io, json, re, sys, tempfile, urllib.request, zipfile
 
 UA = {"User-Agent": "property-tax-checker data robot"}
-HIDE = re.compile(r"own|grant|mail|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", re.I)
+HIDE = re.compile(r"own|grant|mail|maddr|addressline|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", re.I)
 
 
 def show(header, rows):
@@ -53,6 +53,11 @@ def one(name, fh):
                 names = [f[0] for f in r.fields[1:]]
                 print("  rows:", len(r))
                 show(names, [list(r.record(i)) for i in range(min(3, len(r)))])
+    elif low.endswith(".pdf"):
+        from pypdf import PdfReader
+        for page in PdfReader(io.BytesIO(fh.read())).pages[:12]:
+            print(page.extract_text())
+            print("  ---- page break")
     else:
         body = fh.read(3000)
         print("  first bytes:", body[:1500])

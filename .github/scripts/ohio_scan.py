@@ -49,7 +49,7 @@ def look(layer_url, label=""):
         if feats:
             a = feats[0]["attributes"]
             for k in list(a):
-                if re.search(r"own|grant|mail|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", k, re.I):
+                if re.search(r"own|grant|mail|maddr|addressline|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", k, re.I):
                     a[k] = "(hidden)"
             print("     sample:", json.dumps(a)[:1800])
     sys.stdout.flush()
@@ -59,6 +59,44 @@ def look(layer_url, label=""):
 def service_layers(url):
     meta = get(url, {"f": "json"})
     return [f"{url}/{l['id']}" for l in (meta.get("layers") or []) + (meta.get("tables") or [])][:25]
+
+
+def crawl(root):
+    """Every layer of one county-run ArcGIS server (or every dataset of one open-data hub) with a size-like field."""
+    if "/rest/services" not in root:
+        feed = get(root.rstrip("/") + "/api/feed/dcat-us/1.1.json", timeout=120)
+        urls = sorted({d.get("accessURL") for ds in feed.get("dataset") or [] for d in ds.get("distribution") or []
+                       if re.search(r"/(FeatureServer|MapServer)/\d+", d.get("accessURL") or "")})
+        print(f"== hub {root}: {len(urls)} layers", feed.get("error", ""))
+        for u in urls[:300]:
+            try:
+                look(re.sub(r"(/\d+).*$", r"\1", u))
+            except Exception as e:
+                print("   err", u, str(e)[:80])
+        return
+    top = get(root, {"f": "json"})
+    print(f"== server {root}", top.get("error", ""), "folders:", len(top.get("folders") or []))
+    services = list(top.get("services") or [])
+    for folder in (top.get("folders") or [])[:60]:
+        services += get(f"{root}/{folder}", {"f": "json"}).get("services") or []
+    n = 0
+    for sv in services[:200]:
+        if sv.get("type") not in ("MapServer", "FeatureServer"):
+            continue
+        for l in service_layers(f"{root}/{sv['name']}/{sv['type']}"):
+            try:
+                n += bool(look(l))
+            except Exception as e:
+                print("   err", l, str(e)[:80])
+    print(f"   {len(services)} services, {n} layers with a size-like field")
+    sys.stdout.flush()
+
+
+ROOTS = [u for u in open("probe/request.txt").read().split() if u.startswith("http")]
+if ROOTS:
+    for root in ROOTS:
+        crawl(root)
+    sys.exit(0)
 
 
 print("== Statewide item")

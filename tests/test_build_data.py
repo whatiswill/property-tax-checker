@@ -339,6 +339,7 @@ def test_summit_and_stark_rows():
     assert (r["EMV_TOTAL"], r["FIN_SQ_FT"], r["YEAR_BUILT"], r["SALE_DATE"], r["SALE_VALUE"]) == (120000, 1040, 1965, "2004-05-10", 92000)
     assert fetch_parcels.stark_address(" 2558 PROSPECT ST NE CANTON OH 44721 ") == ("2558", "PROSPECT ST NE", "CANTON", "44721")
     assert fetch_parcels.stark_address("100 MAIN ST N NORTH CANTON OH 44720")[2] == "NORTH CANTON"
+    assert fetch_parcels.stark_address("9 BROADWAY EAST SPARTA OH 44626")[1:3] == ("BROADWAY", "EAST SPARTA")
     rows = [r for r in fetch_parcels.stark_rows(
         [{"PARCEL_ID": "10000016", "ROLL_TYPE": "RP_OH", "SITUS_ADDRESS": " 12 OAK AVE NW CANTON OH 44708 ",
           "USE_CODE": "510", "APPR_TOTAL_VAL": "80100"}],
@@ -347,3 +348,40 @@ def test_summit_and_stark_rows():
     assert rows[0]["SALE_DATE"] == "2019-12-15" and rows[0]["CTU_NAME"] == "Canton" and rows[0]["LAT"] == 40.8
     block = open(fetch_parcels.__file__).read().split("def summit_rows")[1].split("def write_rows")[0]
     assert "OWNER" not in block and "OLDOWN" not in block and "OWN1" not in block
+
+
+def test_shared_download_rows():
+    rows = list(fetch_parcels.shared_rows(
+        "Ottawa",
+        [{"Parcel Number": "001-00001-00003-000", "Parcel Number U": "0010000100003000", "Land Use Code": 510,
+          "Appraised Total 100": 220390, "Current Tax": 3830.54, "Location Address": "7061 N WILDFLOWER DR",
+          "Location City State Zip": "CURTICE OH 43412", "Date Conveyed": "5/2/2013 12:00:00 AM",
+          "Consideration": 160000, "Valid Sale": "True"},
+         {"Parcel Number": "x", "Parcel Number U": "0010000100004000", "Land Use Code": 100,
+          "Appraised Total 100": 1, "Current Tax": 0, "Location Address": "C R 60", "Location City State Zip": "",
+          "Date Conveyed": "1/1/1900 12:00:00 AM", "Consideration": 0, "Valid Sale": "False"}],
+        [{"Parcel Number U": "0010000100003000", "Living Area": 2020, "Year Built": 1920}],
+        {"10000100003000": (-83.3, 41.6)}))
+    assert len(rows) == 1
+    r = rows[0]
+    assert (r["ANUMBER"], r["ST_NAME"], r["CTU_NAME"], r["ZIP"]) == ("7061", "N WILDFLOWER DR", "Curtice", "43412")
+    assert (r["EMV_TOTAL"], r["FIN_SQ_FT"], r["YEAR_BUILT"], r["SALE_DATE"], r["SALE_VALUE"], r["TOTAL_TAX"]) == \
+        (220390, 2020, 1920, "2013-05-02", 160000, 3830.54)
+
+
+def test_ohio_tax_estimates():
+    assert 0.013 < fetch_parcels.FRANKLIN_OH_RATES["010"] < 0.02  # Columbus, tax year 2025 sheet
+    assert {"fairfield-oh", "licking-oh", "summit-oh"} <= set(build_data.COUNTY_TAX_RATE)
+    assert fetch_parcels.clermont_place("LOVELANDCITY-MIAMITWP-LOVELANDCSD") == "Loveland"
+    assert fetch_parcels.clermont_place("GOSHEN TWP / GOSHEN LSD") == "Goshen Township"
+    assert fetch_parcels.clermont_place("BATAVIA VILL/CLE NESTRN LSD") == "Batavia"
+    assert fetch_parcels.clermont_place("BATAVIA TWP BATAVIA LSD") == "Batavia Township"
+    assert fetch_parcels.clermont_place("WAS TWP") == "Washington Township"
+    assert fetch_parcels.union_city("PLAIN CITY OH") == "PLAIN CITY"
+    assert fetch_parcels.union_city("MARYSVILLE 9107") == "MARYSVILLE"
+    assert fetch_parcels.union_city("OH") == ""
+    rows = [r for r in fetch_parcels.union_rows([{"ParcelNo": "1", "Address": "26057 STOKES RD", "city": "EAST LIBERTY",
+            "ZipCode": "EAST LIBERTY OH 43319", "PARCELCLASS": "510", "appraisedTotalValue": 283430, "LivingArea": 1792,
+            "yearBuilt": "1908", "netTax1H": 1425.27, "netTax2H": 1425.27, "saleDate": 1637539200000, "salePrice": 215000.0,
+            "isValidSale": 1, "_pt": (-83.5, 40.3)}]) if r]
+    assert rows[0]["ZIP"] == "43319" and rows[0]["TOTAL_TAX"] == 2850.54 and rows[0]["SALE_VALUE"] == 215000

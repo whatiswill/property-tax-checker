@@ -451,6 +451,14 @@ def ohio_place(district: str, zipcode) -> str:
     return d.title()
 
 
+# Franklin's parcel file has no tax amounts. The Treasurer's rate sheet gives each taxing district's rate;
+# the district is the first three digits of the parcel number. See oh_tax_rates.json.
+try:
+    FRANKLIN_OH_RATES = json.loads((Path(__file__).parent / "oh_tax_rates.json").read_text())["franklin-oh"]
+except OSError:
+    FRANKLIN_OH_RATES = {}
+
+
 def franklin_oh_rows(records, to_lonlat) -> list[dict]:
     """Shapefile table rows -> rows in the Minnesota standard's field names that build_data.py reads."""
     out = []
@@ -463,7 +471,9 @@ def franklin_oh_rows(records, to_lonlat) -> list[dict]:
         sale = r.get("SALEDATE")
         price = int(r.get("SALEPRICE") or 0)
         lon, lat = to_lonlat(r.get("X_COORD"), r.get("Y_COORD"))
-        out.append({"COUNTY_PIN": str(r.get("PARCELID") or "").strip(), "ANUMBER": m.group(1),
+        pid = str(r.get("PARCELID") or "").strip()
+        out.append({"TOTAL_TAX": round(int(r.get("TOTVALUEBA") or 0) * FRANKLIN_OH_RATES.get(pid[:3], 0), 2),
+                    "COUNTY_PIN": pid, "ANUMBER": m.group(1),
                     "ST_NAME": " ".join(w for w in m.group(2).split() if not w.startswith("$")),
                     "CTU_NAME": ohio_place(r.get("CVTTXDSCRP"), r.get("ZIPCD")),
                     "ZIP": str(r.get("ZIPCD") or "")[:5], "CO_NAME": "Franklin",
@@ -525,7 +535,7 @@ def digits(value) -> str:
     return re.sub(r"\D", "", pin_text(value)).lstrip("0")
 
 
-def hamilton_oh_rows(parcels, buildings) -> list[dict]:
+def hamilton_oh_rows(parcels, buildings, points=None) -> list[dict]:
     """Tax-file rows + building rows -> rows in the Minnesota standard's field names.
     A parcel with two buildings is left out. Cincinnati is split by the auditor's neighbourhood name."""
     size: dict[str, dict | None] = {}
@@ -543,10 +553,15 @@ def hamilton_oh_rows(parcels, buildings) -> list[dict]:
         place = ohio_place(r.get("tax_district_desc"), None)
         if place == "Cincinnati":
             hood = re.sub(r"[\s\d]+$", "", str(r.get("area_description") or "")).strip().title()
-            place = f"Cincinnati ({hood})" if hood else "Cincinnati"
+            # For a condominium the auditor's area name is the complex, which would make hundreds of tiny groups.
+            place = "Cincinnati (condominiums)" if kind == "condo" else f"Cincinnati ({hood})" if hood else "Cincinnati"
         when = str(r.get("transfer_date") or "")[:10]
         price = int(float(r.get("sale_amount") or 0))
-        out.append({"COUNTY_PIN": str(r.get("parcel_number")).strip(), "ANUMBER": num,
+        pt = (points or {}).get(re.sub(r"[^0-9A-Z]", "", str(r.get("parcel_number") or "").upper()).lstrip("0"))
+        if points is not None and not pt:
+            continue
+        out.append({"LON": pt[0] if pt else None, "LAT": pt[1] if pt else None,
+                    "COUNTY_PIN": str(r.get("parcel_number")).strip(), "ANUMBER": num,
                     "ST_PRE_DIR": r.get("location_street_direction"), "ST_NAME": r.get("location_street_name"),
                     "ST_POS_TYP": r.get("location_street_suffix"), "CTU_NAME": place,
                     "ZIP": pin_text(r.get("location_zip"))[:5], "CO_NAME": "Hamilton",
@@ -578,7 +593,9 @@ def xlsx_rows(url: str, want: list[str]):
 
 def fetch_hamilton_oh(out: Path) -> int:
     buildings = list(xlsx_rows(HAMILTON_OH + "bldginfo.xlsx", HAMILTON_OH_BLDG))
-    rows = hamilton_oh_rows(xlsx_rows(HAMILTON_OH + "Monthly_tax_information.xlsx", HAMILTON_OH_TAX), buildings)
+    points = ohio_points("Hamilton")
+    print(f"  Hamilton map points: {len(points)}")
+    rows = hamilton_oh_rows(xlsx_rows(HAMILTON_OH + "Monthly_tax_information.xlsx", HAMILTON_OH_TAX), buildings, points)
     with out.open("w") as fh:
         for row in rows:
             fh.write(json.dumps(row, default=str) + "\n")
@@ -646,6 +663,65 @@ def greene_rows(rows):
                      r.get("Address_ZipCode"), r.get("Land_Use_Code"), r.get("Appraised_Total"), r.get("Living_Area"),
                      r.get("Year_Built"), tax=r.get("Total_Taxes"), sale_ms=r.get("Sale_Date"),
                      price=r.get("Sale_Price") if r.get("Valid_Sale") else 0, pt=r.get("_pt"))
+
+
+CLERMONT_SHORT = {"WAS": "WASHINGTON", "WAY": "WAYNE", "WMSBG": "WILLIAMSBURG", "WMSBURG": "WILLIAMSBURG"}
+
+
+def clermont_place(district) -> str:
+    """'GOSHEN TWP / GOSHEN LSD' -> 'Goshen Township'; 'LOVELANDCITY-MIAMITWP-LOVELANDCSD' -> 'Loveland';
+    'BATAVIA VILL/CLE NESTRN LSD' -> 'Batavia'; 'BATAVIA TWP BATAVIA LSD' -> 'Batavia Township'; 'WAS TWP' -> 'Washington Township'."""
+    d = re.split(r"\s*[-/]\s*", " ".join(str(district or "").upper().split()))[0]
+    m = re.match(r"(.+?)\s*(TWP|TOWNSHIP|CITY|VILLAGE|VILL|VIL|CORP)\b", d)
+    name, kind = (m.group(1).strip(), m.group(2)) if m else (d, "")
+    name = CLERMONT_SHORT.get(name, name)
+    return (name + (" TOWNSHIP" if kind in ("TWP", "TOWNSHIP") else "")).title()
+
+
+def clermont_rows(rows):
+    for r in rows:
+        if int(r.get("CARD_") or 1) != 1:
+            continue
+        addr = " ".join(str(r.get(k) or "").strip() for k in ("ADRNO", "ADRDIR", "ADRSTR", "ADRSUF"))
+        yield oh_row("Clermont", r.get("PIN"), addr, clermont_place(r.get("DISTRICT")), "", r.get("LAND_USE"),
+                     r.get("APRTOT"), r.get("SQ_FT"), r.get("YRBLT"), sale_ms=r.get("SALESDATE"),
+                     price=r.get("PRICE") if str(r.get("SALETYPE") or "").upper() == "LAND & BUILDING" else 0, pt=r.get("_pt"))
+
+
+UNION_FIX = {"MARSYVILLE": "MARYSVILLE", "IRWON": "IRWIN", "MT VICTORY": "MOUNT VICTORY"}
+
+
+def union_city(city) -> str:
+    """The county types the city by hand: 'PLAIN CITY OH', 'DUBLIN OHIO', 'MARYSVILLE 9107', 'MARSYVILLE'."""
+    c = re.sub(r"[^A-Z ]", " ", str(city or "").upper())
+    c = " ".join(re.sub(r"\b(OH|OHIO)\b", " ", c).split())
+    return UNION_FIX.get(c, c)
+
+
+def union_rows(rows):
+    """A city the county left blank or cut short ('OH', 'WEST') takes the city most homes in its ZIP use."""
+    from collections import Counter
+    rows = list(rows)
+    seen: Counter = Counter()
+    by_zip: dict[str, Counter] = {}
+    for r in rows:
+        z = re.search(r"(\d{5})\s*$", str(r.get("ZipCode") or ""))
+        r["_zip"], r["_city"] = (z.group(1) if z else ""), union_city(r.get("city"))
+        seen[r["_city"]] += 1
+        if r["_zip"] and r["_city"]:
+            by_zip.setdefault(r["_zip"], Counter())[r["_city"]] += 1
+    for r in rows:
+        best = by_zip.get(r["_zip"])
+        top = best.most_common(1)[0][0] if best else ""
+        city = r["_city"]
+        if top and (not city or seen[city] < 20 and top.startswith(city) or seen[city] < 5):
+            city = top
+        if not city:
+            continue
+        yield oh_row("Union", r.get("ParcelNo"), r.get("Address"), city, r["_zip"],
+                     r.get("PARCELCLASS"), r.get("appraisedTotalValue"), r.get("LivingArea"), r.get("yearBuilt"),
+                     tax=float(r.get("netTax1H") or 0) + float(r.get("netTax2H") or 0), sale_ms=r.get("saleDate"),
+                     price=r.get("salePrice") if r.get("isValidSale") else 0, pt=r.get("_pt"))
 
 
 def fairfield_rows(rows):
@@ -727,6 +803,12 @@ OHIO_LAYERS = {
                      "parcel_zip", "tax_luc", "tax_market_total", "net_tax_total", "total_res_liv_area", "max_age",
                      "res_bldg_count", "cur_tax_year", "last_transfer_date", "last_sales_amount"],
                     "total_res_liv_area > 0", True)]),
+    "Clermont OH": (clermont_rows, [("https://maps.clermontcountyohio.gov/server/rest/services/WMAS/Parcels/MapServer/0",
+                    ["PIN", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "DISTRICT", "LAND_USE", "APRTOT", "SQ_FT", "YRBLT",
+                     "SALETYPE", "PRICE", "SALESDATE", "CARD_"], "SQ_FT > 0 AND APRBLDG > 0", True)]),
+    "Union OH": (union_rows, [("https://www7.co.union.oh.us/unioncountyohio/rest/services/ParcelAllSaleinfoBuildingInfo/MapServer/1",
+                 ["ParcelNo", "Address", "city", "ZipCode", "PARCELCLASS", "appraisedTotalValue", "LivingArea", "yearBuilt",
+                  "netTax1H", "netTax2H", "saleDate", "salePrice", "isValidSale"], "LivingArea > 0", True)]),
     "Delaware OH": (delaware_rows, [("https://services2.arcgis.com/ziXVKVy3BiopMCCU/arcgis/rest/services/ParcelsProposedValue/FeatureServer/0",
                     ["PARCEL_NO", "FullAddress", "ClassCode", "CurrentValue", "ProposedValue", "FinishedLivingArea"],
                     "FinishedLivingArea > 0", True),
@@ -771,11 +853,32 @@ def pin_key(value) -> str:
 
 
 def ohio_points(county: str) -> dict[str, tuple[float, float]]:
-    pts = {}
-    for r in table_rows(OHIO_PARCELS, ["LocalParcelID"], f"County = '{county}'", geom=True):
-        if r.get("_pt") and r.get("LocalParcelID"):
-            pts[pin_key(r["LocalParcelID"])] = r["_pt"]
-    return pts
+    """Parcel number -> (lon, lat) for one county, from the state layer. Asks for each parcel's centre point only
+    (lighter than outlines, and outlines of some counties fail on the server); pages shrink if a page fails."""
+    pts, last, page = {}, -1, 2000
+    while True:
+        params = {"where": f"County = '{county}' AND OBJECTID > {last}", "outFields": "OBJECTID,LocalParcelID",
+                  "orderByFields": "OBJECTID", "resultRecordCount": page, "returnGeometry": "false",
+                  "returnCentroid": "true", "outSR": 4326, "f": "json"}
+        try:
+            feats = get_json(OHIO_PARCELS + "/query", params, tries=2).get("features", [])
+        except Exception:
+            if page <= 50:
+                last += 50  # skip a stretch the server cannot return
+                continue
+            page //= 4
+            continue
+        if not feats:
+            return pts
+        if not pts and not any(f.get("centroid") for f in feats):  # server gave no centre points: use outlines
+            return {pin_key(r["LocalParcelID"]): r["_pt"]
+                    for r in table_rows(OHIO_PARCELS, ["LocalParcelID"], f"County = '{county}'", geom=True)
+                    if r.get("_pt") and r.get("LocalParcelID")}
+        for f in feats:
+            c, pid = f.get("centroid"), f["attributes"].get("LocalParcelID")
+            if c and pid:
+                pts[pin_key(pid)] = (round(c["x"], 5), round(c["y"], 5))
+        last = feats[-1]["attributes"]["OBJECTID"]
 
 
 def oracle_date(text) -> str | None:
@@ -848,6 +951,15 @@ def one_building(rows, pin: str, size: str, year: str) -> dict[str, tuple[int, i
     return out
 
 
+# Summit's file cuts city names at 11 letters and leaves some blank; the ZIP code fills the blanks.
+SUMMIT_NAMES = {"CUYAHOGA FA": "Cuyahoga Falls", "MUNROE FALL": "Munroe Falls", "BOSTON HEIG": "Boston Heights",
+                "CANAL FULTO": "Canal Fulton", "COVENTRY TO": "Coventry Township", "MARSHALLVIL": "Marshallville",
+                "NORTH CANTO": "North Canton", "E BARBERTON": "Barberton"}
+SUMMIT_ZIPS = {"44056": "Macedonia", "44067": "Northfield", "44087": "Twinsburg", "44223": "Cuyahoga Falls",
+               "44224": "Stow", "44236": "Hudson", "44278": "Tallmadge", "44286": "Richfield", "44312": "Akron",
+               "44321": "Copley", "44333": "Fairlawn"}
+
+
 def summit_rows(parcels, dwellings, values, sales, points):
     """Summit's parcel file has more values than headings after the notes columns, so ZIP and city are read
     from where they actually sit (under the USER2 and UDATE1 headings)."""
@@ -864,7 +976,9 @@ def summit_rows(parcels, dwellings, values, sales, points):
             continue
         zipcode = p.get("USER2", "")
         street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF")) if x)
-        yield download_row("Summit", p["PARCEL"], p.get("ADRNO"), street, p.get("UDATE1"),
+        city = p.get("UDATE1", "").strip().upper()
+        city = SUMMIT_NAMES.get(city, city) or SUMMIT_ZIPS.get(zipcode, "")
+        yield download_row("Summit", p["PARCEL"], p.get("ADRNO"), street, city,
                            zipcode if re.fullmatch(r"\d{5}", zipcode) else "", p.get("LUC"),
                            worth.get(p["PARCEL"], (0, 0))[1], b[0], b[1], sold.get(p["PARCEL"]),
                            points.get(pin_key(p["PARCEL"])))
@@ -891,8 +1005,8 @@ def stark_address(text) -> tuple[str, str, str, str]:
     if not m:
         return "", "", "", ""
     words = m.group(2).split()
-    take = 2 if len(words) > 3 and words[-2] in TWO_WORD_TOWNS else 1
-    if len(words) <= take:
+    take = 2 if len(words) > 2 and words[-2] in TWO_WORD_TOWNS else 1
+    if len(words) <= take or words[-1] in TWO_WORD_TOWNS:
         return "", "", "", ""
     return m.group(1), " ".join(words[:-take]), " ".join(words[-take:]), m.group(3)
 
@@ -905,8 +1019,16 @@ def stark_rows(base, buildings, transfers, points):
         if not b or p.get("ROLL_TYPE") != "RP_OH":
             continue
         num, street, city, zipcode = stark_address(p.get("SITUS_ADDRESS"))
-        yield download_row("Stark", p["PARCEL_ID"], num, street, city, zipcode, p.get("USE_CODE"), p.get("APPR_TOTAL_VAL"),
+        row = download_row("Stark", p["PARCEL_ID"], num, street, city, zipcode, p.get("USE_CODE"), p.get("APPR_TOTAL_VAL"),
                            b[0], b[1], sold.get(p["PARCEL_ID"]), points.get(pin_key(p["PARCEL_ID"])))
+        if row:
+            # The file gives each parcel's effective rate in mills. Tax = 35% of value x rate, less the state's
+            # non-business credit (about 8% for most homes).
+            try:
+                row["TOTAL_TAX"] = round(row["EMV_TOTAL"] * 0.35 * float(p.get("EFFECTIVE_RATE") or 0) / 1000 * 0.92, 2)
+            except ValueError:
+                pass
+        yield row
 
 
 def fetch_stark_oh(out: Path) -> int:
@@ -914,7 +1036,7 @@ def fetch_stark_oh(out: Path) -> int:
     print(f"  Stark map points: {len(points)}")
     z = open_zip(STARK_OH)
     rows = stark_rows(
-        zip_csv(z, "SC_EXP_BASE.csv", ["PARCEL_ID", "ROLL_TYPE", "SITUS_ADDRESS", "USE_CODE", "APPR_TOTAL_VAL"]),
+        zip_csv(z, "SC_EXP_BASE.csv", ["PARCEL_ID", "ROLL_TYPE", "SITUS_ADDRESS", "USE_CODE", "APPR_TOTAL_VAL", "EFFECTIVE_RATE"]),
         zip_csv(z, "SC_EXP_BLDG_RES.csv", ["PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT"]),
         zip_csv(z, "SC_EXP_TRANSFERS.csv", ["PARCEL_ID", "TRANSFER_DATE", "STATED_VALUE"]), points)
     return write_rows(out, rows)
@@ -933,9 +1055,89 @@ def write_rows(out: Path, rows) -> int:
 STANDALONE.update({"Summit OH": fetch_summit_oh, "Stark OH": fetch_stark_oh})
 
 
-# Built but not published yet: left out of the weekly run until they are ready. Hamilton needs map points
-# (so homes are compared with their nearest neighbours), its condos grouped, and its 2026 values posted.
-PAUSED = {"Hamilton OH", "Summit OH", "Stark OH"}  # Summit and Stark: built, not yet checked
+# ---- Ohio auditor sites that post the same two download files (same layout in every county) -------------------
+SHARED_DOWNLOADS = {
+    "Logan OH": "realestate.logancountyohio.gov",
+    "Ottawa OH": "auditor.co.ottawa.oh.us",
+    "Erie OH": "auditor.eriecounty.oh.gov",
+    "Muskingum OH": "www.muskingumcountyauditor.org",
+}
+
+
+def zip_xlsx(z, member: str, want: list[str]):
+    """Rows of the first sheet of one spreadsheet inside a zip, as dicts holding only the wanted columns."""
+    import io
+    import openpyxl
+    name = next(n for n in z.namelist() if n.lower() == member.lower())
+    rows = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True).worksheets[0].iter_rows(values_only=True)
+    header = [str(h or "").strip() for h in next(rows)]
+    keep = [(header.index(w), w) for w in want]
+    for row in rows:
+        yield {w: row[i] if i < len(row) else None for i, w in keep}
+
+
+def slash_date(text) -> str | None:
+    """'5/2/2013 12:00:00 AM' -> '2013-05-02'."""
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", str(text or ""))
+    return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m and int(m.group(3)) > 1950 else None
+
+
+def shared_rows(county: str, parcels, dwellings, points, locations=()):
+    """locations (the full export's address table) fills in homes whose short-file address has no city."""
+    bldg = one_building(({k: str(v if v is not None else "") for k, v in d.items()} for d in dwellings),
+                        "Parcel Number U", "Living Area", "Year Built")
+    where = {}
+    for a in locations:
+        num = str(a.get("Number") or "").strip()
+        if str(a.get("Principal")).upper() == "YES" and num.isdigit() and a.get("City"):
+            street = " ".join(str(a.get(k) or "").strip() for k in ("PreDirection", "Street", "StreetSuffix", "PostDirection"))
+            where[str(a.get("Parcel Number U") or "").strip()] = (num, street, a.get("City"), pin_text(a.get("ZipCode"))[:5])
+    seen = {"parcels": 0, "with a dwelling": 0, "with an address": 0, "kept": 0}
+    for p in parcels:
+        pin = str(p.get("Parcel Number U") or "").strip()
+        b = bldg.get(pin)
+        seen["parcels"] += 1
+        if not b:
+            continue
+        seen["with a dwelling"] += 1
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(p.get("Location Address") or "").split()))
+        c = re.match(r"(.+?)\s+OH\s+(\d{5})", " ".join(str(p.get("Location City State Zip") or "").split()))
+        addr = (m.group(1), m.group(2), c.group(1), c.group(2)) if m and c else where.get(pin)
+        if not addr:
+            continue
+        seen["with an address"] += 1
+        when, price = slash_date(p.get("Date Conveyed")), dollars(p.get("Consideration"))
+        sale = (when, price) if when and price > 1000 and str(p.get("Valid Sale")).lower() == "true" else None
+        row = download_row(county, p.get("Parcel Number") or pin, *addr,
+                           p.get("Land Use Code"), p.get("Appraised Total 100"), b[0], b[1], sale, points.get(pin_key(pin)))
+        if row:
+            seen["kept"] += 1
+            row["TOTAL_TAX"] = float(p.get("Current Tax") or 0)
+            yield row
+    print(f"  {county}: {seen}")
+
+
+def fetch_shared_oh(name: str):
+    def run(out: Path) -> int:
+        county, host = name[:-3], SHARED_DOWNLOADS[name]
+        points = ohio_points(county)
+        print(f"  {county} map points: {len(points)}; sample keys {list(points)[:3]}")
+        full = open_zip(f"https://{host}/api/Document/PublicRecordsExcel.zip")
+        dwellings = list(zip_xlsx(full, "Parcel Dwelling.xlsx", ["Parcel Number U", "Living Area", "Year Built"]))
+        locations = list(zip_xlsx(full, "Parcel Location.xlsx", ["Parcel Number U", "Principal", "Number", "PreDirection",
+                                                                  "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
+        parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
+                           ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
+                            "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
+        return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
+    return run
+
+
+STANDALONE.update({name: fetch_shared_oh(name) for name in SHARED_DOWNLOADS})
+
+
+# Built but not published yet: left out of the weekly run until they are ready.
+PAUSED: set[str] = set(SHARED_DOWNLOADS)  # their full-export downloads fail (server error) or lack addresses
 
 
 def file_stem(county: str) -> str:
@@ -957,7 +1159,12 @@ def main() -> None:
     print(f"{len(names)} counties:", ", ".join(names))
     for c in names:
         dest = args.out / f"{file_stem(c)}.jsonl"
-        n = STANDALONE[c](dest) if c in STANDALONE else fetch_county(args.service, fields, c, dest)
+        try:
+            n = STANDALONE[c](dest) if c in STANDALONE else fetch_county(args.service, fields, c, dest)
+        except Exception as e:  # one county's server being down should not stop the others
+            print(f"{c}: FAILED {e!r}")
+            dest.unlink(missing_ok=True)
+            continue
         print(f"{c}: {n} parcels")
         if c in EXTRAS:
             (args.out / "extra").mkdir(exist_ok=True)
