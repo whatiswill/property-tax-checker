@@ -200,6 +200,32 @@
   "with_sale": 0.0,
   "with_size": 0.592
  },
+ "clermont-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.66,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0
+  },
+  "homes": 60187,
+  "rows": 60194,
+  "useclass_top": [
+   [
+    "Res single family",
+    56090
+   ],
+   [
+    "Res condo",
+    4104
+   ]
+  ],
+  "with_sale": 0.661,
+  "with_size": 1.0
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
@@ -1059,6 +1085,33 @@
   ],
   "with_sale": 0.86,
   "with_size": 1.0
+ },
+ "union-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.61,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.99,
+   "ZIP": 1.0
+  },
+  "homes": 21612,
+  "rows": 21640,
+  "useclass_top": [
+   [
+    "Res single family",
+    19899
+   ],
+   [
+    "Res condo",
+    1741
+   ]
+  ],
+  "with_sale": 0.607,
+  "with_size": 0.994
  },
  "wabasha": {
   "filled": {

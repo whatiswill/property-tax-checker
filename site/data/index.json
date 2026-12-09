@@ -366,6 +366,116 @@
    "state": "MN"
   },
   {
+   "name": "Clermont",
+   "slug": "clermont-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Batavia",
+     "file": "batavia.json",
+     "homes": 488
+    },
+    {
+     "name": "Batavia Township",
+     "file": "batavia-township.json",
+     "homes": 4478
+    },
+    {
+     "name": "Batavia Twp Batavia Lsd",
+     "file": "batavia-twp-batavia-lsd.json",
+     "homes": 2113
+    },
+    {
+     "name": "Franklin Township",
+     "file": "franklin-township.json",
+     "homes": 675
+    },
+    {
+     "name": "Goshen Township",
+     "file": "goshen-township.json",
+     "homes": 4763
+    },
+    {
+     "name": "Jackson Township",
+     "file": "jackson-township.json",
+     "homes": 797
+    },
+    {
+     "name": "Loveland",
+     "file": "loveland.json",
+     "homes": 675
+    },
+    {
+     "name": "Miami Township",
+     "file": "miami-township.json",
+     "homes": 14048
+    },
+    {
+     "name": "Milford",
+     "file": "milford.json",
+     "homes": 1593
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 1540
+    },
+    {
+     "name": "Ohio Township",
+     "file": "ohio-township.json",
+     "homes": 1528
+    },
+    {
+     "name": "Pierce Township",
+     "file": "pierce-township.json",
+     "homes": 5930
+    },
+    {
+     "name": "Stonelick Township",
+     "file": "stonelick-township.json",
+     "homes": 1922
+    },
+    {
+     "name": "Tate Township",
+     "file": "tate-township.json",
+     "homes": 3006
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 13227
+    },
+    {
+     "name": "Was Township",
+     "file": "was-township.json",
+     "homes": 277
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 140
+    },
+    {
+     "name": "Way Township",
+     "file": "way-township.json",
+     "homes": 79
+    },
+    {
+     "name": "Wayne Township",
+     "file": "wayne-township.json",
+     "homes": 1127
+    },
+    {
+     "name": "Williamsburg Township",
+     "file": "williamsburg-township.json",
+     "homes": 1772
+    }
+   ],
+   "homes": 60187,
+   "with_size": 1.0,
+   "with_sale": 0.661
+  },
+  {
    "name": "Cuyahoga",
    "slug": "cuyahoga-oh",
    "state": "OH",
@@ -3628,6 +3738,176 @@
    "with_size": 1.0,
    "with_sale": 0.86,
    "size_note": "Summit County values here come from the county's December 2026 appraisal file, after its 2026 reappraisal. Check the number against the county's notice."
+  },
+  {
+   "name": "Union",
+   "slug": "union-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Broadway",
+     "file": "broadway.json",
+     "homes": 62
+    },
+    {
+     "name": "Delaware",
+     "file": "delaware.json",
+     "homes": 23
+    },
+    {
+     "name": "Dublin",
+     "file": "dublin.json",
+     "homes": 1764
+    },
+    {
+     "name": "Dublin Ohio",
+     "file": "dublin-ohio.json",
+     "homes": 1
+    },
+    {
+     "name": "East Liberty",
+     "file": "east-liberty.json",
+     "homes": 2
+    },
+    {
+     "name": "Irwin",
+     "file": "irwin.json",
+     "homes": 63
+    },
+    {
+     "name": "Irwon",
+     "file": "irwon.json",
+     "homes": 1
+    },
+    {
+     "name": "Magnetic Springs",
+     "file": "magnetic-springs.json",
+     "homes": 82
+    },
+    {
+     "name": "Marion",
+     "file": "marion.json",
+     "homes": 11
+    },
+    {
+     "name": "Marsyville",
+     "file": "marsyville.json",
+     "homes": 6
+    },
+    {
+     "name": "Marysville",
+     "file": "marysville.json",
+     "homes": 10811
+    },
+    {
+     "name": "Marysville-1345",
+     "file": "marysville-1345.json",
+     "homes": 1
+    },
+    {
+     "name": "Marysville-9107",
+     "file": "marysville-9107.json",
+     "homes": 1
+    },
+    {
+     "name": "Milford Center",
+     "file": "milford-center.json",
+     "homes": 584
+    },
+    {
+     "name": "Mount Victory",
+     "file": "mount-victory.json",
+     "homes": 3
+    },
+    {
+     "name": "Mt Victory",
+     "file": "mt-victory.json",
+     "homes": 27
+    },
+    {
+     "name": "North Lewisburg",
+     "file": "north-lewisburg.json",
+     "homes": 13
+    },
+    {
+     "name": "Oh",
+     "file": "oh.json",
+     "homes": 3
+    },
+    {
+     "name": "Ostrander",
+     "file": "ostrander.json",
+     "homes": 261
+    },
+    {
+     "name": "Plain City",
+     "file": "plain-city.json",
+     "homes": 5305
+    },
+    {
+     "name": "Plain City,",
+     "file": "plain-city.json",
+     "homes": 22
+    },
+    {
+     "name": "Plain City, Oh",
+     "file": "plain-city-oh.json",
+     "homes": 1
+    },
+    {
+     "name": "Prospect",
+     "file": "prospect.json",
+     "homes": 14
+    },
+    {
+     "name": "Radnor",
+     "file": "radnor.json",
+     "homes": 3
+    },
+    {
+     "name": "Raymond",
+     "file": "raymond.json",
+     "homes": 397
+    },
+    {
+     "name": "Raymond Oh",
+     "file": "raymond-oh.json",
+     "homes": 1
+    },
+    {
+     "name": "Richwood",
+     "file": "richwood.json",
+     "homes": 1645
+    },
+    {
+     "name": "Ridgeway",
+     "file": "ridgeway.json",
+     "homes": 3
+    },
+    {
+     "name": "Unionville Center",
+     "file": "unionville-center.json",
+     "homes": 88
+    },
+    {
+     "name": "West",
+     "file": "west.json",
+     "homes": 1
+    },
+    {
+     "name": "West Mansfield",
+     "file": "west-mansfield.json",
+     "homes": 288
+    },
+    {
+     "name": "Woodstock",
+     "file": "woodstock.json",
+     "homes": 2
+    }
+   ],
+   "homes": 21612,
+   "with_size": 0.994,
+   "with_sale": 0.607
   },
   {
    "name": "Wabasha",
