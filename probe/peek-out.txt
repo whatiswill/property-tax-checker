@@ -1,58 +1,140 @@
+ tables: ADDN ADJUST AEDIT AGLAND APRVAL ASMT_ALL AUDAT AUPARCEL CERTDQ CHARGE CHARGEUS3V CICDU CIEXT CIFEAT CINTEXT CISTRUCT COMAPT COMDAT COMFEAT COMINTEXT COMUSE COUNTY CVLEG CVOWN CVTRAN DWELDAT ENTER FRLAND HMSD LAND LEGDAT LEGDATMAX MAILDATL MAILDATMAX MNAME MNAMEL OBY OWNALL OWNDATL OWNDATL/
+CNAMEL OWNDATMAX OWNMLTL OWNMLTL/
+CNAMEL PARDAT PERMIT PROJECT RCADDN RCFACT RCOBY RTDIST SALES SASMT TXNAME
+ table PARDAT : PARID@1+30 | JUR@31+6 | TAXYR@37+5 | SEQ@42+4 | MAPPRE@46+6 | MAPSUF@52+2 | RTEPRE@54+3 | RTESUF@57+2 | ADRPRE@59+11 | ADRNO@70+10 | ADRADD@80+10 | ADRSUF@90+8 | ADRSUF2@98+8 | ADRDIR@106+6 | ADRSTR@112+50 | CITYNAME@162+50 | UNITDESC@212+20 | UNITNO@232+20 | LOC2@252+40 | ZIP1@292+5 | ZIP2@297+4 | NBHD@301+8 | CLASS@309+4 | LUC@313+4 | LUCMULT@317+1 | LIVUNIT@318+6 | TIEBACK@324+30 | TIEBKCD@354+2 | TIELANDPCT@356+12 | TIEBLDGPCT@368+12 | LANDISC@380+10 | CALCACRES@390+16 | ACRES@406+16 | STREET1@422+2 | STREET2@424+2 | TRAFFIC@426+2 | TOPO1@428+1 | TOPO2@429+1 | TOPO3@430+1 | LOCATION@431+2 | FRONTING@433+1 | UTIL1@434+2 | UTIL2@436+2 | UTIL3@438+2 | OFCARD@440+5 | PARTIAL@445+1 | BLDGROS_D@446+21 | BLDGROS_V@467+11 | MSCBLD_N@478+3 | MSCBLD_V@481+11 | NOTECD1@492+2 | NOTECD2@494+2 | NOTE1@496+40 | NOTE2@536+40 | NOTE3@576+40 | NOTE4@616+40 | RECTYPE@656+1 | PCTOWN@657+9 | CHGRSN@666+2 | SALEKEY@668+9 | DEACTIVAT@677+9 | WEN@686+9 | ALT_ID@695+30 | MUNI@725+4 | BLOCK@729+4 | SPOT@733+4 | JURIS@737+5 | PARKPROX@742+1 | PARKQUANIT@743+1 | PARKTYPE@744+1 | RESTRICT1@745+1 | RESTRICT2@746+1 | RESTRICT3@747+1 | ZONING@748+8 | PREFACTMSCBLD@756+11 | ADJFACT@767+9 | FLDREF@776+10 | ZFAR@786+7 | PFAR@793+7 | AFAR@800+7 | PFARSF@807+11 | AFARSF@818+11 | USER1@829+20 | USER2@849+20 | USER3@869+20 | USER4@889+20
+  first bytes kind: b'0014215901000  ' line lengths: [891, 891, 891]
+  columns: PARID | JUR | TAXYR | SEQ | MAPPRE | MAPSUF | RTEPRE | RTESUF | ADRPRE | ADRNO | ADRADD | ADRSUF | ADRSUF2 | ADRDIR | ADRSTR | CITYNAME | UNITDESC | UNITNO | LOC2 | ZIP1 | ZIP2 | NBHD | CLASS | LUC | LUCMULT | LIVUNIT | TIEBACK | TIEBKCD | TIELANDPCT | TIEBLDGPCT | LANDISC | CALCACRES | ACRES | STREET1 | STREET2 | TRAFFIC | TOPO1 | TOPO2 | TOPO3 | LOCATION | FRONTING | UTIL1 | UTIL2 | UTIL3 | OFCARD | PARTIAL | BLDGROS_D | BLDGROS_V | MSCBLD_N | MSCBLD_V | NOTECD1 | NOTECD2 | NOTE1 | NOTE2 | NOTE3 | NOTE4 | RECTYPE | PCTOWN | CHGRSN | SALEKEY | DEACTIVAT | WEN | ALT_ID | MUNI | BLOCK | SPOT | JURIS | PARKPROX | PARKQUANIT | PARKTYPE | RESTRICT1 | RESTRICT2 | RESTRICT3 | ZONING | PREFACTMSCBLD | ADJFACT | FLDREF | ZFAR | PFAR | AFAR | PFARSF | AFARSF | USER1 | USER2 | USER3 | USER4
+  row: {"PARID": "0014215902000", "JUR": "000", "TAXYR": "2026", "SEQ": "1", "MAPPRE": "0332", "MAPSUF": "00", "RTEPRE": "003", "RTESUF": "00", "ADRPRE": "", "ADRNO": "551", "ADRADD": "RD", "ADRSUF": "", "ADRSUF2": "", "ADRDIR": "GANG", "ADRSTR": "ES EAST                                       SHIL", "CITYNAME": "(hidden)", "UNITDESC": "", "UNITNO": "", "LOC2": "4487", "ZIP1": "8", "ZIP2": "0034", "NBHD": "4000R", "CLASS": "511", "LUC": "", "LUCMULT": "1", "LIVUNIT": "", "TIEBACK": "", "TIEBKCD": ".0", "TIELANDPCT": "000    .0000", "TIEBLDGPCT": "", "LANDISC": "7.", "CALCACRES": "0190          7.", "ACRES": "01901   1 1", "STREET1": "5", "STREET2": "6", "TRAFFIC": "", "TOPO1": "", "TOPO2": "", "TOPO3": "", "LOCATION": "1", "FRONTING": "", "UTIL1": "", "UTIL2": "", "UTIL3": "", "OFCARD": "", "PARTIAL": "", "BLDGROS_D": "0", "BLDGROS_V": "0", "MSCBLD_N": "0", "MSCBLD_V": "TY22-EST", "NOTECD1": "D", "NOTECD2": "WL", "NOTE1": "G 100% COMP                 SPT TO 001/0", "NOTE2": "02 - TY03                   SPLIT TO 003", "NOTE3": "10-07-08 HSE & OBY         NEW SURVEY 7", "NOTE4": "-6-10  DEMO TY21            R    .0000", "RECTYPE": "", "PCTOWN": "(hidden)", "CHGRSN": "", "SALEKEY": "21-", "DEACTIVAT": "JUL-26", "WEN": "", "ALT_ID": "9999       0", "MUNI": "", "BLOCK": "", "SPOT": "", "JURIS": "", "PARKPROX": "", "PARKQUANIT": "", "PARKTYPE": "", "RESTRICT1": "", "RESTRICT2": "", "RESTRICT3": "", "ZONING": "0", "PREFACTMSCBLD": ".00", "ADJFACT": ".00", "FLDREF": "0  .000  .", "ZFAR": "000", "PFAR": "0", "AFAR": "", "PFARSF": "0", "AFARSF": "", "USER1": "", "USER2": "", "USER3": "", "USER4": ""}
+  columns: PARID | JUR | TAXYR | SEQ | MAPPRE | MAPSUF | RTEPRE | RTESUF | ADRPRE | ADRNO | ADRADD | ADRSUF | ADRSUF2 | ADRDIR | ADRSTR | CITYNAME | UNITDESC | UNITNO | LOC2 | ZIP1 | ZIP2 | NBHD | CLASS | LUC | LUCMULT | LIVUNIT | TIEBACK | TIEBKCD | TIELANDPCT | TIEBLDGPCT | LANDISC | CALCACRES | ACRES | STREET1 | STREET2 | TRAFFIC | TOPO1 | TOPO2 | TOPO3 | LOCATION | FRONTING | UTIL1 | UTIL2 | UTIL3 | OFCARD | PARTIAL | BLDGROS_D | BLDGROS_V | MSCBLD_N | MSCBLD_V | NOTECD1 | NOTECD2 | NOTE1 | NOTE2 | NOTE3 | NOTE4 | RECTYPE | PCTOWN | CHGRSN | SALEKEY | DEACTIVAT | WEN | ALT_ID | MUNI | BLOCK | SPOT | JURIS | PARKPROX | PARKQUANIT | PARKTYPE | RESTRICT1 | RESTRICT2 | RESTRICT3 | ZONING | PREFACTMSCBLD | ADJFACT | FLDREF | ZFAR | PFAR | AFAR | PFARSF | AFARSF | USER1 | USER2 | USER3 | USER4
+  row: {"PARID": "0014215903000", "JUR": "000", "TAXYR": "2026", "SEQ": "1", "MAPPRE": "0332", "MAPSUF": "00", "RTEPRE": "005", "RTESUF": "00", "ADRPRE": "", "ADRNO": "1003", "ADRADD": "RD", "ADRSUF": "E", "ADRSUF2": "", "ADRDIR": "GANG", "ADRSTR": "ES                                            SHIL", "CITYNAME": "(hidden)", "UNITDESC": "", "UNITNO": "", "LOC2": "4487", "ZIP1": "8", "ZIP2": "0034", "NBHD": "4000A", "CLASS": "111", "LUC": "", "LUCMULT": "1", "LIVUNIT": "", "TIEBACK": "", "TIEBKCD": ".0", "TIELANDPCT": "000    .0000", "TIEBLDGPCT": "", "LANDISC": "81.", "CALCACRES": "9300         81.", "ACRES": "93001   1 4", "STREET1": "5", "STREET2": "6", "TRAFFIC": "", "TOPO1": "", "TOPO2": "", "TOPO3": "", "LOCATION": "2", "FRONTING": "", "UTIL1": "", "UTIL2": "", "UTIL3": "", "OFCARD": "", "PARTIAL": "", "BLDGROS_D": "0", "BLDGROS_V": "0", "MSCBLD_N": "0", "MSCBLD_V": "08CAUV #", "NOTECD1": "16", "NOTECD2": "21", "NOTE1": "TY11 3 AH1'S", "NOTE2": "100%", "NOTE3": "", "NOTE4": "R    .0000", "RECTYPE": "", "PCTOWN": "(hidden)", "CHGRSN": "", "SALEKEY": "21-", "DEACTIVAT": "JUL-26", "WEN": "", "ALT_ID": "9999       0", "MUNI": "", "BLOCK": "", "SPOT": "", "JURIS": "", "PARKPROX": "", "PARKQUANIT": "", "PARKTYPE": "", "RESTRICT1": "", "RESTRICT2": "", "RESTRICT3": "", "ZONING": "0", "PREFACTMSCBLD": ".00", "ADJFACT": ".00", "FLDREF": "0  .000  .", "ZFAR": "000", "PFAR": "0", "AFAR": "", "PFARSF": "0", "AFARSF": "", "USER1": "", "USER2": "", "USER3": "", "USER4": ""}
+ table DWELL : 
+  first bytes kind: b'0014215901000  ' line lengths: [1177, 1177, 1177]
+  columns: 
+  row: {}
+  columns: 
+  row: {}
+ table APRVAL : PARID@1+30 | JUR@31+6 | TAXYR@37+5 | SEQ@42+4 | REASCD@46+4 | APRLAND@50+12 | APRBLDG@62+12 | APRTOT@74+12 | LANDVAL@86+12 | BLDGVAL@98+12 | COSTVAL@110+12 | ASSMKT@122+12 | DWELVAL@134+12 | OBYVAL@146+12 | REVREAS@158+3 | REVLAND@161+12 | REVBLDG@173+12 | REVTOT@185+12 | RESGRMVAL@197+12 | ADJBLDGFACT@209+9 | ADJLANDFACT@218+9 | REVWHO@227+10 | REVCODE@237+2 | COMVAL@239+12 | COMINCVAL@251+12 | EXMPLAND@263+12 | EXMPBLDG@275+12 | EXMPVAL@287+12 | EXMPPCT@299+7 | AREASUM@306+11 | ROLLTYPE@317+10 | NOTE1@327+40 | NOTE2@367+40 | INCOME@407+12 | MKTVAL@419+12 | MKTDT@431+9 | LASTUPD@440+9 | REVDT@449+9 | COSTDT@458+9 | DEACTIVAT@467+9 | WEN@476+9 | COMMONLAND@485+11 | COMMONBLDG@496+11 | PPDWELVAL@507+11 | PPOBYVAL@518+11 | PPCOMVAL@529+11 | TOTRESLA@540+11 | TOTCOMLA@551+11 | AUID@562+30 | ECF@592+4
+  first bytes kind: b'0014215901000  ' line lengths: [575, 575, 575]
+  columns: PARID | JUR | TAXYR | SEQ | REASCD | APRLAND | APRBLDG | APRTOT | LANDVAL | BLDGVAL | COSTVAL | ASSMKT | DWELVAL | OBYVAL | REVREAS | REVLAND | REVBLDG | REVTOT | RESGRMVAL | ADJBLDGFACT | ADJLANDFACT | REVWHO | REVCODE | COMVAL | COMINCVAL | EXMPLAND | EXMPBLDG | EXMPVAL | EXMPPCT | AREASUM | ROLLTYPE | NOTE1 | NOTE2 | INCOME | MKTVAL | MKTDT | LASTUPD | REVDT | COSTDT | DEACTIVAT | WEN | COMMONLAND | COMMONBLDG | PPDWELVAL | PPOBYVAL | PPCOMVAL | TOTRESLA | TOTCOMLA | AUID | ECF
+  row: {"PARID": "0014215902000", "JUR": "000", "TAXYR": "2026", "SEQ": "2", "REASCD": "", "APRLAND": "69350", "APRBLDG": "576630", "APRTOT": "645980", "LANDVAL": "69350", "BLDGVAL": "576630", "COSTVAL": "645980", "ASSMKT": "0     57", "DWELVAL": "6630", "OBYVAL": "0", "REVREAS": "", "REVLAND": "0", "REVBLDG": "0          0", "REVTOT": "0", "RESGRMVAL": "1.0000  1.0", "ADJBLDGFACT": "000TWP", "ADJLANDFACT": "", "REVWHO": "0", "REVCODE": "", "COMVAL": "0", "COMINCVAL": "27320     5", "EXMPLAND": "76630     60", "EXMPBLDG": "3950    .00", "EXMPVAL": "2400RP", "EXMPPCT": "_OH", "AREASUM": "SPLT TO 00", "ROLLTYPE": "3 10-07-08", "NOTE1": "HSE & OBY          NEW SURVEY 7-6-10  D", "NOTE2": "EMO TY21                      0     5086", "INCOME": "5007-AUG-230", "MKTVAL": "4-JUN-0223-F", "MKTDT": "EB-2321-J", "LASTUPD": "UL-26", "REVDT": "21-J", "COSTDT": "UL-26", "DEACTIVAT": "0", "WEN": "0", "COMMONLAND": "0", "COMMONBLDG": "0", "PPDWELVAL": "0", "PPOBYVAL": "3550", "PPCOMVAL": "0", "TOTRESLA": "", "TOTCOMLA": "", "AUID": "0", "ECF": ""}
+  columns: PARID | JUR | TAXYR | SEQ | REASCD | APRLAND | APRBLDG | APRTOT | LANDVAL | BLDGVAL | COSTVAL | ASSMKT | DWELVAL | OBYVAL | REVREAS | REVLAND | REVBLDG | REVTOT | RESGRMVAL | ADJBLDGFACT | ADJLANDFACT | REVWHO | REVCODE | COMVAL | COMINCVAL | EXMPLAND | EXMPBLDG | EXMPVAL | EXMPPCT | AREASUM | ROLLTYPE | NOTE1 | NOTE2 | INCOME | MKTVAL | MKTDT | LASTUPD | REVDT | COSTDT | DEACTIVAT | WEN | COMMONLAND | COMMONBLDG | PPDWELVAL | PPOBYVAL | PPCOMVAL | TOTRESLA | TOTCOMLA | AUID | ECF
+  row: {"PARID": "0014215903000", "JUR": "000", "TAXYR": "2026", "SEQ": "3", "REASCD": "", "APRLAND": "903590", "APRBLDG": "389630", "APRTOT": "1293220", "LANDVAL": "903590", "BLDGVAL": "389630    1", "COSTVAL": "293220", "ASSMKT": "0     13", "DWELVAL": "3010     256", "OBYVAL": "620", "REVREAS": "", "REVLAND": "0", "REVBLDG": "0          0", "REVTOT": "0", "RESGRMVAL": "1.0000  1.0", "ADJBLDGFACT": "000TWP", "ADJLANDFACT": "1", "REVWHO": "0", "REVCODE": "", "COMVAL": "0", "COMINCVAL": "22770     1", "EXMPLAND": "33010     15", "EXMPBLDG": "5780    .00", "EXMPVAL": "1820RP", "EXMPPCT": "_OH", "AREASUM": "", "ROLLTYPE": "", "NOTE1": "", "NOTE2": "0", "INCOME": "0         0", "MKTVAL": "7-OCT-9923-F", "MKTDT": "EB-2321-J", "LASTUPD": "UL-26", "REVDT": "21-J", "COSTDT": "UL-26", "DEACTIVAT": "0", "WEN": "0", "COMMONLAND": "0", "COMMONBLDG": "0", "PPDWELVAL": "0", "PPOBYVAL": "2220", "PPCOMVAL": "0", "TOTRESLA": "", "TOTCOMLA": "", "AUID": "0", "ECF": ""}
+ table SALES : PARID@1+30 | JUR@31+6 | TRANSNO@37+20 | OLDYR@57+5 | OLDSEQ@62+4 | NEWYR@66+5 | NEWSEQ@71+4 | SALEKEY@75+9 | BOOK@84+8 | PAGE@92+8 | OLDOWN@100+205 | OWN1@305+205 | SALEDT@510+9 | PRICE@519+11 | SOURCE@530+1 | SALETYPE@531+1 | INSTRUNO@532+20 | INSTRTYP@552+6 | IMAGENO@558+12 | ADJPRICE@570+11 | ADJREAS@581+3 | RECORDDT@584+9 | APRTOT@593+11 | SALEVAL@604+2 | NOTE1@606+80 | NOTE2@686+80 | NOTE3@766+80 | NOTE4@846+80 | NOTE5@926+80 | NOTE6@1006+80 | TRANSDT@1086+9 | WEN@1095+9 | MKTVALID@1104+2 | STEB@1106+3 | ASMT@1109+11 | STFLAG@1120+1 | NOPAR@1121+5 | ADJAMT@1126+11 | ASR@1137+9 | LINKNO@1146+20 | USER1@1166+40 | USER2@1206+40 | USER3@1246+40 | USER4@1286+40 | WHO@1326+50
+  first bytes kind: b'0014215901000  ' line lengths: [1295, 1295, 1295]
+  columns: PARID | JUR | TRANSNO | OLDYR | OLDSEQ | NEWYR | NEWSEQ | SALEKEY | BOOK | PAGE | OLDOWN | OWN1 | SALEDT | PRICE | SOURCE | SALETYPE | INSTRUNO | INSTRTYP | IMAGENO | ADJPRICE | ADJREAS | RECORDDT | APRTOT | SALEVAL | NOTE1 | NOTE2 | NOTE3 | NOTE4 | NOTE5 | NOTE6 | TRANSDT | WEN | MKTVALID | STEB | ASMT | STFLAG | NOPAR | ADJAMT | ASR | LINKNO | USER1 | USER2 | USER3 | USER4 | WHO
+  row: {"PARID": "0014215902000", "JUR": "000", "TRANSNO": "1631", "OLDYR": "2019", "OLDSEQ": "0", "NEWYR": "2019", "NEWSEQ": "1", "SALEKEY": "236691", "BOOK": "", "PAGE": "", "OLDOWN": "(hidden)", "OWN1": "(hidden)", "SALEDT": "14-AUG-19", "PRICE": "63000", "SOURCE": "", "SALETYPE": "2", "INSTRUNO": "", "INSTRTYP": "SV", "IMAGENO": "", "ADJPRICE": "63000", "ADJREAS": "", "RECORDDT": "", "APRTOT": "33780", "SALEVAL": "1", "NOTE1": "", "NOTE2": "", "NOTE3": "", "NOTE4": "", "NOTE5": "", "NOTE6": "", "TRANSDT": "", "WEN": "15-AUG-19", "MKTVALID": "", "STEB": "", "ASMT": "0", "STFLAG": "", "NOPAR": "4", "ADJAMT": "0", "ASR": ".00001", "LINKNO": "631", "USER1": "", "USER2": "E", "USER3": "SECRIST", "USER4": "", "WHO": ""}
+  columns: PARID | JUR | TRANSNO | OLDYR | OLDSEQ | NEWYR | NEWSEQ | SALEKEY | BOOK | PAGE | OLDOWN | OWN1 | SALEDT | PRICE | SOURCE | SALETYPE | INSTRUNO | INSTRTYP | IMAGENO | ADJPRICE | ADJREAS | RECORDDT | APRTOT | SALEVAL | NOTE1 | NOTE2 | NOTE3 | NOTE4 | NOTE5 | NOTE6 | TRANSDT | WEN | MKTVALID | STEB | ASMT | STFLAG | NOPAR | ADJAMT | ASR | LINKNO | USER1 | USER2 | USER3 | USER4 | WHO
+  row: {"PARID": "0014215902000", "JUR": "000", "TRANSNO": "1075", "OLDYR": "", "OLDSEQ": "", "NEWYR": "", "NEWSEQ": "", "SALEKEY": "172410", "BOOK": "", "PAGE": "", "OLDOWN": "(hidden)", "OWN1": "(hidden)", "SALEDT": "06-JUL-10", "PRICE": "31000", "SOURCE": "", "SALETYPE": "2", "INSTRUNO": "", "INSTRTYP": "QC", "IMAGENO": "", "ADJPRICE": "31000", "ADJREAS": "", "RECORDDT": "", "APRTOT": "35200", "SALEVAL": "0", "NOTE1": "", "NOTE2": "", "NOTE3": "", "NOTE4": "", "NOTE5": "", "NOTE6": "", "TRANSDT": "", "WEN": "07-JUL-10", "MKTVALID": "", "STEB": "", "ASMT": "0", "STFLAG": "", "NOPAR": "0", "ADJAMT": "0", "ASR": "1.13551", "LINKNO": "075", "USER1": "", "USER2": "B", "USER3": "ANDERSON", "USER4": "", "WHO": ""}
+ table ASMT : 
+  first bytes kind: b'0014215901000  ' line lengths: [355, 355, 355]
+  columns: 
+  row: {}
+  columns: 
+  row: {}
 
-===== https://senecacountyauditoroh.gov/cama-data
- status 200 text/html; charset=utf-8 None
-  page: County Auditor Website, Seneca County, Ohio
-  link: / | 
-  link: /informal-review | 2026 Triennial Update
-  link: /Search | Search
-  link: /Disclaimer | Disclaimer
-  link: /board-member-roster | Board &amp; Committee Member Roster
-  link: /bylaws | Bylaws
-  link: /contact-us | Contact Us
-  link: https://senecacountyauditoroh.gov/api/Media?p=Regional%20Planning/2026%20Directory%20Of%20Elected%20Officials%2010-30-2026.pdf | County Directory
-  link: /development-subdivision | Development/Subdivision
-  link: /meeting-dates | Meeting Dates, Agendas &amp; Minutes
-  link: /transportation | Transportation
-  link: /zoning | Zoning
-  link: /addressing | Addressing
-  link: /agricultural-district | Agricultural District
-  link: /annual-financial-reports | Annual Financial Reports
-  link: /board-of-revision | Board of Revision
-  link: /budget-commission | Budget Commission
-  link: /cama-data | CAMA Data
-  link: /cauv | Current Agricultural Use Valuation (CAUV)
-  link: /directory-of-elected-officials | Directory of Elected Officials
-  link: /dog-license-information | Dog License Information
-  link: /gis | GIS
-  link: /homestead-exemption | Homestead Exemption
-  link: /manufactured-homes | Manufactured Homes
-  link: /owner-occupancy-tax-reduction | Owner Occupancy Tax Reduction
-  link: /personal-property-tax | Personal Property Tax
-  link: /property-tax-facts-how-levies-affect-your-taxes | Property Tax Facts: How Levies Affect Your Taxes
-  link: /real-estate-property-transfer | Real Estate Property Transfer
-  link: /retail-cigarette-license | Retail Cigarette License
-  link: /sewer-district-contact-information | Sewer District
-  link: /tax-rates | Tax Rates
-  link: /tax-settlement | Tax Settlement
-  link: /unclaimed-funds | Unclaimed Funds
-  link: /vendor-s-license | Vendor&#x27;s License
-  link: /weights-measures | Weights &amp; Measures
-  link: /forms | Forms
-  link: /BallotLevy | Ballot Levies
-  link: /RealEstate/SalesReport | Real Estate Sales Report
-  link: /RealEstate/NeighborhoodReport | Real Estate Neighborhood Report
-  link: /DelinquentList | Delinquent List
-  link: /ConveyanceFee | Conveyance Fee Calculator
-  link: /TaxEstimator | Tax Estimator
-  link: /api/Media?p=Documents/PublicRecords.zip | Public Records (XML)
-  link: /api/Media?p=Documents/GIS.zip | GIS (Excel)
-  link: tel:(419) 447-0692 | (419) 447-0692
-  link: tel:(419) 448-5055 | (419) 448-5055
-  link: mailto:auditorinfo@senecacountyohio.gov | Email the Auditor
-  link: /Login | o
-  link: http://www.issgweb.com | ISSG Inc
+===== https://senecacountyauditoroh.gov/api/Media?p=Documents/GIS.zip
+ status 200 application/x-zip-compressed None
+ in zip: File Layout.xlsx 5336
+ sheet Sheet 1 54 rows
+  columns: File Name | Field Name | Field Type | Description
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "bigint", "Description": "The unique identifier of the extract"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "int", "Description": "The unique identifier for the parcel"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "nvarchar", "Description": "The parcel number"}
+ in zip: Parcel GIS.xlsx 9365682
+ sheet Sheet 1 35230 rows
+  columns: Extract ID | Property ID | Parcel Number | Parcel Number U | Tax Year | District Code | District Name | District | Land Use Code | Land Use Name | Land Use | Class | School District | Acres | Listed Name | Deed Volume | Deed Page | Date Conveyed | Consideration | Valid Sale | Appraised Land 100 | Appraised Improvement 100 | Appraised Total 100 | Taxable Land 100 | Taxable Improvement 100 | Taxable Total 100 | Has CAUV | Has Exemption | Has Abatement | Current Tax | Prior Tax | Paid | Has Contract | Legal Description | Location Address | Location City State Zip | Owner Contact Name | Owner Contact Address | Owner Contact City | Owner Contact State | Owner Contact ZipCode | Owner Contact Country | Taxpayer Contact Name | Taxpayer Contact Address | Taxpayer Contact City | Taxpayer Contact State | Taxpayer Contact ZipCode | Taxpayer Contact Country | Neighborhood Code | Neighborhood Name | Neighborhood | Auditor Link | Treasurer Link
+  row: {"Extract ID": 605, "Property ID": 1, "Parcel Number": "A01-00-000004-00-00", "Parcel Number U": "A01000000040000", "Tax Year": 2025, "District Code": "A01", "District Name": "(hidden)", "District": "A01-ADAMS BELLEVUE CSD", "Land Use Code": 511, "Land Use Name": "(hidden)", "Land Use": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES", "Class": "Residential", "School District": "BELLEVUE CSD", "Acres": 1, "Listed Name": "(hidden)", "Deed Volume": "", "Deed Page": "", "Date Conveyed": "1/1/1900 12:00:00 AM", "Consideration": 0, "Valid Sale": "False", "Appraised Land 100": 25300, "Appraised Improvement 100": 99330, "Appraised Total 100": 124630, "Taxable Land 100": 25300, "Taxable Improvement 100": 99330, "Taxable Total 100": 124630, "Has CAUV": "NO", "Has Exemption": "NO", "Has Abatement": "NO", "Current Tax": 1768.92, "Prior Tax": 0, "Paid": 1768.92, "Has Contract": "NO", "Legal Description": "(hidden)", "Location Address": "3995 N CR 21", "Location City State Zip": "REPUBLIC OH 44867", "Owner Contact Name": "(hidden)", "Owner Contact Address": "(hidden)", "Owner Contact City": "(hidden)", "Owner Contact State": "(hidden)", "Owner Contact ZipCode": "(hidden)", "Owner Contact Country": "(hidden)", "Taxpayer Contact Name": "(hidden)", "Taxpayer Contact Address": "(hidden)", "Taxpayer Contact City": "(hidden)", "Taxpayer Contact State": "(hidden)", "Taxpayer Contact ZipCode": "(hidden)", "Taxpayer Contact Country": "(hidden)", "Neighborhood Code": 1004, "Neighborhood Name": "(hidden)", "Neighborhood": "00001004-ADAMS TWP", "Auditor Link": "https://senecacountyauditoroh.gov/RealEstate/Summary?property_Id=1", "Treasurer Link": ""}
+  row: {"Extract ID": 605, "Property ID": 2, "Parcel Number": "A01-00-000008-00-00", "Parcel Number U": "A01000000080000", "Tax Year": 2025, "District Code": "A01", "District Name": "(hidden)", "District": "A01-ADAMS BELLEVUE CSD", "Land Use Code": 101, "Land Use Name": "(hidden)", "Land Use": "101-CASH-GRAIN OR GENERAL FARM", "Class": "Agriculture", "School District": "BELLEVUE CSD", "Acres": 5.001, "Listed Name": "(hidden)", "Deed Volume": 351, "Deed Page": 1066, "Date Conveyed": "9/24/2013 12:00:00 AM", "Consideration": 278700, "Valid Sale": "True", "Appraised Land 100": 46530, "Appraised Improvement 100": 353440, "Appraised Total 100": 399970, "Taxable Land 100": 46530, "Taxable Improvement 100": 353440, "Taxable Total 100": 399970, "Has CAUV": "NO", "Has Exemption": "NO", "Has Abatement": "NO", "Current Tax": 5541.72, "Prior Tax": 0, "Paid": 5541.72, "Has Contract": "NO", "Legal Description": "(hidden)", "Location Address": "7277 N TR 179", "Location City State Zip": "GREEN SPRINGS OH 44836", "Owner Contact Name": "(hidden)", "Owner Contact Address": "(hidden)", "Owner Contact City": "(hidden)", "Owner Contact State": "(hidden)", "Owner Contact ZipCode": "(hidden)", "Owner Contact Country": "(hidden)", "Taxpayer Contact Name": "(hidden)", "Taxpayer Contact Address": "(hidden)", "Taxpayer Contact City": "(hidden)", "Taxpayer Contact State": "(hidden)", "Taxpayer Contact ZipCode": "(hidden)", "Taxpayer Contact Country": "(hidden)", "Neighborhood Code": 1004, "Neighborhood Name": "(hidden)", "Neighborhood": "00001004-ADAMS TWP", "Auditor Link": "https://senecacountyauditoroh.gov/RealEstate/Summary?property_Id=2", "Treasurer Link": ""}
+  row: {"Extract ID": 605, "Property ID": 3, "Parcel Number": "A01-00-000008-01-00", "Parcel Number U": "A01000000080100", "Tax Year": 2025, "District Code": "A01", "District Name": "(hidden)", "District": "A01-ADAMS BELLEVUE CSD", "Land Use Code": 111, "Land Use Name": "(hidden)", "Land Use": "111-CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"", "Class": "Agriculture", "School District": "BELLEVUE CSD", "Acres": 35.018, "Listed Name": "(hidden)", "Deed Volume": 380, "Deed Page": 3096, "Date Conveyed": "9/20/2016 12:00:00 AM", "Consideration": 206000, "Valid Sale": "True", "Appraised Land 100": 197740, "Appraised Improvement 100": 447300, "Appraised Total 100": 645040, "Taxable Land 100": 73650, "Taxable Improvement 100": 447300, "Taxable Total 100": 520950, "Has CAUV": "YES", "Has Exemption": "NO", "Has Abatement": "NO", "Current Tax": 7247.74, "Prior Tax": 0, "Paid": 7247.74, "Has Contract": "NO", "Legal Description": "(hidden)", "Location Address": "7355 N TR 179", "Location City State Zip": "GREEN SPRINGS OH 44836", "Owner Contact Name": "(hidden)", "Owner Contact Address": "(hidden)", "Owner Contact City": "(hidden)", "Owner Contact State": "(hidden)", "Owner Contact ZipCode": "(hidden)", "Owner Contact Country": "(hidden)", "Taxpayer Contact Name": "(hidden)", "Taxpayer Contact Address": "(hidden)", "Taxpayer Contact City": "(hidden)", "Taxpayer Contact State": "(hidden)", "Taxpayer Contact ZipCode": "(hidden)", "Taxpayer Contact Country": "(hidden)", "Neighborhood Code": 1004, "Neighborhood Name": "(hidden)", "Neighborhood": "00001004-ADAMS TWP", "Auditor Link": "https://senecacountyauditoroh.gov/RealEstate/Summary?property_Id=3", "Treasurer Link": ""}
 
-===== https://realestate.browncountyauditor.org/
+===== https://senecacountyauditoroh.gov/api/Media?p=Documents/PublicRecords.zip
+ status 200 application/x-zip-compressed None
+ in zip: County.xml 549
+  xml tags: Counties | County
+ in zip: File Layout.xlsx 37802
+ sheet Sheet 1 1481 rows
+  columns: File Name | Field Name | Field Type | Description
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "bigint", "Description": "The unique identifier of the extract"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "tinyint", "Description": "County Number"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "varchar", "Description": "County Name"}
+ in zip: ManufacturedHome Appraisal.xml 2215434
+  xml tags: ManufacturedHome_Appraisals | ManufacturedHome_Appraisal
+ in zip: ManufacturedHome Delinquent List.xml 234356
+  xml tags: ManufacturedHome_Delinquent_Lists | ManufacturedHome_Delinquent_List
+ in zip: ManufacturedHome Distribution.xml 31740908
+  xml tags: ManufacturedHome_Distributions | ManufacturedHome_Distribution
+ in zip: ManufacturedHome Improvement Feature.xml 268230
+  xml tags: ManufacturedHome_Improvement_Features | ManufacturedHome_Improvement_Feature
+ in zip: ManufacturedHome Improvement.xml 5349896
+  xml tags: ManufacturedHome_Improvements | ManufacturedHome_Improvement
+ in zip: ManufacturedHome Location.xml 1954681
+  xml tags: ManufacturedHome_Locations | ManufacturedHome_Location
+ in zip: ManufacturedHome Owner.xml 1399812
+  xml tags: ManufacturedHome_Owners | ManufacturedHome_Owner
+ in zip: ManufacturedHome Payment.xml 6651194
+  xml tags: ManufacturedHome_Payments | ManufacturedHome_Payment
+ in zip: ManufacturedHome Tax.xml 4742641
+  xml tags: ManufacturedHome_Taxes | ManufacturedHome_Tax
+ in zip: ManufacturedHome Transfer.xml 3294330
+  xml tags: ManufacturedHome_Transfers | ManufacturedHome_Transfer
+ in zip: ManufacturedHome Value.xml 35599461
+  xml tags: ManufacturedHome_Values | ManufacturedHome_Value
+ in zip: ManufacturedHome.xml 8388185
+  xml tags: ManufacturedHomes | ManufacturedHome
+ in zip: OilGas Distribution.xml 117544
+  xml tags: OilGas_Distributions | OilGas_Distribution
+ in zip: OilGas Filing District.xml 18616
+  xml tags: OilGas_Filing_Districts | OilGas_Filing_District
+ in zip: OilGas Filing.xml 23556
+  xml tags: OilGas_Filings | OilGas_Filing
+ in zip: OilGas Payment.xml 850
+  xml tags: OilGas_Payments | OilGas_Payment
+ in zip: OilGas Tax.xml 17236
+  xml tags: OilGas_Taxes | OilGas_Tax
+ in zip: OilGas Value.xml 38404
+  xml tags: OilGas_Values | OilGas_Value
+ in zip: OilGas.xml 7106
+  xml tags: OilGases | OilGas
+ in zip: Parcel Appraisal.xml 41129696
+  xml tags: Parcel_Appraisals | Parcel_Appraisal
+ in zip: Parcel Building Observed.xml 5852
+  xml tags: Parcel_Building_Observeds | Parcel_Building_Observed
+ in zip: Parcel Building Sketch.xml 24724643
+  xml tags: Parcel_Building_Sketches | Parcel_Building_Sketch
+ in zip: Parcel Building.xml 4109270
+  xml tags: Parcel_Buildings | Parcel_Building
+ in zip: Parcel Characteristic.xml 58958193
+  xml tags: Parcel_Characteristics | Parcel_Characteristic
+ in zip: Parcel Delinquent List.xml 904007
+  xml tags: Parcel_Delinquent_Lists | Parcel_Delinquent_List
+ in zip: Parcel Distribution.xml 1030744884
+  xml tags: Parcel_Distributions | Parcel_Distribution
+ in zip: Parcel Dwelling Component.xml 823675
+  xml tags: Parcel_Dwelling_Components | Parcel_Dwelling_Component
+ in zip: Parcel Dwelling Custom Field.xml 57710795
+  xml tags: Parcel_Dwelling_Custom_Fields | Parcel_Dwelling_Custom_Field
+ in zip: Parcel Dwelling Feature.xml 34341255
+  xml tags: Parcel_Dwelling_Features | Parcel_Dwelling_Feature
+ in zip: Parcel Dwelling Floor.xml 47891444
+  xml tags: Parcel_Dwelling_Floors | Parcel_Dwelling_Floor
+ in zip: Parcel Dwelling Observed.xml 20287
+  xml tags: Parcel_Dwelling_Observeds | Parcel_Dwelling_Observed
+ in zip: Parcel Dwelling Sketch.xml 380787971
+  xml tags: Parcel_Dwelling_Sketches | Parcel_Dwelling_Sketch
+ in zip: Parcel Dwelling.xml 62506048
+  xml tags: Parcel_Dwellings | Parcel_Dwelling
+ in zip: Parcel Improvement Feature.xml 3337302
+  xml tags: Parcel_Improvement_Features | Parcel_Improvement_Feature
+ in zip: Parcel Improvement Observed.xml 12885
+  xml tags: Parcel_Improvement_Observeds | Parcel_Improvement_Observed
+ in zip: Parcel Improvement.xml 127475001
+  xml tags: Parcel_Improvements | Parcel_Improvement
+ in zip: Parcel Land Adjustment.xml 12575
+  xml tags: Parcel_Land_Adjustments | Parcel_Land_Adjustment
+ in zip: Parcel Land.xml 62634032
+  xml tags: Parcel_Lands | Parcel_Land
+
+===== https://realestate.browncountyauditor.org/property-data-downloads
  status 200 text/html; charset=utf-8 None
   page: Brown County Real Estate Search
   link: / | 
@@ -69,26 +151,108 @@
   link: /board-of-revision-budget-commission | Board of Revision/Budget Commission
   link: /helpful-links | Helpful Links
   link: /contacts | Contacts
+  link: /api/Document/ExtractXML.zip | Full Real Estate Data (CAMA &amp; Tax in XML format)
+  link: /api/Document/ExtractExcel.zip | Condensed Real Estate Data (Excel format)
   link: tel: (937) 378-6398 | (937) 378-6398
   link: tel:(937) 378-6038 | (937) 378-6038
   link: mailto:jhall@browncountyauditor.org | jhall@browncountyauditor.org
-  link: http://www.adamscountyauditor.org | Adams
-  link: https://www.clermontauditor.org/_web/search/commonsearch.aspx?mode=owner | Clermont
-  link: https://clintonoh-auditor.ddti.net | Clinton
-  link: https://www.highlandcountyauditor.org | Highland
   link: https://treasurerbrowncounty.com/ | Brown County Treasurer
   link: http://www.browncountyrecorder.org/ | Brown County Recorder
   link: /Login | o
   link: http://www.issgweb.com | ISSG Inc
 
-===== https://realestate.browncountyauditor.org/api/Document/GISExtract.zip
+===== https://auditor.co.ottawa.oh.us/api/Document/PublicRecordsXML.zip
  FAILED <HTTPError 500: 'Internal Server Error'>
 
-===== https://realestate.browncountyauditor.org/api/Document/PublicRecordsExcel.zip
+===== https://auditor.eriecounty.oh.gov/api/Document/PublicRecordsXML.zip
  FAILED <HTTPError 500: 'Internal Server Error'>
 
-===== https://senecacountyauditoroh.gov/api/Document/GISExtract.zip
+===== https://www.muskingumcountyauditor.org/api/Document/PublicRecordsXML.zip
  FAILED <HTTPError 500: 'Internal Server Error'>
 
-===== https://senecacountyauditoroh.gov/api/Document/PublicRecordsExcel.zip
- FAILED <HTTPError 500: 'Internal Server Error'>
+===== https://realestate.logancountyohio.gov/api/Document/PublicRecordsXML.zip
+ status 200 application/x-zip-compressed None
+ in zip: County.xml 540
+  xml tags: Counties | County
+ in zip: File Layout.xlsx 33841
+ sheet Sheet 1 1307 rows
+  columns: File Name | Field Name | Field Type | Description
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "bigint", "Description": "The unique identifier of the extract"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "tinyint", "Description": "County Number"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "varchar", "Description": "County Name"}
+ in zip: ManufacturedHome Appraisal.xml 1326374
+  xml tags: ManufacturedHome_Appraisals | ManufacturedHome_Appraisal | Manufact
+ in zip: ManufacturedHome Characteristic.xml 1462140
+  xml tags: ManufacturedHome_Characteristics | ManufacturedHome_Characteristic
+ in zip: ManufacturedHome Delinquent List.xml 150377
+  xml tags: ManufacturedHome_Delinquent_Lists | ManufacturedHome_Delinquent_List
+ in zip: ManufacturedHome Distribution.xml 32431505
+  xml tags: ManufacturedHome_Distributions | ManufacturedHome_Distribution
+ in zip: ManufacturedHome Dwelling Feature.xml 526927
+  xml tags: ManufacturedHome_Dwelling_Features | ManufacturedHome_Dwelling_Feature
+ in zip: ManufacturedHome Dwelling Floor.xml 887943
+  xml tags: ManufacturedHome_Dwelling_Floors | ManufacturedHome_Dwelling_Floor
+ in zip: ManufacturedHome Dwelling Observed.xml 311894
+  xml tags: ManufacturedHome_Dwelling_Observeds | ManufacturedHome_Dwelling_Observed | ManufacturedH
+ in zip: ManufacturedHome Dwelling Sketch.xml 6125121
+  xml tags: ManufacturedHome_Dwelling_Sketches | ManufacturedHome_Dwelling_Sketch
+ in zip: ManufacturedHome Dwelling.xml 2546058
+  xml tags: ManufacturedHome_Dwellings | ManufacturedHome_Dwelling
+ in zip: ManufacturedHome Improvement Observed.xml 757
+  xml tags: ManufacturedHome_Improvement_Observeds | ManufacturedHome_Improvement_Observed
+ in zip: ManufacturedHome Improvement.xml 247955
+  xml tags: ManufacturedHome_Improvements | ManufacturedHome_Improvement
+ in zip: ManufacturedHome Location.xml 1269975
+  xml tags: ManufacturedHome_Locations | ManufacturedHome_Location
+ in zip: ManufacturedHome Owner.xml 920732
+  xml tags: ManufacturedHome_Owners | ManufacturedHome_Owner
+ in zip: ManufacturedHome Payment.xml 10646819
+  xml tags: ManufacturedHome_Payments | ManufacturedHome_Payment
+ in zip: ManufacturedHome Tax.xml 5934235
+  xml tags: ManufacturedHome_Taxes | ManufacturedHome_Tax
+ in zip: ManufacturedHome Transfer.xml 3782119
+  xml tags: ManufacturedHome_Transfers | ManufacturedHome_Transfer
+ in zip: ManufacturedHome Value.xml 50478261
+  xml tags: ManufacturedHome_Values | ManufacturedHome_Value
+ in zip: ManufacturedHome.xml 5372844
+  xml tags: ManufacturedHomes | ManufacturedHome
+ in zip: Parcel Appraisal.xml 18974061
+  xml tags: Parcel_Appraisals | Parcel_Appraisal
+ in zip: Parcel Building Component.xml 1133800
+  xml tags: Parcel_Building_Components | Parcel_Building_Component | Parcel_Build
+ in zip: Parcel Building Composite.xml 1895200
+  xml tags: Parcel_Building_Composites | Parcel_Building_Composite
+ in zip: Parcel Building Observed.xml 240915
+  xml tags: Parcel_Building_Observeds | Parcel_Building_Observed
+ in zip: Parcel Building Section.xml 792342
+  xml tags: Parcel_Building_Sections | Parcel_Building_Section
+ in zip: Parcel Building Sketch.xml 6061630
+  xml tags: Parcel_Building_Sketches | Parcel_Building_Sketch
+ in zip: Parcel Building.xml 1343954
+  xml tags: Parcel_Buildings | Parcel_Building
+ in zip: Parcel Characteristic.xml 39093668
+  xml tags: Parcel_Characteristics | Parcel_Characteristic
+ in zip: Parcel Delinquent List.xml 333067
+  xml tags: Parcel_Delinquent_Lists | Parcel_Delinquent_List
+ in zip: Parcel Distribution.xml 588805956
+  xml tags: Parcel_Distributions | Parcel_Distribution
+ in zip: Parcel Dwelling Feature.xml 15867027
+  xml tags: Parcel_Dwelling_Features | Parcel_Dwelling_Feature
+ in zip: Parcel Dwelling Floor.xml 23688161
+  xml tags: Parcel_Dwelling_Floors | Parcel_Dwelling_Floor
+ in zip: Parcel Dwelling Observed.xml 619383
+  xml tags: Parcel_Dwelling_Observeds | Parcel_Dwelling_Observed
+ in zip: Parcel Dwelling Sketch.xml 150528962
+  xml tags: Parcel_Dwelling_Sketches | Parcel_Dwelling_Sketch
+ in zip: Parcel Dwelling.xml 29472575
+  xml tags: Parcel_Dwellings | Parcel_Dwelling
+ in zip: Parcel Improvement Observed.xml 1264701
+  xml tags: Parcel_Improvement_Observeds | Parcel_Improvement_Observed
+ in zip: Parcel Improvement.xml 47527911
+  xml tags: Parcel_Improvements | Parcel_Improvement
+ in zip: Parcel Land Adjustment.xml 2884940
+  xml tags: Parcel_Land_Adjustments | Parcel_Land_Adjustment
+ in zip: Parcel Land.xml 29175115
+  xml tags: Parcel_Lands | Parcel_Land
+ in zip: Parcel Location.xml 12276673
+  xml tags: Parcel_Locations | Parcel_Location
