@@ -98,6 +98,33 @@
   "with_sale": 0.48,
   "with_size": 0.879
  },
+ "brown-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.43,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.78,
+   "ZIP": 1.0
+  },
+  "homes": 75,
+  "rows": 77,
+  "useclass_top": [
+   [
+    "Res single family",
+    76
+   ],
+   [
+    "Res condo",
+    1
+   ]
+  ],
+  "with_sale": 0.44,
+  "with_size": 0.773
+ },
  "carver": {
   "filled": {
    "ANUMBER": 0.89,
@@ -814,6 +841,14 @@
   "with_sale": 0.775,
   "with_size": 0.99
  },
+ "richland-oh": {
+  "filled": {},
+  "homes": 0,
+  "rows": 0,
+  "useclass_top": [],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "scott": {
   "filled": {
    "ANUMBER": 0.9,
@@ -865,6 +900,29 @@
   ],
   "with_sale": 0.908,
   "with_size": 0.96
+ },
+ "seneca-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.5,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 17,
+  "rows": 20,
+  "useclass_top": [
+   [
+    "Res single family",
+    20
+   ]
+  ],
+  "with_sale": 0.529,
+  "with_size": 1.0
  },
  "sherburne": {
   "filled": {
