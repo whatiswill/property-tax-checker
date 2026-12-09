@@ -50,6 +50,21 @@ function compare(you,homes){
    payment Stripe sends the buyer to packet.html?paid=<checkout session id>, and the Cloudflare function in
    functions/api/packet-code.js confirms the payment with Stripe before it sends the packet. */
 const SELLING=false,PRICE='$39',BUY_URL='https://buy.stripe.com/9B614m4e78We6d12KY5Rm00';
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL};
+/* Ohio is switched on county by county, apart from Minnesota's SELLING switch: list a county's slug here
+   (for example 'franklin-oh') to show the buy button on its results. Empty means no Ohio county is on sale.
+   Ohio boards decide on sales, not on other homes' auditor values, and they can raise a value. So an Ohio packet is
+   offered only when the owner's own recent purchase was at least OH_MIN_GAP dollars below the auditor's value, or
+   nearby similar homes (map-located) include at least OH_MIN_SALES recent sales AND their median sale rate puts
+   this home at least OH_MIN_GAP dollars below the auditor's value. */
+const SELL_IN=[],OH_MIN_SALES=3,OH_MIN_GAP=10000;
+const salesGap=(you,r)=>r&&r.saleMid>0?you.emv-r.saleMid*you.sqft:0;
+/* The owner's own purchase since OH_OWN_SINCE (about two years before the January 1, 2026 value date) for less than
+   the auditor's value is the strongest evidence an Ohio board accepts. Returns how far below the value it was. */
+const OH_OWN_SINCE='2024-01-01';
+const ownSaleGap=you=>you.price>0&&you.sale&&you.sale>=OH_OWN_SINCE?you.emv-you.price:0;
+const sells=(countySlug,state,r,you)=>!!r&&(state==='OH'
+  ?SELL_IN.includes(countySlug)&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
+  :SELLING&&r.verdict!=='fine');
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,sells,salesGap,ownSaleGap};
 })();
 if(typeof module!=='undefined')module.exports=FAC;
