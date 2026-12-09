@@ -1,4 +1,27 @@
 {
+ "adams-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.43,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 6147,
+  "rows": 6252,
+  "useclass_top": [
+   [
+    "Res single family",
+    6252
+   ]
+  ],
+  "with_sale": 0.429,
+  "with_size": 0.999
+ },
  "anoka": {
   "filled": {
    "ANUMBER": 0.91,
@@ -787,21 +810,21 @@
    "SALE_VALUE": 0.37,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "ZIP": 0.95
   },
-  "homes": 7485,
-  "rows": 7488,
+  "homes": 7874,
+  "rows": 7878,
   "useclass_top": [
    [
     "Res single family",
-    7459
+    7669
    ],
    [
     "Res condo",
-    29
+    209
    ]
   ],
-  "with_sale": 0.371,
+  "with_sale": 0.374,
   "with_size": 1.0
  },
  "isanti": {
@@ -992,24 +1015,24 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.39,
+   "SALE_VALUE": 0.41,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "ZIP": 0.79
   },
-  "homes": 15419,
-  "rows": 15425,
+  "homes": 19494,
+  "rows": 19500,
   "useclass_top": [
    [
     "Res single family",
-    15027
+    17779
    ],
    [
     "Res condo",
-    398
+    1721
    ]
   ],
-  "with_sale": 0.389,
+  "with_sale": 0.405,
   "with_size": 0.999
  },
  "otter-tail": {
@@ -1199,21 +1222,21 @@
    "SALE_VALUE": 0.42,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "ZIP": 0.88
   },
-  "homes": 14894,
-  "rows": 14925,
+  "homes": 16847,
+  "rows": 16887,
   "useclass_top": [
    [
     "Res single family",
-    14854
+    16481
    ],
    [
     "Res condo",
-    71
+    406
    ]
   ],
-  "with_sale": 0.418,
+  "with_sale": 0.417,
   "with_size": 0.999
  },
  "shelby-oh": {
@@ -1223,24 +1246,24 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.52,
+   "SALE_VALUE": 0.51,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "ZIP": 0.83
   },
-  "homes": 11886,
-  "rows": 11896,
+  "homes": 14304,
+  "rows": 14314,
   "useclass_top": [
    [
     "Res single family",
-    11694
+    14112
    ],
    [
     "Res condo",
     202
    ]
   ],
-  "with_sale": 0.523,
+  "with_sale": 0.514,
   "with_size": 1.0
  },
  "sherburne": {
