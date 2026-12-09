@@ -69,3 +69,15 @@ def test_ohio_is_off_until_switched_on_and_says_what_ohio_boards_accept():
         assert phrase not in lowered
     # Ohio boards can raise a value: the packet must warn when sales do not point lower, and the button needs a sales gap.
     assert "do not point to a lower value" in oh and "OH_MIN_GAP" in js and "r.located" in js
+
+
+def test_packet_quotes_our_value_only_when_the_years_match():
+    """The letters and complaint use the county value from our data only when it is the year the packet is about;
+    otherwise the owner copies the figure in. The Ohio buy button needs the county's tax year 2026 values."""
+    app = APP.read_text()
+    assert "function years(c,want)" in app and "const emv=yr.match?data:f('cur'" in app
+    assert app.count("yr=years(c,") == 2  # Minnesota and Ohio
+    assert 'data-k="cur"' in (SITE / "packet.html").read_text()
+    js = (SITE / "compare.js").read_text()
+    assert "valueYear===OH_TAX_YEAR" in js and "OH_TAX_YEAR=2026" in js
+    assert "countyOf(cs).value_year" in (SITE / "index.html").read_text()

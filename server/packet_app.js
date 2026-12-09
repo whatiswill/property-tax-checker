@@ -14,6 +14,15 @@ const title=s=>String(s).toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
 const dist=h=>h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi';
 /* A fill-in spot: shows what the owner typed, or a blank line to write on after printing. */
 const f=(k,hint)=>`<span data-f="${k}" data-hint="${esc(hint||'')}"></span>`;
+/* The year of the county values in our data (index.json value_year) next to the year the packet is about. Where they
+   match, the letters quote the value from our data; where they don't, or the year is unknown, the owner copies the
+   figure from the notice or the county's site and the comparison is labelled with its own year. */
+function years(c,want){
+  const vy=c.value_year||0,match=vy===want;
+  const tag=vy?`${vy} assessment · taxes payable ${vy+1}`:'year not stated in the county data';
+  const box=document.getElementById('curBox');if(box)box.hidden=match;
+  return {vy,match,tag,say:vy?`${vy} assessment (taxes payable ${vy+1})`:'',ofYear:vy?`${vy} `:''};
+}
 function bind(){
   const paint=()=>{const v={};document.querySelectorAll('[data-k]').forEach(i=>v[i.dataset.k]=i.value.trim());
     document.querySelectorAll('[data-f]').forEach(s=>{const x=v[s.dataset.f];
@@ -33,20 +42,24 @@ function strip(r){
 }
 function render(you,r,shown,c,cityName,built){
   const n=r.comps.length,below=r.ps.filter(x=>x<r.yp).length,county=esc(c.name)+' County';
-  const addr=esc(title(you.addr))+', '+esc(cityName),emv=money(you.emv);
+  const addr=esc(title(you.addr))+', '+esc(cityName),data=money(you.emv),yr=years(c,YEAR);
+  if(!yr.match&&document.querySelector('#curBox'))document.querySelector('#curBox').firstChild.textContent=`Your ${YEAR} value, from your valuation notice`;
+  /* The value the letters quote: ours only when it is the same year as the notice. */
+  const emv=yr.match?data:f('cur',`${YEAR} value from your notice`);
   const where=r.located?`nearest first, all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}`:`in ${esc(cityName)}`;
   const head=to=>`<p>${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</p><p>${to}</p>
     <p><b>Re: ${YEAR} estimated market value</b><br>Property: ${addr}<br>Parcel ID: ${esc(you.pin)}</p>`;
   const sign=`<p class="sig">Sincerely,</p><p><br>${f('name','Your name')}<br>${f('contact','Phone or email')}</p>`;
-  const compLine=`Per finished square foot, my home is valued higher than ${below} of the ${n} similar homes ${r.located?'nearest to it':'in '+esc(cityName)}, using the county's own values (Exhibit 1). The median for those homes is ${money(r.mid)} per square foot, against ${money(r.yp)} for mine.`;
+  const compLine=`Per finished square foot, my home is valued higher than ${below} of the ${n} similar homes ${r.located?'nearest to it':'in '+esc(cityName)}, using the county's own ${yr.ofYear}values (Exhibit 1). The median for those homes is ${money(r.mid)} per square foot, against ${money(r.yp)} for mine.`;
   const facts=`<p data-if="facts">${f('facts')}</p>`;
 
   $('cover').innerHTML=`${BRAND}<p class="kick">Review packet · ${YEAR} valuation</p><h1>${addr}</h1>
    <p class="small">${county} · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} finished sq ft · built ${you.year}</p>
-   <div class="nums"><div><b>${emv}</b><span>County value in our data</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
+   <div class="nums"><div><b>${data}</b><span>County value in our data · ${yr.tag}</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
    <div><b>${money(r.mid)}</b><span>Median per sq ft, ${n} similar homes</span></div><div><b>${below} of ${n}</b><span>Similar homes valued lower per sq ft</span></div></div>
    <p>At the median rate of the similar homes, ${you.sqft.toLocaleString()} sq ft comes to ${money(r.typical)}. That is ${money(Math.abs(r.gap))} ${r.gap>=0?'below':'above'} the county value in our data.</p>
-   <p><b>Check the value against your notice.</b> The county value above is from public county data updated ${esc(built)}. If your ${YEAR} valuation notice shows a different number, use the notice's number in your letters.</p>
+   ${yr.match?`<p><b>Check the value against your notice.</b> The county value above is the ${yr.say}, from public county data updated ${esc(built)}. If your ${YEAR} valuation notice shows a different number, use the notice's number in your letters.</p>`
+   :`<p><b>Copy your ${YEAR} value from your notice.</b> The county value in our data is ${yr.vy?`the ${yr.say}`:`from public county data updated ${esc(built)}, and the county did not say which year it is for`}. Your letters are about the ${YEAR} value, so they leave a space for the figure on your valuation notice. The comparison compares ${yr.vy?yr.vy+' ':''}values with values of the same year.</p>`}
    <h3>What is in this packet</h3>
    <ol><li>Your steps and dates</li><li>Exhibit 1: the county's values for similar homes near you</li><li>Letter A: asking the assessor for a review</li><li>Letter B: written appeal to your local board or open book meeting</li><li>Letter C: written appeal to the county board</li><li>Checklists: what to check, gather and say</li></ol>
    <p class="foot">${DISCLAIMER}</p>`;
@@ -66,7 +79,7 @@ function render(you,r,shown,c,cityName,built){
 
   const rows=[you,...shown];
   $('exhibit').innerHTML=`<p class="kick">Exhibit 1</p><h2>County values of similar homes near ${esc(title(you.addr))}</h2>
-   <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}Source: ${county} public parcel data as published by the State of Minnesota, updated ${esc(built)}. Similar means the same property type, close in finished size and year built, ${where}. Values are the county's estimated market value.</p>
+   <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}Source: ${county} public parcel data as published by the State of Minnesota, updated ${esc(built)}. Similar means the same property type, close in finished size and year built, ${where}. Values are the county's estimated market value${yr.vy?`, ${yr.tag}`:''}.</p>
    ${strip(r)}
    <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody>
    ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
@@ -104,7 +117,7 @@ function render(you,r,shown,c,cityName,built){
    <h3>Gather</h3>
    <ul class="box"><li>Your ${YEAR} valuation notice</li><li>Exhibit 1, two copies: one to hand over, one for you</li><li>Any appraisal from the last 12 months, and your purchase papers if you bought in the last two years</li><li>Repair estimates for problems the county may not know about</li><li>Dated photos of problems a drive-by misses: roof, foundation, water damage, unfinished rooms, an outdated kitchen or baths, a busy road</li><li>Signed Letter B or C if you are not going in person</li></ul>
    <h3>What to say in three minutes</h3>
-   <ol><li>“I own ${esc(title(you.addr))}. My ${YEAR} value is ${emv}.”</li><li>“Per square foot, that is higher than ${below} of the ${n} similar homes nearby, using the county's own values. Here is the list.”</li><li>One or two facts about your home that the record may miss.</li><li>“I am asking you to lower it to ${f('ask','Value you ask for')}.”</li><li>Listen to the assessor's answer, write down any figure they give, and thank the board.</li></ol>
+   <ol><li>“I own ${esc(title(you.addr))}. My ${YEAR} value is ${emv}.”</li><li>“Per square foot, that is higher than ${below} of the ${n} similar homes nearby, using the county's own ${yr.ofYear}values. Here is the list.”</li><li>One or two facts about your home that the record may miss.</li><li>“I am asking you to lower it to ${f('ask','Value you ask for')}.”</li><li>Listen to the assessor's answer, write down any figure they give, and thank the board.</li></ol>
    <h3>After the meeting</h3><p>Write down the decision and the date, and keep the letter the board sends. You need it for the next step.</p>
    <h3>When to get more help</h3><p>A Minnesota attorney can advise you or represent you, and a licensed appraiser can give an opinion of your home's value. Consider one if the difference is large, the home is unusual, or you are going to Tax Court.</p>
    <p class="foot">${DISCLAIMER}</p>`;
@@ -146,15 +159,18 @@ function renderOH(you,r,shown,c,cityName,built){
     how:'Most boards take the form online, by mail or in person. Some require a printed form to be notarized. Follow your county\'s instructions.',
     evidence:'Your hearing notice says when your evidence is due. Many boards want it a week or more before the hearing.',mediation:''};
   const Y=o.year,n=r.comps.length,below=r.ps.filter(x=>x<r.yp).length,county=c.slug==='demo'?'Demo County':o.county;
-  const addr=esc(title(you.addr))+', '+esc(cityName),emv=money(you.emv);
+  const addr=esc(title(you.addr))+', '+esc(cityName),data=money(you.emv),yr=years(c,Y);
+  if(!yr.match&&document.querySelector('#curBox'))document.querySelector('#curBox').firstChild.textContent=`Your tax year ${Y} value, from the auditor's site`;
+  /* The value the complaint and statement quote: ours only when it is the tax year the complaint is about. */
+  const emv=yr.match?data:f('cur',`Tax year ${Y} value from the auditor's site`);
   const where=r.located?`nearest first, all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}`:`in ${esc(cityName)}`;
   const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const sign=`<p class="sig">Sincerely,</p><p><br>${f('name','Your name')}<br>${f('contact','Phone or email')}</p>`;
   const sold=r.sold.slice().sort((a,b)=>(b.sale||'').localeCompare(a.sale||''));
   const salesAt=r.saleMid?Math.round(r.saleMid*you.sqft):0;
   const supports=salesAt>0&&salesAt<you.emv,own=ownSaleGap(you)>0;
-  const ownLine=own?`The auditor's records show this property sold on ${esc(you.sale)} for ${money(you.price)}, which is ${money(you.emv-you.price)} below the auditor's value.`:'';
-  const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years${r.saleMid?`, for a median of ${money(r.saleMid)} per finished square foot`:''} (Exhibit 1). The auditor's value of my home is ${money(r.yp)} per finished square foot.`:'';
+  const ownLine=own?`The auditor's records show this property sold on ${esc(you.sale)} for ${money(you.price)}${yr.match?`, which is ${money(you.emv-you.price)} below the auditor's value`:''}.`:'';
+  const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years${r.saleMid?`, for a median of ${money(r.saleMid)} per finished square foot`:''} (Exhibit 1).${yr.match?` The auditor's value of my home is ${money(r.yp)} per finished square foot.`:''}`:'';
   const facts=`<p data-if="facts">${f('facts')}</p>`;
   const tick='<span style="display:inline-block;width:.9em;height:.9em;border:1.5px solid #475569;margin-right:.5em;vertical-align:-.1em"></span>';
   /* The fill-in boxes above the packet were written for Minnesota: relabel or hide the ones Ohio doesn't use. */
@@ -166,13 +182,14 @@ function renderOH(you,r,shown,c,cityName,built){
 
   $('cover').innerHTML=`${BRAND}<p class="kick">Review packet · Ohio · tax year ${Y} value</p><h1>${addr}</h1>
    <p class="small">${esc(county)}, Ohio · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} finished sq ft · built ${you.year}</p>
-   <div class="nums"><div><b>${emv}</b><span>Auditor's value in our data</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
+   <div class="nums"><div><b>${data}</b><span>Auditor's value in our data · ${yr.tag}</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
    ${r.saleMid?`<div><b>${money(r.saleMid)}</b><span>Median sale price per sq ft, ${sold.length} similar homes sold in 2 years</span></div>`:`<div><b>${sold.length}</b><span>Similar homes with a sale in the last 2 years</span></div>`}
    <div><b>${below} of ${n}</b><span>Similar homes the auditor values lower per sq ft</span></div></div>
    <p><b>What counts in Ohio.</b> The Board of Revision decides what your home would have sold for on January 1, ${Y}. It gives the most weight to a recent arm's-length sale of your own home and to a professional appraisal as of that date. Recent sales of similar homes can support your case. Boards generally do not accept the auditor's values of other homes as evidence, so this packet leads with sales and treats the comparison of auditor's values as background.</p>
    ${own?`<p><b>Your own purchase may be your best evidence.</b> ${ownLine} If that was your purchase in an open-market sale, the board gives it the most weight. You will need the closing statement, purchase contract and deed. A sale between relatives, a foreclosure or an auction usually does not count.</p>`:''}
-   ${!own&&salesAt>=you.emv?`<p><b>Caution: the recent sales in our data do not point to a lower value.</b> At their median rate this home's size comes to ${money(salesAt)}, which is not below the auditor's ${emv}. The board can raise a value as well as lower it. Unless you have stronger evidence of your own, such as a recent purchase, an appraisal or serious condition problems, think carefully before you file.</p>`:sold.length<3?`<p><b>Few recent sales were found near this home.</b> Without your own recent purchase, an appraisal or clear evidence of your home's condition, a complaint is hard to prove. Read Part 1 before you decide to file.</p>`:''}
-   <p><b>Check the value against your records.</b> The value above is from the auditor's public data updated ${esc(built)}. If the auditor's website or your tax bill shows a different ${Y} value, use that number.</p>
+   ${!own&&salesAt>=you.emv?`<p><b>Caution: the recent sales in our data do not point to a lower value.</b> At their median rate this home's size comes to ${money(salesAt)}, which is not below the auditor's ${data}. The board can raise a value as well as lower it. Unless you have stronger evidence of your own, such as a recent purchase, an appraisal or serious condition problems, think carefully before you file.</p>`:sold.length<3?`<p><b>Few recent sales were found near this home.</b> Without your own recent purchase, an appraisal or clear evidence of your home's condition, a complaint is hard to prove. Read Part 1 before you decide to file.</p>`:''}
+   ${yr.match?`<p><b>Check the value against your records.</b> The value above is the auditor's ${yr.say}, from public data updated ${esc(built)}. If the auditor's website or your tax bill shows a different ${Y} value, use that number.</p>`
+   :`<p><b>Copy your tax year ${Y} value from the auditor's site.</b> The value in our data is ${yr.vy?`the ${yr.say}`:`from public data updated ${esc(built)}, and the county did not say which year it is for`}. Your complaint is about the tax year ${Y} value, so the worksheet and statement leave a space for that figure.</p>`}
    <h3>What is in this packet</h3>
    <ol><li>Your steps and dates</li>${sold.length?'<li>Exhibit 1: recent sales of similar homes near you</li>':''}<li>Background: the auditor's values for similar homes near you</li><li>A worksheet for the Board of Revision complaint form (DTE 1)</li><li>Your written statement for the board</li><li>A letter asking the auditor to correct your home's record, if it is wrong</li><li>Checklists: what to check, gather and say</li></ol>
    <p class="foot">${OH_DISCLAIMER}</p>`;
@@ -207,7 +224,7 @@ function renderOH(you,r,shown,c,cityName,built){
    </tbody></table></div>
    <ul>
    ${r.saleMid?`<li>Median sale price per finished sq ft of these ${sold.length} sales: <b>${money(r.saleMid)}</b>.</li>
-   <li>The subject, ${you.sqft.toLocaleString()} finished sq ft, is valued by the auditor at ${emv}, or <b>${money(r.yp)}</b> per sq ft.</li>
+   <li>The subject, ${you.sqft.toLocaleString()} finished sq ft, is valued by the auditor at ${data}${yr.vy?`, the ${yr.say},`:''} or <b>${money(r.yp)}</b> per sq ft.</li>
    <li>The median sale rate applied to the subject's size: ${money(r.saleMid)} × ${you.sqft.toLocaleString()} = <b>${money(salesAt)}</b>.</li>`:`<li>There are too few sales here for a median. Use them one by one.</li>`}
    </ul>
    <p><b>Before you rely on a sale, check it.</b> Look each one up on the auditor's site. Cross out any that was not an open-market sale, such as a sale between relatives, a foreclosure or sheriff's sale, or a sale of several parcels together. The board gives more weight to a few close matches you can explain than to a long list. It may give an unadjusted list little weight on its own.</p>
@@ -232,7 +249,7 @@ function renderOH(you,r,shown,c,cityName,built){
    <tr><th>Lines 1 to 5: owner and contact</th><td>${f('name','Your name')} · ${f('contact','Phone or email')}. You are the owner filing for yourself, so the lines for an agent stay blank.</td></tr>
    <tr><th>Line 6: parcel and address</th><td>Parcel ${esc(you.pin)} · ${addr}</td></tr>
    <tr><th>Line 7: principal use</th><td>Describe your home in your own words, for example a single-family home you live in.</td></tr>
-   <tr><th>Line 8: values</th><td><b>Column A</b>, your opinion of full market value: ${f('ask','Value you choose')}. You choose this number, and the board expects you to prove it.<br><b>Column B</b>, current full market value: ${emv} in our data. Copy the exact figure from the auditor's site.<br><b>Column C</b>, the change you ask for: Column A minus Column B.</td></tr>
+   <tr><th>Line 8: values</th><td><b>Column A</b>, your opinion of full market value: ${f('ask','Value you choose')}. You choose this number, and the board expects you to prove it.<br><b>Column B</b>, current full market value: ${yr.match?`${emv} in our data, the ${yr.say}. Copy the exact figure from the auditor's site.`:`${emv}, the tax year ${Y} figure from the auditor's site.`}<br><b>Column C</b>, the change you ask for: Column A minus Column B.</td></tr>
    <tr><th>Line 9: your reasons</th><td>Write the reasons that are true for your home. Lead with your strongest evidence: your own recent purchase, an appraisal, recent sales of similar homes${sold.length?' (Exhibit 1)':''}, or the home's condition. ${ownLine||saleLine?'Facts you may want to use, if they are right: '+ownLine+' '+saleLine:'The recent sales in our data do not by themselves support a lower value, so rely on your own evidence.'}</td></tr>
    <tr><th>Lines 10 and 11: sale or listing</th><td>Whether the home was sold, or listed for sale, in the last three years. If it sold, the form asks for the date and price and for the purchase papers.</td></tr>
    <tr><th>Line 12: improvements</th><td>Any improvements finished in the last three years, with date and cost.</td></tr>
@@ -286,7 +303,7 @@ async function load(){
       you=homes.find(h=>String(h.pin)===String(want.pin));
     }else{
       /* The sample: a made-up home on a made-up street. */
-      c={name:'Demo',slug:'demo',state:cfg.sampleState==='OH'?'OH':'MN'};cityName='Demo City';built='demo data';homes=demoCity().map(toHome);you=homes.find(h=>h.addr==='14 DEMO PINE CT');
+      c={name:'Demo',slug:'demo',state:cfg.sampleState==='OH'?'OH':'MN',value_year:2026};cityName='Demo City';built='demo data';homes=demoCity().map(toHome);you=homes.find(h=>h.addr==='14 DEMO PINE CT');
     }
   }catch{return fail('We could not load the county data. Please try again in a minute.')}
   if(!you)return fail('We could not find the home for this packet. Please email hello@fairassessmentcheck.com and we will sort it out.');
