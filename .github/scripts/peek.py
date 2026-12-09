@@ -105,6 +105,8 @@ def one(name, fh):
                 print("  file mention:", hit[:300])
             for src in sorted(set(re.findall(r"<script[^>]+src=[\"']([^\"']+)", page)))[:30]:
                 print("  script:", src[:200])
+            for m in re.finditer(r"Public Records|GIS \(Excel|XML\)", page):
+                print("  around:", " ".join(page[max(0, m.start() - 500):m.start() + 300].split())[:900])
             seen = set()
             for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page, re.I | re.S):
                 if href not in seen and len(seen) < 250:
