@@ -105,25 +105,25 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.43,
+   "SALE_VALUE": 0.33,
    "ST_NAME": 1.0,
-   "YEAR_BUILT": 0.78,
-   "ZIP": 1.0
+   "YEAR_BUILT": 0.79,
+   "ZIP": 0.01
   },
-  "homes": 75,
-  "rows": 77,
+  "homes": 10817,
+  "rows": 10905,
   "useclass_top": [
    [
     "Res single family",
-    76
+    10890
    ],
    [
     "Res condo",
-    1
+    15
    ]
   ],
-  "with_sale": 0.44,
-  "with_size": 0.773
+  "with_sale": 0.334,
+  "with_size": 0.797
  },
  "carver": {
   "filled": {
@@ -406,6 +406,33 @@
   "with_sale": 0.713,
   "with_size": 0.968
  },
+ "erie-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.42,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 28078,
+  "rows": 28086,
+  "useclass_top": [
+   [
+    "Res single family",
+    25429
+   ],
+   [
+    "Res condo",
+    2657
+   ]
+  ],
+  "with_sale": 0.42,
+  "with_size": 0.998
+ },
  "fairfield-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -431,6 +458,33 @@
   ],
   "with_sale": 0.668,
   "with_size": 1.0
+ },
+ "fayette-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.55,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 8479,
+  "rows": 8484,
+  "useclass_top": [
+   [
+    "Res single family",
+    8406
+   ],
+   [
+    "Res condo",
+    78
+   ]
+  ],
+  "with_sale": 0.551,
+  "with_size": 0.999
  },
  "franklin-oh": {
   "filled": {
@@ -696,25 +750,25 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.37,
+   "SALE_VALUE": 0.4,
    "ST_NAME": 1.0,
-   "YEAR_BUILT": 0.98,
-   "ZIP": 1.0
+   "YEAR_BUILT": 0.96,
+   "ZIP": 0.01
   },
-  "homes": 91,
-  "rows": 91,
+  "homes": 15042,
+  "rows": 15061,
   "useclass_top": [
    [
     "Res single family",
-    84
+    14333
    ],
    [
     "Res condo",
-    7
+    728
    ]
   ],
-  "with_sale": 0.374,
-  "with_size": 0.978
+  "with_sale": 0.402,
+  "with_size": 0.961
  },
  "lorain-oh": {
   "filled": {
@@ -842,12 +896,31 @@
   "with_size": 0.99
  },
  "richland-oh": {
-  "filled": {},
-  "homes": 0,
-  "rows": 0,
-  "useclass_top": [],
-  "with_sale": 0.0,
-  "with_size": 0.0
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 0.82,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.84,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.82
+  },
+  "homes": 37563,
+  "rows": 38425,
+  "useclass_top": [
+   [
+    "Res single family",
+    37043
+   ],
+   [
+    "Res condo",
+    1382
+   ]
+  ],
+  "with_sale": 0.839,
+  "with_size": 1.0
  },
  "scott": {
   "filled": {
@@ -908,21 +981,33 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.5,
+   "SALE_VALUE": 0.42,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "ZIP": 0.88
   },
-  "homes": 17,
-  "rows": 20,
+  "homes": 16847,
+  "rows": 16887,
   "useclass_top": [
    [
     "Res single family",
-    20
+    16481
+   ],
+   [
+    "Res condo",
+    406
    ]
   ],
-  "with_sale": 0.529,
-  "with_size": 1.0
+  "with_sale": 0.417,
+  "with_size": 0.999
+ },
+ "shelby-oh": {
+  "filled": {},
+  "homes": 0,
+  "rows": 0,
+  "useclass_top": [],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "sherburne": {
   "filled": {
