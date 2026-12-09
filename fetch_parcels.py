@@ -1428,7 +1428,8 @@ def fetch_governmax_oh(name: str):
         parcels = list(zip_xlsx(pz, next(n for n in pz.namelist() if n.lower().endswith(".xlsx")), GOVERNMAX_PARCEL))
         print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings {dwellings[:1]}, "
               f"{len(parcels)} parcels; pins {[whole(p.get('mpropertyNumber')) for p in parcels[1000:1003]]}; "
-              f"{sum(1 for p in parcels if str(p.get('mlocCity') or '').strip())} with a city")
+              f"{sum(1 for p in parcels if str(p.get('mlocCity') or '').strip())} with a city; sales "
+              f"{[(p.get('SaleDate'), p.get('ValidSale'), p.get('SaleAmount')) for p in parcels[1000:1006]]}")
         return write_rows(out, governmax_rows(county, parcels, dwellings, points))
     return run
 
