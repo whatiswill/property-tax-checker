@@ -51,6 +51,14 @@
   "with_sale": 0.619,
   "with_size": 0.986
  },
+ "ashtabula-oh": {
+  "filled": {},
+  "homes": 0,
+  "rows": 0,
+  "useclass_top": [],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "becker": {
   "filled": {
    "ANUMBER": 0.59,
@@ -125,6 +133,33 @@
   "with_sale": 0.334,
   "with_size": 0.797
  },
+ "carroll-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.42,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.99,
+   "ZIP": 1.0
+  },
+  "homes": 1500,
+  "rows": 1501,
+  "useclass_top": [
+   [
+    "Res single family",
+    1497
+   ],
+   [
+    "Res condo",
+    4
+   ]
+  ],
+  "with_sale": 0.423,
+  "with_size": 0.993
+ },
  "carver": {
   "filled": {
    "ANUMBER": 0.89,
@@ -176,6 +211,14 @@
   ],
   "with_sale": 0.898,
   "with_size": 0.965
+ },
+ "clark-oh": {
+  "filled": {},
+  "homes": 0,
+  "rows": 0,
+  "useclass_top": [],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "clay": {
   "filled": {
@@ -696,6 +739,33 @@
   "with_sale": 0.931,
   "with_size": 0.206
  },
+ "holmes-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.37,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 7485,
+  "rows": 7488,
+  "useclass_top": [
+   [
+    "Res single family",
+    7459
+   ],
+   [
+    "Res condo",
+    29
+   ]
+  ],
+  "with_sale": 0.371,
+  "with_size": 1.0
+ },
  "isanti": {
   "filled": {
    "ANUMBER": 0.73,
@@ -822,6 +892,32 @@
    ]
   ],
   "with_sale": 0.461,
+  "with_size": 1.0
+ },
+ "medina-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 61983,
+  "rows": 61987,
+  "useclass_top": [
+   [
+    "Res single family",
+    59180
+   ],
+   [
+    "Res condo",
+    2807
+   ]
+  ],
+  "with_sale": 0.0,
   "with_size": 1.0
  },
  "muskingum-oh": {
