@@ -1,4 +1,32 @@
-== hub https://gis-lakeohgis.opendata.arcgis.com: 11 layers 
-== hub https://share-tcohgis.hub.arcgis.com: 19 layers 
-== server https://wcts.warrencountyohio.gov/arcgis/rest/services HTTP Error 404: Not Found folders: 0
+== server https://maps.warrencountyohio.gov/arcgis/rest/services HTTP Error 404: Not Found folders: 0
+   0 services, 0 layers with a size-like field
+== server https://gis.lakecountyohio.gov/arcgis/rest/services  folders: 23
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/Auditor/Auditor_AssessmentParcels/MapServer/0
+     name=Assessment Parcels rows=25051 size={'LakeGIS.DBO.AUDITOR_AssessmentParcels.ASMTLAND': 811} value=['LakeGIS.SDE.CDSTRL_PARCELS_poly_ONLINE.MKT_Land_Value', 'LakeGIS.SDE.CDSTRL_PARCELS_poly_ONLINE.MKT_Impr_Value', 'LakeGIS.SDE.CDSTRL_PARCELS_poly_ONLINE.MKT_Total_Value', 'LakeGIS.DBO.AUDITOR_AssessmentParcels.OBJECTID', 'LakeGIS.DBO.AUDITOR_AssessmentParcels.PARCELNO', 'LakeGIS.DBO.AUDITOR_AssessmentParcels.OWNERNAME1', 'LakeGIS.DBO.AUDITOR_AssessmentParcels.OWNERNAME2', 'LakeGIS.DBO.AUDITOR_AssessmentParcels.OWNERADRNO'] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/Auditor/Auditor_AssessmentParcels/MapServer/1
+     name=LakeGIS.DBO.AUDITOR_AssessmentParcels rows=25016 size={'ASMTLAND': 812} value=['TOTALVALUE'] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/Health/Health_PackagePlantsDischargingSystems/MapServer/0
+     name=LakeGIS.SDE.HEALTH_DischargingSystems2019 rows=50 size={'USER_D_SQFT': 0} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/Health/Issued_StateLiquorLicenses/MapServer/0
+     name=Issued_PermitHolders_Lake_Geocoded rows=1532 size={'LongLabel': None, 'ShortLabel': None} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/iWorQ/iWorQ_JurisdictionPermits/FeatureServer/1
+     name=LakeGIS.SDE.iWorQ_JursidictionPermitTable rows=23 size={'ZoningLabel': None} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/iWorQ/iWorQ_JurisdictionPermits/MapServer/0
+     name=LakeGIS.SDE.GOVT_JURISDICTION rows=24 size={'LakeGIS.SDE.iWorQ_JursidictionPermitTable.ZoningLabel': None} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/iWorQ/iWorQ_JurisdictionPermits/MapServer/1
+     name=LakeGIS.SDE.iWorQ_JursidictionPermitTable rows=23 size={'ZoningLabel': None} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/LakeNavigator/LN_Environmental_2024_0/MapServer/27
+     name=WetlandPotential rows=47 size={'OWI_WETLAN': 24, 'DU_WETLAND': 24, 'GAP_WETLAN': 24, 'EPA_WETLAN': 24, 'WETLANDSCO': 47} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/LakeNavigator/LN_Environmental_2024_0/MapServer/32
+     name=Hydric Soils rows=32 size={'OWI_WETLAN': 16, 'DU_WETLAND': 16, 'GAP_WETLAN': 16, 'EPA_WETLAN': 16, 'WETLANDSCO': 32} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/SoilWater/Bioretention_Points/FeatureServer/0
+     name=Bioretntion Points rows=641 size={'Size_SQ_Ft': 517} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/SoilWater/Bioretention_Points/MapServer/0
+     name=Bioretntion Points rows=641 size={'Size_SQ_Ft': 517} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/SoilWater/SoilWater_Data/MapServer/0
+     name=HHEIs rows=1244 size={'SpringLarv': 0} value=[] year=[]
+  HIT  https://gis.lakecountyohio.gov/arcgis/rest/services/SoilWater/WetlandPotential_2015/MapServer/0
+     name=WetlandPotential_2015 rows=47 size={'OWI_WETLAN': 24, 'DU_WETLAND': 24, 'GAP_WETLAN': 24, 'EPA_WETLAN': 24, 'WETLANDSCO': 47} value=[] year=[]
+   160 services, 13 layers with a size-like field
+== server https://gis.lakecountyohio.gov/server/rest/services HTTP Error 404: Not Found folders: 0
    0 services, 0 layers with a size-like field
