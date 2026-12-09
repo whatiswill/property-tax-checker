@@ -130,6 +130,86 @@
    "state": "MN"
   },
   {
+   "name": "Ashtabula",
+   "slug": "ashtabula-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Andover",
+     "file": "andover.json",
+     "homes": 5
+    },
+    {
+     "name": "Andover Twp",
+     "file": "andover-twp.json",
+     "homes": 1
+    },
+    {
+     "name": "Ashtabula",
+     "file": "ashtabula.json",
+     "homes": 21
+    },
+    {
+     "name": "Austinburg",
+     "file": "austinburg.json",
+     "homes": 2
+    },
+    {
+     "name": "Conneaut",
+     "file": "conneaut.json",
+     "homes": 6
+    },
+    {
+     "name": "Geneva",
+     "file": "geneva.json",
+     "homes": 3
+    },
+    {
+     "name": "Jefferson",
+     "file": "jefferson.json",
+     "homes": 5
+    },
+    {
+     "name": "Kingsville",
+     "file": "kingsville.json",
+     "homes": 2
+    },
+    {
+     "name": "Kinsman",
+     "file": "kinsman.json",
+     "homes": 1
+    },
+    {
+     "name": "Pierpont",
+     "file": "pierpont.json",
+     "homes": 2
+    },
+    {
+     "name": "Rock Creek",
+     "file": "rock-creek.json",
+     "homes": 4
+    },
+    {
+     "name": "Rome",
+     "file": "rome.json",
+     "homes": 4
+    },
+    {
+     "name": "ZIP 44047",
+     "file": "zip-44047.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 44084",
+     "file": "zip-44084.json",
+     "homes": 1
+    }
+   ],
+   "homes": 27455,
+   "with_size": 0.99,
+   "with_sale": 0.7
+  },
+  {
    "name": "Becker",
    "slug": "becker",
    "cities": [
@@ -405,19 +485,34 @@
      "homes": 1
     },
     {
+     "name": "Augusta Township",
+     "file": "augusta-township.json",
+     "homes": 242
+    },
+    {
      "name": "Bowerston",
      "file": "bowerston.json",
      "homes": 31
     },
     {
+     "name": "Brown Township",
+     "file": "brown-township.json",
+     "homes": 1293
+    },
+    {
      "name": "Carrollton",
      "file": "carrollton.json",
-     "homes": 641
+     "homes": 1423
+    },
+    {
+     "name": "Center Township",
+     "file": "center-township.json",
+     "homes": 283
     },
     {
      "name": "Dellroy",
      "file": "dellroy.json",
-     "homes": 81
+     "homes": 167
     },
     {
      "name": "East Canton",
@@ -430,24 +525,49 @@
      "homes": 21
     },
     {
+     "name": "East Township",
+     "file": "east-township.json",
+     "homes": 106
+    },
+    {
+     "name": "Fox Township",
+     "file": "fox-township.json",
+     "homes": 160
+    },
+    {
+     "name": "Harrison Township",
+     "file": "harrison-township.json",
+     "homes": 537
+    },
+    {
      "name": "Kensington",
      "file": "kensington.json",
      "homes": 19
     },
     {
+     "name": "Lee Township",
+     "file": "lee-township.json",
+     "homes": 209
+    },
+    {
      "name": "Leesville",
      "file": "leesville.json",
-     "homes": 8
+     "homes": 58
+    },
+    {
+     "name": "Loudon Township",
+     "file": "loudon-township.json",
+     "homes": 200
     },
     {
      "name": "Magnolia",
      "file": "magnolia.json",
-     "homes": 25
+     "homes": 105
     },
     {
      "name": "Malvern",
      "file": "malvern.json",
-     "homes": 266
+     "homes": 590
     },
     {
      "name": "Mechanicstown",
@@ -462,7 +582,27 @@
     {
      "name": "Minerva",
      "file": "minerva.json",
-     "homes": 159
+     "homes": 581
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 723
+    },
+    {
+     "name": "Orange Township",
+     "file": "orange-township.json",
+     "homes": 297
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 254
+    },
+    {
+     "name": "Rose Township",
+     "file": "rose-township.json",
+     "homes": 236
     },
     {
      "name": "Salineville",
@@ -477,7 +617,17 @@
     {
      "name": "Sherrodsville",
      "file": "sherrodsville.json",
-     "homes": 117
+     "homes": 197
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 304
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 154
     },
     {
      "name": "Waynesburg",
@@ -485,9 +635,9 @@
      "homes": 9
     }
    ],
-   "homes": 1500,
-   "with_size": 0.993,
-   "with_sale": 0.423
+   "homes": 8386,
+   "with_size": 0.991,
+   "with_sale": 0.324
   },
   {
    "name": "Carver",
@@ -603,6 +753,106 @@
    "with_size": 0.965,
    "with_sale": 0.898,
    "state": "MN"
+  },
+  {
+   "name": "Clark",
+   "slug": "clark-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Catawba",
+     "file": "catawba.json",
+     "homes": 90
+    },
+    {
+     "name": "Cedarville",
+     "file": "cedarville.json",
+     "homes": 1
+    },
+    {
+     "name": "Clifton",
+     "file": "clifton.json",
+     "homes": 18
+    },
+    {
+     "name": "Donnelsville",
+     "file": "donnelsville.json",
+     "homes": 97
+    },
+    {
+     "name": "Enon",
+     "file": "enon.json",
+     "homes": 1885
+    },
+    {
+     "name": "Fairborn",
+     "file": "fairborn.json",
+     "homes": 685
+    },
+    {
+     "name": "London",
+     "file": "london.json",
+     "homes": 26
+    },
+    {
+     "name": "Mechanicsburg",
+     "file": "mechanicsburg.json",
+     "homes": 186
+    },
+    {
+     "name": "Medway",
+     "file": "medway.json",
+     "homes": 1053
+    },
+    {
+     "name": "New Carlisle",
+     "file": "new-carlisle.json",
+     "homes": 4928
+    },
+    {
+     "name": "North Hampton",
+     "file": "north-hampton.json",
+     "homes": 130
+    },
+    {
+     "name": "South Charleston",
+     "file": "south-charleston.json",
+     "homes": 1352
+    },
+    {
+     "name": "South Solon",
+     "file": "south-solon.json",
+     "homes": 11
+    },
+    {
+     "name": "South Vienna",
+     "file": "south-vienna.json",
+     "homes": 960
+    },
+    {
+     "name": "Springfield",
+     "file": "springfield.json",
+     "homes": 31497
+    },
+    {
+     "name": "Tremont City",
+     "file": "tremont-city.json",
+     "homes": 116
+    },
+    {
+     "name": "Urbana",
+     "file": "urbana.json",
+     "homes": 19
+    },
+    {
+     "name": "Yellow Springs",
+     "file": "yellow-springs.json",
+     "homes": 87
+    }
+   ],
+   "homes": 43199,
+   "with_size": 1.0,
+   "with_sale": 0.87
   },
   {
    "name": "Clay",
@@ -5908,23 +6158,124 @@
    "with_size": 0.97,
    "with_sale": 0.892,
    "state": "MN"
+  },
+  {
+   "name": "Williams",
+   "slug": "williams-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Blakeslee",
+     "file": "blakeslee.json",
+     "homes": 40
+    },
+    {
+     "name": "Brady Township",
+     "file": "brady-township.json",
+     "homes": 261
+    },
+    {
+     "name": "Bridgewater Township",
+     "file": "bridgewater-township.json",
+     "homes": 522
+    },
+    {
+     "name": "Bryan",
+     "file": "bryan.json",
+     "homes": 2889
+    },
+    {
+     "name": "Center Township",
+     "file": "center-township.json",
+     "homes": 987
+    },
+    {
+     "name": "Edgerton",
+     "file": "edgerton.json",
+     "homes": 657
+    },
+    {
+     "name": "Edon",
+     "file": "edon.json",
+     "homes": 314
+    },
+    {
+     "name": "Florence Township",
+     "file": "florence-township.json",
+     "homes": 294
+    },
+    {
+     "name": "Holiday City",
+     "file": "holiday-city.json",
+     "homes": 9
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 547
+    },
+    {
+     "name": "Madison Township",
+     "file": "madison-township.json",
+     "homes": 288
+    },
+    {
+     "name": "Mill Creek Township",
+     "file": "mill-creek-township.json",
+     "homes": 230
+    },
+    {
+     "name": "Montpelier",
+     "file": "montpelier.json",
+     "homes": 1415
+    },
+    {
+     "name": "Northwest Township",
+     "file": "northwest-township.json",
+     "homes": 449
+    },
+    {
+     "name": "Pioneer",
+     "file": "pioneer.json",
+     "homes": 548
+    },
+    {
+     "name": "Pulaski Township",
+     "file": "pulaski-township.json",
+     "homes": 708
+    },
+    {
+     "name": "Springfield Township",
+     "file": "springfield-township.json",
+     "homes": 355
+    },
+    {
+     "name": "St. Joseph Township",
+     "file": "st-joseph-township.json",
+     "homes": 222
+    },
+    {
+     "name": "Stryker",
+     "file": "stryker.json",
+     "homes": 452
+    },
+    {
+     "name": "Superior Township",
+     "file": "superior-township.json",
+     "homes": 411
+    },
+    {
+     "name": "West Unity",
+     "file": "west-unity.json",
+     "homes": 535
+    }
+   ],
+   "homes": 12137,
+   "with_size": 1.0,
+   "with_sale": 0.487
   }
  ],
  "skipped": [
-  {
-   "name": "Ashtabula",
-   "slug": "ashtabula-oh",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Clark",
-   "slug": "clark-oh",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Crow Wing",
    "homes": 14055,
