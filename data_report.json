@@ -13,7 +13,9 @@
    "ZIP": 1.0
   },
   "homes": 120062,
+  "pay_year": 2026,
   "rows": 140221,
+  "source": "Anoka County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "1a RESIDENTIAL SINGLE UNIT",
@@ -48,8 +50,10 @@
     1051
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.619,
-  "with_size": 0.986
+  "with_size": 0.986,
+  "year_basis": "Stated in the county's file."
  },
  "ashtabula-oh": {
   "filled": {
@@ -65,6 +69,7 @@
   },
   "homes": 27455,
   "rows": 27762,
+  "source": "Ashtabula County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -131,6 +136,7 @@
   "year_basis": "Stated in the county's file."
  },
  "brown-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -143,7 +149,9 @@
    "ZIP": 0.01
   },
   "homes": 10817,
+  "pay_year": 2026,
   "rows": 10905,
+  "source": "Brown County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -154,10 +162,13 @@
     15
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.334,
-  "with_size": 0.797
+  "with_size": 0.797,
+  "year_basis": "Stated in the county's file."
  },
  "carroll-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -170,7 +181,9 @@
    "ZIP": 0.18
   },
   "homes": 8386,
+  "pay_year": 2026,
   "rows": 8402,
+  "source": "Carroll County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -181,8 +194,10 @@
     40
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.324,
-  "with_size": 0.991
+  "with_size": 0.991,
+  "year_basis": "Stated in the county's file."
  },
  "carver": {
   "filled": {
@@ -199,6 +214,7 @@
   },
   "homes": 38654,
   "rows": 47886,
+  "source": "Carver County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "1a/1b/4bb Residential Single Unit",
@@ -237,6 +253,7 @@
   "with_size": 0.965
  },
  "clark-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -250,6 +267,7 @@
   },
   "homes": 43199,
   "rows": 43539,
+  "source": "Clark County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -275,7 +293,9 @@
    "ZIP": 0.81
   },
   "homes": 19343,
+  "pay_year": 2027,
   "rows": 31478,
+  "source": "Clay County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "100 Res 1 Unit",
@@ -310,8 +330,10 @@
     470
    ]
   ],
+  "value_year": 2026,
   "with_sale": 0.0,
-  "with_size": 0.592
+  "with_size": 0.592,
+  "year_basis": "Stated in the county's file."
  },
  "clermont-oh": {
   "filled": {
@@ -326,6 +348,7 @@
   },
   "homes": 60187,
   "rows": 60194,
+  "source": "Clermont County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -352,7 +375,9 @@
    "ZIP": 0.0
   },
   "homes": 11441,
+  "pay_year": 2026,
   "rows": 11456,
+  "source": "Clinton County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -363,8 +388,10 @@
     60
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.405,
-  "with_size": 0.962
+  "with_size": 0.962,
+  "year_basis": "Stated in the county's file."
  },
  "crow-wing": {
   "filled": {
@@ -514,6 +541,7 @@
   },
   "homes": 77831,
   "rows": 77833,
+  "source": "Delaware County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -528,6 +556,7 @@
   "with_size": 0.968
  },
  "erie-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -540,7 +569,9 @@
    "ZIP": 1.0
   },
   "homes": 27991,
+  "pay_year": 2026,
   "rows": 27999,
+  "source": "Erie County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -551,10 +582,13 @@
     2649
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.42,
-  "with_size": 0.998
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
  },
  "fairfield-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "EMV_TOTAL": 1.0,
@@ -567,6 +601,7 @@
   },
   "homes": 51581,
   "rows": 51672,
+  "source": "Fairfield County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -581,6 +616,7 @@
   "with_size": 1.0
  },
  "fayette-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -593,7 +629,9 @@
    "ZIP": 0.0
   },
   "homes": 8479,
+  "pay_year": 2026,
   "rows": 8484,
+  "source": "Fayette County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -604,8 +642,10 @@
     78
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.551,
-  "with_size": 0.999
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "franklin-oh": {
   "filled": {
@@ -652,6 +692,7 @@
   },
   "homes": 15205,
   "rows": 17255,
+  "source": "Goodhue County",
   "useclass_top": [
    [
     "1A/1B/4BB RESIDENTIAL SINGLE UNIT",
@@ -734,6 +775,7 @@
   },
   "homes": 232886,
   "rows": 233166,
+  "source": "Hamilton County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -800,6 +842,7 @@
   "with_size": 0.206
  },
  "holmes-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -812,7 +855,9 @@
    "ZIP": 1.0
   },
   "homes": 7485,
+  "pay_year": 2026,
   "rows": 7488,
+  "source": "Holmes County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -823,8 +868,10 @@
     29
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.371,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "isanti": {
   "filled": {
@@ -836,6 +883,7 @@
   },
   "homes": 13982,
   "rows": 23889,
+  "source": "Isanti County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "1A-Residential Homestead",
@@ -887,6 +935,7 @@
   },
   "homes": 56433,
   "rows": 56530,
+  "source": "Licking County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -901,6 +950,7 @@
   "with_size": 1.0
  },
  "logan-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -913,7 +963,9 @@
    "ZIP": 0.01
   },
   "homes": 15042,
+  "pay_year": 2026,
   "rows": 15061,
+  "source": "Logan County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -924,10 +976,13 @@
     728
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.402,
-  "with_size": 0.961
+  "with_size": 0.961,
+  "year_basis": "Stated in the county's file."
  },
  "lorain-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -939,22 +994,27 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 106606,
-  "rows": 106612,
+  "homes": 106605,
+  "pay_year": 2026,
+  "rows": 106611,
+  "source": "Lorain County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    102267
+    102266
    ],
    [
     "Res condo",
     4345
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.461,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "medina-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -967,6 +1027,7 @@
   },
   "homes": 61983,
   "rows": 61987,
+  "source": "Medina County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -981,6 +1042,7 @@
   "with_size": 1.0
  },
  "muskingum-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -993,7 +1055,9 @@
    "ZIP": 1.0
   },
   "homes": 24661,
+  "pay_year": 2026,
   "rows": 24760,
+  "source": "Muskingum County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -1004,10 +1068,13 @@
     457
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.446,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "ottawa-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -1020,7 +1087,9 @@
    "ZIP": 1.0
   },
   "homes": 15419,
+  "pay_year": 2026,
   "rows": 15425,
+  "source": "Ottawa County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -1031,8 +1100,10 @@
     398
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.389,
-  "with_size": 0.999
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "otter-tail": {
   "filled": {
@@ -1094,7 +1165,9 @@
    "ZIP": 0.97
   },
   "homes": 146900,
+  "pay_year": 2026,
   "rows": 172178,
+  "source": "Ramsey County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "1a/1b/4bb Residential Single Unit",
@@ -1129,8 +1202,10 @@
     1594
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.775,
-  "with_size": 0.99
+  "with_size": 0.99,
+  "year_basis": "Stated in the county's file."
  },
  "richland-oh": {
   "filled": {
@@ -1146,6 +1221,7 @@
   },
   "homes": 37563,
   "rows": 38425,
+  "source": "Richland County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -1173,7 +1249,9 @@
    "ZIP": 0.9
   },
   "homes": 51070,
+  "pay_year": 2027,
   "rows": 61696,
+  "source": "Scott County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "201 1a/4bb(1) Residential Single Unit",
@@ -1208,8 +1286,10 @@
     268
    ]
   ],
+  "value_year": 2026,
   "with_sale": 0.908,
-  "with_size": 0.96
+  "with_size": 0.96,
+  "year_basis": "Stated in the county's file."
  },
  "seneca-oh": {
   "filled": {
@@ -1224,7 +1304,9 @@
    "ZIP": 1.0
   },
   "homes": 14894,
+  "pay_year": 2026,
   "rows": 14925,
+  "source": "Seneca County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -1235,8 +1317,10 @@
     71
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.418,
-  "with_size": 0.999
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "shelby-oh": {
   "filled": {
@@ -1251,7 +1335,9 @@
    "ZIP": 1.0
   },
   "homes": 11886,
+  "pay_year": 2026,
   "rows": 11896,
+  "source": "Shelby County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -1262,8 +1348,10 @@
     202
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.523,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "sherburne": {
   "filled": {
@@ -1323,7 +1411,9 @@
    "ZIP": 0.52
   },
   "homes": 83988,
+  "pay_year": 2026,
   "rows": 186323,
+  "source": "St. Louis County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "Residential 1 Unit",
@@ -1358,8 +1448,10 @@
     4918
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.729,
-  "with_size": 0.879
+  "with_size": 0.879,
+  "year_basis": "Stated in the county's file."
  },
  "stark-oh": {
   "filled": {
@@ -1404,6 +1496,7 @@
   },
   "homes": 48318,
   "rows": 73242,
+  "source": "Stearns County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "1a/1b/4bb Residential Single Unit",
@@ -1452,6 +1545,7 @@
   },
   "homes": 11529,
   "rows": 20217,
+  "source": "Steele County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "Residential\\single Unit",
@@ -1486,7 +1580,7 @@
     205
    ]
   ],
-  "with_sale": 0.62,
+  "with_sale": 0.621,
   "with_size": 0.879
  },
  "summit-oh": {
@@ -1566,7 +1660,9 @@
    "ZIP": 0.97
   },
   "homes": 8431,
+  "pay_year": 2027,
   "rows": 17323,
+  "source": "Wabasha County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "Residential",
@@ -1601,8 +1697,10 @@
     333
    ]
   ],
+  "value_year": 2026,
   "with_sale": 0.223,
-  "with_size": 0.934
+  "with_size": 0.934,
+  "year_basis": "Stated in the county's file."
  },
  "washington": {
   "filled": {
@@ -1618,7 +1716,9 @@
    "ZIP": 0.86
   },
   "homes": 97729,
+  "pay_year": 2027,
   "rows": 119096,
+  "source": "Washington County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "100",
@@ -1653,10 +1753,13 @@
     952
    ]
   ],
+  "value_year": 2026,
   "with_sale": 0.892,
-  "with_size": 0.97
+  "with_size": 0.97,
+  "year_basis": "Stated in the county's file."
  },
  "williams-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -1669,6 +1772,7 @@
   },
   "homes": 12137,
   "rows": 12157,
+  "source": "Williams County Auditor",
   "useclass_top": [
    [
     "Res single family",
