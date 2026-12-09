@@ -347,3 +347,22 @@ def test_summit_and_stark_rows():
     assert rows[0]["SALE_DATE"] == "2019-12-15" and rows[0]["CTU_NAME"] == "Canton" and rows[0]["LAT"] == 40.8
     block = open(fetch_parcels.__file__).read().split("def summit_rows")[1].split("def write_rows")[0]
     assert "OWNER" not in block and "OLDOWN" not in block and "OWN1" not in block
+
+
+def test_shared_download_rows():
+    rows = list(fetch_parcels.shared_rows(
+        "Ottawa",
+        [{"Parcel Number": "001-00001-00003-000", "Parcel Number U": "0010000100003000", "Land Use Code": 510,
+          "Appraised Total 100": 220390, "Current Tax": 3830.54, "Location Address": "7061 N WILDFLOWER DR",
+          "Location City State Zip": "CURTICE OH 43412", "Date Conveyed": "5/2/2013 12:00:00 AM",
+          "Consideration": 160000, "Valid Sale": "True"},
+         {"Parcel Number": "x", "Parcel Number U": "0010000100004000", "Land Use Code": 100,
+          "Appraised Total 100": 1, "Current Tax": 0, "Location Address": "C R 60", "Location City State Zip": "",
+          "Date Conveyed": "1/1/1900 12:00:00 AM", "Consideration": 0, "Valid Sale": "False"}],
+        [{"Parcel Number U": "0010000100003000", "Living Area": 2020, "Year Built": 1920}],
+        {"10000100003000": (-83.3, 41.6)}))
+    assert len(rows) == 1
+    r = rows[0]
+    assert (r["ANUMBER"], r["ST_NAME"], r["CTU_NAME"], r["ZIP"]) == ("7061", "N WILDFLOWER DR", "Curtice", "43412")
+    assert (r["EMV_TOTAL"], r["FIN_SQ_FT"], r["YEAR_BUILT"], r["SALE_DATE"], r["SALE_VALUE"], r["TOTAL_TAX"]) == \
+        (220390, 2020, 1920, "2013-05-02", 160000, 3830.54)

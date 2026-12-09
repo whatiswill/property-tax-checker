@@ -933,9 +933,72 @@ def write_rows(out: Path, rows) -> int:
 STANDALONE.update({"Summit OH": fetch_summit_oh, "Stark OH": fetch_stark_oh})
 
 
+# ---- Ohio auditor sites that post the same two download files (same layout in every county) -------------------
+SHARED_DOWNLOADS = {
+    "Logan OH": "realestate.logancountyohio.gov",
+    "Ottawa OH": "auditor.co.ottawa.oh.us",
+    "Erie OH": "auditor.eriecounty.oh.gov",
+    "Muskingum OH": "www.muskingumcountyauditor.org",
+}
+
+
+def zip_xlsx(z, member: str, want: list[str]):
+    """Rows of the first sheet of one spreadsheet inside a zip, as dicts holding only the wanted columns."""
+    import io
+    import openpyxl
+    name = next(n for n in z.namelist() if n.lower() == member.lower())
+    rows = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True).worksheets[0].iter_rows(values_only=True)
+    header = [str(h or "").strip() for h in next(rows)]
+    keep = [(header.index(w), w) for w in want]
+    for row in rows:
+        yield {w: row[i] if i < len(row) else None for i, w in keep}
+
+
+def slash_date(text) -> str | None:
+    """'5/2/2013 12:00:00 AM' -> '2013-05-02'."""
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", str(text or ""))
+    return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m and int(m.group(3)) > 1950 else None
+
+
+def shared_rows(county: str, parcels, dwellings, points):
+    bldg = one_building(({k: str(v if v is not None else "") for k, v in d.items()} for d in dwellings),
+                        "Parcel Number U", "Living Area", "Year Built")
+    for p in parcels:
+        pin = str(p.get("Parcel Number U") or "").strip()
+        b = bldg.get(pin)
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(p.get("Location Address") or "").split()))
+        c = re.match(r"(.+?)\s+OH\s+(\d{5})", " ".join(str(p.get("Location City State Zip") or "").split()))
+        if not b or not m or not c:
+            continue
+        when, price = slash_date(p.get("Date Conveyed")), dollars(p.get("Consideration"))
+        sale = (when, price) if when and price > 1000 and str(p.get("Valid Sale")).lower() == "true" else None
+        row = download_row(county, p.get("Parcel Number") or pin, m.group(1), m.group(2), c.group(1), c.group(2),
+                           p.get("Land Use Code"), p.get("Appraised Total 100"), b[0], b[1], sale, points.get(pin_key(pin)))
+        if row:
+            row["TOTAL_TAX"] = float(p.get("Current Tax") or 0)
+            yield row
+
+
+def fetch_shared_oh(name: str):
+    def run(out: Path) -> int:
+        county, host = name[:-3], SHARED_DOWNLOADS[name]
+        points = ohio_points(county)
+        print(f"  {county} map points: {len(points)}")
+        dwellings = list(zip_xlsx(open_zip(f"https://{host}/api/Document/PublicRecordsExcel.zip"), "Parcel Dwelling.xlsx",
+                                  ["Parcel Number U", "Living Area", "Year Built"]))
+        parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
+                           ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
+                            "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
+        return write_rows(out, shared_rows(county, parcels, dwellings, points))
+    return run
+
+
+STANDALONE.update({name: fetch_shared_oh(name) for name in SHARED_DOWNLOADS})
+
+
 # Built but not published yet: left out of the weekly run until they are ready. Hamilton needs map points
 # (so homes are compared with their nearest neighbours), its condos grouped, and its 2026 values posted.
-PAUSED = {"Hamilton OH", "Summit OH", "Stark OH"}  # Summit and Stark: built, not yet checked
+PAUSED = {"Hamilton OH"}
 
 
 def file_stem(county: str) -> str:
