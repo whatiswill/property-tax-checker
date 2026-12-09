@@ -665,6 +665,34 @@ def greene_rows(rows):
                      price=r.get("Sale_Price") if r.get("Valid_Sale") else 0, pt=r.get("_pt"))
 
 
+def clermont_place(district) -> str:
+    """'GOSHEN TWP / GOSHEN LSD' -> 'Goshen Township'; 'LOVELANDCITY-MIAMITWP-LOVELANDCSD' -> 'Loveland';
+    'BATAVIA VILL/CLE NESTRN LSD' -> 'Batavia'."""
+    d = re.split(r"\s*[-/]\s*", " ".join(str(district or "").upper().split()))[0]
+    d = re.sub(r"\s*(CITY|VILLAGE|VILL|VIL|CORP)$", "", d).strip()
+    d = re.sub(r"\s*(TWP|TOWNSHIP)$", " TOWNSHIP", d)
+    return d.title()
+
+
+def clermont_rows(rows):
+    for r in rows:
+        if int(r.get("CARD_") or 1) != 1:
+            continue
+        addr = " ".join(str(r.get(k) or "").strip() for k in ("ADRNO", "ADRDIR", "ADRSTR", "ADRSUF"))
+        yield oh_row("Clermont", r.get("PIN"), addr, clermont_place(r.get("DISTRICT")), "", r.get("LAND_USE"),
+                     r.get("APRTOT"), r.get("SQ_FT"), r.get("YRBLT"), sale_ms=r.get("SALESDATE"),
+                     price=r.get("PRICE") if str(r.get("SALETYPE") or "").upper() == "LAND & BUILDING" else 0, pt=r.get("_pt"))
+
+
+def union_rows(rows):
+    for r in rows:
+        z = re.search(r"(\d{5})\s*$", str(r.get("ZipCode") or ""))
+        yield oh_row("Union", r.get("ParcelNo"), r.get("Address"), r.get("city"), z.group(1) if z else "",
+                     r.get("PARCELCLASS"), r.get("appraisedTotalValue"), r.get("LivingArea"), r.get("yearBuilt"),
+                     tax=float(r.get("netTax1H") or 0) + float(r.get("netTax2H") or 0), sale_ms=r.get("saleDate"),
+                     price=r.get("salePrice") if r.get("isValidSale") else 0, pt=r.get("_pt"))
+
+
 def fairfield_rows(rows):
     """Fairfield's layer has no city for the property, only the tax mailing ZIP. Where the bill goes to the
     property itself that ZIP is the home's; each map area then takes the ZIP most of its homes share."""
@@ -744,6 +772,12 @@ OHIO_LAYERS = {
                      "parcel_zip", "tax_luc", "tax_market_total", "net_tax_total", "total_res_liv_area", "max_age",
                      "res_bldg_count", "cur_tax_year", "last_transfer_date", "last_sales_amount"],
                     "total_res_liv_area > 0", True)]),
+    "Clermont OH": (clermont_rows, [("https://maps.clermontcountyohio.gov/server/rest/services/WMAS/Parcels/MapServer/0",
+                    ["PIN", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "DISTRICT", "LAND_USE", "APRTOT", "SQ_FT", "YRBLT",
+                     "SALETYPE", "PRICE", "SALESDATE", "CARD_"], "SQ_FT > 0 AND APRBLDG > 0", True)]),
+    "Union OH": (union_rows, [("https://www7.co.union.oh.us/unioncountyohio/rest/services/ParcelAllSaleinfoBuildingInfo/MapServer/1",
+                 ["ParcelNo", "Address", "city", "ZipCode", "PARCELCLASS", "appraisedTotalValue", "LivingArea", "yearBuilt",
+                  "netTax1H", "netTax2H", "saleDate", "salePrice", "isValidSale"], "LivingArea > 0", True)]),
     "Delaware OH": (delaware_rows, [("https://services2.arcgis.com/ziXVKVy3BiopMCCU/arcgis/rest/services/ParcelsProposedValue/FeatureServer/0",
                     ["PARCEL_NO", "FullAddress", "ClassCode", "CurrentValue", "ProposedValue", "FinishedLivingArea"],
                     "FinishedLivingArea > 0", True),

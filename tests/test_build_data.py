@@ -371,4 +371,12 @@ def test_shared_download_rows():
 
 def test_ohio_tax_estimates():
     assert 0.013 < fetch_parcels.FRANKLIN_OH_RATES["010"] < 0.02  # Columbus, tax year 2025 sheet
-    assert set(build_data.COUNTY_TAX_RATE) == {"fairfield-oh", "licking-oh", "summit-oh"}
+    assert {"fairfield-oh", "licking-oh", "summit-oh"} <= set(build_data.COUNTY_TAX_RATE)
+    assert fetch_parcels.clermont_place("LOVELANDCITY-MIAMITWP-LOVELANDCSD") == "Loveland"
+    assert fetch_parcels.clermont_place("GOSHEN TWP / GOSHEN LSD") == "Goshen Township"
+    assert fetch_parcels.clermont_place("BATAVIA VILL/CLE NESTRN LSD") == "Batavia"
+    rows = [r for r in fetch_parcels.union_rows([{"ParcelNo": "1", "Address": "26057 STOKES RD", "city": "EAST LIBERTY",
+            "ZipCode": "EAST LIBERTY OH 43319", "PARCELCLASS": "510", "appraisedTotalValue": 283430, "LivingArea": 1792,
+            "yearBuilt": "1908", "netTax1H": 1425.27, "netTax2H": 1425.27, "saleDate": 1637539200000, "salePrice": 215000.0,
+            "isValidSale": 1, "_pt": (-83.5, 40.3)}]) if r]
+    assert rows[0]["ZIP"] == "43319" and rows[0]["TOTAL_TAX"] == 2850.54 and rows[0]["SALE_VALUE"] == 215000

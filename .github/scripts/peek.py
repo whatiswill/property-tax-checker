@@ -2,7 +2,7 @@
 import csv, io, json, re, sys, tempfile, urllib.request, zipfile
 
 UA = {"User-Agent": "property-tax-checker data robot"}
-HIDE = re.compile(r"own|grant|mail|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", re.I)
+HIDE = re.compile(r"own|grant|mail|maddr|addressline|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", re.I)
 
 
 def show(header, rows):

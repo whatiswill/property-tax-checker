@@ -347,7 +347,7 @@ def write_finder(out: Path, index: dict) -> int:
 # "about $X a year" line is not far off. Fairfield: 35% x the median Class 1 effective rate on the Treasurer's
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
-COUNTY_TAX_RATE = {"fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017}
+COUNTY_TAX_RATE = {"fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017}
 STATES = {"oh": "OH"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 
 
