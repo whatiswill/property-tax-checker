@@ -15,6 +15,96 @@
  ],
  "counties": [
   {
+   "name": "Adams",
+   "slug": "adams-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Aberdeen",
+     "file": "aberdeen.json",
+     "homes": 4
+    },
+    {
+     "name": "Blue Creek",
+     "file": "blue-creek.json",
+     "homes": 171
+    },
+    {
+     "name": "Bratton Township",
+     "file": "bratton-township.json",
+     "homes": 7
+    },
+    {
+     "name": "Hillsboro",
+     "file": "hillsboro.json",
+     "homes": 1
+    },
+    {
+     "name": "Latham",
+     "file": "latham.json",
+     "homes": 1
+    },
+    {
+     "name": "Lynx",
+     "file": "lynx.json",
+     "homes": 75
+    },
+    {
+     "name": "Manchester",
+     "file": "manchester.json",
+     "homes": 932
+    },
+    {
+     "name": "Meigs Township",
+     "file": "meigs-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Oliver Township",
+     "file": "oliver-township.json",
+     "homes": 2
+    },
+    {
+     "name": "Otway",
+     "file": "otway.json",
+     "homes": 38
+    },
+    {
+     "name": "Peebles",
+     "file": "peebles.json",
+     "homes": 1468
+    },
+    {
+     "name": "Seaman",
+     "file": "seaman.json",
+     "homes": 567
+    },
+    {
+     "name": "Stout",
+     "file": "stout.json",
+     "homes": 124
+    },
+    {
+     "name": "Wayne Township",
+     "file": "wayne-township.json",
+     "homes": 3
+    },
+    {
+     "name": "West Union",
+     "file": "west-union.json",
+     "homes": 2015
+    },
+    {
+     "name": "Winchester",
+     "file": "winchester.json",
+     "homes": 730
+    }
+   ],
+   "homes": 6147,
+   "with_size": 0.999,
+   "with_sale": 0.0
+  },
+  {
    "name": "Anoka",
    "slug": "anoka",
    "cities": [
@@ -3322,7 +3412,12 @@
     {
      "name": "Baltic",
      "file": "baltic.json",
-     "homes": 240
+     "homes": 241
+    },
+    {
+     "name": "Berlin Township",
+     "file": "berlin-township.json",
+     "homes": 111
     },
     {
      "name": "Big Prairie",
@@ -3333,6 +3428,11 @@
      "name": "Brinkhaven",
      "file": "brinkhaven.json",
      "homes": 40
+    },
+    {
+     "name": "Clark Township",
+     "file": "clark-township.json",
+     "homes": 8
     },
     {
      "name": "Coshocton",
@@ -3352,17 +3452,32 @@
     {
      "name": "Glenmont",
      "file": "glenmont.json",
-     "homes": 168
+     "homes": 169
+    },
+    {
+     "name": "Hardy Township",
+     "file": "hardy-township.json",
+     "homes": 1
     },
     {
      "name": "Holmesville",
      "file": "holmesville.json",
-     "homes": 422
+     "homes": 428
     },
     {
      "name": "Killbuck",
      "file": "killbuck.json",
-     "homes": 466
+     "homes": 468
+    },
+    {
+     "name": "Killbuck Township",
+     "file": "killbuck-township.json",
+     "homes": 5
+    },
+    {
+     "name": "Knox Township",
+     "file": "knox-township.json",
+     "homes": 1
     },
     {
      "name": "Lakeville",
@@ -3375,14 +3490,49 @@
      "homes": 121
     },
     {
+     "name": "Mechanic Township",
+     "file": "mechanic-township.json",
+     "homes": 51
+    },
+    {
      "name": "Millersburg",
      "file": "millersburg.json",
-     "homes": 3870
+     "homes": 3947
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 5
     },
     {
      "name": "Nashville",
      "file": "nashville.json",
-     "homes": 4
+     "homes": 21
+    },
+    {
+     "name": "Paint Township",
+     "file": "paint-township.json",
+     "homes": 21
+    },
+    {
+     "name": "Prairie Township",
+     "file": "prairie-township.json",
+     "homes": 7
+    },
+    {
+     "name": "Richland Township",
+     "file": "richland-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Ripley Township",
+     "file": "ripley-township.json",
+     "homes": 13
+    },
+    {
+     "name": "Salt Creek Township",
+     "file": "salt-creek-township.json",
+     "homes": 10
     },
     {
      "name": "Shreve",
@@ -3400,6 +3550,16 @@
      "homes": 3
     },
     {
+     "name": "Walnut Creek Township",
+     "file": "walnut-creek-township.json",
+     "homes": 45
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 6
+    },
+    {
      "name": "Wilmot",
      "file": "wilmot.json",
      "homes": 56
@@ -3410,9 +3570,9 @@
      "homes": 1
     }
    ],
-   "homes": 7485,
+   "homes": 7874,
    "with_size": 1.0,
-   "with_sale": 0.371
+   "with_sale": 0.374
   },
   {
    "name": "Isanti",
@@ -4300,9 +4460,39 @@
    "state": "OH",
    "cities": [
     {
+     "name": "Allen Township",
+     "file": "allen-township.json",
+     "homes": 105
+    },
+    {
+     "name": "Bay Township",
+     "file": "bay-township.json",
+     "homes": 37
+    },
+    {
+     "name": "Benton Township",
+     "file": "benton-township.json",
+     "homes": 80
+    },
+    {
+     "name": "Carroll Township",
+     "file": "carroll-township.json",
+     "homes": 241
+    },
+    {
+     "name": "Catawba Island Township",
+     "file": "catawba-island-township.json",
+     "homes": 791
+    },
+    {
      "name": "Clay Center",
      "file": "clay-center.json",
-     "homes": 98
+     "homes": 105
+    },
+    {
+     "name": "Clay Township",
+     "file": "clay-township.json",
+     "homes": 60
     },
     {
      "name": "Curtice",
@@ -4310,9 +4500,19 @@
      "homes": 670
     },
     {
+     "name": "Danbury Township",
+     "file": "danbury-township.json",
+     "homes": 561
+    },
+    {
      "name": "Elmore",
      "file": "elmore.json",
-     "homes": 850
+     "homes": 930
+    },
+    {
+     "name": "Erie Township",
+     "file": "erie-township.json",
+     "homes": 81
     },
     {
      "name": "Fremont",
@@ -4322,7 +4522,7 @@
     {
      "name": "Genoa",
      "file": "genoa.json",
-     "homes": 1339
+     "homes": 1478
     },
     {
      "name": "Graytown",
@@ -4333,6 +4533,11 @@
      "name": "Gypsum",
      "file": "gypsum.json",
      "homes": 41
+    },
+    {
+     "name": "Harris Township",
+     "file": "harris-township.json",
+     "homes": 42
     },
     {
      "name": "Lacarne",
@@ -4348,6 +4553,11 @@
      "name": "Lindsey",
      "file": "lindsey.json",
      "homes": 1
+    },
+    {
+     "name": "Marblehead",
+     "file": "marblehead.json",
+     "homes": 322
     },
     {
      "name": "Martin",
@@ -4367,12 +4577,17 @@
     {
      "name": "Oak Harbor",
      "file": "oak-harbor.json",
-     "homes": 2496
+     "homes": 2737
     },
     {
      "name": "Port Clinton",
      "file": "port-clinton.json",
-     "homes": 4553
+     "homes": 5420
+    },
+    {
+     "name": "Portage Township",
+     "file": "portage-township.json",
+     "homes": 66
     },
     {
      "name": "Put In Bay",
@@ -4380,9 +4595,24 @@
      "homes": 610
     },
     {
+     "name": "Put-In-Bay",
+     "file": "put-in-bay.json",
+     "homes": 60
+    },
+    {
+     "name": "Put-In-Bay Township",
+     "file": "put-in-bay-township.json",
+     "homes": 205
+    },
+    {
      "name": "Rocky Ridge",
      "file": "rocky-ridge.json",
-     "homes": 77
+     "homes": 103
+    },
+    {
+     "name": "Salem Township",
+     "file": "salem-township.json",
+     "homes": 60
     },
     {
      "name": "Williston",
@@ -4395,9 +4625,9 @@
      "homes": 47
     }
    ],
-   "homes": 15419,
+   "homes": 19494,
    "with_size": 0.999,
-   "with_sale": 0.389
+   "with_sale": 0.405
   },
   {
    "name": "Ramsey",
@@ -4750,6 +4980,11 @@
    "state": "OH",
    "cities": [
     {
+     "name": "Adams Township",
+     "file": "adams-township.json",
+     "homes": 19
+    },
+    {
      "name": "Alvada",
      "file": "alvada.json",
      "homes": 138
@@ -4757,7 +4992,7 @@
     {
      "name": "Attica",
      "file": "attica.json",
-     "homes": 591
+     "homes": 629
     },
     {
      "name": "Bascom",
@@ -4772,12 +5007,22 @@
     {
      "name": "Bettsville",
      "file": "bettsville.json",
-     "homes": 249
+     "homes": 271
+    },
+    {
+     "name": "Big Spring Township",
+     "file": "big-spring-township.json",
+     "homes": 39
+    },
+    {
+     "name": "Bloom Township",
+     "file": "bloom-township.json",
+     "homes": 26
     },
     {
      "name": "Bloomville",
      "file": "bloomville.json",
-     "homes": 483
+     "homes": 498
     },
     {
      "name": "Burgoon",
@@ -4790,9 +5035,19 @@
      "homes": 116
     },
     {
+     "name": "Clinton Township",
+     "file": "clinton-township.json",
+     "homes": 132
+    },
+    {
      "name": "Clyde",
      "file": "clyde.json",
      "homes": 81
+    },
+    {
+     "name": "Eden Township",
+     "file": "eden-township.json",
+     "homes": 76
     },
     {
      "name": "Flat Rock",
@@ -4802,17 +5057,37 @@
     {
      "name": "Fostoria",
      "file": "fostoria.json",
-     "homes": 3746
+     "homes": 3938
     },
     {
      "name": "Green Springs",
      "file": "green-springs.json",
-     "homes": 375
+     "homes": 405
+    },
+    {
+     "name": "Hopewell Township",
+     "file": "hopewell-township.json",
+     "homes": 59
+    },
+    {
+     "name": "Jackson Township",
+     "file": "jackson-township.json",
+     "homes": 28
     },
     {
      "name": "Kansas",
      "file": "kansas.json",
      "homes": 159
+    },
+    {
+     "name": "Liberty Township",
+     "file": "liberty-township.json",
+     "homes": 42
+    },
+    {
+     "name": "Loudon Township",
+     "file": "loudon-township.json",
+     "homes": 39
     },
     {
      "name": "Mc Cutchenville",
@@ -4822,7 +5097,7 @@
     {
      "name": "New Riegel",
      "file": "new-riegel.json",
-     "homes": 340
+     "homes": 345
     },
     {
      "name": "New Washington",
@@ -4835,9 +5110,19 @@
      "homes": 35
     },
     {
+     "name": "Pleasant Township",
+     "file": "pleasant-township.json",
+     "homes": 69
+    },
+    {
+     "name": "Reed Township",
+     "file": "reed-township.json",
+     "homes": 10
+    },
+    {
      "name": "Republic",
      "file": "republic.json",
-     "homes": 482
+     "homes": 555
     },
     {
      "name": "Risingsun",
@@ -4845,19 +5130,44 @@
      "homes": 10
     },
     {
+     "name": "Scipio Township",
+     "file": "scipio-township.json",
+     "homes": 16
+    },
+    {
+     "name": "Seneca Township",
+     "file": "seneca-township.json",
+     "homes": 62
+    },
+    {
      "name": "Sycamore",
      "file": "sycamore.json",
      "homes": 33
     },
     {
+     "name": "Thompson Township",
+     "file": "thompson-township.json",
+     "homes": 14
+    },
+    {
      "name": "Tiffin",
      "file": "tiffin.json",
-     "homes": 7476
+     "homes": 8393
+    },
+    {
+     "name": "Tymochtee Township",
+     "file": "tymochtee-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Venice Township",
+     "file": "venice-township.json",
+     "homes": 28
     }
    ],
-   "homes": 14894,
+   "homes": 16847,
    "with_size": 0.999,
-   "with_sale": 0.418
+   "with_sale": 0.417
   },
   {
    "name": "Shelby",
@@ -4867,17 +5177,42 @@
     {
      "name": "Anna",
      "file": "anna.json",
-     "homes": 1062
+     "homes": 1063
     },
     {
      "name": "Botkins",
      "file": "botkins.json",
-     "homes": 574
+     "homes": 585
+    },
+    {
+     "name": "Clinton Township",
+     "file": "clinton-township.json",
+     "homes": 68
+    },
+    {
+     "name": "Cynthian Township",
+     "file": "cynthian-township.json",
+     "homes": 150
+    },
+    {
+     "name": "Dinsmore Township",
+     "file": "dinsmore-township.json",
+     "homes": 99
     },
     {
      "name": "Fort Loramie",
      "file": "fort-loramie.json",
-     "homes": 888
+     "homes": 890
+    },
+    {
+     "name": "Franklin Township",
+     "file": "franklin-township.json",
+     "homes": 179
+    },
+    {
+     "name": "Green Township",
+     "file": "green-township.json",
+     "homes": 118
     },
     {
      "name": "Houston",
@@ -4887,7 +5222,12 @@
     {
      "name": "Jackson Center",
      "file": "jackson-center.json",
-     "homes": 595
+     "homes": 603
+    },
+    {
+     "name": "Jackson Township",
+     "file": "jackson-township.json",
+     "homes": 67
     },
     {
      "name": "Kettlersville",
@@ -4895,9 +5235,24 @@
      "homes": 52
     },
     {
+     "name": "Lockington",
+     "file": "lockington.json",
+     "homes": 27
+    },
+    {
+     "name": "Loramie Township",
+     "file": "loramie-township.json",
+     "homes": 154
+    },
+    {
      "name": "Maplewood",
      "file": "maplewood.json",
      "homes": 135
+    },
+    {
+     "name": "Mclean Township",
+     "file": "mclean-township.json",
+     "homes": 426
     },
     {
      "name": "Minster",
@@ -4915,9 +5270,19 @@
      "homes": 2
     },
     {
+     "name": "Orange Township",
+     "file": "orange-township.json",
+     "homes": 144
+    },
+    {
      "name": "Pemberton",
      "file": "pemberton.json",
      "homes": 45
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 98
     },
     {
      "name": "Piqua",
@@ -4932,17 +5297,37 @@
     {
      "name": "Russia",
      "file": "russia.json",
-     "homes": 405
+     "homes": 406
+    },
+    {
+     "name": "Salem Township",
+     "file": "salem-township.json",
+     "homes": 183
     },
     {
      "name": "Sidney",
      "file": "sidney.json",
      "homes": 7687
+    },
+    {
+     "name": "Turtle Creek Township",
+     "file": "turtle-creek-township.json",
+     "homes": 180
+    },
+    {
+     "name": "Van Buren Township",
+     "file": "van-buren-township.json",
+     "homes": 227
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 275
     }
    ],
-   "homes": 11886,
+   "homes": 14304,
    "with_size": 1.0,
-   "with_sale": 0.523
+   "with_sale": 0.514
   },
   {
    "name": "St. Louis",
