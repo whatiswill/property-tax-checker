@@ -1056,9 +1056,7 @@ STANDALONE.update({"Summit OH": fetch_summit_oh, "Stark OH": fetch_stark_oh})
 
 
 # ---- Ohio auditor sites that post the same two download files (same layout in every county) -------------------
-SHARED_DOWNLOADS = {
-    "Muskingum OH": "www.muskingumcountyauditor.org",
-}
+SHARED_DOWNLOADS: dict[str, str] = {}
 
 
 def zip_xlsx(z, member: str, want: list[str]):
@@ -1245,7 +1243,30 @@ SHARED_XML = {
                   "https://auditor.co.ottawa.oh.us/api/Document/PublicRecordsExtract.zip"),
     "Shelby OH": ("https://shelby-auditor-public.issg.io/api/Document/ExtractExcel.zip",
                   "https://shelby-auditor-public.issg.io/api/Document/ExtractXML.zip"),
+    "Clinton OH": ("https://clintoncountyauditor.org/api/Document/GISExtract.zip",
+                   "https://clintoncountyauditor.org/api/Document/PublicRecordsXML.zip"),
+    "Muskingum OH": ("https://www.muskingumcountyauditor.org/api/Document/GISExtract.zip",
+                     "https://www.muskingumcountyauditor.org/api/Document/PublicRecordsExtract.zip"),
+    # Knox's download page has two buttons whose addresses could not be read; these are the names other counties use.
+    "Knox OH": ("https://www.knoxcountyauditor.org/api/Document/GISExtract.zip|https://www.knoxcountyauditor.org/api/Document/GIS.zip|"
+                "https://www.knoxcountyauditor.org/api/Document/ExtractExcel.zip|https://www.knoxcountyauditor.org/api/Media?p=Documents/GIS.zip",
+                "https://www.knoxcountyauditor.org/api/Document/PublicRecordsXML.zip|https://www.knoxcountyauditor.org/api/Document/ExtractXML.zip|"
+                "https://www.knoxcountyauditor.org/api/Document/PublicRecordsRequest.zip|https://www.knoxcountyauditor.org/api/Document/PublicRecordsExtract.zip|"
+                "https://www.knoxcountyauditor.org/api/Document/PublicRecords.zip|https://www.knoxcountyauditor.org/api/Media?p=Documents/PublicRecords.zip"),
 }
+
+
+def first_zip(urls: str):
+    """Open the first address (of several separated by |) that answers with a zip."""
+    last = None
+    for url in urls.split("|"):
+        try:
+            z = open_zip(url)
+            print(f"  opened {url}")
+            return z
+        except Exception as e:  # a wrong guess answers with an error page
+            last = e
+    raise last
 
 
 def latest_year(rows):
@@ -1280,7 +1301,7 @@ def fetch_xml_oh(name: str):
         county = name[:-3]
         short_url, full_url = SHARED_XML[name]
         points = ohio_points(county)
-        full = open_zip(full_url)
+        full = first_zip(full_url)
         # Most counties post the full export as XML files; Ottawa posts the same tables as spreadsheets.
         as_xml = any(n.lower() == "parcel dwelling.xml" for n in full.namelist())
 
@@ -1296,8 +1317,9 @@ def fetch_xml_oh(name: str):
             places = {d["Parcel Number U"]: district_place(county, d.get("District")) for d in districts}
             missed = Counter(d.get("District") for d in districts if not places[d["Parcel Number U"]])
             print(f"  {county}: districts with no place name: {dict(missed)}")
-        print(f"  {county}: {len(points)} map points, {len(dwellings)} dwellings, {len(locations)} addresses")
-        short = open_zip(short_url)
+        print(f"  {county}: {len(points)} map points, {len(dwellings)} dwellings, {len(locations)} addresses "
+              f"({sum(1 for a in locations if a.get('City'))} with a city)")
+        short = first_zip(short_url)
         sheet = next(n for n in short.namelist() if n.lower().endswith(".xlsx") and "layout" not in n.lower())
         parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
                                           "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
