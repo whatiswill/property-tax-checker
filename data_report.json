@@ -59,8 +59,11 @@
    "POSTCOMM": 0.6,
    "ST_NAME": 0.6
   },
-  "homes": 12566,
+  "homes": 11658,
+  "other_year_dropped": 908,
+  "pay_year": 2027,
   "rows": 35759,
+  "source": "Becker County",
   "useclass_top": [
    [
     "Res 1 Unit",
@@ -95,8 +98,10 @@
     988
    ]
   ],
-  "with_sale": 0.48,
-  "with_size": 0.879
+  "value_year": 2026,
+  "with_sale": 0.517,
+  "with_size": 0.947,
+  "year_basis": "Stated in the county's file."
  },
  "brown-oh": {
   "filled": {
@@ -339,8 +344,10 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 379632,
+  "homes": 379631,
+  "pay_year": 2027,
   "rows": 382195,
+  "source": "Cuyahoga County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -351,8 +358,10 @@
     29733
    ]
   ],
+  "value_year": 2026,
   "with_sale": 0.652,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "dakota": {
   "filled": {
@@ -368,7 +377,9 @@
    "ZIP": 0.88
   },
   "homes": 128487,
+  "pay_year": 2027,
   "rows": 154315,
+  "source": "Dakota County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "Residential",
@@ -403,8 +414,10 @@
     1122
    ]
   ],
+  "value_year": 2026,
   "with_sale": 0.671,
-  "with_size": 0.973
+  "with_size": 0.973,
+  "year_basis": "Stated in the county's file."
  },
  "delaware-oh": {
   "filled": {
@@ -516,7 +529,7 @@
  "franklin-oh": {
   "filled": {
    "ANUMBER": 1.0,
-   "CTU_NAME": 1.0,
+   "CTU_NAME": 0.48,
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 0.99,
    "LAT": 0.98,
@@ -526,19 +539,23 @@
    "ZIP": 0.99
   },
   "homes": 345754,
-  "rows": 346506,
+  "pay_year": 2027,
+  "rows": 346507,
+  "source": "Franklin County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    299722
+    299723
    ],
    [
     "Res condo",
     46784
    ]
   ],
+  "value_year": 2026,
   "with_sale": 0.722,
-  "with_size": 0.987
+  "with_size": 0.987,
+  "year_basis": "The Auditor's nightly parcel file has no year column. It is the current roll, posted after the tax year 2026 values were set."
  },
  "goodhue": {
   "filled": {
@@ -604,7 +621,9 @@
    "ZIP": 0.98
   },
   "homes": 53412,
+  "pay_year": 2026,
   "rows": 53443,
+  "source": "Greene County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -615,8 +634,10 @@
     2787
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.802,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "hamilton-oh": {
   "filled": {
@@ -659,6 +680,7 @@
   },
   "homes": 369184,
   "rows": 447044,
+  "source": "Hennepin County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
     "Residential",
@@ -1218,7 +1240,9 @@
    "ZIP": 1.0
   },
   "homes": 123349,
+  "pay_year": 2027,
   "rows": 124056,
+  "source": "Stark County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -1229,8 +1253,10 @@
     4152
    ]
   ],
-  "with_sale": 0.538,
-  "with_size": 1.0
+  "value_year": 2026,
+  "with_sale": 0.539,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "stearns": {
   "filled": {
@@ -1341,8 +1367,11 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 0.94
   },
-  "homes": 180168,
+  "homes": 180135,
+  "other_year_dropped": 33,
+  "pay_year": 2027,
   "rows": 180404,
+  "source": "Summit County Fiscal Office",
   "useclass_top": [
    [
     "Res single family",
@@ -1353,8 +1382,10 @@
     11671
    ]
   ],
+  "value_year": 2026,
   "with_sale": 0.86,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "The Fiscal Office's file labels its values tax year 2027, the year it is now working on. They were set in the 2026 reappraisal; homes recalculated after September 2026 are left out."
  },
  "union-oh": {
   "filled": {
@@ -1369,7 +1400,9 @@
    "ZIP": 1.0
   },
   "homes": 21612,
+  "pay_year": 2027,
   "rows": 21640,
+  "source": "Union County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -1380,8 +1413,10 @@
     1741
    ]
   ],
+  "value_year": 2026,
   "with_sale": 0.607,
-  "with_size": 0.994
+  "with_size": 0.994,
+  "year_basis": "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year 2026 values were set."
  },
  "wabasha": {
   "filled": {
