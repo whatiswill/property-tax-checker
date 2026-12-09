@@ -42,7 +42,7 @@ def one(name, fh):
         text(fh, name)
     elif low.endswith(".zip"):
         z = zipfile.ZipFile(fh)
-        for info in z.infolist()[:150]:
+        for info in z.infolist()[:6]:
             print(" in zip:", info.filename, info.file_size)
             if info.filename.lower().endswith((".csv", ".txt", ".xlsx")) and info.file_size < 600e6:
                 with z.open(info) as inner:
