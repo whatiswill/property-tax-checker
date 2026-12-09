@@ -14,7 +14,7 @@ import {PACKET_CODE} from '../../server/packet_code.js';
 const js=(body,status=200)=>new Response(body,{status,headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'private, no-store','x-robots-tag':'noindex'}});
 const say=html=>js(`document.getElementById('msg').innerHTML=${JSON.stringify(html)};`);
 const run=cfg=>js(`(()=>{${PACKET_CODE}
-packetApp(FAC,${JSON.stringify(cfg)})})();`);
+packetApp(FAC,${JSON.stringify(cfg)})})();${cfg.paid?'\nwindow.FAC_PAID=true;':''}`);
 
 /* The checker packs "county|city file|parcel id" as hex, because Stripe allows only letters, digits, - and _ here. */
 export function unpackHome(ref){
@@ -56,5 +56,5 @@ export async function onRequestGet({request,env}){
   if(s.payment_status!=='paid'||!rightLink||(!s.livemode&&env.ALLOW_TEST!=='1'))return say('That purchase has not been paid.'+back);
   const home=unpackHome(s.client_reference_id);
   if(!home)return say('Thank you, your payment went through, but we could not tell which home it was for. Please email <a href="mailto:hello@fairassessmentcheck.com">hello@fairassessmentcheck.com</a> with your address and we will send your packet.');
-  return run({home,label:'Your packet · bookmark this page to open it again'});
+  return run({home,label:'Your packet · bookmark this page to open it again',paid:true});
 }

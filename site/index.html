@@ -446,9 +446,9 @@ input,button{min-height:52px}
 
 <section class="hero" id="top"><div class="wrap">
   <div class="hero-copy">
-  <span class="eyebrow">For Minnesota and Ohio homeowners</span>
+  <span class="eyebrow" id="eyebrow">For Minnesota and Ohio homeowners</span>
   <h1>Is your home assessed too high?</h1>
-  <p class="lede">Compare your county's assessed value with 25 similar nearby homes. Free, no sign-up.</p>
+  <p class="lede" id="lede">Compare your county's assessed value with 25 similar nearby homes. Free, no sign-up.</p>
   
   
   </div>
@@ -585,6 +585,7 @@ input,button{min-height:52px}
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
   <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, an attorney or licensed appraiser can give you an opinion on your home's value.</p>
   <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota and Ohio county public parcel records.</p>
+  <p class="fine">If you came from an ad, Google may set a cookie to count whether the ad led to a visit or a purchase. Your address and email are never sent to Google.</p>
 </div></footer>
 
 <script src="compare.js"></script>
@@ -629,6 +630,9 @@ const REMIND={
   MN:{tag:'Minnesota homes · coming March 2027',price:true,letters:'Ready-to-sign assessor and review board letters',head:'Get a reminder in March',note:"One email when it's ready. No spam.",
       teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
   OH:{tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get a reminder before the Ohio deadline',note:'One email before the March 31 complaint deadline, and one if a packet opens for your county. No spam.',
+      teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
+  /* Ohio counties where the packet is on sale (FAC.SELL_IN). */
+  OHSELL:{tag:'Ohio · on sale now',price:true,letters:'Board of Revision complaint worksheet and owner statement',head:'Not ready yet? Get one reminder',note:'The packet is offered only when recent sales point below your value, so check your address above first. One reminder email before March 31. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'}};
 function setReminder(state){
   const r=REMIND[state]||REMIND[''];
@@ -863,13 +867,13 @@ function render(you,r,m){
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
   const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
-  setReminder(mn?'MN':'OH');
+  setReminder(mn?'MN':FAC.SELL_IN.includes(cs)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
   if(offer){$('buyPrice').textContent=FAC.PRICE;
     $('buyWhat').textContent=mn?"A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.":(FAC.ownSaleGap(you)>=10000?`County records show this home sold on ${esc(you.sale)} for ${money(you.price)}, below the auditor's value. A recent open-market purchase is the evidence Ohio boards weigh most. `:"Recent sales of similar homes near you point below the auditor's value, which is the kind of evidence Ohio boards accept. ")+"A printable packet made for this home: recent sales of similar homes, your county's Board of Revision steps and dates, a worksheet for the complaint form, and a statement to sign. You file it yourself; we never file or speak for you, and no reduction is promised.";
     $('buySample').href='packet.html?sample=1'+(mn?'':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
-    $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref}
+    $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref+FAC.utmQuery()}
   setReview(m.path.split('/')[0],m.county);
   $('result').style.display='block';drawStrip(r);drawMap(you,r);
 }
@@ -932,6 +936,16 @@ async function fromHash(){
   const county=index.counties.find(c=>c.slug===m[1]),city=county&&county.cities.find(c=>c.file===m[2]+'.json');if(!city)return;
   try{const homes=await loadCityFile(`${m[1]}/${city.file}`),you=homes.find(h=>slug(h.addr)===m[3]);
     if(you)await choose({addr:you.addr,path:`${m[1]}/${city.file}`,city:city.name,county:county.name},true)}catch{}
+}
+/* Ad landing pages: ?c=franklin-oh (or ?st=oh) opens with an Ohio top, the Ohio packet band and that county's
+   steps. Only the words change; the checker is the same. */
+const LAND=new URLSearchParams(location.search),landCounty=(LAND.get('c')||'').toLowerCase(),OH_NAMES={'franklin-oh':'Franklin','cuyahoga-oh':'Cuyahoga','summit-oh':'Summit','stark-oh':'Stark','union-oh':'Union'};
+if(OH_NAMES[landCounty]||LAND.get('st')==='oh'){
+  const name=OH_NAMES[landCounty];
+  $('eyebrow').textContent=name?`For ${name} County, Ohio homeowners`:'For Ohio homeowners';
+  $('lede').textContent="See how your auditor value compares with recent sales of similar homes nearby. Free, no sign-up. Board of Revision complaints are due March 31, 2027.";
+  setReminder(name?'OHSELL':'OH');
+  if(name)loadIndex().then(()=>{if(!location.hash)setSteps(landCounty)});
 }
 loadIndex().then(fromHash);
 }

@@ -66,6 +66,30 @@ const ownSaleGap=you=>you.price>0&&you.sale&&you.sale>=OH_OWN_SINCE?you.emv-you.
 const sells=(countySlug,state,r,you)=>!!r&&(state==='OH'
   ?SELL_IN.includes(countySlug)&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine');
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,sells,salesGap,ownSaleGap};
+/* Ad tracking. Off while ADS.id is empty. Fill in the Google Ads tag id (AW-...) and the label of each conversion
+   action from Google Ads > Goals > Conversions. Only these three events go to Google: an address was checked, the
+   buy button was shown, a paid packet opened (with the Stripe session id so a reload doesn't count twice). Never
+   the address, the email or the home. */
+const ADS={id:'',check:'',offer:'',purchase:''};
+let gtagReady=false;
+function track(kind,extra){
+  if(!ADS.id||!ADS[kind]||typeof document==='undefined')return;
+  if(!gtagReady){gtagReady=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ADS.id;document.head.append(s);
+    gtag('js',new Date());gtag('config',ADS.id)}
+  gtag('event','conversion',Object.assign({send_to:ADS.id+'/'+ADS[kind]},extra||{}));
+}
+/* The ad's utm_ codes ride along to Stripe, so each payment shows which campaign and county it came from.
+   Kept for this visit only; Stripe accepts letters, digits, - and _ (150 characters). */
+const UTM=['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+function utmQuery(){
+  if(typeof location==='undefined')return '';
+  let saved={};try{saved=JSON.parse(sessionStorage.getItem('fac_utm')||'{}')}catch{}
+  const q=new URLSearchParams(location.search);
+  if(UTM.some(k=>q.get(k))){saved={};UTM.forEach(k=>{const v=(q.get(k)||'').replace(/[^A-Za-z0-9_-]/g,'_').slice(0,150);if(v)saved[k]=v});try{sessionStorage.setItem('fac_utm',JSON.stringify(saved))}catch{}}
+  return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
+}
+if(typeof location!=='undefined')utmQuery();
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,sells,salesGap,ownSaleGap,ADS,track,utmQuery};
 })();
 if(typeof module!=='undefined')module.exports=FAC;
