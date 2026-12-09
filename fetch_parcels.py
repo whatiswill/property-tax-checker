@@ -1254,12 +1254,7 @@ SHARED_XML = {
                    "https://clintoncountyauditor.org/api/Document/PublicRecordsXML.zip"),
     "Muskingum OH": ("https://www.muskingumcountyauditor.org/api/Document/GISExtract.zip",
                      "https://www.muskingumcountyauditor.org/api/Document/PublicRecordsExtract.zip"),
-    # Knox's download page has two buttons whose addresses could not be read; these are the names other counties use.
-    "Knox OH": ("https://www.knoxcountyauditor.org/api/Document/GISExtract.zip|https://www.knoxcountyauditor.org/api/Document/GIS.zip|"
-                "https://www.knoxcountyauditor.org/api/Document/ExtractExcel.zip|https://www.knoxcountyauditor.org/api/Media?p=Documents/GIS.zip",
-                "https://www.knoxcountyauditor.org/api/Document/PublicRecordsXML.zip|https://www.knoxcountyauditor.org/api/Document/ExtractXML.zip|"
-                "https://www.knoxcountyauditor.org/api/Document/PublicRecordsRequest.zip|https://www.knoxcountyauditor.org/api/Document/PublicRecordsExtract.zip|"
-                "https://www.knoxcountyauditor.org/api/Document/PublicRecords.zip|https://www.knoxcountyauditor.org/api/Media?p=Documents/PublicRecords.zip"),
+    # Knox (knoxcountyauditor.org/cama-download) has the same two files behind buttons the robot cannot read.
 }
 
 
