@@ -469,3 +469,16 @@ def test_value_that_carries_forward_is_not_called_a_2026_value():
           "console.log(F.standsFor({value_year:2025,carried_into:2026}),F.standsFor({value_year:2025}),F.standsFor({}))")
     out = subprocess.run(["node", "-e", js], capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1])
     assert out.stdout.split() == ["2026", "2025", "0"]
+
+
+def test_ramsey_rows_come_from_the_county_with_their_year():
+    r = next(fetch_parcels.ramsey_rows([{
+        "ParcelID": "292922140105", "BuildingNumber": "807", "StreetName": "LAWSON", "StreetSuffixType": "AVE",
+        "StreetSuffixDirection": "E", "SiteCityName": "SAINT PAUL", "SiteZIP5": "55106", "EMVYear": 2026, "EMVTotal": 214900.0,
+        "TotalTax": None, "TotalTax1": 3378.66, "UseType1": "1A/1B/4BB RESIDENTIAL SINGLE UNIT", "DwellingType": "SINGLE FAMILY",
+        "LivingAreaSquareFeet": 1200, "YearBuilt": 1910, "LastSaleDate": 1600000000000, "SalePrice": 150000,
+        "Latitude": 44.97, "Longitude": -93.07}]))
+    assert (r["VALUE_YEAR"], r["EMV_TOTAL"], r["TOTAL_TAX"], r["CTU_NAME"]) == (2026, 214900, 3378.66, "Saint Paul")
+    assert (r["SALE_DATE"], r["SALE_VALUE"]) == ("2020-09-13", 150000)
+    assert fetch_parcels.STANDALONE["Ramsey"] is fetch_parcels.fetch_ramsey
+    assert not any("Owner" in f or "Name1" in f for f in fetch_parcels.RAMSEY_FIELDS)

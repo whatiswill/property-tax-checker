@@ -91,6 +91,13 @@ def one(name, fh):
                     print("  link:", href[:200], "|", " ".join(re.sub(r"<[^>]+>", " ", label).split())[:80])
         else:
             print("  first bytes:", body[:1500])
+            try:  # an ArcGIS services directory: list the services and layers a parcel search would want
+                d = json.loads(body)
+                print("  parcel-like services:", [f"{x.get('name')}/{x.get('type')}" for x in d.get("services", [])
+                                                 if re.search(r"parcel|tax|assess|open|cama|property", x.get("name", ""), re.I)])
+                print("  layers:", [(x.get("id"), x.get("name")) for x in d.get("layers", []) + d.get("tables", [])])
+            except ValueError:
+                pass
             found = sorted(set(re.findall(rb"https?://[^\"'\\ <>]+(?:FeatureServer|MapServer)(?:/\d+)?", body)))
             for u in found[:80]:
                 print("  service:", u.decode("latin-1"))
