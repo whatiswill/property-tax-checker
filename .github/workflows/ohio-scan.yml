@@ -20,5 +20,5 @@ jobs:
           git config user.name "ohio-scan"
           git config user.email "actions@users.noreply.github.com"
           git add probe/ohio-scan.txt
-          git commit -m "Ohio scan output [skip ci]" || exit 0
+          git commit -m "Ohio scan output" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
