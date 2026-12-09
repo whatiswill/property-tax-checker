@@ -54,7 +54,11 @@ def test_packet_code_copy_is_up_to_date():
 
 def test_ohio_is_off_until_switched_on_and_says_what_ohio_boards_accept():
     js = (SITE / "compare.js").read_text()
-    assert "SELL_IN=[]" in js  # add 'franklin-oh' only on Will's say-so
+    # Ohio counties on sale: only ones whose Board of Revision rules and 2026 values were checked.
+    assert "SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh']," in js
+    app = (ROOT / "server" / "packet_app.js").read_text()
+    for slug in ("franklin-oh", "cuyahoga-oh", "summit-oh", "stark-oh", "union-oh"):
+        assert f"'{slug}':{{county:" in app  # every county on sale has its own checked filing details
     app = APP.read_text()
     oh = app[app.index("function renderOH("):app.index("async function load(")]
     for must in ("DTE 1", "March 31, 2027", "30 days", "penalty of perjury", "lower the value, leave it or raise it",
