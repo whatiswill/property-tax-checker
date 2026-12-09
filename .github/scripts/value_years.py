@@ -155,11 +155,42 @@ def franklin():
 
 
 def minnesota():
+    """Per county in the state's open parcel file: how many parcels carry each assessment year (mkt_year) and each
+    pay year (tax_year), and the newest edit date. Also the regional metro parcel file, which may be fresher."""
     url = fp.SERVICE
-    layer("Minnesota state parcels", url)
-    for f in ("TAX_YEAR", "MKT_YEAR"):
-        for co in ("Dakota", "Ramsey", "Anoka", "Washington", "Scott", "Carver", "Wabasha", "St. Louis", "Hennepin", "Clay", "Isanti", "Steele", "Goodhue"):
-            say(f"  {co} {f}:", stats(url, f, f"CO_NAME = '{co}'"))
+    say("\n===== Minnesota state parcels:", url)
+    meta = fp.get_json(url, {"f": "json"})
+    names = {x["name"].upper(): x["name"] for x in meta.get("fields", [])}
+    co = names["CO_NAME"]
+    for county in fp.counties(url, co):
+        where = f"{co} = '{county}' AND {names['EMV_TOTAL']} > 0"
+        say(f"  {county}: mkt_year {stats(url, names['MKT_YEAR'], where)} | tax_year {stats(url, names['TAX_YEAR'], where)}")
+        for d in ("EDIT_DATE", "EXP_DATE"):
+            if d in names:
+                q = {"where": where, "f": "json", "returnGeometry": "false", "outStatistics": json.dumps(
+                    [{"statisticType": "max", "onStatisticField": names[d], "outStatisticFieldName": "m"}])}
+                try:
+                    say(f"    newest {d}:", fp.get_json(url + "/query", q, tries=2)["features"][0]["attributes"])
+                except Exception as e:
+                    say(f"    {d} FAILED", repr(e)[:100])
+    base = "https://enterprise.gisdata.mn.gov/aghost/rest/services"
+    for other in (base + "/us_mn_state_metrogis/plan_regional_parcels/MapServer", base + "/us_mn_state_metrogis", base):
+        say("\n-----", other)
+        try:
+            d = fp.get_json(other, {"f": "json"})
+            say("  folders:", d.get("folders"), "| services:", [x.get("name") for x in d.get("services", []) if "parcel" in x.get("name", "").lower()],
+                "| layers:", [(x.get("id"), x.get("name")) for x in d.get("layers", [])])
+            for lay in d.get("layers", [])[:3]:
+                lu = other + "/" + str(lay["id"])
+                m2 = fp.get_json(lu, {"f": "json"})
+                n2 = {x["name"].upper(): x["name"] for x in m2.get("fields", [])}
+                say("   fields:", " | ".join(n2.values())[:1500])
+                if "MKT_YEAR" in n2 and "CO_NAME" in n2:
+                    for county in ("Anoka", "Ramsey", "Dakota", "Hennepin", "Carver", "Scott", "Washington"):
+                        w = f"{n2['CO_NAME']} = '{county}'"
+                        say(f"   {county}: mkt_year {stats(lu, n2['MKT_YEAR'], w)} | tax_year {stats(lu, n2['TAX_YEAR'], w)}")
+        except Exception as e:
+            say("  FAILED", repr(e)[:200])
 
 
 JOBS = [
