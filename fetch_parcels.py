@@ -589,6 +589,11 @@ def fetch_hamilton_oh(out: Path) -> int:
 STANDALONE = {"Goodhue": fetch_goodhue, "Franklin OH": fetch_franklin_oh, "Hamilton OH": fetch_hamilton_oh}
 
 
+# Built but not published yet: left out of the weekly run until they are ready. Hamilton needs map points
+# (so homes are compared with their nearest neighbours), its condos grouped, and its 2026 values posted.
+PAUSED = {"Hamilton OH"}
+
+
 def file_stem(county: str) -> str:
     return county.lower().replace(" ", "-")
 
@@ -603,7 +608,7 @@ def main() -> None:
     fields = field_map(args.service)
     missing = [w for w in WANT if w not in fields]
     print("Fields missing from service:", missing or "none")
-    names = sorted(set(counties(args.service, fields["CO_NAME"])) | set(STANDALONE)) if args.counties == "all" else \
+    names = sorted((set(counties(args.service, fields["CO_NAME"])) | set(STANDALONE)) - PAUSED) if args.counties == "all" else \
         [c.strip() for c in args.counties.split(",") if c.strip()]
     print(f"{len(names)} counties:", ", ".join(names))
     for c in names:

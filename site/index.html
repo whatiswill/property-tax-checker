@@ -643,7 +643,9 @@ function drawStrip(r){
 const TILE='https://tile.openstreetmap.org/';
 function drawMap(you,r){
   const box=$('mapbox'),el=$('map'),pts=[you,...r.comps].filter(h=>h.lat&&h.lon);
-  const off=!r.located||pts.length<3||pts[0]!==you;box.hidden=el.hidden=off;$('duo').classList.toggle('has-map',!off);if(off)return;
+  /* Shelved for now (Will, Dec 2026): the map shows only on wide screens and only with ?map=1 in the address. */
+  const mapOn=innerWidth>=720&&new URLSearchParams(location.search).get('map')==='1';
+  const off=!mapOn||!r.located||pts.length<3||pts[0]!==you;box.hidden=el.hidden=off;$('duo').classList.toggle('has-map',!off);if(off)return;
   const W=el.clientWidth,H=el.clientHeight;if(!W)return;
   const px=(lat,lon,z)=>{const n=256*2**z,s=Math.sin(lat*Math.PI/180);return [(lon+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
   /* Zoomed in on your home and the ten or so nearest similar homes (the list is nearest first); the rest fall off the edge. */
