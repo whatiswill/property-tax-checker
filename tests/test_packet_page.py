@@ -50,3 +50,18 @@ def test_packet_code_copy_is_up_to_date():
     sys.path.insert(0, str(ROOT / "server"))
     from build_packet_code import build
     assert (ROOT / "server" / "packet_code.js").read_text() == build(), "run: python server/build_packet_code.py"
+
+
+def test_ohio_is_off_until_switched_on_and_says_what_ohio_boards_accept():
+    js = (SITE / "compare.js").read_text()
+    assert "SELL_IN=[]" in js  # add 'franklin-oh' only on Will's say-so
+    app = APP.read_text()
+    oh = app[app.index("function renderOH("):app.index("async function load(")]
+    for must in ("DTE 1", "March 31, 2027", "30 days", "penalty of perjury", "lower the value, leave it or raise it",
+                 "generally do not accept", "$50,000", "We do not file, appear or speak for you"):
+        assert must in app, must
+    lowered = oh.lower()
+    for phrase in ("is worth $", "you will save", "guarantee", "we file"):
+        assert phrase not in lowered
+    # Ohio boards can raise a value: the packet must warn when sales do not point lower, and the button needs a sales gap.
+    assert "do not point to a lower value" in oh and "OH_MIN_GAP" in js and "r.located" in js

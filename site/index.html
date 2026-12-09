@@ -416,8 +416,8 @@ input,button{min-height:52px}
     <div class="teaser" id="teaser" hidden><p><b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.</p><a class="p-btn" href="#remind">Remind me about my $39 packet</a></div>
     <div class="buy" id="buy" hidden>
       <div><h3>Ask your county for a second look, with your numbers ready</h3>
-      <p>A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.</p>
-      <p class="note"><span id="buyPrice"></span> one time. Full refund within 30 days if it isn't useful. Not an appraisal, not legal advice, not affiliated with any county. <a href="packet.html?sample=1">See a sample packet</a>.</p></div>
+      <p id="buyWhat">A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.</p>
+      <p class="note"><span id="buyPrice"></span> one time. Full refund within 30 days if it isn't useful. Not an appraisal, not legal advice, not affiliated with any county. <a id="buySample" href="packet.html?sample=1">See a sample packet</a>.</p></div>
       <a class="btn" id="buyBtn" href="#">Get my packet</a>
     </div>
     <div class="actions">
@@ -696,8 +696,10 @@ function render(you,r,m){
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
-  const [cs,file]=m.path.split('/'),mn=stateOf(cs)==='MN',offer=FAC.SELLING&&mn&&r.verdict!=='fine';$('buy').hidden=!offer;$('teaser').hidden=FAC.SELLING||!mn||r.verdict==='fine';
+  const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you);$('buy').hidden=!offer;$('teaser').hidden=FAC.SELLING||!mn||r.verdict==='fine';
   if(offer){$('buyPrice').textContent=FAC.PRICE;
+    $('buyWhat').textContent=mn?"A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.":(FAC.ownSaleGap(you)>=10000?`County records show this home sold on ${esc(you.sale)} for ${money(you.price)}, below the auditor's value. A recent open-market purchase is the evidence Ohio boards weigh most. `:"Recent sales of similar homes near you point below the auditor's value, which is the kind of evidence Ohio boards accept. ")+"A printable packet made for this home: recent sales of similar homes, your county's Board of Revision steps and dates, a worksheet for the complaint form, and a statement to sign. You file it yourself; we never file or speak for you, and no reduction is promised.";
+    $('buySample').href='packet.html?sample=1'+(mn?'':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref}
