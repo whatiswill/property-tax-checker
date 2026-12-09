@@ -608,8 +608,53 @@ def fetch_hamilton_oh(out: Path) -> int:
     return len(rows)
 
 
+# Ramsey County sends the state last year's values (the state file held the 2025 assessment in December 2026), but its
+# own parcel layer carries the current assessment and its year (EMVYear), with home size, year built and last sale.
+# So Ramsey's rows come whole from the county. Owner, taxpayer and homestead names are never requested.
+RAMSEY = "https://gis.ramseycountymn.gov/server/rest/services/Cadastral/CAD_AttributedParcelPoly_ViewOnly/FeatureServer/0"
+RAMSEY_FIELDS = ["ParcelID", "BuildingNumber", "StreetPrefixDirection", "StreetName", "StreetSuffixType", "StreetSuffixDirection",
+                 "Unit", "SiteCityName", "SiteZIP5", "EMVYear", "EMVTotal", "TotalTax", "TotalTax1", "UseType1", "DwellingType",
+                 "HomesteadYN", "LivingAreaSquareFeet", "YearBuilt", "LastSaleDate", "SalePrice", "Latitude", "Longitude"]
+
+
+def any_date(value) -> str | None:
+    """A date as the layer gives it (milliseconds, '2024-05-31...' or '5/31/2024') -> '2024-05-31'."""
+    if value in (None, ""):
+        return None
+    if isinstance(value, (int, float)):
+        return epoch_date(value)
+    text = str(value).strip()
+    m = re.match(r"(\d{4})-?(\d{2})-?(\d{2})", text)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
+    return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else None
+
+
+def ramsey_rows(rows):
+    for r in rows:
+        price = dollars(r.get("SalePrice"))
+        when = any_date(r.get("LastSaleDate"))
+        yield {"COUNTY_PIN": str(r.get("ParcelID") or "").strip(), "ANUMBER": str(r.get("BuildingNumber") or "").strip(),
+               "ST_PRE_DIR": r.get("StreetPrefixDirection"), "ST_NAME": r.get("StreetName"),
+               "ST_POS_TYP": r.get("StreetSuffixType"), "ST_POS_DIR": r.get("StreetSuffixDirection"),
+               "SUB_ID1": r.get("Unit"), "CTU_NAME": " ".join(str(r.get("SiteCityName") or "").split()).title(),
+               "ZIP": str(r.get("SiteZIP5") or "")[:5], "CO_NAME": "Ramsey", "EMV_TOTAL": dollars(r.get("EMVTotal")),
+               # The newest year's tax is not set until the spring; last year's bill stands in for the estimate.
+               "TOTAL_TAX": float(r.get("TotalTax") or r.get("TotalTax1") or 0),
+               "FIN_SQ_FT": dollars(r.get("LivingAreaSquareFeet")), "YEAR_BUILT": dollars(r.get("YearBuilt")),
+               "USECLASS1": r.get("UseType1"), "DWELL_TYPE": r.get("DwellingType"),
+               "SALE_DATE": when if price > 0 else None, "SALE_VALUE": price if when and price > 0 else None,
+               "HOMESTEAD": r.get("HomesteadYN"), "LAT": r.get("Latitude"), "LON": r.get("Longitude"),
+               "VALUE_YEAR": dollars(r.get("EMVYear")) or None}
+
+
+def fetch_ramsey(out: Path) -> int:
+    return write_rows(out, ramsey_rows(table_rows(RAMSEY, RAMSEY_FIELDS, "EMVTotal > 0 AND LivingAreaSquareFeet > 0")))
+
+
 # Counties that are not in the state parcel file at all: their rows come whole from local sources.
-STANDALONE = {"Goodhue": fetch_goodhue, "Franklin OH": fetch_franklin_oh, "Hamilton OH": fetch_hamilton_oh}
+STANDALONE = {"Ramsey": fetch_ramsey, "Goodhue": fetch_goodhue, "Franklin OH": fetch_franklin_oh, "Hamilton OH": fetch_hamilton_oh}
 
 
 # ---- Ohio counties that publish a parcel layer with value, home size and year built -------------------------
