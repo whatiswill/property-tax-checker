@@ -47,16 +47,17 @@ def one(name, fh):
             if info.filename.lower().endswith((".csv", ".txt", ".xlsx")) and info.file_size < 600e6:
                 with z.open(info) as inner:
                     one(info.filename, io.BytesIO(inner.read()) if info.filename.lower().endswith(".xlsx") else inner)
-            elif info.filename.lower().endswith((".sqlite", ".db", ".sqlite3")) and info.file_size < 4e9:
+            elif info.filename.lower().endswith((".sqlite", ".db", ".sqlite3")) and info.file_size < 9e9:
                 import os, sqlite3
                 with tempfile.TemporaryDirectory() as d:
                     path = z.extract(info, d)
                     con = sqlite3.connect(path)
-                    for (table,) in con.execute("select name from sqlite_master where type='table' order by name").fetchall()[:80]:
-                        cur = con.execute(f'select * from "{table}" limit 2')
+                    for (table,) in con.execute("select name from sqlite_master where type='table' order by name").fetchall()[:120]:
+                        cur = con.execute(f'select * from "{table}" limit 1')
                         names = [c[0] for c in cur.description]
-                        print("  table:", table, con.execute(f'select count(*) from "{table}"').fetchone()[0], "rows")
-                        show(names, cur.fetchall())
+                        print("  table:", table, "|", " | ".join(names)[:1500])
+                        if re.search(r"dwell|sale|parcel$|address|value", table, re.I):
+                            show(names, cur.fetchall())
                     con.close()
             elif info.filename.lower().endswith(".dbf"):
                 import shapefile
@@ -134,7 +135,35 @@ def county_sites():
         sys.stdout.flush()
 
 
+def auditor_contacts():
+    """The public directory of Ohio county auditors: each office's listed email, phone and site (from its contact card)."""
+    def get(u):
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r:
+            return r.read().decode("utf-8", "replace")
+    slugs = []
+    for pg in range(1, 8):
+        try:
+            page = get(f"https://caao.org/auditors-directory/pg/{pg}/")
+        except Exception as e:
+            print(" page", pg, "FAILED", repr(e)[:80])
+            continue
+        for sl in re.findall(r"auditors-directory/name/([a-z-]+)/", page):
+            if sl not in slugs:
+                slugs.append(sl)
+    for sl in slugs:
+        try:
+            card = get(f"https://caao.org/auditors-directory/name/{sl}/vcard/").replace("\n ", "")
+            keep = [ln.strip() for ln in card.splitlines() if re.match(r"(EMAIL|TEL|URL|TITLE|ORG)", ln)]
+            print(f" {sl} | " + " | ".join(keep)[:500])
+        except Exception as e:
+            print(f" {sl} | FAILED {repr(e)[:80]}")
+        sys.stdout.flush()
+
+
 for url in open(sys.argv[1]).read().split():
+    if url == "ohio-auditor-contacts":
+        auditor_contacts()
+        continue
     if url == "ohio-county-sites":
         county_sites()
         continue
