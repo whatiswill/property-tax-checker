@@ -1332,6 +1332,13 @@ def fetch_xml_oh(name: str):
             places = {d["Parcel Number U"]: district_place(county, d.get("District")) for d in districts}
             missed = Counter(d.get("District") for d in districts if not places[d["Parcel Number U"]])
             print(f"  {county}: districts with no place name: {dict(missed)}")
+        else:  # a home whose address rows give no city is named from the Census boundary its map point falls in
+            find = place_finder(census_areas(list(points.values()))) if points else (lambda pt: "")
+            skip = POINT_SKIP.get(county, 0)
+            for d in dwellings:
+                pin = str(d.get("Parcel Number U") or "").strip()
+                places[pin] = find(points.get(pin_key(pin)) or points.get(pin_key(pin[skip:])))
+            print(f"  {county}: {sum(1 for v in places.values() if v)} of {len(places)} dwellings placed by map point")
         print(f"  {county}: {len(points)} map points, {len(dwellings)} dwellings, {len(locations)} addresses "
               f"({sum(1 for a in locations if a.get('City'))} with a city)")
         short = first_zip(short_url)
@@ -1427,6 +1434,47 @@ def fetch_governmax_oh(name: str):
 
 
 STANDALONE.update({name: fetch_governmax_oh(name) for name in GOVERNMAX})
+
+
+# Adams posts the same two tables as text files inside one zip, linked from the auditor's home page.
+GOVERNMAX_TEXT = {
+    "Adams OH": "https://beaconfiledata.blob.core.windows.net/adamscountyoh/downloads/CAMADatabase.zip?sv=2023-01-03"
+                "&st=2025-01-13T14%3A34%3A29Z&se=2030-01-14T14%3A34%3A00Z&sr=b&sp=r&sig=CQC7ysIEag0Ntf46S4aGDDByMumepjVxxgMzUk0MjEU%3D",
+}
+
+
+def delimited(lines, want: list[str]):
+    """Rows of a text table whose separator (tab, bar or comma) is read from its header line; only the wanted columns are kept."""
+    import csv
+    import itertools
+    first = next(lines, "")
+    sep = max("\t|,", key=first.count)
+    for r in csv.DictReader(itertools.chain([first], lines), delimiter=sep):
+        yield {w: (r.get(w) or "").strip() for w in want}
+
+
+def fetch_governmax_text(name: str):
+    def run(out: Path) -> int:
+        import io
+        county = name[:-3]
+        z = open_zip(GOVERNMAX_TEXT[name])
+
+        def table(member, want):
+            with z.open(next(n for n in z.namelist() if n.lower() == member.lower())) as f:
+                return list(delimited(io.TextIOWrapper(f, encoding="latin-1", newline=""), want))
+        dwellings = table("GovernmaxDwellingExtract.txt", GOVERNMAX_DWELLING)
+        parcels = table("GovernmaxExtract.txt", GOVERNMAX_PARCEL)
+        points = ohio_points(county)
+        find = place_finder(census_areas(list(points.values())))
+        places = {p["mpropertyNumber"]: find(points.get(pin_key(p["mpropertyNumber"]))) for p in parcels if not p["mlocCity"]}
+        print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings {dwellings[:1]}, "
+              f"{len(parcels)} parcels {[{k: v for k, v in p.items() if k != 'mlocStrName'} for p in parcels[1000:1002]]}; "
+              f"{sum(1 for p in parcels if p['mlocCity'])} with a city")
+        return write_rows(out, governmax_rows(county, parcels, dwellings, points, places))
+    return run
+
+
+STANDALONE.update({name: fetch_governmax_text(name) for name in GOVERNMAX_TEXT})
 
 
 # ---- Place names from Census boundaries, for counties whose files give no city for a home.
