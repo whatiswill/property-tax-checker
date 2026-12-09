@@ -295,6 +295,24 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
 /* Gemini review fixes: brick red for "looks high" so it doesn't blur with the coral logo; roomier home list on phones */
 :root{--over:#b91c1c;--over-soft:#fef2f2}
 @media(max-width:719px){form.ask{gap:16px}.stack td::before{font-size:13px}.stack td{padding:4px 0}.stack tr{padding:14px}.stack tbody tr:nth-child(even):not(.you){background:#fafafa}}
+
+/* Appeal packet preview (selling stays off; the button leads to the reminder sign-up) */
+.packet-band{padding-bottom:0}
+.packet{display:grid;gap:22px;background:#26282c;color:#d4d6da;border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.packet .eyebrow{background:rgb(255 255 255/.08);color:#ffb4ad;margin-bottom:14px}
+.packet h2{color:#fff}.p-lede{margin:10px 0 18px;color:#d4d6da}
+.p-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.p-list li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}.p-list b{color:#fff;font-weight:600}
+.p-list svg{width:20px;height:20px;flex:none;color:#7fd3e6;margin-top:1px}
+.p-buy{background:#fff;color:var(--body);border-radius:14px;padding:22px;align-self:start}
+.p-price{margin:0;color:var(--mute)}.p-price b{font-size:40px;line-height:1;color:var(--ink);letter-spacing:-.02em;margin-right:6px}
+.p-small{font-size:13px;color:var(--mute);margin:8px 0 0}
+.p-btn{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:16px;border-radius:10px;background:var(--teal);color:#fff!important;font-weight:600;text-decoration:none}
+.p-btn:hover{background:var(--teal-d)}
+.teaser{margin:0;padding:14px 22px;font-size:15px;border-top:1px solid var(--line);background:#f4fafb}.teaser b{color:var(--ink)}
+.p-fine{font-size:13px;color:var(--mute);margin:14px 4px 0;max-width:80ch}
+@media(min-width:860px){.packet{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:40px;gap:40px;align-items:center}}
+@media print{.packet-band{display:none!important}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -310,14 +328,14 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
-  <nav aria-label="Page"><a href="#how">How it works</a><a href="#next">What to do</a><a href="#faq">Questions</a><a href="#remind">Reminders</a></nav>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#packet">Appeal packet</a><a href="#next">What to do</a><a href="#faq">Questions</a><a href="#remind">Reminders</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
   <div class="hero-copy">
   <span class="eyebrow">For Minnesota homeowners · Free</span>
   <h1>Is your home valued too high?</h1>
-  <p class="lede"><span class="long">Your county puts a value on your home every year, and your property tax follows it. See how your county value compares with similar homes near you, using the county's own public numbers.</span><span class="short">Compare your county value with similar homes nearby. Free, from public county records.</span></p>
+  <p class="lede"><span class="long">Type your address and in about ten seconds see how your county's value compares with the 25 most similar homes near you. If yours looks high, you'll see by how much, roughly what it costs you in tax each year, and how to ask your county for a second look.</span><span class="short">Type your address. See how your county value compares with the 25 most similar homes nearby, and what to do if yours looks high. Free.</span></p>
   <ul class="checks">
     <li><svg><use href="#tick"/></svg>County public records</li>
     <li><svg><use href="#tick"/></svg>No sign-up needed</li>
@@ -376,6 +394,7 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
     </div>
     <p class="why" id="why"></p>
     <p class="sizenote" id="sizenote" hidden></p>
+    <p class="teaser" id="teaser" hidden><b>Coming in March:</b> a $39 appeal packet for this home, with your comparison and a letter to your assessor ready to send. <a href="#packet">See what's in it</a></p>
     <div class="buy" id="buy" hidden>
       <div><h3>Ask your county for a second look, with your numbers ready</h3>
       <p>A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.</p>
@@ -390,7 +409,7 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
   </div>
   <div class="inline-signup">
     <div><h3>Get a reminder when your 2027 notice arrives</h3>
-    <p>One email in March, with a free checklist for asking the county to take a second look.</p></div>
+    <p>One email in March, when 2027 notices arrive and the appeal packet is ready, with a free checklist.</p></div>
     <div><form data-signup="result"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
     <p class="note" role="status"></p></div>
   </div>
@@ -402,6 +421,28 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
   <button type="button" class="ghost more" id="more" hidden></button>
 </div></section>
 
+<section class="band packet-band" id="packet"><div class="wrap">
+  <div class="packet">
+    <div class="p-copy">
+      <span class="eyebrow">Coming in March 2027</span>
+      <h2>Your appeal packet, ready to send</h2>
+      <p class="p-lede">If your home looks high, we turn your check into a printable packet you can send to your county assessor yourself, with the numbers and letters already filled in.</p>
+      <ul class="p-list">
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Your comparison</b> with the most similar homes nearby, from the county's own records</span></li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>A letter to your assessor</b> asking for a review, ready to sign</span></li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Letters for the review boards</b> in April to June, if you need the next step</span></li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Your county's steps and deadlines</b>, with a checklist</span></li>
+      </ul>
+    </div>
+    <div class="p-buy">
+      <p class="p-price"><b>$39</b> one time</p>
+      <p class="p-small">Full refund within 30 days if it isn't useful.</p>
+      <a class="p-btn" href="#remind">Remind me when it's ready</a>
+      <p class="p-small">Ready when 2027 values come out in March. The free check stays free.</p>
+    </div>
+  </div>
+  <p class="p-fine">You send it yourself; we never file or speak for you, and no one can promise a lower value. Not an appraisal, not legal advice, not affiliated with any county.</p>
+</div></section>
 <section class="band" id="how"><div class="wrap">
   <div class="sec-head"><h2>How it works</h2><p>A plain comparison you can explain to your assessor, built only from public county records.</p></div>
   <ol class="steps3">
@@ -410,6 +451,7 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg><h3>See where you stand</h3><p>You see your county value per square foot next to theirs, and the rough tax difference.</p></li>
   </ol>
 </div></section>
+
 
 <section class="band tint" id="next"><div class="wrap narrow">
     <h2>What to do if yours looks high</h2>
@@ -437,7 +479,7 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
 <section class="band remind-band"><div class="wrap">
   <div class="signup" id="remind">
     <div class="copy"><h2>Get a reminder when notices arrive</h2>
-    <p>One email in March when 2027 notices land, with a free checklist for asking the county to take a second look. No spam, unsubscribe any time.</p></div>
+    <p>One email in March when 2027 notices land and the appeal packet is ready, with a free checklist for asking the county to take a second look. No spam, unsubscribe any time.</p></div>
     <div>
     <form data-signup="footer"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
     <p class="note" role="status">We only use your email for these reminders.</p></div>
@@ -599,7 +641,7 @@ function render(you,r,m){
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
-  const [cs,file]=m.path.split('/'),offer=FAC.SELLING&&r.verdict!=='fine';$('buy').hidden=!offer;
+  const [cs,file]=m.path.split('/'),offer=FAC.SELLING&&r.verdict!=='fine';$('buy').hidden=!offer;$('teaser').hidden=FAC.SELLING||r.verdict==='fine';
   if(offer){$('buyPrice').textContent=FAC.PRICE;
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
