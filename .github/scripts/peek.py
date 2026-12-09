@@ -59,8 +59,18 @@ def one(name, fh):
             print(page.extract_text())
             print("  ---- page break")
     else:
-        body = fh.read(3000)
-        print("  first bytes:", body[:1500])
+        body = fh.read(3_000_000)
+        if b"<a " in body.lower() or b"<html" in body[:2000].lower():
+            page = body.decode("latin-1")
+            title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
+            print("  page:", " ".join(title.group(1).split())[:150] if title else "")
+            seen = set()
+            for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page, re.I | re.S):
+                if href not in seen and len(seen) < 250:
+                    seen.add(href)
+                    print("  link:", href[:200], "|", " ".join(re.sub(r"<[^>]+>", " ", label).split())[:80])
+        else:
+            print("  first bytes:", body[:1500])
 
 
 def layer(url):
