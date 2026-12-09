@@ -1,5 +1,9 @@
-https://gis.anokacountymn.gov/anoka_gis/rest/services?f=json
-https://gis.stlouiscountymn.gov/server2/rest/services/GeneralUse/Open_Data/MapServer/6
-https://gis.stlouiscountymn.gov/server2/rest/services/GeneralUse/Open_Data/MapServer/7
-https://gis.stlouiscountymn.gov/server2/rest/services/AUD_TaxData?f=json
-https://gis.stlouiscountymn.gov/server2/rest/services/ASSR_General?f=json
+https://gis.anokacountymn.gov/anoka_gis/rest/services/OpenData_Property/MapServer?f=json
+https://gis.anokacountymn.gov/anoka_gis/rest/services/OpenData_TaxInfo/MapServer?f=json
+https://gis.anokacountymn.gov/anoka_gis/rest/services/Parcels/MapServer?f=json
+https://gis.anokacountymn.gov/anoka_gis/rest/services/Assessor_Sales/MapServer?f=json
+https://gis.anokacountymn.gov/anoka_gis/rest/services/OpenData_Property/MapServer/0
+https://gis.anokacountymn.gov/anoka_gis/rest/services/OpenData_TaxInfo/MapServer/0
+https://gis.anokacountymn.gov/anoka_gis/rest/services/Parcels/MapServer/0
+https://gis.stlouiscountymn.gov/server2/rest/services/ASSR_AssessmentExplorer?f=json
+https://gis.stlouiscountymn.gov/server2/rest/services/ASSR_SalesCompFinder?f=json
