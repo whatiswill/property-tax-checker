@@ -616,6 +616,126 @@
    "with_sale": 0.661
   },
   {
+   "name": "Clinton",
+   "slug": "clinton-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Adams Township",
+     "file": "adams-township.json",
+     "homes": 606
+    },
+    {
+     "name": "Blanchester",
+     "file": "blanchester.json",
+     "homes": 1172
+    },
+    {
+     "name": "Chester Township",
+     "file": "chester-township.json",
+     "homes": 610
+    },
+    {
+     "name": "Clark Township",
+     "file": "clark-township.json",
+     "homes": 306
+    },
+    {
+     "name": "Clarksville",
+     "file": "clarksville.json",
+     "homes": 145
+    },
+    {
+     "name": "Green Township",
+     "file": "green-township.json",
+     "homes": 297
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 187
+    },
+    {
+     "name": "Liberty Township",
+     "file": "liberty-township.json",
+     "homes": 181
+    },
+    {
+     "name": "Lynchburg",
+     "file": "lynchburg.json",
+     "homes": 1
+    },
+    {
+     "name": "Marion Township",
+     "file": "marion-township.json",
+     "homes": 346
+    },
+    {
+     "name": "Martinsville",
+     "file": "martinsville.json",
+     "homes": 126
+    },
+    {
+     "name": "Midland",
+     "file": "midland.json",
+     "homes": 85
+    },
+    {
+     "name": "New Vienna",
+     "file": "new-vienna.json",
+     "homes": 279
+    },
+    {
+     "name": "Port William",
+     "file": "port-william.json",
+     "homes": 45
+    },
+    {
+     "name": "Richland Township",
+     "file": "richland-township.json",
+     "homes": 284
+    },
+    {
+     "name": "Sabina",
+     "file": "sabina.json",
+     "homes": 689
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 1004
+    },
+    {
+     "name": "Vernon Township",
+     "file": "vernon-township.json",
+     "homes": 551
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 549
+    },
+    {
+     "name": "Wayne Township",
+     "file": "wayne-township.json",
+     "homes": 138
+    },
+    {
+     "name": "Wilmington",
+     "file": "wilmington.json",
+     "homes": 3308
+    },
+    {
+     "name": "Wilson Township",
+     "file": "wilson-township.json",
+     "homes": 98
+    }
+   ],
+   "homes": 11441,
+   "with_size": 0.962,
+   "with_sale": 0.405
+  },
+  {
    "name": "Cuyahoga",
    "slug": "cuyahoga-oh",
    "state": "OH",
@@ -5376,13 +5496,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Clinton",
-   "slug": "clinton-oh",
-   "homes": 1,
-   "with_size": 1.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Crow Wing",
    "homes": 14055,

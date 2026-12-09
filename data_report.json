@@ -260,20 +260,25 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
+   "SALE_VALUE": 0.4,
    "ST_NAME": 1.0,
-   "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
+   "YEAR_BUILT": 0.96,
+   "ZIP": 0.0
   },
-  "homes": 1,
-  "rows": 1,
+  "homes": 11441,
+  "rows": 11456,
   "useclass_top": [
    [
     "Res single family",
-    1
+    11396
+   ],
+   [
+    "Res condo",
+    60
    ]
   ],
-  "with_sale": 0.0,
-  "with_size": 1.0
+  "with_sale": 0.405,
+  "with_size": 0.962
  },
  "crow-wing": {
   "filled": {
