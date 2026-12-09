@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Is my home over-assessed? | Fair Assessment Check</title>
 <meta name="description" content="Free check for Minnesota homeowners: compare your county assessed value with similar homes nearby, using the county's own public numbers.">
-<meta name="theme-color" content="#0f2c4c">
+<meta name="theme-color" content="#26282c">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta property="og:title" content="Is your home valued too high? | Fair Assessment Check">
 <meta property="og:description" content="Free check for Minnesota homeowners: compare your county value with similar homes nearby, using public county records.">
@@ -43,7 +43,7 @@ h3{font-size:17px;line-height:1.3;font-weight:600}
 .nav{background:var(--navy);color:#fff}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:-.01em}
-.logo svg{width:41px;height:26px;flex:none}
+.logo svg{width:30px;height:26px;flex:none}
 .nav nav{display:flex;gap:22px;font-size:14px}.nav nav a{color:#c8d6e8;text-decoration:none}.nav nav a:hover{color:#fff}
 
 /* Hero */
@@ -261,10 +261,24 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
  .actions{display:grid;grid-template-columns:1fr 1fr}.actions #againBtn{grid-column:1/-1}
  .headline{font-size:18px}
 }
+
+/* Brand: charcoal and coral (logo K). Buttons are charcoal so the warm result colors keep their meaning. */
+:root{--navy:#26282c;--navy2:#34373c;--brand:#26282c;--brand-d:#000;--brand-soft:#f4f4f5;--coral:#ef4b3f;--coral-soft:#fdeeec}
+a{color:#b8352c}a:hover{color:#8f2921}.linkbtn{color:#b8352c}.linkbtn:hover{color:#8f2921}
+.hero{background:linear-gradient(180deg,#26282c 0,#34373c 100%)}footer{background:#1c1d20}
+.lede,.nav nav a,.signup p{color:#d4d6da}.signup .note,footer{color:#a9acb2}
+.hero .eyebrow{background:rgb(255 255 255/.08);color:#ffb4ad}.checks svg{color:#ff8a80}
+input:focus,select:focus{border-color:#26282c;box-shadow:0 0 0 4px rgb(239 75 63/.18)}
+:focus-visible{outline-color:#ff9c94}
+.steps3 li::before{background:var(--coral)}.steps3 .ic{color:var(--coral)}
+.sug li[aria-selected=true],.sug li:hover{background:var(--coral-soft)}
+.inline-signup{background:#f6f6f7;border-color:#e4e4e7}
+.verdict{border-top-color:var(--coral)}
+@media(max-width:719px){.hero{background:linear-gradient(180deg,#f7f3f2 0,#fbfaf9 100%)}.hero .eyebrow{background:#fff;color:#b8352c;border:1px solid #f3d6d2}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <symbol id="mark" viewBox="0 0 44 28"><path d="M1 27V12l6.5-6L14 12v15z" fill="#ffffff"/><path d="M15 27V9l7-6.5L29 9v18z" fill="#3cc489"/><path d="m18.4 16.2 2.6 2.6 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 27V12l6.5-6L43 12v15z" fill="#ffffff"/></symbol>
+ <symbol id="mark" viewBox="0 0 32 28"><path d="M3.5 12.5 16 3.5l12.5 9" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 17v7M23.5 17v7" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/><path d="M16 17v7" stroke="#ff5a4e" stroke-width="3.6" stroke-linecap="round"/></symbol>
  <symbol id="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" fill-opacity=".18"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
  <symbol id="i-homes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21V11l5-4 5 4v10z"/><path d="M12 21V8.5L17 4.5l5 4V21z"/><path d="M1 21h22M6 21v-4h2v4M16 21v-4h2v4"/></symbol>
@@ -275,7 +289,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 </defs></svg>
 
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#top"><svg viewBox="0 0 44 28" width="41" height="26" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
   <nav aria-label="Page"><a href="#how">How it works</a><a href="#next">What to do</a><a href="#faq">Questions</a><a href="#remind">Reminders</a></nav>
 </div></header>
 
@@ -412,7 +426,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 </main>
 
 <footer><div class="wrap">
-  <a class="logo" href="#top"><svg viewBox="0 0 44 28" width="41" height="26" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
   <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, a Minnesota attorney or licensed appraiser can give you an opinion on your home's value.</p>
   <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota county public parcel records.</p>
 </div></footer>
