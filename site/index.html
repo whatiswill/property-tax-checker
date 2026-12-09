@@ -296,23 +296,26 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
 :root{--over:#b91c1c;--over-soft:#fef2f2}
 @media(max-width:719px){form.ask{gap:16px}.stack td::before{font-size:13px}.stack td{padding:4px 0}.stack tr{padding:14px}.stack tbody tr:nth-child(even):not(.you){background:#fafafa}}
 
-/* Appeal packet preview (selling stays off; the button leads to the reminder sign-up) */
-.packet-band{padding-bottom:0}
-.packet{display:grid;gap:22px;background:#26282c;color:#d4d6da;border-radius:18px;padding:26px;box-shadow:var(--shadow)}
-.packet .eyebrow{background:rgb(255 255 255/.08);color:#ffb4ad;margin-bottom:14px}
-.packet h2{color:#fff}.p-lede{margin:10px 0 18px;color:#d4d6da}
-.p-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.p-list li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}.p-list b{color:#fff;font-weight:600}
-.p-list svg{width:20px;height:20px;flex:none;color:#7fd3e6;margin-top:1px}
-.p-buy{background:#fff;color:var(--body);border-radius:14px;padding:22px;align-self:start}
-.p-price{margin:0;color:var(--mute)}.p-price b{font-size:40px;line-height:1;color:var(--ink);letter-spacing:-.02em;margin-right:6px}
-.p-small{font-size:13px;color:var(--mute);margin:8px 0 0}
-.p-btn{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:16px;border-radius:10px;background:var(--teal);color:#fff!important;font-weight:600;text-decoration:none}
+/* Appeal packet + reminder, one place (selling stays off) */
+.packet-band{padding:40px 0}
+.packet{display:grid;gap:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.p-tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.p-price{margin:6px 0 14px;color:var(--mute)}.p-price b{font-size:40px;line-height:1;color:var(--ink);letter-spacing:-.02em;margin-right:6px}
+.p-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--ink)}
+.p-list li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.p-list svg{width:20px;height:20px;flex:none;color:var(--teal);margin-top:1px}
+.p-buy{background:var(--tint);border-radius:14px;padding:20px}.p-buy h3{font-size:17px;margin-bottom:12px}
+.p-buy form{display:grid;gap:10px}.p-buy .note{margin:8px 0 0}
+.p-small{font-size:12px;color:var(--mute);margin:12px 0 0;line-height:1.5}
+.p-btn{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:10px;background:var(--teal);color:#fff!important;font-weight:600;text-decoration:none}
 .p-btn:hover{background:var(--teal-d)}
-.teaser{margin:0;padding:14px 22px;font-size:15px;border-top:1px solid var(--line);background:#f4fafb}.teaser b{color:var(--ink)}
-.p-fine{font-size:13px;color:var(--mute);margin:14px 4px 0;max-width:80ch}
-@media(min-width:860px){.packet{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:40px;gap:40px;align-items:center}}
+@media(min-width:860px){.packet{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:36px;gap:40px;align-items:center}}
 @media print{.packet-band{display:none!important}}
+/* Simpler, calculator-like layout */
+.teaser{padding:16px 22px;border-top:1px solid var(--line);background:var(--teal-soft);font-size:15px}.teaser p{margin:0}.teaser b{color:var(--ink)}
+.fig{min-height:150px}
+input,button{min-height:52px}
+@media(max-width:719px){.nav .wrap{height:60px}.logo svg{width:36px;height:31px}.hero h1{font-size:32px;line-height:1.15}.band{padding:36px 0}.askcard{padding:20px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -328,19 +331,16 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
-  <nav aria-label="Page"><a href="#how">How it works</a><a href="#packet">Appeal packet</a><a href="#next">What to do</a><a href="#faq">Questions</a><a href="#remind">Reminders</a></nav>
+  <nav aria-label="Page"><a href="#packet">Appeal packet</a><a href="#next">What to do</a><a href="#faq">Questions</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
   <div class="hero-copy">
-  <span class="eyebrow">For Minnesota homeowners · Free</span>
-  <h1>Is your home valued too high?</h1>
-  <p class="lede"><span class="long">Type your address and in about ten seconds see how your county's value compares with the 25 most similar homes near you. If yours looks high, you'll see by how much, roughly what it costs you in tax each year, and how to ask your county for a second look.</span><span class="short">Type your address. See how your county value compares with the 25 most similar homes nearby, and what to do if yours looks high. Free.</span></p>
-  <ul class="checks">
-    <li><svg><use href="#tick"/></svg>County public records</li>
-    <li><svg><use href="#tick"/></svg>No sign-up needed</li>
-    <li><svg><use href="#tick"/></svg>About ten seconds</li>
-  </ul>
+  <span class="eyebrow">For Minnesota homeowners</span>
+  <h1>Is your home assessed too high?</h1>
+  <p class="lede">Compare your county's assessed value with 25 similar nearby homes. Free, no sign-up.</p>
+  
+  
   </div>
   <aside class="sample" aria-label="Example result">
     <p class="kicker">Example result</p>
@@ -353,10 +353,8 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
 <main>
 <div class="wrap">
   <div class="askcard">
-    <h2>Check your home</h2>
-    <p class="lead">Start typing your address, then pick your home from the list.</p>
     <form class="ask" id="ask" autocomplete="off" novalidate>
-      <label class="f" for="addr">Street address
+      <label class="f" for="addr">Enter your address
         <span class="combo">
           <input id="addr" type="text" inputmode="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. 123 Main St" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
           <ul class="sug" id="sug" role="listbox" aria-label="Matching homes" hidden></ul>
@@ -394,7 +392,7 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
     </div>
     <p class="why" id="why"></p>
     <p class="sizenote" id="sizenote" hidden></p>
-    <p class="teaser" id="teaser" hidden><b>Coming in March:</b> a $39 appeal packet for this home, with your comparison and a letter to your assessor ready to send. <a href="#packet">See what's in it</a></p>
+    <div class="teaser" id="teaser" hidden><p><b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.</p><a class="p-btn" href="#remind">Remind me about my $39 packet</a></div>
     <div class="buy" id="buy" hidden>
       <div><h3>Ask your county for a second look, with your numbers ready</h3>
       <p>A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.</p>
@@ -407,12 +405,6 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
       <button type="button" class="ghost" id="againBtn"><svg aria-hidden="true"><use href="#i-search"/></svg>Check another home</button>
     </div>
   </div>
-  <div class="inline-signup">
-    <div><h3>Get a reminder when your 2027 notice arrives</h3>
-    <p>One email in March, when 2027 notices arrive and the appeal packet is ready, with a free checklist.</p></div>
-    <div><form data-signup="result"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
-    <p class="note" role="status"></p></div>
-  </div>
   <div class="tablehead">
     <h2>The similar homes we compared</h2>
     <p>The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.</p>
@@ -422,35 +414,26 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
 </div></section>
 
 <section class="band packet-band" id="packet"><div class="wrap">
-  <div class="packet">
+  <div class="packet" id="remind">
     <div class="p-copy">
-      <span class="eyebrow">Coming in March 2027</span>
-      <h2>Your appeal packet, ready to send</h2>
-      <p class="p-lede">If your home looks high, we turn your check into a printable packet you can send to your county assessor yourself, with the numbers and letters already filled in.</p>
+      <span class="p-tag">Coming March 2027</span>
+      <h2>Your appeal packet</h2>
+      <p class="p-price"><b>$39</b> one-time payment</p>
       <ul class="p-list">
-        <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Your comparison</b> with the most similar homes nearby, from the county's own records</span></li>
-        <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>A letter to your assessor</b> asking for a review, ready to sign</span></li>
-        <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Letters for the review boards</b> in April to June, if you need the next step</span></li>
-        <li><svg aria-hidden="true"><use href="#tick"/></svg><span><b>Your county's steps and deadlines</b>, with a checklist</span></li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>Printable home comparison</li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>Ready-to-sign assessor and review board letters</li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>County steps and deadlines</li>
       </ul>
     </div>
     <div class="p-buy">
-      <p class="p-price"><b>$39</b> one time</p>
-      <p class="p-small">Full refund within 30 days if it isn't useful.</p>
-      <a class="p-btn" href="#remind">Remind me when it's ready</a>
-      <p class="p-small">Ready when 2027 values come out in March. The free check stays free.</p>
+      <h3>Get a reminder in March</h3>
+      <form data-signup="footer"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
+      <p class="note" role="status">One email when it's ready. No spam.</p>
+      <p class="p-small">30-day refund. You file it yourself; no reduction guaranteed. Not an appraisal, not legal advice, not affiliated with any county.</p>
     </div>
   </div>
-  <p class="p-fine">You send it yourself; we never file or speak for you, and no one can promise a lower value. Not an appraisal, not legal advice, not affiliated with any county.</p>
 </div></section>
-<section class="band" id="how"><div class="wrap">
-  <div class="sec-head"><h2>How it works</h2><p>A plain comparison you can explain to your assessor, built only from public county records.</p></div>
-  <ol class="steps3">
-    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><h3>Find your home</h3><p>We look up your address in your county's public property records.</p></li>
-    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-homes"/></svg><h3>Compare with neighbors</h3><p>We line you up against the 25 nearest homes of the same type, size and age.</p></li>
-    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg><h3>See where you stand</h3><p>You see your county value per square foot next to theirs, and the rough tax difference.</p></li>
-  </ol>
-</div></section>
+
 
 
 <section class="band tint" id="next"><div class="wrap narrow">
@@ -476,15 +459,7 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
   </div>
 </div></section>
 
-<section class="band remind-band"><div class="wrap">
-  <div class="signup" id="remind">
-    <div class="copy"><h2>Get a reminder when notices arrive</h2>
-    <p>One email in March when 2027 notices land and the appeal packet is ready, with a free checklist for asking the county to take a second look. No spam, unsubscribe any time.</p></div>
-    <div>
-    <form data-signup="footer"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
-    <p class="note" role="status">We only use your email for these reminders.</p></div>
-  </div>
-</div></section>
+
 </main>
 
 <footer><div class="wrap">
@@ -630,12 +605,12 @@ function render(you,r,m){
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
    <div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
    <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`Valued higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
-   <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+' a year in property tax':'Little or no tax difference'}</em>`:''}</div>
+   <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`;
   const higher=Math.round(r.pct*100);
   $('legend').textContent=r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
   $('why').textContent=r.verdict==='fine'?`Your home is valued at or below most similar homes nearby (higher than ${higher}% of them). An appeal is unlikely to lower it.`
-   :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review.`;
+   :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review. A higher number isn't proof of an error.`;
   const rows=[you,...r.comps];
   $('comps').classList.remove('all');
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
