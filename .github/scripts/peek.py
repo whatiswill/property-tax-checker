@@ -42,7 +42,7 @@ def one(name, fh):
         text(fh, name)
     elif low.endswith(".zip"):
         z = zipfile.ZipFile(fh)
-        for info in z.infolist()[:6]:
+        for info in z.infolist()[:80]:
             print(" in zip:", info.filename, info.file_size)
             if info.filename.lower().endswith((".csv", ".txt", ".xlsx")) and info.file_size < 600e6:
                 with z.open(info) as inner:
@@ -66,24 +66,7 @@ def one(name, fh):
                 for t in re.findall(r"<([A-Za-z_][\w.-]*)", head):
                     if t not in tags:
                         tags.append(t)
-                if "Manufactured" in info.filename or "OilGas" in info.filename:
-                    continue
                 print("  xml tags:", " | ".join(tags)[:3000])
-                if re.search(r"^Parcel( Dwelling| Location| Value| Appraisal| Characteristic)?\.xml$|district|subdivision|township|school", info.filename, re.I) and len(tags) > 1:
-                    import xml.etree.ElementTree as ET
-                    n = 0
-                    with z.open(info) as inner:
-                        for _, el in ET.iterparse(inner, events=("end",)):
-                            if el.tag.split("}")[-1] != tags[1] or (not len(el) and not el.attrib):
-                                continue
-                            n += 1
-                            if n in (1, 2, 3, 3001, 3002, 3003):
-                                got = dict(el.attrib)
-                                got.update({c.tag.split("}")[-1]: c.text for c in el})
-                                show(list(got), [list(got.values())])
-                            el.clear()
-                            if n > 3003:
-                                break
             elif info.filename.lower().endswith(".dbf"):
                 import shapefile
                 r = shapefile.Reader(dbf=io.BytesIO(z.read(info)))
@@ -97,16 +80,20 @@ def one(name, fh):
             print("  ---- page break")
     else:
         body = fh.read(3_000_000)
+        if body.lstrip()[:1] == b"{" and b'"features"' in body[:400]:
+            try:
+                for f in json.loads(body).get("features", [])[:200]:
+                    pr = f.get("properties", {})
+                    print("  dataset:", pr.get("title") or pr.get("name"), "|", pr.get("type"), "|", pr.get("url"), "|", f.get("id"))
+            except Exception as e:
+                print("  json failed", repr(e)[:100])
+            return
         if b"<a " in body.lower() or b"<html" in body[:2000].lower():
             page = body.decode("latin-1")
             title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
             print("  page:", " ".join(title.group(1).split())[:150] if title else "")
-            for hit in sorted(set(re.findall(r"[\w:/.?=%&-]*(?:\.zip|api/Document|api/Media\?p=Documents)[\w:/.?=%&-]*", page)))[:40]:
+            for hit in sorted(set(re.findall(r"[\w:/.?=%&-]*(?:\.zip|\.csv|\.xlsx?|\.mdb|\.accdb|\.txt|api/Document)[\w:/.?=%&-]*", page)))[:60]:
                 print("  file mention:", hit[:300])
-            for src in sorted(set(re.findall(r"<script[^>]+src=[\"']([^\"']+)", page)))[:30]:
-                print("  script:", src[:200])
-            for m in re.finditer(r"Public Records|GIS \(Excel|XML\)", page):
-                print("  around:", " ".join(page[max(0, m.start() - 500):m.start() + 300].split())[:900])
             seen = set()
             for href, label in re.findall(r"<a\b[^>]*?href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page, re.I | re.S):
                 if href not in seen and len(seen) < 250:
@@ -218,11 +205,6 @@ def richland_layout():
             body = get(f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t", 20000)
             lines = body.decode("latin-1").splitlines()[:3]
             print("  first bytes kind:", repr(body[:15]), "line lengths:", [len(x) for x in lines])
-            if table in ("PARDAT", "DWELL"):
-                cols = layout.get("DWELDAT" if table == "DWELL" else table, [])
-                print("  columns:", " | ".join(f"{c}@{a}+{n}" for c, a, n in cols)[:6000])
-                for ln in lines[:3]:
-                    print("  raw:", repr(ln[0:40] + " ... " + ln[60:340]) if table == "PARDAT" else repr(ln[:900]))
             for ln in lines[1:3] or lines[:1]:
                 show([c for c, _, _ in cols], [[ln[a - 1:a - 1 + n].strip() for _, a, n in cols]])
         except Exception as e:
