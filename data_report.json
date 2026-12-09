@@ -51,6 +51,33 @@
   "with_sale": 0.619,
   "with_size": 0.986
  },
+ "ashtabula-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.7,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 27455,
+  "rows": 27762,
+  "useclass_top": [
+   [
+    "Res single family",
+    27206
+   ],
+   [
+    "Res condo",
+    556
+   ]
+  ],
+  "with_sale": 0.7,
+  "with_size": 0.99
+ },
  "becker": {
   "filled": {
    "ANUMBER": 0.59,
@@ -125,6 +152,33 @@
   "with_sale": 0.334,
   "with_size": 0.797
  },
+ "carroll-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.32,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.99,
+   "ZIP": 0.18
+  },
+  "homes": 8386,
+  "rows": 8402,
+  "useclass_top": [
+   [
+    "Res single family",
+    8362
+   ],
+   [
+    "Res condo",
+    40
+   ]
+  ],
+  "with_sale": 0.324,
+  "with_size": 0.991
+ },
  "carver": {
   "filled": {
    "ANUMBER": 0.89,
@@ -176,6 +230,33 @@
   ],
   "with_sale": 0.898,
   "with_size": 0.965
+ },
+ "clark-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.87,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 43199,
+  "rows": 43539,
+  "useclass_top": [
+   [
+    "Res single family",
+    41183
+   ],
+   [
+    "Res condo",
+    2356
+   ]
+  ],
+  "with_sale": 0.87,
+  "with_size": 1.0
  },
  "clay": {
   "filled": {
@@ -696,6 +777,33 @@
   "with_sale": 0.931,
   "with_size": 0.206
  },
+ "holmes-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.37,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 7485,
+  "rows": 7488,
+  "useclass_top": [
+   [
+    "Res single family",
+    7459
+   ],
+   [
+    "Res condo",
+    29
+   ]
+  ],
+  "with_sale": 0.371,
+  "with_size": 1.0
+ },
  "isanti": {
   "filled": {
    "ANUMBER": 0.73,
@@ -822,6 +930,32 @@
    ]
   ],
   "with_sale": 0.461,
+  "with_size": 1.0
+ },
+ "medina-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 61983,
+  "rows": 61987,
+  "useclass_top": [
+   [
+    "Res single family",
+    59180
+   ],
+   [
+    "Res condo",
+    2807
+   ]
+  ],
+  "with_sale": 0.0,
   "with_size": 1.0
  },
  "muskingum-oh": {
@@ -1486,5 +1620,31 @@
   ],
   "with_sale": 0.892,
   "with_size": 0.97
+ },
+ "williams-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.49,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0
+  },
+  "homes": 12137,
+  "rows": 12157,
+  "useclass_top": [
+   [
+    "Res single family",
+    12010
+   ],
+   [
+    "Res condo",
+    147
+   ]
+  ],
+  "with_sale": 0.487,
+  "with_size": 1.0
  }
 }

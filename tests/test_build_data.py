@@ -401,3 +401,30 @@ def test_fixed_width_and_xml_exports():
                                            '<Owner_Name>X</Owner_Name></Parcel_Dwelling></Parcel_Dwellings>')
     got = list(fetch_parcels.zip_xml(zipfile.ZipFile(buf), "Parcel Dwelling.xml", ["Parcel Number U", "Living Area", "Year Built"]))
     assert got == [{"Parcel Number U": "1", "Living Area": "1200", "Year Built": "1990"}]
+
+
+def test_governmax_rows():
+    parcels = [{"mpropertyNumber": "061-010-00-007.001", "mlocStrDir": " ", "mlocStrNo": 6100.0, "mlocStrName": "COUNTY",
+                "mlocStrSuffix": "RD", "mlocStrSuffixDir": "", "mlocCity": " ", "mlocZipCode": " ", "mClassificationId": 511.0,
+                "MKT_Tot_Total": 335100.0, "SaleDate": 44011.0, "ValidSale": "Y", "SaleAmount": 250000.0, "AnnualTax": 4031.48,
+                "Par_Deleted": "N"}]
+    dwellings = [{"PropertyNumber": "061-010-00-007.001", "CardNumber": 1.0, "FinishedLivingArea": 1710.0, "YearBuilt": 1976.0}]
+    points = {fetch_parcels.pin_key("061-010-00-007.001"): (-84.5, 41.5)}
+    assert list(fetch_parcels.governmax_rows("Williams", parcels, dwellings, points)) == []  # no city, no place table
+    row = list(fetch_parcels.governmax_rows("Williams", parcels, dwellings, points, {"061-010-00-007.001": "Bryan"}))[0]
+    assert (row["ANUMBER"], row["ST_NAME"], row["CTU_NAME"], row["FIN_SQ_FT"], row["YEAR_BUILT"]) == ("6100", "COUNTY RD", "Bryan", 1710, 1976)
+    assert (row["SALE_DATE"], row["SALE_VALUE"], row["TOTAL_TAX"]) == ("2020-06-29", 250000, 4031.48)
+
+
+def test_place_finder_prefers_village_over_township():
+    square = lambda a, b: [[[a, a], [b, a], [b, b], [a, b], [a, a]]]
+    find = fetch_parcels.place_finder([("Bryan", square(1, 2)), ("Pulaski Township", square(0, 4))])
+    assert find((1.5, 1.5)) == "Bryan" and find((3, 3)) == "Pulaski Township" and find((9, 9)) == "" and find(None) == ""
+
+
+def test_clt_table_reads_header_rows_and_fixed_width():
+    import fetch_parcels as fp
+    lines = iter(['"PARID","JUR","OWN1","SFLA","YRBLT","TAXYR"\n', '"0100","04","SOMEONE","1,200","1960","2025"\n'])
+    assert list(fp.clt_table(lines, "DWELL")) == [{"PARID": "0100", "SFLA": "1,200", "YRBLT": "1960", "TAXYR": "2025"}]
+    fixed = "010010000100".ljust(59) + " 1960 ".ljust(448) + "   1680  " + "x" * 50
+    assert list(fp.clt_table(iter([fixed]), "DWELL")) == [{"PARID": "010010000100", "YRBLT": "1960", "SFLA": "1680"}]
