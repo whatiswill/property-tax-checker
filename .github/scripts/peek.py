@@ -67,6 +67,21 @@ def one(name, fh):
                     if t not in tags:
                         tags.append(t)
                 print("  xml tags:", " | ".join(tags)[:3000])
+                if re.search(r"dwelling|location|district|parcel\.xml|land\.xml|tax", info.filename, re.I) and len(tags) > 2:
+                    import xml.etree.ElementTree as ET
+                    n = 0
+                    with z.open(info) as inner:
+                        for _, el in ET.iterparse(inner, events=("end",)):
+                            if el.tag.split("}")[-1] != tags[1] or (not len(el) and not el.attrib):
+                                continue
+                            n += 1
+                            if n in (1, 2, 3, 3001, 3002, 3003):
+                                got = dict(el.attrib)
+                                got.update({c.tag.split("}")[-1]: c.text for c in el})
+                                show(list(got), [list(got.values())])
+                            el.clear()
+                            if n > 3003:
+                                break
             elif info.filename.lower().endswith(".dbf"):
                 import shapefile
                 r = shapefile.Reader(dbf=io.BytesIO(z.read(info)))
@@ -195,6 +210,11 @@ def richland_layout():
             body = get(f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t", 20000)
             lines = body.decode("latin-1").splitlines()[:3]
             print("  first bytes kind:", repr(body[:15]), "line lengths:", [len(x) for x in lines])
+            if table in ("PARDAT", "DWELL"):
+                cols = layout.get("DWELDAT" if table == "DWELL" else table, [])
+                print("  columns:", " | ".join(f"{c}@{a}+{n}" for c, a, n in cols)[:6000])
+                for ln in lines[:3]:
+                    print("  raw:", repr(ln[0:40] + " ... " + ln[60:340]) if table == "PARDAT" else repr(ln[:900]))
             for ln in lines[1:3] or lines[:1]:
                 show([c for c, _, _ in cols], [[ln[a - 1:a - 1 + n].strip() for _, a, n in cols]])
         except Exception as e:
