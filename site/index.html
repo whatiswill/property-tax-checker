@@ -513,14 +513,14 @@ const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,
 const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))||{}).state||'MN';
 const countyLabel=(countySlug,name)=>`${name} County${stateOf(countySlug)==='OH'?', OH':''}`;
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
-const ohSteps=(county,site,how,deadline)=>`
+const ohSteps=(county,site,how,deadline,window)=>`
       <li><b>Check your home's record first.</b> Look your home up on the <a href="${site}">${county} County Auditor's site</a> and check the size, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
-      <li><b>File a free complaint by ${deadline}.</b> The ${county} County Board of Revision takes complaints about 2026 values (form DTE 1) until ${deadline}. You give your own opinion of your home's value. <a href="${how}">How to file</a>.</li>
-      <li><b>Bring evidence the board can use.</b> The board decides your home's market value as of January 1, 2026. Recent sales of similar homes, an appraisal, or photos and repair estimates carry the most weight. The similar homes above help you find them.</li>
+      <li><b>File a free complaint by ${deadline}.</b> The ${county} County Board of Revision takes complaints about 2026 values (form DTE 1) ${window}. You give your own opinion of your home's value. <a href="${how}">How to file</a>.</li>
+      <li><b>Bring evidence the board can use.</b> The board decides your home's market value as of January 1, 2026. Recent sales of similar homes, an appraisal, or photos and repair estimates carry the most weight. A comparison with homes that haven't sold is usually not enough on its own, so use the sales in the list above as your starting point.</li>
       <li><b>Make it count.</b> Ohio generally allows one complaint per home until the next county-wide update, unless something changes, such as a sale or damage. If you disagree with the board's decision, its letter explains how to appeal.</li>`;
 const OH_STEPS={
-  'franklin-oh':ohSteps('Franklin','https://property.franklincountyauditor.com/','https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions','March 31, 2027'),
-  'hamilton-oh':ohSteps('Hamilton','https://hcauditor.org/','https://hcauditor.org/','March 31, 2027')};
+  'franklin-oh':ohSteps('Franklin','https://property.franklincountyauditor.com/','https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions','March 31, 2027','online, by mail or in person until March 31, 2027'),
+  'hamilton-oh':ohSteps('Hamilton','https://hcauditor.org/','https://hcauditor.org/bor.asp','March 31, 2027','by mail from January 1 to March 31, 2027')};
 let mnSteps=null;
 function setSteps(countySlug){
   const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
@@ -676,7 +676,7 @@ let last=null,lastHome=null,lastYou=null;const ro=new ResizeObserver(()=>{if(las
 const FIRST=5;
 function render(you,r,m){
   last=r;lastYou=you;lastHome={...m,addr:you.addr};
-  const note=((index&&index.counties.find(c=>c.name===m.county))||{}).size_note;$('sizenote').hidden=!note;$('sizenote').textContent=note||'';
+  const note=((index&&index.counties.find(c=>c.slug===m.path.split('/')[0]))||{}).size_note;$('sizenote').hidden=!note;$('sizenote').textContent=note||'';
   const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>

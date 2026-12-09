@@ -112,7 +112,7 @@ function render(you,r,shown,c,cityName,built){
    county's filing page; recheck each season. The packet explains the public form; it never fills it in or files it. */
 const OH={'franklin-oh':{county:'Franklin County',year:2026,deadline:'March 31, 2027',
   auditor:'https://property.franklincountyauditor.com/',filing:'https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions'},
-  'hamilton-oh':{county:'Hamilton County',year:2026,deadline:'March 31, 2027',auditor:'https://hcauditor.org/',filing:'https://hcauditor.org/'}};
+  'hamilton-oh':{county:'Hamilton County',year:2026,deadline:'March 31, 2027',auditor:'https://hcauditor.org/',filing:'https://hcauditor.org/bor.asp'}};
 const OH_DISCLAIMER='Fair Assessment Check gives you public county numbers and general self-help information so you can ask for a review yourself. It is not an appraisal, not an opinion of what your home is worth, and not legal advice. We do not file, appear or speak for you, and we are not affiliated with any county, city or government office. Deadlines and rules can change; check the Board of Revision\'s instructions and the form itself. For advice about your situation, talk to an Ohio attorney or a licensed appraiser.';
 function renderOH(you,r,shown,c,cityName,built){
   const o=OH[c.slug]||{...OH['franklin-oh'],...(c.slug==='demo'?{}:{county:c.name+' County',auditor:'https://www.google.com/search?q='+encodeURIComponent(c.name+' County Ohio auditor'),filing:'https://www.google.com/search?q='+encodeURIComponent(c.name+' County Ohio board of revision complaint')})},Y=o.year,n=r.comps.length,below=r.ps.filter(x=>x<r.yp).length,county=c.slug==='demo'?'Demo County':o.county;

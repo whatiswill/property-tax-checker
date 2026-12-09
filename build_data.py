@@ -354,6 +354,8 @@ MIN_WITH_SIZE = 0.6  # publish a county only if most houses have size and year b
 
 # Shown with every result in the county, where the size is worked out rather than published as one number.
 SIZE_NOTES = {
+    "hamilton-oh": "Hamilton County's public file can show last year's value until the county posts its 2026 update "
+                   "(expected in December). Check the number against your Value Change Notice.",
     "stearns": "Stearns County publishes each home's first-floor area and number of stories. "
                "Sizes here are first floor times stories, so they can differ a little from the county's record card.",
 }
