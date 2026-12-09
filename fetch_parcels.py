@@ -1089,7 +1089,7 @@ def shared_rows(county: str, parcels, dwellings, points, locations=()):
     where = {}
     for a in locations:
         num = str(a.get("Number") or "").strip()
-        if str(a.get("Principal")).upper() == "YES" and num.isdigit() and a.get("City"):
+        if str(a.get("Principal")).upper() in ("YES", "TRUE", "1") and num.isdigit() and a.get("City"):
             street = " ".join(str(a.get(k) or "").strip() for k in ("PreDirection", "Street", "StreetSuffix", "PostDirection"))
             where[str(a.get("Parcel Number U") or "").strip()] = (num, street, a.get("City"), pin_text(a.get("ZipCode"))[:5])
     seen = {"parcels": 0, "with a dwelling": 0, "with an address": 0, "kept": 0}
@@ -1134,6 +1134,52 @@ def fetch_shared_oh(name: str):
 
 
 STANDALONE.update({name: fetch_shared_oh(name) for name in SHARED_DOWNLOADS})
+
+
+# Counties on the same system whose full export is posted as one database file instead of spreadsheets.
+SHARED_DATABASE = {"Lorain OH": "loraincountyauditor.gov"}
+
+
+def database_tables(url: str):
+    """Download the zipped database, and return (dwellings, locations) with the same headings the spreadsheets use.
+    Only the listed columns are read; the owner table is never opened."""
+    import shutil
+    import sqlite3
+    import tempfile
+    import zipfile
+    with tempfile.TemporaryDirectory() as d:
+        packed = Path(d) / "export.zip"
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=3600) as r, open(packed, "wb") as f:
+            shutil.copyfileobj(r, f, 1 << 20)
+        with zipfile.ZipFile(packed) as z:
+            member = next(n for n in z.namelist() if n.lower().endswith(".db"))
+            path = z.extract(member, d)
+        packed.unlink()
+        con = sqlite3.connect(path)
+        dwellings = [{"Parcel Number U": a, "Living Area": b, "Year Built": c} for a, b, c in
+                     con.execute("select Parcel_Number_U, Living_Area, Year_Built from Parcel_Dwelling")]
+        names = ["Parcel Number U", "Principal", "Number", "PreDirection", "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]
+        locations = [dict(zip(names, row)) for row in con.execute(
+            "select Parcel_Number_U, Principal, Number, PreDirection, Street, StreetSuffix, PostDirection, City, ZipCode from Parcel_Location")]
+        con.close()
+    return dwellings, locations
+
+
+def fetch_database_oh(name: str):
+    def run(out: Path) -> int:
+        county, host = name[:-3], SHARED_DATABASE[name]
+        points = ohio_points(county)
+        print(f"  {county} map points: {len(points)}; sample keys {list(points)[:3]}")
+        dwellings, locations = database_tables(f"https://{host}/api/Document/Public%20RecordsSqlite.zip")
+        print(f"  {county}: {len(dwellings)} dwelling rows, {len(locations)} address rows; principal sample {[a['Principal'] for a in locations[:3]]}")
+        parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
+                           ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
+                            "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
+        return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
+    return run
+
+
+STANDALONE.update({name: fetch_database_oh(name) for name in SHARED_DATABASE})
 
 
 # Built but not published yet: left out of the weekly run until they are ready.

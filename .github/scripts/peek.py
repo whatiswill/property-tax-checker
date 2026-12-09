@@ -83,6 +83,11 @@ def one(name, fh):
                     print("  link:", href[:200], "|", " ".join(re.sub(r"<[^>]+>", " ", label).split())[:80])
         else:
             print("  first bytes:", body[:1500])
+            found = sorted(set(re.findall(rb"https?://[^\"'\\ <>]+(?:FeatureServer|MapServer)(?:/\d+)?", body)))
+            for u in found[:80]:
+                print("  service:", u.decode("latin-1"))
+            for i in sorted(set(re.findall(rb'"itemId"\s*:\s*"([0-9a-f]{32})"', body)))[:60]:
+                print("  item:", i.decode())
 
 
 def layer(url):
