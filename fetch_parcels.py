@@ -1443,7 +1443,7 @@ def fixed_rows(lines, columns: dict[str, tuple[int, int]], want: list[str]):
         yield {w: line[a:a + n].strip() for w, a, n in cut}
 
 
-def richland_rows(parcels, dwellings, values, sales, points):
+def richland_rows(parcels, dwellings, values, sales, points, county="Richland"):
     bldg = one_building(dwellings, "PARID", "SFLA", "YRBLT")
     worth: dict[str, tuple[int, int]] = {}
     for v in values:
@@ -1464,12 +1464,12 @@ def richland_rows(parcels, dwellings, values, sales, points):
         if not b or not p.get("ADRNO", "").strip("0"):
             continue
         street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF"), p.get("ADRSUF2")) if x)
-        row = download_row("Richland", pin, p["ADRNO"].lstrip("0"), street, p.get("CITYNAME"), p.get("ZIP1"), p.get("LUC"),
+        row = download_row(county, pin, p["ADRNO"].lstrip("0"), street, p.get("CITYNAME"), p.get("ZIP1"), p.get("LUC"),
                            worth.get(pin, (0, 0))[1], b[0], b[1], sold.get(pin), points.get(pin_key(pin)))
         if row:
             seen["kept"] += 1
             yield row
-    print(f"  Richland: {seen}")
+    print(f"  {county}: {seen}")
 
 
 def fetch_richland_oh(out: Path) -> int:
@@ -1493,6 +1493,47 @@ def fetch_richland_oh(out: Path) -> int:
 
 
 STANDALONE["Richland OH"] = fetch_richland_oh
+
+
+# Ashtabula and Clark post the same kind of fixed-width files as Richland, zipped. (zip address, name of the dwelling file)
+CLT_ZIPS = {
+    "Ashtabula OH": ("https://auditor.ashtabulacounty.gov/dnn/cltdat2025.zip", "DWELDAT"),
+    "Clark OH": ("https://drive.usercontent.google.com/download?id=18fz3fRM2clT3bgKQPGUaaiFTkv7qR1mF&export=download&confirm=t", "DWELL"),
+}
+
+
+def fetch_clt_oh(name: str):
+    def run(out: Path) -> int:
+        import io
+        county = name[:-3]
+        url, dwelling_file = CLT_ZIPS[name]
+        z = open_zip(url)
+
+        def table(member, columns):
+            real = next(n for n in z.namelist() if n.upper() == member + ".DAT")
+            with z.open(real) as f:
+                yield from fixed_rows(io.TextIOWrapper(f, encoding="latin-1", newline=""), RICHLAND_COLUMNS[columns],
+                                      list(RICHLAND_COLUMNS[columns]))
+        for member in (dwelling_file, "PARDAT", "APRVAL", "SALES"):  # shows whether the positions fit this county's files
+            with z.open(next(n for n in z.namelist() if n.upper() == member + ".DAT")) as f:
+                first = [f.readline().decode("latin-1") for _ in range(3)]
+            print(f"  {county} {member}: line lengths {[len(x) for x in first]}; numbers at "
+                  f"{[(m.start(), m.group()) for m in re.finditer(r'[0-9][0-9.]*', first[0][:330 if member != dwelling_file else 900])][:70]}")
+        points = ohio_points(county)
+        dwellings = [d for d in table(dwelling_file, "DWELDAT") if d["PARID"]]
+        values = list(table("APRVAL", "APRVAL"))
+        sales = list(table("SALES", "SALES"))
+        sizes = sorted(dollars(d["SFLA"]) for d in dwellings)
+        print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings (middle size "
+              f"{sizes[len(sizes) // 2] if sizes else 0}, sample {dwellings[:2]}), {len(values)} values {values[:2]}, "
+              f"{len(sales)} sales {sales[:2]}")
+        parcels = list(table("PARDAT", "PARDAT"))
+        print(f"  {county} parcels sample {parcels[2000:2003]}")
+        return write_rows(out, richland_rows(parcels, dwellings, values, sales, points, county))
+    return run
+
+
+STANDALONE.update({name: fetch_clt_oh(name) for name in CLT_ZIPS})
 
 
 # Built but not published yet: left out of the weekly run until they are ready.
