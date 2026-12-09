@@ -1079,18 +1079,41 @@ def slash_date(text) -> str | None:
     return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m and int(m.group(3)) > 1950 else None
 
 
-def district_place(text) -> str:
-    """'01-BYRD TWP-EASTERN LSD' -> 'Byrd Township'; 'GEORGETOWN VILLAGE-GEORGETOWN EVSD' -> 'Georgetown'.
-    Used where a county's files give no city: the taxing district names the township, village or city."""
-    parts = [x.strip() for x in str(text or "").upper().split("-") if x.strip()]
-    if parts and re.fullmatch(r"[A-Z]?\d+[A-Z]?", parts[0]):
-        parts = parts[1:]
-    if not parts:
-        return ""
-    words = re.sub(r"\b(\w+ )?(LSD|CSD|EVSD|EVS|EXVSD|JVSD|SD|LOCAL|SCHOOLS?)\b.*$", "", parts[0]).split() or parts[0].split()[:1]
-    township = any(w in ("TWP", "TWP.", "TOWNSHIP", "TP") for w in words)
-    words = [w for w in words if w not in ("TWP", "TWP.", "TOWNSHIP", "TP", "VILL", "VILL.", "VILLAGE", "VLG", "CORP", "CORP.", "CITY", "OF")]
-    return (" ".join(words).title() + (" Township" if township else "")).strip()
+# Brown, Logan and Fayette give no city for a home, only its taxing district ('17-LAKE TWP BELLEFT CORP').
+# These tables turn each district number into the village, city or township it covers.
+def _spread(groups: dict[str, str]) -> dict[str, str]:
+    return {code: place for place, codes in groups.items() for code in codes.split()}
+
+
+DISTRICT_PLACES = {
+    "Brown": _spread({
+        "Byrd Township": "01 02", "Clark Township": "03 04 05", "Hamersville": "06", "Eagle Township": "07",
+        "Franklin Township": "08 09", "Georgetown": "33 45", "Green Township": "10", "Mount Orab": "11 30 44",
+        "Huntington Township": "12 13", "Aberdeen": "15", "Jackson Township": "16", "Jefferson Township": "17 48",
+        "Russellville": "18", "Lewis Township": "19 20 21", "Higginsport": "22", "Perry Township": "23 24 25 26 28",
+        "Fayetteville": "27", "Pike Township": "29", "Pleasant Township": "31 32 49", "Scott Township": "34 35 36",
+        "Sterling Township": "37 38", "Union Township": "39 40", "Ripley": "41", "Washington Township": "42 47",
+        "Sardinia": "43"}),
+    "Logan": _spread({
+        "Bloomfield Township": "01 02 03", "Bokescreek Township": "04 05", "Ridgeway": "06", "West Mansfield": "07 33",
+        "Harrison Township": "08 09 10", "Bellefontaine": "11 17 55 57 58 59 60 61", "Jefferson Township": "12",
+        "Valley Hi": "13 31", "Zanesfield": "14", "Lake Township": "15 16", "Liberty Township": "18 19",
+        "West Liberty": "20 56", "McArthur Township": "21 22 23", "Huntsville": "24", "Miami Township": "25",
+        "De Graff": "26 35", "Quincy": "27", "Monroe Township": "28 29 30", "Perry Township": "32",
+        "Pleasant Township": "34", "Richland Township": "36 37 38", "Belle Center": "39", "Rushcreek Township": "40 41",
+        "Rushsylvania": "42", "Stokes Township": "43 44 45 46", "Lakeview": "47", "Union Township": "48 49 50",
+        "Washington Township": "51", "Russells Point": "52", "Zane Township": "53 54"}),
+    "Fayette": _spread({
+        "Concord Township": "010 015", "Green Township": "020", "Jasper Township": "030", "Milledgeville": "040",
+        "Octa": "050 090", "Jefferson Township": "060 070", "Jeffersonville": "080", "Madison Township": "100 110",
+        "Marion Township": "120 125", "New Holland": "130", "Paint Township": "140 150", "Bloomingburg": "160",
+        "Perry Township": "170 180", "Union Township": "190", "Washington Court House": "210 215", "Wayne Township": "220"}),
+}
+
+
+def district_place(county: str, text) -> str:
+    """The place a taxing district covers, for the counties listed above; blank for a district not in the table."""
+    return DISTRICT_PLACES.get(county, {}).get(str(text or "").split("-")[0].strip(), "")
 
 
 def shared_rows(county: str, parcels, dwellings, points, locations=(), places=None):
@@ -1251,17 +1274,22 @@ def fetch_xml_oh(name: str):
         short_url, full_url = SHARED_XML[name]
         points = ohio_points(county)
         full = open_zip(full_url)
+        print(f"  {county} files: {[n for n in full.namelist() if n.startswith('Parcel') or not n.endswith('.xml')][:60]}")
         dwellings = latest_year(zip_xml(full, "Parcel Dwelling.xml", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"]))
         locations = latest_year(zip_xml(full, "Parcel Location.xml", ["Parcel Number U", "Tax Year", "Principal", "Number", "PreDirection",
                                                                         "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         # Only the parcel number, year and taxing district are read from the parcel table; its owner columns never are.
-        districts = latest_year(zip_xml(full, "Parcel.xml", ["Parcel Number U", "Tax Year", "District"]))
-        places = {d["Parcel Number U"]: district_place(d.get("District")) for d in districts}
-        print(f"  {county}: {len(points)} map points, {len(dwellings)} dwellings, {len(locations)} addresses "
-              f"({sum(1 for a in locations if a.get('City'))} with a city); districts "
-              f"{sorted(Counter((d.get('District'), places[d['Parcel Number U']]) for d in districts).items(), key=lambda kv: -kv[1])[:70]}")
+        places = {}
+        if county in DISTRICT_PLACES:
+            districts = latest_year(zip_xml(full, "Parcel.xml", ["Parcel Number U", "Tax Year", "District"]))
+            places = {d["Parcel Number U"]: district_place(county, d.get("District")) for d in districts}
+            missed = Counter(d.get("District") for d in districts if not places[d["Parcel Number U"]])
+            print(f"  {county}: districts with no place name: {dict(missed)}")
+        print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings, {len(locations)} addresses")
         short = open_zip(short_url)
+        print(f"  {county} short files: {short.namelist()[:20]}")
         sheet = next(n for n in short.namelist() if n.lower().endswith(".xlsx") and "layout" not in n.lower())
+        print(f"  {county} short sample: {list(zip_xlsx(short, sheet, ['Parcel Number U', 'Land Use Code', 'Appraised Total 100', 'Current Tax', 'Location Address', 'Location City State Zip']))[2000:2002]}")
         parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
                                           "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
         return write_rows(out, shared_rows(county, parcels, dwellings, points, locations, places))
