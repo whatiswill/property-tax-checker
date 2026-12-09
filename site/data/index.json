@@ -126,7 +126,8 @@
    ],
    "homes": 120062,
    "with_size": 0.986,
-   "with_sale": 0.619
+   "with_sale": 0.619,
+   "state": "MN"
   },
   {
    "name": "Becker",
@@ -230,7 +231,8 @@
    ],
    "homes": 12566,
    "with_size": 0.879,
-   "with_sale": 0.48
+   "with_sale": 0.48,
+   "state": "MN"
   },
   {
    "name": "Carver",
@@ -344,7 +346,8 @@
    ],
    "homes": 38654,
    "with_size": 0.965,
-   "with_sale": 0.898
+   "with_sale": 0.898,
+   "state": "MN"
   },
   {
    "name": "Clay",
@@ -359,7 +362,8 @@
    "homes": 19343,
    "with_size": 0.592,
    "with_sale": 0.0,
-   "partial": true
+   "partial": true,
+   "state": "MN"
   },
   {
    "name": "Dakota",
@@ -538,7 +542,543 @@
    ],
    "homes": 128487,
    "with_size": 0.973,
-   "with_sale": 0.671
+   "with_sale": 0.671,
+   "state": "MN"
+  },
+  {
+   "name": "Franklin",
+   "slug": "franklin-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Bexley",
+     "file": "bexley.json",
+     "homes": 3957
+    },
+    {
+     "name": "Blendon Township",
+     "file": "blendon-township.json",
+     "homes": 3426
+    },
+    {
+     "name": "Brown Township",
+     "file": "brown-township.json",
+     "homes": 826
+    },
+    {
+     "name": "Clinton Township",
+     "file": "clinton-township.json",
+     "homes": 1399
+    },
+    {
+     "name": "Cols-Prairie Township",
+     "file": "cols-prairie-township.json",
+     "homes": 6
+    },
+    {
+     "name": "Cols-Sharon Township",
+     "file": "cols-sharon-township.json",
+     "homes": 22
+    },
+    {
+     "name": "Columbus",
+     "file": "columbus.json",
+     "homes": 224
+    },
+    {
+     "name": "Columbus (43004)",
+     "file": "columbus-43004.json",
+     "homes": 947
+    },
+    {
+     "name": "Columbus (43016)",
+     "file": "columbus-43016.json",
+     "homes": 2179
+    },
+    {
+     "name": "Columbus (43017)",
+     "file": "columbus-43017.json",
+     "homes": 69
+    },
+    {
+     "name": "Columbus (43026)",
+     "file": "columbus-43026.json",
+     "homes": 603
+    },
+    {
+     "name": "Columbus (43054)",
+     "file": "columbus-43054.json",
+     "homes": 1762
+    },
+    {
+     "name": "Columbus (43065)",
+     "file": "columbus-43065.json",
+     "homes": 52
+    },
+    {
+     "name": "Columbus (43068)",
+     "file": "columbus-43068.json",
+     "homes": 327
+    },
+    {
+     "name": "Columbus (43081)",
+     "file": "columbus-43081.json",
+     "homes": 3254
+    },
+    {
+     "name": "Columbus (43085)",
+     "file": "columbus-43085.json",
+     "homes": 73
+    },
+    {
+     "name": "Columbus (43110)",
+     "file": "columbus-43110.json",
+     "homes": 2094
+    },
+    {
+     "name": "Columbus (43119)",
+     "file": "columbus-43119.json",
+     "homes": 1432
+    },
+    {
+     "name": "Columbus (43123)",
+     "file": "columbus-43123.json",
+     "homes": 1217
+    },
+    {
+     "name": "Columbus (43125)",
+     "file": "columbus-43125.json",
+     "homes": 160
+    },
+    {
+     "name": "Columbus (43201)",
+     "file": "columbus-43201.json",
+     "homes": 4022
+    },
+    {
+     "name": "Columbus (43202)",
+     "file": "columbus-43202.json",
+     "homes": 3553
+    },
+    {
+     "name": "Columbus (43203)",
+     "file": "columbus-43203.json",
+     "homes": 1755
+    },
+    {
+     "name": "Columbus (43204)",
+     "file": "columbus-43204.json",
+     "homes": 9438
+    },
+    {
+     "name": "Columbus (43205)",
+     "file": "columbus-43205.json",
+     "homes": 2831
+    },
+    {
+     "name": "Columbus (43206)",
+     "file": "columbus-43206.json",
+     "homes": 7215
+    },
+    {
+     "name": "Columbus (43207)",
+     "file": "columbus-43207.json",
+     "homes": 9237
+    },
+    {
+     "name": "Columbus (43209)",
+     "file": "columbus-43209.json",
+     "homes": 3704
+    },
+    {
+     "name": "Columbus (43211)",
+     "file": "columbus-43211.json",
+     "homes": 7069
+    },
+    {
+     "name": "Columbus (43212)",
+     "file": "columbus-43212.json",
+     "homes": 891
+    },
+    {
+     "name": "Columbus (43213)",
+     "file": "columbus-43213.json",
+     "homes": 3192
+    },
+    {
+     "name": "Columbus (43214)",
+     "file": "columbus-43214.json",
+     "homes": 8360
+    },
+    {
+     "name": "Columbus (43215)",
+     "file": "columbus-43215.json",
+     "homes": 2924
+    },
+    {
+     "name": "Columbus (43219)",
+     "file": "columbus-43219.json",
+     "homes": 6652
+    },
+    {
+     "name": "Columbus (43220)",
+     "file": "columbus-43220.json",
+     "homes": 2782
+    },
+    {
+     "name": "Columbus (43221)",
+     "file": "columbus-43221.json",
+     "homes": 1048
+    },
+    {
+     "name": "Columbus (43222)",
+     "file": "columbus-43222.json",
+     "homes": 959
+    },
+    {
+     "name": "Columbus (43223)",
+     "file": "columbus-43223.json",
+     "homes": 3602
+    },
+    {
+     "name": "Columbus (43224)",
+     "file": "columbus-43224.json",
+     "homes": 9323
+    },
+    {
+     "name": "Columbus (43227)",
+     "file": "columbus-43227.json",
+     "homes": 6610
+    },
+    {
+     "name": "Columbus (43228)",
+     "file": "columbus-43228.json",
+     "homes": 1551
+    },
+    {
+     "name": "Columbus (43229)",
+     "file": "columbus-43229.json",
+     "homes": 9190
+    },
+    {
+     "name": "Columbus (43230)",
+     "file": "columbus-43230.json",
+     "homes": 1656
+    },
+    {
+     "name": "Columbus (43231)",
+     "file": "columbus-43231.json",
+     "homes": 1336
+    },
+    {
+     "name": "Columbus (43232)",
+     "file": "columbus-43232.json",
+     "homes": 5527
+    },
+    {
+     "name": "Columbus (43235)",
+     "file": "columbus-43235.json",
+     "homes": 2163
+    },
+    {
+     "name": "Columbus-Canal Winchester Lsd",
+     "file": "columbus-canal-winchester-lsd.json",
+     "homes": 1954
+    },
+    {
+     "name": "Columbus-Clinton Township",
+     "file": "columbus-clinton-township.json",
+     "homes": 5
+    },
+    {
+     "name": "Columbus-Dublin Csd",
+     "file": "columbus-dublin-csd.json",
+     "homes": 7988
+    },
+    {
+     "name": "Columbus-Franklin Township",
+     "file": "columbus-franklin-township.json",
+     "homes": 4
+    },
+    {
+     "name": "Columbus-Gahanna Jefferson Csd",
+     "file": "columbus-gahanna-jefferson-csd.json",
+     "homes": 1371
+    },
+    {
+     "name": "Columbus-Groveport Madison Lsd",
+     "file": "columbus-groveport-madison-lsd.json",
+     "homes": 5643
+    },
+    {
+     "name": "Columbus-Hamilton Lsd",
+     "file": "columbus-hamilton-lsd.json",
+     "homes": 1279
+    },
+    {
+     "name": "Columbus-Hamilton Township",
+     "file": "columbus-hamilton-township.json",
+     "homes": 580
+    },
+    {
+     "name": "Columbus-Hilliard Csd",
+     "file": "columbus-hilliard-csd.json",
+     "homes": 11826
+    },
+    {
+     "name": "Columbus-Jackson Township",
+     "file": "columbus-jackson-township.json",
+     "homes": 267
+    },
+    {
+     "name": "Columbus-Jefeferson Township",
+     "file": "columbus-jefeferson-township.json",
+     "homes": 49
+    },
+    {
+     "name": "Columbus-Licking Hgts Lsd",
+     "file": "columbus-licking-hgts-lsd.json",
+     "homes": 2962
+    },
+    {
+     "name": "Columbus-Madison Township",
+     "file": "columbus-madison-township.json",
+     "homes": 80
+    },
+    {
+     "name": "Columbus-Mifflin Township",
+     "file": "columbus-mifflin-township.json",
+     "homes": 5
+    },
+    {
+     "name": "Columbus-Norwich Township",
+     "file": "columbus-norwich-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Columbus-Olentangy Lsd",
+     "file": "columbus-olentangy-lsd.json",
+     "homes": 10
+    },
+    {
+     "name": "Columbus-Pickerington Lsd",
+     "file": "columbus-pickerington-lsd.json",
+     "homes": 79
+    },
+    {
+     "name": "Columbus-Plain Lsd",
+     "file": "columbus-plain-lsd.json",
+     "homes": 2113
+    },
+    {
+     "name": "Columbus-Pleasant Township",
+     "file": "columbus-pleasant-township.json",
+     "homes": 8
+    },
+    {
+     "name": "Columbus-Pleasanttwp-Southwester",
+     "file": "columbus-pleasanttwp-southwester.json",
+     "homes": 1
+    },
+    {
+     "name": "Columbus-Reynoldsburg Csd",
+     "file": "columbus-reynoldsburg-csd.json",
+     "homes": 1028
+    },
+    {
+     "name": "Columbus-Southwestern Csd",
+     "file": "columbus-southwestern-csd.json",
+     "homes": 13997
+    },
+    {
+     "name": "Columbus-Truro Township",
+     "file": "columbus-truro-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Columbus-Upper Arlington",
+     "file": "columbus-upper-arlington.json",
+     "homes": 148
+    },
+    {
+     "name": "Columbus-Westerville Csd",
+     "file": "columbus-westerville-csd.json",
+     "homes": 7944
+    },
+    {
+     "name": "Columbus-Worthington Csd",
+     "file": "columbus-worthington-csd.json",
+     "homes": 11299
+    },
+    {
+     "name": "Dublin-Wash Township",
+     "file": "dublin-wash-township.json",
+     "homes": 11802
+    },
+    {
+     "name": "Franklin Township",
+     "file": "franklin-township.json",
+     "homes": 2716
+    },
+    {
+     "name": "Gahanna-Gahanna Jefferson",
+     "file": "gahanna-gahanna-jefferson.json",
+     "homes": 10894
+    },
+    {
+     "name": "Gahanna-Jeff Township",
+     "file": "gahanna-jeff-township.json",
+     "homes": 86
+    },
+    {
+     "name": "Grandview Heights",
+     "file": "grandview-heights.json",
+     "homes": 2332
+    },
+    {
+     "name": "Grove City",
+     "file": "grove-city.json",
+     "homes": 14076
+    },
+    {
+     "name": "Grove City-Pleasant Township",
+     "file": "grove-city-pleasant-township.json",
+     "homes": 2
+    },
+    {
+     "name": "Hamilton Township",
+     "file": "hamilton-township.json",
+     "homes": 2975
+    },
+    {
+     "name": "Hilliard",
+     "file": "hilliard.json",
+     "homes": 9702
+    },
+    {
+     "name": "Hilliard-Brown Township",
+     "file": "hilliard-brown-township.json",
+     "homes": 891
+    },
+    {
+     "name": "Hilliard-Norw Township",
+     "file": "hilliard-norw-township.json",
+     "homes": 28
+    },
+    {
+     "name": "Jackson Township",
+     "file": "jackson-township.json",
+     "homes": 1827
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 5457
+    },
+    {
+     "name": "Madison Township",
+     "file": "madison-township.json",
+     "homes": 9250
+    },
+    {
+     "name": "Marble Cliff",
+     "file": "marble-cliff.json",
+     "homes": 188
+    },
+    {
+     "name": "Mifflin Township",
+     "file": "mifflin-township.json",
+     "homes": 1032
+    },
+    {
+     "name": "Norwich Township",
+     "file": "norwich-township.json",
+     "homes": 2006
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 1619
+    },
+    {
+     "name": "Plain Township",
+     "file": "plain-township.json",
+     "homes": 4054
+    },
+    {
+     "name": "Pleasant Township",
+     "file": "pleasant-township.json",
+     "homes": 2198
+    },
+    {
+     "name": "Prairie Township",
+     "file": "prairie-township.json",
+     "homes": 5736
+    },
+    {
+     "name": "Reynoldsburg",
+     "file": "reynoldsburg.json",
+     "homes": 7648
+    },
+    {
+     "name": "Reynoldsburg-Jeff Township",
+     "file": "reynoldsburg-jeff-township.json",
+     "homes": 288
+    },
+    {
+     "name": "Reynoldsburg-Truro Township",
+     "file": "reynoldsburg-truro-township.json",
+     "homes": 61
+    },
+    {
+     "name": "Sharon Township",
+     "file": "sharon-township.json",
+     "homes": 1050
+    },
+    {
+     "name": "Truro Township",
+     "file": "truro-township.json",
+     "homes": 459
+    },
+    {
+     "name": "Upper Arlington",
+     "file": "upper-arlington.json",
+     "homes": 12449
+    },
+    {
+     "name": "Upper Arlington-Dublin",
+     "file": "upper-arlington-dublin.json",
+     "homes": 1
+    },
+    {
+     "name": "Valleyview",
+     "file": "valleyview.json",
+     "homes": 258
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 230
+    },
+    {
+     "name": "Westerville",
+     "file": "westerville.json",
+     "homes": 9443
+    },
+    {
+     "name": "Whitehall",
+     "file": "whitehall.json",
+     "homes": 4229
+    },
+    {
+     "name": "Worthington",
+     "file": "worthington.json",
+     "homes": 5130
+    }
+   ],
+   "homes": 345754,
+   "with_size": 0.987,
+   "with_sale": 0.722
   },
   {
    "name": "Goodhue",
@@ -642,7 +1182,8 @@
    ],
    "homes": 15205,
    "with_size": 0.999,
-   "with_sale": 0.47
+   "with_sale": 0.47,
+   "state": "MN"
   },
   {
    "name": "Hennepin",
@@ -657,7 +1198,8 @@
    "homes": 369184,
    "with_size": 0.206,
    "with_sale": 0.931,
-   "partial": true
+   "partial": true,
+   "state": "MN"
   },
   {
    "name": "Isanti",
@@ -741,7 +1283,8 @@
    ],
    "homes": 13982,
    "with_size": 0.881,
-   "with_sale": 0.755
+   "with_sale": 0.755,
+   "state": "MN"
   },
   {
    "name": "Ramsey",
@@ -840,7 +1383,8 @@
    ],
    "homes": 146900,
    "with_size": 0.99,
-   "with_sale": 0.775
+   "with_sale": 0.775,
+   "state": "MN"
   },
   {
    "name": "Scott",
@@ -939,7 +1483,8 @@
    ],
    "homes": 51070,
    "with_size": 0.96,
-   "with_sale": 0.908
+   "with_sale": 0.908,
+   "state": "MN"
   },
   {
    "name": "St. Louis",
@@ -1193,7 +1738,8 @@
    ],
    "homes": 83988,
    "with_size": 0.879,
-   "with_sale": 0.729
+   "with_sale": 0.729,
+   "state": "MN"
   },
   {
    "name": "Stearns",
@@ -1526,7 +2072,8 @@
    "except": [
     "Saint Cloud"
    ],
-   "size_note": "Stearns County publishes each home's first-floor area and number of stories. Sizes here are first floor times stories, so they can differ a little from the county's record card."
+   "size_note": "Stearns County publishes each home's first-floor area and number of stories. Sizes here are first floor times stories, so they can differ a little from the county's record card.",
+   "state": "MN"
   },
   {
    "name": "Steele",
@@ -1620,7 +2167,8 @@
    ],
    "homes": 11529,
    "with_size": 0.879,
-   "with_sale": 0.62
+   "with_sale": 0.62,
+   "state": "MN"
   },
   {
    "name": "Wabasha",
@@ -1769,7 +2317,8 @@
    ],
    "homes": 8431,
    "with_size": 0.934,
-   "with_sale": 0.223
+   "with_sale": 0.223,
+   "state": "MN"
   },
   {
    "name": "Washington",
@@ -1938,7 +2487,8 @@
    ],
    "homes": 97729,
    "with_size": 0.97,
-   "with_sale": 0.892
+   "with_sale": 0.892,
+   "state": "MN"
   }
  ],
  "skipped": [
