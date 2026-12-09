@@ -1,5 +1,5 @@
 name: screenshot
-# Temporary: phone screenshots of the checker with real map tiles (cloud sessions can't load map tiles).
+# Phone screenshots of the checker with real map tiles (cloud sessions cannot load map tiles). Edit mockups/shots/request.txt on a claude/* branch to run.
 on:
   push:
     branches: ["claude/**"]
