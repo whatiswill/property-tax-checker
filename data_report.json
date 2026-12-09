@@ -1790,5 +1790,29 @@
   ],
   "with_sale": 0.487,
   "with_size": 1.0
+ },
+ "wood-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.57,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.02
+  },
+  "homes": 35830,
+  "rows": 35872,
+  "source": "Wood County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    35872
+   ]
+  ],
+  "with_sale": 0.572,
+  "with_size": 1.0
  }
 }

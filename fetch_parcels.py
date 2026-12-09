@@ -1614,6 +1614,7 @@ def fetch_received_governmax(name: str):
 
 
 STANDALONE["Williams OH"] = fetch_received_governmax("Williams OH")
+STANDALONE["Wood OH"] = fetch_received_governmax("Wood OH")  # tables the auditor emailed; owner columns removed before saving
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
