@@ -7,7 +7,7 @@ service's query endpoint, one county at a time, with only a rough parcel centre 
 one JSON-lines file per county. No owner names are requested.
 
     python fetch_parcels.py --out raw            # every county in the service
-    python fetch_parcels.py --out raw --counties Dakota,Clay,Becker,Stearns
+    python fetch_parcels.py --out raw --counties Dakota,Clay,Becker,Stearns,Isanti
 """
 from __future__ import annotations
 
@@ -220,15 +220,19 @@ STEARNS = "https://gis.stearnscountymn.gov/arcgis/rest/services/DataFi/DataFi_Ta
 STEARNS_TYPES = {"SINGLE FAMILY", "SINGLE FAMILY AGRICULTURAL", "SEASONAL REC"}
 
 
-def table_rows(url: str, fields: list[str], where: str = "1=1", oid: str = "OBJECTID", page: int = 2000):
-    """Every row of a public ArcGIS table, paged by object id (works where offsets are not supported)."""
+def table_rows(url: str, fields: list[str], where: str = "1=1", oid: str = "OBJECTID", page: int = 2000, geom: bool = False):
+    """Every row of a public ArcGIS table, paged by object id (works where offsets are not supported).
+    With geom, each row also carries "_pt": the rough middle of its parcel as (lon, lat)."""
     last = -1
+    shape = {"returnGeometry": "true", "outSR": 4326, "geometryPrecision": 5, "maxAllowableOffset": 0.001} if geom \
+        else {"returnGeometry": "false"}
     while True:
         data = get_json(url + "/query", {"where": f"({where}) AND {oid} > {last}", "outFields": ",".join(fields + [oid]),
-                                         "returnGeometry": "false", "orderByFields": oid,
-                                         "resultRecordCount": page, "f": "json"})
+                                         "orderByFields": oid, "resultRecordCount": page, "f": "json", **shape})
         feats = data.get("features", [])
         for f in feats:
+            if geom:
+                f["attributes"]["_pt"] = center(f.get("geometry"))
             yield f["attributes"]
         if not feats:
             return
@@ -298,6 +302,131 @@ def fetch_stearns(fh) -> int:
     return len(rows)
 
 
+ISANTI = "https://wfs.schneidercorp.com/arcgis/rest/services/IsantiCountyMN_WFS/MapServer/0"
+STEELE = "https://gis.steele.mn/server/rest/services/Tax_Parcel_Sales/MapServer/0"
+
+
+def us_date(text) -> str | None:
+    """'10/27/2014' -> '2014-10-27'."""
+    from datetime import datetime
+    try:
+        return datetime.strptime(str(text or "").split(" ")[0], "%m/%d/%Y").date().isoformat()
+    except ValueError:
+        return None
+
+
+def isanti_rows(rows) -> list[dict]:
+    """Isanti County's public parcel layer carries the assessor's home size, year built and last sale."""
+    out = []
+    for r in rows:
+        size, when, price = int(r.get("FIN_SQ_FT") or 0), us_date(r.get("SALE_DATE")), int(r.get("SALE_VALUE") or 0)
+        if size > 0 and r.get("PIN"):
+            out.append({"PIN": r["PIN"], "FIN_SQ_FT": size, "YEAR_BUILT": r.get("YEAR_BUILT"),
+                        "SALE_DATE": when if price > 0 else None, "SALE_VALUE": price if when and price > 0 else None,
+                        "CTU_NAME": str(r.get("City") or "").strip().title() or None,
+                        "ADDR": " ".join(str(r.get("PropertyAddress") or "").split()) or None})
+    return out
+
+
+def steele_rows(rows) -> list[dict]:
+    """Steele County publishes home size only on its sales layer: one row per sale, each carrying the
+    home's current size and year built. So a home appears here once it has changed hands at least once.
+    Size comes from the newest row; the sale shown is the newest one the county did not reject."""
+    from datetime import datetime, timezone
+    best: dict[str, dict] = {}
+    for r in sorted(rows, key=lambda r: r.get("SALE_DATE") or 0):
+        pin = r.get("PIN")
+        if not pin:
+            continue
+        h = best.setdefault(pin, {"PIN": pin, "FIN_SQ_FT": 0, "YEAR_BUILT": None, "SALE_DATE": None, "SALE_VALUE": None, "ADDR": None})
+        size = int(r.get("TOTAL_LIVING_AREA") or 0)
+        if size > 0:
+            h["FIN_SQ_FT"], h["YEAR_BUILT"] = size, r.get("YEARBUILT")
+        if " ".join(str(r.get("PROPERTY_ADDRESS") or "").split()):
+            h["ADDR"] = " ".join(str(r["PROPERTY_ADDRESS"]).split())
+        price = int(r.get("ADJUSTED_SALE_AMOUNT") or 0)
+        if price > 0 and r.get("SALE_DATE") and not str(r.get("COUNTY_REJECT_CODE") or "").strip():
+            h["SALE_DATE"] = datetime.fromtimestamp(r["SALE_DATE"] / 1000, timezone.utc).date().isoformat()
+            h["SALE_VALUE"] = price
+    return [h for h in best.values() if h["FIN_SQ_FT"] > 0]
+
+
+def fetch_layer(fh, url: str, fields: list[str], where: str, shape) -> int:
+    meta = get_json(url, {"f": "json"})
+    oid = meta.get("objectIdField") or next(
+        (f["name"] for f in meta.get("fields", []) if f.get("type") == "esriFieldTypeOID"), "OBJECTID")
+    rows = shape(table_rows(url, fields, where, oid))
+    for row in rows:
+        fh.write(json.dumps(row) + "\n")
+    return len(rows)
+
+
+# Counties whose own public layer fills in home size, joined to the state rows by parcel number.
+COUNTY_LAYERS = {
+    "Isanti": (ISANTI, ["PIN", "FIN_SQ_FT", "YEAR_BUILT", "SALE_DATE", "SALE_VALUE", "City", "PropertyAddress"],
+               "FIN_SQ_FT > 0", isanti_rows),
+    "Steele": (STEELE, ["PIN", "SALE_DATE", "ADJUSTED_SALE_AMOUNT", "COUNTY_REJECT_CODE", "YEARBUILT",
+                        "TOTAL_LIVING_AREA", "PROPERTY_ADDRESS"], "1=1", steele_rows),
+}
+
+
+GOODHUE_PARCELS = "https://maps.co.goodhue.mn.us/server/rest/services/CountyDataGC/ParcelsAGOL/MapServer/0"
+GOODHUE_APPRAISAL = ("https://services8.arcgis.com/81iGvYZfKpMfrgYJ/arcgis/rest/services/"
+                     "Soft_Parcels_City_of_RedWing_WFL1/FeatureServer/14")
+
+
+def goodhue_rows(parcels, appraisal) -> list[dict]:
+    """Goodhue County is not in the state parcel file. Its own parcel layer gives each address and
+    location; the county appraisal table (published through the City of Red Wing's map) gives value,
+    class, home size and year built. Rows come out in the state file's field names.
+    A parcel with two houses is left out. Owner names are never read."""
+    from datetime import datetime
+    homes: dict[str, list] = {}
+    for r in appraisal:
+        if int(r.get("LIVE_SQ_FT") or 0) > 0:
+            homes.setdefault(pin_text(r.get("APPRCL")), []).append(r)
+    out = []
+    for p in parcels:
+        a = homes.get(pin_text(p.get("PIN")), [])
+        if len(a) != 1 or not str(p.get("C0HSENO1") or "").strip():
+            continue
+        a = a[0]
+        try:
+            when = datetime.strptime(str(p.get("C0SALEDT") or "").title(), "%d-%b-%Y").date().isoformat()
+        except ValueError:
+            when = None
+        price = int(p.get("C0SALPRC") or 0)
+        pt = p.get("_pt") or (None, None)
+        stories = a.get("STORIES") or 0
+        out.append({"COUNTY_PIN": pin_text(p["PIN"]), "ANUMBER": str(p["C0HSENO1"]).strip(), "ST_NAME": p.get("C0STRNM"),
+                    "ST_POS_TYP": p.get("C0STRTP"), "ST_POS_DIR": p.get("C0STRDIR"),
+                    "CTU_NAME": str(p.get("C0CITY") or "").strip().title(), "ZIP": p.get("C0ZIP"), "CO_NAME": "Goodhue",
+                    "EMV_TOTAL": a.get("ESTTOTVAL"), "FIN_SQ_FT": a.get("LIVE_SQ_FT"), "YEAR_BUILT": a.get("YR_BUILT"),
+                    "USECLASS1": a.get("TPCLS1_DSC"), "DWELL_TYPE": f"{stories:g} story" if stories else None,
+                    "SALE_DATE": when if price > 0 else None, "SALE_VALUE": price if when and price > 0 else None,
+                    "LON": pt[0], "LAT": pt[1]})
+    return out
+
+
+def pin_text(value) -> str:
+    return re.sub(r"\.0$", "", str(value if value is not None else "")).strip()
+
+
+def fetch_goodhue(out: Path) -> int:
+    rows = goodhue_rows(
+        table_rows(GOODHUE_PARCELS, ["PIN", "C0HSENO1", "C0STRNM", "C0STRTP", "C0STRDIR", "C0CITY", "C0ZIP", "C0SALEDT", "C0SALPRC"],
+                   "C0HSENO1 IS NOT NULL", geom=True),
+        table_rows(GOODHUE_APPRAISAL, ["APPRCL", "LIVE_SQ_FT", "YR_BUILT", "ESTTOTVAL", "TPCLS1_DSC", "STORIES"], "LIVE_SQ_FT > 0"))
+    with out.open("w") as fh:
+        for row in rows:
+            fh.write(json.dumps(row) + "\n")
+    return len(rows)
+
+
+# Counties that are not in the state parcel file at all: their rows come whole from local sources.
+STANDALONE = {"Goodhue": fetch_goodhue}
+
+
 def file_stem(county: str) -> str:
     return county.lower().replace(" ", "-")
 
@@ -312,11 +441,12 @@ def main() -> None:
     fields = field_map(args.service)
     missing = [w for w in WANT if w not in fields]
     print("Fields missing from service:", missing or "none")
-    names = counties(args.service, fields["CO_NAME"]) if args.counties == "all" else \
+    names = sorted(set(counties(args.service, fields["CO_NAME"])) | set(STANDALONE)) if args.counties == "all" else \
         [c.strip() for c in args.counties.split(",") if c.strip()]
     print(f"{len(names)} counties:", ", ".join(names))
     for c in names:
-        n = fetch_county(args.service, fields, c, args.out / f"{file_stem(c)}.jsonl")
+        dest = args.out / f"{file_stem(c)}.jsonl"
+        n = STANDALONE[c](dest) if c in STANDALONE else fetch_county(args.service, fields, c, dest)
         print(f"{c}: {n} parcels")
         if c in EXTRAS:
             (args.out / "extra").mkdir(exist_ok=True)
@@ -327,6 +457,10 @@ def main() -> None:
             (args.out / "extra").mkdir(exist_ok=True)
             with (args.out / "extra" / "becker.jsonl").open("w") as fh:
                 print(f"  Becker County parcel database: {fetch_becker(fh)} houses")
+        if c in COUNTY_LAYERS:
+            (args.out / "extra").mkdir(exist_ok=True)
+            with (args.out / "extra" / f"{file_stem(c)}.jsonl").open("w") as fh:
+                print(f"  {c} County's own parcel layer: {fetch_layer(fh, *COUNTY_LAYERS[c])} houses")
         if c == "Stearns":
             (args.out / "extra").mkdir(exist_ok=True)
             with (args.out / "extra" / "stearns.jsonl").open("w") as fh:
