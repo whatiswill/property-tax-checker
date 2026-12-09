@@ -7,7 +7,20 @@ import base64, glob, json, os, sys, urllib.request, urllib.error
 
 KEY = os.environ.get("GEMINI_API_KEY", "")
 BASE = "https://generativelanguage.googleapis.com/v1beta"
-MODELS = ["gemini-3-pro", "gemini-3-pro-preview", "gemini-2.5-pro", "gemini-3-flash", "gemini-2.5-flash"]
+MODELS = ["gemini-3.1-pro-preview", "gemini-3.8-flash"]
+
+
+def listed():
+    """Text models this key can use, newest pro models first."""
+    try:
+        req = urllib.request.Request(f"{BASE}/models?pageSize=200", headers={"x-goog-api-key": KEY})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            ms = json.loads(r.read()).get("models", [])
+    except Exception:
+        return []
+    names = [m["name"].split("/", 1)[1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])
+             and "gemini" in m["name"] and not any(x in m["name"] for x in ("image", "tts", "audio", "embedding", "live", "banana"))]
+    return sorted(names, key=lambda n: ("pro" not in n, "lite" in n, n), reverse=False)
 
 
 def ask(model, parts):
@@ -33,7 +46,7 @@ def main(folder):
         parts.append({"inline_data": {"mime_type": "image/png" if f.endswith(".png") else "image/jpeg",
                                       "data": base64.b64encode(open(f, "rb").read()).decode()}})
     notes = []
-    for m in MODELS:
+    for m in MODELS + [n for n in listed() if n not in MODELS][:6]:
         text, why = ask(m, parts)
         if text:
             open(out, "w").write(f"<!-- model: {m} -->\n{text}\n"); print(f"review from {m}"); return
