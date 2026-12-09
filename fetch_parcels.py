@@ -1068,9 +1068,11 @@ def zip_xlsx(z, member: str, want: list[str]):
     name = next(n for n in z.namelist() if n.lower() == member.lower())
     rows = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True).worksheets[0].iter_rows(values_only=True)
     header = [str(h or "").strip() for h in next(rows)]
-    keep = [(header.index(w), w) for w in want]
+    keep = [(header.index(w) if w in header else -1, w) for w in want]
+    if any(i < 0 for i, _ in keep):
+        print(f"  {name}: no column {[w for i, w in keep if i < 0]}; has {header[:40]}")
     for row in rows:
-        yield {w: row[i] if i < len(row) else None for i, w in keep}
+        yield {w: row[i] if 0 <= i < len(row) else None for i, w in keep}
 
 
 def slash_date(text) -> str | None:
@@ -1116,6 +1118,10 @@ def district_place(county: str, text) -> str:
     return DISTRICT_PLACES.get(county, {}).get(str(text or "").split("-")[0].strip(), "")
 
 
+# The state's map layer leaves the two-digit district off the front of Shelby's parcel numbers.
+POINT_SKIP = {"Shelby": 2}
+
+
 def shared_rows(county: str, parcels, dwellings, points, locations=(), places=None):
     """locations (the full export's address table) fills in homes whose short-file address has no city;
     places (parcel -> township or village, from the taxing district) names the place where neither file does."""
@@ -1149,7 +1155,8 @@ def shared_rows(county: str, parcels, dwellings, points, locations=(), places=No
         when, price = slash_date(p.get("Date Conveyed")), dollars(p.get("Consideration"))
         sale = (when, price) if when and price > 1000 and str(p.get("Valid Sale")).lower() == "true" else None
         row = download_row(county, p.get("Parcel Number") or pin, *addr,
-                           p.get("Land Use Code"), p.get("Appraised Total 100"), b[0], b[1], sale, points.get(pin_key(pin)))
+                           p.get("Land Use Code"), p.get("Appraised Total 100"), b[0], b[1], sale,
+                           points.get(pin_key(pin)) or points.get(pin_key(pin[POINT_SKIP.get(county, 0):])))
         if row:
             seen["kept"] += 1
             row["TOTAL_TAX"] = float(p.get("Current Tax") or 0)
@@ -1243,7 +1250,7 @@ SHARED_XML = {
 
 def latest_year(rows):
     """The export repeats each parcel for several tax years: keep each parcel's newest year only."""
-    rows = list(rows)
+    rows = [{**r, "Parcel Number U": str(r.get("Parcel Number U") or "").strip()} for r in rows]
     newest: dict[str, int] = {}
     for r in rows:
         newest[r["Parcel Number U"]] = max(newest.get(r["Parcel Number U"], 0), dollars(r.get("Tax Year")))
@@ -1274,22 +1281,24 @@ def fetch_xml_oh(name: str):
         short_url, full_url = SHARED_XML[name]
         points = ohio_points(county)
         full = open_zip(full_url)
-        print(f"  {county} files: {[n for n in full.namelist() if n.startswith('Parcel') or not n.endswith('.xml')][:60]}")
-        dwellings = latest_year(zip_xml(full, "Parcel Dwelling.xml", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"]))
-        locations = latest_year(zip_xml(full, "Parcel Location.xml", ["Parcel Number U", "Tax Year", "Principal", "Number", "PreDirection",
-                                                                        "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
+        # Most counties post the full export as XML files; Ottawa posts the same tables as spreadsheets.
+        as_xml = any(n.lower() == "parcel dwelling.xml" for n in full.namelist())
+
+        def table(member, want):
+            return zip_xml(full, member + ".xml", want) if as_xml else zip_xlsx(full, member + ".xlsx", want)
+        dwellings = latest_year(table("Parcel Dwelling", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"]))
+        locations = latest_year(table("Parcel Location", ["Parcel Number U", "Tax Year", "Principal", "Number", "PreDirection",
+                                                          "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         # Only the parcel number, year and taxing district are read from the parcel table; its owner columns never are.
         places = {}
         if county in DISTRICT_PLACES:
-            districts = latest_year(zip_xml(full, "Parcel.xml", ["Parcel Number U", "Tax Year", "District"]))
+            districts = latest_year(table("Parcel", ["Parcel Number U", "Tax Year", "District"]))
             places = {d["Parcel Number U"]: district_place(county, d.get("District")) for d in districts}
             missed = Counter(d.get("District") for d in districts if not places[d["Parcel Number U"]])
             print(f"  {county}: districts with no place name: {dict(missed)}")
-        print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings, {len(locations)} addresses")
+        print(f"  {county}: {len(points)} map points, {len(dwellings)} dwellings, {len(locations)} addresses")
         short = open_zip(short_url)
-        print(f"  {county} short files: {short.namelist()[:20]}")
         sheet = next(n for n in short.namelist() if n.lower().endswith(".xlsx") and "layout" not in n.lower())
-        print(f"  {county} short sample: {list(zip_xlsx(short, sheet, ['Parcel Number U', 'Land Use Code', 'Appraised Total 100', 'Current Tax', 'Location Address', 'Location City State Zip']))[2000:2002]}")
         parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
                                           "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
         return write_rows(out, shared_rows(county, parcels, dwellings, points, locations, places))
