@@ -7,7 +7,7 @@ service's query endpoint, one county at a time, with only a rough parcel centre 
 one JSON-lines file per county. No owner names are requested.
 
     python fetch_parcels.py --out raw            # every county in the service
-    python fetch_parcels.py --out raw --counties Dakota,Clay,Becker,Stearns
+    python fetch_parcels.py --out raw --counties Dakota,Clay,Becker,Stearns,Isanti
 """
 from __future__ import annotations
 
