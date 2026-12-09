@@ -1181,7 +1181,8 @@ def shared_rows(county: str, parcels, dwellings, points, locations=(), places=No
         sale = (when, price) if when and price > 1000 and str(p.get("Valid Sale")).lower() == "true" else None
         row = download_row(county, p.get("Parcel Number") or pin, *addr,
                            p.get("Land Use Code"), p.get("Appraised Total 100"), b[0], b[1], sale,
-                           points.get(pin_key(pin)) or points.get(pin_key(pin[POINT_SKIP.get(county, 0):])))
+                           points.get(pin_key(pin)) or points.get(pin_key(pin[POINT_SKIP.get(county, 0):])),
+                           p.get("Tax Year"))  # the short extract's own year, where the county's file has that column
         if row:
             seen["kept"] += 1
             row["TOTAL_TAX"] = float(p.get("Current Tax") or 0)
@@ -1199,7 +1200,7 @@ def fetch_shared_oh(name: str):
         locations = list(zip_xlsx(full, "Parcel Location.xlsx", ["Parcel Number U", "Principal", "Number", "PreDirection",
                                                                   "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
-                           ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
+                           ["Parcel Number", "Parcel Number U", "Tax Year", "Land Use Code", "Appraised Total 100", "Current Tax",
                             "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
         return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
     return run
@@ -1245,7 +1246,7 @@ def fetch_database_oh(name: str):
         dwellings, locations = database_tables(f"https://{host}/api/Document/Public%20RecordsSqlite.zip")
         print(f"  {county}: {len(dwellings)} dwelling rows, {len(locations)} address rows; principal sample {[a['Principal'] for a in locations[:3]]}")
         parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
-                           ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
+                           ["Parcel Number", "Parcel Number U", "Tax Year", "Land Use Code", "Appraised Total 100", "Current Tax",
                             "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
         return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
     return run
@@ -1346,7 +1347,7 @@ def fetch_xml_oh(name: str):
               f"({sum(1 for a in locations if a.get('City'))} with a city)")
         short = first_zip(short_url)
         sheet = next(n for n in short.namelist() if n.lower().endswith(".xlsx") and "layout" not in n.lower())
-        parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
+        parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Tax Year", "Land Use Code", "Appraised Total 100", "Current Tax",
                                           "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
         return write_rows(out, shared_rows(county, parcels, dwellings, points, locations, places))
     return run
