@@ -6,7 +6,7 @@ const {chromium}=require('playwright');
     await p.goto('http://localhost:8765/');await p.waitForTimeout(1000);
     await p.fill('#addr',q);await p.waitForTimeout(1500);await p.click('#sug li[data-i="0"]');
     await p.waitForTimeout(6000);
-    const dot=p.locator('#map circle.c').nth(3);if(await dot.count())await dot.click();
+    const dot=p.locator('#map circle.c').nth(3);if(await dot.count())await dot.dispatchEvent("click");
     await p.waitForTimeout(500);
     await p.locator('.stripbox').screenshot({path:`mockups/shots/${name}-map.png`});
     await p.close();
