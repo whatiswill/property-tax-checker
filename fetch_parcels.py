@@ -1056,12 +1056,7 @@ STANDALONE.update({"Summit OH": fetch_summit_oh, "Stark OH": fetch_stark_oh})
 
 
 # ---- Ohio auditor sites that post the same two download files (same layout in every county) -------------------
-SHARED_DOWNLOADS = {
-    "Logan OH": "realestate.logancountyohio.gov",
-    "Ottawa OH": "auditor.co.ottawa.oh.us",
-    "Erie OH": "auditor.eriecounty.oh.gov",
-    "Muskingum OH": "www.muskingumcountyauditor.org",
-}
+SHARED_DOWNLOADS: dict[str, str] = {}
 
 
 def zip_xlsx(z, member: str, want: list[str]):
@@ -1071,9 +1066,11 @@ def zip_xlsx(z, member: str, want: list[str]):
     name = next(n for n in z.namelist() if n.lower() == member.lower())
     rows = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True).worksheets[0].iter_rows(values_only=True)
     header = [str(h or "").strip() for h in next(rows)]
-    keep = [(header.index(w), w) for w in want]
+    keep = [(header.index(w) if w in header else -1, w) for w in want]
+    if any(i < 0 for i, _ in keep):
+        print(f"  {name}: no column {[w for i, w in keep if i < 0]}; has {header[:40]}")
     for row in rows:
-        yield {w: row[i] if i < len(row) else None for i, w in keep}
+        yield {w: row[i] if 0 <= i < len(row) else None for i, w in keep}
 
 
 def slash_date(text) -> str | None:
@@ -1082,16 +1079,68 @@ def slash_date(text) -> str | None:
     return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m and int(m.group(3)) > 1950 else None
 
 
-def shared_rows(county: str, parcels, dwellings, points, locations=()):
-    """locations (the full export's address table) fills in homes whose short-file address has no city."""
+# Brown, Logan, Fayette and Clinton give no city for a home, only its taxing district ('17-LAKE TWP BELLEFT CORP').
+# These tables turn each district number into the village, city or township it covers.
+def _spread(groups: dict[str, str]) -> dict[str, str]:
+    return {code: place for place, codes in groups.items() for code in codes.split()}
+
+
+DISTRICT_PLACES = {
+    "Brown": _spread({
+        "Byrd Township": "01 02", "Clark Township": "03 04 05", "Hamersville": "06", "Eagle Township": "07",
+        "Franklin Township": "08 09", "Georgetown": "33 45", "Green Township": "10", "Mount Orab": "11 30 44",
+        "Huntington Township": "12 13", "Aberdeen": "15", "Jackson Township": "16", "Jefferson Township": "17 48",
+        "Russellville": "18", "Lewis Township": "19 20 21", "Higginsport": "22", "Perry Township": "23 24 25 26 28",
+        "Fayetteville": "27", "Pike Township": "29", "Pleasant Township": "31 32 49", "Scott Township": "34 35 36",
+        "Sterling Township": "37 38", "Union Township": "39 40", "Ripley": "41", "Washington Township": "42 47",
+        "Sardinia": "43"}),
+    "Logan": _spread({
+        "Bloomfield Township": "01 02 03", "Bokescreek Township": "04 05", "Ridgeway": "06", "West Mansfield": "07 33",
+        "Harrison Township": "08 09 10", "Bellefontaine": "11 17 55 57 58 59 60 61", "Jefferson Township": "12",
+        "Valley Hi": "13 31", "Zanesfield": "14", "Lake Township": "15 16", "Liberty Township": "18 19",
+        "West Liberty": "20 56", "McArthur Township": "21 22 23", "Huntsville": "24", "Miami Township": "25",
+        "De Graff": "26 35", "Quincy": "27", "Monroe Township": "28 29 30", "Perry Township": "32",
+        "Pleasant Township": "34", "Richland Township": "36 37 38", "Belle Center": "39", "Rushcreek Township": "40 41",
+        "Rushsylvania": "42", "Stokes Township": "43 44 45 46", "Lakeview": "47", "Union Township": "48 49 50",
+        "Washington Township": "51", "Russells Point": "52", "Zane Township": "53 54"}),
+    "Fayette": _spread({
+        "Concord Township": "010 015", "Green Township": "020", "Jasper Township": "030", "Milledgeville": "040",
+        "Octa": "050 090", "Jefferson Township": "060 070", "Jeffersonville": "080", "Madison Township": "100 110",
+        "Marion Township": "120 125", "New Holland": "130", "Paint Township": "140 150", "Bloomingburg": "160",
+        "Perry Township": "170 180", "Union Township": "190", "Washington Court House": "210 215", "Wayne Township": "220"}),
+    "Clinton": _spread({
+        "Adams Township": "010 015", "Chester Township": "020 030 035", "Clark Township": "050 060 070", "Lynchburg": "065",
+        "Martinsville": "080", "Green Township": "090 100 110", "New Vienna": "120", "Jefferson Township": "130 140 150 160",
+        "Midland": "170", "Liberty Township": "180 190", "Port William": "200", "Marion Township": "210", "Blanchester": "220",
+        "Richland Township": "230 240", "Sabina": "250", "Union Township": "260 270 280", "Wilmington": "285 290",
+        "Vernon Township": "300", "Clarksville": "310", "Washington Township": "320 330", "Wayne Township": "340 345 350 355",
+        "Wilson Township": "360 370 380"}),
+}
+
+
+def district_place(county: str, text) -> str:
+    """The place a taxing district covers, for the counties listed above; blank for a district not in the table."""
+    return DISTRICT_PLACES.get(county, {}).get(str(text or "").split("-")[0].strip(), "")
+
+
+# The state's map layer leaves the two-digit district off the front of Shelby's parcel numbers.
+POINT_SKIP = {"Shelby": 2}
+
+
+def shared_rows(county: str, parcels, dwellings, points, locations=(), places=None):
+    """locations (the full export's address table) fills in homes whose short-file address has no city;
+    places (parcel -> township or village, from the taxing district) names the place where neither file does."""
+    places = places or {}
     bldg = one_building(({k: str(v if v is not None else "") for k, v in d.items()} for d in dwellings),
                         "Parcel Number U", "Living Area", "Year Built")
     where = {}
     for a in locations:
         num = str(a.get("Number") or "").strip()
-        if str(a.get("Principal")).upper() == "YES" and num.isdigit() and a.get("City"):
+        key = str(a.get("Parcel Number U") or "").strip()
+        city = a.get("City") or places.get(key)
+        if str(a.get("Principal")).upper() in ("YES", "TRUE", "1") and num.isdigit() and city:
             street = " ".join(str(a.get(k) or "").strip() for k in ("PreDirection", "Street", "StreetSuffix", "PostDirection"))
-            where[str(a.get("Parcel Number U") or "").strip()] = (num, street, a.get("City"), pin_text(a.get("ZipCode"))[:5])
+            where[key] = (num, street, city, pin_text(a.get("ZipCode"))[:5])
     seen = {"parcels": 0, "with a dwelling": 0, "with an address": 0, "kept": 0}
     for p in parcels:
         pin = str(p.get("Parcel Number U") or "").strip()
@@ -1103,13 +1152,16 @@ def shared_rows(county: str, parcels, dwellings, points, locations=()):
         m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(p.get("Location Address") or "").split()))
         c = re.match(r"(.+?)\s+OH\s+(\d{5})", " ".join(str(p.get("Location City State Zip") or "").split()))
         addr = (m.group(1), m.group(2), c.group(1), c.group(2)) if m and c else where.get(pin)
+        if not addr and m and places.get(pin):
+            addr = (m.group(1), m.group(2), places[pin], "")
         if not addr:
             continue
         seen["with an address"] += 1
         when, price = slash_date(p.get("Date Conveyed")), dollars(p.get("Consideration"))
         sale = (when, price) if when and price > 1000 and str(p.get("Valid Sale")).lower() == "true" else None
         row = download_row(county, p.get("Parcel Number") or pin, *addr,
-                           p.get("Land Use Code"), p.get("Appraised Total 100"), b[0], b[1], sale, points.get(pin_key(pin)))
+                           p.get("Land Use Code"), p.get("Appraised Total 100"), b[0], b[1], sale,
+                           points.get(pin_key(pin)) or points.get(pin_key(pin[POINT_SKIP.get(county, 0):])))
         if row:
             seen["kept"] += 1
             row["TOTAL_TAX"] = float(p.get("Current Tax") or 0)
@@ -1134,6 +1186,225 @@ def fetch_shared_oh(name: str):
 
 
 STANDALONE.update({name: fetch_shared_oh(name) for name in SHARED_DOWNLOADS})
+
+
+# Counties on the same system whose full export is posted as one database file instead of spreadsheets.
+SHARED_DATABASE = {"Lorain OH": "loraincountyauditor.gov"}
+
+
+def database_tables(url: str):
+    """Download the zipped database, and return (dwellings, locations) with the same headings the spreadsheets use.
+    Only the listed columns are read; the owner table is never opened."""
+    import shutil
+    import sqlite3
+    import tempfile
+    import zipfile
+    with tempfile.TemporaryDirectory() as d:
+        packed = Path(d) / "export.zip"
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=3600) as r, open(packed, "wb") as f:
+            shutil.copyfileobj(r, f, 1 << 20)
+        with zipfile.ZipFile(packed) as z:
+            member = next(n for n in z.namelist() if n.lower().endswith(".db"))
+            path = z.extract(member, d)
+        packed.unlink()
+        con = sqlite3.connect(path)
+        dwellings = [{"Parcel Number U": a, "Living Area": b, "Year Built": c} for a, b, c in
+                     con.execute("select Parcel_Number_U, Living_Area, Year_Built from Parcel_Dwelling")]
+        names = ["Parcel Number U", "Principal", "Number", "PreDirection", "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]
+        locations = [dict(zip(names, row)) for row in con.execute(
+            "select Parcel_Number_U, Principal, Number, PreDirection, Street, StreetSuffix, PostDirection, City, ZipCode from Parcel_Location")]
+        con.close()
+    return dwellings, locations
+
+
+def fetch_database_oh(name: str):
+    def run(out: Path) -> int:
+        county, host = name[:-3], SHARED_DATABASE[name]
+        points = ohio_points(county)
+        print(f"  {county} map points: {len(points)}; sample keys {list(points)[:3]}")
+        dwellings, locations = database_tables(f"https://{host}/api/Document/Public%20RecordsSqlite.zip")
+        print(f"  {county}: {len(dwellings)} dwelling rows, {len(locations)} address rows; principal sample {[a['Principal'] for a in locations[:3]]}")
+        parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
+                           ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
+                            "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
+        return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
+    return run
+
+
+STANDALONE.update({name: fetch_database_oh(name) for name in SHARED_DATABASE})
+
+
+# Counties on the same system whose full export is a zip of XML files. Each auditor names the two links differently.
+SHARED_XML = {
+    "Seneca OH": ("https://senecacountyauditoroh.gov/api/Media?p=Documents/GIS.zip",
+                  "https://senecacountyauditoroh.gov/api/Media?p=Documents/PublicRecords.zip"),
+    "Brown OH": ("https://realestate.browncountyauditor.org/api/Document/ExtractExcel.zip",
+                 "https://realestate.browncountyauditor.org/api/Document/ExtractXML.zip"),
+    "Logan OH": ("https://realestate.logancountyohio.gov/api/Document/GISExtract.zip",
+                 "https://realestate.logancountyohio.gov/api/Document/PublicRecordsXML.zip"),
+    "Erie OH": ("https://auditor.eriecounty.oh.gov/api/Document/GISExtract.zip",
+                "https://auditor.eriecounty.oh.gov/api/Document/PublicRecordsRequest.zip"),
+    "Fayette OH": ("https://www.fayettecountyauditor.org/api/Document/GIS.zip",
+                   "https://www.fayettecountyauditor.org/api/Document/PublicRecordsRequest.zip"),
+    "Ottawa OH": ("https://auditor.co.ottawa.oh.us/api/Document/GISExtract.zip",
+                  "https://auditor.co.ottawa.oh.us/api/Document/PublicRecordsExtract.zip"),
+    "Shelby OH": ("https://shelby-auditor-public.issg.io/api/Document/ExtractExcel.zip",
+                  "https://shelby-auditor-public.issg.io/api/Document/ExtractXML.zip"),
+    "Clinton OH": ("https://clintoncountyauditor.org/api/Document/GISExtract.zip",
+                   "https://clintoncountyauditor.org/api/Document/PublicRecordsXML.zip"),
+    "Muskingum OH": ("https://www.muskingumcountyauditor.org/api/Document/GISExtract.zip",
+                     "https://www.muskingumcountyauditor.org/api/Document/PublicRecordsExtract.zip"),
+    # Knox (knoxcountyauditor.org/cama-download) has the same two files behind buttons the robot cannot read.
+}
+
+
+def first_zip(urls: str):
+    """Open the first address (of several separated by |) that answers with a zip."""
+    last = None
+    for url in urls.split("|"):
+        try:
+            z = open_zip(url)
+            print(f"  opened {url}")
+            return z
+        except Exception as e:  # a wrong guess answers with an error page
+            last = e
+    raise last
+
+
+def latest_year(rows):
+    """The export repeats each parcel for several tax years: keep each parcel's newest year only."""
+    rows = [{**r, "Parcel Number U": str(r.get("Parcel Number U") or "").strip()} for r in rows]
+    newest: dict[str, int] = {}
+    for r in rows:
+        newest[r["Parcel Number U"]] = max(newest.get(r["Parcel Number U"], 0), dollars(r.get("Tax Year")))
+    return [r for r in rows if dollars(r.get("Tax Year")) == newest[r["Parcel Number U"]]]
+
+
+def zip_xml(z, member: str, want: list[str]):
+    """Rows of one XML file inside a zip as dicts with the spreadsheet headings ('Living_Area' -> 'Living Area').
+    A row's values may be attributes or child elements; only the wanted ones are kept."""
+    import xml.etree.ElementTree as ET
+    name = next(n for n in z.namelist() if n.lower() == member.lower())
+    row_tag = member.rsplit(".", 1)[0].replace(" ", "_")
+    with z.open(name) as f:
+        for _, el in ET.iterparse(f, events=("end",)):
+            if el.tag.split("}")[-1] != row_tag:
+                continue
+            got = {k.replace("_", " "): v for k, v in el.attrib.items()}
+            for child in el:
+                got[child.tag.split("}")[-1].replace("_", " ")] = child.text
+            yield {w: got.get(w) for w in want}
+            el.clear()
+
+
+def fetch_xml_oh(name: str):
+    def run(out: Path) -> int:
+        from collections import Counter
+        county = name[:-3]
+        short_url, full_url = SHARED_XML[name]
+        points = ohio_points(county)
+        full = first_zip(full_url)
+        # Most counties post the full export as XML files; Ottawa posts the same tables as spreadsheets.
+        as_xml = any(n.lower() == "parcel dwelling.xml" for n in full.namelist())
+
+        def table(member, want):
+            return zip_xml(full, member + ".xml", want) if as_xml else zip_xlsx(full, member + ".xlsx", want)
+        dwellings = latest_year(table("Parcel Dwelling", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"]))
+        locations = latest_year(table("Parcel Location", ["Parcel Number U", "Tax Year", "Principal", "Number", "PreDirection",
+                                                          "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
+        # Only the parcel number, year and taxing district are read from the parcel table; its owner columns never are.
+        places = {}
+        if county not in DISTRICT_PLACES and sum(1 for a in locations if a.get("City")) < len(locations) / 4:
+            print(f"  {county} gives no cities; its districts: "
+                  f"{dict(Counter(d.get('District') for d in latest_year(table('Parcel', ['Parcel Number U', 'Tax Year', 'District']))))}")
+        if county in DISTRICT_PLACES:
+            districts = latest_year(table("Parcel", ["Parcel Number U", "Tax Year", "District"]))
+            places = {d["Parcel Number U"]: district_place(county, d.get("District")) for d in districts}
+            missed = Counter(d.get("District") for d in districts if not places[d["Parcel Number U"]])
+            print(f"  {county}: districts with no place name: {dict(missed)}")
+        print(f"  {county}: {len(points)} map points, {len(dwellings)} dwellings, {len(locations)} addresses "
+              f"({sum(1 for a in locations if a.get('City'))} with a city)")
+        short = first_zip(short_url)
+        sheet = next(n for n in short.namelist() if n.lower().endswith(".xlsx") and "layout" not in n.lower())
+        parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Land Use Code", "Appraised Total 100", "Current Tax",
+                                          "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
+        return write_rows(out, shared_rows(county, parcels, dwellings, points, locations, places))
+    return run
+
+
+STANDALONE.update({name: fetch_xml_oh(name) for name in SHARED_XML})
+
+
+# ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
+# that do not match the files, so the positions below were read off the files themselves (start index, length).
+RICHLAND_FILES = {"PARDAT": "1bXKT_R_P2PaifswzoEvzJoq3SJeTFhcA", "DWELDAT": "1Sgfn0gK6mojFoa-TQOD9f75N7LkqvSgb",
+                  "APRVAL": "1r2UzzleAj-tLKTWkoGm6dDCoEzMkoJyF", "SALES": "1-XTyNZKYd9C9c2Yj2dzMrkJqhOwZcF95"}
+RICHLAND_COLUMNS = {
+    "PARDAT": {"PARID": (0, 30), "ADRNO": (69, 10), "ADRSUF": (85, 8), "ADRSUF2": (93, 8), "ADRDIR": (101, 6),
+               "ADRSTR": (107, 50), "CITYNAME": (157, 50), "ZIP1": (287, 5), "LUC": (308, 4)},
+    "DWELDAT": {"PARID": (0, 30), "YRBLT": (58, 5), "SFLA": (506, 7)},
+    "APRVAL": {"PARID": (0, 30), "TAXYR": (36, 5), "APRTOT": (73, 12)},
+    "SALES": {"PARID": (0, 30), "SALEDT": (509, 9), "PRICE": (518, 11)},
+}
+
+
+def fixed_rows(lines, columns: dict[str, tuple[int, int]], want: list[str]):
+    """Only the wanted columns are cut out of each line; the rest (owner names included) is never read."""
+    cut = [(w, *columns[w]) for w in want]
+    for line in lines:
+        yield {w: line[a:a + n].strip() for w, a, n in cut}
+
+
+def richland_rows(parcels, dwellings, values, sales, points):
+    bldg = one_building(dwellings, "PARID", "SFLA", "YRBLT")
+    worth: dict[str, tuple[int, int]] = {}
+    for v in values:
+        year = dollars(v.get("TAXYR"))
+        if v["PARID"] and year >= worth.get(v["PARID"], (0, 0))[0]:
+            worth[v["PARID"]] = (year, dollars(v.get("APRTOT")))
+    sold = latest_sale(sales, "PARID", "SALEDT", "PRICE")
+    seen = {"parcels": 0, "with a dwelling": 0, "with a point": 0, "with a value": 0, "kept": 0}
+    for p in parcels:
+        pin = p["PARID"]
+        if not pin:
+            continue
+        b = bldg.get(pin)
+        seen["parcels"] += 1
+        seen["with a dwelling"] += bool(b)
+        seen["with a point"] += pin_key(pin) in points
+        seen["with a value"] += pin in worth
+        if not b or not p.get("ADRNO", "").strip("0"):
+            continue
+        street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF"), p.get("ADRSUF2")) if x)
+        row = download_row("Richland", pin, p["ADRNO"].lstrip("0"), street, p.get("CITYNAME"), p.get("ZIP1"), p.get("LUC"),
+                           worth.get(pin, (0, 0))[1], b[0], b[1], sold.get(pin), points.get(pin_key(pin)))
+        if row:
+            seen["kept"] += 1
+            yield row
+    print(f"  Richland: {seen}")
+
+
+def fetch_richland_oh(out: Path) -> int:
+    def get(url):
+        return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800)
+
+    def table(name):
+        import io
+        with get(f"https://drive.usercontent.google.com/download?id={RICHLAND_FILES[name]}&export=download&confirm=t") as r:
+            yield from fixed_rows(io.TextIOWrapper(r, encoding="latin-1", newline=""), RICHLAND_COLUMNS[name],
+                                  list(RICHLAND_COLUMNS[name]))
+    points = ohio_points("Richland")
+    dwellings = [d for d in table("DWELDAT") if d["PARID"]]
+    values = list(table("APRVAL"))
+    sales = list(table("SALES"))
+    sizes = sorted(dollars(d["SFLA"]) for d in dwellings)
+    print(f"  Richland: {len(points)} map points, {len(dwellings)} dwellings (middle size {sizes[len(sizes) // 2] if sizes else 0}, "
+          f"sample {dwellings[:2]}), {len(values)} values, {len(sales)} sales")
+    parcels = table("PARDAT")
+    return write_rows(out, richland_rows(parcels, dwellings, values, sales, points))
+
+
+STANDALONE["Richland OH"] = fetch_richland_oh
 
 
 # Built but not published yet: left out of the weekly run until they are ready.
