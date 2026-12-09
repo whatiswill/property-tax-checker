@@ -1254,6 +1254,10 @@ SHARED_XML = {
                    "https://clintoncountyauditor.org/api/Document/PublicRecordsXML.zip"),
     "Muskingum OH": ("https://www.muskingumcountyauditor.org/api/Document/GISExtract.zip",
                      "https://www.muskingumcountyauditor.org/api/Document/PublicRecordsExtract.zip"),
+    "Carroll OH": ("https://realestate.carrollcountyauditor.us/api/Document/GISExtract.zip",
+                   "https://www.carrollcountyauditor.us/api/Document/PublicRecords.zip"),
+    "Holmes OH": ("https://www.holmescountyauditor.org/api/Document/GISExtract.zip",
+                  "https://www.holmescountyauditor.org/api/Document/PublicRecordsXml.zip"),
     # Knox (knoxcountyauditor.org/cama-download) has the same two files behind buttons the robot cannot read.
 }
 
@@ -1333,6 +1337,90 @@ def fetch_xml_oh(name: str):
 
 
 STANDALONE.update({name: fetch_xml_oh(name) for name in SHARED_XML})
+
+
+# ---- Counties on the "Governmax" system post two spreadsheets: one row per parcel, one row per dwelling.
+# Medina posts them on its open-data site. Owner columns in the parcel sheet are never read.
+GOVERNMAX = {
+    "Medina OH": ("https://www.arcgis.com/sharing/rest/content/items/a2ad473fc83d42d18492800ade250d50/data",
+                  "https://www.arcgis.com/sharing/rest/content/items/fa18fe7492174a2bb8c7957fa78a5605/data"),
+}
+GOVERNMAX_PARCEL = ["mpropertyNumber", "mlocStrDir", "mlocStrNo", "mlocStrName", "mlocStrSuffix", "mlocStrSuffixDir", "mlocCity",
+                    "mlocZipCode", "mClassificationId", "MKT_Tot_Total", "SaleDate", "ValidSale", "SaleAmount", "AnnualTax",
+                    "mtaxsetCode", "Par_Deleted"]
+GOVERNMAX_DWELLING = ["PropertyNumber", "CardNumber", "FinishedLivingArea", "YearBuilt"]
+
+
+def sheet_date(value) -> str | None:
+    """A spreadsheet date as a date, a day count since 1900, or text -> '2020-06-29'."""
+    from datetime import date, datetime, timedelta
+    if isinstance(value, (datetime, date)):
+        return value.strftime("%Y-%m-%d")
+    text = str(value or "").strip()
+    if re.fullmatch(r"\d{5}(\.\d+)?", text):
+        return (date(1899, 12, 30) + timedelta(days=int(float(text)))).isoformat()
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", text)
+    return m.group(0) if m else slash_date(text)
+
+
+def whole(value) -> str:
+    """Spreadsheets hand back 6100.0 for a house number: '6100'."""
+    text = str(value if value is not None else "").strip()
+    return text[:-2] if text.endswith(".0") else text
+
+
+def governmax_rows(county, parcels, dwellings, points, places=None):
+    places = places or {}
+    bldg = one_building(({"pin": whole(d.get("PropertyNumber")), "size": whole(d.get("FinishedLivingArea")),
+                          "year": whole(d.get("YearBuilt"))} for d in dwellings), "pin", "size", "year")
+    seen = {"parcels": 0, "with a dwelling": 0, "with a place": 0, "kept": 0}
+    for p in parcels:
+        pin = whole(p.get("mpropertyNumber"))
+        if not pin or str(p.get("Par_Deleted") or "N").strip().upper() == "Y":
+            continue
+        seen["parcels"] += 1
+        b = bldg.get(pin)
+        if not b:
+            continue
+        seen["with a dwelling"] += 1
+        pt = points.get(pin_key(pin))
+        city = " ".join(str(p.get("mlocCity") or "").split()) or places.get(pin, "")
+        if not city:
+            continue
+        seen["with a place"] += 1
+        street = " ".join(x for x in (str(p.get(k) or "").strip() for k in
+                                      ("mlocStrDir", "mlocStrName", "mlocStrSuffix", "mlocStrSuffixDir")) if x)
+        when, price = sheet_date(p.get("SaleDate")), dollars(p.get("SaleAmount"))
+        sale = (when, price) if when and price > 1000 and str(p.get("ValidSale") or "").strip().upper() in ("Y", "YES", "TRUE", "1") else None
+        row = download_row(county, pin, whole(p.get("mlocStrNo")), street, city, whole(p.get("mlocZipCode"))[:5],
+                           whole(p.get("mClassificationId")), whole(p.get("MKT_Tot_Total")), b[0], b[1], sale, pt)
+        if row:
+            seen["kept"] += 1
+            try:
+                row["TOTAL_TAX"] = float(p.get("AnnualTax") or 0)
+            except ValueError:
+                pass
+            yield row
+    print(f"  {county}: {seen}")
+
+
+def fetch_governmax_oh(name: str):
+    def run(out: Path) -> int:
+        county = name[:-3]
+        parcel_url, dwelling_url = GOVERNMAX[name]
+        points = ohio_points(county)
+        dz = open_zip(dwelling_url)
+        dwellings = list(zip_xlsx(dz, next(n for n in dz.namelist() if n.lower().endswith(".xlsx")), GOVERNMAX_DWELLING))
+        pz = open_zip(parcel_url)
+        parcels = list(zip_xlsx(pz, next(n for n in pz.namelist() if n.lower().endswith(".xlsx")), GOVERNMAX_PARCEL))
+        print(f"  {county}: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings {dwellings[:1]}, "
+              f"{len(parcels)} parcels; pins {[whole(p.get('mpropertyNumber')) for p in parcels[1000:1003]]}; "
+              f"{sum(1 for p in parcels if str(p.get('mlocCity') or '').strip())} with a city")
+        return write_rows(out, governmax_rows(county, parcels, dwellings, points))
+    return run
+
+
+STANDALONE.update({name: fetch_governmax_oh(name) for name in GOVERNMAX})
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
