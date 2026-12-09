@@ -2,7 +2,7 @@
 import csv, io, json, re, sys, tempfile, urllib.request, zipfile
 
 UA = {"User-Agent": "property-tax-checker data robot"}
-HIDE = re.compile(r"own|grant|mail|name|buyer|seller|taxpayer|payer", re.I)
+HIDE = re.compile(r"own|grant|mail|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", re.I)
 
 
 def show(header, rows):
@@ -58,10 +58,32 @@ def one(name, fh):
         print("  first bytes:", body[:1500])
 
 
+def layer(url):
+    """A public ArcGIS layer: every field name, the row count, and two rows with owner-like fields hidden."""
+    import urllib.parse
+
+    def get(u, params):
+        with urllib.request.urlopen(urllib.request.Request(u + "?" + urllib.parse.urlencode(params), headers=UA), timeout=120) as r:
+            return json.load(r)
+    meta = get(url, {"f": "json"})
+    names = [f["name"] for f in meta.get("fields") or []]
+    print(" name:", meta.get("name"), "| max rows per page:", meta.get("maxRecordCount"))
+    print(" rows:", get(url + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count"))
+    feats = get(url + "/query", {"where": "1=1", "outFields": "*", "returnGeometry": "false",
+                                 "resultRecordCount": 2, "resultOffset": 5000, "f": "json"}).get("features") or []
+    show(names, [[f["attributes"].get(n) for n in names] for f in feats])
+
+
 for url in open(sys.argv[1]).read().split():
     if not url.startswith("http"):
         continue
     print("\n=====", url)
+    if re.search(r"/(FeatureServer|MapServer)/\d+$", url):
+        try:
+            layer(url)
+        except Exception as e:
+            print(" FAILED", repr(e)[:300])
+        continue
     try:
         with tempfile.TemporaryFile() as tmp:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=900) as r:

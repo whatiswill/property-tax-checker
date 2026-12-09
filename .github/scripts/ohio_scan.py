@@ -49,7 +49,7 @@ def look(layer_url, label=""):
         if feats:
             a = feats[0]["attributes"]
             for k in list(a):
-                if re.search(r"own|grant|mail|name|buyer|seller|taxpayer", k, re.I):
+                if re.search(r"own|grant|mail|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", k, re.I):
                     a[k] = "(hidden)"
             print("     sample:", json.dumps(a)[:1800])
     sys.stdout.flush()
