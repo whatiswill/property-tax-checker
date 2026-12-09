@@ -690,18 +690,50 @@ function drawMap(you,r){
 let last=null,lastHome=null,lastYou=null;const ro=new ResizeObserver(()=>{if(last){drawStrip(last);drawMap(lastYou,last)}});ro.observe($('strip'));
 
 const FIRST=5;
+function ohTop(you,r,oh){
+  const badge={own:'Take a closer look',sales:'Take a closer look',close:'Close to recent sales',higher:'Sales don\'t point lower',few:'Too few recent sales to tell'}[oh.kind];
+  const head={own:'You bought this home for less than the auditor\'s value',sales:'Recent nearby sales point below the auditor\'s value',close:'Close to what recent nearby sales suggest',
+    higher:'Recent nearby sales don\'t point to a lower value',few:'Not enough recent sales nearby to judge'}[oh.kind];
+  const g=oh.kind==='own'?oh.own:oh.gap,g100=g===null?0:Math.round(g/100)*100,yearly=Math.max(g||0,0)*r.rate;
+  const fig=oh.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${oh.kind==='own'?'your purchase price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>`;
+  const second=oh.kind==='own'?`<div><b>${money(you.price)}</b><span>Your purchase, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:oh.kind==='few'?(r.located?`<div><b>${oh.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
+  return `<div class="badge ${oh.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
+   <div class="nums"><div><b>${money(you.emv)}</b><span>Auditor's value</span></div>${second}</div>`;
+}
+function ohWhy(you,r,oh){
+  const rule=' Ohio Boards of Revision decide on sales or an appraisal, not on other homes\' auditor values, and a board can raise a value as well as lower it.';
+  const sales=`${oh.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(r.saleMid*you.sqft/100)*100);
+  const chart=' The chart compares auditor values, which shows where you stand but is not evidence a board accepts.';
+  if(oh.kind==='own')return `County records show this home sold in ${saleDate(you.sale)||you.sale} for ${money(you.price)}, which is ${money(oh.own)} below the auditor's value. A recent open-market purchase is the evidence Ohio boards weigh most.`+rule+' No reduction is promised.';
+  if(oh.kind==='sales')return `${sales}. At that rate your home comes to about ${at}, below the auditor's value.`+rule+' Look at the sales yourself before you file. No reduction is promised.';
+  if(oh.kind==='close')return `${sales}. At that rate your home comes to about ${at}, close to the auditor's value.`+rule+' A complaint on a gap this small is unlikely to change much.';
+  if(oh.kind==='higher')return `${sales}. At that rate your home comes to about ${at}, at or above the auditor's value.`+(r.auditorVerdict!=='fine'?` Your auditor value per sq ft is higher than ${Math.round(r.pct*100)}% of similar homes, but that alone is not what a board looks at.`:'')+rule+' A complaint could backfire.';
+  return (r.located?`Only ${oh.n} similar ${oh.n===1?'home':'homes'} near you sold in the last two years, too few to say what sales suggest.`:'We could not place this home on the map, so we can\'t say what nearby sales suggest.')+rule+chart+' A recent appraisal or your own recent purchase would be the evidence to bring.';
+}
+/* Ohio Boards of Revision decide on sales (or an appraisal), not on other homes' auditor values, and they can raise
+   a value as well as lower it. So an Ohio result is judged on sales: the owner's own purchase since 2024, or at least
+   three similar homes nearby sold in the last two years. Thresholds match the Ohio packet's. */
+function ohSales(you,r){
+  const MIN=10000,own=you.price>0&&you.sale&&you.sale>='2024-01-01'?you.emv-you.price:0,n=r.sold.length;
+  const gap=r.located&&n>=3?you.emv-r.saleMid*you.sqft:null;
+  const kind=own>=MIN?'own':gap===null?'few':gap>=MIN?'sales':gap>0?'close':'higher';
+  return {kind,own,n,gap,verdict:kind==='own'||kind==='sales'?'over':kind==='close'?'some':'fine'};
+}
 function render(you,r,m){
+  const oh=stateOf(m.path.split('/')[0])==='OH'?ohSales(you,r):null;
+  if(oh){r.auditorVerdict=r.auditorVerdict||r.verdict;r.verdict=oh.verdict}
   last=r;lastYou=you;lastHome={...m,addr:you.addr};
   const note=((index&&index.counties.find(c=>c.slug===m.path.split('/')[0]))||{}).size_note;$('sizenote').hidden=!note;$('sizenote').textContent=note||'';
   const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
-   <div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
+   ${oh?ohTop(you,r,oh):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
    <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`Valued higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
    <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>
-   <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`;
+   <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
   const higher=Math.round(r.pct*100);
   $('legend').textContent=r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
+  if(oh)$('why').textContent=ohWhy(you,r,oh);else
   $('why').textContent=r.verdict==='fine'?`Your home is valued at or below most similar homes nearby (higher than ${higher}% of them). An appeal is unlikely to lower it.`
    :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review. A higher number isn't proof of an error.`;
   const rows=[you,...r.comps];
