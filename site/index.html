@@ -236,6 +236,9 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:no-preference){#result .card{animation:rise .35s ease-out}@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}}
 .buy{display:grid;gap:14px;align-items:center;margin:0 22px 22px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--brand-soft)}.buy[hidden]{display:none}.buy p{margin:6px 0 0}.buy .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}.buy .btn:hover{background:var(--brand-d);color:#fff}@media(min-width:720px){.buy{grid-template-columns:minmax(0,1fr) auto}}
+.buy h3{margin:0;font-size:18px;line-height:1.25}.buylist{margin:10px 0 0;padding-left:20px;line-height:1.5}.buyact{display:grid;gap:8px;justify-items:stretch}.buyact .note{font-size:12px;line-height:1.45;color:var(--mute)}.buyact .note b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}.buyact .note b:empty{display:none}
+@media(min-width:960px){.top>.verdict{grid-row:1;grid-column:1}.top>.stripbox{grid-row:1;grid-column:2}.top>.buy{grid-row:2;grid-column:1/-1;margin-top:22px}}
+@media(min-width:720px){.buyact{max-width:280px}}
 
 /* Dec 9 pass: plain-words headline on the result, calmer coverage line, tighter phone layout */
 .headline{margin:10px 0 0;font-size:19px;line-height:1.35;font-weight:600;color:var(--ink);text-wrap:balance}
@@ -495,6 +498,13 @@ input,button{min-height:52px}
   <div class="card">
     <div class="top">
       <div class="verdict" id="verdict"></div>
+      <div class="buy" id="buy" hidden>
+        <div><h3>Ask your county for a second look, with your numbers ready</h3>
+        <p id="buyWhat"></p>
+        <ul class="buylist" id="buyList"></ul></div>
+        <div class="buyact"><a class="btn" id="buyBtn" href="#">Get my packet</a>
+        <p class="note"><b id="buyDue"></b>30-day refund. You file it yourself; no reduction promised. Not an appraisal, not legal advice, not affiliated with any county. <a id="buySample" href="packet.html?sample=1">See a sample</a></p></div>
+      </div>
       <div class="stripbox">
         <h2>Your home among similar homes</h2>
         <div class="duo" id="duo">
@@ -511,12 +521,6 @@ input,button{min-height:52px}
     <p class="why" id="why"></p>
     <p class="sizenote" id="sizenote" hidden></p>
     <div class="teaser" id="teaser" hidden><p id="teaserTxt"><b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.</p><a class="p-btn" href="#remind" id="teaserBtn">Remind me about my $39 packet</a></div>
-    <div class="buy" id="buy" hidden>
-      <div><h3>Ask your county for a second look, with your numbers ready</h3>
-      <p id="buyWhat">A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.</p>
-      <p class="note"><span id="buyPrice"></span> one time. Full refund within 30 days if it isn't useful. Not an appraisal, not legal advice, not affiliated with any county. <a id="buySample" href="packet.html?sample=1">See a sample packet</a>.</p></div>
-      <a class="btn" id="buyBtn" href="#">Get my packet</a>
-    </div>
     <div class="actions">
       <button type="button" class="ghost" id="printBtn"><svg aria-hidden="true"><use href="#i-print"/></svg>Print</button>
       <button type="button" class="ghost" id="shareBtn"><svg aria-hidden="true"><use href="#i-share"/></svg><span id="shareTxt">Share</span></button>
@@ -534,7 +538,7 @@ input,button{min-height:52px}
 <section class="band packet-band" id="packet"><div class="wrap">
   <div class="packet" id="remind">
     <div class="p-copy">
-      <span class="p-tag" id="pTag">Coming in 2027</span>
+      <span class="p-tag" id="pTag">Ohio: on sale now · Minnesota: March 2027</span>
       <h2>Your appeal packet</h2>
       <p class="p-price" id="pPrice"><b>$39</b> one-time payment</p>
       <ul class="p-list">
@@ -544,9 +548,9 @@ input,button{min-height:52px}
       </ul>
     </div>
     <div class="p-buy">
-      <h3 id="pHead">Get an email when it's ready</h3>
+      <h3 id="pHead">Get a deadline reminder</h3>
       <form data-signup="footer"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
-      <p class="note" role="status" id="pNote">One email when it's ready. No spam.</p>
+      <p class="note" role="status" id="pNote">One email before your county's deadline. No spam.</p>
       <p class="p-small">30-day refund. You file it yourself; no reduction guaranteed. Not an appraisal, not legal advice, not affiliated with any county.</p>
     </div>
   </div>
@@ -625,7 +629,7 @@ const OH_STEPS={
 /* The reminder box follows the state of the home just checked. Minnesota: values arrive in March.
    Ohio: March 31 is the deadline, so the email is "packet ready" plus a nudge before the deadline. The Ohio packet is sold only where FAC.sells says so. */
 const REMIND={
-  '':{tag:'Coming in 2027',price:true,letters:'Ready-to-sign letters for your county',head:"Get an email when it's ready",note:"One email when it's ready. No spam."},
+  '':{tag:'Ohio: on sale now · Minnesota: March 2027',price:true,letters:'Ready-to-sign letters for your county',head:'Get a deadline reminder',note:"One email before your county's deadline. No spam."},
   MN:{tag:'Minnesota homes · coming March 2027',price:true,letters:'Ready-to-sign assessor and review board letters',head:'Get a reminder in March',note:"One email when it's ready. No spam.",
       teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
   OH:{tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get a reminder before the Ohio deadline',note:'One email before the March 31 complaint deadline, and one if a packet opens for your county. No spam.',
@@ -824,7 +828,7 @@ function ohWhy(you,r,oh){
   const rule=' Ohio Boards of Revision decide on sales or an appraisal, not on other homes\' auditor values, and a board can raise a value as well as lower it.';
   const sales=`${oh.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(r.saleMid*you.sqft/100)*100);
   const chart=' The chart compares auditor values, which shows where you stand but is not evidence a board accepts.';
-  if(oh.kind==='own')return `County records show this home sold in ${saleDate(you.sale)||you.sale} for ${money(you.price)}, which is ${money(oh.own)} below the auditor's value. A recent open-market purchase is the evidence Ohio boards weigh most.`+rule+' No reduction is promised.';
+  if(oh.kind==='own')return `County records show you bought this home in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. Ohio boards weigh a recent open-market purchase most. A board can also raise a value, and no reduction is promised.`;
   if(oh.kind==='sales')return `${sales}. At that rate your home comes to about ${at}, below the auditor's value.`+rule+' Look at the sales yourself before you file. No reduction is promised.';
   if(oh.kind==='close')return `${sales}. At that rate your home comes to about ${at}, close to the auditor's value.`+rule+' A complaint on a gap this small is unlikely to change much.';
   if(oh.kind==='higher')return `${sales}. At that rate your home comes to about ${at}, at or above the auditor's value.`+(r.auditorVerdict!=='fine'?` Your auditor value per sq ft is higher than ${Math.round(r.pct*100)}% of similar homes, but that alone is not what a board looks at.`:'')+rule+' A complaint could backfire.';
@@ -864,8 +868,13 @@ function render(you,r,m){
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
   const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
   setReminder(mn?'MN':'OH');
-  if(offer){$('buyPrice').textContent=FAC.PRICE;
-    $('buyWhat').textContent=mn?"A printable packet made for this home: the comparison of similar homes, your county's steps and dates, and ready-to-sign letters for the assessor and the review boards. You do every step yourself; we never file or speak for you.":(FAC.ownSaleGap(you)>=10000?`County records show this home sold on ${esc(you.sale)} for ${money(you.price)}, below the auditor's value. A recent open-market purchase is the evidence Ohio boards weigh most. `:"Recent sales of similar homes near you point below the auditor's value, which is the kind of evidence Ohio boards accept. ")+"A printable packet made for this home: recent sales of similar homes, your county's Board of Revision steps and dates, a worksheet for the complaint form, and a statement to sign. You file it yourself; we never file or speak for you, and no reduction is promised.";
+  if(!mn&&FAC.SELL_IN.includes(cs)){$('pTag').textContent='Ohio homes · on sale now · complaints due March 31';$('pNote').textContent='One email before the March 31 complaint deadline. No spam.'}
+  if(offer){const ownBuy=!mn&&FAC.ownSaleGap(you)>=10000;
+    $('buyBtn').textContent=`Get my ${FAC.PRICE} packet`;
+    $('buyWhat').textContent=mn?'A printable packet made for this home:':ownBuy?`You bought it for ${money(FAC.ownSaleGap(you))} less than the auditor's value. That is the evidence Ohio boards weigh most. Your packet:`:"Recent nearby sales point below the auditor's value, the kind of evidence Ohio boards accept. Your packet:";
+    $('buyList').innerHTML=(mn?['The similar homes, side by side',"Ready-to-sign letters for the assessor and review boards","Your county's steps and dates"]
+      :[ownBuy?'Your purchase and recent sales of similar homes':'Recent sales of similar homes','A worksheet for the complaint form and a statement to sign',`${m.county} County Board of Revision steps and dates`]).map(x=>`<li>${esc(x)}</li>`).join('');
+    $('buyDue').textContent=mn?'':`${m.county} County deadline: March 31, 2027.`;
     $('buySample').href='packet.html?sample=1'+(mn?'':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
