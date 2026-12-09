@@ -1166,58 +1166,57 @@
  },
  "ramsey": {
   "filled": {
-   "ANUMBER": 0.93,
+   "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
-   "EMV_TOTAL": 0.97,
-   "FIN_SQ_FT": 0.86,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "POSTCOMM": 0.97,
-   "SALE_VALUE": 0.72,
-   "ST_NAME": 0.97,
-   "YEAR_BUILT": 0.91,
-   "ZIP": 0.97
+   "SALE_VALUE": 0.77,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
   },
-  "homes": 146900,
-  "pay_year": 2026,
-  "rows": 172178,
+  "homes": 145389,
+  "pay_year": 2027,
+  "rows": 147389,
   "source": "Ramsey County, via the State of Minnesota's parcel data",
   "useclass_top": [
    [
-    "1a/1b/4bb Residential Single Unit",
-    142411
+    "1A/1B/4BB RESIDENTIAL SINGLE UNIT",
+    139839
    ],
    [
-    "1a/1b/4b1 Residential 1-3 Units",
-    6759
+    "1A/1B/4B1 RESIDENTIAL 1-3 UNITS",
+    6541
    ],
    [
-    "",
-    4608
+    "5E SPECIAL TAXING DISTRICT",
+    371
    ],
    [
-    "3a Commercial Land And Building",
-    4576
+    "4D1 NON-HOMESTD QUALIFY LOW INC RENTAL",
+    180
    ],
    [
-    "4a Apartment 4 Or More Units",
-    2556
+    "5E CHARITABLE INSTITUTION-RESIDENTIAL",
+    146
    ],
    [
-    "5e Municipal-Public Service-Other",
-    2010
+    "4D2 HOMESTEAD COMMUNITY LAND TRUST",
+    70
    ],
    [
-    "4b4 Unimproved Residential Land",
-    1882
+    "5E CHURCH-RESIDENTIAL",
+    41
    ],
    [
-    "3a Industrial Land And Building",
-    1594
+    "5E COLLEGE-PRIVATE",
+    28
    ]
   ],
-  "value_year": 2025,
-  "with_sale": 0.775,
-  "with_size": 0.99,
+  "value_year": 2026,
+  "with_sale": 0.774,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "richland-oh": {
