@@ -74,7 +74,44 @@ def layer(url):
     show(names, [[f["attributes"].get(n) for n in names] for f in feats])
 
 
+STATE = "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0/query"
+
+
+def county_sites():
+    """For every Ohio county in the state parcel layer: its auditor's site, and whether that site posts the
+    standard full-data downloads some auditor sites share (same file layout in each county)."""
+    import urllib.parse
+
+    def get(params):
+        with urllib.request.urlopen(urllib.request.Request(STATE + "?" + urllib.parse.urlencode(params), headers=UA), timeout=180) as r:
+            return json.load(r)
+    names = [f["attributes"]["County"] for f in get({"where": "1=1", "outFields": "County", "returnDistinctValues": "true",
+                                                     "returnGeometry": "false", "f": "json"}).get("features", [])]
+    for name in sorted(n for n in names if n):
+        try:
+            n = get({"where": f"County = '{name}'", "returnCountOnly": "true", "f": "json"}).get("count")
+            f = get({"where": f"County = '{name}' AND CAMADataSite IS NOT NULL", "outFields": "CAMADataSite",
+                     "returnGeometry": "false", "resultRecordCount": 1, "f": "json"}).get("features") or []
+            site = f[0]["attributes"]["CAMADataSite"] if f else ""
+            host = urllib.parse.urlsplit(site).netloc
+            found = ""
+            if host:
+                try:
+                    req = urllib.request.Request(f"https://{host}/api/Document/GISExtract.zip", headers={**UA, "Range": "bytes=0-3"})
+                    with urllib.request.urlopen(req, timeout=40) as r:
+                        found = f"downloads {r.status} {r.headers.get('content-type')} {r.read(4)[:2]!r}"
+                except Exception as e:
+                    found = "no downloads: " + repr(e)[:60]
+            print(f" {name} | parcels {n} | {host} | {found}")
+        except Exception as e:
+            print(f" {name} | FAILED {repr(e)[:120]}")
+        sys.stdout.flush()
+
+
 for url in open(sys.argv[1]).read().split():
+    if url == "ohio-county-sites":
+        county_sites()
+        continue
     if not url.startswith("http"):
         continue
     print("\n=====", url)
