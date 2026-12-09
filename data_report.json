@@ -253,6 +253,28 @@
   "with_sale": 0.661,
   "with_size": 1.0
  },
+ "clinton-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 1,
+  "rows": 1,
+  "useclass_top": [
+   [
+    "Res single family",
+    1
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 1.0
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
@@ -795,6 +817,33 @@
    ]
   ],
   "with_sale": 0.461,
+  "with_size": 1.0
+ },
+ "muskingum-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.44,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 24661,
+  "rows": 24760,
+  "useclass_top": [
+   [
+    "Res single family",
+    24303
+   ],
+   [
+    "Res condo",
+    457
+   ]
+  ],
+  "with_sale": 0.446,
   "with_size": 1.0
  },
  "ottawa-oh": {

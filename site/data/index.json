@@ -3140,6 +3140,131 @@
    "with_sale": 0.461
   },
   {
+   "name": "Muskingum",
+   "slug": "muskingum-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Adamsville",
+     "file": "adamsville.json",
+     "homes": 226
+    },
+    {
+     "name": "Blue Rock",
+     "file": "blue-rock.json",
+     "homes": 271
+    },
+    {
+     "name": "Chandlersville",
+     "file": "chandlersville.json",
+     "homes": 345
+    },
+    {
+     "name": "Cumberland",
+     "file": "cumberland.json",
+     "homes": 12
+    },
+    {
+     "name": "Dresden",
+     "file": "dresden.json",
+     "homes": 974
+    },
+    {
+     "name": "Duncan Falls",
+     "file": "duncan-falls.json",
+     "homes": 459
+    },
+    {
+     "name": "East Fultonham",
+     "file": "east-fultonham.json",
+     "homes": 78
+    },
+    {
+     "name": "Frazeysburg",
+     "file": "frazeysburg.json",
+     "homes": 628
+    },
+    {
+     "name": "Fultonham",
+     "file": "fultonham.json",
+     "homes": 9
+    },
+    {
+     "name": "Gratiot",
+     "file": "gratiot.json",
+     "homes": 32
+    },
+    {
+     "name": "Heath",
+     "file": "heath.json",
+     "homes": 10
+    },
+    {
+     "name": "Hopewell",
+     "file": "hopewell.json",
+     "homes": 288
+    },
+    {
+     "name": "Mcconnelsville",
+     "file": "mcconnelsville.json",
+     "homes": 20
+    },
+    {
+     "name": "Mount Perry",
+     "file": "mount-perry.json",
+     "homes": 184
+    },
+    {
+     "name": "Nashport",
+     "file": "nashport.json",
+     "homes": 1626
+    },
+    {
+     "name": "New Concord",
+     "file": "new-concord.json",
+     "homes": 913
+    },
+    {
+     "name": "Newark",
+     "file": "newark.json",
+     "homes": 21
+    },
+    {
+     "name": "Norwich",
+     "file": "norwich.json",
+     "homes": 369
+    },
+    {
+     "name": "Philo",
+     "file": "philo.json",
+     "homes": 506
+    },
+    {
+     "name": "Roseville",
+     "file": "roseville.json",
+     "homes": 712
+    },
+    {
+     "name": "Trinway",
+     "file": "trinway.json",
+     "homes": 111
+    },
+    {
+     "name": "White Cottage",
+     "file": "white-cottage.json",
+     "homes": 30
+    },
+    {
+     "name": "Zanesville",
+     "file": "zanesville.json",
+     "homes": 16827
+    }
+   ],
+   "homes": 24661,
+   "with_size": 1.0,
+   "with_sale": 0.446
+  },
+  {
    "name": "Ottawa",
    "slug": "ottawa-oh",
    "state": "OH",
@@ -5251,6 +5376,13 @@
   }
  ],
  "skipped": [
+  {
+   "name": "Clinton",
+   "slug": "clinton-oh",
+   "homes": 1,
+   "with_size": 1.0,
+   "with_sale": 0.0
+  },
   {
    "name": "Crow Wing",
    "homes": 14055,
