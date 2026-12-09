@@ -525,7 +525,7 @@ def digits(value) -> str:
     return re.sub(r"\D", "", pin_text(value)).lstrip("0")
 
 
-def hamilton_oh_rows(parcels, buildings) -> list[dict]:
+def hamilton_oh_rows(parcels, buildings, points=None) -> list[dict]:
     """Tax-file rows + building rows -> rows in the Minnesota standard's field names.
     A parcel with two buildings is left out. Cincinnati is split by the auditor's neighbourhood name."""
     size: dict[str, dict | None] = {}
@@ -543,10 +543,15 @@ def hamilton_oh_rows(parcels, buildings) -> list[dict]:
         place = ohio_place(r.get("tax_district_desc"), None)
         if place == "Cincinnati":
             hood = re.sub(r"[\s\d]+$", "", str(r.get("area_description") or "")).strip().title()
-            place = f"Cincinnati ({hood})" if hood else "Cincinnati"
+            # For a condominium the auditor's area name is the complex, which would make hundreds of tiny groups.
+            place = "Cincinnati (condominiums)" if kind == "condo" else f"Cincinnati ({hood})" if hood else "Cincinnati"
         when = str(r.get("transfer_date") or "")[:10]
         price = int(float(r.get("sale_amount") or 0))
-        out.append({"COUNTY_PIN": str(r.get("parcel_number")).strip(), "ANUMBER": num,
+        pt = (points or {}).get(re.sub(r"[^0-9A-Z]", "", str(r.get("parcel_number") or "").upper()).lstrip("0"))
+        if points is not None and not pt:
+            continue
+        out.append({"LON": pt[0] if pt else None, "LAT": pt[1] if pt else None,
+                    "COUNTY_PIN": str(r.get("parcel_number")).strip(), "ANUMBER": num,
                     "ST_PRE_DIR": r.get("location_street_direction"), "ST_NAME": r.get("location_street_name"),
                     "ST_POS_TYP": r.get("location_street_suffix"), "CTU_NAME": place,
                     "ZIP": pin_text(r.get("location_zip"))[:5], "CO_NAME": "Hamilton",
@@ -578,7 +583,9 @@ def xlsx_rows(url: str, want: list[str]):
 
 def fetch_hamilton_oh(out: Path) -> int:
     buildings = list(xlsx_rows(HAMILTON_OH + "bldginfo.xlsx", HAMILTON_OH_BLDG))
-    rows = hamilton_oh_rows(xlsx_rows(HAMILTON_OH + "Monthly_tax_information.xlsx", HAMILTON_OH_TAX), buildings)
+    points = ohio_points("Hamilton")
+    print(f"  Hamilton map points: {len(points)}")
+    rows = hamilton_oh_rows(xlsx_rows(HAMILTON_OH + "Monthly_tax_information.xlsx", HAMILTON_OH_TAX), buildings, points)
     with out.open("w") as fh:
         for row in rows:
             fh.write(json.dumps(row, default=str) + "\n")
@@ -1007,9 +1014,8 @@ def fetch_shared_oh(name: str):
 STANDALONE.update({name: fetch_shared_oh(name) for name in SHARED_DOWNLOADS})
 
 
-# Built but not published yet: left out of the weekly run until they are ready. Hamilton needs map points
-# (so homes are compared with their nearest neighbours), its condos grouped, and its 2026 values posted.
-PAUSED = {"Hamilton OH"}
+# Built but not published yet: left out of the weekly run until they are ready.
+PAUSED: set[str] = set()
 
 
 def file_stem(county: str) -> str:
