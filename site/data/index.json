@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08",
+ "built": "2026-12-09",
  "fields": [
   "pin",
   "addr",
@@ -541,6 +541,110 @@
    "with_sale": 0.671
   },
   {
+   "name": "Goodhue",
+   "slug": "goodhue",
+   "cities": [
+    {
+     "name": "Bellechester",
+     "file": "bellechester.json",
+     "homes": 48
+    },
+    {
+     "name": "Cannon Falls",
+     "file": "cannon-falls.json",
+     "homes": 2238
+    },
+    {
+     "name": "Dennison",
+     "file": "dennison.json",
+     "homes": 249
+    },
+    {
+     "name": "Frontenac",
+     "file": "frontenac.json",
+     "homes": 255
+    },
+    {
+     "name": "Goodhue",
+     "file": "goodhue.json",
+     "homes": 671
+    },
+    {
+     "name": "Hastings",
+     "file": "hastings.json",
+     "homes": 15
+    },
+    {
+     "name": "Kenyon",
+     "file": "kenyon.json",
+     "homes": 957
+    },
+    {
+     "name": "Lake City",
+     "file": "lake-city.json",
+     "homes": 704
+    },
+    {
+     "name": "Mazeppa",
+     "file": "mazeppa.json",
+     "homes": 35
+    },
+    {
+     "name": "Nerstrand",
+     "file": "nerstrand.json",
+     "homes": 25
+    },
+    {
+     "name": "Northfield",
+     "file": "northfield.json",
+     "homes": 3
+    },
+    {
+     "name": "Pine Island",
+     "file": "pine-island.json",
+     "homes": 1046
+    },
+    {
+     "name": "Randolph",
+     "file": "randolph.json",
+     "homes": 13
+    },
+    {
+     "name": "Red Wing",
+     "file": "red-wing.json",
+     "homes": 6340
+    },
+    {
+     "name": "Stanton",
+     "file": "stanton.json",
+     "homes": 3
+    },
+    {
+     "name": "Wanamingo",
+     "file": "wanamingo.json",
+     "homes": 520
+    },
+    {
+     "name": "Welch",
+     "file": "welch.json",
+     "homes": 346
+    },
+    {
+     "name": "West Concord",
+     "file": "west-concord.json",
+     "homes": 2
+    },
+    {
+     "name": "Zumbrota",
+     "file": "zumbrota.json",
+     "homes": 1725
+    }
+   ],
+   "homes": 15205,
+   "with_size": 0.999,
+   "with_sale": 0.47
+  },
+  {
    "name": "Hennepin",
    "slug": "hennepin",
    "cities": [
@@ -554,6 +658,90 @@
    "with_size": 0.206,
    "with_sale": 0.931,
    "partial": true
+  },
+  {
+   "name": "Isanti",
+   "slug": "isanti",
+   "cities": [
+    {
+     "name": "Bethel",
+     "file": "bethel.json",
+     "homes": 4
+    },
+    {
+     "name": "Braham",
+     "file": "braham.json",
+     "homes": 691
+    },
+    {
+     "name": "Cambridge",
+     "file": "cambridge.json",
+     "homes": 4936
+    },
+    {
+     "name": "Dalbo",
+     "file": "dalbo.json",
+     "homes": 180
+    },
+    {
+     "name": "Grandy",
+     "file": "grandy.json",
+     "homes": 34
+    },
+    {
+     "name": "Harris",
+     "file": "harris.json",
+     "homes": 6
+    },
+    {
+     "name": "Isanti",
+     "file": "isanti.json",
+     "homes": 4358
+    },
+    {
+     "name": "Milaca",
+     "file": "milaca.json",
+     "homes": 12
+    },
+    {
+     "name": "North Branch",
+     "file": "north-branch.json",
+     "homes": 440
+    },
+    {
+     "name": "Ogilvie",
+     "file": "ogilvie.json",
+     "homes": 13
+    },
+    {
+     "name": "Princeton",
+     "file": "princeton.json",
+     "homes": 686
+    },
+    {
+     "name": "St Francis",
+     "file": "st-francis.json",
+     "homes": 80
+    },
+    {
+     "name": "Stacy",
+     "file": "stacy.json",
+     "homes": 178
+    },
+    {
+     "name": "Stanchfield",
+     "file": "stanchfield.json",
+     "homes": 444
+    },
+    {
+     "name": "Zimmerman",
+     "file": "zimmerman.json",
+     "homes": 263
+    }
+   ],
+   "homes": 13982,
+   "with_size": 0.881,
+   "with_sale": 0.755
   },
   {
    "name": "Ramsey",
@@ -1341,6 +1529,100 @@
    "size_note": "Stearns County publishes each home's first-floor area and number of stories. Sizes here are first floor times stories, so they can differ a little from the county's record card."
   },
   {
+   "name": "Steele",
+   "slug": "steele",
+   "cities": [
+    {
+     "name": "Aurora Township",
+     "file": "aurora-township.json",
+     "homes": 128
+    },
+    {
+     "name": "Berlin Township",
+     "file": "berlin-township.json",
+     "homes": 185
+    },
+    {
+     "name": "Blooming Prairie City",
+     "file": "blooming-prairie-city.json",
+     "homes": 678
+    },
+    {
+     "name": "Blooming Prairie Twn",
+     "file": "blooming-prairie-twn.json",
+     "homes": 92
+    },
+    {
+     "name": "Clinton Falls Township",
+     "file": "clinton-falls-township.json",
+     "homes": 107
+    },
+    {
+     "name": "Deerfield Township",
+     "file": "deerfield-township.json",
+     "homes": 104
+    },
+    {
+     "name": "Ellendale City",
+     "file": "ellendale-city.json",
+     "homes": 246
+    },
+    {
+     "name": "Havana Township",
+     "file": "havana-township.json",
+     "homes": 127
+    },
+    {
+     "name": "Lemond Township",
+     "file": "lemond-township.json",
+     "homes": 112
+    },
+    {
+     "name": "Medford City",
+     "file": "medford-city.json",
+     "homes": 398
+    },
+    {
+     "name": "Medford Township",
+     "file": "medford-township.json",
+     "homes": 91
+    },
+    {
+     "name": "Meriden Township",
+     "file": "meriden-township.json",
+     "homes": 157
+    },
+    {
+     "name": "Merton Township",
+     "file": "merton-township.json",
+     "homes": 74
+    },
+    {
+     "name": "Owatonna City",
+     "file": "owatonna-city.json",
+     "homes": 7246
+    },
+    {
+     "name": "Owatonna Township",
+     "file": "owatonna-township.json",
+     "homes": 138
+    },
+    {
+     "name": "Somerset Township",
+     "file": "somerset-township.json",
+     "homes": 170
+    },
+    {
+     "name": "Summit Township",
+     "file": "summit-township.json",
+     "homes": 77
+    }
+   ],
+   "homes": 11529,
+   "with_size": 0.879,
+   "with_sale": 0.62
+  },
+  {
    "name": "Wabasha",
    "slug": "wabasha",
    "cities": [
@@ -1763,12 +2045,6 @@
    "with_sale": 0.0
   },
   {
-   "name": "Isanti",
-   "homes": 13982,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
    "name": "Itasca",
    "homes": 0,
    "with_size": 0.0,
@@ -1897,12 +2173,6 @@
   {
    "name": "Rice",
    "homes": 18872,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Steele",
-   "homes": 11527,
    "with_size": 0.0,
    "with_sale": 0.0
   },
