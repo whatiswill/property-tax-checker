@@ -59,6 +59,14 @@ def one(name, fh):
                         if re.search(r"dwell|sale|parcel$|address|value", table, re.I):
                             show(names, cur.fetchall())
                     con.close()
+            elif info.filename.lower().endswith(".xml"):
+                with z.open(info) as inner:
+                    head = inner.read(200000).decode("utf-8", "replace")
+                tags = []
+                for t in re.findall(r"<([A-Za-z_][\w.-]*)", head):
+                    if t not in tags:
+                        tags.append(t)
+                print("  xml tags:", " | ".join(tags)[:3000])
             elif info.filename.lower().endswith(".dbf"):
                 import shapefile
                 r = shapefile.Reader(dbf=io.BytesIO(z.read(info)))
@@ -165,7 +173,38 @@ def auditor_contacts():
         sys.stdout.flush()
 
 
+def richland_layout():
+    """Richland County posts fixed-width files with a layout sheet: print the columns of the tables a home needs,
+    and the size of each data file (first line only, owner-like columns hidden)."""
+    def get(u, n=None):
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300) as r:
+            return r.read(n) if n else r.read()
+    rows = list(csv.reader(io.StringIO(get("https://docs.google.com/spreadsheets/d/1SRP64yOHPq3Eq6Pg0LzjigazAn_SiiUAIByx08ksfAQ/export?format=csv").decode("utf-8", "replace"))))
+    layout = {}
+    for r in rows:
+        if len(r) > 4 and r[1] and r[3].strip().isdigit() and r[4].strip().isdigit():
+            layout.setdefault(r[1].strip(), []).append((r[2].strip(), int(r[3]), int(r[4])))
+    print(" tables:", " ".join(sorted(layout)))
+    files = {"PARDAT": "1bXKT_R_P2PaifswzoEvzJoq3SJeTFhcA", "DWELL": "1Sgfn0gK6mojFoa-TQOD9f75N7LkqvSgb",
+             "APRVAL": "1r2UzzleAj-tLKTWkoGm6dDCoEzMkoJyF", "SALES": "1-XTyNZKYd9C9c2Yj2dzMrkJqhOwZcF95",
+             "ASMT": "19zORww066KPH0jETYQQRbxzS-nzPjgSn"}
+    for table, fid in files.items():
+        cols = layout.get(table, [])
+        print(" table", table, ":", " | ".join(f"{c}@{a}+{n}" for c, a, n in cols)[:4000])
+        try:
+            body = get(f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t", 20000)
+            lines = body.decode("latin-1").splitlines()[:3]
+            print("  first bytes kind:", repr(body[:15]), "line lengths:", [len(x) for x in lines])
+            for ln in lines[1:3] or lines[:1]:
+                show([c for c, _, _ in cols], [[ln[a - 1:a - 1 + n].strip() for _, a, n in cols]])
+        except Exception as e:
+            print("  FAILED", repr(e)[:200])
+
+
 for url in open(sys.argv[1]).read().split():
+    if url == "richland-layout":
+        richland_layout()
+        continue
     if url == "ohio-auditor-contacts":
         auditor_contacts()
         continue
@@ -188,7 +227,7 @@ for url in open(sys.argv[1]).read().split():
                 while chunk := r.read(1 << 20):
                     tmp.write(chunk)
             tmp.seek(0)
-            one(url.split("?")[0], tmp)
+            one(url if url.lower().endswith((".zip", ".xlsx", ".csv", ".pdf")) else url.split("?")[0], tmp)
     except Exception as e:
         print(" FAILED", repr(e)[:300])
     sys.stdout.flush()
