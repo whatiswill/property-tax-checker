@@ -343,6 +343,11 @@ def write_finder(out: Path, index: dict) -> int:
     return sum(len(b["r"]) for b in buckets.values())
 
 
+# Counties whose public data has no tax amounts: a county-wide rate (yearly tax / market value) stands in, so the
+# "about $X a year" line is not far off. Fairfield: 35% x the median Class 1 effective rate on the Treasurer's
+# tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
+# Ohio counties that do publish tax amounts (1.6% to 2.2%).
+COUNTY_TAX_RATE = {"fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017}
 STATES = {"oh": "OH"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 
 
@@ -378,6 +383,10 @@ def build(raw: Path, out: Path) -> dict:
     report = json.loads(report_path.read_text()) if report_path.exists() else {}
     for path in sorted(raw.glob("*.jsonl")):
         homes = read_jsonl(path)
+        if path.stem in COUNTY_TAX_RATE:
+            for h in homes:
+                if not h["tax"]:
+                    h["tax"] = round(h["emv"] * COUNTY_TAX_RATE[path.stem])
         q = quality(homes)
         report[path.stem] = {**raw_report(path), **q}
         name, state = county_name(path.stem)

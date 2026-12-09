@@ -451,6 +451,14 @@ def ohio_place(district: str, zipcode) -> str:
     return d.title()
 
 
+# Franklin's parcel file has no tax amounts. The Treasurer's rate sheet gives each taxing district's rate;
+# the district is the first three digits of the parcel number. See oh_tax_rates.json.
+try:
+    FRANKLIN_OH_RATES = json.loads((Path(__file__).parent / "oh_tax_rates.json").read_text())["franklin-oh"]
+except OSError:
+    FRANKLIN_OH_RATES = {}
+
+
 def franklin_oh_rows(records, to_lonlat) -> list[dict]:
     """Shapefile table rows -> rows in the Minnesota standard's field names that build_data.py reads."""
     out = []
@@ -463,7 +471,9 @@ def franklin_oh_rows(records, to_lonlat) -> list[dict]:
         sale = r.get("SALEDATE")
         price = int(r.get("SALEPRICE") or 0)
         lon, lat = to_lonlat(r.get("X_COORD"), r.get("Y_COORD"))
-        out.append({"COUNTY_PIN": str(r.get("PARCELID") or "").strip(), "ANUMBER": m.group(1),
+        pid = str(r.get("PARCELID") or "").strip()
+        out.append({"TOTAL_TAX": round(int(r.get("TOTVALUEBA") or 0) * FRANKLIN_OH_RATES.get(pid[:3], 0), 2),
+                    "COUNTY_PIN": pid, "ANUMBER": m.group(1),
                     "ST_NAME": " ".join(w for w in m.group(2).split() if not w.startswith("$")),
                     "CTU_NAME": ohio_place(r.get("CVTTXDSCRP"), r.get("ZIPCD")),
                     "ZIP": str(r.get("ZIPCD") or "")[:5], "CO_NAME": "Franklin",
@@ -923,8 +933,16 @@ def stark_rows(base, buildings, transfers, points):
         if not b or p.get("ROLL_TYPE") != "RP_OH":
             continue
         num, street, city, zipcode = stark_address(p.get("SITUS_ADDRESS"))
-        yield download_row("Stark", p["PARCEL_ID"], num, street, city, zipcode, p.get("USE_CODE"), p.get("APPR_TOTAL_VAL"),
+        row = download_row("Stark", p["PARCEL_ID"], num, street, city, zipcode, p.get("USE_CODE"), p.get("APPR_TOTAL_VAL"),
                            b[0], b[1], sold.get(p["PARCEL_ID"]), points.get(pin_key(p["PARCEL_ID"])))
+        if row:
+            # The file gives each parcel's effective rate in mills. Tax = 35% of value x rate, less the state's
+            # non-business credit (about 8% for most homes).
+            try:
+                row["TOTAL_TAX"] = round(row["EMV_TOTAL"] * 0.35 * float(p.get("EFFECTIVE_RATE") or 0) / 1000 * 0.92, 2)
+            except ValueError:
+                pass
+        yield row
 
 
 def fetch_stark_oh(out: Path) -> int:
@@ -932,7 +950,7 @@ def fetch_stark_oh(out: Path) -> int:
     print(f"  Stark map points: {len(points)}")
     z = open_zip(STARK_OH)
     rows = stark_rows(
-        zip_csv(z, "SC_EXP_BASE.csv", ["PARCEL_ID", "ROLL_TYPE", "SITUS_ADDRESS", "USE_CODE", "APPR_TOTAL_VAL"]),
+        zip_csv(z, "SC_EXP_BASE.csv", ["PARCEL_ID", "ROLL_TYPE", "SITUS_ADDRESS", "USE_CODE", "APPR_TOTAL_VAL", "EFFECTIVE_RATE"]),
         zip_csv(z, "SC_EXP_BLDG_RES.csv", ["PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT"]),
         zip_csv(z, "SC_EXP_TRANSFERS.csv", ["PARCEL_ID", "TRANSFER_DATE", "STATED_VALUE"]), points)
     return write_rows(out, rows)

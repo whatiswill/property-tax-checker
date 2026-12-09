@@ -367,3 +367,8 @@ def test_shared_download_rows():
     assert (r["ANUMBER"], r["ST_NAME"], r["CTU_NAME"], r["ZIP"]) == ("7061", "N WILDFLOWER DR", "Curtice", "43412")
     assert (r["EMV_TOTAL"], r["FIN_SQ_FT"], r["YEAR_BUILT"], r["SALE_DATE"], r["SALE_VALUE"], r["TOTAL_TAX"]) == \
         (220390, 2020, 1920, "2013-05-02", 160000, 3830.54)
+
+
+def test_ohio_tax_estimates():
+    assert 0.013 < fetch_parcels.FRANKLIN_OH_RATES["010"] < 0.02  # Columbus, tax year 2025 sheet
+    assert set(build_data.COUNTY_TAX_RATE) == {"fairfield-oh", "licking-oh", "summit-oh"}
