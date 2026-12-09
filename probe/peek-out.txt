@@ -1,192 +1,159 @@
 
-===== https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer?f=json
- status 200 application/json;charset=UTF-8 None
-  magic: b'{"currentVersion'
-  first bytes: b'{"currentVersion":11.5,"cimVersion":"3.5.0","serviceDescription":"Estates, County Subdivisions, Subbarrios, Consolidated Cities, Incorporated Places, and Census Designated Places","mapName":"Places and County Subdivisions","description":"Estates, County Subdivisions, Subbarrios, Consolidated Cities, Incorporated Places, and Census Designated Places","copyrightText":"Source: U.S. Census Bureau","supportsDynamicLayers":false,"layers":[{"id":0,"name":"Estates","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":325000,"maxScale":1001,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":1,"name":"County Subdivisions","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":1400000,"maxScale":1001,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":2,"name":"Subbarrios","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":325000,"maxScale":1001,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":3,"name":"Consolidated Cities","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":1400000,"maxScale":1001,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":4,"name":"Incorporated Places","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":1400000,"maxScale":1001,"type":"Feature Layer","geometryType":"esriGeom'
-
-===== https://auditor.ashtabulacounty.gov/dnn/cltdat2025.zip
- status 200 application/x-zip-compressed 55215554
- in zip: ADDN.DAT 24845399
- in zip: ADJUST.DAT 172094589
- in zip: ADJUST_MHEQ.DAT 972560
- in zip: ADJUST_MHOH.DAT 7393505
- in zip: AEDIT.DAT 532546
- in zip: AGLAND.DAT 3414548
- in zip: APRVAL.DAT 21887585
- in zip: ASMT.DAT 13377514
- in zip: ATTIC.DAT 479
- in zip: AUDAT.DAT 132
- in zip: AUPARCEL.DAT 138
- in zip: BSMT.DAT 1324
- in zip: CERTDQ.DAT 684324
- in zip: CHARGE.DAT 25096457
- in zip: CHARGE_MHEQ.DAT 168056
- in zip: CHARGE_MHOH.DAT 789198
- in zip: CICDU.DAT 4853
- in zip: CIEXT.DAT 9376
- in zip: CIFEAT.DAT 5745
- in zip: CINTEXT.DAT 6421
- in zip: CISTRUCT.DAT 4393
- in zip: COMAPT.DAT 45162
- in zip: COMDAT.DAT 806731
- in zip: COMFEAT.DAT 487058
- in zip: COMINTEXT.DAT 2483100
- in zip: COMUSE.DAT 1356555
- in zip: COUNTY.DAT 1407
- in zip: CVLEG.DAT 2202859
- in zip: CVOWN.DAT 2112919
- in zip: CVTRAN.DAT 1650500
- in zip: DWELDAT.DAT 44154292
- in zip: DWELL.DAT 24371648
- in zip: ENTER.DAT 5435895
- in zip: EXTWALL.DAT 1150
- in zip: FRLAND.DAT 165
- in zip: GRADE.DAT 2381
- in zip: HEAT.DAT 334
- in zip: HMSD.DAT 1070179
- in zip: LAND.DAT 26775722
- in zip: LEGDAT.DAT 20702607
- in zip: LEGDATMAX.DAT 19092122
- in zip: LEGDAT_MHEQ.DAT 131617
- in zip: LEGDAT_MHOH.DAT 632600
- in zip: MAIL.DAT 17056
- in zip: MAILDAT.DAT 12542678
- in zip: MAILDATMAX.DAT 12676199
- in zip: MAILDATMAX_MHEQ.DAT 90458
- in zip: MAILDATMAX_MHOH.DAT 395237
- in zip: MAILDAT_MHEQ.DAT 89636
- in zip: MAILDAT_MHOH.DAT 388611
- in zip: MNAME.DAT 29920
- in zip: OBY.DAT 16217605
- in zip: OWNALL.DAT 13351671
- in zip: OWNDAT.DAT 14944443
- in zip: OWNDATMAX.DAT 14134429
- in zip: OWNMLT.DAT 6157891
- in zip: PARDAT.DAT 23798581
- in zip: PERMIT.DAT 1359641
- in zip: PROJECT.DAT 164092
- in zip: RCADDN.DAT 2233
- in zip: RCOBY.DAT 9889
- in zip: RTDIST.DAT 14998
- in zip: SALES.DAT 39493451
- in zip: SASMT.DAT 26091206
- in zip: SHFACT.DAT 641
- in zip: TXNAME.DAT 117
-
-===== https://drive.usercontent.google.com/download?id=18fz3fRM2clT3bgKQPGUaaiFTkv7qR1mF&export=download&confirm=t&n=.zip
- status 200 application/octet-stream 51810525
- in zip: ADDN.DAT 34477490
- in zip: ADJUST.DAT 61479283
- in zip: ADJUST_MH_EQ.DAT 2964449
- in zip: ADJUST_MH_OH.DAT 188164
- in zip: ADJUST_RP_OH.DAT 61479283
- in zip: AEDIT.DAT 272276
- in zip: AGLAND.DAT 4923359
- in zip: APRVAL.DAT 19954247
- in zip: ASMT.DAT 12002348
- in zip: ATTIC.DAT 238
- in zip: AUDAT.DAT 132
- in zip: AUPARCEL.DAT 138
- in zip: BSMT.DAT 371
- in zip: CERTDQ.DAT 519431
- in zip: CHARGE.DAT 18375068
- in zip: CHARGE_MH_EQ.DAT 759171
- in zip: CHARGE_MH_OH.DAT 68140
- in zip: CHARGE_RP_OH.DAT 18375068
- in zip: CICDU.DAT 4468
- in zip: CIEXT.DAT 9376
- in zip: CIFEAT.DAT 5729
- in zip: CINTEXT.DAT 6220
- in zip: CISTRUCT.DAT 4238
- in zip: COMAPT.DAT 70239
- in zip: COMDAT.DAT 767150
- in zip: COMFEAT.DAT 660501
- in zip: COMINTEXT.DAT 2145827
- in zip: COMUSE.DAT 708105
- in zip: COUNTY.DAT 1304
- in zip: CVLEG.DAT 1931
- in zip: CVOWN.DAT 1604
- in zip: CVTRAN.DAT 1771
- in zip: DWELL.DAT 27259454
- in zip: ENTER.DAT 22574738
- in zip: EXTWALL.DAT 391
- in zip: FRLAND.DAT 165
- in zip: GRADE.DAT 889
- in zip: HEAT.DAT 254
- in zip: HMSD.DAT 1855832
- in zip: LAND.DAT 22471435
- in zip: LEGDAT.DAT 20786744
- in zip: LEGDATMAX.DAT 19433081
- in zip: LEGDAT_MH_EQ.DAT 688948
- in zip: LEGDAT_MH_OH.DAT 53279
- in zip: LEGDAT_RP_OH.DAT 20786744
- in zip: MAILDAT.DAT 11303285
- in zip: MAILDATMAX.DAT 11463684
- in zip: MAILDAT_MH_EQ.DAT 403016
- in zip: MAILDAT_MH_OH.DAT 38530
- in zip: MAILDAT_RP_OH.DAT 11303285
- in zip: MNAME.DAT 84593
- in zip: OBY.DAT 11307172
- in zip: OWNALL.DAT 7124583
- in zip: OWNDAT.DAT 11342626
- in zip: OWNDATMAX.DAT 10607465
- in zip: OWNDAT_MH_EQ.DAT 391677
- in zip: OWNDAT_MH_OH.DAT 40371
- in zip: OWNDAT_RP_OH.DAT 11342626
- in zip: OWNMLT.DAT 443500
- in zip: PARDAT.DAT 23505878
- in zip: PERMIT.DAT 3606954
- in zip: PROJECT.DAT 30248
- in zip: RCADDN.DAT 1299
- in zip: RCOBY.DAT 6872
- in zip: RTDIST.DAT 9816
- in zip: SALES.DAT 44140915
- in zip: SASMT.DAT 2223856
- in zip: SHFACT.DAT 255
- in zip: TAXBILL.DAT 0
- in zip: TXNAME.DAT 117
-
-===== https://www.adamscountyauditor.org/
- status 200 text/html; charset=utf-8 28307
-  magic: b'\r\n\r\n<!doctype ht'
-  zip context:           <div class="card-body">                         <p><span style="font-family: arial, helvetica, sans-serif; font-size: 12pt;">Click <a href="https://beaconfiledata.blob.core.windows.net/adamscountyoh/downloads/CAMADatabase.zip?sv=2023-01-03&amp;st=2025-01-13T14%3A34%3A29Z&amp;se=2030-01-14T14%3A34%3A00Z&amp;sr=b&amp;sp=r&amp;sig=CQC7ysIEag0Ntf46S4aGDDByMumepjVxxgMzUk0MjEU%3D" data-anchor="?sv=2023-01-03&amp;st=2025-01-13T14%3A34%3A29Z&amp;se=2030-01-14T14%3A34%3A00Z&amp;sr=b&amp;sp=r&amp;sig=CQC7ysIEag0Ntf46S4aGDDByMumepjVxxgMzUk0MjEU%3D"><strong>HERE</strong> </a>to download the Adams County database.</span></p>     
-  page: Adams County Auditor - Adams County Auditor&#39;s Office
-  file mention: https://beaconfiledata.blob.core.windows.net/adamscountyoh/downloads/CAMADatabase.zip?sv=2023-01-03&amp
-  link: https://adamscountyauditor.org | Home
-  link: /site-links/board-of-revision/ | Board of Revision
-  link: /site-links/budget-commission/ | Budget Commission
-  link: /site-links/chief-fiscal-officer/ | Chief Fiscal Officer
-  link: /site-links/weights-measures/ | Weights &amp; Measures
-  link: /forms/ | Forms
-  link: /site-links/lodging-excise-tax/ | Lodging Excise Tax
-  link: https://beacon.schneidercorp.com/Application.aspx?AppID=1135&amp;LayerID=28756&amp;PageTypeID=2&amp;PageID=11960 | Advanced Search
-  link: https://beacon.schneidercorp.com/Application.aspx?AppID=1135&amp;LayerID=28756&amp;PageTypeID=2&amp;PageID=11966 | Sales Search
-  link: https://beacon.schneidercorp.com/Application.aspx?AppID=1135&amp;LayerID=28756&amp;PageTypeID=1&amp;PageID=12356 | Map
-  link: /site-links/cauv | CAUV
-  link: /site-links/Conveyance-Fees-and-Forms/ | Conveyance Fees and Forms
-  link: /site-links/homestead-exemption/ | Homestead Exemption
-  link: /site-links/manufactured-homes/ | Manufactured Homes
-  link: /site-links/new-building-notifications/ | New Building Notifications
-  link: /site-links/Owner-Occupancy-Tax-Reduction/ | Owner Occupancy Tax Reduction
-  link: /site-links/property-rates-of-taxation/ | Property Rates of Taxation
-  link: /site-links/surplus-funds/ | Surplus Funds List
-  link: https://www.schneidergis.com/videos | here
-  link: /media/14032/delqadvertisinglist-re-2024-pay-2025.pdf | 2025 Real Estate Delinquent List
-  link: /media/14033/delqadvertisinglist-mh-2025.pdf | 2025 Manufactured Home Delinquent List
-  link: https://forms.office.com/pages/responsepage.aspx?id=xPz4UNiUB0-E6zbtV8fIouB-bRmNNLpAsDuamDPirpJUNjg3MDdFS1gxVVlTUDdGNVg0RFRZWFdUVy4u&amp;route=shorturl | link
-  link: https://agri.ohio.gov/divisions/administration/resources/2024-Ohio-Drought | webpage
-  link: /media/14241/real-property-list.pdf | 2026 Real Property Delinquent List
-  link: /media/14242/manufactured-home-list.pdf | 2026 Manufactured Home Delinquent List
-  link: http://www.doglicenses.us/OH/Adams/ | http://www.doglicenses.us/OH/Adams/
-  link: https://adams.dts-oh.com/PaxWorld/ | https://adams.dts-oh.com/PaxWorld/
-  link: https://www.google.com/maps/place/Adams+County+Auditors+Office/@38.7953998,-83.5460866,15z/data=!4m5!3m4!1s0x0:0xd1e1bb8a28926428!8m2!3d38.7953998!4d-83.5460866 | 110 West Main Street
-  link: http://www.sciotocountyauditor.org/ | Scioto County
-  link: https://pikeauditoroh.org/ | Pike County
-  link: http://realestate.browncountyauditor.org/ | Brown County
-  link: http://www.highlandcountyauditor.org/ | Highland County
-  link: http://www.adamscountyauditor.org/site-links/dog-license/ | Dog License
-  link: http://www.adamscountyauditor.org/site-links/cigarette-dealers-license/ | Cigarette Dealer's License
-  link: http://www.adamscountyauditor.org/site-links/vendors-license/ | Vendor's License
-  link: https://beaconfiledata.blob.core.windows.net/adamscountyoh/downloads/CAMADatabase.zip?sv=2023-01-03&amp;st=2025-01-13T14%3A34%3A29Z&amp;se=2030-01-14T14%3A34%3A00Z&amp;sr=b&amp;sp=r&amp;sig=CQC7ysIEag0Ntf46S4aGDDByMumepjVxxgMzUk0MjEU%3D | HERE
-  link: https://schneidergis.com | Schneider Geospatial, LLC
-  link: http://www.adamscountyauditor.org/site-links/terms-of-service/ | Terms of Service
+===== https://beaconfiledata.blob.core.windows.net/adamscountyoh/downloads/CAMADatabase.zip?sv=2023-01-03&st=2025-01-13T14%3A34%3A29Z&se=2030-01-14T14%3A34%3A00Z&sr=b&sp=r&sig=CQC7ysIEag0Ntf46S4aGDDByMumepjVxxgMzUk0MjEU%3D
+ status 200 application/x-zip-compressed 21854351
+ in zip: Cities.txt 9
+  columns: ID | Name
+  row: {}
+  row: {}
+  row: {}
+  more rows: 0
+ in zip: DetInfo.txt 11823425
+  columns: mpropertyNumber | mCamaId | MaintDate | propertyLand | ImprLand | TotValue | FullRate | EffRate | CertDelqYear | Contract | EscrowMult | EscrowAmt | Filler1 | PriorCharge | priorChargeAdj | PriorDelqSubTot | priorSTC | PriorDelqSubTot2 | priorDelqInt | priorDelqIntAdj | priorDelqPaid | priorDelqOwed | priorDelqSPAPaid | priorDelqSPAOwed | priorDelqTotPaid | priorDelqTotOwed | priorDelqOwedTot | Filler2 | firstHalfCharge | firstHalfAdj | firstHalfCredit | firstHalfCreditAdj | firstHalfSubTot | firstHalfRollback | firstHalfRollbackAdj | firstHalfReduction | Expr1 | firstHalfHomestead | Expr2 | firstHalfSTC | firstHalfSTCAdj | firstHalfSubTot2 | firstHalfPenalty | firstHalfPenaltyAdj | firstHalfPaid | firstHalfOwed | firstHalfSPAPaid | firstHalfSPAOwed | firstHalfTotPaid | firstHalfTotOwed | firstHalfOwedTotal | Filler3 | secondHalfCharge | secondHalfAdj | secondHalfCredit | secondHalfCreditAdj | secondHalfSubTot | secondHalfRollback | Expr3 | secondHalfReduction | secondHalfReductionAdj | secondHalfHomestead | secondHalfHomesteadAdj | secondHalfSTC | secondHalfSTCAdj | secondHalfSubTot2 | secondHalfPenalty | secondHalfPenaltyAdj | secondHalfPaid | secondHalfOwed | secondHalfSPAPaid | secondHalfSPAOwed | secondHalfTotPaid | secondHalfTotOwed | secondHalfOwedTotal | Filler4 | surplusPaid | Filler5 | reductionFactor | hasSTC | TotPaid | priorPenalty | Filler6 | firstHalfFuture | secondHalfFuture | firstHalfFuturePaid | secondHalfFuturePaid | firstHalfFutureCont | secondHalfFutureCont | Filler7 | priorOmitted | priorOmittedAdj | firstOmitted | firstOmittedAdj | secondOmitted | secondOmittedAdj | Filler8 | priorCAUV | priorCAUVAdj | firstCAUV | firstCAUVAdj | secondCAUV | secondCAUVAdj | mAbateLand | mAbateImpr | mTIFLand | mTIFImpr | mtExemptLand | mtExemptImpr
+  row: {"mpropertyNumber": "114-00-00-046.004", "mCamaId": "", "MaintDate": "01/13/2026", "propertyLand": "0", "ImprLand": "0", "TotValue": "0", "FullRate": "44.900000", "EffRate": "35.464002", "CertDelqYear": "0", "Contract": "N", "EscrowMult": "", "EscrowAmt": "0.00", "Filler1": "", "PriorCharge": "0", "priorChargeAdj": "0", "PriorDelqSubTot": "(hidden)", "priorSTC": "0.00", "PriorDelqSubTot2": "(hidden)", "priorDelqInt": "0", "priorDelqIntAdj": "0", "priorDelqPaid": "0.00", "priorDelqOwed": "0.00", "priorDelqSPAPaid": "0.00", "priorDelqSPAOwed": "0.00", "priorDelqTotPaid": "0", "priorDelqTotOwed": "0", "priorDelqOwedTot": "0", "Filler2": "", "firstHalfCharge": "0.00", "firstHalfAdj": "0.00", "firstHalfCredit": "0.00", "firstHalfCreditAdj": "0.00", "firstHalfSubTot": "(hidden)", "firstHalfRollback": "0.00", "firstHalfRollbackAdj": "0.00", "firstHalfReduction": "0.00", "Expr1": "0.00", "firstHalfHomestead": "0.00", "Expr2": "0.00", "firstHalfSTC": "0.00", "firstHalfSTCAdj": "0.00", "firstHalfSubTot2": "(hidden)", "firstHalfPenalty": "0.00", "firstHalfPenaltyAdj": "0.00", "firstHalfPaid": "0.00", "firstHalfOwed": "0.00", "firstHalfSPAPaid": "0.00", "firstHalfSPAOwed": "0.00", "firstHalfTotPaid": "0", "firstHalfTotOwed": "0", "firstHalfOwedTotal": "0", "Filler3": "", "secondHalfCharge": "0.00", "secondHalfAdj": "0.00", "secondHalfCredit": "0.00", "secondHalfCreditAdj": "0.00", "secondHalfSubTot": "(hidden)", "secondHalfRollback": "0.00", "Expr3": "0.00", "secondHalfReduction": "0.00", "secondHalfReductionAdj": "0.00", "secondHalfHomestead": "0.00", "secondHalfHomesteadAdj": "0.00", "secondHalfSTC": "0.00", "secondHalfSTCAdj": "0.00", "secondHalfSubTot2": "(hidden)", "secondHalfPenalty": "0.00", "secondHalfPenaltyAdj": "0.00", "secondHalfPaid": "0.00", "secondHalfOwed": "0.00", "secondHalfSPAPaid": "0.00", "secondHalfSPAOwed": "0.00", "secondHalfTotPaid": "0", "secondHalfTotOwed": "0", "secondHalfOwedTotal": "0", "Filler4": "", "surplusPaid": "0.00", "Filler5": "", "reductionFactor": "0.210156", "hasSTC": "Y", "TotPaid": "0", "priorPenalty": "0.00", "Filler6": "", "firstHalfFuture": "0", "secondHalfFuture": "0", "firstHalfFuturePaid": "0", "secondHalfFuturePaid": "0", "firstHalfFutureCont": "0.00", "secondHalfFutureCont": "0.00", "Filler7": "", "priorOmitted": "0.00", "priorOmittedAdj": "0.00", "firstOmitted": "0.00", "firstOmittedAdj": "0.00", "secondOmitted": "0.00", "secondOmittedAdj": "0.00", "Filler8": "", "priorCAUV": "0.00", "priorCAUVAdj": "0.00", "firstCAU
+  row: {"mpropertyNumber": "117-33-11-007.000", "mCamaId": "M21-001-00-320-00", "MaintDate": "01/29/2015", "propertyLand": "3220", "ImprLand": "47810", "TotValue": "51030", "FullRate": "48.300000", "EffRate": "42.192558", "CertDelqYear": "0", "Contract": "N", "EscrowMult": "", "EscrowAmt": "0.00", "Filler1": "", "PriorCharge": "0", "priorChargeAdj": "0", "PriorDelqSubTot": "(hidden)", "priorSTC": "0.00", "PriorDelqSubTot2": "(hidden)", "priorDelqInt": "0", "priorDelqIntAdj": "0", "priorDelqPaid": "0.00", "priorDelqOwed": "0.00", "priorDelqSPAPaid": "0.00", "priorDelqSPAOwed": "0.00", "priorDelqTotPaid": "0", "priorDelqTotOwed": "0", "priorDelqOwedTot": "0", "Filler2": "", "firstHalfCharge": "1232.37", "firstHalfAdj": "0.00", "firstHalfCredit": "155.83", "firstHalfCreditAdj": "0.00", "firstHalfSubTot": "(hidden)", "firstHalfRollback": "0.00", "firstHalfRollbackAdj": "0.00", "firstHalfReduction": "0.00", "Expr1": "0.00", "firstHalfHomestead": "0.00", "Expr2": "0.00", "firstHalfSTC": "0.00", "firstHalfSTCAdj": "0.00", "firstHalfSubTot2": "(hidden)", "firstHalfPenalty": "0.00", "firstHalfPenaltyAdj": "0.00", "firstHalfPaid": "1076.54", "firstHalfOwed": "0.00", "firstHalfSPAPaid": "0.00", "firstHalfSPAOwed": "0.00", "firstHalfTotPaid": "1076.54", "firstHalfTotOwed": "1076.54", "firstHalfOwedTotal": "0", "Filler3": "", "secondHalfCharge": "1232.37", "secondHalfAdj": "0.00", "secondHalfCredit": "155.83", "secondHalfCreditAdj": "0.00", "secondHalfSubTot": "(hidden)", "secondHalfRollback": "0.00", "Expr3": "0.00", "secondHalfReduction": "0.00", "secondHalfReductionAdj": "0.00", "secondHalfHomestead": "0.00", "secondHalfHomesteadAdj": "0.00", "secondHalfSTC": "0.00", "secondHalfSTCAdj": "0.00", "secondHalfSubTot2": "(hidden)", "secondHalfPenalty": "0.00", "secondHalfPenaltyAdj": "0.00", "secondHalfPaid": "1076.54", "secondHalfOwed": "0.00", "secondHalfSPAPaid": "0.00", "secondHalfSPAOwed": "0.00", "secondHalfTotPaid": "1076.54", "secondHalfTotOwed": "1076.54", "secondHalfOwedTotal": "0", "Filler4": "", "surplusPaid": "0.00", "Filler5": "", "reductionFactor": "0.126448", "hasSTC": "Y", "TotPaid": "2153.08", "priorPenalty": "0.00", "Filler6": "", "firstHalfFuture": "0", "secondHalfFuture": "0", "firstHalfFuturePaid": "0", "secondHalfFuturePaid": "0", "firstHalfFutureCont": "0.00", "secondHalfFutureCont": "0.00", "Filler7": "", "priorOmitted": "0.00", "priorOmittedAdj": "0.00", "firstOmitted": "0.00", "firstOmittedAdj": "0.00", "secondOmitted": "0.00", "secondOmittedAdj": "0.
+  row: {"mpropertyNumber": "117-33-21-004.000", "mCamaId": "M21-001-00-303-00", "MaintDate": "08/29/2023", "propertyLand": "3080", "ImprLand": "3150", "TotValue": "6230", "FullRate": "48.300000", "EffRate": "42.192558", "CertDelqYear": "0", "Contract": "N", "EscrowMult": "", "EscrowAmt": "0.00", "Filler1": "", "PriorCharge": "0", "priorChargeAdj": "0", "PriorDelqSubTot": "(hidden)", "priorSTC": "0.00", "PriorDelqSubTot2": "(hidden)", "priorDelqInt": "0", "priorDelqIntAdj": "0", "priorDelqPaid": "0.00", "priorDelqOwed": "0.00", "priorDelqSPAPaid": "0.00", "priorDelqSPAOwed": "0.00", "priorDelqTotPaid": "0", "priorDelqTotOwed": "0", "priorDelqOwedTot": "0", "Filler2": "", "firstHalfCharge": "150.45", "firstHalfAdj": "0.00", "firstHalfCredit": "19.02", "firstHalfCreditAdj": "0.00", "firstHalfSubTot": "(hidden)", "firstHalfRollback": "0.00", "firstHalfRollbackAdj": "0.00", "firstHalfReduction": "0.00", "Expr1": "0.00", "firstHalfHomestead": "0.00", "Expr2": "0.00", "firstHalfSTC": "0.00", "firstHalfSTCAdj": "0.00", "firstHalfSubTot2": "(hidden)", "firstHalfPenalty": "0.00", "firstHalfPenaltyAdj": "0.00", "firstHalfPaid": "131.43", "firstHalfOwed": "0.00", "firstHalfSPAPaid": "0.00", "firstHalfSPAOwed": "0.00", "firstHalfTotPaid": "131.43", "firstHalfTotOwed": "131.43", "firstHalfOwedTotal": "0", "Filler3": "", "secondHalfCharge": "150.45", "secondHalfAdj": "0.00", "secondHalfCredit": "19.02", "secondHalfCreditAdj": "0.00", "secondHalfSubTot": "(hidden)", "secondHalfRollback": "0.00", "Expr3": "0.00", "secondHalfReduction": "0.00", "secondHalfReductionAdj": "0.00", "secondHalfHomestead": "0.00", "secondHalfHomesteadAdj": "0.00", "secondHalfSTC": "0.00", "secondHalfSTCAdj": "0.00", "secondHalfSubTot2": "(hidden)", "secondHalfPenalty": "0.00", "secondHalfPenaltyAdj": "0.00", "secondHalfPaid": "131.43", "secondHalfOwed": "0.00", "secondHalfSPAPaid": "0.00", "secondHalfSPAOwed": "0.00", "secondHalfTotPaid": "131.43", "secondHalfTotOwed": "131.43", "secondHalfOwedTotal": "0", "Filler4": "", "surplusPaid": "0.00", "Filler5": "", "reductionFactor": "0.126448", "hasSTC": "Y", "TotPaid": "262.86", "priorPenalty": "0.00", "Filler6": "", "firstHalfFuture": "0", "secondHalfFuture": "0", "firstHalfFuturePaid": "0", "secondHalfFuturePaid": "0", "firstHalfFutureCont": "0.00", "secondHalfFutureCont": "0.00", "Filler7": "", "priorOmitted": "0.00", "priorOmittedAdj": "0.00", "firstOmitted": "0.00", "firstOmittedAdj": "0.00", "secondOmitted": "0.00", "secondOmittedAdj": "0.00", "Filler8
+  more rows: 22300
+ in zip: GovernmaxAdditionsExtract.txt 1385054
+  columns: PropertyNumber | CardNumber | AdditionCode | AdditionDescr | BaseArea | YearBuilt | Value | CardRenumber
+  row: {"PropertyNumber": "053-00-00-072.000", "CardNumber": "001", "AdditionCode": "PR1", "AdditionDescr": "Porch Frame - Open", "BaseArea": "868", "YearBuilt": "0", "Value": "18260", "CardRenumber": "001"}
+  row: {"PropertyNumber": "053-00-00-072.000", "CardNumber": "001", "AdditionCode": "GR1", "AdditionDescr": "Garage Frame", "BaseArea": "784", "YearBuilt": "0", "Value": "18260", "CardRenumber": "001"}
+  row: {"PropertyNumber": "053-00-00-072.000", "CardNumber": "001", "AdditionCode": "PR1", "AdditionDescr": "Porch Frame - Open", "BaseArea": "260", "YearBuilt": "0", "Value": "6340", "CardRenumber": "001"}
+  more rows: 23906
+ in zip: GovernmaxBuildingExtract.txt 82638
+  columns: PropertyNumber | CardNumber | MainBuildingType | YearBuilt | BuildingSectionId | SectionNumber | SectionArea | WallHeight | SectionStoryCount | OccupancyId | OccupancyTypeCode | OccupancyDescr | UseCode | YearRemodeled | UnitCount
+  row: {"PropertyNumber": "013-00-00-028.000", "CardNumber": "001", "MainBuildingType": "B", "YearBuilt": "1920", "BuildingSectionId": "001", "SectionNumber": "1", "SectionArea": "1450", "WallHeight": "10", "SectionStoryCount": "1", "OccupancyId": "1", "OccupancyTypeCode": "309", "OccupancyDescr": "Church", "UseCode": "685", "YearRemodeled": "0", "UnitCount": "0"}
+  row: {"PropertyNumber": "014-00-00-008.000", "CardNumber": "001", "MainBuildingType": "B", "YearBuilt": "1920", "BuildingSectionId": "001", "SectionNumber": "1", "SectionArea": "816", "WallHeight": "12", "SectionStoryCount": "1", "OccupancyId": "1", "OccupancyTypeCode": "344", "OccupancyDescr": "Office Building", "UseCode": "630", "YearRemodeled": "0", "UnitCount": "0"}
+  row: {"PropertyNumber": "015-00-00-016.000", "CardNumber": "001", "MainBuildingType": "B", "YearBuilt": "1920", "BuildingSectionId": "001", "SectionNumber": "1", "SectionArea": "1584", "WallHeight": "12", "SectionStoryCount": "1", "OccupancyId": "1", "OccupancyTypeCode": "309", "OccupancyDescr": "Church", "UseCode": "685", "YearRemodeled": "0", "UnitCount": "0"}
+  more rows: 1090
+ in zip: GovernmaxCardImageExtract.txt 287
+  columns: PropertyNumber | CardNumber | ImageId | ImageDrive | TopDirectory | ImageDirectoryName | ImageFileName | ImageFileExtention | ImageDeletedYear | ImageDate | ImageUpdateDate | ImageTypeCode | ImageViewCode | ImageNote | ImagePageNumber | PublicDisplaySwitch | ImageRotation | ImageRotationTranslation | ImageSequenceNumber
+  row: {}
+  row: {}
+  row: {}
+  more rows: 0
+ in zip: GovernmaxCodesExtract.txt 184388
+  columns: msysTypeCategory | msysTypeId | mtypecode | mdescr
+  row: {"msysTypeCategory": "Access", "msysTypeId": "25056", "mtypecode": "0", "mdescr": "PAVED"}
+  row: {"msysTypeCategory": "Access", "msysTypeId": "25057", "mtypecode": "04", "mdescr": "PAVED,ALLEY"}
+  row: {"msysTypeCategory": "Access", "msysTypeId": "25058", "mtypecode": "045", "mdescr": "PAVED,ALLEY,SIDEWALK"}
+  more rows: 4628
+ in zip: GovernmaxComparableSalesExtract.txt 194
+  columns: PropertyNumber | ComparableParcelNumber | CompSaleDate | TransferDate | SalesAmount | mlocStrDir | mlocStrNo | mlocStrName | mlocStrSuffix | mlocCity | mlocState | mlocZipCode | YearBuilt | FinishedLivingArea | land | impr
+  row: {}
+  row: {}
+  row: {}
+  more rows: 0
+ in zip: GovernmaxDwellingExtract.txt 1130532
+  columns: PropertyNumber | CardNumber | MainBuildingType | Condition | BaseArea | AtticArea | BasementAreaTotal | YearBuilt | RoomCount | BedroomCount | FamilyRoomCount | FullBathCount | HalfBathCount | StyleOfHome | Grade | ExteriorWallCode | BasementCode | HeatingCode | CentralAirType | StoryHeight | FireplaceOpeningCount | FireplaceStackCount | BasementGarageCount | FinishedLivingArea | TotalFirstFloorAreaInclAdditions | TotalUpperFloorAreaInclAdditions | TotalHalfFloorAreaInclAdditions | BasementFinishedArea | UseCode | YearRemodeled | GradeAdjustment | CrawlTypeCode | DiningRoomCount | AtticCode
+  row: {"PropertyNumber": "053-00-00-043.001", "CardNumber": "001", "MainBuildingType": "D", "Condition": "AV AV", "BaseArea": "960", "AtticArea": "0", "BasementAreaTotal": "0", "YearBuilt": "1991", "RoomCount": "5", "BedroomCount": "3", "FamilyRoomCount": "0", "FullBathCount": "1", "HalfBathCount": "0", "StyleOfHome": "1", "Grade": "D+02", "ExteriorWallCode": "1", "BasementCode": "5", "HeatingCode": "1", "CentralAirType": "0", "StoryHeight": "1", "FireplaceOpeningCount": "0", "FireplaceStackCount": "0", "BasementGarageCount": "0", "FinishedLivingArea": "960", "TotalFirstFloorAreaInclAdditions": "960", "TotalUpperFloorAreaInclAdditions": "0", "TotalHalfFloorAreaInclAdditions": "0", "BasementFinishedArea": "0", "UseCode": "511", "YearRemodeled": "0", "GradeAdjustment": "0.9", "CrawlTypeCode": "0", "DiningRoomCount": "0", "AtticCode": "0"}
+  row: {"PropertyNumber": "115-20-05-009.000", "CardNumber": "001", "MainBuildingType": "D", "Condition": "AV AV", "BaseArea": "1252", "AtticArea": "0", "BasementAreaTotal": "0", "YearBuilt": "1971", "RoomCount": "5", "BedroomCount": "3", "FamilyRoomCount": "0", "FullBathCount": "1", "HalfBathCount": "0", "StyleOfHome": "1", "Grade": "C-01", "ExteriorWallCode": "1", "BasementCode": "5", "HeatingCode": "1", "CentralAirType": "1", "StoryHeight": "1", "FireplaceOpeningCount": "0", "FireplaceStackCount": "0", "BasementGarageCount": "0", "FinishedLivingArea": "1252", "TotalFirstFloorAreaInclAdditions": "1252", "TotalUpperFloorAreaInclAdditions": "0", "TotalHalfFloorAreaInclAdditions": "0", "BasementFinishedArea": "0", "UseCode": "510", "YearRemodeled": "0", "GradeAdjustment": "0.95", "CrawlTypeCode": "0", "DiningRoomCount": "0", "AtticCode": "0"}
+  row: {"PropertyNumber": "117-43-04-013.001", "CardNumber": "001", "MainBuildingType": "D", "Condition": "AV AV", "BaseArea": "868", "AtticArea": "0", "BasementAreaTotal": "0", "YearBuilt": "1995", "RoomCount": "5", "BedroomCount": "3", "FamilyRoomCount": "0", "FullBathCount": "2", "HalfBathCount": "0", "StyleOfHome": "1", "Grade": "E+01", "ExteriorWallCode": "5", "BasementCode": "1", "HeatingCode": "1", "CentralAirType": "1", "StoryHeight": "1", "FireplaceOpeningCount": "0", "FireplaceStackCount": "0", "BasementGarageCount": "0", "FinishedLivingArea": "868", "TotalFirstFloorAreaInclAdditions": "868", "TotalUpperFloorAreaInclAdditions": "0", "TotalHalfFloorAreaInclAdditions": "0", "BasementFinishedArea": "0", "UseCode": "561", "YearRemodeled": "0", "GradeAdjustment": "0.5", "CrawlTypeCode": "0", "DiningRoomCount": "0", "AtticCode": "0"}
+  more rows: 10250
+ in zip: GovernmaxExtract.txt 11899955
+  columns: mpropertyNumber | mmapNumber | mcamaId | CardCount | NeighborhoodCode | mlegalDescription | mlocStrDir | mlocStrNo | mlocStrNo2 | mlocStrName | mlocStrSuffix | mlocStrSuffixDir | msecondaryAddress | mlocCity | mlocState | mlocZipCode | mlocDescription | mClassificationId | macres | mfrontfootage | mdeedVolume | mdeedPage | Par_Deleted | DeededOwner | mlot | msublot | OwnName | OwnFirstName | OwnMiddleInitial | OwnLastName | OwnNameSuffix | OwnBusiness | OwnStreetName | OwnStreetNumber | OwnStreetDirection | OwnStreetSuffix | OwnSufDir | OwnSecondaryAddress | OwnCity | OwnState | OwnZipcode | OwnCountry | OwnAttentionline | TaxpName | TaxpFirstName | TaxpMiddleInitial | TaxpLastName | TaxpNameSuffix | TaxpBusiness | TaxpStreetName | TaxpStreetNumber | TaxpStreetDirection | TaxpStreetSuffix | TaxpStreetSuffixDir | TaxpSecondaryAddress | TaxpCity | TaxpState | TaxpZipcode | TaxpCountry | TaxpAttentionline | Spec_Flag | mtaxsetCode | mstateSchoolcode | mvaluedBy | MKT_Land_Value | MKT_Impr_Value | CAUV_Value | MKT_Total_Value | MKT_Tot_Total | SaleDate | ValidSale | SaleAmount | NumberOfPropertiesInSale | InstumentType | InstumentDate | Conveyance | DeedNumber | Hmstd_Flag | Foreclosed | NewConstruction | Reduction25 | BORflag | DividedProperty | LandVal | ImproveVal | SpecAssessment | AnnualTax | TaxesPaid | Delinquent
+  row: {"mpropertyNumber": "130-41-01-001.000", "mmapNumber": "", "mcamaId": "M21-014-00-032-00", "CardCount": "2.00000", "NeighborhoodCode": "02101", "mlegalDescription": "(hidden)", "mlocStrDir": "", "mlocStrNo": "10856", "mlocStrNo2": "", "mlocStrName": "(hidden)", "mlocStrSuffix": "", "mlocStrSuffixDir": "", "msecondaryAddress": "", "mlocCity": "WEST UNION", "mlocState": "OH", "mlocZipCode": "45693", "mlocDescription": "", "mClassificationId": "412", "macres": "2.98800", "mfrontfootage": ".0000", "mdeedVolume": "", "mdeedPage": "", "Par_Deleted": "N", "DeededOwner": "(hidden)", "mlot": "", "msublot": "(hidden)", "OwnName": "(hidden)", "OwnFirstName": "(hidden)", "OwnMiddleInitial": "(hidden)", "OwnLastName": "(hidden)", "OwnNameSuffix": "(hidden)", "OwnBusiness": "(hidden)", "OwnStreetName": "(hidden)", "OwnStreetNumber": "(hidden)", "OwnStreetDirection": "(hidden)", "OwnStreetSuffix": "(hidden)", "OwnSufDir": "(hidden)", "OwnSecondaryAddress": "(hidden)", "OwnCity": "(hidden)", "OwnState": "(hidden)", "OwnZipcode": "(hidden)", "OwnCountry": "(hidden)", "OwnAttentionline": "(hidden)", "TaxpName": "(hidden)", "TaxpFirstName": "(hidden)", "TaxpMiddleInitial": "S", "TaxpLastName": "(hidden)", "TaxpNameSuffix": "(hidden)", "TaxpBusiness": "0", "TaxpStreetName": "(hidden)", "TaxpStreetNumber": "5991", "TaxpStreetDirection": "S", "TaxpStreetSuffix": "", "TaxpStreetSuffixDir": "", "TaxpSecondaryAddress": "", "TaxpCity": "WELDON SPRING", "TaxpState": "MO", "TaxpZipcode": "63304", "TaxpCountry": "USA", "TaxpAttentionline": "(hidden)", "Spec_Flag": "N", "mtaxsetCode": "M21", "mstateSchoolcode": "101", "mvaluedBy": "INT", "MKT_Land_Value": "165800", "MKT_Impr_Value": "3096800", "CAUV_Value": "0", "MKT_Total_Value": "3262600", "MKT_Tot_Total": "3262600", "SaleDate": "03-22-2010", "ValidSale": "N", "SaleAmount": "0", "NumberOfPropertiesInSale": "2", "InstumentType": "20094", "InstumentDate": "2010-03-22 11:06:00", "Conveyance": "214", "DeedNumber": "", "Hmstd_Flag": "N", "Foreclosed": "N", "NewConstruction": "N", "Reduction25": "N", "BORflag": "N", "DividedProperty": "N", "LandVal": "58030", "ImproveVal": "1083880", "SpecAssessment": "0", "AnnualTax": "48180.12", "TaxesPaid": "48180.12", "Delinquent": ".00"}
+  row: {"mpropertyNumber": "130-41-01-001.001", "mmapNumber": "", "mcamaId": "M21-014-00-032-00", "CardCount": ".00000", "NeighborhoodCode": "02101", "mlegalDescription": "(hidden)", "mlocStrDir": "", "mlocStrNo": "10856", "mlocStrNo2": "", "mlocStrName": "(hidden)", "mlocStrSuffix": "", "mlocStrSuffixDir": "", "msecondaryAddress": "", "mlocCity": "WEST UNION", "mlocState": "OH", "mlocZipCode": "45693", "mlocDescription": "", "mClassificationId": "400", "macres": "1.11600", "mfrontfootage": ".0000", "mdeedVolume": "", "mdeedPage": "", "Par_Deleted": "N", "DeededOwner": "(hidden)", "mlot": "", "msublot": "(hidden)", "OwnName": "(hidden)", "OwnFirstName": "(hidden)", "OwnMiddleInitial": "(hidden)", "OwnLastName": "(hidden)", "OwnNameSuffix": "(hidden)", "OwnBusiness": "(hidden)", "OwnStreetName": "(hidden)", "OwnStreetNumber": "(hidden)", "OwnStreetDirection": "(hidden)", "OwnStreetSuffix": "(hidden)", "OwnSufDir": "(hidden)", "OwnSecondaryAddress": "(hidden)", "OwnCity": "(hidden)", "OwnState": "(hidden)", "OwnZipcode": "(hidden)", "OwnCountry": "(hidden)", "OwnAttentionline": "(hidden)", "TaxpName": "(hidden)", "TaxpFirstName": "(hidden)", "TaxpMiddleInitial": "S", "TaxpLastName": "(hidden)", "TaxpNameSuffix": "(hidden)", "TaxpBusiness": "0", "TaxpStreetName": "(hidden)", "TaxpStreetNumber": "5991", "TaxpStreetDirection": "S", "TaxpStreetSuffix": "", "TaxpStreetSuffixDir": "", "TaxpSecondaryAddress": "", "TaxpCity": "WELDON SPRING", "TaxpState": "MO", "TaxpZipcode": "63304", "TaxpCountry": "USA", "TaxpAttentionline": "(hidden)", "Spec_Flag": "N", "mtaxsetCode": "F27", "mstateSchoolcode": "101", "mvaluedBy": "INT", "MKT_Land_Value": "43400", "MKT_Impr_Value": "0", "CAUV_Value": "0", "MKT_Total_Value": "43400", "MKT_Tot_Total": "43400", "SaleDate": "03-22-2010", "ValidSale": "N", "SaleAmount": "0", "NumberOfPropertiesInSale": "2", "InstumentType": "20094", "InstumentDate": "2010-03-22 11:06:00", "Conveyance": "214", "DeedNumber": "", "Hmstd_Flag": "N", "Foreclosed": "N", "NewConstruction": "N", "Reduction25": "N", "BORflag": "N", "DividedProperty": "N", "LandVal": "15190", "ImproveVal": "0", "SpecAssessment": "0", "AnnualTax": "657.38", "TaxesPaid": "657.38", "Delinquent": ".00"}
+  row: {"mpropertyNumber": "050-23-03-018.001", "mmapNumber": "", "mcamaId": "", "CardCount": ".00000", "NeighborhoodCode": "01600", "mlegalDescription": "(hidden)", "mlocStrDir": "", "mlocStrNo": "", "mlocStrNo2": "", "mlocStrName": "(hidden)", "mlocStrSuffix": "LN", "mlocStrSuffixDir": "", "msecondaryAddress": "", "mlocCity": "SEAMAN", "mlocState": "OH", "mlocZipCode": "45679", "mlocDescription": "", "mClassificationId": "640", "macres": ".18000", "mfrontfootage": ".0000", "mdeedVolume": "291", "mdeedPage": "0033", "Par_Deleted": "N", "DeededOwner": "(hidden)", "mlot": "", "msublot": "(hidden)", "OwnName": "(hidden)", "OwnFirstName": "(hidden)", "OwnMiddleInitial": "(hidden)", "OwnLastName": "(hidden)", "OwnNameSuffix": "(hidden)", "OwnBusiness": "(hidden)", "OwnStreetName": "(hidden)", "OwnStreetNumber": "(hidden)", "OwnStreetDirection": "(hidden)", "OwnStreetSuffix": "(hidden)", "OwnSufDir": "(hidden)", "OwnSecondaryAddress": "(hidden)", "OwnCity": "(hidden)", "OwnState": "(hidden)", "OwnZipcode": "(hidden)", "OwnCountry": "(hidden)", "OwnAttentionline": "(hidden)", "TaxpName": "(hidden)", "TaxpFirstName": "(hidden)", "TaxpMiddleInitial": "O", "TaxpLastName": "(hidden)", "TaxpNameSuffix": "(hidden)", "TaxpBusiness": "0", "TaxpStreetName": "(hidden)", "TaxpStreetNumber": "", "TaxpStreetDirection": "", "TaxpStreetSuffix": "", "TaxpStreetSuffixDir": "", "TaxpSecondaryAddress": "", "TaxpCity": "", "TaxpState": "", "TaxpZipcode": "", "TaxpCountry": "", "TaxpAttentionline": "(hidden)", "Spec_Flag": "N", "mtaxsetCode": "K16", "mstateSchoolcode": "101", "mvaluedBy": "INT", "MKT_Land_Value": "2100", "MKT_Impr_Value": "0", "CAUV_Value": "0", "MKT_Total_Value": "2100", "MKT_Tot_Total": "2100", "SaleDate": "", "ValidSale": "N", "SaleAmount": "0", "NumberOfPropertiesInSale": "0", "InstumentType": "0", "InstumentDate": "1900-01-01 00:00:00", "Conveyance": "", "DeedNumber": "", "Hmstd_Flag": "N", "Foreclosed": "N", "NewConstruction": "N", "Reduction25": "N", "BORflag": "N", "DividedProperty": "N", "LandVal": "740", "ImproveVal": "0", "SpecAssessment": "0", "AnnualTax": ".00", "TaxesPaid": ".00", "Delinquent": ".00"}
+  more rows: 22410
+ in zip: GovernmaxFeaturesExtract.txt 369158
+  columns: PropertyNumber | CardNumber | BuildingFeatureTypeCode | DwellingFeatureTypeCode | Area | Depreciation | AllocatedValue | AllocatedVP | FeatureValue | OverrideSwitch | Rate
+  row: {"PropertyNumber": "053-00-00-072.000", "CardNumber": "001", "BuildingFeatureTypeCode": "", "DwellingFeatureTypeCode": "SWR", "Area": "1", "Depreciation": "0", "AllocatedValue": "0", "AllocatedVP": "0", "FeatureValue": "6000", "OverrideSwitch": "0", "Rate": "6000"}
+  row: {"PropertyNumber": "078-00-00-023.003", "CardNumber": "001", "BuildingFeatureTypeCode": "", "DwellingFeatureTypeCode": "SWR", "Area": "1", "Depreciation": "0", "AllocatedValue": "0", "AllocatedVP": "0", "FeatureValue": "6000", "OverrideSwitch": "0", "Rate": "6000"}
+  row: {"PropertyNumber": "170-12-01-008.000", "CardNumber": "001", "BuildingFeatureTypeCode": "", "DwellingFeatureTypeCode": "SWR", "Area": "1", "Depreciation": "0", "AllocatedValue": "0", "AllocatedVP": "0", "FeatureValue": "6000", "OverrideSwitch": "0", "Rate": "6000"}
+  more rows: 7737
+ in zip: GovernmaxLandExtract.txt 12680371
+  columns: PropertyNumber | LandID | AgUse | LandType | UseCode | BaseRate | NumberOFUnits | ActualFrontage | AdjustedRate | AdjustmentAmountTotal | AdjustmentAmount1 | AdjustmentAmount2 | AdjustmentAmount3 | AdjustmentAmount4 | AdjustmentPercent1 | AdjustmentPercent2 | AdjustmentPercent3 | AdjustmentPercent4 | AdjustmentPercentSubTotal | AdjustmentPercentTotal | AdjustmentTypeCode1 | AdjustmentTypeCode2 | AdjustmentTypeCode3 | AdjustmentTypeCode4 | AdjustmentTotal | DepthTable | EffectiveDepth | Sqft | EffectiveFrontage | NumAcres | AssessValue | LandUsageType | Rate | RateOverrideSwitch | SoilType | Subtotal | AllocatedValue | AllocatedVP | DecrementalRate | DepthFactor | IncrementalRate | LandCapability | Note | ValueTypeID1 | ValueTypeID2 | ValueType | ValueType1 | ValueType2 | StandardSize | land_type
+  row: {"PropertyNumber": "118-00-00-014.022", "LandID": "001", "AgUse": "N", "LandType": "A3", "UseCode": "000", "BaseRate": "12700", "NumberOFUnits": ".00000", "ActualFrontage": "0", "AdjustedRate": "12700", "AdjustmentAmountTotal": "", "AdjustmentAmount1": "", "AdjustmentAmount2": "", "AdjustmentAmount3": "", "AdjustmentAmount4": "", "AdjustmentPercent1": "60.00000", "AdjustmentPercent2": "100.00000", "AdjustmentPercent3": "100.00000", "AdjustmentPercent4": "62.00000", "AdjustmentPercentSubTotal": "(hidden)", "AdjustmentPercentTotal": "-11040.00000", "AdjustmentTypeCode1": "1", "AdjustmentTypeCode2": "", "AdjustmentTypeCode3": "", "AdjustmentTypeCode4": "X", "AdjustmentTotal": "-8260.00000", "DepthTable": "120.00000", "EffectiveDepth": "0", "Sqft": ".00000", "EffectiveFrontage": "0", "NumAcres": "1.384", "AssessValue": "6540", "LandUsageType": "", "Rate": "12700", "RateOverrideSwitch": "N", "SoilType": "", "Subtotal": "(hidden)", "AllocatedValue": "0", "AllocatedVP": "", "DecrementalRate": "", "DepthFactor": "100", "IncrementalRate": "", "LandCapability": "", "Note": "", "ValueTypeID1": "", "ValueTypeID2": "", "ValueType": "", "ValueType1": "", "ValueType2": "", "StandardSize": "", "land_type": "A3"}
+  row: {"PropertyNumber": "159-00-00-021.007", "LandID": "002", "AgUse": "N", "LandType": "A3", "UseCode": "000", "BaseRate": "8600", "NumberOFUnits": ".00000", "ActualFrontage": "0", "AdjustedRate": "8600", "AdjustmentAmountTotal": "", "AdjustmentAmount1": "", "AdjustmentAmount2": "", "AdjustmentAmount3": "", "AdjustmentAmount4": "", "AdjustmentPercent1": "100.00000", "AdjustmentPercent2": "100.00000", "AdjustmentPercent3": "100.00000", "AdjustmentPercent4": "82.00000", "AdjustmentPercentSubTotal": "(hidden)", "AdjustmentPercentTotal": "-10540.00000", "AdjustmentTypeCode1": "", "AdjustmentTypeCode2": "", "AdjustmentTypeCode3": "", "AdjustmentTypeCode4": "6", "AdjustmentTotal": "-10540.00000", "DepthTable": "120.00000", "EffectiveDepth": "0", "Sqft": ".00000", "EffectiveFrontage": "0", "NumAcres": "6.806", "AssessValue": "47990", "LandUsageType": "", "Rate": "8600", "RateOverrideSwitch": "N", "SoilType": "", "Subtotal": "(hidden)", "AllocatedValue": "0", "AllocatedVP": "", "DecrementalRate": "", "DepthFactor": "100", "IncrementalRate": "", "LandCapability": "", "Note": "", "ValueTypeID1": "", "ValueTypeID2": "", "ValueType": "", "ValueType1": "", "ValueType2": "", "StandardSize": "", "land_type": "A3"}
+  row: {"PropertyNumber": "159-00-00-021.007", "LandID": "001", "AgUse": "N", "LandType": "AH", "UseCode": "000", "BaseRate": "10400", "NumberOFUnits": ".00000", "ActualFrontage": "0", "AdjustedRate": "10400", "AdjustmentAmountTotal": "", "AdjustmentAmount1": "", "AdjustmentAmount2": "", "AdjustmentAmount3": "", "AdjustmentAmount4": "", "AdjustmentPercent1": "100.00000", "AdjustmentPercent2": "100.00000", "AdjustmentPercent3": "100.00000", "AdjustmentPercent4": "100.00000", "AdjustmentPercentSubTotal": "(hidden)", "AdjustmentPercentTotal": "", "AdjustmentTypeCode1": "", "AdjustmentTypeCode2": "", "AdjustmentTypeCode3": "", "AdjustmentTypeCode4": "", "AdjustmentTotal": "", "DepthTable": "120.00000", "EffectiveDepth": "0", "Sqft": ".00000", "EffectiveFrontage": "0", "NumAcres": "1", "AssessValue": "10400", "LandUsageType": "", "Rate": "10400", "RateOverrideSwitch": "N", "SoilType": "", "Subtotal": "(hidden)", "AllocatedValue": "0", "AllocatedVP": "", "DecrementalRate": "", "DepthFactor": "100", "IncrementalRate": "", "LandCapability": "", "Note": "", "ValueTypeID1": "", "ValueTypeID2": "", "ValueType": "", "ValueType1": "", "ValueType2": "", "StandardSize": "", "land_type": "AH"}
+  more rows: 75504
+ in zip: GovernmaxNotesExtract.txt 1576
+  columns: PropertyNumber | Note
+  row: {"PropertyNumber": "014-00-00-033.000", "Note": "FLD NC 22 GR 11/29/21 NEW SURVEY 1/1/21"}
+  row: {"PropertyNumber": "025-00-00-038.032", "Note": "fld nc 11 nw 8-25-2011 no change for 1-1-2011 no recheck"}
+  row: {"PropertyNumber": "030-33-04-007.000", "Note": "fld nc 11 nw  8-30-2011 no change for 1-1-2011 recheck 2012"}
+  more rows: 18
+ in zip: GovernmaxOtherImprovementsExtract.txt 1887397
+  columns: PropertyNumber | CardNumber | ImprovementCode | ImprovementDescr | Length | Width | TotalArea | YearBuilt | Value | AssessedValue
+  row: {"PropertyNumber": "053-00-00-072.000", "CardNumber": "001", "ImprovementCode": "60", "ImprovementDescr": "Shed", "Length": "16", "Width": "12", "TotalArea": "192", "YearBuilt": "1995", "Value": "0", "AssessedValue": "0"}
+  row: {"PropertyNumber": "053-00-00-072.000", "CardNumber": "001", "ImprovementCode": "154", "ImprovementDescr": "Pole Barn", "Length": "60", "Width": "40", "TotalArea": "2400", "YearBuilt": "2017", "Value": "28270", "AssessedValue": "22600"}
+  row: {"PropertyNumber": "053-00-00-072.000", "CardNumber": "001", "ImprovementCode": "40", "ImprovementDescr": "OFP-OMP", "Length": "60", "Width": "10", "TotalArea": "600", "YearBuilt": "2017", "Value": "3780", "AssessedValue": "3000"}
+  more rows: 35259
+ in zip: GovernmaxParcelImagesExtract.txt 1231196
+  columns: PropertyNumber | ImageId | ImageDrive | TopDirectory | ImageDirectoryName | ImageFileName | ImageFileExtention | ImageDeletedYear | ImageDate | ImageUpdateDate | ImageTypeCode | ImageViewCode | ImageNote | ImagePageNumber | PublicDisplaySwitch | ImageRotation | ImageRotationTranslation | ImageSequenceNumber
+  row: {"PropertyNumber": "053-00-00-036.000", "ImageId": "002", "ImageDrive": "\\\\ADAMS-MANA-SQL\\MVPShare", "TopDirectory": "Cama\\Images\\CAUV\\", "ImageDirectoryName": "(hidden)", "ImageFileName": "(hidden)", "ImageFileExtention": "tif", "ImageDeletedYear": "", "ImageDate": "2026/05/14 00:00:00", "ImageUpdateDate": "2026/05/14 00:00:00", "ImageTypeCode": "C", "ImageViewCode": "", "ImageNote": "", "ImagePageNumber": "1.00000", "PublicDisplaySwitch": "Y", "ImageRotation": "0", "ImageRotationTranslation": "ABCD", "ImageSequenceNumber": "2.00000"}
+  row: {"PropertyNumber": "055-00-00-032.000", "ImageId": "002", "ImageDrive": "\\\\ADAMS-MANA-SQL\\MVPShare", "TopDirectory": "Cama\\Images\\CAUV\\", "ImageDirectoryName": "(hidden)", "ImageFileName": "(hidden)", "ImageFileExtention": "tif", "ImageDeletedYear": "", "ImageDate": "2026/05/14 00:00:00", "ImageUpdateDate": "2026/05/14 00:00:00", "ImageTypeCode": "C", "ImageViewCode": "", "ImageNote": "", "ImagePageNumber": "1.00000", "PublicDisplaySwitch": "Y", "ImageRotation": "0", "ImageRotationTranslation": "ABCD", "ImageSequenceNumber": "2.00000"}
+  row: {"PropertyNumber": "058-00-00-033.000", "ImageId": "002", "ImageDrive": "\\\\ADAMS-MANA-SQL\\MVPShare", "TopDirectory": "Cama\\Images\\CAUV\\", "ImageDirectoryName": "(hidden)", "ImageFileName": "(hidden)", "ImageFileExtention": "tif", "ImageDeletedYear": "", "ImageDate": "2026/05/14 00:00:00", "ImageUpdateDate": "2026/05/14 00:00:00", "ImageTypeCode": "C", "ImageViewCode": "", "ImageNote": "", "ImagePageNumber": "1.00000", "PublicDisplaySwitch": "Y", "ImageRotation": "0", "ImageRotationTranslation": "ABCD", "ImageSequenceNumber": "2.00000"}
+  more rows: 7740
+ in zip: GovernmaxSketchExtract.txt 395152
+  columns: PropertyNumber | CardNumber | SketchPointer
+  row: {"PropertyNumber": "053-00-00-072.000", "CardNumber": "001", "SketchPointer": "252568"}
+  row: {"PropertyNumber": "095-00-00-025.000", "CardNumber": "001", "SketchPointer": "145015"}
+  row: {"PropertyNumber": "129-00-00-032.001", "CardNumber": "001", "SketchPointer": "23591"}
+  more rows: 13298
+ in zip: GovernmaxTransferHistoryExtract.txt 32499478
+  columns: mtransferNumber | mtransferDate | mTransferType | mTransferTypeCode | minstrumentNumber | mrecordedDate | mrecordedBookType | mrecordedBookTypeCode | mrecordedBook | mrecordedPage | FromPropertyNumber | FromDeededOwner | ToPropertyNumber | mmapNumber | ToDeededOwner | ToTaxSetId | OwnerAddress1 | OwnerAddress2 | mlandValue | mimprovementValue | mlegalDescription | mconveyanceFee | mpermissiveFee | mtransferFee | msalesAmount | mlocStrNo | mlocStrDir | mlocStrName | mlocStrSuffix | mlocStrSuffixDir | msecondaryAddress | mlocCity | mlocState | mlocZipCode | LocationAddress | mtransferStatus | macres | UseCode | mLotNum | mInstrumentType | mconveyanceNumber | mdeedNumber | LandOnlySale | msaleValid | mautoFileNumber | mnumOfProperties | mcamaid | Neighborhood | BaseArea | Style | BedroomCount | YearBuilt | FinishedLivingArea | StoryHeight | mstateSchoolcode | mchangetimestamp | CardNumber
+  row: {"mtransferNumber": "25767", "mtransferDate": "5/1/2025 2:17:00 PM", "mTransferType": "3", "mTransferTypeCode": "Change Owner", "minstrumentNumber": "38493", "mrecordedDate": "May  2 2025  2:17PM", "mrecordedBookType": "-1", "mrecordedBookTypeCode": "", "mrecordedBook": "", "mrecordedPage": "", "FromPropertyNumber": "062-00-00-029.006", "FromDeededOwner": "(hidden)", "ToPropertyNumber": "062-00-00-029.006", "mmapNumber": "", "ToDeededOwner": "(hidden)", "ToTaxSetId": "25", "OwnerAddress1": "(hidden)", "OwnerAddress2": "(hidden)", "mlandValue": "16200", "mimprovementValue": "0", "mlegalDescription": "(hidden)", "mconveyanceFee": ".00", "mpermissiveFee": ".00", "mtransferFee": ".00", "msalesAmount": "0", "mlocStrNo": "", "mlocStrDir": "", "mlocStrName": "(hidden)", "mlocStrSuffix": "RD", "mlocStrSuffixDir": "", "msecondaryAddress": "", "mlocCity": "WINCHESTER", "mlocState": "OH", "mlocZipCode": "45697", "LocationAddress": "", "mtransferStatus": "C", "macres": "4.3419999999999996", "UseCode": "501 - Resid Unplat 0-09.99 acres", "mLotNum": "", "mInstrumentType": "356", "mconveyanceNumber": "527", "mdeedNumber": "", "LandOnlySale": "Y", "msaleValid": "1", "mautoFileNumber": "", "mnumOfProperties": "13", "mcamaid": "", "Neighborhood": "02420", "BaseArea": "", "Style": "", "BedroomCount": "", "YearBuilt": "", "FinishedLivingArea": "", "StoryHeight": "", "mstateSchoolcode": "101", "mchangetimestamp": "2025-05-02 14:18:02", "CardNumber": ""}
+  row: {"mtransferNumber": "25767", "mtransferDate": "5/1/2025 2:17:00 PM", "mTransferType": "3", "mTransferTypeCode": "Change Owner", "minstrumentNumber": "38493", "mrecordedDate": "May  2 2025  2:17PM", "mrecordedBookType": "-1", "mrecordedBookTypeCode": "", "mrecordedBook": "", "mrecordedPage": "", "FromPropertyNumber": "062-00-00-029.007", "FromDeededOwner": "(hidden)", "ToPropertyNumber": "062-00-00-029.007", "mmapNumber": "", "ToDeededOwner": "(hidden)", "ToTaxSetId": "25", "OwnerAddress1": "(hidden)", "OwnerAddress2": "(hidden)", "mlandValue": "15400", "mimprovementValue": "0", "mlegalDescription": "(hidden)", "mconveyanceFee": ".00", "mpermissiveFee": ".00", "mtransferFee": ".00", "msalesAmount": "0", "mlocStrNo": "", "mlocStrDir": "", "mlocStrName": "(hidden)", "mlocStrSuffix": "RD", "mlocStrSuffixDir": "", "msecondaryAddress": "", "mlocCity": "WINCHESTER", "mlocState": "OH", "mlocZipCode": "45697", "LocationAddress": "", "mtransferStatus": "C", "macres": "4.0129999999999999", "UseCode": "501 - Resid Unplat 0-09.99 acres", "mLotNum": "", "mInstrumentType": "356", "mconveyanceNumber": "527", "mdeedNumber": "", "LandOnlySale": "Y", "msaleValid": "1", "mautoFileNumber": "", "mnumOfProperties": "13", "mcamaid": "", "Neighborhood": "02420", "BaseArea": "", "Style": "", "BedroomCount": "", "YearBuilt": "", "FinishedLivingArea": "", "StoryHeight": "", "mstateSchoolcode": "101", "mchangetimestamp": "2025-05-02 14:18:02", "CardNumber": ""}
+  row: {"mtransferNumber": "0", "mtransferDate": "1/25/2002 12:00:00 PM", "mTransferType": "3", "mTransferTypeCode": "Change Owner", "minstrumentNumber": "", "mrecordedDate": "Dec 30 1899 12:00AM", "mrecordedBookType": "0", "mrecordedBookTypeCode": "", "mrecordedBook": "", "mrecordedPage": "", "FromPropertyNumber": "062-00-00-029.009", "FromDeededOwner": "(hidden)", "ToPropertyNumber": "062-00-00-029.009", "mmapNumber": "", "ToDeededOwner": "(hidden)", "ToTaxSetId": "25", "OwnerAddress1": "(hidden)", "OwnerAddress2": "(hidden)", "mlandValue": "0", "mimprovementValue": "0", "mlegalDescription": "(hidden)", "mconveyanceFee": ".00", "mpermissiveFee": ".00", "mtransferFee": ".00", "msalesAmount": "0", "mlocStrNo": "", "mlocStrDir": "", "mlocStrName": "(hidden)", "mlocStrSuffix": "RD", "mlocStrSuffixDir": "", "msecondaryAddress": "", "mlocCity": "WINCHESTER", "mlocState": "OH", "mlocZipCode": "45697", "LocationAddress": "", "mtransferStatus": "C", "macres": "0", "UseCode": "", "mLotNum": "", "mInstrumentType": "0", "mconveyanceNumber": "0", "mdeedNumber": "", "LandOnlySale": "Y", "msaleValid": "0", "mautoFileNumber": "", "mnumOfProperties": "0", "mcamaid": "", "Neighborhood": "02420", "BaseArea": "", "Style": "", "BedroomCount": "", "YearBuilt": "", "FinishedLivingArea": "", "StoryHeight": "", "mstateSchoolcode": "101", "mchangetimestamp": "2008-10-25 12:55:21", "CardNumber": ""}
+  more rows: 75412
+ in zip: GovernmaxValueHistoryExtract.txt 30256740
+  columns: mpropertynumber | LandTYear | LandASsessment | ImprASsessment | LandDate | ReASonForChangeCode | LandDescr | SortTYear | CAUV
+  row: {"mpropertynumber": "049-00-00-037.000", "LandTYear": "2025", "LandASsessment": "15600", "ImprASsessment": "12600", "LandDate": "2026/03/03", "ReASonForChangeCode": "120", "LandDescr": "Reappraisal, Update or Annual Equalization", "SortTYear": "202500001", "CAUV": "0"}
+  row: {"mpropertynumber": "130-23-03-014.001", "LandTYear": "2025", "LandASsessment": "30700", "ImprASsessment": "6900", "LandDate": "2026/03/06", "ReASonForChangeCode": "10", "LandDescr": "Value of Bldgs, Destroyed or Demolished", "SortTYear": "202500001", "CAUV": "0"}
+  row: {"mpropertynumber": "150-00-00-043.000", "LandTYear": "2025", "LandASsessment": "56700", "ImprASsessment": "0", "LandDate": "2026/03/09", "ReASonForChangeCode": "80", "LandDescr": "CAUV Loss or Recoupment", "SortTYear": "202500003", "CAUV": "8050"}
+  more rows: 306223
+ in zip: MVPSketch.txt 3371063
+  columns: PropertyNumber | CardNumber | SketchPointer | SketchVector | LastUpdated
+  row: {"PropertyNumber": "002-00-00-002.000", "CardNumber": "001", "SketchPointer": "213533", "SketchVector": "@v1.0[[884,1 s Fr/Slab]]28,-67;0,26;34,0;0,-26;-34,0;[[312,GR1]]62,-67;0,26;12,0;0,-26;-12,0;[[96,CY1]]52,-38;1,0;-1,-3;-1,3;1,0;[[96,WD1]]52,-38;1,0;-1,-3;-1,3;1,0;[[576,1 s Fr/Slab]]12,-67;0,36;16,0;0,-36;-16,0;[[9,O1]]92,-63;0,3;-3,0;0,-3;3,0;[[9,O2]]7,-55;0,3;-3,0;0,-3;3,0;", "LastUpdated": "6/16/2026 1:10:39 AM"}
+  row: {"PropertyNumber": "002-00-00-002.000", "CardNumber": "002", "SketchPointer": "168827", "SketchVector": "@v1.0[[1008,1 s Fr]]11,-43;0,28;36,0;0,-28;-36,0;", "LastUpdated": "6/16/2026 1:10:39 AM"}
+  row: {"PropertyNumber": "002-00-00-004.000", "CardNumber": "001", "SketchPointer": "171269", "SketchVector": "@v1.0[[1344,1 s Fr/B]]44,-56;0,28;48,0;0,-28;-48,0;[[576,GR2]]20,-51;1,0;-1,-3;-1,3;1,0;0,24;24,0;0,-24;-24,0;[[256,PR2]]76,-56;0,-16;-16,0;0,16;16,0;[[9,O1]]8.2,-7.4;0,3;-3,0;0,-3;3,0;[[9,O2]]94.4,-66.4;0,3;-3,0;0,-3;3,0;[[9,O3]]90.3,-61.2;0,3;-3,0;0,-3;3,0;[[9,O4]]16.1,-60;0,3;-3,0;0,-3;3,0;[[9,O5]]10.5,-60.2;0,3;-3,0;0,-3;3,0;", "LastUpdated": "6/16/2026 1:10:39 AM"}
+  more rows: 13299
+ in zip: PrivateProperties.txt 58
+  columns: ID | ParcelID | OwnerName | PropertyAddress | DateAddedAsPrivate
+  row: {}
+  row: {}
+  row: {}
+  more rows: 0
+ in zip: ProVal_Codes_Table_Extract.txt 87524
+  columns: tbl_type_code | tbl_element | tbl_element_desc | field_1 | field_2 | field_3 | value_key | value_flag | code_status | extra_1 | extra_2 | extra_3 | extra_4 | num_1 | num_2 | num_3 | num_4 | CodesToSysType | extra_int1 | extra_int2
+  row: {"tbl_type_code": "access", "tbl_element": "1", "tbl_element_desc": "Alley access", "field_1": "", "field_2": "", "field_3": "", "value_key": "", "value_flag": "N", "code_status": "I", "extra_1": "", "extra_2": "", "extra_3": "", "extra_4": "", "num_1": "0", "num_2": "0", "num_3": "0", "num_4": "0", "CodesToSysType": "0", "extra_int1": "0", "extra_int2": "0"}
+  row: {"tbl_type_code": "access", "tbl_element": "2", "tbl_element_desc": "Assigned parking", "field_1": "", "field_2": "", "field_3": "", "value_key": "", "value_flag": "N", "code_status": "I", "extra_1": "", "extra_2": "", "extra_3": "", "extra_4": "", "num_1": "0", "num_2": "0", "num_3": "0", "num_4": "0", "CodesToSysType": "0", "extra_int1": "0", "extra_int2": "0"}
+  row: {"tbl_type_code": "access", "tbl_element": "3", "tbl_element_desc": "Unsurfaced driveway", "field_1": "", "field_2": "", "field_3": "", "value_key": "", "value_flag": "N", "code_status": "I", "extra_1": "", "extra_2": "", "extra_3": "", "extra_4": "", "num_1": "0", "num_2": "0", "num_3": "0", "num_4": "0", "CodesToSysType": "0", "extra_int1": "0", "extra_int2": "0"}
+  more rows: 1691
+ in zip: ProVal_Sketch_Labels_Extract.txt 2569
+  columns: sketch_label_code | sketch_label_desc | sketch_label_type | sketch_label_extra1
+  row: {"sketch_label_code": "1000001", "sketch_label_desc": "GR1", "sketch_label_type": "F", "sketch_label_extra1": "0"}
+  row: {"sketch_label_code": "10001", "sketch_label_desc": "CY1", "sketch_label_type": "P", "sketch_label_extra1": "0"}
+  row: {"sketch_label_code": "10002", "sketch_label_desc": "WD1", "sketch_label_type": "P", "sketch_label_extra1": "0"}
+  more rows: 132
+ in zip: SchoolDistricts.txt 9
+  columns: ID | Name
+  row: {}
+  row: {}
+  row: {}
+  more rows: 0
+ in zip: SpeInfo.txt 22068
+  columns: mpropertyNumber | mCAMAId | projectNumber | projectName | filler1 | priorChargeAndFee | priorChargeAndFeeAdj | priorInt | priorIntAdj | priorPaid | priorOwed | filler2 | firstHalfChargeAndFee | firstHalfChargeAndFeeAdj | firstHalfPen | firstHalfPenAdj | firstHalfPaid | firstHalfOwed | filler3 | msecondHalfChargeAndFee | secondHalfChargeAndFeeAdj | secondHalfPen | secondHalfPenAdj | secondHalfPaid | msecondHalfOwed | filler4 | priorYearPen | futureUse
+  row: {"mpropertyNumber": "171-32-14-014.000", "mCAMAId": "G11-005-00-175-00", "projectNumber": "30-002", "projectName": "(hidden)", "filler1": "", "priorChargeAndFee": "437.58", "priorChargeAndFeeAdj": "0", "priorInt": "399.3", "priorIntAdj": "0", "priorPaid": "0", "priorOwed": "836.88", "filler2": "", "firstHalfChargeAndFee": "0", "firstHalfChargeAndFeeAdj": "0", "firstHalfPen": "0", "firstHalfPenAdj": "0", "firstHalfPaid": "0", "firstHalfOwed": "0", "filler3": "", "msecondHalfChargeAndFee": "0", "secondHalfChargeAndFeeAdj": "0", "secondHalfPen": "0", "secondHalfPenAdj": "0", "secondHalfPaid": "0", "msecondHalfOwed": "0", "filler4": "", "priorYearPen": "43.76", "futureUse": ""}
+  row: {"mpropertyNumber": "171-32-27-001.000", "mCAMAId": "G11-008-00-017-00", "projectNumber": "30-002", "projectName": "(hidden)", "filler1": "", "priorChargeAndFee": "620.52", "priorChargeAndFeeAdj": "0", "priorInt": "663.91", "priorIntAdj": "0", "priorPaid": "0", "priorOwed": "1284.43", "filler2": "", "firstHalfChargeAndFee": "0", "firstHalfChargeAndFeeAdj": "0", "firstHalfPen": "0", "firstHalfPenAdj": "0", "firstHalfPaid": "0", "firstHalfOwed": "0", "filler3": "", "msecondHalfChargeAndFee": "0", "secondHalfChargeAndFeeAdj": "0", "secondHalfPen": "0", "secondHalfPenAdj": "0", "secondHalfPaid": "0", "msecondHalfOwed": "0", "filler4": "", "priorYearPen": "0", "futureUse": ""}
+  row: {"mpropertyNumber": "171-41-05-050.000", "mCAMAId": "G11-006-00-263-00", "projectNumber": "30-002", "projectName": "(hidden)", "filler1": "", "priorChargeAndFee": "807.71", "priorChargeAndFeeAdj": "0", "priorInt": "563.48", "priorIntAdj": "0", "priorPaid": "0", "priorOwed": "1371.19", "filler2": "", "firstHalfChargeAndFee": "0", "firstHalfChargeAndFeeAdj": "0", "firstHalfPen": "0", "firstHalfPenAdj": "0", "firstHalfPaid": "0", "firstHalfOwed": "0", "filler3": "", "msecondHalfChargeAndFee": "0", "secondHalfChargeAndFeeAdj": "0", "secondHalfPen": "0", "secondHalfPenAdj": "0", "secondHalfPaid": "0", "msecondHalfOwed": "0", "filler4": "", "priorYearPen": "80.77", "futureUse": ""}
+  more rows: 170
+ in zip: TaxDistricts.txt 46
+  columns: ID | Number | SchoolDistrictID | TownshipID | CityID
+  row: {}
+  row: {}
+  row: {}
+  more rows: 0
+ in zip: Townships.txt 1731103
+  columns: ParcelID | Tax Set | City | Township | School District
+  row: {"ParcelID": "00002", "Tax Set": "3", "City": "UNINCORPORATED", "Township": "(hidden)", "School District": "OHIO VALLEY LSD"}
+  row: {"ParcelID": "00003", "Tax Set": "1", "City": "UNINCORPORATED", "Township": "(hidden)", "School District": "OHIO VALLEY LSD"}
+  row: {"ParcelID": "00004", "Tax Set": "16", "City": "UNINCORPORATED", "Township": "(hidden)", "School District": "OHIO VALLEY LSD"}
+  more rows: 27099
+ in zip: YtdInfo.txt 19933421
+  columns: mpropertyNumber | mCAMAId | paymentDate | mhalfYear | bundleNumber | filler1 | priorPaid | firstHalfPaid | secondHalfPaid | surplusPaid | mreceiptNumber
+  row: {"mpropertyNumber": "003-00-00-015.000", "mCAMAId": "A01-001-00-075-00", "paymentDate": "08/11/26", "mhalfYear": "1-26", "bundleNumber": "", "filler1": "", "priorPaid": "50.00", "firstHalfPaid": "0.00", "secondHalfPaid": "0.00", "surplusPaid": "0.00", "mreceiptNumber": "LNRE5%2-08112026-12-1"}
+  row: {"mpropertyNumber": "003-00-00-021.001", "mCAMAId": "", "paymentDate": "07/24/26", "mhalfYear": "2-25", "bundleNumber": "01202", "filler1": "", "priorPaid": "0.00", "firstHalfPaid": "0.00", "secondHalfPaid": "72.11", "surplusPaid": "0.00", "mreceiptNumber": "EZSCAN-07242026-178-1"}
+  row: {"mpropertyNumber": "003-00-00-015.000", "mCAMAId": "A01-001-00-075-00", "paymentDate": "07/14/26", "mhalfYear": "2-25", "bundleNumber": "", "filler1": "", "priorPaid": "36.53", "firstHalfPaid": "0.00", "secondHalfPaid": "0.00", "surplusPaid": "0.00", "mreceiptNumber": "JHRECC-07142026-5-1"}
+  more rows: 209062
