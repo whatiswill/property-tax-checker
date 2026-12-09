@@ -319,3 +319,31 @@ def test_ohio_layer_rows():
         "Living_Area": 1200, "Year_Built": "1956", "Total_Taxes": 3717.67, "Sale_Date": 1118275200000, "Sale_Price": 103000.0,
         "Valid_Sale": 1, "Card": 1}]))[0]
     assert gr["YEAR_BUILT"] == 1956 and gr["TOTAL_TAX"] == 3717.67
+
+
+def test_summit_and_stark_rows():
+    pts = {"100002": (-81.6, 41.0), "10000016": (-81.4, 40.8)}
+    rows = [r for r in fetch_parcels.summit_rows(
+        [{"PARCEL": "0100002", "ADRNO": "860", "ADRDIR": "N", "ADRSTR": "SUMMIT", "ADRSUF": "ST", "LUC": "510",
+          "USER2": "44203", "UDATE1": "BARBERTON"},
+         {"PARCEL": "0100003", "ADRNO": "862", "ADRDIR": "", "ADRSTR": "SUMMIT", "ADRSUF": "ST", "LUC": "500",
+          "USER2": "44203", "UDATE1": "BARBERTON"}],
+        [{"PARCEL": "0100002", "SFLA": "1040", "YRBLT": "1965"}],
+        [{"PARCEL": "0100002", "TAXYR": "2026", "SEQ": "0", "APRLAND": "1", "APRBLDG": "1"},
+         {"PARCEL": "0100002", "TAXYR": "2027", "SEQ": "0", "APRLAND": "20000", "APRBLDG": "100000"}],
+        [{"PARCEL": "0100002", "SALEDATE": "10-MAY-2004", "PRICE": "92000"},
+         {"PARCEL": "0100002", "SALEDATE": "30-DEC-2010", "PRICE": ""}], pts) if r]
+    assert len(rows) == 1
+    r = rows[0]
+    assert (r["ANUMBER"], r["ST_NAME"], r["CTU_NAME"], r["ZIP"]) == ("860", "N SUMMIT ST", "Barberton", "44203")
+    assert (r["EMV_TOTAL"], r["FIN_SQ_FT"], r["YEAR_BUILT"], r["SALE_DATE"], r["SALE_VALUE"]) == (120000, 1040, 1965, "2004-05-10", 92000)
+    assert fetch_parcels.stark_address(" 2558 PROSPECT ST NE CANTON OH 44721 ") == ("2558", "PROSPECT ST NE", "CANTON", "44721")
+    assert fetch_parcels.stark_address("100 MAIN ST N NORTH CANTON OH 44720")[2] == "NORTH CANTON"
+    rows = [r for r in fetch_parcels.stark_rows(
+        [{"PARCEL_ID": "10000016", "ROLL_TYPE": "RP_OH", "SITUS_ADDRESS": " 12 OAK AVE NW CANTON OH 44708 ",
+          "USE_CODE": "510", "APPR_TOTAL_VAL": "80100"}],
+        [{"PARCEL_ID": "10000016", "LIVING_AREA_SQ_FT": "1692", "ACT_YR_BUILT": "1925"}],
+        [{"PARCEL_ID": "10000016", "TRANSFER_DATE": "15-DEC-19", "STATED_VALUE": "70000"}], pts) if r]
+    assert rows[0]["SALE_DATE"] == "2019-12-15" and rows[0]["CTU_NAME"] == "Canton" and rows[0]["LAT"] == 40.8
+    block = open(fetch_parcels.__file__).read().split("def summit_rows")[1].split("def write_rows")[0]
+    assert "OWNER" not in block and "OLDOWN" not in block and "OWN1" not in block

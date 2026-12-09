@@ -758,6 +758,181 @@ def fetch_ohio_layer(name: str):
 STANDALONE.update({name: fetch_ohio_layer(name) for name in OHIO_LAYERS})
 
 
+# ---- Ohio counties that post their appraisal files as plain downloads (no map layer) ---------------------------
+# Location comes from the State of Ohio's parcel layer, matched by parcel number. Owner columns are never read.
+OHIO_PARCELS = "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0"
+SUMMIT_OH = "https://fiscaloffice.summitoh.net/sites/default/files/assets/forms/"
+STARK_OH = "https://scwebnet.starkcountyohio.gov/cama_public/cama_data_stark_oh.zip"
+MONTHS = {m: i + 1 for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}
+
+
+def pin_key(value) -> str:
+    return re.sub(r"[^0-9A-Z]", "", str(value or "").upper()).lstrip("0")
+
+
+def ohio_points(county: str) -> dict[str, tuple[float, float]]:
+    pts = {}
+    for r in table_rows(OHIO_PARCELS, ["LocalParcelID"], f"County = '{county}'", geom=True):
+        if r.get("_pt") and r.get("LocalParcelID"):
+            pts[pin_key(r["LocalParcelID"])] = r["_pt"]
+    return pts
+
+
+def oracle_date(text) -> str | None:
+    """'30-DEC-2010' or '15-DEC-19' -> '2010-12-30'."""
+    m = re.match(r"(\d{1,2})-([A-Z]{3})-(\d{2,4})$", str(text or "").strip().upper())
+    if not m or m.group(2) not in MONTHS:
+        return None
+    y = int(m.group(3))
+    if y < 100:
+        y += 2000 if y <= date.today().year % 100 else 1900
+    return f"{y:04d}-{MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
+def open_zip(url: str):
+    import tempfile
+    import zipfile
+    tmp = tempfile.TemporaryFile()
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800) as r:
+        while chunk := r.read(1 << 20):
+            tmp.write(chunk)
+    tmp.seek(0)
+    return zipfile.ZipFile(tmp)
+
+
+def zip_csv(z, member: str, want: list[str]):
+    """Rows of one CSV inside a zip, as dicts holding only the wanted columns (by heading position)."""
+    import csv
+    import io
+    name = next(n for n in z.namelist() if n.lower() == member.lower())
+    with z.open(name) as raw:
+        rd = csv.reader(io.TextIOWrapper(raw, encoding="latin-1", newline=""))
+        header = [h.strip() for h in next(rd)]
+        keep = [(header.index(w), w) for w in want]
+        for row in rd:
+            yield {w: (row[i].strip() if i < len(row) else "") for i, w in keep}
+
+
+def latest_sale(rows, pin: str, when: str, price: str) -> dict[str, tuple[str, int]]:
+    best: dict[str, tuple[str, int]] = {}
+    for r in rows:
+        d, amount = oracle_date(r.get(when)), dollars(r.get(price))
+        if d and amount > 1000 and d > best.get(r[pin], ("", 0))[0]:
+            best[r[pin]] = (d, amount)
+    return best
+
+
+def download_row(county, pin, num, street, city, zipcode, luc, value, size, year, sale, pt):
+    """One home in the Minnesota standard's field names. Homes with no map point are left out,
+    because the comparison is with the nearest similar homes."""
+    kind = oh_kind(luc)
+    num = str(num or "").strip()
+    street = " ".join(str(street or "").split())
+    if not kind or not num.isdigit() or not street or not pt or dollars(size) <= 0 or dollars(value) <= 0:
+        return None
+    return {"COUNTY_PIN": str(pin).strip(), "ANUMBER": num, "ST_NAME": street,
+            "CTU_NAME": " ".join(str(city or "").split()).title(), "ZIP": str(zipcode or "")[:5], "CO_NAME": county,
+            "EMV_TOTAL": dollars(value), "TOTAL_TAX": 0.0, "FIN_SQ_FT": dollars(size), "YEAR_BUILT": dollars(year),
+            "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+            "SALE_DATE": sale[0] if sale else None, "SALE_VALUE": sale[1] if sale else None,
+            "LON": pt[0], "LAT": pt[1]}
+
+
+def one_building(rows, pin: str, size: str, year: str) -> dict[str, tuple[int, int] | None]:
+    """Parcel -> (size, year built); a parcel with two houses is marked None and left out."""
+    out: dict[str, tuple[int, int] | None] = {}
+    for r in rows:
+        area = dollars(r.get(size))
+        if area > 0:
+            out[r[pin]] = None if r[pin] in out else (area, dollars(r.get(year)))
+    return out
+
+
+def summit_rows(parcels, dwellings, values, sales, points):
+    """Summit's parcel file has more values than headings after the notes columns, so ZIP and city are read
+    from where they actually sit (under the USER2 and UDATE1 headings)."""
+    bldg = one_building(dwellings, "PARCEL", "SFLA", "YRBLT")
+    worth: dict[str, tuple[tuple[int, int], int]] = {}
+    for v in values:
+        rank = (dollars(v.get("TAXYR")), dollars(v.get("SEQ")))
+        if rank >= worth.get(v["PARCEL"], ((0, -1), 0))[0]:
+            worth[v["PARCEL"]] = (rank, dollars(v.get("APRLAND")) + dollars(v.get("APRBLDG")))
+    sold = latest_sale(sales, "PARCEL", "SALEDATE", "PRICE")
+    for p in parcels:
+        b = bldg.get(p["PARCEL"])
+        if not b:
+            continue
+        zipcode = p.get("USER2", "")
+        street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF")) if x)
+        yield download_row("Summit", p["PARCEL"], p.get("ADRNO"), street, p.get("UDATE1"),
+                           zipcode if re.fullmatch(r"\d{5}", zipcode) else "", p.get("LUC"),
+                           worth.get(p["PARCEL"], (0, 0))[1], b[0], b[1], sold.get(p["PARCEL"]),
+                           points.get(pin_key(p["PARCEL"])))
+
+
+def fetch_summit_oh(out: Path) -> int:
+    points = ohio_points("Summit")
+    print(f"  Summit map points: {len(points)}")
+    rows = summit_rows(
+        zip_csv(open_zip(SUMMIT_OH + "SC705_PARDAT_7.zip"), "SC705_PARDAT.CSV",
+                ["PARCEL", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "LUC", "USER2", "UDATE1"]),
+        zip_csv(open_zip(SUMMIT_OH + "SC710_DWELL_8.zip"), "SC710_DWELL.CSV", ["PARCEL", "SFLA", "YRBLT"]),
+        zip_csv(open_zip(SUMMIT_OH + "SC704_APRVAL_7.zip"), "SC704_APRVAL.CSV", ["PARCEL", "TAXYR", "SEQ", "APRLAND", "APRBLDG"]),
+        zip_csv(open_zip(SUMMIT_OH + "SC706_SALES_8.zip"), "SC706_SALES.CSV", ["PARCEL", "SALEDATE", "PRICE"]), points)
+    return write_rows(out, rows)
+
+
+TWO_WORD_TOWNS = {"NORTH", "EAST", "WEST", "SOUTH", "CANAL", "BEACH", "MINERAL", "NEW", "MOUNT"}
+
+
+def stark_address(text) -> tuple[str, str, str, str]:
+    """' 2558 PROSPECT ST NE CANTON OH 44721 ' -> ('2558', 'PROSPECT ST NE', 'CANTON', '44721')."""
+    m = re.match(r"(\d+)\s+(.+?)\s+OH\s+(\d{5})", " ".join(str(text or "").split()))
+    if not m:
+        return "", "", "", ""
+    words = m.group(2).split()
+    take = 2 if len(words) > 3 and words[-2] in TWO_WORD_TOWNS else 1
+    if len(words) <= take:
+        return "", "", "", ""
+    return m.group(1), " ".join(words[:-take]), " ".join(words[-take:]), m.group(3)
+
+
+def stark_rows(base, buildings, transfers, points):
+    bldg = one_building(buildings, "PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT")
+    sold = latest_sale(transfers, "PARCEL_ID", "TRANSFER_DATE", "STATED_VALUE")
+    for p in base:
+        b = bldg.get(p["PARCEL_ID"])
+        if not b or p.get("ROLL_TYPE") != "RP_OH":
+            continue
+        num, street, city, zipcode = stark_address(p.get("SITUS_ADDRESS"))
+        yield download_row("Stark", p["PARCEL_ID"], num, street, city, zipcode, p.get("USE_CODE"), p.get("APPR_TOTAL_VAL"),
+                           b[0], b[1], sold.get(p["PARCEL_ID"]), points.get(pin_key(p["PARCEL_ID"])))
+
+
+def fetch_stark_oh(out: Path) -> int:
+    points = ohio_points("Stark")
+    print(f"  Stark map points: {len(points)}")
+    z = open_zip(STARK_OH)
+    rows = stark_rows(
+        zip_csv(z, "SC_EXP_BASE.csv", ["PARCEL_ID", "ROLL_TYPE", "SITUS_ADDRESS", "USE_CODE", "APPR_TOTAL_VAL"]),
+        zip_csv(z, "SC_EXP_BLDG_RES.csv", ["PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT"]),
+        zip_csv(z, "SC_EXP_TRANSFERS.csv", ["PARCEL_ID", "TRANSFER_DATE", "STATED_VALUE"]), points)
+    return write_rows(out, rows)
+
+
+def write_rows(out: Path, rows) -> int:
+    n = 0
+    with out.open("w") as fh:
+        for row in rows:
+            if row:
+                fh.write(json.dumps(row) + "\n")
+                n += 1
+    return n
+
+
+STANDALONE.update({"Summit OH": fetch_summit_oh, "Stark OH": fetch_stark_oh})
+
+
 # Built but not published yet: left out of the weekly run until they are ready. Hamilton needs map points
 # (so homes are compared with their nearest neighbours), its condos grouped, and its 2026 values posted.
 PAUSED = {"Hamilton OH"}
