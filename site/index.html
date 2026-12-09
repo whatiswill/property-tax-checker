@@ -22,7 +22,7 @@
 :root{color-scheme:light;
  --bg:#ffffff;--tint:#f5f7fa;--card:#ffffff;--ink:#0f1c2b;--body:#334155;--mute:#64748b;--line:#e2e8f0;
  --navy:#0f2c4c;--navy2:#163b63;--brand:#1d5bd6;--brand-d:#1748ad;--brand-soft:#eaf1fd;
- --over:#c2410c;--over-soft:#fff3ec;--some:#b45309;--some-soft:#fff8eb;--ok:#15803d;--ok-soft:#ecf8f0;--dot:#94a8c4;
+ --over:#b91c1c;--over-soft:#fff3ec;--some:#b45309;--some-soft:#fff8eb;--ok:#15803d;--ok-soft:#ecf8f0;--dot:#94a8c4;
  --r:12px;--shadow:0 1px 2px rgb(15 28 43/.06),0 8px 24px rgb(15 28 43/.08)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
@@ -291,10 +291,14 @@ input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgb(14 11
 tr.you td,.stack tr.you{background:var(--teal-soft)}
 .verdict{border-top-color:var(--teal)}
 @media(max-width:719px){.hero{background:linear-gradient(180deg,#eef7f9 0,#f8fbfc 100%)}.hero .eyebrow{color:var(--teal);border-color:#c5e4ec}.hero .checks svg{color:var(--teal)}}
+
+/* Gemini review fixes: brick red for "looks high" so it doesn't blur with the coral logo; roomier home list on phones */
+:root{--over:#b91c1c;--over-soft:#fef2f2}
+@media(max-width:719px){form.ask{gap:16px}.stack td::before{font-size:13px}.stack td{padding:4px 0}.stack tr{padding:14px}.stack tbody tr:nth-child(even):not(.you){background:#fafafa}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <symbol id="mark" viewBox="0 0 32 28"><path d="M3.5 12.5 16 3.5l12.5 9" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 17v7M23.5 17v7" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/><path d="M16 17v7" stroke="#ff5a4e" stroke-width="3.6" stroke-linecap="round"/></symbol>
+ <symbol id="mark" viewBox="0 0 32 28"><path d="M3.5 12.5 16 3.5l12.5 9" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 17v7M25 17v7" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/><path d="M16 17v7" stroke="#ff5a4e" stroke-width="4.2" stroke-linecap="round"/></symbol>
  <symbol id="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" fill-opacity=".18"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
  <symbol id="i-homes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21V11l5-4 5 4v10z"/><path d="M12 21V8.5L17 4.5l5 4V21z"/><path d="M1 21h22M6 21v-4h2v4M16 21v-4h2v4"/></symbol>
@@ -323,8 +327,8 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
   <aside class="sample" aria-label="Example result">
     <p class="kicker">Example result</p>
     <p class="s-h">Valued higher per sq ft than 84% of similar homes nearby</p>
-    <svg viewBox="0 0 340 92" aria-hidden="true"><line x1="16" x2="324" y1="44" y2="44" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="40" r="5" fill="#94a8c4"/><circle cx="52" cy="48" r="5" fill="#94a8c4"/><circle cx="70" cy="32" r="5" fill="#94a8c4"/><circle cx="86" cy="44" r="5" fill="#94a8c4"/><circle cx="104" cy="52" r="5" fill="#94a8c4"/><circle cx="118" cy="36" r="5" fill="#94a8c4"/><circle cx="134" cy="46" r="5" fill="#94a8c4"/><circle cx="150" cy="40" r="5" fill="#94a8c4"/><circle cx="162" cy="54" r="5" fill="#94a8c4"/><circle cx="178" cy="32" r="5" fill="#94a8c4"/><circle cx="192" cy="44" r="5" fill="#94a8c4"/><circle cx="208" cy="50" r="5" fill="#94a8c4"/><circle cx="224" cy="38" r="5" fill="#94a8c4"/><circle cx="240" cy="46" r="5" fill="#94a8c4"/><circle cx="258" cy="40" r="5" fill="#94a8c4"/><circle cx="276" cy="52" r="5" fill="#94a8c4"/><line x1="150" x2="150" y1="14" y2="74" stroke="#64748b" stroke-dasharray="3 4"/><text x="150" y="90" text-anchor="middle" font-size="12" fill="#64748b">typical</text><circle cx="300" cy="44" r="10" fill="#c2410c" stroke="#fff" stroke-width="3"/><text x="300" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">You</text></svg>
-    <div class="s-row"><span class="badge over"><span class="dot"></span>Worth a closer look</span><span class="s-gap"><b>$53,900</b> above typical</span></div>
+    <svg viewBox="0 0 340 92" aria-hidden="true"><line x1="16" x2="324" y1="44" y2="44" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="40" r="5" fill="#94a8c4"/><circle cx="52" cy="48" r="5" fill="#94a8c4"/><circle cx="70" cy="32" r="5" fill="#94a8c4"/><circle cx="86" cy="44" r="5" fill="#94a8c4"/><circle cx="104" cy="52" r="5" fill="#94a8c4"/><circle cx="118" cy="36" r="5" fill="#94a8c4"/><circle cx="134" cy="46" r="5" fill="#94a8c4"/><circle cx="150" cy="40" r="5" fill="#94a8c4"/><circle cx="162" cy="54" r="5" fill="#94a8c4"/><circle cx="178" cy="32" r="5" fill="#94a8c4"/><circle cx="192" cy="44" r="5" fill="#94a8c4"/><circle cx="208" cy="50" r="5" fill="#94a8c4"/><circle cx="224" cy="38" r="5" fill="#94a8c4"/><circle cx="240" cy="46" r="5" fill="#94a8c4"/><circle cx="258" cy="40" r="5" fill="#94a8c4"/><circle cx="276" cy="52" r="5" fill="#94a8c4"/><line x1="150" x2="150" y1="14" y2="74" stroke="#64748b" stroke-dasharray="3 4"/><text x="150" y="90" text-anchor="middle" font-size="12" fill="#64748b">typical</text><circle cx="300" cy="44" r="10" fill="#b91c1c" stroke="#fff" stroke-width="3"/><text x="300" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">You</text></svg>
+    <div class="s-row"><span class="badge over"><span class="dot"></span>Take a closer look</span><span class="s-gap"><b>$53,900</b> above typical</span></div>
   </aside>
 </div></section>
 
@@ -579,7 +583,7 @@ const FIRST=5;
 function render(you,r,m){
   last=r;lastHome={...m,addr:you.addr};
   const note=((index&&index.counties.find(c=>c.name===m.county))||{}).size_note;$('sizenote').hidden=!note;$('sizenote').textContent=note||'';
-  const words={over:'Worth a closer look',some:'A little on the high side',fine:'Looks in line'};
+  const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
    <div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
@@ -587,7 +591,7 @@ function render(you,r,m){
    <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+' a year in property tax':'Little or no tax difference'}</em>`:''}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>Your county value</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`;
   const higher=Math.round(r.pct*100);
-  $('legend').textContent=r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
+  $('legend').textContent=r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by county value per finished square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by county value per finished square foot.`;
   $('why').textContent=r.verdict==='fine'?`Your home is valued at or below most similar homes nearby (higher than ${higher}% of them). An appeal is unlikely to lower it.`
    :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+` That is the kind of comparison the county will look at in a review.`;
   const rows=[you,...r.comps];
