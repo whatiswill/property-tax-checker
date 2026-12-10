@@ -1330,7 +1330,8 @@ SHARED_XML = {
                    "https://www.carrollcountyauditor.us/api/Document/PublicRecords.zip"),
     "Holmes OH": ("https://www.holmescountyauditor.org/api/Document/GISExtract.zip",
                   "https://www.holmescountyauditor.org/api/Document/PublicRecordsXml.zip"),
-    # Knox (knoxcountyauditor.org/cama-download) has the same two files behind buttons the robot cannot read.
+    "Knox OH": ("https://auditor.knoxcounty.oh.gov/api/Media?p=Documents/GISExtract.zip",  # addresses the deputy auditor sent
+                "https://auditor.knoxcounty.oh.gov/api/Media?p=Documents/PublicRecords.zip"),
 }
 
 
@@ -1615,6 +1616,7 @@ def fetch_received_governmax(name: str):
 
 STANDALONE["Williams OH"] = fetch_received_governmax("Williams OH")
 STANDALONE["Wood OH"] = fetch_received_governmax("Wood OH")  # tables the auditor emailed; owner columns removed before saving
+STANDALONE["Scioto OH"] = fetch_received_governmax("Scioto OH")  # tables the auditor emailed; owner columns removed before saving
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
@@ -1694,6 +1696,7 @@ STANDALONE["Richland OH"] = fetch_richland_oh
 CLT_ZIPS = {
     "Ashtabula OH": ("https://auditor.ashtabulacounty.gov/dnn/cltdat2025.zip", "DWELDAT"),
     "Clark OH": ("https://drive.usercontent.google.com/download?id=18fz3fRM2clT3bgKQPGUaaiFTkv7qR1mF&export=download&confirm=t", "DWELL"),
+    "Athens OH": ("https://share.pivotpoint.us/OH/Athens/CAMA/AA407.zip", "DWELL"),
 }
 
 
