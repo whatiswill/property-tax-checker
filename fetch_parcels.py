@@ -1619,6 +1619,7 @@ STANDALONE["Wood OH"] = fetch_received_governmax("Wood OH")  # tables the audito
 STANDALONE["Scioto OH"] = fetch_received_governmax("Scioto OH")  # tables the auditor emailed; owner columns removed before saving
 STANDALONE["Fulton OH"] = fetch_received_governmax("Fulton OH")  # tables the auditor shared; owner columns removed before saving
 STANDALONE["Madison OH"] = fetch_received_governmax("Madison OH")  # made from the XML export on the auditor's site; owner columns never read
+STANDALONE["Wayne OH"] = fetch_received_governmax("Wayne OH")  # made from the XML export the auditor shared; owner columns never read
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
