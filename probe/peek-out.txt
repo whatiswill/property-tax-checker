@@ -1,65 +1,175 @@
 
-===== https://www.hcauditor.org/download/revalue/
+===== https://auditor.knoxcounty.oh.gov/api/Media?p=Documents/PublicRecords.zip
+ status 200 application/x-zip-compressed None
+ in zip: County.xml 537
+  xml tags: Counties | County
+ in zip: File Layout.xlsx 30159
+ sheet Sheet 1 1111 rows
+  columns: File Name | Field Name | Field Type | Description
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "bigint", "Description": "The unique identifier of the extract"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "tinyint", "Description": "County Number"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "varchar", "Description": "County Name"}
+ in zip: ManufacturedHome Appraisal.xml 1487435
+  xml tags: ManufacturedHome_Appraisals | ManufacturedHome_Appraisal
+ in zip: ManufacturedHome Delinquent List.xml 215203
+  xml tags: ManufacturedHome_Delinquent_Lists | ManufacturedHome_Delinquent_List
+ in zip: ManufacturedHome Distribution.xml 40414019
+  xml tags: ManufacturedHome_Distributions | ManufacturedHome_Distribution
+ in zip: ManufacturedHome Improvement.xml 2675661
+  xml tags: ManufacturedHome_Improvements | ManufacturedHome_Improvement
+ in zip: ManufacturedHome Location.xml 1444659
+  xml tags: ManufacturedHome_Locations | ManufacturedHome_Location
+ in zip: ManufacturedHome Owner.xml 958684
+  xml tags: ManufacturedHome_Owners | ManufacturedHome_Owner
+ in zip: ManufacturedHome Payment.xml 4016451
+  xml tags: ManufacturedHome_Payments | ManufacturedHome_Payment
+ in zip: ManufacturedHome Tax.xml 5919965
+  xml tags: ManufacturedHome_Taxes | ManufacturedHome_Tax
+ in zip: ManufacturedHome Transfer.xml 2930714
+  xml tags: ManufacturedHome_Transfers | ManufacturedHome_Transfer
+ in zip: ManufacturedHome Value.xml 18312943
+  xml tags: ManufacturedHome_Values | ManufacturedHome_Value
+ in zip: ManufacturedHome.xml 6168838
+  xml tags: ManufacturedHomes | ManufacturedHome
+ in zip: Parcel Appraisal.xml 71064413
+  xml tags: Parcel_Appraisals | Parcel_Appraisal
+ in zip: Parcel Characteristic.xml 104213068
+  xml tags: Parcel_Characteristics | Parcel_Characteristic | P
+ in zip: Parcel Delinquent List.xml 2051791
+  xml tags: Parcel_Delinquent_Lists | Parcel_Delinquent_List | Parcel_D
+ in zip: Parcel Distribution.xml 1904873224
+  xml tags: Parcel_Distributions | Parcel_Distribution
+ in zip: Parcel Dwelling Component.xml 391537
+  xml tags: Parcel_Dwelling_Components | Parcel_Dwelling_Component
+ in zip: Parcel Dwelling Feature.xml 59304998
+  xml tags: Parcel_Dwelling_Features | Parcel_Dwelling_Feature
+ in zip: Parcel Dwelling Floor.xml 74901915
+  xml tags: Parcel_Dwelling_Floors | Parcel_Dwelling_Floor
+ in zip: Parcel Dwelling Observed.xml 1990155
+  xml tags: Parcel_Dwelling_Observeds | Parcel_Dwelling_Observed | Parcel_Dwelling_Ob
+ in zip: Parcel Dwelling Sketch.xml 690786890
+  xml tags: Parcel_Dwelling_Sketches | Parcel_Dwelling_Sketch
+ in zip: Parcel Dwelling.xml 110727252
+  xml tags: Parcel_Dwellings | Parcel_Dwelling
+ in zip: Parcel Improvement Feature.xml 3416610
+  xml tags: Parcel_Improvement_Features | Parcel_Improvement_Feature
+ in zip: Parcel Improvement Observed.xml 3225830
+  xml tags: Parcel_Improvement_Observeds | Parcel_Improvement_Observed
+ in zip: Parcel Improvement.xml 225280361
+  xml tags: Parcel_Improvements | Parcel_Improvement
+ in zip: Parcel Land Adjustment.xml 13517842
+  xml tags: Parcel_Land_Adjustments | Parcel_Land_Adjustment
+ in zip: Parcel Land.xml 101150496
+  xml tags: Parcel_Lands | Parcel_Land
+ in zip: Parcel Location.xml 45204457
+  xml tags: Parcel_Locations | Parcel_Location
+ in zip: Parcel MS Building Adjustment.xml 1311808
+  xml tags: Parcel_MS_Building_Adjustments | Parcel_MS_Building_Adjustment
+ in zip: Parcel MS Building Component.xml 12240392
+  xml tags: Parcel_MS_Building_Components | Parcel_MS_Building_Component
+ in zip: Parcel MS Building Feature.xml 1772226
+  xml tags: Parcel_MS_Building_Features | Parcel_MS_Building_Feature
+ in zip: Parcel MS Building Occupancy.xml 4206639
+  xml tags: Parcel_MS_Building_Occupancies | Parcel_MS_Building_Occupancy
+ in zip: Parcel MS Building Section Depreciation.xml 11004152
+  xml tags: Parcel_MS_Building_Section_Depreciations | Parcel_MS_Building_Section_Depreciation
+ in zip: Parcel MS Building Section.xml 12764200
+  xml tags: Parcel_MS_Building_Sections | Parcel_MS_Building_Section
+ in zip: Parcel MS Building Sketch.xml 33040318
+  xml tags: Parcel_MS_Building_Sketches | Parcel_MS_Building_Sketch | Parcel_MS_Buil
+ in zip: Parcel MS Building.xml 6427240
+  xml tags: Parcel_MS_Buildings | Parcel_MS_Building
+ in zip: Parcel Owner.xml 32577119
+  xml tags: Parcel_Owners | Parcel_Owner
+ in zip: Parcel Payment.xml 255101845
+  xml tags: Parcel_Payments | Parcel_Payment
+ in zip: Parcel Soil.xml 41474411
+  xml tags: Parcel_Soils | Parcel_Soil
+ in zip: Parcel Survey.xml 21908807
+  xml tags: Parcel_Surveys | Parcel_Survey
+ in zip: Parcel Tax.xml 515623442
+  xml tags: Parcel_Taxes | Parcel_Tax
+ in zip: Parcel Transfer.xml 205811218
+  xml tags: Parcel_Transfers | Parcel_Transfer
+ in zip: Parcel Value.xml 1537321797
+  xml tags: Parcel_Values | Parcel_Value
+ in zip: Parcel.xml 201397501
+  xml tags: Parcels | Parcel
+ in zip: TaxRates.xml 47816
+  xml tags: TaxRates
+
+===== https://auditor.knoxcounty.oh.gov/api/Media?p=Documents/GISExtract.zip
+ status 200 application/x-zip-compressed None
+ in zip: File Layout.xlsx 5336
+ sheet Sheet 1 54 rows
+  columns: File Name | Field Name | Field Type | Description
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "bigint", "Description": "The unique identifier of the extract"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "int", "Description": "The unique identifier for the parcel"}
+  row: {"File Name": "(hidden)", "Field Name": "(hidden)", "Field Type": "nvarchar", "Description": "The parcel number"}
+ in zip: Parcel GIS.xlsx 11422385
+ sheet Sheet 1 44603 rows
+  columns: Extract ID | Property ID | Parcel Number | Parcel Number U | Tax Year | District Code | District Name | District | Land Use Code | Land Use Name | Land Use | Class | School District | Acres | Listed Name | Deed Volume | Deed Page | Date Conveyed | Consideration | Valid Sale | Appraised Land 100 | Appraised Improvement 100 | Appraised Total 100 | Taxable Land 100 | Taxable Improvement 100 | Taxable Total 100 | Has CAUV | Has Exemption | Has Abatement | Current Tax | Prior Tax | Paid | Has Contract | Legal Description | Location Address | Location City State Zip | Owner Contact Name | Owner Contact Address | Owner Contact City | Owner Contact State | Owner Contact ZipCode | Owner Contact Country | Taxpayer Contact Name | Taxpayer Contact Address | Taxpayer Contact City | Taxpayer Contact State | Taxpayer Contact ZipCode | Taxpayer Contact Country | Neighborhood Code | Neighborhood Name | Neighborhood | Auditor Link | Treasurer Link
+  row: {"Extract ID": 17, "Property ID": 175, "Parcel Number": "01-00001.000", "Parcel Number U": "0100001000", "Tax Year": 2025, "District Code": 1, "District Name": "(hidden)", "District": "01-BERLIN TWP-FREDERICKTOWN", "Land Use Code": 510, "Land Use Name": "(hidden)", "Land Use": "510-SINGLE FAMILY DWELLING", "Class": "Residential", "School District": "FREDERICKTOWN LSD", "Acres": 1.445, "Listed Name": "(hidden)", "Deed Volume": "", "Deed Page": "", "Date Conveyed": "12/11/2017 12:00:00 AM", "Consideration": 0, "Valid Sale": "False", "Appraised Land 100": 36960, "Appraised Improvement 100": 85300, "Appraised Total 100": 122260, "Taxable Land 100": 36960, "Taxable Improvement 100": 85300, "Taxable Total 100": 122260, "Has CAUV": "NO", "Has Exemption": "NO", "Has Abatement": "NO", "Current Tax": 721.74, "Prior Tax": 0, "Paid": 721.74, "Has Contract": "NO", "Legal Description": "(hidden)", "Location Address": "17803 OLD MANSFIELD RD", "Location City State Zip": "", "Owner Contact Name": "(hidden)", "Owner Contact Address": "(hidden)", "Owner Contact City": "(hidden)", "Owner Contact State": "(hidden)", "Owner Contact ZipCode": "(hidden)", "Owner Contact Country": "(hidden)", "Taxpayer Contact Name": "(hidden)", "Taxpayer Contact Address": "(hidden)", "Taxpayer Contact City": "(hidden)", "Taxpayer Contact State": "(hidden)", "Taxpayer Contact ZipCode": "(hidden)", "Taxpayer Contact Country": "(hidden)", "Neighborhood Code": 10101, "Neighborhood Name": "(hidden)", "Neighborhood": "10101-BERLIN - GEN", "Auditor Link": "https://auditor.knoxcounty.oh.gov/RealEstate/Summary?property_Id=175", "Treasurer Link": ""}
+  row: {"Extract ID": 17, "Property ID": 187, "Parcel Number": "01-00001.001", "Parcel Number U": "0100001001", "Tax Year": 2025, "District Code": 1, "District Name": "(hidden)", "District": "01-BERLIN TWP-FREDERICKTOWN", "Land Use Code": 560, "Land Use Name": "(hidden)", "Land Use": "560-HOUSE TRAILERS OR MOBILE HOMES AFFIXED TO REAL ESTATE", "Class": "Residential", "School District": "FREDERICKTOWN LSD", "Acres": 1.16, "Listed Name": "(hidden)", "Deed Volume": "", "Deed Page": "", "Date Conveyed": "9/22/2000 12:00:00 AM", "Consideration": 0, "Valid Sale": "False", "Appraised Land 100": 18980, "Appraised Improvement 100": 176990, "Appraised Total 100": 195970, "Taxable Land 100": 18980, "Taxable Improvement 100": 176990, "Taxable Total 100": 195970, "Has CAUV": "NO", "Has Exemption": "NO", "Has Abatement": "NO", "Current Tax": 2405.48, "Prior Tax": 0, "Paid": 2405.48, "Has Contract": "NO", "Legal Description": "(hidden)", "Location Address": "17781 OLD MANSFIELD RD", "Location City State Zip": "", "Owner Contact Name": "(hidden)", "Owner Contact Address": "(hidden)", "Owner Contact City": "(hidden)", "Owner Contact State": "(hidden)", "Owner Contact ZipCode": "(hidden)", "Owner Contact Country": "(hidden)", "Taxpayer Contact Name": "(hidden)", "Taxpayer Contact Address": "(hidden)", "Taxpayer Contact City": "(hidden)", "Taxpayer Contact State": "(hidden)", "Taxpayer Contact ZipCode": "(hidden)", "Taxpayer Contact Country": "(hidden)", "Neighborhood Code": 10101, "Neighborhood Name": "(hidden)", "Neighborhood": "10101-BERLIN - GEN", "Auditor Link": "https://auditor.knoxcounty.oh.gov/RealEstate/Summary?property_Id=187", "Treasurer Link": ""}
+  row: {"Extract ID": 17, "Property ID": 27409, "Parcel Number": "01-00003.000", "Parcel Number U": "0100003000", "Tax Year": 2025, "District Code": 1, "District Name": "(hidden)", "District": "01-BERLIN TWP-FREDERICKTOWN", "Land Use Code": 510, "Land Use Name": "(hidden)", "Land Use": "510-SINGLE FAMILY DWELLING", "Class": "Residential", "School District": "FREDERICKTOWN LSD", "Acres": 0.85, "Listed Name": "(hidden)", "Deed Volume": "", "Deed Page": "", "Date Conveyed": "1/20/2017 12:00:00 AM", "Consideration": 0, "Valid Sale": "False", "Appraised Land 100": 28870, "Appraised Improvement 100": 292450, "Appraised Total 100": 321320, "Taxable Land 100": 28870, "Taxable Improvement 100": 292450, "Taxable Total 100": 321320, "Has CAUV": "NO", "Has Exemption": "NO", "Has Abatement": "NO", "Current Tax": 4202.32, "Prior Tax": 0, "Paid": 4202.32, "Has Contract": "NO", "Legal Description": "(hidden)", "Location Address": "11905 WOODVIEW LN", "Location City State Zip": "", "Owner Contact Name": "(hidden)", "Owner Contact Address": "(hidden)", "Owner Contact City": "(hidden)", "Owner Contact State": "(hidden)", "Owner Contact ZipCode": "(hidden)", "Owner Contact Country": "(hidden)", "Taxpayer Contact Name": "(hidden)", "Taxpayer Contact Address": "(hidden)", "Taxpayer Contact City": "(hidden)", "Taxpayer Contact State": "(hidden)", "Taxpayer Contact ZipCode": "(hidden)", "Taxpayer Contact Country": "(hidden)", "Neighborhood Code": 50102, "Neighborhood Name": "(hidden)", "Neighborhood": "50102-KNOX LAKE SUBDIVISIONS", "Auditor Link": "https://auditor.knoxcounty.oh.gov/RealEstate/Summary?property_Id=27409", "Treasurer Link": ""}
+
+===== https://share.pivotpoint.us/OH/Athens/CAMA/AA407.zip
+ status 200 application/x-zip-compressed 24532082
+ in zip: ADDN.DAT 11050849
+ in zip: ADJUST.DAT 53542666
+ in zip: AEDIT.DAT 358138
+ in zip: AGLAND.DAT 2815657
+ in zip: APRVAL.DAT 11337913
+ in zip: ASMT.DAT 7104006
+ in zip: ATTIC.DAT 238
+ in zip: AUDAT.DAT 132
+ in zip: AUPARCEL.DAT 138
+ in zip: BSMT.DAT 177
+ in zip: CERTDQ.DAT 590767
+ in zip: CHARGE.DAT 11868720
+ in zip: CICDU.DAT 3701
+ in zip: CIEXT.DAT 8786
+ in zip: CIFEAT.DAT 5548
+ in zip: CINTEXT.DAT 4561
+ in zip: CISTRUCT.DAT 4140
+ in zip: COMAPT.DAT 562
+ in zip: COMDAT.DAT 496425
+ in zip: COMFEAT.DAT 385859
+ in zip: COMINTEXT.DAT 1601062
+ in zip: COMUSE.DAT 851977
+ in zip: COUNTY.DAT 1370
+ in zip: CVLEG.DAT 1141490
+ in zip: CVOWN.DAT 649874
+ in zip: CVTRAN.DAT 723925
+ in zip: DWELL.DAT 8718363
+ in zip: ENTER.DAT 21457555
+ in zip: EXTWALL.DAT 434
+ in zip: FRLAND.DAT 165
+ in zip: GRADE.DAT 825
+ in zip: HEAT.DAT 194
+ in zip: HMSD.DAT 424039
+ in zip: LAND.DAT 15005966
+ in zip: LEGDAT.DAT 11990612
+ in zip: LEGDATMAX.DAT 11076996
+ in zip: MAILDAT.DAT 7150633
+ in zip: MAILDATMAX.DAT 7241336
+ in zip: MNAME.DAT 20230
+ in zip: OBY.DAT 8901287
+ in zip: OWNALL.DAT 5715294
+ in zip: OWNDAT.DAT 8856946
+ in zip: OWNDATMAX.DAT 8435056
+ in zip: OWNMLT.DAT 23572
+ in zip: PARDAT.DAT 13438373
+ in zip: PERMIT.DAT 8225
+ in zip: PROJECT.DAT 14316
+ in zip: RCADDN.DAT 733
+ in zip: RCOBY.DAT 7876
+ in zip: RTDIST.DAT 8014
+ in zip: SALES.DAT 26468828
+ in zip: SASMT.DAT 4486897
+ in zip: SHFACT.DAT 285
+ in zip: TAXBILL.DAT 0
+ in zip: TXNAME.DAT 117
+
+===== https://auditor.co.madison.oh.us/
  FAILED <HTTPError 403: 'Forbidden'>
-
-===== https://www.hcauditor.org/download/revalue/Monthly_tax_information.xlsx
- status 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 120062735
- sheet Sheet1 356989 rows
-  columns: parcel_number | 2_5_flag | homestead_flag | book | page | property_id | mltown | prop_class_code | class_description | appraisal_area | area_description | owner_name_1 | owner_name_2 | owner_address_1 | owner_address_2 | owner_city | owner_state | owner_zip | location_house_number | location_street_direction | location_street_name | location_street_suffix | location_city | location_state | location_zip | mailing_name_1 | mailing_name_2 | mailing_address_1 | mailing_address_2 | mailing_city | mailing_state | mailing_zip | property_description | divided_flag | new_construction_flag | spec_assess_flag | school_district | school_district_desc | tax_district | tax_district_desc | foreclosure_flag | deeded_acreage | rental_registration_flag | bor_flag | transfer_date | sale_amount | num_parcels | conveyance_number | deed_number | sale_source | sale_type | previous_owner_name_1 | previous_owner_name_2 | ag_use | market_land_value | market_impr_value | total_market_value | annual_taxes | annual_taxes_paid | delinquent_taxes | delinquent_taxes_paid | active_flag | current_RE_taxes_only | current_special_assessments
-  row: {"parcel_number": "0010001000100", "2_5_flag": "Y", "homestead_flag": "N", "book": "001", "page": "0001", "property_id": "0001", "mltown": "(hidden)", "prop_class_code": 510, "class_description": "SINGLE FAMILY DWLG", "appraisal_area": "00100", "area_description": "MT WASHINGTON 00", "owner_name_1": "(hidden)", "owner_name_2": "(hidden)", "owner_address_1": "(hidden)", "owner_address_2": "(hidden)", "owner_city": "(hidden)", "owner_state": "(hidden)", "owner_zip": "(hidden)", "location_house_number": 2327, "location_street_direction": null, "location_street_name": "(hidden)", "location_street_suffix": "AVE", "location_city": null, "location_state": null, "location_zip": null, "mailing_name_1": "(hidden)", "mailing_name_2": "(hidden)", "mailing_address_1": "(hidden)", "mailing_address_2": "(hidden)", "mailing_city": "(hidden)", "mailing_state": "(hidden)", "mailing_zip": "(hidden)", "property_description": "NS COFFEY ST REAR   0.246 ACPT LOTS 5-6  JUSTICE CORBLYS ADDN MILT SUR 618   ", "divided_flag": "N", "new_construction_flag": "N", "spec_assess_flag": "N", "school_district": null, "school_district_desc": "CINCINNATI CSD", "tax_district": "001", "tax_district_desc": "CINTI CORP-CINTI CSD", "foreclosure_flag": "N", "deeded_acreage": "(hidden)", "rental_registration_flag": null, "bor_flag": "NO", "transfer_date": "2012-11-29 00:00:00", "sale_amount": 0, "num_parcels": 1, "conveyance_number": null, "deed_number": 273604, "sale_source": 276647, "sale_type": "QE - Quit Claim Deed (EX)", "previous_owner_name_1": "(hidden)", "previous_owner_name_2": "(hidden)", "ag_use": 0, "market_land_value": 28370, "market_impr_value": 208420, "total_market_value": 236790, "annual_taxes": 4918.74, "annual_taxes_paid": 4918.74, "delinquent_taxes": 0, "delinquent_taxes_paid": 0, "active_flag": "Y", "current_RE_taxes_only": 4918.74, "current_special_assessments": 0}
-  row: {"parcel_number": "0010001000200", "2_5_flag": "Y", "homestead_flag": "N", "book": "001", "page": "0001", "property_id": "0002", "mltown": "(hidden)", "prop_class_code": 510, "class_description": "SINGLE FAMILY DWLG", "appraisal_area": "00100", "area_description": "MT WASHINGTON 00", "owner_name_1": "(hidden)", "owner_name_2": "(hidden)", "owner_address_1": "(hidden)", "owner_address_2": "(hidden)", "owner_city": "(hidden)", "owner_state": "(hidden)", "owner_zip": "(hidden)", "location_house_number": 2319, "location_street_direction": null, "location_street_name": "(hidden)", "location_street_suffix": "AVE", "location_city": null, "location_state": null, "location_zip": null, "mailing_name_1": "(hidden)", "mailing_name_2": "(hidden)", "mailing_address_1": "(hidden)", "mailing_address_2": "(hidden)", "mailing_city": "(hidden)", "mailing_state": "(hidden)", "mailing_zip": "(hidden)", "property_description": "SUSSEX ST   70  X  165 IRR PT LOTS 4-5-6 J CORBLYS SUB                    ", "divided_flag": "N", "new_construction_flag": "N", "spec_assess_flag": "N", "school_district": null, "school_district_desc": "CINCINNATI CSD", "tax_district": "001", "tax_district_desc": "CINTI CORP-CINTI CSD", "foreclosure_flag": "N", "deeded_acreage": "(hidden)", "rental_registration_flag": null, "bor_flag": "NO", "transfer_date": "2005-12-01 00:00:00", "sale_amount": 116000, "num_parcels": 1, "conveyance_number": 48420, "deed_number": 75620, "sale_source": 78427, "sale_type": "WD - General Warranty Deed", "previous_owner_name_1": "(hidden)", "previous_owner_name_2": "(hidden)", "ag_use": 0, "market_land_value": 28450, "market_impr_value": 154040, "total_market_value": 182490, "annual_taxes": 3790.54, "annual_taxes_paid": 3790.54, "delinquent_taxes": 0, "delinquent_taxes_paid": 0, "active_flag": "Y", "current_RE_taxes_only": 3790.54, "current_special_assessments": 0}
-  row: {"parcel_number": "0010001000300", "2_5_flag": "Y", "homestead_flag": "N", "book": "001", "page": "0001", "property_id": "0003", "mltown": "(hidden)", "prop_class_code": 510, "class_description": "SINGLE FAMILY DWLG", "appraisal_area": "00100", "area_description": "MT WASHINGTON 00", "owner_name_1": "(hidden)", "owner_name_2": "(hidden)", "owner_address_1": "(hidden)", "owner_address_2": "(hidden)", "owner_city": "(hidden)", "owner_state": "(hidden)", "owner_zip": "(hidden)", "location_house_number": 2270, "location_street_direction": null, "location_street_name": "(hidden)", "location_street_suffix": "CR", "location_city": null, "location_state": null, "location_zip": null, "mailing_name_1": "(hidden)", "mailing_name_2": "(hidden)", "mailing_address_1": "(hidden)", "mailing_address_2": "(hidden)", "mailing_city": "(hidden)", "mailing_state": "(hidden)", "mailing_zip": "(hidden)", "property_description": "SUFFOLK ST               140 X 66.50 IRR          PT LOT 3 A A REBOLDS SUB ", "divided_flag": "N", "new_construction_flag": "N", "spec_assess_flag": "Y", "school_district": null, "school_district_desc": "CINCINNATI CSD", "tax_district": "001", "tax_district_desc": "CINTI CORP-CINTI CSD", "foreclosure_flag": "N", "deeded_acreage": "(hidden)", "rental_registration_flag": null, "bor_flag": "NO", "transfer_date": "2021-01-08 00:00:00", "sale_amount": 185000, "num_parcels": 1, "conveyance_number": 254729, "deed_number": null, "sale_source": null, "sale_type": "WD - General Warranty Deed", "previous_owner_name_1": "(hidden)", "previous_owner_name_2": "(hidden)", "ag_use": 0, "market_land_value": 26910, "market_impr_value": 158090, "total_market_value": 185000, "annual_taxes": 3908.65, "annual_taxes_paid": 3908.65, "delinquent_taxes": 0, "delinquent_taxes_paid": 0, "active_flag": "Y", "current_RE_taxes_only": 3842.74, "current_special_assessments": 65.91}
-
-===== https://www.hcauditor.org/
- status 200 text/html 87943
-  magic: b'\r\n<!DOCTYPE html'
-  page: Hamilton County Auditor Jessica Miranda
-  link: cashbalanceWording.asp | - Read more...
-  link: / | 
-  link: default.asp | 
-  link: https://wedge.hcauditor.org/ | &nbsp;&nbsp;&nbsp;Property&nbsp;&nbsp;Search
-  link: contactus.asp | &nbsp;&nbsp;&nbsp;Contact
-  link: bor.asp | Board of Revision
-  link: tax_tifabatedexempt.asp | Tax TIF Abated Exempt
-  link: tax_delinquent.asp | Delinquent Tax
-  link: dogs.asp | Dog Licensing
-  link: tax_estate.asp | Estate Tax
-  link: tax_cauv.asp | Current Agricultural Use Valuation
-  link: finance.asp | Finance
-  link: mobilehome.asp | Manufactured Home
-  link: BC_Main.asp | Budget Commission
-  link: transfer_policies.asp | Property Sales
-  link: tax_homestead.asp | Homestead and Owner Occupied Credit
-  link: retax_menu.asp | Real Estate Tax
-  link: revalue.asp | Real Estate Valuation
-  link: tax_rentalregistration.asp | Rental Registration
-  link: vendors.asp | Vendors
-  link: w&m.asp | Weights & Measures
-  link: forms.asp | &nbsp;Forms
-  link: aboutus.asp | About the Office
-  link: faq.asp | How Do I
-  link: employment.asp | Work Here
-  link: ./triennial.asp | The&nbsp;Hamilton&nbsp;County&nbsp;Auditor's&nbsp;Office&nbsp;has&nbsp;completed
-  link: downloads.asp | Downloads Visit this page to view some of the most commonly requested tools, for
-  link: maps.asp | Maps and Links See this page to view maps of Hamilton County and Ohio. Access he
-  link: https://hcauditor.org/vendorpayments/vpay.aspx | Expenditure Search Visit this page to access expenditures in the Hamilton County
-  link: /transfercalciii/Default.aspx | Transfer Calculator Calculate Transfer and Conveyance Fees which are expected at
-  link: /pdf/DTE26.PDF | DTE_DTE26_GEN_FS_101811.indd
-  link: /pdf/dte49.pdf | DTE 49 DESTROYED MANUF HOMES
-  link: https://www.instagram.com/p/DIgw-eQSN8Z/?utm_source=ig_embed&amp;utm_campaign=loading | View this post on Instagram
-  link: https://www.facebook.com/61572611663682 | Hamilton County Auditor
-  link: /pdf/News/2024/MEDIA_RELEASE_abstract_2024.pdf | Real Property Abstract Meeting READ MORE
-  link: /pdf/News/2025/20251106_LEGAL_NOTICE_Notice_to_Taxpayers.pdf | Notice to Taxpayers of Hamilton County READ MORE
-  link: /pdf/News/2026/20260807_IMMEDIATE_RELEASE_County_Auditor_Warns_of_Fake_Relief_Programs.pdf | County Auditor Warns of Fake Tax Relief Programs READ MORE
-  link: /pdf/News/2026/20260701_IMMEDIATE_RELEASE_County_Auditor_Commends_One-Time_Property_Tax_Reduction.pdf | County Auditor Commends One-Time Property Tax Reduction READ MORE
-  link: /pdf/News/2026/20260615_IMMEDIATE_RELEASE_Relief_on_Your_Property_Tax_Bill_Through_New_Ohio_Law.pdf | Relief on Your Property Tax Bill Through New Ohio Law READ MORE
-  link: /pdf/News/2026/20260210_New_Deadline_for_Low_Income_Housing_Tax_Credit_(LIHTC)_Properties.pdf | New Deadline for Low Income Housing Tax Credit (LIHTC) Properties READ MORE
-  link: /pdf/retax/taxlevysummaries/taxlevysummaryTY2025.pdf | Tax Levy Summary Tax Year 2025 Pay 2026 READ MORE
-  link: /pdf/Finance/CAFR/acfr2024.pdf | 2024 Annual Comprehensive Financial Report READ MORE
-  link: siteindex.asp | Site Index&nbsp;&nbsp;&nbsp; &nbsp; News Archive&nbsp;&nbsp;&nbsp;
-  link: linkpolicy-au.asp | Link Policy
-  link: https://www.linkedin.com/company/hamilton-county-ohio-auditors-office?url=http://www.hcauditor.org/ | 
-  link: https://www.facebook.com/people/Hamilton-County-Ohio-Auditors-Office/61572611663682/?u=http://www.hcauditor.org/ | 
-  link: https://www.instagram.com/hamiltoncountyauditor/?url=http://www.hcauditor.org/ | 
-  link: https://www.youtube.com/@HCAuditor?url=http://www.hcauditor.org/ | 
-  link: privatepolicy-au.asp | Privacy policy
