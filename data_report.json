@@ -729,12 +729,32 @@
   "year_basis": "The Auditor's nightly parcel file has no year column. It is the current roll, posted after the tax year 2026 values were set."
  },
  "fulton-oh": {
-  "filled": {},
-  "homes": 0,
-  "rows": 0,
-  "useclass_top": [],
-  "with_sale": 0.0,
-  "with_size": 0.0
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.4,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 12836,
+  "rows": 12840,
+  "source": "Fulton County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    12680
+   ],
+   [
+    "Res condo",
+    160
+   ]
+  ],
+  "with_sale": 0.397,
+  "with_size": 1.0
  },
  "goodhue": {
   "filled": {

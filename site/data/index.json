@@ -2642,6 +2642,87 @@
    "source": "Franklin County Auditor"
   },
   {
+   "name": "Fulton",
+   "slug": "fulton-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Archbold",
+     "file": "archbold.json",
+     "homes": 1860
+    },
+    {
+     "name": "Berkey",
+     "file": "berkey.json",
+     "homes": 3
+    },
+    {
+     "name": "Chesterfield Township",
+     "file": "chesterfield-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Delta",
+     "file": "delta.json",
+     "homes": 2418
+    },
+    {
+     "name": "Fayette",
+     "file": "fayette.json",
+     "homes": 770
+    },
+    {
+     "name": "Liberty Center",
+     "file": "liberty-center.json",
+     "homes": 60
+    },
+    {
+     "name": "Lyons",
+     "file": "lyons.json",
+     "homes": 484
+    },
+    {
+     "name": "Metamora",
+     "file": "metamora.json",
+     "homes": 465
+    },
+    {
+     "name": "Napoleon",
+     "file": "napoleon.json",
+     "homes": 3
+    },
+    {
+     "name": "Pettisville",
+     "file": "pettisville.json",
+     "homes": 96
+    },
+    {
+     "name": "Stryker",
+     "file": "stryker.json",
+     "homes": 14
+    },
+    {
+     "name": "Swanton",
+     "file": "swanton.json",
+     "homes": 2924
+    },
+    {
+     "name": "Wauseon",
+     "file": "wauseon.json",
+     "homes": 3708
+    },
+    {
+     "name": "West Unity",
+     "file": "west-unity.json",
+     "homes": 28
+    }
+   ],
+   "homes": 12836,
+   "with_size": 1.0,
+   "with_sale": 0.397,
+   "source": "Fulton County Auditor"
+  },
+  {
    "name": "Goodhue",
    "slug": "goodhue",
    "state": "MN",
@@ -7920,13 +8001,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Fulton",
-   "slug": "fulton-oh",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Crow Wing",
    "homes": 14055,
