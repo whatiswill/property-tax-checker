@@ -106,6 +106,34 @@
   "with_sale": 0.7,
   "with_size": 0.99
  },
+ "athens-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.8,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.01
+  },
+  "homes": 11447,
+  "rows": 11588,
+  "source": "Athens County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    11292
+   ],
+   [
+    "Res condo",
+    296
+   ]
+  ],
+  "with_sale": 0.796,
+  "with_size": 0.999
+ },
  "becker": {
   "filled": {
    "ANUMBER": 0.59,
@@ -939,6 +967,37 @@
   "with_sale": 0.755,
   "with_size": 0.881
  },
+ "knox-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.54,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.23
+  },
+  "homes": 17728,
+  "pay_year": 2026,
+  "rows": 17745,
+  "source": "Knox County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    17364
+   ],
+   [
+    "Res condo",
+    381
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.541,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "licking-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1247,6 +1306,34 @@
   ],
   "with_sale": 0.839,
   "with_size": 1.0
+ },
+ "scioto-oh": {
+  "filled": {
+   "ANUMBER": 0.99,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.4,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 18949,
+  "rows": 19537,
+  "source": "Scioto County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    19469
+   ],
+   [
+    "Res condo",
+    68
+   ]
+  ],
+  "with_sale": 0.404,
+  "with_size": 0.998
  },
  "scott": {
   "filled": {
