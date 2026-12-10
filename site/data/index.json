@@ -2642,6 +2642,87 @@
    "source": "Franklin County Auditor"
   },
   {
+   "name": "Fulton",
+   "slug": "fulton-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Archbold",
+     "file": "archbold.json",
+     "homes": 1860
+    },
+    {
+     "name": "Berkey",
+     "file": "berkey.json",
+     "homes": 3
+    },
+    {
+     "name": "Chesterfield Township",
+     "file": "chesterfield-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Delta",
+     "file": "delta.json",
+     "homes": 2418
+    },
+    {
+     "name": "Fayette",
+     "file": "fayette.json",
+     "homes": 770
+    },
+    {
+     "name": "Liberty Center",
+     "file": "liberty-center.json",
+     "homes": 60
+    },
+    {
+     "name": "Lyons",
+     "file": "lyons.json",
+     "homes": 484
+    },
+    {
+     "name": "Metamora",
+     "file": "metamora.json",
+     "homes": 465
+    },
+    {
+     "name": "Napoleon",
+     "file": "napoleon.json",
+     "homes": 3
+    },
+    {
+     "name": "Pettisville",
+     "file": "pettisville.json",
+     "homes": 96
+    },
+    {
+     "name": "Stryker",
+     "file": "stryker.json",
+     "homes": 14
+    },
+    {
+     "name": "Swanton",
+     "file": "swanton.json",
+     "homes": 2924
+    },
+    {
+     "name": "Wauseon",
+     "file": "wauseon.json",
+     "homes": 3708
+    },
+    {
+     "name": "West Unity",
+     "file": "west-unity.json",
+     "homes": 28
+    }
+   ],
+   "homes": 12836,
+   "with_size": 1.0,
+   "with_sale": 0.397,
+   "source": "Fulton County Auditor"
+  },
+  {
    "name": "Goodhue",
    "slug": "goodhue",
    "state": "MN",
@@ -4335,6 +4416,157 @@
    "pay_year": 2026,
    "carried_into": 2026,
    "source": "Lorain County Auditor"
+  },
+  {
+   "name": "Madison",
+   "slug": "madison-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Canaan Township",
+     "file": "canaan-township.json",
+     "homes": 310
+    },
+    {
+     "name": "Darby Township",
+     "file": "darby-township.json",
+     "homes": 153
+    },
+    {
+     "name": "Deer Creek Township",
+     "file": "deer-creek-township.json",
+     "homes": 102
+    },
+    {
+     "name": "Fairfield Township",
+     "file": "fairfield-township.json",
+     "homes": 259
+    },
+    {
+     "name": "Galloway",
+     "file": "galloway.json",
+     "homes": 155
+    },
+    {
+     "name": "Goshen Township",
+     "file": "goshen-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Hilliard",
+     "file": "hilliard.json",
+     "homes": 3
+    },
+    {
+     "name": "Irwin",
+     "file": "irwin.json",
+     "homes": 32
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 407
+    },
+    {
+     "name": "London",
+     "file": "london.json",
+     "homes": 4732
+    },
+    {
+     "name": "Mechanicsburg",
+     "file": "mechanicsburg.json",
+     "homes": 5
+    },
+    {
+     "name": "Midway",
+     "file": "midway.json",
+     "homes": 10
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 223
+    },
+    {
+     "name": "Mount Sterling",
+     "file": "mount-sterling.json",
+     "homes": 786
+    },
+    {
+     "name": "Oak Run Township",
+     "file": "oak-run-township.json",
+     "homes": 100
+    },
+    {
+     "name": "Orient",
+     "file": "orient.json",
+     "homes": 7
+    },
+    {
+     "name": "Paint Township",
+     "file": "paint-township.json",
+     "homes": 114
+    },
+    {
+     "name": "Pike Township",
+     "file": "pike-township.json",
+     "homes": 81
+    },
+    {
+     "name": "Plain City",
+     "file": "plain-city.json",
+     "homes": 1709
+    },
+    {
+     "name": "Pleasant Township",
+     "file": "pleasant-township.json",
+     "homes": 244
+    },
+    {
+     "name": "Range Township",
+     "file": "range-township.json",
+     "homes": 126
+    },
+    {
+     "name": "Sedalia",
+     "file": "sedalia.json",
+     "homes": 101
+    },
+    {
+     "name": "Somerford Township",
+     "file": "somerford-township.json",
+     "homes": 249
+    },
+    {
+     "name": "South Solon",
+     "file": "south-solon.json",
+     "homes": 132
+    },
+    {
+     "name": "South Vienna",
+     "file": "south-vienna.json",
+     "homes": 3
+    },
+    {
+     "name": "Stokes Township",
+     "file": "stokes-township.json",
+     "homes": 62
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 238
+    },
+    {
+     "name": "West Jefferson",
+     "file": "west-jefferson.json",
+     "homes": 1856
+    }
+   ],
+   "homes": 12202,
+   "with_size": 1.0,
+   "with_sale": 0.625,
+   "source": "Madison County Auditor"
   },
   {
    "name": "Medina",
@@ -7237,6 +7469,167 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2027,
    "source": "Washington County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "Wayne",
+   "slug": "wayne-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Apple Creek",
+     "file": "apple-creek.json",
+     "homes": 1352
+    },
+    {
+     "name": "Barberton",
+     "file": "barberton.json",
+     "homes": 36
+    },
+    {
+     "name": "Big Prairie",
+     "file": "big-prairie.json",
+     "homes": 22
+    },
+    {
+     "name": "Burbank",
+     "file": "burbank.json",
+     "homes": 544
+    },
+    {
+     "name": "Canal Fulton",
+     "file": "canal-fulton.json",
+     "homes": 2
+    },
+    {
+     "name": "Chester Township",
+     "file": "chester-township.json",
+     "homes": 3
+    },
+    {
+     "name": "Clinton",
+     "file": "clinton.json",
+     "homes": 12
+    },
+    {
+     "name": "Creston",
+     "file": "creston.json",
+     "homes": 1031
+    },
+    {
+     "name": "Dalton",
+     "file": "dalton.json",
+     "homes": 1642
+    },
+    {
+     "name": "Damascus",
+     "file": "damascus.json",
+     "homes": 1
+    },
+    {
+     "name": "Doylestown",
+     "file": "doylestown.json",
+     "homes": 2454
+    },
+    {
+     "name": "Dundee",
+     "file": "dundee.json",
+     "homes": 90
+    },
+    {
+     "name": "Fredericksburg",
+     "file": "fredericksburg.json",
+     "homes": 589
+    },
+    {
+     "name": "Jeromesville",
+     "file": "jeromesville.json",
+     "homes": 9
+    },
+    {
+     "name": "Kidron",
+     "file": "kidron.json",
+     "homes": 6
+    },
+    {
+     "name": "Lakeville",
+     "file": "lakeville.json",
+     "homes": 16
+    },
+    {
+     "name": "Marshallville",
+     "file": "marshallville.json",
+     "homes": 697
+    },
+    {
+     "name": "Mount Eaton",
+     "file": "mount-eaton.json",
+     "homes": 57
+    },
+    {
+     "name": "Navarre",
+     "file": "navarre.json",
+     "homes": 86
+    },
+    {
+     "name": "North Lawrence",
+     "file": "north-lawrence.json",
+     "homes": 120
+    },
+    {
+     "name": "Orrville",
+     "file": "orrville.json",
+     "homes": 3591
+    },
+    {
+     "name": "Rittman",
+     "file": "rittman.json",
+     "homes": 2605
+    },
+    {
+     "name": "Salt Creek Township",
+     "file": "salt-creek-township.json",
+     "homes": 2
+    },
+    {
+     "name": "Seville",
+     "file": "seville.json",
+     "homes": 22
+    },
+    {
+     "name": "Shreve",
+     "file": "shreve.json",
+     "homes": 1051
+    },
+    {
+     "name": "Smithville",
+     "file": "smithville.json",
+     "homes": 758
+    },
+    {
+     "name": "Sterling",
+     "file": "sterling.json",
+     "homes": 537
+    },
+    {
+     "name": "Wadsworth",
+     "file": "wadsworth.json",
+     "homes": 5
+    },
+    {
+     "name": "West Salem",
+     "file": "west-salem.json",
+     "homes": 1073
+    },
+    {
+     "name": "Wooster",
+     "file": "wooster.json",
+     "homes": 12349
+    }
+   ],
+   "homes": 30767,
+   "with_size": 1.0,
+   "with_sale": 0.578,
+   "source": "Wayne County Auditor"
   },
   {
    "name": "Williams",
