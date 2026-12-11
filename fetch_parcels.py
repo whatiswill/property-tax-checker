@@ -1545,6 +1545,77 @@ def fetch_governmax_text(name: str):
 STANDALONE.update({name: fetch_governmax_text(name) for name in GOVERNMAX_TEXT})
 
 
+# ---- Mercer posts its whole records system as one zip of text tables (the address came from the auditor's office).
+# Four tables are read. Owner, mailing and legal-description columns are never requested.
+ARC_ZIPS = {"Mercer OH": "https://share.pivotpoint.us/oh/mercer/cama/MercerWebExtract.zip"}
+
+
+def fetch_arc_oh(name: str):
+    def run(out: Path) -> int:
+        import io
+        from datetime import datetime
+        county = name[:-3]
+        z = open_zip(ARC_ZIPS[name])
+
+        def table(member, want):
+            with z.open(next(n for n in z.namelist() if n.lower() == member.lower())) as f:
+                yield from delimited(io.TextIOWrapper(f, encoding="latin-1", newline=""), want)
+        year = next(table("TB_ARC_ExtractControl.txt", ["TaxYrRE"]), {}).get("TaxYrRE")
+        bills = {b["ParcelNbr"]: b for b in table("TB_ARC_AutoPayExtract.txt",
+                                                  ["ParcelNbr", "PropCity", "PropZip", "1HREChg", "2HREChg"])}
+        sales = {}
+        for t in table("TB_ARC_TransferHistory.txt", ["Parcel", "Valid Sale", "Sale Date", "Amount", "NumberOfParcelsInSale"]):
+            if t["Valid Sale"].lower() != "true" or t["NumberOfParcelsInSale"] not in ("", "1") or dollars(t["Amount"]) <= 1000:
+                continue
+            try:
+                when = datetime.strptime(t["Sale Date"].split()[0], "%m/%d/%Y").date().isoformat()
+            except (ValueError, IndexError):
+                continue
+            if when > sales.get(t["Parcel"], ("",))[0]:
+                sales[t["Parcel"]] = (when, dollars(t["Amount"]))
+        dwellings = [{"PropertyNumber": d["Parcel"], "FinishedLivingArea": d["Living Area"], "YearBuilt": d["AgeYear"]}
+                     for d in table("TB_ARC_Dwellings.txt", ["Parcel", "Living Area", "AgeYear"])]
+        parcels = []
+        map_numbers = {}
+        for p in table("TB_ARC_Parcels.txt", ["Parcel", "ParcelType", "Class Number", "Map Number", "Property Address Number",
+                                              "Property Address Direction", "Property Address Street",
+                                              "Property Address Street Suffix", "Property Address City",
+                                              "Property Address Zip Code", "AppraisedMarketLandValue",
+                                              "AppraisedImprovementsValue", "Retirement Date"]):
+            if p["ParcelType"] != "RE" or p["Retirement Date"]:
+                continue
+            bill, sale = bills.get(p["Parcel"], {}), sales.get(p["Parcel"])
+            map_numbers[p["Parcel"]] = p["Map Number"]
+            parcels.append({
+                "mpropertyNumber": p["Parcel"], "mlocStrDir": p["Property Address Direction"],
+                "mlocStrNo": p["Property Address Number"], "mlocStrName": p["Property Address Street"],
+                "mlocStrSuffix": p["Property Address Street Suffix"],
+                "mlocCity": p["Property Address City"] or bill.get("PropCity", ""),
+                "mlocZipCode": p["Property Address Zip Code"] or bill.get("PropZip", ""),
+                "mClassificationId": p["Class Number"],
+                "MKT_Tot_Total": dollars(p["AppraisedMarketLandValue"]) + dollars(p["AppraisedImprovementsValue"]),
+                "SaleDate": sale[0] if sale else "", "ValidSale": "Y" if sale else "", "SaleAmount": sale[1] if sale else "",
+                "AnnualTax": dollars(bill.get("1HREChg")) + dollars(bill.get("2HREChg"))})
+        # The state's map layer numbers Mercer parcels by the county's map number, not its parcel number.
+        by_map = ohio_points(county)
+        points = {pin_key(pin): by_map[pin_key(m)] for pin, m in map_numbers.items() if m and pin_key(m) in by_map}
+        find = place_finder(census_areas(list(points.values())))
+        places = {p["mpropertyNumber"]: find(points.get(pin_key(p["mpropertyNumber"]))) for p in parcels if not p["mlocCity"]}
+        print(f"  {county}: tax year {year}; {len(by_map)} map points, map numbers {list(map_numbers.values())[1000:1003]}; {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings "
+              f"{dwellings[:1]}, {len(parcels)} parcels {[{k: v for k, v in p.items() if k != 'mlocStrName'} for p in parcels[1000:1002]]}; "
+              f"{sum(1 for p in parcels if p['mlocCity'])} with a city, {len(sales)} with a sale")
+
+        def rows():
+            for row in governmax_rows(county, parcels, dwellings, points, places):
+                row["VALUE_YEAR"] = dollars(year) or None
+                yield row
+        return write_rows(out, rows())
+    return run
+
+
+STANDALONE.update({name: fetch_arc_oh(name) for name in ARC_ZIPS})
+
+
 # ---- Place names from Census boundaries, for counties whose files give no city for a home.
 TIGER_PLACES = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer"
 
@@ -1620,6 +1691,8 @@ STANDALONE["Scioto OH"] = fetch_received_governmax("Scioto OH")  # tables the au
 STANDALONE["Fulton OH"] = fetch_received_governmax("Fulton OH")  # tables the auditor shared; owner columns removed before saving
 STANDALONE["Madison OH"] = fetch_received_governmax("Madison OH")  # made from the XML export on the auditor's site; owner columns never read
 STANDALONE["Wayne OH"] = fetch_received_governmax("Wayne OH")  # made from the XML export the auditor shared; owner columns never read
+# Hardin: size and year built come from the county's building table; only homes with a year built on file can be compared.
+STANDALONE["Hardin OH"] = fetch_received_governmax("Hardin OH")  # tables the auditor emailed; owner columns removed before saving
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
