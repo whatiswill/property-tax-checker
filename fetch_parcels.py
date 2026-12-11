@@ -3301,6 +3301,32 @@ def fetch_galveston_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Galveston", open_zip(roll), points, year))
 
 
+BRAZORIA_ROLLS = "kZYMUV7ZD6GgiyP3moR0gLKHGc1l5Qd0c9xV"  # pCloud public folder "2026 Certified Roll Data" on brazoriacad.org
+BRAZORIA_PARCELS = "https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/BrazoriaCADWebService/FeatureServer/0"
+
+
+def fetch_brazoria_tx(out: Path) -> int:
+    """Brazoria's district shares its certified PACS roll in a public pCloud folder linked from
+    brazoriacad.org/public-gis-and-property-data-downloads; the map is its public BrazoriaCADWebService layer."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    files = []
+
+    def walk(node):
+        if node.get("isfolder"):
+            for c in node.get("contents") or []:
+                walk(c)
+        elif node.get("name", "").lower().endswith(".zip"):
+            files.append(node)
+    walk(get_json("https://api.pcloud.com/showpublink", {"code": BRAZORIA_ROLLS})["metadata"])
+    roll = next(f for f in files if re.match(rf"{year}-\d\d-\d\d_{year}_BRAZORIA_COUNTY_CERTIFIED", f["name"].upper()))
+    link = get_json("https://api.pcloud.com/getpublinkdownload", {"code": BRAZORIA_ROLLS, "fileid": roll["fileid"]})
+    url = "https://" + link["hosts"][0] + link["path"]
+    print("  Brazoria roll:", roll["name"], roll.get("size"))
+    z = open_zip(url)
+    print("  Brazoria files:", [n for n in z.namelist()][:30])
+    return write_rows(out, pacs_rows("Brazoria", z, layer_points(BRAZORIA_PARCELS, "Brazoria"), year))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
@@ -3309,7 +3335,7 @@ STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx,
                    "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
                    "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx,
                    "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx,
-                   "Galveston TX": fetch_galveston_tx})
+                   "Galveston TX": fetch_galveston_tx, "Brazoria TX": fetch_brazoria_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
