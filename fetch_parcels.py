@@ -2824,28 +2824,41 @@ def fetch_nueces_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Nueces", open_zip(roll), points, year))
 
 
-BIS_NAL = ["PARCEL ID", "STRAP", "SITUS STREET NUM", "SITUS STREET NAME", "SITUS STREET SFX", "SITUS UNIT", "SITUS CITY",
-           "PARCEL USE CD", "BLDG HEAT AREA", "YEAR_BUILT", "MKT VAL"]
-
-
 def bis_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
     """Homes from a BIS Consultants export (externalnal.tab: one line per parcel with situs, use code, heated area,
-    year built and market value). Owner and mailing columns are in the file and never read."""
+    year built, market value and estimated taxes). Districts name a few columns differently. Owner, mailing and
+    agent columns are in the file and never read."""
+    import csv
+    import io
     from collections import Counter
-    rows, uses, hit = [], Counter(), 0
-    for r in tab_rows(z, "externalnal.tab", BIS_NAL):
-        use = r["PARCEL USE CD"].upper()
-        uses[use] += 1
-        if not use.startswith("A") or use.startswith("A2"):
-            continue
-        p = r["PARCEL ID"].lstrip("0")
-        pt = points.get(p) or points.get(r["STRAP"])
-        hit += bool(pt)
-        street = " ".join(x for x in (r["SITUS STREET NAME"], r["SITUS STREET SFX"]) if x)
-        row = tx_row(county, p, tx_address(r["SITUS STREET NUM"], street, r["SITUS UNIT"]), r["SITUS CITY"], "",
-                     "single family", r["MKT VAL"], r["BLDG HEAT AREA"], r["YEAR_BUILT"], pt, value_year)
-        if row and row["FIN_SQ_FT"] > 0:
-            rows.append(row)
+    name = next(n for n in z.namelist() if n.lower().endswith("externalnal.tab"))
+    with z.open(name) as raw:
+        rd = csv.reader(io.TextIOWrapper(raw, encoding="latin-1", newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
+        head = [h.strip() for h in next(rd)]
+        col = lambda *names: next((head.index(n) for n in names if n in head), None)
+        c = {"id": col("PARCEL ID", "ACCOUNT"), "alt": col("STRAP", "GEO ACCOUNT NUM"),
+             "use": col("BUILDING PTD", "PARCEL USE CD"), "num": col("SITUS STREET NUM"),
+             "street": col("SITUS STREET NAME"), "sfx": col("SITUS STREET SFX"), "unit": col("SITUS UNIT"),
+             "city": col("SITUS CITY"), "area": col("BLDG HEAT AREA"), "year": col("YEAR_BUILT"), "value": col("MKT VAL")}
+        taxes = [i for i, h in enumerate(head) if re.fullmatch(r"T\d+ ESTIMATED TAX", h)]
+        print(f"  {county}: columns used {c}, {len(taxes)} tax columns")
+        rows, uses, hit = [], Counter(), 0
+        for line in rd:
+            g = lambda k: line[c[k]].strip() if c[k] is not None and c[k] < len(line) else ""
+            use = g("use").upper()
+            uses[use] += 1
+            if not use.startswith("A") or use.startswith("A2"):
+                continue
+            p, alt = g("id"), g("alt")
+            pt = points.get(p.lstrip("0")) or points.get(p) or points.get(alt) or points.get(alt.lstrip("0"))
+            hit += bool(pt)
+            street = " ".join(x for x in (g("street"), g("sfx")) if x)
+            row = tx_row(county, p, tx_address(g("num"), street, g("unit")), g("city"), "", "single family", g("value"),
+                         g("area"), g("year"), pt, value_year)
+            if row and row["FIN_SQ_FT"] > 0:
+                tax = sum(float(line[i] or 0) for i in taxes if i < len(line) and re.fullmatch(r"-?[\d.]+", line[i].strip() or "0"))
+                row["TOTAL_TAX"] = round(tax) if tax > 0 else 0
+                rows.append(row)
     print(f"  {county}: use codes {uses.most_common(12)}; {hit} homes placed on the map; {len(rows)} homes")
     return split_big_cities(rows)
 
@@ -2870,8 +2883,36 @@ def fetch_johnson_tx(out: Path) -> int:
     return write_rows(out, bis_rows("Johnson", open_zip(roll), points, year))
 
 
+BASTROP_PARCELS = "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/ArcGIS/rest/services/ParcelARI/FeatureServer/0"
+
+
+def fetch_bastrop_tx(out: Path) -> int:
+    """Bastrop's district posts its certified roll (BIS export) on bastropcad.org; the parcel map is its public
+    ParcelARI layer."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://bastropcad.org/exports-valuation-reports/",
+                                                         headers=UA), timeout=120).read().decode("utf-8", "replace")
+    roll = next(u for u in re.findall(r'href="([^"]+\.zip)"', page) if f"{year}-RE-PUBLIC" in u and "CERTIFICATION" in u)
+    roll = urllib.parse.urljoin("https://bastropcad.org/", roll)
+    meta = get_json(BASTROP_PARCELS, {"f": "json"})
+    names = [f["name"] for f in meta["fields"]]
+    keys = [k for k in ("prop_id", "PROP_ID", "geo_id", "pid") if k in names]
+    print("  Bastrop roll:", roll, "map keys:", keys, "fields:", [n for n in names if not HIDE_FIELD.search(n)])
+    points = {}
+    for r in table_rows(BASTROP_PARCELS, keys, geom=True, oid=meta.get("objectIdField") or "objectid"):
+        if r["_pt"]:
+            for k in keys:
+                v = str(r.get(k) or "").strip().split(".")[0]
+                if v:
+                    points.setdefault(v, r["_pt"])
+                    points.setdefault(v.lstrip("0"), r["_pt"])
+    print(f"  Bastrop: {len(points)} map keys, sample {list(points.items())[:3]}")
+    return write_rows(out, bis_rows("Bastrop", open_zip(roll), points, year))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
-                   "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx})
+                   "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
+                   "Bastrop TX": fetch_bastrop_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
