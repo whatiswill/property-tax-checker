@@ -2515,6 +2515,75 @@ def fetch_williamson_tx(out: Path) -> int:
 STANDALONE["Williamson TX"] = fetch_williamson_tx
 
 
+FBCAD_GIS = "https://www.fbcad.org/wp-content/uploads/{y}/07/FBCAD{y}CertifiedGISData-ParcelsShapefiles.zip"
+HIDE_FIELD = re.compile(r"own|name|mail|addr_?line|legal|dba|care", re.I)
+
+
+def gdb_records(z, layer_hint: str = ""):
+    """(field names, rows, centres) of the polygon layer of a zipped file geodatabase. Owner-like columns are never
+    read; centres are in lon/lat."""
+    import tempfile
+    import pyogrio
+    import shapely
+    from pyproj import Transformer
+    d = tempfile.mkdtemp()
+    z.extractall(d)
+    gdbs = [p for p in Path(d).rglob("*.gdb") if p.is_dir()]
+    for gdb in gdbs:
+        for name, geom in pyogrio.list_layers(gdb):
+            if not geom or "polygon" not in str(geom).lower() or layer_hint.lower() not in (str(gdb) + str(name)).lower():
+                continue
+            info = pyogrio.read_info(gdb, layer=name)
+            fields = [f for f in info["fields"] if not HIDE_FIELD.search(f)]
+            print(f"  {gdb.name}/{name}: {info.get('features')} rows, fields {fields}")
+            _, _, geoms, cols = pyogrio.raw.read(gdb, layer=name, columns=fields)
+            cent = shapely.centroid(shapely.from_wkb(geoms))
+            to = Transformer.from_crs(info["crs"], 4326, always_xy=True)
+            lon, lat = to.transform(shapely.get_x(cent), shapely.get_y(cent))
+            rows = [dict(zip(fields, vals)) for vals in zip(*cols)]
+            return fields, rows, [(round(float(x), 6), round(float(y), 6)) for x, y in zip(lon, lat)]
+    raise ValueError(f"no polygon layer like {layer_hint!r} in {gdbs}")
+
+
+def pick(fields, *patterns) -> str | None:
+    """The first field whose name matches one of the patterns, tried in order."""
+    for p in patterns:
+        for f in fields:
+            if re.search(p, f, re.I):
+                return f
+    return None
+
+
+def fetch_fortbend_tx(out: Path) -> int:
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    fields, recs, pts = gdb_records(open_zip(FBCAD_GIS.format(y=year)), "CamaSummary")
+    f = {"id": pick(fields, r"^prop(erty)?_?id$", r"quickref", r"^pid$"),
+         "num": pick(fields, r"situs.*(num|no)\b", r"str.*num"), "street": pick(fields, r"situs.*str.*name", r"situs.*street"),
+         "addr": pick(fields, r"^situs$", r"situs_?addr", r"situs"), "city": pick(fields, r"situs.*city", r"city"),
+         "zip": pick(fields, r"situs.*zip", r"zip"), "value": pick(fields, r"^(curr)?market", r"market", r"appr.*val"),
+         "area": pick(fields, r"living", r"sq.*f(oo)?t", r"square", r"bldg.*area"),
+         "year": pick(fields, r"act.*yr", r"yr.*bu?i?lt", r"year.*built"), "state": pick(fields, r"state.*c(o)?d")}
+    print("  Fort Bend columns used:", f, "sample", {k: recs[100].get(v) for k, v in f.items() if v} if len(recs) > 100 else "")
+    rows = []
+    for r, pt in zip(recs, pts):
+        st = str(r.get(f["state"]) or "").upper() if f["state"] else "A1"
+        if not st.startswith("A") or st.startswith("A2"):
+            continue
+        if f["num"] and f["street"]:
+            addr = tx_address(r.get(f["num"]), r.get(f["street"]))
+        else:
+            m = re.match(r"\s*(\d+)\s+([^,]+)", str(r.get(f["addr"]) or ""))
+            addr = tx_address(m.group(1), m.group(2)) if m else None
+        row = tx_row("Fort Bend", r.get(f["id"]), addr, r.get(f["city"]) if f["city"] else "", r.get(f["zip"]) if f["zip"] else "",
+                     "single family", r.get(f["value"]), r.get(f["area"]), r.get(f["year"]) if f["year"] else 0, pt, year)
+        if row:
+            rows.append(row)
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Fort Bend TX"] = fetch_fortbend_tx
+
+
 # Built but not published yet: left out of the weekly run until they are ready.
 PAUSED: set[str] = set(SHARED_DOWNLOADS)  # their full-export downloads fail (server error) or lack addresses
 
