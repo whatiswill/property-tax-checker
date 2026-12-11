@@ -108,9 +108,23 @@ class Recorder:
 
 # ---- downloading a whole map layer -------------------------------------------------------------------------
 
-def layer_ids(url: str, oid: str, where: str = "1=1") -> list[int]:
-    data = fp.get_json(url + "/query", {"where": where, "returnIdsOnly": "true", "f": "json"})
-    return sorted(data.get("objectIds") or [])
+def layer_windows(url: str, oid: str, page: int) -> list[tuple[int, int]]:
+    """Object-id ranges of about `page` records each that together cover the whole layer. Uses the exact id list
+    when the server returns all of it; some servers cap that list (Florida's stops at 1,000,000), so then the id
+    span from the layer's lowest to highest id is cut into equal windows instead."""
+    count = fp.get_json(url + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count") or 0
+    try:
+        ids = sorted(fp.get_json(url + "/query", {"where": "1=1", "returnIdsOnly": "true", "f": "json"}).get("objectIds") or [])
+    except Exception:  # noqa: BLE001 - some servers refuse a very long id list
+        ids = []
+    if ids and len(ids) >= count:
+        return [(ids[i], ids[min(i + page, len(ids)) - 1]) for i in range(0, len(ids), page)]
+    stats = fp.get_json(url + "/query", {"where": "1=1", "f": "json", "outStatistics": json.dumps([
+        {"statisticType": "min", "onStatisticField": oid, "outStatisticFieldName": "lo"},
+        {"statisticType": "max", "onStatisticField": oid, "outStatisticFieldName": "hi"}])})
+    a = stats["features"][0]["attributes"]
+    lo, hi = int(a.get("lo") or a.get("LO")), int(a.get("hi") or a.get("HI"))
+    return [(x, min(x + page - 1, hi)) for x in range(lo, hi + 1, page)]
 
 
 def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
@@ -121,32 +135,31 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
         (f["name"] for f in meta.get("fields", []) if f.get("type") == "esriFieldTypeOID"), "OBJECTID")
     has_geom = bool(meta.get("geometryType"))
     page = max(100, min(1000, meta.get("maxRecordCount") or 1000))
-    ids = layer_ids(url, oid)
+    windows = layer_windows(url, oid, page)
     if parts > 1:
-        size = -(-len(ids) // parts)
-        ids = ids[part * size:(part + 1) * size]
+        size = -(-len(windows) // parts)
+        windows = windows[part * size:(part + 1) * size]
     n = 0
     columns: dict[str, None] = {}
+    todo = list(reversed(windows))
     with gzip.open(dest, "wt", compresslevel=6) as fh:
-        i = 0
-        while i < len(ids):
-            chunk = ids[i:i + page]
-            params = {"where": f"{oid} >= {chunk[0]} AND {oid} <= {chunk[-1]}", "outFields": "*",
+        while todo:
+            lo, hi = todo.pop()
+            params = {"where": f"{oid} >= {lo} AND {oid} <= {hi}", "outFields": "*",
                       "returnGeometry": "true" if has_geom else "false", "f": "json"}
             if has_geom:
                 params.update({"outSR": 4326, "geometryPrecision": 6})
             try:
                 data = fp.get_json(url + "/query", params)
+                if data.get("exceededTransferLimit") and hi - lo >= 20:
+                    raise OverflowError
             except Exception:
-                if page > 100:   # some servers time out on big outlines: halve the page and try again
-                    page //= 2
+                if hi - lo >= 20:   # too much at once (big outlines, server limit): split the window and retry
+                    mid = (lo + hi) // 2
+                    todo += [(mid + 1, hi), (lo, mid)]
                     continue
                 raise
-            feats = data.get("features", [])
-            if data.get("exceededTransferLimit") and len(feats) < len(chunk) and page > 50:
-                page //= 2
-                continue
-            for f in feats:
+            for f in data.get("features", []):
                 rec = dict(f.get("attributes") or {})
                 columns.update(dict.fromkeys(rec))
                 g = f.get("geometry")
@@ -156,10 +169,9 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
                         rec["_lon"], rec["_lat"] = pt
                     rec["_geometry"] = json.dumps(g, separators=(",", ":"))
                 fh.write(json.dumps(rec, separators=(",", ":"), default=str) + "\n")
-            n += len(feats)
-            i += len(chunk)
+                n += 1
     return {"rows": n, "columns": list(columns), "layer_name": meta.get("name"),
-            "copyright": (meta.get("copyrightText") or "")[:500], "id_count": len(ids)}
+            "copyright": (meta.get("copyrightText") or "")[:500], "windows": len(windows)}
 
 
 def dump_socrata(host: str, dataset: str, dest: Path) -> dict:
@@ -214,7 +226,7 @@ class Store:
     """Cloudflare R2 through its S3-compatible API (the aws command line tool). Without keys it only measures."""
 
     def __init__(self, upload: bool):
-        self.bucket = os.environ.get("R2_BUCKET", "property-archive")
+        self.bucket = os.environ.get("R2_BUCKET") or "property-archive"
         account = os.environ.get("R2_ACCOUNT_ID", "")
         self.endpoint = f"https://{account}.r2.cloudflarestorage.com"
         self.live = upload and account and os.environ.get("AWS_ACCESS_KEY_ID")
