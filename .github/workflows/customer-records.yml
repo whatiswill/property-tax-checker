@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "23 11 * * *"   # about 5-6 AM Central
   workflow_dispatch:
+    inputs:
+      ping:
+        description: "First send one test lookup to the live site (home starts with test|), to prove recording works"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency: customer-records
@@ -23,4 +28,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q duckdb
+      - name: Test lookup
+        if: ${{ inputs.ping }}
+        run: |
+          curl -s -o /dev/null -w "site answered %{http_code}\n" -X POST https://fairassessmentcheck.com/api/lookup \
+            -H 'content-type: application/json' -d '{"home":"test|test.json|PING-'"$GITHUB_RUN_ID"'","verdict":"test"}'
+          sleep 5
       - run: python archive/customers.py --work "$RUNNER_TEMP/customers" --upload

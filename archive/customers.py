@@ -95,7 +95,8 @@ def main() -> None:
         subprocess.run(["aws", "--endpoint-url", store.endpoint, "--region", "auto", "s3", "sync", "--only-show-errors",
                         f"s3://{store.bucket}/activity/lookups/", str(folder)], check=True)
         files = list(folder.rglob("*.json"))
-        print(f"lookups: {len(files)} checks recorded")
+        tests = sum(1 for f in files if '"home": "test|' in f.read_text() or '"home":"test|' in f.read_text())
+        print(f"lookups: {len(files)} checks recorded ({tests} of them test pings)")
         if files:
             src = args.work / "lookups.jsonl"
             with open(src, "w") as out:
