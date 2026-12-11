@@ -1,75 +1,201 @@
 
-===== https://bastropcad.org/wp-content/uploads/sites/26/2026/11/2026-RE-PUBLIC-DOWNLOAD-AS-OF-CERTIFICATION.zip
- status 200 application/zip 31594882
- in zip: externalacreage.tab 1569309
-  columns: parcel_id | strap | Acreage
-  row: {"parcel_id": "22079", "strap": "0000022079", "Acreage": ".9333"}
-  row: {"parcel_id": "30237", "strap": "0000030237", "Acreage": ".2420"}
-  row: {"parcel_id": "13257", "strap": "0000013257", "Acreage": "1.0000"}
-  more rows: 62279
- in zip: externalbld.tab 51872758
-  columns: 10003 | 0000010003 | 1 | 1 | 1 | R | RESIDENTIAL | 1 | 1978 | 1978 | 0.60000000 | 141910 | W5 | 1702 | 1702 | 1702 | MA=[SECTION=1;ORIG=0,0] S30 E46 N16 E23 N14 W69 CP=[SECTION=2;ORIG=19,30] S3 E27 N3 W27 AG=[SECTION=3;ORIG=46,14] S22 E23 N22 W23$
-  row: {"10003": "10003", "0000010003": "0000010003", "1": "1", "R": "R", "RESIDENTIAL": "RESIDENTIAL", "1978": "1978", "0.60000000": "0.60000000", "141910": "1634", "W5": "W5", "1702": "81", "MA=[SECTION=1;ORIG=0,0] S30 E46 N16 E23 N14 W69 CP=[SECTION=2;ORIG=19,30] S3 E27 N3 W27 AG=[SECTION=3;ORIG=46,14] S22 E23 N22 W23$": "MA=[SECTION=1;ORIG=0,0] S30 E46 N16 E23 N14 W69 CP=[SECTION=2;ORIG=19,30] S3 E27 N3 W27 AG=[SECTION=3;ORIG=46,14] S22 E23 N22 W23$"}
-  row: {"10003": "10003", "0000010003": "0000010003", "1": "1", "R": "R", "RESIDENTIAL": "RESIDENTIAL", "1978": "1978", "0.60000000": "0.60000000", "141910": "16500", "W5": "W5", "1702": "506", "MA=[SECTION=1;ORIG=0,0] S30 E46 N16 E23 N14 W69 CP=[SECTION=2;ORIG=19,30] S3 E27 N3 W27 AG=[SECTION=3;ORIG=46,14] S22 E23 N22 W23$": "MA=[SECTION=1;ORIG=0,0] S30 E46 N16 E23 N14 W69 CP=[SECTION=2;ORIG=19,30] S3 E27 N3 W27 AG=[SECTION=3;ORIG=46,14] S22 E23 N22 W23$"}
-  row: {"10003": "10003", "0000010003": "0000010003", "1": "1", "R": "T", "RESIDENTIAL": "TABLE PRICED", "1978": "1997", "0.60000000": "0.20000000", "141910": "1271", "W5": "2", "1702": "216", "MA=[SECTION=1;ORIG=0,0] S30 E46 N16 E23 N14 W69 CP=[SECTION=2;ORIG=19,30] S3 E27 N3 W27 AG=[SECTION=3;ORIG=46,14] S22 E23 N22 W23$": "DK=[SECTION=1;ORIG=30,0] N12 E18 S12 W18$"}
-  more rows: 291663
- in zip: externalbldsar.tab 14035198
-  columns: parcel_id | strap | ba_cd | cd_dscr | bld_num | act_area | eff_area | dpr_val | pct_eff
-  row: {"parcel_id": "10003", "strap": "0000010003", "ba_cd": "CP", "cd_dscr": "RESIDENTIAL", "bld_num": "1", "act_area": "81", "eff_area": "20", "dpr_val": "1634", "pct_eff": "0.2500"}
-  row: {"parcel_id": "10003", "strap": "0000010003", "ba_cd": "MA", "cd_dscr": "RESIDENTIAL", "bld_num": "1", "act_area": "1702", "eff_area": "1702", "dpr_val": "139955", "pct_eff": "1.0000"}
-  row: {"parcel_id": "10003", "strap": "0000010003", "ba_cd": "AG", "cd_dscr": "RESIDENTIAL", "bld_num": "1", "act_area": "506", "eff_area": "202", "dpr_val": "16500", "pct_eff": "0.4000"}
-  more rows: 249722
- in zip: externalbldse.tab 11495697
-  columns: parcel_id | strap | bld_id | bld_num | section | se_tp | tp_dscr | bld_se_cd | cd_dscr | bld_se_units | bld_se_pct
-  row: {"parcel_id": "10003", "strap": "0000010003", "bld_id": "1", "bld_num": "1", "section": "1", "se_tp": "02", "tp_dscr": "Foundation", "bld_se_cd": "001", "cd_dscr": "Concrete Slab", "bld_se_units": "", "bld_se_pct": "1.0000"}
-  row: {"parcel_id": "10003", "strap": "0000010003", "bld_id": "1", "bld_num": "1", "section": "1", "se_tp": "03", "tp_dscr": "Exterior Wall", "bld_se_cd": "016", "cd_dscr": "Wood", "bld_se_units": "", "bld_se_pct": "1.0000"}
-  row: {"parcel_id": "10003", "strap": "0000010003", "bld_id": "1", "bld_num": "1", "section": "1", "se_tp": "06", "tp_dscr": "Roof Covering", "bld_se_cd": "005", "cd_dscr": "Metal", "bld_se_units": "", "bld_se_pct": "1.0000"}
-  more rows: 167748
- in zip: externaldates.tab 131087821
-  columns: parcel_id | strap | LAND_dt | BLD_dt | XF_dt | REV_dt
-  row: {"parcel_id": "28365", "strap": "0000028365", "LAND_dt": "1900-01-01 00:00:00.000", "BLD_dt": "1900-01-01 00:00:00.000", "XF_dt": "1900-01-01 00:00:00.000", "REV_dt": "1900-01-01 00:00:00.000"}
-  row: {"parcel_id": "28365", "strap": "0000028365", "LAND_dt": "1900-01-01 00:00:00.000", "BLD_dt": "1900-01-01 00:00:00.000", "XF_dt": "1900-01-01 00:00:00.000", "REV_dt": "1900-01-01 00:00:00.000"}
-  row: {"parcel_id": "28365", "strap": "0000028365", "LAND_dt": "1900-01-01 00:00:00.000", "BLD_dt": "1900-01-01 00:00:00.000", "XF_dt": "1900-01-01 00:00:00.000", "REV_dt": "1900-01-01 00:00:00.000"}
-  more rows: 1144569
- in zip: externalexemptions.tab 5060584
-  columns: parcel_id | strap | EXEMPT CD | EXEMPT CD DESC | STATUE_CD | STATUE DESC | JURISDICTION | TAX DIST EXEMPT VAL
-  row: {"parcel_id": "10008", "strap": "0000010008", "EXEMPT CD": "O65LOC", "EXEMPT CD DESC": "Over65 Homestead Local Option", "STATUE_CD": "", "STATUE DESC": "", "JURISDICTION": "G01", "TAX DIST EXEMPT VAL": "25000"}
-  row: {"parcel_id": "10008", "strap": "0000010008", "EXEMPT CD": "HS", "EXEMPT CD DESC": "Homestead", "STATUE_CD": "", "STATUE DESC": "", "JURISDICTION": "RD1", "TAX DIST EXEMPT VAL": "3000"}
-  row: {"parcel_id": "10008", "strap": "0000010008", "EXEMPT CD": "O65LOC", "EXEMPT CD DESC": "Over65 Homestead Local Option", "STATUE_CD": "", "STATUE DESC": "", "JURISDICTION": "RD1", "TAX DIST EXEMPT VAL": "22000"}
-  more rows: 97076
- in zip: externalexft.tab 118
-  columns: parcel_id | strap | xf_num | xf_cd | xf_cd_dscr | xf_yr_blt | xf_len | xf_width | xf_units | xf_val | xf_cond_cd | xf_pct_cond | xf_pct_good
-  row: {}
-  row: {}
-  row: {}
-  more rows: 0
- in zip: externalland.tab 11393923
-  columns: parcel_id | strap | id | lnd_num | lnd_class | lnd_use_cd | lnd_use_cd_dscr | lnd_val | lnd_front | lnd_depth | lnd_units | lnd_unit_cd | lnd_rate | lnd_ovr_rate | lnd_nh_adj | lnd_depth_adj | lnd_cond_adj | lnd_adj_1 | lnd_adj_2 | lnd_adj_3 | acreage | lnd_adj_rate | nh_cd | lnd_zone_cd
-  row: {"parcel_id": "10001", "strap": "0000010001", "id": "74143", "lnd_num": "1", "lnd_class": "A", "lnd_use_cd": "AG-IMPP", "lnd_use_cd_dscr": "AG-IMPP", "lnd_val": "14846", "lnd_front": "", "lnd_depth": "", "lnd_units": "90.6920", "lnd_unit_cd": "AC", "lnd_rate": "163.70", "lnd_ovr_rate": "", "lnd_nh_adj": "1.0000", "lnd_depth_adj": "1.0000", "lnd_cond_adj": "0.0000", "lnd_adj_1": "NULL", "lnd_adj_2": "NULL", "lnd_adj_3": "NULL", "acreage": "90.6920", "lnd_adj_rate": "163.70", "nh_cd": "NBHD1302", "lnd_zone_cd": "A-T-12"}
-  row: {"parcel_id": "10003", "strap": "0000010003", "id": "2", "lnd_num": "2", "lnd_class": "C", "lnd_use_cd": "A-T-12", "lnd_use_cd_dscr": "A-T-12", "lnd_val": "38200", "lnd_front": "", "lnd_depth": "", "lnd_units": "1.0000", "lnd_unit_cd": "AC", "lnd_rate": "38200.00", "lnd_ovr_rate": "", "lnd_nh_adj": "1.0000", "lnd_depth_adj": "1.0000", "lnd_cond_adj": "0.0000", "lnd_adj_1": "NULL", "lnd_adj_2": "NULL", "lnd_adj_3": "NULL", "acreage": "1.0000", "lnd_adj_rate": "38200.00", "nh_cd": "NBHD1302", "lnd_zone_cd": "A-T-12"}
-  row: {"parcel_id": "10003", "strap": "0000010003", "id": "74144", "lnd_num": "1", "lnd_class": "A", "lnd_use_cd": "AG-IMPP", "lnd_use_cd_dscr": "AG-IMPP", "lnd_val": "743", "lnd_front": "", "lnd_depth": "", "lnd_units": "4.5400", "lnd_unit_cd": "AC", "lnd_rate": "163.70", "lnd_ovr_rate": "", "lnd_nh_adj": "1.0000", "lnd_depth_adj": "1.0000", "lnd_cond_adj": "0.0000", "lnd_adj_1": "NULL", "lnd_adj_2": "NULL", "lnd_adj_3": "NULL", "acreage": "4.5400", "lnd_adj_rate": "163.70", "nh_cd": "NBHD1302", "lnd_zone_cd": "A-T-12"}
-  more rows: 78258
- in zip: externallegal.tab 5577236
-  columns: parcel_id | strap | ln_num | lgl_dscr
-  row: {"parcel_id": "10026", "strap": "0000010026", "ln_num": "1", "lgl_dscr": "A273 PRICE, REESE D., ACRES 140.0000"}
-  row: {"parcel_id": "10041", "strap": "0000010041", "ln_num": "1", "lgl_dscr": "A274 Pace, Dempsey, ACRES 15.000"}
-  row: {"parcel_id": "10043", "strap": "0000010043", "ln_num": "1", "lgl_dscr": "LITTLE MCACRES, LOT 9, ACRES 5.0000"}
-  more rows: 72070
- in zip: externalnal.tab 39576776
-  columns: PARCEL ID | STRAP | NAME | NAME2 | MAIL ADDRESS LINE 1 | MAIL ADDRESS LINE 2 | MAIL CITY | MAIL STATE | MAIL ZIP | SITUS STREET NUM | SITUS STREET NAME | SITUS UNIT | SITUS CITY | SITUS STREET SFX | SITUS STREET NUM2 | SITUS STREET NAME2 | SITUS UNIT2 | SITUS CITY2 | SITUS STREET SFX2 | NBHD CD | SUBDIVISION | BLOCK | LOT | SECTION | AGENT_CD | AGENT NAME | AGENT ADDRESS 1 | AGENT ADDRESS 2 | AGENT ADDRESS 3 | AGENT CITY | AGENT STATE | AGENT ZIP | PLAT BOOK | PLAT PAGE | MAP ID | MKT AREA CD | RECD DATE | INSTRUMENT NUM | PARCEL USE CD | USE CD DESC | LAND SQFT | LAND MKT VALUE | COMMON LAND VAL | PROD LAND VAL | LAND ASSESSED VALUE | BLDG HEAT AREA | YEAR_BUILT | BUILDING_VALUE | EXTRA FEATURE VALUE | TOTAL BUILDING VALUE | MKT VAL | APPRAISED VAL | HMS CAP EXEMPT VAL | CB CAP EXEMPT VAL | ASSESSED VALUE | NEW CONSTR VAL | T1 DSCR | T1 CAP VAL | T1 TXBL VAL | T1 ESTIMATED TAX | T2 DSCR | T2 CAP CAL | T2 TXBL VAL | T2 ESTIMATED TAX | T3 DSCR | T3 CAP VAL | T3 TXBL VAL | T3 ESTIMATED TAX | T4 DSCR | T4 CAP VAL | T4 TXBL VAL | T4 ESTIMATED TAX | T5 DSCR | T5 CAP VAL | T5 TXBL VAL | T5 ESTIMATED TAX | T6 DSCR | T6 CAP VAL | T6 TXBL VAL | T6 ESTIMATED TAX | T7 DSCR | T7 CAP VAL | T7 TXBL VAL | T7 ESTIMATED TAX | T8 DSCR | T8 CAP VAL | T8 TXBL VAL | T8 ESTIMATED TAX | T9 DSCR | T9 CAP VAL | T9 TXBL VAL | T9 ESTIMATED TAX
-  row: {"PARCEL ID": "10001", "STRAP": "0000010001", "NAME": "(hidden)", "NAME2": "(hidden)", "MAIL ADDRESS LINE 1": "(hidden)", "MAIL ADDRESS LINE 2": "(hidden)", "MAIL CITY": "(hidden)", "MAIL STATE": "(hidden)", "MAIL ZIP": "(hidden)", "SITUS STREET NUM": "296", "SITUS STREET NAME": "(hidden)", "SITUS UNIT": "", "SITUS CITY": "MCDADE", "SITUS STREET SFX": "", "SITUS STREET NUM2": "298", "SITUS STREET NAME2": "(hidden)", "SITUS UNIT2": "", "SITUS CITY2": "MCDADE", "SITUS STREET SFX2": "", "NBHD CD": "NBHD1302", "SUBDIVISION": "(hidden)", "BLOCK": "", "LOT": "", "SECTION": "", "AGENT_CD": "", "AGENT NAME": "(hidden)", "AGENT ADDRESS 1": "", "AGENT ADDRESS 2": "", "AGENT ADDRESS 3": "", "AGENT CITY": "", "AGENT STATE": "", "AGENT ZIP": "", "PLAT BOOK": "", "PLAT PAGE": "", "MAP ID": "", "MKT AREA CD": "R2", "RECD DATE": "03/21/2011", "INSTRUMENT NUM": "0", "PARCEL USE CD": "D1", "USE CD DESC": "REAL, ACREAGE, RANGELAND", "LAND SQFT": "3950543.5200", "LAND MKT VALUE": "1088304", "COMMON LAND VAL": "0", "PROD LAND VAL": "14846", "LAND ASSESSED VALUE": "14846", "BLDG HEAT AREA": "0", "YEAR_BUILT": "0", "BUILDING_VALUE": "0", "EXTRA FEATURE VALUE": "0", "TOTAL BUILDING VALUE": "0", "MKT VAL": "1088304", "APPRAISED VAL": "14846", "HMS CAP EXEMPT VAL": "0", "CB CAP EXEMPT VAL": "0", "ASSESSED VALUE": "14846", "NEW CONSTR VAL": "0", "T1 DSCR": "BASTROP COUNTY", "T1 CAP VAL": "14846", "T1 TXBL VAL": "14846", "T1 ESTIMATED TAX": "52.03", "T2 DSCR": "MCDADE ISD", "T2 CAP CAL": "14846", "T2 TXBL VAL": "14846", "T2 ESTIMATED TAX": "141.85", "T3 DSCR": "", "T3 CAP VAL": "0", "T3 TXBL VAL": "0", "T3 ESTIMATED TAX": ".00", "T4 DSCR": "BASTROP-TRAVIS COUNTIES EMERGENCY SERVICES DISTRICT NO. 1", "T4 CAP VAL": "14846", "T4 TXBL VAL": "14846", "T4 ESTIMATED TAX": "14.85", "T5 DSCR": "", "T5 CAP VAL": "0", "T5 TXBL VAL": "0", "T5 ESTIMATED TAX": ".00", "T6 DSCR": "BASTROP COUNTY EMERGENCY SVC DIST #3", "T6 CAP VAL": "14846", "T6 TXBL VAL": "14846", "T6 ESTIMATED TAX": "14.85", "T7 DSCR": "COUNTY ROAD", "T7 CAP VAL": "14846", "T7 TXBL VAL": "14846", "T7 ESTIMATED TAX": "11.61", "T8 DSCR": "", "T8 CAP VAL": "0", "T8 TXBL VAL": "0", "T8 ESTIMATED TAX": ".00", "T9 DSCR": "", "T9 CAP VAL": "0", "T9 TXBL VAL": "0", "T9 ESTIMATED TAX": ".00"}
-  row: {"PARCEL ID": "10003", "STRAP": "0000010003", "NAME": "(hidden)", "NAME2": "(hidden)", "MAIL ADDRESS LINE 1": "(hidden)", "MAIL ADDRESS LINE 2": "(hidden)", "MAIL CITY": "(hidden)", "MAIL STATE": "(hidden)", "MAIL ZIP": "(hidden)", "SITUS STREET NUM": "142", "SITUS STREET NAME": "(hidden)", "SITUS UNIT": "", "SITUS CITY": "MCDADE", "SITUS STREET SFX": "", "SITUS STREET NUM2": "0", "SITUS STREET NAME2": "(hidden)", "SITUS UNIT2": "", "SITUS CITY2": "", "SITUS STREET SFX2": "", "NBHD CD": "NBHD1302", "SUBDIVISION": "(hidden)", "BLOCK": "", "LOT": "1", "SECTION": "", "AGENT_CD": "", "AGENT NAME": "(hidden)", "AGENT ADDRESS 1": "", "AGENT ADDRESS 2": "", "AGENT ADDRESS 3": "", "AGENT CITY": "", "AGENT STATE": "", "AGENT ZIP": "", "PLAT BOOK": "", "PLAT PAGE": "", "MAP ID": "", "MKT AREA CD": "R2", "RECD DATE": "02/28/2024", "INSTRUMENT NUM": "202403811", "PARCEL USE CD": "E1", "USE CD DESC": "REAL, FARM/RANCH, HOUSE", "LAND SQFT": "241322.4000", "LAND MKT VALUE": "211628", "COMMON LAND VAL": "38200", "PROD LAND VAL": "743", "LAND ASSESSED VALUE": "38943", "BLDG HEAT AREA": "1702", "YEAR_BUILT": "1978", "BUILDING_VALUE": "161493", "EXTRA FEATURE VALUE": "0", "TOTAL BUILDING VALUE": "161493", "MKT VAL": "373121", "APPRAISED VAL": "200436", "HMS CAP EXEMPT VAL": "0", "CB CAP EXEMPT VAL": "0", "ASSESSED VALUE": "200436", "NEW CONSTR VAL": "0", "T1 DSCR": "BASTROP COUNTY", "T1 CAP VAL": "200436", "T1 TXBL VAL": "200436", "T1 ESTIMATED TAX": "702.51", "T2 DSCR": "MCDADE ISD", "T2 CAP CAL": "200436", "T2 TXBL VAL": "200436", "T2 ESTIMATED TAX": "1915.17", "T3 DSCR": "", "T3 CAP VAL": "0", "T3 TXBL VAL": "0", "T3 ESTIMATED TAX": ".00", "T4 DSCR": "BASTROP-TRAVIS COUNTIES EMERGENCY SERVICES DISTRICT NO. 1", "T4 CAP VAL": "200436", "T4 TXBL VAL": "200436", "T4 ESTIMATED TAX": "200.44", "T5 DSCR": "", "T5 CAP VAL": "0", "T5 TXBL VAL": "0", "T5 ESTIMATED TAX": ".00", "T6 DSCR": "BASTROP COUNTY EMERGENCY SVC DIST #3", "T6 CAP VAL": "200436", "T6 TXBL VAL": "200436", "T6 ESTIMATED TAX": "200.44", "T7 DSCR": "COUNTY ROAD", "T7 CAP VAL": "200436", "T7 TXBL VAL": "200436", "T7 ESTIMATED TAX": "156.76", "T8 DSCR": "", "T8 CAP VAL": "0", "T8 TXBL VAL": "0", "T8 ESTIMATED TAX": ".00", "T9 DSCR": "", "T9 CAP VAL": "0", "T9 TXBL VAL": "0", "T9 ESTIMATED TAX": ".00"}
-  row: {"PARCEL ID": "10005", "STRAP": "0000010005", "NAME": "(hidden)", "NAME2": "(hidden)", "MAIL ADDRESS LINE 1": "(hidden)", "MAIL ADDRESS LINE 2": "(hidden)", "MAIL CITY": "(hidden)", "MAIL STATE": "(hidden)", "MAIL ZIP": "(hidden)", "SITUS STREET NUM": "0", "SITUS STREET NAME": "(hidden)", "SITUS UNIT": "", "SITUS CITY": "MCDADE", "SITUS STREET SFX": "", "SITUS STREET NUM2": "0", "SITUS STREET NAME2": "(hidden)", "SITUS UNIT2": "", "SITUS CITY2": "", "SITUS STREET SFX2": "", "NBHD CD": "NBHD1302", "SUBDIVISION": "(hidden)", "BLOCK": "", "LOT": "", "SECTION": "", "AGENT_CD": "", "AGENT NAME": "(hidden)", "AGENT ADDRESS 1": "", "AGENT ADDRESS 2": "", "AGENT ADDRESS 3": "", "AGENT CITY": "", "AGENT STATE": "", "AGENT ZIP": "", "PLAT BOOK": "", "PLAT PAGE": "", "MAP ID": "", "MKT AREA CD": "R2", "RECD DATE": "01/18/1990", "INSTRUMENT NUM": "0", "PARCEL USE CD": "D1", "USE CD DESC": "REAL, ACREAGE, RANGELAND", "LAND SQFT": "1049142.6000", "LAND MKT VALUE": "378395", "COMMON LAND VAL": "0", "PROD LAND VAL": "3943", "LAND ASSESSED VALUE": "3943", "BLDG HEAT AREA": "0", "YEAR_BUILT": "0", "BUILDING_VALUE": "0", "EXTRA FEATURE VALUE": "0", "TOTAL BUILDING VALUE": "0", "MKT VAL": "378395", "APPRAISED VAL": "3943", "HMS CAP EXEMPT VAL": "0", "CB CAP EXEMPT VAL": "0", "ASSESSED VALUE": "3943", "NEW CONSTR VAL": "0", "T1 DSCR": "BASTROP COUNTY", "T1 CAP VAL": "3943", "T1 TXBL VAL": "3943", "T1 ESTIMATED TAX": "13.82", "T2 DSCR": "MCDADE ISD", "T2 CAP CAL": "3943", "T2 TXBL VAL": "3943", "T2 ESTIMATED TAX": "37.68", "T3 DSCR": "", "T3 CAP VAL": "0", "T3 TXBL VAL": "0", "T3 ESTIMATED TAX": ".00", "T4 DSCR": "BASTROP-TRAVIS COUNTIES EMERGENCY SERVICES DISTRICT NO. 1", "T4 CAP VAL": "3943", "T4 TXBL VAL": "3943", "T4 ESTIMATED TAX": "3.94", "T5 DSCR": "", "T5 CAP VAL": "0", "T5 TXBL VAL": "0", "T5 ESTIMATED TAX": ".00", "T6 DSCR": "BASTROP COUNTY EMERGENCY SVC DIST #3", "T6 CAP VAL": "3943", "T6 TXBL VAL": "3943", "T6 ESTIMATED TAX": "3.94", "T7 DSCR": "COUNTY ROAD", "T7 CAP VAL": "3943", "T7 TXBL VAL": "3943", "T7 ESTIMATED TAX": "3.08", "T8 DSCR": "", "T8 CAP VAL": "0", "T8 TXBL VAL": "0", "T8 ESTIMATED TAX": ".00", "T9 DSCR": "", "T9 CAP VAL": "0", "T9 TXBL VAL": "0", "T9 ESTIMATED TAX": ".00"}
-  more rows: 71518
- in zip: externalowner.tab 3452166
-  columns: parcel_id | strap | own_num | own_name
-  row: {"parcel_id": "10001", "strap": "0000010001", "own_num": "(hidden)", "own_name": "(hidden)"}
-  row: {"parcel_id": "10002", "strap": "0000010002", "own_num": "(hidden)", "own_name": "(hidden)"}
-  row: {"parcel_id": "10003", "strap": "0000010003", "own_num": "(hidden)", "own_name": "(hidden)"}
-  more rows: 74930
- in zip: externalsale.tab 23429605
-  columns: parcel_id | strap | instr_cd | sale_date | or_book | or_page | instr_num | price | vac_imp_cd | qu_cd | trns_cd | grantee | grantor
-  row: {"parcel_id": "10001", "strap": "0000010001", "instr_cd": "CONV      ", "sale_date": "1996-08-15", "or_book": "812", "or_page": "711", "instr_num": "0", "price": "0", "vac_imp_cd": "", "qu_cd": "U", "trns_cd": "", "grantee": "(hidden)", "grantor": "(hidden)"}
-  row: {"parcel_id": "10001", "strap": "0000010001", "instr_cd": "SWD       ", "sale_date": "2011-03-21", "or_book": "2057", "or_page": "875", "instr_num": "0", "price": "0", "vac_imp_cd": "", "qu_cd": "U", "trns_cd": "", "grantee": "(hidden)", "grantor": "(hidden)"}
-  row: {"parcel_id": "10002", "strap": "0000010002", "instr_cd": "SWD       ", "sale_date": "1900-01-01", "or_book": "", "or_page": "", "instr_num": "202414157", "price": "0", "vac_imp_cd": "", "qu_cd": "U", "trns_cd": "", "grantee": "(hidden)", "grantor": "(hidden)"}
-  more rows: 221522
+===== https://www.bastropcounty.gov/page/co.maps
+ status 200 text/html; charset=utf-8 88185
+  page: GIS Maps & Data | Bastrop County
+  link: /page/homepage | 
+  link: /page/co.county_facts | Bastrop County Facts and Links
+  link: /page/contactus | Location and Contact information
+  link: /page/com.main | County Commissioners
+  link: /page/co.county_judge | County Judge
+  link: /page/co.county_clerk | County Clerk
+  link: /page/da.attorney | District Attorney
+  link: /page/dc.clerk | District Clerk
+  link: /page/lec.sheriff | Sheriff
+  link: /page/co.tax_assessor | Tax Assessor-Collector
+  link: /page/co.justice_peace | Justice of the Peace
+  link: /page/tr.treasurer | Treasurer
+  link: /page/co.constables | Constables
+  link: /page/fin.auditor | County Auditor
+  link: /page/pur.home | County Purchasing Agent
+  link: /page/dsen.addressing | Address Assignments
+  link: /page/as.animal_services | Animal Services
+  link: /page/col.main | Collections & Compliance
+  link: https://agrilifeextension.tamu.edu/counties/bastrop-county/ | Cooperative Extension Office
+  link: /page/ds.home | Development Services
+  link: /page/districtcourt.main | District Court
+  link: https://www.bastropvotes.org/ | Elections Administration
+  link: /page/em.home | Emergency Management
+  link: /page/co.general_services | General Services
+  link: /page/hr.main | Human Resources
+  link: /page/co.indigent_health | Indigent Health Care
+  link: /page/it.main | Information Technology
+  link: /page/lphcp.main | Lost Pines Habitat Conservation
+  link: /page/co.veteran_services | Veteran Services
+  link: /page/co.ppap | Patient Prescription Assistance Program
+  link: /page/public_health | Public Health Department
+  link: /page/ds.tourism_economic | Tourism & Economic Development
+  link: /page/court.countycourtatlaw | County Court at Law
+  link: /page/court.probate | Probate Court
+  link: /page/dc.local_rules | Local Rules & Orders
+  link: https://research.txcourts.gov/CourtRecordsSearch/ui/Home | Search Public Records (re:SearchTX)
+  link: /page/co.ordinances | County Ordinances
+  link: /page/co.forms_apps | Forms & Applications
+  link: /page/co.maps | GIS Maps & Data
+  link: /page/co.public_information | Public Information Requests
+  link: /page/co.road_conditions | Road Conditions
+  link: /page/par.parksandrecreation | Parks & Recreation
+  link: /page/co.jobs | Job Opportunities
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/AddressPoint.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/AddressPoint.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/AddressPoint.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/CityLimit.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/CityLimit.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/CityLimit.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/CityWard.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/CityWard.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/CityWard.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/Precinct.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/Precinct.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/Precinct.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/Contour1Ft2017.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/Contour1Ft2017.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/Contour1Ft2017.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/Contour2Ft2017.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/Contour2Ft2017.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/Contour2Ft2017.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/ElectionPrecinct.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/ElectionPrecinct.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/ElectionPrecinct.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/EmergencyServiceDistrict.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/EmergencyServiceDistrict.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/EmergencyServiceDistrict.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/EmergencyServiceZone.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/EmergencyServiceZone.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/EmergencyServiceZone.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/HigherEducationDistrict.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/HigherEducationDistrict.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/HigherEducationDistrict.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/HabitatPlanArea.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/HabitatPlanArea.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/HabitatPlanArea.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/MunicipalUtilityDistrict.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/MunicipalUtilityDistrict.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/MunicipalUtilityDistrict.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/RoadCenterline.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/RoadCenterline.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/RoadCenterline.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/SchoolDistrict.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/SchoolDistrict.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/SchoolDistrict.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/SchoolDistrictSingleMemberDistrict.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/SchoolDistrictSingleMemberDistrict.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/SchoolDistrictSingleMemberDistrict.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/SubdivisionReviewJurisdiction.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/SubdivisionReviewJurisdiction.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/SubdivisionReviewJurisdiction.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/WaterControlImprovementDistrict.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/WaterControlImprovementDistrict.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/WaterControlImprovementDistrict.htm | Metadata
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/TransportationPlan2023Bridge.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/TransportationPlan2023Bridge.zip | SHP
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/TransportationPlan2023Road.gdb.zip | FGDB
+  link: https://maps.co.bastrop.tx.us/upload/GIS_Data/TransportationPlan2023Road.zip | SHP
+  link: https://www.bastropcad.org/contact-us/ | Bastrop Central Appraisal District (CAD) Parcels
+  link: https://www.capcog.org/services/data/gis/ | Capital Area Councils of Government (CAPCOG) Open Data Portal
+  link: https://open-data-bastrop.hub.arcgis.com/ | City of Bastrop Maps and Downloadable Data
+  link: https://data.geographic.texas.gov/?_gl=1*142bvfy*_ga*MTYzNzE5MTQ1OC4xNzI2MjM3MjAz*_ga_CGH7RBEG6M*MTczMTk2MTExNS4yLjEuMTczMTk2MTUzOS4wLjAuMA.. | Texas Geographic Information Office (TxGIO) Data Hub
+  link: https://geographic.texas.gov/stratmap/elevation-lidar.html | TxGIO Lidar
+  link: https://bascogis.maps.arcgis.com/apps/webappviewer/index.html?id=567e6c4bdb7a45d983a409225906c695 | Address Lookup
+  link: https://bascogis.maps.arcgis.com/apps/webappviewer/index.html?id=7611ba0805344034bc16ca0087572fed | City Limits (with County Parks)
+  link: https://bascogis.maps.arcgis.com/apps/webappviewer/index.html?id=94f8457fca7048e8b28196ac6aad8c4d | Commissioners, JPs &amp; Constables
+  link: https://maps.co.bastrop.tx.us/Public_GIS_Viewer/ | Development Services
+  link: https://experience.arcgis.com/experience/62572e361b48450c8917f702b716c7dc | Election Precincts
+  link: https://experience.arcgis.com/experience/f0cf75435fc644e083ff3eea7018ad57 | Infrastructure Planning
+  link: https://bascogis.maps.arcgis.com/apps/webappviewer/index.html?id=ebd779270c1942b0bcb66bc55830d9cf | Lost Pines Habitat Conservation Plan (LPHCP)
+  link: https://bascogis.maps.arcgis.com/apps/webappviewer/index.html?id=f46d0eabfb3341389945a8870fe146a1 | Subdivision Review &amp; LPHCP Boundaries
+  link: https://maps.co.bastrop.tx.us/2023_Locator_Book.pdf | Bastrop County Locator Book
+  link: /upload/page/0105/docs/Locator Book 2023 - Recommended Printing Instructions.pdf | View printing instructions
+  link: https://www.co.bastrop.tx.us/page/co.county_judge | County Judge's Office
+  link: https://maps.co.bastrop.tx.us/2023_Locator_Book_County_Road_Surfaces.pdf | Bastrop County Locator Book with County Road Surface
+  link: /upload/page/0105/docs/Locator Book 2023 - With County Road Surface - Recommended Printing Instructions.pdf | View printing instructions
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage02_20231212.pdf | Page 02
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage04_20241009.pdf | Page 04
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage05_20230928.pdf | Page 05
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage10_20240207.pdf | Page 10
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage11_20230928.pdf | Page 11
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage27_20240617.pdf | Page 27
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage28_20230928.pdf | Page 28
+  link: https://www.co.bastrop.tx.us/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage30_20230223.pdf | Page 30
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage37_20230928.pdf | Page 37
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage38_20230928.pdf | Page 38
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage39_20230928.pdf | Page 39
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage40_20240502.pdf | Page 40
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage41_20230926.pdf | Page 41
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage47_20231208.pdf | Page 47
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage48_20231208.pdf | Page 48
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage54_20240729.pdf | Page 54
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage58_20231208.pdf | Page 58
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_MapPage64_20240729.pdf | Page 64
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_CityofBastrop_20240906.pdf | City of Bastrop
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_CityofElgin20241009.pdf | City of Elgin
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_CityofSmithville_20240729.pdf | City of Smithville
+  link: https://www.co.bastrop.tx.us/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_SubCircleDArea_20230223.pdf | Circle D
+  link: https://www.co.bastrop.tx.us/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_SubTheColonyArea_20230208c.pdf | The Colony
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/LocatorBook2023_SubTahitianVillageArea_20230928.pdf | Tahitian Village
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precincts%20ArchE_Map%2020260122.pdf | Election Precincts &amp; Congressional Districts
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precincts%20Letter_Map%2020260127.pdf | Election Precincts &amp; Congressional Districts
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%201001%20Map_20260127.pdf | 1001
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%201002%20Map_20260127.pdf | 1002
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%201003%20Map_20260127.pdf | 1003
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%201004%20Map_20260127.pdf | 1004
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%201005%20Map_20260127.pdf | 1005
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%201006%20Map_20260127.pdf | 1006
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%201007%20Map_20260127.pdf | 1007
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%201008%20Map_20260127.pdf | 1008
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%201009%20Map_20260127.pdf | 1009
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%202010%20Map_20260127.pdf | 2010
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%202011%20Map_20260127.pdf | 2011
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%202012%20Map_20260127.pdf | 2012
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%202013%20Map_20260127.pdf | 2013
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%202014%20Map_20260127.pdf | 2014
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%202015%20Map_20260127.pdf | 2015
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%202016%20Map_20260127.pdf | 2016
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%203017%20Map_20260127.pdf | 3017
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%203018%20Map_20260127.pdf | 3018
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%203019%20Map_20260127.pdf | 3019
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%203020%20Map_20260127.pdf | 3020
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%204021%20Map_20260127.pdf | 4021
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%204022%20Map_20260127.pdf | 4022
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%204023%20Map_20260127.pdf | 4023
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%204024%20Map_20260127.pdf | 4024
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%204025%20Map_20260127.pdf | 4025
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/Election%20Precinct%204026%20Map_20260127.pdf | 4026
+  link: https://www.co.bastrop.tx.us/upload/page/0105/docs/Maps/BastropCountyPrecincts_ltr_20221221.pdf | Bastrop County Precincts
+  link: https://www.co.bastrop.tx.us/upload/page/0105/docs/Maps/BastropCountyPrecincts_36x48_20221221.pdf | Bastrop County Precincts
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/BastropCounty_TransportationPlan2023_Map3_Amended_20241015_36x48.pdf | Transportation&nbsp;Plan 2023
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/LocatorBookUpdatedPages/City%20of%20Bastrop_20241010.pdf | City of Bastrop
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/City%20of%20Elgin%20Wards_20230519.pdf | City of Elgin Wards
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/City%20of%20Smithville_20230120.pdf | City of Smithville
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/ISD_36x48_20230208.pdf | Independent School District in Bastrop County
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/BastropISD_36x48_2017.pdf | Bastrop ISD
+  link: https://www.bastropcounty.gov/upload/page/0105/docs/Maps/ElginISD_SMD_36x48_20230208.pdf | Elgin ISD Single Member District
+  link: https://www.co.bastrop.tx.us/upload/page/0105/docs/Maps/Smithville%20ISD.pdf | Smithville ISD
+  link: https://www.co.bastrop.tx.us/upload/page/0105/docs/Bastrop%20County%20Complex%20Fire_County%20Map%20(reduced).pdf | Bastrop Complex Fire
+  link: https://www.bastropcad.org/ | Bastrop Central Appraisal District
+  link: https://regional-open-data-capcog.opendata.arcgis.com/ | Capital Area Council of Governments
+  link: https://www.cityofbastrop.org/page/plan.maps | City of Bastrop
+  link: https://www.elgintx.com/936/Maps | City of Elgin
+  link: https://www.ci.smithville.tx.us/201/Maps | City of Smithville
+  link: https://data.tnris.org/ | Texas Geographic Information Office (TxGIO)
+  link: https://www.co.bastrop.tx.us/page/co.public_information | Public Information Requests
+  link: /upload/page/0105/docs/Bastrop County Charges for Data and Public Maps_rev20221212.pdf | Charges for GIS Data &amp; Maps
+  link: mailto:addressing@co.bastrop.tx.us?subject=GIS/Map Inquiry | mapping@co.bastrop.tx.us
+  link: /page/web-accessibility | Web Accessibility
+  link: https://outlook.office365.com/mail | Staff Login
+  link: http://www.eztask.com/ | ezTask Titanium
+
+===== https://services3.arcgis.com/wdTkTU0MdZbNBEZy/ArcGIS/rest/services/ParcelARI/FeatureServer/0?f=json
+ status 200 application/json; charset=utf-8 16506
+  first bytes: b'{"currentVersion":12,"id":0,"name":"bastrop_publish.bastrop_gis_sys.ParcelARI","type":"Feature Layer","serviceItemId":"7161aca5ce4b4172aae47a027f880094","cacheMaxAge":30,"displayField":"prop_id","description":"","copyrightText":"","defaultVisibility":true,"editingInfo":{"lastEditDate":1790185198407,"schemaLastEditDate":1790185198407,"dataLastEditDate":1790185198407},"relationships":[],"isDataVersioned":false,"hasContingentValuesDefinition":false,"supportsAppend":true,"supportsCalculate":true,"supportsASyncCalculate":true,"supportsTruncate":true,"supportsAttachmentsByUploadId":true,"supportsAttachmentsResizing":true,"supportsRollbackOnFailureParameter":true,"supportsStatistics":true,"supportsExceedsLimitStatistics":true,"supportsAdvancedQueries":true,"supportsValidateSql":true,"supportsCoordinatesQuantization":true,"supportsLayerOverrides":true,"supportsTilesAndBasicQueriesMode":true,"supportsFieldDescriptionProperty":true,"supportsQuantizationEditMode":true,"supportsColumnStoreIndex":true,"supportsApplyEditsWithGlobalIds":true,"supportsMultiScaleGeometry":true,"supportsReturningQueryGeometry":true,"enableNullGeometry":false,"hasGeometryProperties":true,"geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"advancedQueryCapabilities":{"supportsPagination":true,"supportsPaginationOnAggregatedQueries":true,"supportsQueryRelatedPagination":true,"supportsQueryWithDistance":true,"supportsOutDistance":true,"supportsReturningQueryExtent":true,"supportsStatistics":true,"supportsOrderBy":true,"supportsDistinct":true,"supportsQueryWithResultType":true,"supportsSqlExpression":true,"supportsTimeRelation":true,"supportsAdvancedQueryRelated":true,"supportsCountDistinct":true,"supportsPercentileStatistics":true,"supportsApproxPercentileStatistics":true,"supportsSpatialAggregationStatistics":true,"supportsTrueCurve":true,"supportedSpatialAggregationStatistics":["EnvelopeAggregate","CentroidAggregate","ConvexHullAggregate"],"supportsLod":true,"supportsQueryWithLodSR":false,"supportedLodTypes":["geohash"],"supportsReturningGeometryCentroid":true,"supportsReturningGeometryEnvelope":true,"supportsReturningGeometryProperties":true,"supportsQueryWithDatumTransformation":true,"supportsCurrentUserQueries":true,"supportsHavingClause":true,"supportsOutFieldSQLExpression":true,"supportsMaxRecordCountFactor":true,"supportsTopFeaturesQuery":true,"supportsDisjointSpatialRel":true,"supportsQueryWithCacheHint":true,"supportedOperationsWithCacheHint":["query","queryTopFilter","queryAnalytics","queryAttachments","queryRelated","queryBins","queryPivot"],"supportsQueryAnalytic":true,"supportsQueryPivot":true,"supportsQueryBins":true,"supportsDefaultSR":true,"supportsTranslations":false,"supportsAggIds":true,"supportsQueryWithCollation":true,"supportsISODOW":true,"supportsISOWeek":true,"supportsFullTextSearch":true,"fullTextSearchCapabilities":{"supportsAccentSensitivity":true,"supportsStopWords":true,"supportsSearchOperator":true,"supportsOperator":true}},"advancedQueryAnalyticCapabilities":{"supportsLinearRegression":true,"supportsTrendlineRegression":true,"supportsAsync":true,"supportsPercentileAnalytic":true},"queryBinsCapabilities":{"supportsAsync":true,"supportsAutoIntervalBin":true,"supportsFixedIntervalBin":true,"supportsFixedBoundariesBin":true,"supportsDateBin":true,"supportsClassificationBin":true,"supportsStackBy":true,"supportsSplitBy":true,"supportsFirstDayOfWeek":true,"supportsSnapToData":true,"supportsReturnFullIntervalBin":true,"supportsReturnStackValueRange":true,"supportsNormalization":true,"supportedStatisticTypes":["COUNT","SUM","AVG","VAR","VAR_SAMP","VAR_POP","STDDEV","STDDEV_SAMP","STDDEV_POP","MIN","MAX","PERCENTILE_CONT","PERCENTILE_DISC","APPROX_PERCENTILE_CONT","APPROX_PERCENTILE_DISC","CentroidAggregate","EnvelopeAggregate","ConvexHullAggregate"],"supportedNormalizationTypes":["boxCox","field","inverse","log","naturalLog","percentOfTotal","squareRoot"]},"supportedOperationsWithCollation":"query,addField,updateField","advancedEditingCapabilities":{"supportedSqlFormatsInCalculate":["standard"],"supportsAsyncApplyEdits":true,"supportsReturnEditResults":true,"supportsApplyEditsbyUploadID":true,"supportedApplyEditsUploadIDFormats":"JSON,PBF","supportsTranslation":false,"supportsMaxTranslations":10},"infoInEstimates":["extent","count"],"useStandardizedQueries":true,"geometryType":"esriGeometryPolygon","minScale":0,"maxScale":0,"extent":{"xmin":3145641.9617055804,"ymin":9899090.9999357462,"xmax":3343344.0220092982,"ymax":10128749.435959145,"spatialReference":{"wkid":102739,"latestWkid":2277}},"spatialReference":{"wkid":102739,"latestWkid":2277},"drawingInfo":{"renderer":{"type":"simple","symbol":{"type":"esriSFS","style":"esriSFSSolid","color":[0,0,0,0],"outline":{"type":"esriSLS","style":"esriSLSSolid","color":[255,0,0,255],"width":0.4}},"label":"Parcel"},"scaleSymbols":false,"transparency":0,"labelingInfo":null},"allowGeometryUpdates":true,"trueCurveSupportMode":"OGC","supportedCurveTypes":["esriGeometryCircularArc"],"supportedTrueCurvePbfFeatureEncodings":["esriCompressedShapeBuffer","esriDefault"],"allowTrueCurvesUpdates":true,"onlyAllowTrueCurveUpdatesByTrueCurveClients":false,"hasAttachments":false,"htmlPopupType":"esriServerHTMLPopupTypeAsHTMLText","hasMetadata":true,"hasM":false,"hasZ":false,"objectIdField":"objectid","uniqueIdField":{"name":"objectid","isSystemMaintained":true},"globalIdField":"globalid","typeIdField":"","collation":{"locale":"neutral","caseSensitive":false,"accentSensitive":true},"fields":[{"name":"abs_subdv_cd","type":"esriFieldTypeString","alias":"abs_subdv_cd","sqlType":"sqlTypeOther","length":20,"nullable":true,"editable":true,"domain":null,"defaultValue":null},{"name":"addr_city","type":"esriFieldTypeString","alias":"addr_city","sqlType":"sqlTypeOther","length":50,"nullable":true,"editable":true,"domain":null,"defaultValue":null},{"name":"addr_line1","type":"esriFieldTypeString","alias":"addr_line1","sqlType":"'
+  parcel-like services: []
+  layers: []
