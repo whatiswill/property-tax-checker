@@ -804,6 +804,75 @@
    ]
   },
   {
+   "name": "Bay",
+   "slug": "bay-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Callaway",
+     "file": "callaway.json",
+     "homes": 2
+    },
+    {
+     "name": "Ebro",
+     "file": "ebro.json",
+     "homes": 19
+    },
+    {
+     "name": "Fountain",
+     "file": "fountain.json",
+     "homes": 379
+    },
+    {
+     "name": "Lynn Haven",
+     "file": "lynn-haven.json",
+     "homes": 7641
+    },
+    {
+     "name": "Mexico Beach",
+     "file": "mexico-beach.json",
+     "homes": 1618
+    },
+    {
+     "name": "Panama City",
+     "file": "panama-city.json",
+     "homes": 30797
+    },
+    {
+     "name": "Panama City Beach",
+     "file": "panama-city-beach.json",
+     "homes": 39649
+    },
+    {
+     "name": "Southport",
+     "file": "southport.json",
+     "homes": 2888
+    },
+    {
+     "name": "Springfield",
+     "file": "springfield.json",
+     "homes": 2
+    },
+    {
+     "name": "Vernon",
+     "file": "vernon.json",
+     "homes": 7
+    },
+    {
+     "name": "Youngstown",
+     "file": "youngstown.json",
+     "homes": 1099
+    }
+   ],
+   "homes": 84264,
+   "with_size": 0.998,
+   "with_sale": 0.1,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Bay County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Becker",
    "slug": "becker",
    "state": "MN",
@@ -1114,6 +1183,160 @@
    ]
   },
   {
+   "name": "Brevard",
+   "slug": "brevard-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Barefoot Bay",
+     "file": "barefoot-bay.json",
+     "homes": 4
+    },
+    {
+     "name": "Cape Canaveral",
+     "file": "cape-canaveral.json",
+     "homes": 6508
+    },
+    {
+     "name": "Cocoa",
+     "file": "cocoa.json",
+     "homes": 23469
+    },
+    {
+     "name": "Cocoa Beach",
+     "file": "cocoa-beach.json",
+     "homes": 9595
+    },
+    {
+     "name": "Grant Valkaria",
+     "file": "grant-valkaria.json",
+     "homes": 2482
+    },
+    {
+     "name": "Indialantic",
+     "file": "indialantic.json",
+     "homes": 4806
+    },
+    {
+     "name": "Indian Harbour Beach",
+     "file": "indian-harbour-beach.json",
+     "homes": 4208
+    },
+    {
+     "name": "Malabar",
+     "file": "malabar.json",
+     "homes": 1152
+    },
+    {
+     "name": "Melbourne (32901)",
+     "file": "melbourne-32901.json",
+     "homes": 7817
+    },
+    {
+     "name": "Melbourne (32903)",
+     "file": "melbourne-32903.json",
+     "homes": 1760
+    },
+    {
+     "name": "Melbourne (32904)",
+     "file": "melbourne-32904.json",
+     "homes": 3068
+    },
+    {
+     "name": "Melbourne (32934)",
+     "file": "melbourne-32934.json",
+     "homes": 5990
+    },
+    {
+     "name": "Melbourne (32935)",
+     "file": "melbourne-32935.json",
+     "homes": 14517
+    },
+    {
+     "name": "Melbourne (32937)",
+     "file": "melbourne-32937.json",
+     "homes": 25
+    },
+    {
+     "name": "Melbourne (32940)",
+     "file": "melbourne-32940.json",
+     "homes": 21754
+    },
+    {
+     "name": "Melbourne Beach",
+     "file": "melbourne-beach.json",
+     "homes": 6186
+    },
+    {
+     "name": "Merritt Island",
+     "file": "merritt-island.json",
+     "homes": 17867
+    },
+    {
+     "name": "Micco",
+     "file": "micco.json",
+     "homes": 1489
+    },
+    {
+     "name": "Mims",
+     "file": "mims.json",
+     "homes": 3625
+    },
+    {
+     "name": "Palm Bay (32905)",
+     "file": "palm-bay-32905.json",
+     "homes": 8465
+    },
+    {
+     "name": "Palm Bay (32907)",
+     "file": "palm-bay-32907.json",
+     "homes": 19144
+    },
+    {
+     "name": "Palm Bay (32908)",
+     "file": "palm-bay-32908.json",
+     "homes": 8006
+    },
+    {
+     "name": "Palm Bay (32909)",
+     "file": "palm-bay-32909.json",
+     "homes": 18927
+    },
+    {
+     "name": "Palm Shores",
+     "file": "palm-shores.json",
+     "homes": 359
+    },
+    {
+     "name": "Rockledge",
+     "file": "rockledge.json",
+     "homes": 15424
+    },
+    {
+     "name": "Satellite Beach",
+     "file": "satellite-beach.json",
+     "homes": 8009
+    },
+    {
+     "name": "Titusville",
+     "file": "titusville.json",
+     "homes": 24092
+    },
+    {
+     "name": "West Melbourne",
+     "file": "west-melbourne.json",
+     "homes": 8974
+    }
+   ],
+   "homes": 249136,
+   "with_size": 0.994,
+   "with_sale": 0.081,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Brevard County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Bristol",
    "slug": "bristol-ma",
    "state": "MA",
@@ -1240,6 +1463,230 @@
    "except": [
     "Dighton"
    ]
+  },
+  {
+   "name": "Broward",
+   "slug": "broward-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Coconut Creek",
+     "file": "coconut-creek.json",
+     "homes": 12361
+    },
+    {
+     "name": "Cooper City",
+     "file": "cooper-city.json",
+     "homes": 10783
+    },
+    {
+     "name": "Coral Springs",
+     "file": "coral-springs.json",
+     "homes": 29986
+    },
+    {
+     "name": "Dania Beach",
+     "file": "dania-beach.json",
+     "homes": 5722
+    },
+    {
+     "name": "Davie",
+     "file": "davie.json",
+     "homes": 20774
+    },
+    {
+     "name": "Deerfield Beach",
+     "file": "deerfield-beach.json",
+     "homes": 24211
+    },
+    {
+     "name": "Fort Lauderdale",
+     "file": "fort-lauderdale.json",
+     "homes": 34989
+    },
+    {
+     "name": "Hallandale Beach",
+     "file": "hallandale-beach.json",
+     "homes": 2970
+    },
+    {
+     "name": "Hillsboro Beach",
+     "file": "hillsboro-beach.json",
+     "homes": 40
+    },
+    {
+     "name": "Hollywood",
+     "file": "hollywood.json",
+     "homes": 31512
+    },
+    {
+     "name": "Lauderdale By The Sea",
+     "file": "lauderdale-by-the-sea.json",
+     "homes": 903
+    },
+    {
+     "name": "Lauderdale Lakes",
+     "file": "lauderdale-lakes.json",
+     "homes": 4739
+    },
+    {
+     "name": "Lauderhill",
+     "file": "lauderhill.json",
+     "homes": 11894
+    },
+    {
+     "name": "Lazy Lake",
+     "file": "lazy-lake.json",
+     "homes": 11
+    },
+    {
+     "name": "Lighthouse Point",
+     "file": "lighthouse-point.json",
+     "homes": 3415
+    },
+    {
+     "name": "Margate",
+     "file": "margate.json",
+     "homes": 13354
+    },
+    {
+     "name": "Miramar",
+     "file": "miramar.json",
+     "homes": 32983
+    },
+    {
+     "name": "North Lauderdale",
+     "file": "north-lauderdale.json",
+     "homes": 9331
+    },
+    {
+     "name": "Oakland Park",
+     "file": "oakland-park.json",
+     "homes": 9253
+    },
+    {
+     "name": "Parkland",
+     "file": "parkland.json",
+     "homes": 11464
+    },
+    {
+     "name": "Pembroke Park",
+     "file": "pembroke-park.json",
+     "homes": 234
+    },
+    {
+     "name": "Pembroke Pines (33019)",
+     "file": "pembroke-pines-33019.json",
+     "homes": 7
+    },
+    {
+     "name": "Pembroke Pines (33020)",
+     "file": "pembroke-pines-33020.json",
+     "homes": 6
+    },
+    {
+     "name": "Pembroke Pines (33023)",
+     "file": "pembroke-pines-33023.json",
+     "homes": 1854
+    },
+    {
+     "name": "Pembroke Pines (33024)",
+     "file": "pembroke-pines-33024.json",
+     "homes": 7794
+    },
+    {
+     "name": "Pembroke Pines (33025)",
+     "file": "pembroke-pines-33025.json",
+     "homes": 4502
+    },
+    {
+     "name": "Pembroke Pines (33026)",
+     "file": "pembroke-pines-33026.json",
+     "homes": 6329
+    },
+    {
+     "name": "Pembroke Pines (33027)",
+     "file": "pembroke-pines-33027.json",
+     "homes": 3734
+    },
+    {
+     "name": "Pembroke Pines (33028)",
+     "file": "pembroke-pines-33028.json",
+     "homes": 7685
+    },
+    {
+     "name": "Pembroke Pines (33029)",
+     "file": "pembroke-pines-33029.json",
+     "homes": 8597
+    },
+    {
+     "name": "Pembroke Pines (33331)",
+     "file": "pembroke-pines-33331.json",
+     "homes": 227
+    },
+    {
+     "name": "Pembroke Pines (33332)",
+     "file": "pembroke-pines-33332.json",
+     "homes": 619
+    },
+    {
+     "name": "Plantation",
+     "file": "plantation.json",
+     "homes": 23254
+    },
+    {
+     "name": "Pompano Beach",
+     "file": "pompano-beach.json",
+     "homes": 18620
+    },
+    {
+     "name": "Sea Ranch Lakes",
+     "file": "sea-ranch-lakes.json",
+     "homes": 200
+    },
+    {
+     "name": "Southwest Ranches",
+     "file": "southwest-ranches.json",
+     "homes": 2095
+    },
+    {
+     "name": "Sunrise",
+     "file": "sunrise.json",
+     "homes": 20620
+    },
+    {
+     "name": "Tamarac",
+     "file": "tamarac.json",
+     "homes": 21193
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 3236
+    },
+    {
+     "name": "West Park",
+     "file": "west-park.json",
+     "homes": 4105
+    },
+    {
+     "name": "Weston",
+     "file": "weston.json",
+     "homes": 18090
+    },
+    {
+     "name": "Wilton Manors",
+     "file": "wilton-manors.json",
+     "homes": 3022
+    }
+   ],
+   "homes": 427180,
+   "with_size": 0.999,
+   "with_sale": 0.064,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Broward County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Brown",
@@ -1693,6 +2140,75 @@
    "source": "Carver County, via the State of Minnesota's parcel data"
   },
   {
+   "name": "Citrus",
+   "slug": "citrus-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Beverly Hills",
+     "file": "beverly-hills.json",
+     "homes": 9719
+    },
+    {
+     "name": "Brooksville",
+     "file": "brooksville.json",
+     "homes": 3
+    },
+    {
+     "name": "Crystal River",
+     "file": "crystal-river.json",
+     "homes": 6833
+    },
+    {
+     "name": "Dunnellon",
+     "file": "dunnellon.json",
+     "homes": 9666
+    },
+    {
+     "name": "Floral City",
+     "file": "floral-city.json",
+     "homes": 2397
+    },
+    {
+     "name": "Hernando",
+     "file": "hernando.json",
+     "homes": 6745
+    },
+    {
+     "name": "Holder",
+     "file": "holder.json",
+     "homes": 33
+    },
+    {
+     "name": "Homosassa",
+     "file": "homosassa.json",
+     "homes": 10012
+    },
+    {
+     "name": "Inglis",
+     "file": "inglis.json",
+     "homes": 89
+    },
+    {
+     "name": "Inverness",
+     "file": "inverness.json",
+     "homes": 14197
+    },
+    {
+     "name": "Lecanto",
+     "file": "lecanto.json",
+     "homes": 3424
+    }
+   ],
+   "homes": 63137,
+   "with_size": 1.0,
+   "with_sale": 0.092,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Citrus County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Clark",
    "slug": "clark-oh",
    "state": "OH",
@@ -1793,6 +2309,80 @@
    "with_sale": 0.87,
    "carried_into": 2026,
    "source": "Clark County Auditor"
+  },
+  {
+   "name": "Clay",
+   "slug": "clay-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Clay Hill",
+     "file": "clay-hill.json",
+     "homes": 305
+    },
+    {
+     "name": "Fleming Island",
+     "file": "fleming-island.json",
+     "homes": 10428
+    },
+    {
+     "name": "Florahome",
+     "file": "florahome.json",
+     "homes": 5
+    },
+    {
+     "name": "Green Cove Springs",
+     "file": "green-cove-springs.json",
+     "homes": 12807
+    },
+    {
+     "name": "Jacksonville",
+     "file": "jacksonville.json",
+     "homes": 2
+    },
+    {
+     "name": "Keystone Heights",
+     "file": "keystone-heights.json",
+     "homes": 3173
+    },
+    {
+     "name": "Lawtey",
+     "file": "lawtey.json",
+     "homes": 14
+    },
+    {
+     "name": "Maxville",
+     "file": "maxville.json",
+     "homes": 53
+    },
+    {
+     "name": "Melrose",
+     "file": "melrose.json",
+     "homes": 389
+    },
+    {
+     "name": "Middleburg",
+     "file": "middleburg.json",
+     "homes": 17749
+    },
+    {
+     "name": "Orange Park",
+     "file": "orange-park.json",
+     "homes": 26521
+    },
+    {
+     "name": "Starke",
+     "file": "starke.json",
+     "homes": 220
+    }
+   ],
+   "homes": 71673,
+   "with_size": 1.0,
+   "with_sale": 0.079,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Clay County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Clay",
@@ -2035,6 +2625,150 @@
    "source": "Clinton County Auditor"
   },
   {
+   "name": "Collier",
+   "slug": "collier-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Chokoloskee",
+     "file": "chokoloskee.json",
+     "homes": 113
+    },
+    {
+     "name": "Everglades City",
+     "file": "everglades-city.json",
+     "homes": 167
+    },
+    {
+     "name": "Golden Gate City",
+     "file": "golden-gate-city.json",
+     "homes": 4330
+    },
+    {
+     "name": "Goodland",
+     "file": "goodland.json",
+     "homes": 153
+    },
+    {
+     "name": "Immokalee",
+     "file": "immokalee.json",
+     "homes": 2868
+    },
+    {
+     "name": "Marco Island",
+     "file": "marco-island.json",
+     "homes": 7831
+    },
+    {
+     "name": "Naples",
+     "file": "naples.json",
+     "homes": 7
+    },
+    {
+     "name": "Naples (34102)",
+     "file": "naples-34102.json",
+     "homes": 4515
+    },
+    {
+     "name": "Naples (34103)",
+     "file": "naples-34103.json",
+     "homes": 3388
+    },
+    {
+     "name": "Naples (34104)",
+     "file": "naples-34104.json",
+     "homes": 5878
+    },
+    {
+     "name": "Naples (34105)",
+     "file": "naples-34105.json",
+     "homes": 4850
+    },
+    {
+     "name": "Naples (34108)",
+     "file": "naples-34108.json",
+     "homes": 5297
+    },
+    {
+     "name": "Naples (34109)",
+     "file": "naples-34109.json",
+     "homes": 6572
+    },
+    {
+     "name": "Naples (34110)",
+     "file": "naples-34110.json",
+     "homes": 6797
+    },
+    {
+     "name": "Naples (34112)",
+     "file": "naples-34112.json",
+     "homes": 7383
+    },
+    {
+     "name": "Naples (34113)",
+     "file": "naples-34113.json",
+     "homes": 8600
+    },
+    {
+     "name": "Naples (34114)",
+     "file": "naples-34114.json",
+     "homes": 10812
+    },
+    {
+     "name": "Naples (34116)",
+     "file": "naples-34116.json",
+     "homes": 1385
+    },
+    {
+     "name": "Naples (34117)",
+     "file": "naples-34117.json",
+     "homes": 5945
+    },
+    {
+     "name": "Naples (34119)",
+     "file": "naples-34119.json",
+     "homes": 12864
+    },
+    {
+     "name": "Naples (34120)",
+     "file": "naples-34120.json",
+     "homes": 18848
+    },
+    {
+     "name": "Naples (34134)",
+     "file": "naples-34134.json",
+     "homes": 799
+    },
+    {
+     "name": "Naples (34137)",
+     "file": "naples-34137.json",
+     "homes": 15
+    },
+    {
+     "name": "Naples (34139)",
+     "file": "naples-34139.json",
+     "homes": 10
+    },
+    {
+     "name": "Naples (34141)",
+     "file": "naples-34141.json",
+     "homes": 19
+    },
+    {
+     "name": "Naples (34142)",
+     "file": "naples-34142.json",
+     "homes": 4745
+    }
+   ],
+   "homes": 124322,
+   "with_size": 0.999,
+   "with_sale": 0.076,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Collier County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Collin",
    "slug": "collin-tx",
    "state": "TX",
@@ -2247,6 +2981,50 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Collin Central Appraisal District"
+  },
+  {
+   "name": "Columbia",
+   "slug": "columbia-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Fort White",
+     "file": "fort-white.json",
+     "homes": 1560
+    },
+    {
+     "name": "High Springs",
+     "file": "high-springs.json",
+     "homes": 175
+    },
+    {
+     "name": "Lake City",
+     "file": "lake-city.json",
+     "homes": 12047
+    },
+    {
+     "name": "Lulu",
+     "file": "lulu.json",
+     "homes": 55
+    },
+    {
+     "name": "Wellborn",
+     "file": "wellborn.json",
+     "homes": 20
+    },
+    {
+     "name": "White Springs",
+     "file": "white-springs.json",
+     "homes": 86
+    }
+   ],
+   "homes": 13960,
+   "with_size": 0.999,
+   "with_sale": 0.051,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Columbia County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Connecticut",
@@ -4222,6 +5000,30 @@
    "source": "Dallas Central Appraisal District"
   },
   {
+   "name": "DeSoto",
+   "slug": "desoto-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Arcadia",
+     "file": "arcadia.json",
+     "homes": 5443
+    },
+    {
+     "name": "Lake Suzy",
+     "file": "lake-suzy.json",
+     "homes": 1066
+    }
+   ],
+   "homes": 6540,
+   "with_size": 0.995,
+   "with_sale": 0.058,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "DeSoto County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Delaware",
    "slug": "delaware-oh",
    "state": "OH",
@@ -4339,6 +5141,35 @@
    "size_note": "Delaware County values here are the county's proposed 2026 values until its final 2026 roll is posted. Check the number against the county's notice."
   },
   {
+   "name": "Dixie",
+   "slug": "dixie-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Cross City",
+     "file": "cross-city.json",
+     "homes": 1
+    },
+    {
+     "name": "Horseshoe Beach",
+     "file": "horseshoe-beach.json",
+     "homes": 121
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 2599
+    }
+   ],
+   "homes": 2748,
+   "with_size": 0.99,
+   "with_sale": 0.058,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Dixie County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Dukes",
    "slug": "dukes-ma",
    "state": "MA",
@@ -4390,6 +5221,210 @@
    "with_size": 0.991,
    "with_sale": 0.479,
    "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
+  },
+  {
+   "name": "Duval",
+   "slug": "duval-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "55",
+     "file": "55.json",
+     "homes": 1
+    },
+    {
+     "name": "Atlantic Beach",
+     "file": "atlantic-beach.json",
+     "homes": 5117
+    },
+    {
+     "name": "Baldwin",
+     "file": "baldwin.json",
+     "homes": 423
+    },
+    {
+     "name": "Jacksonville (32081)",
+     "file": "jacksonville-32081.json",
+     "homes": 943
+    },
+    {
+     "name": "Jacksonville (32202)",
+     "file": "jacksonville-32202.json",
+     "homes": 878
+    },
+    {
+     "name": "Jacksonville (32204)",
+     "file": "jacksonville-32204.json",
+     "homes": 1758
+    },
+    {
+     "name": "Jacksonville (32205)",
+     "file": "jacksonville-32205.json",
+     "homes": 10242
+    },
+    {
+     "name": "Jacksonville (32206)",
+     "file": "jacksonville-32206.json",
+     "homes": 5804
+    },
+    {
+     "name": "Jacksonville (32207)",
+     "file": "jacksonville-32207.json",
+     "homes": 11362
+    },
+    {
+     "name": "Jacksonville (32208)",
+     "file": "jacksonville-32208.json",
+     "homes": 12431
+    },
+    {
+     "name": "Jacksonville (32209)",
+     "file": "jacksonville-32209.json",
+     "homes": 12768
+    },
+    {
+     "name": "Jacksonville (32210)",
+     "file": "jacksonville-32210.json",
+     "homes": 19854
+    },
+    {
+     "name": "Jacksonville (32211)",
+     "file": "jacksonville-32211.json",
+     "homes": 10105
+    },
+    {
+     "name": "Jacksonville (32216)",
+     "file": "jacksonville-32216.json",
+     "homes": 12202
+    },
+    {
+     "name": "Jacksonville (32217)",
+     "file": "jacksonville-32217.json",
+     "homes": 6807
+    },
+    {
+     "name": "Jacksonville (32218)",
+     "file": "jacksonville-32218.json",
+     "homes": 23716
+    },
+    {
+     "name": "Jacksonville (32219)",
+     "file": "jacksonville-32219.json",
+     "homes": 6268
+    },
+    {
+     "name": "Jacksonville (32220)",
+     "file": "jacksonville-32220.json",
+     "homes": 3878
+    },
+    {
+     "name": "Jacksonville (32221)",
+     "file": "jacksonville-32221.json",
+     "homes": 10486
+    },
+    {
+     "name": "Jacksonville (32222)",
+     "file": "jacksonville-32222.json",
+     "homes": 6132
+    },
+    {
+     "name": "Jacksonville (32223)",
+     "file": "jacksonville-32223.json",
+     "homes": 9650
+    },
+    {
+     "name": "Jacksonville (32224)",
+     "file": "jacksonville-32224.json",
+     "homes": 12304
+    },
+    {
+     "name": "Jacksonville (32225)",
+     "file": "jacksonville-32225.json",
+     "homes": 18852
+    },
+    {
+     "name": "Jacksonville (32226)",
+     "file": "jacksonville-32226.json",
+     "homes": 7260
+    },
+    {
+     "name": "Jacksonville (32233)",
+     "file": "jacksonville-32233.json",
+     "homes": 2415
+    },
+    {
+     "name": "Jacksonville (32234)",
+     "file": "jacksonville-32234.json",
+     "homes": 1263
+    },
+    {
+     "name": "Jacksonville (32244)",
+     "file": "jacksonville-32244.json",
+     "homes": 18769
+    },
+    {
+     "name": "Jacksonville (32246)",
+     "file": "jacksonville-32246.json",
+     "homes": 17054
+    },
+    {
+     "name": "Jacksonville (32250)",
+     "file": "jacksonville-32250.json",
+     "homes": 1301
+    },
+    {
+     "name": "Jacksonville (32254)",
+     "file": "jacksonville-32254.json",
+     "homes": 5550
+    },
+    {
+     "name": "Jacksonville (32256)",
+     "file": "jacksonville-32256.json",
+     "homes": 16196
+    },
+    {
+     "name": "Jacksonville (32257)",
+     "file": "jacksonville-32257.json",
+     "homes": 12928
+    },
+    {
+     "name": "Jacksonville (32258)",
+     "file": "jacksonville-32258.json",
+     "homes": 12682
+    },
+    {
+     "name": "Jacksonville (32259)",
+     "file": "jacksonville-32259.json",
+     "homes": 678
+    },
+    {
+     "name": "Jacksonville (32277)",
+     "file": "jacksonville-32277.json",
+     "homes": 8541
+    },
+    {
+     "name": "Jacksonville Beach",
+     "file": "jacksonville-beach.json",
+     "homes": 10094
+    },
+    {
+     "name": "Neptune Beach",
+     "file": "neptune-beach.json",
+     "homes": 2333
+    },
+    {
+     "name": "Ponte Vedra",
+     "file": "ponte-vedra.json",
+     "homes": 43
+    }
+   ],
+   "homes": 319093,
+   "with_size": 1.0,
+   "with_sale": 0.073,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Duval County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Erie",
@@ -4877,6 +5912,55 @@
    "pay_year": 2026,
    "carried_into": 2026,
    "source": "Fayette County Auditor"
+  },
+  {
+   "name": "Flagler",
+   "slug": "flagler-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Bunnell",
+     "file": "bunnell.json",
+     "homes": 1934
+    },
+    {
+     "name": "Flagler Beach",
+     "file": "flagler-beach.json",
+     "homes": 3690
+    },
+    {
+     "name": "Hastings",
+     "file": "hastings.json",
+     "homes": 1
+    },
+    {
+     "name": "Ormond Beach",
+     "file": "ormond-beach.json",
+     "homes": 2245
+    },
+    {
+     "name": "Palm Coast (32137)",
+     "file": "palm-coast-32137.json",
+     "homes": 23807
+    },
+    {
+     "name": "Palm Coast (32164)",
+     "file": "palm-coast-32164.json",
+     "homes": 23585
+    },
+    {
+     "name": "Pierson",
+     "file": "pierson.json",
+     "homes": 12
+    }
+   ],
+   "homes": 55303,
+   "with_size": 0.999,
+   "with_sale": 0.108,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Flagler County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Franklin",
@@ -5367,6 +6451,138 @@
    "source": "Fulton County Auditor"
   },
   {
+   "name": "Gadsden",
+   "slug": "gadsden-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Chattahoochee",
+     "file": "chattahoochee.json",
+     "homes": 663
+    },
+    {
+     "name": "County",
+     "file": "county.json",
+     "homes": 5427
+    },
+    {
+     "name": "Greensboro",
+     "file": "greensboro.json",
+     "homes": 138
+    },
+    {
+     "name": "Gretna",
+     "file": "gretna.json",
+     "homes": 272
+    },
+    {
+     "name": "Havana",
+     "file": "havana.json",
+     "homes": 699
+    },
+    {
+     "name": "Midway",
+     "file": "midway.json",
+     "homes": 1070
+    },
+    {
+     "name": "Quincy",
+     "file": "quincy.json",
+     "homes": 2457
+    }
+   ],
+   "homes": 10736,
+   "with_size": 0.999,
+   "with_sale": 0.039,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Gadsden County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Gilchrist",
+   "slug": "gilchrist-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Bell",
+     "file": "bell.json",
+     "homes": 696
+    },
+    {
+     "name": "Branford",
+     "file": "branford.json",
+     "homes": 237
+    },
+    {
+     "name": "Fanning Springs",
+     "file": "fanning-springs.json",
+     "homes": 185
+    },
+    {
+     "name": "High Springs",
+     "file": "high-springs.json",
+     "homes": 435
+    },
+    {
+     "name": "Newberry",
+     "file": "newberry.json",
+     "homes": 87
+    },
+    {
+     "name": "Trenton",
+     "file": "trenton.json",
+     "homes": 1316
+    }
+   ],
+   "homes": 2968,
+   "with_size": 0.996,
+   "with_sale": 0.08,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Gilchrist County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Glades",
+   "slug": "glades-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Labelle",
+     "file": "labelle.json",
+     "homes": 683
+    },
+    {
+     "name": "Moore Haven",
+     "file": "moore-haven.json",
+     "homes": 950
+    },
+    {
+     "name": "Okeechobee",
+     "file": "okeechobee.json",
+     "homes": 515
+    },
+    {
+     "name": "Palmdale",
+     "file": "palmdale.json",
+     "homes": 28
+    },
+    {
+     "name": "Venus",
+     "file": "venus.json",
+     "homes": 9
+    }
+   ],
+   "homes": 2208,
+   "with_size": 0.99,
+   "with_sale": 0.059,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Glades County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Goodhue",
    "slug": "goodhue",
    "state": "MN",
@@ -5570,6 +6786,30 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Greene County Auditor"
+  },
+  {
+   "name": "Gulf",
+   "slug": "gulf-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Port St Joe",
+     "file": "port-st-joe.json",
+     "homes": 5978
+    },
+    {
+     "name": "Wewahitchka",
+     "file": "wewahitchka.json",
+     "homes": 1747
+    }
+   ],
+   "homes": 7747,
+   "with_size": 0.997,
+   "with_sale": 0.098,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Gulf County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Hamilton",
@@ -6390,7 +7630,7 @@
     {
      "name": "Bowling Green",
      "file": "bowling-green.json",
-     "homes": 929
+     "homes": 931
     },
     {
      "name": "Ona",
@@ -6400,17 +7640,17 @@
     {
      "name": "Wauchula",
      "file": "wauchula.json",
-     "homes": 2733
+     "homes": 2728
     },
     {
      "name": "Zolfo Springs",
      "file": "zolfo-springs.json",
-     "homes": 689
+     "homes": 688
     }
    ],
-   "homes": 4458,
+   "homes": 4454,
    "with_size": 1.0,
-   "with_sale": 0.042,
+   "with_sale": 0.047,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -6548,6 +7788,1070 @@
    "source": "Hardin County Auditor"
   },
   {
+   "name": "Harris",
+   "slug": "harris-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "901",
+     "file": "901.json",
+     "homes": 1
+    },
+    {
+     "name": "A",
+     "file": "a.json",
+     "homes": 1
+    },
+    {
+     "name": "Baytown",
+     "file": "baytown.json",
+     "homes": 24555
+    },
+    {
+     "name": "Baytwon",
+     "file": "baytwon.json",
+     "homes": 47
+    },
+    {
+     "name": "Bellaire",
+     "file": "bellaire.json",
+     "homes": 5985
+    },
+    {
+     "name": "Brookshire",
+     "file": "brookshire.json",
+     "homes": 1
+    },
+    {
+     "name": "Channelview",
+     "file": "channelview.json",
+     "homes": 6738
+    },
+    {
+     "name": "Collegeport",
+     "file": "collegeport.json",
+     "homes": 1
+    },
+    {
+     "name": "Crosby",
+     "file": "crosby.json",
+     "homes": 11789
+    },
+    {
+     "name": "Cypres",
+     "file": "cypres.json",
+     "homes": 2
+    },
+    {
+     "name": "Cypress",
+     "file": "cypress.json",
+     "homes": 3
+    },
+    {
+     "name": "Cypress (77065)",
+     "file": "cypress-77065.json",
+     "homes": 3
+    },
+    {
+     "name": "Cypress (77070)",
+     "file": "cypress-77070.json",
+     "homes": 14
+    },
+    {
+     "name": "Cypress (77377)",
+     "file": "cypress-77377.json",
+     "homes": 9
+    },
+    {
+     "name": "Cypress (77379)",
+     "file": "cypress-77379.json",
+     "homes": 7
+    },
+    {
+     "name": "Cypress (77429)",
+     "file": "cypress-77429.json",
+     "homes": 27593
+    },
+    {
+     "name": "Cypress (77433)",
+     "file": "cypress-77433.json",
+     "homes": 41156
+    },
+    {
+     "name": "Cypress (77447)",
+     "file": "cypress-77447.json",
+     "homes": 7
+    },
+    {
+     "name": "Cypress (77493)",
+     "file": "cypress-77493.json",
+     "homes": 11
+    },
+    {
+     "name": "Cypress`",
+     "file": "cypress.json",
+     "homes": 17
+    },
+    {
+     "name": "Cyress",
+     "file": "cyress.json",
+     "homes": 25
+    },
+    {
+     "name": "Dayton",
+     "file": "dayton.json",
+     "homes": 5
+    },
+    {
+     "name": "Deer Park",
+     "file": "deer-park.json",
+     "homes": 9860
+    },
+    {
+     "name": "El Lago",
+     "file": "el-lago.json",
+     "homes": 10
+    },
+    {
+     "name": "Friendswood",
+     "file": "friendswood.json",
+     "homes": 7179
+    },
+    {
+     "name": "Galena Park",
+     "file": "galena-park.json",
+     "homes": 2378
+    },
+    {
+     "name": "Hempstead",
+     "file": "hempstead.json",
+     "homes": 2
+    },
+    {
+     "name": "Highlands",
+     "file": "highlands.json",
+     "homes": 2807
+    },
+    {
+     "name": "Hockely",
+     "file": "hockely.json",
+     "homes": 10
+    },
+    {
+     "name": "Hockley",
+     "file": "hockley.json",
+     "homes": 10346
+    },
+    {
+     "name": "Hoston",
+     "file": "hoston.json",
+     "homes": 4
+    },
+    {
+     "name": "Houiston",
+     "file": "houiston.json",
+     "homes": 3
+    },
+    {
+     "name": "Houson",
+     "file": "houson.json",
+     "homes": 6
+    },
+    {
+     "name": "Housotn",
+     "file": "housotn.json",
+     "homes": 1
+    },
+    {
+     "name": "Houstn",
+     "file": "houstn.json",
+     "homes": 2
+    },
+    {
+     "name": "Houston",
+     "file": "houston.json",
+     "homes": 6
+    },
+    {
+     "name": "Houston (77002)",
+     "file": "houston-77002.json",
+     "homes": 88
+    },
+    {
+     "name": "Houston (77003)",
+     "file": "houston-77003.json",
+     "homes": 3202
+    },
+    {
+     "name": "Houston (77004)",
+     "file": "houston-77004.json",
+     "homes": 6407
+    },
+    {
+     "name": "Houston (77005)",
+     "file": "houston-77005.json",
+     "homes": 7039
+    },
+    {
+     "name": "Houston (77006)",
+     "file": "houston-77006.json",
+     "homes": 4328
+    },
+    {
+     "name": "Houston (77007)",
+     "file": "houston-77007.json",
+     "homes": 13206
+    },
+    {
+     "name": "Houston (77008)",
+     "file": "houston-77008.json",
+     "homes": 12746
+    },
+    {
+     "name": "Houston (77009)",
+     "file": "houston-77009.json",
+     "homes": 10103
+    },
+    {
+     "name": "Houston (77011)",
+     "file": "houston-77011.json",
+     "homes": 2960
+    },
+    {
+     "name": "Houston (77012)",
+     "file": "houston-77012.json",
+     "homes": 2851
+    },
+    {
+     "name": "Houston (77013)",
+     "file": "houston-77013.json",
+     "homes": 2520
+    },
+    {
+     "name": "Houston (77014)",
+     "file": "houston-77014.json",
+     "homes": 6399
+    },
+    {
+     "name": "Houston (77015)",
+     "file": "houston-77015.json",
+     "homes": 10065
+    },
+    {
+     "name": "Houston (77016)",
+     "file": "houston-77016.json",
+     "homes": 10063
+    },
+    {
+     "name": "Houston (77017)",
+     "file": "houston-77017.json",
+     "homes": 5948
+    },
+    {
+     "name": "Houston (77018)",
+     "file": "houston-77018.json",
+     "homes": 10812
+    },
+    {
+     "name": "Houston (77019)",
+     "file": "houston-77019.json",
+     "homes": 4855
+    },
+    {
+     "name": "Houston (77020)",
+     "file": "houston-77020.json",
+     "homes": 6389
+    },
+    {
+     "name": "Houston (77021)",
+     "file": "houston-77021.json",
+     "homes": 7320
+    },
+    {
+     "name": "Houston (77022)",
+     "file": "houston-77022.json",
+     "homes": 6053
+    },
+    {
+     "name": "Houston (77023)",
+     "file": "houston-77023.json",
+     "homes": 4943
+    },
+    {
+     "name": "Houston (77024)",
+     "file": "houston-77024.json",
+     "homes": 9179
+    },
+    {
+     "name": "Houston (77025)",
+     "file": "houston-77025.json",
+     "homes": 6430
+    },
+    {
+     "name": "Houston (77026)",
+     "file": "houston-77026.json",
+     "homes": 5597
+    },
+    {
+     "name": "Houston (77027)",
+     "file": "houston-77027.json",
+     "homes": 2483
+    },
+    {
+     "name": "Houston (77028)",
+     "file": "houston-77028.json",
+     "homes": 6096
+    },
+    {
+     "name": "Houston (77029)",
+     "file": "houston-77029.json",
+     "homes": 5093
+    },
+    {
+     "name": "Houston (77030)",
+     "file": "houston-77030.json",
+     "homes": 1580
+    },
+    {
+     "name": "Houston (77031)",
+     "file": "houston-77031.json",
+     "homes": 2870
+    },
+    {
+     "name": "Houston (77032)",
+     "file": "houston-77032.json",
+     "homes": 1577
+    },
+    {
+     "name": "Houston (77033)",
+     "file": "houston-77033.json",
+     "homes": 8737
+    },
+    {
+     "name": "Houston (77034)",
+     "file": "houston-77034.json",
+     "homes": 7021
+    },
+    {
+     "name": "Houston (77035)",
+     "file": "houston-77035.json",
+     "homes": 6996
+    },
+    {
+     "name": "Houston (77036)",
+     "file": "houston-77036.json",
+     "homes": 5035
+    },
+    {
+     "name": "Houston (77037)",
+     "file": "houston-77037.json",
+     "homes": 3270
+    },
+    {
+     "name": "Houston (77038)",
+     "file": "houston-77038.json",
+     "homes": 5623
+    },
+    {
+     "name": "Houston (77039)",
+     "file": "houston-77039.json",
+     "homes": 4941
+    },
+    {
+     "name": "Houston (77040)",
+     "file": "houston-77040.json",
+     "homes": 9538
+    },
+    {
+     "name": "Houston (77041)",
+     "file": "houston-77041.json",
+     "homes": 9649
+    },
+    {
+     "name": "Houston (77042)",
+     "file": "houston-77042.json",
+     "homes": 4091
+    },
+    {
+     "name": "Houston (77043)",
+     "file": "houston-77043.json",
+     "homes": 6656
+    },
+    {
+     "name": "Houston (77044)",
+     "file": "houston-77044.json",
+     "homes": 15501
+    },
+    {
+     "name": "Houston (77045)",
+     "file": "houston-77045.json",
+     "homes": 9171
+    },
+    {
+     "name": "Houston (77047)",
+     "file": "houston-77047.json",
+     "homes": 10421
+    },
+    {
+     "name": "Houston (77048)",
+     "file": "houston-77048.json",
+     "homes": 6687
+    },
+    {
+     "name": "Houston (77049)",
+     "file": "houston-77049.json",
+     "homes": 9221
+    },
+    {
+     "name": "Houston (77050)",
+     "file": "houston-77050.json",
+     "homes": 862
+    },
+    {
+     "name": "Houston (77051)",
+     "file": "houston-77051.json",
+     "homes": 5469
+    },
+    {
+     "name": "Houston (77053)",
+     "file": "houston-77053.json",
+     "homes": 3644
+    },
+    {
+     "name": "Houston (77054)",
+     "file": "houston-77054.json",
+     "homes": 872
+    },
+    {
+     "name": "Houston (77055)",
+     "file": "houston-77055.json",
+     "homes": 9609
+    },
+    {
+     "name": "Houston (77056)",
+     "file": "houston-77056.json",
+     "homes": 3323
+    },
+    {
+     "name": "Houston (77057)",
+     "file": "houston-77057.json",
+     "homes": 4488
+    },
+    {
+     "name": "Houston (77058)",
+     "file": "houston-77058.json",
+     "homes": 2702
+    },
+    {
+     "name": "Houston (77059)",
+     "file": "houston-77059.json",
+     "homes": 6462
+    },
+    {
+     "name": "Houston (77060)",
+     "file": "houston-77060.json",
+     "homes": 3430
+    },
+    {
+     "name": "Houston (77061)",
+     "file": "houston-77061.json",
+     "homes": 3440
+    },
+    {
+     "name": "Houston (77062)",
+     "file": "houston-77062.json",
+     "homes": 8107
+    },
+    {
+     "name": "Houston (77063)",
+     "file": "houston-77063.json",
+     "homes": 3530
+    },
+    {
+     "name": "Houston (77064)",
+     "file": "houston-77064.json",
+     "homes": 11239
+    },
+    {
+     "name": "Houston (77065)",
+     "file": "houston-77065.json",
+     "homes": 7766
+    },
+    {
+     "name": "Houston (77066)",
+     "file": "houston-77066.json",
+     "homes": 9464
+    },
+    {
+     "name": "Houston (77067)",
+     "file": "houston-77067.json",
+     "homes": 5584
+    },
+    {
+     "name": "Houston (77068)",
+     "file": "houston-77068.json",
+     "homes": 3628
+    },
+    {
+     "name": "Houston (77069)",
+     "file": "houston-77069.json",
+     "homes": 5102
+    },
+    {
+     "name": "Houston (77070)",
+     "file": "houston-77070.json",
+     "homes": 11832
+    },
+    {
+     "name": "Houston (77071)",
+     "file": "houston-77071.json",
+     "homes": 6023
+    },
+    {
+     "name": "Houston (77072)",
+     "file": "houston-77072.json",
+     "homes": 10925
+    },
+    {
+     "name": "Houston (77073)",
+     "file": "houston-77073.json",
+     "homes": 10726
+    },
+    {
+     "name": "Houston (77074)",
+     "file": "houston-77074.json",
+     "homes": 5299
+    },
+    {
+     "name": "Houston (77075)",
+     "file": "houston-77075.json",
+     "homes": 8737
+    },
+    {
+     "name": "Houston (77076)",
+     "file": "houston-77076.json",
+     "homes": 5958
+    },
+    {
+     "name": "Houston (77077)",
+     "file": "houston-77077.json",
+     "homes": 11249
+    },
+    {
+     "name": "Houston (77078)",
+     "file": "houston-77078.json",
+     "homes": 4112
+    },
+    {
+     "name": "Houston (77079)",
+     "file": "houston-77079.json",
+     "homes": 8236
+    },
+    {
+     "name": "Houston (77080)",
+     "file": "houston-77080.json",
+     "homes": 9251
+    },
+    {
+     "name": "Houston (77081)",
+     "file": "houston-77081.json",
+     "homes": 998
+    },
+    {
+     "name": "Houston (77082)",
+     "file": "houston-77082.json",
+     "homes": 10123
+    },
+    {
+     "name": "Houston (77083)",
+     "file": "houston-77083.json",
+     "homes": 9229
+    },
+    {
+     "name": "Houston (77084)",
+     "file": "houston-77084.json",
+     "homes": 26862
+    },
+    {
+     "name": "Houston (77085)",
+     "file": "houston-77085.json",
+     "homes": 4051
+    },
+    {
+     "name": "Houston (77086)",
+     "file": "houston-77086.json",
+     "homes": 5548
+    },
+    {
+     "name": "Houston (77087)",
+     "file": "houston-77087.json",
+     "homes": 7129
+    },
+    {
+     "name": "Houston (77088)",
+     "file": "houston-77088.json",
+     "homes": 14315
+    },
+    {
+     "name": "Houston (77089)",
+     "file": "houston-77089.json",
+     "homes": 14001
+    },
+    {
+     "name": "Houston (77090)",
+     "file": "houston-77090.json",
+     "homes": 5157
+    },
+    {
+     "name": "Houston (77091)",
+     "file": "houston-77091.json",
+     "homes": 7205
+    },
+    {
+     "name": "Houston (77092)",
+     "file": "houston-77092.json",
+     "homes": 5982
+    },
+    {
+     "name": "Houston (77093)",
+     "file": "houston-77093.json",
+     "homes": 8292
+    },
+    {
+     "name": "Houston (77094)",
+     "file": "houston-77094.json",
+     "homes": 3051
+    },
+    {
+     "name": "Houston (77095)",
+     "file": "houston-77095.json",
+     "homes": 19885
+    },
+    {
+     "name": "Houston (77096)",
+     "file": "houston-77096.json",
+     "homes": 7869
+    },
+    {
+     "name": "Houston (77098)",
+     "file": "houston-77098.json",
+     "homes": 2162
+    },
+    {
+     "name": "Houston (77099)",
+     "file": "houston-77099.json",
+     "homes": 7658
+    },
+    {
+     "name": "Houston (77338)",
+     "file": "houston-77338.json",
+     "homes": 32
+    },
+    {
+     "name": "Houston (77377)",
+     "file": "houston-77377.json",
+     "homes": 99
+    },
+    {
+     "name": "Houston (77379)",
+     "file": "houston-77379.json",
+     "homes": 11
+    },
+    {
+     "name": "Houston (77388)",
+     "file": "houston-77388.json",
+     "homes": 14
+    },
+    {
+     "name": "Houston (77396)",
+     "file": "houston-77396.json",
+     "homes": 69
+    },
+    {
+     "name": "Houston (77429)",
+     "file": "houston-77429.json",
+     "homes": 246
+    },
+    {
+     "name": "Houston (77433)",
+     "file": "houston-77433.json",
+     "homes": 117
+    },
+    {
+     "name": "Houston (77447)",
+     "file": "houston-77447.json",
+     "homes": 15
+    },
+    {
+     "name": "Houston (77449)",
+     "file": "houston-77449.json",
+     "homes": 463
+    },
+    {
+     "name": "Houston (77450)",
+     "file": "houston-77450.json",
+     "homes": 35
+    },
+    {
+     "name": "Houston (77477)",
+     "file": "houston-77477.json",
+     "homes": 55
+    },
+    {
+     "name": "Houston (77493)",
+     "file": "houston-77493.json",
+     "homes": 135
+    },
+    {
+     "name": "Houston (77502)",
+     "file": "houston-77502.json",
+     "homes": 21
+    },
+    {
+     "name": "Houston (77506)",
+     "file": "houston-77506.json",
+     "homes": 5
+    },
+    {
+     "name": "Houston (77530)",
+     "file": "houston-77530.json",
+     "homes": 19
+    },
+    {
+     "name": "Houston (77532)",
+     "file": "houston-77532.json",
+     "homes": 23
+    },
+    {
+     "name": "Houston (77536)",
+     "file": "houston-77536.json",
+     "homes": 10
+    },
+    {
+     "name": "Houston (77587)",
+     "file": "houston-77587.json",
+     "homes": 46
+    },
+    {
+     "name": "Houston, Texas",
+     "file": "houston-texas.json",
+     "homes": 1
+    },
+    {
+     "name": "Houstont",
+     "file": "houstont.json",
+     "homes": 20
+    },
+    {
+     "name": "Huffman",
+     "file": "huffman.json",
+     "homes": 4628
+    },
+    {
+     "name": "Humble",
+     "file": "humble.json",
+     "homes": 27
+    },
+    {
+     "name": "Humble (77073)",
+     "file": "humble-77073.json",
+     "homes": 23
+    },
+    {
+     "name": "Humble (77338)",
+     "file": "humble-77338.json",
+     "homes": 10641
+    },
+    {
+     "name": "Humble (77339)",
+     "file": "humble-77339.json",
+     "homes": 8695
+    },
+    {
+     "name": "Humble (77345)",
+     "file": "humble-77345.json",
+     "homes": 55
+    },
+    {
+     "name": "Humble (77346)",
+     "file": "humble-77346.json",
+     "homes": 24878
+    },
+    {
+     "name": "Humble (77396)",
+     "file": "humble-77396.json",
+     "homes": 13696
+    },
+    {
+     "name": "Huston",
+     "file": "huston.json",
+     "homes": 4
+    },
+    {
+     "name": "Jacinto City",
+     "file": "jacinto-city.json",
+     "homes": 1
+    },
+    {
+     "name": "Jersey Village",
+     "file": "jersey-village.json",
+     "homes": 1628
+    },
+    {
+     "name": "Katy",
+     "file": "katy.json",
+     "homes": 47
+    },
+    {
+     "name": "Katy (77048)",
+     "file": "katy-77048.json",
+     "homes": 8
+    },
+    {
+     "name": "Katy (77084)",
+     "file": "katy-77084.json",
+     "homes": 268
+    },
+    {
+     "name": "Katy (77095)",
+     "file": "katy-77095.json",
+     "homes": 1
+    },
+    {
+     "name": "Katy (77433)",
+     "file": "katy-77433.json",
+     "homes": 737
+    },
+    {
+     "name": "Katy (77449)",
+     "file": "katy-77449.json",
+     "homes": 37247
+    },
+    {
+     "name": "Katy (77450)",
+     "file": "katy-77450.json",
+     "homes": 13712
+    },
+    {
+     "name": "Katy (77493)",
+     "file": "katy-77493.json",
+     "homes": 23908
+    },
+    {
+     "name": "Katy (77494)",
+     "file": "katy-77494.json",
+     "homes": 1360
+    },
+    {
+     "name": "Katy, Tx",
+     "file": "katy-tx.json",
+     "homes": 1
+    },
+    {
+     "name": "Kay",
+     "file": "kay.json",
+     "homes": 6
+    },
+    {
+     "name": "Kingwood",
+     "file": "kingwood.json",
+     "homes": 10466
+    },
+    {
+     "name": "La Porte",
+     "file": "la-porte.json",
+     "homes": 11443
+    },
+    {
+     "name": "La Porte Tx",
+     "file": "la-porte-tx.json",
+     "homes": 1
+    },
+    {
+     "name": "League City",
+     "file": "league-city.json",
+     "homes": 4
+    },
+    {
+     "name": "Ln",
+     "file": "ln.json",
+     "homes": 70
+    },
+    {
+     "name": "Meadows",
+     "file": "meadows.json",
+     "homes": 1
+    },
+    {
+     "name": "Missouri City",
+     "file": "missouri-city.json",
+     "homes": 402
+    },
+    {
+     "name": "Morgans Point",
+     "file": "morgans-point.json",
+     "homes": 108
+    },
+    {
+     "name": "Nassau Bay",
+     "file": "nassau-bay.json",
+     "homes": 2
+    },
+    {
+     "name": "New Caney",
+     "file": "new-caney.json",
+     "homes": 286
+    },
+    {
+     "name": "None",
+     "file": "none.json",
+     "homes": 1
+    },
+    {
+     "name": "Pasadena",
+     "file": "pasadena.json",
+     "homes": 30042
+    },
+    {
+     "name": "Pearland",
+     "file": "pearland.json",
+     "homes": 2925
+    },
+    {
+     "name": "Porter",
+     "file": "porter.json",
+     "homes": 972
+    },
+    {
+     "name": "R",
+     "file": "r.json",
+     "homes": 1
+    },
+    {
+     "name": "Seabrook",
+     "file": "seabrook.json",
+     "homes": 6912
+    },
+    {
+     "name": "Shoreacres",
+     "file": "shoreacres.json",
+     "homes": 659
+    },
+    {
+     "name": "South Houston",
+     "file": "south-houston.json",
+     "homes": 2905
+    },
+    {
+     "name": "Spring (77373)",
+     "file": "spring-77373.json",
+     "homes": 23409
+    },
+    {
+     "name": "Spring (77375)",
+     "file": "spring-77375.json",
+     "homes": 10
+    },
+    {
+     "name": "Spring (77379)",
+     "file": "spring-77379.json",
+     "homes": 25148
+    },
+    {
+     "name": "Spring (77388)",
+     "file": "spring-77388.json",
+     "homes": 14953
+    },
+    {
+     "name": "Spring (77389)",
+     "file": "spring-77389.json",
+     "homes": 12120
+    },
+    {
+     "name": "Spring Valley",
+     "file": "spring-valley.json",
+     "homes": 1
+    },
+    {
+     "name": "Stafford",
+     "file": "stafford.json",
+     "homes": 581
+    },
+    {
+     "name": "Sugar Land",
+     "file": "sugar-land.json",
+     "homes": 1
+    },
+    {
+     "name": "The Woodlands",
+     "file": "the-woodlands.json",
+     "homes": 5
+    },
+    {
+     "name": "Tomabll",
+     "file": "tomabll.json",
+     "homes": 13
+    },
+    {
+     "name": "Tomball",
+     "file": "tomball.json",
+     "homes": 34229
+    },
+    {
+     "name": "Waller",
+     "file": "waller.json",
+     "homes": 1279
+    },
+    {
+     "name": "Wallisville",
+     "file": "wallisville.json",
+     "homes": 1
+    },
+    {
+     "name": "Webster",
+     "file": "webster.json",
+     "homes": 2856
+    },
+    {
+     "name": "West University Place",
+     "file": "west-university-place.json",
+     "homes": 5
+    },
+    {
+     "name": "ZIP 77004",
+     "file": "zip-77004.json",
+     "homes": 5
+    },
+    {
+     "name": "ZIP 77033",
+     "file": "zip-77033.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 77047",
+     "file": "zip-77047.json",
+     "homes": 21
+    },
+    {
+     "name": "ZIP 77066",
+     "file": "zip-77066.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 77093",
+     "file": "zip-77093.json",
+     "homes": 1
+    }
+   ],
+   "homes": 1127864,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Harris Central Appraisal District"
+  },
+  {
    "name": "Hennepin",
    "slug": "hennepin",
    "state": "MN",
@@ -6565,6 +8869,70 @@
    "partial": true
   },
   {
+   "name": "Hernando",
+   "slug": "hernando-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Brooksville",
+     "file": "brooksville.json",
+     "homes": 14609
+    },
+    {
+     "name": "Dade City",
+     "file": "dade-city.json",
+     "homes": 1412
+    },
+    {
+     "name": "Hernando Beach",
+     "file": "hernando-beach.json",
+     "homes": 1496
+    },
+    {
+     "name": "Nobleton",
+     "file": "nobleton.json",
+     "homes": 104
+    },
+    {
+     "name": "Spring Hill (34606)",
+     "file": "spring-hill-34606.json",
+     "homes": 12505
+    },
+    {
+     "name": "Spring Hill (34607)",
+     "file": "spring-hill-34607.json",
+     "homes": 845
+    },
+    {
+     "name": "Spring Hill (34608)",
+     "file": "spring-hill-34608.json",
+     "homes": 13251
+    },
+    {
+     "name": "Spring Hill (34609)",
+     "file": "spring-hill-34609.json",
+     "homes": 19019
+    },
+    {
+     "name": "Webster",
+     "file": "webster.json",
+     "homes": 560
+    },
+    {
+     "name": "Weeki Wachee",
+     "file": "weeki-wachee.json",
+     "homes": 9664
+    }
+   ],
+   "homes": 73483,
+   "with_size": 1.0,
+   "with_sale": 0.096,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Hernando County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Highlands",
    "slug": "highlands-fl",
    "state": "FL",
@@ -6572,17 +8940,17 @@
     {
      "name": "Avon Park",
      "file": "avon-park.json",
-     "homes": 7299
+     "homes": 7291
     },
     {
      "name": "Lake Placid",
      "file": "lake-placid.json",
-     "homes": 9571
+     "homes": 9557
     },
     {
      "name": "Lorida",
      "file": "lorida.json",
-     "homes": 403
+     "homes": 406
     },
     {
      "name": "Okeechobee",
@@ -6597,7 +8965,7 @@
     {
      "name": "Sebring",
      "file": "sebring.json",
-     "homes": 19319
+     "homes": 19303
     },
     {
      "name": "Unincorporated",
@@ -6607,16 +8975,389 @@
     {
      "name": "Venus",
      "file": "venus.json",
-     "homes": 123
+     "homes": 128
     }
    ],
-   "homes": 36742,
+   "homes": 36712,
    "with_size": 1.0,
-   "with_sale": 0.072,
+   "with_sale": 0.077,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Highlands County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Hillsborough",
+   "slug": "hillsborough-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Apollo Beach",
+     "file": "apollo-beach.json",
+     "homes": 12084
+    },
+    {
+     "name": "Brandon",
+     "file": "brandon.json",
+     "homes": 23870
+    },
+    {
+     "name": "Dover",
+     "file": "dover.json",
+     "homes": 3296
+    },
+    {
+     "name": "Gibsonton",
+     "file": "gibsonton.json",
+     "homes": 4515
+    },
+    {
+     "name": "Lakeland",
+     "file": "lakeland.json",
+     "homes": 69
+    },
+    {
+     "name": "Lithia",
+     "file": "lithia.json",
+     "homes": 9356
+    },
+    {
+     "name": "Lutz",
+     "file": "lutz.json",
+     "homes": 14940
+    },
+    {
+     "name": "Mulberry",
+     "file": "mulberry.json",
+     "homes": 5
+    },
+    {
+     "name": "Odessa",
+     "file": "odessa.json",
+     "homes": 5971
+    },
+    {
+     "name": "Plant City",
+     "file": "plant-city.json",
+     "homes": 19373
+    },
+    {
+     "name": "Riverview",
+     "file": "riverview.json",
+     "homes": 2
+    },
+    {
+     "name": "Riverview (33569)",
+     "file": "riverview-33569.json",
+     "homes": 9432
+    },
+    {
+     "name": "Riverview (33578)",
+     "file": "riverview-33578.json",
+     "homes": 18105
+    },
+    {
+     "name": "Riverview (33579)",
+     "file": "riverview-33579.json",
+     "homes": 16507
+    },
+    {
+     "name": "Ruskin",
+     "file": "ruskin.json",
+     "homes": 13850
+    },
+    {
+     "name": "Seffner",
+     "file": "seffner.json",
+     "homes": 8340
+    },
+    {
+     "name": "Sun City Center",
+     "file": "sun-city-center.json",
+     "homes": 14517
+    },
+    {
+     "name": "Tampa",
+     "file": "tampa.json",
+     "homes": 175
+    },
+    {
+     "name": "Tampa (33548)",
+     "file": "tampa-33548.json",
+     "homes": 1
+    },
+    {
+     "name": "Tampa (33556)",
+     "file": "tampa-33556.json",
+     "homes": 1
+    },
+    {
+     "name": "Tampa (33558)",
+     "file": "tampa-33558.json",
+     "homes": 1
+    },
+    {
+     "name": "Tampa (33573)",
+     "file": "tampa-33573.json",
+     "homes": 1
+    },
+    {
+     "name": "Tampa (33592)",
+     "file": "tampa-33592.json",
+     "homes": 358
+    },
+    {
+     "name": "Tampa (33602)",
+     "file": "tampa-33602.json",
+     "homes": 5006
+    },
+    {
+     "name": "Tampa (33603)",
+     "file": "tampa-33603.json",
+     "homes": 6251
+    },
+    {
+     "name": "Tampa (33604)",
+     "file": "tampa-33604.json",
+     "homes": 11672
+    },
+    {
+     "name": "Tampa (33605)",
+     "file": "tampa-33605.json",
+     "homes": 5093
+    },
+    {
+     "name": "Tampa (33606)",
+     "file": "tampa-33606.json",
+     "homes": 4807
+    },
+    {
+     "name": "Tampa (33607)",
+     "file": "tampa-33607.json",
+     "homes": 6653
+    },
+    {
+     "name": "Tampa (33609)",
+     "file": "tampa-33609.json",
+     "homes": 6899
+    },
+    {
+     "name": "Tampa (33610)",
+     "file": "tampa-33610.json",
+     "homes": 10485
+    },
+    {
+     "name": "Tampa (33611)",
+     "file": "tampa-33611.json",
+     "homes": 11833
+    },
+    {
+     "name": "Tampa (33612)",
+     "file": "tampa-33612.json",
+     "homes": 9779
+    },
+    {
+     "name": "Tampa (33613)",
+     "file": "tampa-33613.json",
+     "homes": 5013
+    },
+    {
+     "name": "Tampa (33614)",
+     "file": "tampa-33614.json",
+     "homes": 11403
+    },
+    {
+     "name": "Tampa (33615)",
+     "file": "tampa-33615.json",
+     "homes": 13013
+    },
+    {
+     "name": "Tampa (33616)",
+     "file": "tampa-33616.json",
+     "homes": 4479
+    },
+    {
+     "name": "Tampa (33617)",
+     "file": "tampa-33617.json",
+     "homes": 5672
+    },
+    {
+     "name": "Tampa (33618)",
+     "file": "tampa-33618.json",
+     "homes": 8889
+    },
+    {
+     "name": "Tampa (33619)",
+     "file": "tampa-33619.json",
+     "homes": 10483
+    },
+    {
+     "name": "Tampa (33624)",
+     "file": "tampa-33624.json",
+     "homes": 13736
+    },
+    {
+     "name": "Tampa (33625)",
+     "file": "tampa-33625.json",
+     "homes": 8361
+    },
+    {
+     "name": "Tampa (33626)",
+     "file": "tampa-33626.json",
+     "homes": 9451
+    },
+    {
+     "name": "Tampa (33629)",
+     "file": "tampa-33629.json",
+     "homes": 9454
+    },
+    {
+     "name": "Tampa (33634)",
+     "file": "tampa-33634.json",
+     "homes": 5511
+    },
+    {
+     "name": "Tampa (33635)",
+     "file": "tampa-33635.json",
+     "homes": 3530
+    },
+    {
+     "name": "Tampa (33637)",
+     "file": "tampa-33637.json",
+     "homes": 1364
+    },
+    {
+     "name": "Tampa (33647)",
+     "file": "tampa-33647.json",
+     "homes": 20004
+    },
+    {
+     "name": "Temple Terrace",
+     "file": "temple-terrace.json",
+     "homes": 8132
+    },
+    {
+     "name": "Thonotosassa",
+     "file": "thonotosassa.json",
+     "homes": 2148
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 657
+    },
+    {
+     "name": "Valrico",
+     "file": "valrico.json",
+     "homes": 20842
+    },
+    {
+     "name": "Wimauma",
+     "file": "wimauma.json",
+     "homes": 10809
+    },
+    {
+     "name": "Zephyrhills",
+     "file": "zephyrhills.json",
+     "homes": 19
+    }
+   ],
+   "homes": 426221,
+   "with_size": 1.0,
+   "with_sale": 0.073,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Hillsborough County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Holmes",
+   "slug": "holmes-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Bonifay",
+     "file": "bonifay.json",
+     "homes": 1921
+    },
+    {
+     "name": "Bonifay , Fl.",
+     "file": "bonifay-fl.json",
+     "homes": 1
+    },
+    {
+     "name": "Defuniak Spring",
+     "file": "defuniak-spring.json",
+     "homes": 1
+    },
+    {
+     "name": "Defuniak Springs",
+     "file": "defuniak-springs.json",
+     "homes": 1
+    },
+    {
+     "name": "Esto",
+     "file": "esto.json",
+     "homes": 31
+    },
+    {
+     "name": "Graceville",
+     "file": "graceville.json",
+     "homes": 213
+    },
+    {
+     "name": "Noma",
+     "file": "noma.json",
+     "homes": 13
+    },
+    {
+     "name": "Pdl",
+     "file": "pdl.json",
+     "homes": 3
+    },
+    {
+     "name": "Ponce De Leon",
+     "file": "ponce-de-leon.json",
+     "homes": 300
+    },
+    {
+     "name": "Ponce De Leon , Fl.",
+     "file": "ponce-de-leon-fl.json",
+     "homes": 1
+    },
+    {
+     "name": "Ponce De Leon Springs",
+     "file": "ponce-de-leon-springs.json",
+     "homes": 1
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 216
+    },
+    {
+     "name": "Westville",
+     "file": "westville.json",
+     "homes": 389
+    },
+    {
+     "name": "Westville , Fl.",
+     "file": "westville-fl.json",
+     "homes": 1
+    },
+    {
+     "name": "Westville Fl.",
+     "file": "westville-fl.json",
+     "homes": 1
+    }
+   ],
+   "homes": 3107,
+   "with_size": 0.995,
+   "with_sale": 0.052,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Holmes County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Holmes",
@@ -6792,6 +9533,70 @@
    "year_basis": "Stated in the county's file.",
    "source": "Holmes County Auditor",
    "carried_into": 2026
+  },
+  {
+   "name": "Indian River",
+   "slug": "indian-river-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Fellsmere",
+     "file": "fellsmere.json",
+     "homes": 1192
+    },
+    {
+     "name": "Indian River Shores",
+     "file": "indian-river-shores.json",
+     "homes": 2016
+    },
+    {
+     "name": "Orchid",
+     "file": "orchid.json",
+     "homes": 295
+    },
+    {
+     "name": "Sebastian",
+     "file": "sebastian.json",
+     "homes": 12879
+    },
+    {
+     "name": "Vero Beach (32960)",
+     "file": "vero-beach-32960.json",
+     "homes": 6218
+    },
+    {
+     "name": "Vero Beach (32962)",
+     "file": "vero-beach-32962.json",
+     "homes": 9823
+    },
+    {
+     "name": "Vero Beach (32963)",
+     "file": "vero-beach-32963.json",
+     "homes": 5383
+    },
+    {
+     "name": "Vero Beach (32966)",
+     "file": "vero-beach-32966.json",
+     "homes": 6653
+    },
+    {
+     "name": "Vero Beach (32967)",
+     "file": "vero-beach-32967.json",
+     "homes": 11511
+    },
+    {
+     "name": "Vero Beach (32968)",
+     "file": "vero-beach-32968.json",
+     "homes": 6508
+    }
+   ],
+   "homes": 62487,
+   "with_size": 1.0,
+   "with_sale": 0.086,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Indian River County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Isanti",
@@ -7082,6 +9887,492 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Knox County Auditor"
+  },
+  {
+   "name": "Lafayette",
+   "slug": "lafayette-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Branford",
+     "file": "branford.json",
+     "homes": 273
+    },
+    {
+     "name": "Mayo",
+     "file": "mayo.json",
+     "homes": 750
+    }
+   ],
+   "homes": 1023,
+   "with_size": 1.0,
+   "with_sale": 0.057,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Lafayette County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Lake",
+   "slug": "lake-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Altoona",
+     "file": "altoona.json",
+     "homes": 446
+    },
+    {
+     "name": "Astatula",
+     "file": "astatula.json",
+     "homes": 585
+    },
+    {
+     "name": "Astor",
+     "file": "astor.json",
+     "homes": 441
+    },
+    {
+     "name": "Clermont",
+     "file": "clermont.json",
+     "homes": 37171
+    },
+    {
+     "name": "Deland",
+     "file": "deland.json",
+     "homes": 282
+    },
+    {
+     "name": "Dona Vista",
+     "file": "dona-vista.json",
+     "homes": 7
+    },
+    {
+     "name": "Eustis",
+     "file": "eustis.json",
+     "homes": 10138
+    },
+    {
+     "name": "Ferndale",
+     "file": "ferndale.json",
+     "homes": 8
+    },
+    {
+     "name": "Fort Mc Coy",
+     "file": "fort-mc-coy.json",
+     "homes": 13
+    },
+    {
+     "name": "Fruitland Park",
+     "file": "fruitland-park.json",
+     "homes": 3447
+    },
+    {
+     "name": "Grand Island",
+     "file": "grand-island.json",
+     "homes": 1796
+    },
+    {
+     "name": "Groveland",
+     "file": "groveland.json",
+     "homes": 10078
+    },
+    {
+     "name": "Howey In The Hills",
+     "file": "howey-in-the-hills.json",
+     "homes": 1733
+    },
+    {
+     "name": "Lady Lake",
+     "file": "lady-lake.json",
+     "homes": 6136
+    },
+    {
+     "name": "Leesburg",
+     "file": "leesburg.json",
+     "homes": 20518
+    },
+    {
+     "name": "Mascotte",
+     "file": "mascotte.json",
+     "homes": 3029
+    },
+    {
+     "name": "Minneola",
+     "file": "minneola.json",
+     "homes": 6894
+    },
+    {
+     "name": "Montverde",
+     "file": "montverde.json",
+     "homes": 1685
+    },
+    {
+     "name": "Mount Dora",
+     "file": "mount-dora.json",
+     "homes": 8913
+    },
+    {
+     "name": "Mount Plymouth",
+     "file": "mount-plymouth.json",
+     "homes": 1414
+    },
+    {
+     "name": "Okahumpka",
+     "file": "okahumpka.json",
+     "homes": 350
+    },
+    {
+     "name": "Paisley",
+     "file": "paisley.json",
+     "homes": 454
+    },
+    {
+     "name": "Sorrento",
+     "file": "sorrento.json",
+     "homes": 2759
+    },
+    {
+     "name": "Tavares",
+     "file": "tavares.json",
+     "homes": 8733
+    },
+    {
+     "name": "The Villages",
+     "file": "the-villages.json",
+     "homes": 5285
+    },
+    {
+     "name": "Umatilla",
+     "file": "umatilla.json",
+     "homes": 2900
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 1
+    },
+    {
+     "name": "Weirsdale",
+     "file": "weirsdale.json",
+     "homes": 135
+    },
+    {
+     "name": "Winter Garden",
+     "file": "winter-garden.json",
+     "homes": 946
+    },
+    {
+     "name": "Yalaha",
+     "file": "yalaha.json",
+     "homes": 642
+    }
+   ],
+   "homes": 137196,
+   "with_size": 0.998,
+   "with_sale": 0.098,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Lake County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Lee",
+   "slug": "lee-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Alva",
+     "file": "alva.json",
+     "homes": 3908
+    },
+    {
+     "name": "Babcock Ranch",
+     "file": "babcock-ranch.json",
+     "homes": 160
+    },
+    {
+     "name": "Boca Grande",
+     "file": "boca-grande.json",
+     "homes": 903
+    },
+    {
+     "name": "Bokeelia",
+     "file": "bokeelia.json",
+     "homes": 1795
+    },
+    {
+     "name": "Bonita Springs",
+     "file": "bonita-springs.json",
+     "homes": 19004
+    },
+    {
+     "name": "Cape Coral",
+     "file": "cape-coral.json",
+     "homes": 1
+    },
+    {
+     "name": "Cape Coral (33904)",
+     "file": "cape-coral-33904.json",
+     "homes": 13461
+    },
+    {
+     "name": "Cape Coral (33909)",
+     "file": "cape-coral-33909.json",
+     "homes": 15058
+    },
+    {
+     "name": "Cape Coral (33914)",
+     "file": "cape-coral-33914.json",
+     "homes": 19982
+    },
+    {
+     "name": "Cape Coral (33990)",
+     "file": "cape-coral-33990.json",
+     "homes": 11540
+    },
+    {
+     "name": "Cape Coral (33991)",
+     "file": "cape-coral-33991.json",
+     "homes": 11648
+    },
+    {
+     "name": "Cape Coral (33993)",
+     "file": "cape-coral-33993.json",
+     "homes": 18931
+    },
+    {
+     "name": "Captiva",
+     "file": "captiva.json",
+     "homes": 863
+    },
+    {
+     "name": "Cayo Costa",
+     "file": "cayo-costa.json",
+     "homes": 30
+    },
+    {
+     "name": "Estero",
+     "file": "estero.json",
+     "homes": 16836
+    },
+    {
+     "name": "Fort Myers (33901)",
+     "file": "fort-myers-33901.json",
+     "homes": 4035
+    },
+    {
+     "name": "Fort Myers (33905)",
+     "file": "fort-myers-33905.json",
+     "homes": 11876
+    },
+    {
+     "name": "Fort Myers (33907)",
+     "file": "fort-myers-33907.json",
+     "homes": 3219
+    },
+    {
+     "name": "Fort Myers (33908)",
+     "file": "fort-myers-33908.json",
+     "homes": 10497
+    },
+    {
+     "name": "Fort Myers (33912)",
+     "file": "fort-myers-33912.json",
+     "homes": 5673
+    },
+    {
+     "name": "Fort Myers (33913)",
+     "file": "fort-myers-33913.json",
+     "homes": 14747
+    },
+    {
+     "name": "Fort Myers (33916)",
+     "file": "fort-myers-33916.json",
+     "homes": 4767
+    },
+    {
+     "name": "Fort Myers (33919)",
+     "file": "fort-myers-33919.json",
+     "homes": 9355
+    },
+    {
+     "name": "Fort Myers (33966)",
+     "file": "fort-myers-33966.json",
+     "homes": 4027
+    },
+    {
+     "name": "Fort Myers (33967)",
+     "file": "fort-myers-33967.json",
+     "homes": 7560
+    },
+    {
+     "name": "Fort Myers Beach",
+     "file": "fort-myers-beach.json",
+     "homes": 2160
+    },
+    {
+     "name": "Lehigh Acres",
+     "file": "lehigh-acres.json",
+     "homes": 2
+    },
+    {
+     "name": "Lehigh Acres (33936)",
+     "file": "lehigh-acres-33936.json",
+     "homes": 9988
+    },
+    {
+     "name": "Lehigh Acres (33971)",
+     "file": "lehigh-acres-33971.json",
+     "homes": 11396
+    },
+    {
+     "name": "Lehigh Acres (33972)",
+     "file": "lehigh-acres-33972.json",
+     "homes": 6791
+    },
+    {
+     "name": "Lehigh Acres (33973)",
+     "file": "lehigh-acres-33973.json",
+     "homes": 879
+    },
+    {
+     "name": "Lehigh Acres (33974)",
+     "file": "lehigh-acres-33974.json",
+     "homes": 8240
+    },
+    {
+     "name": "Lehigh Acres (33976)",
+     "file": "lehigh-acres-33976.json",
+     "homes": 8255
+    },
+    {
+     "name": "Matlacha",
+     "file": "matlacha.json",
+     "homes": 407
+    },
+    {
+     "name": "Matlacha Isles",
+     "file": "matlacha-isles.json",
+     "homes": 128
+    },
+    {
+     "name": "Miromar Lakes",
+     "file": "miromar-lakes.json",
+     "homes": 604
+    },
+    {
+     "name": "Naples",
+     "file": "naples.json",
+     "homes": 414
+    },
+    {
+     "name": "North Fort Myers",
+     "file": "north-fort-myers.json",
+     "homes": 14181
+    },
+    {
+     "name": "Punta Gorda",
+     "file": "punta-gorda.json",
+     "homes": 786
+    },
+    {
+     "name": "Saint James City",
+     "file": "saint-james-city.json",
+     "homes": 1788
+    },
+    {
+     "name": "Sanibel",
+     "file": "sanibel.json",
+     "homes": 3813
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 11
+    },
+    {
+     "name": "Upper Captiva",
+     "file": "upper-captiva.json",
+     "homes": 333
+    },
+    {
+     "name": "Useppa Island",
+     "file": "useppa-island.json",
+     "homes": 88
+    }
+   ],
+   "homes": 280145,
+   "with_size": 1.0,
+   "with_sale": 0.096,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Lee County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Leon",
+   "slug": "leon-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Tallahassee (32301)",
+     "file": "tallahassee-32301.json",
+     "homes": 7401
+    },
+    {
+     "name": "Tallahassee (32303)",
+     "file": "tallahassee-32303.json",
+     "homes": 15631
+    },
+    {
+     "name": "Tallahassee (32304)",
+     "file": "tallahassee-32304.json",
+     "homes": 6092
+    },
+    {
+     "name": "Tallahassee (32305)",
+     "file": "tallahassee-32305.json",
+     "homes": 4184
+    },
+    {
+     "name": "Tallahassee (32308)",
+     "file": "tallahassee-32308.json",
+     "homes": 7109
+    },
+    {
+     "name": "Tallahassee (32309)",
+     "file": "tallahassee-32309.json",
+     "homes": 10988
+    },
+    {
+     "name": "Tallahassee (32310)",
+     "file": "tallahassee-32310.json",
+     "homes": 3189
+    },
+    {
+     "name": "Tallahassee (32311)",
+     "file": "tallahassee-32311.json",
+     "homes": 6867
+    },
+    {
+     "name": "Tallahassee (32312)",
+     "file": "tallahassee-32312.json",
+     "homes": 12310
+    },
+    {
+     "name": "Tallahassee (32317)",
+     "file": "tallahassee-32317.json",
+     "homes": 5237
+    }
+   ],
+   "homes": 79060,
+   "with_size": 0.999,
+   "with_sale": 0.069,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Leon County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Licking",
@@ -7551,6 +10842,45 @@
   },
   {
    "name": "Madison",
+   "slug": "madison-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Greenville",
+     "file": "greenville.json",
+     "homes": 501
+    },
+    {
+     "name": "Lamont",
+     "file": "lamont.json",
+     "homes": 33
+    },
+    {
+     "name": "Lee",
+     "file": "lee.json",
+     "homes": 371
+    },
+    {
+     "name": "Madison",
+     "file": "madison.json",
+     "homes": 2072
+    },
+    {
+     "name": "Pinetta",
+     "file": "pinetta.json",
+     "homes": 269
+    }
+   ],
+   "homes": 3258,
+   "with_size": 0.996,
+   "with_sale": 0.039,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Madison County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Madison",
    "slug": "madison-oh",
    "state": "OH",
    "cities": [
@@ -7701,6 +11031,349 @@
    "source": "Madison County Auditor"
   },
   {
+   "name": "Manatee",
+   "slug": "manatee-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Anna Maria",
+     "file": "anna-maria.json",
+     "homes": 1348
+    },
+    {
+     "name": "Bradenton (34201)",
+     "file": "bradenton-34201.json",
+     "homes": 1338
+    },
+    {
+     "name": "Bradenton (34202)",
+     "file": "bradenton-34202.json",
+     "homes": 4490
+    },
+    {
+     "name": "Bradenton (34203)",
+     "file": "bradenton-34203.json",
+     "homes": 11892
+    },
+    {
+     "name": "Bradenton (34205)",
+     "file": "bradenton-34205.json",
+     "homes": 9632
+    },
+    {
+     "name": "Bradenton (34207)",
+     "file": "bradenton-34207.json",
+     "homes": 7595
+    },
+    {
+     "name": "Bradenton (34208)",
+     "file": "bradenton-34208.json",
+     "homes": 10612
+    },
+    {
+     "name": "Bradenton (34209)",
+     "file": "bradenton-34209.json",
+     "homes": 15572
+    },
+    {
+     "name": "Bradenton (34210)",
+     "file": "bradenton-34210.json",
+     "homes": 7359
+    },
+    {
+     "name": "Bradenton (34211)",
+     "file": "bradenton-34211.json",
+     "homes": 12498
+    },
+    {
+     "name": "Bradenton (34212)",
+     "file": "bradenton-34212.json",
+     "homes": 10330
+    },
+    {
+     "name": "Bradenton Beach",
+     "file": "bradenton-beach.json",
+     "homes": 1303
+    },
+    {
+     "name": "Cortez",
+     "file": "cortez.json",
+     "homes": 465
+    },
+    {
+     "name": "Duette",
+     "file": "duette.json",
+     "homes": 53
+    },
+    {
+     "name": "Ellenton",
+     "file": "ellenton.json",
+     "homes": 2940
+    },
+    {
+     "name": "Holmes Beach",
+     "file": "holmes-beach.json",
+     "homes": 3426
+    },
+    {
+     "name": "Lakewood Ranch",
+     "file": "lakewood-ranch.json",
+     "homes": 12653
+    },
+    {
+     "name": "Longboat Key",
+     "file": "longboat-key.json",
+     "homes": 3240
+    },
+    {
+     "name": "Myakka City",
+     "file": "myakka-city.json",
+     "homes": 1719
+    },
+    {
+     "name": "Palmetto",
+     "file": "palmetto.json",
+     "homes": 18800
+    },
+    {
+     "name": "Parrish",
+     "file": "parrish.json",
+     "homes": 20059
+    },
+    {
+     "name": "Sarasota",
+     "file": "sarasota.json",
+     "homes": 11368
+    },
+    {
+     "name": "Terra Ceia",
+     "file": "terra-ceia.json",
+     "homes": 271
+    },
+    {
+     "name": "University Park",
+     "file": "university-park.json",
+     "homes": 1045
+    },
+    {
+     "name": "Wimauma",
+     "file": "wimauma.json",
+     "homes": 52
+    }
+   ],
+   "homes": 170079,
+   "with_size": 1.0,
+   "with_sale": 0.103,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Manatee County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Marion",
+   "slug": "marion-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Altoona",
+     "file": "altoona.json",
+     "homes": 41
+    },
+    {
+     "name": "Anthony",
+     "file": "anthony.json",
+     "homes": 876
+    },
+    {
+     "name": "Belleview",
+     "file": "belleview.json",
+     "homes": 5704
+    },
+    {
+     "name": "Citra",
+     "file": "citra.json",
+     "homes": 905
+    },
+    {
+     "name": "Dunnellon",
+     "file": "dunnellon.json",
+     "homes": 9786
+    },
+    {
+     "name": "East Lake Weir",
+     "file": "east-lake-weir.json",
+     "homes": 51
+    },
+    {
+     "name": "Fort Mccoy",
+     "file": "fort-mccoy.json",
+     "homes": 1130
+    },
+    {
+     "name": "Kerr City",
+     "file": "kerr-city.json",
+     "homes": 2
+    },
+    {
+     "name": "Mcintosh",
+     "file": "mcintosh.json",
+     "homes": 159
+    },
+    {
+     "name": "Micanopy",
+     "file": "micanopy.json",
+     "homes": 380
+    },
+    {
+     "name": "Morriston",
+     "file": "morriston.json",
+     "homes": 144
+    },
+    {
+     "name": "Ocala (32113)",
+     "file": "ocala-32113.json",
+     "homes": 2
+    },
+    {
+     "name": "Ocala (32179)",
+     "file": "ocala-32179.json",
+     "homes": 3
+    },
+    {
+     "name": "Ocala (32668)",
+     "file": "ocala-32668.json",
+     "homes": 2
+    },
+    {
+     "name": "Ocala (32686)",
+     "file": "ocala-32686.json",
+     "homes": 3
+    },
+    {
+     "name": "Ocala (34420)",
+     "file": "ocala-34420.json",
+     "homes": 8
+    },
+    {
+     "name": "Ocala (34432)",
+     "file": "ocala-34432.json",
+     "homes": 18
+    },
+    {
+     "name": "Ocala (34470)",
+     "file": "ocala-34470.json",
+     "homes": 6764
+    },
+    {
+     "name": "Ocala (34471)",
+     "file": "ocala-34471.json",
+     "homes": 8077
+    },
+    {
+     "name": "Ocala (34472)",
+     "file": "ocala-34472.json",
+     "homes": 14350
+    },
+    {
+     "name": "Ocala (34473)",
+     "file": "ocala-34473.json",
+     "homes": 14726
+    },
+    {
+     "name": "Ocala (34474)",
+     "file": "ocala-34474.json",
+     "homes": 4129
+    },
+    {
+     "name": "Ocala (34475)",
+     "file": "ocala-34475.json",
+     "homes": 2785
+    },
+    {
+     "name": "Ocala (34476)",
+     "file": "ocala-34476.json",
+     "homes": 13041
+    },
+    {
+     "name": "Ocala (34479)",
+     "file": "ocala-34479.json",
+     "homes": 4618
+    },
+    {
+     "name": "Ocala (34480)",
+     "file": "ocala-34480.json",
+     "homes": 7611
+    },
+    {
+     "name": "Ocala (34481)",
+     "file": "ocala-34481.json",
+     "homes": 17165
+    },
+    {
+     "name": "Ocala (34482)",
+     "file": "ocala-34482.json",
+     "homes": 7354
+    },
+    {
+     "name": "Ocklawaha",
+     "file": "ocklawaha.json",
+     "homes": 2781
+    },
+    {
+     "name": "Oxford",
+     "file": "oxford.json",
+     "homes": 8
+    },
+    {
+     "name": "Reddick",
+     "file": "reddick.json",
+     "homes": 759
+    },
+    {
+     "name": "Salt Springs",
+     "file": "salt-springs.json",
+     "homes": 1175
+    },
+    {
+     "name": "Silver Springs",
+     "file": "silver-springs.json",
+     "homes": 1676
+    },
+    {
+     "name": "Summerfield",
+     "file": "summerfield.json",
+     "homes": 12407
+    },
+    {
+     "name": "The Villages",
+     "file": "the-villages.json",
+     "homes": 5429
+    },
+    {
+     "name": "Umatilla",
+     "file": "umatilla.json",
+     "homes": 425
+    },
+    {
+     "name": "Weirsdale",
+     "file": "weirsdale.json",
+     "homes": 664
+    },
+    {
+     "name": "Williston",
+     "file": "williston.json",
+     "homes": 176
+    }
+   ],
+   "homes": 145359,
+   "with_size": 1.0,
+   "with_sale": 0.104,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Marion County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Martin",
    "slug": "martin-fl",
    "state": "FL",
@@ -7713,7 +11386,7 @@
     {
      "name": "Hobe Sound",
      "file": "hobe-sound.json",
-     "homes": 7987
+     "homes": 7508
     },
     {
      "name": "Hutchinson Island",
@@ -7728,12 +11401,12 @@
     {
      "name": "Jensen Beach",
      "file": "jensen-beach.json",
-     "homes": 7156
+     "homes": 7158
     },
     {
      "name": "Jupiter",
      "file": "jupiter.json",
-     "homes": 3543
+     "homes": 3542
     },
     {
      "name": "Jupiter Island",
@@ -7748,27 +11421,27 @@
     {
      "name": "Okeechobee",
      "file": "okeechobee.json",
-     "homes": 99
+     "homes": 98
     },
     {
      "name": "Palm City",
      "file": "palm-city.json",
-     "homes": 12103
+     "homes": 12100
     },
     {
      "name": "Sewalls Point",
      "file": "sewalls-point.json",
-     "homes": 899
+     "homes": 898
     },
     {
      "name": "Stuart",
      "file": "stuart.json",
-     "homes": 28045
+     "homes": 28009
     },
     {
      "name": "Tequesta",
      "file": "tequesta.json",
-     "homes": 45
+     "homes": 46
     },
     {
      "name": "Unincorporated",
@@ -7776,9 +11449,9 @@
      "homes": 1
     }
    ],
-   "homes": 64867,
-   "with_size": 0.998,
-   "with_sale": 0.072,
+   "homes": 64875,
+   "with_size": 0.99,
+   "with_sale": 0.086,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -8535,12 +12208,12 @@
     {
      "name": "Big Pine Key",
      "file": "big-pine-key.json",
-     "homes": 2423
+     "homes": 2424
     },
     {
      "name": "Big Torch Key",
      "file": "big-torch-key.json",
-     "homes": 50
+     "homes": 49
     },
     {
      "name": "Boca Chica",
@@ -8555,12 +12228,12 @@
     {
      "name": "Coco Plum Key",
      "file": "coco-plum-key.json",
-     "homes": 173
+     "homes": 172
     },
     {
      "name": "Conch Key",
      "file": "conch-key.json",
-     "homes": 58
+     "homes": 59
     },
     {
      "name": "Cudjoe Key",
@@ -8570,7 +12243,7 @@
     {
      "name": "Duck Key",
      "file": "duck-key.json",
-     "homes": 742
+     "homes": 648
     },
     {
      "name": "East Rockland Key",
@@ -8585,32 +12258,32 @@
     {
      "name": "Grassy Key",
      "file": "grassy-key.json",
-     "homes": 258
+     "homes": 252
     },
     {
      "name": "Key Colony Beach",
      "file": "key-colony-beach.json",
-     "homes": 1341
+     "homes": 1261
     },
     {
      "name": "Key Haven",
      "file": "key-haven.json",
-     "homes": 490
+     "homes": 489
     },
     {
      "name": "Key Largo",
      "file": "key-largo.json",
-     "homes": 6157
+     "homes": 6151
     },
     {
      "name": "Key West",
      "file": "key-west.json",
-     "homes": 7391
+     "homes": 7393
     },
     {
      "name": "Layton",
      "file": "layton.json",
-     "homes": 138
+     "homes": 137
     },
     {
      "name": "Little Torch Key",
@@ -8625,12 +12298,12 @@
     {
      "name": "Lower Matecumbe Key",
      "file": "lower-matecumbe-key.json",
-     "homes": 1064
+     "homes": 1062
     },
     {
      "name": "Marathon",
      "file": "marathon.json",
-     "homes": 3878
+     "homes": 3732
     },
     {
      "name": "Middle Torch Key",
@@ -8640,17 +12313,17 @@
     {
      "name": "No Name Key",
      "file": "no-name-key.json",
-     "homes": 41
+     "homes": 40
     },
     {
      "name": "Ocean Reef",
      "file": "ocean-reef.json",
-     "homes": 1487
+     "homes": 1482
     },
     {
      "name": "Plantation Key",
      "file": "plantation-key.json",
-     "homes": 3184
+     "homes": 3183
     },
     {
      "name": "Ramrod Key",
@@ -8665,7 +12338,7 @@
     {
      "name": "Saddlebunch Key",
      "file": "saddlebunch-key.json",
-     "homes": 217
+     "homes": 216
     },
     {
      "name": "Shark Key",
@@ -8675,12 +12348,12 @@
     {
      "name": "Stock Island",
      "file": "stock-island.json",
-     "homes": 332
+     "homes": 333
     },
     {
      "name": "Sugarloaf Key",
      "file": "sugarloaf-key.json",
-     "homes": 848
+     "homes": 849
     },
     {
      "name": "Summerland Key",
@@ -8690,7 +12363,7 @@
     {
      "name": "Tavernier",
      "file": "tavernier.json",
-     "homes": 1195
+     "homes": 1194
     },
     {
      "name": "Toms Harbor Keys",
@@ -8708,9 +12381,9 @@
      "homes": 99
     }
    ],
-   "homes": 36135,
-   "with_size": 0.998,
-   "with_sale": 0.064,
+   "homes": 36140,
+   "with_size": 0.989,
+   "with_sale": 0.076,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -8862,6 +12535,45 @@
    "with_size": 0.959,
    "with_sale": 0.533,
    "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
+  },
+  {
+   "name": "Nassau",
+   "slug": "nassau-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Bryceville",
+     "file": "bryceville.json",
+     "homes": 771
+    },
+    {
+     "name": "Callahan",
+     "file": "callahan.json",
+     "homes": 3443
+    },
+    {
+     "name": "Fernandina Beach",
+     "file": "fernandina-beach.json",
+     "homes": 20935
+    },
+    {
+     "name": "Hilliard",
+     "file": "hilliard.json",
+     "homes": 1957
+    },
+    {
+     "name": "Yulee",
+     "file": "yulee.json",
+     "homes": 9216
+    }
+   ],
+   "homes": 36370,
+   "with_size": 0.999,
+   "with_sale": 0.09,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Nassau County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Norfolk",
@@ -9047,16 +12759,344 @@
     {
      "name": "Okeechobee",
      "file": "okeechobee.json",
-     "homes": 7919
+     "homes": 7931
     }
    ],
-   "homes": 7935,
+   "homes": 7947,
    "with_size": 0.998,
-   "with_sale": 0.059,
+   "with_sale": 0.067,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Okeechobee County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Orange",
+   "slug": "orange-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Apopka",
+     "file": "apopka.json",
+     "homes": 31629
+    },
+    {
+     "name": "Belle Isle",
+     "file": "belle-isle.json",
+     "homes": 2954
+    },
+    {
+     "name": "Christmas",
+     "file": "christmas.json",
+     "homes": 443
+    },
+    {
+     "name": "Gotha",
+     "file": "gotha.json",
+     "homes": 1515
+    },
+    {
+     "name": "Maitland",
+     "file": "maitland.json",
+     "homes": 5404
+    },
+    {
+     "name": "Mount Dora",
+     "file": "mount-dora.json",
+     "homes": 2709
+    },
+    {
+     "name": "Oakland",
+     "file": "oakland.json",
+     "homes": 1771
+    },
+    {
+     "name": "Ocoee",
+     "file": "ocoee.json",
+     "homes": 15105
+    },
+    {
+     "name": "Orland",
+     "file": "orland.json",
+     "homes": 1
+    },
+    {
+     "name": "Orlando (32801)",
+     "file": "orlando-32801.json",
+     "homes": 3742
+    },
+    {
+     "name": "Orlando (32803)",
+     "file": "orlando-32803.json",
+     "homes": 7206
+    },
+    {
+     "name": "Orlando (32804)",
+     "file": "orlando-32804.json",
+     "homes": 7058
+    },
+    {
+     "name": "Orlando (32805)",
+     "file": "orlando-32805.json",
+     "homes": 4740
+    },
+    {
+     "name": "Orlando (32806)",
+     "file": "orlando-32806.json",
+     "homes": 9277
+    },
+    {
+     "name": "Orlando (32807)",
+     "file": "orlando-32807.json",
+     "homes": 8837
+    },
+    {
+     "name": "Orlando (32808)",
+     "file": "orlando-32808.json",
+     "homes": 12314
+    },
+    {
+     "name": "Orlando (32809)",
+     "file": "orlando-32809.json",
+     "homes": 5448
+    },
+    {
+     "name": "Orlando (32810)",
+     "file": "orlando-32810.json",
+     "homes": 8623
+    },
+    {
+     "name": "Orlando (32811)",
+     "file": "orlando-32811.json",
+     "homes": 9187
+    },
+    {
+     "name": "Orlando (32812)",
+     "file": "orlando-32812.json",
+     "homes": 8327
+    },
+    {
+     "name": "Orlando (32814)",
+     "file": "orlando-32814.json",
+     "homes": 1997
+    },
+    {
+     "name": "Orlando (32817)",
+     "file": "orlando-32817.json",
+     "homes": 9151
+    },
+    {
+     "name": "Orlando (32818)",
+     "file": "orlando-32818.json",
+     "homes": 11152
+    },
+    {
+     "name": "Orlando (32819)",
+     "file": "orlando-32819.json",
+     "homes": 11426
+    },
+    {
+     "name": "Orlando (32820)",
+     "file": "orlando-32820.json",
+     "homes": 2767
+    },
+    {
+     "name": "Orlando (32821)",
+     "file": "orlando-32821.json",
+     "homes": 5073
+    },
+    {
+     "name": "Orlando (32822)",
+     "file": "orlando-32822.json",
+     "homes": 13646
+    },
+    {
+     "name": "Orlando (32824)",
+     "file": "orlando-32824.json",
+     "homes": 17473
+    },
+    {
+     "name": "Orlando (32825)",
+     "file": "orlando-32825.json",
+     "homes": 17586
+    },
+    {
+     "name": "Orlando (32826)",
+     "file": "orlando-32826.json",
+     "homes": 5418
+    },
+    {
+     "name": "Orlando (32827)",
+     "file": "orlando-32827.json",
+     "homes": 7753
+    },
+    {
+     "name": "Orlando (32828)",
+     "file": "orlando-32828.json",
+     "homes": 17571
+    },
+    {
+     "name": "Orlando (32829)",
+     "file": "orlando-32829.json",
+     "homes": 7265
+    },
+    {
+     "name": "Orlando (32832)",
+     "file": "orlando-32832.json",
+     "homes": 11807
+    },
+    {
+     "name": "Orlando (32833)",
+     "file": "orlando-32833.json",
+     "homes": 3283
+    },
+    {
+     "name": "Orlando (32835)",
+     "file": "orlando-32835.json",
+     "homes": 13225
+    },
+    {
+     "name": "Orlando (32836)",
+     "file": "orlando-32836.json",
+     "homes": 7248
+    },
+    {
+     "name": "Orlando (32837)",
+     "file": "orlando-32837.json",
+     "homes": 14653
+    },
+    {
+     "name": "Orlando (32839)",
+     "file": "orlando-32839.json",
+     "homes": 9066
+    },
+    {
+     "name": "Sorrento",
+     "file": "sorrento.json",
+     "homes": 10
+    },
+    {
+     "name": "Windermere",
+     "file": "windermere.json",
+     "homes": 14719
+    },
+    {
+     "name": "Winter Garden",
+     "file": "winter-garden.json",
+     "homes": 32154
+    },
+    {
+     "name": "Winter Park",
+     "file": "winter-park.json",
+     "homes": 15678
+    },
+    {
+     "name": "Zellwood",
+     "file": "zellwood.json",
+     "homes": 571
+    }
+   ],
+   "homes": 397399,
+   "with_size": 0.999,
+   "with_sale": 0.071,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Orange County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Osceola",
+   "slug": "osceola-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Celebration",
+     "file": "celebration.json",
+     "homes": 4540
+    },
+    {
+     "name": "Davenport",
+     "file": "davenport.json",
+     "homes": 5646
+    },
+    {
+     "name": "Intercession City",
+     "file": "intercession-city.json",
+     "homes": 257
+    },
+    {
+     "name": "Kenansville",
+     "file": "kenansville.json",
+     "homes": 115
+    },
+    {
+     "name": "Kissimmee (34741)",
+     "file": "kissimmee-34741.json",
+     "homes": 12040
+    },
+    {
+     "name": "Kissimmee (34743)",
+     "file": "kissimmee-34743.json",
+     "homes": 12207
+    },
+    {
+     "name": "Kissimmee (34744)",
+     "file": "kissimmee-34744.json",
+     "homes": 19983
+    },
+    {
+     "name": "Kissimmee (34746)",
+     "file": "kissimmee-34746.json",
+     "homes": 24971
+    },
+    {
+     "name": "Kissimmee (34747)",
+     "file": "kissimmee-34747.json",
+     "homes": 16233
+    },
+    {
+     "name": "Kissimmee (34758)",
+     "file": "kissimmee-34758.json",
+     "homes": 14309
+    },
+    {
+     "name": "Kissimmee (34759)",
+     "file": "kissimmee-34759.json",
+     "homes": 2361
+    },
+    {
+     "name": "Okeechobee",
+     "file": "okeechobee.json",
+     "homes": 18
+    },
+    {
+     "name": "Saint Cloud (34769)",
+     "file": "saint-cloud-34769.json",
+     "homes": 8692
+    },
+    {
+     "name": "Saint Cloud (34771)",
+     "file": "saint-cloud-34771.json",
+     "homes": 15957
+    },
+    {
+     "name": "Saint Cloud (34772)",
+     "file": "saint-cloud-34772.json",
+     "homes": 13672
+    },
+    {
+     "name": "Saint Cloud (34773)",
+     "file": "saint-cloud-34773.json",
+     "homes": 3218
+    }
+   ],
+   "homes": 154227,
+   "with_size": 1.0,
+   "with_sale": 0.097,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Osceola County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Ottawa",
@@ -9239,6 +13279,684 @@
    "carried_into": 2026
   },
   {
+   "name": "Palm Beach",
+   "slug": "palm-beach-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Atlantis",
+     "file": "atlantis.json",
+     "homes": 1207
+    },
+    {
+     "name": "Belle Glade",
+     "file": "belle-glade.json",
+     "homes": 2059
+    },
+    {
+     "name": "Boca Raton (33428)",
+     "file": "boca-raton-33428.json",
+     "homes": 13350
+    },
+    {
+     "name": "Boca Raton (33431)",
+     "file": "boca-raton-33431.json",
+     "homes": 7576
+    },
+    {
+     "name": "Boca Raton (33432)",
+     "file": "boca-raton-33432.json",
+     "homes": 10381
+    },
+    {
+     "name": "Boca Raton (33433)",
+     "file": "boca-raton-33433.json",
+     "homes": 17803
+    },
+    {
+     "name": "Boca Raton (33434)",
+     "file": "boca-raton-33434.json",
+     "homes": 13986
+    },
+    {
+     "name": "Boca Raton (33486)",
+     "file": "boca-raton-33486.json",
+     "homes": 8318
+    },
+    {
+     "name": "Boca Raton (33487)",
+     "file": "boca-raton-33487.json",
+     "homes": 7169
+    },
+    {
+     "name": "Boca Raton (33496)",
+     "file": "boca-raton-33496.json",
+     "homes": 12106
+    },
+    {
+     "name": "Boca Raton (33498)",
+     "file": "boca-raton-33498.json",
+     "homes": 5779
+    },
+    {
+     "name": "Boynton Beach (33426)",
+     "file": "boynton-beach-33426.json",
+     "homes": 9178
+    },
+    {
+     "name": "Boynton Beach (33435)",
+     "file": "boynton-beach-33435.json",
+     "homes": 13597
+    },
+    {
+     "name": "Boynton Beach (33436)",
+     "file": "boynton-beach-33436.json",
+     "homes": 15197
+    },
+    {
+     "name": "Boynton Beach (33437)",
+     "file": "boynton-beach-33437.json",
+     "homes": 19368
+    },
+    {
+     "name": "Boynton Beach (33444)",
+     "file": "boynton-beach-33444.json",
+     "homes": 10
+    },
+    {
+     "name": "Boynton Beach (33472)",
+     "file": "boynton-beach-33472.json",
+     "homes": 8356
+    },
+    {
+     "name": "Boynton Beach (33473)",
+     "file": "boynton-beach-33473.json",
+     "homes": 5792
+    },
+    {
+     "name": "Boynton Beach (33483)",
+     "file": "boynton-beach-33483.json",
+     "homes": 149
+    },
+    {
+     "name": "Canal Point",
+     "file": "canal-point.json",
+     "homes": 147
+    },
+    {
+     "name": "Clewiston",
+     "file": "clewiston.json",
+     "homes": 49
+    },
+    {
+     "name": "Cloud Lake",
+     "file": "cloud-lake.json",
+     "homes": 40
+    },
+    {
+     "name": "Delray Beach (33444)",
+     "file": "delray-beach-33444.json",
+     "homes": 7195
+    },
+    {
+     "name": "Delray Beach (33445)",
+     "file": "delray-beach-33445.json",
+     "homes": 14788
+    },
+    {
+     "name": "Delray Beach (33446)",
+     "file": "delray-beach-33446.json",
+     "homes": 18648
+    },
+    {
+     "name": "Delray Beach (33483)",
+     "file": "delray-beach-33483.json",
+     "homes": 6623
+    },
+    {
+     "name": "Delray Beach (33484)",
+     "file": "delray-beach-33484.json",
+     "homes": 16979
+    },
+    {
+     "name": "Glen Ridge",
+     "file": "glen-ridge.json",
+     "homes": 57
+    },
+    {
+     "name": "Golf",
+     "file": "golf.json",
+     "homes": 148
+    },
+    {
+     "name": "Greenacres",
+     "file": "greenacres.json",
+     "homes": 14296
+    },
+    {
+     "name": "Gulf Stream",
+     "file": "gulf-stream.json",
+     "homes": 558
+    },
+    {
+     "name": "Haverhill",
+     "file": "haverhill.json",
+     "homes": 631
+    },
+    {
+     "name": "Highland Beach",
+     "file": "highland-beach.json",
+     "homes": 4022
+    },
+    {
+     "name": "Hypoluxo",
+     "file": "hypoluxo.json",
+     "homes": 2043
+    },
+    {
+     "name": "Juno Beach",
+     "file": "juno-beach.json",
+     "homes": 2412
+    },
+    {
+     "name": "Jupiter",
+     "file": "jupiter.json",
+     "homes": 35886
+    },
+    {
+     "name": "Jupiter Inlet Colony",
+     "file": "jupiter-inlet-colony.json",
+     "homes": 229
+    },
+    {
+     "name": "Lake Clarke Shores",
+     "file": "lake-clarke-shores.json",
+     "homes": 1392
+    },
+    {
+     "name": "Lake Park",
+     "file": "lake-park.json",
+     "homes": 2484
+    },
+    {
+     "name": "Lake Worth (33415)",
+     "file": "lake-worth-33415.json",
+     "homes": 38
+    },
+    {
+     "name": "Lake Worth (33449)",
+     "file": "lake-worth-33449.json",
+     "homes": 2076
+    },
+    {
+     "name": "Lake Worth (33460)",
+     "file": "lake-worth-33460.json",
+     "homes": 8035
+    },
+    {
+     "name": "Lake Worth (33461)",
+     "file": "lake-worth-33461.json",
+     "homes": 5735
+    },
+    {
+     "name": "Lake Worth (33462)",
+     "file": "lake-worth-33462.json",
+     "homes": 3579
+    },
+    {
+     "name": "Lake Worth (33463)",
+     "file": "lake-worth-33463.json",
+     "homes": 9657
+    },
+    {
+     "name": "Lake Worth (33467)",
+     "file": "lake-worth-33467.json",
+     "homes": 23849
+    },
+    {
+     "name": "Lake Worth Beach",
+     "file": "lake-worth-beach.json",
+     "homes": 85
+    },
+    {
+     "name": "Lantana",
+     "file": "lantana.json",
+     "homes": 3585
+    },
+    {
+     "name": "Loxahatchee",
+     "file": "loxahatchee.json",
+     "homes": 10750
+    },
+    {
+     "name": "Loxahatchee Groves",
+     "file": "loxahatchee-groves.json",
+     "homes": 2
+    },
+    {
+     "name": "Manalapan",
+     "file": "manalapan.json",
+     "homes": 189
+    },
+    {
+     "name": "Mangonia Park",
+     "file": "mangonia-park.json",
+     "homes": 580
+    },
+    {
+     "name": "North Palm Beach",
+     "file": "north-palm-beach.json",
+     "homes": 8370
+    },
+    {
+     "name": "Ocean Ridge",
+     "file": "ocean-ridge.json",
+     "homes": 1042
+    },
+    {
+     "name": "Pahokee",
+     "file": "pahokee.json",
+     "homes": 966
+    },
+    {
+     "name": "Palm Beach",
+     "file": "palm-beach.json",
+     "homes": 6471
+    },
+    {
+     "name": "Palm Beach Gardens",
+     "file": "palm-beach-gardens.json",
+     "homes": 33432
+    },
+    {
+     "name": "Palm Beach Shores",
+     "file": "palm-beach-shores.json",
+     "homes": 826
+    },
+    {
+     "name": "Palm Springs",
+     "file": "palm-springs.json",
+     "homes": 6622
+    },
+    {
+     "name": "Riviera Beach",
+     "file": "riviera-beach.json",
+     "homes": 13669
+    },
+    {
+     "name": "Royal Palm Beach",
+     "file": "royal-palm-beach.json",
+     "homes": 13265
+    },
+    {
+     "name": "South Bay",
+     "file": "south-bay.json",
+     "homes": 542
+    },
+    {
+     "name": "South Palm Beach",
+     "file": "south-palm-beach.json",
+     "homes": 1696
+    },
+    {
+     "name": "Tequesta",
+     "file": "tequesta.json",
+     "homes": 3082
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 163
+    },
+    {
+     "name": "Wellington",
+     "file": "wellington.json",
+     "homes": 19872
+    },
+    {
+     "name": "West Palm Beach (33401)",
+     "file": "west-palm-beach-33401.json",
+     "homes": 11536
+    },
+    {
+     "name": "West Palm Beach (33403)",
+     "file": "west-palm-beach-33403.json",
+     "homes": 644
+    },
+    {
+     "name": "West Palm Beach (33405)",
+     "file": "west-palm-beach-33405.json",
+     "homes": 5409
+    },
+    {
+     "name": "West Palm Beach (33406)",
+     "file": "west-palm-beach-33406.json",
+     "homes": 4895
+    },
+    {
+     "name": "West Palm Beach (33407)",
+     "file": "west-palm-beach-33407.json",
+     "homes": 6834
+    },
+    {
+     "name": "West Palm Beach (33409)",
+     "file": "west-palm-beach-33409.json",
+     "homes": 7573
+    },
+    {
+     "name": "West Palm Beach (33411)",
+     "file": "west-palm-beach-33411.json",
+     "homes": 14712
+    },
+    {
+     "name": "West Palm Beach (33412)",
+     "file": "west-palm-beach-33412.json",
+     "homes": 6235
+    },
+    {
+     "name": "West Palm Beach (33413)",
+     "file": "west-palm-beach-33413.json",
+     "homes": 2406
+    },
+    {
+     "name": "West Palm Beach (33415)",
+     "file": "west-palm-beach-33415.json",
+     "homes": 11144
+    },
+    {
+     "name": "West Palm Beach (33417)",
+     "file": "west-palm-beach-33417.json",
+     "homes": 14308
+    },
+    {
+     "name": "Westlake",
+     "file": "westlake.json",
+     "homes": 3430
+    }
+   ],
+   "homes": 568850,
+   "with_size": 0.997,
+   "with_sale": 0.075,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Palm Beach County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Pinellas",
+   "slug": "pinellas-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Belleair",
+     "file": "belleair.json",
+     "homes": 2339
+    },
+    {
+     "name": "Belleair Beach",
+     "file": "belleair-beach.json",
+     "homes": 1114
+    },
+    {
+     "name": "Belleair Bluffs",
+     "file": "belleair-bluffs.json",
+     "homes": 1238
+    },
+    {
+     "name": "Belleair Shore",
+     "file": "belleair-shore.json",
+     "homes": 45
+    },
+    {
+     "name": "Clearwater (33755)",
+     "file": "clearwater-33755.json",
+     "homes": 8037
+    },
+    {
+     "name": "Clearwater (33756)",
+     "file": "clearwater-33756.json",
+     "homes": 7059
+    },
+    {
+     "name": "Clearwater (33759)",
+     "file": "clearwater-33759.json",
+     "homes": 4806
+    },
+    {
+     "name": "Clearwater (33760)",
+     "file": "clearwater-33760.json",
+     "homes": 2887
+    },
+    {
+     "name": "Clearwater (33761)",
+     "file": "clearwater-33761.json",
+     "homes": 7319
+    },
+    {
+     "name": "Clearwater (33762)",
+     "file": "clearwater-33762.json",
+     "homes": 1769
+    },
+    {
+     "name": "Clearwater (33763)",
+     "file": "clearwater-33763.json",
+     "homes": 10249
+    },
+    {
+     "name": "Clearwater (33764)",
+     "file": "clearwater-33764.json",
+     "homes": 7071
+    },
+    {
+     "name": "Clearwater (33765)",
+     "file": "clearwater-33765.json",
+     "homes": 3137
+    },
+    {
+     "name": "Clearwater (33767)",
+     "file": "clearwater-33767.json",
+     "homes": 7933
+    },
+    {
+     "name": "Clearwater (34698)",
+     "file": "clearwater-34698.json",
+     "homes": 11
+    },
+    {
+     "name": "Crystal Beach",
+     "file": "crystal-beach.json",
+     "homes": 628
+    },
+    {
+     "name": "Dunedin",
+     "file": "dunedin.json",
+     "homes": 16262
+    },
+    {
+     "name": "Gulfport",
+     "file": "gulfport.json",
+     "homes": 5904
+    },
+    {
+     "name": "Indian Rocks Beach",
+     "file": "indian-rocks-beach.json",
+     "homes": 2737
+    },
+    {
+     "name": "Indian Shores",
+     "file": "indian-shores.json",
+     "homes": 2291
+    },
+    {
+     "name": "Kenneth City",
+     "file": "kenneth-city.json",
+     "homes": 1968
+    },
+    {
+     "name": "Largo",
+     "file": "largo.json",
+     "homes": 29874
+    },
+    {
+     "name": "Madeira Beach",
+     "file": "madeira-beach.json",
+     "homes": 2861
+    },
+    {
+     "name": "North Redington Beach",
+     "file": "north-redington-beach.json",
+     "homes": 1095
+    },
+    {
+     "name": "Oldsmar",
+     "file": "oldsmar.json",
+     "homes": 8350
+    },
+    {
+     "name": "Palm Harbor",
+     "file": "palm-harbor.json",
+     "homes": 30805
+    },
+    {
+     "name": "Pinellas Park",
+     "file": "pinellas-park.json",
+     "homes": 17292
+    },
+    {
+     "name": "Redington Beach",
+     "file": "redington-beach.json",
+     "homes": 829
+    },
+    {
+     "name": "Redington Shores",
+     "file": "redington-shores.json",
+     "homes": 1737
+    },
+    {
+     "name": "Safety Harbor",
+     "file": "safety-harbor.json",
+     "homes": 6557
+    },
+    {
+     "name": "Seminole",
+     "file": "seminole.json",
+     "homes": 25656
+    },
+    {
+     "name": "South Pasadena",
+     "file": "south-pasadena.json",
+     "homes": 2899
+    },
+    {
+     "name": "St Pete Beach",
+     "file": "st-pete-beach.json",
+     "homes": 6227
+    },
+    {
+     "name": "St Petersburg (33701)",
+     "file": "st-petersburg-33701.json",
+     "homes": 5695
+    },
+    {
+     "name": "St Petersburg (33702)",
+     "file": "st-petersburg-33702.json",
+     "homes": 10214
+    },
+    {
+     "name": "St Petersburg (33703)",
+     "file": "st-petersburg-33703.json",
+     "homes": 10498
+    },
+    {
+     "name": "St Petersburg (33704)",
+     "file": "st-petersburg-33704.json",
+     "homes": 5689
+    },
+    {
+     "name": "St Petersburg (33705)",
+     "file": "st-petersburg-33705.json",
+     "homes": 8760
+    },
+    {
+     "name": "St Petersburg (33707)",
+     "file": "st-petersburg-33707.json",
+     "homes": 3253
+    },
+    {
+     "name": "St Petersburg (33708)",
+     "file": "st-petersburg-33708.json",
+     "homes": 3136
+    },
+    {
+     "name": "St Petersburg (33709)",
+     "file": "st-petersburg-33709.json",
+     "homes": 7341
+    },
+    {
+     "name": "St Petersburg (33710)",
+     "file": "st-petersburg-33710.json",
+     "homes": 13495
+    },
+    {
+     "name": "St Petersburg (33711)",
+     "file": "st-petersburg-33711.json",
+     "homes": 7251
+    },
+    {
+     "name": "St Petersburg (33712)",
+     "file": "st-petersburg-33712.json",
+     "homes": 7491
+    },
+    {
+     "name": "St Petersburg (33713)",
+     "file": "st-petersburg-33713.json",
+     "homes": 11202
+    },
+    {
+     "name": "St Petersburg (33714)",
+     "file": "st-petersburg-33714.json",
+     "homes": 5595
+    },
+    {
+     "name": "St Petersburg (33715)",
+     "file": "st-petersburg-33715.json",
+     "homes": 4289
+    },
+    {
+     "name": "St Petersburg (33716)",
+     "file": "st-petersburg-33716.json",
+     "homes": 2216
+    },
+    {
+     "name": "St Petersburg (33756)",
+     "file": "st-petersburg-33756.json",
+     "homes": 48
+    },
+    {
+     "name": "Tarpon Springs",
+     "file": "tarpon-springs.json",
+     "homes": 13782
+    },
+    {
+     "name": "Tierra Verde",
+     "file": "tierra-verde.json",
+     "homes": 2435
+    },
+    {
+     "name": "Treasure Island",
+     "file": "treasure-island.json",
+     "homes": 4304
+    }
+   ],
+   "homes": 355703,
+   "with_size": 1.0,
+   "with_sale": 0.074,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Pinellas County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Plymouth",
    "slug": "plymouth-ma",
    "state": "MA",
@@ -9410,6 +14128,354 @@
    "with_size": 0.987,
    "with_sale": 0.597,
    "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
+  },
+  {
+   "name": "Polk",
+   "slug": "polk-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Alturas",
+     "file": "alturas.json",
+     "homes": 12
+    },
+    {
+     "name": "Auburndale",
+     "file": "auburndale.json",
+     "homes": 11191
+    },
+    {
+     "name": "Avon Park",
+     "file": "avon-park.json",
+     "homes": 9
+    },
+    {
+     "name": "Babson Park",
+     "file": "babson-park.json",
+     "homes": 1063
+    },
+    {
+     "name": "Bartow",
+     "file": "bartow.json",
+     "homes": 9327
+    },
+    {
+     "name": "Bowling Green",
+     "file": "bowling-green.json",
+     "homes": 42
+    },
+    {
+     "name": "Bradley",
+     "file": "bradley.json",
+     "homes": 15
+    },
+    {
+     "name": "Clermont",
+     "file": "clermont.json",
+     "homes": 848
+    },
+    {
+     "name": "Davenport (33836)",
+     "file": "davenport-33836.json",
+     "homes": 21
+    },
+    {
+     "name": "Davenport (33837)",
+     "file": "davenport-33837.json",
+     "homes": 24264
+    },
+    {
+     "name": "Davenport (33844)",
+     "file": "davenport-33844.json",
+     "homes": 5
+    },
+    {
+     "name": "Davenport (33896)",
+     "file": "davenport-33896.json",
+     "homes": 6063
+    },
+    {
+     "name": "Davenport (33897)",
+     "file": "davenport-33897.json",
+     "homes": 10925
+    },
+    {
+     "name": "Dundee",
+     "file": "dundee.json",
+     "homes": 2005
+    },
+    {
+     "name": "Eagle Lake",
+     "file": "eagle-lake.json",
+     "homes": 2374
+    },
+    {
+     "name": "Eaton Park",
+     "file": "eaton-park.json",
+     "homes": 97
+    },
+    {
+     "name": "Eloise",
+     "file": "eloise.json",
+     "homes": 13
+    },
+    {
+     "name": "Fort Meade",
+     "file": "fort-meade.json",
+     "homes": 2058
+    },
+    {
+     "name": "Frostproof",
+     "file": "frostproof.json",
+     "homes": 2395
+    },
+    {
+     "name": "Grenelefe",
+     "file": "grenelefe.json",
+     "homes": 1
+    },
+    {
+     "name": "Haines City",
+     "file": "haines-city.json",
+     "homes": 18315
+    },
+    {
+     "name": "Highland City",
+     "file": "highland-city.json",
+     "homes": 169
+    },
+    {
+     "name": "Homeland",
+     "file": "homeland.json",
+     "homes": 37
+    },
+    {
+     "name": "Indian Lake Estates",
+     "file": "indian-lake-estates.json",
+     "homes": 656
+    },
+    {
+     "name": "Kathleen",
+     "file": "kathleen.json",
+     "homes": 63
+    },
+    {
+     "name": "Kissimmee",
+     "file": "kissimmee.json",
+     "homes": 840
+    },
+    {
+     "name": "Lake Alfred",
+     "file": "lake-alfred.json",
+     "homes": 3376
+    },
+    {
+     "name": "Lake Hamilton",
+     "file": "lake-hamilton.json",
+     "homes": 1034
+    },
+    {
+     "name": "Lake Wales",
+     "file": "lake-wales.json",
+     "homes": 11963
+    },
+    {
+     "name": "Lakeland (33801)",
+     "file": "lakeland-33801.json",
+     "homes": 7212
+    },
+    {
+     "name": "Lakeland (33802)",
+     "file": "lakeland-33802.json",
+     "homes": 19
+    },
+    {
+     "name": "Lakeland (33803)",
+     "file": "lakeland-33803.json",
+     "homes": 8502
+    },
+    {
+     "name": "Lakeland (33804)",
+     "file": "lakeland-33804.json",
+     "homes": 6
+    },
+    {
+     "name": "Lakeland (33805)",
+     "file": "lakeland-33805.json",
+     "homes": 5896
+    },
+    {
+     "name": "Lakeland (33806)",
+     "file": "lakeland-33806.json",
+     "homes": 7
+    },
+    {
+     "name": "Lakeland (33807)",
+     "file": "lakeland-33807.json",
+     "homes": 19
+    },
+    {
+     "name": "Lakeland (33809)",
+     "file": "lakeland-33809.json",
+     "homes": 8298
+    },
+    {
+     "name": "Lakeland (33810)",
+     "file": "lakeland-33810.json",
+     "homes": 12963
+    },
+    {
+     "name": "Lakeland (33811)",
+     "file": "lakeland-33811.json",
+     "homes": 9437
+    },
+    {
+     "name": "Lakeland (33812)",
+     "file": "lakeland-33812.json",
+     "homes": 2895
+    },
+    {
+     "name": "Lakeland (33813)",
+     "file": "lakeland-33813.json",
+     "homes": 15010
+    },
+    {
+     "name": "Lakeland (33815)",
+     "file": "lakeland-33815.json",
+     "homes": 1870
+    },
+    {
+     "name": "Lakeshore",
+     "file": "lakeshore.json",
+     "homes": 2
+    },
+    {
+     "name": "Lithia",
+     "file": "lithia.json",
+     "homes": 22
+    },
+    {
+     "name": "Loughman",
+     "file": "loughman.json",
+     "homes": 5
+    },
+    {
+     "name": "Mulberry",
+     "file": "mulberry.json",
+     "homes": 5920
+    },
+    {
+     "name": "Poinciana",
+     "file": "poinciana.json",
+     "homes": 17102
+    },
+    {
+     "name": "Polk City",
+     "file": "polk-city.json",
+     "homes": 2461
+    },
+    {
+     "name": "River Ranch",
+     "file": "river-ranch.json",
+     "homes": 11
+    },
+    {
+     "name": "Wahneta",
+     "file": "wahneta.json",
+     "homes": 1
+    },
+    {
+     "name": "Waverly",
+     "file": "waverly.json",
+     "homes": 63
+    },
+    {
+     "name": "Winter Haven",
+     "file": "winter-haven.json",
+     "homes": 37787
+    }
+   ],
+   "homes": 244715,
+   "with_size": 1.0,
+   "with_sale": 0.092,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Polk County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Putnam",
+   "slug": "putnam-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Crescent City",
+     "file": "crescent-city.json",
+     "homes": 1537
+    },
+    {
+     "name": "East Palatka",
+     "file": "east-palatka.json",
+     "homes": 1365
+    },
+    {
+     "name": "Florahome",
+     "file": "florahome.json",
+     "homes": 508
+    },
+    {
+     "name": "Georgetown",
+     "file": "georgetown.json",
+     "homes": 186
+    },
+    {
+     "name": "Hawthorne",
+     "file": "hawthorne.json",
+     "homes": 1490
+    },
+    {
+     "name": "Interlachen",
+     "file": "interlachen.json",
+     "homes": 1504
+    },
+    {
+     "name": "Melrose",
+     "file": "melrose.json",
+     "homes": 821
+    },
+    {
+     "name": "Palatka",
+     "file": "palatka.json",
+     "homes": 6863
+    },
+    {
+     "name": "Pomona Park",
+     "file": "pomona-park.json",
+     "homes": 661
+    },
+    {
+     "name": "San Mateo",
+     "file": "san-mateo.json",
+     "homes": 452
+    },
+    {
+     "name": "Satsuma",
+     "file": "satsuma.json",
+     "homes": 728
+    },
+    {
+     "name": "Welaka",
+     "file": "welaka.json",
+     "homes": 432
+    }
+   ],
+   "homes": 16559,
+   "with_size": 0.999,
+   "with_sale": 0.065,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Putnam County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Ramsey",
@@ -9660,6 +14726,204 @@
    "with_size": 1.0,
    "with_sale": 0.839,
    "source": "Richland County Auditor"
+  },
+  {
+   "name": "Santa Rosa",
+   "slug": "santa-rosa-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Baker",
+     "file": "baker.json",
+     "homes": 17
+    },
+    {
+     "name": "Gulf Breeze",
+     "file": "gulf-breeze.json",
+     "homes": 13927
+    },
+    {
+     "name": "Holt",
+     "file": "holt.json",
+     "homes": 64
+    },
+    {
+     "name": "Jay",
+     "file": "jay.json",
+     "homes": 1842
+    },
+    {
+     "name": "Milton",
+     "file": "milton.json",
+     "homes": 20846
+    },
+    {
+     "name": "Navarre",
+     "file": "navarre.json",
+     "homes": 15187
+    },
+    {
+     "name": "Navarre Beach",
+     "file": "navarre-beach.json",
+     "homes": 1988
+    },
+    {
+     "name": "Pace",
+     "file": "pace.json",
+     "homes": 14717
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 7
+    }
+   ],
+   "homes": 69890,
+   "with_size": 0.981,
+   "with_sale": 0.103,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Santa Rosa County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Sarasota",
+   "slug": "sarasota-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Englewood",
+     "file": "englewood.json",
+     "homes": 9355
+    },
+    {
+     "name": "Longboat Key",
+     "file": "longboat-key.json",
+     "homes": 5085
+    },
+    {
+     "name": "Myakka City",
+     "file": "myakka-city.json",
+     "homes": 21
+    },
+    {
+     "name": "Nokomis",
+     "file": "nokomis.json",
+     "homes": 12831
+    },
+    {
+     "name": "North Port",
+     "file": "north-port.json",
+     "homes": 34116
+    },
+    {
+     "name": "Osprey",
+     "file": "osprey.json",
+     "homes": 3969
+    },
+    {
+     "name": "Sarasota (34231)",
+     "file": "sarasota-34231.json",
+     "homes": 13975
+    },
+    {
+     "name": "Sarasota (34232)",
+     "file": "sarasota-34232.json",
+     "homes": 13501
+    },
+    {
+     "name": "Sarasota (34233)",
+     "file": "sarasota-34233.json",
+     "homes": 7402
+    },
+    {
+     "name": "Sarasota (34234)",
+     "file": "sarasota-34234.json",
+     "homes": 5780
+    },
+    {
+     "name": "Sarasota (34235)",
+     "file": "sarasota-34235.json",
+     "homes": 7584
+    },
+    {
+     "name": "Sarasota (34236)",
+     "file": "sarasota-34236.json",
+     "homes": 8011
+    },
+    {
+     "name": "Sarasota (34237)",
+     "file": "sarasota-34237.json",
+     "homes": 5359
+    },
+    {
+     "name": "Sarasota (34238)",
+     "file": "sarasota-34238.json",
+     "homes": 13053
+    },
+    {
+     "name": "Sarasota (34239)",
+     "file": "sarasota-34239.json",
+     "homes": 6470
+    },
+    {
+     "name": "Sarasota (34240)",
+     "file": "sarasota-34240.json",
+     "homes": 8257
+    },
+    {
+     "name": "Sarasota (34241)",
+     "file": "sarasota-34241.json",
+     "homes": 8081
+    },
+    {
+     "name": "Sarasota (34242)",
+     "file": "sarasota-34242.json",
+     "homes": 9286
+    },
+    {
+     "name": "Sarasota (34243)",
+     "file": "sarasota-34243.json",
+     "homes": 1628
+    },
+    {
+     "name": "Sarasota (34251)",
+     "file": "sarasota-34251.json",
+     "homes": 11
+    },
+    {
+     "name": "Sidell",
+     "file": "sidell.json",
+     "homes": 3
+    },
+    {
+     "name": "Venice (33966)",
+     "file": "venice-33966.json",
+     "homes": 1
+    },
+    {
+     "name": "Venice (34285)",
+     "file": "venice-34285.json",
+     "homes": 9607
+    },
+    {
+     "name": "Venice (34292)",
+     "file": "venice-34292.json",
+     "homes": 9005
+    },
+    {
+     "name": "Venice (34293)",
+     "file": "venice-34293.json",
+     "homes": 30244
+    }
+   ],
+   "homes": 222691,
+   "with_size": 1.0,
+   "with_sale": 0.087,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Sarasota County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Scioto",
@@ -9935,6 +15199,85 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2027,
    "source": "Scott County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "Seminole",
+   "slug": "seminole-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Altamonte Springs",
+     "file": "altamonte-springs.json",
+     "homes": 12408
+    },
+    {
+     "name": "Apopka",
+     "file": "apopka.json",
+     "homes": 3143
+    },
+    {
+     "name": "Casselberry",
+     "file": "casselberry.json",
+     "homes": 10753
+    },
+    {
+     "name": "Chuluota",
+     "file": "chuluota.json",
+     "homes": 2745
+    },
+    {
+     "name": "Fern Park",
+     "file": "fern-park.json",
+     "homes": 1458
+    },
+    {
+     "name": "Geneva",
+     "file": "geneva.json",
+     "homes": 1623
+    },
+    {
+     "name": "Lake Mary",
+     "file": "lake-mary.json",
+     "homes": 13171
+    },
+    {
+     "name": "Longwood",
+     "file": "longwood.json",
+     "homes": 18387
+    },
+    {
+     "name": "Maitland",
+     "file": "maitland.json",
+     "homes": 2251
+    },
+    {
+     "name": "Oviedo",
+     "file": "oviedo.json",
+     "homes": 21053
+    },
+    {
+     "name": "Sanford",
+     "file": "sanford.json",
+     "homes": 28191
+    },
+    {
+     "name": "Winter Park",
+     "file": "winter-park.json",
+     "homes": 8075
+    },
+    {
+     "name": "Winter Springs",
+     "file": "winter-springs.json",
+     "homes": 15093
+    }
+   ],
+   "homes": 138606,
+   "with_size": 0.998,
+   "with_sale": 0.066,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Seminole County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Seneca",
@@ -10300,6 +15643,80 @@
    "source": "Shelby County Auditor"
   },
   {
+   "name": "St. Johns",
+   "slug": "st.-johns-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "East Palatka",
+     "file": "east-palatka.json",
+     "homes": 3
+    },
+    {
+     "name": "Elkton",
+     "file": "elkton.json",
+     "homes": 1303
+    },
+    {
+     "name": "Hastings",
+     "file": "hastings.json",
+     "homes": 1091
+    },
+    {
+     "name": "Jacksonville",
+     "file": "jacksonville.json",
+     "homes": 9
+    },
+    {
+     "name": "Ponte Vedra",
+     "file": "ponte-vedra.json",
+     "homes": 10613
+    },
+    {
+     "name": "Ponte Vedra Beach",
+     "file": "ponte-vedra-beach.json",
+     "homes": 10350
+    },
+    {
+     "name": "Saint Augustine (32080)",
+     "file": "saint-augustine-32080.json",
+     "homes": 8608
+    },
+    {
+     "name": "Saint Augustine (32084)",
+     "file": "saint-augustine-32084.json",
+     "homes": 12774
+    },
+    {
+     "name": "Saint Augustine (32086)",
+     "file": "saint-augustine-32086.json",
+     "homes": 12540
+    },
+    {
+     "name": "Saint Augustine (32092)",
+     "file": "saint-augustine-32092.json",
+     "homes": 22178
+    },
+    {
+     "name": "Saint Augustine (32095)",
+     "file": "saint-augustine-32095.json",
+     "homes": 9793
+    },
+    {
+     "name": "Saint Johns",
+     "file": "saint-johns.json",
+     "homes": 24129
+    }
+   ],
+   "homes": 113427,
+   "with_size": 1.0,
+   "with_sale": 0.107,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "St. Johns County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "St. Louis",
    "slug": "st.-louis",
    "state": "MN",
@@ -10557,6 +15974,75 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "St. Louis County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "St. Lucie",
+   "slug": "st.-lucie-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Fort Pierce",
+     "file": "fort-pierce.json",
+     "homes": 14915
+    },
+    {
+     "name": "Port Saint Lucie (34952)",
+     "file": "port-saint-lucie-34952.json",
+     "homes": 12965
+    },
+    {
+     "name": "Port Saint Lucie (34953)",
+     "file": "port-saint-lucie-34953.json",
+     "homes": 31678
+    },
+    {
+     "name": "Port Saint Lucie (34981)",
+     "file": "port-saint-lucie-34981.json",
+     "homes": 10
+    },
+    {
+     "name": "Port Saint Lucie (34983)",
+     "file": "port-saint-lucie-34983.json",
+     "homes": 16493
+    },
+    {
+     "name": "Port Saint Lucie (34984)",
+     "file": "port-saint-lucie-34984.json",
+     "homes": 8302
+    },
+    {
+     "name": "Port Saint Lucie (34986)",
+     "file": "port-saint-lucie-34986.json",
+     "homes": 12409
+    },
+    {
+     "name": "Port Saint Lucie (34987)",
+     "file": "port-saint-lucie-34987.json",
+     "homes": 15863
+    },
+    {
+     "name": "Port Saint Lucie (34990)",
+     "file": "port-saint-lucie-34990.json",
+     "homes": 116
+    },
+    {
+     "name": "Saint Lucie County",
+     "file": "saint-lucie-county.json",
+     "homes": 31108
+    },
+    {
+     "name": "Saint Lucie Village",
+     "file": "saint-lucie-village.json",
+     "homes": 252
+    }
+   ],
+   "homes": 144178,
+   "with_size": 1.0,
+   "with_sale": 0.092,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "St. Lucie County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Stark",
@@ -11546,6 +17032,658 @@
    "pay_year": 2027,
    "source": "Summit County Fiscal Office",
    "size_note": "Summit County values here come from the county's December 2026 appraisal file, after its 2026 reappraisal. Check the number against the county's notice."
+  },
+  {
+   "name": "Sumter",
+   "slug": "sumter-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Almand",
+     "file": "almand.json",
+     "homes": 1
+    },
+    {
+     "name": "Bushnell",
+     "file": "bushnell.json",
+     "homes": 1963
+    },
+    {
+     "name": "Center Hill",
+     "file": "center-hill.json",
+     "homes": 282
+    },
+    {
+     "name": "Coleman",
+     "file": "coleman.json",
+     "homes": 225
+    },
+    {
+     "name": "Fruitland Park",
+     "file": "fruitland-park.json",
+     "homes": 7
+    },
+    {
+     "name": "Lady Lake",
+     "file": "lady-lake.json",
+     "homes": 112
+    },
+    {
+     "name": "Lake Panasoffkee",
+     "file": "lake-panasoffkee.json",
+     "homes": 1303
+    },
+    {
+     "name": "Middleton",
+     "file": "middleton.json",
+     "homes": 952
+    },
+    {
+     "name": "Oxford",
+     "file": "oxford.json",
+     "homes": 2189
+    },
+    {
+     "name": "Sumterville",
+     "file": "sumterville.json",
+     "homes": 527
+    },
+    {
+     "name": "The Villages",
+     "file": "the-villages.json",
+     "homes": 1
+    },
+    {
+     "name": "The Villages (32159)",
+     "file": "the-villages-32159.json",
+     "homes": 5173
+    },
+    {
+     "name": "The Villages (32162)",
+     "file": "the-villages-32162.json",
+     "homes": 29090
+    },
+    {
+     "name": "The Villages (32163)",
+     "file": "the-villages-32163.json",
+     "homes": 26064
+    },
+    {
+     "name": "The Villages (34762)",
+     "file": "the-villages-34762.json",
+     "homes": 5520
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 13
+    },
+    {
+     "name": "Webster",
+     "file": "webster.json",
+     "homes": 1060
+    },
+    {
+     "name": "Wildwood",
+     "file": "wildwood.json",
+     "homes": 3124
+    }
+   ],
+   "homes": 77607,
+   "with_size": 1.0,
+   "with_sale": 0.146,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Sumter County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Suwannee",
+   "slug": "suwannee-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Branford",
+     "file": "branford.json",
+     "homes": 553
+    },
+    {
+     "name": "Dowling Park",
+     "file": "dowling-park.json",
+     "homes": 56
+    },
+    {
+     "name": "Lake City",
+     "file": "lake-city.json",
+     "homes": 203
+    },
+    {
+     "name": "Live Oak",
+     "file": "live-oak.json",
+     "homes": 4253
+    },
+    {
+     "name": "Mcalpin",
+     "file": "mcalpin.json",
+     "homes": 360
+    },
+    {
+     "name": "Obrien",
+     "file": "obrien.json",
+     "homes": 536
+    },
+    {
+     "name": "Wellborn",
+     "file": "wellborn.json",
+     "homes": 267
+    },
+    {
+     "name": "White Springs",
+     "file": "white-springs.json",
+     "homes": 2
+    }
+   ],
+   "homes": 6244,
+   "with_size": 0.998,
+   "with_sale": 0.056,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Suwannee County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Tarrant",
+   "slug": "tarrant-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Arlington",
+     "file": "arlington.json",
+     "homes": 4550
+    },
+    {
+     "name": "Arlington (75052)",
+     "file": "arlington-75052.json",
+     "homes": 6
+    },
+    {
+     "name": "Arlington (76001)",
+     "file": "arlington-76001.json",
+     "homes": 7581
+    },
+    {
+     "name": "Arlington (76002)",
+     "file": "arlington-76002.json",
+     "homes": 9256
+    },
+    {
+     "name": "Arlington (76005)",
+     "file": "arlington-76005.json",
+     "homes": 1453
+    },
+    {
+     "name": "Arlington (76006)",
+     "file": "arlington-76006.json",
+     "homes": 2281
+    },
+    {
+     "name": "Arlington (76010)",
+     "file": "arlington-76010.json",
+     "homes": 7811
+    },
+    {
+     "name": "Arlington (76011)",
+     "file": "arlington-76011.json",
+     "homes": 2445
+    },
+    {
+     "name": "Arlington (76012)",
+     "file": "arlington-76012.json",
+     "homes": 5682
+    },
+    {
+     "name": "Arlington (76013)",
+     "file": "arlington-76013.json",
+     "homes": 5857
+    },
+    {
+     "name": "Arlington (76014)",
+     "file": "arlington-76014.json",
+     "homes": 7045
+    },
+    {
+     "name": "Arlington (76015)",
+     "file": "arlington-76015.json",
+     "homes": 3299
+    },
+    {
+     "name": "Arlington (76016)",
+     "file": "arlington-76016.json",
+     "homes": 7569
+    },
+    {
+     "name": "Arlington (76017)",
+     "file": "arlington-76017.json",
+     "homes": 11700
+    },
+    {
+     "name": "Arlington (76018)",
+     "file": "arlington-76018.json",
+     "homes": 7634
+    },
+    {
+     "name": "Arlington (76060)",
+     "file": "arlington-76060.json",
+     "homes": 7
+    },
+    {
+     "name": "Arlington (76063)",
+     "file": "arlington-76063.json",
+     "homes": 256
+    },
+    {
+     "name": "Azle",
+     "file": "azle.json",
+     "homes": 3369
+    },
+    {
+     "name": "Bedford",
+     "file": "bedford.json",
+     "homes": 10028
+    },
+    {
+     "name": "Benbrook",
+     "file": "benbrook.json",
+     "homes": 6707
+    },
+    {
+     "name": "Blue Mound",
+     "file": "blue-mound.json",
+     "homes": 711
+    },
+    {
+     "name": "Burleson",
+     "file": "burleson.json",
+     "homes": 2615
+    },
+    {
+     "name": "Colleyville",
+     "file": "colleyville.json",
+     "homes": 3198
+    },
+    {
+     "name": "Crowley",
+     "file": "crowley.json",
+     "homes": 6144
+    },
+    {
+     "name": "Dalworthington Gardens",
+     "file": "dalworthington-gardens.json",
+     "homes": 315
+    },
+    {
+     "name": "Edgecliff Village",
+     "file": "edgecliff-village.json",
+     "homes": 1256
+    },
+    {
+     "name": "Euless",
+     "file": "euless.json",
+     "homes": 11416
+    },
+    {
+     "name": "Everman",
+     "file": "everman.json",
+     "homes": 1792
+    },
+    {
+     "name": "Flower Mound",
+     "file": "flower-mound.json",
+     "homes": 475
+    },
+    {
+     "name": "Forest Hill",
+     "file": "forest-hill.json",
+     "homes": 4012
+    },
+    {
+     "name": "Fort Owrth",
+     "file": "fort-owrth.json",
+     "homes": 1
+    },
+    {
+     "name": "Fort Worth",
+     "file": "fort-worth.json",
+     "homes": 40511
+    },
+    {
+     "name": "Fort Worth (76008)",
+     "file": "fort-worth-76008.json",
+     "homes": 425
+    },
+    {
+     "name": "Fort Worth (76028)",
+     "file": "fort-worth-76028.json",
+     "homes": 1117
+    },
+    {
+     "name": "Fort Worth (76036)",
+     "file": "fort-worth-76036.json",
+     "homes": 1155
+    },
+    {
+     "name": "Fort Worth (76040)",
+     "file": "fort-worth-76040.json",
+     "homes": 1381
+    },
+    {
+     "name": "Fort Worth (76052)",
+     "file": "fort-worth-76052.json",
+     "homes": 3125
+    },
+    {
+     "name": "Fort Worth (76053)",
+     "file": "fort-worth-76053.json",
+     "homes": 1088
+    },
+    {
+     "name": "Fort Worth (76102)",
+     "file": "fort-worth-76102.json",
+     "homes": 1204
+    },
+    {
+     "name": "Fort Worth (76103)",
+     "file": "fort-worth-76103.json",
+     "homes": 2648
+    },
+    {
+     "name": "Fort Worth (76104)",
+     "file": "fort-worth-76104.json",
+     "homes": 3873
+    },
+    {
+     "name": "Fort Worth (76105)",
+     "file": "fort-worth-76105.json",
+     "homes": 4866
+    },
+    {
+     "name": "Fort Worth (76106)",
+     "file": "fort-worth-76106.json",
+     "homes": 5924
+    },
+    {
+     "name": "Fort Worth (76107)",
+     "file": "fort-worth-76107.json",
+     "homes": 6294
+    },
+    {
+     "name": "Fort Worth (76108)",
+     "file": "fort-worth-76108.json",
+     "homes": 5909
+    },
+    {
+     "name": "Fort Worth (76109)",
+     "file": "fort-worth-76109.json",
+     "homes": 3514
+    },
+    {
+     "name": "Fort Worth (76110)",
+     "file": "fort-worth-76110.json",
+     "homes": 4220
+    },
+    {
+     "name": "Fort Worth (76111)",
+     "file": "fort-worth-76111.json",
+     "homes": 3116
+    },
+    {
+     "name": "Fort Worth (76112)",
+     "file": "fort-worth-76112.json",
+     "homes": 8897
+    },
+    {
+     "name": "Fort Worth (76114)",
+     "file": "fort-worth-76114.json",
+     "homes": 1937
+    },
+    {
+     "name": "Fort Worth (76115)",
+     "file": "fort-worth-76115.json",
+     "homes": 3412
+    },
+    {
+     "name": "Fort Worth (76116)",
+     "file": "fort-worth-76116.json",
+     "homes": 6783
+    },
+    {
+     "name": "Fort Worth (76117)",
+     "file": "fort-worth-76117.json",
+     "homes": 128
+    },
+    {
+     "name": "Fort Worth (76118)",
+     "file": "fort-worth-76118.json",
+     "homes": 1787
+    },
+    {
+     "name": "Fort Worth (76119)",
+     "file": "fort-worth-76119.json",
+     "homes": 7202
+    },
+    {
+     "name": "Fort Worth (76120)",
+     "file": "fort-worth-76120.json",
+     "homes": 3065
+    },
+    {
+     "name": "Fort Worth (76123)",
+     "file": "fort-worth-76123.json",
+     "homes": 9829
+    },
+    {
+     "name": "Fort Worth (76126)",
+     "file": "fort-worth-76126.json",
+     "homes": 455
+    },
+    {
+     "name": "Fort Worth (76131)",
+     "file": "fort-worth-76131.json",
+     "homes": 7342
+    },
+    {
+     "name": "Fort Worth (76132)",
+     "file": "fort-worth-76132.json",
+     "homes": 2812
+    },
+    {
+     "name": "Fort Worth (76133)",
+     "file": "fort-worth-76133.json",
+     "homes": 13023
+    },
+    {
+     "name": "Fort Worth (76134)",
+     "file": "fort-worth-76134.json",
+     "homes": 5790
+    },
+    {
+     "name": "Fort Worth (76135)",
+     "file": "fort-worth-76135.json",
+     "homes": 2296
+    },
+    {
+     "name": "Fort Worth (76137)",
+     "file": "fort-worth-76137.json",
+     "homes": 10796
+    },
+    {
+     "name": "Fort Worth (76140)",
+     "file": "fort-worth-76140.json",
+     "homes": 3439
+    },
+    {
+     "name": "Fort Worth (76164)",
+     "file": "fort-worth-76164.json",
+     "homes": 1988
+    },
+    {
+     "name": "Fort Worth (76177)",
+     "file": "fort-worth-76177.json",
+     "homes": 2465
+    },
+    {
+     "name": "Fort Worth (76179)",
+     "file": "fort-worth-76179.json",
+     "homes": 9998
+    },
+    {
+     "name": "Fort Worth (76244)",
+     "file": "fort-worth-76244.json",
+     "homes": 17272
+    },
+    {
+     "name": "Fort Worth (76262)",
+     "file": "fort-worth-76262.json",
+     "homes": 1238
+    },
+    {
+     "name": "Grand Prairie",
+     "file": "grand-prairie.json",
+     "homes": 14061
+    },
+    {
+     "name": "Grapevine",
+     "file": "grapevine.json",
+     "homes": 7904
+    },
+    {
+     "name": "Haltom City",
+     "file": "haltom-city.json",
+     "homes": 8690
+    },
+    {
+     "name": "Haslet",
+     "file": "haslet.json",
+     "homes": 1538
+    },
+    {
+     "name": "Hurst",
+     "file": "hurst.json",
+     "homes": 8888
+    },
+    {
+     "name": "Keller",
+     "file": "keller.json",
+     "homes": 7831
+    },
+    {
+     "name": "Kennedale",
+     "file": "kennedale.json",
+     "homes": 1864
+    },
+    {
+     "name": "Lake Worth",
+     "file": "lake-worth.json",
+     "homes": 1311
+    },
+    {
+     "name": "Lakeside",
+     "file": "lakeside.json",
+     "homes": 429
+    },
+    {
+     "name": "Mansfield",
+     "file": "mansfield.json",
+     "homes": 15428
+    },
+    {
+     "name": "North Richland Hills",
+     "file": "north-richland-hills.json",
+     "homes": 16165
+    },
+    {
+     "name": "Pantego",
+     "file": "pantego.json",
+     "homes": 596
+    },
+    {
+     "name": "Pelican Bay",
+     "file": "pelican-bay.json",
+     "homes": 340
+    },
+    {
+     "name": "Reno",
+     "file": "reno.json",
+     "homes": 1
+    },
+    {
+     "name": "Richland Hills",
+     "file": "richland-hills.json",
+     "homes": 2106
+    },
+    {
+     "name": "River Oaks",
+     "file": "river-oaks.json",
+     "homes": 1720
+    },
+    {
+     "name": "Saginaw",
+     "file": "saginaw.json",
+     "homes": 7051
+    },
+    {
+     "name": "Sansom Park",
+     "file": "sansom-park.json",
+     "homes": 1076
+    },
+    {
+     "name": "Southlake",
+     "file": "southlake.json",
+     "homes": 2495
+    },
+    {
+     "name": "Tarrant County",
+     "file": "tarrant-county.json",
+     "homes": 6922
+    },
+    {
+     "name": "Trophy Club",
+     "file": "trophy-club.json",
+     "homes": 118
+    },
+    {
+     "name": "Watauga",
+     "file": "watauga.json",
+     "homes": 7510
+    },
+    {
+     "name": "Westlake",
+     "file": "westlake.json",
+     "homes": 153
+    },
+    {
+     "name": "Westover Hills",
+     "file": "westover-hills.json",
+     "homes": 58
+    },
+    {
+     "name": "Westworth Village",
+     "file": "westworth-village.json",
+     "homes": 718
+    },
+    {
+     "name": "White Settlement",
+     "file": "white-settlement.json",
+     "homes": 4243
+    }
+   ],
+   "homes": 469009,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Tarrant Central Appraisal District"
   },
   {
    "name": "Travis",
@@ -12548,6 +18686,40 @@
   },
   {
    "name": "Union",
+   "slug": "union-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Lake Butler",
+     "file": "lake-butler.json",
+     "homes": 1162
+    },
+    {
+     "name": "Lawtey",
+     "file": "lawtey.json",
+     "homes": 9
+    },
+    {
+     "name": "Raiford",
+     "file": "raiford.json",
+     "homes": 123
+    },
+    {
+     "name": "Worthington Springs",
+     "file": "worthington-springs.json",
+     "homes": 6
+    }
+   ],
+   "homes": 1303,
+   "with_size": 0.998,
+   "with_sale": 0.033,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Union County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Union",
    "slug": "union-oh",
    "state": "OH",
    "cities": [
@@ -12659,6 +18831,150 @@
    "year_basis": "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year 2026 values were set.",
    "pay_year": 2027,
    "source": "Union County Auditor"
+  },
+  {
+   "name": "Volusia",
+   "slug": "volusia-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Astor",
+     "file": "astor.json",
+     "homes": 310
+    },
+    {
+     "name": "Cassadaga",
+     "file": "cassadaga.json",
+     "homes": 102
+    },
+    {
+     "name": "County",
+     "file": "county.json",
+     "homes": 2
+    },
+    {
+     "name": "Daytona Beach",
+     "file": "daytona-beach.json",
+     "homes": 29422
+    },
+    {
+     "name": "Daytona Beach Shores",
+     "file": "daytona-beach-shores.json",
+     "homes": 6118
+    },
+    {
+     "name": "Debary",
+     "file": "debary.json",
+     "homes": 9289
+    },
+    {
+     "name": "Deland",
+     "file": "deland.json",
+     "homes": 25483
+    },
+    {
+     "name": "Deleon Springs",
+     "file": "deleon-springs.json",
+     "homes": 1520
+    },
+    {
+     "name": "Deltona",
+     "file": "deltona.json",
+     "homes": 36521
+    },
+    {
+     "name": "Edgewater",
+     "file": "edgewater.json",
+     "homes": 10227
+    },
+    {
+     "name": "Enterprise",
+     "file": "enterprise.json",
+     "homes": 448
+    },
+    {
+     "name": "Flagler Beach",
+     "file": "flagler-beach.json",
+     "homes": 138
+    },
+    {
+     "name": "Glenwood",
+     "file": "glenwood.json",
+     "homes": 1
+    },
+    {
+     "name": "Holly Hill",
+     "file": "holly-hill.json",
+     "homes": 4317
+    },
+    {
+     "name": "Lake Helen",
+     "file": "lake-helen.json",
+     "homes": 1285
+    },
+    {
+     "name": "Mims",
+     "file": "mims.json",
+     "homes": 153
+    },
+    {
+     "name": "New Smyrna Beach",
+     "file": "new-smyrna-beach.json",
+     "homes": 24028
+    },
+    {
+     "name": "Oak Hill",
+     "file": "oak-hill.json",
+     "homes": 727
+    },
+    {
+     "name": "Orange City",
+     "file": "orange-city.json",
+     "homes": 7553
+    },
+    {
+     "name": "Ormond Beach",
+     "file": "ormond-beach.json",
+     "homes": 28867
+    },
+    {
+     "name": "Osteen",
+     "file": "osteen.json",
+     "homes": 1045
+    },
+    {
+     "name": "Pierson",
+     "file": "pierson.json",
+     "homes": 721
+    },
+    {
+     "name": "Ponce Inlet",
+     "file": "ponce-inlet.json",
+     "homes": 3005
+    },
+    {
+     "name": "Port Orange",
+     "file": "port-orange.json",
+     "homes": 22955
+    },
+    {
+     "name": "Seville",
+     "file": "seville.json",
+     "homes": 194
+    },
+    {
+     "name": "South Daytona",
+     "file": "south-daytona.json",
+     "homes": 4601
+    }
+   ],
+   "homes": 219864,
+   "with_size": 0.996,
+   "with_sale": 0.072,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Volusia County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Wabasha",
@@ -12813,6 +19129,109 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2027,
    "source": "Wabasha County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "Wakulla",
+   "slug": "wakulla-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Crawfordville",
+     "file": "crawfordville.json",
+     "homes": 8984
+    },
+    {
+     "name": "Panacea",
+     "file": "panacea.json",
+     "homes": 775
+    },
+    {
+     "name": "Sopchoppy",
+     "file": "sopchoppy.json",
+     "homes": 710
+    },
+    {
+     "name": "St Marks",
+     "file": "st-marks.json",
+     "homes": 133
+    }
+   ],
+   "homes": 10614,
+   "with_size": 0.999,
+   "with_sale": 0.106,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Wakulla County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Walton",
+   "slug": "walton-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Crestview",
+     "file": "crestview.json",
+     "homes": 90
+    },
+    {
+     "name": "Defuniak Springs",
+     "file": "defuniak-springs.json",
+     "homes": 5441
+    },
+    {
+     "name": "Freeport",
+     "file": "freeport.json",
+     "homes": 6979
+    },
+    {
+     "name": "Inlet Beach",
+     "file": "inlet-beach.json",
+     "homes": 6331
+    },
+    {
+     "name": "Laurel Hill",
+     "file": "laurel-hill.json",
+     "homes": 406
+    },
+    {
+     "name": "Miramar Beach",
+     "file": "miramar-beach.json",
+     "homes": 12402
+    },
+    {
+     "name": "Niceville",
+     "file": "niceville.json",
+     "homes": 294
+    },
+    {
+     "name": "Ponce De Leon",
+     "file": "ponce-de-leon.json",
+     "homes": 454
+    },
+    {
+     "name": "Santa Rosa Beach",
+     "file": "santa-rosa-beach.json",
+     "homes": 17246
+    },
+    {
+     "name": "Vernon",
+     "file": "vernon.json",
+     "homes": 94
+    },
+    {
+     "name": "Westville",
+     "file": "westville.json",
+     "homes": 72
+    }
+   ],
+   "homes": 50054,
+   "with_size": 0.995,
+   "with_sale": 0.113,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Walton County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Washington",
@@ -13891,6 +20310,20 @@
  ],
  "skipped": [
   {
+   "name": "Fort Bend",
+   "slug": "fort-bend-tx",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Williamson",
+   "slug": "williamson-tx",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
    "name": "Crow Wing",
    "homes": 14055,
    "with_size": 0.0,
@@ -14164,13 +20597,6 @@
    "name": "Yellow Medicine",
    "homes": 0,
    "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Tarrant",
-   "slug": "tarrant-tx",
-   "homes": 186,
-   "with_size": 1.0,
    "with_sale": 0.0
   }
  ],
