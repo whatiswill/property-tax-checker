@@ -1110,6 +1110,34 @@
   "with_sale": 0.641,
   "with_size": 0.989
  },
+ "hardin-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.45,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.62,
+   "ZIP": 0.99
+  },
+  "homes": 8440,
+  "rows": 8490,
+  "source": "Hardin County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    8416
+   ],
+   [
+    "Res condo",
+    74
+   ]
+  ],
+  "with_sale": 0.456,
+  "with_size": 0.62
+ },
  "hennepin": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1416,6 +1444,14 @@
   ],
   "with_sale": 0.571,
   "with_size": 1.0
+ },
+ "mercer-oh": {
+  "filled": {},
+  "homes": 0,
+  "rows": 0,
+  "useclass_top": [],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "middlesex-ma": {
   "filled": {

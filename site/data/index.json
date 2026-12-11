@@ -4576,6 +4576,137 @@
    ]
   },
   {
+   "name": "Hardin",
+   "slug": "hardin-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Ada",
+     "file": "ada.json",
+     "homes": 588
+    },
+    {
+     "name": "Alger",
+     "file": "alger.json",
+     "homes": 132
+    },
+    {
+     "name": "Blanchard Township",
+     "file": "blanchard-township.json",
+     "homes": 133
+    },
+    {
+     "name": "Buck Township",
+     "file": "buck-township.json",
+     "homes": 191
+    },
+    {
+     "name": "Cessna Township",
+     "file": "cessna-township.json",
+     "homes": 117
+    },
+    {
+     "name": "Dudley Township",
+     "file": "dudley-township.json",
+     "homes": 192
+    },
+    {
+     "name": "Dunkirk",
+     "file": "dunkirk.json",
+     "homes": 137
+    },
+    {
+     "name": "Forest",
+     "file": "forest.json",
+     "homes": 227
+    },
+    {
+     "name": "Goshen Township",
+     "file": "goshen-township.json",
+     "homes": 106
+    },
+    {
+     "name": "Hale Township",
+     "file": "hale-township.json",
+     "homes": 137
+    },
+    {
+     "name": "Jackson Township",
+     "file": "jackson-township.json",
+     "homes": 123
+    },
+    {
+     "name": "Kenton",
+     "file": "kenton.json",
+     "homes": 1147
+    },
+    {
+     "name": "Liberty Township",
+     "file": "liberty-township.json",
+     "homes": 383
+    },
+    {
+     "name": "Lynn Township",
+     "file": "lynn-township.json",
+     "homes": 87
+    },
+    {
+     "name": "Marion Township",
+     "file": "marion-township.json",
+     "homes": 250
+    },
+    {
+     "name": "Mcdonald Township",
+     "file": "mcdonald-township.json",
+     "homes": 183
+    },
+    {
+     "name": "Mcguffey",
+     "file": "mcguffey.json",
+     "homes": 61
+    },
+    {
+     "name": "Mount Victory",
+     "file": "mount-victory.json",
+     "homes": 182
+    },
+    {
+     "name": "Patterson",
+     "file": "patterson.json",
+     "homes": 20
+    },
+    {
+     "name": "Pleasant Township",
+     "file": "pleasant-township.json",
+     "homes": 432
+    },
+    {
+     "name": "Ridgeway",
+     "file": "ridgeway.json",
+     "homes": 22
+    },
+    {
+     "name": "Roundhead Township",
+     "file": "roundhead-township.json",
+     "homes": 142
+    },
+    {
+     "name": "Taylor Creek Township",
+     "file": "taylor-creek-township.json",
+     "homes": 88
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 154
+    }
+   ],
+   "homes": 8440,
+   "with_size": 0.62,
+   "with_sale": 0.456,
+   "source": "Hardin County Auditor"
+  },
+  {
    "name": "Hennepin",
    "slug": "hennepin",
    "state": "MN",
@@ -10183,6 +10314,13 @@
   }
  ],
  "skipped": [
+  {
+   "name": "Mercer",
+   "slug": "mercer-oh",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
   {
    "name": "Crow Wing",
    "homes": 14055,
