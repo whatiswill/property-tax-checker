@@ -2148,9 +2148,74 @@ def fl_records(number: int):
         last = feats[-1]["attributes"]["OBJECTID"]
 
 
+FL_PORTAL = "https://floridarevenue.com"
+FL_DOCS = "/property/dataportal/Documents/PTO Data Portal/"
+
+
+def fl_folder(path: str) -> dict[str, str]:
+    """File name -> its path on the Department of Revenue's data portal (a SharePoint library)."""
+    url = (FL_PORTAL + "/property/dataportal/_api/web/GetFolderByServerRelativeUrl('"
+           + urllib.parse.quote(FL_DOCS + path) + "')/Files")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+        text = r.read().decode("utf-8", "replace")
+    return dict(zip(re.findall(r"<d:Name>([^<]*)</d:Name>", text), re.findall(r"<d:ServerRelativeUrl>([^<]*)<", text)))
+
+
+def fl_points(z) -> dict[str, tuple[float, float]]:
+    """Parcel number -> (lon, lat) from the county's parcel point shapefile."""
+    import io
+    import shapefile
+    from pyproj import CRS, Transformer
+    names = {n.lower(): n for n in z.namelist()}
+    shp = next(n for n in z.namelist() if n.lower().endswith(".shp"))
+    base = shp[:-4].lower()
+    prj = names.get(base + ".prj")
+    to = Transformer.from_crs(CRS.from_wkt(z.read(prj).decode("latin-1")) if prj else 4326, 4326, always_xy=True)
+    r = shapefile.Reader(shp=io.BytesIO(z.read(shp)), shx=io.BytesIO(z.read(names[base + ".shx"])),
+                         dbf=io.BytesIO(z.read(names[base + ".dbf"])), encoding="latin-1")
+    fields = [f[0] for f in r.fields[1:]]
+    key = pick(fields, r"^PARCEL_?ID$", r"^PARCELNO$", r"PARCEL", r"^PIN$")
+    print(f"  point file fields {fields}, key {key}")
+    at, out = fields.index(key), {}
+    for sr in r.iterShapeRecords():
+        pts = sr.shape.points
+        if pts:
+            lon, lat = to.transform(*pts[0])
+            out[fl_key(sr.record[at])] = (round(lon, 6), round(lat, 6))
+    return out
+
+
+def fl_key(pin) -> str:
+    """Parcel numbers are written with and without dashes and spaces in different files."""
+    return re.sub(r"[^0-9A-Z]", "", str(pin or "").upper())
+
+
 def fetch_fl(number: int):
+    """One county from the Department of Revenue's final tax roll file (NAL) and its parcel point file."""
     def run(out: Path) -> int:
-        return write_rows(out, fl_rows(FL_COUNTIES[number], fl_records(number)))
+        county = FL_COUNTIES[number]
+        year = date.today().year if date.today().month >= 11 else date.today().year - 1  # final rolls post in autumn
+        nal = fl_folder(f"Tax Roll Data Files/NAL/{year}F")
+        nal_path = next(p for n, p in nal.items() if f" {number} " in f" {n} ")
+        pins = fl_folder(f"Map Data/{year}F/{year}F PIN")
+        want = re.sub(r"[^a-z]", "", county.lower())
+        tries = {want, want.replace("st", "saint", 1), want.replace("miamidade", "dade"), want.replace("miamidade", "miami")}
+        pin_path = next((p for n, p in pins.items() if re.sub(r"[^a-z]", "", n.lower().split("_")[0]) in tries), None)
+        print(f"  {county}: roll {nal_path}; points {pin_path}")
+        points = fl_points(open_zip(FL_PORTAL + urllib.parse.quote(pin_path))) if pin_path else {}
+        z = open_zip(FL_PORTAL + urllib.parse.quote(nal_path))
+        member = next(n for n in z.namelist() if n.lower().endswith(".csv"))
+        cols = ["PARCEL_ID", "ASMNT_YR", "DOR_UC", "JV", "ACT_YR_BLT", "TOT_LVG_AREA", "NO_RES_UNTS", "SALE_PRC1",
+                "SALE_YR1", "SALE_MO1", "QUAL_CD1", "PHY_ADDR1", "PHY_CITY", "PHY_ZIPCD"]
+
+        def records():
+            for r in zip_csv(z, member, cols):
+                if r["DOR_UC"] in FL_KINDS:
+                    r["TOT_LVG_AR"], r["NO_RES_UNT"] = r["TOT_LVG_AREA"], r["NO_RES_UNTS"]
+                    r["_pt"] = points.get(fl_key(r["PARCEL_ID"]))
+                    yield r
+        print(f"  {county}: {len(points)} map points, sample {list(points.items())[:2]}")
+        return write_rows(out, fl_rows(county, records()))
     return run
 
 
