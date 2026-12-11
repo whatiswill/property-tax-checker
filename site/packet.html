@@ -108,7 +108,7 @@ if(session){try{localStorage.setItem('fac_session',session)}catch{}}
 else if(!q.get('sample'))session=get();
 addEventListener('error',()=>{const d=document.getElementById('doc');if(d.hidden)document.getElementById('msg').textContent='Something went wrong building your packet. Please reload, or email hello@fairassessmentcheck.com and we will help.'});
 const s=document.createElement('script');
-s.src='api/packet-code?'+(session?'session='+encodeURIComponent(session):'sample=1'+(q.get('state')==='oh'?'&state=oh':''));
+s.src='api/packet-code?'+(session?'session='+encodeURIComponent(session):'sample=1'+(q.get('state')==='oh'?'&state=oh':q.get('state')==='ma'?'&state=ma':''));
 /* A fresh arrival from Stripe (?paid=...) counts once as an ad purchase, after the server has confirmed the payment. */
 s.onload=()=>{if(q.get('paid')&&window.FAC_PAID){
   /* Google's purchase rule looks for "packet?paid=" in the address, with or without .html. */
