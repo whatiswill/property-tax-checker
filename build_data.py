@@ -362,10 +362,11 @@ def write_finder(out: Path, index: dict) -> int:
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
 COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017}
-STATES = {"oh": "OH", "ma": "MA"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+STATES = {"oh": "OH", "ma": "MA", "ct": "CT"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 # States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
 # the state's fiscal 2026 average single-family bill ($8,113) over the average value ($742,986).
-STATE_TAX_RATE = {"MA": 0.0109}
+# Connecticut: town mill rates run from about 15 to 45 on a 70% assessment; 2% of market value is the middle.
+STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02}
 
 
 def county_name(stem: str) -> tuple[str, str]:
@@ -423,6 +424,8 @@ def source_name(stem: str, name: str, state: str) -> str:
         return f"{name} County Auditor"
     if state == "MA":
         return "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
+    if state == "CT":
+        return "Your town's assessor, via the State of Connecticut's parcel file"
     return f"{name} County, via the State of Minnesota's parcel data"
 
 
@@ -449,6 +452,10 @@ def same_year(stem: str, homes: list[dict]) -> tuple[list[dict], dict]:
 # Massachusetts values are set town by town and the state's file can lag: a town whose newest values there are older
 # than this assessment year (2024 = fiscal year 2025) is held back rather than shown as if current.
 MA_OLDEST = 2024
+# Connecticut towns revalue every five years. A town's year (vy) is its last revaluation in the state's file; a town
+# due to revalue for the October 1, CT_GRAND_LIST list has new values on its notices that the file does not hold yet,
+# and is marked rv so the site asks the owner for the new value instead of showing the old one as current.
+CT_GRAND_LIST = 2026
 
 
 def town_years(homes: list[dict], oldest: int) -> tuple[list[dict], dict[str, int], dict[str, int]]:
@@ -472,8 +479,8 @@ def build(raw: Path, out: Path) -> dict:
         name, state = county_name(path.stem)
         town_year: dict[str, int] = {}
         held: dict[str, int] = {}
-        if state == "MA":
-            homes, town_year, held = town_years(read_jsonl(path), MA_OLDEST)
+        if state in ("MA", "CT"):
+            homes, town_year, held = town_years(read_jsonl(path), MA_OLDEST if state == "MA" else 0)
             years: dict = {}
         else:
             homes, years = same_year(path.stem, read_jsonl(path))
@@ -499,6 +506,8 @@ def build(raw: Path, out: Path) -> dict:
         for c in cities:  # the year of each town's values, where the state sets them town by town
             if town_year.get(c["name"]):
                 c["vy"] = town_year[c["name"]]
+                if state == "CT" and c["vy"] + 5 == CT_GRAND_LIST:
+                    c["rv"] = CT_GRAND_LIST
         if held:
             report[path.stem]["held_back_older_values"] = dict(sorted(held.items()))
             skip = skip | set(held)

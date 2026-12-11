@@ -1904,6 +1904,52 @@ def ma_town_records(key: str):
         yield rec.as_dict()
 
 
+# Boston's state file runs years behind, so Boston comes from the city assessor's own public layer (one per fiscal
+# year). Owner and mailing columns exist there and are never requested.
+BOSTON = "https://gis.boston.gov/arcgis/rest/services/Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY{yy}/MapServer/0"
+BOSTON_FIELDS = ["pid", "loc_id", "st_num", "st_name", "unit_num", "zip_code", "luc", "living_area", "total_value",
+                 "gross_tax", "yr_built"]
+
+
+def boston_rows(records, fiscal_year: int, to_lonlat):
+    """Boston's houses and condo units. Boston is too big for one file, so homes are grouped by ZIP: 'Boston (02128)'."""
+    def state_shape():
+        for r in records:
+            z = re.match(r"\s*(\d{5})", str(r.get("zip_code") or ""))
+            yield {"PROP_ID": r.get("pid"), "LOC_ID": r.get("loc_id"), "TOTAL_VAL": r.get("total_value"), "FY": fiscal_year,
+                   "USE_CODE": r.get("luc"), "SITE_ADDR": f"{r.get('st_num') or ''} {r.get('st_name') or ''}",
+                   "LOCATION": r.get("unit_num"), "ZIP": z.group(1) if z else "", "YEAR_BUILT": r.get("yr_built"),
+                   "RES_AREA": r.get("living_area"), "_tax": r.get("gross_tax")}
+    taxes = {}
+
+    def remember(rows):
+        for r in rows:
+            taxes[str(r.get("PROP_ID") or "").strip()] = int(float(r.get("_tax") or 0))
+            yield r
+    for row in ma_rows("Suffolk", "Boston", remember(state_shape()), to_lonlat):
+        row["TOTAL_TAX"] = taxes.get(row["COUNTY_PIN"], 0)
+        if row["ZIP"]:
+            row["CTU_NAME"] = f"Boston ({row['ZIP']})"
+        yield row
+
+
+def boston_records():
+    """(fiscal year, rows) from the newest fiscal-year layer the city has posted."""
+    from datetime import date
+    for fy in (date.today().year + 1, date.today().year, date.today().year - 1):
+        url = BOSTON.format(yy=fy % 100)
+        try:
+            meta = get_json(url, {"f": "json"}, tries=2)
+        except Exception:
+            continue
+        if not meta.get("fields"):
+            continue
+        oid = meta.get("objectIdField") or next(
+            (f["name"] for f in meta["fields"] if f.get("type") == "esriFieldTypeOID"), "objectid")
+        return fy, table_rows(url, BOSTON_FIELDS, "luc IN ('101','102')", oid, page=min(2000, meta.get("maxRecordCount") or 1000))
+    raise ValueError("no Boston assessing layer found")
+
+
 def fetch_ma(name: str):
     def run(out: Path) -> int:
         county = name[:-3]
@@ -1914,7 +1960,16 @@ def fetch_ma(name: str):
                     print(f"  {town}: no file in the state's folder")
                     continue
                 try:
-                    rows = list(ma_rows(county, town, ma_town_records(files[number]), convert))
+                    rows = None
+                    if town == "Boston":
+                        try:
+                            fy, records = boston_records()
+                            rows = list(boston_rows(records, fy, convert))
+                            print(f"  Boston: {len(rows)} homes from the city's fiscal {fy} layer")
+                        except Exception as e:  # the city's server is not reachable: the state's older file stands in
+                            print(f"  Boston: city layer FAILED {e!r}")
+                    if not rows:
+                        rows = list(ma_rows(county, town, ma_town_records(files[number]), convert))
                 except Exception as e:  # one town's bad file should not lose the county
                     print(f"  {town}: FAILED {e!r}")
                     continue
@@ -1926,6 +1981,111 @@ def fetch_ma(name: str):
 
 
 STANDALONE.update({f"{county} MA": fetch_ma(f"{county} MA") for county in MA_TOWNS})
+
+
+# ---- Connecticut: the state's parcel layer, every town in one table ------------------------------------------
+# The state gathers each town's assessor table once a year. Towns assess at 70% of market value as of their last
+# revaluation (every five years, on a state schedule), so a town that has just revalued shows its OLD values here
+# until the next collection. Owner names and mailing addresses are in the table and are never requested.
+CT_LAYER = "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0"
+CT_FIELDS = ["Town_Name", "Location", "Location_1", "ZIP_CODE", "CAMA_Link", "Assessed_Total", "Appraised_Land",
+             "Appraised_Building", "Appraised_Outbuilding", "State_Use_Description",
+             "Occupancy", "Living_Area", "Sale_Price", "Sale_Date", "AYB"]
+# The state's revaluation schedule (Office of Policy and Management, 2023-2037): the year each town revalues next.
+# Its values in a file gathered before that October are from five years earlier.
+CT_NEXT_REVALUATION = {
+    2026: "Ansonia, Bridgewater, Brookfield, Colchester, Columbia, Cornwall, East Hartford, East Haven, East Lyme, Easton, Enfield, Farmington, Griswold, Groton, Guilford, Hartford, Hebron, Killingworth, Lisbon, Manchester, Middlefield, Montville, New Haven, Newtown, Orange, Plainville, Portland, Salem, Vernon, Waterford, West Hartford, Westbrook",
+    2027: "Andover, Berlin, Bethel, Bozrah, Bristol, Canaan, Cromwell, Danbury, East Haddam, East Windsor, Glastonbury, Goshen, Granby, Middletown, Morris, New Britain, North Canaan, Plainfield, Preston, Redding, Ridgefield, Roxbury, Simsbury, South Windsor, Southbury, Sprague, Stamford, Sterling, Stonington, Warren, Waterbury, Wilton, Winchester, Naugatuck",
+    2028: "Avon, Barkhamsted, Bethany, Bethlehem, Bolton, Burlington, Canton, Chaplin, Cheshire, Chester, Darien, Eastford, East Granby, Essex, Franklin, Hampton, Harwinton, Kent, Killingly, Lebanon, Litchfield, Lyme, Madison, New Canaan, New Hartford, New London, Norfolk, Norwalk, Norwich, Old Saybrook, Rocky Hill, Scotland, Sharon, Sherman, Suffield, Union, Washington, Watertown, Weston, Wethersfield, Willington, Windham, Windsor, Windsor Locks, Woodbury",
+    2029: "Bloomfield, Branford, Brooklyn, Canterbury, Coventry, Derby, Hamden, Mansfield, Monroe, New Fairfield, North Branford, North Haven, Old Lyme, Oxford, Pomfret, Prospect, Putnam, Seymour, Stratford, Thompson, Tolland, Torrington, Voluntown, Wallingford, West Haven, Woodbridge",
+    2030: "Ashford, Beacon Falls, Bridgeport, Clinton, Colebrook, Deep River, Durham, East Hampton, Ellington, Fairfield, Greenwich, Haddam, Hartland, Ledyard, Marlborough, Meriden, Middlebury, Milford, New Milford, Newington, North Stonington, Plymouth, Salisbury, Shelton, Somers, Southington, Stafford, Thomaston, Trumbull, Westport, Wolcott, Woodstock",
+}
+CT_VALUED = {town.strip(): year - 5 for year, towns in CT_NEXT_REVALUATION.items() for town in towns.split(",")}
+
+
+def ct_kind(description, occupancy) -> str | None:
+    """Towns word their use codes differently: 'One Family', 'Single Fam MDL-01', 'Res Dwelling', 'Condo NL'.
+    A bare 'Residential' counts as a house only where the table says one household lives there."""
+    d = " ".join(str(description or "").lower().replace("-", " ").split())
+    if "condo" in d:
+        return None if re.search(r"com|ind|off|retail|gar|park|boat|dock|stor|land|mun|exempt|apt|conv|vac", d) else "condo"
+    if re.search(r"\b(one|single|1) ?fam|^res dwelling$|^sfr\b|^single family", d) and not re.search(r"\b(2|3|4|two|three|four|multi)\b", d):
+        return "single family"
+    if d in ("residential", "res", "dwelling") and str(occupancy or "").split(".")[0] == "1":
+        return "single family"
+    return None
+
+
+def ct_date(value) -> str | None:
+    """'8/3/2009', '3/24/2025 0:00', '9/12/2022 12:00:00 AM', '12-Nov-24', epoch milliseconds -> '2009-08-03'."""
+    from datetime import date, datetime, timezone
+    text = str(value or "").strip()
+    try:
+        if re.fullmatch(r"\d{11,14}", text):
+            d = datetime.fromtimestamp(int(text) / 1000, timezone.utc).date()
+        elif m := re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", text):
+            d = date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+        elif m := re.match(r"(\d{1,2})-([A-Za-z]{3})-(\d{2})$", text):
+            yy = int(m.group(3))
+            d = date(2000 + yy if yy <= date.today().year % 100 else 1900 + yy, MONTHS[m.group(2).upper()], int(m.group(1)))
+        elif m := re.match(r"(\d{4})-(\d{2})-(\d{2})", text):
+            d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        else:
+            return None
+    except (ValueError, KeyError):
+        return None
+    return d.isoformat() if date(1950, 1, 1) < d <= date.today() else None
+
+
+def ct_rows(records):
+    """Houses and condo units, every town. The table's value is the assessment (70% of the town's market value);
+    the row keeps the market value, which is what a sale price is compared with. A town's units that share one
+    address and cannot be told apart are left out."""
+    rows, seen = [], {}
+    for r in records:
+        town = " ".join(str(r.get("Town_Name") or "").split()).title()
+        kind = ct_kind(r.get("State_Use_Description"), r.get("Occupancy"))
+        addr = ma_address(str(r.get("Location") or "").replace("#", " #")) or ma_address(r.get("Location_1"))
+        assessed = int(float(r.get("Assessed_Total") or 0))
+        if not kind or not addr or not town or assessed <= 0:
+            continue
+        # Market value = assessment / 70%. Hartford assesses homes at a lower share, so where the table's own
+        # appraised parts disagree with that by more than 15%, the appraised total is the market value.
+        market = round(assessed / 0.7)
+        appraised = sum(int(float(r.get(k) or 0)) for k in ("Appraised_Land", "Appraised_Building", "Appraised_Outbuilding"))
+        if appraised > 0 and abs(appraised - market) > 0.15 * market:
+            market = appraised
+        price, when = int(float(r.get("Sale_Price") or 0)), ct_date(r.get("Sale_Date"))
+        sold = price >= 10000 and when
+        lon, lat = r.get("_pt") or (None, None)
+        rows.append({"COUNTY_PIN": str(r.get("CAMA_Link") or "").strip(), "ANUMBER": addr[0], "ST_NAME": addr[1],
+                     "CTU_NAME": town, "ZIP": pin_text(r.get("ZIP_CODE"))[:5], "CO_NAME": "Connecticut",
+                     "EMV_TOTAL": market, "TOTAL_TAX": 0,
+                     "FIN_SQ_FT": int(float(r.get("Living_Area") or 0)), "YEAR_BUILT": int(float(r.get("AYB") or 0)),
+                     "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": lon, "LAT": lat, "VALUE_YEAR": CT_VALUED.get(town)})
+        key = (town, addr[0], addr[1])
+        seen[key] = seen.get(key, 0) + 1
+    for row in rows:
+        if row["COUNTY_PIN"] and seen[(row["CTU_NAME"], row["ANUMBER"], row["ST_NAME"])] == 1:
+            yield row
+
+
+def fetch_ct(out: Path) -> int:
+    meta = get_json(CT_LAYER, {"f": "json"})
+    oid = meta.get("objectIdField") or "OBJECTID"
+    records = table_rows(CT_LAYER, CT_FIELDS, "Living_Area > 300 AND Assessed_Total > 20000", oid,
+                         page=min(2000, meta.get("maxRecordCount") or 1000), geom=True)
+    n = 0
+    with out.open("w") as fh:
+        for row in ct_rows(records):
+            fh.write(json.dumps(row) + "\n")
+            n += 1
+    return n
+
+
+STANDALONE["Connecticut CT"] = fetch_ct
 
 
 # Built but not published yet: left out of the weekly run until they are ready.
