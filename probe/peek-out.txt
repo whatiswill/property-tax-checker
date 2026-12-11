@@ -1,241 +1,135 @@
 
-===== https://export.epcad.org/datasets/2026_Certified_Export_Files.zip
- status 200 application/x-zip-compressed 408260829
- in zip: 2026-10-13_003033_APPRAISAL_IMPROVEMENT_DETAIL_ATTR.TXT 324997473
-  columns: 0000000100012026000000183852000000183852000000167771Foundation               S         
-  row: {"0000000100012026000000183852000000183852000000167771Foundation               S         ": "0000000100012026000000183852000000183852000001738245Roof Style               H         "}
-  row: {"0000000100012026000000183852000000183852000000167771Foundation               S         ": "0000000100012026000000183852000000183852000002996907Roof Covering            C         "}
-  row: {"0000000100012026000000183852000000183852000000167771Foundation               S         ": "0000000100012026000000183852000000183852000004670315Exterior Wall            H         "}
-  more rows: 3651653
- in zip: 2026-10-13_003033_APPRAISAL_MOBILE_HOME_INFO.TXT 15010200
-  columns: 0000000101042026000000930172                                                                                                    PALM HARBOR                                                                                         01099783                                                                                            PH057539                                                                                            TEX0457417                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
-  row: {"0000000101042026000000930172                                                                                                    PALM HARBOR                                                                                         01099783                                                                                            PH057539                                                                                            TEX0457417                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ": "00000001016220260000000501671975 12X50                                                                                                                                                                                              01251729                                                                                            NEB1448                                                                                             TXS0577574                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          "}
-  row: {"0000000101042026000000930172                                                                                                    PALM HARBOR                                                                                         01099783                                                                                            PH057539                                                                                            TEX0457417                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ": "00000001024320260000000484661980 TRAILWAY 12X48                                                                                                                                                                                     01264971                                                                                            COSTXSX021185                                                                                       TEX0119307                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          "}
-  row: {"0000000101042026000000930172                                                                                                    PALM HARBOR                                                                                         01099783                                                                                            PH057539                                                                                            TEX0457417                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ": "0000000103012026000000657929                                                                                                                                                                                                                                                                                                            6262                                                                                                UNK                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 "}
-  more rows: 16136
- in zip: 2026-10-13_003033_APPRAISAL_AGENT.TXT 317300
-  columns: 000000522365A & A REALTY TAX CONSULTANTS                                                                                                      PO BOX 1189                                                                                                             DRIPPING SPRINGS                                  TX                                                     78620118989
-  row: {"000000522365A & A REALTY TAX CONSULTANTS                                                                                                      PO BOX 1189                                                                                                             DRIPPING SPRINGS                                  TX                                                     78620118989": "000000522366JERRY G MC CRACKEN                                                                                                                3918 VALLEY HAVEN DR                                                                                                    KINGWOOD                                          TX                                                     77339186818"}
-  row: {"000000522365A & A REALTY TAX CONSULTANTS                                                                                                      PO BOX 1189                                                                                                             DRIPPING SPRINGS                                  TX                                                     78620118989": "000000522367BURR WOLFF                                                                                                                        1355 WINDWARD CONCOURSE #200                                                                                            ALPHARETTA                                        GA                                                     30005889955"}
-  row: {"000000522365A & A REALTY TAX CONSULTANTS                                                                                                      PO BOX 1189                                                                                                             DRIPPING SPRINGS                                  TX                                                     78620118989": "000000522368SARATOGA HOMES                                                                                                                    12300 MONTWOOD DR                                                                                                       EL PASO                                           TX                                                     79928565300"}
-  more rows: 831
- in zip: 2026-10-13_003033_APPRAISAL_ENTITY_TOTALS.TXT 131175
-  columns: 000000000050CAN  TOWN OF ANTHONY                                                       0000000175947540000000531600520000001369005320000001137160630000000002157960000000000000000000000018482050000000000000000000003016881480000000000000000000000554433740000000000000000000003232196060000000016490000000002650000000000000000000000000000000019140000003786629800000000003760000000082344460000000000000000000000000000000000000000000000000002260000000006360000000000000000000000000000000000000000580000000003320000000000000000000000000000000000000000030000000183069800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002026000000000032000000000000000000000000000000000000215796000000000000000000000001848205000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003033000000000000000000000000000000000000002000000000877314000000000000000000000000000000000000030000000006528464000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000605972000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000370743000000000154000000025050764000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000004520992000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000017644468000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000147000000007084575000000000092000000001493995000000000003000000000134258000000000023000000001165920000000000000000000000000000
-  row: {"000000000050CAN  TOWN OF ANTHONY                                                       0000000175947540000000531600520000001369005320000001137160630000000002157960000000000000000000000018482050000000000000000000003016881480000000000000000000000554433740000000000000000000003232196060000000016490000000002650000000000000000000000000000000019140000003786629800000000003760000000082344460000000000000000000000000000000000000000000000000002260000000006360000000000000000000000000000000000000000580000000003320000000000000000000000000000000000000000030000000183069800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002026000000000032000000000000000000000000000000000000215796000000000000000000000001848205000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003033000000000000000000000000000000000000002000000000877314000000000000000000000000000000000000030000000006528464000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000605972000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000370743000000000154000000025050764000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000004520992000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000017644468000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000147000000007084575000000000092000000001493995000000000003000000000134258000000000023000000001165920000000000000000000000000000": "(hidden)"}
-  row: {"000000000050CAN  TOWN OF ANTHONY                                                       0000000175947540000000531600520000001369005320000001137160630000000002157960000000000000000000000018482050000000000000000000003016881480000000000000000000000554433740000000000000000000003232196060000000016490000000002650000000000000000000000000000000019140000003786629800000000003760000000082344460000000000000000000000000000000000000000000000000002260000000006360000000000000000000000000000000000000000580000000003320000000000000000000000000000000000000000030000000183069800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002026000000000032000000000000000000000000000000000000215796000000000000000000000001848205000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003033000000000000000000000000000000000000002000000000877314000000000000000000000000000000000000030000000006528464000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000605972000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000370743000000000154000000025050764000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000004520992000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000017644468000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000147000000007084575000000000092000000001493995000000000003000000000134258000000000023000000001165920000000000000000000000000000": "(hidden)"}
-  row: {"000000000050CAN  TOWN OF ANTHONY                                                       0000000175947540000000531600520000001369005320000001137160630000000002157960000000000000000000000018482050000000000000000000003016881480000000000000000000000554433740000000000000000000003232196060000000016490000000002650000000000000000000000000000000019140000003786629800000000003760000000082344460000000000000000000000000000000000000000000000000002260000000006360000000000000000000000000000000000000000580000000003320000000000000000000000000000000000000000030000000183069800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002026000000000032000000000000000000000000000000000000215796000000000000000000000001848205000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003033000000000000000000000000000000000000002000000000877314000000000000000000000000000000000000030000000006528464000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000605972000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000370743000000000154000000025050764000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000004520992000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000017644468000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000147000000007084575000000000092000000001493995000000000003000000000134258000000000023000000001165920000000000000000000000000000": "(hidden)"}
-  more rows: 51
- in zip: 2026-10-13_003033_APPRAISAL_INFO.TXT 4392467576
- in zip: 2026-10-13_003033_APPRAISAL_ENTITY_INFO.TXT 8798475986
- in zip: 2026-10-13_003033_ARBITRATION_LAWSUIT.TXT 33558
-  columns: 00000008153002026H01000001200080                                                            TDC60                    
-  row: {"00000008153002026H01000001200080                                                            TDC60                    ": "00000004659102026V89399950305600                                                            TDC50                    "}
-  row: {"00000008153002026H01000001200080                                                            TDC60                    ": "00000043630002011081899919170034                                                            TDC34                    "}
-  row: {"00000008153002026H01000001200080                                                            TDC60                    ": "0000006394850202613JV00012404359                                                            TDC59                    "}
-  more rows: 278
- in zip: 2026-10-13_003033_APPRAISAL_LAWSUIT.TXT 3015698
-  columns: 00000024177202004B20299909103600                                                            TDC34                    
-  row: {"00000024177202004B20299909103600                                                            TDC34                    ": "00000024811302004X266999L0001600                                                                                     "}
-  row: {"00000024177202004B20299909103600                                                            TDC34                    ": "00000024941702004N57999900106600                                                            TDC34                    "}
-  row: {"00000024177202004B20299909103600                                                            TDC34                    ": "00000025872002004H78700000100700                                                            TDC59                    "}
-  more rows: 25338
- in zip: 2026-10-13_003033_APPRAISAL_ARB.TXT 148350
-  columns: 00000014588102021N42599904803100                                                            TDC34                    NI        
-  row: {"00000014588102021N42599904803100                                                            TDC34                    NI        ": "00000029017902021V89399908905500                                                            TDC42                    NI        "}
-  row: {"00000014588102021N42599904803100                                                            TDC34                    NI        ": "0000006784570202118PP99902002034                                                            TDC34                    NI        "}
-  row: {"00000014588102021N42599904803100                                                            TDC34                    NI        ": "00000030440702021P58699901500700                                                            TDC50                    NI        "}
-  more rows: 1146
- in zip: 2026-10-13_003033_OWNER_AGENT_HEADER.TXT 138
-  columns: 1013202608:55:080101202612312026MULTI     <ALL>                                       EL PASO CENTRAL APPRAISAL DIST8.52.0.14 8.0.0.34  
-  row: {}
-  row: {}
-  row: {}
-  more rows: 0
- in zip: 2026-10-13_003033_APPRAISAL_HEADER.TXT 246
-  columns: 10/13/2026 08:552026_Certified_Export_Files             20260032<ALL>                                             EL PASO CENTRAL APPRAISAL DISTJESAVI              8.52.0.14 8.0.0.34            As of Supplement                                  
-  row: {}
-  row: {}
-  row: {}
-  more rows: 0
- in zip: Crystal Reports - appr_transfer_totals_mt.pdf 204834
- in zip: 2026-10-13_003033_AGENT_OWNER.TXT 683165508
- in zip: 2026-10-13_003033_APPRAISAL_UDI.TXT 0
-  columns: 
-  row: {}
-  row: {}
-  row: {}
-  more rows: 0
- in zip: 2026-10-13_003033_APPRAISAL_TAX_DEFERRAL_INFO.TXT 3113828
-  columns: 000000010618000000208889OV65                  11252025                         F12400000100900                                   ARROYO RAUL & GUILLERMINA E                                                            12022025
-  row: {"000000010618000000208889OV65                  11252025                         F12400000100900                                   ARROYO RAUL & GUILLERMINA E                                                            12022025": "000000010636000000483984OV65                  05112006                 07122019I25699900804700                                   BANDA GUADALUPE M SR & CAR                                                             10152020"}
-  row: {"000000010618000000208889OV65                  11252025                         F12400000100900                                   ARROYO RAUL & GUILLERMINA E                                                            12022025": "000000010935000001224398OV65                  01112024                 10312024A64299901603900                                   GRANADOS ROSA E                                                                        12302024"}
-  row: {"000000010618000000208889OV65                  11252025                         F12400000100900                                   ARROYO RAUL & GUILLERMINA E                                                            12022025": "000000011536000001176405OV65                  03042019                         H86399900304900                                   WHITE GRACE T (LE) & DEBRA & 2                                                         02152022"}
-  more rows: 13774
- in zip: 2026-10-13_003033_APPRAISAL_ABSTRACT_SUBDV.TXT 238212
-  columns: 02MH      1993 SOUTHBROOK 14X56                   
-  row: {"02MH      1993 SOUTHBROOK 14X56                   ": "07MH      1970 (EST) CHAMPION 14X76               "}
-  row: {"02MH      1993 SOUTHBROOK 14X56                   ": "08OM      1970 (EST) CHAMPION 14X76               "}
-  row: {"02MH      1993 SOUTHBROOK 14X56                   ": "A050      A & A4 SUBD                             "}
-  more rows: 4577
- in zip: 2026-10-13_003033_APPRAISAL_COUNTRY_CODE.TXT 2793
-  columns: AE   UNITED ARAB EMERIT                                
-  row: {"AE   UNITED ARAB EMERIT                                ": "ARG  ARGENTINA                                         "}
-  row: {"AE   UNITED ARAB EMERIT                                ": "AUS  AUSTRALIA                                         "}
-  row: {"AE   UNITED ARAB EMERIT                                ": "AUT  AUSTRIA                                           "}
-  more rows: 45
- in zip: 2026-10-13_003033_APPRAISAL_ENTITY.TXT 1045
-  columns: 000000000050CAN  
-  row: {"000000000050CAN  ": "000000000051CCL  "}
-  row: {"000000000050CAN  ": "000000000052CEP  "}
-  row: {"000000000050CAN  ": "000000000053CHZ  "}
-  more rows: 51
- in zip: 2026-10-13_003033_APPRAISAL_LAND_DETAIL.TXT 82941444
-  columns: 000000010001202600000001027400000000000000000000               A1   T00000000002984000000000130000000000000000000000000000000SQ   C340R1411 00000000120770F                            0            100
-  row: {"000000010001202600000001027400000000000000000000               A1   T00000000002984000000000130000000000000000000000000000000SQ   C340R1411 00000000120770F                            0            100": "000000010002202600000001027500000000000000000000               C2   F00000000005000000000000217800000000000000000000000000000A    SPECIAL   00000000000005F                            0            100"}
-  row: {"000000010001202600000001027400000000000000000000               A1   T00000000002984000000000130000000000000000000000000000000SQ   C340R1411 00000000120770F                            0            100": "0000000100032026000000010277C834R12440C834R12440               A1   T00000000001809000000000078820000000000000000000000000000SQ   C834R1244000000000076084F                            0            100"}
-  row: {"000000010001202600000001027400000000000000000000               A1   T00000000002984000000000130000000000000000000000000000000SQ   C340R1411 00000000120770F                            0            100": "000000010004202600000001027800000000000000000000               C2   F00000000004859000000000211660000000000000000000000000000A    SPECIAL   00000000000005F                            0            100"}
-  more rows: 412640
- in zip: 2026-10-13_003033_APPRAISAL_STATE_CODE.TXT 11214
-  columns: A1        REAL |  RESIDENTIAL |  SINGLE-FAMILY                  A         SINGLE FAMILY RESIDENCE                           2026
-  row: {"A1        REAL": "A2        REAL", " RESIDENTIAL": " RESIDENTIAL", " SINGLE-FAMILY                  A         SINGLE FAMILY RESIDENCE                           2026": " MOBILE HOME                    A         SINGLE FAMILY RESIDENCE                           2026"}
-  row: {"A1        REAL": "A3        REAL", " RESIDENTIAL": " RESIDENTIAL", " SINGLE-FAMILY                  A         SINGLE FAMILY RESIDENCE                           2026": " AUX IMPROVEMENT                A         SINGLE FAMILY RESIDENCE                           2026"}
-  row: {"A1        REAL": "A4        TOWNHOUSE ASSESSED SEPARATELY                     A         SINGLE FAMILY RESIDENCE                           2026"}
-  more rows: 85
- in zip: 2026-10-13_003033_APPRAISAL_IMPROVEMENT_DETAIL.TXT 894392304
- in zip: 2026-10-13_003033_APPRAISAL_IMPROVEMENT_INFO.TXT 35652020
-  columns: 0000000100012026000000183852R         Residential              A1   Y0422798.00000000000100.000000N000000000000000
-  row: {"0000000100012026000000183852R         Residential              A1   Y0422798.00000000000100.000000N000000000000000": "0000000100032026000000284155R         Residential              A1   Y0419952.00000000000100.000000N000000000000000"}
-  row: {"0000000100012026000000183852R         Residential              A1   Y0422798.00000000000100.000000N000000000000000": "0000000100072026000000221191R         Residential              A1   N0055595.00000000000100.000000N000000000000000"}
-  row: {"0000000100012026000000183852R         Residential              A1   Y0422798.00000000000100.000000N000000000000000": "0000000100082026000005084308R         Residential              A4   N0127463.00000000000100.000000N000000000000000"}
-  more rows: 307341
-
-===== https://blob.epcad.org/gis/parcels2026.zip
- status 200 application/x-zip-compressed 86532772
- in zip: Parcels2026/ 0
- in zip: Parcels2026/New File Geodatabase.gdb/ 0
- in zip: Parcels2026/New File Geodatabase.gdb/a00000001.gdbindexes 110
- in zip: Parcels2026/New File Geodatabase.gdb/a00000001.gdbtable 392
- in zip: Parcels2026/New File Geodatabase.gdb/a00000001.gdbtablx 5152
- in zip: Parcels2026/New File Geodatabase.gdb/a00000001.TablesByName.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000002.gdbtable 2055
- in zip: Parcels2026/New File Geodatabase.gdb/a00000002.gdbtablx 5152
- in zip: Parcels2026/New File Geodatabase.gdb/a00000003.gdbindexes 42
- in zip: Parcels2026/New File Geodatabase.gdb/a00000003.gdbtable 1203
- in zip: Parcels2026/New File Geodatabase.gdb/a00000003.gdbtablx 5152
- in zip: Parcels2026/New File Geodatabase.gdb/a00000004.CatItemsByPhysicalName.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000004.CatItemsByType.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000004.FDO_UUID.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000004.freelist 8536
- in zip: Parcels2026/New File Geodatabase.gdb/a00000004.gdbindexes 310
- in zip: Parcels2026/New File Geodatabase.gdb/a00000004.gdbtable 110582
- in zip: Parcels2026/New File Geodatabase.gdb/a00000004.gdbtablx 5152
- in zip: Parcels2026/New File Geodatabase.gdb/a00000004.horizon 32
- in zip: Parcels2026/New File Geodatabase.gdb/a00000004.spx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000005.CatItemTypesByName.atx 12310
- in zip: Parcels2026/New File Geodatabase.gdb/a00000005.CatItemTypesByParentTypeID.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000005.CatItemTypesByUUID.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000005.gdbindexes 296
- in zip: Parcels2026/New File Geodatabase.gdb/a00000005.gdbtable 2071
- in zip: Parcels2026/New File Geodatabase.gdb/a00000005.gdbtablx 5152
- in zip: Parcels2026/New File Geodatabase.gdb/a00000006.CatRelsByDestinationID.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000006.CatRelsByOriginID.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000006.CatRelsByType.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000006.FDO_UUID.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000006.gdbindexes 318
- in zip: Parcels2026/New File Geodatabase.gdb/a00000006.gdbtable 263
- in zip: Parcels2026/New File Geodatabase.gdb/a00000006.gdbtablx 5152
- in zip: Parcels2026/New File Geodatabase.gdb/a00000007.CatRelTypesByBackwardLabel.atx 12310
- in zip: Parcels2026/New File Geodatabase.gdb/a00000007.CatRelTypesByDestItemTypeID.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000007.CatRelTypesByForwardLabel.atx 12310
- in zip: Parcels2026/New File Geodatabase.gdb/a00000007.CatRelTypesByName.atx 12310
- in zip: Parcels2026/New File Geodatabase.gdb/a00000007.CatRelTypesByOriginItemTypeID.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000007.CatRelTypesByUUID.atx 4118
- in zip: Parcels2026/New File Geodatabase.gdb/a00000007.gdbindexes 602
-
-===== https://bastropcad.org/exports-valuation-reports/
+===== https://brazoriacad.org/public-gis-and-property-data-downloads/
  status 200 text/html; charset=UTF-8 None
-  page: Export Files &#8211; Bastrop Central Appraisal District
-  link: https://bastropcad.org/ | 
-  link: / | Home
-  link: https://bastropcad.org/abstracts-and-subdivisions/ | Abstracts and Subdivisions
-  link: https://bastropcad.org/bastrop-calendar/ | Calendar
-  link: https://bastropcad.org/circuit-breaker-limitation/ | CIRCUIT BREAKER LIMITATION
-  link: https://bastropcad.org/customer-service/ | Customer Service
-  link: https://bastropcad.org/data-downloads/ | Data Downloads &amp; Valuation Reports
-  link: https://bastropcad.org/elections/ | Board of Directors Elections
-  link: https://bastropcad.org/housing-cap-rate/ | Housing Cap Rate
-  link: https://bastropcad.org/open-records-requests-public-information-act/ | Open Records Requests â Public Information Act
-  link: https://bastropcad.org/property-taxes-in-disaster-areas-and-during-droughts/ | Property Taxes In Disaster Areas and During Droughts
-  link: https://bastropcad.org/transparency/ | Public Reports
-  link: https://bastropcad.org/request-for-proposals/ | REQUEST FOR PROPOSALS
-  link: https://bastropcad.org/state-classification-guide/ | State Classification Guide
-  link: https://bastropcad.org/employment-opportunities/ | Employment Opportunities
-  link: https://bastropcad.org/tax-information/ | Tax Information
-  link: https://bastropcad.org/guidelines/ | Agricultural, Wildlife and Land
-  link: https://bastropcad.org/business-personal-property/ | Business Personal Property
-  link: https://bastropcad.org/exemptions/ | Exemptions
-  link: https://bastropcad.org/improvement-building-guides/ | Improvement/Building Guides
-  link: https://bastropcad.org/other-forms/ | Other Forms
-  link: https://bastropcad.org/protest-forms/ | Protest Forms
-  link: https://bastropcad.org/administration/ | Administration
-  link: https://bastropcad.org/taxpayer-liaison-officer/ | Complaints â Limited Binding Arbitration
-  link: https://bastropcad.org/agricultural-department/ | Agricultural Department
-  link: https://bastropcad.org/appraisal-department/ | Appraisal Department
-  link: https://bastropcad.org/board-of-directors/ | Board of Directors
-  link: https://bastropcad.org/board-members/ | Board Members
-  link: https://bastropcad.org/board-documents/ | Board Documents
-  link: https://bastropcad.org/exemptions-department/ | Exemptions Department
-  link: https://bastropcad.org/mapping-ownership-division/ | Mapping/Ownership Department
-  link: https://bastropcad.org/mobile-home-division/ | Mobile Home Division
-  link: /wp-content/uploads/sites/26/2026/10/CITIZEN-ADVISORY-COMMITTEE.pdf | Citizens Advisory
-  link: https://bastropcad.org/agricultural-faqs/ | Agricultural FAQâs
-  link: https://bastropcad.org/appraisal-faqs/ | Appraisal FAQâs
-  link: https://bastropcad.org/exemptions-faqs/ | Exemptions FAQâs
-  link: https://bastropcad.org/notice-of-value-faqs/ | Notice of Value FAQâs
-  link: https://bastropcad.org/protest-faqs/ | Protest FAQâs
-  link: https://bastropcad.org/glossary-of-terms/ | Glossary of Terms
-  link: https://bastropcad.org/valuing-bastrop-county/ | Valuing Bastrop County
-  link: https://bastropcad.org/about-the-appraisal-review-board/ | About the Appraisal Review Board
-  link: https://bastropcad.org/2026-informal-conference-procedures/ | 2026 Informal Conference Procedures
-  link: https://bastropcad.org/property-taxpayer-remedies/ | Property Taxpayer Remedies
-  link: https://bastropcad.org/jurisdictions/ | Jurisdictions
-  link: https://bastropcad.org/contact-us/ | Contact Us
-  link: https://comptroller.texas.gov/taxes/property-tax/ | Texas Comptroller of Public Accounts Property Tax Assistance
-  link: /wp-content/uploads/sites/26/2026/09/96-297-21.pdf | Texas Property Tax Code
-  link: https://comptroller.texas.gov/taxes/property-tax/protests/index.php | Texas Comptroller of Public Accounts Property Appraisal Protest and Appeals
-  link: https://www.surveymonkey.com/r/98SXSXK | Bastrop CAD Website Survey
-  link: https://www.surveymonkey.com/r/98GXVKN | Bastrop CAD Customer Service Survey
-  link: /news/ | News
-  link: https://bastroptx-search.gsacorp.io/ | Property Search
-  link: https://gis.bisclient.com/bastropcad | GIS Maps
-  link: /housing-cap-rate/ | Housing Cap Rate
-  link: /abstracts/ | Abstracts and Subdivisions
-  link: /taxing-units/ | Taxing Units
-  link: /contact-us/ | Contact Us
-  link: https://bastropcad.org/about-us/ | About Us
-  link: https://bastropcad.org | Bastrop Central Appraisal District
-  link: /wp-content/uploads/sites/26/2026/11/PUBLIC-EXTRACT-PROCESS-AND-FILE-LAYOUT.xlsx | HERE
-  link: /wp-content/uploads/sites/26/2026/11/2026-RE-PUBLIC-DWNLOAD-AS-OF-2026.1001.zip | 2026 DATA EXPORT FILES â REAL PROPERTY AS OF 10.01.2026
-  link: /wp-content/uploads/sites/26/2026/11/REAL-PROPERTY-EXTRACT-8.18.2026.zip | 2026 DATA EXPORT FILES â REAL PROPERTY AS OF 8.18.2026
-  link: /wp-content/uploads/sites/26/2026/11/2026-RE-PUBLIC-DOWNLOAD-AS-OF-CERTIFICATION.zip | 2026 DATA EXPORT FILES â CERTIFIED REAL PROPERTY
-  link: /wp-content/uploads/sites/26/2026/11/2026-PP-PUBLIC-DWNLOAD-AS-OF-2026.10.01.zip | 2026 DATA EXPORT FILES â PERSONAL PROPERTY AS OF 10.01.2026
-  link: /wp-content/uploads/sites/26/2026/11/PERSONAL-PROPERTY-EXTRACT-8.18.2026.zip | 2026 DATA EXPORT FILES â PERSONAL PROPERTY AS OF 8.18.2026
-  link: /wp-content/uploads/sites/26/2026/11/2026-PP-PUBLIC-DOWNLOAD-AS-OF-CERTIFICATION.zip | 2026 DATA EXPORT FILES â CERTIFIED PERSONAL PROPERTY
-  link: /wp-content/uploads/sites/26/2026/08/Appraisal-Export-Layout-8.0.30.pdf | Property Data Export File Layout
-  link: /wp-content/uploads/sites/26/2026/11/DATA-EXPORT-7.28.2025.zip | 2025 DATA EXPORT FILES as of CERTIFICATION
-  link: /wp-content/uploads/sites/26/2026/11/DATA-EXPORT-01.14.2026.zip | 2025 DATA EXPORT FILES as of LATEST SUPPLEMENT
-  link: /wp-content/uploads/sites/26/2026/11/2024-DATA-EXPORT-FILE-1.zip | 2024 DATA EXPORT FILES
-  link: /wp-content/uploads/sites/26/2026/11/Bastrop.zip | GIS FILES
-  link: /tax-information/ | Tax Information
-  link: /customer-service/ | Customer Service
-  link: /boards-and-committees/ | Boards and Committees
-  link: /elections/ | Elections
-  link: /employment-opportunities/ | Bastrop CAD Career Site
-  link: /online-service/ | Online Service
-  link: http://www.window.state.tx.us/taxinfo/proptax | Texas Comptroller of Public Accounts Property Tax Assistance
-  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-297-21.pdf | Texas Property Tax Code
-  link: /protest-forms/ | File A Protest
-  link: https://www.facebook.com/BastropCentralAppraisalDistrict | 
-  link: https://www.linkedin.com/company/bastrop-central-appraisal-district | 
-  link: https://themegrill.com/themes/spacious | Spacious
-  link: https://wordpress.org | WordPress
+  page: Public GIS and Property Data Downloads &#8211; The Brazoria Central Appraisal District
+  link: https://brazoriacad.org | 
+  link: https://brazoriacad.org/ | Home
+  link: https://brazoriacad.org/keeping-you-current/ | Keeping You Current
+  link: https://brazoriacad.org/general-questions/ | General Questions
+  link: https://brazoriacad.org/2023-community-housing-development-organization-property-capitalization-rate/ | 2026 Community HousingÂ Development OrganizationÂ Property Capitalization RateÂ
+  link: https://brazoriacad.org/property-tax-videos/ | Videos
+  link: https://brazoriacad.org/reports/ | Reports
+  link: https://brazoriacad.org/property-owner-rights/ | Your Rights
+  link: https://brazoriacad.org/property-assistance/ | Property Assistance
+  link: https://brazoriacad.org/property-tax-forms/ | Property Tax Forms
+  link: https://brazoriacad.org/residential-property/ | Residential
+  link: https://brazoriacad.org/residence-homestead-exemptions/ | Exemptions
+  link: https://brazoriacad.org/exemptions-for-disabled-veterans/ | Exemptions for Disabled Veterans
+  link: https://brazoriacad.org/property-tax-exemption-forms/ | Residential Property Forms
+  link: https://brazoriacad.org/property-owner-contact-information-form/ | Update Your Information (Personal Property)
+  link: https://brazoriacad.org/industrial-mineral-pipeline-and-utility-properties/ | Industrial, Mineral, Pipeline and Utility Properties
+  link: https://brazoriacad.org/mapping-department/ | Mapping Department
+  link: https://brazoriacad.org/property-account-tract-creation-schedule/ | Property Account Creation Schedule
+  link: https://brazoriacad.org/public-gis-and-property-data-downloads/ | Tax Roll and GIS Downloads
+  link: https://brazoriacad.org/mobile-homes/ | Mobile Homes
+  link: https://brazoriacad.org/special-valuation/ | Agriculture
+  link: https://www.brazoriacountytx.gov/departments/tax-office | Tax Collection
+  link: https://brazoriacad.org/historical-tax-rates/ | Historical Tax Rates
+  link: https://brazoriacad.org/related-links/ | Related Links
+  link: https://brazoriacad.org/taxing-entities-jurisdictions/ | Taxing Entities/Jurisdictions
+  link: https://brazoriacad.org/2026-tax-rates-3/ | 2026 Tax Rates
+  link: https://brazoriacad.org/tax-assessor-collectors-ofbrazoria-county-taxing-jurisdictions/ | Tax Assessor-Collectors of Brazoria County Taxing Jurisdictions
+  link: https://brazoriacad.org/college-district-information/ | Brazoria County College DistrictÂ Information
+  link: https://brazoriacad.org/drainage-district-information/ | Brazoria County Drainage DistrictÂ Information
+  link: https://brazoriacad.org/hospital-district-information/ | Brazoria County Hospital DistrictÂ Information
+  link: https://brazoriacad.org/municipal-utility-districts-of-brazoria-county/ | Municipal Utility Districts of Brazoria County
+  link: https://brazoriacad.org/school-district-information/ | Brazoria County School DistrictÂ Information
+  link: https://brazoriacad.org/surrounding-appraisal-district-information/ | Brazoria County Surrounding Appraisal DistrictÂ Information
+  link: https://brazoriacad.org/agencies/ | Agencies
+  link: https://brazoriacad.org/local-agency-information/ | Local AgencyÂ Information
+  link: https://brazoriacad.org/state-agency-information/ | State AgencyÂ Information
+  link: https://brazoriacad.org/federal-agency-information/ | Federal Agency Information
+  link: https://brazoriacad.org/related-associations-information/ | Related Associations Information
+  link: https://brazoriacad.org/?page_id=8663 | Protest Forms
+  link: https://brazoriacad.org/agent-protest-submissions/ | Agent Protest Submissions
+  link: https://form.platoforms.com/frwc5btub9u | Agent Removal Form
+  link: https://form.platoforms.com/frev1ve3aiu | Personal Property Rendition
+  link: https://form.platoforms.com/fro39q6i134/ | Real Property Rendition
+  link: https://form.platoforms.com/frznscfc8b3 | Agriculture 1-d-1 Application
+  link: https://form.platoforms.com/frig3y7ae1t/ | Change of Use
+  link: https://app.qpointsurvey.com/s/pmlhakt5i6iqxnu9 | Ag Productivity Questionnaire
+  link: https://brazoriacad.org/faqs/ | FAQs
+  link: https://taxpayer.justappraised.com/brazoriacadtx | Homestead &#8211; English
+  link: https://form.platoforms.com/frfeq151b1h/ | Freeport Exemption
+  link: https://form.platoforms.com/fry6t1ex2d4/ | Disabled Veteran Application
+  link: https://form.platoforms.com/frqwrxkyq9a/ | Combine/Split Requests
+  link: https://form.platoforms.com/frbcwd64ckn/ | Email Update
+  link: https://brazoria.countytaxrates.com/tax | TNT Property Search
+  link: https://portal.brazoriacad.org/ | Online Portal
+  link: https://agentappeals.brazoriacad.org/ | Agent Protest
+  link: https://eprotest.brazoriacad.org | Online Protest
+  link: https://brazoriacad.org/eprotest-help-page/ | Portal Help Page
+  link: https://brazoriacad.org/appraisal-review-board-meeting-information/ | Appraisal Review Board (ARB) Meetings
+  link: https://brazoriacad.org/administration/ | Administration
+  link: https://brazoriacad.org/2024-public-notices-for-board-of-director-meetings/ | 2026 Public Notices and Minutes for Board of Director Meetings
+  link: https://brazoriacad.org/2026-board-of-directors-election-information/ | 2026 Board of Directors Election Information
+  link: https://brazoriacad.org/board-of-director-meetings-historical/ | Historical Public Notices and Minutes for Board of Director Meetings
+  link: https://brazoriacad.org/taxpayer-liaison/ | Taxpayer Liaison OfficerÂ â Chris Lindelof â 2018
+  link: https://brazoriacad.org/agricultural-advisory-board/ | 2026 Agricultural Advisory BoardÂ of the Brazoria Central Appraisal District
+  link: https://brazoriacad.org/the-2026-brazoria-county-appraisal-review-board-arb/ | The 2026 Brazoria CentralÂ Appraisal Review Board (ARB)
+  link: https://brazoriacad.org/historical-public-notices-forappraisal-review-board-arb-meetings/ | Historical Public Notices forAppraisal Review Board (ARB) Meetings
+  link: https://brazoriacad.org/contact-us/ | Contact Us
+  link: https://brazoriacad.org/employment-opportunities/ | Employment Opportunities
+  link: https://brazoriacad.org/brazoria-county-appraisal-district-audit/ | Brazoria Central Appraisal District Audits
+  link: https://brazoriacad.org/2023-holidays/ | 2026 Holiday Schedule
+  link: https://brazoriacad.org/our-mission/ | Our Mission
+  link: https://esearch.brazoriacad.org/ | 
+  link: https://gis.bisclient.com/brazoriacad/ | 
+  link: mailto:mowens@brazoriacad.org | mowens@brazoriacad.org
+  link: https://u.pcloud.link/publink/show?code=XZoaOV7ZDXfv8FJbc6zmTrGFHd9XPHC8gWgk | ABSTRACTS
+  link: https://u.pcloud.link/publink/show?code=XZPwqyVZkmCYQhKlz1hRfyI17bOM20uPuO2y | ROADS
+  link: https://u.pcloud.link/publink/show?code=XZECqyVZ88sk3WeCksuXuJl3zkXfu5HCa500 | BLOCKS
+  link: https://u.pcloud.link/publink/show?code=XZz4UV7Zg3Qq265V9qyAiLPFObDeo0hijgaX | SCHOOL DISTRICTS
+  link: https://u.pcloud.link/publink/show?code=kZrFUV7ZCCc7Bsh5gh7qLtoCygRNeV9dKvty | CITY LIMITS
+  link: https://u.pcloud.link/publink/show?code=XZAwqyVZ8mH3jHJWJT0G4KHTc3P4S0TYMegy | SUBDIVISIONS
+  link: https://u.pcloud.link/publink/show?code=XZuUKM7ZdctetXxDtsSeDeHfndyuf47ENPSX | COLLEGE DISTRICTS
+  link: https://u.pcloud.link/publink/show?code=kZ98UV7ZRQvH5faEWCS2iXWmnSP3fbPaFfsk | IMPROVEMENT FTPRTS
+  link: https://u.pcloud.link/publink/show?code=kZ7IKM7ZCfSEnMeC1BJ72w0LIlktjRwUJzX7 | COUNTY LINE
+  link: https://u.pcloud.link/publink/show?code=XZU8UV7ZK25ADL8Rl0f8tU7eKJ4OKVDVGBwX | WATER
+  link: https://u.pcloud.link/publink/show?code=XZcz70kZdJeD5YQymumVYfTc9fRCPzlWyfNk | DRAINAGE DIST
+  link: https://u.pcloud.link/publink/show?code=XZ8QUV7ZPjdKwVmjHBScBV5kyie6kf0jMub7 | MUD LAYER
+  link: https://u.pcloud.link/publink/show?code=kZkHUV7ZSpclHXjSyaQeF6GnjPvBmzpK78GV | EMERGENCY MGMT DISTS
+  link: https://u.pcloud.link/publink/show?code=XZDQUV7ZI5GOfXJMxMzVKVjDgsWUwp8GGbXk | DIVISIONS
+  link: https://u.pcloud.link/publink/show?code=XZp0TDVZYCASbkIK68ftyuCIxYkmPuA0Tz77 | HOSPITAL DISTS
+  link: https://u.pcloud.link/publink/show?code=XZTwqyVZYPFR80nTjHk91QY8jX97XmDAxv87 | NAVIGATION DISTS
+  link: https://u.pcloud.link/publink/show?code=kZoNOV7ZOPpNSuilWqzXtn2DVMVYTuQWx1tV | PARCELS
+  link: https://u.pcloud.link/publink/show?code=XZozEI5Z1PGl0VyK0YktEOohtankuS3KPWYV | 2026 Preliminary (Real, Mobile Home, &amp; Minerals)
+  link: https://brazoriacad.org/wp-content/uploads/2026/05/2026-PRELIM-TOTALS-TIRZ.zip | 2026 Preliminary Totals TIRZ
+  link: https://u.pcloud.link/publink/show?code=kZYMUV7ZD6GgiyP3moR0gLKHGc1l5Qd0c9xV | 2026 Certified Roll Data
+  link: https://u.pcloud.link/publink/show?code=kZ7TUV7ZBuXG17Vks7VzWAqrBodUFXWz2jx7 | Tax Roll Supplements (All Years)
+  link: https://brazoriacad.org/wp-content/uploads/2026/05/Notices-05.26.2026.xlsx | 2026 Notice Date
+  link: https://brazoriacad.org/wp-content/uploads/2026/11/ProTax_November_2026.zip | ProTax Export
+  link: https://brazoriacad.org/wp-content/uploads/2026/04/Property-use-04162026.xlsx | Property Use
+  link: https://u.pcloud.link/publink/show?code=kZBTUV7ZwUX5wspLmiLjLgFsMP7FQHTsmYX7 | Historic Years 1998-2021
+  link: http://www.esri.com/ | http://www.esri.com
+  link: https://www.qgis.org/en/site/forusers/download.html | https://www.qgis.org/en/site/forusers/download.htmlâ&nbsp;
+  link: https://www.whiteboxgeo.com/ | Whitebox Geospatial
+  link: https://saga-gis.sourceforge.io/en/index.html | The System for Automated Geoscientific Analyses (SAGA)
+  link: https://www.google.com/maps/place/Appraisal+District,+500+N+Chenango+St,+Angleton,+TX+77515/@29.1688866,-95.4329898,17z/data=!3m1!4b1!4m6!3m5!1s0x86405da9fe5a7c7f:0x86a5c2ec5959c184!8m2!3d29.1688866!4 | 500 N Chenango St Angleton TX 77515-4650
+  link: mailto:help@brazoriacad.org | help@brazoriacad.org*
+  link: https://brazoriacad.org/privacy-policy/ | Privacy Policy
+  link: https://brazoriacad.org/blog/ | Blog
+  link: https://brazoriacad.org/news-releases/ | News Releases Page
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/news_release_april_13th_2023-1.pdf | News Release PDF
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/homestead_cap.pdf | Residential Homestead &#8220;Cap&#8221;
+  link: https://brazoriacad.org/wp-content/uploads/2024/05/50-114.pdf | Residential Homestead Application
+  link: https://brazoriacad.org/wp-content/uploads/2024/05/50-135.pdf | Disabled Veteran&#8217;s Application
+  link: https://comptroller.texas.gov/forms/50-144.pdf | Bus. Personal Property Rendition
+  link: https://u.pcloud.link/publink/show?code=kZkASw7Zb8hiBUA451F8VyHJdWLQXQi8y5Lk | Type Codes and Appraiser Codes
+  link: https://tpwd.texas.gov/landwater/land/private/agricultural_land/ | Wildlife Management
+  link: https://brazoriacad.org/business-personal-property/ | Business Personal Property
+  link: https://brazoriacad.org/commercial-property/ | Commercial
+  link: https://comptroller.texas.gov/taxes/property-tax/video/homeowner-protest-ce/story.html | Present Your ARB CaseÂ (Homeowner)
+  link: https://comptroller.texas.gov/taxes/property-tax/video/business-protest-ce/story.html | Present Your ARB Case (Business)
+  link: https://comptroller.texas.gov/taxes/property-tax/video//2015-arbitration-videos/binding-arbitration-case/presentation.html | Binding Arbitration
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-1425.pdf | Property Tax Basics
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-1425s.pdf | Property Tax Basics (Spanish)
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-295.pdf | Property Tax Remedies
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-295s.pdf | Property Tax Remedies (Spanish)
+  link: https://comptroller.texas.gov/taxes/property-tax/protests/index.php | Protests and Appeals
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/heirproperty-1.pdf | âInherited Property Brochure
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/heirproperty_s.pdf | Inherited Property Brochure (sp)
+  link: https://brazoriacad.org/take-our-surveys/ | Surveys
+  link: https://propaccess.trueautomation.com/mapSearch/?cid=51 | Link To Property Map
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/how_to_access_the_interactive_map_and_use_the_mapping_tools1.pdf | How-to guide for our Interactive Map
+  link: https://bisconsultants.com | 
