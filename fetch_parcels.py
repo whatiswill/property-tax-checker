@@ -3286,6 +3286,21 @@ def fetch_smith_tx(out: Path) -> int:
     return write_rows(out, split_big_cities(tidy_cities(rows, "Smith")))
 
 
+def fetch_galveston_tx(out: Path) -> int:
+    """Galveston's district posts its certified PACS roll (galvestoncad.org/preliminary-and-certified-roll-export-data)
+    and a parcel shapefile keyed by PID, the property id (galvestoncad.org/gis-data)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read().decode("utf-8", "replace")
+    rolls = re.findall(r'href="([^"]+\.zip)"', get("https://galvestoncad.org/preliminary-and-certified-roll-export-data/"))
+    roll = next(u for u in rolls if f"/{year}" in u and "CERT" in u.upper())
+    parcels = next(u for u in re.findall(r'href="([^"]+\.zip)"', get("https://galvestoncad.org/gis-data/"))
+                   if u.rstrip("/").endswith("/parcels.zip"))
+    print("  Galveston roll:", roll, "map:", parcels)
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(open_zip(parcels), "parcels.dbf", "PID").items()}
+    print(f"  Galveston: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Galveston", open_zip(roll), points, year))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
@@ -3293,7 +3308,8 @@ STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx,
                    "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
                    "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
                    "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx,
-                   "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx})
+                   "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx,
+                   "Galveston TX": fetch_galveston_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
