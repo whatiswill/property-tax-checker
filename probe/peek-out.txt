@@ -1,848 +1,113 @@
 
-===== https://floridarevenue.com/property/dataportal/_api/web/GetFolderByServerRelativeUrl('/property/dataportal/Documents/PTO%20Data%20Portal/Tax%20Roll%20Data%20Files')/Folders
- status 200 application/atom+xml;type=feed;charset=utf-8 None
-  entry: NAP 
-  entry: NAV 
-  entry: ~NAL-EDR 
-  entry: NAL 
-  entry: SDF 
-  path: /property/dataportal/Documents/PTO Data Portal/Tax Roll Data Files/NAP
-  path: /property/dataportal/Documents/PTO Data Portal/Tax Roll Data Files/NAV
-  path: /property/dataportal/Documents/PTO Data Portal/Tax Roll Data Files/~NAL-EDR
-  path: /property/dataportal/Documents/PTO Data Portal/Tax Roll Data Files/NAL
-  path: /property/dataportal/Documents/PTO Data Portal/Tax Roll Data Files/SDF
+===== https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0
+ name: CADASTRAL_DOR | max rows per page: 2000
+ rows: 10949394
+  columns: OBJECTID | PARCELNO | OID_ | CO_NO | PARCEL_ID | FILE_T | ASMNT_YR | BAS_STRT | ATV_STRT | GRP_NO | DOR_UC | PA_UC | SPASS_CD | JV | JV_CHNG | JV_CHNG_CD | AV_SD | AV_NSD | TV_SD | TV_NSD | JV_HMSTD | AV_HMSTD | JV_NON_HMS | AV_NON_HMS | JV_RESD_NO | AV_RESD_NO | JV_CLASS_U | AV_CLASS_U | JV_H2O_REC | AV_H2O_REC | JV_CONSRV_ | AV_CONSRV_ | JV_HIST_CO | AV_HIST_CO | JV_HIST_SI | AV_HIST_SI | JV_WRKNG_W | AV_WRKNG_W | NCONST_VAL | DEL_VAL | PAR_SPLT | DISTR_CD | DISTR_YR | LND_VAL | LND_UNTS_C | NO_LND_UNT | LND_SQFOOT | DT_LAST_IN | IMP_QUAL | CONST_CLAS | EFF_YR_BLT | ACT_YR_BLT | TOT_LVG_AR | NO_BULDNG | NO_RES_UNT | SPEC_FEAT_ | M_PAR_SAL1 | QUAL_CD1 | VI_CD1 | SALE_PRC1 | SALE_YR1 | SALE_MO1 | OR_BOOK1 | OR_PAGE1 | CLERK_NO1 | S_CHNG_CD1 | M_PAR_SAL2 | QUAL_CD2 | VI_CD2 | SALE_PRC2 | SALE_YR2 | SALE_MO2 | OR_BOOK2 | OR_PAGE2 | CLERK_NO2 | S_CHNG_CD2 | OWN_NAME | OWN_ADDR1 | OWN_ADDR2 | OWN_CITY | OWN_STATE | OWN_ZIPCD | OWN_STATE_ | FIDU_NAME | FIDU_ADDR1 | FIDU_ADDR2 | FIDU_CITY | FIDU_STATE | FIDU_ZIPCD | FIDU_CD | S_LEGAL | APP_STAT | CO_APP_STA | MKT_AR | NBRHD_CD | PUBLIC_LND | TAX_AUTH_C | TWN | RNG | SEC | CENSUS_BK | PHY_ADDR1 | PHY_ADDR2 | PHY_CITY | PHY_ZIPCD | ALT_KEY | ASS_TRNSFR | PREV_HMSTD | ASS_DIF_TR | CONO_PRV_H | PARCEL_ID_ | YR_VAL_TRN | SEQ_NO | RS_ID | MP_ID | STATE_PAR_ | SPC_CIR_CD | SPC_CIR_YR | SPC_CIR_TX | BATCHING_ID | Shape__Area | Shape__Length
+  row: {"OBJECTID": 5001, "PARCELNO": "07764-102-008", "OID_": 67872, "CO_NO": 11, "PARCEL_ID": "07764-102-008", "FILE_T": "R", "ASMNT_YR": 2026, "BAS_STRT": "01", "ATV_STRT": "1", "GRP_NO": "5", "DOR_UC": "002", "PA_UC": "00", "SPASS_CD": " ", "JV": 18055, "JV_CHNG": 0, "JV_CHNG_CD": 0, "AV_SD": 18055, "AV_NSD": 18055, "TV_SD": 18055, "TV_NSD": 18055, "JV_HMSTD": 0, "AV_HMSTD": 0, "JV_NON_HMS": 18055, "AV_NON_HMS": 18055, "JV_RESD_NO": 0, "AV_RESD_NO": 0, "JV_CLASS_U": 0, "AV_CLASS_U": 0, "JV_H2O_REC": 0, "AV_H2O_REC": 0, "JV_CONSRV_": 0, "AV_CONSRV_": 0, "JV_HIST_CO": 0, "AV_HIST_CO": 0, "JV_HIST_SI": 0, "AV_HIST_SI": 0, "JV_WRKNG_W": 0, "AV_WRKNG_W": 0, "NCONST_VAL": 0, "DEL_VAL": 0, "PAR_SPLT": 0, "DISTR_CD": 0, "DISTR_YR": 0, "LND_VAL": 12075, "LND_UNTS_C": 1, "NO_LND_UNT": 105, "LND_SQFOOT": 45738, "DT_LAST_IN": 625, "IMP_QUAL": "3", "CONST_CLAS": 0, "EFF_YR_BLT": 2000, "ACT_YR_BLT": 2000, "TOT_LVG_AR": 1560, "NO_BULDNG": 0, "NO_RES_UNT": 1, "SPEC_FEAT_": 1300, "M_PAR_SAL1": " ", "QUAL_CD1": " ", "VI_CD1": " ", "SALE_PRC1": 0, "SALE_YR1": 0, "SALE_MO1": " ", "OR_BOOK1": " ", "OR_PAGE1": " ", "CLERK_NO1": " ", "S_CHNG_CD1": 0, "M_PAR_SAL2": " ", "QUAL_CD2": " ", "VI_CD2": " ", "SALE_PRC2": 0, "SALE_YR2": 0, "SALE_MO2": " ", "OR_BOOK2": " ", "OR_PAGE2": " ", "CLERK_NO2": " ", "S_CHNG_CD2": 0, "OWN_NAME": "(hidden)", "OWN_ADDR1": "(hidden)", "OWN_ADDR2": "(hidden)", "OWN_CITY": "(hidden)", "OWN_STATE": "(hidden)", "OWN_ZIPCD": "(hidden)", "OWN_STATE_": "(hidden)", "FIDU_NAME": "(hidden)", "FIDU_ADDR1": " ", "FIDU_ADDR2": " ", "FIDU_CITY": " ", "FIDU_STATE": " ", "FIDU_ZIPCD": " ", "FIDU_CD": 0, "S_LEGAL": "(hidden)", "APP_STAT": " ", "CO_APP_STA": " ", "MKT_AR": "03", "NBRHD_CD": "323400.01", "PUBLIC_LND": " ", "TAX_AUTH_C": "0300", "TWN": "08S", "RNG": "20E", "SEC": "22", "CENSUS_BK": "120010019085", "PHY_ADDR1": "13214 NE 34TH TER", "PHY_ADDR2": " ", "PHY_CITY": "GAINESVILLE", "PHY_ZIPCD": 32609, "ALT_KEY": "71916", "ASS_TRNSFR": " ", "PREV_HMSTD": 0, "ASS_DIF_TR": 0, "CONO_PRV_H": 0, "PARCEL_ID_": " ", "YR_VAL_TRN": 0, "SEQ_NO": 68228, "RS_ID": "2DE8", "MP_ID": "0000DF3F", "STATE_PAR_": "C11-000-005-7151-3", "SPC_CIR_CD": 0, "SPC_CIR_YR": 0, "SPC_CIR_TX": " ", "BATCHING_ID": 5001, "Shape__Area": 4236.515777587891, "Shape__Length": 261.4485360817388}
+  row: {"OBJECTID": 5002, "PARCELNO": "07764-101-033", "OID_": 67847, "CO_NO": 11, "PARCEL_ID": "07764-101-033", "FILE_T": "R", "ASMNT_YR": 2026, "BAS_STRT": "01", "ATV_STRT": "1", "GRP_NO": "1", "DOR_UC": "002", "PA_UC": "00", "SPASS_CD": " ", "JV": 181480, "JV_CHNG": 0, "JV_CHNG_CD": 0, "AV_SD": 123323, "AV_NSD": 123323, "TV_SD": 93323, "TV_NSD": 66912, "JV_HMSTD": 181480, "AV_HMSTD": 123323, "JV_NON_HMS": 0, "AV_NON_HMS": 0, "JV_RESD_NO": 0, "AV_RESD_NO": 0, "JV_CLASS_U": 0, "AV_CLASS_U": 0, "JV_H2O_REC": 0, "AV_H2O_REC": 0, "JV_CONSRV_": 0, "AV_CONSRV_": 0, "JV_HIST_CO": 0, "AV_HIST_CO": 0, "JV_HIST_SI": 0, "AV_HIST_SI": 0, "JV_WRKNG_W": 0, "AV_WRKNG_W": 0, "NCONST_VAL": 0, "DEL_VAL": 0, "PAR_SPLT": 0, "DISTR_CD": 0, "DISTR_YR": 0, "LND_VAL": 37800, "LND_UNTS_C": 1, "NO_LND_UNT": 504, "LND_SQFOOT": 219542, "DT_LAST_IN": 125, "IMP_QUAL": "3", "CONST_CLAS": 0, "EFF_YR_BLT": 2012, "ACT_YR_BLT": 2012, "TOT_LVG_AR": 1920, "NO_BULDNG": 0, "NO_RES_UNT": 1, "SPEC_FEAT_": 4378, "M_PAR_SAL1": " ", "QUAL_CD1": " ", "VI_CD1": " ", "SALE_PRC1": 0, "SALE_YR1": 0, "SALE_MO1": " ", "OR_BOOK1": " ", "OR_PAGE1": " ", "CLERK_NO1": " ", "S_CHNG_CD1": 0, "M_PAR_SAL2": " ", "QUAL_CD2": " ", "VI_CD2": " ", "SALE_PRC2": 0, "SALE_YR2": 0, "SALE_MO2": " ", "OR_BOOK2": " ", "OR_PAGE2": " ", "CLERK_NO2": " ", "S_CHNG_CD2": 0, "OWN_NAME": "(hidden)", "OWN_ADDR1": "(hidden)", "OWN_ADDR2": "(hidden)", "OWN_CITY": "(hidden)", "OWN_STATE": "(hidden)", "OWN_ZIPCD": "(hidden)", "OWN_STATE_": "(hidden)", "FIDU_NAME": "(hidden)", "FIDU_ADDR1": " ", "FIDU_ADDR2": " ", "FIDU_CITY": " ", "FIDU_STATE": " ", "FIDU_ZIPCD": " ", "FIDU_CD": 0, "S_LEGAL": "(hidden)", "APP_STAT": "S", "CO_APP_STA": " ", "MKT_AR": "03", "NBRHD_CD": "323400.02", "PUBLIC_LND": " ", "TAX_AUTH_C": "0300", "TWN": "08S", "RNG": "20E", "SEC": "22", "CENSUS_BK": "120010019085", "PHY_ADDR1": "2708 NE 142ND LN", "PHY_ADDR2": " ", "PHY_CITY": "GAINESVILLE", "PHY_ZIPCD": 32609, "ALT_KEY": "71891", "ASS_TRNSFR": " ", "PREV_HMSTD": 0, "ASS_DIF_TR": 0, "CONO_PRV_H": 0, "PARCEL_ID_": " ", "YR_VAL_TRN": 0, "SEQ_NO": 68203, "RS_ID": "2DE8", "MP_ID": "0000DF26", "STATE_PAR_": "C11-000-005-7126-5", "SPC_CIR_CD": 0, "SPC_CIR_YR": 0, "SPC_CIR_TX": " ", "BATCHING_ID": 5002, "Shape__Area": 20414.161376953125, "Shape__Length": 621.5595365104241}
 
-===== https://floridarevenue.com/property/dataportal/_api/web/GetFolderByServerRelativeUrl('/property/dataportal/Documents/PTO%20Data%20Portal/Tax%20Roll%20Data%20Files/NAL')/Folders
- status 200 application/atom+xml;type=feed;charset=utf-8 None
-  entry: 2026F 
-  path: /property/dataportal/Documents/PTO Data Portal/Tax Roll Data Files/NAL/2026F
+===== https://download.hcad.org/data/GIS/Parcels.zip
+ status 200 application/x-zip-compressed 212259011
+ in zip: Parcels.gdb/ 0
+ in zip: Parcels.gdb/a00000001.freelist 4440
+ in zip: Parcels.gdb/a00000001.gdbindexes 110
+ in zip: Parcels.gdb/a00000001.gdbtable 388
+ in zip: Parcels.gdb/a00000001.gdbtablx 5152
+ in zip: Parcels.gdb/a00000001.TablesByName.atx 4118
+ in zip: Parcels.gdb/a00000002.gdbtable 2055
+ in zip: Parcels.gdb/a00000002.gdbtablx 5152
+ in zip: Parcels.gdb/a00000003.gdbindexes 42
+ in zip: Parcels.gdb/a00000003.gdbtable 1195
+ in zip: Parcels.gdb/a00000003.gdbtablx 5152
+ in zip: Parcels.gdb/a00000004.CatItemsByPhysicalName.atx 4118
+ in zip: Parcels.gdb/a00000004.CatItemsByType.atx 4118
+ in zip: Parcels.gdb/a00000004.FDO_UUID.atx 4118
+ in zip: Parcels.gdb/a00000004.freelist 53592
+ in zip: Parcels.gdb/a00000004.gdbindexes 310
+ in zip: Parcels.gdb/a00000004.gdbtable 470865
+ in zip: Parcels.gdb/a00000004.gdbtablx 5152
+ in zip: Parcels.gdb/a00000004.horizon 32
+ in zip: Parcels.gdb/a00000004.spx 4118
+ in zip: Parcels.gdb/a00000005.CatItemTypesByName.atx 12310
+ in zip: Parcels.gdb/a00000005.CatItemTypesByParentTypeID.atx 4118
+ in zip: Parcels.gdb/a00000005.CatItemTypesByUUID.atx 4118
+ in zip: Parcels.gdb/a00000005.gdbindexes 296
+ in zip: Parcels.gdb/a00000005.gdbtable 2071
+ in zip: Parcels.gdb/a00000005.gdbtablx 5152
+ in zip: Parcels.gdb/a00000006.CatRelsByDestinationID.atx 4118
+ in zip: Parcels.gdb/a00000006.CatRelsByOriginID.atx 4118
+ in zip: Parcels.gdb/a00000006.CatRelsByType.atx 4118
+ in zip: Parcels.gdb/a00000006.FDO_UUID.atx 4118
+ in zip: Parcels.gdb/a00000006.freelist 4440
+ in zip: Parcels.gdb/a00000006.gdbindexes 318
+ in zip: Parcels.gdb/a00000006.gdbtable 263
+ in zip: Parcels.gdb/a00000006.gdbtablx 5152
+ in zip: Parcels.gdb/a00000007.CatRelTypesByBackwardLabel.atx 12310
+ in zip: Parcels.gdb/a00000007.CatRelTypesByDestItemTypeID.atx 4118
+ in zip: Parcels.gdb/a00000007.CatRelTypesByForwardLabel.atx 12310
+ in zip: Parcels.gdb/a00000007.CatRelTypesByName.atx 12310
+ in zip: Parcels.gdb/a00000007.CatRelTypesByOriginItemTypeID.atx 4118
+ in zip: Parcels.gdb/a00000007.CatRelTypesByUUID.atx 4118
 
-===== https://floridarevenue.com/property/dataportal/_api/web/GetFolderByServerRelativeUrl('/property/dataportal/Documents/PTO%20Data%20Portal/Map%20Data')/Folders
- status 200 application/atom+xml;type=feed;charset=utf-8 None
-  entry: 2023F 
-  entry: 2026F 
-  entry: 2016F 
-  entry: 2017F 
-  entry: 2011F 
-  entry: 2009F 
-  entry: 2010F 
-  entry: Mapping Data Information 
-  entry: 2024F 
-  entry: 2018F 
-  entry: 2020F 
-  entry: 2015F 
-  entry: 2008F 
-  entry: 2012F 
-  entry: 2021F 
-  entry: 2019F 
-  entry: 2025F 
-  entry: 2005F 
-  entry: 2006F 
-  entry: 2022F 
-  entry: 2014F 
-  entry: 2013F 
-  entry: 2007F 
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2023F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2026F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2016F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2017F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2011F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2009F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2010F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/Mapping Data Information
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2024F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2018F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2020F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2015F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2008F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2012F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2021F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2019F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2025F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2005F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2006F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2022F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2014F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2013F
-  path: /property/dataportal/Documents/PTO Data Portal/Map Data/2007F
+===== https://www.dallascad.org/ViewPDFs.aspx?type=3&id=\\DCAD.ORG\WEB\WEBDATA\WEBFORMS\GIS%20PRODUCTS\PARCEL2026.zip
+ status 200 application/x-zip-compressed; charset=utf-8 80277225
+ in zip: PARCEL2026/ 0
+ in zip: PARCEL2026/PARCEL2026/ 0
+ in zip: PARCEL2026/PARCEL2026/PARCEL2026.cpg 5
+ in zip: PARCEL2026/PARCEL2026/PARCEL2026.dbf 77318290
+  rows: 696560
+  columns: Acct | Type | RecAcs
+  row: {"Acct": "60210500000110000", "Type": 0, "RecAcs": "1.075 Acre"}
+  row: {"Acct": "60210500000100000", "Type": 0, "RecAcs": "0.2491 Acre"}
+  row: {"Acct": "60210500000090000", "Type": 0, "RecAcs": "0.2491 Acre"}
+ in zip: PARCEL2026/PARCEL2026/PARCEL2026.prj 576
+ in zip: PARCEL2026/PARCEL2026/PARCEL2026.sbn 6261388
+ in zip: PARCEL2026/PARCEL2026/PARCEL2026.sbx 165716
+ in zip: PARCEL2026/PARCEL2026/PARCEL2026.shp 302972056
+ in zip: PARCEL2026/PARCEL2026/PARCEL2026.shp.xml 198243
+  xml tags: metadata | Esri | CreaDate | CreaTime | ArcGISFormat | SyncOnce | DataProperties | itemProps | itemLocation | linkage | protocol | itemName | imsContentType | nativeExtBox | westBL | eastBL | southBL | northBL | exTypeCode | relatedItems | item | itemType | itemSize | coordRef | type | geogcsn | csUnits | projcsn | peXml | lineage | Process | ArcGISstyle | SyncDate | SyncTime | ModDate | ModTime | dataIdInfo | envirDesc | dataLang | languageCode | countryCode | idCitation | resTitle | presForm | PresFormCd | spatRpType | SpatRepTypCd | dataExt | vertEle | vertMinVal | vertMaxVal | geoEle | GeoBndBox | mdLang | distInfo | distFormat | formatName | distTranOps | transSize | mdHrLv | ScopeCd | mdHrLvName | refSysInfo | RefSystem | refSysID | identCode | idCodeSpace | idVersion | spatRepInfo | VectSpatRep | geometObjs | geoObjTyp | GeoObjTypCd | geoObjCnt | topLvl | TopoLevCd | spdoinfo | ptvctinf | esriterm | efeatyp | efeageom | esritopo | efeacnt | spindex | linrefer | eainfo | detailed | enttyp | enttypl | enttypt | enttypc | attr | attrlabl | attalias | attrtype | attwidth | atprecis | attscale | attrdef | attrdefs | attrdomv | udom | mdDateSt
+ in zip: PARCEL2026/PARCEL2026/PARCEL2026.shx 5572580
+ in zip: PARCEL2026/PARCEL2026.pdf 1891736
 
-===== https://www.arcgis.com/sharing/rest/content/items/efa909d6b1c841d298b0a649e7f71cf2?f=json
- status 200 application/json;charset=utf-8 None
-  item: Florida Statewide Parcels | Feature Service | https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer | modified 1794844752000
-  about:    The Florida Department of Revenue’s Property Tax Oversight(PTO) program collects parcel level Geographic Information System (GIS) data files every April from all of Florida’s 67 county property appraisers’ offices. This GIS data was exported from these file submissions in August 2026. The GIS parcel polygon features have been joined with the  real property roll (Name – Address – Legal, or NAL)  file. No line work was adjusted between county boundaries.The polygon data set represents the information property appraisers gathered from the legal description on deeds, lot layout of recorded plats, declaration of condominium documents, recorded and unrecorded surveys.    Individual parcel data is updated continually by each county property appraiser as needed.  The GIS linework and related attributions for the statewide parcel map are updated annually by the Department every August.&nbsp; Minor data maintenance is also completed every May and November.  The dataset extends countywide and is attribute by Federal Information Processing Standards (FIPS) code.   DOR reference with FIPS county codes and attribution definitions -  https://fgio.maps.arcgis.com/home/item.html?id=55e830fd6c8948baae1601fbfc33a3b2     If you discover the inadvertent release of a confidential record exempt from disclosure pursuant to Chapter 119, Florida Statutes, public records laws, immediately notify the Department of Revenue at 850-717-6570 and your local Florida Property Appraisers’ Office.    &nbsp;  
-
-===== https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=county%3D%27TARRANT%27&returnCountOnly=true&f=json
- status 200 application/json; charset=UTF-8 172
-  first bytes: b'{"error":{"code":400,"extendedCode":-2147220222,"message":"Requested operation is not supported by this service.","details":["The requested capability is not supported."]}}'
-  parcel-like services: []
-  layers: []
-
-===== https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=county%3D%27TARRANT%27&outFields=prop_id,geo_id,situs_addr,county,tax_year,mkt_value,year_built&returnGeometry=false&resultRecordCount=3&f=json
- status 200 application/json; charset=UTF-8 172
-  first bytes: b'{"error":{"code":400,"extendedCode":-2147220222,"message":"Requested operation is not supported by this service.","details":["The requested capability is not supported."]}}'
-  parcel-like services: []
-  layers: []
-
-===== https://www.tad.org/resources/data-downloads
- status 200 text/html; charset=UTF-8 None
-  page: Data Downloads
-  link: /index | 
-  link: /how-do-i/request-an-online-pin | Request An Online PIN
-  link: /how-do-i/home-owners | Home Owners
-  link: /how-do-i/commercial-real-property | Commercial Real Property
-  link: /how-do-i/business-owners | Business Owners
-  link: /how-do-i/minerals | Minerals
-  link: /how-do-i/agents-and-stakeholders | Agents and Stakeholders
-  link: /how-do-i/online-account-management | Online Account Management
-  link: /resources/all-forms | All Forms
-  link: /forms/homestead-exemption | Homestead Exemption
-  link: /content/forms/notice-of-protest.pdf?1 | Notice of Protest
-  link: /electronic-communications-request | Electronic Communications Request
-  link: https://forms.tad.org/public-information-act-request/ | Public Information Act Request
-  link: https://forms.tad.org/speaker-request/ | Speaker Request
-  link: https://tarrant.prodigycad.com/property-search | Property Search
-  link: https://www.tad.org/property-search | Legacy Property Search
-  link: /resources/data-downloads | Data Downloads
-  link: /resources/rates | Tax Rates
-  link: /resources/reports | Reports
-  link: https://experience.arcgis.com/experience/ce3039d388944e9da38bb53f3403fa33 | Interactive Maps
-  link: /resources/taxpayer-liaison | Taxpayer Liaison
-  link: /truth-in-taxation | Property Truth in Taxation
-  link: /resources/property-tax-assistance | Property Tax Assistance
-  link: /transparency-stars | Property Tax Transparency in Texas
-  link: /about/careers | Careers
-  link: /news | News
-  link: /calendar | Calendar
-  link: /about/tad | Tarrant Appraisal District
-  link: /about/our-mission | Our Mission
-  link: /about/board-of-directors | Board of Directors
-  link: /about/tarb | Tarrant Appraisal Review Board
-  link: /about/quick-links | Quick Links
-  link: /about/procurement | Procurement
-  link: /about/contact-us | Contact Us
-  link: /true-prodigy | CAMA Conversion
-  link: /taao-courses | Education & Training
-  link: https://www.surveymonkey.com/r/TarrantAD | Take a Survey
-  link: /login | Legacy Portal
-  link: https://tarrant.prodigycad.com/public-portal/sign-in | New Taxpayer Portal
-  link: /new-portal | How Do I Choose?
-  link: /content/tarb/2026TarbMemberApplicationV1.pdf | ARB member application forms
-  link: /content/bod/2026-runoff-order-ballot-and-poll-locations.pdf | Election Order for Runoff with Early &amp; Regular Polling Locations
-  link: /content/data-download/TP_Legacy8.0.33-AppraisalExportLayout.zip?1 | TP Appraisal Export Layout
-  link: /content/data-download/000_Tarrant_All_Taxing_Units.zip | True Prodigy Data-FullSet
-  link: /content/forms/PropertyData&amp;PropertyLocationLayouts.pdf | PropertyData&amp;PropertyLocation
-  link: /content/data-download/PropertyData(Delimited).ZIP | PropertyData-FullSet(Certified)
-  link: /content/data-download/PropertyData(Delimited)_R.ZIP | PropertyData-Residential(Certified)
-  link: /content/data-download/PropertyData(Delimited)_C.ZIP | PropertyData-Commercial(Certified)
-  link: /content/data-download/PropertyData(Delimited)_P.ZIP | PropertyData-Personal Property(Certified)
-  link: /content/data-download/PropertyData(Delimited)_M.ZIP | PropertyData-Minerals(Certified)
-  link: /content/data-download/PropertyData_2025(Certified).ZIP | PropertyData-FullSet(Certified)
-  link: /content/data-download/PropertyData_R_2025(Certified).ZIP | PropertyData-Residential(Certified)
-  link: /content/data-download/PropertyData_C_2025(Certified).ZIP | PropertyData-Commercial(Certified)
-  link: /content/data-download/PropertyData_P_2025(Certified).ZIP | PropertyData-Personal Property(Certified)
-  link: /content/data-download/PropertyData_M_2025(Certified).ZIP | PropertyData-Minerals(Certified)
-  link: /content/data-download/PropertyData_2024(Certified).ZIP | PropertyData-FullSet(Certified)
-  link: /content/data-download/PropertyData_R_2024(Certified).ZIP | PropertyData-Residential(Certified)
-  link: /content/data-download/PropertyData_C_2024(Certified).ZIP | PropertyData-Commercial(Certified)
-  link: /content/data-download/PropertyData_P_2024(Certified).ZIP | PropertyData-Personal Property(Certified)
-  link: /content/data-download/PropertyData_M_2024(Certified).ZIP | PropertyData-Minerals(Certified)
-  link: /content/data-download/PropertyData_2023(Certified).ZIP | PropertyData-FullSet(Certified)
-  link: /content/data-download/PropertyData_R_2023(Certified).ZIP | PropertyData-Residential(Certified)
-  link: /content/data-download/PropertyData_C_2023(Certified).ZIP | PropertyData-Commercial(Certified)
-  link: /content/data-download/PropertyData_P_2023(Certified).ZIP | PropertyData-Personal Property(Certified)
-  link: /content/data-download/PropertyData_M_2023(Certified).ZIP | PropertyData-Minerals(Certified)
-  link: /content/data-download/PropertyData_2022(Certified).ZIP | 2022PropertyData-FullSet(Certified)
-  link: /content/data-download/PropertyData_R_2022(Certified).ZIP | 2022PropertyData-Residential(Certified)
-  link: /content/data-download/PropertyData_C_2022(Certified).ZIP | 2022PropertyData-Commercial(Certified)
-  link: /content/data-download/PropertyData_P_2022(Certified).ZIP | 2022PropertyData-Personal Property(Certified)
-  link: /content/data-download/PropertyData_M_2022(Certified).ZIP | 2022PropertyData-Minerals(Certified)
-  link: /content/data-download/PropertyData_2021(Certified).ZIP | 2021PropertyData-FullSet(Certified)
-  link: /content/data-download/PropertyData_R_2021(Certified).ZIP | 2021PropertyData-Residential(Certified)
-  link: /content/data-download/PropertyData_C_2021(Certified).ZIP | 2021PropertyData-Commercial(Certified)
-  link: /content/data-download/PropertyData_P_2021(Certified).ZIP | 2021PropertyData-Personal Property(Certified)
-  link: /content/data-download/PropertyData_M_2021(Certified).ZIP | 2021PropertyData-Minerals(Certified)
-  link: /content/data-download/PropertyDataSupplemental_R.ZIP | PropertyData_Supplemental-Residential
-  link: /content/data-download/PropertyDataSupplemental_C.ZIP | PropertyData_Supplemental-Commercial
-  link: /content/data-download/PropertyDataSupplemental_P.ZIP | PropertyData_Supplemental-Personal Property
-  link: /content/data-download/PropertyDataSupplemental_M.ZIP | PropertyData_Supplemental-Minerals
-  link: /content/data-download/PropertyDataSupplemental_R_2025(Certified).ZIP | PropertyData_Supplemental-Residential
-  link: /content/data-download/PropertyDataSupplemental_C_2025(Certified).ZIP | PropertyData_Supplemental-Commercial
-  link: /content/data-download/PropertyDataSupplemental_P_2025(Certified).ZIP | PropertyData_Supplemental-Personal Property
-  link: /content/data-download/PropertyDataSupplemental_M_2025(Certified).ZIP | PropertyData_Supplemental-Minerals
-  link: /content/data-download/PropertyDataSupplemental_R_2024(Certified).ZIP | PropertyData_Supplemental-Residential
-  link: /content/data-download/PropertyDataSupplemental_C_2024(Certified).ZIP | PropertyData_Supplemental-Commercial
-  link: /content/data-download/PropertyDataSupplemental_P_2024(Certified).ZIP | PropertyData_Supplemental-Personal Property
-  link: /content/data-download/PropertyDataSupplemental_M_2024(Certified).ZIP | PropertyData_Supplemental-Minerals
-  link: /content/data-download/PropertyDataSupplemental_R_2023(Certified).ZIP | 2023PropertyData_Supplemental-Residential(Certified)
-  link: /content/data-download/PropertyDataSupplemental_C_2023(Certified).ZIP | 2023PropertyData_Supplemental-Commercial(Certified)
-  link: /content/data-download/PropertyDataSupplemental_P_2023(Certified).ZIP | 2023PropertyData_Supplemental-Personal Property(Certified)
-  link: /content/data-download/PropertyDataSupplemental_M_2023(Certified).ZIP | 2023PropertyData_Supplemental-Minerals(Certified)
-  link: /content/data-download/PropertyDataSupplemental_R_2022(Certified).ZIP | 2022PropertyData_Supplemental-Residential(Certified)
-  link: /content/data-download/PropertyDataSupplemental_C_2022(Certified).ZIP | 2022PropertyData_Supplemental-Commercial(Certified)
-  link: /content/data-download/PropertyDataSupplemental_P_2022(Certified).ZIP | 2022PropertyData_Supplemental-Personal Property(Certified)
-  link: /content/data-download/PropertyDataSupplemental_M_2022(Certified).ZIP | 2022PropertyData_Supplemental-Minerals(Certified)
-  link: /content/data-download/PropertyDataSupplemental_R_2021(Certified).ZIP | 2021PropertyData_Supplemental-Residential(Certified)
-  link: /content/data-download/PropertyDataSupplemental_C_2021(Certified).ZIP | 2021PropertyData_Supplemental-Commercial(Certified)
-  link: /content/data-download/PropertyDataSupplemental_P_2021(Certified).ZIP | 2021PropertyData_Supplemental-Personal Property(Certified)
-  link: /content/data-download/PropertyDataSupplemental_M_2021(Certified).ZIP | 2021PropertyData_Supplemental-Minerals(Certified)
-  link: /content/data-download/PropertyData_Exemptions_2025(Certified).ZIP | PropertyData_Exemptions(Delimited)
-  link: /content/data-download/PropertyData_Exemptions_2024(Certified).ZIP | PropertyData_Exemptions_2024(Delimited)
-  link: /content/data-download/PropertyData_Exemptions_2023(Certified).ZIP | PropertyData_Exemptions_2023(Delimited)
-  link: /content/data-download/PropertyData_Exemptions_2022(Certified).ZIP | PropertyData_Exemptions_2022(Delimited)
-  link: /content/data-download/PropertyData_Exemptions_2021(Certified).ZIP | PropertyData_Exemptions_2021(Delimited)
-  link: /content/data-download/PropertyLocation.ZIP | PropertyLocation(formerly LOCA.txt)
-  link: /content/data-download/PropertyLocation(Delimited).ZIP | PropertyLocation(Delimited)
-  link: /content/data-download/2024MineralAppraisalRoll.pdf | 2024 Mineral Appraisal Roll (PDF)
-  link: /content/data-download/2024MineralAppraisalRollRecordLayout.pdf | 2024 Mineral Appraisal Roll (Record Layout)
-  link: /content/data-download/2024MineralAppraisalRoll.zip | 2024 Mineral Appraisal Roll (TXT)
-  link: /content/data-download/2023MineralAppraisalRoll.pdf | 2023 Mineral Appraisal Roll (PDF)
-  link: /content/data-download/2023MineralAppraisalRollRecordLayout.pdf | 2023 Mineral Appraisal Roll (Record Layout)
-  link: /content/data-download/2023MineralAppraisalRoll.zip | 2023 Mineral Appraisal Roll (TXT)
-  link: /content/data-download/2022MineralAppraisalRoll.pdf | 2022 Mineral Appraisal Roll (PDF)
-  link: /content/data-download/2022MineralAppraisalRollRecordLayout.pdf | 2022 Mineral Appraisal Roll (Record Layout)
-  link: /content/data-download/2022MineralAppraisalRoll.zip | 2022 Mineral Appraisal Roll (TXT)
-  link: /content/data-download/2021MineralAppraisalRoll.pdf | 2021 Mineral Appraisal Roll (PDF)
-  link: /content/data-download/2021MineralAppraisalRollRecordLayout.pdf | 2021 Mineral Appraisal Roll (Record Layout)
-  link: /content/data-download/2021MineralAppraisalRoll.zip | 2021 Mineral Appraisal Roll (TXT)
-  link: /content/data-download/2020MineralAppraisalRoll.pdf | 2020 Mineral Appraisal Roll (PDF)
-  link: /content/data-download/2020MineralAppraisalRollRecordLayout.pdf | 2020 Mineral Appraisal Roll (Record Layout)
-  link: /content/data-download/2020MineralAppraisalRoll.zip | 2020 Mineral Appraisal Roll (TXT)
-  link: /content/data-download/2019MineralAppraisalRoll.pdf | 2019 Mineral Appraisal Roll (PDF)
-  link: /content/data-download/2019MineralAppraisalRollRecordLayout.pdf | 2019 Mineral Appraisal Roll (Record Layout)
-  link: /content/data-download/2019MineralAppraisalRoll.zip | 2019 Mineral Appraisal Roll (TXT)
-  link: /content/data-download/AgentSummaryData_2025.ZIP | Agent Summary Data 2025
-  link: /content/data-download/AgentSummaryData_2024.ZIP | Agent Summary Data 2024
-  link: /content/data-download/AgentSummaryData_2023.ZIP | Agent Summary Data 2023
-  link: /content/data-download/AgentSummaryData_2022.ZIP | Agent Summary Data 2022
-  link: /content/data-download/AgentSummaryData_2021.ZIP | Agent Summary Data 2021
-  link: /content/data-download/2026ResidentialCompAttributeData_1.zip | 2026 Residential Comp Attribute Data
-  link: /content/data-download/2025ResidentialCompAttributeData.zip | 2025 Residential Comp Attribute Data
-  link: /content/data-download/2024ResidentialCompAttributeData.zip | 2024 Residential Comp Attribute Data
-  link: /content/data-download/2023ResidentialCompAttributeData.zip | 2023 Residential Comp Attribute Data
-  link: /content/data-download/2022ResidentialCompAttributeData.zip | 2022 Residential Comp Attribute Data
-  link: /content/data-download/2021ResidentialCompAttributeData.zip | 2021 Residential Comp Attribute Data
-  link: /content/data-download/2020ResidentialCompAttributeData.zip | 2020 Residential Comp Attribute Data
-  link: /content/data-download/2019ResidentialCompAttributeData.zip | 2019 Residential Comp Attribute Data
-  link: /content/data-download/2026ResidentialFeaturesValue.zip | 2026 Residential Features Value Data
-  link: /content/data-download/2025ResidentialFeaturesValue.zip | 2025 Residential Features Value Data
-  link: /content/data-download/2024ResidentialFeaturesValue.zip | 2024 Residential Features Value Data
-  link: /content/data-download/2023ResidentialFeaturesValue.zip | 2023 Residential Features Value Data
-  link: /content/data-download/2022ResidentialFeaturesValue.zip | 2022 Residential Features Value Data
-  link: /content/data-download/2026MedianRatiosbyISD_SingleFamily.pdf | 2026 Median Ratios by ISD - Single Family
-  link: /content/data-download/2025MedianRatiosbyISD_SingleFamily.pdf | 2025 Median Ratios by ISD - Single Family
-  link: /content/data-download/2024MedianRatiosbyISD_SingleFamily.pdf | 2024 Median Ratios by ISD - Single Family
-  link: /content/data-download/2023MedianRatiosbyISD_SingleFamily.pdf | 2023 Median Ratios by ISD - Single Family
-  link: /content/data-download/2022MedianRatiosbyISD_SingleFamily.pdf | 2022 Median Ratios by ISD - Single Family
-  link: /content/data-download/2021MedianRatiosbyISD_SingleFamily.pdf | 2021 Median Ratios by ISD - Single Family
-  link: /content/data-download/2020MedianRatiosbyISD_SingleFamily.pdf | 2020 Median Ratios by ISD - Single Family
-  link: /content/data-download/2026ResidentialAppraisalManual.pdf | 2026 Residential Appraisal Manual
-  link: /content/data-download/2025ResidentialAppraisalManual.pdf | 2025 Residential Appraisal Manual
-  link: /content/data-download/2024ResidentialAppraisalManual.pdf | 2024 Residential Appraisal Manual
-  link: /content/data-download/2023ResidentialAppraisalManual.pdf | 2023 Residential Appraisal Manual
-  link: /content/data-download/2026CommercialEqualandUniform.zip | 2026 Comm Equal Uniform
-  link: /content/data-download/2026CommImprovedSales.zip | 2026 Comm Improved Sales
-  link: /content/data-download/2026CommIncomeandExpense.zip | 2026 Comm Income Expense Comps
-  link: /content/data-download/2026CommMarketDataandCapRates.zip | 2026 Comm Market Data Cap Rate
-  link: /content/data-download/2026CommLandSales.zip | 2026 Comm Land Sales
-  link: /content/data-download/2026CommPermits.zip | 2026 Comm Permits
-  link: /content/data-download/2025CommercialEqualandUniform.zip | 2025 Comm Equal Uniform
-  link: /content/data-download/2025CommImprovedSales.zip | 2025 Comm Improved Sales
-  link: /content/data-download/2025CommIncomeandExpense.zip | 2025 Comm Income Expense Comps
-  link: /content/data-download/2025CommMarketDataandCapRates.zip | 2025 Comm Market Data Cap Rate
-  link: /content/data-download/2025CommLandSales.zip | 2025 Comm Land Sales
-  link: /content/data-download/2025CommPermits.zip | 2025 Comm Permits
-  link: /content/data-download/2024CommEqualandUniform.zip | 2024 Comm Equal Uniform
-  link: /content/data-download/2024CommImprovedSales.zip | 2024 Comm Improved Sales
-  link: /content/data-download/2024CommIncomeandExpense.zip | 2024 Comm Income Expense Comps
-  link: /content/data-download/2024CommMarketDataandCapRates.zip?1 | 2024 Comm Market Data Cap Rate
-  link: /content/data-download/2024CommLandSales.zip | 2024 Comm Land Sales
-  link: /content/data-download/2024CommPermits.zip | 2024 Comm Permits
-  link: /content/data-download/2023CommEqualandUniform.zip | 2023 Comm Equal Uniform
-  link: /content/data-download/2023CommImprovedSales.zip | 2023 Comm Improved Sales
-  link: /content/data-download/2023CommIncomeandExpense.zip | 2023 Comm Income Expense Comps
-  link: /content/data-download/2023CommLandSalesandListingsMaps_Non-proprietary.zip | 2023 Comm Land Maps
-  link: /content/data-download/2023CommMarketDataandCapRates.zip | 2023 Comm Market Data Cap Rate
-  link: /content/data-download/2023CommLandSales_Non-proprietary.zip | 2023 Comm Land Sales
-  link: /content/data-download/2023CommPermits.zip | 2023 Comm Permits
-  link: /content/data-download/2022CommEqualandUniform.zip | 2022 Comm Equal Uniform
-  link: /content/data-download/2022CommImprovedSales.zip | 2022 Comm Improved Sales
-  link: /content/data-download/2022CommIncomeandExpense.zip | 2022 Comm Income Expense Comps
-  link: /content/data-download/2022CommLandSaleandListingMaps_Proprietary.zip | 2022 Comm Land Maps
-  link: /content/data-download/2022CommMarketDataandCapRates.zip | 2022 Comm Market Data Cap Rate
-  link: /content/data-download/2022CommLandSales_Non-proprietary.zip | 2022 Comm Land Sales
-  link: /content/data-download/2022CommPermits.zip | 2022 Comm Permits
-  link: /content/data-download/2021CommericalEqualAndUniform.zip | 2021 Comm Equal Uniform
-  link: /content/data-download/2018-2021ImprovedSales-Non-Proprietary.zip | 2021 Comm Improved Sales
-  link: /content/data-download/2018-2021 Rent Comps_ In Place Leases and Asking Rents.zip | 2021 Comm Income Expense Comps
-  link: /content/data-download/2021CommercialLandMaps.zip | 2021 Comm Land Maps
-  link: /content/data-download/2021CommercialMarketAndCapRateData.zip | 2021 Comm Market Data Cap Rate
-  link: /content/data-download/2021CommercialLandSales.zip | 2021 Comm Land Sales
-  link: /content/data-download/2021CommercialBuildingPermits.zip | 2021 Comm Permits
-  link: /content/data-download/2020CommericalEqualAndUniform.zip | 2020 Comm Equal Uniform
-  link: /content/data-download/2020CommercialImprovedSales&amp;HotelandMotelERRMsAndValues.zip | 2020 Comm Improved Sales
-  link: /content/data-download/2020IncomeAndExpenseComparables.zip | 2020 Comm Income Expense Comps
-  link: /content/data-download/2020CommercialLandMaps.zip | 2020 Comm Land Maps
-  link: /content/data-download/2020CommercialMarketAndCapRateData.zip | 2020 Comm Market Data Cap Rate
-  link: /content/data-download/2020CommercialBuildingPermits.zip | 2020 Comm Permits
-  link: /content/data-download/2019CommericalEqualAndUniform.zip | 2019 Comm Equal Uniform
-  link: /content/data-download/2019CommercialImprovedSales.zip | 2019 Comm Improved Sales
-  link: /content/data-download/2019IncomeAndExpenseComparables.zip | 2019 Comm Income Expense Comps
-  link: /content/data-download/2019CommercialLandMaps.zip | 2019 Comm Land Maps
-  link: /content/data-download/2019CommercialMarketAndCapRateData.zip | 2019 Comm Market Data Cap Rate
-  link: /content/data-download/2019CommercialPermits.zip | 2019 Comm Permits
-  link: /content/data-download/tarrant-2024.pdf | 2024 Map Review
-  link: https://comptroller.texas.gov/taxes/property-tax/map/2022/tarrant-2022.pdf | 2022 Map Review
-  link: https://comptroller.texas.gov/taxes/property-tax/map/2020/tarrant-2020.pdf | 2020 Map Review
-  link: https://comptroller.texas.gov/taxes/property-tax/map/2018/tarrant-2018.pdf | 2018 Map Review
-  link: https://comptroller.texas.gov/taxes/property-tax/map/2016/tarrant-2016.pdf | 2016 Map Review
-  link: https://www.esri.com/en-us/home | ESRI
-  link: https://www.esri.com/en-us/arcgis/products/arcgis-field-maps/overview?rsource=https%3A%2F%2Fwww.esri.com%2Fen-us%2Farcgis%2Fproducts%2Farcgis-explorer%2Foverview&amp;rsource=%2Fsoftware%2Farcgis%2Fexp | ArcGIS Explorer
-  link: https://www.dallascad.org/ | Dallas
-  link: https://www.dentoncad.com/ | Denton
-  link: http://www.johnsoncad.com/ | Johnson
-  link: https://iswdataclient.azurewebsites.net/webindex.aspx?dbkey=PARKERCAD&amp;time=202211071349055 | Parker
-  link: https://www.elliscad.com/ | Ellis
-  link: https://wise-cad.com/ | Wise
-  link: /content/gis-data/QC Exemption Sector map01.pdf | Homestead Exemption QC Review Map
-  link: /content/gis-data/2026TaxMaps.zip?1 | 2026 Tax Maps
-  link: /content/gis-data/2025TaxMaps.zip | 2025 Tax Maps
-  link: /content/gis-data/2024TaxMaps.zip | 2024 Tax Maps
-  link: /content/gis-data/2023TaxMaps.zip | 2023 Tax Maps
-  link: /content/gis-data/2022TaxMaps.zip | 2022 Tax Maps
-  link: /content/gis-data/2021TaxMaps.zip | 2021 Tax Maps
-  link: /content/gis-data/2020TaxMaps.zip | 2020 Tax Maps
-  link: /content/gis-data/2019TaxMaps.zip | 2019 Tax Maps
-  link: /content/gis-data/2018TaxMaps.zip | 2018 Tax Maps
-  link: /content/gis-data/Tarr-Co-Abstracts-2010.pdf | Abstracts
-  link: /content/gis-data/Tarr_Co_Cities.pdf | City Limits
-  link: /content/gis-data/Tarr_Co_Schools.pdf | School Districts
-  link: /content/gis-data/Tarr_Co_NBHD.pdf | Neighborhood
-  link: /content/gis-data/Tarr_Co_TIFs.pdf | TIFs
-  link: /content/gis-data/Tarr_Co_PIDs.pdf | PIDs
-  link: /content/gis-data/MapGrid.pdf | TAD's Map Grid
-  link: /content/gis-data/Tarr Co Streets 2010.pdf | County Map with Street Names
-  link: /content/gis-data/Tarrant-Co-Utility-Dist.pdf | Utility Districts
-  link: /classicmaps | Classic Maps
-  link: /content/gis-data/2025ESRI_Parcels.zip | 2025 Parcels
-  link: /content/gis-data/2024ESRI_Parcels.zip | 2024 Parcels
-  link: /content/gis-data/2023ESRI_Parcels.zip | 2023 Parcels
-  link: /content/gis-data/2022ESRI_Parcels.zip | 2022 Parcels
-  link: /content/gis-data/2021ESRI_Parcels.zip | 2021 Parcels
-  link: /content/gis-data/2020ESRI_Parcels.zip | 2020 Parcels
-  link: /content/gis-data/2019ESRI_Parcels.zip | 2019 Parcels
-  link: /content/gis-data/2018ESRI_Parcels.zip | 2018 Parcels
-  link: /content/gis-data/Abstracts.zip | Abstracts
-  link: /content/gis-data/Cities.zip | Cities
-  link: /content/gis-data/County.zip | County
-  link: /content/gis-data/Creeks.zip | Creeks
-  link: /content/gis-data/ECU.zip | ECU
-
-===== https://hcad.org/assets/uploads/pdf/resources/2026/GIS-ReadMeV3.pdf
- status 200 application/pdf 306589
-Harris Central Appraisal District 
-GIS PData Dictionary 
- 
-The HCAD GIS Shapefiles provided by the District are in Shapefile or File Geodatabase 
-format. These files can be opened with a variety of free or purchasable software from 
-several vendors, with ESRI’s ArcGIS software being one such common program. ESRI 
-offers a free viewer, ArcGIS Earth for Windows available here: https://www.esri.com/en-
-us/arcgis/products/arcgis-earth/overview 
- 
-All Spatial Data provided by the Harris Central Appraisal District is projected in NAD83 
-Texas State Plane South Central Zone (FIPS 4204) (US Feet). This projection can be 
-additionally identified by its EPSG Code of 2278 or its WKID of 102740. For more on 
-coordinate systems, this blog post provided by ESRI provides some additional 
-information: https://www.esri.com/arcgis-blog/products/arcgis-
-pro/mapping/coordinate-systems-difference/ 
- 
-Legal Disclaimer: Geospatial or map data maintained by the Harris Central Appraisal 
-District is for informational purposes and may not have been prepared for or be suitable 
-for legal, engineering, or surveying purposes. It does not represent an on-the-ground 
-survey and only represents the approximate location of property boundaries. 
-Announcements:  
-****************************************************************************************** 
- The following is a complete list of shapefiles and file geodatabases maintained at 
-https://hcad.org/pdata/pdata-gis-downloads.html  
- 
-Sources: 
-https://www.hctax.net/Property/Resources 
- 
- 
- 
- 
-  ---- page break
-The Structure of all data will follow the following format: 
- 
-Name Name of the Shapefile or File Geodatabase 
-• Field Name Field Name in Shapefile or File Geodatabase 
-o Field Type Ex. Text, Integer, Length of Field 
-▪ Description of Field Example of data (if applicable) 
- 
- 
- 
- 
-Abstract 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• Abstract_N 
-o Text (Length: 50) 
-▪ Name of Abstract Example: W. C. RR. CO. SEC. 4 BLK. 5 
- 
-• Abstract_1 
-o Long (Integer) 
-▪ Abstract Number Example: 761 This is the Abstract Number without 
-the County prefix (Harris County is 201) 
- 
-• Volume 
-o Text (Length: 3) 
-▪ Volume from Harris County Clerks Office Example: 045 
-▪ Harris County Block Book Maps 
- 
-• Page 
-  ---- page break
-o Text (Length: 3) 
-▪ Page from Harris County Clerks Office Example: 065 
-▪ Harris County Block Book Maps 
- 
-• Shape_STAr 
-o Double 
-▪ System generated area of a polygon represented in square feet 
- 
-• Shape_STLe 
-o Double 
-▪ System generated area of a polygon represented in feet 
- 
-BLK_num 
-• TEXTSTRING 
-o Text (Length: 255) 
-▪ Subdivision number to help tract specific group of parcels aids 
-legal descriptions/records 
-▪ TEXTSTRING field only attribute to contain any real data 
- 
-BLK_Annotation 
-• TextString 
-o Text (Length: 255) 
-▪ Subdivision number to help tract specific group of parcels, aids 
-legal descriptions/records 
-▪ TextString field only attribute to contain real data 
-▪ Annotation (anno) is a type of feature that consists of text with 
-position, layout and style attributes 
- 
-City 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
-  ---- page break
- 
-• Code 
-▪ Text (Length: 4) 
-▪ Four-character alpha numeric code which represents a taxing 
-jurisdiction maintained by HCAD 
-▪ EX: 061  
- 
-• Name 
-o Text (Length: 30) 
-▪ Name of the taxing jurisdiction 
-▪ EX: CITY OF HOUSTON 
- 
-• Shape_STAr 
-o Double 
-▪ System generated area of a polygon represented in square feet 
- 
-• Shape_STLe 
-o Double 
-▪ System generated perimeter of the polygon represented in feet 
- 
-College 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• Code 
-o Text (Length: 4) 
-▪ Four-character alpha numeric code which represents a taxing 
-jurisdiction maintained by HCAD 
-▪ EX: 046 
- 
-• Name 
-o Text (Length: 30) 
-▪ Name of the taxing jurisdiction 
-  ---- page break
-▪ EX: LEE JR COLLEGE DISTRICT 
- 
- 
-• Shape_STAr 
-o Double 
-▪ System generated area of a polygon represented in square feet. 
- 
-• Shape_STLe 
-o Double 
-▪ System generated perimeter of the polygon represented in feet 
- 
-County 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• Code 
-o Text (Length: 4) 
-▪ Four-character alpha numeric code which represents a taxing 
-jurisdiction maintained by HCAD 
-Ex: 040 
-• Name 
-o Text (Length: 30) 
-▪ Name of the taxing jurisdiction 
-▪ Ex: Harris County 
- 
-• Shape_STAr 
-o Double 
-▪ System generated area of a polygon represented in square feet.   
- 
-• Shape_STLe 
-o Double 
-▪ System generated perimeter of the polygon represented in feet   
- 
-  ---- page break
-Defined_Area 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• Code 
-o Text (Length: 4) 
-▪ Four-character alpha numeric code which represents a taxing 
-jurisdiction maintained by HCAD 
-Ex: 347 
-• Name 
-o Text (Length: 30) 
-▪ Name of the taxing jurisdiction  
-▪ NORTHAMPTON MUD DA 
- 
-• Shape_STAr 
-o Double 
-▪ System generated area of a polygon represented in square feet. 
- 
-• Shape_STLe 
-o Double 
-▪ System generated perimeter of the polygon represented in feet. 
- 
-Easement 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-  ---- page break
-• Encumbrance_Name 
-o Text (Length: 50) 
-▪ Name of the easement as maintained by HCAD which could be 
-represented by the HCAD account number or deed number 
- 
-• StatedArea 
-o Text (Length: 50) 
-▪ Legal area provided on/from a legal document 
- 
-• Encumbrance_Type 
-o Text (Length: 50) 
-▪ Ex: ROW Easement, Drainage Easement, Easement 
- 
-• Shape_Area 
-o Double 
-▪ System generated area of a polygon represented in square feet. 
- 
-• Shape_Length 
-o Double 
-▪ System generated perimeter of the polygon represented in feet. 
-Easement_line 
-• OBJECTID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• Ease_Name 
-o Text (Length: 50) 
-▪ Name of the easement as maintained by HCAD which could be 
-represented by the HCAD account number or deed number 
- 
-• Ease_Sub_Type 
-o Long Integer 
-▪ Ex:  Railroad, Utility_ease, Pipeline_ease, Other_ease & ROW_ease 
-  ---- page break
- 
-• Shape_Length 
-Double 
-System generated perimeter of the polygon represented in feet. 
- 
-Easement_Name 
-• TextString 
-o Text (Length: 255) 
-▪ Name of the easement as maintained by HCAD which could be 
-represented by the HCAD account number or deed number 
-▪ TextString field only attribute to contain any real data; all others are 
-artifacts from system migration to be removed in future updates 
- 
-Easement_Annotation 
-• TextString 
-o Text (Length: 255) 
-▪ Name of the easement as maintained by HCAD which could be 
-represented by the HCAD account number or deed number 
-▪ TextSring field only migration to contain any real data; all others are 
-artifacts from system to be removed in future updates 
-▪ Annotation (anno) is a type of feature that consists of text with 
-position, layout and style attributes 
- 
-Emergency 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• Code 
-  ---- page break
-o Text (Length: 4) 
-▪ Four-character alpha numeric code which represents a taxing 
-jurisdiction maintained by HCAD 
-▪ Ex: 676 
- 
-• Name 
-o Text (Length: 30) 
-▪ Name of the taxing jurisdiction 
-▪ EX: HC ESD 06 (EMS) 
- 
-• Shape_STAr 
-o Double 
-▪ System generated area of a polygon represented in square feet 
- 
-• Shape_STLe 
-o Double 
-▪ System generated perimeter of the polygon represented in feet 
- 
-Facet 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• QFNAME 
-o Text (Length: 5) 
-▪ Name of the quarter facet maintained by HCADEx: 5974B 
- 
-• Shape_STAr 
-o Double 
-▪ System generated area of a polygon represented in square feet 
- 
-• Shape_STLe 
-o Double 
-▪ System generated perimeter of the polygon represented in feet 
-  ---- page break
- 
-Fire 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• Code 
-o Text (Length: 4) 
-▪ Four-character alpha numeric code which represents a taxing 
-jurisdiction maintained by HCAD 
-▪ Ex: 636 
- 
-• Name 
-o Text (Length: 30) 
-▪ Name of the taxing jurisdiction 
-▪ EX: HC ESD 20 (FIRE) 
- 
-• Shape_STAr 
-o Double 
-▪ System generated area of a polygon represented in square feet 
- 
-• Shape_STLe 
-o Double 
-▪ System generated perimeter of the polygon represented in feet 
- 
-HWY *For visual reference only* 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-  ---- page break
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• Hwy_Name 
-▪ Text (Length: 20)Highway numberEx: 45 
- 
-• Type 
-o Text (Length: 10) 
-▪ Ex: 45 
- 
-• Shape_STLe 
-o Double 
-▪ System generated perimeter of the polygon represented in feet 
- 
-Lot 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• Lot_Num 
-o Text (Length: 255) 
-▪ Specific number to indicate a particular parcel within a subdivision 
- 
-• StatedArea 
-o Text (Length: 50) 
-▪ Legal area provided on/from a legal document 
-   
-• Lot_Type 
-o Text (Length: 50) 
-▪ Lot or unit type                                                                                                     
- 
-• Shape_Area 
-o Double 
-▪ System generated area of a polygon represented in square feet 
-  ---- page break
- 
-• Shape_Length 
-o Double 
-▪ System generated perimeter of the polygon represented in feet 
- 
-Lot_Point 
-• TextString 
-o Text (Length: 255) 
-▪ Specific number to indicate a particular parcel within a subdivision 
-Lot_Annotation 
-• TextString 
-o Text (Length: 255) 
-▪ Specific number to indicate a particular parcel within a subdivision 
-▪ TextString field only attribute to contain real data 
-▪ Annotation (anno) is a type of feature that consists of text with 
-position, layout and style attributes 
-Parcels 
-• FID 
-o Object ID 
-▪ System generated field for shapefiles to maintain data structure 
-order 
- 
-• Shape 
-o Geometry 
-▪ System generated field for determining whether a record is a point, 
-polyline, or polygon 
- 
-• LOWPARCELID 
-o Text (Length: 30) 
-▪ HCAD account number enumeration 
-▪ Account number that ties multiple accounts in a single polygon 
- 
-• HCAD_NUM 
-o Text (Length: 30) 
-▪ HCAD account number 
- 
-• CurrOwner 
-  ---- page break
-
-===== https://download.hcad.org/data/CAMA/2026/Real_acct_owner.zip
- status 200 application/x-zip-compressed 212707726
- in zip: deeds.txt 113120503
-  columns: acct | dos | clerk_yr | clerk_id | deed_id
-  row: {"acct": "0010020000001", "dos": "10/31/2012", "clerk_yr": "2012", "clerk_id": "0512340", "deed_id": "1"}
-  row: {"acct": "0010020000016", "dos": "06/20/2018", "clerk_yr": "2018", "clerk_id": "2018-RP-276904", "deed_id": "6"}
-  row: {"acct": "0010040000001", "dos": "12/30/2010", "clerk_yr": "2011", "clerk_id": "0000206", "deed_id": "1"}
-  more rows: 2559387
- in zip: owners.txt 88582152
-  columns: acct | ln_num | name | aka | pct_own
-  row: {"acct": "0010010000013", "ln_num": "1", "name": "(hidden)", "aka": " ", "pct_own": "(hidden)"}
-  row: {"acct": "0010020000001", "ln_num": "1", "name": "(hidden)", "aka": " ", "pct_own": "(hidden)"}
-  row: {"acct": "0010020000003", "ln_num": "1", "name": "(hidden)", "aka": " ", "pct_own": "(hidden)"}
-  more rows: 1913771
- in zip: parcel_tieback.txt 20772932
-  columns: acct | tp | dscr | related_acct | pct
-  row: {"acct": "0010020000003            ", "tp": "UM", "dscr": "Undivided Interest Master", "related_acct": "7010020000004            ", "pct": "1.000000"}
-  row: {"acct": "0010020000004            ", "tp": "UM", "dscr": "Undivided Interest Master", "related_acct": "7010020000004            ", "pct": "1.000000"}
-  row: {"acct": "0010020000024            ", "tp": "UM", "dscr": "Undivided Interest Master", "related_acct": "7010020000004            ", "pct": "1.000000"}
-  more rows: 288598
- in zip: permits.txt 168385955
-  columns: acct | id | agency_id | status | dscr | dor_cd | permit_type | permit_tp_descr | property_tp | issue_date | yr | site_num | site_pfx | site_str | site_tp | site_sfx | site_apt
-  row: {"acct": "0010020000013", "id": "1", "agency_id": "000 ", "status": "C", "dscr": "FIRELOSS#2505140553/ST OR RD IN COMM AREA", "dor_cd": "X1", "permit_type": "84", "permit_tp_descr": "Exempt Property", "property_tp": " ", "issue_date": "05/14/2025", "yr": "2026", "site_num": "98", "site_pfx": " ", "site_str": "MAIN & 993 COMMERCE ", "site_tp": " ", "site_sfx": "ST", "site_apt": " "}
-  row: {"acct": "0010020000016", "id": "1171800", "agency_id": "061 ", "status": "C", "dscr": "HURRICANE DAMAGE EXTERIOR RESTAURANT REPAIRS AS PE", "dor_cd": " ", "permit_type": "50", "permit_tp_descr": "Disaster Review", "property_tp": " ", "issue_date": "11/06/2008", "yr": "2009", "site_num": "901", "site_pfx": " ", "site_str": "COMMERCE", "site_tp": " ", "site_sfx": "ST", "site_apt": " "}
-  row: {"acct": "0010020000016", "id": "1171989", "agency_id": "061 ", "status": "C", "dscr": "RESTAURANT REPAIR-PHASE II 1-2-5-A2-B 2003 IBC", "dor_cd": " ", "permit_type": "31", "permit_tp_descr": "Addtns, Remodels, Lease Space", "property_tp": " ", "issue_date": "11/10/2008", "yr": "2009", "site_num": "901", "site_pfx": " ", "site_str": "COMMERCE", "site_tp": " ", "site_sfx": "ST", "site_apt": " "}
-  more rows: 1300090
- in zip: real_acct.txt 890440943
- in zip: real_neighborhood_code.txt 348133
-  columns: cd | grp_cd | dscr
-  row: {"cd": "1.00", "grp_cd": "4326", "dscr": "SETTLERS VILLAGE 1,1R/P  & 2"}
-  row: {"cd": "1.01", "grp_cd": "4325", "dscr": "SETTLERS VLG SEC 3,3R/P,5 ,5 R/P & OTHERS"}
-  row: {"cd": "1.05", "grp_cd": "4325", "dscr": "LAKEVILLE SEC 1,2,4,5,6,7"}
-  more rows: 11242
- in zip: real_mnrl.txt 405403
-  columns: acct | dor_cd | Rail_leasenum | Type_Interest | Interest_Percent
-  row: {"acct": "4000000010001", "dor_cd": "G1", "Rail_leasenum": "115251", "Type_Interest": "OVERRIDE", "Interest_Percent": "0.000012"}
-  row: {"acct": "4000000010002", "dor_cd": "G1", "Rail_leasenum": "115251", "Type_Interest": "ROYALTY", "Interest_Percent": "0.000002"}
-  row: {"acct": "4000000010003", "dor_cd": "G1", "Rail_leasenum": "115251", "Type_Interest": "ROYALTY", "Interest_Percent": "0.000004"}
-  more rows: 9626
+===== https://www.tad.org/content/gis-data/2026TaxMaps.zip?1
+ status 200 application/zip 715784113
+ in zip: TAXMAPS-November 2026/ 0
+ in zip: TAXMAPS-November 2026/t_1982-320.pdf 349023
+ in zip: TAXMAPS-November 2026/t_1982-324.pdf 378373
+ in zip: TAXMAPS-November 2026/t_1982-328.pdf 422710
+ in zip: TAXMAPS-November 2026/t_1982-332.pdf 670622
+ in zip: TAXMAPS-November 2026/t_1982-336.pdf 437339
+ in zip: TAXMAPS-November 2026/t_1982-340.pdf 459860
+ in zip: TAXMAPS-November 2026/t_1982-344.pdf 522897
+ in zip: TAXMAPS-November 2026/t_1982-348.pdf 450711
+ in zip: TAXMAPS-November 2026/t_1982-352.pdf 496304
+ in zip: TAXMAPS-November 2026/t_1982-356.pdf 414909
+ in zip: TAXMAPS-November 2026/t_1982-360.pdf 395612
+ in zip: TAXMAPS-November 2026/t_1982-364.pdf 414660
+ in zip: TAXMAPS-November 2026/t_1982-368.pdf 347195
+ in zip: TAXMAPS-November 2026/t_1982-372.pdf 323913
+ in zip: TAXMAPS-November 2026/t_1982-376.pdf 348731
+ in zip: TAXMAPS-November 2026/t_1982-380.pdf 361429
+ in zip: TAXMAPS-November 2026/t_1982-384.pdf 334993
+ in zip: TAXMAPS-November 2026/t_1982-388.pdf 376519
+ in zip: TAXMAPS-November 2026/t_1982-392.pdf 390451
+ in zip: TAXMAPS-November 2026/t_1982-396.pdf 329154
+ in zip: TAXMAPS-November 2026/t_1982-400.pdf 405829
+ in zip: TAXMAPS-November 2026/t_1982-404.pdf 347869
+ in zip: TAXMAPS-November 2026/t_1982-408.pdf 355942
+ in zip: TAXMAPS-November 2026/t_1982-412.pdf 358452
+ in zip: TAXMAPS-November 2026/t_1982-416.pdf 365531
+ in zip: TAXMAPS-November 2026/t_1982-420.pdf 382443
+ in zip: TAXMAPS-November 2026/t_1982-424.pdf 465823
+ in zip: TAXMAPS-November 2026/t_1982-428.pdf 700267
+ in zip: TAXMAPS-November 2026/t_1982-432.pdf 387102
+ in zip: TAXMAPS-November 2026/t_1982-436.pdf 558231
+ in zip: TAXMAPS-November 2026/t_1982-440.pdf 708298
+ in zip: TAXMAPS-November 2026/t_1982-444.pdf 758699
+ in zip: TAXMAPS-November 2026/t_1982-448.pdf 463003
+ in zip: TAXMAPS-November 2026/t_1982-452.pdf 600513
+ in zip: TAXMAPS-November 2026/t_1982-456.pdf 414164
+ in zip: TAXMAPS-November 2026/t_1982-460.pdf 432890
+ in zip: TAXMAPS-November 2026/t_1982-464.pdf 471547
+ in zip: TAXMAPS-November 2026/t_1982-468.pdf 403666
+ in zip: TAXMAPS-November 2026/t_1982-472.pdf 395863
