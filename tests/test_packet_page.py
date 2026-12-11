@@ -96,3 +96,13 @@ def test_massachusetts_packet_sells_only_fiscal_2027_towns_and_keeps_to_the_abat
         assert needed in app, needed
     assert "c.state==='MA'?renderMA" in app and "sampleState:q.get('state')==='oh'?'OH':q.get('state')==='ma'?'MA':'MN'" in \
         (ROOT / "functions" / "api" / "packet-code.js").read_text()
+
+
+def test_connecticut_is_checker_only_and_asks_for_the_new_value_in_revalued_towns():
+    page = (ROOT / "site" / "index.html").read_text()
+    compare = (ROOT / "site" / "compare.js").read_text()
+    assert "state!=='CT'&&" in compare  # no Connecticut packet is sold
+    for needed in ("February 20, 2027", "Board of Assessment Appeals", "Superior Court", "townRv(m.path)",
+                   "Type the new <b>appraised value</b> from your revaluation notice", "Nothing you type is stored or sent anywhere"):
+        assert needed in page, needed
+    assert "was worth" not in page

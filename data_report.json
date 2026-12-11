@@ -537,6 +537,34 @@
   "with_size": 0.962,
   "year_basis": "Stated in the county's file."
  },
+ "connecticut-ct": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.57,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 905711,
+  "rows": 905711,
+  "source": "Your town's assessor, via the State of Connecticut's parcel file",
+  "useclass_top": [
+   [
+    "Res single family",
+    839084
+   ],
+   [
+    "Res condo",
+    66627
+   ]
+  ],
+  "with_sale": 0.574,
+  "with_size": 0.99
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
@@ -2159,29 +2187,26 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.69,
+   "SALE_VALUE": 0.08,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "held_back_older_values": {
-   "Boston": 2022
-  },
-  "homes": 14007,
-  "rows": 114298,
+  "homes": 117618,
+  "rows": 117619,
   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
   "useclass_top": [
    [
     "Res condo",
-    76727
+    80225
    ],
    [
     "Res single family",
-    37571
+    37394
    ]
   ],
-  "with_sale": 0.693,
-  "with_size": 0.999
+  "with_sale": 0.083,
+  "with_size": 0.995
  },
  "summit-oh": {
   "filled": {
