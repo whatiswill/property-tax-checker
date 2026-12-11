@@ -1,27 +1,75 @@
 
-===== https://nuecescad.net/wp-content/uploads/2026/10/NCAD_Parcels_261006.zip
- status 200 application/zip 64082389
- in zip: NCAD_Parcels_261006.cpg 5
- in zip: NCAD_Parcels_261006.dbf 311989452
-  rows: 157490
-  columns: OBJECTID | TAXID | PROP_ID | created_us | created_da | last_edite | last_edi_1 | GlobalID | Shape_STAr | Shape_STLe | map_id | legal_desc | file_as_na | addr_line2 | addr_city | addr_state | addr_zip | situs_disp | land_acres | legal_acre | eff_size_a | deed_type_ | deed_num | abs_subdv_ | block | tract_or_l | market | land_sqft | assessed_v | appraised_ | zoning | ls_table | hood_cd | class_cd | state_cd | land_type_ | imprv_type | sl_type_cd | sl_price | sl_dt | land_unit_ | imprv_unit | udi_parent | land_useab | land_use_1 | last_appra | prop_val_y | prop_type_ | geo_id | simple_geo | prop_id_1 | sup_num | condo_pct | yr_blt
-  row: {"OBJECTID": 1, "TAXID": "354500030030", "PROP_ID": 245292, "created_us": "", "created_da": null, "last_edite": "", "last_edi_1": null, "GlobalID": "{B82AF4DC-8E89-45DD-95A2-FA9179FC4B2B}", "Shape_STAr": 8330.16391289, "Shape_STLe": 378.005293748, "map_id": "U-130", "legal_desc": "(hidden)", "file_as_na": "TORRES CELIA MARIE & JOHN THOMAS MARTINEZ", "addr_line2": "617 Hopper Dr", "addr_city": "Corpus Christi", "addr_state": "TX", "addr_zip": "78411-2363", "situs_disp": "617 HOPPER DR \r\nCORPUS CHRISTI, TX 78411", "land_acres": 0.1912, "legal_acre": "(hidden)", "eff_size_a": 0.0, "deed_type_": "WDV", "deed_num": "2018011617", "abs_subdv_": "(hidden)", "block": "3", "tract_or_l": "3", "market": 190000, "land_sqft": 8330.0, "assessed_v": 190000, "appraised_": 190000, "zoning": "RS", "ls_table": "LTE663", "hood_cd": "E66B", "class_cd": "R4", "state_cd": "A1", "land_type_": "RL", "imprv_type": "R", "sl_type_cd": "SO", "sl_price": 133000, "sl_dt": "2018-03-16", "land_unit_": 4.0, "imprv_unit": 105.23, "udi_parent": 0, "land_useab": 0.1912, "land_use_1": 8330.0, "last_appra": 2024, "prop_val_y": 2027, "prop_type_": "R", "geo_id": "3545-0003-0030", "simple_geo": "354500030030", "prop_id_1": 245292, "sup_num": 0, "condo_pct": 0.0, "yr_blt": 1956}
-  row: {"OBJECTID": 2, "TAXID": "764500010170", "PROP_ID": 296828, "created_us": "", "created_da": null, "last_edite": "", "last_edi_1": null, "GlobalID": "{C1E68D6D-FBA9-40A1-BF7B-E4DB94E554BF}", "Shape_STAr": 7303.93125884, "Shape_STLe": 373.19739822, "map_id": "U-172A", "legal_desc": "(hidden)", "file_as_na": "RODRIGUEZ MARITZA", "addr_line2": "1202 Imperial Cir", "addr_city": "Corpus Christi", "addr_state": "TX", "addr_zip": "78416-2238", "situs_disp": "1202 IMPERIAL CIR \r\nCORPUS CHRISTI, TX 78416", "land_acres": 0.168, "legal_acre": "(hidden)", "eff_size_a": 0.0, "deed_type_": "WDV", "deed_num": "2018023480", "abs_subdv_": "(hidden)", "block": "1", "tract_or_l": "17", "market": 13931, "land_sqft": 7318.0, "assessed_v": 13931, "appraised_": 13931, "zoning": "MH", "ls_table": "LTG155", "hood_cd": "GMHPP", "class_cd": "", "state_cd": "A2", "land_type_": "RL", "imprv_type": "M", "sl_type_cd": "NOTE", "sl_price": 30000, "sl_dt": "2018-05-29", "land_unit_": 1.7, "imprv_unit": 0.0, "udi_parent": 0, "land_useab": 0.168, "land_use_1": 7318.0, "last_appra": 2026, "prop_val_y": 2027, "prop_type_": "R", "geo_id": "7645-0001-0170", "simple_geo": "764500010170", "prop_id_1": 296828, "sup_num": 0, "condo_pct": 0.0, "yr_blt": 0}
-  row: {"OBJECTID": 3, "TAXID": "685400090150", "PROP_ID": 286875, "created_us": "", "created_da": null, "last_edite": "", "last_edi_1": null, "GlobalID": "{041A9154-79B6-4348-A438-70AF6EA3522C}", "Shape_STAr": 8061.20123992, "Shape_STLe": 372.216168369, "map_id": "U-130", "legal_desc": "(hidden)", "file_as_na": "TODD ERIC D & WF ANNA B TODD", "addr_line2": "6209 JAKES WAVE RUN", "addr_city": "CORPUS CHRISTI", "addr_state": "TX", "addr_zip": "78414-6345", "situs_disp": "905 GRANT PL \r\nCORPUS CHRISTI, TX 78411", "land_acres": 0.1851, "legal_acre": "(hidden)", "eff_size_a": 0.0, "deed_type_": "W-D", "deed_num": "20040243-/42/WD", "abs_subdv_": "(hidden)", "block": "9", "tract_or_l": "15", "market": 229234, "land_sqft": 8061.2, "assessed_v": 229234, "appraised_": 229234, "zoning": "RS", "ls_table": "LTE831", "hood_cd": "E83A", "class_cd": "R3", "state_cd": "A1", "land_type_": "RL", "imprv_type": "R", "sl_type_cd": "OVC", "sl_price": 0, "sl_dt": "2004-05-17", "land_unit_": 5.0, "imprv_unit": 108.62, "udi_parent": 0, "land_useab": 0.1851, "land_use_1": 8061.2, "last_appra": 2024, "prop_val_y": 2027, "prop_type_": "R", "geo_id": "6854-0009-0150", "simple_geo": "685400090150", "prop_id_1": 286875, "sup_num": 0, "condo_pct": 0.0, "yr_blt": 1954}
- in zip: NCAD_Parcels_261006.prj 567
- in zip: NCAD_Parcels_261006.sbn 1553516
- in zip: NCAD_Parcels_261006.sbx 36316
- in zip: NCAD_Parcels_261006.shp 43928088
- in zip: NCAD_Parcels_261006.shx 1260020
+===== https://johnsoncad.com/wp-content/uploads/2026/08/BATCH_896.all_.zip
+ status 200 application/zip 45043599
+ in zip: externalacreage.tab 2950951
+ in zip: externalbld.tab 128104402
+ in zip: externalbldsar.tab 20387092
+ in zip: externalbldse.tab 73877584
+ in zip: externaldates.tab 31829490
+ in zip: externalexemptions.tab 30945430
+ in zip: externalexft.tab 1558231
+ in zip: externalland.tab 16012609
+ in zip: externallegal.tab 13202848
+ in zip: externalnal.tab 59690175
+ in zip: externalowner.tab 5988351
+ in zip: externalsale.tab 7312796
 
-===== https://galvestoncad.org/wp-content/uploads/2026/10/parcel_data.dbf_.zip
- status 200 application/zip 27469539
- in zip: parcel_data.dbf.xml 53310
+===== https://johnsoncad.com/wp-content/uploads/2026/03/2026-03-10.zip
+ status 200 application/zip 21078695
+ in zip: 2026-03-10/ 0
+ in zip: 2026-03-10/Blocks.cpg 5
+ in zip: 2026-03-10/Blocks.dbf 919074
+  rows: 7179
+  columns: BLK | Edited_By | Edited_Dat | Count_
+  row: {"BLK": "1", "Edited_By": "smiller", "Edited_Dat": "2015-01-23", "Count_": 0.0}
+  row: {"BLK": "1", "Edited_By": "SPATTERSON", "Edited_Dat": "2023-04-05", "Count_": 0.0}
+  row: {"BLK": "1", "Edited_By": "", "Edited_Dat": null, "Count_": 0.0}
+ in zip: 2026-03-10/Blocks.prj 582
+ in zip: 2026-03-10/Blocks.sbn 69244
+ in zip: 2026-03-10/Blocks.sbx 3844
+ in zip: 2026-03-10/Blocks.shp 5305708
+ in zip: 2026-03-10/Blocks.shp.xml 24007
+  xml tags: metadata | Esri | CreaDate | CreaTime | SyncOnce | DataProperties | lineage | Process | itemProps | itemName | imsContentType | itemLocation | linkage | protocol | itemSize | coordRef | type | geogcsn | projcsn | peXml | csUnits | SyncDate | SyncTime | ModDate | ModTime | ArcGISFormat | idinfo | native | descript | langdata | abstract | purpose | citation | citeinfo | origin | pubdate | title | ftname | geoform | onlink | timeperd | current | timeinfo | sngdate | caldate | status | progress | update | spdom | bounding | westbc | eastbc | northbc | southbc | lboundng | leftbc | rightbc | bottombc | topbc | keywords | theme | themekt | themekey | accconst | useconst | natvform | dataIdInfo | envirDesc | dataLang | languageCode | countryCode | idCitation | resTitle | presForm | PresFormCd | spatRpType | SpatRepTypCd | dataExt | geoEle | GeoBndBox | westBL | eastBL | northBL | southBL | exTypeCode | geoBox | descKeys | thesaName | keyword | metainfo | langmeta | metstdn | metstdv | mettc | metc | cntinfo | cntorgp | cntper | cntorg | cntaddr | addrtype | city | state | postal | cntvoice | metd | mdLang | mdStanName | mdStanVer | mdChar | CharSetCd | mdHrLv | ScopeCd | mdHrLvName | distinfo | resdesc | distInfo | distributor | distorTran | onLineSrc | orDesc | distorFormat | formatName | distFormat | distTranOps | transSize | spdoinfo | direct | ptvctinf | esriterm | efeatyp | efeageom | esritopo | efeacnt | spindex | linrefer | spref | horizsys | cordsysn | planar | planci | plance | plandu | coordrep | absres | ordres | geodetic | horizdn | ellips | semiaxis | denflat | vertdef | altsys | altenc | altres | refSysInfo | RefSystem | refSysID | identCode | idCodeSpace | idVersion | spatRepInfo | VectSpatRep | geometObjs | geoObjTyp | GeoObjTypCd | geoObjCnt | topLvl | TopoLevCd | eainfo | detailed | enttyp | enttypl | enttypt | enttypc | attr | attrlabl | attalias | attrtype | attwidth | atprecis | attscale | attrdef | attrdefs | attrdomv | udom | mdDateSt | dataqual | procstep | procdesc | srcused | date | time | procdate | proctime
+ in zip: 2026-03-10/Blocks.shx 57532
+ in zip: 2026-03-10/Parcels.cpg 5
+ in zip: 2026-03-10/Parcels.dbf 28718492
+  rows: 103303
+  columns: GIS | LOT | TR | TECH | DATE_UPDAT | Count_ | Status
+  row: {"GIS": "126.3460.00420", "LOT": "19 W T", "TR": "", "TECH": "EAGUILAR", "DATE_UPDAT": "2023-07-07", "Count_": 0.0, "Status": ""}
+  row: {"GIS": "126.0305.00021", "LOT": "", "TR": "1E", "TECH": "EAGUILAR", "DATE_UPDAT": "2023-07-07", "Count_": 0.0, "Status": ""}
+  row: {"GIS": "126.0327.00561", "LOT": "", "TR": "21B1", "TECH": "RTURNER", "DATE_UPDAT": "2025-01-03", "Count_": 0.0, "Status": ""}
+ in zip: 2026-03-10/Parcels.prj 582
+ in zip: 2026-03-10/Parcels.sbn 999252
+ in zip: 2026-03-10/Parcels.sbx 43484
+ in zip: 2026-03-10/Parcels.shp 23983268
+ in zip: 2026-03-10/Parcels.shp.xml 93475
+  xml tags: metadata | Esri | CreaDate | CreaTime | ArcGISFormat | SyncOnce | DataProperties | lineage | Process | itemProps | itemLocation | linkage | protocol | itemName | imsContentType | nativeExtBox | westBL | eastBL | southBL | northBL | exTypeCode | itemSize | coordRef | type | geogcsn | csUnits | projcsn | peXml | SyncDate | SyncTime | ModDate | ModTime | dataIdInfo | envirDesc | dataLang | languageCode | countryCode | idCitation | resTitle | presForm | PresFormCd | spatRpType | SpatRepTypCd | dataExt | geoEle | GeoBndBox | mdLang | distInfo | distFormat | formatName | distTranOps | transSize | mdHrLv | ScopeCd | mdHrLvName | refSysInfo | RefSystem | refSysID | identCode | idCodeSpace | idVersion | spatRepInfo | VectSpatRep | geometObjs | geoObjTyp | GeoObjTypCd | geoObjCnt | topLvl | TopoLevCd | spdoinfo | ptvctinf | esriterm | efeatyp | efeageom | esritopo | efeacnt | spindex | linrefer | eainfo | detailed | enttyp | enttypl | enttypt | enttypc | attr | attrlabl | attalias | attrtype | attwidth | atprecis | attscale | attrdef | attrdefs | attrdomv | udom | mdDateSt
+ in zip: 2026-03-10/Parcels.shx 826524
+ in zip: 2026-03-10/Plats.cpg 5
+ in zip: 2026-03-10/Plats.dbf 4116666
+  rows: 4742
+  columns: ADDN | Control_No | Vol_Pg | Edited_By | Edited_Dat | Effective | Filed | City | ISD | Total_Lots | Board_Repo | New_Lots | Count_ | Created | Created_By | Field | created_us | created_da
+  row: {"ADDN": "A PIECE OF BROADWAY", "Control_No": "4953", "Vol_Pg": "10/199", "Edited_By": "AGILL", "Edited_Dat": "2023-07-03", "Effective": "2011", "Filed": "2010-05-10", "City": "JOC", "ISD": "JOS", "Total_Lots": "", "Board_Repo": 0.0, "New_Lots": 0.0, "Count_": 0.0, "Created": null, "Created_By": "", "Field": 0, "created_us": "", "created_da": null}
+  row: {"ADDN": "ORIGINAL CLEBURNE", "Control_No": "2800", "Vol_Pg": "10/200", "Edited_By": "AGILL", "Edited_Dat": "2020-02-05", "Effective": "", "Filed": null, "City": "CLC", "ISD": "", "Total_Lots": "", "Board_Repo": 0.0, "New_Lots": 0.0, "Count_": 0.0, "Created": null, "Created_By": "", "Field": 0, "created_us": "", "created_da": null}
+  row: {"ADDN": "INTERMODAL ADDITION", "Control_No": "2936", "Vol_Pg": "10/202", "Edited_By": "AGILL", "Edited_Dat": "2023-07-03", "Effective": "2011", "Filed": "2010-05-18", "City": "CLC", "ISD": "CLS", "Total_Lots": "1", "Board_Repo": 0.0, "New_Lots": 0.0, "Count_": 0.0, "Created": null, "Created_By": "", "Field": 0, "created_us": "", "created_da": null}
+ in zip: 2026-03-10/Plats.prj 582
+ in zip: 2026-03-10/Plats.sbn 49772
+ in zip: 2026-03-10/Plats.sbx 3828
+ in zip: 2026-03-10/Plats.shp 2439760
+ in zip: 2026-03-10/Plats.shp.xml 33027
+  xml tags: metadata | Esri | CreaDate | CreaTime | SyncOnce | SyncDate | SyncTime | ModDate | ModTime | DataProperties | lineage | Process | itemProps | itemName | imsContentType | itemLocation | linkage | protocol | itemSize | coordRef | type | geogcsn | csUnits | projcsn | peXml | ArcGISFormat | idinfo | native | descript | langdata | abstract | purpose | citation | citeinfo | origin | pubdate | title | ftname | geoform | onlink | timeperd | current | timeinfo | sngdate | caldate | status | progress | update | spdom | bounding | westbc | eastbc | northbc | southbc | keywords | theme | themekt | themekey | accconst | useconst | natvform | dataIdInfo | envirDesc | dataLang | languageCode | countryCode | idCitation | resTitle | presForm | PresFormCd | spatRpType | SpatRepTypCd | metainfo | langmeta | metstdn | metstdv | mettc | metc | cntinfo | cntorgp | cntper | cntorg | cntaddr | addrtype | city | state | postal | cntvoice | metd | mdLang | mdStanName | mdStanVer | mdChar | CharSetCd | mdHrLv | ScopeCd | mdHrLvName | distinfo | resdesc | distInfo | distributor | distorTran | onLineSrc | orDesc | distorFormat | formatName | distFormat | distTranOps | transSize | spdoinfo | direct | ptvctinf | esriterm | efeatyp | efeageom | esritopo | efeacnt | spindex | linrefer | spref | horizsys | cordsysn | planar | planci | plance | plandu | coordrep | absres | ordres | geodetic | horizdn | ellips | semiaxis | denflat | vertdef | altsys | altenc | altres | refSysInfo | RefSystem | refSysID | identCode | idCodeSpace | idVersion | spatRepInfo | VectSpatRep | geometObjs | geoObjTyp | GeoObjTypCd | geoObjCnt | topLvl | TopoLevCd | eainfo | detailed | enttyp | enttypl | enttypt | enttypc | attr | attrlabl | attalias | attrtype | attwidth | atprecis | attscale | attrdef | attrdefs | attrdomv | udom | mdDateSt | dataqual | procstep | procdesc | srcused | procdate | proctime
+ in zip: 2026-03-10/Plats.shx 38036
+ in zip: 2026-03-10/Streets.cpg 5
+ in zip: 2026-03-10/Streets.dbf 5782214
+  rows: 4538
+  columns: OBJECTID_1 | St_PreDir | St_Name | St_PosTyp | St_PosDir | St_FullNam | Hwy_Shield | SpeedLimit | RoadClass | MSAGComm_L | PostCode_L | Maint_Auth | Shape__Len | Year | Area | Week | NBR | Note | Shape_STLe | Tech | Edited | Res_Apprai | Res_Week | Com_Week
+  row: {"OBJECTID_1": 5, "St_PreDir": "", "St_Name": "(hidden)", "St_PosTyp": "DR", "St_PosDir": "", "St_FullNam": "HILLTOP DR", "Hwy_Shield": "", "SpeedLimit": 30, "RoadClass": "", "MSAGComm_L": "JOHNSON COUNTY", "PostCode_L": "76033", "Maint_Auth": "HILLTOP DR ODD", "Shape__Len": 3.16389883, "Year": "2026", "Area": "D", "Week": "7", "NBR": "7D", "Note": "HILLTOP DR EVEN", "Shape_STLe": 16705.3858288, "Tech": "AGILL", "Edited": "2025-07-30", "Res_Apprai": "X", "Res_Week": 9.0, "Com_Week": 5.0}
+  row: {"OBJECTID_1": 6, "St_PreDir": "", "St_Name": "(hidden)", "St_PosTyp": "DR", "St_PosDir": "", "St_FullNam": "SHOREVIEW DR", "Hwy_Shield": "", "SpeedLimit": 30, "RoadClass": "", "MSAGComm_L": "JOHNSON COUNTY", "PostCode_L": "76033", "Maint_Auth": "SHOREVIEW DR ODD", "Shape__Len": 0.50279665, "Year": "2026", "Area": "D", "Week": "8", "NBR": "8D", "Note": "SHOREVIEW DR EVEN", "Shape_STLe": 2654.7663298, "Tech": "AGILL", "Edited": "2025-07-30", "Res_Apprai": "Z", "Res_Week": 9.0, "Com_Week": 5.0}
+  row: {"OBJECTID_1": 7, "St_PreDir": "S", "St_Name": "(hidden)", "St_PosTyp": "TRL", "St_PosDir": "", "St_FullNam": "S PERCIFIELD TRL", "Hwy_Shield": "", "SpeedLimit": 30, "RoadClass": "", "MSAGComm_L": "JOHNSON COUNTY", "PostCode_L": "76009", "Maint_Auth": "S PERCIFIELD TRL ODD", "Shape__Len": 0.26638773, "Year": "2027", "Area": "G", "Week": "5", "NBR": "5G", "Note": "S PERCIFIELD TRL EVEN", "Shape_STLe": 1406.52720003, "Tech": "AGILL", "Edited": "2025-07-30", "Res_Apprai": "Y", "Res_Week": 10.0, "Com_Week": 3.0}
+ in zip: 2026-03-10/Streets.prj 582
+ in zip: 2026-03-10/Streets.sbn 47804
+ in zip: 2026-03-10/Streets.sbx 3492
+ in zip: 2026-03-10/Streets.shp 3414964
+ in zip: 2026-03-10/Streets.shp.xml 71641
   xml tags: metadata | Esri | CreaDate | CreaTime | ArcGISFormat | SyncOnce | DataProperties | lineage | Process | itemProps | itemName | imsContentType | itemLocation | linkage | protocol | itemSize | coordRef | type | geogcsn | csUnits | projcsn | peXml | SyncDate | SyncTime | ModDate | ModTime | dataIdInfo | envirDesc | dataLang | languageCode | countryCode | idCitation | resTitle | presForm | PresFormCd | spatRpType | SpatRepTypCd | mdLang | distInfo | distFormat | formatName | distTranOps | transSize | mdHrLv | ScopeCd | mdHrLvName | refSysInfo | RefSystem | refSysID | identCode | idCodeSpace | idVersion | spatRepInfo | VectSpatRep | geometObjs | geoObjTyp | GeoObjTypCd | geoObjCnt | topLvl | TopoLevCd | spdoinfo | ptvctinf | esriterm | efeatyp | efeageom | esritopo | efeacnt | spindex | linrefer | eainfo | detailed | enttyp | enttypl | enttypt | enttypc | attr | attrlabl | attalias | attrtype | attwidth | atprecis | attscale | attrdef | attrdefs | attrdomv | udom | mdDateSt
- in zip: parcel_data.cpg 5
- in zip: parcel_data.dbf 1167638606
-  rows: 190324
-  columns: GEOID | PID | NAME | ADDRESS | ADDRESS2 | ADDRESS3 | CITY | ST | ZIP | SITUS_NO | SITUS | LEGAL | ENTITIES | ACRES | LANDUSE | PAGE | NBHD | INTEREST | EXEMPT | FLAGS | SECURE | VAL26LAND | VAL26IMP | VAL26TOT | Shape_Leng | Shape_Area
-  row: {"GEOID": "4428-0016-0200-002", "PID": "185950", "NAME": "(hidden)", "ADDRESS": "", "ADDRESS2": "PO BOX 1139", "ADDRESS3": "", "CITY": "GALVESTON", "ST": "TX", "ZIP": "77553-1139", "SITUS_NO": "", "SITUS": "", "LEGAL": "(hidden)", "ENTITIES": "C31, CAD, D02, GGA, J05, RFL, S18", "ACRES": "4.583", "LANDUSE": "RF", "PAGE": "237-D", "NBHD": "4424", "INTEREST": "100", "EXEMPT": "", "FLAGS": "", "SECURE": "F", "VAL26LAND": "178870", "VAL26IMP": "0", "VAL26TOT": "178870", "Shape_Leng": 1924.96712989, "Shape_Area": 199645.07481}
-  row: {"GEOID": "4428-0016-0200-006", "PID": "410352", "NAME": "(hidden)", "ADDRESS": "", "ADDRESS2": "3103 SACKETT", "ADDRESS3": "", "CITY": "HOUSTON", "ST": "TX", "ZIP": "77098", "SITUS_NO": "5100", "SITUS": "5100 EMMETT F LOWRY EXPY TEXAS CITY, TX 77591", "LEGAL": "(hidden)", "ENTITIES": "C31, CAD, D02, GGA, J05, RFL, S18", "ACRES": "1.894", "LANDUSE": "RF", "PAGE": "238-C", "NBHD": "FUNRL-S18", "INTEREST": "100", "EXEMPT": "", "FLAGS": "KMK", "SECURE": "F", "VAL26LAND": "165010", "VAL26IMP": "469400", "VAL26TOT": "634410", "Shape_Leng": 1174.54035275, "Shape_Area": 82757.1594694}
-  row: {"GEOID": "4428-0015-0203-001", "PID": "185944", "NAME": "(hidden)", "ADDRESS": "", "ADDRESS2": "6 BRIDLE OAK COURT", "ADDRESS3": "", "CITY": "SPRING", "ST": "TX", "ZIP": "77380", "SITUS_NO": "", "SITUS": "", "LEGAL": "(hidden)", "ENTITIES": "C31, CAD, D02, GGA, J05, RFL, S18", "ACRES": "4.2", "LANDUSE": "RF", "PAGE": "237-D", "NBHD": "4424", "INTEREST": "100", "EXEMPT": "", "FLAGS": "", "SECURE": "F", "VAL26LAND": "215880", "VAL26IMP": "0", "VAL26TOT": "215880", "Shape_Leng": 1890.52368106, "Shape_Area": 189643.521363}
+ in zip: 2026-03-10/Streets.shx 36404
