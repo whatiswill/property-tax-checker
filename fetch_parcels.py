@@ -2883,6 +2883,32 @@ def fetch_johnson_tx(out: Path) -> int:
     return write_rows(out, bis_rows("Johnson", open_zip(roll), points, year))
 
 
+def fetch_gregg_tx(out: Path) -> int:
+    """Gregg's district posts its certified roll (BIS export) and a parcel shapefile (key prop_id) on gcad.org/download."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://gcad.org/download/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    roll = next(u for u in links if f"{year}-Certified-Real" in u)
+    parcels = next(u for u in links if f"{year}-Parcel-Shape" in u)
+    print("  Gregg roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith(".dbf") and "parcel" in n.lower())
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "prop_id").items()}
+    print(f"  Gregg: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, bis_rows("Gregg", open_zip(roll), points, year))
+
+
+def fetch_grayson_tx(out: Path) -> int:
+    """Grayson's district posts its PACS export (as of the latest supplement) and parcel shapefiles (key PROP_ID)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    pz = open_zip("https://maps.graysonappraisal.org/shapefilesforwebsite/graysoncad.zip")
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, "Parcels.dbf", "PROP_ID").items()}
+    print(f"  Grayson: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Grayson", open_zip("https://maps.graysonappraisal.org/ORR_Export/GCAD_Export.zip"),
+                                     points, year))
+
+
 BASTROP_PARCELS = "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/ArcGIS/rest/services/ParcelARI/FeatureServer/0"
 
 
@@ -2912,7 +2938,8 @@ def fetch_bastrop_tx(out: Path) -> int:
 
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
-                   "Bastrop TX": fetch_bastrop_tx})
+                   "Bastrop TX": fetch_bastrop_tx,
+                   "Gregg TX": fetch_gregg_tx, "Grayson TX": fetch_grayson_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
