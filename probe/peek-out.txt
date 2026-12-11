@@ -1,84 +1,86 @@
 
-===== https://services.arcgis.com/neJvtQ4PXvnQ86MJ/ArcGIS/rest/services/AssessmentParcels2025_RealEstateFile2025/FeatureServer/0
- name: AssessmentParcels2025_RealEstateFile2025 | max rows per page: 2000
- rows: 337072
-  columns: OBJECTID | PIN | ACREAGE | ACRE_SOURCE | MULTIPIN_PRIMARYPIN | MULTIPIN_HIGHPIN | MULTIPIN_LOWPIN | MULTIPIN_COUNT | OWNERSHIP_TYPE | MAJOR_PROPERTY_OWNER | BILLNAME | BILLSTNUM | BILLSTDIR | BILLSTNAME | BILLAPT | BILLCITY | BILLSTATE | BILLZIP | BILLZIPSUF | PROPNAME | PROPSTNUM | PROPSTDIR | PROPSTNAME | PROPAPT | PROPCITY | PROPSTATE | PROPZIP | PROPZIPSUF | PARCELSTAT | EXEMPTCODE | PROPCLASS | TAXCODE | FCVLAND | FCVIMP | FCVTOTAL | BILLVALUE | TAXRATE | TAXAMOUNT | MUNICIPALITY | SPECIALSERVICEDISTRICT | SPECIALPOLICEDISTRICT | FIREPROTECTIONDISTRICT | LIBRARYDISTRICT | PARKDISTRICT | SANITARYDISTRICT | MOSQUITOABATEMENTDISTRICT | SURFACEWATERDISTRICT | GRADESCHOOLDISTRICT | HIGHSCHOOLDISTRICT | UNITSCHOOLDISTRICT | COMMUNITYCOLLEGEDISTRICT | OTHERDISTRICT | WATERCOMMISSION | AIRPORTAUTHORITY | LEGALDES1 | LEGALCODE1 | LEGALDES2 | LEGALCODE2 | LEGALDES3 | LEGALCODE3 | LEGALDES4 | LEGALCODE4 | LEGALDES5 | LEGALCODE5 | LEGALDES6 | LEGALCODE6 | LEGALDES7 | LEGALCODE7 | LEGALDES8 | LEGALCODE8 | LEGALDES9 | LEGALCODE9 | BILLADDRL1 | BILLADDRL2 | PROPADDRL1 | PROPADDRL2 | REA017_PROP_CLASS | REA017_FCV_LAND | REA017_FCV_IMP | REA017_FCV_TOTAL | REA017_DUAL_LAND | REA017_DUAL_IMP | REA017_DUAL_TOTAL | REA017_PRORATE | HQS_PAGES | PARCEL_STATUS | River_Basin1 | River_Basin2 | River_Basin3 | River_Basin4 | Street_Bridges | Mental_Health | Shape__Area | Shape__Length
-  row: {"OBJECTID": 5001, "PIN": "0208206280", "ACREAGE": 0.006, "ACRE_SOURCE": "Calculated", "MULTIPIN_PRIMARYPIN": "0208206280", "MULTIPIN_HIGHPIN": "0208206280", "MULTIPIN_LOWPIN": "0208206280", "MULTIPIN_COUNT": 1, "OWNERSHIP_TYPE": "(hidden)", "MAJOR_PROPERTY_OWNER": "(hidden)", "BILLNAME": "(hidden)", "BILLSTNUM": null, "BILLSTDIR": null, "BILLSTNAME": "(hidden)", "BILLAPT": null, "BILLCITY": "ROLLING MEADOWS   ", "BILLSTATE": "IL", "BILLZIP": "60008", "BILLZIPSUF": "    ", "PROPNAME": "(hidden)", "PROPSTNUM": null, "PROPSTDIR": null, "PROPSTNAME": "(hidden)", "PROPAPT": null, "PROPCITY": "ROSELLE           ", "PROPSTATE": "IL", "PROPZIP": "60172", "PROPZIPSUF": "    ", "PARCELSTAT": "   ", "EXEMPTCODE": "0", "PROPCLASS": "R", "TAXCODE": "2064", "FCVLAND": 1, "FCVIMP": 0, "FCVTOTAL": 1, "BILLVALUE": 1, "TAXRATE": 7.1689, "TAXAMOUNT": 0, "MUNICIPALITY": "Roselle", "SPECIALSERVICEDISTRICT": null, "SPECIALPOLICEDISTRICT": null, "FIREPROTECTIONDISTRICT": null, "LIBRARYDISTRICT": "Roselle", "PARKDISTRICT": "Roselle", "SANITARYDISTRICT": null, "MOSQUITOABATEMENTDISTRICT": null, "SURFACEWATERDISTRICT": null, "GRADESCHOOLDISTRICT": "District 20", "HIGHSCHOOLDISTRICT": "District 108", "UNITSCHOOLDISTRICT": null, "COMMUNITYCOLLEGEDISTRICT": "College of DuPage 502", "OTHERDISTRICT": null, "WATERCOMMISSION": "DuPage Water Commission", "AIRPORTAUTHORITY": "DuPage Airport Authority", "LEGALDES1": "(hidden)", "LEGALCODE1": "(hidden)", "LEGALDES2": "(hidden)", "LEGALCODE2": "(hidden)", "LEGALDES3": "(hidden)", "LEGALCODE3": "(hidden)", "LEGALDES4": "(hidden)", "LEGALCODE4": "(hidden)", "LEGALDES5": "(hidden)", "LEGALCODE5": "(hidden)", "LEGALDES6": "(hidden)", "LEGALCODE6": "(hidden)", "LEGALDES7": "(hidden)", "LEGALCODE7": "(hidden)", "LEGALDES8": "(hidden)", "LEGALCODE8": "(hidden)", "LEGALDES9": "(hidden)", "LEGALCODE9": "(hidden)", "BILLADDRL1": "1871 HICKS RD", "BILLADDRL2": "ROLLING MEADOWS IL 60008", "PROPADDRL1": "335 W IRVING PARK RD", "PROPADDRL2": "ROSELLE IL 60172", "REA017_PROP_CLASS": "U", "REA017_FCV_LAND": 1, "REA017_FCV_IMP": 0, "REA017_FCV_TOTAL": 1, "REA017_DUAL_LAND": 0, "REA017_DUAL_IMP": 0, "REA017_DUAL_TOTAL": 0, "REA017_PRORATE": 0, "HQS_PAGES": "2-8B-E", "PARCEL_STATUS": "Approved", "River_Basin1": "West Branch DuPage River", "River_Basin2": null, "River_Basin3": null, "River_Basin4": null, "Street_Bridges": null, "Mental_Health": "Bloomingdale Twp", "Shape__Area": 260.003173828125, "Shape__Length": 72.00001715275363}
-  row: {"OBJECTID": 5002, "PIN": "0209204008", "ACREAGE": 0.19, "ACRE_SOURCE": "Calculated", "MULTIPIN_PRIMARYPIN": "0209204008", "MULTIPIN_HIGHPIN": "0209204008", "MULTIPIN_LOWPIN": "0209204008", "MULTIPIN_COUNT": 1, "OWNERSHIP_TYPE": "(hidden)", "MAJOR_PROPERTY_OWNER": "(hidden)", "BILLNAME": "(hidden)", "BILLSTNUM": null, "BILLSTDIR": null, "BILLSTNAME": "(hidden)", "BILLAPT": null, "BILLCITY": "ROSELLE           ", "BILLSTATE": "IL", "BILLZIP": "60172", "BILLZIPSUF": "3413", "PROPNAME": "(hidden)", "PROPSTNUM": null, "PROPSTDIR": null, "PROPSTNAME": "(hidden)", "PROPAPT": null, "PROPCITY": "ROSELLE           ", "PROPSTATE": "IL", "PROPZIP": "60172", "PROPZIPSUF": "3413", "PARCELSTAT": "   ", "EXEMPTCODE": "7", "PROPCLASS": "R", "TAXCODE": "2006", "FCVLAND": 37031, "FCVIMP": 79057, "FCVTOTAL": 116088, "BILLVALUE": 100088, "TAXRATE": 7.0554, "TAXAMOUNT": 7061.62, "MUNICIPALITY": "Roselle", "SPECIALSERVICEDISTRICT": null, "SPECIALPOLICEDISTRICT": null, "FIREPROTECTIONDISTRICT": null, "LIBRARYDISTRICT": "Roselle", "PARKDISTRICT": "Bloomingdale", "SANITARYDISTRICT": null, "MOSQUITOABATEMENTDISTRICT": null, "SURFACEWATERDISTRICT": null, "GRADESCHOOLDISTRICT": "District 13", "HIGHSCHOOLDISTRICT": "District 108", "UNITSCHOOLDISTRICT": null, "COMMUNITYCOLLEGEDISTRICT": "College of DuPage 502", "OTHERDISTRICT": null, "WATERCOMMISSION": "DuPage Water Commission", "AIRPORTAUTHORITY": "DuPage Airport Authority", "LEGALDES1": "(hidden)", "LEGALCODE1": "(hidden)", "LEGALDES2": "(hidden)", "LEGALCODE2": "(hidden)", "LEGALDES3": "(hidden)", "LEGALCODE3": "(hidden)", "LEGALDES4": "(hidden)", "LEGALCODE4": "(hidden)", "LEGALDES5": "(hidden)", "LEGALCODE5": "(hidden)", "LEGALDES6": "(hidden)", "LEGALCODE6": "(hidden)", "LEGALDES7": "(hidden)", "LEGALCODE7": "(hidden)", "LEGALDES8": "(hidden)", "LEGALCODE8": "(hidden)", "LEGALDES9": "(hidden)", "LEGALCODE9": "(hidden)", "BILLADDRL1": "731 COUNTRY LN S", "BILLADDRL2": "ROSELLE IL 60172-3413", "PROPADDRL1": "731 COUNTRY LN S", "PROPADDRL2": "ROSELLE IL 60172-3413", "REA017_PROP_CLASS": "R", "REA017_FCV_LAND": 37031, "REA017_FCV_IMP": 79057, "REA017_FCV_TOTAL": 116088, "REA017_DUAL_LAND": 0, "REA017_DUAL_IMP": 0, "REA017_DUAL_TOTAL": 0, "REA017_PRORATE": 0, "HQS_PAGES": "2-9B-W", "PARCEL_STATUS": "Approved", "River_Basin1": "Salt Creek", "River_Basin2": null, "River_Basin3": null, "River_Basin4": null, "Street_Bridges": null, "Mental_Health": "Bloomingdale Twp", "Shape__Area": 8400.465209960938, "Shape__Length": 380.0144301143243}
-
-===== https://services.arcgis.com/neJvtQ4PXvnQ86MJ/ArcGIS/rest/services/AssessmentParcels2024_RealEstateFile2024/FeatureServer/0
- name: None | max rows per page: None
- rows: None
-  columns: 
-
-===== https://www.lakecountyil.gov/3942/Data-Extract
- status 200 text/html; charset=utf-8 None
-  page: Lake County Data Extract | Lake County, IL
-  link: / | Lake County Home Page
-  link: /directory | Contact Us
-  link: /Search/Results | 
-  link: /4915 | 
-  link: /155/Assessments | Assessments
-  link: /157/Board-of-Review | Board of Review
-  link: /159/GISMapping | GIS/Mapping
-  link: /158/Resources | Resources
-  link: /156/Tax-Relief | Tax Relief
-  link: /27/Government | Government
-  link: /5048/Departments-Offices-A-J | Departments & Offices (A-J)
-  link: /4915/Chief-County-Assessor | Chief County Assessor
-  link: /DocumentCenter/View/82082 | here
-  link: /DocumentCenter/View/88939/Lake-County-Updated-03032026 | Lake County Updated 03/03/2026
-  link: /DocumentCenter/View/88940/Antioch-Township-Updated-03032026 | Antioch Township Updated 03/03/2026
-  link: /DocumentCenter/View/88941/Avon-Township-Updated-03032026 | Avon Township Updated 03/03/2026
-  link: /DocumentCenter/View/88942/Benton-Township-Updated-03032026 | Benton Township Updated 03/03/2026
-  link: /DocumentCenter/View/88943/Cuba-Township-Updated-03032026 | Cuba Township Updated 03/03/2026
-  link: /DocumentCenter/View/88944/Ela-Township-Updated-03032026 | Ela Township Updated 03/03/2026
-  link: /DocumentCenter/View/88945/Fremont-Township-Updated-03032026 | Fremont Township Updated 03/03/2026
-  link: /DocumentCenter/View/88946/Grant-Township-Updated-03032026 | Grant Township Updated 03/03/2026
-  link: /DocumentCenter/View/88947/Lake-Villa-Township-Updated-03032026 | Lake Villa Township Updated 03/03/2026
-  link: /DocumentCenter/View/88948/Libertyville-Township-Updated-03032026 | Libertyville Township Updated 03/03/2026
-  link: /DocumentCenter/View/88949/Moraine-Township-Updated-03032026 | Moraine Township Updated 03/03/2026
-  link: /DocumentCenter/View/88950/Newport-Township-Updated-03032026 | Newport Township Updated 03/03/2026
-  link: /DocumentCenter/View/88951/Shields-Township-Updated-03032026 | Shields Township Updated 03/03/2026
-  link: /DocumentCenter/View/88952/Vernon-Township-Updated-03032026 | Vernon Township Updated 03/03/2026
-  link: /DocumentCenter/View/88953/Warren-Township-Updated-03032026 | Warren Township Updated 03/03/2026
-  link: /DocumentCenter/View/88955/Waukegan-Township-Updated-03032026 | Waukegan Township Updated 03/03/2026
-  link: /DocumentCenter/View/88954/Wauconda-Township-Updated-03032026 | Wauconda Township Updated 03/03/2026
-  link: /DocumentCenter/View/88956/West-Deerfield-Township-Updated-03032026 | West Deerfield Township Updated 03/03/2026
-  link: /DocumentCenter/View/88957/Zion-Township-Updated-03032026 | Zion Township Updated 03/03/2026
-  link: /DocumentCenter/View/86539/Lake-County-Updated-04032025 | Lake County Updated 04/03/2025
-  link: /DocumentCenter/View/81964/Antioch-Township-Updated-04032025 | Antioch Township Updated 04/03/2025
-  link: /DocumentCenter/View/81965/Avon-Township-Updated-04032025 | Avon Township Updated 04/03/2025
-  link: /DocumentCenter/View/81966/Benton-Township-Updated-04032024 | Benton Township Updated 04/03/2024
-  link: /DocumentCenter/View/81967/Cuba-Township-Updated-04032025 | Cuba Township Updated 04/03/2025
-  link: /DocumentCenter/View/81968/Ela-Township-Updated-04032025 | Ela Township Updated 04/03/2025
-  link: /DocumentCenter/View/81969/Fremont-Township-Updated-04032025 | Fremont Township Updated 04/03/2025
-  link: /DocumentCenter/View/81970/Grant-Township-Updated-04032025 | Grant Township Updated 04/03/2025
-  link: /DocumentCenter/View/81971/Lake-Villa-Township-Updated-04032025 | Lake Villa Township Updated 04/03/2025
-  link: /DocumentCenter/View/81972/Libertyville-Township-Updated-04032025 | Libertyville Township Updated 04/03/2025
-  link: /DocumentCenter/View/81973/Moraine-Township-Updated-04032025 | Moraine Township Updated 04/03/2025
-  link: /DocumentCenter/View/81974/Newport-Township-Updated-04032025 | Newport Township Updated 04/03/2025
-  link: /DocumentCenter/View/81975/Shields-Township-Updated-04032025 | Shields Township Updated 04/03/2025
-  link: /DocumentCenter/View/81976/Vernon-Township-Updated-04032025 | Vernon Township Updated 04/03/2025
-  link: /DocumentCenter/View/81977/Warren-Township-Updated-04032025 | Warren Township Updated 04/03/2025
-  link: /DocumentCenter/View/81978/Wauconda-Township-Updated-04032025 | Wauconda Township Updated 04/03/2025
-  link: /DocumentCenter/View/81979/Waukegan-Township-Updated-04032025 | Waukegan Township Updated 04/03/2025
-  link: /DocumentCenter/View/86540/West-Deerfield-Township-Updated-04032025 | West Deerfield Township Updated 04/03/2025
-  link: /DocumentCenter/View/81981/Zion-Township-Updated-04032025 | Zion Township Updated 04/03/2025
-  link: /3942/Data-Extract | Data Extract
-  link: https://www.lakecountyil.gov/DocumentCenter/View/83361/CCAO-Annual-Report-2024-2025 | CCAO Annual Report 2024-2025
-  link: /DocumentCenter/View/90007/CCAO-Annual-Report-for-year-2025-2026 | CCAO Annual Report 2025-2026
-  link: /3588/Helpful-Information | Helpful Information
-  link: /3601/Frequently-Asked-Questions | Frequently Asked Questions
-  link: https://www.youtube.com/watch?v=sm45jCEb2mI | Assessment Appeal E-Filing Tutorial
-  link: /3675/The-Assessment-Cycle | The Assessment Cycle
-  link: https://www.lakecountyil.gov/Directory.aspx?DID=35 | Contact Us & Visit
-  link: /accessibility | Web Accessibility
-  link: /site/copyright | Copyright Notices
-  link: /sitemap | Site Map
-  link: /2906 | Website Disclaimer
-  link: https://public.govdelivery.com/accounts/ILLAKE/signup/36732 | eNews
-  link: https://connect.civicplus.com/referral | CivicPlus&reg;
-
-===== https://catalog.data.gov/dataset/tax-parcel-data-78e67
+===== https://parkercad.org/data-downloads/
  FAILED <HTTPError 404: 'Not Found'>
+
+===== https://parkercad.org/downloads/
+ FAILED <HTTPError 404: 'Not Found'>
+
+===== https://midcad.org/data-downloads/
+ FAILED <HTTPError 404: 'Not Found'>
+
+===== https://midcad.org/downloads/
+ FAILED <HTTPError 404: 'Not Found'>
+
+===== https://comalad.org/data-downloads/
+ FAILED <HTTPError 404: 'Not Found'>
+
+===== https://comalad.org/downloads/
+ FAILED <HTTPError 404: 'Not Found'>
+
+===== https://guadalupead.org/data-downloads/
+ FAILED <HTTPError 404: 'Not Found'>
+
+===== https://guadalupead.org/downloads/
+ FAILED <HTTPError 404: 'Not Found'>
+
+===== https://huntcad.org/data-downloads/
+ status 200 text/html None
+  page: 
+
+===== https://huntcad.org/downloads/
+ status 200 text/html None
+  page: 
+
+===== https://victoriacad.org/data-downloads/
+ status 200 text/html 2966
+  page: Public Portal
+  link: https://www.google.com/chrome/ | Link to Download Google Chrome
+  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
+
+===== https://victoriacad.org/downloads/
+ status 200 text/html 2966
+  page: Public Portal
+  link: https://www.google.com/chrome/ | Link to Download Google Chrome
+  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
+
+===== https://wadtx.com/data-downloads/
+ FAILED <HTTPError 404: 'Not Found'>
+
+===== https://wadtx.com/downloads/
+ FAILED <HTTPError 404: 'Not Found'>
+
+===== https://mcad-tx.org/data-downloads/
+ status 200 text/html 2966
+  page: Public Portal
+  link: https://www.google.com/chrome/ | Link to Download Google Chrome
+  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
+
+===== https://mcad-tx.org/downloads/
+ status 200 text/html 2966
+  page: Public Portal
+  link: https://www.google.com/chrome/ | Link to Download Google Chrome
+  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
+
+===== https://elliscad.com/data-downloads/
+ status 200 text/html 2966
+  page: Public Portal
+  link: https://www.google.com/chrome/ | Link to Download Google Chrome
+  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
+
+===== https://elliscad.com/downloads/
+ status 200 text/html 2966
+  page: Public Portal
+  link: https://www.google.com/chrome/ | Link to Download Google Chrome
+  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
+
+===== https://rockwallcad.com/data-downloads/
+ status 200 text/html 2966
+  page: Public Portal
+  link: https://www.google.com/chrome/ | Link to Download Google Chrome
+  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
+
+===== https://rockwallcad.com/downloads/
+ status 200 text/html 2966
+  page: Public Portal
+  link: https://www.google.com/chrome/ | Link to Download Google Chrome
+  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
