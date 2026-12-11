@@ -3000,6 +3000,63 @@ def fetch_taylor_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Taylor", open_zip(roll), points, year))
 
 
+def fetch_ector_tx(out: Path) -> int:
+    """Ector's district posts its certified real-property roll as a spreadsheet and a parcel file with each parcel's
+    latitude and longitude (ectorcad.org/home/downloads). The roll has no situs city, so the city taxing unit names it."""
+    import io
+    import tempfile
+    import openpyxl
+    import shapefile
+    from collections import Counter
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://www.ectorcad.org/home/downloads", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = [urllib.parse.urljoin("https://www.ectorcad.org/", u) for u in re.findall(r'href="([^"]+\.ZIP)"', page, re.I)]
+    roll = next(u for u in links if f"{year}_CERTIFIED_RE_APPRAISAL_ROLL" in u.upper())
+    parcels = next(u for u in links if "SURFACEPARCEL" in u.upper())
+    print("  Ector roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    names = {n.lower(): n for n in pz.namelist()}
+    r = shapefile.Reader(dbf=io.BytesIO(pz.read(names["surfaceparcel.dbf"])), encoding="latin-1")
+    fields = [f[0] for f in r.fields[1:]]
+    ip, ilat, ilon = fields.index("PIN"), fields.index("Latitude"), fields.index("Longitude")
+    points = {}
+    for rec in r.iterRecords():
+        try:
+            lat, lon = float(rec[ilat]), float(rec[ilon])
+        except (TypeError, ValueError):
+            continue
+        if 25 < lat < 37 and -107 < lon < -93:
+            points[str(rec[ip]).strip()] = (round(lon, 6), round(lat, 6))
+    print(f"  Ector: {len(points)} map points, sample {list(points.items())[:2]}")
+    z = open_zip(roll)
+    with tempfile.TemporaryFile() as tmp:
+        tmp.write(z.read(next(n for n in z.namelist() if n.lower().endswith(".xlsx"))))
+        tmp.seek(0)
+        it = openpyxl.load_workbook(tmp, read_only=True).worksheets[0].iter_rows(values_only=True)
+        head = [str(h or "").strip() for h in next(it)]
+        col = {h: i for i, h in enumerate(head) if h != "CITY"}
+        tax_city = max(i for i, h in enumerate(head) if h == "CITY")  # the second CITY column is the taxing city
+        g = lambda row, h: str(row[col[h]] if col[h] < len(row) and row[col[h]] is not None else "").strip()
+        rows, uses = [], Counter()
+        for row in it:
+            use = g(row, "PROPERTY_CLASSIFICATION_CODE").upper()
+            uses[use] += 1
+            if not use.startswith("A") or use.startswith("A2"):
+                continue
+            city = str(row[tax_city] or "").strip() if tax_city < len(row) else ""
+            city = re.sub(r"^\d+-|^CITY OF\s+", "", city.upper()).strip() or "Ector County"
+            street = " ".join(x for x in (g(row, "STREET_DIRECTION"), g(row, "STREET_NAME"), g(row, "STREET_SUFFIX")) if x)
+            kind = "condo" if "CONDO" in g(row, "IMPROVEMENT_TYPE").upper() else "single family"
+            out_row = tx_row("Ector", g(row, "ACCOUNT_NUMBER"), tx_address(g(row, "STREET_NUMBER"), street, ""), city, "",
+                             kind, g(row, "TOTAL_VALUE"), g(row, "IMPROVEMENT_AREA"), g(row, "YEAR_BUILT"),
+                             points.get(g(row, "GIS_IDENTIFICATION_NUM")), year)
+            if out_row and out_row["FIN_SQ_FT"] > 0:
+                rows.append(out_row)
+    print(f"  Ector: use codes {uses.most_common(12)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
 BASTROP_PARCELS = "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/ArcGIS/rest/services/ParcelARI/FeatureServer/0"
 
 
@@ -3032,7 +3089,8 @@ STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx,
                    "Bastrop TX": fetch_bastrop_tx,
                    "Gregg TX": fetch_gregg_tx, "Grayson TX": fetch_grayson_tx,
                    "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
-                   "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx})
+                   "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
+                   "Ector TX": fetch_ector_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
