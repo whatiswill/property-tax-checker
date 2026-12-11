@@ -85,7 +85,8 @@ const MA_OPEN=['norfolk-ma/quincy','essex-ma/haverhill','plymouth-ma/hingham','b
   'middlesex-ma/natick','plymouth-ma/marshfield','norfolk-ma/needham','barnstable-ma/mashpee','middlesex-ma/tewksbury',
   'bristol-ma/seekonk','hampshire-ma/ware','franklin-ma/greenfield','middlesex-ma/townsend','worcester-ma/lunenburg',
   'essex-ma/saugus','essex-ma/swampscott','essex-ma/marblehead','middlesex-ma/boxborough','norfolk-ma/randolph',
-  'norfolk-ma/franklin','bristol-ma/north-attleborough','worcester-ma/westminster','berkshire-ma/great-barrington'];
+  'norfolk-ma/franklin','bristol-ma/north-attleborough','worcester-ma/westminster','berkshire-ma/great-barrington',
+  'norfolk-ma/brookline','worcester-ma/shrewsbury','essex-ma/beverly','bristol-ma/somerset'];
 const MA_CLOSED={'middlesex-ma/cambridge':'November 18, 2026'};
 const maTown=path=>String(path||'').replace(/\.json$/,'');
 const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTown(path)]||'';
