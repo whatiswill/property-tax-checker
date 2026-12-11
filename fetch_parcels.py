@@ -2669,7 +2669,7 @@ PACS_PROP = {"prop_id": (1, 12), "prop_type_cd": (13, 5), "prop_val_yr": (18, 5)
              "situs_city": (1110, 30), "situs_zip": (1140, 10), "imprv_state_cd": (2732, 10),
              "market_value": (4214, 14), "situs_num": (4460, 15), "situs_unit": (4475, 5)}
 PACS_IMP = {"prop_id": (1, 12), "imprv_id": (17, 12), "imprv_type_cd": (29, 10), "imprv_state_cd": (64, 5)}
-PACS_DET = {"prop_id": (1, 12), "imprv_id": (17, 12), "type_cd": (41, 10), "type_desc": (51, 25), "yr_built": (86, 4),
+PACS_DET = {"prop_id": (1, 12), "imprv_id": (17, 12), "det_id": (29, 12), "type_cd": (41, 10), "type_desc": (51, 25), "yr_built": (86, 4),
             "area": (94, 15)}
 # Pieces of a house that count as living area (main area and its upper floors), by code or description.
 PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN|RESMAIN|RESUPPER|RESADDN)$|MAIN AREA|LIVING|FLOOR|STORY",
@@ -2700,23 +2700,28 @@ def pacs_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
     first_imp: dict[str, str] = {}
     nres: Counter = Counter()
     imp_states: Counter = Counter()
+    imps: dict[str, set] = {}
     for line in pacs_lines(z, "IMP_INFO.TXT"):
         r = pacs_cut(line, PACS_IMP)
         st, tp = r["imprv_state_cd"].upper(), r["imprv_type_cd"].upper()
         imp_states[(tp, st)] += 1
         if (st.startswith("A") and st != "A2") or (not st and tp in ("R", "RES")):
-            nres[r["prop_id"]] += 1
+            if r["imprv_id"] not in imps.setdefault(r["prop_id"], set()):  # some exports repeat a line per owner
+                imps[r["prop_id"]].add(r["imprv_id"])
+                nres[r["prop_id"]] += 1
             first_imp.setdefault(r["prop_id"], r["imprv_id"])
     print(f"  {county}: improvement type/state {imp_states.most_common(15)}; "
           f"{sum(1 for n in nres.values() if n > 1)} properties with several houses skipped")
     size: Counter = Counter()
     built: dict[str, int] = {}
     codes: Counter = Counter()
+    pieces: set = set()
     for line in pacs_lines(z, "IMP_DET.TXT"):
         r = pacs_cut(line, PACS_DET)
         p = r["prop_id"]
-        if nres.get(p) != 1 or first_imp.get(p) != r["imprv_id"]:
+        if nres.get(p) != 1 or first_imp.get(p) != r["imprv_id"] or (p, r["det_id"]) in pieces:
             continue
+        pieces.add((p, r["det_id"]))
         codes[(r["type_cd"], r["type_desc"])] += 1
         if PACS_LIVING.search(r["type_cd"]) or PACS_LIVING.search(r["type_desc"]):
             size[p] += dollars(r["area"])
