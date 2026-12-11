@@ -2824,8 +2824,54 @@ def fetch_nueces_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Nueces", open_zip(roll), points, year))
 
 
+BIS_NAL = ["PARCEL ID", "STRAP", "SITUS STREET NUM", "SITUS STREET NAME", "SITUS STREET SFX", "SITUS UNIT", "SITUS CITY",
+           "PARCEL USE CD", "BLDG HEAT AREA", "YEAR_BUILT", "MKT VAL"]
+
+
+def bis_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
+    """Homes from a BIS Consultants export (externalnal.tab: one line per parcel with situs, use code, heated area,
+    year built and market value). Owner and mailing columns are in the file and never read."""
+    from collections import Counter
+    rows, uses, hit = [], Counter(), 0
+    for r in tab_rows(z, "externalnal.tab", BIS_NAL):
+        use = r["PARCEL USE CD"].upper()
+        uses[use] += 1
+        if not use.startswith("A") or use.startswith("A2"):
+            continue
+        p = r["PARCEL ID"].lstrip("0")
+        pt = points.get(p) or points.get(r["STRAP"])
+        hit += bool(pt)
+        street = " ".join(x for x in (r["SITUS STREET NAME"], r["SITUS STREET SFX"]) if x)
+        row = tx_row(county, p, tx_address(r["SITUS STREET NUM"], street, r["SITUS UNIT"]), r["SITUS CITY"], "",
+                     "single family", r["MKT VAL"], r["BLDG HEAT AREA"], r["YEAR_BUILT"], pt, value_year)
+        if row and row["FIN_SQ_FT"] > 0:
+            rows.append(row)
+    print(f"  {county}: use codes {uses.most_common(12)}; {hit} homes placed on the map; {len(rows)} homes")
+    return split_big_cities(rows)
+
+
+def fetch_johnson_tx(out: Path) -> int:
+    """Johnson's district posts its certified roll (BIS export) and a parcel shapefile on johnsoncad.com/downloads."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://johnsoncad.com/downloads/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"[^>]*>(.*?)</a>', page, re.S)
+    roll = next(u for u, label in links if f"{year} Certified Records" in re.sub(r"<[^>]+>", "", label))
+    gis = next(u for u, label in links if "GIS Data" in re.sub(r"<[^>]+>", "", label))
+    print("  Johnson roll:", roll, "map:", gis)
+    gz = open_zip(gis)
+    dbf = next(n for n in gz.namelist() if n.lower().endswith("parcels.dbf"))
+    raw = shp_centers(gz, dbf, "GIS")
+    print(f"  Johnson: {len(raw)} map points, sample {list(raw.items())[:3]}")
+    points = {}
+    for k, v in raw.items():
+        points[k] = v
+        points.setdefault(k.split(".")[0].lstrip("0"), v)
+    return write_rows(out, bis_rows("Johnson", open_zip(roll), points, year))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
-                   "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx})
+                   "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
