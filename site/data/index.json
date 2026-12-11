@@ -853,16 +853,6 @@
    "state": "TX",
    "cities": [
     {
-     "name": "Astrop",
-     "file": "astrop.json",
-     "homes": 1
-    },
-    {
-     "name": "Austin",
-     "file": "austin.json",
-     "homes": 1
-    },
-    {
      "name": "Bastop",
      "file": "bastop.json",
      "homes": 39
@@ -870,11 +860,11 @@
     {
      "name": "Bastrop",
      "file": "bastrop.json",
-     "homes": 9761
+     "homes": 9763
     },
     {
-     "name": "Bastrop Texas",
-     "file": "bastrop-texas.json",
+     "name": "Bastrop County",
+     "file": "bastrop-county.json",
      "homes": 1
     },
     {
@@ -883,19 +873,14 @@
      "homes": 2908
     },
     {
-     "name": "Dael",
-     "file": "dael.json",
-     "homes": 1
-    },
-    {
      "name": "Dale",
      "file": "dale.json",
-     "homes": 310
+     "homes": 311
     },
     {
      "name": "Del Valle",
      "file": "del-valle.json",
-     "homes": 935
+     "homes": 936
     },
     {
      "name": "Elgin",
@@ -911,16 +896,6 @@
      "name": "Flatonia",
      "file": "flatonia.json",
      "homes": 5
-    },
-    {
-     "name": "Giddings",
-     "file": "giddings.json",
-     "homes": 2
-    },
-    {
-     "name": "La Grange",
-     "file": "la-grange.json",
-     "homes": 2
     },
     {
      "name": "Manor",
@@ -945,22 +920,12 @@
     {
      "name": "Rosanky",
      "file": "rosanky.json",
-     "homes": 48
+     "homes": 49
     },
     {
      "name": "Smithville",
      "file": "smithville.json",
-     "homes": 2265
-    },
-    {
-     "name": "Smmithville Tx",
-     "file": "smmithville-tx.json",
-     "homes": 1
-    },
-    {
-     "name": "Waelder",
-     "file": "waelder.json",
-     "homes": 1
+     "homes": 2269
     }
    ],
    "homes": 22229,
@@ -1149,6 +1114,120 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2027,
    "source": "Becker County"
+  },
+  {
+   "name": "Bell",
+   "slug": "bell-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Bartlett",
+     "file": "bartlett.json",
+     "homes": 210
+    },
+    {
+     "name": "Belton",
+     "file": "belton.json",
+     "homes": 11186
+    },
+    {
+     "name": "Burlington",
+     "file": "burlington.json",
+     "homes": 32
+    },
+    {
+     "name": "Copperas Cove",
+     "file": "copperas-cove.json",
+     "homes": 5
+    },
+    {
+     "name": "Florence",
+     "file": "florence.json",
+     "homes": 9
+    },
+    {
+     "name": "Gatesville",
+     "file": "gatesville.json",
+     "homes": 67
+    },
+    {
+     "name": "Harker Heights",
+     "file": "harker-heights.json",
+     "homes": 8648
+    },
+    {
+     "name": "Heidenheimer",
+     "file": "heidenheimer.json",
+     "homes": 13
+    },
+    {
+     "name": "Holland",
+     "file": "holland.json",
+     "homes": 557
+    },
+    {
+     "name": "Kempner",
+     "file": "kempner.json",
+     "homes": 653
+    },
+    {
+     "name": "Killeen",
+     "file": "killeen.json",
+     "homes": 43822
+    },
+    {
+     "name": "Little River Academy",
+     "file": "little-river-academy.json",
+     "homes": 619
+    },
+    {
+     "name": "Moody",
+     "file": "moody.json",
+     "homes": 239
+    },
+    {
+     "name": "Morgans Point Resort",
+     "file": "morgans-point-resort.json",
+     "homes": 1547
+    },
+    {
+     "name": "Nolanville",
+     "file": "nolanville.json",
+     "homes": 2328
+    },
+    {
+     "name": "Pendleton",
+     "file": "pendleton.json",
+     "homes": 9
+    },
+    {
+     "name": "Rogers",
+     "file": "rogers.json",
+     "homes": 407
+    },
+    {
+     "name": "Salado",
+     "file": "salado.json",
+     "homes": 3740
+    },
+    {
+     "name": "Temple",
+     "file": "temple.json",
+     "homes": 30098
+    },
+    {
+     "name": "Troy",
+     "file": "troy.json",
+     "homes": 1484
+    }
+   ],
+   "homes": 105694,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Bell Central Appraisal District"
   },
   {
    "name": "Berkshire",
@@ -7105,27 +7184,22 @@
     {
      "name": "Anthony",
      "file": "anthony.json",
-     "homes": 915
+     "homes": 920
     },
     {
      "name": "Canutillo",
      "file": "canutillo.json",
-     "homes": 2115
+     "homes": 2157
     },
     {
      "name": "Clint",
      "file": "clint.json",
-     "homes": 4936
-    },
-    {
-     "name": "El Apso",
-     "file": "el-apso.json",
-     "homes": 1
+     "homes": 5021
     },
     {
      "name": "El Paso",
      "file": "el-paso.json",
-     "homes": 10471
+     "homes": 10477
     },
     {
      "name": "El Paso (16139)",
@@ -7165,32 +7239,32 @@
     {
      "name": "El Paso (79901)",
      "file": "el-paso-79901.json",
-     "homes": 531
+     "homes": 536
     },
     {
      "name": "El Paso (79902)",
      "file": "el-paso-79902.json",
-     "homes": 3763
+     "homes": 3783
     },
     {
      "name": "El Paso (79903)",
      "file": "el-paso-79903.json",
-     "homes": 4372
+     "homes": 4415
     },
     {
      "name": "El Paso (79904)",
      "file": "el-paso-79904.json",
-     "homes": 6593
+     "homes": 6608
     },
     {
      "name": "El Paso (79905)",
      "file": "el-paso-79905.json",
-     "homes": 4648
+     "homes": 4677
     },
     {
      "name": "El Paso (79907)",
      "file": "el-paso-79907.json",
-     "homes": 11255
+     "homes": 11296
     },
     {
      "name": "El Paso (79911)",
@@ -7200,67 +7274,67 @@
     {
      "name": "El Paso (79912)",
      "file": "el-paso-79912.json",
-     "homes": 8858
+     "homes": 8863
     },
     {
      "name": "El Paso (79915)",
      "file": "el-paso-79915.json",
-     "homes": 8501
+     "homes": 8534
     },
     {
      "name": "El Paso (79922)",
      "file": "el-paso-79922.json",
-     "homes": 2623
+     "homes": 2633
     },
     {
      "name": "El Paso (79924)",
      "file": "el-paso-79924.json",
-     "homes": 17055
+     "homes": 17060
     },
     {
      "name": "El Paso (79925)",
      "file": "el-paso-79925.json",
-     "homes": 9451
+     "homes": 9457
     },
     {
      "name": "El Paso (79927)",
      "file": "el-paso-79927.json",
-     "homes": 1434
+     "homes": 1440
     },
     {
      "name": "El Paso (79928)",
      "file": "el-paso-79928.json",
-     "homes": 15553
+     "homes": 15574
     },
     {
      "name": "El Paso (79930)",
      "file": "el-paso-79930.json",
-     "homes": 5644
+     "homes": 5696
     },
     {
      "name": "El Paso (79932)",
      "file": "el-paso-79932.json",
-     "homes": 8299
+     "homes": 8306
     },
     {
      "name": "El Paso (79934)",
      "file": "el-paso-79934.json",
-     "homes": 8554
+     "homes": 8556
     },
     {
      "name": "El Paso (79935)",
      "file": "el-paso-79935.json",
-     "homes": 4011
+     "homes": 4012
     },
     {
      "name": "El Paso (79936)",
      "file": "el-paso-79936.json",
-     "homes": 29333
+     "homes": 29346
     },
     {
      "name": "El Paso (79938)",
      "file": "el-paso-79938.json",
-     "homes": 24950
+     "homes": 24959
     },
     {
      "name": "El Paso (79939)",
@@ -7273,19 +7347,9 @@
      "homes": 2
     },
     {
-     "name": "El Paso County",
-     "file": "el-paso-county.json",
-     "homes": 1
-    },
-    {
-     "name": "El Paso Tx",
-     "file": "el-paso-tx.json",
-     "homes": 1
-    },
-    {
      "name": "Fabens",
      "file": "fabens.json",
-     "homes": 1272
+     "homes": 1277
     },
     {
      "name": "Horizon",
@@ -7295,22 +7359,22 @@
     {
      "name": "Horizon City",
      "file": "horizon-city.json",
-     "homes": 7295
+     "homes": 7301
     },
     {
      "name": "San Elizario",
      "file": "san-elizario.json",
-     "homes": 2408
+     "homes": 2425
     },
     {
      "name": "Socorro",
      "file": "socorro.json",
-     "homes": 12261
+     "homes": 12311
     },
     {
      "name": "Tornillo",
      "file": "tornillo.json",
-     "homes": 531
+     "homes": 534
     },
     {
      "name": "Town Of Anthony",
@@ -7320,100 +7384,10 @@
     {
      "name": "Vinton",
      "file": "vinton.json",
-     "homes": 403
-    },
-    {
-     "name": "ZIP 79821",
-     "file": "zip-79821.json",
-     "homes": 3
-    },
-    {
-     "name": "ZIP 79835",
-     "file": "zip-79835.json",
-     "homes": 2
-    },
-    {
-     "name": "ZIP 79836",
-     "file": "zip-79836.json",
-     "homes": 2
-    },
-    {
-     "name": "ZIP 79838",
-     "file": "zip-79838.json",
-     "homes": 3
-    },
-    {
-     "name": "ZIP 79849",
-     "file": "zip-79849.json",
-     "homes": 2
-    },
-    {
-     "name": "ZIP 79902",
-     "file": "zip-79902.json",
-     "homes": 2
-    },
-    {
-     "name": "ZIP 79903",
-     "file": "zip-79903.json",
-     "homes": 2
-    },
-    {
-     "name": "ZIP 79904",
-     "file": "zip-79904.json",
-     "homes": 3
-    },
-    {
-     "name": "ZIP 79907",
-     "file": "zip-79907.json",
-     "homes": 1
-    },
-    {
-     "name": "ZIP 79912",
-     "file": "zip-79912.json",
-     "homes": 1
-    },
-    {
-     "name": "ZIP 79915",
-     "file": "zip-79915.json",
-     "homes": 5
-    },
-    {
-     "name": "ZIP 79922",
-     "file": "zip-79922.json",
-     "homes": 2
-    },
-    {
-     "name": "ZIP 79927",
-     "file": "zip-79927.json",
-     "homes": 4
-    },
-    {
-     "name": "ZIP 79928",
-     "file": "zip-79928.json",
-     "homes": 26
-    },
-    {
-     "name": "ZIP 79932",
-     "file": "zip-79932.json",
-     "homes": 1
-    },
-    {
-     "name": "ZIP 79934",
-     "file": "zip-79934.json",
-     "homes": 1
-    },
-    {
-     "name": "ZIP 79936",
-     "file": "zip-79936.json",
-     "homes": 1
-    },
-    {
-     "name": "ZIP 79938",
-     "file": "zip-79938.json",
-     "homes": 2
+     "homes": 405
     }
    ],
-   "homes": 223194,
+   "homes": 223675,
    "with_size": 0.996,
    "with_sale": 0.0,
    "value_year": 2026,
@@ -13865,14 +13839,9 @@
      "homes": 3421
     },
     {
-     "name": "Briar Oaks",
-     "file": "briar-oaks.json",
-     "homes": 1
-    },
-    {
      "name": "Burleson",
      "file": "burleson.json",
-     "homes": 15359
+     "homes": 15361
     },
     {
      "name": "Cleburne",
@@ -13915,24 +13884,19 @@
      "homes": 248
     },
     {
-     "name": "Grand Prairie",
-     "file": "grand-prairie.json",
-     "homes": 1
-    },
-    {
      "name": "Grandview",
      "file": "grandview.json",
-     "homes": 849
+     "homes": 850
     },
     {
      "name": "Joshua",
      "file": "joshua.json",
-     "homes": 4018
+     "homes": 4019
     },
     {
      "name": "Keene",
      "file": "keene.json",
-     "homes": 1090
+     "homes": 1162
     },
     {
      "name": "Mansfield",
@@ -13964,79 +13928,54 @@
    "state": "TX",
    "cities": [
     {
-     "name": "Athens",
-     "file": "athens.json",
-     "homes": 2
-    },
-    {
      "name": "Combine",
      "file": "combine.json",
-     "homes": 141
+     "homes": 544
     },
     {
      "name": "Crandall",
      "file": "crandall.json",
-     "homes": 5230
-    },
-    {
-     "name": "Elmo",
-     "file": "elmo.json",
-     "homes": 2
-    },
-    {
-     "name": "Foeney",
-     "file": "foeney.json",
-     "homes": 1
+     "homes": 6472
     },
     {
      "name": "Forney",
      "file": "forney.json",
-     "homes": 18138
-    },
-    {
-     "name": "Forney75126",
-     "file": "forney75126.json",
-     "homes": 1
-    },
-    {
-     "name": "Fornwy",
-     "file": "fornwy.json",
-     "homes": 1
+     "homes": 27485
     },
     {
      "name": "Heartland",
      "file": "heartland.json",
-     "homes": 3582
+     "homes": 4151
     },
     {
      "name": "Heath",
      "file": "heath.json",
-     "homes": 340
+     "homes": 390
     },
     {
      "name": "Kaufman",
      "file": "kaufman.json",
-     "homes": 2170
+     "homes": 4008
     },
     {
      "name": "Kemp",
      "file": "kemp.json",
-     "homes": 599
+     "homes": 1425
     },
     {
      "name": "Mabank",
      "file": "mabank.json",
-     "homes": 819
+     "homes": 1379
     },
     {
      "name": "Mesquite",
      "file": "mesquite.json",
-     "homes": 378
+     "homes": 397
     },
     {
      "name": "Quinlan",
      "file": "quinlan.json",
-     "homes": 10
+     "homes": 49
     },
     {
      "name": "Rockwall",
@@ -14046,95 +13985,35 @@
     {
      "name": "Rosser",
      "file": "rosser.json",
-     "homes": 24
+     "homes": 46
     },
     {
      "name": "Scurry",
      "file": "scurry.json",
-     "homes": 199
+     "homes": 680
     },
     {
      "name": "Seagoville",
      "file": "seagoville.json",
-     "homes": 100
-    },
-    {
-     "name": "Seven Points",
-     "file": "seven-points.json",
-     "homes": 1
+     "homes": 153
     },
     {
      "name": "Talty",
      "file": "talty.json",
-     "homes": 14
+     "homes": 21
     },
     {
      "name": "Terrell",
      "file": "terrell.json",
-     "homes": 5056
+     "homes": 7701
     },
     {
      "name": "Wills Point",
      "file": "wills-point.json",
-     "homes": 46
-    },
-    {
-     "name": "ZIP 75114",
-     "file": "zip-75114.json",
-     "homes": 133
-    },
-    {
-     "name": "ZIP 75126",
-     "file": "zip-75126.json",
-     "homes": 1103
-    },
-    {
-     "name": "ZIP 75142",
-     "file": "zip-75142.json",
-     "homes": 11
-    },
-    {
-     "name": "ZIP 75143",
-     "file": "zip-75143.json",
-     "homes": 10
-    },
-    {
-     "name": "ZIP 75147",
-     "file": "zip-75147.json",
-     "homes": 11
-    },
-    {
-     "name": "ZIP 75158",
-     "file": "zip-75158.json",
-     "homes": 2
-    },
-    {
-     "name": "ZIP 75159",
-     "file": "zip-75159.json",
-     "homes": 3
-    },
-    {
-     "name": "ZIP 75160",
-     "file": "zip-75160.json",
-     "homes": 31
-    },
-    {
-     "name": "ZIP 75161",
-     "file": "zip-75161.json",
-     "homes": 10
-    },
-    {
-     "name": "ZIP 75169",
-     "file": "zip-75169.json",
-     "homes": 5
-    },
-    {
-     "name": "ZIP 75474",
-     "file": "zip-75474.json",
-     "homes": 1
+     "homes": 158
     }
    ],
-   "homes": 44984,
+   "homes": 55137,
    "with_size": 0.999,
    "with_sale": 0.0,
    "value_year": 2026,
@@ -17929,7 +17808,7 @@
     {
      "name": "Agua Dulce",
      "file": "agua-dulce.json",
-     "homes": 214
+     "homes": 226
     },
     {
      "name": "Aransas Pass",
@@ -17939,47 +17818,42 @@
     {
      "name": "Banquete",
      "file": "banquete.json",
-     "homes": 147
+     "homes": 156
     },
     {
      "name": "Bishop",
      "file": "bishop.json",
-     "homes": 1321
-    },
-    {
-     "name": "Chapman Ranch",
-     "file": "chapman-ranch.json",
-     "homes": 1
+     "homes": 1357
     },
     {
      "name": "Coprus Christi",
      "file": "coprus-christi.json",
-     "homes": 31
+     "homes": 33
     },
     {
      "name": "Corpus Chrisit",
      "file": "corpus-chrisit.json",
-     "homes": 17
+     "homes": 19
     },
     {
      "name": "Corpus Chrisiti",
      "file": "corpus-chrisiti.json",
-     "homes": 12
+     "homes": 13
     },
     {
      "name": "Corpus Christi",
      "file": "corpus-christi.json",
-     "homes": 263
+     "homes": 289
     },
     {
      "name": "Corpus Christi (7414)",
      "file": "corpus-christi-7414.json",
-     "homes": 16
+     "homes": 20
     },
     {
      "name": "Corpus Christi (78380)",
      "file": "corpus-christi-78380.json",
-     "homes": 60
+     "homes": 64
     },
     {
      "name": "Corpus Christi (784)",
@@ -17989,87 +17863,87 @@
     {
      "name": "Corpus Christi (78401)",
      "file": "corpus-christi-78401.json",
-     "homes": 368
+     "homes": 370
     },
     {
      "name": "Corpus Christi (78402)",
      "file": "corpus-christi-78402.json",
-     "homes": 95
+     "homes": 99
     },
     {
      "name": "Corpus Christi (78404)",
      "file": "corpus-christi-78404.json",
-     "homes": 4266
+     "homes": 4371
     },
     {
      "name": "Corpus Christi (78405)",
      "file": "corpus-christi-78405.json",
-     "homes": 4041
+     "homes": 4088
     },
     {
      "name": "Corpus Christi (78406)",
      "file": "corpus-christi-78406.json",
-     "homes": 202
+     "homes": 204
     },
     {
      "name": "Corpus Christi (78407)",
      "file": "corpus-christi-78407.json",
-     "homes": 513
+     "homes": 521
     },
     {
      "name": "Corpus Christi (78408)",
      "file": "corpus-christi-78408.json",
-     "homes": 2315
+     "homes": 2368
     },
     {
      "name": "Corpus Christi (78409)",
      "file": "corpus-christi-78409.json",
-     "homes": 622
+     "homes": 656
     },
     {
      "name": "Corpus Christi (78410)",
      "file": "corpus-christi-78410.json",
-     "homes": 7783
+     "homes": 8305
     },
     {
      "name": "Corpus Christi (78411)",
      "file": "corpus-christi-78411.json",
-     "homes": 7743
+     "homes": 8031
     },
     {
      "name": "Corpus Christi (78412)",
      "file": "corpus-christi-78412.json",
-     "homes": 8075
+     "homes": 8623
     },
     {
      "name": "Corpus Christi (78413)",
      "file": "corpus-christi-78413.json",
-     "homes": 8708
+     "homes": 9582
     },
     {
      "name": "Corpus Christi (78414)",
      "file": "corpus-christi-78414.json",
-     "homes": 13612
+     "homes": 14845
     },
     {
      "name": "Corpus Christi (78415)",
      "file": "corpus-christi-78415.json",
-     "homes": 11235
+     "homes": 11614
     },
     {
      "name": "Corpus Christi (78416)",
      "file": "corpus-christi-78416.json",
-     "homes": 4339
+     "homes": 4439
     },
     {
      "name": "Corpus Christi (78417)",
      "file": "corpus-christi-78417.json",
-     "homes": 1331
+     "homes": 1401
     },
     {
      "name": "Corpus Christi (78418)",
      "file": "corpus-christi-78418.json",
-     "homes": 10135
+     "homes": 11528
     },
     {
      "name": "Corpus Christsi",
@@ -18079,40 +17953,25 @@
     {
      "name": "Driscoll",
      "file": "driscoll.json",
-     "homes": 168
+     "homes": 170
     },
     {
      "name": "Port Aransas",
      "file": "port-aransas.json",
-     "homes": 3247
+     "homes": 4354
     },
     {
      "name": "Robstown",
      "file": "robstown.json",
-     "homes": 5640
+     "homes": 5740
     },
     {
      "name": "Sandia",
      "file": "sandia.json",
-     "homes": 123
-    },
-    {
-     "name": "White",
-     "file": "white.json",
-     "homes": 3
-    },
-    {
-     "name": "ZIP 78415",
-     "file": "zip-78415.json",
-     "homes": 1
-    },
-    {
-     "name": "ZIP 78418",
-     "file": "zip-78418.json",
-     "homes": 1
+     "homes": 126
     }
    ],
-   "homes": 97157,
+   "homes": 104055,
    "with_size": 0.996,
    "with_sale": 0.0,
    "value_year": 2026,
@@ -22731,485 +22590,480 @@
     {
      "name": "Arlington",
      "file": "arlington.json",
-     "homes": 4550
+     "homes": 4881
     },
     {
      "name": "Arlington (75052)",
      "file": "arlington-75052.json",
-     "homes": 6
+     "homes": 7
     },
     {
      "name": "Arlington (76001)",
      "file": "arlington-76001.json",
-     "homes": 7581
+     "homes": 9336
     },
     {
      "name": "Arlington (76002)",
      "file": "arlington-76002.json",
-     "homes": 9256
+     "homes": 9908
     },
     {
      "name": "Arlington (76005)",
      "file": "arlington-76005.json",
-     "homes": 1453
+     "homes": 1549
     },
     {
      "name": "Arlington (76006)",
      "file": "arlington-76006.json",
-     "homes": 2281
+     "homes": 3245
     },
     {
      "name": "Arlington (76010)",
      "file": "arlington-76010.json",
-     "homes": 7811
+     "homes": 8676
     },
     {
      "name": "Arlington (76011)",
      "file": "arlington-76011.json",
-     "homes": 2445
+     "homes": 2859
     },
     {
      "name": "Arlington (76012)",
      "file": "arlington-76012.json",
-     "homes": 5682
+     "homes": 7761
     },
     {
      "name": "Arlington (76013)",
      "file": "arlington-76013.json",
-     "homes": 5857
+     "homes": 7423
     },
     {
      "name": "Arlington (76014)",
      "file": "arlington-76014.json",
-     "homes": 7045
+     "homes": 7573
     },
     {
      "name": "Arlington (76015)",
      "file": "arlington-76015.json",
-     "homes": 3299
+     "homes": 3966
     },
     {
      "name": "Arlington (76016)",
      "file": "arlington-76016.json",
-     "homes": 7569
+     "homes": 10401
     },
     {
      "name": "Arlington (76017)",
      "file": "arlington-76017.json",
-     "homes": 11700
+     "homes": 14045
     },
     {
      "name": "Arlington (76018)",
      "file": "arlington-76018.json",
-     "homes": 7634
+     "homes": 8288
     },
     {
      "name": "Arlington (76060)",
      "file": "arlington-76060.json",
-     "homes": 7
+     "homes": 18
     },
     {
      "name": "Arlington (76063)",
      "file": "arlington-76063.json",
-     "homes": 256
+     "homes": 293
     },
     {
      "name": "Azle",
      "file": "azle.json",
-     "homes": 3369
+     "homes": 4190
     },
     {
      "name": "Bedford",
      "file": "bedford.json",
-     "homes": 10028
+     "homes": 13567
     },
     {
      "name": "Benbrook",
      "file": "benbrook.json",
-     "homes": 6707
+     "homes": 8296
     },
     {
      "name": "Blue Mound",
      "file": "blue-mound.json",
-     "homes": 711
+     "homes": 794
     },
     {
      "name": "Burleson",
      "file": "burleson.json",
-     "homes": 2615
+     "homes": 2969
     },
     {
      "name": "Colleyville",
      "file": "colleyville.json",
-     "homes": 3198
+     "homes": 9479
     },
     {
      "name": "Crowley",
      "file": "crowley.json",
-     "homes": 6144
+     "homes": 6580
     },
     {
      "name": "Dalworthington Gardens",
      "file": "dalworthington-gardens.json",
-     "homes": 315
+     "homes": 783
     },
     {
      "name": "Edgecliff Village",
      "file": "edgecliff-village.json",
-     "homes": 1256
+     "homes": 1466
     },
     {
      "name": "Euless",
      "file": "euless.json",
-     "homes": 11416
+     "homes": 13027
     },
     {
      "name": "Everman",
      "file": "everman.json",
-     "homes": 1792
+     "homes": 2001
     },
     {
      "name": "Flower Mound",
      "file": "flower-mound.json",
-     "homes": 475
+     "homes": 492
     },
     {
      "name": "Forest Hill",
      "file": "forest-hill.json",
-     "homes": 4012
-    },
-    {
-     "name": "Fort Owrth",
-     "file": "fort-owrth.json",
-     "homes": 1
+     "homes": 4376
     },
     {
      "name": "Fort Worth",
      "file": "fort-worth.json",
-     "homes": 40511
+     "homes": 42212
     },
     {
      "name": "Fort Worth (76008)",
      "file": "fort-worth-76008.json",
-     "homes": 425
+     "homes": 610
+    },
+    {
+     "name": "Fort Worth (76012)",
+     "file": "fort-worth-76012.json",
+     "homes": 5
     },
     {
      "name": "Fort Worth (76028)",
      "file": "fort-worth-76028.json",
-     "homes": 1117
+     "homes": 1373
     },
     {
      "name": "Fort Worth (76036)",
      "file": "fort-worth-76036.json",
-     "homes": 1155
+     "homes": 1283
     },
     {
      "name": "Fort Worth (76040)",
      "file": "fort-worth-76040.json",
-     "homes": 1381
+     "homes": 1482
     },
     {
      "name": "Fort Worth (76052)",
      "file": "fort-worth-76052.json",
-     "homes": 3125
+     "homes": 3634
     },
     {
      "name": "Fort Worth (76053)",
      "file": "fort-worth-76053.json",
-     "homes": 1088
+     "homes": 1152
     },
     {
      "name": "Fort Worth (76102)",
      "file": "fort-worth-76102.json",
-     "homes": 1204
+     "homes": 1258
     },
     {
      "name": "Fort Worth (76103)",
      "file": "fort-worth-76103.json",
-     "homes": 2648
+     "homes": 4249
     },
     {
      "name": "Fort Worth (76104)",
      "file": "fort-worth-76104.json",
-     "homes": 3873
+     "homes": 5281
     },
     {
      "name": "Fort Worth (76105)",
      "file": "fort-worth-76105.json",
-     "homes": 4866
+     "homes": 6710
     },
     {
      "name": "Fort Worth (76106)",
      "file": "fort-worth-76106.json",
-     "homes": 5924
+     "homes": 7635
     },
     {
      "name": "Fort Worth (76107)",
      "file": "fort-worth-76107.json",
-     "homes": 6294
+     "homes": 9558
     },
     {
      "name": "Fort Worth (76108)",
      "file": "fort-worth-76108.json",
-     "homes": 5909
+     "homes": 6530
     },
     {
      "name": "Fort Worth (76109)",
      "file": "fort-worth-76109.json",
-     "homes": 3514
+     "homes": 6284
     },
     {
      "name": "Fort Worth (76110)",
      "file": "fort-worth-76110.json",
-     "homes": 4220
+     "homes": 8194
     },
     {
      "name": "Fort Worth (76111)",
      "file": "fort-worth-76111.json",
-     "homes": 3116
+     "homes": 5526
     },
     {
      "name": "Fort Worth (76112)",
      "file": "fort-worth-76112.json",
-     "homes": 8897
+     "homes": 10619
     },
     {
      "name": "Fort Worth (76114)",
      "file": "fort-worth-76114.json",
-     "homes": 1937
+     "homes": 2432
     },
     {
      "name": "Fort Worth (76115)",
      "file": "fort-worth-76115.json",
-     "homes": 3412
+     "homes": 4399
     },
     {
      "name": "Fort Worth (76116)",
      "file": "fort-worth-76116.json",
-     "homes": 6783
+     "homes": 8845
     },
     {
      "name": "Fort Worth (76117)",
      "file": "fort-worth-76117.json",
-     "homes": 128
+     "homes": 184
     },
     {
      "name": "Fort Worth (76118)",
      "file": "fort-worth-76118.json",
-     "homes": 1787
+     "homes": 1959
     },
     {
      "name": "Fort Worth (76119)",
      "file": "fort-worth-76119.json",
-     "homes": 7202
+     "homes": 8373
     },
     {
      "name": "Fort Worth (76120)",
      "file": "fort-worth-76120.json",
-     "homes": 3065
+     "homes": 3341
     },
     {
      "name": "Fort Worth (76123)",
      "file": "fort-worth-76123.json",
-     "homes": 9829
+     "homes": 10497
     },
     {
      "name": "Fort Worth (76126)",
      "file": "fort-worth-76126.json",
-     "homes": 455
+     "homes": 675
     },
     {
      "name": "Fort Worth (76131)",
      "file": "fort-worth-76131.json",
-     "homes": 7342
+     "homes": 7638
     },
     {
      "name": "Fort Worth (76132)",
      "file": "fort-worth-76132.json",
-     "homes": 2812
+     "homes": 4022
     },
     {
      "name": "Fort Worth (76133)",
      "file": "fort-worth-76133.json",
-     "homes": 13023
+     "homes": 14832
     },
     {
      "name": "Fort Worth (76134)",
      "file": "fort-worth-76134.json",
-     "homes": 5790
+     "homes": 6099
     },
     {
      "name": "Fort Worth (76135)",
      "file": "fort-worth-76135.json",
-     "homes": 2296
+     "homes": 2837
     },
     {
      "name": "Fort Worth (76137)",
      "file": "fort-worth-76137.json",
-     "homes": 10796
+     "homes": 12716
     },
     {
      "name": "Fort Worth (76140)",
      "file": "fort-worth-76140.json",
-     "homes": 3439
+     "homes": 3521
     },
     {
      "name": "Fort Worth (76164)",
      "file": "fort-worth-76164.json",
-     "homes": 1988
+     "homes": 3836
     },
     {
      "name": "Fort Worth (76177)",
      "file": "fort-worth-76177.json",
-     "homes": 2465
+     "homes": 2651
     },
     {
      "name": "Fort Worth (76179)",
      "file": "fort-worth-76179.json",
-     "homes": 9998
+     "homes": 11417
     },
     {
      "name": "Fort Worth (76244)",
      "file": "fort-worth-76244.json",
-     "homes": 17272
+     "homes": 19635
     },
     {
      "name": "Fort Worth (76262)",
      "file": "fort-worth-76262.json",
-     "homes": 1238
+     "homes": 1300
     },
     {
      "name": "Grand Prairie",
      "file": "grand-prairie.json",
-     "homes": 14061
+     "homes": 15887
     },
     {
      "name": "Grapevine",
      "file": "grapevine.json",
-     "homes": 7904
+     "homes": 12396
     },
     {
      "name": "Haltom City",
      "file": "haltom-city.json",
-     "homes": 8690
+     "homes": 10981
     },
     {
      "name": "Haslet",
      "file": "haslet.json",
-     "homes": 1538
+     "homes": 2160
     },
     {
      "name": "Hurst",
      "file": "hurst.json",
-     "homes": 8888
+     "homes": 11216
     },
     {
      "name": "Keller",
      "file": "keller.json",
-     "homes": 7831
+     "homes": 14589
     },
     {
      "name": "Kennedale",
      "file": "kennedale.json",
-     "homes": 1864
+     "homes": 2590
     },
     {
      "name": "Lake Worth",
      "file": "lake-worth.json",
-     "homes": 1311
+     "homes": 1749
     },
     {
      "name": "Lakeside",
      "file": "lakeside.json",
-     "homes": 429
+     "homes": 644
     },
     {
      "name": "Mansfield",
      "file": "mansfield.json",
-     "homes": 15428
+     "homes": 19792
     },
     {
      "name": "North Richland Hills",
      "file": "north-richland-hills.json",
-     "homes": 16165
+     "homes": 20992
     },
     {
      "name": "Pantego",
      "file": "pantego.json",
-     "homes": 596
+     "homes": 861
     },
     {
      "name": "Pelican Bay",
      "file": "pelican-bay.json",
-     "homes": 340
-    },
-    {
-     "name": "Reno",
-     "file": "reno.json",
-     "homes": 1
+     "homes": 401
     },
     {
      "name": "Richland Hills",
      "file": "richland-hills.json",
-     "homes": 2106
+     "homes": 2773
     },
     {
      "name": "River Oaks",
      "file": "river-oaks.json",
-     "homes": 1720
+     "homes": 2696
     },
     {
      "name": "Saginaw",
      "file": "saginaw.json",
-     "homes": 7051
+     "homes": 7894
     },
     {
      "name": "Sansom Park",
      "file": "sansom-park.json",
-     "homes": 1076
+     "homes": 1426
     },
     {
      "name": "Southlake",
      "file": "southlake.json",
-     "homes": 2495
+     "homes": 9576
     },
     {
      "name": "Tarrant County",
      "file": "tarrant-county.json",
-     "homes": 6922
+     "homes": 15385
     },
     {
      "name": "Trophy Club",
      "file": "trophy-club.json",
-     "homes": 118
+     "homes": 159
     },
     {
      "name": "Watauga",
      "file": "watauga.json",
-     "homes": 7510
+     "homes": 8200
     },
     {
      "name": "Westlake",
      "file": "westlake.json",
-     "homes": 153
+     "homes": 758
     },
     {
      "name": "Westover Hills",
      "file": "westover-hills.json",
-     "homes": 58
+     "homes": 264
     },
     {
      "name": "Westworth Village",
      "file": "westworth-village.json",
-     "homes": 718
+     "homes": 856
     },
     {
      "name": "White Settlement",
      "file": "white-settlement.json",
-     "homes": 4243
+     "homes": 5003
     }
    ],
-   "homes": 469009,
+   "homes": 593738,
    "with_size": 0.998,
    "with_sale": 0.0,
    "value_year": 2026,
@@ -23306,316 +23160,6 @@
    "state": "TX",
    "cities": [
     {
-     "name": "(78610)",
-     "file": "78610.json",
-     "homes": 1206
-    },
-    {
-     "name": "(78612)",
-     "file": "78612.json",
-     "homes": 17
-    },
-    {
-     "name": "(78613)",
-     "file": "78613.json",
-     "homes": 625
-    },
-    {
-     "name": "(78615)",
-     "file": "78615.json",
-     "homes": 30
-    },
-    {
-     "name": "(78617)",
-     "file": "78617.json",
-     "homes": 1776
-    },
-    {
-     "name": "(78620)",
-     "file": "78620.json",
-     "homes": 454
-    },
-    {
-     "name": "(78621)",
-     "file": "78621.json",
-     "homes": 1644
-    },
-    {
-     "name": "(78634)",
-     "file": "78634.json",
-     "homes": 72
-    },
-    {
-     "name": "(78641)",
-     "file": "78641.json",
-     "homes": 2975
-    },
-    {
-     "name": "(78645)",
-     "file": "78645.json",
-     "homes": 3859
-    },
-    {
-     "name": "(78652)",
-     "file": "78652.json",
-     "homes": 689
-    },
-    {
-     "name": "(78653)",
-     "file": "78653.json",
-     "homes": 7114
-    },
-    {
-     "name": "(78654)",
-     "file": "78654.json",
-     "homes": 129
-    },
-    {
-     "name": "(78660)",
-     "file": "78660.json",
-     "homes": 12705
-    },
-    {
-     "name": "(78664)",
-     "file": "78664.json",
-     "homes": 1005
-    },
-    {
-     "name": "(78669)",
-     "file": "78669.json",
-     "homes": 1606
-    },
-    {
-     "name": "(78701)",
-     "file": "78701.json",
-     "homes": 33
-    },
-    {
-     "name": "(78702)",
-     "file": "78702.json",
-     "homes": 2170
-    },
-    {
-     "name": "(78703)",
-     "file": "78703.json",
-     "homes": 1765
-    },
-    {
-     "name": "(78704)",
-     "file": "78704.json",
-     "homes": 2319
-    },
-    {
-     "name": "(78705)",
-     "file": "78705.json",
-     "homes": 543
-    },
-    {
-     "name": "(78719)",
-     "file": "78719.json",
-     "homes": 103
-    },
-    {
-     "name": "(78721)",
-     "file": "78721.json",
-     "homes": 1018
-    },
-    {
-     "name": "(78722)",
-     "file": "78722.json",
-     "homes": 769
-    },
-    {
-     "name": "(78723)",
-     "file": "78723.json",
-     "homes": 2594
-    },
-    {
-     "name": "(78724)",
-     "file": "78724.json",
-     "homes": 2588
-    },
-    {
-     "name": "(78725)",
-     "file": "78725.json",
-     "homes": 1258
-    },
-    {
-     "name": "(78726)",
-     "file": "78726.json",
-     "homes": 612
-    },
-    {
-     "name": "(78727)",
-     "file": "78727.json",
-     "homes": 2121
-    },
-    {
-     "name": "(78728)",
-     "file": "78728.json",
-     "homes": 1542
-    },
-    {
-     "name": "(78729)",
-     "file": "78729.json",
-     "homes": 124
-    },
-    {
-     "name": "(78730)",
-     "file": "78730.json",
-     "homes": 657
-    },
-    {
-     "name": "(78731)",
-     "file": "78731.json",
-     "homes": 2461
-    },
-    {
-     "name": "(78732)",
-     "file": "78732.json",
-     "homes": 1484
-    },
-    {
-     "name": "(78733)",
-     "file": "78733.json",
-     "homes": 840
-    },
-    {
-     "name": "(78734)",
-     "file": "78734.json",
-     "homes": 3093
-    },
-    {
-     "name": "(78735)",
-     "file": "78735.json",
-     "homes": 993
-    },
-    {
-     "name": "(78736)",
-     "file": "78736.json",
-     "homes": 927
-    },
-    {
-     "name": "(78737)",
-     "file": "78737.json",
-     "homes": 425
-    },
-    {
-     "name": "(78738)",
-     "file": "78738.json",
-     "homes": 4599
-    },
-    {
-     "name": "(78739)",
-     "file": "78739.json",
-     "homes": 1649
-    },
-    {
-     "name": "(78741)",
-     "file": "78741.json",
-     "homes": 965
-    },
-    {
-     "name": "(78742)",
-     "file": "78742.json",
-     "homes": 35
-    },
-    {
-     "name": "(78744)",
-     "file": "78744.json",
-     "homes": 5051
-    },
-    {
-     "name": "(78745)",
-     "file": "78745.json",
-     "homes": 4730
-    },
-    {
-     "name": "(78746)",
-     "file": "78746.json",
-     "homes": 2471
-    },
-    {
-     "name": "(78747)",
-     "file": "78747.json",
-     "homes": 2853
-    },
-    {
-     "name": "(78748)",
-     "file": "78748.json",
-     "homes": 3981
-    },
-    {
-     "name": "(78749)",
-     "file": "78749.json",
-     "homes": 2963
-    },
-    {
-     "name": "(78750)",
-     "file": "78750.json",
-     "homes": 1182
-    },
-    {
-     "name": "(78751)",
-     "file": "78751.json",
-     "homes": 1291
-    },
-    {
-     "name": "(78752)",
-     "file": "78752.json",
-     "homes": 690
-    },
-    {
-     "name": "(78753)",
-     "file": "78753.json",
-     "homes": 2310
-    },
-    {
-     "name": "(78754)",
-     "file": "78754.json",
-     "homes": 2648
-    },
-    {
-     "name": "(78756)",
-     "file": "78756.json",
-     "homes": 671
-    },
-    {
-     "name": "(78757)",
-     "file": "78757.json",
-     "homes": 2044
-    },
-    {
-     "name": "(78758)",
-     "file": "78758.json",
-     "homes": 2141
-    },
-    {
-     "name": "(78759)",
-     "file": "78759.json",
-     "homes": 2446
-    },
-    {
-     "name": "78669",
-     "file": "78669.json",
-     "homes": 1
-    },
-    {
-     "name": "Arlington",
-     "file": "arlington.json",
-     "homes": 1
-    },
-    {
-     "name": "Asutin",
-     "file": "asutin.json",
-     "homes": 2
-    },
-    {
-     "name": "Auastin",
-     "file": "auastin.json",
-     "homes": 1
-    },
-    {
      "name": "Ausin",
      "file": "ausin.json",
      "homes": 5
@@ -23623,17 +23167,12 @@
     {
      "name": "Ausitn",
      "file": "ausitn.json",
-     "homes": 13
+     "homes": 14
     },
     {
-     "name": "Austi",
-     "file": "austi.json",
-     "homes": 4
-    },
-    {
-     "name": "Austiin",
-     "file": "austiin.json",
-     "homes": 3
+     "name": "Austin (78610)",
+     "file": "austin-78610.json",
+     "homes": 352
     },
     {
      "name": "Austin (78613)",
@@ -23643,267 +23182,257 @@
     {
      "name": "Austin (78617)",
      "file": "austin-78617.json",
-     "homes": 7
+     "homes": 72
     },
     {
      "name": "Austin (78620)",
      "file": "austin-78620.json",
-     "homes": 13
+     "homes": 20
     },
     {
      "name": "Austin (78641)",
      "file": "austin-78641.json",
-     "homes": 8
+     "homes": 154
     },
     {
      "name": "Austin (78645)",
      "file": "austin-78645.json",
-     "homes": 14
+     "homes": 56
     },
     {
      "name": "Austin (78652)",
      "file": "austin-78652.json",
-     "homes": 11
+     "homes": 221
     },
     {
      "name": "Austin (78653)",
      "file": "austin-78653.json",
-     "homes": 21
+     "homes": 76
     },
     {
      "name": "Austin (78660)",
      "file": "austin-78660.json",
-     "homes": 61
+     "homes": 83
+    },
+    {
+     "name": "Austin (78664)",
+     "file": "austin-78664.json",
+     "homes": 8
     },
     {
      "name": "Austin (78669)",
      "file": "austin-78669.json",
-     "homes": 11
+     "homes": 31
     },
     {
      "name": "Austin (78701)",
      "file": "austin-78701.json",
-     "homes": 25
+     "homes": 60
     },
     {
      "name": "Austin (78702)",
      "file": "austin-78702.json",
-     "homes": 1516
+     "homes": 3850
     },
     {
      "name": "Austin (78703)",
      "file": "austin-78703.json",
-     "homes": 2119
+     "homes": 4099
     },
     {
      "name": "Austin (78704)",
      "file": "austin-78704.json",
-     "homes": 3037
+     "homes": 5744
     },
     {
      "name": "Austin (78705)",
      "file": "austin-78705.json",
-     "homes": 154
+     "homes": 734
     },
     {
      "name": "Austin (78719)",
      "file": "austin-78719.json",
-     "homes": 75
+     "homes": 187
     },
     {
      "name": "Austin (78721)",
      "file": "austin-78721.json",
-     "homes": 1195
+     "homes": 2378
     },
     {
      "name": "Austin (78722)",
      "file": "austin-78722.json",
-     "homes": 680
+     "homes": 1504
     },
     {
      "name": "Austin (78723)",
      "file": "austin-78723.json",
-     "homes": 4205
+     "homes": 7569
     },
     {
      "name": "Austin (78724)",
      "file": "austin-78724.json",
-     "homes": 2170
+     "homes": 5274
     },
     {
      "name": "Austin (78725)",
      "file": "austin-78725.json",
-     "homes": 1577
+     "homes": 3147
     },
     {
      "name": "Austin (78726)",
      "file": "austin-78726.json",
-     "homes": 1345
+     "homes": 2023
     },
     {
      "name": "Austin (78727)",
      "file": "austin-78727.json",
-     "homes": 3947
+     "homes": 6532
     },
     {
      "name": "Austin (78728)",
      "file": "austin-78728.json",
-     "homes": 2161
+     "homes": 4008
     },
     {
      "name": "Austin (78729)",
      "file": "austin-78729.json",
-     "homes": 254
+     "homes": 390
     },
     {
      "name": "Austin (78730)",
      "file": "austin-78730.json",
-     "homes": 1296
+     "homes": 2173
     },
     {
      "name": "Austin (78731)",
      "file": "austin-78731.json",
-     "homes": 3909
+     "homes": 6835
     },
     {
      "name": "Austin (78732)",
      "file": "austin-78732.json",
-     "homes": 2897
+     "homes": 4845
     },
     {
      "name": "Austin (78733)",
      "file": "austin-78733.json",
-     "homes": 1605
+     "homes": 2738
     },
     {
      "name": "Austin (78734)",
      "file": "austin-78734.json",
-     "homes": 1712
+     "homes": 3275
     },
     {
      "name": "Austin (78735)",
      "file": "austin-78735.json",
-     "homes": 2065
+     "homes": 3311
     },
     {
      "name": "Austin (78736)",
      "file": "austin-78736.json",
-     "homes": 1354
+     "homes": 2495
     },
     {
      "name": "Austin (78737)",
      "file": "austin-78737.json",
-     "homes": 891
+     "homes": 1411
     },
     {
      "name": "Austin (78738)",
      "file": "austin-78738.json",
-     "homes": 2993
+     "homes": 6766
     },
     {
      "name": "Austin (78739)",
      "file": "austin-78739.json",
-     "homes": 4657
+     "homes": 6594
     },
     {
      "name": "Austin (78741)",
      "file": "austin-78741.json",
-     "homes": 1478
+     "homes": 2573
     },
     {
      "name": "Austin (78742)",
      "file": "austin-78742.json",
-     "homes": 55
+     "homes": 93
     },
     {
      "name": "Austin (78744)",
      "file": "austin-78744.json",
-     "homes": 4279
+     "homes": 10294
     },
     {
      "name": "Austin (78745)",
      "file": "austin-78745.json",
-     "homes": 7209
+     "homes": 12514
     },
     {
      "name": "Austin (78746)",
      "file": "austin-78746.json",
-     "homes": 3647
+     "homes": 6525
     },
     {
      "name": "Austin (78747)",
      "file": "austin-78747.json",
-     "homes": 2917
+     "homes": 6437
     },
     {
      "name": "Austin (78748)",
      "file": "austin-78748.json",
-     "homes": 7737
+     "homes": 12606
     },
     {
      "name": "Austin (78749)",
      "file": "austin-78749.json",
-     "homes": 6412
+     "homes": 9902
     },
     {
      "name": "Austin (78750)",
      "file": "austin-78750.json",
-     "homes": 2954
+     "homes": 4417
     },
     {
      "name": "Austin (78751)",
      "file": "austin-78751.json",
-     "homes": 709
+     "homes": 2084
     },
     {
      "name": "Austin (78752)",
      "file": "austin-78752.json",
-     "homes": 857
+     "homes": 1613
     },
     {
      "name": "Austin (78753)",
      "file": "austin-78753.json",
-     "homes": 4051
+     "homes": 6729
     },
     {
      "name": "Austin (78754)",
      "file": "austin-78754.json",
-     "homes": 2923
+     "homes": 6087
     },
     {
      "name": "Austin (78756)",
      "file": "austin-78756.json",
-     "homes": 808
+     "homes": 1561
     },
     {
      "name": "Austin (78757)",
      "file": "austin-78757.json",
-     "homes": 3701
+     "homes": 6067
     },
     {
      "name": "Austin (78758)",
      "file": "austin-78758.json",
-     "homes": 3295
+     "homes": 5722
     },
     {
      "name": "Austin (78759)",
      "file": "austin-78759.json",
-     "homes": 5613
-    },
-    {
-     "name": "Austin Tx",
-     "file": "austin-tx.json",
-     "homes": 1
-    },
-    {
-     "name": "Austin,",
-     "file": "austin.json",
-     "homes": 1
-    },
-    {
-     "name": "Austion",
-     "file": "austion.json",
-     "homes": 1
+     "homes": 8599
     },
     {
      "name": "Austn",
@@ -23911,269 +23440,129 @@
      "homes": 18
     },
     {
-     "name": "Auston",
-     "file": "auston.json",
-     "homes": 1
-    },
-    {
-     "name": "Autin",
-     "file": "autin.json",
-     "homes": 3
-    },
-    {
-     "name": "Autsn",
-     "file": "autsn.json",
-     "homes": 1
-    },
-    {
-     "name": "Aystin",
-     "file": "aystin.json",
-     "homes": 1
-    },
-    {
-     "name": "Bastrop",
-     "file": "bastrop.json",
-     "homes": 1
-    },
-    {
      "name": "Bee Cave",
      "file": "bee-cave.json",
-     "homes": 451
-    },
-    {
-     "name": "Bee Cave Village",
-     "file": "bee-cave-village.json",
-     "homes": 1
+     "homes": 741
     },
     {
      "name": "Bee Caves",
      "file": "bee-caves.json",
-     "homes": 21
-    },
-    {
-     "name": "Beecave",
-     "file": "beecave.json",
-     "homes": 2
+     "homes": 24
     },
     {
      "name": "Briarcliff",
      "file": "briarcliff.json",
-     "homes": 97
+     "homes": 103
     },
     {
      "name": "Buda",
      "file": "buda.json",
-     "homes": 174
-    },
-    {
-     "name": "Ceadr Aprk",
-     "file": "ceadr-aprk.json",
-     "homes": 1
-    },
-    {
-     "name": "Cedar",
-     "file": "cedar.json",
-     "homes": 1
-    },
-    {
-     "name": "Cedar Aprk",
-     "file": "cedar-aprk.json",
-     "homes": 1
+     "homes": 1080
     },
     {
      "name": "Cedar Creek",
      "file": "cedar-creek.json",
-     "homes": 16
+     "homes": 36
     },
     {
      "name": "Cedar Park",
      "file": "cedar-park.json",
-     "homes": 2090
+     "homes": 2806
     },
     {
      "name": "Coupland",
      "file": "coupland.json",
-     "homes": 28
+     "homes": 83
     },
     {
      "name": "Creedmoor",
      "file": "creedmoor.json",
-     "homes": 30
-    },
-    {
-     "name": "Creedmore",
-     "file": "creedmore.json",
-     "homes": 1
-    },
-    {
-     "name": "Dale",
-     "file": "dale.json",
-     "homes": 3
-    },
-    {
-     "name": "Dale Valle",
-     "file": "dale-valle.json",
-     "homes": 1
+     "homes": 44
     },
     {
      "name": "Del Valle",
      "file": "del-valle.json",
-     "homes": 1824
-    },
-    {
-     "name": "Delvalle",
-     "file": "delvalle.json",
-     "homes": 2
-    },
-    {
-     "name": "Denver",
-     "file": "denver.json",
-     "homes": 1
-    },
-    {
-     "name": "Driftwood",
-     "file": "driftwood.json",
-     "homes": 1
+     "homes": 3910
     },
     {
      "name": "Dripping Spgs",
      "file": "dripping-spgs.json",
-     "homes": 54
+     "homes": 61
     },
     {
      "name": "Dripping Springs",
      "file": "dripping-springs.json",
-     "homes": 462
+     "homes": 933
     },
     {
      "name": "Elgin",
      "file": "elgin.json",
-     "homes": 687
-    },
-    {
-     "name": "Elroy",
-     "file": "elroy.json",
-     "homes": 1
-    },
-    {
-     "name": "Georgetown",
-     "file": "georgetown.json",
-     "homes": 1
-    },
-    {
-     "name": "Houston",
-     "file": "houston.json",
-     "homes": 1
+     "homes": 2584
     },
     {
      "name": "Hutto",
      "file": "hutto.json",
-     "homes": 71
+     "homes": 79
     },
     {
      "name": "Jonestown",
      "file": "jonestown.json",
-     "homes": 531
-    },
-    {
-     "name": "Kyle",
-     "file": "kyle.json",
-     "homes": 2
+     "homes": 1506
     },
     {
      "name": "Lago Vista",
      "file": "lago-vista.json",
-     "homes": 2494
-    },
-    {
-     "name": "Lake Way",
-     "file": "lake-way.json",
-     "homes": 1
-    },
-    {
-     "name": "Lakeview",
-     "file": "lakeview.json",
-     "homes": 1
+     "homes": 5609
     },
     {
      "name": "Lakeway",
      "file": "lakeway.json",
-     "homes": 2394
-    },
-    {
-     "name": "Lakewood",
-     "file": "lakewood.json",
-     "homes": 1
+     "homes": 5435
     },
     {
      "name": "Leander",
      "file": "leander.json",
-     "homes": 2288
-    },
-    {
-     "name": "Liberty Hill",
-     "file": "liberty-hill.json",
-     "homes": 1
-    },
-    {
-     "name": "Man",
-     "file": "man.json",
-     "homes": 1
+     "homes": 5387
     },
     {
      "name": "Manchaca",
      "file": "manchaca.json",
-     "homes": 816
+     "homes": 1393
     },
     {
      "name": "Manor",
      "file": "manor.json",
-     "homes": 4317
-    },
-    {
-     "name": "Manot",
-     "file": "manot.json",
-     "homes": 1
+     "homes": 12234
     },
     {
      "name": "Marble Falls",
      "file": "marble-falls.json",
-     "homes": 74
-    },
-    {
-     "name": "Monar",
-     "file": "monar.json",
-     "homes": 1
-    },
-    {
-     "name": "Mustang Ridge",
-     "file": "mustang-ridge.json",
-     "homes": 2
-    },
-    {
-     "name": "Oak Hill",
-     "file": "oak-hill.json",
-     "homes": 1
+     "homes": 184
     },
     {
      "name": "Pflguerville",
      "file": "pflguerville.json",
-     "homes": 7
+     "homes": 9
     },
     {
      "name": "Pflugerville",
      "file": "pflugerville.json",
-     "homes": 15519
+     "homes": 33754
+    },
+    {
+     "name": "Pfugerville",
+     "file": "pfugerville.json",
+     "homes": 5
     },
     {
      "name": "Plfugerville",
      "file": "plfugerville.json",
-     "homes": 10
+     "homes": 13
     },
     {
      "name": "Plugerville",
      "file": "plugerville.json",
-     "homes": 28
+     "homes": 35
     },
     {
      "name": "Point Venture",
@@ -24183,115 +23572,65 @@
     {
      "name": "Rollingwood",
      "file": "rollingwood.json",
-     "homes": 30
-    },
-    {
-     "name": "Rollongwood",
-     "file": "rollongwood.json",
-     "homes": 1
+     "homes": 37
     },
     {
      "name": "Round Rock",
      "file": "round-rock.json",
-     "homes": 835
-    },
-    {
-     "name": "Saustin",
-     "file": "saustin.json",
-     "homes": 1
-    },
-    {
-     "name": "Spice Wood",
-     "file": "spice-wood.json",
-     "homes": 1
+     "homes": 1002
     },
     {
      "name": "Spicewood",
      "file": "spicewood.json",
-     "homes": 1535
-    },
-    {
-     "name": "Spiecewood Springs",
-     "file": "spiecewood-springs.json",
-     "homes": 1
-    },
-    {
-     "name": "Spring",
-     "file": "spring.json",
-     "homes": 1
-    },
-    {
-     "name": "St Austin",
-     "file": "st-austin.json",
-     "homes": 1
+     "homes": 3422
     },
     {
      "name": "Sunset Valley",
      "file": "sunset-valley.json",
-     "homes": 108
-    },
-    {
-     "name": "Taylor",
-     "file": "taylor.json",
-     "homes": 1
+     "homes": 144
     },
     {
      "name": "The Hills",
      "file": "the-hills.json",
-     "homes": 630
+     "homes": 885
     },
     {
-     "name": "The Hills Of Lakeway",
-     "file": "the-hills-of-lakeway.json",
-     "homes": 1
-    },
-    {
-     "name": "The Woodlands",
-     "file": "the-woodlands.json",
-     "homes": 1
-    },
-    {
-     "name": "Tx",
-     "file": "tx.json",
-     "homes": 1
+     "name": "Travis County",
+     "file": "travis-county.json",
+     "homes": 3
     },
     {
      "name": "Volente",
      "file": "volente.json",
-     "homes": 74
+     "homes": 145
     },
     {
      "name": "W Lake Hills",
      "file": "w-lake-hills.json",
-     "homes": 7
+     "homes": 10
     },
     {
      "name": "Webberville",
      "file": "webberville.json",
-     "homes": 21
-    },
-    {
-     "name": "West Lake",
-     "file": "west-lake.json",
-     "homes": 3
+     "homes": 59
     },
     {
      "name": "West Lake Hills",
      "file": "west-lake-hills.json",
-     "homes": 522
-    },
-    {
-     "name": "Westhills",
-     "file": "westhills.json",
-     "homes": 1
+     "homes": 711
     },
     {
      "name": "Westlake Hills",
      "file": "westlake-hills.json",
-     "homes": 20
+     "homes": 24
+    },
+    {
+     "name": "Whisper Valley",
+     "file": "whisper-valley.json",
+     "homes": 6
     }
    ],
-   "homes": 256514,
+   "homes": 277840,
    "with_size": 0.999,
    "with_sale": 0.0,
    "value_year": 2026,
