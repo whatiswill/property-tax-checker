@@ -1764,6 +1764,170 @@ def fetch_clt_oh(name: str):
 STANDALONE.update({name: fetch_clt_oh(name) for name in CLT_ZIPS})
 
 
+# ---- Massachusetts: the state's free parcel files, one zip per city or town (MassGIS "Property Tax Parcels").
+# Each zip holds the assessors' table: address, value, living area, year built, last sale. Massachusetts values are
+# set town by town, so each row carries its own fiscal year (FY 2027 = the value as of January 1, 2026, taxed July
+# 2026 to June 2027). Owner names and mailing addresses are in the table and are never read.
+MASSGIS = "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/"
+MA_FIELDS = ["PROP_ID", "LOC_ID", "TOTAL_VAL", "FY", "LS_DATE", "LS_PRICE", "USE_CODE", "SITE_ADDR", "ADDR_NUM", "FULL_STR",
+             "LOCATION", "ZIP", "YEAR_BUILT", "RES_AREA"]
+# County -> {the state's town number: town name}, from the state's 2020 towns table.
+MA_TOWNS = {
+    "Barnstable": {20: "Barnstable", 36: "Bourne", 41: "Brewster", 55: "Chatham", 75: "Dennis", 86: "Eastham", 96: "Falmouth", 126: "Harwich", 172: "Mashpee", 224: "Orleans", 242: "Provincetown", 261: "Sandwich", 300: "Truro", 318: "Wellfleet", 351: "Yarmouth"},
+    "Berkshire": {4: "Adams", 6: "Alford", 22: "Becket", 58: "Cheshire", 63: "Clarksburg", 70: "Dalton", 90: "Egremont", 98: "Florida", 113: "Great Barrington", 121: "Hancock", 132: "Hinsdale", 148: "Lanesborough", 150: "Lee", 152: "Lenox", 193: "Monterey", 195: "Mount Washington", 200: "New Ashford", 203: "New Marlborough", 209: "North Adams", 225: "Otis", 233: "Peru", 236: "Pittsfield", 249: "Richmond", 260: "Sandisfield", 263: "Savoy", 267: "Sheffield", 283: "Stockbridge", 302: "Tyringham", 313: "Washington", 326: "West Stockbridge", 341: "Williamstown", 345: "Windsor"},
+    "Bristol": {3: "Acushnet", 16: "Attleboro", 27: "Berkley", 72: "Dartmouth", 76: "Dighton", 88: "Easton", 94: "Fairhaven", 95: "Fall River", 102: "Freetown", 167: "Mansfield", 201: "New Bedford", 211: "North Attleborough", 218: "Norton", 245: "Raynham", 247: "Rehoboth", 265: "Seekonk", 273: "Somerset", 292: "Swansea", 293: "Taunton", 334: "Westport"},
+    "Dukes": {62: "Chilmark", 89: "Edgartown", 104: "Aquinnah", 109: "Gosnold", 221: "Oak Bluffs", 296: "Tisbury", 327: "West Tisbury"},
+    "Essex": {7: "Amesbury", 9: "Andover", 30: "Beverly", 38: "Boxford", 71: "Danvers", 92: "Essex", 105: "Georgetown", 107: "Gloucester", 116: "Groveland", 119: "Hamilton", 128: "Haverhill", 144: "Ipswich", 149: "Lawrence", 163: "Lynn", 164: "Lynnfield", 166: "Manchester-by-the-Sea", 168: "Marblehead", 180: "Merrimac", 181: "Methuen", 184: "Middleton", 196: "Nahant", 205: "Newbury", 206: "Newburyport", 210: "North Andover", 229: "Peabody", 252: "Rockport", 254: "Rowley", 258: "Salem", 259: "Salisbury", 262: "Saugus", 291: "Swampscott", 298: "Topsfield", 320: "Wenham", 324: "West Newbury"},
+    "Franklin": {13: "Ashfield", 29: "Bernardston", 47: "Buckland", 53: "Charlemont", 66: "Colrain", 68: "Conway", 74: "Deerfield", 91: "Erving", 106: "Gill", 114: "Greenfield", 129: "Hawley", 130: "Heath", 154: "Leverett", 156: "Leyden", 190: "Monroe", 192: "Montague", 204: "New Salem", 217: "Northfield", 223: "Orange", 253: "Rowe", 268: "Shelburne", 272: "Shutesbury", 289: "Sunderland", 312: "Warwick", 319: "Wendell", 337: "Whately"},
+    "Hampden": {5: "Agawam", 33: "Blandford", 43: "Brimfield", 59: "Chester", 61: "Chicopee", 85: "East Longmeadow", 112: "Granville", 120: "Hampden", 135: "Holland", 137: "Holyoke", 159: "Longmeadow", 161: "Ludlow", 191: "Monson", 194: "Montgomery", 227: "Palmer", 256: "Russell", 279: "Southwick", 281: "Springfield", 297: "Tolland", 306: "Wales", 325: "West Springfield", 329: "Westfield", 339: "Wilbraham"},
+    "Hampshire": {8: "Amherst", 24: "Belchertown", 60: "Chesterfield", 69: "Cummington", 87: "Easthampton", 108: "Goshen", 111: "Granby", 117: "Hadley", 127: "Hatfield", 143: "Huntington", 183: "Middlefield", 214: "Northampton", 230: "Pelham", 237: "Plainfield", 275: "South Hadley", 276: "Southampton", 309: "Ware", 331: "Westhampton", 340: "Williamsburg", 349: "Worthington"},
+    "Middlesex": {2: "Acton", 10: "Arlington", 12: "Ashby", 14: "Ashland", 19: "Ayer", 23: "Bedford", 26: "Belmont", 31: "Billerica", 37: "Boxborough", 48: "Burlington", 49: "Cambridge", 51: "Carlisle", 56: "Chelmsford", 67: "Concord", 79: "Dracut", 81: "Dunstable", 93: "Everett", 100: "Framingham", 115: "Groton", 136: "Holliston", 139: "Hopkinton", 141: "Hudson", 155: "Lexington", 157: "Lincoln", 158: "Littleton", 160: "Lowell", 165: "Malden", 170: "Marlborough", 174: "Maynard", 176: "Medford", 178: "Melrose", 198: "Natick", 207: "Newton", 213: "North Reading", 232: "Pepperell", 246: "Reading", 269: "Sherborn", 270: "Shirley", 274: "Somerville", 284: "Stoneham", 286: "Stow", 288: "Sudbury", 295: "Tewksbury", 299: "Townsend", 301: "Tyngsborough", 305: "Wakefield", 308: "Waltham", 314: "Watertown", 315: "Wayland", 330: "Westford", 333: "Weston", 342: "Wilmington", 344: "Winchester", 347: "Woburn"},
+    "Nantucket": {197: "Nantucket"},
+    "Norfolk": {18: "Avon", 25: "Bellingham", 40: "Braintree", 46: "Brookline", 50: "Canton", 65: "Cohasset", 73: "Dedham", 78: "Dover", 99: "Foxborough", 101: "Franklin", 133: "Holbrook", 175: "Medfield", 177: "Medway", 187: "Millis", 189: "Milton", 199: "Needham", 208: "Norfolk", 220: "Norwood", 238: "Plainville", 243: "Quincy", 244: "Randolph", 266: "Sharon", 285: "Stoughton", 307: "Walpole", 317: "Wellesley", 335: "Westwood", 336: "Weymouth", 350: "Wrentham"},
+    "Plymouth": {1: "Abington", 42: "Bridgewater", 44: "Brockton", 52: "Carver", 82: "Duxbury", 83: "East Bridgewater", 118: "Halifax", 122: "Hanover", 123: "Hanson", 131: "Hingham", 142: "Hull", 145: "Kingston", 146: "Lakeville", 169: "Marion", 171: "Marshfield", 173: "Mattapoisett", 182: "Middleborough", 219: "Norwell", 231: "Pembroke", 239: "Plymouth", 240: "Plympton", 250: "Rochester", 251: "Rockland", 264: "Scituate", 310: "Wareham", 322: "West Bridgewater", 338: "Whitman"},
+    "Suffolk": {35: "Boston", 57: "Chelsea", 248: "Revere", 346: "Winthrop"},
+    "Worcester": {11: "Ashburnham", 15: "Athol", 17: "Auburn", 21: "Barre", 28: "Berlin", 32: "Blackstone", 34: "Bolton", 39: "Boylston", 45: "Brookfield", 54: "Charlton", 64: "Clinton", 77: "Douglas", 80: "Dudley", 84: "East Brookfield", 97: "Fitchburg", 103: "Gardner", 110: "Grafton", 124: "Hardwick", 125: "Harvard", 134: "Holden", 138: "Hopedale", 140: "Hubbardston", 147: "Lancaster", 151: "Leicester", 153: "Leominster", 162: "Lunenburg", 179: "Mendon", 185: "Milford", 186: "Millbury", 188: "Millville", 202: "New Braintree", 212: "North Brookfield", 215: "Northborough", 216: "Northbridge", 222: "Oakham", 226: "Oxford", 228: "Paxton", 234: "Petersham", 235: "Phillipston", 241: "Princeton", 255: "Royalston", 257: "Rutland", 271: "Shrewsbury", 277: "Southborough", 278: "Southbridge", 280: "Spencer", 282: "Sterling", 287: "Sturbridge", 290: "Sutton", 294: "Templeton", 303: "Upton", 304: "Uxbridge", 311: "Warren", 316: "Webster", 321: "West Boylston", 323: "West Brookfield", 328: "Westborough", 332: "Westminster", 343: "Winchendon", 348: "Worcester"},
+}
+
+
+def ma_kind(code) -> str | None:
+    """State use codes: 101 one-family home, 102 condominium unit. Towns add their own fourth character."""
+    code = str(code or "").strip()[:3]
+    return "single family" if code == "101" else "condo" if code == "102" else None
+
+
+def ma_date(value) -> str | None:
+    """'20230824' -> '2023-08-24'; anything that is not a real date -> None."""
+    from datetime import date
+    m = re.fullmatch(r"(\d{4})(\d{2})(\d{2})", str(value or "").strip())
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat() if m and m.group(1) > "1900" else None
+    except ValueError:
+        return None
+
+
+def ma_address(site, unit="") -> tuple[str, str] | None:
+    """'36 WASHINGTON ST' -> ('36', 'WASHINGTON ST'); '10A MAIN ST' -> ('10', 'MAIN ST #A');
+    '12-14 ELM ST' -> ('12', 'ELM ST'); a condo's unit, where the table keeps it apart, goes on the end."""
+    text = " ".join(str(site or "").upper().split())
+    m = re.match(r"(\d+)(?:\s?-\s?\d+)?(?:\s?([A-Z]|1/2))?\s+(\S.*)$", text)
+    if not m or not int(m.group(1)):
+        return None
+    street = m.group(3)
+    if m.group(2):
+        street += " #" + m.group(2)
+    unit = " ".join(str(unit or "").upper().replace("#", " ").split())
+    if unit and len(unit) <= 8 and unit not in re.sub(r"[#,]", " ", street).split() and not street.endswith(" " + unit):
+        street += " #" + unit
+    return str(int(m.group(1))), street
+
+
+def ma_rows(county: str, town: str, records, to_lonlat):
+    """Houses and condo units of one town. A condo building's units share one address in some towns; where the
+    table cannot tell them apart they are left out, so a visitor never lands on a neighbor's unit."""
+    rows, seen = [], {}
+    for r in records:
+        kind = ma_kind(r.get("USE_CODE"))
+        unit = r.get("LOCATION") if kind == "condo" else ""
+        addr = ma_address(r.get("SITE_ADDR"), unit) or \
+            ma_address(f"{r.get('ADDR_NUM') or ''} {r.get('FULL_STR') or ''}", unit)  # some towns fill only the parts
+        if not kind or not addr:
+            continue
+        loc = re.match(r"([MF])_(\d+)_(\d+)$", str(r.get("LOC_ID") or "").strip())
+        lon, lat = to_lonlat(loc.group(1), float(loc.group(2)), float(loc.group(3))) if loc else (None, None)
+        price, when = int(float(r.get("LS_PRICE") or 0)), ma_date(r.get("LS_DATE"))
+        sold = price >= 10000 and when  # deeds for $1 or $100 are family transfers, not sales
+        fy = int(float(r.get("FY") or 0))
+        rows.append({"COUNTY_PIN": str(r.get("PROP_ID") or "").strip(), "ANUMBER": addr[0], "ST_NAME": addr[1],
+                     "CTU_NAME": town, "ZIP": pin_text(r.get("ZIP"))[:5], "CO_NAME": county,
+                     "EMV_TOTAL": int(float(r.get("TOTAL_VAL") or 0)), "TOTAL_TAX": 0,
+                     "FIN_SQ_FT": int(float(r.get("RES_AREA") or 0)), "YEAR_BUILT": int(float(r.get("YEAR_BUILT") or 0)),
+                     "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": lon, "LAT": lat, "VALUE_YEAR": fy - 1 if fy else None})
+        key = (addr[0], addr[1])
+        seen[key] = seen.get(key, 0) + 1
+    for row in rows:
+        if row["COUNTY_PIN"] and seen[(row["ANUMBER"], row["ST_NAME"])] == 1:
+            yield row
+
+
+def ma_lonlat():
+    """The state's parcel ids hold each parcel's center: M_ in meters, F_ in feet, on the Massachusetts state plane."""
+    from pyproj import Transformer
+    plane = {"M": Transformer.from_crs(26986, 4326, always_xy=True), "F": Transformer.from_crs(2249, 4326, always_xy=True)}
+
+    def convert(unit, x, y):
+        lon, lat = plane[unit].transform(x, y)
+        return (round(lon, 6), round(lat, 6)) if 41 < lat < 43 and -73.6 < lon < -69.8 else (None, None)
+    return convert
+
+
+def ma_town_files() -> dict[int, str]:
+    """Town number -> the newest town zip in the state's public folder."""
+    import urllib.parse
+    found, token = {}, None
+    while True:
+        q = {"list-type": "2", "prefix": "shapefiles/l3parcels/L3_SHP_M", "max-keys": "1000"}
+        if token:
+            q["continuation-token"] = token
+        with urllib.request.urlopen(urllib.request.Request(MASSGIS + "?" + urllib.parse.urlencode(q), headers=UA), timeout=120) as r:
+            text = r.read().decode()
+        for key in re.findall(r"<Key>([^<]+)</Key>", text):
+            m = re.search(r"/L3_SHP_M(\d{3})_[^/]*\.zip$", key)
+            if m:
+                found[int(m.group(1))] = key
+        nxt = re.search(r"<NextContinuationToken>([^<]+)<", text)
+        if not nxt:
+            return found
+        token = nxt.group(1)
+
+
+def ma_town_records(key: str):
+    """The assessors' table of one town zip, wanted columns only. MA_ZIPS names a folder of zips already downloaded."""
+    import io
+    import os
+    import zipfile
+    import shapefile
+    local = Path(os.environ.get("MA_ZIPS", "")) / key.rsplit("/", 1)[-1] if os.environ.get("MA_ZIPS") else None
+    if local and local.exists():
+        z = zipfile.ZipFile(local)
+    else:
+        with urllib.request.urlopen(urllib.request.Request(MASSGIS + key, headers=UA), timeout=600) as r:
+            z = zipfile.ZipFile(io.BytesIO(r.read()))
+    names = [n for n in z.namelist() if re.search(r"Assess[^/]*\.dbf$", n, re.I)]
+    if len(names) != 1:
+        raise ValueError(f"{key}: expected one assessors' table, found {names}")
+    reader = shapefile.Reader(dbf=io.BytesIO(z.read(names[0])), encoding="latin-1")
+    have = {f[0] for f in reader.fields[1:]}
+    for rec in reader.iterRecords(fields=[f for f in MA_FIELDS if f in have]):
+        yield rec.as_dict()
+
+
+def fetch_ma(name: str):
+    def run(out: Path) -> int:
+        county = name[:-3]
+        files, convert, n = ma_town_files(), ma_lonlat(), 0
+        with out.open("w") as fh:
+            for number, town in sorted(MA_TOWNS[county].items(), key=lambda kv: kv[1]):
+                if number not in files:
+                    print(f"  {town}: no file in the state's folder")
+                    continue
+                try:
+                    rows = list(ma_rows(county, town, ma_town_records(files[number]), convert))
+                except Exception as e:  # one town's bad file should not lose the county
+                    print(f"  {town}: FAILED {e!r}")
+                    continue
+                for row in rows:
+                    fh.write(json.dumps(row) + "\n")
+                n += len(rows)
+        return n
+    return run
+
+
+STANDALONE.update({f"{county} MA": fetch_ma(f"{county} MA") for county in MA_TOWNS})
+
+
 # Built but not published yet: left out of the weekly run until they are ready.
 PAUSED: set[str] = set(SHARED_DOWNLOADS)  # their full-export downloads fail (server error) or lack addresses
 

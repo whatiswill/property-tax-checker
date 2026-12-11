@@ -482,3 +482,71 @@ def test_ramsey_rows_come_from_the_county_with_their_year():
     assert (r["SALE_DATE"], r["SALE_VALUE"]) == ("2020-09-13", 150000)
     assert fetch_parcels.STANDALONE["Ramsey"] is fetch_parcels.fetch_ramsey
     assert not any("Owner" in f or "Name1" in f for f in fetch_parcels.RAMSEY_FIELDS)
+
+
+# ---- Massachusetts (the state's parcel files, one per town) ----------------------------------------------------
+def test_ma_address_handles_units_ranges_and_blanks():
+    assert fetch_parcels.ma_address("36 WASHINGTON ST") == ("36", "WASHINGTON ST")
+    assert fetch_parcels.ma_address("10A main st") == ("10", "MAIN ST #A")
+    assert fetch_parcels.ma_address("12-14 ELM ST") == ("12", "ELM ST")
+    assert fetch_parcels.ma_address("4 CANAL PK #508", "508") == ("4", "CANAL PK #508")
+    assert fetch_parcels.ma_address("10 LEVERETT AV", "2-C") == ("10", "LEVERETT AV #2-C")
+    assert fetch_parcels.ma_address("WASHINGTON ST") is None
+    assert fetch_parcels.ma_address(" ") is None
+
+
+def test_ma_rows_keep_houses_and_condos_and_never_owner_columns():
+    recs = [
+        {"PROP_ID": "10_90", "LOC_ID": "M_245651_871743", "TOTAL_VAL": 519000, "FY": 2026, "LS_DATE": "20050128",
+         "LS_PRICE": 320000, "USE_CODE": "1010", "SITE_ADDR": "36 WASHINGTON ST", "YEAR_BUILT": 1900, "RES_AREA": 2210,
+         "OWNER1": "SOMEBODY"},
+        {"PROP_ID": "10_91", "LOC_ID": "", "TOTAL_VAL": 456500, "FY": 2026, "LS_DATE": "20020109", "LS_PRICE": 10,
+         "USE_CODE": "101", "SITE_ADDR": "", "ADDR_NUM": "40", "FULL_STR": "WASHINGTON ST", "YEAR_BUILT": 1935, "RES_AREA": 1360},
+        {"PROP_ID": "7", "USE_CODE": "1040", "SITE_ADDR": "1 TWO FAMILY RD", "TOTAL_VAL": 1, "FY": 2026},  # two-family: left out
+        {"PROP_ID": "8", "USE_CODE": "102", "SITE_ADDR": "5 SHARED WAY", "TOTAL_VAL": 300000, "FY": 2026, "RES_AREA": 900},
+        {"PROP_ID": "9", "USE_CODE": "102", "SITE_ADDR": "5 SHARED WAY", "TOTAL_VAL": 310000, "FY": 2026, "RES_AREA": 950},
+    ]
+    rows = list(fetch_parcels.ma_rows("Plymouth", "Abington", recs, lambda unit, x, y: (-70.9, 42.1)))
+    assert [r["COUNTY_PIN"] for r in rows] == ["10_90", "10_91"]  # the two units nobody can tell apart are left out
+    a, b = rows
+    assert (a["ANUMBER"], a["ST_NAME"], a["CTU_NAME"], a["CO_NAME"]) == ("36", "WASHINGTON ST", "Abington", "Plymouth")
+    assert (a["EMV_TOTAL"], a["FIN_SQ_FT"], a["YEAR_BUILT"], a["VALUE_YEAR"]) == (519000, 2210, 1900, 2025)  # FY 2026 = Jan 1, 2025
+    assert (a["SALE_DATE"], a["SALE_VALUE"], a["LON"], a["LAT"]) == ("2005-01-28", 320000, -70.9, 42.1)
+    assert (b["ANUMBER"], b["ST_NAME"]) == ("40", "WASHINGTON ST") and b["SALE_VALUE"] is None and b["LAT"] is None  # $10 deed is no sale
+    assert not any("OWNER" in k for r in rows for k in r)
+
+
+def test_ma_towns_cover_the_state_once():
+    numbers = [n for towns in fetch_parcels.MA_TOWNS.values() for n in towns]
+    assert len(numbers) == 351 and sorted(numbers) == list(range(1, 352)) and len(fetch_parcels.MA_TOWNS) == 14
+    assert all(f"{c} MA" in fetch_parcels.STANDALONE for c in fetch_parcels.MA_TOWNS)
+
+
+def test_town_years_keeps_each_towns_year_and_holds_back_old_towns():
+    def home(city, vy):
+        return {"city": city, "vy": vy}
+    homes = [home("Quincy", 2026)] * 3 + [home("Quincy", 2025)] + [home("Worcester", 2025)] * 2 + [home("Boston", 2022)] * 4
+    kept, years, held = build_data.town_years(homes, 2024)
+    assert years == {"Quincy": 2026, "Worcester": 2025} and held == {"Boston": 2022}
+    assert len(kept) == 5 and all(h["city"] != "Boston" for h in kept)
+
+
+def test_massachusetts_county_is_built_town_by_town(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    raw = tmp_path / "raw"
+    raw.mkdir()
+
+    def row(i, town, fy_year):
+        return {"COUNTY_PIN": f"{town}{i}", "ANUMBER": str(i + 1), "ST_NAME": "ELM ST", "CTU_NAME": town, "CO_NAME": "Norfolk",
+                "EMV_TOTAL": 500000 + i, "TOTAL_TAX": 0, "FIN_SQ_FT": 1500, "YEAR_BUILT": 1950, "USECLASS1": "Res single family",
+                "DWELL_TYPE": "single family", "LAT": 42.2, "LON": -71.0, "VALUE_YEAR": fy_year}
+    rows = [row(i, "Quincy", 2026) for i in range(600)] + [row(i, "Milton", 2025) for i in range(600)] \
+        + [row(i, "Holbrook", 2021) for i in range(600)]
+    (raw / "norfolk-ma.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+    index = build_data.build(raw, tmp_path / "out")
+    county = index["counties"][0]
+    assert (county["name"], county["state"], county["slug"]) == ("Norfolk", "MA", "norfolk-ma")
+    assert {c["name"]: c["vy"] for c in county["cities"]} == {"Quincy": 2026, "Milton": 2025}
+    assert county["except"] == ["Holbrook"] and "value_year" not in county
+    first = json.loads((tmp_path / "out" / "norfolk-ma" / "quincy.json").read_text())[0]
+    assert first[build_data.ROW.index("tax")] == round(first[build_data.ROW.index("emv")] * 0.0109)

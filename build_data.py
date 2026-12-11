@@ -362,7 +362,10 @@ def write_finder(out: Path, index: dict) -> int:
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
 COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017}
-STATES = {"oh": "OH"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+STATES = {"oh": "OH", "ma": "MA"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+# States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
+# the state's fiscal 2026 average single-family bill ($8,113) over the average value ($742,986).
+STATE_TAX_RATE = {"MA": 0.0109}
 
 
 def county_name(stem: str) -> tuple[str, str]:
@@ -418,6 +421,8 @@ def source_name(stem: str, name: str, state: str) -> str:
         return SOURCES[stem]
     if state == "OH":
         return f"{name} County Auditor"
+    if state == "MA":
+        return "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
     return f"{name} County, via the State of Minnesota's parcel data"
 
 
@@ -441,19 +446,44 @@ def same_year(stem: str, homes: list[dict]) -> tuple[list[dict], dict]:
     return kept, facts
 
 
+# Massachusetts values are set town by town and the state's file can lag: a town whose newest values there are older
+# than this assessment year (2024 = fiscal year 2025) is held back rather than shown as if current.
+MA_OLDEST = 2024
+
+
+def town_years(homes: list[dict], oldest: int) -> tuple[list[dict], dict[str, int], dict[str, int]]:
+    """For a state that values town by town: keep each town's main year only, so a home is never compared with
+    values from another year. Returns the homes kept, {town: its year} and {town held back as too old: its year}."""
+    from collections import Counter
+    by_town: dict[str, Counter] = {}
+    for h in homes:
+        by_town.setdefault(h["city"], Counter())[h["vy"]] += 1
+    main = {town: years.most_common(1)[0][0] for town, years in by_town.items()}
+    held = {town: y for town, y in main.items() if y < oldest}
+    kept = [h for h in homes if h["city"] not in held and h["vy"] == main[h["city"]]]
+    return kept, {t: y for t, y in main.items() if t not in held}, held
+
+
 def build(raw: Path, out: Path) -> dict:
     index = {"built": date.today().isoformat(), "fields": ROW, "counties": [], "skipped": []}
     report_path = Path("data_report.json")
     report = json.loads(report_path.read_text()) if report_path.exists() else {}
     for path in sorted(raw.glob("*.jsonl")):
-        homes, years = same_year(path.stem, read_jsonl(path))
-        if path.stem in COUNTY_TAX_RATE:
+        name, state = county_name(path.stem)
+        town_year: dict[str, int] = {}
+        held: dict[str, int] = {}
+        if state == "MA":
+            homes, town_year, held = town_years(read_jsonl(path), MA_OLDEST)
+            years: dict = {}
+        else:
+            homes, years = same_year(path.stem, read_jsonl(path))
+        rate = COUNTY_TAX_RATE.get(path.stem) or STATE_TAX_RATE.get(state)
+        if rate:
             for h in homes:
                 if not h["tax"]:
-                    h["tax"] = round(h["emv"] * COUNTY_TAX_RATE[path.stem])
+                    h["tax"] = round(h["emv"] * rate)
         q = quality(homes)
         report[path.stem] = {**raw_report(path), **q}
-        name, state = county_name(path.stem)
         # A county that is well covered apart from one or two big cities is published without them.
         skip = uncovered_cities(homes)
         rest = [h for h in homes if h["city"] not in skip]
@@ -466,6 +496,12 @@ def build(raw: Path, out: Path) -> dict:
             keep = covered_cities(homes)
             homes = [h for h in homes if h["city"] in keep]
         cities = write_county(homes, out / path.stem) if homes else []
+        for c in cities:  # the year of each town's values, where the state sets them town by town
+            if town_year.get(c["name"]):
+                c["vy"] = town_year[c["name"]]
+        if held:
+            report[path.stem]["held_back_older_values"] = dict(sorted(held.items()))
+            skip = skip | set(held)
         if not cities:
             index["skipped"].append({"name": name, "slug": path.stem, **q})
             print(f"skip {name}: {q}")
