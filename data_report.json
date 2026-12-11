@@ -959,6 +959,41 @@
   "with_sale": 0.574,
   "with_size": 0.99
  },
+ "cook-il": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 0.83,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.21,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 1296475,
+  "pay_year": 2027,
+  "rows": 1296921,
+  "source": "Cook County Assessor's Office",
+  "useclass_top": [
+   [
+    "Res single family",
+    873685
+   ],
+   [
+    "Res condo",
+    370980
+   ],
+   [
+    "Res townhouse",
+    52256
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.209,
+  "with_size": 0.827,
+  "year_basis": "Stated in the county's file."
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
@@ -1270,6 +1305,36 @@
   "value_year": 2026,
   "with_sale": 0.073,
   "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "el-paso-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.95
+  },
+  "homes": 223194,
+  "pay_year": 2026,
+  "rows": 223220,
+  "source": "El Paso Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    221383
+   ],
+   [
+    "Res condo",
+    1837
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.996,
   "year_basis": "Stated in the county's file."
  },
  "erie-oh": {
