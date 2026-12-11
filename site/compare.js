@@ -79,7 +79,9 @@ const standsFor=c=>c?c.carried_into||c.value_year||0:0;
 const MA_SELLING=true,MA_FY=2027,MA_MIN_GAP=10000;
 const MA_OPEN=['norfolk-ma/quincy','essex-ma/haverhill','plymouth-ma/hingham','bristol-ma/new-bedford'];
 const MA_CLOSED={'middlesex-ma/cambridge':'November 18, 2026'};
-const sellsMA=(r,you,valueYear,path)=>MA_SELLING&&MA_OPEN.includes(path)&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
+const maTown=path=>String(path||'').replace(/\.json$/,'');
+const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTown(path)]||'';
+const sellsMA=(r,you,valueYear,path)=>MA_SELLING&&maOpen(path)&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
 const sells=(countySlug,state,r,you,valueYear,path)=>!!r&&(state==='MA'?sellsMA(r,you,valueYear,path):state==='OH'
   ?SELL_IN.includes(countySlug)&&valueYear===OH_TAX_YEAR&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine');
@@ -115,6 +117,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,MA_CLOSED,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
 })();
 if(typeof module!=='undefined')module.exports=FAC;

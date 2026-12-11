@@ -626,7 +626,7 @@ const yearTag=(countySlug,path)=>{const c=countyOf(countySlug),y=c.value_year,k=
 const countyLabel=(countySlug,name)=>{const st=stateOf(countySlug);return `${name} County${st==='MN'?'':', '+st}`};
 /* "What to do" for Massachusetts homes: one abatement application to the town's assessors, due with the first actual
    tax bill (February 1 where bills come quarterly). Checked December 2026 against the state's abatement guide. */
-const maSteps=(town,path)=>{const open=FAC.MA_OPEN.includes(path),closed=FAC.MA_CLOSED[path];return `
+const maSteps=(town,path)=>{const open=FAC.maOpen(path),closed=FAC.maClosed(path);return `
       <li><b>Check your home's record first.</b> Find your property record card on the ${esc(town)} assessors' website and check the living area, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
       ${open?`<li><b>Wait for your actual tax bill.</b> It is mailed in late December and shows your fiscal ${MA_FY} value. A preliminary bill can't be appealed.</li>
       <li><b>File a free abatement application by ${MA_DUE}.</b> It is one form (State Tax Form 128) that goes to the ${esc(town)} board of assessors, and it must reach them or be postmarked by the due date of that bill. Check the date on your own bill. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`
