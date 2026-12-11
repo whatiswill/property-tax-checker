@@ -3045,7 +3045,7 @@ def fetch_ector_tx(out: Path) -> int:
             if not use.startswith("A") or use.startswith("A2"):
                 continue
             city = str(row[tax_city] or "").strip() if tax_city < len(row) else ""
-            city = re.sub(r"^\d+-|^CITY OF\s+", "", city.upper()).strip() or "Ector County"
+            city = re.sub(r"^CITY OF\s+", "", re.sub(r"^\d+-", "", city.upper()).strip()).strip() or "Ector County"
             street = " ".join(x for x in (g(row, "STREET_DIRECTION"), g(row, "STREET_NAME"), g(row, "STREET_SUFFIX")) if x)
             kind = "condo" if "CONDO" in g(row, "IMPROVEMENT_TYPE").upper() else "single family"
             out_row = tx_row("Ector", g(row, "ACCOUNT_NUMBER"), tx_address(g(row, "STREET_NUMBER"), street, ""), city, "",
