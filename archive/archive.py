@@ -45,6 +45,8 @@ _real_urlopen = urllib.request.urlopen
 BIG_LAYERS = {
     fp.SERVICE: ("MN", 6),
     fp.OHIO_PARCELS: ("OH", 8),
+    # Whole-US goal (Will, Dec 11): statewide parcel layers for states the checker does not cover yet.
+    "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0": ("WI", 8),
 }
 # Layers never downloaded whole (see above): the importers' own file downloads already hold the same records.
 IGNORE_LAYERS = {getattr(fp, "FL_LAYER", "")}
