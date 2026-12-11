@@ -86,7 +86,7 @@ const MA_CLOSED={'middlesex-ma/cambridge':'November 18, 2026'};
 const maTown=path=>String(path||'').replace(/\.json$/,'');
 const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTown(path)]||'';
 const sellsMA=(r,you,valueYear,path)=>MA_SELLING&&maOpen(path)&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
-const sells=(countySlug,state,r,you,valueYear,path)=>!!r&&(state==='MA'?sellsMA(r,you,valueYear,path):state==='OH'
+const sells=(countySlug,state,r,you,valueYear,path)=>!!r&&state!=='CT'&&(state==='MA'?sellsMA(r,you,valueYear,path):state==='OH'
   ?SELL_IN.includes(countySlug)&&valueYear===OH_TAX_YEAR&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine');
 /* Ad tracking. Off while ADS.id is empty. Fill in the Google Ads tag id (AW-...) and the label of each conversion

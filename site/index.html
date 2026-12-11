@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Is my home over-assessed? | Fair Assessment Check</title>
-<meta name="description" content="Free check for Minnesota, Ohio and Massachusetts homeowners: compare your assessed value with similar homes nearby, using public assessor records.">
+<meta name="description" content="Free check for Minnesota, Ohio, Massachusetts and Connecticut homeowners: compare your assessed value with similar homes nearby, using public assessor records.">
 <meta name="theme-color" content="#26282c">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta property="og:title" content="Is your home valued too high? | Fair Assessment Check">
-<meta property="og:description" content="Free check for Minnesota, Ohio and Massachusetts homeowners: compare your assessed value with similar homes nearby, using public records.">
+<meta property="og:description" content="Free check for Minnesota, Ohio, Massachusetts and Connecticut homeowners: compare your assessed value with similar homes nearby, using public records.">
 <meta property="og:image" content="https://fairassessmentcheck.com/brand/share.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -263,6 +263,8 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 .lede .short{display:none}@media(max-width:719px){.lede .short{display:inline}}
 .cov{display:inline}.cov summary{display:inline;cursor:pointer;color:var(--brand);text-decoration:underline;text-underline-offset:3px;margin-left:4px;list-style:none}
 .cov summary::-webkit-details-marker{display:none}.cov[open] summary{display:none}.cov p{display:inline;margin:0 0 0 4px}
+#result.rv .stripbox,#result.rv-ask .stripbox,#result.rv-ask .why,#result.rv-ask .sizenote,#result.rv-ask .teaser,#result.rv-ask .tablehead,#result.rv-ask .scroll,#result.rv-ask .more{display:none}
+.ctask{margin:14px 0 0}.ctask p{margin:0 0 10px;color:var(--body)}.ctask form{display:flex;gap:8px;flex-wrap:wrap}.ctask input{flex:1 1 150px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit}.ctask button{padding:12px 18px;border:0;border-radius:10px;background:var(--ink,#26282c);color:#fff;font:inherit;font-weight:600;cursor:pointer}.ctask small{display:block;margin-top:8px;color:var(--mute)}.again{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
 .sizenote{margin:0;padding:12px 22px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:719px){
  .hero{padding:26px 0 80px}.hero .eyebrow{margin-bottom:12px;font-size:12px;padding:4px 10px}
@@ -450,7 +452,7 @@ input,button{min-height:52px}
 
 <section class="hero" id="top"><div class="wrap">
   <div class="hero-copy">
-  <span class="eyebrow" id="eyebrow">For Minnesota, Ohio and Massachusetts homeowners</span>
+  <span class="eyebrow" id="eyebrow">For Minnesota, Ohio, Massachusetts and Connecticut homeowners</span>
   <h1>Is your home assessed too high?</h1>
   <p class="lede" id="lede">Compare your home's assessed value with 25 similar nearby homes. Free, no sign-up.</p>
   
@@ -561,7 +563,7 @@ input,button{min-height:52px}
 
 <section class="band tint" id="next"><div class="wrap narrow">
     <h2>What to do if yours looks high</h2>
-    <p class="fine" id="stepsNote">These are Minnesota's steps. Check an Ohio or Massachusetts home and you'll see that state's steps here instead.</p>
+    <p class="fine" id="stepsNote">These are Minnesota's steps. Check a home in Ohio, Massachusetts or Connecticut and you'll see that state's steps here instead.</p>
     <ol class="steps" id="steps">
       <li><b>Watch for your 2027 valuation notice this spring, usually in March.</b> It shows the value for taxes paid in 2028.</li>
       <li id="review"><b>Ask your assessor for a free review.</b> The office named on your valuation notice will look again, free. Bring the similar homes above.</li>
@@ -589,7 +591,7 @@ input,button{min-height:52px}
 <footer><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
   <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, an attorney or licensed appraiser can give you an opinion on your home's value.</p>
-  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota and Ohio county public parcel records, and Massachusetts assessors' records published by the state (MassGIS).</p>
+  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota and Ohio county public parcel records, Massachusetts assessors' records published by the state (MassGIS), and Connecticut assessors' records published by the state.</p>
   <p class="fine">This site uses a Google Ads tag, which may set a cookie to count whether an ad led to a visit or a purchase. The address you check and your email are never sent to Google.</p>
 </div></footer>
 
@@ -620,10 +622,16 @@ const countyOf=countySlug=>(index&&index.counties.find(c=>c.slug===countySlug))|
    gives each town's assessment year (vy). */
 const townYear=path=>{const [cs,file]=String(path||'').split('/'),t=(countyOf(cs).cities||[]).find(x=>x.file===file);return t&&t.vy||0};
 const MA_FY=2027,MA_DUE='February 1, 2027';
+/* Connecticut: towns revalue every five years. A town marked rv has new October 1, 2026 values on its notices that the
+   state's file does not hold yet, so the owner types the new value in and it is compared with recent sales. */
+const CT_DUE='February 20, 2027',CT_LIST=2026;
+const townRv=path=>{const [cs,file]=String(path||'').split('/'),t=(countyOf(cs).cities||[]).find(x=>x.file===file);return t&&t.rv||0};
+const ctTyped={};
 const yearTag=(countySlug,path)=>{const c=countyOf(countySlug),y=c.value_year,k=c.carried_into,ty=townYear(path);
   if(c.state==='MA')return `<small class="vy">${ty?`Fiscal ${ty+1} value · set as of Jan 1, ${ty}`:'Year not stated'}</small>`;
+  if(c.state==='CT')return `<small class="vy">${ty?`Set at the Oct 1, ${ty} revaluation · your assessment is 70% of it`:'Year not stated'}</small>`;
   return `<small class="vy">${k&&k!==y?`Carried into ${k} · no county-wide change`:y?`${y} value · for ${y+1} taxes`:'Year not stated by county'}</small>`};
-const countyLabel=(countySlug,name)=>{const st=stateOf(countySlug);return `${name} County${st==='MN'?'':', '+st}`};
+const countyLabel=(countySlug,name)=>{const st=stateOf(countySlug);return st==='CT'?'Connecticut':`${name} County${st==='MN'?'':', '+st}`};
 /* "What to do" for Massachusetts homes: one abatement application to the town's assessors, due with the first actual
    tax bill (February 1 where bills come quarterly). Checked December 2026 against the state's abatement guide. */
 const maSteps=(town,path)=>{const open=FAC.maOpen(path),closed=FAC.maClosed(path);return `
@@ -635,6 +643,13 @@ const maSteps=(town,path)=>{const open=FAC.maOpen(path),closed=FAC.maClosed(path
       :`<li><b>Find your actual tax bill.</b> Towns that bill four times a year mail it in late December. Towns that bill twice a year mailed it in the fall. A preliminary bill can't be appealed.</li>
       <li><b>File a free abatement application by that bill's due date.</b> It is one form (State Tax Form 128) that goes to the ${esc(town)} board of assessors. Where bills come four times a year the date is usually ${MA_DUE}. Where they come twice a year it was last fall, so this year's window may already be closed. Ask the assessors' office for your date. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`}
       <li><b>Keep paying your bill on time.</b> If the assessors say no, or don't answer within three months, you have three months to appeal to the state Appellate Tax Board.</li>`};
+/* "What to do" for Connecticut homes: one appeal to the town's Board of Assessment Appeals, due February 20
+   (Conn. Gen. Stat. 12-111, 12-112), then Superior Court within two months (12-117a). */
+const ctSteps=(town,rv)=>{const T=town?esc(town):'',the=T||'town';return `
+      <li><b>Check your home's record first.</b> Find your property card on the ${the} assessor's website and check the living area, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
+      ${rv?`<li><b>Look at your revaluation notice.</b> ${T||'Your town'} set new values as of October 1, 2026. If the informal hearings with the revaluation company are still open, that is the quickest way to ask for a second look.</li>`:`<li><b>Know which value you are appealing.</b> Your value was set at ${T?T+"'s":"your town's"} last revaluation and stays until the next one, unless the home changed. An appeal says that value was too high as of that revaluation date.</li>`}
+      <li><b>File a free appeal by ${CT_DUE}.</b> It is a short written form to the ${the} Board of Assessment Appeals, and the board must have it by that day. The assessor's office has the form. A few towns get an extension to March 20; ask the assessor's office if yours has one.</li>
+      <li><b>Go to your hearing.</b> The board meets in March (April where there is an extension) and tells you the date. Bring recent sales of similar homes; the board decides what your home's market value was on the revaluation date. If you disagree with its decision, you have two months to appeal to Superior Court.</li>`};
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
 const ohSteps=(county,site,how,deadline,window)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${site?`<a href="${site}">${county} County Auditor's site</a>`:`${county} County Auditor's website`} and check the size, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
@@ -662,6 +677,8 @@ const REMIND={
   '':{tag:'Ohio and Massachusetts: on sale now · Minnesota: March 2027',price:true,letters:'Ready-to-sign letters for your county',head:'Get a deadline reminder',note:"One email before your county's deadline. No spam."},
   MN:{tag:'Minnesota homes · coming March 2027',price:true,letters:'Ready-to-sign assessor and review board letters',head:'Get a reminder in March',note:"One email when it's ready. No spam.",
       teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
+  CT:{tag:'Connecticut homes · appeals due Feb 20',price:false,letters:'Board of Assessment Appeals worksheet and letter',head:'Get a reminder before the Connecticut deadline',note:'One email before the February 20 appeal deadline, and one if a packet opens for your town. No spam.',
+      teaser:'<b>Connecticut appeals to the Board of Assessment Appeals are due February 20, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
   MA:{tag:'Massachusetts homes · abatements due Feb 1',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder before the Massachusetts deadline',note:'One email before the February 1 abatement deadline, and one if a packet opens for your town. No spam.',
       teaser:'<b>Massachusetts abatement applications are due February 1, 2027 where tax bills come four times a year.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
   OH:{tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get a reminder before the Ohio deadline',note:'One email before the March 31 complaint deadline, and one if a packet opens for your county. No spam.',
@@ -676,10 +693,11 @@ function setReminder(state){
 }
 let mnSteps=null;
 function setSteps(countySlug,town,path){
+  town=String(town||'').replace(/\s*\(\d{5}\)$/,'');/* "Boston (02128)" -> "Boston" */
   const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
-  const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',c=index&&index.counties.find(x=>x.slug===countySlug);
-  st.innerHTML=ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
-  $('stepsNote').textContent=ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+  const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
+  st.innerHTML=ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
+  $('stepsNote').textContent=ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
@@ -695,15 +713,17 @@ async function loadIndex(){
     /* A county marked partial covers only the cities listed, and one with "except" leaves those cities out, so both stay in the "not listed" choices. */
     /* Massachusetts is listed as one line: people there know their city or town, not their county. */
     const mass=index.counties.filter(c=>c.state==='MA'),massTowns=mass.reduce((n,c)=>n+c.cities.length,0),massOut=mass.flatMap(c=>c.except||[]).sort();
-    const names=index.counties.filter(c=>c.state!=='MA').map(c=>c.state==='OH'?`${c.name} (Ohio)`:c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>(c.state||'MN')==='MN'&&!c.partial&&!c.except).map(c=>c.name);
+    const conn=index.counties.filter(c=>c.state==='CT'),connTowns=conn.reduce((n,c)=>n+c.cities.length,0);
+    const names=index.counties.filter(c=>c.state!=='MA'&&c.state!=='CT').map(c=>c.state==='OH'?`${c.name} (Ohio)`:c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>(c.state||'MN')==='MN'&&!c.partial&&!c.except).map(c=>c.name);
     if(massTowns)names.push(`${massTowns} Massachusetts cities and towns${massOut.length?` (not yet ${massOut.join(', ')})`:''}`);
+    if(connTowns)names.push(`${connTowns} Connecticut towns`);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
     const mn=index.counties.filter(c=>(c.state||'MN')==='MN').length,oh=index.counties.filter(c=>c.state==='OH');
-    $('mode').textContent=massTowns?`${mn} Minnesota counties, ${oh.length} Ohio counties and ${massTowns} Massachusetts towns, updated ${when}.`
+    $('mode').textContent=massTowns?`${mn} Minnesota counties, ${oh.length} Ohio counties, ${massTowns} Massachusetts towns${connTowns?` and ${connTowns} Connecticut towns`:''}, updated ${when}.`
       :`${mn} Minnesota ${oh.length>1?`and ${oh.length} Ohio counties`:oh.length?`counties and ${oh[0].name} County, Ohio`:'counties'}, updated ${when}.`;
     $('covList').textContent=`${names.slice(0,-1).join(', ')} and ${names[names.length-1]}.`;$('covWrap').hidden=false;
     $('otherCounty').insertAdjacentHTML('beforeend','<optgroup label="Minnesota">'+MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join('')
-      +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another Massachusetts town">Another Massachusetts town</option><option value="Another state">Another state</option></optgroup>');
+      +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another Massachusetts town">Another Massachusetts town</option><option value="Another Connecticut town">Another Connecticut town</option><option value="Another state">Another state</option></optgroup>');
   }catch{
     $('mode').textContent='County data did not load.';
     $('err').textContent='We could not load the county data. Please check your connection and refresh the page.';
@@ -712,19 +732,23 @@ async function loadIndex(){
 
 /* Address search: one box. Type a house number and street; matches come from a small per-number file. */
 let matches=[],active=-1,seq=0,picked=null;
-const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return st==='MA'||st==='OH'||st==='MN'?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
+const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return st==='MA'||st==='OH'||st==='MN'||st==='CT'?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
 const parseQ=v=>{const m=/^\s*(\d+)\s*(.*)$/.exec(v);return m?{num:+m[1],rest:norm(m[2])}:null};
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
-  all=q.rest?q.rest.split(' '):[],toks=all.filter(t=>!/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|USA|US|\d{5}(-\d{4})?|\d{4})$/.test(t)),
-  typed=all.map(t=>({MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA'})[t]).filter(Boolean).pop();let out=[];
+  all=q.rest?q.rest.split(' '):[],toks=all.filter(t=>!/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|USA|US|\d{5}(-\d{4})?|\d{4})$/.test(t)),
+  typed=all.map(t=>({MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT'})[t]).filter(Boolean).pop();let out=[];
+  /* "12 Elm St Hartford CT": a last word CT can be Connecticut as well as Court. */
+  const endCT=toks.length>1&&toks[toks.length-1]==='CT',short=endCT?toks.slice(0,-1):null,conn=[];
   for(const [addr,ki] of b.r){
     if(parseInt(addr,10)!==q.num)continue;
     const [path,city,county]=b.k[ki].split('|');
     const st=norm(addr).split(' ').slice(1),hay=[...st,...norm(city).split(' ')];
     if(toks.every(t=>hay.some(h=>h.startsWith(t))))out.push({addr,path,city,county,inStreet:toks.every(t=>st.some(h=>h.startsWith(t)))?0:1});
+    else if(short&&stateOf(path.split('/')[0])==='CT'&&short.every(t=>hay.some(h=>h.startsWith(t))))conn.push({addr,path,city,county,inStreet:short.every(t=>st.some(h=>h.startsWith(t)))?0:1});
   }
+  out.push(...conn);
   /* A typed state ("109 Liberty St Quincy MA") keeps only that state's homes, when it has any. */
   if(typed){const inState=out.filter(o=>stateOf(o.path.split('/')[0])===typed);if(inState.length)out=inState}
   /* A state landing page (?st=ma) lists that state's homes first. */
@@ -888,34 +912,76 @@ function ohSales(you,r){
   const kind=own>=MIN?'own':gap===null?'few':gap>=MIN?'sales':gap>0?'close':'higher';
   return {kind,own,n,gap,verdict:kind==='own'||kind==='sales'?'over':kind==='close'?'some':'fine'};
 }
+/* Connecticut town with new October 1, 2026 values: the owner types the appraised (market) value from the notice,
+   and it is judged against recent sales, the same way an Ohio result is. */
+function ctAsk(you,m,rv){
+  return `<div class="badge some"><span class="dot" aria-hidden="true"></span>New value needed</div>
+   <p class="headline">${esc(m.city)} set new values for October 1, ${rv}</p>
+   <div class="ctask"><p>The public file still shows the old value. Type the new <b>appraised value</b> from your revaluation notice (also called market value, the larger of the two numbers) and we'll compare it with recent sales of similar homes nearby.</p>
+   <form id="ctForm"><input id="ctNew" inputmode="numeric" autocomplete="off" placeholder="For example 385,000" aria-label="New appraised value from your notice"><button type="submit">Compare</button></form>
+   <small id="ctErr" role="status">Nothing you type is stored or sent anywhere.</small></div>`;
+}
+function ctTop(you,r,s,rv){
+  const badge={own:'Take a closer look',sales:'Take a closer look',close:'Close to recent sales',higher:'Sales don\'t point lower',few:'Too few recent sales to tell'}[s.kind];
+  const head={own:'You bought this home for less than the new value',sales:'Recent nearby sales point below the new value',close:'Close to what recent nearby sales suggest',
+    higher:'Recent nearby sales don\'t point to a lower value',few:'Not enough recent sales nearby to judge'}[s.kind];
+  const g=s.kind==='own'?s.own:s.gap,g100=g===null?0:Math.round(g/100)*100,yearly=Math.max(g||0,0)*r.rate;
+  const fig=s.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${s.kind==='own'?'your purchase price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year at a typical Connecticut rate. A rough estimate, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>`;
+  const second=s.kind==='own'?`<div><b>${money(you.price)}</b><span>Your purchase, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:s.kind==='few'?(r.located?`<div><b>${s.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
+  return `<div class="badge ${s.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
+   <div class="nums"><div><b>${money(you.emv)}</b><span>New appraised value you typed<small class="vy">As of Oct 1, ${rv} · <button type="button" class="again" id="ctAgain">change it</button></small></span></div>${second}</div>`;
+}
+function ctWhy(you,r,s,m){
+  const rule=` The ${m.city} Board of Assessment Appeals decides the home's market value as of October 1, 2026, so sales close to that date count most. Prices have moved since the oldest of these sales.`;
+  const sales=`${s.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(r.saleMid*you.sqft/100)*100);
+  if(s.kind==='own')return `Town records show you bought this home in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. A recent open-market purchase is strong evidence.`+rule+' No reduction is promised.';
+  if(s.kind==='sales')return `${sales}. At that rate your home comes to about ${at}, below the new value.`+rule+' Look at the sales yourself before you file. No reduction is promised.';
+  if(s.kind==='close')return `${sales}. At that rate your home comes to about ${at}, close to the new value.`+rule+' An appeal on a gap this small is unlikely to change much.';
+  if(s.kind==='higher')return `${sales}. At that rate your home comes to about ${at}, at or above the new value.`+rule+' An appeal is unlikely to lower it.';
+  return (r.located?`Only ${s.n} similar ${s.n===1?'home':'homes'} near you sold in the last two years, too few to say what sales suggest.`:'We could not place this home on the map, so we can\'t say what nearby sales suggest.')+rule+' A recent appraisal or your own recent purchase would be the evidence to bring.';
+}
 function render(you,r,m){
-  const oh=stateOf(m.path.split('/')[0])==='OH'?ohSales(you,r):null;
+  const ctState=stateOf(m.path.split('/')[0])==='CT',rv=ctState?townRv(m.path):0,rvKey=m.path+'|'+you.pin;
+  $('result').classList.toggle('rv-ask',!!rv&&!ctTyped[rvKey]);$('result').classList.toggle('rv',!!rv&&!!ctTyped[rvKey]);
+  if(rv&&!ctTyped[rvKey]){
+    last=r;lastYou=you;lastHome={...m,addr:you.addr};r.county=m.path.split('/')[0];
+    $('verdict').className='verdict v-some';$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>`+ctAsk(you,m,rv);
+    $('buy').hidden=true;$('teaser').hidden=true;setReminder('CT');setReview(r.county,m.county,m.city,m.path);$('result').style.display='block';
+    $('ctForm').addEventListener('submit',e=>{e.preventDefault();const n=parseInt($('ctNew').value.replace(/[^0-9]/g,''),10);
+      if(!(n>=20000&&n<=50000000)){$('ctErr').textContent='Please type the appraised value from your notice, in dollars.';$('ctNew').focus();return}
+      ctTyped[rvKey]=n;render(you,r,m)});
+    return;
+  }
+  const base=you;
+  if(rv){you={...you,emv:ctTyped[rvKey]};r={...r,yp:you.emv/you.sqft,gap:you.emv-r.typical}}
+  const cts=rv?ohSales(you,r):null;
+  const oh=cts||(stateOf(m.path.split('/')[0])==='OH'?ohSales(you,r):null);
   if(oh){r.auditorVerdict=r.auditorVerdict||r.verdict;r.verdict=oh.verdict}
   last=r;lastYou=you;lastHome={...m,addr:you.addr};r.county=m.path.split('/')[0];
-  const ma=stateOf(r.county)==='MA',ty=townYear(m.path),vw=ma?'assessed':'county';
-  const cty=countyOf(r.county),note=ma?`Values: ${m.city} assessors, from the State of Massachusetts' parcel file. ${ty?`These are fiscal ${ty+1} values, set as of January 1, ${ty}.${ty+1<MA_FY?` Your fiscal ${MA_FY} bill may show a newer value, and that is the one an abatement application is about.`:''}`:''} The yearly tax figure uses a statewide average rate, so treat it as rough.`:[cty.source?`Values: ${cty.source}${cty.value_year?`, ${cty.value_year} assessment`:', year not stated'}${cty.carried_into&&cty.carried_into!==cty.value_year?`. The county made no county-wide change for ${cty.carried_into}, so this value carries into ${cty.carried_into} unless the auditor changed your home`:cty.value_year?` (taxes payable ${cty.value_year+1})`:''}.`:'',cty.size_note||''].join(' ').trim();
+  const ma=stateOf(r.county)==='MA',ty=townYear(m.path),vw=ma?'assessed':ctState?'town':'county';
+  const cty=countyOf(r.county),note=ctState?`Values: ${m.city} assessor, from the State of Connecticut's parcel file, shown as market value (your assessment is 70% of it).${rv?` The similar homes below still show their ${ty||'old'} values, because the file does not hold the new ones yet. Their sale prices are what this result uses.`:ty?` They were set at the October 1, ${ty} revaluation and stay until the next one.`:''} The yearly tax figure uses a typical statewide rate, so treat it as rough.`:ma?`Values: ${m.city} assessors, from the State of Massachusetts' parcel file. ${ty?`These are fiscal ${ty+1} values, set as of January 1, ${ty}.${ty+1<MA_FY?` Your fiscal ${MA_FY} bill may show a newer value, and that is the one an abatement application is about.`:''}`:''} The yearly tax figure uses a statewide average rate, so treat it as rough.`:[cty.source?`Values: ${cty.source}${cty.value_year?`, ${cty.value_year} assessment`:', year not stated'}${cty.carried_into&&cty.carried_into!==cty.value_year?`. The county made no county-wide change for ${cty.carried_into}, so this value carries into ${cty.carried_into} unless the auditor changed your home`:cty.value_year?` (taxes payable ${cty.value_year+1})`:''}.`:'',cty.size_note||''].join(' ').trim();
   $('sizenote').hidden=!note;$('sizenote').textContent=note;
   const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
-   ${oh?ohTop(you,r,oh):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
+   ${cts?ctTop(you,r,cts,rv):oh?ohTop(you,r,oh):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
    <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`Valued higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
    <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>Your ${vw} value${yearTag(r.county,m.path)}</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
   if(!oh)countUp($('verdict').querySelector('.bigfig b'),Math.abs(gap100));
   const higher=Math.round(r.pct*100);
   $('legend').textContent=innerWidth<720?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${vw} value per sq ft.`:r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by ${vw} value per ${ma?'':'finished '}square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by ${vw} value per ${ma?'':'finished '}square foot.`;
-  if(oh)$('why').textContent=ohWhy(you,r,oh);else
+  if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,last,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
   $('why').textContent=r.verdict==='fine'?`Your home is valued at or below most similar homes nearby (higher than ${higher}% of them). An appeal is unlikely to lower it.`
-   :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+(ma?` In Massachusetts, assessments of comparable homes can be used as evidence for an abatement, alongside recent sales, once differences between the homes are accounted for. A higher number isn't proof of an error.`:` That is the kind of comparison the county will look at in a review. A higher number isn't proof of an error.`);
+   :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+(ctState?` Connecticut boards look first at what similar homes sold for around the revaluation date; a comparison of values like this one shows where you stand and can support your case. A higher number isn't proof of an error.`:ma?` In Massachusetts, assessments of comparable homes can be used as evidence for an abatement, alongside recent sales, once differences between the homes are accounted for. A higher number isn't proof of an error.`:` That is the kind of comparison the county will look at in a review. A higher number isn't proof of an error.`);
   const rows=[you,...r.comps];
-  $('comps').classList.remove('all');$('comps').tHead.rows[0].cells[3].textContent=ma?'Assessed value':'County value';
-  $('compNote').textContent=ma?"The closest homes of the same type, about the same size and age. Values are the assessors' values; sales are the last sale in the assessors' records.":"The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.";
+  $('comps').classList.remove('all');$('comps').tHead.rows[0].cells[3].textContent=rv?`${ty||'Old'} value`:ctState?'Market value':ma?'Assessed value':'County value';
+  $('compNote').textContent=ctState?(rv?"The closest homes of the same type, about the same size and age. Their values are the old ones; look at the sale prices and dates.":"The closest homes of the same type, about the same size and age. Values are the town's market values (assessments are 70% of them); sales are the last sale in the assessor's records."):ma?"The closest homes of the same type, about the same size and age. Values are the assessors' values; sales are the last sale in the assessors' records.":"The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.";
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
   const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,st==='MA'?townYear(m.path):FAC.standsFor(countyOf(cs)),m.path);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
-  setReminder(mn?'MN':st==='MA'?'MA':FAC.SELL_IN.includes(cs)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
+  setReminder(mn?'MN':st==='CT'?'CT':st==='MA'?'MA':FAC.SELL_IN.includes(cs)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
   if(offer){const ownBuy=!mn&&FAC.ownSaleGap(you)>=10000;
     $('buyBtn').textContent=`Get my ${FAC.PRICE} packet`;
     $('buyHead').textContent=st==='MA'?'Ask your assessors for a second look, with your numbers ready':'Ask your county for a second look, with your numbers ready';
@@ -977,7 +1043,7 @@ for(const form of document.querySelectorAll('form[data-signup]')){
     const body=new FormData();body.append('fields[email]',email);if(where)body.append('fields[city]',where);body.append('ml-submit','1');body.append('anticsrf','true');
     const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
     try{await fetch(SIGNUP_URL,{method:'POST',body,mode:'no-cors'});
-      note.textContent=kind==='other'?'Thanks. Check your inbox to confirm, and we will write when your county is added.':lastHome&&stateOf(lastHome.path.split('/')[0])==='MA'?'Thanks. Check your inbox to confirm. We will remind you before the February 1 deadline.':lastHome&&stateOf(lastHome.path.split('/')[0])==='OH'?'Thanks. Check your inbox to confirm. We will write when the Ohio packet is ready, and before the March 31 deadline.':'Thanks. Check your inbox to confirm, and we will remind you in March.';input.value=''}
+      note.textContent=kind==='other'?'Thanks. Check your inbox to confirm, and we will write when your county is added.':lastHome&&stateOf(lastHome.path.split('/')[0])==='CT'?'Thanks. Check your inbox to confirm. We will remind you before the February 20 deadline.':lastHome&&stateOf(lastHome.path.split('/')[0])==='MA'?'Thanks. Check your inbox to confirm. We will remind you before the February 1 deadline.':lastHome&&stateOf(lastHome.path.split('/')[0])==='OH'?'Thanks. Check your inbox to confirm. We will write when the Ohio packet is ready, and before the March 31 deadline.':'Thanks. Check your inbox to confirm, and we will remind you in March.';input.value=''}
     catch{note.textContent='That did not go through. Please try again in a minute.'}
     finally{btn.disabled=false;btn.textContent=label}
   });
@@ -1005,7 +1071,12 @@ if(LAND.get('st')==='ma'){
   $('lede').textContent='See how your assessed value compares with similar homes nearby. Free, no sign-up. Abatement applications are due February 1, 2027 in most cities and towns.';
   setReminder('MA');
 }
-loadIndex().then(()=>{const c=LAND.get('st')==='ma'&&!location.hash&&index&&index.counties.find(c=>c.state==='MA');if(c)setSteps(c.slug);return fromHash()});
+if(LAND.get('st')==='ct'){
+  $('eyebrow').textContent='For Connecticut homeowners';
+  $('lede').textContent='See how your home\'s value compares with similar homes and recent sales nearby. Free, no sign-up. Appeals to your town\'s Board of Assessment Appeals are due February 20, 2027.';
+  setReminder('CT');
+}
+loadIndex().then(()=>{const want=LAND.get('st')==='ma'?'MA':LAND.get('st')==='ct'?'CT':'',c=want&&!location.hash&&index&&index.counties.find(c=>c.state===want);if(c)setSteps(c.slug);return fromHash()});
 }
 </script>
 </body>
