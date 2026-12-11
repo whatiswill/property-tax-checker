@@ -68,12 +68,12 @@ const ownSaleGap=you=>you.price>0&&you.sale&&you.sale>=OH_OWN_SINCE?you.emv-you.
    it because the county made no county-wide change that year (carried_into). Pass standsFor(county) as valueYear. */
 const OH_TAX_YEAR=2026;
 const standsFor=c=>c?c.carried_into||c.value_year||0:0;
-/* Massachusetts: one switch for the state (MA_SELLING), off until Will has seen the sample packet. The packet is for
+/* Massachusetts: one switch for the state (MA_SELLING). Will switched it on December 10, 2026. The packet is for
    the fiscal MA_FY abatement season (applications due February 1, 2027 in most towns), so it is offered only in towns
    whose data already holds fiscal MA_FY values (valueYear = MA_FY - 1, the January 1 assessment date). Assessments of
    comparable homes are usable evidence in Massachusetts, alongside sales, so the offer shows when the home stands
    well above similar homes' assessments, or when the owner's own purchase or nearby sales point at least MA_MIN_GAP lower. */
-const MA_SELLING=false,MA_FY=2027,MA_MIN_GAP=10000;
+const MA_SELLING=true,MA_FY=2027,MA_MIN_GAP=10000;
 const sellsMA=(r,you,valueYear)=>MA_SELLING&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
 const sells=(countySlug,state,r,you,valueYear)=>!!r&&(state==='MA'?sellsMA(r,you,valueYear):state==='OH'
   ?SELL_IN.includes(countySlug)&&valueYear===OH_TAX_YEAR&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)

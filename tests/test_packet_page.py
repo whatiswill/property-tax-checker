@@ -83,9 +83,10 @@ def test_packet_quotes_our_value_only_when_the_years_match():
     assert "FAC.standsFor(countyOf(cs))" in (SITE / "index.html").read_text()
 
 
-def test_massachusetts_packet_is_off_and_keeps_to_the_abatement_rules():
+def test_massachusetts_packet_sells_only_fiscal_2027_towns_and_keeps_to_the_abatement_rules():
     compare = (ROOT / "site" / "compare.js").read_text()
-    assert "MA_SELLING=false" in compare  # flip only when Will says go
+    assert "MA_SELLING=true" in compare  # Will switched Massachusetts on, December 10, 2026
+    assert "MA_SELLING&&valueYear===MA_FY-1&&" in compare  # never where the data is an older fiscal year
     app = (ROOT / "server" / "packet_app.js").read_text()
     for needed in ("State Tax Form 128", "February 1, 2027", "cannot extend or waive", "three months", "Appellate Tax Board",
                    "not an opinion of what your home is worth", "It is not the form and cannot be filed",
