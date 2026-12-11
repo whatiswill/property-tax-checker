@@ -29,27 +29,27 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.05,
+   "SALE_VALUE": 0.07,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 59025,
-  "pay_year": 2027,
-  "rows": 59064,
+  "homes": 60427,
+  "pay_year": 2026,
+  "rows": 60468,
   "source": "Alachua County Property Appraiser, via the Florida Department of Revenue's tax roll file",
   "useclass_top": [
    [
     "Res single family",
-    59037
+    59739
    ],
    [
     "Res condo",
-    27
+    729
    ]
   ],
   "value_year": 2026,
-  "with_sale": 0.046,
+  "with_sale": 0.066,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -164,6 +164,33 @@
   ],
   "with_sale": 0.796,
   "with_size": 0.999
+ },
+ "baker-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.04,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 4949,
+  "pay_year": 2026,
+  "rows": 4953,
+  "source": "Baker County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    4953
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.043,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "barnstable-ma": {
   "filled": {
@@ -313,6 +340,37 @@
   "with_sale": 0.572,
   "with_size": 0.983
  },
+ "bradford-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.06,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 5827,
+  "pay_year": 2026,
+  "rows": 5837,
+  "source": "Bradford County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    5819
+   ],
+   [
+    "Res condo",
+    18
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.057,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
  "brevard-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -435,6 +493,33 @@
   "with_size": 0.797,
   "year_basis": "Stated in the county's file."
  },
+ "calhoun-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.04,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 2426,
+  "pay_year": 2026,
+  "rows": 2512,
+  "source": "Calhoun County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    2512
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.042,
+  "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
  "carroll-oh": {
   "carried_into": 2026,
   "filled": {
@@ -519,6 +604,37 @@
   ],
   "with_sale": 0.898,
   "with_size": 0.965
+ },
+ "charlotte-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.11,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 106787,
+  "pay_year": 2026,
+  "rows": 106994,
+  "source": "Charlotte County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    92661
+   ],
+   [
+    "Res condo",
+    14333
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.115,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "citrus-fl": {
   "filled": {
@@ -1188,6 +1304,37 @@
   "with_size": 0.998,
   "year_basis": "Stated in the county's file."
  },
+ "escambia-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.07,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 115517,
+  "pay_year": 2026,
+  "rows": 115863,
+  "source": "Escambia County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    107092
+   ],
+   [
+    "Res condo",
+    8771
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.073,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
  "essex-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1308,12 +1455,65 @@
   "year_basis": "Stated in the county's file."
  },
  "fort-bend-tx": {
-  "filled": {},
-  "homes": 0,
-  "rows": 0,
-  "useclass_top": [],
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 283471,
+  "pay_year": 2026,
+  "rows": 283559,
+  "source": "Fort Bend Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    282374
+   ],
+   [
+    "Res condo",
+    1185
+   ]
+  ],
+  "value_year": 2026,
   "with_sale": 0.0,
-  "with_size": 0.0
+  "with_size": 0.995,
+  "year_basis": "Stated in the county's file."
+ },
+ "franklin-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.07,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.99
+  },
+  "homes": 6805,
+  "pay_year": 2026,
+  "rows": 6810,
+  "source": "Franklin County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    6562
+   ],
+   [
+    "Res condo",
+    248
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.072,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
  },
  "franklin-ma": {
   "filled": {
@@ -1603,6 +1803,33 @@
   "with_size": 0.997,
   "year_basis": "Stated in the county's file."
  },
+ "hamilton-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.05,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.73,
+   "ZIP": 1.0
+  },
+  "homes": 1982,
+  "pay_year": 2026,
+  "rows": 2007,
+  "source": "Hamilton County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    2007
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.052,
+  "with_size": 0.741,
+  "year_basis": "Stated in the county's file."
+ },
  "hamilton-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1777,6 +2004,37 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "hendry-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 0.96,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.09,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 9120,
+  "pay_year": 2026,
+  "rows": 9128,
+  "source": "Hendry County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    8998
+   ],
+   [
+    "Res condo",
+    130
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.086,
+  "with_size": 0.965,
   "year_basis": "Stated in the county's file."
  },
  "hennepin": {
@@ -2057,6 +2315,60 @@
   "with_sale": 0.755,
   "with_size": 0.881
  },
+ "jackson-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.05,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 9966,
+  "pay_year": 2026,
+  "rows": 10078,
+  "source": "Jackson County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    10078
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.05,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "jefferson-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.06,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 2805,
+  "pay_year": 2026,
+  "rows": 2828,
+  "source": "Jefferson County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    2828
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.065,
+  "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
  "knox-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -2206,6 +2518,64 @@
   "value_year": 2026,
   "with_sale": 0.069,
   "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "levy-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.08,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.55
+  },
+  "homes": 8521,
+  "pay_year": 2026,
+  "rows": 8553,
+  "source": "Levy County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    8315
+   ],
+   [
+    "Res condo",
+    238
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.084,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
+ "liberty-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 0.99,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.03,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.99,
+   "ZIP": 0.99
+  },
+  "homes": 1253,
+  "pay_year": 2026,
+  "rows": 1326,
+  "source": "Liberty County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    1326
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.034,
+  "with_size": 0.996,
   "year_basis": "Stated in the county's file."
  },
  "licking-oh": {
@@ -2508,6 +2878,37 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "miami-dade-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.05,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 771749,
+  "pay_year": 2026,
+  "rows": 772374,
+  "source": "Miami-Dade County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res condo",
+    389214
+   ],
+   [
+    "Res single family",
+    383160
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.052,
+  "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
  "middlesex-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -2693,6 +3094,37 @@
   ],
   "with_sale": 0.654,
   "with_size": 0.993
+ },
+ "okaloosa-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.08,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 84157,
+  "pay_year": 2026,
+  "rows": 84493,
+  "source": "Okaloosa County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    71162
+   ],
+   [
+    "Res condo",
+    13331
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.08,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "okeechobee-fl": {
   "filled": {
@@ -2889,6 +3321,37 @@
   "value_year": 2026,
   "with_sale": 0.075,
   "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
+ "pasco-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.1,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 208815,
+  "pay_year": 2026,
+  "rows": 208918,
+  "source": "Pasco County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    204437
+   ],
+   [
+    "Res condo",
+    4481
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.102,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "pinellas-fl": {
@@ -3766,6 +4229,37 @@
   "with_size": 0.998,
   "year_basis": "Stated in the county's file."
  },
+ "taylor-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.05,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 4825,
+  "pay_year": 2026,
+  "rows": 4914,
+  "source": "Taylor County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    4913
+   ],
+   [
+    "Res condo",
+    1
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.053,
+  "with_size": 0.987,
+  "year_basis": "Stated in the county's file."
+ },
  "travis-tx": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4061,6 +4555,33 @@
   "value_year": 2026,
   "with_sale": 0.892,
   "with_size": 0.97,
+  "year_basis": "Stated in the county's file."
+ },
+ "washington-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.08,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 5353,
+  "pay_year": 2026,
+  "rows": 5370,
+  "source": "Washington County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    5370
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.083,
+  "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
  "wayne-oh": {

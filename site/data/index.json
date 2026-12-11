@@ -113,57 +113,57 @@
     {
      "name": "Alachua",
      "file": "alachua.json",
-     "homes": 4392
+     "homes": 4409
     },
     {
      "name": "Archer",
      "file": "archer.json",
-     "homes": 1151
+     "homes": 1124
     },
     {
      "name": "Brooker",
      "file": "brooker.json",
-     "homes": 57
+     "homes": 61
     },
     {
      "name": "Earleton",
      "file": "earleton.json",
-     "homes": 152
+     "homes": 137
     },
     {
      "name": "Gainesville (32601)",
      "file": "gainesville-32601.json",
-     "homes": 2703
+     "homes": 2774
     },
     {
      "name": "Gainesville (32603)",
      "file": "gainesville-32603.json",
-     "homes": 512
+     "homes": 519
     },
     {
      "name": "Gainesville (32605)",
      "file": "gainesville-32605.json",
-     "homes": 8809
+     "homes": 8951
     },
     {
      "name": "Gainesville (32606)",
      "file": "gainesville-32606.json",
-     "homes": 6087
+     "homes": 6326
     },
     {
      "name": "Gainesville (32607)",
      "file": "gainesville-32607.json",
-     "homes": 5260
+     "homes": 5578
     },
     {
      "name": "Gainesville (32608)",
      "file": "gainesville-32608.json",
-     "homes": 7809
+     "homes": 8375
     },
     {
      "name": "Gainesville (32609)",
      "file": "gainesville-32609.json",
-     "homes": 3737
+     "homes": 3755
     },
     {
      "name": "Gainesville (32641)",
@@ -173,22 +173,22 @@
     {
      "name": "Gainesville (32653)",
      "file": "gainesville-32653.json",
-     "homes": 4895
+     "homes": 4985
     },
     {
      "name": "Hawthorne",
      "file": "hawthorne.json",
-     "homes": 1208
+     "homes": 1204
     },
     {
      "name": "High Springs",
      "file": "high-springs.json",
-     "homes": 2785
+     "homes": 2780
     },
     {
      "name": "La Crosse",
      "file": "la-crosse.json",
-     "homes": 36
+     "homes": 32
     },
     {
      "name": "Melrose",
@@ -198,22 +198,22 @@
     {
      "name": "Micanopy",
      "file": "micanopy.json",
-     "homes": 674
+     "homes": 673
     },
     {
      "name": "Newberry",
      "file": "newberry.json",
-     "homes": 4183
+     "homes": 4150
     },
     {
      "name": "Waldo",
      "file": "waldo.json",
-     "homes": 440
+     "homes": 455
     }
    ],
-   "homes": 59025,
+   "homes": 60427,
    "with_size": 1.0,
-   "with_sale": 0.046,
+   "with_sale": 0.066,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -721,6 +721,50 @@
    "source": "Athens County Auditor"
   },
   {
+   "name": "Baker",
+   "slug": "baker-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Baxter",
+     "file": "baxter.json",
+     "homes": 1
+    },
+    {
+     "name": "Glen St Mary",
+     "file": "glen-st-mary.json",
+     "homes": 1167
+    },
+    {
+     "name": "Macclenny",
+     "file": "macclenny.json",
+     "homes": 3311
+    },
+    {
+     "name": "Olustee",
+     "file": "olustee.json",
+     "homes": 58
+    },
+    {
+     "name": "Sanderson",
+     "file": "sanderson.json",
+     "homes": 408
+    },
+    {
+     "name": "Taylor",
+     "file": "taylor.json",
+     "homes": 1
+    }
+   ],
+   "homes": 4949,
+   "with_size": 0.999,
+   "with_sale": 0.043,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Baker County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Barnstable",
    "slug": "barnstable-ma",
    "state": "MA",
@@ -1181,6 +1225,60 @@
    "except": [
     "Mount Washington"
    ]
+  },
+  {
+   "name": "Bradford",
+   "slug": "bradford-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Brooker",
+     "file": "brooker.json",
+     "homes": 222
+    },
+    {
+     "name": "Hampton",
+     "file": "hampton.json",
+     "homes": 394
+    },
+    {
+     "name": "Keystone Heights",
+     "file": "keystone-heights.json",
+     "homes": 684
+    },
+    {
+     "name": "Lake Butler",
+     "file": "lake-butler.json",
+     "homes": 57
+    },
+    {
+     "name": "Lawtey",
+     "file": "lawtey.json",
+     "homes": 573
+    },
+    {
+     "name": "Melrose",
+     "file": "melrose.json",
+     "homes": 522
+    },
+    {
+     "name": "Starke",
+     "file": "starke.json",
+     "homes": 3368
+    },
+    {
+     "name": "Waldo",
+     "file": "waldo.json",
+     "homes": 1
+    }
+   ],
+   "homes": 5827,
+   "with_size": 0.999,
+   "with_sale": 0.057,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Bradford County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Brevard",
@@ -1849,6 +1947,60 @@
    "source": "Brown County Auditor"
   },
   {
+   "name": "Calhoun",
+   "slug": "calhoun-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Alford",
+     "file": "alford.json",
+     "homes": 1
+    },
+    {
+     "name": "Altha",
+     "file": "altha.json",
+     "homes": 746
+    },
+    {
+     "name": "Blountstown",
+     "file": "blountstown.json",
+     "homes": 1345
+    },
+    {
+     "name": "Clarksville",
+     "file": "clarksville.json",
+     "homes": 155
+    },
+    {
+     "name": "Fountain",
+     "file": "fountain.json",
+     "homes": 31
+    },
+    {
+     "name": "Grand Ridge",
+     "file": "grand-ridge.json",
+     "homes": 16
+    },
+    {
+     "name": "Kinard",
+     "file": "kinard.json",
+     "homes": 107
+    },
+    {
+     "name": "Youngstown",
+     "file": "youngstown.json",
+     "homes": 17
+    }
+   ],
+   "homes": 2426,
+   "with_size": 0.997,
+   "with_sale": 0.042,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Calhoun County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Carroll",
    "slug": "carroll-oh",
    "state": "OH",
@@ -2138,6 +2290,90 @@
    "with_size": 0.965,
    "with_sale": 0.898,
    "source": "Carver County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "Charlotte",
+   "slug": "charlotte-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Arcadia",
+     "file": "arcadia.json",
+     "homes": 20
+    },
+    {
+     "name": "Boca Grande",
+     "file": "boca-grande.json",
+     "homes": 704
+    },
+    {
+     "name": "Englewood",
+     "file": "englewood.json",
+     "homes": 10505
+    },
+    {
+     "name": "Fort Myers",
+     "file": "fort-myers.json",
+     "homes": 40
+    },
+    {
+     "name": "Placida",
+     "file": "placida.json",
+     "homes": 2674
+    },
+    {
+     "name": "Port Charlotte (33948)",
+     "file": "port-charlotte-33948.json",
+     "homes": 9183
+    },
+    {
+     "name": "Port Charlotte (33952)",
+     "file": "port-charlotte-33952.json",
+     "homes": 15575
+    },
+    {
+     "name": "Port Charlotte (33953)",
+     "file": "port-charlotte-33953.json",
+     "homes": 5764
+    },
+    {
+     "name": "Port Charlotte (33954)",
+     "file": "port-charlotte-33954.json",
+     "homes": 5293
+    },
+    {
+     "name": "Port Charlotte (33980)",
+     "file": "port-charlotte-33980.json",
+     "homes": 5387
+    },
+    {
+     "name": "Port Charlotte (33981)",
+     "file": "port-charlotte-33981.json",
+     "homes": 9422
+    },
+    {
+     "name": "Port Charlotte (33983)",
+     "file": "port-charlotte-33983.json",
+     "homes": 93
+    },
+    {
+     "name": "Punta Gorda",
+     "file": "punta-gorda.json",
+     "homes": 34641
+    },
+    {
+     "name": "Rotonda West",
+     "file": "rotonda-west.json",
+     "homes": 7474
+    }
+   ],
+   "homes": 106787,
+   "with_size": 1.0,
+   "with_sale": 0.115,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Charlotte County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Citrus",
@@ -5522,6 +5758,95 @@
    "source": "Erie County Auditor"
   },
   {
+   "name": "Escambia",
+   "slug": "escambia-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Cantonment",
+     "file": "cantonment.json",
+     "homes": 12004
+    },
+    {
+     "name": "Century",
+     "file": "century.json",
+     "homes": 1136
+    },
+    {
+     "name": "Mc David",
+     "file": "mc-david.json",
+     "homes": 793
+    },
+    {
+     "name": "Molino",
+     "file": "molino.json",
+     "homes": 1444
+    },
+    {
+     "name": "Pensacola (32501)",
+     "file": "pensacola-32501.json",
+     "homes": 3594
+    },
+    {
+     "name": "Pensacola (32502)",
+     "file": "pensacola-32502.json",
+     "homes": 2067
+    },
+    {
+     "name": "Pensacola (32503)",
+     "file": "pensacola-32503.json",
+     "homes": 11373
+    },
+    {
+     "name": "Pensacola (32504)",
+     "file": "pensacola-32504.json",
+     "homes": 8586
+    },
+    {
+     "name": "Pensacola (32505)",
+     "file": "pensacola-32505.json",
+     "homes": 8632
+    },
+    {
+     "name": "Pensacola (32506)",
+     "file": "pensacola-32506.json",
+     "homes": 12090
+    },
+    {
+     "name": "Pensacola (32507)",
+     "file": "pensacola-32507.json",
+     "homes": 15694
+    },
+    {
+     "name": "Pensacola (32514)",
+     "file": "pensacola-32514.json",
+     "homes": 11684
+    },
+    {
+     "name": "Pensacola (32526)",
+     "file": "pensacola-32526.json",
+     "homes": 17001
+    },
+    {
+     "name": "Pensacola (32534)",
+     "file": "pensacola-32534.json",
+     "homes": 5627
+    },
+    {
+     "name": "Pensacola Beach",
+     "file": "pensacola-beach.json",
+     "homes": 3712
+    }
+   ],
+   "homes": 115517,
+   "with_size": 0.999,
+   "with_sale": 0.073,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Escambia County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Essex",
    "slug": "essex-ma",
    "state": "MA",
@@ -5961,6 +6286,1634 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Flagler County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Fort Bend",
+   "slug": "fort-bend-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Arcola",
+     "file": "arcola.json",
+     "homes": 375
+    },
+    {
+     "name": "Beasley",
+     "file": "beasley.json",
+     "homes": 1167
+    },
+    {
+     "name": "Bellaire",
+     "file": "bellaire.json",
+     "homes": 1
+    },
+    {
+     "name": "Boling",
+     "file": "boling.json",
+     "homes": 6
+    },
+    {
+     "name": "Booth",
+     "file": "booth.json",
+     "homes": 3
+    },
+    {
+     "name": "Brookshire",
+     "file": "brookshire.json",
+     "homes": 2810
+    },
+    {
+     "name": "Canyon Lake",
+     "file": "canyon-lake.json",
+     "homes": 1
+    },
+    {
+     "name": "Cypress",
+     "file": "cypress.json",
+     "homes": 1
+    },
+    {
+     "name": "Dallas",
+     "file": "dallas.json",
+     "homes": 1
+    },
+    {
+     "name": "Damon",
+     "file": "damon.json",
+     "homes": 298
+    },
+    {
+     "name": "East Bernard",
+     "file": "east-bernard.json",
+     "homes": 110
+    },
+    {
+     "name": "Fresno",
+     "file": "fresno.json",
+     "homes": 8207
+    },
+    {
+     "name": "Fulshear",
+     "file": "fulshear.json",
+     "homes": 15879
+    },
+    {
+     "name": "Guy",
+     "file": "guy.json",
+     "homes": 179
+    },
+    {
+     "name": "Houston",
+     "file": "houston.json",
+     "homes": 14555
+    },
+    {
+     "name": "Katy (77423)",
+     "file": "katy-77423.json",
+     "homes": 17
+    },
+    {
+     "name": "Katy (77450)",
+     "file": "katy-77450.json",
+     "homes": 6122
+    },
+    {
+     "name": "Katy (77493)",
+     "file": "katy-77493.json",
+     "homes": 46
+    },
+    {
+     "name": "Katy (77494)",
+     "file": "katy-77494.json",
+     "homes": 35593
+    },
+    {
+     "name": "Kendleton",
+     "file": "kendleton.json",
+     "homes": 208
+    },
+    {
+     "name": "League City",
+     "file": "league-city.json",
+     "homes": 1
+    },
+    {
+     "name": "Meadows Place",
+     "file": "meadows-place.json",
+     "homes": 1611
+    },
+    {
+     "name": "Missoui City",
+     "file": "missoui-city.json",
+     "homes": 1
+    },
+    {
+     "name": "Missour City",
+     "file": "missour-city.json",
+     "homes": 37
+    },
+    {
+     "name": "Missouri",
+     "file": "missouri.json",
+     "homes": 5
+    },
+    {
+     "name": "Missouri City (77456)",
+     "file": "missouri-city-77456.json",
+     "homes": 28
+    },
+    {
+     "name": "Missouri City (77459)",
+     "file": "missouri-city-77459.json",
+     "homes": 30192
+    },
+    {
+     "name": "Missouri City (77489)",
+     "file": "missouri-city-77489.json",
+     "homes": 12221
+    },
+    {
+     "name": "Missourii City",
+     "file": "missourii-city.json",
+     "homes": 31
+    },
+    {
+     "name": "Needville",
+     "file": "needville.json",
+     "homes": 3442
+    },
+    {
+     "name": "Orchard",
+     "file": "orchard.json",
+     "homes": 194
+    },
+    {
+     "name": "Pearland",
+     "file": "pearland.json",
+     "homes": 2470
+    },
+    {
+     "name": "Pleak",
+     "file": "pleak.json",
+     "homes": 3
+    },
+    {
+     "name": "Richmnd",
+     "file": "richmnd.json",
+     "homes": 30
+    },
+    {
+     "name": "Richmond (77406)",
+     "file": "richmond-77406.json",
+     "homes": 23542
+    },
+    {
+     "name": "Richmond (77407)",
+     "file": "richmond-77407.json",
+     "homes": 23760
+    },
+    {
+     "name": "Richmond (77469)",
+     "file": "richmond-77469.json",
+     "homes": 15687
+    },
+    {
+     "name": "Rosebnerg",
+     "file": "rosebnerg.json",
+     "homes": 6
+    },
+    {
+     "name": "Rosenberg",
+     "file": "rosenberg.json",
+     "homes": 20035
+    },
+    {
+     "name": "Rosharon",
+     "file": "rosharon.json",
+     "homes": 5305
+    },
+    {
+     "name": "Rowlett",
+     "file": "rowlett.json",
+     "homes": 1
+    },
+    {
+     "name": "Simonton",
+     "file": "simonton.json",
+     "homes": 201
+    },
+    {
+     "name": "Stafford",
+     "file": "stafford.json",
+     "homes": 4277
+    },
+    {
+     "name": "Sugar Land (77459)",
+     "file": "sugar-land-77459.json",
+     "homes": 54
+    },
+    {
+     "name": "Sugar Land (77478)",
+     "file": "sugar-land-77478.json",
+     "homes": 8656
+    },
+    {
+     "name": "Sugar Land (77479)",
+     "file": "sugar-land-77479.json",
+     "homes": 28780
+    },
+    {
+     "name": "Sugar Land (77498)",
+     "file": "sugar-land-77498.json",
+     "homes": 13958
+    },
+    {
+     "name": "Sugar Land Tax",
+     "file": "sugar-land-tax.json",
+     "homes": 1
+    },
+    {
+     "name": "Sugarland",
+     "file": "sugarland.json",
+     "homes": 4
+    },
+    {
+     "name": "Thomphsons",
+     "file": "thomphsons.json",
+     "homes": 1
+    },
+    {
+     "name": "Thompson",
+     "file": "thompson.json",
+     "homes": 14
+    },
+    {
+     "name": "Thompsons",
+     "file": "thompsons.json",
+     "homes": 19
+    },
+    {
+     "name": "Wallis",
+     "file": "wallis.json",
+     "homes": 367
+    },
+    {
+     "name": "Weston Lakes",
+     "file": "weston-lakes.json",
+     "homes": 1618
+    }
+   ],
+   "homes": 283471,
+   "with_size": 0.995,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Fort Bend Central Appraisal District"
+  },
+  {
+   "name": "Franklin",
+   "slug": "franklin-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "#5",
+     "file": "5.json",
+     "homes": 1
+    },
+    {
+     "name": "(Beachwood Dr) \"Capsized\"",
+     "file": "beachwood-dr-capsized.json",
+     "homes": 1
+    },
+    {
+     "name": "(Beachwood Drive)",
+     "file": "beachwood-drive.json",
+     "homes": 5
+    },
+    {
+     "name": "(Breezeway Apts)",
+     "file": "breezeway-apts.json",
+     "homes": 1
+    },
+    {
+     "name": "(Dolphin Drive)",
+     "file": "dolphin-drive.json",
+     "homes": 15
+    },
+    {
+     "name": "(Gulfshore Blvd)",
+     "file": "gulfshore-blvd.json",
+     "homes": 1
+    },
+    {
+     "name": "(Hammock Lane)",
+     "file": "hammock-lane.json",
+     "homes": 2
+    },
+    {
+     "name": "(Heaven Sent)",
+     "file": "heaven-sent.json",
+     "homes": 1
+    },
+    {
+     "name": "(Pink House)",
+     "file": "pink-house.json",
+     "homes": 1
+    },
+    {
+     "name": "(Reelaxation)",
+     "file": "reelaxation.json",
+     "homes": 1
+    },
+    {
+     "name": "(Suzie St)",
+     "file": "suzie-st.json",
+     "homes": 1
+    },
+    {
+     "name": "(Three Rivers Rd)",
+     "file": "three-rivers-rd.json",
+     "homes": 2
+    },
+    {
+     "name": "(Twisted Pine Drive)",
+     "file": "twisted-pine-drive.json",
+     "homes": 11
+    },
+    {
+     "name": "1 Beachin Place",
+     "file": "1-beachin-place.json",
+     "homes": 1
+    },
+    {
+     "name": "A Blessing To Sea",
+     "file": "a-blessing-to-sea.json",
+     "homes": 1
+    },
+    {
+     "name": "A Fishin Inn",
+     "file": "a-fishin-inn.json",
+     "homes": 1
+    },
+    {
+     "name": "A Loan By The Sea",
+     "file": "a-loan-by-the-sea.json",
+     "homes": 1
+    },
+    {
+     "name": "Above The Wave",
+     "file": "above-the-wave.json",
+     "homes": 1
+    },
+    {
+     "name": "Absolutely Paradise",
+     "file": "absolutely-paradise.json",
+     "homes": 1
+    },
+    {
+     "name": "Ac Mo Na Be",
+     "file": "ac-mo-na-be.json",
+     "homes": 1
+    },
+    {
+     "name": "Acacia Sunrise",
+     "file": "acacia-sunrise.json",
+     "homes": 1
+    },
+    {
+     "name": "Alligator",
+     "file": "alligator.json",
+     "homes": 1
+    },
+    {
+     "name": "Alligator Drive",
+     "file": "alligator-drive.json",
+     "homes": 1
+    },
+    {
+     "name": "Alligator Point",
+     "file": "alligator-point.json",
+     "homes": 442
+    },
+    {
+     "name": "Ambassador",
+     "file": "ambassador.json",
+     "homes": 1
+    },
+    {
+     "name": "Ambitions At Bay",
+     "file": "ambitions-at-bay.json",
+     "homes": 1
+    },
+    {
+     "name": "Annies View",
+     "file": "annies-view.json",
+     "homes": 1
+    },
+    {
+     "name": "Another World",
+     "file": "another-world.json",
+     "homes": 1
+    },
+    {
+     "name": "Apalach (Tract 4)",
+     "file": "apalach-tract-4.json",
+     "homes": 1
+    },
+    {
+     "name": "Apalachicola",
+     "file": "apalachicola.json",
+     "homes": 1368
+    },
+    {
+     "name": "Apalachicola (Southlands)",
+     "file": "apalachicola-southlands.json",
+     "homes": 2
+    },
+    {
+     "name": "Arabella'S Dream",
+     "file": "arabella-s-dream.json",
+     "homes": 1
+    },
+    {
+     "name": "As Good As It Gets",
+     "file": "as-good-as-it-gets.json",
+     "homes": 1
+    },
+    {
+     "name": "Barefoot Bungalow",
+     "file": "barefoot-bungalow.json",
+     "homes": 1
+    },
+    {
+     "name": "Bayscape",
+     "file": "bayscape.json",
+     "homes": 1
+    },
+    {
+     "name": "Beach Haven",
+     "file": "beach-haven.json",
+     "homes": 1
+    },
+    {
+     "name": "Beach Palace",
+     "file": "beach-palace.json",
+     "homes": 1
+    },
+    {
+     "name": "Beach Trader",
+     "file": "beach-trader.json",
+     "homes": 1
+    },
+    {
+     "name": "Beachwood",
+     "file": "beachwood.json",
+     "homes": 1
+    },
+    {
+     "name": "Beachwood Drive",
+     "file": "beachwood-drive.json",
+     "homes": 1
+    },
+    {
+     "name": "Best Ever",
+     "file": "best-ever.json",
+     "homes": 1
+    },
+    {
+     "name": "Blue Heron Cottage",
+     "file": "blue-heron-cottage.json",
+     "homes": 1
+    },
+    {
+     "name": "Boardwalk",
+     "file": "boardwalk.json",
+     "homes": 1
+    },
+    {
+     "name": "Brief Recess",
+     "file": "brief-recess.json",
+     "homes": 1
+    },
+    {
+     "name": "Broadwing",
+     "file": "broadwing.json",
+     "homes": 1
+    },
+    {
+     "name": "Buena Vista",
+     "file": "buena-vista.json",
+     "homes": 1
+    },
+    {
+     "name": "Butterfly Blue",
+     "file": "butterfly-blue.json",
+     "homes": 1
+    },
+    {
+     "name": "Buy Place",
+     "file": "buy-place.json",
+     "homes": 1
+    },
+    {
+     "name": "Calypso",
+     "file": "calypso.json",
+     "homes": 1
+    },
+    {
+     "name": "Cara Bay Estates",
+     "file": "cara-bay-estates.json",
+     "homes": 1
+    },
+    {
+     "name": "Carrabelle",
+     "file": "carrabelle.json",
+     "homes": 637
+    },
+    {
+     "name": "Carrabelle (Barrel Hse)",
+     "file": "carrabelle-barrel-hse.json",
+     "homes": 1
+    },
+    {
+     "name": "Carrabelle Bch",
+     "file": "carrabelle-bch.json",
+     "homes": 34
+    },
+    {
+     "name": "Carrabelle Beach",
+     "file": "carrabelle-beach.json",
+     "homes": 7
+    },
+    {
+     "name": "Carrabelle Hotel",
+     "file": "carrabelle-hotel.json",
+     "homes": 1
+    },
+    {
+     "name": "Carrbelle Beach",
+     "file": "carrbelle-beach.json",
+     "homes": 1
+    },
+    {
+     "name": "Casamar",
+     "file": "casamar.json",
+     "homes": 1
+    },
+    {
+     "name": "Cast Away",
+     "file": "cast-away.json",
+     "homes": 1
+    },
+    {
+     "name": "Cat'Sle",
+     "file": "cat-sle.json",
+     "homes": 1
+    },
+    {
+     "name": "Catch The Wave",
+     "file": "catch-the-wave.json",
+     "homes": 1
+    },
+    {
+     "name": "Close To Heaven",
+     "file": "close-to-heaven.json",
+     "homes": 1
+    },
+    {
+     "name": "Coast Guard",
+     "file": "coast-guard.json",
+     "homes": 1
+    },
+    {
+     "name": "Coastal Cottage",
+     "file": "coastal-cottage.json",
+     "homes": 1
+    },
+    {
+     "name": "Coastal Landing",
+     "file": "coastal-landing.json",
+     "homes": 1
+    },
+    {
+     "name": "Cool Breezes",
+     "file": "cool-breezes.json",
+     "homes": 1
+    },
+    {
+     "name": "Coral Cottage",
+     "file": "coral-cottage.json",
+     "homes": 1
+    },
+    {
+     "name": "Cottage In The Trees",
+     "file": "cottage-in-the-trees.json",
+     "homes": 1
+    },
+    {
+     "name": "Crabtrack",
+     "file": "crabtrack.json",
+     "homes": 1
+    },
+    {
+     "name": "Diamond Beach",
+     "file": "diamond-beach.json",
+     "homes": 1
+    },
+    {
+     "name": "Dog Island",
+     "file": "dog-island.json",
+     "homes": 52
+    },
+    {
+     "name": "Dolphin Alley",
+     "file": "dolphin-alley.json",
+     "homes": 1
+    },
+    {
+     "name": "Dolphin Dance",
+     "file": "dolphin-dance.json",
+     "homes": 1
+    },
+    {
+     "name": "Dolphin Watch",
+     "file": "dolphin-watch.json",
+     "homes": 1
+    },
+    {
+     "name": "Doo Wop Villa",
+     "file": "doo-wop-villa.json",
+     "homes": 1
+    },
+    {
+     "name": "Draggin Tail Inn I And Ii",
+     "file": "draggin-tail-inn-i-and-ii.json",
+     "homes": 1
+    },
+    {
+     "name": "E Hwy 98 Lv",
+     "file": "e-hwy-98-lv.json",
+     "homes": 1
+    },
+    {
+     "name": "Eagles Landing",
+     "file": "eagles-landing.json",
+     "homes": 1
+    },
+    {
+     "name": "Eagles Watch",
+     "file": "eagles-watch.json",
+     "homes": 1
+    },
+    {
+     "name": "Eastpoint",
+     "file": "eastpoint.json",
+     "homes": 530
+    },
+    {
+     "name": "Eastpoint, Fl",
+     "file": "eastpoint-fl.json",
+     "homes": 2
+    },
+    {
+     "name": "Easy Daze",
+     "file": "easy-daze.json",
+     "homes": 1
+    },
+    {
+     "name": "Easy Street",
+     "file": "easy-street.json",
+     "homes": 1
+    },
+    {
+     "name": "Endless Summer",
+     "file": "endless-summer.json",
+     "homes": 1
+    },
+    {
+     "name": "Final Cut",
+     "file": "final-cut.json",
+     "homes": 1
+    },
+    {
+     "name": "Fish Tales",
+     "file": "fish-tales.json",
+     "homes": 1
+    },
+    {
+     "name": "Flor Del Mar Bldg",
+     "file": "flor-del-mar-bldg.json",
+     "homes": 1
+    },
+    {
+     "name": "Free Bird",
+     "file": "free-bird.json",
+     "homes": 1
+    },
+    {
+     "name": "Georgia Girl",
+     "file": "georgia-girl.json",
+     "homes": 1
+    },
+    {
+     "name": "Gleaton Villa",
+     "file": "gleaton-villa.json",
+     "homes": 1
+    },
+    {
+     "name": "Gulf Colony",
+     "file": "gulf-colony.json",
+     "homes": 1
+    },
+    {
+     "name": "Gulf Terrace",
+     "file": "gulf-terrace.json",
+     "homes": 5
+    },
+    {
+     "name": "Gulf View Acres",
+     "file": "gulf-view-acres.json",
+     "homes": 1
+    },
+    {
+     "name": "Hammock Lane",
+     "file": "hammock-lane.json",
+     "homes": 1
+    },
+    {
+     "name": "Hang Ten",
+     "file": "hang-ten.json",
+     "homes": 1
+    },
+    {
+     "name": "Hawkeye",
+     "file": "hawkeye.json",
+     "homes": 1
+    },
+    {
+     "name": "Heaven Can Wait",
+     "file": "heaven-can-wait.json",
+     "homes": 1
+    },
+    {
+     "name": "Hide-Out",
+     "file": "hide-out.json",
+     "homes": 1
+    },
+    {
+     "name": "Hodge Podge",
+     "file": "hodge-podge.json",
+     "homes": 1
+    },
+    {
+     "name": "Horton House",
+     "file": "horton-house.json",
+     "homes": 1
+    },
+    {
+     "name": "Hwy 65",
+     "file": "hwy-65.json",
+     "homes": 1
+    },
+    {
+     "name": "Island Club",
+     "file": "island-club.json",
+     "homes": 1
+    },
+    {
+     "name": "Island Dream",
+     "file": "island-dream.json",
+     "homes": 1
+    },
+    {
+     "name": "Island Life",
+     "file": "island-life.json",
+     "homes": 1
+    },
+    {
+     "name": "Island Magic",
+     "file": "island-magic.json",
+     "homes": 1
+    },
+    {
+     "name": "Island Time",
+     "file": "island-time.json",
+     "homes": 1
+    },
+    {
+     "name": "Islescape",
+     "file": "islescape.json",
+     "homes": 1
+    },
+    {
+     "name": "Jambalaya",
+     "file": "jambalaya.json",
+     "homes": 1
+    },
+    {
+     "name": "Lanark",
+     "file": "lanark.json",
+     "homes": 206
+    },
+    {
+     "name": "Lanark Beach",
+     "file": "lanark-beach.json",
+     "homes": 3
+    },
+    {
+     "name": "Lanark Village",
+     "file": "lanark-village.json",
+     "homes": 16
+    },
+    {
+     "name": "Leeward",
+     "file": "leeward.json",
+     "homes": 1
+    },
+    {
+     "name": "Lighthouse By The Sea",
+     "file": "lighthouse-by-the-sea.json",
+     "homes": 1
+    },
+    {
+     "name": "Lighthouse Innkeeper",
+     "file": "lighthouse-innkeeper.json",
+     "homes": 1
+    },
+    {
+     "name": "Loggerhead Cottage",
+     "file": "loggerhead-cottage.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 1 Tract 1",
+     "file": "lot-1-tract-1.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 1 Tract 11",
+     "file": "lot-1-tract-11.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 1 Tract 12",
+     "file": "lot-1-tract-12.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 1 Tract 2",
+     "file": "lot-1-tract-2.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 1 Tract 44",
+     "file": "lot-1-tract-44.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 1 Tract 9",
+     "file": "lot-1-tract-9.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 10 Tracts 38-39",
+     "file": "lot-10-tracts-38-39.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 12 Tracts 38-39",
+     "file": "lot-12-tracts-38-39.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 2 Of Tract 51",
+     "file": "lot-2-of-tract-51.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 2 Savannah Cove",
+     "file": "lot-2-savannah-cove.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 2 Tract 1",
+     "file": "lot-2-tract-1.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 2 Tract 48 East Bay",
+     "file": "lot-2-tract-48-east-bay.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 2 Tract 48 East End",
+     "file": "lot-2-tract-48-east-end.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 2 Tracts 38-39",
+     "file": "lot-2-tracts-38-39.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 3 Savannah Cove",
+     "file": "lot-3-savannah-cove.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 3 Tr 50 East End",
+     "file": "lot-3-tr-50-east-end.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 3 Tract 10",
+     "file": "lot-3-tract-10.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 3 Tract 12",
+     "file": "lot-3-tract-12.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 3 Tract 42",
+     "file": "lot-3-tract-42.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 3 Tract 44",
+     "file": "lot-3-tract-44.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 3 Tract 48 East Bay",
+     "file": "lot-3-tract-48-east-bay.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 3 Tracts 38-39",
+     "file": "lot-3-tracts-38-39.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 4 Of Tract 51",
+     "file": "lot-4-of-tract-51.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 4 Tract 11",
+     "file": "lot-4-tract-11.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 4 Tract 12",
+     "file": "lot-4-tract-12.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 4 Tract 48 East End",
+     "file": "lot-4-tract-48-east-end.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 4 Tract 9",
+     "file": "lot-4-tract-9.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 4 Tracts 38-39",
+     "file": "lot-4-tracts-38-39.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 5 Of Tract 51",
+     "file": "lot-5-of-tract-51.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 5 Tract 1",
+     "file": "lot-5-tract-1.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 5 Tract 12",
+     "file": "lot-5-tract-12.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 5 Tract 42Nd",
+     "file": "lot-5-tract-42nd.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 5 Tract 9",
+     "file": "lot-5-tract-9.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 5 Tracts 38-39",
+     "file": "lot-5-tracts-38-39.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 6 Tr 50 East End",
+     "file": "lot-6-tr-50-east-end.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 6 Tract 42",
+     "file": "lot-6-tract-42.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 6 Tract 48 East End",
+     "file": "lot-6-tract-48-east-end.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 6 Tract 49 East Bay",
+     "file": "lot-6-tract-49-east-bay.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 6 Tracts 38-39",
+     "file": "lot-6-tracts-38-39.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 7 Of Tract 51",
+     "file": "lot-7-of-tract-51.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 7 Tract 42",
+     "file": "lot-7-tract-42.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 8 Savannah Cove",
+     "file": "lot-8-savannah-cove.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 8 Tract 42",
+     "file": "lot-8-tract-42.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 8 Tracts 38-39",
+     "file": "lot-8-tracts-38-39.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot 9 Tract 49 East Bay",
+     "file": "lot-9-tract-49-east-bay.json",
+     "homes": 1
+    },
+    {
+     "name": "Lot8 Tract 48 East End",
+     "file": "lot8-tract-48-east-end.json",
+     "homes": 1
+    },
+    {
+     "name": "Memory Maker",
+     "file": "memory-maker.json",
+     "homes": 1
+    },
+    {
+     "name": "Mood Swing",
+     "file": "mood-swing.json",
+     "homes": 1
+    },
+    {
+     "name": "Moondancer",
+     "file": "moondancer.json",
+     "homes": 1
+    },
+    {
+     "name": "Morning Glorie",
+     "file": "morning-glorie.json",
+     "homes": 1
+    },
+    {
+     "name": "Nautical Nights",
+     "file": "nautical-nights.json",
+     "homes": 1
+    },
+    {
+     "name": "Neptubes Palace B-3",
+     "file": "neptubes-palace-b-3.json",
+     "homes": 1
+    },
+    {
+     "name": "Neptunes Palace A-1",
+     "file": "neptunes-palace-a-1.json",
+     "homes": 1
+    },
+    {
+     "name": "Neptunes Palace A-3",
+     "file": "neptunes-palace-a-3.json",
+     "homes": 1
+    },
+    {
+     "name": "Neptunes Palace B-1",
+     "file": "neptunes-palace-b-1.json",
+     "homes": 1
+    },
+    {
+     "name": "Neptunes Palace B-2",
+     "file": "neptunes-palace-b-2.json",
+     "homes": 1
+    },
+    {
+     "name": "Ocean Dunes",
+     "file": "ocean-dunes.json",
+     "homes": 1
+    },
+    {
+     "name": "One Fish, Two Fish",
+     "file": "one-fish-two-fish.json",
+     "homes": 1
+    },
+    {
+     "name": "Our Summer Place",
+     "file": "our-summer-place.json",
+     "homes": 1
+    },
+    {
+     "name": "Panacea",
+     "file": "panacea.json",
+     "homes": 1
+    },
+    {
+     "name": "Park Place",
+     "file": "park-place.json",
+     "homes": 1
+    },
+    {
+     "name": "Pelican Bay",
+     "file": "pelican-bay.json",
+     "homes": 1
+    },
+    {
+     "name": "Penthouse",
+     "file": "penthouse.json",
+     "homes": 1
+    },
+    {
+     "name": "Pieces Of Eight",
+     "file": "pieces-of-eight.json",
+     "homes": 1
+    },
+    {
+     "name": "Piney Cove",
+     "file": "piney-cove.json",
+     "homes": 1
+    },
+    {
+     "name": "Prince Of Tides",
+     "file": "prince-of-tides.json",
+     "homes": 1
+    },
+    {
+     "name": "Real Deal",
+     "file": "real-deal.json",
+     "homes": 1
+    },
+    {
+     "name": "River Breeze",
+     "file": "river-breeze.json",
+     "homes": 1
+    },
+    {
+     "name": "River Forest Sub",
+     "file": "river-forest-sub.json",
+     "homes": 1
+    },
+    {
+     "name": "S G I",
+     "file": "s-g-i.json",
+     "homes": 4
+    },
+    {
+     "name": "S G I (Mariners Harbor)",
+     "file": "s-g-i-mariners-harbor.json",
+     "homes": 1
+    },
+    {
+     "name": "Sandy Beach",
+     "file": "sandy-beach.json",
+     "homes": 1
+    },
+    {
+     "name": "Sayle Away",
+     "file": "sayle-away.json",
+     "homes": 1
+    },
+    {
+     "name": "Sea Gull",
+     "file": "sea-gull.json",
+     "homes": 1
+    },
+    {
+     "name": "Sea Hock",
+     "file": "sea-hock.json",
+     "homes": 1
+    },
+    {
+     "name": "Sea N Double",
+     "file": "sea-n-double.json",
+     "homes": 1
+    },
+    {
+     "name": "Sea Rose",
+     "file": "sea-rose.json",
+     "homes": 1
+    },
+    {
+     "name": "Sea Spell",
+     "file": "sea-spell.json",
+     "homes": 1
+    },
+    {
+     "name": "Seaside Cottage",
+     "file": "seaside-cottage.json",
+     "homes": 1
+    },
+    {
+     "name": "Seaside Dunes",
+     "file": "seaside-dunes.json",
+     "homes": 1
+    },
+    {
+     "name": "Seaside Retreat",
+     "file": "seaside-retreat.json",
+     "homes": 1
+    },
+    {
+     "name": "Seaview",
+     "file": "seaview.json",
+     "homes": 1
+    },
+    {
+     "name": "Seminole Wind",
+     "file": "seminole-wind.json",
+     "homes": 1
+    },
+    {
+     "name": "Sewell'S Point",
+     "file": "sewell-s-point.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi",
+     "file": "sgi.json",
+     "homes": 50
+    },
+    {
+     "name": "Sgi (Bay Pine Vill)",
+     "file": "sgi-bay-pine-vill.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Mariners Harbor)",
+     "file": "sgi-mariners-harbor.json",
+     "homes": 2
+    },
+    {
+     "name": "Sgi (Pebble Bch Vill)",
+     "file": "sgi-pebble-bch-vill.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Plantation Bch Vill)",
+     "file": "sgi-plantation-bch-vill.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Sea Pine Vill)",
+     "file": "sgi-sea-pine-vill.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Shell Harbour)",
+     "file": "sgi-shell-harbour.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Sunset Bch)",
+     "file": "sgi-sunset-bch.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Tract 2 Lot 4)",
+     "file": "sgi-tract-2-lot-4.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Treasure Beach Vill)",
+     "file": "sgi-treasure-beach-vill.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Turtle Bch Vill)",
+     "file": "sgi-turtle-bch-vill.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Wind Jammer Vill)",
+     "file": "sgi-wind-jammer-vill.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi (Windjammer Vill)",
+     "file": "sgi-windjammer-vill.json",
+     "homes": 2
+    },
+    {
+     "name": "Sgi Aisle Of Palms",
+     "file": "sgi-aisle-of-palms.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi Shell Harbor",
+     "file": "sgi-shell-harbor.json",
+     "homes": 1
+    },
+    {
+     "name": "Sgi Turtle Bch Vill",
+     "file": "sgi-turtle-bch-vill.json",
+     "homes": 1
+    },
+    {
+     "name": "Shell Harbour",
+     "file": "shell-harbour.json",
+     "homes": 1
+    },
+    {
+     "name": "Shooting Star",
+     "file": "shooting-star.json",
+     "homes": 1
+    },
+    {
+     "name": "Shore To Please",
+     "file": "shore-to-please.json",
+     "homes": 1
+    },
+    {
+     "name": "Simmons 1 & 2",
+     "file": "simmons-1-2.json",
+     "homes": 1
+    },
+    {
+     "name": "Snail'S Pace",
+     "file": "snail-s-pace.json",
+     "homes": 1
+    },
+    {
+     "name": "Somethin Fishy",
+     "file": "somethin-fishy.json",
+     "homes": 1
+    },
+    {
+     "name": "Soul Mates",
+     "file": "soul-mates.json",
+     "homes": 1
+    },
+    {
+     "name": "Southern Bell",
+     "file": "southern-bell.json",
+     "homes": 1
+    },
+    {
+     "name": "Southern Charm",
+     "file": "southern-charm.json",
+     "homes": 1
+    },
+    {
+     "name": "St Georg",
+     "file": "st-georg.json",
+     "homes": 1
+    },
+    {
+     "name": "St George",
+     "file": "st-george.json",
+     "homes": 5
+    },
+    {
+     "name": "St George Island",
+     "file": "st-george-island.json",
+     "homes": 255
+    },
+    {
+     "name": "St James",
+     "file": "st-james.json",
+     "homes": 17
+    },
+    {
+     "name": "St James Bay",
+     "file": "st-james-bay.json",
+     "homes": 24
+    },
+    {
+     "name": "St James Island Park",
+     "file": "st-james-island-park.json",
+     "homes": 1
+    },
+    {
+     "name": "St Teresa",
+     "file": "st-teresa.json",
+     "homes": 31
+    },
+    {
+     "name": "St. George Island",
+     "file": "st-george-island.json",
+     "homes": 314
+    },
+    {
+     "name": "St. James",
+     "file": "st-james.json",
+     "homes": 83
+    },
+    {
+     "name": "St. Teresa",
+     "file": "st-teresa.json",
+     "homes": 197
+    },
+    {
+     "name": "Stars On The Water",
+     "file": "stars-on-the-water.json",
+     "homes": 1
+    },
+    {
+     "name": "Sun Swept",
+     "file": "sun-swept.json",
+     "homes": 1
+    },
+    {
+     "name": "Sunny Icon",
+     "file": "sunny-icon.json",
+     "homes": 1
+    },
+    {
+     "name": "Sunset Bch - Phase I",
+     "file": "sunset-bch-phase-i.json",
+     "homes": 1
+    },
+    {
+     "name": "Surfside",
+     "file": "surfside.json",
+     "homes": 1
+    },
+    {
+     "name": "Suwanee Pipe Dream",
+     "file": "suwanee-pipe-dream.json",
+     "homes": 1
+    },
+    {
+     "name": "Sweet Dreams",
+     "file": "sweet-dreams.json",
+     "homes": 1
+    },
+    {
+     "name": "Thai Sabai",
+     "file": "thai-sabai.json",
+     "homes": 1
+    },
+    {
+     "name": "The Bassetts Bungalow",
+     "file": "the-bassetts-bungalow.json",
+     "homes": 1
+    },
+    {
+     "name": "The Lite House",
+     "file": "the-lite-house.json",
+     "homes": 1
+    },
+    {
+     "name": "The Little Palm",
+     "file": "the-little-palm.json",
+     "homes": 1
+    },
+    {
+     "name": "The Rainbow House",
+     "file": "the-rainbow-house.json",
+     "homes": 1
+    },
+    {
+     "name": "The Round House",
+     "file": "the-round-house.json",
+     "homes": 1
+    },
+    {
+     "name": "The Top'Sea Turvy Turtle",
+     "file": "the-top-sea-turvy-turtle.json",
+     "homes": 1
+    },
+    {
+     "name": "The Ultimate",
+     "file": "the-ultimate.json",
+     "homes": 1
+    },
+    {
+     "name": "Third Wish",
+     "file": "third-wish.json",
+     "homes": 1
+    },
+    {
+     "name": "Three Way",
+     "file": "three-way.json",
+     "homes": 1
+    },
+    {
+     "name": "Tidewater",
+     "file": "tidewater.json",
+     "homes": 1
+    },
+    {
+     "name": "Timber Island",
+     "file": "timber-island.json",
+     "homes": 43
+    },
+    {
+     "name": "Tract \"A\"/Tract 40",
+     "file": "tract-a-tract-40.json",
+     "homes": 1
+    },
+    {
+     "name": "Tract \"B\"/Tract 41",
+     "file": "tract-b-tract-41.json",
+     "homes": 1
+    },
+    {
+     "name": "Tract \"C\"/Tract 41",
+     "file": "tract-c-tract-41.json",
+     "homes": 1
+    },
+    {
+     "name": "Treasure Cove (Sgi)",
+     "file": "treasure-cove-sgi.json",
+     "homes": 1
+    },
+    {
+     "name": "Twilight",
+     "file": "twilight.json",
+     "homes": 1
+    },
+    {
+     "name": "Under The Stars",
+     "file": "under-the-stars.json",
+     "homes": 1
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 2174
+    },
+    {
+     "name": "Villa St George",
+     "file": "villa-st-george.json",
+     "homes": 1
+    },
+    {
+     "name": "Whaley House",
+     "file": "whaley-house.json",
+     "homes": 1
+    },
+    {
+     "name": "Whispering Dunes",
+     "file": "whispering-dunes.json",
+     "homes": 1
+    },
+    {
+     "name": "White Sand Bay",
+     "file": "white-sand-bay.json",
+     "homes": 1
+    },
+    {
+     "name": "Windcrest",
+     "file": "windcrest.json",
+     "homes": 1
+    },
+    {
+     "name": "Wooden Ships",
+     "file": "wooden-ships.json",
+     "homes": 1
+    },
+    {
+     "name": "Yents Bayou",
+     "file": "yents-bayou.json",
+     "homes": 15
+    }
+   ],
+   "homes": 6805,
+   "with_size": 0.998,
+   "with_sale": 0.072,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Franklin County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Franklin",
@@ -6810,6 +8763,35 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Gulf County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Hamilton",
+   "slug": "hamilton-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Jasper",
+     "file": "jasper.json",
+     "homes": 771
+    },
+    {
+     "name": "Jennings",
+     "file": "jennings.json",
+     "homes": 478
+    },
+    {
+     "name": "White Springs",
+     "file": "white-springs.json",
+     "homes": 219
+    }
+   ],
+   "homes": 1982,
+   "with_size": 0.741,
+   "with_sale": 0.052,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Hamilton County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Hamilton",
@@ -8852,6 +10834,110 @@
    "source": "Harris Central Appraisal District"
   },
   {
+   "name": "Hendry",
+   "slug": "hendry-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Banyan Village",
+     "file": "banyan-village.json",
+     "homes": 171
+    },
+    {
+     "name": "Clewiston",
+     "file": "clewiston.json",
+     "homes": 1808
+    },
+    {
+     "name": "Everhigh Acres",
+     "file": "everhigh-acres.json",
+     "homes": 8
+    },
+    {
+     "name": "Felda",
+     "file": "felda.json",
+     "homes": 77
+    },
+    {
+     "name": "Flaghole",
+     "file": "flaghole.json",
+     "homes": 64
+    },
+    {
+     "name": "Harlem",
+     "file": "harlem.json",
+     "homes": 528
+    },
+    {
+     "name": "Immokalee",
+     "file": "immokalee.json",
+     "homes": 1
+    },
+    {
+     "name": "La Deca",
+     "file": "la-deca.json",
+     "homes": 32
+    },
+    {
+     "name": "Labelle",
+     "file": "labelle.json",
+     "homes": 2177
+    },
+    {
+     "name": "Labelle Ranchettes",
+     "file": "labelle-ranchettes.json",
+     "homes": 1
+    },
+    {
+     "name": "Lb Ranchettes",
+     "file": "lb-ranchettes.json",
+     "homes": 18
+    },
+    {
+     "name": "Montura Ranches",
+     "file": "montura-ranches.json",
+     "homes": 417
+    },
+    {
+     "name": "Pioneer",
+     "file": "pioneer.json",
+     "homes": 118
+    },
+    {
+     "name": "Port Labelle",
+     "file": "port-labelle.json",
+     "homes": 3062
+    },
+    {
+     "name": "Sherwood",
+     "file": "sherwood.json",
+     "homes": 2
+    },
+    {
+     "name": "Twin Lakes",
+     "file": "twin-lakes.json",
+     "homes": 5
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 11
+    },
+    {
+     "name": "Wheeler",
+     "file": "wheeler.json",
+     "homes": 299
+    }
+   ],
+   "homes": 9120,
+   "with_size": 0.965,
+   "with_sale": 0.086,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Hendry County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Hennepin",
    "slug": "hennepin",
    "state": "MN",
@@ -9685,6 +11771,109 @@
    "source": "Isanti County, via the State of Minnesota's parcel data"
   },
   {
+   "name": "Jackson",
+   "slug": "jackson-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Alford",
+     "file": "alford.json",
+     "homes": 686
+    },
+    {
+     "name": "Bascom",
+     "file": "bascom.json",
+     "homes": 246
+    },
+    {
+     "name": "Campbellton",
+     "file": "campbellton.json",
+     "homes": 188
+    },
+    {
+     "name": "Cottondale",
+     "file": "cottondale.json",
+     "homes": 769
+    },
+    {
+     "name": "Cypress",
+     "file": "cypress.json",
+     "homes": 21
+    },
+    {
+     "name": "Graceville",
+     "file": "graceville.json",
+     "homes": 1014
+    },
+    {
+     "name": "Grand Ridge",
+     "file": "grand-ridge.json",
+     "homes": 678
+    },
+    {
+     "name": "Greenwood",
+     "file": "greenwood.json",
+     "homes": 653
+    },
+    {
+     "name": "Malone",
+     "file": "malone.json",
+     "homes": 271
+    },
+    {
+     "name": "Marianna",
+     "file": "marianna.json",
+     "homes": 4665
+    },
+    {
+     "name": "Sneads",
+     "file": "sneads.json",
+     "homes": 763
+    }
+   ],
+   "homes": 9966,
+   "with_size": 0.999,
+   "with_sale": 0.05,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Jackson County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Jefferson",
+   "slug": "jefferson-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Greenville",
+     "file": "greenville.json",
+     "homes": 76
+    },
+    {
+     "name": "Lamont",
+     "file": "lamont.json",
+     "homes": 178
+    },
+    {
+     "name": "Monticello",
+     "file": "monticello.json",
+     "homes": 2542
+    },
+    {
+     "name": "Tallahassee",
+     "file": "tallahassee.json",
+     "homes": 1
+    }
+   ],
+   "homes": 2805,
+   "with_size": 0.997,
+   "with_sale": 0.065,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Jefferson County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Knox",
    "slug": "knox-oh",
    "state": "OH",
@@ -10373,6 +12562,139 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Leon County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Levy",
+   "slug": "levy-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Archer",
+     "file": "archer.json",
+     "homes": 236
+    },
+    {
+     "name": "Bronson",
+     "file": "bronson.json",
+     "homes": 751
+    },
+    {
+     "name": "Cedar Key",
+     "file": "cedar-key.json",
+     "homes": 883
+    },
+    {
+     "name": "Chiefland",
+     "file": "chiefland.json",
+     "homes": 1696
+    },
+    {
+     "name": "Dunnellon",
+     "file": "dunnellon.json",
+     "homes": 238
+    },
+    {
+     "name": "Fanning Springs",
+     "file": "fanning-springs.json",
+     "homes": 92
+    },
+    {
+     "name": "Fl",
+     "file": "fl.json",
+     "homes": 1
+    },
+    {
+     "name": "Inglis",
+     "file": "inglis.json",
+     "homes": 701
+    },
+    {
+     "name": "Morriston",
+     "file": "morriston.json",
+     "homes": 592
+    },
+    {
+     "name": "Newberry",
+     "file": "newberry.json",
+     "homes": 13
+    },
+    {
+     "name": "Otter Creek",
+     "file": "otter-creek.json",
+     "homes": 1
+    },
+    {
+     "name": "Trenton",
+     "file": "trenton.json",
+     "homes": 365
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 46
+    },
+    {
+     "name": "Williston",
+     "file": "williston.json",
+     "homes": 2521
+    },
+    {
+     "name": "Yankeetown",
+     "file": "yankeetown.json",
+     "homes": 366
+    }
+   ],
+   "homes": 8521,
+   "with_size": 0.998,
+   "with_sale": 0.084,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Levy County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Liberty",
+   "slug": "liberty-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Bristol",
+     "file": "bristol.json",
+     "homes": 945
+    },
+    {
+     "name": "Bristol / Outside Lake",
+     "file": "bristol-outside-lake.json",
+     "homes": 1
+    },
+    {
+     "name": "Hosford",
+     "file": "hosford.json",
+     "homes": 266
+    },
+    {
+     "name": "Sumatra",
+     "file": "sumatra.json",
+     "homes": 4
+    },
+    {
+     "name": "Telogia",
+     "file": "telogia.json",
+     "homes": 20
+    },
+    {
+     "name": "Unincorporated",
+     "file": "unincorporated.json",
+     "homes": 12
+    }
+   ],
+   "homes": 1253,
+   "with_size": 0.996,
+   "with_sale": 0.034,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Liberty County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Licking",
@@ -11889,6 +14211,585 @@
    "source": "Mercer County Auditor"
   },
   {
+   "name": "Miami-Dade",
+   "slug": "miami-dade-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Aventura",
+     "file": "aventura.json",
+     "homes": 23931
+    },
+    {
+     "name": "Bal Harbour",
+     "file": "bal-harbour.json",
+     "homes": 2994
+    },
+    {
+     "name": "Bay Harbor Islands",
+     "file": "bay-harbor-islands.json",
+     "homes": 2584
+    },
+    {
+     "name": "Biscayne Park",
+     "file": "biscayne-park.json",
+     "homes": 845
+    },
+    {
+     "name": "Coral Gables",
+     "file": "coral-gables.json",
+     "homes": 15842
+    },
+    {
+     "name": "Cutler Bay",
+     "file": "cutler-bay.json",
+     "homes": 14172
+    },
+    {
+     "name": "Doral",
+     "file": "doral.json",
+     "homes": 23550
+    },
+    {
+     "name": "El Portal",
+     "file": "el-portal.json",
+     "homes": 690
+    },
+    {
+     "name": "Florida City",
+     "file": "florida-city.json",
+     "homes": 3967
+    },
+    {
+     "name": "Golden Beach",
+     "file": "golden-beach.json",
+     "homes": 341
+    },
+    {
+     "name": "Hialeah (33010)",
+     "file": "hialeah-33010.json",
+     "homes": 5430
+    },
+    {
+     "name": "Hialeah (33012)",
+     "file": "hialeah-33012.json",
+     "homes": 16666
+    },
+    {
+     "name": "Hialeah (33013)",
+     "file": "hialeah-33013.json",
+     "homes": 6721
+    },
+    {
+     "name": "Hialeah (33014)",
+     "file": "hialeah-33014.json",
+     "homes": 5731
+    },
+    {
+     "name": "Hialeah (33016)",
+     "file": "hialeah-33016.json",
+     "homes": 8412
+    },
+    {
+     "name": "Hialeah (33018)",
+     "file": "hialeah-33018.json",
+     "homes": 8042
+    },
+    {
+     "name": "Hialeah Gardens",
+     "file": "hialeah-gardens.json",
+     "homes": 5638
+    },
+    {
+     "name": "Homestead",
+     "file": "homestead.json",
+     "homes": 20869
+    },
+    {
+     "name": "Indian Creek",
+     "file": "indian-creek.json",
+     "homes": 28
+    },
+    {
+     "name": "Key Biscayne",
+     "file": "key-biscayne.json",
+     "homes": 6890
+    },
+    {
+     "name": "Medley",
+     "file": "medley.json",
+     "homes": 31
+    },
+    {
+     "name": "Miami (33125)",
+     "file": "miami-33125.json",
+     "homes": 6493
+    },
+    {
+     "name": "Miami (33126)",
+     "file": "miami-33126.json",
+     "homes": 6046
+    },
+    {
+     "name": "Miami (33127)",
+     "file": "miami-33127.json",
+     "homes": 3637
+    },
+    {
+     "name": "Miami (33128)",
+     "file": "miami-33128.json",
+     "homes": 763
+    },
+    {
+     "name": "Miami (33129)",
+     "file": "miami-33129.json",
+     "homes": 6454
+    },
+    {
+     "name": "Miami (33130)",
+     "file": "miami-33130.json",
+     "homes": 8782
+    },
+    {
+     "name": "Miami (33131)",
+     "file": "miami-33131.json",
+     "homes": 16015
+    },
+    {
+     "name": "Miami (33132)",
+     "file": "miami-33132.json",
+     "homes": 10682
+    },
+    {
+     "name": "Miami (33133)",
+     "file": "miami-33133.json",
+     "homes": 10211
+    },
+    {
+     "name": "Miami (33134)",
+     "file": "miami-33134.json",
+     "homes": 2673
+    },
+    {
+     "name": "Miami (33135)",
+     "file": "miami-33135.json",
+     "homes": 3050
+    },
+    {
+     "name": "Miami (33136)",
+     "file": "miami-33136.json",
+     "homes": 1795
+    },
+    {
+     "name": "Miami (33137)",
+     "file": "miami-33137.json",
+     "homes": 9264
+    },
+    {
+     "name": "Miami (33138)",
+     "file": "miami-33138.json",
+     "homes": 3309
+    },
+    {
+     "name": "Miami (33139)",
+     "file": "miami-33139.json",
+     "homes": 295
+    },
+    {
+     "name": "Miami (33142)",
+     "file": "miami-33142.json",
+     "homes": 3287
+    },
+    {
+     "name": "Miami (33144)",
+     "file": "miami-33144.json",
+     "homes": 2158
+    },
+    {
+     "name": "Miami (33145)",
+     "file": "miami-33145.json",
+     "homes": 6662
+    },
+    {
+     "name": "Miami (33146)",
+     "file": "miami-33146.json",
+     "homes": 22
+    },
+    {
+     "name": "Miami (33147)",
+     "file": "miami-33147.json",
+     "homes": 438
+    },
+    {
+     "name": "Miami (33150)",
+     "file": "miami-33150.json",
+     "homes": 934
+    },
+    {
+     "name": "Miami Beach (33109)",
+     "file": "miami-beach-33109.json",
+     "homes": 156
+    },
+    {
+     "name": "Miami Beach (33139)",
+     "file": "miami-beach-33139.json",
+     "homes": 22325
+    },
+    {
+     "name": "Miami Beach (33140)",
+     "file": "miami-beach-33140.json",
+     "homes": 13299
+    },
+    {
+     "name": "Miami Beach (33141)",
+     "file": "miami-beach-33141.json",
+     "homes": 10655
+    },
+    {
+     "name": "Miami Beach (33154)",
+     "file": "miami-beach-33154.json",
+     "homes": 66
+    },
+    {
+     "name": "Miami Gardens",
+     "file": "miami-gardens.json",
+     "homes": 28658
+    },
+    {
+     "name": "Miami Lakes",
+     "file": "miami-lakes.json",
+     "homes": 9201
+    },
+    {
+     "name": "Miami Shores",
+     "file": "miami-shores.json",
+     "homes": 3586
+    },
+    {
+     "name": "Miami Springs",
+     "file": "miami-springs.json",
+     "homes": 3650
+    },
+    {
+     "name": "North Bay Village",
+     "file": "north-bay-village.json",
+     "homes": 3395
+    },
+    {
+     "name": "North Miami",
+     "file": "north-miami.json",
+     "homes": 13878
+    },
+    {
+     "name": "North Miami Beach",
+     "file": "north-miami-beach.json",
+     "homes": 12526
+    },
+    {
+     "name": "Opa-Locka",
+     "file": "opa-locka.json",
+     "homes": 2673
+    },
+    {
+     "name": "Palmetto Bay",
+     "file": "palmetto-bay.json",
+     "homes": 7873
+    },
+    {
+     "name": "Pinecrest",
+     "file": "pinecrest.json",
+     "homes": 5870
+    },
+    {
+     "name": "South Miami",
+     "file": "south-miami.json",
+     "homes": 3547
+    },
+    {
+     "name": "Sunny Isles Beach",
+     "file": "sunny-isles-beach.json",
+     "homes": 18930
+    },
+    {
+     "name": "Surfside",
+     "file": "surfside.json",
+     "homes": 3117
+    },
+    {
+     "name": "Sweetwater",
+     "file": "sweetwater.json",
+     "homes": 2732
+    },
+    {
+     "name": "Unincorporated County",
+     "file": "unincorporated-county.json",
+     "homes": 1
+    },
+    {
+     "name": "Unincorporated County (33012)",
+     "file": "unincorporated-county-33012.json",
+     "homes": 546
+    },
+    {
+     "name": "Unincorporated County (33015)",
+     "file": "unincorporated-county-33015.json",
+     "homes": 17422
+    },
+    {
+     "name": "Unincorporated County (33018)",
+     "file": "unincorporated-county-33018.json",
+     "homes": 1521
+    },
+    {
+     "name": "Unincorporated County (33030)",
+     "file": "unincorporated-county-33030.json",
+     "homes": 3035
+    },
+    {
+     "name": "Unincorporated County (33031)",
+     "file": "unincorporated-county-33031.json",
+     "homes": 1525
+    },
+    {
+     "name": "Unincorporated County (33032)",
+     "file": "unincorporated-county-33032.json",
+     "homes": 16233
+    },
+    {
+     "name": "Unincorporated County (33033)",
+     "file": "unincorporated-county-33033.json",
+     "homes": 8336
+    },
+    {
+     "name": "Unincorporated County (33034)",
+     "file": "unincorporated-county-33034.json",
+     "homes": 1264
+    },
+    {
+     "name": "Unincorporated County (33055)",
+     "file": "unincorporated-county-33055.json",
+     "homes": 4620
+    },
+    {
+     "name": "Unincorporated County (33109)",
+     "file": "unincorporated-county-33109.json",
+     "homes": 576
+    },
+    {
+     "name": "Unincorporated County (33126)",
+     "file": "unincorporated-county-33126.json",
+     "homes": 4672
+    },
+    {
+     "name": "Unincorporated County (33134)",
+     "file": "unincorporated-county-33134.json",
+     "homes": 646
+    },
+    {
+     "name": "Unincorporated County (33138)",
+     "file": "unincorporated-county-33138.json",
+     "homes": 1213
+    },
+    {
+     "name": "Unincorporated County (33142)",
+     "file": "unincorporated-county-33142.json",
+     "homes": 3404
+    },
+    {
+     "name": "Unincorporated County (33143)",
+     "file": "unincorporated-county-33143.json",
+     "homes": 7295
+    },
+    {
+     "name": "Unincorporated County (33144)",
+     "file": "unincorporated-county-33144.json",
+     "homes": 2060
+    },
+    {
+     "name": "Unincorporated County (33147)",
+     "file": "unincorporated-county-33147.json",
+     "homes": 8877
+    },
+    {
+     "name": "Unincorporated County (33150)",
+     "file": "unincorporated-county-33150.json",
+     "homes": 2271
+    },
+    {
+     "name": "Unincorporated County (33155)",
+     "file": "unincorporated-county-33155.json",
+     "homes": 12190
+    },
+    {
+     "name": "Unincorporated County (33156)",
+     "file": "unincorporated-county-33156.json",
+     "homes": 4603
+    },
+    {
+     "name": "Unincorporated County (33157)",
+     "file": "unincorporated-county-33157.json",
+     "homes": 8207
+    },
+    {
+     "name": "Unincorporated County (33160)",
+     "file": "unincorporated-county-33160.json",
+     "homes": 216
+    },
+    {
+     "name": "Unincorporated County (33161)",
+     "file": "unincorporated-county-33161.json",
+     "homes": 2854
+    },
+    {
+     "name": "Unincorporated County (33162)",
+     "file": "unincorporated-county-33162.json",
+     "homes": 3088
+    },
+    {
+     "name": "Unincorporated County (33165)",
+     "file": "unincorporated-county-33165.json",
+     "homes": 14528
+    },
+    {
+     "name": "Unincorporated County (33167)",
+     "file": "unincorporated-county-33167.json",
+     "homes": 4135
+    },
+    {
+     "name": "Unincorporated County (33168)",
+     "file": "unincorporated-county-33168.json",
+     "homes": 3284
+    },
+    {
+     "name": "Unincorporated County (33169)",
+     "file": "unincorporated-county-33169.json",
+     "homes": 1163
+    },
+    {
+     "name": "Unincorporated County (33170)",
+     "file": "unincorporated-county-33170.json",
+     "homes": 4347
+    },
+    {
+     "name": "Unincorporated County (33172)",
+     "file": "unincorporated-county-33172.json",
+     "homes": 9388
+    },
+    {
+     "name": "Unincorporated County (33173)",
+     "file": "unincorporated-county-33173.json",
+     "homes": 10762
+    },
+    {
+     "name": "Unincorporated County (33174)",
+     "file": "unincorporated-county-33174.json",
+     "homes": 6095
+    },
+    {
+     "name": "Unincorporated County (33175)",
+     "file": "unincorporated-county-33175.json",
+     "homes": 16437
+    },
+    {
+     "name": "Unincorporated County (33176)",
+     "file": "unincorporated-county-33176.json",
+     "homes": 17128
+    },
+    {
+     "name": "Unincorporated County (33177)",
+     "file": "unincorporated-county-33177.json",
+     "homes": 15154
+    },
+    {
+     "name": "Unincorporated County (33179)",
+     "file": "unincorporated-county-33179.json",
+     "homes": 14524
+    },
+    {
+     "name": "Unincorporated County (33180)",
+     "file": "unincorporated-county-33180.json",
+     "homes": 1316
+    },
+    {
+     "name": "Unincorporated County (33181)",
+     "file": "unincorporated-county-33181.json",
+     "homes": 836
+    },
+    {
+     "name": "Unincorporated County (33182)",
+     "file": "unincorporated-county-33182.json",
+     "homes": 4006
+    },
+    {
+     "name": "Unincorporated County (33183)",
+     "file": "unincorporated-county-33183.json",
+     "homes": 12364
+    },
+    {
+     "name": "Unincorporated County (33184)",
+     "file": "unincorporated-county-33184.json",
+     "homes": 5502
+    },
+    {
+     "name": "Unincorporated County (33185)",
+     "file": "unincorporated-county-33185.json",
+     "homes": 8502
+    },
+    {
+     "name": "Unincorporated County (33186)",
+     "file": "unincorporated-county-33186.json",
+     "homes": 21546
+    },
+    {
+     "name": "Unincorporated County (33187)",
+     "file": "unincorporated-county-33187.json",
+     "homes": 5230
+    },
+    {
+     "name": "Unincorporated County (33189)",
+     "file": "unincorporated-county-33189.json",
+     "homes": 508
+    },
+    {
+     "name": "Unincorporated County (33190)",
+     "file": "unincorporated-county-33190.json",
+     "homes": 1136
+    },
+    {
+     "name": "Unincorporated County (33193)",
+     "file": "unincorporated-county-33193.json",
+     "homes": 14137
+    },
+    {
+     "name": "Unincorporated County (33194)",
+     "file": "unincorporated-county-33194.json",
+     "homes": 1536
+    },
+    {
+     "name": "Unincorporated County (33196)",
+     "file": "unincorporated-county-33196.json",
+     "homes": 14720
+    },
+    {
+     "name": "Virginia Gardens",
+     "file": "virginia-gardens.json",
+     "homes": 559
+    },
+    {
+     "name": "West Miami",
+     "file": "west-miami.json",
+     "homes": 1471
+    }
+   ],
+   "homes": 771749,
+   "with_size": 0.997,
+   "with_sale": 0.052,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Miami-Dade County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Middlesex",
    "slug": "middlesex-ma",
    "state": "MA",
@@ -12750,6 +15651,70 @@
    "except": [
     "Holbrook"
    ]
+  },
+  {
+   "name": "Okaloosa",
+   "slug": "okaloosa-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Baker",
+     "file": "baker.json",
+     "homes": 1684
+    },
+    {
+     "name": "Crestview",
+     "file": "crestview.json",
+     "homes": 19971
+    },
+    {
+     "name": "Destin",
+     "file": "destin.json",
+     "homes": 15368
+    },
+    {
+     "name": "Ft Walton Beach",
+     "file": "ft-walton-beach.json",
+     "homes": 21842
+    },
+    {
+     "name": "Holt",
+     "file": "holt.json",
+     "homes": 539
+    },
+    {
+     "name": "Laurel Hill",
+     "file": "laurel-hill.json",
+     "homes": 959
+    },
+    {
+     "name": "Mary Esther",
+     "file": "mary-esther.json",
+     "homes": 4671
+    },
+    {
+     "name": "Niceville",
+     "file": "niceville.json",
+     "homes": 13126
+    },
+    {
+     "name": "Shalimar",
+     "file": "shalimar.json",
+     "homes": 4164
+    },
+    {
+     "name": "Valparaiso",
+     "file": "valparaiso.json",
+     "homes": 1715
+    }
+   ],
+   "homes": 84157,
+   "with_size": 0.999,
+   "with_sale": 0.08,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Okaloosa County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Okeechobee",
@@ -13681,6 +16646,105 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Palm Beach County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Pasco",
+   "slug": "pasco-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Dade City",
+     "file": "dade-city.json",
+     "homes": 9069
+    },
+    {
+     "name": "Holiday",
+     "file": "holiday.json",
+     "homes": 14971
+    },
+    {
+     "name": "Hudson",
+     "file": "hudson.json",
+     "homes": 17105
+    },
+    {
+     "name": "Kathleen",
+     "file": "kathleen.json",
+     "homes": 11
+    },
+    {
+     "name": "Land O Lakes",
+     "file": "land-o-lakes.json",
+     "homes": 28435
+    },
+    {
+     "name": "Lutz",
+     "file": "lutz.json",
+     "homes": 7164
+    },
+    {
+     "name": "New Port Richey (34652)",
+     "file": "new-port-richey-34652.json",
+     "homes": 10350
+    },
+    {
+     "name": "New Port Richey (34653)",
+     "file": "new-port-richey-34653.json",
+     "homes": 10057
+    },
+    {
+     "name": "New Port Richey (34654)",
+     "file": "new-port-richey-34654.json",
+     "homes": 7853
+    },
+    {
+     "name": "New Port Richey (34655)",
+     "file": "new-port-richey-34655.json",
+     "homes": 17954
+    },
+    {
+     "name": "Odessa",
+     "file": "odessa.json",
+     "homes": 6177
+    },
+    {
+     "name": "Port Richey",
+     "file": "port-richey.json",
+     "homes": 17032
+    },
+    {
+     "name": "San Antonio",
+     "file": "san-antonio.json",
+     "homes": 5428
+    },
+    {
+     "name": "Spring Hill",
+     "file": "spring-hill.json",
+     "homes": 3895
+    },
+    {
+     "name": "Webster",
+     "file": "webster.json",
+     "homes": 8
+    },
+    {
+     "name": "Wesley Chapel",
+     "file": "wesley-chapel.json",
+     "homes": 38276
+    },
+    {
+     "name": "Zephyrhills",
+     "file": "zephyrhills.json",
+     "homes": 15024
+    }
+   ],
+   "homes": 208815,
+   "with_size": 1.0,
+   "with_sale": 0.102,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Pasco County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Pinellas",
@@ -17686,6 +20750,50 @@
    "source": "Tarrant Central Appraisal District"
   },
   {
+   "name": "Taylor",
+   "slug": "taylor-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Greenville",
+     "file": "greenville.json",
+     "homes": 84
+    },
+    {
+     "name": "Lamont",
+     "file": "lamont.json",
+     "homes": 5
+    },
+    {
+     "name": "Perry",
+     "file": "perry.json",
+     "homes": 4256
+    },
+    {
+     "name": "Salem",
+     "file": "salem.json",
+     "homes": 21
+    },
+    {
+     "name": "Shady Grove",
+     "file": "shady-grove.json",
+     "homes": 6
+    },
+    {
+     "name": "Steinhatchee",
+     "file": "steinhatchee.json",
+     "homes": 389
+    }
+   ],
+   "homes": 4825,
+   "with_size": 0.987,
+   "with_sale": 0.053,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Taylor County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Travis",
    "slug": "travis-tx",
    "state": "TX",
@@ -19235,6 +22343,70 @@
   },
   {
    "name": "Washington",
+   "slug": "washington-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Alford",
+     "file": "alford.json",
+     "homes": 12
+    },
+    {
+     "name": "Bonifay",
+     "file": "bonifay.json",
+     "homes": 119
+    },
+    {
+     "name": "Caryville",
+     "file": "caryville.json",
+     "homes": 166
+    },
+    {
+     "name": "Chipley",
+     "file": "chipley.json",
+     "homes": 4199
+    },
+    {
+     "name": "Cottondale",
+     "file": "cottondale.json",
+     "homes": 81
+    },
+    {
+     "name": "Ebro",
+     "file": "ebro.json",
+     "homes": 66
+    },
+    {
+     "name": "Fountain",
+     "file": "fountain.json",
+     "homes": 16
+    },
+    {
+     "name": "Vernon",
+     "file": "vernon.json",
+     "homes": 592
+    },
+    {
+     "name": "Wausau",
+     "file": "wausau.json",
+     "homes": 68
+    },
+    {
+     "name": "Youngstown",
+     "file": "youngstown.json",
+     "homes": 28
+    }
+   ],
+   "homes": 5353,
+   "with_size": 0.999,
+   "with_sale": 0.083,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Washington County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Washington",
    "slug": "washington",
    "state": "MN",
    "cities": [
@@ -20309,13 +23481,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Fort Bend",
-   "slug": "fort-bend-tx",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Williamson",
    "slug": "williamson-tx",
