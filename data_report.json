@@ -2434,6 +2434,36 @@
   "with_size": 0.997,
   "year_basis": "Stated in the county's file."
  },
+ "kaufman-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 0.82,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.76
+  },
+  "homes": 44984,
+  "pay_year": 2026,
+  "rows": 44989,
+  "source": "Kaufman Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    44983
+   ],
+   [
+    "Res condo",
+    6
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
  "knox-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4706,12 +4736,30 @@
   "with_size": 1.0
  },
  "williamson-tx": {
-  "filled": {},
-  "homes": 0,
-  "rows": 0,
-  "useclass_top": [],
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 231233,
+  "pay_year": 2026,
+  "rows": 231253,
+  "source": "Williamson Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    231253
+   ]
+  ],
+  "value_year": 2026,
   "with_sale": 0.0,
-  "with_size": 0.0
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "wood-oh": {
   "filled": {
