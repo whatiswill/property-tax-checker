@@ -106,6 +106,120 @@
    "source": "Adams County Auditor"
   },
   {
+   "name": "Alachua",
+   "slug": "alachua-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Alachua",
+     "file": "alachua.json",
+     "homes": 4392
+    },
+    {
+     "name": "Archer",
+     "file": "archer.json",
+     "homes": 1151
+    },
+    {
+     "name": "Brooker",
+     "file": "brooker.json",
+     "homes": 57
+    },
+    {
+     "name": "Earleton",
+     "file": "earleton.json",
+     "homes": 152
+    },
+    {
+     "name": "Gainesville (32601)",
+     "file": "gainesville-32601.json",
+     "homes": 2703
+    },
+    {
+     "name": "Gainesville (32603)",
+     "file": "gainesville-32603.json",
+     "homes": 512
+    },
+    {
+     "name": "Gainesville (32605)",
+     "file": "gainesville-32605.json",
+     "homes": 8809
+    },
+    {
+     "name": "Gainesville (32606)",
+     "file": "gainesville-32606.json",
+     "homes": 6087
+    },
+    {
+     "name": "Gainesville (32607)",
+     "file": "gainesville-32607.json",
+     "homes": 5260
+    },
+    {
+     "name": "Gainesville (32608)",
+     "file": "gainesville-32608.json",
+     "homes": 7809
+    },
+    {
+     "name": "Gainesville (32609)",
+     "file": "gainesville-32609.json",
+     "homes": 3737
+    },
+    {
+     "name": "Gainesville (32641)",
+     "file": "gainesville-32641.json",
+     "homes": 3864
+    },
+    {
+     "name": "Gainesville (32653)",
+     "file": "gainesville-32653.json",
+     "homes": 4895
+    },
+    {
+     "name": "Hawthorne",
+     "file": "hawthorne.json",
+     "homes": 1208
+    },
+    {
+     "name": "High Springs",
+     "file": "high-springs.json",
+     "homes": 2785
+    },
+    {
+     "name": "La Crosse",
+     "file": "la-crosse.json",
+     "homes": 36
+    },
+    {
+     "name": "Melrose",
+     "file": "melrose.json",
+     "homes": 249
+    },
+    {
+     "name": "Micanopy",
+     "file": "micanopy.json",
+     "homes": 674
+    },
+    {
+     "name": "Newberry",
+     "file": "newberry.json",
+     "homes": 4183
+    },
+    {
+     "name": "Waldo",
+     "file": "waldo.json",
+     "homes": 440
+    }
+   ],
+   "homes": 59025,
+   "with_size": 1.0,
+   "with_sale": 0.046,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Alachua County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Anoka",
    "slug": "anoka",
    "state": "MN",

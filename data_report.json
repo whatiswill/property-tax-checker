@@ -22,6 +22,37 @@
   "with_sale": 0.429,
   "with_size": 0.999
  },
+ "alachua-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.05,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 59025,
+  "pay_year": 2027,
+  "rows": 59064,
+  "source": "Alachua County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    59037
+   ],
+   [
+    "Res condo",
+    27
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.046,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "anoka": {
   "filled": {
    "ANUMBER": 0.91,
