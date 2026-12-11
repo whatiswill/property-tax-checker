@@ -1,0 +1,84 @@
+name: property-archive
+# Monthly: keep the FULL public record of every source the checker uses (all property types, all columns,
+# parcel outlines) in the private Cloudflare R2 bucket. Nothing here is committed to the repo or served by the site.
+# Without the R2 secrets it only measures, so the run log shows how big the archive would be.
+# Logs are public (public repo): archive/archive.py prints counts, column names and sizes only, never record contents.
+on:
+  schedule:
+    - cron: "41 8 2 * *"   # 2nd of each month, about 2-3 AM Central
+  workflow_dispatch:
+    inputs:
+      groups:
+        description: 'JSON list of groups (see archive.py --list), or "all"'
+        default: "all"
+  push:
+    branches: ["claude/**"]
+    paths: [archive/**, .github/workflows/property-archive.yml]
+permissions:
+  contents: read
+concurrency: property-archive
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.list.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: list
+        env:
+          WANTED: ${{ inputs.groups || 'all' }}
+        run: |
+          if [ "$WANTED" = "all" ]; then echo "groups=$(python archive/archive.py --list)" >> "$GITHUB_OUTPUT"
+          else echo "groups=$WANTED" >> "$GITHUB_OUTPUT"; fi
+  archive:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq mdbtools   # an unrelated broken package source must not stop the job
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q duckdb pyshp pyproj openpyxl
+      - name: Archive ${{ matrix.group }}
+        run: python archive/archive.py --group "${{ matrix.group }}" --work "$RUNNER_TEMP/archive" --upload
+      - name: Name the manifest
+        id: name
+        env: { G: "${{ matrix.group }}" }
+        run: echo "name=manifest-$(echo "$G" | tr -c 'A-Za-z0-9' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: ${{ runner.temp }}/archive/manifest.json
+          retention-days: 30
+          if-no-files-found: ignore
+  catalog:
+    needs: archive
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "manifest-*", path: manifests }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python archive/catalog.py manifests --upload

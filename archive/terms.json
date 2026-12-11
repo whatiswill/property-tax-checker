@@ -1,0 +1,173 @@
+{
+ "_how": "Reuse notes per source, matched by the longest piece of the URL. 'checked' says whether the publisher's own terms page was read. Owner names may be stored in the private archive (Will, Dec 11 2026) but never shown on the website; before using names for mailing, calling or selling a list, read that publisher's terms first.",
+ "gisdata.mn.gov": {
+  "publisher": "MnGeo, State of Minnesota (counties that opted in to open data)",
+  "note": "Counties chose to publish these openly; Minnesota parcel data is public under the Data Practices Act. Each county's disclaimer applies (no warranty). Credit 'MnGeo and participating counties' if reused.",
+  "checked": false
+ },
+ ".mn.us": {
+  "publisher": "Minnesota county",
+  "note": "County GIS data; public under the Data Practices Act. Check the county's GIS disclaimer before resale.",
+  "checked": false
+ },
+ "gis.steele.mn": {
+  "publisher": "Steele County, MN",
+  "note": "County GIS data; check disclaimer before resale.",
+  "checked": false
+ },
+ "stearnscountymn.gov": {
+  "publisher": "Stearns County, MN",
+  "note": "County GIS data; check disclaimer before resale.",
+  "checked": false
+ },
+ "schneidercorp.com": {
+  "publisher": "Isanti County, MN (hosted by Schneider)",
+  "note": "County GIS service run by a vendor; check disclaimer before resale.",
+  "checked": false
+ },
+ "Assessing_Department_Parcel_Data": {
+  "publisher": "City of Minneapolis",
+  "note": "City open data portal; generally free reuse with credit.",
+  "checked": false
+ },
+ "Cadastral_AGOL": {
+  "publisher": "City of Moorhead",
+  "note": "City GIS layer; check disclaimer before resale.",
+  "checked": false
+ },
+ "OhioStatewidePacels": {
+  "publisher": "State of Ohio (OGRIP statewide parcels)",
+  "note": "Ohio public records (R.C. 149.43); no general limit on commercial reuse. Owner names present.",
+  "checked": false
+ },
+ "oh.us": {
+  "publisher": "Ohio county auditor",
+  "note": "Ohio public records (R.C. 149.43); no general limit on commercial reuse. Some auditors' sites ask that data not be resold as their own; credit the auditor.",
+  "checked": false
+ },
+ "auditor": {
+  "publisher": "Ohio county auditor",
+  "note": "Ohio public records (R.C. 149.43); no general limit on commercial reuse. Credit the auditor.",
+  "checked": false
+ },
+ "summitoh.net": {
+  "publisher": "Summit County Fiscal Office, OH",
+  "note": "Ohio public records; credit the Fiscal Office.",
+  "checked": false
+ },
+ "starkcountyohio.gov": {
+  "publisher": "Stark County Auditor, OH",
+  "note": "Ohio public records; credit the auditor.",
+  "checked": false
+ },
+ "cuyahogacounty.gov": {
+  "publisher": "Cuyahoga County Fiscal Office, OH",
+  "note": "Ohio public records; credit the Fiscal Office.",
+  "checked": false
+ },
+ "lickingcounty.gov": {
+  "publisher": "Licking County Auditor, OH",
+  "note": "Ohio public records; credit the auditor.",
+  "checked": false
+ },
+ "greenecountyohio.gov": {
+  "publisher": "Greene County, OH",
+  "note": "Ohio public records; credit the county.",
+  "checked": false
+ },
+ "clermontcountyohio.gov": {
+  "publisher": "Clermont County, OH",
+  "note": "Ohio public records; credit the county.",
+  "checked": false
+ },
+ "hcauditor.org": {
+  "publisher": "Hamilton County Auditor, OH",
+  "note": "Ohio public records; credit the auditor.",
+  "checked": false
+ },
+ "pivotpoint.us": {
+  "publisher": "Mercer County Auditor, OH (vendor-hosted)",
+  "note": "Ohio public records; credit the auditor.",
+  "checked": false
+ },
+ "issg.io": {
+  "publisher": "Shelby County Auditor, OH (vendor-hosted)",
+  "note": "Ohio public records; credit the auditor.",
+  "checked": false
+ },
+ "beaconfiledata": {
+  "publisher": "Ohio county auditor (Schneider Beacon downloads)",
+  "note": "Ohio public records; credit the auditor.",
+  "checked": false
+ },
+ "drive.usercontent.google.com": {
+  "publisher": "Richland County Auditor, OH (posted on Google Drive)",
+  "note": "Ohio public records; credit the auditor.",
+  "checked": false
+ },
+ "services2.arcgis.com/ziXVKVy3BiopMCCU": {
+  "publisher": "Delaware County Auditor, OH",
+  "note": "Ohio public records; credit the auditor.",
+  "checked": false
+ },
+ "services2.arcgis.com/L7YSCDUQyC7Biss6": {
+  "publisher": "Fairfield County, OH",
+  "note": "Ohio public records; credit the county.",
+  "checked": false
+ },
+ "massgis": {
+  "publisher": "MassGIS (Commonwealth of Massachusetts) standardized assessor parcels",
+  "note": "MassGIS data is free to use; credit 'MassGIS'. Owner names present (Massachusetts assessor records are public).",
+  "checked": false
+ },
+ "gis.boston.gov": {
+  "publisher": "City of Boston Assessing",
+  "note": "Boston open data; free reuse with credit to the City of Boston.",
+  "checked": false
+ },
+ "Connecticut_CAMA_and_Parcel_Layer": {
+  "publisher": "State of Connecticut (OPM / CT GIS) CAMA and parcel layer",
+  "note": "State open data; free reuse with credit. Owner names present.",
+  "checked": false
+ },
+ "cookcountyil.gov": {
+  "publisher": "Cook County Assessor's Office open data",
+  "note": "Cook County open data terms: free reuse; credit the Assessor. Owner and mailing columns exist.",
+  "checked": false
+ },
+ "Florida_Statewide_Cadastral": {
+  "publisher": "Florida Department of Revenue tax roll (NAL) via statewide cadastral layer",
+  "note": "Florida public records (Ch. 119). Records of protected people (police, judges and others) are already blanked by law; never try to fill them back in.",
+  "checked": false
+ },
+ "dallascad.org": {
+  "publisher": "Dallas Central Appraisal District, TX",
+  "note": "Texas public information. Texas Tax Code 25.025 shields some owners' home addresses; never re-link them.",
+  "checked": false
+ },
+ "hcad.org": {
+  "publisher": "Harris Central Appraisal District, TX",
+  "note": "Texas public information; Tax Code 25.025 shielded records must stay shielded.",
+  "checked": false
+ },
+ "tad.org": {
+  "publisher": "Tarrant Appraisal District, TX",
+  "note": "Texas public information; Tax Code 25.025 shielded records must stay shielded.",
+  "checked": false
+ },
+ "traviscad.org": {
+  "publisher": "Travis Central Appraisal District, TX",
+  "note": "Texas public information; Tax Code 25.025 shielded records must stay shielded.",
+  "checked": false
+ },
+ "census.gov": {
+  "publisher": "U.S. Census Bureau (TIGER outlines, American Community Survey)",
+  "note": "Public domain U.S. government data; free for any use. Credit 'U.S. Census Bureau'. Area statistics only.",
+  "checked": true
+ },
+ "Wisconsin_Statewide_Parcels": {
+  "publisher": "Wisconsin State Cartographer's Office / Wisconsin Land Information Program (statewide parcel database)",
+  "note": "Free statewide open data compiled from county parcels; credit the Wisconsin Statewide Parcel Map Initiative. No warranty.",
+  "checked": false
+ }
+}
