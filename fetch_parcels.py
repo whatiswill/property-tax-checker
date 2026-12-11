@@ -2316,7 +2316,8 @@ PACS_IMP = {"prop_id": (1, 12), "imprv_id": (17, 12), "imprv_type_cd": (29, 10),
 PACS_DET = {"prop_id": (1, 12), "imprv_id": (17, 12), "type_cd": (41, 10), "type_desc": (51, 25), "yr_built": (86, 4),
             "area": (94, 15)}
 # Pieces of a house that count as living area (main area and its upper floors), by code or description.
-PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN)$|MAIN AREA|LIVING|FLOOR|STORY", re.I)
+PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN|RESMAIN|RESUPPER|RESADDN)$|MAIN AREA|LIVING|FLOOR|STORY",
+                         re.I)
 
 
 def pacs_cut(line: str, cols: dict) -> dict:
