@@ -27,3 +27,15 @@ def test_terms_pick_longest_match():
     terms = {"arcgis.com": {"note": "a"}, "services2.arcgis.com/ziX": {"note": "b"}}
     assert catalog.terms_for("https://services2.arcgis.com/ziX/x", terms)["note"] == "b"
     assert catalog.terms_for("https://nowhere.example/x", terms)["note"] == "Not reviewed yet."
+
+
+def test_purchase_rows_keep_paid_and_decode_home():
+    import customers
+    ref = "dakota|apple-valley.json|01-123".encode().hex()
+    rows = list(customers.purchase_rows([
+        {"id": "cs_1", "payment_status": "paid", "client_reference_id": ref, "livemode": True, "amount_total": 3900,
+         "customer_details": {"email": "a@b.c", "name": "A"}, "line_items": {"data": [{"description": "Packet", "quantity": 1}]}},
+        {"id": "cs_2", "payment_status": "unpaid"}]))
+    assert len(rows) == 1 and rows[0]["home_county"] == "dakota" and rows[0]["home_pin"] == "01-123"
+    assert rows[0]["products"] == "Packet"
+    assert customers.unpack_home("zz")["home"] is None

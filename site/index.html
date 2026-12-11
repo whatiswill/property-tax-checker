@@ -592,6 +592,7 @@ input,button{min-height:52px}
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
   <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, an attorney or licensed appraiser can give you an opinion on your home's value.</p>
   <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota and Ohio county public parcel records, Massachusetts assessors' records published by the state (MassGIS), and Connecticut assessors' records published by the state.</p>
+  <p class="fine">We keep a record of which homes are checked here, to improve the tool. We don't record your name or IP address.</p>
   <p class="fine">This site uses a Google Ads tag, which may set a cookie to count whether an ad led to a visit or a purchase. The address you check and your email are never sent to Google.</p>
 </div></footer>
 
@@ -1012,6 +1013,9 @@ function render(you,r,m){
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
   const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,st==='MA'?townYear(m.path):FAC.standsFor(countyOf(cs)),m.path);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
   setReminder(mn?'MN':NEW_STATES[st]||st==='CT'||st==='MA'?st:FAC.SELL_IN.includes(cs)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
+  /* Note which home was checked, for our private records (no name, no IP). Fire and forget. */
+  try{const utm={};new URLSearchParams(FAC.utmQuery().slice(1)).forEach((v,k)=>utm[k]=v);
+    fetch('/api/lookup',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({home:[cs,file,you.pin].join('|'),verdict:r.verdict,pct:r.pct,offer:!!offer,utm})}).catch(()=>{})}catch{}
   if(offer){const ownBuy=!mn&&FAC.ownSaleGap(you)>=10000;
     $('buyBtn').textContent=`Get my ${FAC.PRICE} packet`;
     $('buyHead').textContent=st==='MA'?'Ask your assessors for a second look, with your numbers ready':'Ask your county for a second look, with your numbers ready';
