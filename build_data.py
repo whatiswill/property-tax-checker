@@ -525,7 +525,9 @@ def build(raw: Path, out: Path) -> dict:
             print(f"skip {name}: {q}")
             continue
         if years.get("value_year"):
-            years["pay_year"] = years["value_year"] + 1  # both states: a year's value sets the next year's taxes
+            # A year's value sets the next year's taxes in most states; Texas and Florida bill the same year's value
+            # in the autumn (due by January 31 and March 31 of the next year).
+            years["pay_year"] = years["value_year"] + (0 if state in ("TX", "FL") else 1)
         if path.stem in CARRIED_INTO and years.get("value_year", 0) <= CARRIED_INTO[path.stem]:
             years["carried_into"] = CARRIED_INTO[path.stem]
         years["source"] = source_name(path.stem, name, state)
