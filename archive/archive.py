@@ -286,9 +286,15 @@ TIGER_LAYERS = [("BG", "bg"), ("UNSD", "unsd"), ("ELSD", "elsd"), ("SCSD", "scsd
 
 
 def census_get(year: int, params: dict) -> list:
+    if os.environ.get("CENSUS_API_KEY"):
+        params = {**params, "key": os.environ["CENSUS_API_KEY"]}
     url = f"https://api.census.gov/data/{year}/acs/acs5?" + urllib.parse.urlencode(params, safe=":*,")
     with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=300) as r:
-        return json.load(r)
+        text = r.read().decode("utf8", "replace")
+    try:
+        return json.loads(text)
+    except ValueError:
+        raise RuntimeError("not JSON: " + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))[:300]) from None
 
 
 def acs_block_groups(st: str, dest: Path) -> dict:
