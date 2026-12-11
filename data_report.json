@@ -3190,6 +3190,36 @@
   "with_sale": 0.654,
   "with_size": 0.993
  },
+ "nueces-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 97157,
+  "pay_year": 2026,
+  "rows": 97167,
+  "source": "Nueces Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    96919
+   ],
+   [
+    "Res condo",
+    248
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.996,
+  "year_basis": "Stated in the county's file."
+ },
  "okaloosa-fl": {
   "filled": {
    "ANUMBER": 1.0,
