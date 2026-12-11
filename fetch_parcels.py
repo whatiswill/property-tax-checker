@@ -2298,8 +2298,24 @@ def fetch_cook_il(out: Path) -> int:
     houses = table("x54s-btds", "pin,class,card,pin_is_multicard,char_bldg_sf,char_yrblt")
     condos = table("3r7i-mrz4", "pin,char_unit_sf,char_yrblt,is_parking_space,is_common_area")
     addresses = table("3723-97qp", "pin,prop_address_full,prop_address_city_name,prop_address_zipcode_1")
+    # The parcel-location table may not hold the newest year yet, and a query for a missing year scans the whole
+    # (all-years) table until it times out. Parcels don't move, so use the newest year that answers quickly.
+    loc_year = None
+    for y in (COOK_YEAR, COOK_YEAR - 1, COOK_YEAR - 2):
+        for cond in (f"year = {y}", f"year = '{y}'"):
+            try:
+                if get_json(COOK + "nj4t-kc8j.json", {"$select": "pin", "$where": cond, "$limit": 1}, tries=1, timeout=90):
+                    loc_year = cond
+                    break
+            except Exception as e:
+                print(f"  nj4t-kc8j {cond}: {e!r}")
+        if loc_year:
+            break
+    print("  map points from", loc_year)
     points = {r["pin"]: (round(float(r["lon"]), 6), round(float(r["lat"]), 6))
-              for r in table("nj4t-kc8j", "pin,lon,lat") if r.get("lat") and r.get("lon")}
+              for r in socrata_rows("nj4t-kc8j", "pin,lon,lat", loc_year or f"year = {COOK_YEAR - 1}")
+              if r.get("lat") and r.get("lon")}
+    print(f"  nj4t-kc8j: {len(points)} map points")
     sales = cook_sale(socrata_rows("wvhk-k5uv", "pin,sale_date,sale_price,is_multisale,sale_filter_less_than_10k,"
                                    "sale_filter_deed_type,sale_filter_same_sale_within_365",
                                    f"sale_date >= '{COOK_YEAR - 5}-01-01T00:00:00'"))
@@ -2603,7 +2619,10 @@ def gdb_centers(z, key_hint: str = "acct") -> dict[str, tuple[float, float]]:
     key = next(f for h in hints for f in fields if h.lower() in f.lower())
     print("  key", key)
     _, _, geoms, (keys,) = pyogrio.raw.read(gdb, layer=layer, columns=[key])
-    cent = shapely.centroid(shapely.from_wkb(geoms))
+    shapes = shapely.from_wkb(geoms)
+    keep = ~(shapely.is_missing(shapes) | shapely.is_empty(shapes))
+    shapes, keys = shapes[keep], keys[keep]
+    cent = shapely.centroid(shapes)
     to = Transformer.from_crs(info["crs"], 4326, always_xy=True)
     lon, lat = to.transform(shapely.get_x(cent), shapely.get_y(cent))
     return {str(k).strip(): (round(float(x), 6), round(float(y), 6)) for k, x, y in zip(keys, lon, lat) if k}
