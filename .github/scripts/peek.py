@@ -80,7 +80,16 @@ def one(name, fh):
             print("  ---- page break")
     else:
         body = fh.read(3_000_000)
-        if b"<a " in body.lower() or b"<html" in body[:2000].lower():
+        if body.startswith(b"<?xml") and b"<feed" in body[:500]:  # a SharePoint folder listing
+            for name, size in re.findall(rb"<d:Name>([^<]*)</d:Name>.*?(?:<d:Length[^>]*>(\d+)<|</m:properties>)", body, re.S):
+                print("  entry:", name.decode("latin-1"), size.decode() if size else "")
+            for u in re.findall(rb"<d:ServerRelativeUrl>([^<]*)<", body)[:400]:
+                print("  path:", u.decode("latin-1"))
+        elif body[:1] == b"{" and b'"url"' in body[:200000] and b'"typeKeywords"' in body:  # an ArcGIS item
+            d = json.loads(body)
+            print("  item:", d.get("title"), "|", d.get("type"), "|", d.get("url"), "| modified", d.get("modified"))
+            print("  about:", re.sub(r"<[^>]+>", " ", str(d.get("description") or ""))[:1500])
+        elif b"<a " in body.lower() or b"<html" in body[:2000].lower():
             page = body.decode("latin-1")
             title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
             print("  page:", " ".join(title.group(1).split())[:150] if title else "")

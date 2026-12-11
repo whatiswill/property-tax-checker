@@ -1,10 +1,9 @@
-https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0
 https://floridarevenue.com/property/dataportal/_api/web/GetFolderByServerRelativeUrl('/property/dataportal/Documents/PTO%20Data%20Portal/Tax%20Roll%20Data%20Files')/Folders
 https://floridarevenue.com/property/dataportal/_api/web/GetFolderByServerRelativeUrl('/property/dataportal/Documents/PTO%20Data%20Portal/Tax%20Roll%20Data%20Files/NAL')/Folders
 https://floridarevenue.com/property/dataportal/_api/web/GetFolderByServerRelativeUrl('/property/dataportal/Documents/PTO%20Data%20Portal/Map%20Data')/Folders
-https://www.dallascad.org/ViewPDFs.aspx?type=3&id=\\DCAD.ORG\WEB\WEBDATA\WEBFORMS\DATA%20PRODUCTS\DCAD2026_CURRENT.ZIP
-https://traviscad.org/wp-content/largefiles/Website_Legacy8.0.33-AppraisalExportLayout_06182026.zip
-https://www.tad.org/content/data-download/PropertyData(Delimited)_R.ZIP
-https://download.hcad.org/data/CAMA/2026/Real_building_land.zip
-https://hcad.org/pdata/pdata-gis-downloads.html
-https://www.dallascad.org/GISDataProducts.aspx
+https://www.arcgis.com/sharing/rest/content/items/efa909d6b1c841d298b0a649e7f71cf2?f=json
+https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=county%3D%27TARRANT%27&returnCountOnly=true&f=json
+https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer/0/query?where=county%3D%27TARRANT%27&outFields=prop_id,geo_id,situs_addr,county,tax_year,mkt_value,year_built&returnGeometry=false&resultRecordCount=3&f=json
+https://www.tad.org/resources/data-downloads
+https://hcad.org/assets/uploads/pdf/resources/2026/GIS-ReadMeV3.pdf
+https://download.hcad.org/data/CAMA/2026/Real_acct_owner.zip
