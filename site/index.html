@@ -712,7 +712,7 @@ async function loadIndex(){
     index=await getJSON('data/index.json');buckets=index.find_buckets||1000;
     /* A county marked partial covers only the cities listed, and one with "except" leaves those cities out, so both stay in the "not listed" choices. */
     /* Massachusetts is listed as one line: people there know their city or town, not their county. */
-    const mass=index.counties.filter(c=>c.state==='MA'),massTowns=mass.reduce((n,c)=>n+c.cities.length,0),massOut=mass.flatMap(c=>c.except||[]).sort();
+    const mass=index.counties.filter(c=>c.state==='MA'),massTowns=new Set(mass.flatMap(c=>c.cities.map(x=>x.name.replace(/\s*\(\d{5}\)$/,'')))).size,massOut=mass.flatMap(c=>c.except||[]).sort();
     const conn=index.counties.filter(c=>c.state==='CT'),connTowns=conn.reduce((n,c)=>n+c.cities.length,0);
     const names=index.counties.filter(c=>c.state!=='MA'&&c.state!=='CT').map(c=>c.state==='OH'?`${c.name} (Ohio)`:c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>(c.state||'MN')==='MN'&&!c.partial&&!c.except).map(c=>c.name);
     if(massTowns)names.push(`${massTowns} Massachusetts cities and towns${massOut.length?` (not yet ${massOut.join(', ')})`:''}`);
@@ -952,8 +952,9 @@ function render(you,r,m){
       ctTyped[rvKey]=n;render(you,r,m)});
     return;
   }
-  const base=you;
-  if(rv){you={...you,emv:ctTyped[rvKey]};r={...r,yp:you.emv/you.sqft,gap:you.emv-r.typical}}
+  const base=you,r0=r;
+  if(rv){you={...you,emv:ctTyped[rvKey]};const sn=r.soldNear||[],enough=sn.length>=3;
+    r={...r,yp:you.emv/you.sqft,gap:you.emv-r.typical,sold:sn,saleMid:enough?median(sn.map(h=>h.price/h.sqft)):0,comps:enough?sn:r.comps,radius:enough?sn[sn.length-1].mi:r.radius}}
   const cts=rv?ohSales(you,r):null;
   const oh=cts||(stateOf(m.path.split('/')[0])==='OH'?ohSales(you,r):null);
   if(oh){r.auditorVerdict=r.auditorVerdict||r.verdict;r.verdict=oh.verdict}
@@ -971,12 +972,12 @@ function render(you,r,m){
   if(!oh)countUp($('verdict').querySelector('.bigfig b'),Math.abs(gap100));
   const higher=Math.round(r.pct*100);
   $('legend').textContent=innerWidth<720?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${vw} value per sq ft.`:r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by ${vw} value per ${ma?'':'finished '}square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by ${vw} value per ${ma?'':'finished '}square foot.`;
-  if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,last,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
+  if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,r0,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
   $('why').textContent=r.verdict==='fine'?`Your home is valued at or below most similar homes nearby (higher than ${higher}% of them). An appeal is unlikely to lower it.`
    :(r.pct===1?`Per square foot, your home is valued higher than all ${r.comps.length} ${r.located?'of the nearest ':''}similar homes`:`Per square foot, your home is valued higher than ${higher}% of the ${r.comps.length} ${r.located?'nearest ':''}similar homes`)+(r.located?' near you.':` in ${m.city}.`)+(r.saleMid?` Similar homes that sold in the last two years sold for a typical ${money(r.saleMid)} per sq ft, against your ${money(r.yp)}.`:'')+(ctState?` Connecticut boards look first at what similar homes sold for around the revaluation date; a comparison of values like this one shows where you stand and can support your case. A higher number isn't proof of an error.`:ma?` In Massachusetts, assessments of comparable homes can be used as evidence for an abatement, alongside recent sales, once differences between the homes are accounted for. A higher number isn't proof of an error.`:` That is the kind of comparison the county will look at in a review. A higher number isn't proof of an error.`);
   const rows=[you,...r.comps];
   $('comps').classList.remove('all');$('comps').tHead.rows[0].cells[3].textContent=rv?`${ty||'Old'} value`:ctState?'Market value':ma?'Assessed value':'County value';
-  $('compNote').textContent=ctState?(rv?"The closest homes of the same type, about the same size and age. Their values are the old ones; look at the sale prices and dates.":"The closest homes of the same type, about the same size and age. Values are the town's market values (assessments are 70% of them); sales are the last sale in the assessor's records."):ma?"The closest homes of the same type, about the same size and age. Values are the assessors' values; sales are the last sale in the assessors' records.":"The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.";
+  $('compNote').textContent=ctState?(rv?"The nearest homes of the same type, about the same size and age, that sold in the last two years. Their values are the old ones; look at the sale prices and dates.":"The closest homes of the same type, about the same size and age. Values are the town's market values (assessments are 70% of them); sales are the last sale in the assessor's records."):ma?"The closest homes of the same type, about the same size and age. Values are the assessors' values; sales are the last sale in the assessors' records.":"The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.";
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */

@@ -27,11 +27,12 @@ function demoCity(){
 const miles=(a,b)=>{const dy=(a.lat-b.lat)*69,dx=(a.lon-b.lon)*69*Math.cos(a.lat*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)};
 function compare(you,homes){
   const near=(pct,yrs)=>homes.filter(h=>h.pin!==you.pin&&h.type===you.type&&Math.abs(h.sqft-you.sqft)<=you.sqft*pct&&Math.abs(h.year-you.year)<=yrs);
-  let comps=near(.2,15);if(comps.length<8)comps=near(.3,25);if(comps.length<5)return null;
+  let comps=near(.2,15);if(comps.length<8)comps=near(.3,25);if(comps.length<5)return null;let pool=[];
   /* Prefer the closest similar homes: same neighbourhood beats same city. */
   const located=!!(you.lat&&you.lon);let radius=0;
   if(located){
     comps=comps.filter(h=>h.lat&&h.lon);comps.forEach(h=>h.mi=miles(you,h));comps.sort((a,b)=>a.mi-b.mi);
+    pool=comps;
     comps=comps.slice(0,25);if(comps.length<5)return null;radius=comps[comps.length-1].mi;
   }
   const p=h=>h.emv/h.sqft,yp=p(you),ps=comps.map(p);
@@ -40,10 +41,13 @@ function compare(you,homes){
   const cutoff=new Date();cutoff.setMonth(cutoff.getMonth()-24);
   const sold=comps.filter(h=>h.price>0&&h.sale&&new Date(h.sale+'T12:00')>=cutoff);
   const saleMid=sold.length>=3?median(sold.map(h=>h.price/h.sqft)):0;
+  /* The nearest similar homes that sold in the same two years, looking past the 25 compared: for places where the
+     result has to rest on sales (a Connecticut town whose new values are not public yet). */
+  const soldNear=pool.filter(h=>h.price>0&&h.sale&&new Date(h.sale+'T12:00')>=cutoff).slice(0,12);
   const rate=you.tax>0?you.tax/you.emv:0.0115;
   const verdict=pct>=0.75&&gap>=10000?'over':pct>=0.5&&gap>0?'some':'fine';
   if(!located)comps.sort((a,b)=>Math.abs(a.sqft-you.sqft)+Math.abs(a.year-you.year)*20-(Math.abs(b.sqft-you.sqft)+Math.abs(b.year-you.year)*20));
-  return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,rate,verdict};
+  return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,soldNear,rate,verdict};
 }
 /* The paid review packet. SELLING stays false until Will says go: while it is false the checker shows no
    buy button and packet.html is an unlinked draft. BUY_URL is the Stripe Payment Link ($39, one time); after
