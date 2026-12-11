@@ -495,7 +495,9 @@ def main() -> None:
         print(json.dumps(groups()))
         return
     store = Store(args.upload)
-    print(f"{args.group}: {'uploading to R2' if store.live else 'measuring only (no R2 keys)'}")
+    missing = [k for k in ("R2_ACCOUNT_ID", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_BUCKET", "CENSUS_API_KEY")
+               if not os.environ.get(k)]
+    print(f"{args.group}: {'uploading to R2' if store.live else 'measuring only (no R2 keys)'}; secrets not set: {missing or 'none'}")
     result = archive_group(args.group, args.work, store)
     print(f"{args.group}: {len(result['entries'])} items, {result['bytes'] / 1e6:.1f} MB")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
