@@ -69,13 +69,20 @@ const ownSaleGap=you=>you.price>0&&you.sale&&you.sale>=OH_OWN_SINCE?you.emv-you.
 const OH_TAX_YEAR=2026;
 const standsFor=c=>c?c.carried_into||c.value_year||0:0;
 /* Massachusetts: one switch for the state (MA_SELLING). Will switched it on December 10, 2026. The packet is for
-   the fiscal MA_FY abatement season (applications due February 1, 2027 in most towns), so it is offered only in towns
-   whose data already holds fiscal MA_FY values (valueYear = MA_FY - 1, the January 1 assessment date). Assessments of
-   comparable homes are usable evidence in Massachusetts, alongside sales, so the offer shows when the home stands
-   well above similar homes' assessments, or when the owner's own purchase or nearby sales point at least MA_MIN_GAP lower. */
+   the fiscal MA_FY abatement season, so it is offered only in towns whose data already holds fiscal MA_FY values
+   (valueYear = MA_FY - 1, the January 1 assessment date) AND whose application deadline is still ahead. The deadline
+   is the due date of the first actual tax bill: February 1, 2027 where bills come four times a year, but last fall
+   where they come twice a year (Cambridge's was November 18, 2026). MA_OPEN lists the towns ("county-slug/file")
+   whose own site confirms quarterly bills; a town not on it is not sold in. Assessments of comparable homes are
+   usable evidence in Massachusetts, alongside sales, so the offer shows when the home stands well above similar
+   homes' assessments, or when the owner's own purchase or nearby sales point at least MA_MIN_GAP lower. */
 const MA_SELLING=true,MA_FY=2027,MA_MIN_GAP=10000;
-const sellsMA=(r,you,valueYear)=>MA_SELLING&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
-const sells=(countySlug,state,r,you,valueYear)=>!!r&&(state==='MA'?sellsMA(r,you,valueYear):state==='OH'
+const MA_OPEN=['norfolk-ma/quincy','essex-ma/haverhill','plymouth-ma/hingham','bristol-ma/new-bedford'];
+const MA_CLOSED={'middlesex-ma/cambridge':'November 18, 2026'};
+const maTown=path=>String(path||'').replace(/\.json$/,'');
+const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTown(path)]||'';
+const sellsMA=(r,you,valueYear,path)=>MA_SELLING&&maOpen(path)&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
+const sells=(countySlug,state,r,you,valueYear,path)=>!!r&&(state==='MA'?sellsMA(r,you,valueYear,path):state==='OH'
   ?SELL_IN.includes(countySlug)&&valueYear===OH_TAX_YEAR&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine');
 /* Ad tracking. Off while ADS.id is empty. Fill in the Google Ads tag id (AW-...) and the label of each conversion
@@ -110,6 +117,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
 })();
 if(typeof module!=='undefined')module.exports=FAC;
