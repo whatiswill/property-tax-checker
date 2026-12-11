@@ -2043,7 +2043,8 @@ def ct_rows(records):
     address and cannot be told apart are left out."""
     rows, seen = [], {}
     for r in records:
-        town = " ".join(str(r.get("Town_Name") or "").split()).title()
+        town = " ".join(str(r.get("Town_Name") or "").replace("_", " ").split()).title()
+        town = {"Greenwhich": "Greenwich"}.get(town, town)  # the state's table misspells it
         kind = ct_kind(r.get("State_Use_Description"), r.get("Occupancy"))
         addr = ma_address(str(r.get("Location") or "").replace("#", " #")) or ma_address(r.get("Location_1"))
         assessed = int(float(r.get("Assessed_Total") or 0))
@@ -2072,14 +2073,31 @@ def ct_rows(records):
             yield row
 
 
-def fetch_ct(out: Path) -> int:
+def ct_records(page: int = 2000):
+    """Every home row of the state layer with the middle of its parcel ("_pt"), paged by object id. The layer hands
+    back the middle itself (returnCentroid), which is far lighter than a million outlines."""
     meta = get_json(CT_LAYER, {"f": "json"})
     oid = meta.get("objectIdField") or "OBJECTID"
-    records = table_rows(CT_LAYER, CT_FIELDS, "Living_Area > 300 AND Assessed_Total > 20000", oid,
-                         page=min(2000, meta.get("maxRecordCount") or 1000), geom=True)
+    page, last = min(page, meta.get("maxRecordCount") or 1000), -1
+    while True:
+        data = get_json(CT_LAYER + "/query", {
+            "where": f"(Living_Area > 300 AND Assessed_Total > 20000) AND {oid} > {last}",
+            "outFields": ",".join(CT_FIELDS + [oid]), "orderByFields": oid, "resultRecordCount": page,
+            "returnGeometry": "false", "returnCentroid": "true", "outSR": 4326, "f": "json"})
+        feats = data.get("features", [])
+        for f in feats:
+            c = f.get("centroid") or {}
+            f["attributes"]["_pt"] = (round(c["x"], 5), round(c["y"], 5)) if c.get("x") and c.get("y") else None
+            yield f["attributes"]
+        if not feats:
+            return
+        last = feats[-1]["attributes"][oid]
+
+
+def fetch_ct(out: Path) -> int:
     n = 0
     with out.open("w") as fh:
-        for row in ct_rows(records):
+        for row in ct_rows(ct_records()):
             fh.write(json.dumps(row) + "\n")
             n += 1
     return n
