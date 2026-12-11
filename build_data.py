@@ -432,7 +432,7 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "IL":
         return f"{name} County Assessor's Office"
     if state == "TX":
-        return f"{name} Central Appraisal District"
+        return f"{name} County appraisal district"
     if state == "FL":
         return f"{name} County Property Appraiser, via the Florida Department of Revenue's tax roll file"
     return f"{name} County, via the State of Minnesota's parcel data"
