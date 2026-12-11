@@ -1,39 +1,19 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=parcels%20smith%20county%20texas&f=json&num=25
-  Parcels | Feature Service | https://services5.arcgis.com/KgTmADyzXWOLUPKd/arcgis/rest/services/Parcels/FeatureServer | ldowney_911District
-  EA_Districts3_WFL1 | Feature Service | https://services3.arcgis.com/dPuMck04cWB2fx4h/arcgis/rest/services/EA_Districts3_WFL1/FeatureServer | pburkhart2
-  EA_Districts2a_WFL1 | Feature Service | https://services3.arcgis.com/dPuMck04cWB2fx4h/arcgis/rest/services/EA_Districts2a_WFL1/FeatureServer | pburkhart2
-  EA_Districts4_WFL1 | Feature Service | https://services3.arcgis.com/dPuMck04cWB2fx4h/arcgis/rest/services/EA_Districts4_WFL1/FeatureServer | pburkhart2
-  EA_Districts5_WFL1 | Feature Service | https://services3.arcgis.com/dPuMck04cWB2fx4h/arcgis/rest/services/EA_Districts5_WFL1/FeatureServer | pburkhart2
-  East Texas School Districts | Feature Service | https://services2.arcgis.com/L4ywDaHbEfVZyfpl/arcgis/rest/services/ArcGISHub_OpenData/FeatureServer/4 | longviewtexas
-  FS-HISTORICRAILROADS | Feature Service | https://gisservices.chathamcountync.gov/projects/rest/services/HistoricMaps/HistoricRailroads/MapServer/0 | Chatham01
-  School Districts | Feature Service | https://cloud.cityofkilgore.com/arcgis/rest/services/WebMaps/OpenData1_00/MapServer/9 | lvdhawbaker
-  DeafSmithCADWebService | Feature Service | https://services8.arcgis.com/PggHKOKuiChUpH94/arcgis/rest/services/DeafSmithCADWebService/FeatureServer | bis_deafsmithcad
-  Trip Updates 2026 | Feature Service | https://services3.arcgis.com/xpR2E2r2KmCE5hF3/arcgis/rest/services/Trip_Updates_2025/FeatureServer | ThriveRegionalPartnership
-  OpenDataLayers | Feature Service | https://services2.arcgis.com/L4ywDaHbEfVZyfpl/arcgis/rest/services/OpenDataLayers/FeatureServer | longviewtexas
+===== https://services7.arcgis.com/EHW2HuuyZNO7DZct/arcgis/rest/services/BellCADWebService/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+ rows: 169406
+  columns: prop_id_text | prop_id | owner_tax_yr | file_as_name | legal_acreage | hood_cd | school | city | county | next_appraisal_dt | legal_desc | legal_desc2 | legal_desc3 | tract_or_lot | abs_subdv_cd | land_val | imprv_val | market | block | map_id | geo_id | situs_num | situs_street_prefx | situs_street | situs_street_sufix | situs_city | situs_state | situs_zip | addr_line1 | addr_line2 | addr_line3 | addr_city | addr_state | zip | Deed_Seq | Deed_Date | Volume | Page | Number | ObjectID_1 | Shape__Area | Shape__Length
+  row: {"prop_id_text": "533089", "prop_id": 533089, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": "LSALSARURE", "school": null, "city": null, "county": null, "next_appraisal_dt": null, "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": "0024", "abs_subdv_cd": "(hidden)", "land_val": 75000, "imprv_val": 0, "market": 60000, "block": "001", "map_id": "80A01", "geo_id": null, "situs_num": "1354", "situs_street_prefx": null, "situs_street": "WHEATGRASS", "situs_street_sufix": null, "situs_city": null, "situs_state": "TX", "situs_zip": null, "addr_line1": "4965 PRESTON PARK BLVD STE 300", "addr_line2": null, "addr_line3": null, "addr_city": "PLANO", "addr_state": "TX", "zip": "75093-3638", "Deed_Seq": 1, "Deed_Date": "02/04/2025", "Volume": null, "Page": null, "Number": "2025005637", "ObjectID_1": 5001, "Shape__Area": 21903.6328125, "Shape__Length": 627.211560753399}
+  row: {"prop_id_text": "533138", "prop_id": 533138, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": "LSALSARURE", "school": null, "city": null, "county": null, "next_appraisal_dt": null, "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": "0010", "abs_subdv_cd": "(hidden)", "land_val": 75000, "imprv_val": 0, "market": 75000, "block": "002", "map_id": "80A01", "geo_id": null, "situs_num": "1066", "situs_street_prefx": null, "situs_street": "FEATHER GRASS", "situs_street_sufix": null, "situs_city": null, "situs_state": "TX", "situs_zip": null, "addr_line1": "PO BOX 306", "addr_line2": null, "addr_line3": null, "addr_city": "WEIR", "addr_state": "TX", "zip": "78674", "Deed_Seq": 1, "Deed_Date": "06/16/2025", "Volume": null, "Page": null, "Number": "2025029103", "ObjectID_1": 5002, "Shape__Area": 23040.068359375, "Shape__Length": 639.4293236886607}
+
+===== https://services7.arcgis.com/EHW2HuuyZNO7DZct/arcgis/rest/services/BellCADWebService/FeatureServer/1
+ name: Abstracts | max rows per page: 2000
+ rows: 1217
+  columns: AREA | GlobalID | OBJECTID | PERIMETER | ABSTRACT_ | ABSTRACT_I | ANUM | L1SURNAM | L2BLOCK | L3SURNUM | L4SURNAM | L5SFORMF | PROBFLAG | DUPLICAT | CONTROL_NU | Shape__Area | Shape__Length
+
+===== https://www.arcgis.com/sharing/rest/search?q=CADWebService%20owner%3Abisconsulting&f=json&num=100
+
+===== https://www.arcgis.com/sharing/rest/search?q=title%3ACADWebService&f=json&num=100
+
+===== https://www.arcgis.com/sharing/rest/search?q=smith%20cad%20parcels%20texas&f=json&num=25
   Land Reparations Research_test_WFL1 | Feature Service | https://services1.arcgis.com/7uJv7I3kgh2y7Pe0/arcgis/rest/services/Land_Reparations_Research_test_WFL1/FeatureServer | ege24_yalemaps
-
-===== https://www.arcgis.com/sharing/rest/search?q=parcels%20bell%20county%20texas&f=json&num=25
-  2016_04_15 Bell Parcels | Feature Service | https://services8.arcgis.com/VseeEimguN3GanjB/arcgis/rest/services/2016_04_15_Bell_Parcels/FeatureServer | abeach@bspengineers.com
-  Killeen_Parcels | Feature Service | https://services6.arcgis.com/1UWmeVkkResmC9lR/arcgis/rest/services/Killeen_Parcels/FeatureServer | Michael-Gerke
-  Bell County Data | Web Map |  | molinarr
-  W2W_jupiter_parcels_1mi | Feature Service | https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/W2W_jupiter_parcels_1mi/FeatureServer | FTKaren
-  BellCADWebService | Feature Service | https://services7.arcgis.com/EHW2HuuyZNO7DZct/arcgis/rest/services/BellCADWebService/FeatureServer | bis_bellcad
-
-===== https://www.arcgis.com/sharing/rest/search?q=BellCAD%20parcels&f=json&num=25
-  2016_04_15 Bell Parcels | Feature Service | https://services8.arcgis.com/VseeEimguN3GanjB/arcgis/rest/services/2016_04_15_Bell_Parcels/FeatureServer | abeach@bspengineers.com
-  W2W_jupiter_parcels_1mi | Feature Service | https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/W2W_jupiter_parcels_1mi/FeatureServer | FTKaren
-  BellCADWebService | Feature Service | https://services7.arcgis.com/EHW2HuuyZNO7DZct/arcgis/rest/services/BellCADWebService/FeatureServer | bis_bellcad
-  BellCADWebService_Public | Feature Service | https://services6.arcgis.com/OCHBpyHMBFOeBqny/arcgis/rest/services/BellCADWebService_Public/FeatureServer | mfriendshuh
-
-===== https://www.arcgis.com/sharing/rest/search?q=tyler%20texas%20parcels&f=json&num=25
-  ATP GIS Map | Feature Service | https://services2.arcgis.com/D4saGHECICkCeoJm/arcgis/rest/services/FBCAD_ATP_GIS_Map/FeatureServer | shaunencarnacion
-  EPL Service for Web Map | Feature Service | https://services8.arcgis.com/QHqdbIhWBJLlMbGN/arcgis/rest/services/EPL_service/FeatureServer | GIS_CityofDeSoto
-  Child Safety Zones | Web Mapping Application | https://cityoftylertexas.maps.arcgis.com/apps/instant/basic/index.html?appid=37936f0c77fd411991478d5b3df564de | gisAGOL_CityofTylerTexas
-  Addresses4Jane | Feature Service | https://services6.arcgis.com/Vdk8uHgdgYx8ZqS6/arcgis/rest/services/Addresses4Enquesta/FeatureServer | City_of_Amarillo
-  EA_Districts4_WFL1 | Feature Service | https://services3.arcgis.com/dPuMck04cWB2fx4h/arcgis/rest/services/EA_Districts4_WFL1/FeatureServer | pburkhart2
-  EA_Districts5_WFL1 | Feature Service | https://services3.arcgis.com/dPuMck04cWB2fx4h/arcgis/rest/services/EA_Districts5_WFL1/FeatureServer | pburkhart2
-  TylerCADWebService | Feature Service | https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/TylerCADWebService/FeatureServer | bisconsulting
-  Mine Waste_WFL1 | Feature Service | https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/Mine_Waste_WFL1/FeatureServer | Davis_lnkinder
-  AddressPointsDroneSense | Feature Service | https://services6.arcgis.com/Vdk8uHgdgYx8ZqS6/arcgis/rest/services/AddressPointsDroneSense/FeatureServer | City_of_Amarillo
-  Exits | Feature Service | https://services6.arcgis.com/Vdk8uHgdgYx8ZqS6/arcgis/rest/services/Exits/FeatureServer | City_of_Amarillo
