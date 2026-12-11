@@ -2298,7 +2298,9 @@ PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN)$|MAIN AREA|LI
 
 
 def pacs_cut(line: str, cols: dict) -> dict:
-    return {k: line[a - 1:a - 1 + n].strip() for k, (a, n) in cols.items()}
+    r = {k: line[a - 1:a - 1 + n].strip() for k, (a, n) in cols.items()}
+    r["prop_id"] = r["prop_id"].lstrip("0")  # '000000000132' -> '132', as the districts' maps write it
+    return r
 
 
 PACS_LONG = {"PROP.TXT": "APPRAISAL_INFO.TXT", "IMP_INFO.TXT": "APPRAISAL_IMPROVEMENT_INFO.TXT",
@@ -2380,7 +2382,19 @@ def fetch_travis_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Travis", z, points, year))
 
 
-STANDALONE["Travis TX"] = fetch_travis_tx
+TARRANT_PARCELS = "https://mapit.tarrantcounty.com/arcgis/rest/services/Dynamic/TADParcels/FeatureServer/0"
+
+
+def fetch_tarrant_tx(out: Path) -> int:
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    points = {str(r["ACCOUNT"]).strip().lstrip("0"): r["_pt"]
+              for r in table_rows(TARRANT_PARCELS, ["ACCOUNT"], geom=True) if r["_pt"] and r.get("ACCOUNT")}
+    print(f"  Tarrant: {len(points)} map points, sample {list(points.items())[:2]}")
+    z = open_zip("https://www.tad.org/content/data-download/000_Tarrant_All_Taxing_Units.zip")
+    return write_rows(out, pacs_rows("Tarrant", z, points, year))
+
+
+STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx})
 
 
 # Built but not published yet: left out of the weekly run until they are ready.
