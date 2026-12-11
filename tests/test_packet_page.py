@@ -106,3 +106,14 @@ def test_connecticut_is_checker_only_and_asks_for_the_new_value_in_revalued_town
                    "Type the new <b>appraised value</b> from your revaluation notice", "Nothing you type is stored or sent anywhere"):
         assert needed in page, needed
     assert "was worth" not in page
+
+
+def test_new_states_are_checker_only_with_their_own_steps():
+    compare = (SITE / "compare.js").read_text()
+    page = (SITE / "index.html").read_text()
+    assert "!['IL','TX','FL'].includes(state)" in compare  # no packet in Illinois, Texas or Florida
+    for name in ("ilSteps", "txSteps", "flSteps"):
+        assert f"const {name}=" in page
+    for key in ("IL:{", "TX:{", "FL:{"):
+        assert key in page  # each has its own reminder text
+    assert "Zillow" not in page

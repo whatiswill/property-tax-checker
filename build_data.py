@@ -362,18 +362,21 @@ def write_finder(out: Path, index: dict) -> int:
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
 COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017}
-STATES = {"oh": "OH", "ma": "MA", "ct": "CT"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 # States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
 # the state's fiscal 2026 average single-family bill ($8,113) over the average value ($742,986).
 # Connecticut: town mill rates run from about 15 to 45 on a 70% assessment; 2% of market value is the middle.
-STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02}
+# Rough stand-ins until local rates are added: Cook County's typical home pays about 2.1% of its market value a year;
+# Texas about 1.8%; Florida homesteads about 0.9%.
+STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009}
 
 
 def county_name(stem: str) -> tuple[str, str]:
     """'st.-louis' -> ('St. Louis', 'MN'); 'franklin-oh' -> ('Franklin', 'OH')."""
     head, _, tail = stem.rpartition("-")
     if head and tail in STATES:
-        return head.replace("-", " ").title(), STATES[tail]
+        name = head.replace("-", " ").title()
+        return {"Miami Dade": "Miami-Dade", "Desoto": "DeSoto"}.get(name, name), STATES[tail]
     return stem.replace("-", " ").title(), "MN"
 
 
@@ -426,6 +429,12 @@ def source_name(stem: str, name: str, state: str) -> str:
         return "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
     if state == "CT":
         return "Your town's assessor, via the State of Connecticut's parcel file"
+    if state == "IL":
+        return f"{name} County Assessor's Office"
+    if state == "TX":
+        return f"{name} Central Appraisal District"
+    if state == "FL":
+        return f"{name} County Property Appraiser, via the Florida Department of Revenue's tax roll file"
     return f"{name} County, via the State of Minnesota's parcel data"
 
 
@@ -516,7 +525,9 @@ def build(raw: Path, out: Path) -> dict:
             print(f"skip {name}: {q}")
             continue
         if years.get("value_year"):
-            years["pay_year"] = years["value_year"] + 1  # both states: a year's value sets the next year's taxes
+            # A year's value sets the next year's taxes in most states; Texas and Florida bill the same year's value
+            # in the autumn (due by January 31 and March 31 of the next year).
+            years["pay_year"] = years["value_year"] + (0 if state in ("TX", "FL") else 1)
         if path.stem in CARRIED_INTO and years.get("value_year", 0) <= CARRIED_INTO[path.stem]:
             years["carried_into"] = CARRIED_INTO[path.stem]
         years["source"] = source_name(path.stem, name, state)

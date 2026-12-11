@@ -44,7 +44,9 @@ def one(name, fh):
         z = zipfile.ZipFile(fh)
         for info in z.infolist()[:40]:
             print(" in zip:", info.filename, info.file_size)
-            if info.filename.lower().endswith((".csv", ".txt", ".xlsx")) and info.file_size < 600e6:
+            if info.filename.lower().endswith(".zip") and info.file_size < 300e6:  # a zip inside the zip
+                one(info.filename, io.BytesIO(z.read(info)))
+            elif info.filename.lower().endswith((".csv", ".txt", ".xlsx")) and info.file_size < 600e6:
                 with z.open(info) as inner:
                     one(info.filename, io.BytesIO(inner.read()) if info.filename.lower().endswith(".xlsx") else inner)
             elif info.filename.lower().endswith((".sqlite", ".db", ".sqlite3")) and info.file_size < 9e9:
@@ -80,7 +82,16 @@ def one(name, fh):
             print("  ---- page break")
     else:
         body = fh.read(3_000_000)
-        if b"<a " in body.lower() or b"<html" in body[:2000].lower():
+        if body.startswith(b"<?xml") and b"<feed" in body[:500]:  # a SharePoint folder listing
+            for name, size in re.findall(rb"<d:Name>([^<]*)</d:Name>.*?(?:<d:Length[^>]*>(\d+)<|</m:properties>)", body, re.S):
+                print("  entry:", name.decode("latin-1"), size.decode() if size else "")
+            for u in re.findall(rb"<d:ServerRelativeUrl>([^<]*)<", body)[:400]:
+                print("  path:", u.decode("latin-1"))
+        elif body[:1] == b"{" and b'"url"' in body[:200000] and b'"typeKeywords"' in body:  # an ArcGIS item
+            d = json.loads(body)
+            print("  item:", d.get("title"), "|", d.get("type"), "|", d.get("url"), "| modified", d.get("modified"))
+            print("  about:", re.sub(r"<[^>]+>", " ", str(d.get("description") or ""))[:1500])
+        elif b"<a " in body.lower() or b"<html" in body[:2000].lower():
             page = body.decode("latin-1")
             title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
             print("  page:", " ".join(title.group(1).split())[:150] if title else "")
@@ -90,7 +101,7 @@ def one(name, fh):
                     seen.add(href)
                     print("  link:", href[:200], "|", " ".join(re.sub(r"<[^>]+>", " ", label).split())[:80])
         else:
-            print("  first bytes:", body[:1500])
+            print("  first bytes:", body[:6000])
             try:  # an ArcGIS services directory: list the services and layers a parcel search would want
                 d = json.loads(body)
                 print("  parcel-like services:", [f"{x.get('name')}/{x.get('type')}" for x in d.get("services", [])
@@ -208,7 +219,25 @@ def richland_layout():
             print("  FAILED", repr(e)[:200])
 
 
+def xlsx_dump(url):
+    """Every row of every sheet of each spreadsheet in a zip (file layouts), pipe-joined."""
+    import openpyxl
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
+        z = zipfile.ZipFile(io.BytesIO(r.read()))
+    for n in z.namelist():
+        if n.lower().endswith(".xlsx"):
+            wb = openpyxl.load_workbook(io.BytesIO(z.read(n)), read_only=True)
+            for ws in wb.worksheets:
+                print(" sheet", ws.title)
+                for row in ws.iter_rows(values_only=True):
+                    if any(c is not None for c in row):
+                        print("  |", " | ".join("" if c is None else str(c) for c in row)[:300])
+
+
 for url in open(sys.argv[1]).read().split():
+    if url.startswith("xlsxdump:"):
+        xlsx_dump(url[9:])
+        continue
     if url == "richland-layout":
         richland_layout()
         continue

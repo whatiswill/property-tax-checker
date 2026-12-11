@@ -30,12 +30,12 @@ WANT = ["COUNTY_PIN", "ANUMBER", "ST_PRE_DIR", "ST_NAME", "ST_POS_TYP", "ST_POS_
 UA = {"User-Agent": "property-tax-checker data robot"}
 
 
-def get_json(url: str, params: dict | None = None, tries: int = 4) -> dict:
+def get_json(url: str, params: dict | None = None, tries: int = 4, timeout: int = 120) -> dict:
     if params:
         url = url + "?" + urllib.parse.urlencode(params)
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 data = json.load(r)
             if "error" in data:
                 raise RuntimeError(data["error"])
@@ -2178,6 +2178,829 @@ def fetch_ct(out: Path) -> int:
 
 STANDALONE["Connecticut CT"] = fetch_ct
 
+# ---- Illinois: Cook County Assessor's open data (datacatalog.cookcountyil.gov, Socrata). One table per subject,
+# joined by the 14-digit PIN: assessed values, house and condo characteristics, property addresses, map points and
+# sales. Only the columns named below are asked for; the address table's owner and mailing columns never are.
+# Cook assesses homes at 10% of market value, so market value = assessed value x 10.
+COOK = "https://datacatalog.cookcountyil.gov/resource/"
+COOK_YEAR = 2026
+# Residential classes: 202-210 and 234 one-story to two-story houses, 278 large two-story, 295 townhouse; 299 condo.
+COOK_HOUSE = {"202", "203", "204", "205", "206", "207", "208", "209", "210", "234", "278", "295"}
+
+
+def socrata_rows(dataset: str, select: str, where: str, page: int = 25000, base: str = COOK):
+    """Every row of a Socrata open-data table that matches, wanted columns only, paged by row id."""
+    after = ""
+    while True:
+        cond = f"({where}) AND :id > '{after}'" if after else where
+        rows = get_json(base + dataset + ".json", {"$select": ":id," + select, "$where": cond, "$order": ":id",
+                                                   "$limit": page}, tries=6, timeout=600)
+        if not rows:
+            return
+        yield from rows
+        after = rows[-1][":id"]
+        if len(rows) < page:
+            return
+
+
+def cook_year(dataset: str) -> str:
+    """The table's year column is a number in some tables and text in others."""
+    try:
+        get_json(COOK + dataset + ".json", {"$where": f"year = {COOK_YEAR}", "$limit": 1})
+        return f"year = {COOK_YEAR}"
+    except Exception:
+        return f"year = '{COOK_YEAR}'"
+
+
+def cook_value(r: dict) -> int:
+    """The newest stage of the year's assessed value: Board of Review, else Assessor certified, else mailed."""
+    for stage in ("board_tot", "certified_tot", "mailed_tot"):
+        v = dollars(r.get(stage))
+        if v > 0:
+            return v
+    return 0
+
+
+def cook_place(city, zipcode) -> str:
+    """Chicago is too big for one file: its homes are grouped by ZIP, 'Chicago (60614)'."""
+    c = " ".join(str(city or "").split()).title()
+    z = str(zipcode or "")[:5]
+    if c == "Chicago" and z.isdigit():
+        return f"Chicago ({z})"
+    return c
+
+
+def cook_sale(rows) -> dict[str, tuple[str, int]]:
+    """PIN -> (date, price) of its newest arm's-length single-parcel sale."""
+    best: dict[str, tuple[str, int]] = {}
+    for r in rows:
+        if r.get("is_multisale") in (True, "true") or any(r.get(f) in (True, "true") for f in
+                                                           ("sale_filter_less_than_10k", "sale_filter_deed_type",
+                                                            "sale_filter_same_sale_within_365")):
+            continue
+        d, price = str(r.get("sale_date") or "")[:10], dollars(r.get("sale_price"))
+        if price >= 10000 and d > best.get(r["pin"], ("",))[0]:
+            best[r["pin"]] = (d, price)
+    return best
+
+
+def cook_rows(values, houses, condos, addresses, points, sales):
+    """Joined tables -> homes in the Minnesota standard's field names. A PIN with two house cards (two buildings)
+    is left out; condo parking spaces and common areas are left out."""
+    val = {r["pin"]: (str(r.get("class") or ""), cook_value(r)) for r in values}
+    homes: dict[str, tuple[str, int, int]] = {}
+    for r in houses:
+        cls = str(r.get("class") or "").split(".")[0]
+        if cls not in COOK_HOUSE:
+            continue
+        if r.get("pin_is_multicard") in (True, "true") or r["pin"] in homes:
+            homes[r["pin"]] = None
+            continue
+        homes[r["pin"]] = ("townhouse" if cls == "295" else "single family", dollars(r.get("char_bldg_sf")),
+                           dollars(r.get("char_yrblt")))
+    for r in condos:
+        if r.get("is_parking_space") in (True, "true") or r.get("is_common_area") in (True, "true"):
+            continue
+        homes[r["pin"]] = None if r["pin"] in homes else ("condo", dollars(r.get("char_unit_sf")),
+                                                         dollars(r.get("char_yrblt")))
+    addr = {r["pin"]: r for r in addresses}
+    for pin, home in homes.items():
+        a, pt, v = addr.get(pin), points.get(pin), val.get(pin)
+        if not home or not a or not pt or not v or v[1] <= 0:
+            continue
+        m = re.match(r"(\d+)(?:-\d+)?\s+(\S.*)$", " ".join(str(a.get("prop_address_full") or "").upper().split()))
+        if not m or not int(m.group(1)):
+            continue
+        street = m.group(2)
+        if home[0] == "condo":  # the unit is the last word: '5632 W PARK AVE 2' -> 'W PARK AVE #2'
+            words = street.replace("#", " ").split()
+            if len(words) >= 3 and words[-2] in ("UNIT", "APT"):
+                words = words[:-2] + words[-1:]
+            if len(words) >= 3 and (re.search(r"\d", words[-1]) or len(words[-1]) == 1) and len(words[-1]) <= 6:
+                street = " ".join(words[:-1]) + " #" + words[-1]
+        sale = sales.get(pin)
+        yield {"COUNTY_PIN": pin, "ANUMBER": str(int(m.group(1))), "ST_NAME": street,
+               "CTU_NAME": cook_place(a.get("prop_address_city_name"), a.get("prop_address_zipcode_1")),
+               "ZIP": str(a.get("prop_address_zipcode_1") or "")[:5], "CO_NAME": "Cook",
+               "EMV_TOTAL": v[1] * 10, "TOTAL_TAX": 0, "FIN_SQ_FT": home[1], "YEAR_BUILT": home[2],
+               "USECLASS1": f"Res {home[0]}", "DWELL_TYPE": home[0],
+               "SALE_DATE": sale[0] if sale else None, "SALE_VALUE": sale[1] if sale else None,
+               "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": COOK_YEAR}
+
+
+def fetch_cook_il(out: Path) -> int:
+    def table(dataset, select, extra=""):
+        where = cook_year(dataset) + (f" AND {extra}" if extra else "")
+        rows = list(socrata_rows(dataset, select, where))
+        print(f"  {dataset}: {len(rows)} rows, sample {rows[:1]}")
+        return rows
+    values = table("uzyt-m557", "pin,class,mailed_tot,certified_tot,board_tot")
+    houses = table("x54s-btds", "pin,class,card,pin_is_multicard,char_bldg_sf,char_yrblt")
+    condos = table("3r7i-mrz4", "pin,char_unit_sf,char_yrblt,is_parking_space,is_common_area")
+    addresses = table("3723-97qp", "pin,prop_address_full,prop_address_city_name,prop_address_zipcode_1")
+    # The parcel-location table may not hold the newest year yet, and a query for a missing year scans the whole
+    # (all-years) table until it times out. Parcels don't move, so use the newest year that answers quickly.
+    loc_year = None
+    for y in (COOK_YEAR, COOK_YEAR - 1, COOK_YEAR - 2):
+        for cond in (f"year = {y}", f"year = '{y}'"):
+            try:
+                if get_json(COOK + "nj4t-kc8j.json", {"$select": "pin", "$where": cond, "$limit": 1}, tries=1, timeout=90):
+                    loc_year = cond
+                    break
+            except Exception as e:
+                print(f"  nj4t-kc8j {cond}: {e!r}")
+        if loc_year:
+            break
+    print("  map points from", loc_year)
+    points = {r["pin"]: (round(float(r["lon"]), 6), round(float(r["lat"]), 6))
+              for r in socrata_rows("nj4t-kc8j", "pin,lon,lat", loc_year or f"year = {COOK_YEAR - 1}")
+              if r.get("lat") and r.get("lon")}
+    print(f"  nj4t-kc8j: {len(points)} map points")
+    sales = cook_sale(socrata_rows("wvhk-k5uv", "pin,sale_date,sale_price,is_multisale,sale_filter_less_than_10k,"
+                                   "sale_filter_deed_type,sale_filter_same_sale_within_365",
+                                   f"sale_date >= '{COOK_YEAR - 5}-01-01T00:00:00'"))
+    print(f"  sales kept: {len(sales)}")
+    return write_rows(out, split_big_cities(list(cook_rows(values, houses, condos, addresses, points, sales))))
+
+
+STANDALONE["Cook IL"] = fetch_cook_il
+
+
+# ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
+# every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
+# value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
+# in the layer and are never asked for. County numbers are the Department of Revenue's (11 Alachua ... 77 Washington).
+FL_LAYER = "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0"
+FL_FIELDS = ["PARCEL_ID", "ASMNT_YR", "DOR_UC", "JV", "ACT_YR_BLT", "TOT_LVG_AR", "NO_RES_UNT", "SALE_PRC1", "SALE_YR1",
+             "SALE_MO1", "QUAL_CD1", "VI_CD1", "PHY_ADDR1", "PHY_CITY", "PHY_ZIPCD"]
+FL_COUNTIES = dict(zip(range(11, 78), [
+    "Alachua", "Baker", "Bay", "Bradford", "Brevard", "Broward", "Calhoun", "Charlotte", "Citrus", "Clay", "Collier",
+    "Columbia", "Miami-Dade", "DeSoto", "Dixie", "Duval", "Escambia", "Flagler", "Franklin", "Gadsden", "Gilchrist",
+    "Glades", "Gulf", "Hamilton", "Hardee", "Hendry", "Hernando", "Highlands", "Hillsborough", "Holmes", "Indian River",
+    "Jackson", "Jefferson", "Lafayette", "Lake", "Lee", "Leon", "Levy", "Liberty", "Madison", "Manatee", "Marion",
+    "Martin", "Monroe", "Nassau", "Okaloosa", "Okeechobee", "Orange", "Osceola", "Palm Beach", "Pasco", "Pinellas",
+    "Polk", "Putnam", "St. Johns", "St. Lucie", "Santa Rosa", "Sarasota", "Seminole", "Sumter", "Suwannee", "Taylor",
+    "Union", "Volusia", "Wakulla", "Walton", "Washington"]))
+# State use codes: 001 single family, 004 condominium unit.
+FL_KINDS = {"001": "single family", "004": "condo"}
+
+
+def split_big_cities(rows: list[dict], limit: int = 40000) -> list[dict]:
+    """A city with more homes than one file should hold is grouped by ZIP: 'Miami (33133)'."""
+    from collections import Counter
+    n = Counter(r["CTU_NAME"] for r in rows)
+    for r in rows:
+        if n[r["CTU_NAME"]] > limit and r.get("ZIP"):
+            r["CTU_NAME"] = f"{r['CTU_NAME']} ({r['ZIP']})"
+    return rows
+
+
+def fl_rows(county: str, records) -> list[dict]:
+    from collections import Counter
+    rows, seen, quals = [], Counter(), Counter()
+    for r in records:
+        kind = FL_KINDS.get(str(r.get("DOR_UC") or "").strip())
+        m = re.match(r"(\d+)(?:-\d+)?\s+(\S.*)$", " ".join(str(r.get("PHY_ADDR1") or "").upper().split()))
+        pt = r.get("_pt")
+        if not kind or not m or not int(m.group(1)) or not pt or dollars(r.get("NO_RES_UNT")) > 1:
+            continue
+        price, yr, mo = dollars(r.get("SALE_PRC1")), dollars(r.get("SALE_YR1")), dollars(r.get("SALE_MO1"))
+        qual = str(r.get("QUAL_CD1") or "").strip()
+        quals[qual] += 1
+        # Department of Revenue codes 01-10 mark sales it counts as arm's length (qualified); 11 and up do not.
+        sold = price >= 10000 and yr > 1900 and 1 <= mo <= 12 and qual.isdigit() and 1 <= int(qual) <= 10
+        street = m.group(2)
+        rows.append({"COUNTY_PIN": str(r.get("PARCEL_ID") or "").strip(), "ANUMBER": str(int(m.group(1))), "ST_NAME": street,
+                     "CTU_NAME": " ".join(str(r.get("PHY_CITY") or "").split()).title() or "Unincorporated",
+                     "ZIP": str(r.get("PHY_ZIPCD") or "")[:5], "CO_NAME": county,
+                     "EMV_TOTAL": dollars(r.get("JV")), "TOTAL_TAX": 0, "FIN_SQ_FT": dollars(r.get("TOT_LVG_AR")),
+                     "YEAR_BUILT": dollars(r.get("ACT_YR_BLT")), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                     "SALE_DATE": f"{yr}-{mo:02d}-01" if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": dollars(r.get("ASMNT_YR")) or None})
+        seen[(rows[-1]["ANUMBER"], street, rows[-1]["CTU_NAME"])] += 1
+    print(f"  {county}: sale qualification codes {quals.most_common(8)}")
+    # condo units that share one address with no unit number can't be told apart: left out
+    rows = [r for r in rows if r["COUNTY_PIN"] and seen[(r["ANUMBER"], r["ST_NAME"], r["CTU_NAME"])] == 1]
+    return split_big_cities(rows)
+
+
+def fl_records(number: int):
+    """Homes of one county, paged by row id with the county and use-code filter (a test county took 3 minutes);
+    each parcel's centre comes from the server (centroid), or from its outline where the server gives none."""
+    last, shape = 0, {"returnGeometry": "false", "returnCentroid": "true"}
+    where = f"CO_NO = {number} AND DOR_UC IN ('001','004')"
+    while True:
+        q = {"where": f"{where} AND OBJECTID > {last}", "outFields": ",".join(FL_FIELDS + ["OBJECTID"]),
+             "orderByFields": "OBJECTID", "resultRecordCount": 2000, "outSR": 4326, "f": "json"}
+        try:
+            feats = get_json(FL_LAYER + "/query", {**q, **shape}, tries=2 if "returnCentroid" in shape else 6,
+                             timeout=300).get("features", [])
+        except RuntimeError as e:  # the server refuses centroids for some counties' parcels: outlines instead
+            if "returnCentroid" not in shape:
+                raise
+            print(f"  centroids refused ({e}); asking for outlines")
+            feats = [{}]
+        if feats and "centroid" not in feats[0] and "geometry" not in feats[0]:  # no centroids here: outlines instead
+            print("  no centroids from the server; asking for outlines")
+            shape = {"returnGeometry": "true", "geometryPrecision": 5, "maxAllowableOffset": 0.0005}
+            feats = get_json(FL_LAYER + "/query", {**q, **shape}, tries=6, timeout=300).get("features", [])
+        if not feats:
+            return
+        for f in feats:
+            r = f["attributes"]
+            c = f.get("centroid") or {}
+            r["_pt"] = (round(c["x"], 6), round(c["y"], 6)) if "x" in c else center(f.get("geometry"))
+            yield r
+        last = feats[-1]["attributes"]["OBJECTID"]
+
+
+FL_PORTAL = "https://floridarevenue.com"
+FL_DOCS = "/property/dataportal/Documents/PTO Data Portal/"
+
+
+def fl_folder(path: str) -> dict[str, str]:
+    """File name -> its path on the Department of Revenue's data portal (a SharePoint library)."""
+    url = (FL_PORTAL + "/property/dataportal/_api/web/GetFolderByServerRelativeUrl('"
+           + urllib.parse.quote(FL_DOCS + path) + "')/Files")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+        text = r.read().decode("utf-8", "replace")
+    return dict(zip(re.findall(r"<d:Name>([^<]*)</d:Name>", text), re.findall(r"<d:ServerRelativeUrl>([^<]*)<", text)))
+
+
+def fl_points(z) -> dict[str, tuple[float, float]]:
+    """Parcel number -> (lon, lat) from the county's parcel point shapefile."""
+    import io
+    import shapefile
+    from pyproj import CRS, Transformer
+    names = {n.lower(): n for n in z.namelist()}
+    shp = next(n for n in z.namelist() if n.lower().endswith(".shp"))
+    base = shp[:-4].lower()
+    prj = names.get(base + ".prj")
+    to = Transformer.from_crs(CRS.from_wkt(z.read(prj).decode("latin-1")) if prj else 4326, 4326, always_xy=True)
+    r = shapefile.Reader(shp=io.BytesIO(z.read(shp)), shx=io.BytesIO(z.read(names[base + ".shx"])),
+                         dbf=io.BytesIO(z.read(names[base + ".dbf"])), encoding="latin-1")
+    fields = [f[0] for f in r.fields[1:]]
+    key = pick(fields, r"^PARCEL_?ID$", r"^PARCELNO$", r"PARCEL", r"^PIN$", r"^FOLIO$")
+    print(f"  point file fields {fields}, key {key}")
+    at, out, bad = fields.index(key), {}, 0
+    for i in range(len(r)):
+        try:  # some counties' files are outlines, a few with empty shapes that the reader refuses
+            shp = r.shape(i)
+            pts = shp.points
+        except Exception:
+            bad += 1
+            continue
+        if not pts:
+            continue
+        x, y = pts[0] if len(pts) == 1 else ((shp.bbox[0] + shp.bbox[2]) / 2, (shp.bbox[1] + shp.bbox[3]) / 2)
+        lon, lat = to.transform(x, y)
+        out[fl_key(r.record(i)[at])] = (round(lon, 6), round(lat, 6))
+    if bad:
+        print(f"  {bad} empty shapes skipped")
+    return out
+
+
+def fl_key(pin) -> str:
+    """Parcel numbers are written with and without dashes and spaces in different files."""
+    return re.sub(r"[^0-9A-Z]", "", str(pin or "").upper())
+
+
+def fetch_fl(number: int):
+    """One county from the Department of Revenue's final tax roll file (NAL) and its parcel point file."""
+    def run(out: Path) -> int:
+        county = FL_COUNTIES[number]
+        year = date.today().year if date.today().month >= 11 else date.today().year - 1  # final rolls post in autumn
+        nal = fl_folder(f"Tax Roll Data Files/NAL/{year}F")
+        nal_path = next(p for n, p in nal.items() if f" {number} " in f" {n} ")
+        pins = fl_folder(f"Map Data/{year}F/{year}F PIN")
+        want = re.sub(r"[^a-z]", "", county.lower())
+        tries = {want, want.replace("st", "saint", 1), want.replace("miamidade", "dade"), want.replace("miamidade", "miami")}
+        found = sorted((p for n, p in pins.items() if re.sub(r"[^a-z]", "", n.lower().split("_")[0]) in tries),
+                       key=lambda p: "condo" in p.lower())  # Miami-Dade also posts a separate condo point file
+        print(f"  {county}: roll {nal_path}; points {found}")
+        points = {}
+        for pin_path in found:
+            for k, v in fl_points(open_zip(FL_PORTAL + urllib.parse.quote(pin_path))).items():
+                points.setdefault(k, v)
+        z = open_zip(FL_PORTAL + urllib.parse.quote(nal_path))
+        member = next(n for n in z.namelist() if n.lower().endswith(".csv"))
+        cols = ["PARCEL_ID", "ASMNT_YR", "DOR_UC", "JV", "ACT_YR_BLT", "TOT_LVG_AREA", "NO_RES_UNTS", "SALE_PRC1",
+                "SALE_YR1", "SALE_MO1", "QUAL_CD1", "PHY_ADDR1", "PHY_CITY", "PHY_ZIPCD"]
+
+        def records():
+            for r in zip_csv(z, member, cols):
+                if r["DOR_UC"] in FL_KINDS:
+                    r["TOT_LVG_AR"], r["NO_RES_UNT"] = r["TOT_LVG_AREA"], r["NO_RES_UNTS"]
+                    r["_pt"] = points.get(fl_key(r["PARCEL_ID"]))
+                    yield r
+        print(f"  {county}: {len(points)} map points, sample {list(points.items())[:2]}")
+        return write_rows(out, fl_rows(county, records()))
+    return run
+
+
+STANDALONE.update({f"{name} FL": fetch_fl(no) for no, name in FL_COUNTIES.items()})
+
+
+# ---- Texas: each county's appraisal district posts its whole certified roll as free downloads. Texas does not make
+# sale prices public, so Texas homes carry no sales; the comparison is with nearby homes' values, which is also
+# what a Texas "unequal appraisal" protest asks about. Owner columns are in the files and are never read.
+def shp_centers(z, member_dbf: str, key: str) -> dict[str, tuple[float, float]]:
+    """Parcel key -> (lon, lat) of the middle of its outline's box, from a zipped shapefile in any projection."""
+    import io
+    import shapefile
+    from pyproj import CRS, Transformer
+    base = member_dbf[:-4]
+    names = {n.lower(): n for n in z.namelist()}
+    prj = z.read(names[(base + ".prj").lower()]).decode("latin-1")
+    to = Transformer.from_crs(CRS.from_wkt(prj), 4326, always_xy=True)
+    r = shapefile.Reader(shp=io.BytesIO(z.read(names[(base + ".shp").lower()])),
+                         shx=io.BytesIO(z.read(names[(base + ".shx").lower()])),
+                         dbf=io.BytesIO(z.read(names[(base + ".dbf").lower()])), encoding="latin-1")
+    at = [f[0] for f in r.fields[1:]].index(key)
+    out = {}
+    for i in range(len(r)):
+        try:
+            b = r.shape(i).bbox
+        except Exception:
+            continue
+        lon, lat = to.transform((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+        out[str(r.record(i)[at]).strip()] = (round(lon, 6), round(lat, 6))
+    return out
+
+
+def tx_address(num, street, unit="") -> tuple[str, str] | None:
+    num, street = str(num or "").strip(), " ".join(str(street or "").upper().split())
+    if not num.isdigit() or not int(num) or not street:
+        return None
+    unit = " ".join(str(unit or "").upper().replace("#", " ").split())
+    return str(int(num)), street + (f" #{unit}" if unit else "")
+
+
+def tx_row(county, pin, addr, city, zipcode, kind, value, size, year, pt, value_year):
+    if not addr or not pt or not kind or dollars(value) <= 0:
+        return None
+    return {"COUNTY_PIN": str(pin).strip(), "ANUMBER": addr[0], "ST_NAME": addr[1],
+            "CTU_NAME": " ".join(str(city or "").split()).title(), "ZIP": str(zipcode or "").strip()[:5],
+            "CO_NAME": county, "EMV_TOTAL": dollars(value), "TOTAL_TAX": 0, "FIN_SQ_FT": dollars(size),
+            "YEAR_BUILT": dollars(year), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+            "SALE_DATE": None, "SALE_VALUE": None, "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": value_year}
+
+
+DCAD = "https://www.dallascad.org/ViewPDFs.aspx?type=3&id=\\\\DCAD.ORG\\WEB\\WEBDATA\\WEBFORMS\\"
+
+
+def fetch_dallas_tx(out: Path) -> int:
+    from collections import Counter
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1  # rolls are certified in July
+    z = open_zip(DCAD + f"DATA%20PRODUCTS\\DCAD{year}_CURRENT.ZIP")
+    use = {}
+    for r in zip_csv(z, "LAND.CSV", ["ACCOUNT_NUM", "SECTION_NUM", "SPTD_CD"]):
+        if r["SECTION_NUM"] == "1":
+            use[r["ACCOUNT_NUM"]] = r["SPTD_CD"]
+    print("  Dallas use codes:", Counter(use.values()).most_common(12))
+    res: dict[str, tuple | None] = {}
+    for r in zip_csv(z, "RES_DETAIL.CSV", ["ACCOUNT_NUM", "BLDG_CLASS_DESC", "YR_BUILT", "TOT_LIVING_AREA_SF"]):
+        a = r["ACCOUNT_NUM"]
+        res[a] = None if a in res else ("condo" if "CONDO" in r["BLDG_CLASS_DESC"].upper() else "single family",
+                                        r["TOT_LIVING_AREA_SF"], r["YR_BUILT"])
+    vals = {r["ACCOUNT_NUM"]: (r["TOT_VAL"], r["CITY_JURIS_DESC"]) for r in
+            zip_csv(z, "ACCOUNT_APPRL_YEAR.CSV", ["ACCOUNT_NUM", "TOT_VAL", "CITY_JURIS_DESC"])}
+    gz = open_zip(DCAD + f"GIS%20PRODUCTS\\PARCEL{year}.zip")
+    dbf = next(n for n in gz.namelist() if n.lower().endswith(".dbf"))
+    pts = shp_centers(gz, dbf, "Acct")
+    print(f"  Dallas: {len(use)} land rows, {len(res)} houses, {len(vals)} values, {len(pts)} map points")
+    rows = []
+    for r in zip_csv(z, "ACCOUNT_INFO.CSV", ["ACCOUNT_NUM", "DIVISION_CD", "STREET_NUM", "FULL_STREET_NAME", "UNIT_ID",
+                                             "PROPERTY_CITY", "PROPERTY_ZIPCODE"]):
+        a = r["ACCOUNT_NUM"]
+        h, v = res.get(a), vals.get(a)
+        if r["DIVISION_CD"] != "RES" or not h or not v or not use.get(a, "").startswith("A1"):
+            continue
+        city = r["PROPERTY_CITY"] or v[1]
+        row = tx_row("Dallas", a, tx_address(r["STREET_NUM"], r["FULL_STREET_NAME"], r["UNIT_ID"]), city,
+                     r["PROPERTY_ZIPCODE"], h[0], v[0], h[1], h[2], pts.get(a), year)
+        if row:
+            rows.append(row)
+    return write_rows(out, split_big_cities(rows))
+
+
+HCAD = "https://download.hcad.org/data/"
+
+
+def tab_rows(z, member: str, want: list[str]):
+    """Rows of one tab-separated table inside a zip, wanted columns only (by heading)."""
+    import csv
+    import io
+    name = next(n for n in z.namelist() if n.lower().endswith(member.lower()))
+    with z.open(name) as raw:
+        rd = csv.reader(io.TextIOWrapper(raw, encoding="latin-1", newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
+        header = [h.strip() for h in next(rd)]
+        keep = [(header.index(w), w) for w in want]
+        for row in rd:
+            yield {w: (row[i].strip() if i < len(row) else "") for i, w in keep}
+
+
+def gdb_centers(z, key_hint: str = "acct") -> dict[str, tuple[float, float]]:
+    """Parcel number -> (lon, lat) from a zipped file geodatabase's parcel layer (read with GDAL via pyogrio)."""
+    import tempfile
+    import pyogrio
+    import shapely
+    from pyproj import Transformer
+    d = tempfile.mkdtemp()
+    z.extractall(d)
+    gdb = next(p for p in Path(d).rglob("*.gdb") if p.is_dir())
+    layers = pyogrio.list_layers(gdb)
+    print("  layers:", [tuple(x) for x in layers][:10])
+    layer = next(str(n) for n, g in layers if g and "polygon" in str(g).lower())
+    info = pyogrio.read_info(gdb, layer=layer)
+    fields = list(info["fields"])
+    print("  parcel layer", layer, "fields", fields, "crs", info.get("crs"))
+    hints = (key_hint,) if isinstance(key_hint, str) else key_hint
+    key = next(f for h in hints for f in fields if h.lower() in f.lower())
+    print("  key", key)
+    _, _, geoms, (keys,) = pyogrio.raw.read(gdb, layer=layer, columns=[key])
+    shapes = shapely.from_wkb(geoms)
+    keep = ~(shapely.is_missing(shapes) | shapely.is_empty(shapes))
+    shapes, keys = shapes[keep], keys[keep]
+    cent = shapely.centroid(shapes)
+    to = Transformer.from_crs(info["crs"], 4326, always_xy=True)
+    lon, lat = to.transform(shapely.get_x(cent), shapely.get_y(cent))
+    return {str(k).strip(): (round(float(x), 6), round(float(y), 6)) for k, x, y in zip(keys, lon, lat) if k}
+
+
+def fetch_harris_tx(out: Path) -> int:
+    from collections import Counter
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    b = open_zip(HCAD + f"CAMA/{year}/Real_building_land.zip")
+    homes: dict[str, tuple | None] = {}
+    for r in tab_rows(b, "building_res.txt", ["acct", "property_use_cd", "impr_tp", "date_erected", "heat_ar"]):
+        a = r["acct"]
+        homes[a] = None if a in homes else (r["property_use_cd"], r["impr_tp"], r["heat_ar"], r["date_erected"])
+    print("  Harris building uses:", Counter((h[0], h[1]) for h in homes.values() if h).most_common(15))
+    del b
+    pts = gdb_centers(open_zip(HCAD + "GIS/Parcels.zip"), "HCAD_NUM")
+    print(f"  Harris: {len(homes)} buildings, {len(pts)} map points, sample {list(pts.items())[:2]}")
+    a = open_zip(HCAD + f"CAMA/{year}/Real_acct_owner.zip")
+    rows = []
+    want = ["acct", "str_num", "str", "str_sfx", "str_sfx_dir", "str_pfx", "str_unit", "site_addr_2", "site_addr_3",
+            "state_class", "tot_mkt_val"]
+    for r in tab_rows(a, "real_acct.txt", want):
+        h = homes.get(r["acct"])
+        if not h or r["state_class"] not in ("A1",) or h[0] != "A1":
+            continue
+        street = " ".join(x for x in (r["str_pfx"], r["str"], r["str_sfx"], r["str_sfx_dir"]) if x)
+        kind = "condo" if h[1] in ("1005", "1006") or r["str_unit"] else "single family"
+        row = tx_row("Harris", r["acct"], tx_address(r["str_num"], street, r["str_unit"]), r["site_addr_2"],
+                     r["site_addr_3"], kind, r["tot_mkt_val"], h[2], h[3], pts.get(r["acct"]), year)
+        if row:
+            rows.append(row)
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE.update({"Dallas TX": fetch_dallas_tx, "Harris TX": fetch_harris_tx})
+
+
+# Many Texas appraisal districts post their roll in the same fixed-width "appraisal export" layout (Legacy 8.0.x):
+# PROP.TXT (one line per property-owner; owner columns sit between the columns read here and are never cut out),
+# IMP_INFO.TXT (improvements) and IMP_DET.TXT (improvement pieces with area and year built). Positions are 1-based
+# from the districts' published layout.
+PACS_PROP = {"prop_id": (1, 12), "prop_type_cd": (13, 5), "prop_val_yr": (18, 5), "geo_id": (547, 50),
+             "situs_street_prefx": (1040, 10), "situs_street": (1050, 50), "situs_street_suffix": (1100, 10),
+             "situs_city": (1110, 30), "situs_zip": (1140, 10), "imprv_state_cd": (2732, 10),
+             "market_value": (4214, 14), "situs_num": (4460, 15), "situs_unit": (4475, 5)}
+PACS_IMP = {"prop_id": (1, 12), "imprv_id": (17, 12), "imprv_type_cd": (29, 10), "imprv_state_cd": (64, 5)}
+PACS_DET = {"prop_id": (1, 12), "imprv_id": (17, 12), "type_cd": (41, 10), "type_desc": (51, 25), "yr_built": (86, 4),
+            "area": (94, 15)}
+# Pieces of a house that count as living area (main area and its upper floors), by code or description.
+PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN|RESMAIN|RESUPPER|RESADDN)$|MAIN AREA|LIVING|FLOOR|STORY",
+                         re.I)
+
+
+def pacs_cut(line: str, cols: dict) -> dict:
+    r = {k: line[a - 1:a - 1 + n].strip() for k, (a, n) in cols.items()}
+    r["prop_id"] = r["prop_id"].lstrip("0")  # '000000000132' -> '132', as the districts' maps write it
+    return r
+
+
+PACS_LONG = {"PROP.TXT": "APPRAISAL_INFO.TXT", "IMP_INFO.TXT": "APPRAISAL_IMPROVEMENT_INFO.TXT",
+             "IMP_DET.TXT": "APPRAISAL_IMPROVEMENT_DETAIL.TXT"}
+
+
+def pacs_lines(z, suffix: str):
+    """One table's lines; districts name the files either way (short 'PROP.TXT' or long 'APPRAISAL_INFO.TXT')."""
+    import io
+    name = next((n for n in z.namelist() if n.upper().endswith(PACS_LONG[suffix])), None) or \
+        next(n for n in z.namelist() if n.upper().endswith(suffix))
+    with z.open(name) as f:
+        yield from io.TextIOWrapper(f, encoding="latin-1", newline="")
+
+
+def pacs_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
+    from collections import Counter
+    first_imp: dict[str, str] = {}
+    nres: Counter = Counter()
+    for line in pacs_lines(z, "IMP_INFO.TXT"):
+        r = pacs_cut(line, PACS_IMP)
+        if r["imprv_state_cd"].upper().startswith("A") and r["imprv_state_cd"].upper() != "A2":
+            nres[r["prop_id"]] += 1
+            first_imp.setdefault(r["prop_id"], r["imprv_id"])
+    size: Counter = Counter()
+    built: dict[str, int] = {}
+    codes: Counter = Counter()
+    for line in pacs_lines(z, "IMP_DET.TXT"):
+        r = pacs_cut(line, PACS_DET)
+        p = r["prop_id"]
+        if nres.get(p) != 1 or first_imp.get(p) != r["imprv_id"]:
+            continue
+        codes[(r["type_cd"], r["type_desc"])] += 1
+        if PACS_LIVING.search(r["type_cd"]) or PACS_LIVING.search(r["type_desc"]):
+            size[p] += dollars(r["area"])
+            y = dollars(r["yr_built"])
+            if 1800 < y <= value_year and (p not in built or y < built[p]):
+                built[p] = y
+    print(f"  {county}: improvement piece codes {codes.most_common(25)}")
+    rows, states, seen = [], Counter(), set()
+    for line in pacs_lines(z, "PROP.TXT"):
+        r = pacs_cut(line, PACS_PROP)
+        p = r["prop_id"]
+        if p in seen or r["prop_type_cd"] != "R":
+            continue
+        seen.add(p)
+        st = r["imprv_state_cd"].upper()
+        states[st] += 1
+        if p not in size or not st.startswith("A") or st == "A2":
+            continue
+        street = " ".join(x for x in (r["situs_street_prefx"], r["situs_street"], r["situs_street_suffix"]) if x)
+        kind = "condo" if r["situs_unit"] else "single family"
+        row = tx_row(county, p, tx_address(r["situs_num"], street, r["situs_unit"]), r["situs_city"], r["situs_zip"],
+                     kind, r["market_value"], size[p], built.get(p, 0), points.get(p) or points.get(r["geo_id"]),
+                     dollars(r["prop_val_yr"]) or value_year)
+        if row:
+            rows.append(row)
+    print(f"  {county}: state codes {states.most_common(15)}; {len(size)} houses with area; {len(rows)} homes")
+    return split_big_cities(rows)
+
+
+TRAVIS_PARCELS = "https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/FeatureServer/0"
+
+
+def fetch_travis_tx(out: Path) -> int:
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://traviscad.org/publicinformation", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    link = next(u for u in re.findall(r'href="([^"]+\.zip)"', page)
+                if f"{year}" in u and "Certified" in urllib.parse.unquote(u) and "JSON" not in u.upper())
+    print("  Travis roll:", link)
+    z = open_zip(link)
+    print("  files:", z.namelist()[:30])
+    meta = get_json(TRAVIS_PARCELS, {"f": "json"})
+    key = next(f["name"] for f in meta["fields"] if f["name"].upper() in ("PROP_ID", "PROPID", "PID"))
+    points = {str(r[key]).strip(): r["_pt"] for r in table_rows(TRAVIS_PARCELS, [key], geom=True,
+                                                                oid=meta.get("objectIdField") or "OBJECTID") if r["_pt"]}
+    print(f"  Travis: {len(points)} map points")
+    return write_rows(out, pacs_rows("Travis", z, points, year))
+
+
+TARRANT_PARCELS = "https://mapit.tarrantcounty.com/arcgis/rest/services/Dynamic/TADParcels/FeatureServer/0"
+
+
+def fetch_tarrant_tx(out: Path) -> int:
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    points = {str(r["ACCOUNT"]).strip().lstrip("0"): r["_pt"]
+              for r in table_rows(TARRANT_PARCELS, ["ACCOUNT"], geom=True) if r["_pt"] and r.get("ACCOUNT")}
+    print(f"  Tarrant: {len(points)} map points, sample {list(points.items())[:2]}")
+    z = open_zip("https://www.tad.org/content/data-download/000_Tarrant_All_Taxing_Units.zip")
+    return write_rows(out, pacs_rows("Tarrant", z, points, year))
+
+
+EPCAD = "https://export.epcad.org/datasets/"
+
+
+def fetch_elpaso_tx(out: Path) -> int:
+    """El Paso's district posts its certified PACS export and a parcel map (file geodatabase) on its Open Government
+    page (epcad.org/OpenGovernment)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    raw = gdb_centers(open_zip(f"https://blob.epcad.org/gis/parcels{year}.zip"),
+                      ("prop_id", "propid", "property_id", "pid", "account", "acct", "geo_id"))
+    points = {}
+    for k, v in raw.items():
+        points.setdefault(k.split(".")[0].lstrip("0"), v)
+        points.setdefault(k, v)
+    print(f"  El Paso: {len(points)} map points, sample {list(points.items())[:2]}")
+    z = open_zip(EPCAD + f"{year}_Certified_Export_Files.zip")
+    return write_rows(out, pacs_rows("El Paso", z, points, year))
+
+
+def fetch_kaufman_tx(out: Path) -> int:
+    """Kaufman's district posts its certified PACS export and a parcel shapefile (kaufman-cad.org/public-info)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://kaufman-cad.org/public-info/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    roll = next(u for u in re.findall(r'href="([^"]+\.zip)"', page) if f"{year}-Certified" in u)
+    maps = urllib.request.urlopen(urllib.request.Request("https://kaufman-cad.org/digital-mapping-information/",
+                                                         headers=UA), timeout=120).read().decode("utf-8", "replace")
+    parcels = next(u for u in re.findall(r'href="([^"]+Parcels\.zip)"', maps, re.I))
+    print("  Kaufman roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith(".dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "PROP_ID").items()}
+    print(f"  Kaufman: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Kaufman", open_zip(roll), points, year))
+
+
+def fetch_nueces_tx(out: Path) -> int:
+    """Nueces' district posts its certified PACS export and parcel shapefiles on nuecescad.net/downloads-reports."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://nuecescad.net/downloads-reports/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    roll = next(u for u in links if "Certified" in u and "Export" in u and f"/{year}/" in u)
+    parcels = next(u for u in links if "NCAD_Parcels_" in u)  # newest is listed first
+    print("  Nueces roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith(".dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "PROP_ID").items()}
+    print(f"  Nueces: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Nueces", open_zip(roll), points, year))
+
+
+STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
+                   "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx})
+
+
+COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
+COLLIN_FIELDS = ["PROP_ID", "situs_num", "situs_stre", "situs_st_1", "situs_st_2", "situs_city", "situs_zip", "situs_disp",
+                 "living_are", "yr_blt", "state_cd", "prop_type_", "cert_val_y", "cert_marke", "curr_val_y", "curr_marke"]
+
+
+def collin_rows(records, centers) -> list[dict]:
+    from collections import Counter
+    rows, states = [], Counter()
+    for r in records:
+        st = str(r.get("state_cd") or "").strip().upper()
+        states[st] += 1
+        if not st.startswith("A") or st == "A2":
+            continue
+        pid = str(r.get("PROP_ID") or "").strip().split(".")[0]
+        street = " ".join(str(r.get(k) or "").strip() for k in ("situs_stre", "situs_st_1", "situs_st_2") if str(r.get(k) or "").strip())
+        value, vy = (r.get("cert_marke"), r.get("cert_val_y")) if dollars(r.get("cert_marke")) else (r.get("curr_marke"), r.get("curr_val_y"))
+        kind = "condo" if "CONDO" in str(r.get("situs_disp") or "").upper() or st == "A4" else "single family"
+        row = tx_row("Collin", pid, tx_address(str(r.get("situs_num") or "").split(".")[0], street), r.get("situs_city"),
+                     r.get("situs_zip"), kind, value, r.get("living_are"), r.get("yr_blt"), centers.get(pid), dollars(vy) or None)
+        if row:
+            rows.append(row)
+    print(f"  Collin state codes: {states.most_common(15)}")
+    return split_big_cities(rows)
+
+
+def fetch_collin_tx(out: Path) -> int:
+    import io
+    import shapefile
+    z = open_zip(COLLIN)
+    dbf = next(n for n in z.namelist() if n.lower().endswith(".dbf"))
+    centers = shp_centers(z, dbf, "PROP_ID")
+    centers = {k.split(".")[0]: v for k, v in centers.items()}
+    with z.open(dbf) as f:
+        reader = shapefile.Reader(dbf=io.BytesIO(f.read()), encoding="latin-1")
+        have = {x[0] for x in reader.fields[1:]}
+        records = [rec.as_dict() for rec in reader.iterRecords(fields=[c for c in COLLIN_FIELDS if c in have])]
+    print(f"  Collin: {len(records)} parcels, {len(centers)} map points, sample {records[1000:1001]}")
+    return write_rows(out, collin_rows(records, centers))
+
+
+STANDALONE["Collin TX"] = fetch_collin_tx
+
+
+WCAD = "https://data.wcad.org/resource/"
+
+
+def geo_center(geom) -> tuple[float, float] | None:
+    """Middle of a GeoJSON outline's points (rough, like center())."""
+    pts = []
+    def walk(c):
+        if c and isinstance(c[0], (int, float)):
+            pts.append(c)
+        else:
+            for x in c or []:
+                walk(x)
+    walk((geom or {}).get("coordinates"))
+    if not pts:
+        return None
+    return round(sum(p[0] for p in pts) / len(pts), 6), round(sum(p[1] for p in pts) / len(pts), 6)
+
+
+def fetch_williamson_tx(out: Path) -> int:
+    """Williamson's district publishes its property export on its open-data site: values and situs (ij43-xknu),
+    building segments with area and year built (4kxj-e8c3), and the parcel map (an3x-cnmw)."""
+    from collections import Counter
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    key = lambda v: re.sub(r"\D", "", str(v or "")).lstrip("0")
+    vals = {}
+    for r in socrata_rows("ij43-xknu", "propertyid,marketvalue,situsstreetnumber,situsstreetname,situsstreetsuffix,"
+                          "situscity,situszip", "marketvalue > 0", base=WCAD):
+        vals[key(r.get("propertyid"))] = r
+    print(f"  Williamson: {len(vals)} values, sample {list(vals.values())[:1]}")
+    size: Counter = Counter()
+    built: dict[str, int] = {}
+    codes: Counter = Counter()
+    for r in socrata_rows("4kxj-e8c3", "propertyid,type,description,area,actyrbuilt", "area > 0", base=WCAD):
+        p, t, d = key(r.get("propertyid")), str(r.get("type") or ""), str(r.get("description") or "")
+        codes[(t, d)] += 1
+        if PACS_LIVING.search(t) or PACS_LIVING.search(d):
+            size[p] += dollars(r.get("area"))
+            y = dollars(r.get("actyrbuilt"))
+            if 1800 < y <= year and (p not in built or y < built[p]):
+                built[p] = y
+    print(f"  Williamson segment codes {codes.most_common(25)}; {len(size)} homes with living area")
+    rows, seen, uses = [], 0, Counter()
+    for r in socrata_rows("an3x-cnmw", "propertyid,usecd,geometry", "usecd = 'RES'", page=5000, base=WCAD):
+        seen += 1
+        p = key(r.get("propertyid"))
+        v = vals.get(p)
+        if not v or size.get(p, 0) <= 0:
+            continue
+        street = " ".join(str(v.get(k) or "").strip() for k in ("situsstreetname", "situsstreetsuffix") if v.get(k))
+        row = tx_row("Williamson", r["propertyid"], tx_address(v.get("situsstreetnumber"), street), v.get("situscity"),
+                     v.get("situszip"), "single family", v.get("marketvalue"), size[p], built.get(p, 0),
+                     geo_center(r.get("geometry")), year)
+        if row:
+            rows.append(row)
+    print(f"  Williamson: {seen} residential parcels, {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Williamson TX"] = fetch_williamson_tx
+
+
+FBCAD_GIS = "https://www.fbcad.org/wp-content/uploads/{y}/07/FBCAD{y}CertifiedGISData-ParcelsShapefiles.zip"
+HIDE_FIELD = re.compile(r"own|name|mail|addr_?line|legal|dba|care", re.I)
+
+
+def gdb_records(z, layer_hint: str = ""):
+    """(field names, rows, centres) of the polygon layer of a zipped file geodatabase. Owner-like columns are never
+    read; centres are in lon/lat."""
+    import tempfile
+    import pyogrio
+    import shapely
+    from pyproj import Transformer
+    d = tempfile.mkdtemp()
+    z.extractall(d)
+    gdbs = [p for p in Path(d).rglob("*.gdb") if p.is_dir()]
+    for gdb in gdbs:
+        for name, geom in pyogrio.list_layers(gdb):
+            if not geom or "polygon" not in str(geom).lower() or layer_hint.lower() not in (str(gdb) + str(name)).lower():
+                continue
+            info = pyogrio.read_info(gdb, layer=name)
+            fields = [f for f in info["fields"] if not HIDE_FIELD.search(f)]
+            print(f"  {gdb.name}/{name}: {info.get('features')} rows, fields {fields}")
+            _, _, geoms, cols = pyogrio.raw.read(gdb, layer=name, columns=fields)
+            cent = shapely.centroid(shapely.from_wkb(geoms))
+            to = Transformer.from_crs(info["crs"], 4326, always_xy=True)
+            lon, lat = to.transform(shapely.get_x(cent), shapely.get_y(cent))
+            rows = [dict(zip(fields, vals)) for vals in zip(*cols)]
+            return fields, rows, [(round(float(x), 6), round(float(y), 6)) for x, y in zip(lon, lat)]
+    raise ValueError(f"no polygon layer like {layer_hint!r} in {gdbs}")
+
+
+def pick(fields, *patterns) -> str | None:
+    """The first field whose name matches one of the patterns, tried in order."""
+    for p in patterns:
+        for f in fields:
+            if re.search(p, f, re.I):
+                return f
+    return None
+
+
+def fetch_fortbend_tx(out: Path) -> int:
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    fields, recs, pts = gdb_records(open_zip(FBCAD_GIS.format(y=year)), "CamaSummary")
+    f = {"id": pick(fields, r"^Property_Number$", r"^prop(erty)?_?id$", r"CAD_Reference"),
+         "num": pick(fields, r"^Situs_Street_Number$"), "street": None,
+         "addr": pick(fields, r"^situs$", r"situs_?addr"), "city": None, "zip": None,
+         "value": pick(fields, r"^Total_Value$", r"^(curr)?market", r"market", r"appr.*val"),
+         "area": pick(fields, r"living", r"sq.*f(oo)?t", r"square", r"bldg.*area"),
+         "year": pick(fields, r"^Year_Built$", r"act.*yr", r"yr.*bu?i?lt", r"year.*built"),
+         "state": pick(fields, r"Building_SPTB", r"state.*c(o)?d"), "apt": pick(fields, r"Situs_APT")}
+    print("  Fort Bend columns used:", f, "sample", {k: recs[100].get(v) for k, v in f.items() if v} if len(recs) > 100 else "")
+    rows = []
+    for r, pt in zip(recs, pts):
+        st = str(r.get(f["state"]) or "").upper() if f["state"] else "A1"
+        if not st.startswith("A") or st.startswith("A2"):
+            continue
+        # Situs reads "3111 Point Clear DR, Missouri City, TX  77459"
+        m = re.match(r"\s*(\d+)\s+([^,]+?)\s*,\s*([^,]+?)\s*,\s*TX\s+(\d{5})", str(r.get(f["addr"]) or ""), re.I)
+        if not m:
+            continue
+        addr = tx_address(m.group(1), m.group(2), r.get(f["apt"]) if f["apt"] else "")
+        row = tx_row("Fort Bend", r.get(f["id"]), addr, m.group(3), m.group(4), "condo" if st.startswith("A4") else
+                     "single family", r.get(f["value"]), r.get(f["area"]), r.get(f["year"]) if f["year"] else 0, pt, year)
+        if row:
+            rows.append(row)
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Fort Bend TX"] = fetch_fortbend_tx
+
 
 # Built but not published yet: left out of the weekly run until they are ready.
 PAUSED: set[str] = set(SHARED_DOWNLOADS)  # their full-export downloads fail (server error) or lack addresses
@@ -2197,7 +3020,9 @@ def main() -> None:
     fields = field_map(args.service)
     missing = [w for w in WANT if w not in fields]
     print("Fields missing from service:", missing or "none")
-    names = sorted((set(counties(args.service, fields["CO_NAME"])) | set(STANDALONE)) - PAUSED) if args.counties == "all" else \
+    # Illinois, Texas and Florida are refreshed by their own workflow (new-states-data), not the weekly run.
+    names = sorted({c for c in (set(counties(args.service, fields["CO_NAME"])) | set(STANDALONE)) - PAUSED
+                    if not c.endswith((" IL", " TX", " FL"))}) if args.counties == "all" else \
         [c.strip() for c in args.counties.split(",") if c.strip()]
     print(f"{len(names)} counties:", ", ".join(names))
     for c in names:
