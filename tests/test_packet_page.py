@@ -81,3 +81,16 @@ def test_packet_quotes_our_value_only_when_the_years_match():
     js = (SITE / "compare.js").read_text()
     assert "valueYear===OH_TAX_YEAR" in js and "OH_TAX_YEAR=2026" in js
     assert "FAC.standsFor(countyOf(cs))" in (SITE / "index.html").read_text()
+
+
+def test_massachusetts_packet_sells_only_fiscal_2027_towns_and_keeps_to_the_abatement_rules():
+    compare = (ROOT / "site" / "compare.js").read_text()
+    assert "MA_SELLING=true" in compare  # Will switched Massachusetts on, December 10, 2026
+    assert "MA_SELLING&&valueYear===MA_FY-1&&" in compare  # never where the data is an older fiscal year
+    app = (ROOT / "server" / "packet_app.js").read_text()
+    for needed in ("State Tax Form 128", "February 1, 2027", "cannot extend or waive", "three months", "Appellate Tax Board",
+                   "not an opinion of what your home is worth", "It is not the form and cannot be filed",
+                   "We do not file, appear or speak for you", "penalties of perjury"):
+        assert needed in app, needed
+    assert "c.state==='MA'?renderMA" in app and "sampleState:q.get('state')==='oh'?'OH':q.get('state')==='ma'?'MA':'MN'" in \
+        (ROOT / "functions" / "api" / "packet-code.js").read_text()

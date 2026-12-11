@@ -330,6 +330,132 @@ function renderOH(you,r,shown,c,cityName,built){
    <p class="foot">${OH_DISCLAIMER}</p>`;
   bind();
 }
+/* Massachusetts: one abatement application (State Tax Form 128) to the city or town's board of assessors, due on the
+   due date of the first actual tax bill of the fiscal year (February 1 where bills come quarterly). Checked December
+   2026 against the Division of Local Services' abatement guide (chapter 6 of its assessors' course handbook) and
+   State Tax Form 128 (Rev. 11/2016). Recheck each filing season.
+   The question is fair cash value on January 1 before the fiscal year. Sales are the main evidence; assessments of
+   comparable homes may be offered too (G.L. c. 58A, s. 12B), and count for more when differences are explained.
+   The packet explains the public form; it never fills it in or files it. */
+const MA_FY=2027,MA_DUE='February 1, 2027';
+const MA_DISCLAIMER='Fair Assessment Check gives you public assessors\' numbers and general self-help information so you can apply for an abatement yourself. It is not an appraisal, not an opinion of what your home is worth, and not legal advice. We do not file, appear or speak for you, and we are not affiliated with any city, town or government office. Deadlines and rules can change; check your tax bill and your assessors\' office. For advice about your situation, talk to a Massachusetts attorney or a licensed appraiser.';
+const MA_EXHIBIT='Prepared by the owner from public assessors\' records using Fair Assessment Check. This is a comparison of the assessors\' own numbers, not an appraisal and not an opinion of value. Differences can have good reasons, such as condition, updates, lot or view.';
+function renderMA(you,r,shown,c,cityName,built){
+  const FY=MA_FY,AY=FY-1,n=r.comps.length,below=r.ps.filter(x=>x<r.yp).length,town=c.slug==='demo'?'Demo Town':cityName;
+  const addr=esc(title(you.addr))+', '+esc(town),data=money(you.emv),vy=c.value_year||0,match=vy===AY;
+  const fyTag=vy?`fiscal ${vy+1} value, as of January 1, ${vy}`:'year not stated in the state file';
+  const cur=document.getElementById('curBox');if(cur){cur.hidden=match;cur.firstChild.textContent=`Your fiscal ${FY} assessed value, from your tax bill`}
+  /* The value the worksheet and statement quote: ours only when it is the fiscal year the application is about. */
+  const emv=match?data:f('cur',`Fiscal ${FY} value from your bill`);
+  const where=r.located?`nearest first, all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}`:`in ${esc(town)}`;
+  const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const sign=`<p class="sig">Sincerely,</p><p><br>${f('name','Your name')}<br>${f('contact','Phone or email')}</p>`;
+  const sold=r.sold.slice().sort((a,b)=>(b.sale||'').localeCompare(a.sale||''));
+  const salesAt=r.saleMid?Math.round(r.saleMid*you.sqft):0,supports=salesAt>0&&salesAt<you.emv,own=ownSaleGap(you)>0;
+  const ownLine=own?`The assessors' records show this property sold on ${esc(you.sale)} for ${money(you.price)}${match?`, which is ${money(you.emv-you.price)} below the assessed value`:''}.`:'';
+  const compLine=`Per square foot of living area, my home is assessed higher than ${below} of the ${n} similar homes ${r.located?'nearest to it':'in '+esc(town)}, using the assessors' own ${vy?'fiscal '+(vy+1)+' ':''}values (Exhibit ${sold.length?2:1}). The median for those homes is ${money(r.mid)} per square foot, against ${money(r.yp)} for mine.`;
+  const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years, for a median of ${money(r.saleMid)} per square foot of living area (Exhibit 1).${match?` My home is assessed at ${money(r.yp)} per square foot.`:''}`:'';
+  const facts=`<p data-if="facts">${f('facts')}</p>`;
+  const tick='<span style="display:inline-block;width:.9em;height:.9em;border:1.5px solid #475569;margin-right:.5em;vertical-align:-.1em"></span>';
+  /* The fill-in boxes above the packet were written for Minnesota: relabel or hide the ones Massachusetts doesn't use. */
+  const box=k=>document.querySelector(`[data-k="${k}"]`),lab=k=>box(k)&&box(k).closest('label');
+  ['office','spoke','meeting'].forEach(k=>{if(lab(k))lab(k).hidden=true});
+  if(lab('ask'))lab('ask').firstChild.textContent='Your opinion of your home\'s value (your choice)';
+  if(lab('contact'))box('contact').placeholder='How the assessors can reach you';
+  if(lab('facts'))lab('facts').firstChild.textContent='Facts about your home the assessors may not know (optional)';
+  const hint=document.querySelector('#fill p.small');if(hint)hint.textContent='You choose your opinion of value. We show the assessors\' numbers; we cannot tell you what your home is worth.';
+  $('letterC').hidden=true;
+  const table=(rows,cols)=>`<div class="scroll"><table><thead><tr><th>Address</th><th class="n">Living area</th><th class="n">Built</th>${cols.map(x=>`<th class="n">${x[0]}</th>`).join('')}<th class="n">Distance</th></tr></thead><tbody>
+   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td>${cols.map(x=>`<td class="n">${x[1](h)}</td>`).join('')}<td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
+   </tbody></table></div>`;
+
+  $('cover').innerHTML=`${BRAND}<p class="kick">Abatement packet · Massachusetts · fiscal ${FY}</p><h1>${addr}</h1>
+   <p class="small">${esc(town)}, Massachusetts · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} sq ft living area · built ${you.year}</p>
+   <div class="nums"><div><b>${data}</b><span>Assessed value in our data · ${fyTag}</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
+   <div><b>${money(r.mid)}</b><span>Median assessed value per sq ft, ${n} similar homes</span></div>
+   ${r.saleMid?`<div><b>${money(r.saleMid)}</b><span>Median sale price per sq ft, ${sold.length} similar homes sold in 2 years</span></div>`:`<div><b>${below} of ${n}</b><span>Similar homes assessed lower per sq ft</span></div>`}</div>
+   <p><b>What counts in Massachusetts.</b> The assessors must value your home at its fair cash value, meaning what it would have sold for, on January 1, ${AY}. You have to show that the assessed value is too high. Recent sales of similar homes, and a recent open-market sale of your own home, are the strongest evidence. Assessments of comparable homes can be offered too. They count for more when you explain how those homes differ from yours.</p>
+   ${own?`<p><b>Your own purchase may be your best evidence.</b> ${ownLine} A sale between relatives, a foreclosure or an auction usually does not count.</p>`:''}
+   ${!own&&salesAt>=you.emv&&r.gap<=0?`<p><b>Caution: the numbers in our data do not point to a lower value.</b> Neither the recent sales nor the assessments of similar homes sit below this home's assessed value. Unless you have stronger evidence of your own, such as a recent purchase, an appraisal, a mistake in your record or serious condition problems, an application is unlikely to succeed.</p>`:''}
+   ${match?`<p><b>Check the value against your bill.</b> The assessed value above is the ${fyTag}, from the State of Massachusetts' parcel file as updated ${esc(built)}. If your fiscal ${FY} tax bill shows a different assessed value, use the bill's number.</p>`
+   :`<p><b>Copy your fiscal ${FY} value from your tax bill.</b> The assessed value in our data is ${vy?`the ${fyTag}`:`from the state's file as updated ${esc(built)}, which does not say the year`}. Your application is about the fiscal ${FY} value, so the worksheet and statement leave a space for the figure on your bill. The comparison of assessments uses ${vy?'fiscal '+(vy+1)+' ':''}values for every home, so like is compared with like.</p>`}
+   <p><b>In this packet:</b> your steps and dates · ${sold.length?'Exhibit 1, recent sales of similar homes near you · Exhibit 2':'Exhibit 1'}, the assessors' values for similar homes near you · a worksheet for the abatement application (State Tax Form 128) · your written statement, to attach to the form · checklists.</p>
+   <p class="foot">${MA_DISCLAIMER}</p>`;
+
+  $('steps').innerHTML=`<p class="kick">Part 1</p><h2>Your steps and dates</h2>
+   <p>There is one application, to the ${esc(town)} board of assessors. You do every step yourself.</p>
+   <ol>
+   <li><b>Check your property record card.</b> Get it from the ${esc(town)} assessors' office or its website. If the living area, bedrooms, baths or condition are wrong, say so in your application. A wrong record is the easiest thing to fix.</li>
+   <li><b>Wait for your actual tax bill.</b> You can apply only against the actual bill for fiscal ${FY}, not a preliminary one. Where bills come four times a year, the actual bill is usually the third-quarter bill, mailed in late December.</li>
+   <li><b>File State Tax Form 128 with the assessors by the due date of that bill.</b> For most cities and towns that is ${MA_DUE}. Check the date on your own bill. The application must be received in the assessors' office by the close of business that day, or be postmarked by the U.S. Postal Service, first class, on or before it. The assessors cannot extend or waive this deadline for any reason. Filing is free. Get the form from your assessors' office or website; many towns post their own copy for fiscal ${FY}.</li>
+   <li><b>Pay your tax bill on time anyway.</b> Filing does not stop the bill. Paying late can cost you interest and, on bills over $5,000, your right to appeal further.</li>
+   <li><b>Answer the assessors.</b> They may ask for information about the property or to inspect it. If you do not answer within 30 days, or refuse an inspection, you can lose your right to appeal.</li>
+   <li><b>Wait for the decision.</b> The assessors have three months from the day they receive your application. If they grant it, you get an abatement certificate and a credit or refund. If you hear nothing in three months, the application counts as denied.</li>
+   <li><b>If denied, you may appeal to the state Appellate Tax Board</b> within three months of the assessors' decision, or of the date the application counted as denied. The board charges a filing fee and has its own forms and rules at mass.gov/atb. This packet does not prepare that appeal.</li>
+   </ol>
+   <p>An abatement lowers the assessed value, and the tax follows from it. You cannot apply against the tax rate itself.</p>
+   <p class="foot">${MA_DISCLAIMER}</p>`;
+
+  const sources=`Source: ${esc(town)} assessors' records as published in the State of Massachusetts' parcel file (MassGIS), updated ${esc(built)}.`;
+  $('exhibit').innerHTML=(sold.length?`<p class="kick">Exhibit 1</p><h2>Recent sales of similar homes near ${esc(title(you.addr))}</h2>
+   <p class="small">${sources} Similar means the same property type, close in living area and year built, ${where}. Each sale is the last sale in the assessors' records, within the last 24 months. Sales closest to January 1, ${AY} say the most about value on that date. The records do not say whether a sale was on the open market; check any sale you rely on.</p>
+   ${table(sold,[['Sale date',h=>esc(h.sale)],['Sale price',h=>money(h.price)],['Price per sq ft',h=>money(h.price/h.sqft)]])}
+   <ul>${r.saleMid?`<li>Median sale price per sq ft of these ${sold.length} homes: <b>${money(r.saleMid)}</b>.</li><li>That rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${money(r.saleMid)} × ${you.sqft.toLocaleString()} = <b>${money(salesAt)}</b>.</li>`:`<li>Fewer than three sales: too few for a median.</li>`}</ul>
+   <p class="foot">${MA_EXHIBIT}</p><div style="break-after:page"></div>`:'')
+   +`<p class="kick">Exhibit ${sold.length?2:1}</p><h2>Assessed values of similar homes near ${esc(title(you.addr))}</h2>
+   <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}${sources} Similar means the same property type, close in living area and year built, ${where}. Values are assessed values${vy?`, fiscal ${vy+1} (as of January 1, ${vy})`:''}.</p>
+   ${strip(r)}
+   ${table([you,...shown],[['Assessed value',h=>money(h.emv)],['Value per sq ft',h=>money(h.emv/h.sqft)],['Last sale',h=>h.price?esc(h.sale)+' · '+money(h.price):'none on record']])}
+   <ul>
+   <li>Median assessed value per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
+   <li>The subject is assessed higher per sq ft than <b>${below} of ${n}</b> of them.</li>
+   <li>The median rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${money(r.mid)} × ${you.sqft.toLocaleString()} = <b>${money(r.typical)}</b>.</li>
+   </ul>
+   <p class="foot">${MA_EXHIBIT}</p>`;
+
+  $('letterA').className='page';
+  $('letterA').innerHTML=`<p class="kick">Part 3</p><h2>Worksheet for State Tax Form 128</h2>
+   <p>The official form is the "Application for Abatement of Real Property Tax". Get it from the ${esc(town)} assessors and fill it in yourself. This worksheet shows where the facts in this packet go. It is not the form and cannot be filed.</p>
+   <div class="scroll"><table><thead><tr><th>On the form</th><th>What goes there</th></tr></thead><tbody>
+   <tr><td>Fiscal year · city or town</td><td>${FY} · ${esc(town)}</td></tr>
+   <tr><td>A. Taxpayer information</td><td>The assessed owner's name as printed on the tax bill, your mailing address and telephone, and the tax payments you have made with their dates</td></tr>
+   <tr><td>B. Tax bill number</td><td>From your fiscal ${FY} actual tax bill</td></tr>
+   <tr><td>B. Assessed valuation</td><td>${emv}${match?' (check it against your bill)':''}</td></tr>
+   <tr><td>B. Location</td><td>${esc(title(you.addr))}</td></tr>
+   <tr><td>B. Parcel identification, land area, class</td><td>Copy these from your tax bill or property record card. The parcel number in the state's file is ${esc(you.pin)}.</td></tr>
+   <tr><td>C. Reason(s) abatement sought</td><td>The form lists overvaluation, incorrect usage classification, disproportionate assessment and other. You choose. A claim that the value is too high compared with sales and with similar homes is usually made as overvaluation.</td></tr>
+   <tr><td>C. Applicant's opinion of value</td><td>${f('ask','Your opinion of value')} · your own figure. We cannot choose it for you.</td></tr>
+   <tr><td>C. Explanation</td><td>You may write "See attached statement and exhibits" and attach the next page with the exhibits.</td></tr>
+   <tr><td>D. Signature</td><td>You sign under the penalties of perjury, so check every figure first.</td></tr>
+   </tbody></table></div>
+   <p>Keep a copy of everything you file, and proof of the date: a stamped copy if you hand it in, or a certificate of mailing if you post it.</p>
+   <p class="foot">${MA_DISCLAIMER}</p>`;
+
+  $('letterB').innerHTML=`<p>${today}</p><p>Board of Assessors<br>${esc(town)}, Massachusetts</p>
+   <p><b>Re: Application for abatement, fiscal year ${FY} · statement of the applicant</b><br>Property: ${addr}<br>Parcel ID: ${esc(you.pin)}</p>
+   <p>To the Board,</p>
+   <p>I own the property above. This statement is attached to my application for abatement (State Tax Form 128) of its fiscal year ${FY} assessed value of ${emv}.</p>
+   <p class="small help">Before you print: the boxed lines below are suggestions. Tick the ones that are true for you and cross out the rest.</p>
+   ${own?`<p>${tick}${ownLine} It was an open-market sale between unrelated parties.</p>`:''}
+   ${saleLine?`<p>${tick}${saleLine}</p>`:''}
+   ${r.gap>0?`<p>${tick}${compLine}</p>`:''}
+   ${facts}
+   <p>${tick}The property record card for my home is wrong in these ways: <span class="blank" style="min-width:16em">&nbsp;</span></p>
+   <p>In my opinion the fair cash value of the property on January 1, ${AY} was ${f('ask','Your opinion of value')}. The assessors are welcome to inspect the property.</p>
+   ${sign}<p class="small">Enclosed: ${sold.length?'Exhibit 1 (recent sales of similar homes), Exhibit 2':'Exhibit 1'} (assessed values of similar homes)</p>`;
+
+  $('lists').innerHTML=`<p class="kick">Part 4</p><h2>Checklists</h2>
+   <h3>Check your property record card first</h3>
+   <ul class="box"><li>Living area matches your home</li><li>Bedrooms, bathrooms, garage and fireplaces are right</li><li>Year built and any remodel year are right</li><li>Grade and condition ratings look fair</li></ul>
+   <h3>Gather</h3>
+   <ul class="box"><li>Your fiscal ${FY} actual tax bill</li><li>The exhibits in this packet, two copies: one to file, one for you</li><li>Any appraisal from the last 12 months, and your closing papers if you bought in the last two years</li><li>Repair estimates for problems the assessors may not know about</li><li>Dated photos of problems a drive-by misses: roof, foundation, water damage, unfinished rooms, an outdated kitchen or baths, a busy road</li></ul>
+   <h3>Before you file</h3>
+   <ul class="box"><li>The form is signed and every figure is checked against your bill</li><li>It will reach the assessors, or be postmarked, by the due date on your bill</li><li>You kept a copy and proof of the filing date</li></ul>
+   <h3>If the assessors call or visit</h3>
+   <ol><li>“My fiscal ${FY} assessed value is ${emv}.”</li>${saleLine?`<li>“Similar homes near mine sold for a median of ${money(r.saleMid)} per square foot. Here is the list.”</li>`:''}${r.gap>0?`<li>“Per square foot, my home is assessed higher than ${below} of the ${n} similar homes nearby. Here is the list.”</li>`:''}<li>One or two facts about your home that the record may miss. Write down what they say and any figure they offer.</li></ol>
+   <h3>When to get more help</h3><p>Consider a Massachusetts attorney or a licensed appraiser if the difference is large, the home is unusual, or you are going to the Appellate Tax Board. This packet is self-help information, not legal advice and not an appraisal.</p>`;
+  bind();
+}
 async function load(){
   const fail=t=>{$('msg').innerHTML=t};
   let homes,c,cityName,built,you;const want=cfg.home;
@@ -339,11 +465,11 @@ async function load(){
       const index=await (await fetch('data/index.json')).json();built=index.built;
       c=index.counties.find(x=>x.slug===want.county);const city=c&&c.cities.find(x=>x.file===want.file);
       if(!city)return fail('We could not find the county and city for this packet. Please email hello@fairassessmentcheck.com and we will sort it out.');
-      cityName=city.name;homes=(await (await fetch(`data/${c.slug}/${city.file}`)).json()).map(toHome);
+      cityName=city.name;if(c.state==='MA')c={...c,value_year:city.vy||0};homes=(await (await fetch(`data/${c.slug}/${city.file}`)).json()).map(toHome);
       you=homes.find(h=>String(h.pin)===String(want.pin));
     }else{
       /* The sample: a made-up home on a made-up street. */
-      c={name:'Demo',slug:'demo',state:cfg.sampleState==='OH'?'OH':'MN',value_year:2026};cityName='Demo City';built='demo data';homes=demoCity().map(toHome);you=homes.find(h=>h.addr==='14 DEMO PINE CT');
+      c={name:'Demo',slug:'demo',state:cfg.sampleState==='OH'?'OH':cfg.sampleState==='MA'?'MA':'MN',value_year:2026};cityName='Demo City';built='demo data';homes=demoCity().map(toHome);you=homes.find(h=>h.addr==='14 DEMO PINE CT');
     }
   }catch{return fail('We could not load the county data. Please try again in a minute.')}
   if(!you)return fail('We could not find the home for this packet. Please email hello@fairassessmentcheck.com and we will sort it out.');
@@ -352,7 +478,7 @@ async function load(){
   /* Homes without map points are not cut to the nearest 25 by the comparison; keep the printed list to 25. */
   const shown=r.comps.slice(0,25);
   if(built&&/^\d{4}-/.test(built))built=new Date(built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-  (c.state==='OH'?renderOH:render)(you,r,shown,c,cityName,built);$('msg').hidden=true;$('doc').hidden=false;
+  (c.state==='OH'?renderOH:c.state==='MA'?renderMA:render)(you,r,shown,c,cityName,built);$('msg').hidden=true;$('doc').hidden=false;
 }
 $('print').addEventListener('click',()=>window.print());
 load();
