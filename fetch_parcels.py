@@ -3242,6 +3242,50 @@ def fetch_guadalupe_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Guadalupe", open_zip(roll), layer_points(GUADALUPE_PARCELS, "Guadalupe"), year))
 
 
+SMITH_PARCELS = "https://services5.arcgis.com/KgTmADyzXWOLUPKd/arcgis/rest/services/Parcels/FeatureServer/0"
+
+
+def fetch_smith_tx(out: Path) -> int:
+    """Smith's district posts its certified real-property roll as CSV (smithcad.org/downloads.html); the roll has no
+    situs city, so the county 911 district's public parcel layer (PIN = roll account) gives the point, city and ZIP."""
+    from collections import Counter
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    places = {}
+    for r in table_rows(SMITH_PARCELS, ["PIN", "POSTAL_CITY", "ZIPCODE"], geom=True):
+        pin = str(r.get("PIN") or "").strip().upper()
+        if pin and r["_pt"]:
+            places.setdefault(pin, (r["_pt"], r.get("POSTAL_CITY") or "", str(r.get("ZIPCODE") or "")))
+    print(f"  Smith: {len(places)} map points, sample {list(places.items())[:2]}")
+    z = open_zip(f"https://www.smithcad.org/data/{year}/{year}_Real_Property_Certifled_AppraisalRoll_cd.zip")
+    member = next(n for n in z.namelist() if n.lower().endswith("extract1.csv"))
+    taxes = [f"D{i}_TAX" for i in range(1, 28)]
+    want = ["ACCOUNT NUM", "USE CODE", "STREET_NUMBER", "STREET_DIRECTION", "STREET_NAME", "STREET_SUFFIX", "MKT VAL",
+            "IMPROVEMENT TYPE", "HEATED AREA", "YEAR_BUILT"] + taxes
+    rows, uses, kinds = [], Counter(), Counter()
+    for r in zip_csv(z, member, want):
+        use = r["USE CODE"].strip().upper()
+        imp = r["IMPROVEMENT TYPE"].strip().upper()
+        uses[use[:2]] += 1
+        if not use.startswith("A"):
+            continue
+        kinds[imp] += 1
+        if "MOBILE" in imp or "MANUF" in imp:
+            continue
+        place = places.get(r["ACCOUNT NUM"].strip().upper())
+        if not place:
+            continue
+        street = " ".join(x for x in (r["STREET_DIRECTION"], r["STREET_NAME"], r["STREET_SUFFIX"]) if x.strip())
+        kind = "condo" if "CONDO" in imp or "TOWN" in imp else "single family"
+        row = tx_row("Smith", r["ACCOUNT NUM"], tx_address(r["STREET_NUMBER"], street), place[1], place[2], kind,
+                     r["MKT VAL"], r["HEATED AREA"], r["YEAR_BUILT"], place[0], year)
+        if row and row["FIN_SQ_FT"] > 0:
+            row["TOTAL_TAX"] = round(sum(float(v) for v in (r[t].replace(",", "") for t in taxes)
+                                         if re.fullmatch(r"-?[\d.]+", v)))
+            rows.append(row)
+    print(f"  Smith: use codes {uses.most_common(12)}; improvement types {kinds.most_common(12)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Smith")))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
@@ -3249,7 +3293,7 @@ STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx,
                    "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
                    "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
                    "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx,
-                   "Guadalupe TX": fetch_guadalupe_tx})
+                   "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
