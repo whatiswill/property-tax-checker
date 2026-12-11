@@ -1,54 +1,209 @@
 
-===== https://data.wcad.org/api/catalog/v1?domains=data.wcad.org&only=dataset&limit=100
+===== https://data.wcad.org/resource/an3x-cnmw.json?$limit=1
  status 200 application/json;charset=utf-8 None
-  first bytes: b'{\n  "results" :\n    [\n      {\n        "resource" :\n          {\n            "name" : "Parcels",\n            "id" : "an3x-cnmw",\n            "resource_name" : null,\n            "parent_fxf" : [],\n            "description" : "This shapefile contains the Parcel Boundaries for Williamson County, Texas. This shapefile is created and maintained by the Williamson Central Appraisal District Mapping Department. The data in this layer are represented as polygons.",\n            "attribution" : null,\n            "attribution_link" : null,\n            "contact_email" : null,\n            "type" : "dataset",\n            "updatedAt" : "2026-12-10T15:26:21.000Z",\n            "createdAt" : "2020-11-12T01:35:33.000Z",\n            "metadata_updated_at" : "2026-12-10T15:22:55.000Z",\n            "data_updated_at" : "2026-12-10T15:26:21.000Z",\n            "page_views" :\n              {\n                "page_views_last_week" : 206,\n                "page_views_last_month" : 868,\n                "page_views_total" : 21391,\n                "page_views_last_week_log" : 7.693486957499325,\n                "page_views_last_month_log" : 9.7632123668144,\n                "page_views_total_log" : 14.384783750093353\n              },\n            "columns_name" :\n              [\n                "SEWERSERV",\n                "SCHLTXCD",\n                "PARCELID",\n                "USEDSCRP",\n                "FLOORCOUNT",\n                "RESFLRAREA",\n                "LNDVALUE",\n                "CNTWNTTXOD",\n                "TXBLVALYRC",\n                "CLASSMOD",\n                "BLDGAREA",\n                "CLASSDSCRP",\n                "TXODPCNTCH",\n                "CLASSCD",\n                "TXBLPCNTCH",\n                "ASSDPCNTCG",\n                "UNIT",\n                "TOTPRVTXTO",\n                "PSTLZIP4",\n                "PRVSMRTXOD",\n                "STRCLASS",\n                "ASSDVALYRC",\n                "BUILDING",\n                "OWNERNME2",\n                "RESYRBLT",\n                "WATERSERV",\n                "the_geom",\n                "CNTASSDVAL",\n                "CVTTXCD",\n                "PRVASSDVAL",\n                "PRVTXBLVAL",\n                "PRVWNTTXOD",\n                "CNTSMRTXOD",\n                "TXODYRCHG",\n                "AssessedAcres",\n                "SITEADDRESS",\n                "PSTLZIP5",\n                "CNTTXBLVAL",\n                "CNVYNAME",\n                "PSTLADDRES",\n                "PSTLCITY",\n                "PSTLSTATE",\n                "USECD",\n                "NGHBRHDCD",\n                "OWNERNME1",\n                "RESSTRTYP",\n                "TOTCNTTXOD",\n                "PropertyID"\n              ],\n            "columns_field_name" :\n              [\n                "sewerserv",\n                "schltxcd",\n                "parcelid",\n                "usedscrp",\n                "floorcount",\n                "resflrarea",\n                "lndvalue",\n                "cntwnttxod",\n                "txblvalyrc",\n                "classmod",\n                "bldgarea",\n                "classdscrp",\n                "txodpcntch",\n                "classcd",\n                "txblpcntch",\n                "assdpcntcg",\n                "unit",\n                "totprvtxto",\n                "pstlzip4",\n                "prvsmrtxod",\n                "strclass",\n                "assdvalyrc",\n                "building",\n                "ownernme2",\n                "resyrblt",\n                "waterserv",\n                "geometry",\n                "cntassdval",\n                "cvttxcd",\n                "prvassdval",\n                "prvtxblval",\n                "prvwnttxod",\n                "cntsmrtxod",\n                "txodyrchg",\n                "assessedacres",\n                "siteaddress",\n                "pstlzip5",\n                "cnttxblval",\n                "cnvyname",\n                "pstladdres",\n                "pstlcity",\n                "pstlstate",\n                "usecd",\n                "nghbrhdcd",\n                "ownernme1",\n                "resstrtyp",\n                "totcnttxod",\n                "propertyid"\n              ],\n            "columns_datatype" :\n              [\n                "Text",\n                "Text",\n                "Text",\n                "Text",\n                "Number",\n                "Number",\n                "Number",\n                "Number",\n                "Number",\n                "Text",\n                "Number",\n                "Text",\n                "Number",\n                "Text",\n                "Number",\n                "Number",\n                "Text",\n                "Number",\n                "Text",\n                "Number",\n                "Text",\n                "Number",\n                "Text",\n                "Text",\n                "Number",\n                "Text",\n                "MultiPolygon",\n                "Number",\n                "Text",\n                "Number",\n                "Number",\n                "Number",\n                "Number",\n                "Number",\n                "Text",\n                "Text",\n                "Text",\n                "Number",\n                "Text",\n                "Text",\n                "Text",\n                "Text",\n                "Text",\n                "Text",\n                "Text",\n                "Text",\n                "Number",\n                "Text"\n              ],\n            "columns_description" :\n              [\n                "Sewer Service Provider",\n                "School District Code",\n                "Parcel Identification Number",\n                "Assessing Use Code Description",\n                "Number of Floors",\n                "Residential Floor Area",\n                "Land Value",\n                "Current Winter Taxes Owed",\n                "Taxable Value Year Over Year Change",\n                "Structure Class Modifier",\n                "Building Area",\n                "Property Class",\n                "Taxes Owed Percent (%) Change",\n       '
-  parcel-like services: []
-  layers: []
+  first bytes: b'[{"parcelid":"R424035","cvttxcd":"CAD,CRR,GWI,J01,RFM,SRR,W09","schltxcd":"SRR","usecd":"RES","usedscrp":"Residential","nghbrhdcd":"R454400F","siteaddress":"3751 ROD CAREW DR, ROUND ROCK, TX  78665","cnvyname":"S7954 - Ryans Crossing Sec 5","ownernme1":"DOUGLAS, DANIEL L","pstladdres":"3751 ROD CAREW DR","pstlcity":"ROUND ROCK","pstlstate":"TX","pstlzip5":"78665","floorcount":"0","bldgarea":"0.0","resflrarea":"0.0","resyrblt":"0.0","lndvalue":"0.0","prvassdval":"334247.0","cntassdval":"0.0","assdvalyrc":"0.0","assdpcntcg":"0.0","prvtxblval":"192535.0","cnttxblval":"0.0","txblvalyrc":"0.0","txblpcntch":"0.0","prvwnttxod":"0.0","prvsmrtxod":"0.0","totprvtxto":"0.0","cntwnttxod":"0.0","cntsmrtxod":"0.0","totcnttxod":"0.0","txodyrchg":"0.0","txodpcntch":"0.0","propertyid":"232732","geometry":{"type":"MultiPolygon","coordinates":[[[[-97.62289064611238,30.539866753616625],[-97.62288838882303,30.539637896267408],[-97.62311752639054,30.53963725943867],[-97.62312239803633,30.539960165594],[-97.62300391842383,30.539961058504797],[-97.62298460379137,30.539959893900686],[-97.62296581420686,30.539955850907898],[-97.622948117764,30.539949051764303],[-97.62293204950554,30.53993970203859],[-97.62291809524658,30.53992808441496],[-97.62290667688606,30.53991455014623],[-97.62289813965096,30.539899508433837],[-97.62289274165849,30.539883414055794],[-97.62289064611238,30.539866753616625]]]]}}]\n'
+ FAILED AttributeError("'list' object has no attribute 'get'")
 
-===== https://www.fbcad.org/wp-content/uploads/2026/12/December-2026-Property-Data-Export.zip
- status 200 application/zip 161870329
- in zip: December 2026-Property Data Export/ 0
- in zip: December 2026-Property Data Export/Property Data - Improvement.zip 6517876
- in zip: PropertyDataExport4849227.txt 35979472
-  columns: RecordType | PropertyID | QuickRefID | PropertyNumber | InstanceID | Type | Description | StateCode | Sequence | PrevImpValue | ImpValue
-  row: {"RecordType": "4", "PropertyID": "10613995", "QuickRefID": "M304120", "PropertyNumber": "0446-00-000-0271-906", "InstanceID": "52191817", "Type": "I", "Description": "Misc. Improvement", "StateCode": "A4", "Sequence": "1", "PrevImpValue": "0.000000", "ImpValue": "0.000000"}
-  row: {"RecordType": "4", "PropertyID": "50090", "QuickRefID": "R100000", "PropertyNumber": "5910-04-022-0700-907", "InstanceID": "505667", "Type": "R", "Description": "Residential", "StateCode": "A1", "Sequence": "1", "PrevImpValue": "183177.000000", "ImpValue": "187834.000000"}
-  row: {"RecordType": "4", "PropertyID": "50091", "QuickRefID": "R100001", "PropertyNumber": "5910-04-022-0800-907", "InstanceID": "505732", "Type": "R", "Description": "Residential", "StateCode": "A1", "Sequence": "1", "PrevImpValue": "162241.000000", "ImpValue": "166050.000000"}
-  more rows: 309828
- in zip: December 2026-Property Data Export/Property Data - Land.zip 9738923
- in zip: PropertyDataExport4849226.txt 71327164
-  columns: RecordType | PropertyID | QuickRefID | PropertyNumber | LandType | Description | StateCode | Acres | SquareFeet | HomesiteFlag | ApprMethod | AreaFactor | AgFlag | AgYear | EffDepth | EffFront | EffLeft | EffRight | Sequence | Value | CurrValue
-  row: {"RecordType": "3", "PropertyID": "52549", "QuickRefID": "R102236", "PropertyNumber": "5922-00-008-6100-907", "LandType": "RI", "Description": "Residential Interior", "StateCode": "A1", "Acres": "", "SquareFeet": "9494.000000", "HomesiteFlag": "1.000000", "ApprMethod": "LT", "AreaFactor": "110.000000", "AgFlag": "", "AgYear": "", "EffDepth": "", "EffFront": "", "EffLeft": "162.080000", "EffRight": "116.820000", "Sequence": "1", "Value": "37037.000000", "CurrValue": "37037.000000"}
-  row: {"RecordType": "3", "PropertyID": "52551", "QuickRefID": "R102238", "PropertyNumber": "5922-00-008-6300-907", "LandType": "RI", "Description": "Residential Interior", "StateCode": "A1", "Acres": "", "SquareFeet": "7302.000000", "HomesiteFlag": "1.000000", "ApprMethod": "LT", "AreaFactor": "", "AgFlag": "", "AgYear": "", "EffDepth": "", "EffFront": "", "EffLeft": "114.270000", "EffRight": "114.410000", "Sequence": "1", "Value": "33670.000000", "CurrValue": "33670.000000"}
-  row: {"RecordType": "3", "PropertyID": "52565", "QuickRefID": "R102250", "PropertyNumber": "5922-00-008-7500-907", "LandType": "RI", "Description": "Residential Interior", "StateCode": "A1", "Acres": "", "SquareFeet": "7606.000000", "HomesiteFlag": "1.000000", "ApprMethod": "LT", "AreaFactor": "", "AgFlag": "", "AgYear": "", "EffDepth": "", "EffFront": "", "EffLeft": "115.000000", "EffRight": "115.000000", "Sequence": "1", "Value": "33670.000000", "CurrValue": "33670.000000"}
-  more rows: 392546
- in zip: December 2026-Property Data Export/Property Data - Owner.zip 20345490
- in zip: Property Data - Owner/ 0
- in zip: Property Data - Owner/PropertyDataExport4849225.csv 74959284
-  columns: ï»¿RecordType | PropertyID | QuickRefID | PropertyNumber | OwnerID | OwnerQuickRefID | OwnerPropertyNumber | OwnerName | Address1 | Address2 | Address3 | City | State | Zip | OwnershipPercent | ExemptionList | HSCapAdj | CurrHSCapAdj | CBLCapAdj | CurrCBLCapAdj
-  row: {"\u00ef\u00bb\u00bfRecordType": "2", "PropertyID": "178898", "QuickRefID": "R267426", "PropertyNumber": "2830-05-002-0040-907", "OwnerID": "(hidden)", "OwnerQuickRefID": "(hidden)", "OwnerPropertyNumber": "(hidden)", "OwnerName": "(hidden)", "Address1": "9607 TREE SPARROW LN ", "Address2": "", "Address3": "", "City": "HOUSTON", "State": "TX", "Zip": "77083-5161", "OwnershipPercent": "(hidden)", "ExemptionList": "HS", "HSCapAdj": "1067", "CurrHSCapAdj": "0", "CBLCapAdj": "0", "CurrCBLCapAdj": "0"}
-  row: {"\u00ef\u00bb\u00bfRecordType": "2", "PropertyID": "244328", "QuickRefID": "R80187", "PropertyNumber": "4780-00-003-0050-906", "OwnerID": "(hidden)", "OwnerQuickRefID": "(hidden)", "OwnerPropertyNumber": "(hidden)", "OwnerName": "(hidden)", "Address1": "9813 EMMA RD ", "Address2": "", "Address3": "", "City": "NEEDVILLE", "State": "TX", "Zip": "77461-9205", "OwnershipPercent": "(hidden)", "ExemptionList": "HS", "HSCapAdj": "38581", "CurrHSCapAdj": "44515", "CBLCapAdj": "0", "CurrCBLCapAdj": "0"}
-  row: {"\u00ef\u00bb\u00bfRecordType": "2", "PropertyID": "251327", "QuickRefID": "R87187", "PropertyNumber": "5035-02-006-0300-907", "OwnerID": "(hidden)", "OwnerQuickRefID": "(hidden)", "OwnerPropertyNumber": "(hidden)", "OwnerName": "(hidden)", "Address1": "8306 VINY RIDGE DR ", "Address2": "", "Address3": "", "City": "HOUSTON", "State": "TX", "Zip": "77083-5483", "OwnershipPercent": "(hidden)", "ExemptionList": "DV,HS", "HSCapAdj": "4597", "CurrHSCapAdj": "0", "CBLCapAdj": "0", "CurrCBLCapAdj": "0"}
-  more rows: 450485
- in zip: December 2026-Property Data Export/Property Data - Property.zip 38213268
- in zip: PropertyDataExport4849224.txt 210909792
-  columns: RecordType | PropertyID | QuickRefID | PropertyNumber | LegalDesc | LegalLocationCode | LegalLocationDesc | LegalAcres | AbstractBlock | SubBlock | SubLot | SubLotRange | SubSection | SubUnit | TaxingUnitList | LeaseNumber | MapNumber | CurrMarketValue | CurrAssessedValue | CurrLandValue | CurrImprovmentValue | CurrAgValue | MarketValue | AssessedValue | LandValue | ImprovmentValue | AgValue | SquareFootage | NbhdCode | NbhdDesc | Situs | SitusPreDirectional | SitusStreetNumber | SitusStreetName | SitusStreetSuffix | SitusPostDirectional | SitusCity | SitusState | SitusZip | SitusLocation
-  row: {"RecordType": "1", "PropertyID": "4539", "QuickRefID": "P117033", "PropertyNumber": "9960-08-000-5536-907", "LegalDesc": "(hidden)", "LegalLocationCode": "(hidden)", "LegalLocationDesc": "(hidden)", "LegalAcres": "(hidden)", "AbstractBlock": "", "SubBlock": "(hidden)", "SubLot": "(hidden)", "SubLotRange": "(hidden)", "SubSection": "(hidden)", "SubUnit": "(hidden)", "TaxingUnitList": "S07,J07,C09,G01,D01,CAD", "LeaseNumber": "", "MapNumber": "", "CurrMarketValue": "1386210.000000", "CurrAssessedValue": "1386210.000000", "CurrLandValue": "0.000000", "CurrImprovmentValue": "0.000000", "CurrAgValue": "0.000000", "MarketValue": "885810.000000", "AssessedValue": "885810.000000", "LandValue": "0.000000", "ImprovmentValue": "0.000000", "AgValue": "0.000000", "SquareFootage": "", "NbhdCode": "", "NbhdDesc": "", "Situs": "", "SitusPreDirectional": "", "SitusStreetNumber": "", "SitusStreetName": "(hidden)", "SitusStreetSuffix": "", "SitusPostDirectional": "", "SitusCity": "", "SitusState": "", "SitusZip": "", "SitusLocation": ""}
-  row: {"RecordType": "1", "PropertyID": "8408", "QuickRefID": "P136256", "PropertyNumber": "9960-08-087-0100-907", "LegalDesc": "(hidden)", "LegalLocationCode": "(hidden)", "LegalLocationDesc": "(hidden)", "LegalAcres": "(hidden)", "AbstractBlock": "", "SubBlock": "(hidden)", "SubLot": "(hidden)", "SubLotRange": "(hidden)", "SubSection": "(hidden)", "SubUnit": "(hidden)", "TaxingUnitList": "S07,G01,D01,W07,C21,CAD", "LeaseNumber": "", "MapNumber": "", "CurrMarketValue": "1927810.000000", "CurrAssessedValue": "1927810.000000", "CurrLandValue": "0.000000", "CurrImprovmentValue": "0.000000", "CurrAgValue": "0.000000", "MarketValue": "1897120.000000", "AssessedValue": "1897120.000000", "LandValue": "0.000000", "ImprovmentValue": "0.000000", "AgValue": "0.000000", "SquareFootage": "", "NbhdCode": "", "NbhdDesc": "", "Situs": "", "SitusPreDirectional": "", "SitusStreetNumber": "", "SitusStreetName": "(hidden)", "SitusStreetSuffix": "", "SitusPostDirectional": "", "SitusCity": "", "SitusState": "", "SitusZip": "", "SitusLocation": ""}
-  row: {"RecordType": "1", "PropertyID": "5986", "QuickRefID": "P126956", "PropertyNumber": "9960-85-000-0120-907", "LegalDesc": "(hidden)", "LegalLocationCode": "(hidden)", "LegalLocationDesc": "(hidden)", "LegalAcres": "(hidden)", "AbstractBlock": "", "SubBlock": "(hidden)", "SubLot": "(hidden)", "SubLotRange": "(hidden)", "SubSection": "(hidden)", "SubUnit": "(hidden)", "TaxingUnitList": "S07,G01,D01,CAD", "LeaseNumber": "", "MapNumber": "", "CurrMarketValue": "128010.000000", "CurrAssessedValue": "128010.000000", "CurrLandValue": "0.000000", "CurrImprovmentValue": "0.000000", "CurrAgValue": "0.000000", "MarketValue": "125500.000000", "AssessedValue": "125500.000000", "LandValue": "0.000000", "ImprovmentValue": "0.000000", "AgValue": "0.000000", "SquareFootage": "", "NbhdCode": "", "NbhdDesc": "", "Situs": "", "SitusPreDirectional": "", "SitusStreetNumber": "", "SitusStreetName": "(hidden)", "SitusStreetSuffix": "", "SitusPostDirectional": "", "SitusCity": "", "SitusState": "", "SitusZip": "", "SitusLocation": ""}
-  more rows: 442166
- in zip: December 2026-Property Data Export/Property Data - Sales.zip 18391863
- in zip: Property Data - Sales/ 0
- in zip: Property Data - Sales/PropertyDataExport4849229.txt 94803576
-  columns: ï»¿RecordType | PropertyID | QuickRefID | PropertyNumber | DeedDate | InstrumentNumber | Book | Page | PrevOwnerName | InstrumentType | DeedType
-  row: {"\u00ef\u00bb\u00bfRecordType": "6", "PropertyID": "77", "QuickRefID": "M10076", "PropertyNumber": "9999-00-350-0126-901", "DeedDate": "", "InstrumentNumber": "", "Book": "", "Page": "", "PrevOwnerName": "(hidden)", "InstrumentType": "Conv", "DeedType": ""}
-  row: {"\u00ef\u00bb\u00bfRecordType": "6", "PropertyID": "79", "QuickRefID": "M10078", "PropertyNumber": "9999-00-350-0106-901", "DeedDate": "6/7/2008 12:00:00 AM", "InstrumentNumber": "00318439", "Book": "", "Page": "", "PrevOwnerName": "(hidden)", "InstrumentType": "MHC", "DeedType": "RA"}
-  row: {"\u00ef\u00bb\u00bfRecordType": "6", "PropertyID": "82", "QuickRefID": "M10081", "PropertyNumber": "9999-00-340-0016-901", "DeedDate": "5/12/2013 12:00:00 AM", "InstrumentNumber": "MH00500928", "Book": "", "Page": "", "PrevOwnerName": "(hidden)", "InstrumentType": "MHC", "DeedType": "RA"}
-  more rows: 925522
- in zip: December 2026-Property Data Export/Property Data - Segment.zip 68856454
- in zip: PropertyDataExport4849228.txt 312632209
-  columns: RecordType | PropertyID | QuickRefID | PropertyNumber | InstanceID | Type | Description | Class | ActYrBuilt | EffYrBuilt | Area | AreaFactor | Vectors | Sequence | Bedrooms | Fireplace | HeatAC | Roof | Foundation | ExtFinish | Plumbing
-  row: {"RecordType": "5", "PropertyID": "53860", "QuickRefID": "R103428", "PropertyNumber": "6100-00-021-0010-907", "InstanceID": "750026", "Type": "MA", "Description": "Main Area", "Class": "", "ActYrBuilt": "1981.000000", "EffYrBuilt": "1997.000000", "Area": "", "AreaFactor": "", "Vectors": "", "Sequence": "2", "Bedrooms": "", "Fireplace": "", "HeatAC": "", "Roof": "", "Foundation": "", "ExtFinish": "", "Plumbing": ""}
-  row: {"RecordType": "5", "PropertyID": "53860", "QuickRefID": "R103428", "PropertyNumber": "6100-00-021-0010-907", "InstanceID": "750026", "Type": "MA", "Description": "Main Area", "Class": "", "ActYrBuilt": "2018.000000", "EffYrBuilt": "2018.000000", "Area": "", "AreaFactor": "", "Vectors": "", "Sequence": "4", "Bedrooms": "", "Fireplace": "", "HeatAC": "", "Roof": "", "Foundation": "", "ExtFinish": "", "Plumbing": ""}
-  row: {"RecordType": "5", "PropertyID": "57817", "QuickRefID": "R107141", "PropertyNumber": "6400-00-001-1000-907", "InstanceID": "48420611", "Type": "MA", "Description": "Main Area", "Class": "", "ActYrBuilt": "2002.000000", "EffYrBuilt": "2009.000000", "Area": "", "AreaFactor": "", "Vectors": "", "Sequence": "3", "Bedrooms": "", "Fireplace": "", "HeatAC": "", "Roof": "", "Foundation": "", "ExtFinish": "", "Plumbing": ""}
-  more rows: 1677556
+===== https://www.fbcad.org/District-Information/GIS-Data
+ status 200 text/html; charset=UTF-8 None
+  page: GIS Data &#8211; Fort Bend Central Appraisal District
+  link: https://www.fbcad.org | 
+  link: https://www.fbcad.org/about-fbcad/ | Our Story
+  link: https://www.fbcad.org/contact/ | Send Us A Message
+  link: https://www.fbcad.org/employment/ | Work With Us
+  link: https://www.fbcad.org/calendar/ | Calendar
+  link: https://www.fbcad.org/events | Events
+  link: https://www.fbcad.org/holiday-schedule/ | Holidays
+  link: https://www.fbcad.org/workshops/ | Workshops
+  link: https://www.fbcad.org/chief-appraiser/ | Chief Appraiser
+  link: https://www.fbcad.org/board-members/ | Board of Directors
+  link: https://www.fbcad.org/agendas-and-minutes/ | Agenda
+  link: https://www.fbcad.org/wp-content/uploads/2020/01/2021-BOD-Policy-Manual-PublicAccessPolicy.pdf | Public Access Policy
+  link: https://www.fbcad.org/taxpayer-liaison-officer-tlo/ | Taxpayer Liaison Officer (TLO)
+  link: https://www.fbcad.org/bod-election/ | Elections
+  link: https://www.fbcad.org/news | News
+  link: https://www.fbcad.org/eservices/ | ESERVICES
+  link: /knowledge-base/2/ | Agricultural
+  link: /knowledge-base/8/ | Appeals
+  link: /knowledge-base/7/ | BPP
+  link: /knowledge-base/6/ | Commercial
+  link: /knowledge-base/5/ | Exemptions
+  link: /knowledge-base/4/ | General
+  link: /knowledge-base/3/ | Residential
+  link: https://www.fbcad.org/who-do-i-talk-to-about/ | Who Do I Talk To
+  link: https://www.fbcad.org/the-appraisal-process/ | Appraisal Process
+  link: https://www.fbcad.org/timeline/ | Appraisal Timeline
+  link: https://www.fbcad.org/markettrends | Market Trends
+  link: https://www.fbcad.org/2024values/ | 2024 Values
+  link: https://www.fbcad.org/2023values/ | 2023 Values
+  link: https://www.fbcad.org/2025values/ | 2025 Values
+  link: https://www.fbcad.org/2026values/ | 2026 Values
+  link: https://www.fbcad.org/property-tax-basics/ | Property Tax Basics
+  link: https://www.fbcad.org/property-tax-deferrals-for-homeowners/ | Property Tax Deferrals
+  link: https://www.fbcad.org/property-tax-videos/ | Property Tax Videos
+  link: https://www.fbcad.org/abstracts/ | Abstracts
+  link: https://www.fbcad.org/certified-and-supplements-reports/ | Prelim/Certified/Supplemental
+  link: https://www.fbcad.org/depreciation-schedule/ | Depreciation Schedule
+  link: https://www.fbcad.org/exemption-amounts/ | Exemption Amounts
+  link: https://www.fbcad.org/gis-data/ | GIS Data
+  link: https://fbcad-open-data-hub-fortbend.hub.arcgis.com/ | Open Data Hub
+  link: https://www.fbcad.org/manuals/ | Manuals
+  link: https://www.fbcad.org/neighborhoods/ | Neighborhoods
+  link: https://www.fbcad.org/taxing-units/ | Taxing Units
+  link: https://www.fbcad.org/tax-rates/ | Tax Rates
+  link: https://www.fbcad.org/reports/ | Reports
+  link: https://www.fbcad.org/rfp/ | Request For Proposals
+  link: https://www.fbcad.org/residential-valuation-reports/ | Residential Valuation Reports
+  link: https://www.fbcad.org/segment-codes/ | Segment Codes
+  link: https://www.fbcad.org/subdivisions/ | Subdivisions
+  link: https://www.fbcad.org/property-owners-login/ | LOGIN
+  link: https://www.fbcad.org/arb/ | ARB
+  link: https://www.fbcad.org/arb-agenda/ | Agenda
+  link: https://www.fbcad.org/arb-protest-evidence-packet-request/ | Evidence Packet Request
+  link: https://www.fbcad.org/aoe-upload/ | Upload Affidavit
+  link: https://www.fbcad.org/wp-content/uploads/2026/04/2026-ARB-Information-Packet.pdf | Information Packet
+  link: https://www.fbcad.org/arb-reschedule-request/ | Request a Reschedule
+  link: https://www.fbcad.org/apply-for-arb/ | Work with ARB
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-1776-23.pdf | Survey Results
+  link: https://www.fbcad.org/virtual-arb-hearings/ | Tel/Vid Hearings
+  link: https://www.fbcad.org/wp-content/uploads/2026/11/GFOA-Budget-Awards-2024-2026.pdf | 
+  link: https://www.fbcad.org/wp-content/uploads/2026/02/Top.Workplaces.2022-2025.pdf | 
+  link: https://www.fbcad.org/wp-content/uploads/2022/06/TylerExcellenceAwardExternalPRFinal.pdf | 
+  link: https://www.fbcad.org/wp-content/uploads/2022/09/IAAOCEAAPR9062022.pdf | 
+  link: https://fbcadmaps.org/ | Browse
+  link: https://www.techradar.com/news/the-best-file-compression-software | compression utility
+  link: https://www.fbcad.org/wp-content/uploads/2026/07/FBCAD2026CertifiedGISData-ParcelsShapefiles.zip | Certified
+  link: https://www.fbcad.org/wp-content/uploads/2026/07/FBCAD2026CertifiedGISData-ShapefilesOnly.zip | Certified
+  link: https://www.fbcad.org/wp-content/uploads/2026/04/FBCAD-2026-Preliminary-GIS-Data-Parcels-and-Shapefiles.zip | Preliminary
+  link: https://www.fbcad.org/wp-content/uploads/2026/04/FBCAD-2026-Preliminary-GIS-Data-Shapefiles-Only.zip | Preliminary
+  link: https://www.fbcad.org/wp-content/uploads/2025/07/FBCAD-2025-Certified-GIS-Data-Parcels-and-Shapefiles.zip | Certified Data
+  link: https://www.fbcad.org/wp-content/uploads/2025/07/FBCAD-2025-Certified-GIS-Data-Shapefiles-Only.zip | Certified Data
+  link: https://www.fbcad.org/wp-content/uploads/2025/04/FBCAD-2025-Preliminary-GIS-Data-Parcels-Shapefiles.zip | Preliminary
+  link: https://www.fbcad.org/wp-content/uploads/2025/04/FBCAD-2025-Preliminary-GIS-Data-Shapefiles-Only.zip | Preliminary
+  link: https://www.fbcad.org/wp-content/uploads/2024/07/FBCAD2024CertifiedGISData-ParcelsandShapefiles.zip | Certified Data
+  link: https://www.fbcad.org/wp-content/uploads/2024/07/FBCAD2024CertifiedGISData-ShapefilesOnly.zip | Certified Data
+  link: https://www.fbcad.org/wp-content/uploads/2024/03/FBCAD-2024-Preliminary-GIS-Data-Parcels-and-Shapefiles.zip | Preliminary
+  link: https://www.fbcad.org/wp-content/uploads/2024/03/FBCAD-2024-Preliminary-GIS-Data-Shapefiles-Only.zip | Preliminary
+  link: https://www.fbcad.org/wp-content/uploads/2023/08/FBCAD-2023CertifiedGISDataParcelsShapefiles.zip | Certified Data
+  link: https://www.fbcad.org/wp-content/uploads/2023/08/FBCAD-2023CertifiedGISDataShapefilesOnly.zip | Certified Data
+  link: https://www.fbcad.org/wp-content/uploads/2023/03/FBCAD-2023-Preliminary-GIS-Data-Parcels-and-Shapefiles.zip | Preliminary Data
+  link: https://www.fbcad.org/wp-content/uploads/2023/03/FBCAD-2023-Preliminary-GIS-Data-Shapefiles-Only.zip | Preliminary Data
+  link: https://www.fbcad.org/wp-content/uploads/2023/12/FBCAD-2022-Certified-GIS-Data-Parcels-and-Shapefiles.zip | Certified Data
+  link: https://www.fbcad.org/wp-content/uploads/2023/12/FBCAD-2022-Certified-GIS-Data-Shapefiles-Only.zip | Certified Data
+  link: https://www.fbcad.org/wp-content/uploads/2023/12/FBCAD-2022-Preliminary-GIS-Data-Parcels-and-Shapefiles.zip | Preliminary Data
+  link: https://www.fbcad.org/wp-content/uploads/2023/12/FBCAD-2022-Preliminary-GIS-Data-Shapefiles-Only.zip | Preliminary Data
+  link: /wp-content/uploads/2020/01/FBCAD.2021.Certified.GIS_.Data_.Parcels.Shapefiles.zip | 
+  link: https://www.fbcad.org/wp-content/uploads/2023/12/FBCAD.2021.Certified.GIS_.Data_.Parcels.Shapefiles.zip | Certified Data
+  link: /wp-content/uploads/2020/01/FBCAD.2021.Certified.GIS_.Data_.Shapefiles.Only_.zip | 
+  link: https://www.fbcad.org/wp-content/uploads/2023/12/FBCAD.2021.Certified.GIS_.Data_.Shapefiles.Only_.zip | Certified Data
+  link: https://www.fbcad.org/wp-content/uploads/2020/01/FBCAD-2021-Preliminary-GIS-Data-Parcels-and-Shapefiles.zip | 
+  link: https://www.fbcad.org/wp-content/uploads/2023/12/FBCAD-2021-Preliminary-GIS-Data-Parcels-and-Shapefiles.zip | Preliminary Data
+  link: https://www.fbcad.org/wp-content/uploads/2020/01/FBCAD-2021-Preliminary-GIS-Data-Shapefiles-Only.zip | 
+  link: https://www.fbcad.org/wp-content/uploads/2023/12/FBCAD-2021-Preliminary-GIS-Data-Shapefiles-Only.zip | Preliminary Data
+  link: https://www.fbcad.org/pir/ | Submit a Public Information Request
+  link: https://bisconsultants.com/ | Â© Copyright Fort Bend Central Appraisal District
+  link: {{ data.permalink }} | {{{ data._highlightResult.post_title.value }}} {{{ data._snippetResult['content'
+  link: {{ data.posts_url }} | {{{ data._highlightResult.display_name.value }}}
+
+===== https://www.fbcad.org/
+ status 200 text/html; charset=UTF-8 None
+  page: Fort Bend Central Appraisal District
+  link: https://www.fbcad.org | 
+  link: https://www.fbcad.org/about-fbcad/ | Our Story
+  link: https://www.fbcad.org/contact/ | Send Us A Message
+  link: https://www.fbcad.org/employment/ | Work With Us
+  link: https://www.fbcad.org/calendar/ | Calendar
+  link: https://www.fbcad.org/events | Events
+  link: https://www.fbcad.org/holiday-schedule/ | Holidays
+  link: https://www.fbcad.org/workshops/ | Workshops
+  link: https://www.fbcad.org/chief-appraiser/ | Chief Appraiser
+  link: https://www.fbcad.org/board-members/ | Board of Directors
+  link: https://www.fbcad.org/agendas-and-minutes/ | Agenda
+  link: https://www.fbcad.org/wp-content/uploads/2020/01/2021-BOD-Policy-Manual-PublicAccessPolicy.pdf | Public Access Policy
+  link: https://www.fbcad.org/taxpayer-liaison-officer-tlo/ | Taxpayer Liaison Officer (TLO)
+  link: https://www.fbcad.org/bod-election/ | Elections
+  link: https://www.fbcad.org/news | News
+  link: https://www.fbcad.org/eservices/ | ESERVICES
+  link: /knowledge-base/2/ | Agricultural
+  link: /knowledge-base/8/ | Appeals
+  link: /knowledge-base/7/ | BPP
+  link: /knowledge-base/6/ | Commercial
+  link: /knowledge-base/5/ | Exemptions
+  link: /knowledge-base/4/ | General
+  link: /knowledge-base/3/ | Residential
+  link: https://www.fbcad.org/who-do-i-talk-to-about/ | Who Do I Talk To
+  link: https://www.fbcad.org/the-appraisal-process/ | Appraisal Process
+  link: https://www.fbcad.org/timeline/ | Appraisal Timeline
+  link: https://www.fbcad.org/markettrends | Market Trends
+  link: https://www.fbcad.org/2024values/ | 2024 Values
+  link: https://www.fbcad.org/2023values/ | 2023 Values
+  link: https://www.fbcad.org/2025values/ | 2025 Values
+  link: https://www.fbcad.org/2026values/ | 2026 Values
+  link: https://www.fbcad.org/property-tax-basics/ | Property Tax Basics
+  link: https://www.fbcad.org/property-tax-deferrals-for-homeowners/ | Property Tax Deferrals
+  link: https://www.fbcad.org/property-tax-videos/ | Property Tax Videos
+  link: https://www.fbcad.org/abstracts/ | Abstracts
+  link: https://www.fbcad.org/certified-and-supplements-reports/ | Prelim/Certified/Supplemental
+  link: https://www.fbcad.org/depreciation-schedule/ | Depreciation Schedule
+  link: https://www.fbcad.org/exemption-amounts/ | Exemption Amounts
+  link: https://www.fbcad.org/gis-data/ | GIS Data
+  link: https://fbcad-open-data-hub-fortbend.hub.arcgis.com/ | Open Data Hub
+  link: https://www.fbcad.org/manuals/ | Manuals
+  link: https://www.fbcad.org/neighborhoods/ | Neighborhoods
+  link: https://www.fbcad.org/taxing-units/ | Taxing Units
+  link: https://www.fbcad.org/tax-rates/ | Tax Rates
+  link: https://www.fbcad.org/reports/ | Reports
+  link: https://www.fbcad.org/rfp/ | Request For Proposals
+  link: https://www.fbcad.org/residential-valuation-reports/ | Residential Valuation Reports
+  link: https://www.fbcad.org/segment-codes/ | Segment Codes
+  link: https://www.fbcad.org/subdivisions/ | Subdivisions
+  link: https://www.fbcad.org/property-owners-login/ | LOGIN
+  link: https://www.fbcad.org/arb/ | ARB
+  link: https://www.fbcad.org/arb-agenda/ | Agenda
+  link: https://www.fbcad.org/arb-protest-evidence-packet-request/ | Evidence Packet Request
+  link: https://www.fbcad.org/aoe-upload/ | Upload Affidavit
+  link: https://www.fbcad.org/wp-content/uploads/2026/04/2026-ARB-Information-Packet.pdf | Information Packet
+  link: https://www.fbcad.org/arb-reschedule-request/ | Request a Reschedule
+  link: https://www.fbcad.org/apply-for-arb/ | Work with ARB
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-1776-23.pdf | Survey Results
+  link: https://www.fbcad.org/virtual-arb-hearings/ | Tel/Vid Hearings
+  link: https://www.fbcad.org/wp-content/uploads/2026/11/GFOA-Budget-Awards-2024-2026.pdf | 
+  link: https://www.fbcad.org/wp-content/uploads/2026/02/Top.Workplaces.2022-2025.pdf | 
+  link: https://www.fbcad.org/wp-content/uploads/2022/06/TylerExcellenceAwardExternalPRFinal.pdf | 
+  link: https://www.fbcad.org/wp-content/uploads/2022/09/IAAOCEAAPR9062022.pdf | 
+  link: https://esearch.fbcad.org/ | 
+  link: https://gis.bisclient.com/fortbendcad/index.html | 
+  link: https://taxpayer.justappraised.com/fbcad | 
+  link: https://www.fbcad.org/appeals/ | 
+  link: https://www.fbcad.org/eservices/2/ | 
+  link: https://www.fbcad.org/wp-content/uploads/2026/11/2026-AG-Agenda.pdf | READ MORE â
+  link: https://www.fbcad.org/wp-content/uploads/2026/08/TNT2026-0.pdf | READ MORE â
+  link: https://www.fbcad.org/markettrends/ | READ MORE
+  link: https://www.fbcad.org/news/ | Read more&#8230;
+  link: https://www.texas.gov/propertytaxes | texas.gov/propertytaxes
+  link: https://www.fbcad.org/truthintaxation/ | Read more&#8230;
+  link: https://www.fortbendcountytx.gov/government/departments/tax-assessor-collector | Fort Bend County Tax Assessor-Collector
+  link: https://www.fbcad.org/knowledge-base/2/ | AGRICULTURAL
+  link: https://www.fbcad.org/knowledge-base/8/ | APPEALS
+  link: https://www.fbcad.org/knowledge-base/7/ | BUSINESS PP
+  link: https://www.fbcad.org/knowledge-base/6/ | COMMERCIAL
+  link: https://www.fbcad.org/knowledge-base/5/ | EXEMPTIONS
+  link: https://www.fbcad.org/knowledge-base/4/ | GENERAL
+  link: https://www.fbcad.org/knowledge-base/3/ | RESIDENTIAL
+  link: https://www.fbcad.org/wp-content/uploads/2026/10/2026.11-Director-Communications-Outreach.pdf | View Position Opening â
+  link: https://www.fbcad.org/wp-content/uploads/2026/09/Notice-of-General-Election-FBCAD-11.03.2026-signed.pdf | View Notice â
+  link: https://www.fbcad.org/anatomy-of-an-appraisal-notice/ | Break It Down â
+  link: https://www.fbcad.org/wp-content/uploads/2026/03/FY27.FBCAD_.Budget.Pro_.pdf | Review Now â
+  link: https://www.fbcad.org/wp-content/uploads/2026/03/Taxpayer.Impact.Statement.pdf | Read More â
+  link: http://www.fortbendcountytx.gov/taxoffice | www.fortbendcountytx.gov/taxoffice
+  link: https://ftbend.prodigycad.com/sign-in-iframe | Register for Notifications â
+  link: https://ftbend.trueprodigy-taxtransparency.com/taxTransparency/propertySearch | Local Property Tax Database â
+  link: https://comptroller.texas.gov/taxes/file-pay/usps-policy-change.php | More On This â
+  link: https://goo.gl/maps/SD2Ap5ANXgRH698P6 | 2801 B.F. Terry Blvd. Rosenberg, TX 77471
+  link: tel:2813448623 | 281.344.8623
+  link: mailto:info@fbcad.org | info@fbcad.org
+  link: https://www.facebook.com/FortBendCAD/ | Facebook
+  link: https://x.com/FortBendCAD | X
+  link: https://www.surveymonkey.com/r/73KBYHM | Shape What&#8217;s Next â
+  link: {{ data.permalink }} | {{{ data._highlightResult.post_title.value }}} {{{ data._snippetResult['content'
+  link: {{ data.posts_url }} | {{{ data._highlightResult.display_name.value }}}
