@@ -1,113 +1,1205 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openpyxl/worksheet/header_footer.py:48: UserWarning: Cannot parse header or footer so it will be ignored
+  warn("""Cannot parse header or footer so it will be ignored""")
+ sheet Header
+  | Purpose of this export format is to transfer appraisal and levy roll information from the Appraisal District to 
+Tax Offices.  This export can be generated at any time from TP.  It can be used for the yearly transfer of 
+information in July / August as well as Supplement Roll information throughout 
+  | Field Name | Datatype | Start | End | Length | Description
+  | Run Date / Time | char(16) | 1 | =C20+E20-1 | 16 | Run Date and Time
+  | File Description | char(40) | =D20+1 | =C21+E21-1 | 40 | Description of this file
+  | Appraisal Year | numeric(4) | =D21+1 | =C22+E22-1 | 4 | Appraisal or Tax Year
+  | Supplement Number | numeric(4) | =D22+1 | =C23+E23-1 | 4 | Supplement Number
+  | Entity Code | char(10) | =D23+1 | =C24+E24-1 | 10 | Entity Code or "MULT" if multiple entities
+  | Entity Description | char(40) | =D24+1 | =C25+E25-1 | 40 | Entity Description or list of entities
+  | Office Name | char(30) | =D25+1 | =C26+E26-1 | 30 | Office name generating file
+  | Operator | char(20) | =D26+1 | =C27+E27-1 | 20 | Operator generating file
+  | TP Version | char(10) | =D27+1 | =C28+E28-1 | 10 | TP version number
+  | Export Version | char(10) | =D28+1 | =C29+E29-1 | 10 | Export OCX version number
+  | Value Option | char(10) | =D29+1 | =C30+E30-1 | 10 | If property values are not included in this tape, then this field will contain 'NO VALUES' otherwise, it will be blank.
+  | Office Use Only | char(50) | =D30+1 | =C31+E31-1 | 50 | Comma separated answers to all questions generating transfer file
+ sheet Property
+  | File #2: Property (APPRAISAL_INFO.TXT)
+Short file name (PROP.TXT)
 
-===== https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0
- name: CADASTRAL_DOR | max rows per page: 2000
- rows: 10949394
-  columns: OBJECTID | PARCELNO | OID_ | CO_NO | PARCEL_ID | FILE_T | ASMNT_YR | BAS_STRT | ATV_STRT | GRP_NO | DOR_UC | PA_UC | SPASS_CD | JV | JV_CHNG | JV_CHNG_CD | AV_SD | AV_NSD | TV_SD | TV_NSD | JV_HMSTD | AV_HMSTD | JV_NON_HMS | AV_NON_HMS | JV_RESD_NO | AV_RESD_NO | JV_CLASS_U | AV_CLASS_U | JV_H2O_REC | AV_H2O_REC | JV_CONSRV_ | AV_CONSRV_ | JV_HIST_CO | AV_HIST_CO | JV_HIST_SI | AV_HIST_SI | JV_WRKNG_W | AV_WRKNG_W | NCONST_VAL | DEL_VAL | PAR_SPLT | DISTR_CD | DISTR_YR | LND_VAL | LND_UNTS_C | NO_LND_UNT | LND_SQFOOT | DT_LAST_IN | IMP_QUAL | CONST_CLAS | EFF_YR_BLT | ACT_YR_BLT | TOT_LVG_AR | NO_BULDNG | NO_RES_UNT | SPEC_FEAT_ | M_PAR_SAL1 | QUAL_CD1 | VI_CD1 | SALE_PRC1 | SALE_YR1 | SALE_MO1 | OR_BOOK1 | OR_PAGE1 | CLERK_NO1 | S_CHNG_CD1 | M_PAR_SAL2 | QUAL_CD2 | VI_CD2 | SALE_PRC2 | SALE_YR2 | SALE_MO2 | OR_BOOK2 | OR_PAGE2 | CLERK_NO2 | S_CHNG_CD2 | OWN_NAME | OWN_ADDR1 | OWN_ADDR2 | OWN_CITY | OWN_STATE | OWN_ZIPCD | OWN_STATE_ | FIDU_NAME | FIDU_ADDR1 | FIDU_ADDR2 | FIDU_CITY | FIDU_STATE | FIDU_ZIPCD | FIDU_CD | S_LEGAL | APP_STAT | CO_APP_STA | MKT_AR | NBRHD_CD | PUBLIC_LND | TAX_AUTH_C | TWN | RNG | SEC | CENSUS_BK | PHY_ADDR1 | PHY_ADDR2 | PHY_CITY | PHY_ZIPCD | ALT_KEY | ASS_TRNSFR | PREV_HMSTD | ASS_DIF_TR | CONO_PRV_H | PARCEL_ID_ | YR_VAL_TRN | SEQ_NO | RS_ID | MP_ID | STATE_PAR_ | SPC_CIR_CD | SPC_CIR_YR | SPC_CIR_TX | BATCHING_ID | Shape__Area | Shape__Length
-  row: {"OBJECTID": 5001, "PARCELNO": "07764-102-008", "OID_": 67872, "CO_NO": 11, "PARCEL_ID": "07764-102-008", "FILE_T": "R", "ASMNT_YR": 2026, "BAS_STRT": "01", "ATV_STRT": "1", "GRP_NO": "5", "DOR_UC": "002", "PA_UC": "00", "SPASS_CD": " ", "JV": 18055, "JV_CHNG": 0, "JV_CHNG_CD": 0, "AV_SD": 18055, "AV_NSD": 18055, "TV_SD": 18055, "TV_NSD": 18055, "JV_HMSTD": 0, "AV_HMSTD": 0, "JV_NON_HMS": 18055, "AV_NON_HMS": 18055, "JV_RESD_NO": 0, "AV_RESD_NO": 0, "JV_CLASS_U": 0, "AV_CLASS_U": 0, "JV_H2O_REC": 0, "AV_H2O_REC": 0, "JV_CONSRV_": 0, "AV_CONSRV_": 0, "JV_HIST_CO": 0, "AV_HIST_CO": 0, "JV_HIST_SI": 0, "AV_HIST_SI": 0, "JV_WRKNG_W": 0, "AV_WRKNG_W": 0, "NCONST_VAL": 0, "DEL_VAL": 0, "PAR_SPLT": 0, "DISTR_CD": 0, "DISTR_YR": 0, "LND_VAL": 12075, "LND_UNTS_C": 1, "NO_LND_UNT": 105, "LND_SQFOOT": 45738, "DT_LAST_IN": 625, "IMP_QUAL": "3", "CONST_CLAS": 0, "EFF_YR_BLT": 2000, "ACT_YR_BLT": 2000, "TOT_LVG_AR": 1560, "NO_BULDNG": 0, "NO_RES_UNT": 1, "SPEC_FEAT_": 1300, "M_PAR_SAL1": " ", "QUAL_CD1": " ", "VI_CD1": " ", "SALE_PRC1": 0, "SALE_YR1": 0, "SALE_MO1": " ", "OR_BOOK1": " ", "OR_PAGE1": " ", "CLERK_NO1": " ", "S_CHNG_CD1": 0, "M_PAR_SAL2": " ", "QUAL_CD2": " ", "VI_CD2": " ", "SALE_PRC2": 0, "SALE_YR2": 0, "SALE_MO2": " ", "OR_BOOK2": " ", "OR_PAGE2": " ", "CLERK_NO2": " ", "S_CHNG_CD2": 0, "OWN_NAME": "(hidden)", "OWN_ADDR1": "(hidden)", "OWN_ADDR2": "(hidden)", "OWN_CITY": "(hidden)", "OWN_STATE": "(hidden)", "OWN_ZIPCD": "(hidden)", "OWN_STATE_": "(hidden)", "FIDU_NAME": "(hidden)", "FIDU_ADDR1": " ", "FIDU_ADDR2": " ", "FIDU_CITY": " ", "FIDU_STATE": " ", "FIDU_ZIPCD": " ", "FIDU_CD": 0, "S_LEGAL": "(hidden)", "APP_STAT": " ", "CO_APP_STA": " ", "MKT_AR": "03", "NBRHD_CD": "323400.01", "PUBLIC_LND": " ", "TAX_AUTH_C": "0300", "TWN": "08S", "RNG": "20E", "SEC": "22", "CENSUS_BK": "120010019085", "PHY_ADDR1": "13214 NE 34TH TER", "PHY_ADDR2": " ", "PHY_CITY": "GAINESVILLE", "PHY_ZIPCD": 32609, "ALT_KEY": "71916", "ASS_TRNSFR": " ", "PREV_HMSTD": 0, "ASS_DIF_TR": 0, "CONO_PRV_H": 0, "PARCEL_ID_": " ", "YR_VAL_TRN": 0, "SEQ_NO": 68228, "RS_ID": "2DE8", "MP_ID": "0000DF3F", "STATE_PAR_": "C11-000-005-7151-3", "SPC_CIR_CD": 0, "SPC_CIR_YR": 0, "SPC_CIR_TX": " ", "BATCHING_ID": 5001, "Shape__Area": 4236.515777587891, "Shape__Length": 261.4485360817388}
-  row: {"OBJECTID": 5002, "PARCELNO": "07764-101-033", "OID_": 67847, "CO_NO": 11, "PARCEL_ID": "07764-101-033", "FILE_T": "R", "ASMNT_YR": 2026, "BAS_STRT": "01", "ATV_STRT": "1", "GRP_NO": "1", "DOR_UC": "002", "PA_UC": "00", "SPASS_CD": " ", "JV": 181480, "JV_CHNG": 0, "JV_CHNG_CD": 0, "AV_SD": 123323, "AV_NSD": 123323, "TV_SD": 93323, "TV_NSD": 66912, "JV_HMSTD": 181480, "AV_HMSTD": 123323, "JV_NON_HMS": 0, "AV_NON_HMS": 0, "JV_RESD_NO": 0, "AV_RESD_NO": 0, "JV_CLASS_U": 0, "AV_CLASS_U": 0, "JV_H2O_REC": 0, "AV_H2O_REC": 0, "JV_CONSRV_": 0, "AV_CONSRV_": 0, "JV_HIST_CO": 0, "AV_HIST_CO": 0, "JV_HIST_SI": 0, "AV_HIST_SI": 0, "JV_WRKNG_W": 0, "AV_WRKNG_W": 0, "NCONST_VAL": 0, "DEL_VAL": 0, "PAR_SPLT": 0, "DISTR_CD": 0, "DISTR_YR": 0, "LND_VAL": 37800, "LND_UNTS_C": 1, "NO_LND_UNT": 504, "LND_SQFOOT": 219542, "DT_LAST_IN": 125, "IMP_QUAL": "3", "CONST_CLAS": 0, "EFF_YR_BLT": 2012, "ACT_YR_BLT": 2012, "TOT_LVG_AR": 1920, "NO_BULDNG": 0, "NO_RES_UNT": 1, "SPEC_FEAT_": 4378, "M_PAR_SAL1": " ", "QUAL_CD1": " ", "VI_CD1": " ", "SALE_PRC1": 0, "SALE_YR1": 0, "SALE_MO1": " ", "OR_BOOK1": " ", "OR_PAGE1": " ", "CLERK_NO1": " ", "S_CHNG_CD1": 0, "M_PAR_SAL2": " ", "QUAL_CD2": " ", "VI_CD2": " ", "SALE_PRC2": 0, "SALE_YR2": 0, "SALE_MO2": " ", "OR_BOOK2": " ", "OR_PAGE2": " ", "CLERK_NO2": " ", "S_CHNG_CD2": 0, "OWN_NAME": "(hidden)", "OWN_ADDR1": "(hidden)", "OWN_ADDR2": "(hidden)", "OWN_CITY": "(hidden)", "OWN_STATE": "(hidden)", "OWN_ZIPCD": "(hidden)", "OWN_STATE_": "(hidden)", "FIDU_NAME": "(hidden)", "FIDU_ADDR1": " ", "FIDU_ADDR2": " ", "FIDU_CITY": " ", "FIDU_STATE": " ", "FIDU_ZIPCD": " ", "FIDU_CD": 0, "S_LEGAL": "(hidden)", "APP_STAT": "S", "CO_APP_STA": " ", "MKT_AR": "03", "NBRHD_CD": "323400.02", "PUBLIC_LND": " ", "TAX_AUTH_C": "0300", "TWN": "08S", "RNG": "20E", "SEC": "22", "CENSUS_BK": "120010019085", "PHY_ADDR1": "2708 NE 142ND LN", "PHY_ADDR2": " ", "PHY_CITY": "GAINESVILLE", "PHY_ZIPCD": 32609, "ALT_KEY": "71891", "ASS_TRNSFR": " ", "PREV_HMSTD": 0, "ASS_DIF_TR": 0, "CONO_PRV_H": 0, "PARCEL_ID_": " ", "YR_VAL_TRN": 0, "SEQ_NO": 68203, "RS_ID": "2DE8", "MP_ID": "0000DF26", "STATE_PAR_": "C11-000-005-7126-5", "SPC_CIR_CD": 0, "SPC_CIR_YR": 0, "SPC_CIR_TX": " ", "BATCHING_ID": 5002, "Shape__Area": 20414.161376953125, "Shape__Length": 621.5595365104241}
+Programmer Note: The TP Appraisal System allows for more than one owner on a property; therefore, 
+there could possibly be entries in the property file that have duplicate property id’s. The distinguishing 
+fields for the property fi
+  | Field Name | Datatype | Start | End | Length | Description | 
+  | prop_id | int(12) | 1 | 12 | 12 | Property ID | 
+  | prop_type_cd | char(5) | 13 | 17 | 5 | Property Type Code:
+R = Real
+P = Business Personal Property
+M = Mobile Home
+MN = Mineral
+A = Automobiles | 
+  | prop_val_yr | numeric(5) | 18 | 22 | 5 | Appraisal or Tax Year | 
+  | sup_num | int(12) | 23 | 34 | 12 | Supplement Version Number - 0 = represents certified data, supplemental data otherwise | 
+  | sup_action | char(2) | 35 | 36 | 2 | Supplemental Action - If sup_num > 0, indicates the action to be taken on the property:
+'A' - Add
+'M' - Modify
+'D' - Delete | 
+  | sup_cd | char(10) | 37 | 46 | 10 | Supplement Change Code - User defined | 
+  | sup_desc | char(500) | 47 | 546 | 500 | Supplement Change Description | 
+  | geo_id | char(50) | 547 | 596 | 50 | Geographic ID | 
+  | py_owner_id | int(12) | 597 | 608 | 12 | Property Year Owner ID – TP Internal ID | 
+  | py_owner_name | char(70) | 609 | 678 | 70 | Property Year Owner Name | 
+  | partial_owner | char(1) | 679 | 679 | 1 | Partial Owner ('T' or 'F')
+This indicates if there are other owners for this property.  The additional owners will appear as separate records in this layout. | 
+  | udi_group | int(12) | 680 | 691 | 12 | This field indicates the UDI group that a partial owner is part of.  This is used to group multi owner properties. | 
+  | filler | char(2) | 692 | 693 | 2 | Not In Use | 
+  | py_addr_line1 | char(60) | 694 | 753 | 60 | Property Year Owner Address Line 1 | 
+  | py_addr_line2 | char(60) | 754 | 813 | 60 | Property Year Owner Address Line 2 | 
+  | py_addr_line3 | char(60) | 814 | 873 | 60 | Property Year Owner Address Line 3 | 
+  | py_addr_city | char(50) | 874 | 923 | 50 | Property Year Owner Address City | 
+  | py_addr_state | char(50) | 924 | 973 | 50 | Property Year Owner Address State | 
+  | py_addr_country | char(5) | 974 | 978 | 5 | Property Year Owner Address Country | 
+  | py_addr_zip | char(5) | 979 | 983 | 5 | Property Year Owner Address Zip (Zip Only) | 
+  | py_addr_zip_cass | char(4) | 984 | 987 | 4 | Property Year Owner Address Zip Cass (Cass Only) | 
+  | py_addr_zip_rt | char(2) | 988 | 989 | 2 | Property Year Owner Address Zip Route (Route Only) | 
+  | py_confidential_flag | char(1) | 990 | 990 | 1 | Property Year Owner Confidential Flag ('T' or 'F') | 
+  | py_address_suppress_flag | char(1) | 991 | 991 | 1 | Property Year Owner 
+Address Suppression Flag ('T' or 'F') | 
+  | filler | char(20) | 992 | 1011 | 20 | Not In Use | 
+  | py_addr_ml_deliverable | char(1) | 1012 | 1012 | 1 | Property Year Owner Address
+Y = deliverable address
+N = undeliverable address | 
+  | filler | char(27) | 1013 | 1039 | 27 | Not In Use | 
+  | situs_street_prefx | char(10) | 1040 | 1049 | 10 | Situs/Location Street Prefix | 
+  | situs_street | char(50) | 1050 | 1099 | 50 | Situs/Location Street | 
+  | situs_street_suffix | char(10) | 1100 | 1109 | 10 | Situs/Location Street Suffix | 
+  | situs_city | char(30) | 1110 | 1139 | 30 | Situs/Location City | 
+  | situs_zip | char(10) | 1140 | 1149 | 10 | Situs/Location Zip | 
+  | legal_desc | char(255) | 1150 | 1404 | 255 | Legal Description | 
+  | legal_desc2 | char(255) | 1405 | 1659 | 255 | Additional Legal Description | 
+  | legal_acreage | numeric(16) | 1660 | 1675 | 16 | Legal Acreage (4 Decimals) | 
+  | abs_subdv_cd | char(10) | 1676 | 1685 | 10 | Abstract/Subdivision code | 
+  | hood_cd | char(10) | 1686 | 1695 | 10 | Neighborhood code | 
+  | block | char(50) | 1696 | 1745 | 50 | Block | 
+  | tract_or_lot | char(50) | 1746 | 1795 | 50 | Tract/lot | 
+  | land_hstd_val | numeric(15) | 1796 | 1810 | 15 | Land Homestead Value | 
+  | land_non_hstd_val | numeric(15) | 1811 | 1825 | 15 | Land Non-Homestead Value | 
+  | imprv_hstd_val | numeric(15) | 1826 | 1840 | 15 | Improvement Homestead Value | 
+  | imprv_non_hstd_val | numeric(15) | 1841 | 1855 | 15 | Improvement Non-Homestead value | 
+  | ag_use_val | numeric(15) | 1856 | 1870 | 15 | Agriculture Use Value | 
+  | ag_market | numeric(15) | 1871 | 1885 | 15 | Agriculture Market Value | 
+  | timber_use | numeric(15) | 1886 | 1900 | 15 | Timber Use Value | 
+  | timber_market | numeric(15) | 1901 | 1915 | 15 | Timber Market Value | 
+  | appraised_val | numeric(15) | 1916 | 1930 | 15 | Appraised Value | 
+  | ten_percent_cap | numeric(15) | 1931 | 1945 | 15 | Ten Percent Homestead Cap Adjustment | 
+  | assessed_val | numeric(15) | 1946 | 1960 | 15 | Assessed Value (Appraised - Cap) | 
+  | filler | char(20) | 1961 | 1980 | 20 | Not In Use | 
+  | arb_protest_flag | char(1) | 1981 | 1981 | 1 | ARB Protest Flag; indicates if a protest has been filed on behalf of this property.  (T / F) | 
+  | filler | int(12) | 1982 | 1993 | 12 | Not In Use | 
+  | deed_book_id | char(20) | 1994 | 2013 | 20 | Deed Book ID | 
+  | deed_book_page | char(20) | 2014 | 2033 | 20 | Deed Book Page | 
+  | deed_dt | char(25) | 2034 | 2058 | 25 | Deed Date | 
+  | mortgage_co_id | int(12) | 2059 | 2070 | 12 | Mortgage Company ID | 
+  | mortage_co_name | char(70) | 2071 | 2140 | 70 | Name of Mortgage Company | 
+  | mortgage_acct_id | char(50) | 2141 | 2190 | 50 | Mortgage Loan Number | 
+  | jan1_owner_id | int(12) | 2191 | 2202 | 12 | January 1 Owner ID | 
+  | jan1_owner_name | char(70) | 2203 | 2272 | 70 | January 1 Owner Name | 
+  | jan1_addr_line1 | char(60) | 2273 | 2332 | 60 | January 1 Address Line 1 | 
+  | jan1_addr_line2 | char(60) | 2333 | 2392 | 60 | January 1 Address Line 2 | 
+  | jan1_addr_line3 | char(60) | 2393 | 2452 | 60 | January 1 Address Line 3 | 
+  | jan1_addr_city | char(50) | 2453 | 2502 | 50 | January 1 Address City | 
+  | jan1_addr_state | char(50) | 2503 | 2552 | 50 | January 1 Address State | 
+  | jan1_addr_country | char(5) | 2553 | 2557 | 5 | January 1 Address Country | 
+  | jan1_addr_zip | char(5) | 2558 | 2562 | 5 | January 1 Address Zip  (Zip Only) | 
+  | jan1_addr_zip_cass | char(4) | 2563 | 2566 | 4 | January 1 Address Zip Cass (Cass Only) | 
+  | jan1_addr_zip_rt | char(2) | 2567 | 2568 | 2 | January 1 Address Zip  Route (Route Only) | 
+  | jan1_confidential_flag | char(1) | 2569 | 2569 | 1 | January 1 Owner Confidential Flag ('T' or 'F') | 
+  | jan1_address_suppress_flag | char(1) | 2570 | 2570 | 1 | January 1 Owner 
+Address Suppression Flag ('T' or 'F') | 
+  | filler | char(37) | 2571 | 2607 | 37 | Not In Use | 
+  | jan1_ml_deliverable | char(1) | 2608 | 2608 | 1 | January 1 Owner Address
+Y = deliverable address
+N = undeliverable address | 
+  | hs_exempt | char(1) | 2609 | 2609 | 1 | Homestead Exemption    (‘T’ or ‘F’)
+‘T’ indicates that the property has the exemption | 
+  | ov65_exempt | char(1) | 2610 | 2610 | 1 | Over 65 Exemption (‘T’ or ‘F’) | 
+  | ov65_prorate_begin | char(25) | 2611 | 2635 | 25 | date the exemption began – used for proration | 
+  | ov65_prorate_end | char(25) | 2636 | 2660 | 25 | date the exemption ended – used for proration | 
+  | ov65s_exempt | char(1) | 2661 | 2661 | 1 | Over 65 Surviving Spouse (‘T’ or ‘F’) | 
+  | dp_exempt | char(1) | 2662 | 2662 | 1 | Disabled Person (‘T’ or ‘F’) | 
+  | dv1_exempt | char(1) | 2663 | 2663 | 1 | Disabled Veteran - 10% to 30%  (‘T’ or ‘F’) | 
+  | dv1s_exempt | char(1) | 2664 | 2664 | 1 | Disabled Veteran - 10% to 30%  Surviving Spouse | 
+  | dv2_exempt | char(1) | 2665 | 2665 | 1 | Disabled Veteran - 31% to 50%  (‘T’ or ‘F’) | 
+  | dv2s_exempt | char(1) | 2666 | 2666 | 1 | Disabled Veteran - 31% to 50% Surviving Spouse | 
+  | dv3_exempt | char(1) | 2667 | 2667 | 1 | Disabled Veteran - 51% to 70% ('T' or 'F') | 
+  | dv3s_exempt | char(1) | 2668 | 2668 | 1 | Disabled Veteran - 51% to 70% Surviving Spouse | 
+  | dv4_exempt | char(1) | 2669 | 2669 | 1 | Disabled Veteran - 71% to 100%  (‘T’ or ‘F’) | 
+  | dv4s_exempt | char(1) | 2670 | 2670 | 1 | Disabled Veteran - 71% to 100% Surviving Spouse | 
+  | ex_exempt | char(1) | 2671 | 2671 | 1 | EX (Total Exemption) (‘T’ or ‘F’) | 
+  | ex_prorate_begin | char(25) | 2672 | 2696 | 25 | Date the exemption began – used for proration | 
+  | ex_prorate_end | char(25) | 2697 | 2721 | 25 | Date the exemption ended – used for proration | 
+  | lve_exempt | char(1) | 2722 | 2722 | 1 | Leased vehicle exemption | 
+  | ab_exempt | char(1) | 2723 | 2723 | 1 | Abatement (‘T’ or ‘F’) | 
+  | en_exempt | char(1) | 2724 | 2724 | 1 | Energy  Exemption (‘T’ or ‘F’) | 
+  | fr_exempt | char(1) | 2725 | 2725 | 1 | Freeport Exemption (‘T’ or ‘F’) | 
+  | ht_exempt | char(1) | 2726 | 2726 | 1 | Historical Exemption (‘T’ or ‘F’) | 
+  | pro_exempt | char(1) | 2727 | 2727 | 1 | Prorated Exemption (‘T’ or ‘F’) | 
+  | pc_exempt | char(1) | 2728 | 2728 | 1 | Pollution Control Exemption (‘T’ or ‘F’) | 
+  | so_exempt | char(1) | 2729 | 2729 | 1 | Solar Exemption (‘T’ or ‘F’) | 
+  | ex366_exempt | char(1) | 2730 | 2730 | 1 | Exemption for properties under $500 ('T' or 'F') | 
+  | ch_exempt | char(1) | 2731 | 2731 | 1 | Charitable Exemption ('T' or 'F') | 
+  | imprv_state_cd | char(10) | 2732 | 2741 | 10 | State Code that is on the improvements | 
+  | land_state_cd | char(10) | 2742 | 2751 | 10 | State Code that is on the land | 
+  | personal_state_cd | char(10) | 2752 | 2761 | 10 | State Code that is on the personal property | 
+  | mineral_state_cd | char(10) | 2762 | 2771 | 10 | State Code that is on the mineral | 
+  | land_acres | numeric(20) | 2772 | 2791 | 20 | Sum of the acres based on land segments | 
+  | entity_agent_id | int(12) | 2792 | 2803 | 12 | Agent for Entity Documents (I.E. Statements)
+If id <> 0, then will contain information for the agent that is to receive entity documents | 
+  | entity_agent_name | char(70) | 2804 | 2873 | 70 | Entity Agent Name | 
+  | entity_agent_addr_line1 | char(60) | 2874 | 2933 | 60 | Entity Agent Address Line 1 | 
+  | entity_agent_addr_line2 | char(60) | 2934 | 2993 | 60 | Entity Agent Address Line 2 | 
+  | entity_agent_addr_line3 | char(60) | 2994 | 3053 | 60 | Entity Agent Address Line 3 | 
+  | entity_agent_city | char(50) | 3054 | 3103 | 50 | Entity Agent Address City | 
+  | entity_agent_state | char(50) | 3104 | 3153 | 50 | Entity Agent Address State | 
+  | entity_agent_country | char(5) | 3154 | 3158 | 5 | Entity Agent Address Country | 
+  | entity_agent_zip | char(5) | 3159 | 3163 | 5 | Entity Agent Address Zip (Zip Only) | 
+  | entity_agent_cass | char(4) | 3164 | 3167 | 4 | Entity Agent Address Zip Cass (Cass Only) | 
+  | entity_agent_rt | char(2) | 3168 | 3169 | 2 | Entity Agent Address Zip Route (Route Only) | 
+  | filler | char(34) | 3170 | 3203 | 34 | Filler | 
+  | ca_agent_id | int(12) | 3204 | 3215 | 12 | Agent for Chief Appraiser Documents (I.E. Appraisal Notice)
+If id <> 0, then will contain information for the agent that is to receive chief appraiser documents | 
+  | ca_agent_name | char(70) | 3216 | 3285 | 70 | Chief Appraiser Agent Name | 
+  | ca_agent_addr_line1 | char(60) | 3286 | 3345 | 60 | Chief Appraiser Address Line 1 | 
+  | ca_agent_addr_line2 | char(60) | 3346 | 3405 | 60 | Chief Appraiser Address Line 2 | 
+  | ca_agent_addr_line3 | char(60) | 3406 | 3465 | 60 | Chief Appraiser Address Line 3 | 
+  | ca_agent_city | char(50) | 3466 | 3515 | 50 | Chief Appraiser Address City | 
+  | ca_agent_state | char(50) | 3516 | 3565 | 50 | Chief Appraiser Address State | 
+  | ca_agent_country | char(5) | 3566 | 3570 | 5 | Chief Appraiser Address Country | 
+  | ca_agent_zip | char(5) | 3571 | 3575 | 5 | Chief Appraiser Address Zip (Zip Only) | 
+  | ca_agent_zip_cass | char(4) | 3576 | 3579 | 4 | Chief Appraiser Address Zip Cass (Cass Only) | 
+  | ca_agent_zip_rt | char(2) | 3580 | 3581 | 2 | Chief Appraiser Address Zip Route (Route Only) | 
+  | filler | filler | 3582 | 3615 | 34 | Filler | 
+  | arb_agent_id | int(12) | 3616 | 3627 | 12 | Agent for ARB Documents (I.E. ARB Notice)
+If id <> 0, then will contain information for the agent that is to receive arb documents | 
+  | arb_agent_name | char(70) | 3628 | 3697 | 70 | ARB Agent Name | 
+  | arb_agent_addr_line1 | char(60) | 3698 | 3757 | 60 | ARB Agent Line 1 | 
+  | arb_agent_addr_line2 | char(60) | 3758 | 3817 | 60 | ARB Agent Line 2 | 
+  | arb_agent_addr_line3 | char(60) | 3818 | 3877 | 60 | ARB Agent Line 3 | 
+  | arb_agent_city | char(50) | 3878 | 3927 | 50 | ARB Agent City | 
+  | arb_agent_state | char(50) | 3928 | 3977 | 50 | ARB Agent State | 
+  | arb_agent_country | char(5) | 3978 | 3982 | 5 | ARB Agent County | 
+  | arb_agent_zip | char(5) | 3983 | 3987 | 5 | ARB Agent Zip (Zip Only) | 
+  | arb_agent_zip_cass | char(4) | 3988 | 3991 | 4 | ARB Agent Zip Cass (Cass Only) | 
+  | arb_agent_zip_rt | char(2) | 3992 | 3993 | 2 | ARB Agent Zip Route (Route Only) | 
+  | filler | char(34) | 3994 | 4021 | 28 | filler | 
+  | ownership_pct | char(34) | 4022 | 4027 | 6 | Ownership Pct - Decimal(5,2) | 
+  | mineral_type_of_int | char(5) | 4028 | 4032 | 5 | Mineral Interest Type | 
+  | mineral_int_pct | char(15) | 4033 | 4047 | 15 | Mineral Interest Percent (10 Decimals) | 
+  | productivity_use_code | char(3) | 4048 | 4050 | 3 | Productivity Use Code | 
+  | prop_owner_sequence | char(40) | 4051 | 4090 | 40 | Unique identifier for the property owner combination. If the property has one owner then property will have a single entry in the file and the prop_owner_sequence will be the prop_id. If the property has multiple owners then the file will have an e
+  | timber_78_market | int(12) | 4091 | 4102 | 12 | 1978 timber market value | 
+  | ag_late_loss | int(12) | 4103 | 4114 | 12 | Late ag loss | 
+  | late_freeport_penalty | int(12) | 4115 | 4126 | 12 | Late freeport penalty | 
+  | filler | char(2) | 4127 | 4128 | 2 | Not In Use | 
+  | filler | char(5) | 4129 | 4133 | 5 | Not In Use | 
+  | filler | char(2) | 4134 | 4135 | 2 | Not In Use | 
+  | dba | char(40) | 4136 | 4175 | 40 | Doing business as | 
+  | filler | char(38) | 4176 | 4213 | 38 | Not In Use | 
+  | market_value | numeric(14) | 4214 | 4227 | 14 | Property market value | 
+  | mineral_lease_id | char(20) | 4228 | 4247 | 20 | Mineral Lease ID | Added 20240626 - RR
+  | mineral_rrc_num | char(45) | 4248 | 4292 | 45 | Mineral RRC Number | Added 20240626 - RR
+  | filler | char(70) | 4293 | 4359 | 67 | Not In Use | 
+  | filler | char(25) | 4360 | 4384 | 25 | Not In Use (OV65 Deferral Date in previous version) | 
+  | filler | char(25) | 4385 | 4409 | 25 | Not In Use (DP Deferral Date in previous version) | 
+  | ref_id1 | char(25) | 4410 | 4434 | 25 | Property Reference ID 1 | 
+  | ref_id2 | char(25) | 4435 | 4459 | 25 | Property Reference ID 2 | 
+  | situs_num | char(15) | 4460 | 4474 | 15 | Situs Number | 
+  | situs_unit | char(5) | 4475 | 4479 | 5 | Situs Unit # | 
+  | appr_owner_id | int(12) | 4480 | 4491 | 12 | Current Appraisal Owner ID | 
+  | appr_owner_name | char(70) | 4492 | 4561 | 70 | Current Appraisal Owner Name | 
+  | appr_addr_line1 | char(60) | 4562 | 4621 | 60 | Current Appraisal Address Line 1 | 
+  | appr_addr_line2 | char(60) | 4622 | 4681 | 60 | Current Appraisal Address Line 2 | 
+  | appr_addr_line3 | char(60) | 4682 | 4741 | 60 | Current Appraisal Address Line 3 | 
+  | appr_addr_city | char(50) | 4742 | 4791 | 50 | Current Appraisal Address City | 
+  | appr_addr_state | char(50) | 4792 | 4841 | 50 | Current Appraisal Address State | 
+  | appr_addr_country | char(5) | 4842 | 4846 | 5 | Current Appraisal Address Country | 
+  | appr_addr_zip | char(5) | 4847 | 4851 | 5 | Current Appraisal Address Zip (Zip Only) | 
+  | appr_addr_zip_cass | char(4) | 4852 | 4855 | 4 | Current Appraisal Address Zip Cass (Cass Only) | 
+  | appr_addr_zip_cass_route | char(2) | 4856 | 4857 | 2 | Current Appraisal Address Zip Rt (Route Only) | 
+  | appr_ml_deliverable | char(1) | 4858 | 4858 | 1 | Current Appraisal Owner Address
+Y = deliverable address
+N = undeliverable address | 
+  | appr_confidential_flag | char(1) | 4859 | 4859 | 1 | Current Appraisal Owner
+Confidential Flag ('T' or 'F') | 
+  | appr_address_suppress_flag | char(1) | 4860 | 4860 | 1 | Current Appraisal Owner 
+Address Suppression Flag ('T' or 'F') | 
+  | appr_confidential_name | char(70) | 4861 | 4930 | 70 | Current Appraisal Owner Confidential Name | 
+  | py_confidential_name | char(70) | 4931 | 5000 | 70 | Property Year Owner Confidential Name | 
+  | jan1_confidential_name | char(70) | 5001 | 5070 | 70 | Jan 1 Owner Confidential Name | 
+  | filler | char(5) | 5071 | 5075 | 5 | Not In Use (SIC Code moved to end of file due to length change) | 
+  | rendition_filed | char(1) | 5076 | 5076 | 1 | Rendition Filed ('T' or 'F') | 
+  | rendition_date | char(25) | 5077 | 5101 | 25 | Rendition Filed Date | 
+  | rendition_penalty | numeric(15) | 5102 | 5116 | 15 | If > 0, indicates that a Rendition Penalty should be calculated. | 
+  | rendition_penalty_date_paid | char(25) | 5117 | 5141 | 25 | Rendition 10% Penalty Date Paid | 
+  | rendition_fraud_penalty | numeric(15) | 5142 | 5156 | 15 | Rendition Fraud Penalty | 
+  | rendition_fraud_penalty_date_paid | char(25) | 5157 | 5181 | 25 | Rendition Fraud Penalty Date Paid | 
+  | filler | char(20) | 5182 | 5201 | 20 | Not In Use | 
+  | entities | char(140) | 5202 | 5341 | 140 | Entities list | 
+  | eco_exempt | char(1) | 5342 | 5342 | 1 | eco exemption | 
+  | dataset_id | numeric(15) | 5343 | 5357 | 15 | Unique number that identifies this export | 
+  | deed_num | char(50) | 5358 | 5407 | 50 | Deed Number | 
+  | chodo_exempt | char(1) | 5408 | 5408 | 1 | Exemption for charitable organizations providing low-income housing ('T' or 'F') | 
+  | local_option_pct_only_flag_hs | char(1) | 5409 | 5409 | 1 | Local option flag for Homesite Percentage ('T' or 'F') | 
+  | local_option_pct_only_flag_ov65 | char(1) | 5410 | 5410 | 1 | Local option flag for OV65 exemption ('T' or 'F') | 
+  | local_option_pct_only_flag_ov65s | char(1) | 5411 | 5411 | 1 | Local option flag for OV65S exemption ('T' or 'F') | 
+  | local_option_pct_only_flag_dp | char(1) | 5412 | 5412 | 1 | Local option flag for DP exemption ('T' or 'F') | 
+  | freeze_only_flag_ov65 | char(1) | 5413 | 5413 | 1 | Freeze only flag for OV65 exemption ('T' or 'F') | 
+  | freeze_only_flag_ov65s | char(1) | 5414 | 5414 | 1 | Freeze only flag for OV65S exemption ('T' or 'F') | 
+  | freeze_only_flag_dp | char(1) | 5415 | 5415 | 1 | Freeze only flag for DP exemption ('T' or 'F') | 
+  | apply_percent_exemption_flag | char(1) | 5416 | 5416 | 1 | Apply percent exemption flag ('T' or 'F') | 
+  | exemption_percentage | numeric(15) | 5417 | 5431 | 15 | Exemption percentage (string representing a floating point number) | 
+  | vit_flag | char(1) | 5432 | 5432 | 1 | VIT flag; 'T' if property is VIT, otherwise 'F' | 
+  | lih_exempt | char(1) | 5433 | 5433 | 1 | Exemption for charitable organizations providing low-income housing with volunteer labor ('T' or 'F') | 
+  | git_exempt | char(1) | 5434 | 5434 | 1 | Goods in Transit Exemption (‘T’ or ‘F’) | 
+  | dps_exempt | char(1) | 5435 | 5435 | 1 | Disabled Person - Surviving Spouse (‘T’ or ‘F’) | 
+  | filler | char(25) | 5436 | 5460 | 25 | Not In Use (DPS Deferral Date in previous version) | 
+  | local_option_pct_only_flag_dps | char(1) | 5461 | 5461 | 1 | Local option flag for DPS exemption ('T' or 'F') | 
+  | freeze_only_flag_dps | char(1) | 5462 | 5462 | 1 | Freeze only flag for DPS exemption ('T' or 'F') | 
+  | dvhs_exempt | char(1) | 5463 | 5463 | 1 | Disabled Veteran Homestead - 100% ('T' or 'F') | 
+  | hs_qualify_yr | numeric(4) | 5464 | 5467 | 4 | Qualify Year for HS exemption | 
+  | ov65_qualify_yr | numeric(4) | 5468 | 5471 | 4 | Qualify Year for OV65 exemption | 
+  | ov65s_qualify_yr | numeric(4) | 5472 | 5475 | 4 | Qualify Year for OV65S exemption | 
+  | dp_qualify_yr | numeric(4) | 5476 | 5479 | 4 | Qualify Year for DP exemption | 
+  | dps_qualify_yr | numeric(4) | 5480 | 5483 | 4 | Qualify Year for DPS exemption | 
+  | dv1_qualify_yr | numeric(4) | 5484 | 5487 | 4 | Qualify Year for DV1 exemption | 
+  | dv1s_qualify_yr | numeric(4) | 5488 | 5491 | 4 | Qualify Year for DV1S exemption | 
+  | dv2_qualify_yr | numeric(4) | 5492 | 5495 | 4 | Qualify Year for DV2 exemption | 
+  | dv2s_qualify_yr | numeric(4) | 5496 | 5499 | 4 | Qualify Year for DV2S exemption | 
+  | dv3_qualify_yr | numeric(4) | 5500 | 5503 | 4 | Qualify Year for DV3 exemption | 
+  | dv3s_qualify_yr | numeric(4) | 5504 | 5507 | 4 | Qualify Year for DV3S exemption | 
+  | dv4_qualify_yr | numeric(4) | 5508 | 5511 | 4 | Qualify Year for DV4 exemption | 
+  | dv4s_qualify_yr | numeric(4) | 5512 | 5515 | 4 | Qualify Year for DV4S exemption | 
+  | dvhs_qualify_yr | numeric(4) | 5516 | 5519 | 4 | Qualify Year for DVHS exemption | 
+  | ex_qualify_yr | numeric(4) | 5520 | 5523 | 4 | Qualify Year for EX exemption | 
+  | ab_qualify_yr | numeric(4) | 5524 | 5527 | 4 | Qualify Year for AB exemption | 
+  | en_qualify_yr | numeric(4) | 5528 | 5531 | 4 | Qualify Year for EN exemption | 
+  | fr_qualify_yr | numeric(4) | 5532 | 5535 | 4 | Qualify Year for FR exemption | 
+  | ht_qualify_yr | numeric(4) | 5536 | 5539 | 4 | Qualify Year for HT exemption | 
+  | pro_qualify_yr | numeric(4) | 5540 | 5543 | 4 | Qualify Year for PRO exemption | 
+  | pc_qualify_yr | numeric(4) | 5544 | 5547 | 4 | Qualify Year for PC exemption | 
+  | so_qualify_yr | numeric(4) | 5548 | 5551 | 4 | Qualify Year for SO exemption | 
+  | ex366_qualify_yr | numeric(4) | 5552 | 5555 | 4 | Qualify Year for EX366 exemption | 
+  | ch_qualify_yr | numeric(4) | 5556 | 5559 | 4 | Qualify Year for CH exemption | 
+  | eco_qualify_yr | numeric(4) | 5560 | 5563 | 4 | Qualify Year for ECO exemption | 
+  | chodo_qualify_yr | numeric(4) | 5564 | 5567 | 4 | Qualify Year for CHODO exemption | 
+  | lih_qualify_yr | numeric(4) | 5568 | 5571 | 4 | Qualify Year for LIH exemption | 
+  | git_qualify_yr | numeric(4) | 5572 | 5575 | 4 | Qualify Year for GIT exemption | 
+  | mortgage_addr_line1 | char(60) | 5576 | 5635 | 60 | Mortgage Company Address Line 1 | 
+  | mortgage_addr_line2 | char(60) | 5636 | 5695 | 60 | Mortgage Company Address Line 2 | 
+  | mortgage_addr_line3 | char(60) | 5696 | 5755 | 60 | Mortgage Company Address Line 3 | 
+  | mortgage_addr_city | char(50) | 5756 | 5805 | 50 | Mortgage Company Address City | 
+  | mortgage_addr_state | char(50) | 5806 | 5855 | 50 | Mortgage Company Address State | 
+  | mortgage_addr_country | char(5) | 5856 | 5860 | 5 | Mortgage Company Address Country | 
+  | mortgage_addr_zip | char(5) | 5861 | 5865 | 5 | Mortgage Company Address Zip (Zip Only) | 
+  | mortgage_addr_zip_cass | char(4) | 5866 | 5869 | 4 | Mortgage Company Address Zip Cass (Cass Only) | 
+  | mortgage_addr_zip_rt | char(2) | 5870 | 5871 | 2 | Mortgage Company Address Zip Route (Route Only) | 
+  | mortgage_addr_ml_deliverable | char(1) | 5872 | 5872 | 1 | Mortgage Company Address
+Y = deliverable address
+N = undeliverable address | 
+  | sic_code | char(10) | 5873 | 5882 | 10 | SIC Code (new position in file due to change in length from 5 to 10) | 
+  | omitted_property_flag | char(1) | 5883 | 5883 | 1 | Omitted Property
+Y = Omitted
+N = Not omitted | 
+  | hs_prorate_begin | char(25) | 5884 | 5908 | 25 | date the exemption began - used for proration | 
+  | hs_prorate_end | char(25) | 5909 | 5933 | 25 | date the exemption ended - used for proration | 
+  | ov65s_prorate_begin | char(25) | 5934 | 5958 | 25 | date the exemption began - used for proration | 
+  | ov65s_prorate_end | char(25) | 5959 | 5983 | 25 | date the exemption ended - used for proration | 
+  | dp_prorate_begin | char(25) | 5984 | 6008 | 25 | date the exemption began - used for proration | 
+  | dp_prorate_end | char(25) | 6009 | 6033 | 25 | date the exemption ended - used for proration | 
+  | dv1_prorate_begin | char(25) | 6034 | 6058 | 25 | date the exemption began - used for proration | 
+  | dv1_prorate_end | char(25) | 6059 | 6083 | 25 | date the exemption ended - used for proration | 
+  | dv1s_prorate_begin | char(25) | 6084 | 6108 | 25 | date the exemption began - used for proration | 
+  | dv1s_prorate_end | char(25) | 6109 | 6133 | 25 | date the exemption ended - used for proration | 
+  | dv2_prorate_begin | char(25) | 6134 | 6158 | 25 | date the exemption began - used for proration | 
+  | dv2_prorate_end | char(25) | 6159 | 6183 | 25 | date the exemption ended - used for proration | 
+  | dv2s_prorate_begin | char(25) | 6184 | 6208 | 25 | date the exemption began - used for proration | 
+  | dv2s_prorate_end | char(25) | 6209 | 6233 | 25 | date the exemption ended - used for proration | 
+  | dv3_prorate_begin | char(25) | 6234 | 6258 | 25 | date the exemption began - used for proration | 
+  | dv3_prorate_end | char(25) | 6259 | 6283 | 25 | date the exemption ended - used for proration | 
+  | dv3s_prorate_begin | char(25) | 6284 | 6308 | 25 | date the exemption began - used for proration | 
+  | dv3s_prorate_end | char(25) | 6309 | 6333 | 25 | date the exemption ended - used for proration | 
+  | dv4_prorate_begin | char(25) | 6334 | 6358 | 25 | date the exemption began - used for proration | 
+  | dv4_prorate_end | char(25) | 6359 | 6383 | 25 | date the exemption ended - used for proration | 
+  | dv4s_prorate_begin | char(25) | 6384 | 6408 | 25 | date the exemption began - used for proration | 
+  | dv4s_prorate_end | char(25) | 6409 | 6433 | 25 | date the exemption ended - used for proration | 
+  | lve_prorate_begin | char(25) | 6434 | 6458 | 25 | date the exemption began - used for proration | 
+  | lve_prorate_end | char(25) | 6459 | 6483 | 25 | date the exemption ended - used for proration | 
+  | ab_prorate_begin | char(25) | 6484 | 6508 | 25 | date the exemption began - used for proration | 
+  | ab_prorate_end | char(25) | 6509 | 6533 | 25 | date the exemption ended - used for proration | 
+  | en_prorate_begin | char(25) | 6534 | 6558 | 25 | date the exemption began - used for proration | 
+  | en_prorate_end | char(25) | 6559 | 6583 | 25 | date the exemption ended - used for proration | 
+  | fr_prorate_begin | char(25) | 6584 | 6608 | 25 | date the exemption began - used for proration | 
+  | fr_prorate_end | char(25) | 6609 | 6633 | 25 | date the exemption ended - used for proration | 
+  | ht_prorate_begin | char(25) | 6634 | 6658 | 25 | date the exemption began - used for proration | 
+  | ht_prorate_end | char(25) | 6659 | 6683 | 25 | date the exemption ended - used for proration | 
+  | pro_prorate_begin | char(25) | 6684 | 6708 | 25 | date the exemption began - used for proration | 
+  | pro_prorate_end | char(25) | 6709 | 6733 | 25 | date the exemption ended - used for proration | 
+  | pc_prorate_begin | char(25) | 6734 | 6758 | 25 | date the exemption began - used for proration | 
+  | pc_prorate_end | char(25) | 6759 | 6783 | 25 | date the exemption ended - used for proration | 
+  | so_prorate_begin | char(25) | 6784 | 6808 | 25 | date the exemption began - used for proration | 
+  | so_prorate_end | char(25) | 6809 | 6833 | 25 | date the exemption ended - used for proration | 
+  | ex366_prorate_begin | char(25) | 6834 | 6858 | 25 | date the exemption began - used for proration | 
+  | ex366_prorate_end | char(25) | 6859 | 6883 | 25 | date the exemption ended - used for proration | 
+  | ch_prorate_begin | char(25) | 6884 | 6908 | 25 | date the exemption began - used for proration | 
+  | ch_prorate_end | char(25) | 6909 | 6933 | 25 | date the exemption ended - used for proration | 
+  | dps_prorate_begin | char(25) | 6934 | 6958 | 25 | date the exemption began - used for proration | 
+  | dps_prorate_end | char(25) | 6959 | 6983 | 25 | date the exemption ended - used for proration | 
+  | eco_prorate_begin | char(25) | 6984 | 7008 | 25 | date the exemption began - used for proration | 
+  | eco_prorate_end | char(25) | 7009 | 7033 | 25 | date the exemption ended - used for proration | 
+  | chodo_prorate_begin | char(25) | 7034 | 7058 | 25 | date the exemption began - used for proration | 
+  | chodo_prorate_end | char(25) | 7059 | 7083 | 25 | date the exemption ended - used for proration | 
+  | lih_prorate_begin | char(25) | 7084 | 7108 | 25 | date the exemption began - used for proration | 
+  | lih_prorate_end | char(25) | 7109 | 7133 | 25 | date the exemption ended - used for proration | 
+  | git_prorate_begin | char(25) | 7134 | 7158 | 25 | date the exemption began - used for proration | 
+  | git_prorate_end | char(25) | 7159 | 7183 | 25 | date the exemption ended - used for proration | 
+  | clt_exempt | char(1) | 7184 | 7184 | 1 | Exemption for community land trust ('T' or 'F') | 
+  | clt_prorate_begin | char(25) | 7185 | 7209 | 25 | date the exemption began – used for proration | 
+  | clt_prorate_end | char(25) | 7210 | 7234 | 25 | date the exemption ended – used for proration | 
+  | clt_qualify_yr | numeric(4) | 7235 | 7238 | 4 | Qualify Year for CLT exemption | 
+  | dvhss_exempt | char(1) | 7239 | 7239 | 1 | Exemption for DVHS Surviving Spouse ('T' or 'F') | 
+  | dvhss_prorate_begin | char(25) | 7240 | 7264 | 25 | date the exemption began – used for proration | 
+  | dvhss_prorate_end | char(25) | 7265 | 7289 | 25 | date the exemption ended – used for proration | 
+  | dvhss_qualify_yr | numeric(4) | 7290 | 7293 | 4 | Qualify Year for DVHS Surviving Spouse exemption | 
+  | omitted_imprv_hstd_val | numeric(15) | 7294 | 7308 | 15 | Omitted Improvement Homestead Value | 
+  | omitted_imprv_non_hstd_val | numeric(15) | 7309 | 7323 | 15 | Omitted Improvement Non-Homestead Value | 
+  | dvhs_prorate_begin | char(25) | 7324 | 7348 | 25 | date the exemption began – used for proration | 
+  | dvhs_prorate_end | char(25) | 7349 | 7373 | 25 | date the exemption ended – used for proration | 
+  | ex_xd_exempt | char(1) | 7374 | 7374 | 1 | EX-XD 11.181 exemption (‘T’ or ‘F’) | 
+  | ex_xd_qualify_yr | numeric(4) | 7375 | 7378 | 4 | Qualify Year for EX-XD 11.181 exemption | 
+  | ex_xd_prorate_begin | char(25) | 7379 | 7403 | 25 | Proration begin date for EX-XD 11.181 exemption | 
+  | ex_xd_prorate_end | char(25) | 7404 | 7428 | 25 | Proration end date for EX-XD 11.181 exemption | 
+  | ex_xf_exempt | char(1) | 7429 | 7429 | 1 | EX-XF 11.183 exemption (‘T’ or ‘F’) | 
+  | ex_xf_qualify_yr | numeric(4) | 7430 | 7433 | 4 | Qualify Year for EX-XF 11.183 exemption | 
+  | ex_xf_prorate_begin | char(25) | 7434 | 7458 | 25 | Proration begin date for EX-XF 11.183 exemption | 
+  | ex_xf_prorate_end | char(25) | 7459 | 7483 | 25 | Proration end date for EX-XF 11.183 exemption | 
+  | ex_xg_exempt | char(1) | 7484 | 7484 | 1 | EX-XG 11.184 exemption (‘T’ or ‘F’) | 
+  | ex_xg_qualify_yr | numeric(4) | 7485 | 7488 | 4 | Qualify Year for EX-XG 11.184 exemption | 
+  | ex_xg_prorate_begin | char(25) | 7489 | 7513 | 25 | Proration begin date for EX-XG 11.184 exemption | 
+  | ex_xg_prorate_end | char(25) | 7514 | 7538 | 25 | Proration end date for EX-XG 11.184 exemption | 
+  | ex_xh_exempt | char(1) | 7539 | 7539 | 1 | EX-XH 11.185 exemption (‘T’ or ‘F’) | 
+  | ex_xh_qualify_yr | numeric(4) | 7540 | 7543 | 4 | Qualify Year for EX-XH 11.185 exemption | 
+  | ex_xh_prorate_begin | char(25) | 7544 | 7568 | 25 | Proration begin date for EX-XH 11.185 exemption | 
+  | ex_xh_prorate_end | char(25) | 7569 | 7593 | 25 | Proration end date for EX-XH 11.185 exemption | 
+  | ex_xi_exempt | char(1) | 7594 | 7594 | 1 | EX-XI 11.19 exemption (‘T’ or ‘F’) | 
+  | ex_xi_qualify_yr | numeric(4) | 7595 | 7598 | 4 | Qualify Year forEX-XI 11.19 exemption | 
+  | ex_xi_prorate_begin | char(25) | 7599 | 7623 | 25 | Proration begin date for EX-XI 11.19 exemption | 
+  | ex_xi_prorate_end | char(25) | 7624 | 7648 | 25 | Proration end date for EX-XI 11.19 exemption | 
+  | ex_xj_exempt | char(1) | 7649 | 7649 | 1 | EX-XJ 11.21 exemption (‘T’ or ‘F’) | 
+  | ex_xj_qualify_yr | numeric(4) | 7650 | 7653 | 4 | Qualify Year for EX-XJ 11.21 exemption | 
+  | ex_xj_prorate_begin | char(25) | 7654 | 7678 | 25 | Proration begin date for EX-XJ 11.21 exemption | 
+  | ex_xj_prorate_end | char(25) | 7679 | 7703 | 25 | Proration end date for EX-XJ 11.21 exemption | 
+  | ex_xl_exempt | char(1) | 7704 | 7704 | 1 | EX-XL 11.231 exemption (‘T’ or ‘F’) | 
+  | ex_xl_qualify_yr | numeric(4) | 7705 | 7708 | 4 | Qualify Year for EX-XL 11.231 exemption | 
+  | ex_xl_prorate_begin | char(25) | 7709 | 7733 | 25 | Proration begin date for EX-XL 11.231 exemption | 
+  | ex_xl_prorate_end | char(25) | 7734 | 7758 | 25 | Proration end date for EX-XL 11.231 exemption | 
+  | ex_xm_exempt | char(1) | 7759 | 7759 | 1 | EX-XM 11.25 exemption (‘T’ or ‘F’) | 
+  | ex_xm_qualify_yr | numeric(4) | 7760 | 7763 | 4 | Qualify Year for EX-XM 11.25 exemption | 
+  | ex_xm_prorate_begin | char(25) | 7764 | 7788 | 25 | Proration begin date for EX-XM 11.25 exemption | 
+  | ex_xm_prorate_end | char(25) | 7789 | 7813 | 25 | Proration end date for EX-XM 11.25 exemption | 
+  | ex_xn_exempt | char(1) | 7814 | 7814 | 1 | EX-XN 11.252 exemption (‘T’ or ‘F’) | 
+  | ex_xn_qualify_yr | numeric(4) | 7815 | 7818 | 4 | Qualify Year for EX-XN 11.252 exemption | 
+  | ex_xn_prorate_begin | char(25) | 7819 | 7843 | 25 | Proration begin date for EX-XN 11.252 exemption | 
+  | ex_xn_prorate_end | char(25) | 7844 | 7868 | 25 | Proration end date for EX-XN 11.252 exemption | 
+  | ex_xo_exempt | char(1) | 7869 | 7869 | 1 | EX-XO 11.254 exemption (‘T’ or ‘F’) | 
+  | ex_xo_qualify_yr | numeric(4) | 7870 | 7873 | 4 | Qualify Year for EX-XO 11.254 exemption | 
+  | ex_xo_prorate_begin | char(25) | 7874 | 7898 | 25 | Proration begin date for EX-XO 11.254 exemption | 
+  | ex_xo_prorate_end | char(25) | 7899 | 7923 | 25 | Proration end date for EX-XO 11.254 exemption | 
+  | ex_xp_exempt | char(1) | 7924 | 7924 | 1 | EX-XP 11.271 exemption (‘T’ or ‘F’) | 
+  | ex_xp_qualify_yr | numeric(4) | 7925 | 7928 | 4 | Qualify Year for EX-XP 11.271 exemption | 
+  | ex_xp_prorate_begin | char(25) | 7929 | 7953 | 25 | Proration begin date for EX-XP 11.271 exemption | 
+  | ex_xp_prorate_end | char(25) | 7954 | 7978 | 25 | Proration end date for EX-XP 11.271 exemption | 
+  | ex_xq_exempt | char(1) | 7979 | 7979 | 1 | EX-XQ 11.29 exemption (‘T’ or ‘F’) | 
+  | ex_xq_qualify_yr | numeric(4) | 7980 | 7983 | 4 | Qualify Year for EX-XQ 11.29 exemption | 
+  | ex_xq_prorate_begin | char(25) | 7984 | 8008 | 25 | Proration begin date for EX-XQ 11.29 exemption | 
+  | ex_xq_prorate_end | char(25) | 8009 | 8033 | 25 | Proration end date for EX-XQ exemption 11.29 exemption | 
+  | ex_xr_exempt | char(1) | 8034 | 8034 | 1 | EX-XR 11.30 exemption (‘T’ or ‘F’) | 
+  | ex_xr_qualify_yr | numeric(4) | 8035 | 8038 | 4 | Qualify Year for EX-XR 11.30 exemption | 
+  | ex_xr_prorate_begin | char(25) | 8039 | 8063 | 25 | Proration begin date for EX-XR 11.30 exemption | 
+  | ex_xr_prorate_end | char(25) | 8064 | 8088 | 25 | Proration end date for EX-XR 11.30 exemption | 
+  | ex_xs_exempt | char(1) | 8089 | 8089 | 1 | EX-XS 11.33 exemption (‘T’ or ‘F’) | 
+  | ex_xs_qualify_yr | numeric(4) | 8090 | 8093 | 4 | Qualify Year for EX-XS 11.33 exemption | 
+  | ex_xs_prorate_begin | char(25) | 8094 | 8118 | 25 | Proration begin date for EX-XS 11.33 exemption | 
+  | ex_xs_prorate_end | char(25) | 8119 | 8143 | 25 | Proration end date for EX-XS 11.33 exemption | 
+  | ex_xt_exempt | char(1) | 8144 | 8144 | 1 | EX-XT 11.34 exemption (‘T’ or ‘F’) | 
+  | ex_xt_qualify_yr | numeric(4) | 8145 | 8148 | 4 | Qualify Year for EX-XT 11.34 exemption | 
+  | ex_xt_prorate_begin | char(25) | 8149 | 8173 | 25 | Proration begin date for EX-XT 11.34 exemption | 
+  | ex_xt_prorate_end | char(25) | 8174 | 8198 | 25 | Proration end date for EX-XT 11.34 exemption | 
+  | ex_xu_exempt | char(1) | 8199 | 8199 | 1 | EX-XU 11.23 exemption (‘T’ or ‘F’) | 
+  | ex_xu_qualify_yr | numeric(4) | 8200 | 8203 | 4 | Qualify Year for EX-XU 11.23 exemption | 
+  | ex_xu_prorate_begin | char(25) | 8204 | 8228 | 25 | Proration begin date for EX-XU 11.23 exemption | 
+  | ex_xu_prorate_end | char(25) | 8229 | 8253 | 25 | Proration end date for EX-XU 11.23 exemption | 
+  | ex_xv_exempt | char(1) | 8254 | 8254 | 1 | EX-XV  exemption (‘T’ or ‘F’) | 
+  | ex_xv_qualify_yr | numeric(4) | 8255 | 8258 | 4 | Qualify Year for EX-XV exemption | 
+  | ex_xv_prorate_begin | char(25) | 8259 | 8283 | 25 | Proration begin date for EX-XV exemption | 
+  | ex_xv_prorate_end | char(25) | 8284 | 8308 | 25 | Proration end date for EX-XV exemption | 
+  | ex_xa_exempt | char(1) | 8309 | 8309 | 1 | EX-XA  exemption (‘T’ or ‘F’) | 
+  | ex_xa_qualify_yr | numeric(4) | 8310 | 8313 | 4 | Qualify Year for EX-XA exemption | 
+  | ex_xa_prorate_begin | char(25) | 8314 | 8338 | 25 | Proration begin date for EX-XA exemption | 
+  | ex_xa_prorate_end | char(25) | 8339 | 8363 | 25 | Proration end date for EX-XA exemption | 
+  | lve_qualify_yr | numeric(4) | 8364 | 8367 | 4 | Qualify Year for LVE exemption | 
+  | ppv_exempt | char(1) | 8368 | 8368 | 1 | Personal Property Vehicle exemption | 
+  | ppv_qualify_yr | numeric(4) | 8369 | 8372 | 4 | Qualify Year for PPV exemption | 
+  | ppv_prorate_begin | char(25) | 8373 | 8397 | 25 | date PPV exemption began - used for proration | 
+  | ppv_prorate_end | char(25) | 8398 | 8422 | 25 | date PPV exemption ended - used for proration | 
+  | dvch_exempt | char(1) | 8423 | 8423 | 1 | Disabled Veteran Charity Homestead | 
+  | dvch_qualify_yr | numeric(4) | 8424 | 8427 | 4 | Qualify Year for DVCH exemption | 
+  | dvch_prorate_begin | char(25) | 8428 | 8452 | 25 | date DVCH exemption began - used for proration | 
+  | dvch_prorate_end | char(25) | 8453 | 8477 | 25 | date DVCH exemption ended - used for proration | 
+  | dvchs_exempt | char(1) | 8478 | 8478 | 1 | Disabled Veteran Charity Homestead Spouse | 
+  | dvchs_qualify_yr | numeric(4) | 8479 | 8482 | 4 | Qualify Year for DVCHS exemption | 
+  | dvchs_prorate_begin | char(25) | 8483 | 8507 | 25 | date DVCHS exemption began - used for proration | 
+  | dvchs_prorate_end | char(25) | 8508 | 8532 | 25 | date DVCHS exemption ended - used for proration | 
+  | masss_exempt | char(1) | 8533 | 8533 | 1 | Member Armed Services Surviving Spouse | 
+  | masss_qualify_yr | numeric(4) | 8534 | 8537 | 4 | Qualify Year for MASSS exemption | 
+  | masss_prorate_begin | char(25) | 8538 | 8562 | 25 | date MASSS exemption began - used for proration | 
+  | masss_prorate_end | char(25) | 8563 | 8587 | 25 | date MASSS exemption ended - used for proration | 
+  | pp_late_interstate_allocation_val | numeric(15) | 8588 | 8602 | 15 | Personal Property interstate allocation value that is subject to penalty | 
+  | appraised_val_reflecting_productivity_loss | numeric(15) | 8603 | 8617 | 15 | Appraised Value reflecting Productivity Loss | 
+  | assessed_val_reflecting_productivity_loss | numeric(15) | 8618 | 8632 | 15 | Assessed Value reflecting Productivity Loss | 
+  | frss_exempt | char(1) | 8633 | 8633 | 1 | First Responder Surviving Spouse | 
+  | frss_qualify_yr | numeric(4) | 8634 | 8637 | 4 | Qualify Year for FRSS exemption | 
+  | frss_prorate_begin | char(25) | 8638 | 8662 | 25 | date FRSS exemption began - used for proration | 
+  | frss_prorate_end | char(25) | 8663 | 8687 | 25 | date FRSS exemption ended - used for proration | 
+  | abmno_exempt | char(1) | 8688 | 8688 | 1 | ABMNO (Abatement-MNO) exemption | 
+  | abmno_qualify_yr | numeric(4) | 8689 | 8692 | 4 | Qualify Year for ABMNO exemption | 
+  | abmno_prorate_begin | char(25) | 8693 | 8717 | 25 | date ABMNO exemption began - used for proration | 
+  | abmno_prorate_end | char(25) | 8718 | 8742 | 25 | date ABMNO exemption ended - used for proration | 
+  | mineral_lease_name | char(50) | 8743 | 8792 | 50 | Mineral Lease Name | 
+  | mineral_lease_operator | char(50) | 8793 | 8842 | 50 | Mineral Lease Operator's Name | 
+  | filler | char(25) | 8843 | 8867 | 25 | Not In Use(DV1S exemption deferral date in previous version) | 
+  | filler | char(25) | 8868 | 8892 | 25 | Not In Use(DV2S exemption deferral date in previous version) | 
+  | filler | char(25) | 8893 | 8917 | 25 | Not In Use(DV3S exemption deferral date in previous version) | 
+  | filler | char(25) | 8918 | 8942 | 25 | Not In Use(DV4S exemption deferral date in previous version) | 
+  | dstr_exempt | char(1) | 8943 | 8943 | 1 | Disaster Damage Exemption | 
+  | dstr_qualify_yr | numeric(4) | 8944 | 8947 | 4 | Qualify Year for DSTR exemption | 
+  | dstr_prorate_begin | char(25) | 8948 | 8972 | 25 | Date DSTR exemption began - used for proration | 
+  | dstr_prorate_end | char(25) | 8973 | 8997 | 25 | Date DSTR exemption ended - used for proration | 
+  | late_correction_val | numeric(15) | 8998 | 9012 | 15 | Late correction value subject to penalty | 
+  | dstrs_exempt | char(1) | 9013 | 9013 | 1 | Disaster Damage Exemption - STATE | 
+  | dstrs_qualify_yr | numeric(4) | 9014 | 9017 | 4 | Qualify Year for DSTRS exemption | 
+  | dstrs_prorate_begin | char(25) | 9018 | 9042 | 25 | Date DSTRS exemption began - used for proration | 
+  | dstrs_prorate_end | char(25) | 9043 | 9067 | 25 | Date DSTRS exemption ended - used for proration | 
+  | nhs_cap_loss | numeric(15) | 9068 | 9082 | 15 | 23.321 Cap Loss | 
+  | ccf_exempt | char(1) | 9083 | 9083 | 1 | Child Care Factility Exemption ('T' or 'F') | 
+  | ccf_qualify_yr | numeric(4) | 9084 | 9087 | 4 | Qualify Year for CCF exemption | 
+  | ccf_prorate_begin | char(25) | 9088 | 9112 | 25 | date CCF exemption began - used for proration | 
+  | ccf_prorate_end | char(25) | 9113 | 9137 | 25 | date CCF exemption ended - used for proration | 
+  | med_exempt | char(1) | 9138 | 9138 | 1 | Medical or Biomedical Property Exemption ('T' or 'F') | 
+  | med_qualify_yr | numeric(4) | 9139 | 9142 | 4 | Qualify Year for MED exemption | 
+  | med_prorate_begin | char(25) | 9143 | 9167 | 25 | date MED exemption began - used for proration | 
+  | med_prorate_end | char(25) | 9168 | 9192 | 25 | date MED exemption ended - used for proration | 
+  | jeti_exempt | char(1) | 9193 | 9193 | 1 | 403.601 JOBS, ENERGY, TECHNOLOGY, INNOVATION ACT Exemption ('T' or 'F') | 
+  | jeti_qualify_yr | numeric(4) | 9194 | 9197 | 4 | Qualify Year for JETI exemption | 
+  | jeti_prorate_begin | char(25) | 9198 | 9222 | 25 | date JETI exemption began - used for proration | 
+  | jeti_prorate_end | char(25) | 9223 | 9247 | 25 | date JETI exemption ended - used for proration | 
+  | pp_late_freeport_val | numeric(15) | 9248 | 9262 | 15 | Personal Property freeport value that is subject to penalty | 
+  | bsi_exempt | char(1) | =D460+1 | =C461+E461-1 | 1 | 11.38 Border Security Infrastructure Exemption ('T' or 'F') | 
+  | bsi_qualify_yr | numeric(4) | =D461+1 | =C462+E462-1 | 4 | Qualify Year for BSI exemption | 
+  | bsi_prorate_begin | char(25) | =D462+1 | =C463+E463-1 | 25 | date BSI exemption began - used for proration | 
+  | bsi_prorate_end | char(25) | =D463+1 | =C464+E464-1 | 25 | date BSI exemption ended - used for proration | 
+  | qvss_exempt | char(1) | =D464+1 | =C465+E465-1 | 1 | 11.136 Qualifying Veteran Surviving Spouse Exemption ('T' or 'F') | 
+  | qvss_qualify_yr | numeric(4) | =D465+1 | =C466+E466-1 | 4 | Qualify Year for QVSS exemption | 
+  | qvss_prorate_begin | char(25) | =D466+1 | =C467+E467-1 | 25 | date QVSS exemption began - used for proration | 
+  | qvss_prorate_end | char(25) | =D467+1 | =C468+E468-1 | 25 | date QVSS exemption ended - used for proration | 
+  | df_exempt | char(1) | =D468+1 | =C469+E469-1 | 1 | 11.351 Temporary Exemption for Fire Destroyed HS Exemption ('T' or 'F') | 
+  | df_qualify_yr | numeric(4) | =D469+1 | =C470+E470-1 | 4 | Qualify Year for DF exemption | 
+  | df_prorate_begin | char(25) | =D470+1 | =C471+E471-1 | 25 | date DF exemption began - used for proration | 
+  | df_prorate_end | char(25) | =D471+1 | =C472+E472-1 | 25 | date DF exemption ended - used for proration | 
+  | bpp_ex_exempt | char(1) | =D472+1 | =C473+E473-1 | 1 | BPPEX - Tax Code 11.145 (b) Exemption by a taxing unit (applies to all taxing units) of $125,000 of the appraised value of BPP the person owns that is held for production of income and has taxable situs at the same location in taxing unit. | 
+  | bpp_ex_qualify_yr | numeric(4) | =D473+1 | =C474+E474-1 | 4 | Qualify Year for BPPEX exemption | 
+  | bpp_ex_prorate_begin | char(25) | =D474+1 | =C475+E475-1 | 25 | date BPPEX exemption began - used for proration | 
+  | bpp_ex_prorate_end | char(25) | =D475+1 | =C476+E476-1 | 25 | date BPPEX exemption ended - used for proration | 
+  | bpp_tu_d_exempt | char(1) | =D476+1 | =C477+E477-1 | 1 | BPPEX_TU_D - Tax Code 11.145(d)  | 
+  | bpp_tu_d_qualify_yr | numeric(4) | =D477+1 | =C478+E478-1 | 4 | Qualify Year for BPPEX_TU exemption | 
+  | bpp_tu_d_prorate_begin | char(25) | =D478+1 | =C479+E479-1 | 25 | date BPPEX_TU exemption began - used for proration | 
+  | bpp_tu_d_prorate_end | char(25) | =D479+1 | =C480+E480-1 | 25 | date BPPEX_TU exemption ended - used for proration | 
+  | bpp_tu_d1_exempt | char(1) | =D480+1 | =C481+E481-1 | 1 | BPPEX_TU_D1 - Tax Code 11.145(d-1)  | 
+  | bpp_tu_d1_qualify_yr | numeric(4) | =D481+1 | =C482+E482-1 | 4 | Qualify Year for BPPEX_TU_D1 exemption | 
+  | bpp_tu_d1_prorate_begin | char(25) | =D482+1 | =C483+E483-1 | 25 | date BPPEX_TU_D1 exemption began - used for proration | 
+  | bpp_tu_d1_prorate_end | char(25) | =D483+1 | =C484+E484-1 | 25 | date BPPEX_TU_D1 exemption ended - used for proration | 
+  | bpp_ex_al_exempt | char(1) | =D484+1 | =C485+E485-1 | 1 | BPPEX_AL - 11.145 (F) Related business/unified business enterprise is aggregated and treated as one for purposes of the exemption. | 
+  | bpp_ex_al_qualify_yr | numeric(4) | =D485+1 | =C486+E486-1 | 4 | Qualify Year for BPPEX_AL exemption | 
+  | bpp_ex_al_prorate_begin | char(25) | =D486+1 | =C487+E487-1 | 25 | date BPPEX_AL exemption began - used for proration | 
+  | bpp_ex_al_prorate_end | char(25) | =D487+1 | =C488+E488-1 | 25 | date BPPEX_AL exemption ended - used for proration | 
+  | ex_hfc_exempt | char(1) | =D488+1 | =C489+E489-1 | 1 | HB21_Housing Finance Corp Exemption (housing finance corporation) Exemption ('T' or 'F') | 
+  | ex_hfc_qualify_yr | numeric(4) | =D489+1 | =C490+E490-1 | 4 | Qualify Year for EX-HFC Exemption (housing finance corporation)   | 
+  | ex_hfc_prorate_begin | char(25) | =D490+1 | =C491+E491-1 | 25 | date EX-HFC Exemption (housing finance corporation)  began - used for proration | 
+  | ex_hfc_prorate_end | char(25) | =D491+1 | =C492+E492-1 | 25 | date EX-HFC Exemption (housing finance corporation)   ended - used for proration | 
+  | ex_pfc_exempt | char(1) | =D492+1 | =C493+E493-1 | 1 | HB21_Housing Finance Corp Exemption (public finance corporation) ('T' or 'F') | 
+  | ex_pfc_qualify_yr | numeric(4) | =D493+1 | =C494+E494-1 | 4 | Qualify Year for EX-PFC | 
+  | ex_pfc_prorate_begin | char(25) | =D494+1 | =C495+E495-1 | 25 | date EX-PFC began - used for proration | 
+  | ex_pfc_prorate_end | char(25) | =D495+1 | =C496+E496-1 | 25 | date EX-PFC ended - used for proration | 
+  | ftz_exempt | char(1) | =D496+1 | =C497+E497-1 | 1 | Foreign Trade Zone Exemption | 
+  | ftz_qualify_yr | numeric(4) | =D497+1 | =C498+E498-1 | 4 | Qualify Year for FTZ Exemption | 
+  | ftz_prorate_begin | char(25) | =D498+1 | =C499+E499-1 | 25 | date FTZ exemption began - used for proration | 
+  | ftz_prorate_end | char(25) | =D499+1 | =C500+E500-1 | 25 | date FTZ exemption ended - used for proration | 
+  | afhs_exempt | char(1) | =D500+1 | =C501+E501-1 | 1 | Animal Feed Held for Sale Exemption | 
+  | afhs_qualify_yr | numeric(4) | =D501+1 | =C502+E502-1 | 4 | Qualify Year for AFHS Exemption | 
+  | afhs_prorate_begin | char(25) | =D502+1 | =C503+E503-1 | 25 | date AFHS exemption began - used for proration | 
+  | afhs_prorate_end | char(25) | =D503+1 | =C504+E504-1 | 25 | date AFHS exemption ended - used for proration | 
+  | lgcc_exempt | char(1) | =D504+1 | =C505+E505-1 | 1 | Landfill-Generated Gas Conversion Facility (13.311) exemption | 
+  | lgcc_qualify_yr | numeric(4) | =D505+1 | =C506+E506-1 | 4 | Qualify Year for LGCC Exemption | 
+  | lgcc_prorate_begin | char(25) | =D506+1 | =C507+E507-1 | 25 | date LGCC exemption began - used for proration | 
+  | lgcc_prorate_end | char(25) | =D507+1 | =C508+E508-1 | 25 | date LGCC exemption ended - used for proration | 
+ sheet PropertyEntity
+  | File #3:  Property-Entity Association (APPRAISAL_ENTITY_INFO.TXT)
+Short file name (PROP_ENT.TXT)
 
-===== https://download.hcad.org/data/GIS/Parcels.zip
- status 200 application/x-zip-compressed 212259011
- in zip: Parcels.gdb/ 0
- in zip: Parcels.gdb/a00000001.freelist 4440
- in zip: Parcels.gdb/a00000001.gdbindexes 110
- in zip: Parcels.gdb/a00000001.gdbtable 388
- in zip: Parcels.gdb/a00000001.gdbtablx 5152
- in zip: Parcels.gdb/a00000001.TablesByName.atx 4118
- in zip: Parcels.gdb/a00000002.gdbtable 2055
- in zip: Parcels.gdb/a00000002.gdbtablx 5152
- in zip: Parcels.gdb/a00000003.gdbindexes 42
- in zip: Parcels.gdb/a00000003.gdbtable 1195
- in zip: Parcels.gdb/a00000003.gdbtablx 5152
- in zip: Parcels.gdb/a00000004.CatItemsByPhysicalName.atx 4118
- in zip: Parcels.gdb/a00000004.CatItemsByType.atx 4118
- in zip: Parcels.gdb/a00000004.FDO_UUID.atx 4118
- in zip: Parcels.gdb/a00000004.freelist 53592
- in zip: Parcels.gdb/a00000004.gdbindexes 310
- in zip: Parcels.gdb/a00000004.gdbtable 470865
- in zip: Parcels.gdb/a00000004.gdbtablx 5152
- in zip: Parcels.gdb/a00000004.horizon 32
- in zip: Parcels.gdb/a00000004.spx 4118
- in zip: Parcels.gdb/a00000005.CatItemTypesByName.atx 12310
- in zip: Parcels.gdb/a00000005.CatItemTypesByParentTypeID.atx 4118
- in zip: Parcels.gdb/a00000005.CatItemTypesByUUID.atx 4118
- in zip: Parcels.gdb/a00000005.gdbindexes 296
- in zip: Parcels.gdb/a00000005.gdbtable 2071
- in zip: Parcels.gdb/a00000005.gdbtablx 5152
- in zip: Parcels.gdb/a00000006.CatRelsByDestinationID.atx 4118
- in zip: Parcels.gdb/a00000006.CatRelsByOriginID.atx 4118
- in zip: Parcels.gdb/a00000006.CatRelsByType.atx 4118
- in zip: Parcels.gdb/a00000006.FDO_UUID.atx 4118
- in zip: Parcels.gdb/a00000006.freelist 4440
- in zip: Parcels.gdb/a00000006.gdbindexes 318
- in zip: Parcels.gdb/a00000006.gdbtable 263
- in zip: Parcels.gdb/a00000006.gdbtablx 5152
- in zip: Parcels.gdb/a00000007.CatRelTypesByBackwardLabel.atx 12310
- in zip: Parcels.gdb/a00000007.CatRelTypesByDestItemTypeID.atx 4118
- in zip: Parcels.gdb/a00000007.CatRelTypesByForwardLabel.atx 12310
- in zip: Parcels.gdb/a00000007.CatRelTypesByName.atx 12310
- in zip: Parcels.gdb/a00000007.CatRelTypesByOriginItemTypeID.atx 4118
- in zip: Parcels.gdb/a00000007.CatRelTypesByUUID.atx 4118
+Programmer Note: This file contains the entity information for a given property/owner combination.
 
-===== https://www.dallascad.org/ViewPDFs.aspx?type=3&id=\\DCAD.ORG\WEB\WEBDATA\WEBFORMS\GIS%20PRODUCTS\PARCEL2026.zip
- status 200 application/x-zip-compressed; charset=utf-8 80277225
- in zip: PARCEL2026/ 0
- in zip: PARCEL2026/PARCEL2026/ 0
- in zip: PARCEL2026/PARCEL2026/PARCEL2026.cpg 5
- in zip: PARCEL2026/PARCEL2026/PARCEL2026.dbf 77318290
-  rows: 696560
-  columns: Acct | Type | RecAcs
-  row: {"Acct": "60210500000110000", "Type": 0, "RecAcs": "1.075 Acre"}
-  row: {"Acct": "60210500000100000", "Type": 0, "RecAcs": "0.2491 Acre"}
-  row: {"Acct": "60210500000090000", "Type": 0, "RecAcs": "0.2491 Acre"}
- in zip: PARCEL2026/PARCEL2026/PARCEL2026.prj 576
- in zip: PARCEL2026/PARCEL2026/PARCEL2026.sbn 6261388
- in zip: PARCEL2026/PARCEL2026/PARCEL2026.sbx 165716
- in zip: PARCEL2026/PARCEL2026/PARCEL2026.shp 302972056
- in zip: PARCEL2026/PARCEL2026/PARCEL2026.shp.xml 198243
-  xml tags: metadata | Esri | CreaDate | CreaTime | ArcGISFormat | SyncOnce | DataProperties | itemProps | itemLocation | linkage | protocol | itemName | imsContentType | nativeExtBox | westBL | eastBL | southBL | northBL | exTypeCode | relatedItems | item | itemType | itemSize | coordRef | type | geogcsn | csUnits | projcsn | peXml | lineage | Process | ArcGISstyle | SyncDate | SyncTime | ModDate | ModTime | dataIdInfo | envirDesc | dataLang | languageCode | countryCode | idCitation | resTitle | presForm | PresFormCd | spatRpType | SpatRepTypCd | dataExt | vertEle | vertMinVal | vertMaxVal | geoEle | GeoBndBox | mdLang | distInfo | distFormat | formatName | distTranOps | transSize | mdHrLv | ScopeCd | mdHrLvName | refSysInfo | RefSystem | refSysID | identCode | idCodeSpace | idVersion | spatRepInfo | VectSpatRep | geometObjs | geoObjTyp | GeoObjTypCd | geoObjCnt | topLvl | TopoLevCd | spdoinfo | ptvctinf | esriterm | efeatyp | efeageom | esritopo | efeacnt | spindex | linrefer | eainfo | detailed | enttyp | enttypl | enttypt | enttypc | attr | attrlabl | attalias | attrtype | attwidth | atprecis | attscale | attrdef | attrdefs | attrdomv | udom | mdDateSt
- in zip: PARCEL2026/PARCEL2026/PARCEL2026.shx 5572580
- in zip: PARCEL2026/PARCEL2026.pdf 1891736
+To match up all of the property/owners with their entities, match on the following fields:
 
-===== https://www.tad.org/content/gis-data/2026TaxMaps.zip?1
- status 200 application/zip 715784113
- in zip: TAXMAPS-November 2026/ 0
- in zip: TAXMAPS-November 2026/t_1982-320.pdf 349023
- in zip: TAXMAPS-November 2026/t_1982-324.pdf 378373
- in zip: TAXMAPS-November 2026/t_1982-328.pdf 422710
- in zip: TAXMAPS-November 2026/t_1982-332.pdf 670622
- in zip: TAXMAPS-November 2026/t_1982-336.pdf 437339
- in zip: TAXMAPS-November 2026/t_1982-340.pdf 459860
- in zip: TAXMAPS-November 2026/t_1982-344.pdf 522897
- in zip: TAXMAPS-November 2026/t_1982-348.pdf 450711
- in zip: TAXMAPS-November 2026/t_1982-352.pdf 496304
- in zip: TAXMAPS-November 2026/t_1982-356.pdf 414909
- in zip: TAXMAPS-November 2026/t_1982-360.pdf 395612
- in zip: TAXMAPS-November 2026/t_1982-364.pdf 414660
- in zip: TAXMAPS-November 2026/t_1982-368.pdf 347195
- in zip: TAXMAPS-November 2026/t_1982-372.pdf 323913
- in zip: TAXMAPS-November 2026/t_1982-376.pdf 348731
- in zip: TAXMAPS-November 2026/t_1982-380.pdf 361429
- in zip: TAXMAPS-November 2026/t_1982-384.pdf 334993
- in zip: TAXMAPS-November 2026/t_1982-388.pdf 376519
- in zip: TAXMAPS-November 2026/t_1982-392.pdf 390451
- in zip: TAXMAPS-November 2026/t_1982-396.pdf 329154
- in zip: TAXMAPS-November 2026/t_1982-400.pdf 405829
- in zip: TAXMAPS-November 2026/t_1982-404.pdf 347869
- in zip: TAXMAPS-November 2026/t_1982-408.pdf 355942
- in zip: TAXMAPS-November 2026/t_1982-412.pdf 358452
- in zip: TAXMAPS-November 2026/t_1982-416.pdf 365531
- in zip: TAXMAPS-November 2026/t_1982-420.pdf 382443
- in zip: TAXMAPS-November 2026/t_1982-424.pdf 465823
- in zip: TAXMAPS-November 2026/t_1982-428.pdf 700267
- in zip: TAXMAPS-November 2026/t_1982-432.pdf 387102
- in zip: TAXMAPS-November 2026/t_1982-436.pdf 558231
- in zip: TAXMAPS-November 2026/t_1982-440.pdf 708298
- in zip: TAXMAPS-November 2026/t_1982-444.pdf 758699
- in zip: TAXMAPS-November 2026/t_1982-448.pdf 463003
- in zip: TAXMAPS-November 2026/t_1982-452.pdf 600513
- in zip: TAXMAPS-November 2026/t_1982-456.pdf 414164
- in zip: TAXMAPS-November 2026/t_1982-460.pdf 432890
- in zip: TAXMAPS-November 2026/t_1982-464.pdf 471547
- in zip: TAXMAPS-November 2026/t_1982-468.pdf 403666
- in zip: TAXMAPS-November 2026/t_1982-472.pdf 395863
+property.p
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | 1 | =C14+E14-1 | 12 | Property Id
+  | prop_val_yr | numeric(5) | =D14+1 | =C15+E15-1 | 5 | Appraisal or Tax Year
+  | sup_num | int(12) | =D15+1 | =C16+E16-1 | 12 | Supplement Version Number - 0 = represents certified data, supplemental data otherwise
+  | owner_id | int(12) | =D16+1 | =C17+E17-1 | 12 | Owner Id
+  | entity_id | int(12) | =D17+1 | =C18+E18-1 | 12 | Entity Id
+  | entity_cd | char(10) | =D18+1 | =C19+E19-1 | 10 | 10 character code that will represent the entity
+  | entity_name | char(50) | =D19+1 | =C20+E20-1 | 50 | Descriptive Name of Entity
+  | entity_xref_id | char(20) | =D20+1 | =C21+E21-1 | 20 | Entity Local Xref Id Number
+  | filler | char(15) | =D21+1 | =C22+E22-1 | 15 | Not in use
+  | assessed_val | numeric(15) | =D22+1 | =C23+E23-1 | 15 | Assessed Value
+  | taxable_val | numeric(15) | =D23+1 | =C24+E24-1 | 15 | Taxable Value
+  | ab_amt | numeric(15) | =D24+1 | =C25+E25-1 | 15 | Abatement Exemption Amount Granted by Entity
+  | en_amt | numeric(15) | =D25+1 | =C26+E26-1 | 15 | Energy Exemption Amount Granted by Entity
+  | fr_amt | numeric(15) | =D26+1 | =C27+E27-1 | 15 | Freeport Exemption Amount Granted by Entity
+  | ht_amt | numeric(15) | =D27+1 | =C28+E28-1 | 15 | Historical Exemption Amount Granted by Entity
+  | pro_amt | numeric(15) | =D28+1 | =C29+E29-1 | 15 | Prorated Exemption Amount Granted by Entity
+  | pc_amt | numeric(15) | =D29+1 | =C30+E30-1 | 15 | Pollution Control Exemption Amount Granted by Entity
+  | so_amt | numeric(15) | =D30+1 | =C31+E31-1 | 15 | Solar Exemption Amount Granted by Entity
+  | ex366_amt | numeric(15) | =D31+1 | =C32+E32-1 | 15 | EX366 Exemption Amount Granted by Entity
+Properties under $500 minimum exemption
+  | hs_amt | numeric(15) | =D32+1 | =C33+E33-1 | 15 | Homestead Amount granted by entity
+  | ov65_amt | numeric(15) | =D33+1 | =C34+E34-1 | 15 | Over 65 Amount granted by entity
+  | dp_amt | numeric(15) | =D34+1 | =C35+E35-1 | 15 | Disability Exemption Amount granted by entity
+  | dv_amt | numeric(15) | =D35+1 | =C36+E36-1 | 15 | Disabled Veteran Amount granted by entity
+  | ex_amt | numeric(15) | =D36+1 | =C37+E37-1 | 15 | Total Exemption Amount granted by entity
+(Needed for Prorated Total Exemption Accounts)
+  | ch_amt | numeric(15) | =D37+1 | =C38+E38-1 | 15 | Charitable Exemption Amount granted by entity
+  | market_value | numeric(15) | =D38+1 | =C39+E39-1 | 15 | Market Value
+  | appraised_value | numeric(15) | =D39+1 | =C40+E40-1 | 15 | Appraised Value
+  | hs_cap | numeric(15) | =D40+1 | =C41+E41-1 | 15 | HS Cap
+  | ag_late_loss | numeric(15) | =D41+1 | =C42+E42-1 | 15 | Late ag loss
+  | freeport_late_loss | numeric(15) | =D42+1 | =C43+E43-1 | 15 | Late Freeport Loss
+  | hs_state_amt | numeric(15) | =D43+1 | =C44+E44-1 | 15 | Homestead Exemption State Amount
+  | hs_local_amt | numeric(15) | =D44+1 | =C45+E45-1 | 15 | Homestead Exemption Local Amount
+  | land_hstd_val | numeric(15) | =D45+1 | =C46+E46-1 | 15 | Land Homestead Value
+  | land_non_hstd_val | numeric(15) | =D46+1 | =C47+E47-1 | 15 | Land Non Homestead Value
+  | imprv_hstd_val | numeric(15) | =D47+1 | =C48+E48-1 | 15 | Improvement Homestead Value
+  | imprv_non_hstd_val | numeric(15) | =D48+1 | =C49+E49-1 | 15 | Improvement Non Homestead Value
+  | ag_use_val | numeric(15) | =D49+1 | =C50+E50-1 | 15 | Agriculture Use Value
+  | ag_market_val | numeric(15) | =D50+1 | =C51+E51-1 | 15 | Agriculture Market Value
+  | tim_use_val | numeric(15) | =D51+1 | =C52+E52-1 | 15 | Timber Use Value
+  | tim_market_val | numeric(15) | =D52+1 | =C53+E53-1 | 15 | Timber Market Value
+  | partial_entity | char(1) | =D53+1 | =C54+E54-1 | 1 | If "T" the property is not 100% within the entity.
+  | freeze_yr | numeric(4) | =D54+1 | =C55+E55-1 | 4 | Freeze Year
+  | freeze_ceiling | numeric(15) | =D55+1 | =C56+E56-1 | 15 | Freeze Ceiling
+  | freeze_transfer_flag | char(1) | =D56+1 | =C57+E57-1 | 1 | Freeze Transfer Flag
+  | freeze_transfer_date | char(25) | =D57+1 | =C58+E58-1 | 25 | Freeze Transfer Date
+  | freeze_previous_tax | numeric(15) | =D58+1 | =C59+E59-1 | 15 | Freeze Previous Tax
+  | freeze_previous_tax_unfrozen | numeric(15) | =D59+1 | =C60+E60-1 | 15 | Freeze Previous Tax Unfrozen
+  | freeze_transfer_percentage | numeric(9,6) | =D60+1 | =C61+E61-1 | 9 | Freeze Transfer Percentage
+  | lve_amt | numeric(15) | =D61+1 | =C62+E62-1 | 15 | Leased vehicle exemption amount
+  | eco_amt | numeric(15) | =D62+1 | =C63+E63-1 | 15 | ECO exemption amount
+  | ag_use_val_ne | numeric(15) | =D63+1 | =C64+E64-1 | 15 | Ag use val non-exempt
+  | ag_use_val_ex | numeric(15) | =D64+1 | =C65+E65-1 | 15 | Ag use val exempt
+  | ag_market_ne | numeric(15) | =D65+1 | =C66+E66-1 | 15 | Ag market non-exempt
+  | ag_market_ex | numeric(15) | =D66+1 | =C67+E67-1 | 15 | Ag market exempt
+  | timber_use_ne | numeric(15) | =D67+1 | =C68+E68-1 | 15 | Timber use non-exempt
+  | timber_use_ex | numeric(15) | =D68+1 | =C69+E69-1 | 15 | Timber use exempt
+  | timber_market_ne | numeric(15) | =D69+1 | =C70+E70-1 | 15 | Timber market non-exempt
+  | timber_market_ex | numeric(15) | =D70+1 | =C71+E71-1 | 15 | Timber market exempt
+  | new val hs | numeric(15) | =D71+1 | =C72+E72-1 | 15 | New Homesite Value
+  | new val nhs | numeric(15) | =D72+1 | =C73+E73-1 | 15 | New Non-Homesite Value
+  | new val p | numeric(15) | =D73+1 | =C74+E74-1 | 15 | New Personal Value
+  | new val taxable | numeric(15) | =D74+1 | =C75+E75-1 | 15 | New Taxable Value
+  | dataset_id | numeric(15) | =D75+1 | =C76+E76-1 | 15 | Unique number that identifies this export
+  | chodo_amt | numeric(15) | =D76+1 | =C77+E77-1 | 15 | CHODO Exemption Amount Granted by Entity
+  | ent_pct_land_hs | numeric(15) | =D77+1 | =C78+E78-1 | 15 | Land Homesite Entity Percentage
+  | ent_pct_land_nonhs | numeric(15) | =D78+1 | =C79+E79-1 | 15 | Land Non-Homesite Entity Percentage
+  | ent_pct_imprv_hs | numeric(15) | =D79+1 | =C80+E80-1 | 15 | Improvement Homesite Entity Percentage
+  | ent_pct_imprv_nonhs | numeric(15) | =D80+1 | =C81+E81-1 | 15 | Improvement Non-Homesite Entity Percentage
+  | ent_pct_ag_use | numeric(15) | =D81+1 | =C82+E82-1 | 15 | Ag Use Entity Percentage
+  | ent_pct_ag_mkt | numeric(15) | =D82+1 | =C83+E83-1 | 15 | Ag Market Entity Percentage
+  | ent_pct_tim_use | numeric(15) | =D83+1 | =C84+E84-1 | 15 | Timber Use Entity Percentage
+  | ent_pct_tim_mkt | numeric(15) | =D84+1 | =C85+E85-1 | 15 | Timber Market Entity Percentage
+  | ent_pct_pers | numeric(15) | =D85+1 | =C86+E86-1 | 15 | Personal Property Entity Percentage
+  | ent_pct_min | numeric(15) | =D86+1 | =C87+E87-1 | 15 | Mineral Property Entity Percentage
+  | ent_pct_auto | numeric(15) | =D87+1 | =C88+E88-1 | 15 | Automotive Property Entity Percentage
+  | lih_amt | numeric(15) | =D88+1 | =C89+E89-1 | 15 | LIH Exemption Amount Granted by Entity
+  | git_amt | numeric(15) | =D89+1 | =C90+E90-1 | 15 | GIT Exemption Amount Granted by Entity
+  | dvhs_amt | numeric(15) | =D90+1 | =C91+E91-1 | 15 | Disabled Veteran Homestead Amount granted by entity
+  | tax_increment_flag | char(1) | =D91+1 | =C92+E92-1 | 1 | Tax Increment Flag ('T' or 'F')
+  | tax_increment_imprv_val | numeric(15) | =D92+1 | =C93+E93-1 | 15 | Tax Increment Improvement Value
+  | tax_increment_land_val | numeric(15) | =D93+1 | =C94+E94-1 | 15 | Tax Increment Land Value
+  | weed_taxable_acres | numeric(15) | =D94+1 | =C95+E95-1 | 15 | Weed Taxable Acres (4 Decimal Places)
+  | hs_allocation_factor | numeric(15) | =D95+1 | =C96+E96-1 | 15 | Allocation Factor for HS exemption
+  | ov65_allocation_factor | numeric(15) | =D96+1 | =C97+E97-1 | 15 | Allocation Factor for OV65 exemption
+  | ov65s_allocation_factor | numeric(15) | =D97+1 | =C98+E98-1 | 15 | Allocation Factor for OV65S exemption
+  | dp_allocation_factor | numeric(15) | =D98+1 | =C99+E99-1 | 15 | Allocation Factor for DP exemption
+  | dps_allocation_factor | numeric(15) | =D99+1 | =C100+E100-1 | 15 | Allocation Factor for DPS exemption
+  | dv1_allocation_factor | numeric(15) | =D100+1 | =C101+E101-1 | 15 | Allocation Factor for DV1 exemption
+  | dv1s_allocation_factor | numeric(15) | =D101+1 | =C102+E102-1 | 15 | Allocation Factor for DV1S exemption
+  | dv2_allocation_factor | numeric(15) | =D102+1 | =C103+E103-1 | 15 | Allocation Factor for DV2 exemption
+  | dv2s_allocation_factor | numeric(15) | =D103+1 | =C104+E104-1 | 15 | Allocation Factor for DV2S exemption
+  | dv3_allocation_factor | numeric(15) | =D104+1 | =C105+E105-1 | 15 | Allocation Factor for DV3 exemption
+  | dv3s_allocation_factor | numeric(15) | =D105+1 | =C106+E106-1 | 15 | Allocation Factor for DV3S exemption
+  | dv4_allocation_factor | numeric(15) | =D106+1 | =C107+E107-1 | 15 | Allocation Factor for DV4 exemption
+  | dv4s_allocation_factor | numeric(15) | =D107+1 | =C108+E108-1 | 15 | Allocation Factor for DV4S exemption
+  | dvhs_allocation_factor | numeric(15) | =D108+1 | =C109+E109-1 | 15 | Allocation Factor for DVHS exemption
+  | ex_allocation_factor | numeric(15) | =D109+1 | =C110+E110-1 | 15 | Allocation Factor for EX exemption
+  | ab_allocation_factor | numeric(15) | =D110+1 | =C111+E111-1 | 15 | Allocation Factor for AB exemption
+  | en_allocation_factor | numeric(15) | =D111+1 | =C112+E112-1 | 15 | Allocation Factor for EN exemption
+  | fr_allocation_factor | numeric(15) | =D112+1 | =C113+E113-1 | 15 | Allocation Factor for FR exemption
+  | ht_allocation_factor | numeric(15) | =D113+1 | =C114+E114-1 | 15 | Allocation Factor for HT exemption
+  | pro_allocation_factor | numeric(15) | =D114+1 | =C115+E115-1 | 15 | Allocation Factor for PRO exemption
+  | pc_allocation_factor | numeric(15) | =D115+1 | =C116+E116-1 | 15 | Allocation Factor for PC exemption
+  | so_allocation_factor | numeric(15) | =D116+1 | =C117+E117-1 | 15 | Allocation Factor for SO exemption
+  | ex366_allocation_factor | numeric(15) | =D117+1 | =C118+E118-1 | 15 | Allocation Factor for EX366 exemption
+  | ch_allocation_factor | numeric(15) | =D118+1 | =C119+E119-1 | 15 | Allocation Factor for CH exemption
+  | eco_allocation_factor | numeric(15) | =D119+1 | =C120+E120-1 | 15 | Allocation Factor for ECO exemption
+  | chodo_allocation_factor | numeric(15) | =D120+1 | =C121+E121-1 | 15 | Allocation Factor for CHODO exemption
+  | lih_allocation_factor | numeric(15) | =D121+1 | =C122+E122-1 | 15 | Allocation Factor for LIH exemption
+  | git_allocation_factor | numeric(15) | =D122+1 | =C123+E123-1 | 15 | Allocation Factor for GIT exemption
+  | freeze_exmpt_type_cd | char(5) | =D123+1 | =C124+E124-1 | 5 | Freeze Exemption Type
+  | freeze_transfer_exmpt_type_cd | char(5) | =D124+1 | =C125+E125-1 | 5 | Freeze Transfer Exemption Type
+  | tax_increment_zone_cd | char(10) | =D125+1 | =C126+E126-1 | 10 | Tax Increment Zone Code
+  | tax_increment_zone_desc | char(50) | =D126+1 | =C127+E127-1 | 50 | Tax Increment Zone Description
+  | omitted_imprv_hstd_val | numeric(15) | =D127+1 | =C128+E128-1 | 15 | Omitted Improvement Homestead Value by entity
+  | omitted_imprv_non_hstd_val | numeric(15) | =D128+1 | =C129+E129-1 | 15 | Omitted Improvement Non-Homestead Value by entity
+  | clt_amt | numeric(15) | =D129+1 | =C130+E130-1 | 15 | Community Land Trust Amount granted by entity
+  | clt_allocation_factor | numeric(15) | =D130+1 | =C131+E131-1 | 15 | Allocation Factor for CLT exemption
+  | dvhss_amt | numeric(15) | =D131+1 | =C132+E132-1 | 15 | DVHS Surviving Spouse Amount granted by entity
+  | dvhss_allocation_factor | numeric(15) | =D132+1 | =C133+E133-1 | 15 | Allocation Factor for DVHS Surviving Spouse  exemption
+  | homestead_group_exemption_factor | numeric(15) | =D133+1 | =C134+E134-1 | 15 | Homestead Group Exemption Factor (10 decimals)
+  | ex_xd_amt | numeric(15) | =D134+1 | =C135+E135-1 | 15 | EX-XD 11.181 Exemption Amount granted by entity
+  | ex_xd_allocation_factor | numeric(15) | =D135+1 | =C136+E136-1 | 15 | EX-XD 11.181 exemption Allocation Factor 
+  | ex_xf_amt | numeric(15) | =D136+1 | =C137+E137-1 | 15 | EX-XF 11.183 Exemption Amount granted by entity
+  | ex_xf_allocation_factor | numeric(15) | =D137+1 | =C138+E138-1 | 15 | EX-XF 11.183 exemptionAllocation Factor
+  | ex_xg_amt | numeric(15) | =D138+1 | =C139+E139-1 | 15 | EX-XG 11.184 Exemption Amount granted by entity
+  | ex_xg_allocation_factor | numeric(15) | =D139+1 | =C140+E140-1 | 15 | EX-XG 11.184 Exemption Allocation Factor
+  | ex_xh_amt | numeric(15) | =D140+1 | =C141+E141-1 | 15 | EX-XH 11.185 Exemption Amount granted by entity
+  | ex_xh_allocation_factor | numeric(15) | =D141+1 | =C142+E142-1 | 15 | EX-XH 11.185 Exemption Allocation Factor
+  | ex_xi_amt | numeric(15) | =D142+1 | =C143+E143-1 | 15 | EX-XI 11.19 Exemption Amount granted by entity
+  | ex_xi_allocation_factor | numeric(15) | =D143+1 | =C144+E144-1 | 15 | EX-XI 11.19 Exemption Allocation Factor
+  | ex_xj_amt | numeric(15) | =D144+1 | =C145+E145-1 | 15 | EX-XJ 11.21 Exemption Amount granted by entity
+  | ex_xj_allocation_factor | numeric(15) | =D145+1 | =C146+E146-1 | 15 | EX-XJ 11.21 Exemption Allocation Factor
+  | ex_xl_amt | numeric(15) | =D146+1 | =C147+E147-1 | 15 | EX-XL 11.231 Exemption Amount granted by entity
+  | ex_xl_allocation_factor | numeric(15) | =D147+1 | =C148+E148-1 | 15 | EX-XL 11.231 Exemption Allocation Factor
+  | ex_xm_amt | numeric(15) | =D148+1 | =C149+E149-1 | 15 | EX-XM 11.25 Exemption Amount granted by entity
+  | ex_xm_allocation_factor | numeric(15) | =D149+1 | =C150+E150-1 | 15 | EX-XM 11.25 Exemption Allocation Factor
+  | ex_xn_amt | numeric(15) | =D150+1 | =C151+E151-1 | 15 | EX-XN 11.252 Exemption Amount granted by entity
+  | ex_xn_allocation_factor | numeric(15) | =D151+1 | =C152+E152-1 | 15 | EX-XN 11.252 Exemption Allocation Factor
+  | ex_xo_amt | numeric(15) | =D152+1 | =C153+E153-1 | 15 | EX-XO 11.254 Exemption Amount granted by entity
+  | ex_xo_allocation_factor | numeric(15) | =D153+1 | =C154+E154-1 | 15 | EX-XO 11.254 Exemption Allocation Factor
+  | ex_xp_amt | numeric(15) | =D154+1 | =C155+E155-1 | 15 | EX-XP 11.271 Exemption Amount granted by entity
+  | ex_xp_allocation_factor | numeric(15) | =D155+1 | =C156+E156-1 | 15 | EX-XP 11.271 Exemption Allocation Factor
+  | ex_xq_amt | numeric(15) | =D156+1 | =C157+E157-1 | 15 | EX-XQ 11.29 Exemption Amount granted by entity
+  | ex_xq_allocation_factor | numeric(15) | =D157+1 | =C158+E158-1 | 15 | EX-XQ 11.29 Exemption Allocation Factor
+  | ex_xr_amt | numeric(15) | =D158+1 | =C159+E159-1 | 15 | EX-XR 11.30 Exemption Amount granted by entity
+  | ex_xr_allocation_factor | numeric(15) | =D159+1 | =C160+E160-1 | 15 | EX-XR 11.30 Exemption Allocation Factor
+  | ex_xs_amt | numeric(15) | =D160+1 | =C161+E161-1 | 15 | EX-XS 11.33 Exemption Amount granted by entity
+  | ex_xs_allocation_factor | numeric(15) | =D161+1 | =C162+E162-1 | 15 | EX-XS 11.33 Exemption Allocation Factor
+  | ex_xt_amt | numeric(15) | =D162+1 | =C163+E163-1 | 15 | EX-XT 11.34 Exemption Amount granted by entity
+  | ex_xt_allocation_factor | numeric(15) | =D163+1 | =C164+E164-1 | 15 | EX-XT 11.34 Exemption Allocation Factor
+  | ex_xu_amt | numeric(15) | =D164+1 | =C165+E165-1 | 15 | EX-XU 11.23 Exemption Amount granted by entity
+  | ex_xu_allocation_factor | numeric(15) | =D165+1 | =C166+E166-1 | 15 | EX-XU 11.23 Exemption Allocation Factor
+  | ex_xv_amt | numeric(15) | =D166+1 | =C167+E167-1 | 15 | EX-XV Exemption Amount granted by entity
+  | ex_xv_allocation_factor | numeric(15) | =D167+1 | =C168+E168-1 | 15 | EX-XV Exemption Allocation Factor
+  | ex_xa_amt | numeric(15) | =D168+1 | =C169+E169-1 | 15 | EX-XA Exemption Amount granted by entity
+  | ex_xa_allocation_factor | numeric(15) | =D169+1 | =C170+E170-1 | 15 | EX-XA Exemption Allocation Factor
+  | lve_allocation_factor | numeric(15) | =D170+1 | =C171+E171-1 | 15 | Leased vehicle exemption allocation factor
+  | ppv_amt | numeric(15) | =D171+1 | =C172+E172-1 | 15 | Personal Property vehicle exemption amount
+  | ppv_allocation_factor | numeric(15) | =D172+1 | =C173+E173-1 | 15 | Personal Property vehicle exemption allocation factor
+  | dvch_amt | numeric(15) | =D173+1 | =C174+E174-1 | 15 | Disabled Veteran Charity Homestead exemption amount
+  | dvch_allocation_factor | numeric(15) | =D174+1 | =C175+E175-1 | 15 | Disabled Veteran Charity Homestead exemption allocation factor
+  | dvchs_amt | numeric(15) | =D175+1 | =C176+E176-1 | 15 | Disabled Veteran Charity Homestead Spouse exemption amount
+  | dvchs_allocation_factor | numeric(15) | =D176+1 | =C177+E177-1 | 15 | Disabled Veteran Charity Homestead Spouse exemption allocation factor
+  | masss_amt | numeric(15) | =D177+1 | =C178+E178-1 | 15 | Member Armed Services Surviving Spouse exemption amount
+  | masss_allocation_factor | numeric(15) | =D178+1 | =C179+E179-1 | 15 | Member Armed Services Surviving Spouse exemption allocation factor
+  | pp_late_interstate_allocation_val | numeric(15) | =D179+1 | =C180+E180-1 | 15 | Property interstate allocation value that is subject to penalty by entity
+  | frss_amt | numeric(15) | 2480 | 2494 | 15 | First Responder Surviving Spouse exemption amount
+  | frss_allocation_factor | numeric(15) | 2495 | 2509 | 15 | First Responder Surviving Spouse exemption allocation factor
+  | abmno_amt | numeric(15) | 2510 | 2524 | 15 | ABMNO (Abatement-MNO) exemption amount
+  | abmno_allocation_factor | numeric(15) | 2525 | 2539 | 15 | ABMNO (Abatement-MNO) exemption allocation factor
+  | dstr_amt | numeric(15) | 2540 | 2554 | 15 | Disaster Damage Exemption amount
+  | dstr_allocation_factor | numeric(15) | 2555 | 2569 | 15 | Disaster Damage Exemption allocation factor
+  | late_correction_val | numeric(15) | 2570 | 2584 | 15 | Late correction value subject to penalty
+  | dstrs_amt | numeric(15) | 2585 | 2599 | 15 | Disaster Damage Exemption State amount
+  | dstrs_allocation_factor | numeric(15) | 2600 | 2614 | 15 | Disaster Damage Exemption State allocation factor
+  | err_exemption_removal_increase | numeric(15) | 2615 | 2629 | 15 | Erroneous Exemption Removal Increase
+  | mcr_freeze_ceiling_reduction_amount | numeric(15) | 2630 | 2644 | 15 | Maximum Compressed Rate Reduction Amount Applied to Freeze Ceiling
+  | freeze_ceiling_override | char(1) | 2645 | 2645 | 15 | (T or F) indicates that freeze ceiling was not entered by client and not calculated by the system
+  | nhs_cap_loss | numeric(15) | 2646 | 2660 | 15 | 23.321 Cap Loss
+  | ccf_amt | numeric(15) | 2661 | 2675 | 15 | Child Care Facility exemption amount
+  | ccf_allocation_factor | numeric(15) | 2676 | 2690 | 15 | Child Care Facility exemption allocation factor
+  | med_amt | numeric(15) | 2691 | 2705 | 15 | Medical or Biomedical Property exemption amount
+  | med_allocation_factor | numeric(15) | 2706 | 2720 | 15 | Medical or Biomedical Property exemption allocation factor
+  | jeti_amt | numeric(15) | 2721 | 2735 | 15 | 403.601 JOBS, ENERGY, TECHNOLOGY, INNOVATION ACT exemption amount
+  | jeti_allocation_factor | numeric(15) | 2736 | 2750 | 15 | 403.601 JOBS, ENERGY, TECHNOLOGY, INNOVATION ACT exemption allocation factor
+  | pp_late_freeport_val | numeric(15) | 2751 | 2765 | 15 | Property freeport value that is subject to penalty by entity
+  | bsi_amt | numeric(15) | =D200+1 | =C201+E201-1 | 15 | BSI exemption amount
+  | bsi_allocation_factor | numeric(15) | =D201+1 | =C202+E202-1 | 15 | BSI exemption allocation factor
+  | qvss_amt | numeric(15) | =D202+1 | =C203+E203-1 | 15 | QVSS exemption amount
+  | qvss_allocation_factor | numeric(15) | =D203+1 | =C204+E204-1 | 15 | QVSS exemption allocation factor
+  | df_amt | numeric(15) | =D204+1 | =C205+E205-1 | 15 | DF exemption amont
+  | df_allocation_factor | numeric(15) | =D205+1 | =C206+E206-1 | 15 | DF exemption allocation factor
+  | bpp_ex_amt | numeric(15) | =D206+1 | =C207+E207-1 | 15 | BPPEX exemption amount
+  | bpp_ex_allocation_factor | numeric(15) | =D207+1 | =C208+E208-1 | 15 | BPPEX exemption allocation factor
+  | bpp_ex_tu_d_amt | numeric(15) | =D208+1 | =C209+E209-1 | 15 | BPPEX_TU_D exemption amount
+  | bpp_ex_tu_d_allocation_factor | numeric(15) | =D209+1 | =C210+E210-1 | 15 | BPPEX_TU_D exemption allocation factor
+  | bpp_ex_tu_d1_amt | numeric(15) | =D210+1 | =C211+E211-1 | 15 | BPPEX_TU_D1 exemption amount
+  | bpp_ex_tu_d1_allocation_factor | numeric(15) | =D211+1 | =C212+E212-1 | 15 | BPPEX_TU_D1 exemption allocation factor
+  | bpp_ex_al_amt | numeric(15) | =D212+1 | =C213+E213-1 | 15 | BPPEX_AL exemption amount
+  | bpp_ex_al_allocation_factor | numeric(15) | =D213+1 | =C214+E214-1 | 15 | BPPEX_AL exemption allocation factor
+  | ex_hfc_amt | numeric(15) | =D214+1 | =C215+E215-1 | 15 | EX-HFC exemption amount
+  | ex_hfc_allocation_factor | numeric(15) | =D215+1 | =C216+E216-1 | 15 | EX-HFC exemption allocation factor
+  | ex_pfc_amt | numeric(15) | =D216+1 | =C217+E217-1 | 15 | EX-PFC exemption amount
+  | ex_pfc_allocation_factor | numeric(15) | =D217+1 | =C218+E218-1 | 15 | EX-PFC exemption allocation factor
+  | ftz_amt | numeric(15) | =D218+1 | =C219+E219-1 | 15 | FTZ exemption amount
+  | ftz_allocation_factor | numeric(15) | =D219+1 | =C220+E220-1 | 15 | FTZ exemption allocation factor
+  | builder_inventory_pct | numeric(15) | =D220+1 | =C221+E221-1 | 15 | Percentage used to adjust value for builder inventory discount
+  | delete_taxingunit | char(1) | =D221+1 | =C222+E222-1 | 1 | if "T" then taxing unit has been deleted for this property
+  | afhs_amt | numeric(15) | =D222+1 | =C223+E223-1 | 15 | AFHS exemption amount
+  | afhs_allocation_factor | numeric(15) | =D223+1 | =C224+E224-1 | 15 | AFHS exemption allocation factor
+  | lgcc_amt | numeric(15) | =D224+1 | =C225+E225-1 | 15 | LGCC exemption amount
+  | lgcc_allocation_factor | numeric(15) | =D225+1 | =C226+E226-1 | 15 | LGCC exemption allocation factor
+ sheet EntityTotals
+  | File #4: Entity Totals (APPRAISAL_ENTITY_TOTALS.TXT)
+Short file name (TOTALS.TXT) |  |  |  |  | 
+  | Field Name | Datatype | Start | End | Length | Description
+  | entity_id | int(12) | 1 | =C5+E5-1 | 12 | Entity Id
+  | entity_cd | char(5) | =D5+1 | =D5+E6 | 5 | Entity Code
+  | entity_name | char(70) | =D6+1 | =D6+E7 | 70 | Entity Descriptive Name
+  | land_hstd_val | numeric(15) | =D7+1 | =D7+E8 | 15 | Total Land Homestead Value
+  | land_non_hstd_val | numeric(15) | =D8+1 | =D8+E9 | 15 | Total Land Non Homestead Value
+  | imprv_hstd_val | numeric(15) | =D9+1 | =D9+E10 | 15 | Total Improvement Homestead Value
+  | imprv_non_hstd_val | numeric(15) | =D10+1 | =D10+E11 | 15 | Total Improvement Non Homestead Value
+  | ag_use_val | numeric(15) | =D11+1 | =D11+E12 | 15 | Total Agriculture Use Value
+  | tim_use_val | numeric(15) | =D12+1 | =D12+E13 | 15 | Total Timber Use Value
+  | ag_market_val | numeric(15) | =D13+1 | =D13+E14 | 15 | Total Agriculture Market Value
+  | tim_market_val | numeric(15) | =D14+1 | =D14+E15 | 15 | Total Timber Market Value
+  | taxable_val | numeric(15) | =D15+1 | =D15+E16 | 15 | Total Taxable Value
+  | mineral_val | numeric(15) | =D16+1 | =D16+E17 | 15 | Total Mineral Value
+  | personal_val | numeric(15) | =D17+1 | =D17+E18 | 15 | Total Personal Value
+  | auto_val | numeric(15) | =D18+1 | =D18+E19 | 15 | Total Auto Value
+  | real_mobile_val | numeric(15) | =D19+1 | =D19+E20 | 15 | Total Real/Mobile Value
+  | num_real_mobile | int(12) | =D20+1 | =D20+E21 | 12 | Number of Real/Mobile Properties
+  | num_personal | int(12) | =D21+1 | =D21+E22 | 12 | Number of Personal Properties
+  | num_mineral | int(12) | =D22+1 | =D22+E23 | 12 | Number of Mineral Properties
+  | num_auto | int(12) | =D23+1 | =D23+E24 | 12 | Number of Auto Properties
+  | num_records | int(12) | =D24+1 | =D24+E25 | 12 | Number of Properties Overall
+  | market_value | numeric(15) | =D25+1 | =D25+E26 | 15 | Total Market Value
+  | hs_cap_count | int(12) | =D26+1 | =D26+E27 | 12 | Total Number of Capped Properties
+  | hs_cap | numeric(15) | =D27+1 | =D27+E28 | 15 | Total HS Cap value
+  | hs_count | int(12) | =D28+1 | =D28+E29 | 12 | Total Number of Homestead Properties
+  | hs_local_amount | numeric(15) | =D29+1 | =D29+E30 | 15 | Total Local Option Homestead Exemption
+  | hs_state_amount | numeric(15) | =D30+1 | =D30+E31 | 15 | Total State Mandated Homestead Exemption
+  | ov65_count | int(12) | =D31+1 | =D31+E32 | 12 | Total Number of OV65 Properties
+  | ov65_amt | numeric(15) | =D32+1 | =D32+E33 | 15 | Total Over 65 Exemption
+  | dp_count | int(12) | =D33+1 | =D33+E34 | 12 | Total Number of DP Properties
+  | dp_amt | numeric(15) | =D34+1 | =D34+E35 | 15 | Total Disability Exemption
+  | dv_count | int(12) | =D35+1 | =D35+E36 | 12 | Total Number of Disabled Veteran Properties
+  | dv_amt | numeric(15) | =D36+1 | =D36+E37 | 15 | Total Disabled Veteran Exemption
+  | ab_count | int(12) | =D37+1 | =D37+E38 | 12 | Total Number of Abated Properties
+  | ab_amt | numeric(15) | =D38+1 | =D38+E39 | 15 | Total Abatements
+  | fr_count | int(12) | =D39+1 | =D39+E40 | 12 | Total Number of Freeport Properties
+  | fr_amt | numeric(15) | =D40+1 | =D40+E41 | 15 | Total Freeport Exemptions
+  | pc_count | int(12) | =D41+1 | =D41+E42 | 12 | Total Number of Pollution Control Properties
+  | pc_amt | numeric(15) | =D42+1 | =D42+E43 | 15 | Total Pollution Control Exemptions
+  | ex366_count | int(12) | =D43+1 | =D43+E44 | 12 | Total Number of $500 Minimum Value Properties
+  | ex366_amt | numeric(15) | =D44+1 | =D44+E45 | 15 | Total $500 Minimum Value Exemptions
+  | ht_count | int(12) | =D45+1 | =D45+E46 | 12 | Total Historical Properties
+  | ht_amt | numeric(15) | =D46+1 | =D46+E47 | 15 | Total Historical Exemptions
+  | so_count | int(12) | =D47+1 | =D47+E48 | 12 | Total Solar Properties
+  | so_amt | numeric(15) | =D48+1 | =D48+E49 | 15 | Total Solar Exemption Amount
+  | ex_count | int(12) | =D49+1 | =D49+E50 | 12 | Total Absolute Exemption Properties
+  | ex_amt | numeric(15) | =D50+1 | =D50+E51 | 15 | Total Absolute Exemption Amount
+  | ch_count | int(12) | =D51+1 | =D51+E52 | 12 | Total Charitable Exemption Properties
+  | ch_amt | numeric(15) | =D52+1 | =D52+E53 | 15 | Total Charitable Exemption Amount
+  | ag_late_count | int(12) | =D53+1 | =D53+E54 | 12 | Total Number of Late Ag Loss Properties
+  | ag_late_loss | numeric(15) | =D54+1 | =D54+E55 | 15 | Total Late Ag Loss Amount
+  | freeport_late_count | int(12) | =D55+1 | =D55+E56 | 12 | Total Number of Late Freeport Loss Properties
+  | freeport_late_loss | numeric(15) | =D56+1 | =D56+E57 | 15 | Total Late Freeport Loss Amount
+  | lve_count | int(12) | =D57+1 | =D57+E58 | 12 | Total number of lve exemptions
+  | lve_amt | numeric(15) | =D58+1 | =D58+E59 | 15 | Totals leased vehicle exemption amount
+  | year | int(4) | =D59+1 | =D59+E60 | 4 | Property val year
+  | sup_num | int(12) | =D60+1 | =D60+E61 | 12 | Supplement number
+  | eco_count | int(12) | =D61+1 | =D61+E62 | 12 | Total number of eco exemptions
+  | eco_amt | numeric(15) | =D62+1 | =D62+E63 | 15 | Totals eco exemption amount
+  | ag_use_val_ne | numeric(15) | =D63+1 | =D63+E64 | 15 | Totals ag use val non-exempt
+  | ag_use_val_ex | numeric(15) | =D64+1 | =D64+E65 | 15 | Totals ag use val exempt
+  | ag_market_ne | numeric(15) | =D65+1 | =D65+E66 | 15 | Totals market non-exempt
+  | ag_market_ex | numeric(15) | =D66+1 | =D66+E67 | 15 | Totals ag market exempt
+  | timber_use_ne | numeric(15) | =D67+1 | =D67+E68 | 15 | Totals timber use non-exempt
+  | timber_use_ex | numeric(15) | =D68+1 | =D68+E69 | 15 | Totals timber use exempt
+  | timber_market_ne | numeric(15) | =D69+1 | =D69+E70 | 15 | Totals timber market non-exempt
+  | timber_market_ex | numeric(15) | =D70+1 | =D70+E71 | 15 | Totals timber market non-exempt
+  | en_count | int(15) | =D71+1 | =D71+E72 | 15 | Total number of en exemptions
+  | en_amt | numeric(15) | =D72+1 | =D72+E73 | 15 | Totals en exemption amount
+  | dataset_id | numeric(15) | =D73+1 | =D73+E74 | 15 | Unique number that identifies this export
+  | chodo_count | int(12) | =D74+1 | =D74+E75 | 12 | Total Number of CHODO Exemptions
+  | chodo_amt | numeric(15) | =D75+1 | =D75+E76 | 15 | Total CHODO Exemption Value
+  | lih_count | int(12) | =D76+1 | =D76+E77 | 12 | Total Number of LIH Exemptions
+  | lih_amt | numeric(15) | =D77+1 | =D77+E78 | 15 | Total LIH Exemption Value
+  | git_count | int(12) | =D78+1 | =D78+E79 | 12 | Total Number of GIT Exemptions
+  | git_amt | numeric(15) | =D79+1 | =D79+E80 | 15 | Total GIT Exemption Value
+  | dvhs_count | int(12) | =D80+1 | =D80+E81 | 12 | Total Number of Disabled Veteran Homestead Properties
+  | dvhs_amt | numeric(15) | =D81+1 | =D81+E82 | 15 | Total Disabled Veteran Homestead Exemption
+  | tax_increment_imprv_val | numeric(15) | =D82+1 | =D82+E83 | 15 | Total Tax Increment Improvement Value
+  | tax_increment_land_val | numeric(15) | =D83+1 | =D83+E84 | 15 | Total Tax Increment Land Value
+  | weed_taxable_acres | numeric(15) | =D84+1 | =D84+E85 | 15 | Total Weed Taxable Acres (4 Decimal Places)
+  | omitted_imprv_hstd_val | numeric(15) | =D85+1 | =C86+E86-1 | 15 | Omitted Improvement Homestead Value
+  | omitted_imprv_non_hstd_val | numeric(15) | =D86+1 | =C87+E87-1 | 15 | Omitted Improvement Non_Homestead Value
+  | clt_count | int(12) | =D87+1 | =C88+E88-1 | 12 | Total Number of Community Land Trust Properties
+  | clt_amt | numeric(15) | =D88+1 | =C89+E89-1 | 15 | Total Community Land Trust Exemption
+  | dvhss_count | int(12) | =D89+1 | =C90+E90-1 | 12 | Total Number of DVHS Surviving Spouse Properties
+  | dvhss_amt | numeric(15) | =D90+1 | =C91+E91-1 | 15 | Total DVHS Surviving Spouse Exemption
+  | ex_xd_count | int(12) | =D91+1 | =D91+E92 | 12 | Total EX-XD 11.181 Exemption Properties
+  | ex_xd_amt | numeric(15) | =D92+1 | =D92+E93 | 15 | Total EX-XD 11.181 Exemption Amount
+  | ex_xf_count | int(12) | =D93+1 | =D93+E94 | 12 | Total EX-XF 11.183 Exemption Properties
+  | ex_xf_amt | numeric(15) | =D94+1 | =D94+E95 | 15 | Total EX-XF 11.183 Exemption Amount
+  | ex_xg_count | int(12) | =D95+1 | =D95+E96 | 12 | Total EX-XG 11.184 Exemption Properties
+  | ex_xg_amt | numeric(15) | =D96+1 | =D96+E97 | 15 | Total EX-XG 11.184 Exemption Amount
+  | ex_xh_count | int(12) | =D97+1 | =D97+E98 | 12 | Total EX-XH 11.185 Exemption Properties
+  | ex_xh_amt | numeric(15) | =D98+1 | =D98+E99 | 15 | Total EX-XH 11.185 Exemption Amount
+  | ex_xi_count | int(12) | =D99+1 | =D99+E100 | 12 | Total EX-XI 11.19 Exemption Properties
+  | ex_xi_amt | numeric(15) | =D100+1 | =D100+E101 | 15 | Total EX-XI 11.19 Exemption Amount
+  | ex_xj_count | int(12) | =D101+1 | =D101+E102 | 12 | Total EX-XJ 11.21 Exemption Properties
+  | ex_xj_amt | numeric(15) | =D102+1 | =D102+E103 | 15 | Total EX-XJ 11.21 Exemption Amount
+  | ex_xl_count | int(12) | =D103+1 | =D103+E104 | 12 | Total EX-XL 11.231 Exemption Properties
+  | ex_xl_amt | numeric(15) | =D104+1 | =D104+E105 | 15 | Total EX-XL 11.231 Exemption Amount
+  | ex_xm_count | int(12) | =D105+1 | =D105+E106 | 12 | Total EX-XM 11.25 Exemption Properties
+  | ex_xm_amt | numeric(15) | =D106+1 | =D106+E107 | 15 | Total EX-XM 11.25 Exemption Amount
+  | ex_xn_count | int(12) | =D107+1 | =D107+E108 | 12 | Total EX-XN 11.252 Exemption Properties
+  | ex_xn_amt | numeric(15) | =D108+1 | =D108+E109 | 15 | Total EX-XN 11.252 Exemption Amount
+  | ex_xo_count | int(12) | =D109+1 | =D109+E110 | 12 | Total EX-XO 11.254 Exemption Properties
+  | ex_xo_amt | numeric(15) | =D110+1 | =D110+E111 | 15 | Total EX-XO 11.254 Exemption Amount
+  | ex_xp_count | int(12) | =D111+1 | =D111+E112 | 12 | Total EX-XP 11.271 Exemption Properties
+  | ex_xp_amt | numeric(15) | =D112+1 | =D112+E113 | 15 | Total EX-XP 11.271 Exemption Amount
+  | ex_xq_count | int(12) | =D113+1 | =D113+E114 | 12 | Total EX-XQ 11.29 Exemption Properties
+  | ex_xq_amt | numeric(15) | =D114+1 | =D114+E115 | 15 | Total EX-XQ 11.29 Exemption Amount
+  | ex_xr_count | int(12) | =D115+1 | =D115+E116 | 12 | Total EX-XR 11.30 Exemption Properties
+  | ex_xr_amt | numeric(15) | =D116+1 | =D116+E117 | 15 | Total EX-XR 11.30 Exemption Amount
+  | ex_xs_count | int(12) | =D117+1 | =D117+E118 | 12 | Total EX-XS 11.33 Exemption Properties
+  | ex_xs_amt | numeric(15) | =D118+1 | =D118+E119 | 15 | Total EX-XS 11.33 Exemption Amount
+  | ex_xt_count | int(12) | =D119+1 | =D119+E120 | 12 | Total EX-XT 11.34 Exemption Properties
+  | ex_xt_amt | numeric(15) | =D120+1 | =D120+E121 | 15 | Total EX-XT 11.34 Exemption Amount
+  | ex_xu_count | int(12) | =D121+1 | =D121+E122 | 12 | Total EX-XU 11.23 Exemption Properties
+  | ex_xu_amt | numeric(15) | =D122+1 | =D122+E123 | 15 | Total EX-XU 11.23 Exemption Amount
+  | ex_xv_count | int(12) | =D123+1 | =D123+E124 | 12 | Total EX-XV Exemption Properties
+  | ex_xv_amt | numeric(15) | =D124+1 | =D124+E125 | 15 | Total EX-XV Exemption Amount
+  | ex_xa_count | int(12) | =D125+1 | =D125+E126 | 12 | Total EX-XA Exemption Properties
+  | ex_xa_amt | numeric(15) | =D126+1 | =D126+E127 | 15 | Total EX-XA Exemption Amount
+  | ppv_count | int(12) | =D127+1 | =D127+E128 | 12 | Total number of PPV exemptions
+  | ppv_amt | numeric(15) | =D128+1 | =D128+E129 | 15 | Totals personal property leased vehicle exemption amount
+  | dvch_count | int(12) | =D129+1 | =D129+E130 | 12 | Total number of DVCH exemptions
+  | dvch_amt | numeric(15) | =D130+1 | =D130+E131 | 15 | Totals Disabled Veteran Charity Homestead exemption amount
+  | dvchs_count | int(12) | =D131+1 | =D131+E132 | 12 | Total number of DVCHS exemptions
+  | dvchs_amt | numeric(15) | =D132+1 | =D132+E133 | 15 | Totals Disabled Veteran Charity Homestead Spouse exemption amount
+  | masss_count | int(12) | =D133+1 | =D133+E134 | 12 | Total number of MASSS exemptions
+  | masss_amt | numeric(15) | =D134+1 | =D134+E135 | 15 | Total Member Armed Service Surviving Spouse exemption amount
+  | pp_late_interstate_allocation_count | int(12) | =D135+1 | =D135+E136 | 12 | Total count of properties that have interstate allocation value that is subject to penalty by entity
+  | pp_late_interstate_allocation_val | numeric(15) | =D136+1 | =D136+E137 | 15 | Total property interstate allocation value that is subject to penalty by entity
+  | frss_count | int(12) | 1871 | 1882 | 12 | Total number of FRSS exemptions
+  | frss_amt | numeric(15) | 1883 | 1897 | 15 | Total First Responder Surviving Spouse exemption amount
+  | abmno_count | int(12) | 1898 | 1909 | 12 | Total number of ABMNO (Abatement-MNO) exemptions
+  | abmno_amt | numeric(15) | 1910 | 1924 | 15 | Total ABMNO exemption amount
+  | dstr_count | int(12) | 1925 | 1936 | 12 | Total number of DSTR exemptions
+  | dstr_amt | numeric(15) | 1937 | 1951 | 15 | Total Disaster Damage Exemption amount
+  | late_correction_count | int(12) | 1952 | 1963 | 12 | Total count of properties that have late correction value subject to penalty by entity
+  | late_correction_val | numeric(15) | 1964 | 1978 | 15 | Total property late correction value that is subject to penalty by entity
+  | dstrs_count | int(12) | 1979 | 1990 | 12 | Total number of DSTRS exemptions
+  | dstrs_amt | numeric(15) | 1991 | 2005 | 15 | Total Disaster Damage Exemption State amount
+  | err_exemption_removal_increase_count | int(12) | 2006 | 2017 | 12 | Total number of Erroneous Exemption Removal Increase
+  | err_exemption_removal_increase | numeric(15) | 2018 | 2032 | 15 | Erroneous Exemption Removal Increase
+  | nhs_cap_loss_count | int(12) | 2033 | 2044 | 12 | Total Number of 23.231 Capped Properties
+  | nhs_cap_loss | numeric(15) | 2045 | 2059 | 15 | Total 23.231 Cap Loss
+  | ccf_count | int(12) | 2060 | 2071 | 12 | Total number of CCF exemptions
+  | ccf_amt | numeric(15) | 2072 | 2086 | 15 | Total CCF exemption amount
+  | med_count | int(12) | 2087 | 2098 | 12 | Total number of MED exemptions
+  | med_amt | numeric(15) | 2099 | 2113 | 15 | Total MED exemption amount
+  | jeti_count | int(12) | 2114 | 2125 | 12 | Total number of JETI exemptions
+  | jeti_amt | numeric(15) | 2126 | 2140 | 15 | Total JETI exemption amount
+  | pp_late_freeport_count | int(12) | 2141 | 2152 | 12 | Total count of properties that have freeport value that is subject to penalty by entity
+  | pp_late_freeport_val | numeric(15) | 2153 | 2167 | 15 | Total property freeport value that is subject to penalty by entity
+  | bsi_count | int(12) | =D159+1 | =C160+E160-1 | 12 | Total number of BSI exemptions
+  | bsi_amt | numeric(15) | =D160+1 | =C161+E161-1 | 15 | Total BSI exemption amount
+  | qvss_count | int(12) | =D161+1 | =C162+E162-1 | 12 | Total number of QVSS exemptions
+  | qvss_amt | numeric(15) | =D162+1 | =C163+E163-1 | 15 | Total QVSS exemption amount
+  | df_count | int(12) | =D163+1 | =C164+E164-1 | 12 | Total number of FDHS exemptions
+  | df_amt | numeric(15) | =D164+1 | =C165+E165-1 | 15 | Total FDHS exemption amount
+  | bpp_ex_count | int(12) | =D165+1 | =C166+E166-1 | 12 | Total number of BPPEX exemptions
+  | bpp_ex_amt | numeric(15) | =D166+1 | =C167+E167-1 | 15 | Total BPPEX exemption amount
+  | bpp_ex_tu_d_count | int(12) | =D167+1 | =C168+E168-1 | 12 | Total number of BPPEX_TU_D exemptions
+  | bpp_ex_tu_d_amt | numeric(15) | =D168+1 | =C169+E169-1 | 15 | Total BPPEX_TU_D exemption amount
+  | bpp_ex_tu_d1_count | int(12) | =D169+1 | =C170+E170-1 | 12 | Total number of BPPEX_TU_D1 exemptions
+  | bpp_ex_tu_d1_amt | numeric(15) | =D170+1 | =C171+E171-1 | 15 | Total BPPEX_TU_D1 exemption amount
+  | bpp_ex_al_count | int(12) | =D171+1 | =C172+E172-1 | 12 | Total number of BPPEX_AL exemptions
+  | bpp_ex_al_amt | numeric(15) | =D172+1 | =C173+E173-1 | 15 | Total BPPEX_AL exemption amount
+  | ex_hfc_count | int(12) | =D173+1 | =C174+E174-1 | 12 | Total number of EX-HFC exemptions
+  | ex_hfc_amt | numeric(15) | =D174+1 | =C175+E175-1 | 15 | Total EX-HFC exemption amount
+  | ex_pfc_count | int(12) | =D175+1 | =C176+E176-1 | 12 | Total number of EX-PFC exemptions
+  | ex_pfc_amt | numeric(15) | =D176+1 | =C177+E177-1 | 15 | Total EX-PFC exemption amount
+  | ex_ftz_count | int(12) | =D177+1 | =C178+E178-1 | 12 | Total number of FTZ exemptions
+  | ex_ftz_amt | numeric(15) | =D178+1 | =C179+E179-1 | 15 | Total FTZ exemption amount
+  | ex_afhs_count | int(12) | =D179+1 | =C180+E180-1 | 12 | Total number of AFHS exemptions
+  | ex_afhs_amt | numeric(15) | =D180+1 | =C181+E181-1 | 15 | Total AFHS exemption amount
+  | ex_lgcc_count | int(12) | =D181+1 | =C182+E182-1 | 12 | Total number of LGCC exemptions
+  | ex_lgcc_amt | numeric(15) | =D182+1 | =C183+E183-1 | 15 | Total LGCC exemption amount
+ sheet AbstractSubdivision
+  | File #5: Abstract/Subdivision List (APPRAISAL_ABSTRACT_SUBDV.TXT)
+Short file name (ABS_SUBD.TXT) |  |  |  |  | 
+  | Field Name | Datatype | Start | End | Length | Description
+  | abs_subdv_cd | char(10) | 1 | =C5+E5-1 | 10 | Abstract/Subdivision code
+  | abs_subdv_desc | char(40) | =D5+1 | =C6+E6-1 | 40 | Abstract/Subdivision code description
+ sheet StateCode
+  | File #6: Property Tax Division Codes (APPRAISAL_STATE_CODE.TXT)
+Short file name (STATE_CD.TXT)
+
+Programmer Note:  This file contains the CAD State Property Tax Codes and the corresponding PTD State Property Tax Code.
+
+To match with the appropriate state code(s) from a property, improvement, or land 
+  | Field Name | Datatype | Start | End | Length | Description
+  | state_cd | char(10) | 1 | =C15+E15-1 | 10 | CAD State Property Tax Code
+  | state_cd_description | char(50) | =D15+1 | =C16+E16-1 | 50 | CAD State Property Tax Code Description
+  | ptd_state_cd | char(10) | =D16+1 | =C17+E17-1 | 10 | PTD State Property Tax Code
+  | ptd_state_cd_description | char(50) | =D17+1 | =C18+E18-1 | 50 | PTD State Property Tax Code Description
+  | state_cd_year | char(5) | 121 | 125 | 5 | CAD State Property Tax Code Year
+ sheet Improvement
+  | File #7: Improvements (APPRAISAL_IMPROVEMENT_INFO.TXT)
+Short file name (IMP_INFO.TXT)
+
+Programmer Note: This file contains the improvement information for a given property. 
+
+To match with the appropriate properties match on the following fields
+(property.prop_id = imprv.prop_id or property.udi_grou
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | 1 | 12 | 12 | Property ID
+  | prop_val_yr | numeric(4) | =D10+1 | =C11+E11-1 | 4 | Year
+  | imprv_id | int(12) | =D11+1 | =C12+E12-1 | 12 | Improvement ID
+  | imprv_type_cd | varchar(10)` | =D12+1 | =C13+E13-1 | 10 | Improvement Type
+  | imprv_type_desc | varchar(25) | =D13+1 | =C14+E14-1 | 25 | Improvement Description
+  | imprv_state_cd | varchar(5) | =D14+1 | =C15+E15-1 | 5 | State Code
+  | imprv_homesite | varchar(1) | =D15+1 | =C16+E16-1 | 1 | "Y" indicates Homesite improvement, "N" non Homesite
+  | imprv_val | numeric(14) | =D16+1 | =C17+E17-1 | 14 | Improvement Value
+  | imprv_homesite_pct | numeric(15) | =D17+1 | =C18+E18-1 | 15 | Homesite Apportionment Percentage
+  | omitted | varchar(1) | =D18+1 | =C19+E19-1 | 1 | Omitted Improvement ("Y" or "N")
+  | omitted_imprv_val | numeric(15) | =D19+1 | =C20+E20-1 | 15 | Omitted Value
+ sheet ImprovementDetail
+  | File #8: Improvement Detail (APPRAISAL_IMPROVEMENT_DETAIL.TXT)
+Short file name (IMP_DET.TXT)
+
+Programmer Note: This file contains the improvement detail information for a given improvement
+To match with the appropriate improvement match on the following fields
+
+imprv.prop_id = imprv_detail.prop_id
+a
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | 1 | 12 | 12 | Property ID
+  | prop_val_yr | numeric(4) | =D11+1 | =D11+E12 | 4 | Year
+  | imprv_id | int(12) | =D12+1 | =D12+E13 | 12 | Improvement ID
+  | imprv_det_id | int(12) | =D13+1 | =D13+E14 | 12 | Improvement Detail ID
+  | Imprv_det_type_cd | varchar(10) | =D14+1 | =D14+E15 | 10 | Improvement Detail Type Cd
+  | Imprv_det_type_desc | varchar(25) | =D15+1 | =D15+E16 | 25 | Improvement Detail Description
+  | Imprv_det_class_cd | varchar(10) | =D16+1 | =D16+E17 | 10 | Class Code
+  | yr_built | numeric(4) | =D17+1 | =D17+E18 | 4 | Year Built
+  | depreciation_yr | numeric(4) | =D18+1 | =D18+E19 | 4 | Depreciation Year
+  | imprv_det_area | numeric(15) | =D19+1 | =D19+E20 | 15 | Area
+  | imprv_det_val | numeric(14) | =D20+1 | =D20+E21 | 14 | Detail Value
+  | sketch_cmds | varchar(500) | =D21+1 | =D21+E22 | 500 | *** NOT USED - please see File #20: Sketches (APPRAISAL_SKETCH_INFO.TXT)
+ sheet ImprovementDetailAttributes
+  | File #9: Improvement Features (APPRAISAL_IMPROVEMENT_DETAIL_ATTR.TXT)
+Short file name (IMP_ATR.TXT)
+
+Programmer Note: This file contains the improvement feature information for a given improvement detail
+(For Example: interior finish, exterior finish, roofing, heating/cooling, etc.)
+
+To match with t
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | 1 | 12 | 12 | Property ID
+  | prop_val_yr | numeric(4) | =D13+1 | =D13+E14 | 4 | Year
+  | imprv_id | int(12) | =D14+1 | =D14+E15 | 12 | Improvement ID
+  | imprv_det_id | int(12) | =D15+1 | =D15+E16 | 12 | Improvement Detail ID
+  | imprv_attr_id | int(12) | =D16+1 | =D16+E17 | 12 | Improvement Attribute ID
+  | imprv_attr_desc | varchar(25) | =D17+1 | =D17+E18 | 25 | Attribute Description
+  | imprv_attr_cd | varchar(10) | =D18+1 | =D18+E19 | 10 | Attribute Code
+ sheet LandDetail
+  | File #10: Land (APPRAISAL_LAND_DETAIL.TXT)
+Short file name (LAND_DET.TXT)
+
+Programmer Note: This file contains the land detail information for a given property.
+
+To match with the appropriate properties match on the following fields:
+(property.prop_id = land_detail.prop_id or property.udi_group =  l
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | 1 | 12 | 12 | Property ID
+  | prop_val_yr | numeric(4) | =D10+1 | =D10+E11 | 4 | Year
+  | land_seg_id | int(12) | =D11+1 | =D11+E12 | 12 | Unique Identifier
+  | land_type_cd | varcahr(10) | =D12+1 | =D12+E13 | 10 | Land Type Code
+  | land_type_desc | varchar(25) | =D13+1 | =D13+E14 | 25 | Land Type Description
+  | state_cd | varchar(5) | =D14+1 | =D14+E15 | 5 | State Code
+  | land_seg_homesite | varchar(1) | =D15+1 | =D15+E16 | 1 | "T" indicates Homesite improvement, "F" non Homesite
+  | size_acres | numeric(14) | =D16+1 | =D16+E17 | 14 | Size Acres ( 4 Decimals )
+  | size_square_feet | numeric(14) | =D17+1 | =D17+E18 | 14 | Size Square Feet
+  | effective_front | numeric(14) | =D18+1 | =D18+E19 | 14 | Effective Front
+  | effective_depth | numeric(14) | =D19+1 | =D19+E20 | 14 | Effective Depth
+  | mkt_ls_method | varchar(5) | =D20+1 | =D20+E21 | 5 | Market Method
+  | mkt_ls_class | varchar(10) | =D21+1 | =D21+E22 | 10 | Market Class
+  | land_seg_mkt_val | numeric(14) | =D22+1 | =D22+E23 | 14 | Market Value
+  | ag_apply | varchar(1) | =D23+1 | =D23+E24 | 1 | "T" indicates property has ag, "F" no ag
+  | ag_ls_method | varchar(5) | =D24+1 | =D24+E25 | 5 | Ag Method
+  | ag_ls_class | varchar(10) | =D25+1 | =D25+E26 | 10 | Ag Class
+  | ag_value | numeric(14) | =D26+1 | =D26+E27 | 14 | Ag Value
+  | land_homesite_pct | numeric(15) | =D27+1 | =D27+E28 | 15 | Homesite Apportionment Percentage
+ sheet Agent
+  | File #11: Agent (APPRAISAL_AGENT.TXT)
+Short file name (AGENT.TXT)
+
+Programmer Note: This file contains the agent information for all agents within the CAD database. |  |  |  |  | 
+  | Field Name | Datatype | Start | End | Length | Description
+  | agent_id | int(12) | =D2+1 | =C7+E7-1 | 12 | Agent ID
+  | agent_name | char(70) | =D7+1 | =D7+E8 | 70 | Agent Name
+  | agent_addr_line1 | char(60) | =D8+1 | =D8+E9 | 60 | Agent Line 1
+  | agent_addr_line2 | char(60) | =D9+1 | =D9+E10 | 60 | Agent Line 2
+  | agent_addr_line3 | char(60) | =D10+1 | =D10+E11 | 60 | Agent Line 3
+  | agent_city | char(50) | =D11+1 | =D11+E12 | 50 | Agent City
+  | agent_state | char(50) | =D12+1 | =D12+E13 | 50 | Agent State
+  | agent_country | char(5) | =D13+1 | =D13+E14 | 5 | Agent Country
+  | agent_zip | char(5) | =D14+1 | =D14+E15 | 5 | Agent Zip (Zip Only)
+  | agent_zip_cass | char(4) | =D15+1 | =D15+E16 | 4 | Agent Zip Cass (Cass Only)
+  | agent_zip_rt | char(2) | =D16+1 | =D16+E17 | 2 | Agent Zip Route (Route Only)
+ sheet ARB
+  | File #12: Active ARB Properties (APPRAISAL_ARB.TXT)
+Short file name (ARB.TXT)
+
+Programmer Note: This file contains the properties with active ARB Cases |  |  |  |  | 
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | =D2+1 | =C7+E7-1 | 12 | Property ID
+  | prop_val_yr | numeric(5) | =D7+1 | =D7+E8 | 5 | Year
+  | geo_id | char(50) | =D8+1 | =D8+E9 | 50 | Geographic ID
+  | ref_id1 | char(25) | =D9+1 | =D9+E10 | 25 | Ref ID 1
+  | ref_id2 | char(25) | =D10+1 | =D10+E11 | 25 | Ref ID 2
+  | ARB_Status | char(10) | =D11+1 | =D11+E12 | 10 | ARB Status
+ sheet Lawsuit
+  | File #13: Active Lawsuit Properties (APPRAISAL_LAWSUIT.TXT)
+Short file name (LAWSUIT.TXT)
+
+Programmer Note: This file contains properties with active lawsuits |  |  |  |  | 
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | 1 | 12 | 12 | Property ID
+  | prop_val_yr | numeric(5) | 13 | 17 | 5 | Year
+  | geo_id | char(50) | 18 | 67 | 50 | Geographic ID
+  | ref_id1 | char(25) | 68 | 92 | 25 | Ref ID 1
+  | ref_id2 | char(25) | 93 | 117 | 25 | Ref ID 2
+ sheet Entity
+  | File #14: Entity (APPRAISAL_ENTITY.TXT)
+Short file name (ENTITY.TXT) |  |  |  |  | 
+  | Field Name | Datatype | Start | End | Length | Description
+  | entity_id | int(12) | =D2+1 | =C5+E5-1 | 12 | Entity id
+  | entity_cd | char(5) | =D5+1 | =D5+E6 | 5 | Entity Code
+ sheet CountryCode
+  | File #16: Country Codes (APPRAISAL_COUNTRY_CODE.TXT)
+Short file name (COUNTRY.TXT) |  |  |  |  | 
+  | Field Name | Datatype | Start | End | Length | Description
+  | country_cd | char(5) | 1 | 5 | 5 | Country Code
+  | country_name | char(50) | 6 | 55 | 50 | Country Name (or Description
+ sheet Arbitration
+  | File #17: Properties in Arbitration  (ARBITRATION_LAWSUIT.TXT)
+Short file name (ARBITRATION.TXT)
+Programmer Note: This file contains properties with active lawsuits |  |  |  |  | 
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | 1 | 12 | 12 | Property ID
+  | prop_val_yr | numeric(5) | 13 | 17 | 5 | Year
+  | geo_id | char(50) | 18 | 67 | 50 | Geographic ID
+  | ref_id1 | char(25) | 68 | 92 | 25 | Ref ID 1
+  | ref_id2 | char(25) | 93 | 117 | 25 | Ref ID 2
+ sheet MobileHome
+  | File #18: Mobile Home Info (APPRAISAL_MOBILE_HOME_INFO.TXT)
+Short file name (MOBILE_HOME_INFO.TXT)
+
+Programmer Note: This file contains mobile home information associated with one or more improvements on a property.
+
+To match with the appropriate improvement on a property, match on the following fie
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | 1 | 12 | 12 | Property ID
+  | prop_val_yr | numeric(4) | 13 | 16 | 4 | Year
+  | imprv_id | int(12) | 17 | 28 | 12 | Improvement ID
+  | mbl_hm_make | varchar(100) | 29 | 128 | 100 | Make
+  | mbl_hm_model | varchar(100) | 129 | 228 | 100 | Model
+  | mbl_hm_title_num | varchar(100) | 229 | 328 | 100 | Title Number
+  | mbl_hm_sn | varchar(100) | 329 | 428 | 100 | Serial Number 1
+  | mbl_hm_hud_num | varchar(100) | 429 | 528 | 100 | HUD Number 1
+  | mbl_hm_sn_2 | varchar(100) | 529 | 628 | 100 | Serial Number 2
+  | mbl_hm_hud_num_2 | varchar(100) | 629 | 728 | 100 | HUD Number 2
+  | mbl_hm_sn_3 | varchar(100) | 729 | 828 | 100 | Serial Number 3
+  | mbl_hm_hud_num_3 | varchar(100) | 829 | 928 | 100 | HUD Number 3
+ sheet Deferral
+  | File #19: Tax Deferral  Info (APPRAISAL_TAX_DEFERRAL_INFO.TXT)
+Short file name (TAX_DEFERRAL_INFO.TXT)
+
+Programmer Note: This file contains Tax Deferral information for a given property/owner/exemption combination for exemptions OV65, OV65S, DP, DPS, DV1, DV2, DV3, DV4, DV1S, DV2S, DV3S, DV4S.
+In pr
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) | 1 | 12 | 12 | property ID
+  | owner_id | int(12) | 13 | 24 | 12 | Owner ID - TP Internal ID
+  | exmpt_type_cd | char(5) | 25 | 29 | 5 | Exempt type code
+  | deferral_start_date | char(25) | 30 | 54 | 25 | Tax deferral start date
+  | deferral_end_date | char(25) | 55 | 79 | 25 | Tax deferral end date
+  | geo_id | char(50) | 80 | 129 | 50 | Geographic ID
+  | owner_name | char(70) | 130 | 199 | 70 | Property owner name
+  | last_change_date | char(25) | 200 | 224 | 25 | Tax deferral change date
+ sheet Sketches
+  | File #20: Sketches (APPRAISAL_SKETCH_INFO.TXT)
+Short file name (SKETCH.TXT)
+
+Programmer Note: This file contains the sketch data for a given property. There are special considerations that have to be taken into account when dealing with this file. 		
+
+Sketches can be in multiple formats. The format 
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int(12) |  |  |  | Property ID
+  | prop_val_yr | numeric(4) |  |  |  | Year
+  | imprv_id | int(12) |  |  |  | Improvement ID
+  | imprv_det_id | int(12) |  |  |  | Improvement Detail ID
+  | sketch_type | varchar(10) |  |  |  | Improvement Detail Type Cd
+  | sketch_cmds | text |  |  |  | Sketch Directional Commands
+  | sketch_object | json |  |  |  | Sketch JSON Object
+ sheet SB12
+  | File #21: SB12 (APPRAISAL_SB12.TXT)
+Short file name (SB12.TXT)
+
+Programmer Note: This file contains the SB12 calculation details
+
+The format of this file is tab delimited as opposed to the fixed length format of the other files. |  |  |  |  | 
+  | Field Name | Datatype | Start | End | Length | Description
+  | prop_id | int |  |  |  | Property ID
+  | owner_id | int |  |  |  | Owner ID 
+  | entity_id | int |  |  |  | Taxing Unit/Entity ID
+  | entity_cd | varchar(10) |  |  |  | Taxing Unit/Entity Code
+  | entity_name | varchar(75) |  |  |  | Taxing Unit/Entity Name 
+  | entity_xref_id | varchar(45) |  |  |  | Taxing Unit/Entity Number
+  | exemption_cd | varchar(10) |  |  |  | Exemption type code
+  | freeze_yr | decimal(4,0) |  |  |  | Freeze Year
+  | calc_seq | int |  |  |  | Compression Calculation Sequence ORder
+  | calc_year | decimal(4,0) |  |  |  | Compression Calculation Year
+  | calc_start_freeze | decimal(24,2) |  |  |  | Compression Calculation Starting Freeze
+  | calc_adj_type | varchar(64) |  |  |  | Compression Calculation Adjustment Type
+  | calc_adj_amt | decimal(24,2) |  |  |  | Compression Calculation Adjustment Amount
+  | calc_running_total | decimal(24,2) |  |  |  | Compression Calculation Running Total
+  | calc_taxable | bigint |  |  |  | Compression Calculation Taxable Value
+  | calc_mcr_cur | decimal(5,4) |  |  |  | Compression Calculation Current Mean Compression Ratio
+  | calc_mcr_next | decimal(5,4) |  |  |  | Compression Calculation Next Mean Compression Ratio
+  | calc_compression_amt | decimal(24,2) |  |  |  | Compression Calculation Compression Amount
+  | prop_val_yr | decimal(4,0) |  |  |  | Property Year
+
+===== https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/FeatureServer/layers?f=json
+ status 200 application/json; charset=UTF-8 None
+  first bytes: b'{"layers":[{"currentVersion":11.2,"cimVersion":"3.2.0","id":0,"name":"DBO.Parcels","type":"Feature Layer","parentLayer":null,"defaultVisibility":true,"minScale":0,"maxScale":0,"canScaleSymbols":false,"geometryType":"esriGeometryPolygon","description":"","copyrightText":"","editFieldsInfo":null,"ownershipBasedAccessControlForFeatures":null,"syncCanReturnChanges":false,"relationships":[],"isDataVersioned":false,"isDataArchived":false,"infoInEstimates":["extent","count"],"isDataBranchVersioned":false,"isDataReplicaTracked":false,"isCoGoEnabled":false,"supportsRollbackOnFailureParameter":true,"archivingInfo":{"supportsQueryWithHistoricMoment":false,"startArchivingMoment":-1},"supportsStatistics":true,"supportsExceedsLimitStatistics":true,"supportsAdvancedQueries":true,"supportsValidateSQL":true,"supportsCoordinatesQuantization":true,"supportsQuantizationEditMode":true,"supportsCalculate":true,"supportsASyncCalculate":true,"supportsDatumTransformation":true,"advancedQueryCapabilities":{"supportsPagination":true,"supportsTrueCurve":true,"supportsQueryWithDistance":true,"supportsReturningQueryExtent":true,"supportsStatistics":true,"supportsPercentileStatistics":true,"supportsHavingClause":true,"supportsOrderBy":true,"supportsDistinct":true,"supportsCountDistinct":true,"supportsAdvancedQueryRelated":true,"supportsQueryRelatedPagination":true,"supportsCurrentUserQueries":true,"supportsQueryWithResultType":true,"supportsReturningGeometryCentroid":true,"supportsSqlExpression":true,"supp'
+  parcel-like services: []
+  layers: [(0, 'DBO.Parcels')]
