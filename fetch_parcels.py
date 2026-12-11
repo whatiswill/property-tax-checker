@@ -1938,12 +1938,12 @@ COOK_YEAR = 2026
 COOK_HOUSE = {"202", "203", "204", "205", "206", "207", "208", "209", "210", "234", "278", "295"}
 
 
-def socrata_rows(dataset: str, select: str, where: str, page: int = 25000):
-    """Every row of a Cook County open-data table that matches, wanted columns only, paged by row id."""
+def socrata_rows(dataset: str, select: str, where: str, page: int = 25000, base: str = COOK):
+    """Every row of a Socrata open-data table that matches, wanted columns only, paged by row id."""
     after = ""
     while True:
         cond = f"({where}) AND :id > '{after}'" if after else where
-        rows = get_json(COOK + dataset + ".json", {"$select": ":id," + select, "$where": cond, "$order": ":id",
+        rows = get_json(base + dataset + ".json", {"$select": ":id," + select, "$where": cond, "$order": ":id",
                                                    "$limit": page}, tries=6, timeout=600)
         if not rows:
             return
@@ -2468,6 +2468,51 @@ def fetch_collin_tx(out: Path) -> int:
 
 
 STANDALONE["Collin TX"] = fetch_collin_tx
+
+
+WCAD = "https://data.wcad.org/resource/"
+
+
+def geo_center(geom) -> tuple[float, float] | None:
+    """Middle of a GeoJSON outline's points (rough, like center())."""
+    pts = []
+    def walk(c):
+        if c and isinstance(c[0], (int, float)):
+            pts.append(c)
+        else:
+            for x in c or []:
+                walk(x)
+    walk((geom or {}).get("coordinates"))
+    if not pts:
+        return None
+    return round(sum(p[0] for p in pts) / len(pts), 6), round(sum(p[1] for p in pts) / len(pts), 6)
+
+
+def fetch_williamson_tx(out: Path) -> int:
+    """Williamson's district publishes its parcel map (home size, year built, address, outline) and its property
+    export (market value) on its open-data site."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    vals = {}
+    for r in socrata_rows("ij43-xknu", "propertyid,marketvalue,situsstreetnumber,situsstreetname,situsstreetsuffix,"
+                          "situscity,situszip", "marketvalue > 0", base=WCAD):
+        vals[str(r.get("propertyid") or "")] = r
+    print(f"  Williamson: {len(vals)} values, sample {list(vals.values())[:1]}")
+    rows = []
+    for r in socrata_rows("an3x-cnmw", "propertyid,usecd,resflrarea,resyrblt,geometry", "resflrarea > 0", page=5000,
+                          base=WCAD):
+        v = vals.get(str(r.get("propertyid") or ""))
+        if not v or str(r.get("usecd") or "").upper() != "RES":
+            continue
+        street = " ".join(str(v.get(k) or "").strip() for k in ("situsstreetname", "situsstreetsuffix") if v.get(k))
+        row = tx_row("Williamson", r["propertyid"], tx_address(v.get("situsstreetnumber"), street), v.get("situscity"),
+                     v.get("situszip"), "single family", v.get("marketvalue"), r.get("resflrarea"), r.get("resyrblt"),
+                     geo_center(r.get("geometry")), year)
+        if row:
+            rows.append(row)
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Williamson TX"] = fetch_williamson_tx
 
 
 # Built but not published yet: left out of the weekly run until they are ready.
