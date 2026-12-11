@@ -21362,6 +21362,135 @@
    "source": "Shelby County Auditor"
   },
   {
+   "name": "Smith",
+   "slug": "smith-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Arp",
+     "file": "arp.json",
+     "homes": 843
+    },
+    {
+     "name": "Bullard",
+     "file": "bullard.json",
+     "homes": 3113
+    },
+    {
+     "name": "Flint",
+     "file": "flint.json",
+     "homes": 4663
+    },
+    {
+     "name": "Gladewater",
+     "file": "gladewater.json",
+     "homes": 209
+    },
+    {
+     "name": "Grand Saline",
+     "file": "grand-saline.json",
+     "homes": 13
+    },
+    {
+     "name": "Kilgore",
+     "file": "kilgore.json",
+     "homes": 40
+    },
+    {
+     "name": "Lindale",
+     "file": "lindale.json",
+     "homes": 6523
+    },
+    {
+     "name": "Mineola",
+     "file": "mineola.json",
+     "homes": 138
+    },
+    {
+     "name": "Overton",
+     "file": "overton.json",
+     "homes": 106
+    },
+    {
+     "name": "Troup",
+     "file": "troup.json",
+     "homes": 1281
+    },
+    {
+     "name": "Tyler",
+     "file": "tyler.json",
+     "homes": 205
+    },
+    {
+     "name": "Tyler (75701)",
+     "file": "tyler-75701.json",
+     "homes": 10848
+    },
+    {
+     "name": "Tyler (75702)",
+     "file": "tyler-75702.json",
+     "homes": 7101
+    },
+    {
+     "name": "Tyler (75703)",
+     "file": "tyler-75703.json",
+     "homes": 11595
+    },
+    {
+     "name": "Tyler (75704)",
+     "file": "tyler-75704.json",
+     "homes": 2050
+    },
+    {
+     "name": "Tyler (75705)",
+     "file": "tyler-75705.json",
+     "homes": 511
+    },
+    {
+     "name": "Tyler (75706)",
+     "file": "tyler-75706.json",
+     "homes": 1743
+    },
+    {
+     "name": "Tyler (75707)",
+     "file": "tyler-75707.json",
+     "homes": 4529
+    },
+    {
+     "name": "Tyler (75708)",
+     "file": "tyler-75708.json",
+     "homes": 1085
+    },
+    {
+     "name": "Tyler (75709)",
+     "file": "tyler-75709.json",
+     "homes": 1423
+    },
+    {
+     "name": "Van",
+     "file": "van.json",
+     "homes": 11
+    },
+    {
+     "name": "Whitehouse",
+     "file": "whitehouse.json",
+     "homes": 4134
+    },
+    {
+     "name": "Winona",
+     "file": "winona.json",
+     "homes": 852
+    }
+   ],
+   "homes": 63060,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Smith Central Appraisal District"
+  },
+  {
    "name": "St. Johns",
    "slug": "st.-johns-fl",
    "state": "FL",
