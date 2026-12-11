@@ -2428,6 +2428,49 @@ def fetch_tarrant_tx(out: Path) -> int:
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx})
 
 
+COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
+COLLIN_FIELDS = ["PROP_ID", "situs_num", "situs_stre", "situs_st_1", "situs_st_2", "situs_city", "situs_zip", "situs_disp",
+                 "living_are", "yr_blt", "state_cd", "prop_type_", "cert_val_y", "cert_marke", "curr_val_y", "curr_marke"]
+
+
+def collin_rows(records, centers) -> list[dict]:
+    from collections import Counter
+    rows, states = [], Counter()
+    for r in records:
+        st = str(r.get("state_cd") or "").strip().upper()
+        states[st] += 1
+        if not st.startswith("A") or st == "A2":
+            continue
+        pid = str(r.get("PROP_ID") or "").strip().split(".")[0]
+        street = " ".join(str(r.get(k) or "").strip() for k in ("situs_stre", "situs_st_1", "situs_st_2") if str(r.get(k) or "").strip())
+        value, vy = (r.get("cert_marke"), r.get("cert_val_y")) if dollars(r.get("cert_marke")) else (r.get("curr_marke"), r.get("curr_val_y"))
+        kind = "condo" if "CONDO" in str(r.get("situs_disp") or "").upper() or st == "A4" else "single family"
+        row = tx_row("Collin", pid, tx_address(str(r.get("situs_num") or "").split(".")[0], street), r.get("situs_city"),
+                     r.get("situs_zip"), kind, value, r.get("living_are"), r.get("yr_blt"), centers.get(pid), dollars(vy) or None)
+        if row:
+            rows.append(row)
+    print(f"  Collin state codes: {states.most_common(15)}")
+    return split_big_cities(rows)
+
+
+def fetch_collin_tx(out: Path) -> int:
+    import io
+    import shapefile
+    z = open_zip(COLLIN)
+    dbf = next(n for n in z.namelist() if n.lower().endswith(".dbf"))
+    centers = shp_centers(z, dbf, "PROP_ID")
+    centers = {k.split(".")[0]: v for k, v in centers.items()}
+    with z.open(dbf) as f:
+        reader = shapefile.Reader(dbf=io.BytesIO(f.read()), encoding="latin-1")
+        have = {x[0] for x in reader.fields[1:]}
+        records = [rec.as_dict() for rec in reader.iterRecords(fields=[c for c in COLLIN_FIELDS if c in have])]
+    print(f"  Collin: {len(records)} parcels, {len(centers)} map points, sample {records[1000:1001]}")
+    return write_rows(out, collin_rows(records, centers))
+
+
+STANDALONE["Collin TX"] = fetch_collin_tx
+
+
 # Built but not published yet: left out of the weekly run until they are ready.
 PAUSED: set[str] = set(SHARED_DOWNLOADS)  # their full-export downloads fail (server error) or lack addresses
 
