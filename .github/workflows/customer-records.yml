@@ -1,0 +1,26 @@
+name: customer-records
+# Daily: copy paid packet purchases from Stripe, and gather the site's "home checked" notes, into the private R2
+# bucket (activity/purchases.parquet, activity/lookups.parquet). Public repo: the log shows counts only.
+on:
+  schedule:
+    - cron: "23 11 * * *"   # about 5-6 AM Central
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: customer-records
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      STRIPE_READ_KEY: ${{ secrets.STRIPE_READ_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q duckdb
+      - run: python archive/customers.py --work "$RUNNER_TEMP/customers" --upload

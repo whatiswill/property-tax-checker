@@ -1,0 +1,520 @@
+"""Full-record property archive: keep everything each public source publishes, not just what the checker needs.
+
+The checker's importers in fetch_parcels.py read only about ten columns of houses and condos. This script runs
+the same importers with a recorder switched on, so every file they download is kept whole, and every map layer
+they query is downloaded again with ALL columns, ALL property types and the parcel outline. The results go to a
+private Cloudflare R2 bucket, never to the git repo or the website:
+
+    raw/<sha256>.<ext>                         each downloaded file, stored once however often it is seen
+    tables/<source>/<hash>.parquet             each map layer / open-data table, stored again only when it changed
+    manifests/<YYYY-MM-DD>/<group>.json        what each run saw: source URL, rows, columns, bytes, storage key
+
+The records can include owner names. That is allowed for this private archive only (Will, Dec 11 2026). This
+repo is public, so this script never prints a record's contents: logs show counts, column names and sizes only.
+
+    python archive/archive.py --list                      # the groups a full run is split into
+    python archive/archive.py --group "Franklin OH" --work /tmp/arch [--upload]
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import gzip
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import fetch_parcels as fp  # noqa: E402
+
+_real_urlopen = urllib.request.urlopen
+
+# Statewide layers are far too big to download once per county, so each gets its own jobs, split by object id.
+# Every per-county importer that queries one of them is skipped by the recorder. (Florida's statewide layer is left
+# out: it times out under full downloads, and each Florida county's own tax-roll and parcel-map files, which the
+# importers download whole, hold the same records and outlines.)
+BIG_LAYERS = {
+    fp.SERVICE: ("MN", 6),
+    fp.OHIO_PARCELS: ("OH", 8),
+}
+# Layers never downloaded whole (see above): the importers' own file downloads already hold the same records.
+IGNORE_LAYERS = {getattr(fp, "FL_LAYER", "")}
+# Reference layers that are not property records (census place outlines used to name towns).
+SKIP_HOSTS = {"tigerweb.geo.census.gov"}
+SMALL = 1 << 20  # text responses under 1 MB (folder listings, web pages) are not worth keeping
+
+
+def state_of(group: str) -> str:
+    m = re.search(r"\b([A-Z]{2})$", group)
+    return m.group(1) if m else "MN"
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:80]
+
+
+def layer_base(url: str) -> str | None:
+    """The layer URL behind an ArcGIS request (…/MapServer/3/query?… -> …/MapServer/3), else None."""
+    path = url.split("?", 1)[0]
+    m = re.match(r"(.*/(?:MapServer|FeatureServer)/\d+)(?:/query)?/?$", path, re.I)
+    return m.group(1) if m else None
+
+
+def socrata_id(url: str) -> tuple[str, str] | None:
+    u = urllib.parse.urlparse(url)
+    m = re.match(r"/resource/([a-z0-9]{4}-[a-z0-9]{4})(\.json|\.csv)?$", u.path)
+    return (u.netloc, m.group(1)) if m else None
+
+
+class Recorder:
+    """Stands in for urllib.request.urlopen while an importer runs. Map layer and open-data queries pass through
+    and are noted; any other download is streamed to disk, kept, and handed back to the importer as a file."""
+
+    def __init__(self, folder: Path):
+        self.folder = folder
+        folder.mkdir(parents=True, exist_ok=True)
+        self.layers: dict[str, None] = {}
+        self.socrata: dict[tuple[str, str], None] = {}
+        self.files: list[dict] = []
+
+    def __call__(self, req, *args, **kwargs):
+        url = req.full_url if isinstance(req, urllib.request.Request) else str(req)
+        host = urllib.parse.urlparse(url).netloc
+        base = layer_base(url)
+        if base or host in SKIP_HOSTS:
+            if base and host not in SKIP_HOSTS and base not in BIG_LAYERS and base not in IGNORE_LAYERS:
+                self.layers.setdefault(base)
+            return _real_urlopen(req, *args, **kwargs)
+        if socrata_id(url):
+            self.socrata.setdefault(socrata_id(url))
+            return _real_urlopen(req, *args, **kwargs)
+        r = _real_urlopen(req, *args, **kwargs)
+        kind = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        name = Path(urllib.parse.urlparse(url).path).name or "download"
+        dest = self.folder / f"{len(self.files):04d}-{slug(name)[:60] or 'file'}{Path(name).suffix.lower()[:8]}"
+        with r, open(dest, "wb") as f:
+            shutil.copyfileobj(r, f, 1 << 20)
+        size = dest.stat().st_size
+        if size >= SMALL or not (kind.startswith("text/") or kind in ("application/json", "application/xml")):
+            self.files.append({"url": url, "path": str(dest), "bytes": size, "type": kind})
+        return open(dest, "rb")
+
+
+# ---- downloading a whole map layer -------------------------------------------------------------------------
+
+def layer_windows(url: str, oid: str, page: int) -> list[tuple[int, int]]:
+    """Object-id ranges of about `page` records each that together cover the whole layer. Uses the exact id list
+    when the server returns all of it; some servers cap that list (Florida's stops at 1,000,000), so then the id
+    span from the layer's lowest to highest id is cut into equal windows instead."""
+    count = fp.get_json(url + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count") or 0
+    try:
+        ids = sorted(fp.get_json(url + "/query", {"where": "1=1", "returnIdsOnly": "true", "f": "json"}).get("objectIds") or [])
+    except Exception:  # noqa: BLE001 - some servers refuse a very long id list
+        ids = []
+    if ids and len(ids) >= count:
+        return [(ids[i], ids[min(i + page, len(ids)) - 1]) for i in range(0, len(ids), page)]
+    stats = fp.get_json(url + "/query", {"where": "1=1", "f": "json", "outStatistics": json.dumps([
+        {"statisticType": "min", "onStatisticField": oid, "outStatisticFieldName": "lo"},
+        {"statisticType": "max", "onStatisticField": oid, "outStatisticFieldName": "hi"}])})
+    a = stats["features"][0]["attributes"]
+    lo, hi = int(a.get("lo") or a.get("LO")), int(a.get("hi") or a.get("HI"))
+    return [(x, min(x + page - 1, hi)) for x in range(lo, hi + 1, page)]
+
+
+def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
+    """Every column of every record (one slice of `parts` if split), with the outline in lon/lat, as gzipped
+    JSON lines. Returns a summary without any record contents."""
+    meta = fp.get_json(url, {"f": "json"})
+    oid = meta.get("objectIdField") or next(
+        (f["name"] for f in meta.get("fields", []) if f.get("type") == "esriFieldTypeOID"), "OBJECTID")
+    has_geom = bool(meta.get("geometryType"))
+    page = max(100, min(1000, meta.get("maxRecordCount") or 1000))
+    windows = layer_windows(url, oid, page)
+    if parts > 1:
+        size = -(-len(windows) // parts)
+        windows = windows[part * size:(part + 1) * size]
+    n = skipped = 0
+    columns: dict[str, None] = {}
+    todo = list(reversed(windows))
+    with gzip.open(dest, "wt", compresslevel=6) as fh:
+        while todo:
+            lo, hi = todo.pop()
+            params = {"where": f"{oid} >= {lo} AND {oid} <= {hi}", "outFields": "*",
+                      "returnGeometry": "true" if has_geom else "false", "f": "json"}
+            if has_geom:
+                params.update({"outSR": 4326, "geometryPrecision": 6, "maxAllowableOffset": 0.00001})  # ~1 m
+            try:
+                # two tries, then split: a window that times out twice is usually just too heavy
+                data = fp.get_json(url + "/query", params, tries=2 if hi - lo >= 20 else 4)
+                if data.get("exceededTransferLimit") and hi - lo >= 20:
+                    raise OverflowError
+            except Exception as e:  # noqa: BLE001
+                if hi - lo >= 20:   # too much at once (big outlines, server limit): split the window and retry
+                    mid = (lo + hi) // 2
+                    todo += [(mid + 1, hi), (lo, mid)]
+                    continue
+                skipped += hi - lo + 1   # a handful of ids the server will not serve: note it and carry on
+                print(f"    skipped ids {lo}-{hi}: {type(e).__name__}")
+                continue
+            for f in data.get("features", []):
+                rec = dict(f.get("attributes") or {})
+                columns.update(dict.fromkeys(rec))
+                g = f.get("geometry")
+                if g:
+                    pt = fp.center(g)
+                    if pt:
+                        rec["_lon"], rec["_lat"] = pt
+                    rec["_geometry"] = json.dumps(g, separators=(",", ":"))
+                fh.write(json.dumps(rec, separators=(",", ":"), default=str) + "\n")
+                n += 1
+    return {"rows": n, "columns": list(columns), "layer_name": meta.get("name"),
+            "copyright": (meta.get("copyrightText") or "")[:500], "windows": len(windows),
+            "skipped_id_span": skipped}
+
+
+def dump_socrata(host: str, dataset: str, dest: Path) -> dict:
+    url = f"https://{host}/api/views/{dataset}/rows.csv?accessType=DOWNLOAD"
+    with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=7200) as r, open(dest, "wb") as f:
+        shutil.copyfileobj(r, f, 1 << 20)
+    return {"url": url}
+
+
+# ---- tables -----------------------------------------------------------------------------------------------
+
+def to_parquet(src: Path, dest: Path, kind: str) -> dict | None:
+    """Turn JSON lines or a CSV into a compressed Parquet table (a format any database or spreadsheet tool opens)."""
+    import duckdb
+    reader = {"json": "read_json('{p}', format='newline_delimited', sample_size=-1, union_by_name=true{x})",
+              "csv": "read_csv('{p}', sample_size=-1, ignore_errors=true{x})"}[kind]
+    p = str(src).replace("'", "''")
+    for extra in ("", ", all_varchar=true") if kind == "csv" else ("", ", maximum_depth=1"):
+        try:
+            con = duckdb.connect()
+            con.execute("SET memory_limit='5GB'; SET threads=1")   # one thread: same input gives the same bytes
+            con.execute(f"COPY (SELECT * FROM {reader.format(p=p, x=extra)}) TO '{dest}' (FORMAT parquet, COMPRESSION zstd)")
+            rows = con.execute(f"SELECT count(*) FROM '{dest}'").fetchone()[0]
+            cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM '{dest}'").fetchall()]
+            con.close()
+            return {"rows": rows, "columns": cols, "bytes": dest.stat().st_size}
+        except Exception as e:  # noqa: BLE001 - try the looser reading, then give up on the table (raw file is kept)
+            print(f"    table conversion ({extra or 'typed'}) failed: {type(e).__name__}")
+    return None
+
+
+def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
+    """CSV / delimited text members of a downloaded zip, extracted for conversion."""
+    import zipfile
+    out = []
+    try:
+        with zipfile.ZipFile(path) as z:
+            for info in z.infolist():
+                if re.search(r"\.(csv|txt)$", info.filename, re.I) and info.file_size > 10_000:
+                    target = work / f"{path.stem}-{slug(info.filename)}.csv"
+                    with z.open(info) as s, open(target, "wb") as d:
+                        shutil.copyfileobj(s, d, 1 << 20)
+                    out.append((info.filename, target))
+    except zipfile.BadZipFile:
+        pass
+    return out
+
+
+# ---- storage ----------------------------------------------------------------------------------------------
+
+class Store:
+    """Cloudflare R2 through its S3-compatible API (the aws command line tool). Without keys it only measures."""
+
+    def __init__(self, upload: bool):
+        self.bucket = os.environ.get("R2_BUCKET") or "property-archive"
+        account = os.environ.get("R2_ACCOUNT_ID", "")
+        self.endpoint = f"https://{account}.r2.cloudflarestorage.com"
+        self.live = upload and account and os.environ.get("AWS_ACCESS_KEY_ID")
+        self.bytes = 0
+
+    def _aws(self, *args, check=True):
+        return subprocess.run(["aws", "--endpoint-url", self.endpoint, "--region", "auto", *args],
+                              capture_output=True, text=True, check=check)
+
+    def has(self, key: str) -> bool:
+        return self.live and self._aws("s3api", "head-object", "--bucket", self.bucket, "--key", key, check=False).returncode == 0
+
+    def put(self, path: Path, key: str) -> None:
+        self.bytes += path.stat().st_size
+        if self.live:
+            for i in range(4):
+                if self._aws("s3", "cp", "--only-show-errors", str(path), f"s3://{self.bucket}/{key}", check=False).returncode == 0:
+                    return
+                time.sleep(10 * (i + 1))
+            raise RuntimeError(f"upload failed: {key}")
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+
+# ---- reference layers: public facts about the area around each address -----------------------------------
+# Census block groups (about 600-3,000 people each) with American Community Survey figures, plus school
+# district outlines. A parcel's _lon/_lat falls inside exactly one block group and one district, so these join to
+# every record later (DuckDB spatial or any GIS tool). Area-level statistics only, nothing about any one person.
+STATE_FIPS = {"MN": "27", "OH": "39", "MA": "25", "CT": "09", "IL": "17", "TX": "48", "FL": "12"}
+ACS_VARS = {
+    "B01003_001E": "population", "B01002_001E": "median_age", "B11001_001E": "households",
+    "B25010_001E": "avg_household_size", "B19013_001E": "median_household_income",
+    "B19301_001E": "per_capita_income", "B17021_001E": "poverty_universe", "B17021_002E": "below_poverty",
+    "B23025_003E": "civilian_labor_force", "B23025_005E": "unemployed",
+    "B15003_001E": "adults_25_plus", "B15003_022E": "bachelors", "B15003_023E": "masters",
+    "B15003_024E": "professional_degree", "B15003_025E": "doctorate",
+    "B25001_001E": "housing_units", "B25002_003E": "vacant_units", "B25003_002E": "owner_occupied",
+    "B25003_003E": "renter_occupied", "B25077_001E": "median_home_value", "B25064_001E": "median_gross_rent",
+    "B25071_001E": "median_rent_pct_income", "B25088_002E": "median_owner_cost_with_mortgage",
+    "B25088_003E": "median_owner_cost_no_mortgage", "B25035_001E": "median_year_built",
+    "B25018_001E": "median_rooms", "B25024_002E": "units_1_detached", "B25024_003E": "units_1_attached",
+    "B25024_004E": "units_2", "B25024_005E": "units_3_4", "B25024_006E": "units_5_9", "B25024_007E": "units_10_19",
+    "B25024_008E": "units_20_49", "B25024_009E": "units_50_plus", "B25024_010E": "units_mobile_home",
+    "B25038_001E": "occupied_units_by_move_in", "B07003_004E": "same_house_1yr_ago",
+    "B08303_001E": "workers_commuting", "B08303_013E": "commute_90_plus_min", "B25044_003E": "owner_no_vehicle",
+}
+TIGER = "https://www2.census.gov/geo/tiger/TIGER{year}/{layer}/tl_{year}_{fips}_{suffix}.zip"
+TIGER_LAYERS = [("BG", "bg"), ("UNSD", "unsd"), ("ELSD", "elsd"), ("SCSD", "scsd"), ("TRACT", "tract")]
+
+
+def census_get(year: int, params: dict) -> list:
+    if os.environ.get("CENSUS_API_KEY"):
+        params = {**params, "key": os.environ["CENSUS_API_KEY"]}
+    url = f"https://api.census.gov/data/{year}/acs/acs5?" + urllib.parse.urlencode(params, safe=":*,")
+    with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=300) as r:
+        text = r.read().decode("utf8", "replace")
+    try:
+        return json.loads(text)
+    except ValueError:
+        raise RuntimeError("not JSON: " + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))[:300]) from None
+
+
+def acs_block_groups(st: str, dest: Path) -> dict:
+    """ACS 5-year figures for every block group in a state, newest year the Census API has."""
+    import csv
+    fips = STATE_FIPS[st]
+    for year in (date.today().year - 1, date.today().year - 2, date.today().year - 3):
+        try:
+            counties = [r[-1] for r in census_get(year, {"get": "NAME", "for": "county:*", "in": f"state:{fips}"})[1:]]
+            break
+        except Exception as e:  # noqa: BLE001 - that year not released yet
+            body = e.read()[:300].decode("utf8", "replace") if hasattr(e, "read") else ""
+            print(f"  ACS {year}: {type(e).__name__} {str(e)[:200]} {body}")
+            continue
+    else:
+        raise RuntimeError("no ACS year answered")
+    names = list(ACS_VARS)
+    n = 0
+    with open(dest, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["geoid", "acs_year", "county_fips", *ACS_VARS.values()])
+        for co in counties:
+            rows = census_get(year, {"get": ",".join(names), "for": "block group:*",
+                                     "in": f"state:{fips} county:{co} tract:*"})
+            head = rows[0]
+            for r in rows[1:]:
+                d = dict(zip(head, r))
+                geoid = d["state"] + d["county"] + d["tract"] + d["block group"]
+                # the Census marks missing medians with large negative codes; blank them
+                w.writerow([geoid, year, d["county"], *[("" if (d[v] or "").startswith("-") else d[v]) for v in names]])
+                n += 1
+    return {"rows": n, "acs_year": year, "counties": len(counties)}
+
+
+def reference_group(st: str, work: Path, store: Store, entries: list, table) -> None:
+    for layer, suffix in TIGER_LAYERS:
+        for year in (date.today().year, date.today().year - 1):
+            url = TIGER.format(year=year, layer=layer, fips=STATE_FIPS[st], suffix=suffix)
+            dest = work / f"tl_{year}_{st}_{suffix}.zip"
+            try:
+                with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=600) as r, open(dest, "wb") as f:
+                    shutil.copyfileobj(r, f, 1 << 20)
+            except Exception:  # noqa: BLE001 - not every state has every district type, or the year is not out
+                dest.unlink(missing_ok=True)
+                continue
+            digest = sha256(dest)
+            key = f"raw/{digest}.zip"
+            fresh = not store.has(key)
+            if fresh:
+                store.put(dest, key)
+            entries.append({"source": f"Census TIGER {layer} {year} {st}", "url": url, "kind": "file", "key": key,
+                            "bytes": dest.stat().st_size, "sha256": digest, "new": fresh})
+            print(f"  TIGER {layer} {year}: {dest.stat().st_size / 1e6:.1f} MB")
+            dest.unlink()
+            break
+    dest = work / f"acs-bg-{st}.csv"
+    try:
+        info = acs_block_groups(st, dest)
+        table(f"Census ACS block groups {st}", "https://api.census.gov/data/acs/acs5", dest, "csv", info)
+    except Exception as e:  # noqa: BLE001 - keep the outlines even if the statistics fail
+        print(f"  ACS FAILED: {type(e).__name__} {str(e)[:200]}")
+    dest.unlink(missing_ok=True)
+
+
+# ---- groups -----------------------------------------------------------------------------------------------
+
+MN_LOCAL = "MN local sources"
+
+
+def groups() -> list[str]:
+    out = [f"layer {i + 1}/{parts} {st}" for url, (st, parts) in BIG_LAYERS.items() for i in range(parts)]
+    out.append(MN_LOCAL)
+    out += [f"reference {st}" for st in STATE_FIPS]
+    out += sorted(n for n in fp.STANDALONE if n not in ("Ramsey", "Goodhue"))
+    return out
+
+
+def run_importers(group: str, folder: Path) -> Recorder:
+    """Run the checker's own importer(s) for a group with the recorder on; their slim output is thrown away."""
+    rec = Recorder(folder / "files")
+    sink = folder / "slim.jsonl"
+    jobs = []
+    if group == MN_LOCAL:
+        jobs += [("Ramsey", lambda: fp.STANDALONE["Ramsey"](sink)), ("Goodhue", lambda: fp.STANDALONE["Goodhue"](sink))]
+        for county, srcs in fp.EXTRAS.items():
+            for src in srcs:
+                jobs.append((src["city"], lambda src=src: fp.fetch_extra(src, open(sink, "w"))))
+        jobs.append(("Becker", lambda: fp.fetch_becker(open(sink, "w"))))
+        for county, args in fp.COUNTY_LAYERS.items():
+            jobs.append((county, lambda args=args: fp.fetch_layer(open(sink, "w"), *args)))
+        jobs.append(("Stearns", lambda: fp.fetch_stearns(open(sink, "w"))))
+    else:
+        jobs.append((group, lambda: fp.STANDALONE[group](sink)))
+    urllib.request.urlopen = rec
+    try:
+        for name, job in jobs:
+            try:
+                job()
+                print(f"  importer {name}: ok")
+            except Exception as e:  # noqa: BLE001 - one source failing must not stop the rest
+                print(f"  importer {name}: FAILED {type(e).__name__}: {str(e)[:200]}")
+    finally:
+        urllib.request.urlopen = _real_urlopen
+        sink.unlink(missing_ok=True)
+    return rec
+
+
+def archive_group(group: str, work: Path, store: Store) -> dict:
+    today = date.today().isoformat()
+    work.mkdir(parents=True, exist_ok=True)
+    entries = []
+
+    def table(source_name: str, url: str, src: Path, kind: str, extra: dict) -> None:
+        pq = work / (src.name + ".parquet")
+        info = to_parquet(src, pq, kind)
+        entry = {"source": source_name, "url": url, "kind": "table", **extra}
+        if info:
+            # stored by content, so a month with no changes costs no extra space
+            digest = sha256(pq)
+            key = f"tables/{slug(source_name)}/{digest[:20]}.parquet"
+            fresh = not store.has(key)
+            if fresh:
+                store.put(pq, key)
+            entry.update(info, key=key, sha256=digest, new=fresh)
+            pq.unlink()
+        else:   # keep the gzipped original when it will not convert
+            key = f"tables/{slug(source_name)}/{today}{''.join(src.suffixes)}"
+            store.put(src, key)
+            entry.update(key=key, bytes=src.stat().st_size)
+        entries.append(entry)
+        print(f"  {source_name}: {entry.get('rows', '?')} rows, {len(entry.get('columns', []))} columns, "
+              f"{entry['bytes'] / 1e6:.1f} MB")
+
+    m = re.match(r"layer (\d+)/(\d+) ([A-Z]{2})$", group)
+    ref = re.match(r"reference ([A-Z]{2})$", group)
+    if ref:
+        reference_group(ref.group(1), work, store, entries, table)
+    elif m:
+        part, parts, st = int(m.group(1)) - 1, int(m.group(2)), m.group(3)
+        url = next(u for u, (s, p) in BIG_LAYERS.items() if s == st and p == parts)
+        dest = work / f"{st}-statewide-{part + 1}.jsonl.gz"
+        info = dump_layer(url, dest, part, parts)
+        table(f"{st} statewide parcels part {part + 1} of {parts}", url, dest, "json", info)
+        dest.unlink(missing_ok=True)
+    else:
+        rec = run_importers(group, work)
+        for url in rec.layers:
+            name = f"{group} {url.split('/rest/services/')[-1]}"
+            dest = work / f"{slug(name)}.jsonl.gz"
+            try:
+                info = dump_layer(url, dest)
+                table(name, url, dest, "json", info)
+            except Exception as e:  # noqa: BLE001
+                print(f"  layer FAILED {url}: {type(e).__name__}: {str(e)[:200]}")
+            dest.unlink(missing_ok=True)
+        for host, ds in rec.socrata:
+            dest = work / f"{slug(group)}-{ds}.csv"
+            try:
+                info = dump_socrata(host, ds, dest)
+                table(f"{group} {host} {ds}", info["url"], dest, "csv", {})
+            except Exception as e:  # noqa: BLE001
+                print(f"  open-data table FAILED {host}/{ds}: {type(e).__name__}")
+            dest.unlink(missing_ok=True)
+        for f in rec.files:
+            path = Path(f["path"])
+            digest = sha256(path)
+            key = f"raw/{digest}{path.suffix}"
+            fresh = not store.has(key)
+            if fresh:
+                store.put(path, key)
+            entries.append({"source": group, "url": f["url"], "kind": "file", "key": key, "bytes": f["bytes"],
+                            "sha256": digest, "new": fresh})
+            print(f"  file {Path(urllib.parse.urlparse(f['url']).path).name}: {f['bytes'] / 1e6:.1f} MB"
+                  f"{'' if fresh else ' (already stored)'}")
+            members = zip_tables(path, work) if path.suffix == ".zip" else (
+                [(path.name, path)] if path.suffix == ".csv" else [])
+            for member, csv in members:
+                table(f"{group} {member}", f["url"] + "#" + member, csv, "csv", {})
+                if csv != path:
+                    csv.unlink(missing_ok=True)
+            path.unlink(missing_ok=True)
+    manifest = {"group": group, "state": state_of(group), "date": today,
+                "uploaded": bool(store.live), "bytes": store.bytes, "entries": entries}
+    path = work / "manifest.json"
+    path.write_text(json.dumps(manifest, indent=1))
+    store.put(path, f"manifests/{today}/{slug(group)}.json")
+    return manifest
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--list", action="store_true", help="print the groups as a JSON list and stop")
+    ap.add_argument("--group")
+    ap.add_argument("--work", type=Path, default=Path("archive-work"))
+    ap.add_argument("--upload", action="store_true", help="send to R2 (needs R2_ACCOUNT_ID and AWS_* keys)")
+    args = ap.parse_args()
+    if args.list:
+        print(json.dumps(groups()))
+        return
+    store = Store(args.upload)
+    missing = [k for k in ("R2_ACCOUNT_ID", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_BUCKET", "CENSUS_API_KEY")
+               if not os.environ.get(k)]
+    print(f"{args.group}: {'uploading to R2' if store.live else 'measuring only (no R2 keys)'}; secrets not set: {missing or 'none'}")
+    result = archive_group(args.group, args.work, store)
+    print(f"{args.group}: {len(result['entries'])} items, {result['bytes'] / 1e6:.1f} MB")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as fh:
+            fh.write(f"### {args.group}\n\n| item | rows | columns | MB |\n|---|---|---|---|\n")
+            for e in result["entries"]:
+                fh.write(f"| {e['source'] if e['kind'] == 'table' else Path(urllib.parse.urlparse(e['url']).path).name} "
+                         f"| {e.get('rows', '')} | {len(e.get('columns', []))} | {e['bytes'] / 1e6:.1f} |\n")
+            fh.write(f"\n**Total {result['bytes'] / 1e6:.1f} MB**\n")
+
+
+if __name__ == "__main__":
+    main()
