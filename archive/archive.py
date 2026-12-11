@@ -257,6 +257,96 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+
+# ---- reference layers: public facts about the area around each address -----------------------------------
+# Census block groups (about 600-3,000 people each) with American Community Survey figures, plus school
+# district outlines. A parcel's _lon/_lat falls inside exactly one block group and one district, so these join to
+# every record later (DuckDB spatial or any GIS tool). Area-level statistics only, nothing about any one person.
+STATE_FIPS = {"MN": "27", "OH": "39", "MA": "25", "CT": "09", "IL": "17", "TX": "48", "FL": "12"}
+ACS_VARS = {
+    "B01003_001E": "population", "B01002_001E": "median_age", "B11001_001E": "households",
+    "B25010_001E": "avg_household_size", "B19013_001E": "median_household_income",
+    "B19301_001E": "per_capita_income", "B17021_001E": "poverty_universe", "B17021_002E": "below_poverty",
+    "B23025_003E": "civilian_labor_force", "B23025_005E": "unemployed",
+    "B15003_001E": "adults_25_plus", "B15003_022E": "bachelors", "B15003_023E": "masters",
+    "B15003_024E": "professional_degree", "B15003_025E": "doctorate",
+    "B25001_001E": "housing_units", "B25002_003E": "vacant_units", "B25003_002E": "owner_occupied",
+    "B25003_003E": "renter_occupied", "B25077_001E": "median_home_value", "B25064_001E": "median_gross_rent",
+    "B25071_001E": "median_rent_pct_income", "B25088_002E": "median_owner_cost_with_mortgage",
+    "B25088_003E": "median_owner_cost_no_mortgage", "B25035_001E": "median_year_built",
+    "B25018_001E": "median_rooms", "B25024_002E": "units_1_detached", "B25024_003E": "units_1_attached",
+    "B25024_004E": "units_2", "B25024_005E": "units_3_4", "B25024_006E": "units_5_9", "B25024_007E": "units_10_19",
+    "B25024_008E": "units_20_49", "B25024_009E": "units_50_plus", "B25024_010E": "units_mobile_home",
+    "B25038_001E": "occupied_units_by_move_in", "B07003_004E": "same_house_1yr_ago",
+    "B08303_001E": "workers_commuting", "B08303_013E": "commute_90_plus_min", "B25044_003E": "owner_no_vehicle",
+}
+TIGER = "https://www2.census.gov/geo/tiger/TIGER{year}/{layer}/tl_{year}_{fips}_{suffix}.zip"
+TIGER_LAYERS = [("BG", "bg"), ("UNSD", "unsd"), ("ELSD", "elsd"), ("SCSD", "scsd"), ("TRACT", "tract")]
+
+
+def census_get(year: int, params: dict) -> list:
+    url = f"https://api.census.gov/data/{year}/acs/acs5?" + urllib.parse.urlencode(params, safe=":*,")
+    with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=300) as r:
+        return json.load(r)
+
+
+def acs_block_groups(st: str, dest: Path) -> dict:
+    """ACS 5-year figures for every block group in a state, newest year the Census API has."""
+    import csv
+    fips = STATE_FIPS[st]
+    for year in (date.today().year - 1, date.today().year - 2, date.today().year - 3):
+        try:
+            counties = [r[-1] for r in census_get(year, {"get": "NAME", "for": "county:*", "in": f"state:{fips}"})[1:]]
+            break
+        except Exception:  # noqa: BLE001 - that year not released yet
+            continue
+    else:
+        raise RuntimeError("no ACS year answered")
+    names = list(ACS_VARS)
+    n = 0
+    with open(dest, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["geoid", "acs_year", "county_fips", *ACS_VARS.values()])
+        for co in counties:
+            rows = census_get(year, {"get": ",".join(names), "for": "block group:*",
+                                     "in": f"state:{fips} county:{co} tract:*"})
+            head = rows[0]
+            for r in rows[1:]:
+                d = dict(zip(head, r))
+                geoid = d["state"] + d["county"] + d["tract"] + d["block group"]
+                # the Census marks missing medians with large negative codes; blank them
+                w.writerow([geoid, year, d["county"], *[("" if (d[v] or "").startswith("-") else d[v]) for v in names]])
+                n += 1
+    return {"rows": n, "acs_year": year, "counties": len(counties)}
+
+
+def reference_group(st: str, work: Path, store: Store, entries: list, table) -> None:
+    for layer, suffix in TIGER_LAYERS:
+        for year in (date.today().year, date.today().year - 1):
+            url = TIGER.format(year=year, layer=layer, fips=STATE_FIPS[st], suffix=suffix)
+            dest = work / f"tl_{year}_{st}_{suffix}.zip"
+            try:
+                with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=600) as r, open(dest, "wb") as f:
+                    shutil.copyfileobj(r, f, 1 << 20)
+            except Exception:  # noqa: BLE001 - not every state has every district type, or the year is not out
+                dest.unlink(missing_ok=True)
+                continue
+            digest = sha256(dest)
+            key = f"raw/{digest}.zip"
+            fresh = not store.has(key)
+            if fresh:
+                store.put(dest, key)
+            entries.append({"source": f"Census TIGER {layer} {year} {st}", "url": url, "kind": "file", "key": key,
+                            "bytes": dest.stat().st_size, "sha256": digest, "new": fresh})
+            print(f"  TIGER {layer} {year}: {dest.stat().st_size / 1e6:.1f} MB")
+            dest.unlink()
+            break
+    dest = work / f"acs-bg-{st}.csv"
+    info = acs_block_groups(st, dest)
+    table(f"Census ACS block groups {st}", "https://api.census.gov/data/acs/acs5", dest, "csv", info)
+    dest.unlink(missing_ok=True)
+
+
 # ---- groups -----------------------------------------------------------------------------------------------
 
 MN_LOCAL = "MN local sources"
@@ -265,6 +355,7 @@ MN_LOCAL = "MN local sources"
 def groups() -> list[str]:
     out = [f"layer {i + 1}/{parts} {st}" for url, (st, parts) in BIG_LAYERS.items() for i in range(parts)]
     out.append(MN_LOCAL)
+    out += [f"reference {st}" for st in STATE_FIPS]
     out += sorted(n for n in fp.STANDALONE if n not in ("Ramsey", "Goodhue"))
     return out
 
@@ -322,7 +413,10 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
               f"{entry['bytes'] / 1e6:.1f} MB")
 
     m = re.match(r"layer (\d+)/(\d+) ([A-Z]{2})$", group)
-    if m:
+    ref = re.match(r"reference ([A-Z]{2})$", group)
+    if ref:
+        reference_group(ref.group(1), work, store, entries, table)
+    elif m:
         part, parts, st = int(m.group(1)) - 1, int(m.group(2)), m.group(3)
         url = next(u for u, (s, p) in BIG_LAYERS.items() if s == st and p == parts)
         dest = work / f"{st}-statewide-{part + 1}.jsonl.gz"
@@ -366,7 +460,7 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
                 if csv != path:
                     csv.unlink(missing_ok=True)
             path.unlink(missing_ok=True)
-    manifest = {"group": group, "state": state_of(group) if not m else m.group(3), "date": today,
+    manifest = {"group": group, "state": state_of(group), "date": today,
                 "uploaded": bool(store.live), "bytes": store.bytes, "entries": entries}
     path = work / "manifest.json"
     path.write_text(json.dumps(manifest, indent=1))
