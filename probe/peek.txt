@@ -1,5 +1,3 @@
-https://belltx-search.gsacorp.io/map
-https://services1.arcgis.com/1mtXwieMId59thmg/ArcGIS/rest/services/2019_Texas_Parcels_StratMap/FeatureServer?f=json
-https://gis.nri.tamu.edu/arcgis/rest/services/Hosted?f=json
-https://gis.nri.tamu.edu/arcgis/rest/services/Hosted/Brazos_Parcels/FeatureServer/0?f=json
-https://killeengis.killeentexas.gov/arcgis/rest/services?f=json
+https://gis.nri.tamu.edu/arcgis/rest/services/Hosted/cbsl_CountyParcels_2024/FeatureServer/0?f=json
+https://gis.nri.tamu.edu/arcgis/rest/services/Hosted/cbsl_CountyParcels_2024/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+https://gis.nri.tamu.edu/arcgis/rest/services/Hosted/cbsl_CountyParcels_2024/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=2&returnGeometry=false&f=json
