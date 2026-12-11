@@ -3225,13 +3225,31 @@ def fetch_bell_tx(out: Path) -> int:
     return write_rows(out, bis_rows("Bell", open_zip(roll), layer_points(BELL_PARCELS, "Bell"), year))
 
 
+GUADALUPE_PARCELS = "https://services9.arcgis.com/1l4hbpt78hjlsIcl/arcgis/rest/services/GuadalupeCADWebService/FeatureServer/0"
+
+
+def fetch_guadalupe_tx(out: Path) -> int:
+    """Guadalupe's district posts its certified PACS roll (newest supplement) on guadalupead.org/certified-appraisal-roll;
+    the map is its public GuadalupeCADWebService parcel layer (prop_id)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://guadalupead.org/certified-appraisal-roll/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = [u for u in re.findall(r'href="([^"]+\.zip)"', page)
+             if f"/{year}-GCO-" in u and "MINERAL" not in u.upper()]
+    supp = lambda u: int((re.findall(r"Supp\D*(\d+)", u, re.I) or ["0"])[-1])
+    roll = max(links, key=supp)
+    print("  Guadalupe roll:", roll)
+    return write_rows(out, pacs_rows("Guadalupe", open_zip(roll), layer_points(GUADALUPE_PARCELS, "Guadalupe"), year))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
                    "Gregg TX": fetch_gregg_tx, "Grayson TX": fetch_grayson_tx,
                    "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
                    "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
-                   "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx})
+                   "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx,
+                   "Guadalupe TX": fetch_guadalupe_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
