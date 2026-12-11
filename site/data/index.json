@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10",
+ "built": "2026-12-11",
  "fields": [
   "pin",
   "addr",
@@ -607,6 +607,89 @@
    "source": "Athens County Auditor"
   },
   {
+   "name": "Barnstable",
+   "slug": "barnstable-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Barnstable",
+     "file": "barnstable.json",
+     "homes": 21316,
+     "vy": 2025
+    },
+    {
+     "name": "Brewster",
+     "file": "brewster.json",
+     "homes": 7150,
+     "vy": 2026
+    },
+    {
+     "name": "Dennis",
+     "file": "dennis.json",
+     "homes": 13501,
+     "vy": 2025
+    },
+    {
+     "name": "Harwich",
+     "file": "harwich.json",
+     "homes": 9290,
+     "vy": 2025
+    },
+    {
+     "name": "Mashpee",
+     "file": "mashpee.json",
+     "homes": 10091,
+     "vy": 2026
+    },
+    {
+     "name": "Orleans",
+     "file": "orleans.json",
+     "homes": 3927,
+     "vy": 2026
+    },
+    {
+     "name": "Provincetown",
+     "file": "provincetown.json",
+     "homes": 3181,
+     "vy": 2025
+    },
+    {
+     "name": "Sandwich",
+     "file": "sandwich.json",
+     "homes": 8917,
+     "vy": 2025
+    },
+    {
+     "name": "Truro",
+     "file": "truro.json",
+     "homes": 2148,
+     "vy": 2026
+    },
+    {
+     "name": "Wellfleet",
+     "file": "wellfleet.json",
+     "homes": 3087,
+     "vy": 2026
+    },
+    {
+     "name": "Yarmouth",
+     "file": "yarmouth.json",
+     "homes": 14663,
+     "vy": 2025
+    }
+   ],
+   "homes": 98917,
+   "with_size": 0.983,
+   "with_sale": 0.536,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Bourne",
+    "Chatham",
+    "Eastham",
+    "Falmouth"
+   ]
+  },
+  {
    "name": "Becker",
    "slug": "becker",
    "state": "MN",
@@ -715,6 +798,334 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2027,
    "source": "Becker County"
+  },
+  {
+   "name": "Berkshire",
+   "slug": "berkshire-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Adams",
+     "file": "adams.json",
+     "homes": 2164,
+     "vy": 2025
+    },
+    {
+     "name": "Alford",
+     "file": "alford.json",
+     "homes": 298,
+     "vy": 2026
+    },
+    {
+     "name": "Becket",
+     "file": "becket.json",
+     "homes": 1670,
+     "vy": 2025
+    },
+    {
+     "name": "Cheshire",
+     "file": "cheshire.json",
+     "homes": 1126,
+     "vy": 2025
+    },
+    {
+     "name": "Clarksburg",
+     "file": "clarksburg.json",
+     "homes": 614,
+     "vy": 2024
+    },
+    {
+     "name": "Dalton",
+     "file": "dalton.json",
+     "homes": 2093,
+     "vy": 2025
+    },
+    {
+     "name": "Egremont",
+     "file": "egremont.json",
+     "homes": 733,
+     "vy": 2024
+    },
+    {
+     "name": "Florida",
+     "file": "florida.json",
+     "homes": 272,
+     "vy": 2024
+    },
+    {
+     "name": "Great Barrington",
+     "file": "great-barrington.json",
+     "homes": 2295,
+     "vy": 2026
+    },
+    {
+     "name": "Hancock",
+     "file": "hancock.json",
+     "homes": 631,
+     "vy": 2025
+    },
+    {
+     "name": "Hinsdale",
+     "file": "hinsdale.json",
+     "homes": 869,
+     "vy": 2025
+    },
+    {
+     "name": "Lanesborough",
+     "file": "lanesborough.json",
+     "homes": 1249,
+     "vy": 2025
+    },
+    {
+     "name": "Lee",
+     "file": "lee.json",
+     "homes": 1860,
+     "vy": 2025
+    },
+    {
+     "name": "Lenox",
+     "file": "lenox.json",
+     "homes": 2163,
+     "vy": 2025
+    },
+    {
+     "name": "Monterey",
+     "file": "monterey.json",
+     "homes": 721,
+     "vy": 2025
+    },
+    {
+     "name": "New Ashford",
+     "file": "new-ashford.json",
+     "homes": 91,
+     "vy": 2025
+    },
+    {
+     "name": "New Marlborough",
+     "file": "new-marlborough.json",
+     "homes": 846,
+     "vy": 2024
+    },
+    {
+     "name": "North Adams",
+     "file": "north-adams.json",
+     "homes": 2683,
+     "vy": 2024
+    },
+    {
+     "name": "Otis",
+     "file": "otis.json",
+     "homes": 1510,
+     "vy": 2024
+    },
+    {
+     "name": "Peru",
+     "file": "peru.json",
+     "homes": 341,
+     "vy": 2025
+    },
+    {
+     "name": "Pittsfield",
+     "file": "pittsfield.json",
+     "homes": 11578,
+     "vy": 2026
+    },
+    {
+     "name": "Richmond",
+     "file": "richmond.json",
+     "homes": 737,
+     "vy": 2025
+    },
+    {
+     "name": "Sandisfield",
+     "file": "sandisfield.json",
+     "homes": 537,
+     "vy": 2025
+    },
+    {
+     "name": "Savoy",
+     "file": "savoy.json",
+     "homes": 287,
+     "vy": 2024
+    },
+    {
+     "name": "Sheffield",
+     "file": "sheffield.json",
+     "homes": 1307,
+     "vy": 2025
+    },
+    {
+     "name": "Stockbridge",
+     "file": "stockbridge.json",
+     "homes": 1079,
+     "vy": 2025
+    },
+    {
+     "name": "Tyringham",
+     "file": "tyringham.json",
+     "homes": 225,
+     "vy": 2024
+    },
+    {
+     "name": "Washington",
+     "file": "washington.json",
+     "homes": 239,
+     "vy": 2025
+    },
+    {
+     "name": "West Stockbridge",
+     "file": "west-stockbridge.json",
+     "homes": 701,
+     "vy": 2025
+    },
+    {
+     "name": "Williamstown",
+     "file": "williamstown.json",
+     "homes": 2078,
+     "vy": 2025
+    },
+    {
+     "name": "Windsor",
+     "file": "windsor.json",
+     "homes": 448,
+     "vy": 2025
+    }
+   ],
+   "homes": 44176,
+   "with_size": 0.983,
+   "with_sale": 0.572,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Mount Washington"
+   ]
+  },
+  {
+   "name": "Bristol",
+   "slug": "bristol-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Acushnet",
+     "file": "acushnet.json",
+     "homes": 3426,
+     "vy": 2026
+    },
+    {
+     "name": "Attleboro",
+     "file": "attleboro.json",
+     "homes": 11340,
+     "vy": 2025
+    },
+    {
+     "name": "Berkley",
+     "file": "berkley.json",
+     "homes": 2113,
+     "vy": 2025
+    },
+    {
+     "name": "Dartmouth",
+     "file": "dartmouth.json",
+     "homes": 10348,
+     "vy": 2025
+    },
+    {
+     "name": "Easton",
+     "file": "easton.json",
+     "homes": 7288,
+     "vy": 2025
+    },
+    {
+     "name": "Fairhaven",
+     "file": "fairhaven.json",
+     "homes": 5644,
+     "vy": 2024
+    },
+    {
+     "name": "Fall River",
+     "file": "fall-river.json",
+     "homes": 11258,
+     "vy": 2025
+    },
+    {
+     "name": "Freetown",
+     "file": "freetown.json",
+     "homes": 2817,
+     "vy": 2025
+    },
+    {
+     "name": "Mansfield",
+     "file": "mansfield.json",
+     "homes": 6371,
+     "vy": 2025
+    },
+    {
+     "name": "New Bedford",
+     "file": "new-bedford.json",
+     "homes": 13663,
+     "vy": 2026
+    },
+    {
+     "name": "North Attleborough",
+     "file": "north-attleborough.json",
+     "homes": 8186,
+     "vy": 2026
+    },
+    {
+     "name": "Norton",
+     "file": "norton.json",
+     "homes": 5568,
+     "vy": 2025
+    },
+    {
+     "name": "Raynham",
+     "file": "raynham.json",
+     "homes": 4138,
+     "vy": 2025
+    },
+    {
+     "name": "Rehoboth",
+     "file": "rehoboth.json",
+     "homes": 4267,
+     "vy": 2026
+    },
+    {
+     "name": "Seekonk",
+     "file": "seekonk.json",
+     "homes": 5173,
+     "vy": 2026
+    },
+    {
+     "name": "Somerset",
+     "file": "somerset.json",
+     "homes": 6050,
+     "vy": 2026
+    },
+    {
+     "name": "Swansea",
+     "file": "swansea.json",
+     "homes": 6190,
+     "vy": 2025
+    },
+    {
+     "name": "Taunton",
+     "file": "taunton.json",
+     "homes": 13302,
+     "vy": 2025
+    },
+    {
+     "name": "Westport",
+     "file": "westport.json",
+     "homes": 5875,
+     "vy": 2025
+    }
+   ],
+   "homes": 133959,
+   "with_size": 0.993,
+   "with_sale": 0.598,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Dighton"
+   ]
   },
   {
    "name": "Brown",
@@ -2121,6 +2532,59 @@
    "size_note": "Delaware County values here are the county's proposed 2026 values until its final 2026 roll is posted. Check the number against the county's notice."
   },
   {
+   "name": "Dukes",
+   "slug": "dukes-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Aquinnah",
+     "file": "aquinnah.json",
+     "homes": 395,
+     "vy": 2024
+    },
+    {
+     "name": "Chilmark",
+     "file": "chilmark.json",
+     "homes": 1084,
+     "vy": 2025
+    },
+    {
+     "name": "Edgartown",
+     "file": "edgartown.json",
+     "homes": 3761,
+     "vy": 2026
+    },
+    {
+     "name": "Gosnold",
+     "file": "gosnold.json",
+     "homes": 65,
+     "vy": 2025
+    },
+    {
+     "name": "Oak Bluffs",
+     "file": "oak-bluffs.json",
+     "homes": 3392,
+     "vy": 2025
+    },
+    {
+     "name": "Tisbury",
+     "file": "tisbury.json",
+     "homes": 2258,
+     "vy": 2024
+    },
+    {
+     "name": "West Tisbury",
+     "file": "west-tisbury.json",
+     "homes": 1428,
+     "vy": 2026
+    }
+   ],
+   "homes": 12493,
+   "with_size": 0.991,
+   "with_sale": 0.479,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
+  },
+  {
    "name": "Erie",
    "slug": "erie-oh",
    "state": "OH",
@@ -2214,6 +2678,221 @@
    "pay_year": 2026,
    "carried_into": 2026,
    "source": "Erie County Auditor"
+  },
+  {
+   "name": "Essex",
+   "slug": "essex-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Amesbury",
+     "file": "amesbury.json",
+     "homes": 5124,
+     "vy": 2025
+    },
+    {
+     "name": "Andover",
+     "file": "andover.json",
+     "homes": 10668,
+     "vy": 2025
+    },
+    {
+     "name": "Beverly",
+     "file": "beverly.json",
+     "homes": 10045,
+     "vy": 2026
+    },
+    {
+     "name": "Boxford",
+     "file": "boxford.json",
+     "homes": 2698,
+     "vy": 2025
+    },
+    {
+     "name": "Danvers",
+     "file": "danvers.json",
+     "homes": 7824,
+     "vy": 2024
+    },
+    {
+     "name": "Essex",
+     "file": "essex.json",
+     "homes": 1007,
+     "vy": 2026
+    },
+    {
+     "name": "Georgetown",
+     "file": "georgetown.json",
+     "homes": 2572,
+     "vy": 2025
+    },
+    {
+     "name": "Gloucester",
+     "file": "gloucester.json",
+     "homes": 8259,
+     "vy": 2025
+    },
+    {
+     "name": "Groveland",
+     "file": "groveland.json",
+     "homes": 2047,
+     "vy": 2025
+    },
+    {
+     "name": "Hamilton",
+     "file": "hamilton.json",
+     "homes": 2408,
+     "vy": 2025
+    },
+    {
+     "name": "Haverhill",
+     "file": "haverhill.json",
+     "homes": 15877,
+     "vy": 2026
+    },
+    {
+     "name": "Ipswich",
+     "file": "ipswich.json",
+     "homes": 4577,
+     "vy": 2025
+    },
+    {
+     "name": "Lawrence",
+     "file": "lawrence.json",
+     "homes": 5490,
+     "vy": 2025
+    },
+    {
+     "name": "Lynn",
+     "file": "lynn.json",
+     "homes": 14595,
+     "vy": 2026
+    },
+    {
+     "name": "Lynnfield",
+     "file": "lynnfield.json",
+     "homes": 4006,
+     "vy": 2025
+    },
+    {
+     "name": "Manchester-By-The-Sea",
+     "file": "manchester-by-the-sea.json",
+     "homes": 1740,
+     "vy": 2026
+    },
+    {
+     "name": "Marblehead",
+     "file": "marblehead.json",
+     "homes": 6692,
+     "vy": 2026
+    },
+    {
+     "name": "Merrimac",
+     "file": "merrimac.json",
+     "homes": 1971,
+     "vy": 2025
+    },
+    {
+     "name": "Methuen",
+     "file": "methuen.json",
+     "homes": 13520,
+     "vy": 2024
+    },
+    {
+     "name": "Middleton",
+     "file": "middleton.json",
+     "homes": 3075,
+     "vy": 2025
+    },
+    {
+     "name": "Nahant",
+     "file": "nahant.json",
+     "homes": 1226,
+     "vy": 2026
+    },
+    {
+     "name": "Newbury",
+     "file": "newbury.json",
+     "homes": 2520,
+     "vy": 2025
+    },
+    {
+     "name": "Newburyport",
+     "file": "newburyport.json",
+     "homes": 6458,
+     "vy": 2025
+    },
+    {
+     "name": "North Andover",
+     "file": "north-andover.json",
+     "homes": 8464,
+     "vy": 2025
+    },
+    {
+     "name": "Peabody",
+     "file": "peabody.json",
+     "homes": 13302,
+     "vy": 2025
+    },
+    {
+     "name": "Rockport",
+     "file": "rockport.json",
+     "homes": 2792,
+     "vy": 2025
+    },
+    {
+     "name": "Rowley",
+     "file": "rowley.json",
+     "homes": 1972,
+     "vy": 2025
+    },
+    {
+     "name": "Salem",
+     "file": "salem.json",
+     "homes": 9349,
+     "vy": 2025
+    },
+    {
+     "name": "Salisbury",
+     "file": "salisbury.json",
+     "homes": 3175,
+     "vy": 2025
+    },
+    {
+     "name": "Saugus",
+     "file": "saugus.json",
+     "homes": 8075,
+     "vy": 2026
+    },
+    {
+     "name": "Swampscott",
+     "file": "swampscott.json",
+     "homes": 4519,
+     "vy": 2026
+    },
+    {
+     "name": "Topsfield",
+     "file": "topsfield.json",
+     "homes": 2010,
+     "vy": 2025
+    },
+    {
+     "name": "Wenham",
+     "file": "wenham.json",
+     "homes": 1181,
+     "vy": 2024
+    },
+    {
+     "name": "West Newbury",
+     "file": "west-newbury.json",
+     "homes": 1488,
+     "vy": 2025
+    }
+   ],
+   "homes": 193780,
+   "with_size": 0.984,
+   "with_sale": 0.642,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
   },
   {
    "name": "Fairfield",
@@ -2391,6 +3070,164 @@
    "pay_year": 2026,
    "carried_into": 2026,
    "source": "Fayette County Auditor"
+  },
+  {
+   "name": "Franklin",
+   "slug": "franklin-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Bernardston",
+     "file": "bernardston.json",
+     "homes": 722,
+     "vy": 2025
+    },
+    {
+     "name": "Buckland",
+     "file": "buckland.json",
+     "homes": 563,
+     "vy": 2025
+    },
+    {
+     "name": "Charlemont",
+     "file": "charlemont.json",
+     "homes": 389,
+     "vy": 2025
+    },
+    {
+     "name": "Colrain",
+     "file": "colrain.json",
+     "homes": 557,
+     "vy": 2025
+    },
+    {
+     "name": "Conway",
+     "file": "conway.json",
+     "homes": 571,
+     "vy": 2025
+    },
+    {
+     "name": "Deerfield",
+     "file": "deerfield.json",
+     "homes": 1611,
+     "vy": 2025
+    },
+    {
+     "name": "Erving",
+     "file": "erving.json",
+     "homes": 529,
+     "vy": 2025
+    },
+    {
+     "name": "Gill",
+     "file": "gill.json",
+     "homes": 467,
+     "vy": 2025
+    },
+    {
+     "name": "Greenfield",
+     "file": "greenfield.json",
+     "homes": 4253,
+     "vy": 2026
+    },
+    {
+     "name": "Hawley",
+     "file": "hawley.json",
+     "homes": 139,
+     "vy": 2025
+    },
+    {
+     "name": "Heath",
+     "file": "heath.json",
+     "homes": 315,
+     "vy": 2025
+    },
+    {
+     "name": "Leverett",
+     "file": "leverett.json",
+     "homes": 616,
+     "vy": 2025
+    },
+    {
+     "name": "Leyden",
+     "file": "leyden.json",
+     "homes": 251,
+     "vy": 2024
+    },
+    {
+     "name": "Monroe",
+     "file": "monroe.json",
+     "homes": 61,
+     "vy": 2024
+    },
+    {
+     "name": "Montague",
+     "file": "montague.json",
+     "homes": 2144,
+     "vy": 2025
+    },
+    {
+     "name": "New Salem",
+     "file": "new-salem.json",
+     "homes": 414,
+     "vy": 2026
+    },
+    {
+     "name": "Northfield",
+     "file": "northfield.json",
+     "homes": 1060,
+     "vy": 2024
+    },
+    {
+     "name": "Orange",
+     "file": "orange.json",
+     "homes": 2134,
+     "vy": 2026
+    },
+    {
+     "name": "Rowe",
+     "file": "rowe.json",
+     "homes": 191,
+     "vy": 2025
+    },
+    {
+     "name": "Shelburne",
+     "file": "shelburne.json",
+     "homes": 500,
+     "vy": 2025
+    },
+    {
+     "name": "Shutesbury",
+     "file": "shutesbury.json",
+     "homes": 734,
+     "vy": 2025
+    },
+    {
+     "name": "Sunderland",
+     "file": "sunderland.json",
+     "homes": 817,
+     "vy": 2025
+    },
+    {
+     "name": "Wendell",
+     "file": "wendell.json",
+     "homes": 328,
+     "vy": 2026
+    },
+    {
+     "name": "Whately",
+     "file": "whately.json",
+     "homes": 539,
+     "vy": 2025
+    }
+   ],
+   "homes": 20825,
+   "with_size": 0.956,
+   "with_sale": 0.585,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Ashfield"
+   ]
   },
   {
    "name": "Franklin",
@@ -3468,6 +4305,275 @@
    "with_sale": 0.666,
    "source": "Hamilton County Auditor",
    "size_note": "Hamilton County's public file can show last year's value until the county posts its 2026 update (expected in December). Check the number against your Value Change Notice."
+  },
+  {
+   "name": "Hampden",
+   "slug": "hampden-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Agawam",
+     "file": "agawam.json",
+     "homes": 9426,
+     "vy": 2025
+    },
+    {
+     "name": "Blandford",
+     "file": "blandford.json",
+     "homes": 485,
+     "vy": 2026
+    },
+    {
+     "name": "Brimfield",
+     "file": "brimfield.json",
+     "homes": 1284,
+     "vy": 2025
+    },
+    {
+     "name": "Chester",
+     "file": "chester.json",
+     "homes": 458,
+     "vy": 2026
+    },
+    {
+     "name": "Chicopee",
+     "file": "chicopee.json",
+     "homes": 13031,
+     "vy": 2025
+    },
+    {
+     "name": "East Longmeadow",
+     "file": "east-longmeadow.json",
+     "homes": 5736,
+     "vy": 2025
+    },
+    {
+     "name": "Granville",
+     "file": "granville.json",
+     "homes": 532,
+     "vy": 2024
+    },
+    {
+     "name": "Hampden",
+     "file": "hampden.json",
+     "homes": 1795,
+     "vy": 2025
+    },
+    {
+     "name": "Holland",
+     "file": "holland.json",
+     "homes": 1376,
+     "vy": 2025
+    },
+    {
+     "name": "Holyoke",
+     "file": "holyoke.json",
+     "homes": 5733,
+     "vy": 2025
+    },
+    {
+     "name": "Longmeadow",
+     "file": "longmeadow.json",
+     "homes": 5457,
+     "vy": 2025
+    },
+    {
+     "name": "Ludlow",
+     "file": "ludlow.json",
+     "homes": 6051,
+     "vy": 2025
+    },
+    {
+     "name": "Monson",
+     "file": "monson.json",
+     "homes": 2726,
+     "vy": 2025
+    },
+    {
+     "name": "Montgomery",
+     "file": "montgomery.json",
+     "homes": 322,
+     "vy": 2024
+    },
+    {
+     "name": "Palmer",
+     "file": "palmer.json",
+     "homes": 3410,
+     "vy": 2025
+    },
+    {
+     "name": "Russell",
+     "file": "russell.json",
+     "homes": 527,
+     "vy": 2025
+    },
+    {
+     "name": "Southwick",
+     "file": "southwick.json",
+     "homes": 3397,
+     "vy": 2024
+    },
+    {
+     "name": "Springfield",
+     "file": "springfield.json",
+     "homes": 28146,
+     "vy": 2025
+    },
+    {
+     "name": "Tolland",
+     "file": "tolland.json",
+     "homes": 459,
+     "vy": 2026
+    },
+    {
+     "name": "Wales",
+     "file": "wales.json",
+     "homes": 699,
+     "vy": 2024
+    },
+    {
+     "name": "Westfield",
+     "file": "westfield.json",
+     "homes": 9990,
+     "vy": 2024
+    },
+    {
+     "name": "Wilbraham",
+     "file": "wilbraham.json",
+     "homes": 5178,
+     "vy": 2025
+    }
+   ],
+   "homes": 107068,
+   "with_size": 0.992,
+   "with_sale": 0.69,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "West Springfield"
+   ]
+  },
+  {
+   "name": "Hampshire",
+   "slug": "hampshire-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Amherst",
+     "file": "amherst.json",
+     "homes": 5054,
+     "vy": 2025
+    },
+    {
+     "name": "Belchertown",
+     "file": "belchertown.json",
+     "homes": 4864,
+     "vy": 2025
+    },
+    {
+     "name": "Chesterfield",
+     "file": "chesterfield.json",
+     "homes": 507,
+     "vy": 2025
+    },
+    {
+     "name": "Cummington",
+     "file": "cummington.json",
+     "homes": 319,
+     "vy": 2025
+    },
+    {
+     "name": "Easthampton",
+     "file": "easthampton.json",
+     "homes": 4446,
+     "vy": 2025
+    },
+    {
+     "name": "Goshen",
+     "file": "goshen.json",
+     "homes": 512,
+     "vy": 2025
+    },
+    {
+     "name": "Granby",
+     "file": "granby.json",
+     "homes": 2168,
+     "vy": 2025
+    },
+    {
+     "name": "Hadley",
+     "file": "hadley.json",
+     "homes": 1714,
+     "vy": 2025
+    },
+    {
+     "name": "Hatfield",
+     "file": "hatfield.json",
+     "homes": 1058,
+     "vy": 2026
+    },
+    {
+     "name": "Huntington",
+     "file": "huntington.json",
+     "homes": 741,
+     "vy": 2025
+    },
+    {
+     "name": "Middlefield",
+     "file": "middlefield.json",
+     "homes": 175,
+     "vy": 2025
+    },
+    {
+     "name": "Northampton",
+     "file": "northampton.json",
+     "homes": 7044,
+     "vy": 2025
+    },
+    {
+     "name": "Plainfield",
+     "file": "plainfield.json",
+     "homes": 242,
+     "vy": 2024
+    },
+    {
+     "name": "South Hadley",
+     "file": "south-hadley.json",
+     "homes": 4970,
+     "vy": 2025
+    },
+    {
+     "name": "Southampton",
+     "file": "southampton.json",
+     "homes": 2285,
+     "vy": 2025
+    },
+    {
+     "name": "Ware",
+     "file": "ware.json",
+     "homes": 2606,
+     "vy": 2026
+    },
+    {
+     "name": "Williamsburg",
+     "file": "williamsburg.json",
+     "homes": 744,
+     "vy": 2025
+    },
+    {
+     "name": "Worthington",
+     "file": "worthington.json",
+     "homes": 476,
+     "vy": 2025
+    }
+   ],
+   "homes": 40367,
+   "with_size": 0.989,
+   "with_sale": 0.641,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Pelham",
+    "Westhampton"
+   ]
   },
   {
    "name": "Hennepin",
@@ -4786,6 +5892,313 @@
    "source": "Medina County Auditor"
   },
   {
+   "name": "Middlesex",
+   "slug": "middlesex-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Acton",
+     "file": "acton.json",
+     "homes": 7584,
+     "vy": 2025
+    },
+    {
+     "name": "Arlington",
+     "file": "arlington.json",
+     "homes": 12177,
+     "vy": 2025
+    },
+    {
+     "name": "Ashby",
+     "file": "ashby.json",
+     "homes": 1070,
+     "vy": 2026
+    },
+    {
+     "name": "Ashland",
+     "file": "ashland.json",
+     "homes": 5827,
+     "vy": 2025
+    },
+    {
+     "name": "Ayer",
+     "file": "ayer.json",
+     "homes": 2339,
+     "vy": 2026
+    },
+    {
+     "name": "Bedford",
+     "file": "bedford.json",
+     "homes": 4106,
+     "vy": 2024
+    },
+    {
+     "name": "Billerica",
+     "file": "billerica.json",
+     "homes": 12253,
+     "vy": 2025
+    },
+    {
+     "name": "Boxborough",
+     "file": "boxborough.json",
+     "homes": 2036,
+     "vy": 2026
+    },
+    {
+     "name": "Burlington",
+     "file": "burlington.json",
+     "homes": 7179,
+     "vy": 2025
+    },
+    {
+     "name": "Cambridge",
+     "file": "cambridge.json",
+     "homes": 19032,
+     "vy": 2026
+    },
+    {
+     "name": "Carlisle",
+     "file": "carlisle.json",
+     "homes": 1796,
+     "vy": 2025
+    },
+    {
+     "name": "Chelmsford",
+     "file": "chelmsford.json",
+     "homes": 11610,
+     "vy": 2025
+    },
+    {
+     "name": "Concord",
+     "file": "concord.json",
+     "homes": 5277,
+     "vy": 2025
+    },
+    {
+     "name": "Dracut",
+     "file": "dracut.json",
+     "homes": 10035,
+     "vy": 2024
+    },
+    {
+     "name": "Dunstable",
+     "file": "dunstable.json",
+     "homes": 1098,
+     "vy": 2025
+    },
+    {
+     "name": "Everett",
+     "file": "everett.json",
+     "homes": 4193,
+     "vy": 2025
+    },
+    {
+     "name": "Framingham",
+     "file": "framingham.json",
+     "homes": 14595,
+     "vy": 2024
+    },
+    {
+     "name": "Groton",
+     "file": "groton.json",
+     "homes": 3544,
+     "vy": 2025
+    },
+    {
+     "name": "Hopkinton",
+     "file": "hopkinton.json",
+     "homes": 5899,
+     "vy": 2024
+    },
+    {
+     "name": "Hudson",
+     "file": "hudson.json",
+     "homes": 5903,
+     "vy": 2025
+    },
+    {
+     "name": "Lexington",
+     "file": "lexington.json",
+     "homes": 10131,
+     "vy": 2025
+    },
+    {
+     "name": "Lincoln",
+     "file": "lincoln.json",
+     "homes": 1841,
+     "vy": 2026
+    },
+    {
+     "name": "Littleton",
+     "file": "littleton.json",
+     "homes": 3284,
+     "vy": 2025
+    },
+    {
+     "name": "Lowell",
+     "file": "lowell.json",
+     "homes": 17315,
+     "vy": 2025
+    },
+    {
+     "name": "Malden",
+     "file": "malden.json",
+     "homes": 7721,
+     "vy": 2025
+    },
+    {
+     "name": "Marlborough",
+     "file": "marlborough.json",
+     "homes": 9288,
+     "vy": 2024
+    },
+    {
+     "name": "Maynard",
+     "file": "maynard.json",
+     "homes": 3296,
+     "vy": 2025
+    },
+    {
+     "name": "Medford",
+     "file": "medford.json",
+     "homes": 11736,
+     "vy": 2025
+    },
+    {
+     "name": "Melrose",
+     "file": "melrose.json",
+     "homes": 7618,
+     "vy": 2025
+    },
+    {
+     "name": "Natick",
+     "file": "natick.json",
+     "homes": 10579,
+     "vy": 2026
+    },
+    {
+     "name": "Newton",
+     "file": "newton.json",
+     "homes": 22908,
+     "vy": 2025
+    },
+    {
+     "name": "North Reading",
+     "file": "north-reading.json",
+     "homes": 4684,
+     "vy": 2025
+    },
+    {
+     "name": "Pepperell",
+     "file": "pepperell.json",
+     "homes": 3447,
+     "vy": 2026
+    },
+    {
+     "name": "Reading",
+     "file": "reading.json",
+     "homes": 8210,
+     "vy": 2025
+    },
+    {
+     "name": "Sherborn",
+     "file": "sherborn.json",
+     "homes": 1430,
+     "vy": 2024
+    },
+    {
+     "name": "Shirley",
+     "file": "shirley.json",
+     "homes": 1828,
+     "vy": 2025
+    },
+    {
+     "name": "Somerville",
+     "file": "somerville.json",
+     "homes": 7848,
+     "vy": 2024
+    },
+    {
+     "name": "Stow",
+     "file": "stow.json",
+     "homes": 2411,
+     "vy": 2025
+    },
+    {
+     "name": "Sudbury",
+     "file": "sudbury.json",
+     "homes": 5989,
+     "vy": 2025
+    },
+    {
+     "name": "Tewksbury",
+     "file": "tewksbury.json",
+     "homes": 9976,
+     "vy": 2026
+    },
+    {
+     "name": "Townsend",
+     "file": "townsend.json",
+     "homes": 3095,
+     "vy": 2026
+    },
+    {
+     "name": "Tyngsborough",
+     "file": "tyngsborough.json",
+     "homes": 4142,
+     "vy": 2024
+    },
+    {
+     "name": "Wakefield",
+     "file": "wakefield.json",
+     "homes": 7771,
+     "vy": 2026
+    },
+    {
+     "name": "Waltham",
+     "file": "waltham.json",
+     "homes": 10035,
+     "vy": 2025
+    },
+    {
+     "name": "Watertown",
+     "file": "watertown.json",
+     "homes": 6932,
+     "vy": 2025
+    },
+    {
+     "name": "Westford",
+     "file": "westford.json",
+     "homes": 7921,
+     "vy": 2024
+    },
+    {
+     "name": "Weston",
+     "file": "weston.json",
+     "homes": 3592,
+     "vy": 2025
+    },
+    {
+     "name": "Winchester",
+     "file": "winchester.json",
+     "homes": 7161,
+     "vy": 2025
+    }
+   ],
+   "homes": 341816,
+   "with_size": 0.994,
+   "with_sale": 0.667,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Belmont",
+    "Holliston",
+    "Stoneham",
+    "Wayland",
+    "Wilmington",
+    "Woburn"
+   ]
+  },
+  {
    "name": "Muskingum",
    "slug": "muskingum-oh",
    "state": "OH",
@@ -4914,6 +6327,199 @@
    "pay_year": 2026,
    "carried_into": 2026,
    "source": "Muskingum County Auditor"
+  },
+  {
+   "name": "Nantucket",
+   "slug": "nantucket-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Nantucket",
+     "file": "nantucket.json",
+     "homes": 5920,
+     "vy": 2026
+    }
+   ],
+   "homes": 6174,
+   "with_size": 0.959,
+   "with_sale": 0.533,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
+  },
+  {
+   "name": "Norfolk",
+   "slug": "norfolk-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Avon",
+     "file": "avon.json",
+     "homes": 1343,
+     "vy": 2025
+    },
+    {
+     "name": "Bellingham",
+     "file": "bellingham.json",
+     "homes": 5734,
+     "vy": 2025
+    },
+    {
+     "name": "Braintree",
+     "file": "braintree.json",
+     "homes": 10905,
+     "vy": 2024
+    },
+    {
+     "name": "Brookline",
+     "file": "brookline.json",
+     "homes": 14943,
+     "vy": 2026
+    },
+    {
+     "name": "Canton",
+     "file": "canton.json",
+     "homes": 7218,
+     "vy": 2025
+    },
+    {
+     "name": "Cohasset",
+     "file": "cohasset.json",
+     "homes": 2617,
+     "vy": 2026
+    },
+    {
+     "name": "Dedham",
+     "file": "dedham.json",
+     "homes": 7299,
+     "vy": 2025
+    },
+    {
+     "name": "Dover",
+     "file": "dover.json",
+     "homes": 1920,
+     "vy": 2026
+    },
+    {
+     "name": "Foxborough",
+     "file": "foxborough.json",
+     "homes": 4978,
+     "vy": 2024
+    },
+    {
+     "name": "Franklin",
+     "file": "franklin.json",
+     "homes": 9666,
+     "vy": 2026
+    },
+    {
+     "name": "Medfield",
+     "file": "medfield.json",
+     "homes": 3893,
+     "vy": 2025
+    },
+    {
+     "name": "Medway",
+     "file": "medway.json",
+     "homes": 4177,
+     "vy": 2025
+    },
+    {
+     "name": "Millis",
+     "file": "millis.json",
+     "homes": 3070,
+     "vy": 2025
+    },
+    {
+     "name": "Milton",
+     "file": "milton.json",
+     "homes": 7604,
+     "vy": 2024
+    },
+    {
+     "name": "Needham",
+     "file": "needham.json",
+     "homes": 9264,
+     "vy": 2026
+    },
+    {
+     "name": "Norfolk",
+     "file": "norfolk.json",
+     "homes": 3587,
+     "vy": 2025
+    },
+    {
+     "name": "Norwood",
+     "file": "norwood.json",
+     "homes": 6591,
+     "vy": 2024
+    },
+    {
+     "name": "Plainville",
+     "file": "plainville.json",
+     "homes": 2434,
+     "vy": 2025
+    },
+    {
+     "name": "Quincy",
+     "file": "quincy.json",
+     "homes": 20480,
+     "vy": 2026
+    },
+    {
+     "name": "Randolph",
+     "file": "randolph.json",
+     "homes": 8676,
+     "vy": 2026
+    },
+    {
+     "name": "Sharon",
+     "file": "sharon.json",
+     "homes": 5746,
+     "vy": 2025
+    },
+    {
+     "name": "Stoughton",
+     "file": "stoughton.json",
+     "homes": 7919,
+     "vy": 2025
+    },
+    {
+     "name": "Walpole",
+     "file": "walpole.json",
+     "homes": 7744,
+     "vy": 2025
+    },
+    {
+     "name": "Wellesley",
+     "file": "wellesley.json",
+     "homes": 7966,
+     "vy": 2025
+    },
+    {
+     "name": "Westwood",
+     "file": "westwood.json",
+     "homes": 4711,
+     "vy": 2024
+    },
+    {
+     "name": "Weymouth",
+     "file": "weymouth.json",
+     "homes": 16561,
+     "vy": 2024
+    },
+    {
+     "name": "Wrentham",
+     "file": "wrentham.json",
+     "homes": 3926,
+     "vy": 2025
+    }
+   ],
+   "homes": 192237,
+   "with_size": 0.993,
+   "with_sale": 0.654,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Holbrook"
+   ]
   },
   {
    "name": "Ottawa",
@@ -5094,6 +6700,179 @@
    "year_basis": "Stated in the county's file.",
    "source": "Ottawa County Auditor",
    "carried_into": 2026
+  },
+  {
+   "name": "Plymouth",
+   "slug": "plymouth-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Abington",
+     "file": "abington.json",
+     "homes": 4586,
+     "vy": 2025
+    },
+    {
+     "name": "Bridgewater",
+     "file": "bridgewater.json",
+     "homes": 6561,
+     "vy": 2025
+    },
+    {
+     "name": "Brockton",
+     "file": "brockton.json",
+     "homes": 18897,
+     "vy": 2024
+    },
+    {
+     "name": "Carver",
+     "file": "carver.json",
+     "homes": 3242,
+     "vy": 2024
+    },
+    {
+     "name": "Duxbury",
+     "file": "duxbury.json",
+     "homes": 5288,
+     "vy": 2025
+    },
+    {
+     "name": "East Bridgewater",
+     "file": "east-bridgewater.json",
+     "homes": 4262,
+     "vy": 2025
+    },
+    {
+     "name": "Halifax",
+     "file": "halifax.json",
+     "homes": 2421,
+     "vy": 2025
+    },
+    {
+     "name": "Hanover",
+     "file": "hanover.json",
+     "homes": 4424,
+     "vy": 2024
+    },
+    {
+     "name": "Hanson",
+     "file": "hanson.json",
+     "homes": 3544,
+     "vy": 2025
+    },
+    {
+     "name": "Hingham",
+     "file": "hingham.json",
+     "homes": 7175,
+     "vy": 2026
+    },
+    {
+     "name": "Hull",
+     "file": "hull.json",
+     "homes": 4679,
+     "vy": 2026
+    },
+    {
+     "name": "Kingston",
+     "file": "kingston.json",
+     "homes": 4181,
+     "vy": 2025
+    },
+    {
+     "name": "Lakeville",
+     "file": "lakeville.json",
+     "homes": 4243,
+     "vy": 2026
+    },
+    {
+     "name": "Marion",
+     "file": "marion.json",
+     "homes": 2256,
+     "vy": 2025
+    },
+    {
+     "name": "Marshfield",
+     "file": "marshfield.json",
+     "homes": 9478,
+     "vy": 2026
+    },
+    {
+     "name": "Mattapoisett",
+     "file": "mattapoisett.json",
+     "homes": 3188,
+     "vy": 2026
+    },
+    {
+     "name": "Middleborough",
+     "file": "middleborough.json",
+     "homes": 6162,
+     "vy": 2025
+    },
+    {
+     "name": "Norwell",
+     "file": "norwell.json",
+     "homes": 3433,
+     "vy": 2025
+    },
+    {
+     "name": "Pembroke",
+     "file": "pembroke.json",
+     "homes": 5786,
+     "vy": 2025
+    },
+    {
+     "name": "Plymouth",
+     "file": "plymouth.json",
+     "homes": 23650,
+     "vy": 2025
+    },
+    {
+     "name": "Plympton",
+     "file": "plympton.json",
+     "homes": 887,
+     "vy": 2026
+    },
+    {
+     "name": "Rochester",
+     "file": "rochester.json",
+     "homes": 1932,
+     "vy": 2025
+    },
+    {
+     "name": "Rockland",
+     "file": "rockland.json",
+     "homes": 4678,
+     "vy": 2025
+    },
+    {
+     "name": "Scituate",
+     "file": "scituate.json",
+     "homes": 7284,
+     "vy": 2025
+    },
+    {
+     "name": "Wareham",
+     "file": "wareham.json",
+     "homes": 10021,
+     "vy": 2026
+    },
+    {
+     "name": "West Bridgewater",
+     "file": "west-bridgewater.json",
+     "homes": 2174,
+     "vy": 2026
+    },
+    {
+     "name": "Whitman",
+     "file": "whitman.json",
+     "homes": 4063,
+     "vy": 2025
+    }
+   ],
+   "homes": 160583,
+   "with_size": 0.987,
+   "with_sale": 0.597,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
   },
   {
    "name": "Ramsey",
@@ -6848,6 +8627,38 @@
    "source": "Steele County, via the State of Minnesota's parcel data"
   },
   {
+   "name": "Suffolk",
+   "slug": "suffolk-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Chelsea",
+     "file": "chelsea.json",
+     "homes": 2867,
+     "vy": 2025
+    },
+    {
+     "name": "Revere",
+     "file": "revere.json",
+     "homes": 7375,
+     "vy": 2025
+    },
+    {
+     "name": "Winthrop",
+     "file": "winthrop.json",
+     "homes": 3748,
+     "vy": 2025
+    }
+   ],
+   "homes": 14007,
+   "with_size": 0.999,
+   "with_sale": 0.693,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Boston"
+   ]
+  },
+  {
    "name": "Summit",
    "slug": "summit-oh",
    "state": "OH",
@@ -7998,6 +9809,377 @@
    "with_size": 1.0,
    "with_sale": 0.572,
    "source": "Wood County Auditor"
+  },
+  {
+   "name": "Worcester",
+   "slug": "worcester-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Ashburnham",
+     "file": "ashburnham.json",
+     "homes": 2454,
+     "vy": 2024
+    },
+    {
+     "name": "Athol",
+     "file": "athol.json",
+     "homes": 3529,
+     "vy": 2025
+    },
+    {
+     "name": "Auburn",
+     "file": "auburn.json",
+     "homes": 5378,
+     "vy": 2025
+    },
+    {
+     "name": "Barre",
+     "file": "barre.json",
+     "homes": 1515,
+     "vy": 2025
+    },
+    {
+     "name": "Berlin",
+     "file": "berlin.json",
+     "homes": 1112,
+     "vy": 2025
+    },
+    {
+     "name": "Blackstone",
+     "file": "blackstone.json",
+     "homes": 2545,
+     "vy": 2025
+    },
+    {
+     "name": "Bolton",
+     "file": "bolton.json",
+     "homes": 1826,
+     "vy": 2025
+    },
+    {
+     "name": "Boylston",
+     "file": "boylston.json",
+     "homes": 1773,
+     "vy": 2026
+    },
+    {
+     "name": "Brookfield",
+     "file": "brookfield.json",
+     "homes": 947,
+     "vy": 2025
+    },
+    {
+     "name": "Charlton",
+     "file": "charlton.json",
+     "homes": 4419,
+     "vy": 2026
+    },
+    {
+     "name": "Clinton",
+     "file": "clinton.json",
+     "homes": 3533,
+     "vy": 2026
+    },
+    {
+     "name": "Douglas",
+     "file": "douglas.json",
+     "homes": 3056,
+     "vy": 2026
+    },
+    {
+     "name": "Dudley",
+     "file": "dudley.json",
+     "homes": 3385,
+     "vy": 2025
+    },
+    {
+     "name": "East Brookfield",
+     "file": "east-brookfield.json",
+     "homes": 830,
+     "vy": 2026
+    },
+    {
+     "name": "Fitchburg",
+     "file": "fitchburg.json",
+     "homes": 7641,
+     "vy": 2026
+    },
+    {
+     "name": "Gardner",
+     "file": "gardner.json",
+     "homes": 4145,
+     "vy": 2025
+    },
+    {
+     "name": "Grafton",
+     "file": "grafton.json",
+     "homes": 6074,
+     "vy": 2025
+    },
+    {
+     "name": "Hardwick",
+     "file": "hardwick.json",
+     "homes": 684,
+     "vy": 2025
+    },
+    {
+     "name": "Harvard",
+     "file": "harvard.json",
+     "homes": 1797,
+     "vy": 2026
+    },
+    {
+     "name": "Holden",
+     "file": "holden.json",
+     "homes": 6792,
+     "vy": 2025
+    },
+    {
+     "name": "Hopedale",
+     "file": "hopedale.json",
+     "homes": 1920,
+     "vy": 2026
+    },
+    {
+     "name": "Hubbardston",
+     "file": "hubbardston.json",
+     "homes": 1553,
+     "vy": 2026
+    },
+    {
+     "name": "Lancaster",
+     "file": "lancaster.json",
+     "homes": 2224,
+     "vy": 2025
+    },
+    {
+     "name": "Leicester",
+     "file": "leicester.json",
+     "homes": 3393,
+     "vy": 2025
+    },
+    {
+     "name": "Leominster",
+     "file": "leominster.json",
+     "homes": 10198,
+     "vy": 2025
+    },
+    {
+     "name": "Lunenburg",
+     "file": "lunenburg.json",
+     "homes": 4058,
+     "vy": 2026
+    },
+    {
+     "name": "Mendon",
+     "file": "mendon.json",
+     "homes": 2002,
+     "vy": 2025
+    },
+    {
+     "name": "Milford",
+     "file": "milford.json",
+     "homes": 7236,
+     "vy": 2025
+    },
+    {
+     "name": "Millbury",
+     "file": "millbury.json",
+     "homes": 4264,
+     "vy": 2024
+    },
+    {
+     "name": "Millville",
+     "file": "millville.json",
+     "homes": 932,
+     "vy": 2025
+    },
+    {
+     "name": "New Braintree",
+     "file": "new-braintree.json",
+     "homes": 294,
+     "vy": 2025
+    },
+    {
+     "name": "North Brookfield",
+     "file": "north-brookfield.json",
+     "homes": 1408,
+     "vy": 2025
+    },
+    {
+     "name": "Northborough",
+     "file": "northborough.json",
+     "homes": 4772,
+     "vy": 2025
+    },
+    {
+     "name": "Northbridge",
+     "file": "northbridge.json",
+     "homes": 4564,
+     "vy": 2026
+    },
+    {
+     "name": "Oakham",
+     "file": "oakham.json",
+     "homes": 660,
+     "vy": 2026
+    },
+    {
+     "name": "Oxford",
+     "file": "oxford.json",
+     "homes": 4255,
+     "vy": 2025
+    },
+    {
+     "name": "Paxton",
+     "file": "paxton.json",
+     "homes": 1548,
+     "vy": 2024
+    },
+    {
+     "name": "Petersham",
+     "file": "petersham.json",
+     "homes": 411,
+     "vy": 2025
+    },
+    {
+     "name": "Phillipston",
+     "file": "phillipston.json",
+     "homes": 771,
+     "vy": 2025
+    },
+    {
+     "name": "Princeton",
+     "file": "princeton.json",
+     "homes": 1222,
+     "vy": 2024
+    },
+    {
+     "name": "Royalston",
+     "file": "royalston.json",
+     "homes": 463,
+     "vy": 2026
+    },
+    {
+     "name": "Rutland",
+     "file": "rutland.json",
+     "homes": 3223,
+     "vy": 2025
+    },
+    {
+     "name": "Shrewsbury",
+     "file": "shrewsbury.json",
+     "homes": 11209,
+     "vy": 2026
+    },
+    {
+     "name": "Southborough",
+     "file": "southborough.json",
+     "homes": 3214,
+     "vy": 2026
+    },
+    {
+     "name": "Southbridge",
+     "file": "southbridge.json",
+     "homes": 2897,
+     "vy": 2024
+    },
+    {
+     "name": "Spencer",
+     "file": "spencer.json",
+     "homes": 3225,
+     "vy": 2025
+    },
+    {
+     "name": "Sterling",
+     "file": "sterling.json",
+     "homes": 2722,
+     "vy": 2025
+    },
+    {
+     "name": "Sturbridge",
+     "file": "sturbridge.json",
+     "homes": 3300,
+     "vy": 2026
+    },
+    {
+     "name": "Sutton",
+     "file": "sutton.json",
+     "homes": 3232,
+     "vy": 2025
+    },
+    {
+     "name": "Templeton",
+     "file": "templeton.json",
+     "homes": 2578,
+     "vy": 2025
+    },
+    {
+     "name": "Upton",
+     "file": "upton.json",
+     "homes": 2616,
+     "vy": 2025
+    },
+    {
+     "name": "Uxbridge",
+     "file": "uxbridge.json",
+     "homes": 4694,
+     "vy": 2025
+    },
+    {
+     "name": "Warren",
+     "file": "warren.json",
+     "homes": 1356,
+     "vy": 2026
+    },
+    {
+     "name": "Webster",
+     "file": "webster.json",
+     "homes": 4217,
+     "vy": 2024
+    },
+    {
+     "name": "West Boylston",
+     "file": "west-boylston.json",
+     "homes": 2428,
+     "vy": 2025
+    },
+    {
+     "name": "West Brookfield",
+     "file": "west-brookfield.json",
+     "homes": 1299,
+     "vy": 2025
+    },
+    {
+     "name": "Westborough",
+     "file": "westborough.json",
+     "homes": 5305,
+     "vy": 2025
+    },
+    {
+     "name": "Westminster",
+     "file": "westminster.json",
+     "homes": 2987,
+     "vy": 2026
+    },
+    {
+     "name": "Winchendon",
+     "file": "winchendon.json",
+     "homes": 2928,
+     "vy": 2025
+    },
+    {
+     "name": "Worcester",
+     "file": "worcester.json",
+     "homes": 30585,
+     "vy": 2025
+    }
+   ],
+   "homes": 217913,
+   "with_size": 0.989,
+   "with_sale": 0.666,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
   }
  ],
  "skipped": [

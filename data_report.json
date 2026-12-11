@@ -134,6 +134,40 @@
   "with_sale": 0.796,
   "with_size": 0.999
  },
+ "barnstable-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.54,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.27
+  },
+  "held_back_older_values": {
+   "Bourne": 2023,
+   "Chatham": 2017,
+   "Eastham": 2023,
+   "Falmouth": 2021
+  },
+  "homes": 98917,
+  "rows": 138661,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    123273
+   ],
+   [
+    "Res condo",
+    15388
+   ]
+  ],
+  "with_sale": 0.536,
+  "with_size": 0.983
+ },
  "becker": {
   "filled": {
    "ANUMBER": 0.59,
@@ -185,6 +219,65 @@
   "with_sale": 0.517,
   "with_size": 0.947,
   "year_basis": "Stated in the county's file."
+ },
+ "berkshire-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.57,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.63
+  },
+  "held_back_older_values": {
+   "Mount Washington": 2021
+  },
+  "homes": 44176,
+  "rows": 44343,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    42367
+   ],
+   [
+    "Res condo",
+    1976
+   ]
+  ],
+  "with_sale": 0.572,
+  "with_size": 0.983
+ },
+ "bristol-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.6,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.98,
+   "ZIP": 0.35
+  },
+  "homes": 136508,
+  "rows": 136561,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    123752
+   ],
+   [
+    "Res condo",
+    12809
+   ]
+  ],
+  "with_sale": 0.599,
+  "with_size": 0.974
  },
  "brown-oh": {
   "carried_into": 2026,
@@ -606,6 +699,34 @@
   "with_sale": 0.713,
   "with_size": 0.968
  },
+ "dukes-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.48,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.01
+  },
+  "homes": 12493,
+  "rows": 12495,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    12178
+   ],
+   [
+    "Res condo",
+    317
+   ]
+  ],
+  "with_sale": 0.479,
+  "with_size": 0.991
+ },
  "erie-oh": {
   "carried_into": 2026,
   "filled": {
@@ -637,6 +758,34 @@
   "with_sale": 0.42,
   "with_size": 0.998,
   "year_basis": "Stated in the county's file."
+ },
+ "essex-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.64,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.92
+  },
+  "homes": 193780,
+  "rows": 194008,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    153149
+   ],
+   [
+    "Res condo",
+    40859
+   ]
+  ],
+  "with_sale": 0.642,
+  "with_size": 0.984
  },
  "fairfield-oh": {
   "carried_into": 2026,
@@ -697,6 +846,37 @@
   "with_sale": 0.551,
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
+ },
+ "franklin-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 0.98,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.58,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.43
+  },
+  "held_back_older_values": {
+   "Ashfield": 2023
+  },
+  "homes": 20825,
+  "rows": 21426,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    20534
+   ],
+   [
+    "Res condo",
+    892
+   ]
+  ],
+  "with_sale": 0.585,
+  "with_size": 0.956
  },
  "franklin-oh": {
   "filled": {
@@ -866,6 +1046,69 @@
   ],
   "with_sale": 0.666,
   "with_size": 1.0
+ },
+ "hampden-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.69,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.74
+  },
+  "held_back_older_values": {
+   "West Springfield": 2023
+  },
+  "homes": 107068,
+  "rows": 114420,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    105841
+   ],
+   [
+    "Res condo",
+    8579
+   ]
+  ],
+  "with_sale": 0.69,
+  "with_size": 0.992
+ },
+ "hampshire-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.64,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.67
+  },
+  "held_back_older_values": {
+   "Pelham": 2018,
+   "Westhampton": 2023
+  },
+  "homes": 40367,
+  "rows": 41508,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    37535
+   ],
+   [
+    "Res condo",
+    3973
+   ]
+  ],
+  "with_sale": 0.641,
+  "with_size": 0.989
  },
  "hennepin": {
   "filled": {
@@ -1174,6 +1417,39 @@
   "with_sale": 0.571,
   "with_size": 1.0
  },
+ "middlesex-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 0.94,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.66,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.8
+  },
+  "held_back_older_values": {
+   "Belmont": 2023,
+   "Stoneham": 2023,
+   "Wayland": 2023
+  },
+  "homes": 364934,
+  "rows": 383129,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    287279
+   ],
+   [
+    "Res condo",
+    95850
+   ]
+  ],
+  "with_sale": 0.665,
+  "with_size": 0.931
+ },
  "muskingum-oh": {
   "carried_into": 2026,
   "filled": {
@@ -1205,6 +1481,65 @@
   "with_sale": 0.446,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "nantucket-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.53,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.85
+  },
+  "homes": 6174,
+  "rows": 6174,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    5571
+   ],
+   [
+    "Res condo",
+    603
+   ]
+  ],
+  "with_sale": 0.533,
+  "with_size": 0.959
+ },
+ "norfolk-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.65,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.58
+  },
+  "held_back_older_values": {
+   "Holbrook": 2021
+  },
+  "homes": 192237,
+  "rows": 195572,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    156702
+   ],
+   [
+    "Res condo",
+    38870
+   ]
+  ],
+  "with_sale": 0.654,
+  "with_size": 0.993
  },
  "ottawa-oh": {
   "filled": {
@@ -1278,6 +1613,34 @@
   ],
   "with_sale": 0.0,
   "with_size": 0.0
+ },
+ "plymouth-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.6,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.6
+  },
+  "homes": 160583,
+  "rows": 160682,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    144099
+   ],
+   [
+    "Res condo",
+    16583
+   ]
+  ],
+  "with_sale": 0.597,
+  "with_size": 0.987
  },
  "ramsey": {
   "filled": {
@@ -1730,6 +2093,37 @@
   "with_sale": 0.621,
   "with_size": 0.879
  },
+ "suffolk-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.69,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "held_back_older_values": {
+   "Boston": 2022
+  },
+  "homes": 14007,
+  "rows": 114298,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res condo",
+    76727
+   ],
+   [
+    "Res single family",
+    37571
+   ]
+  ],
+  "with_sale": 0.693,
+  "with_size": 0.999
+ },
  "summit-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1984,5 +2378,33 @@
   ],
   "with_sale": 0.572,
   "with_size": 1.0
+ },
+ "worcester-ma": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.67,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.7
+  },
+  "homes": 217913,
+  "rows": 218339,
+  "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+  "useclass_top": [
+   [
+    "Res single family",
+    190881
+   ],
+   [
+    "Res condo",
+    27458
+   ]
+  ],
+  "with_sale": 0.666,
+  "with_size": 0.989
  }
 }
