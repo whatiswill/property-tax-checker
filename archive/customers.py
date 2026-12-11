@@ -50,6 +50,10 @@ def stripe_sessions(key: str):
         after = page["data"][-1]["id"]
 
 
+# Will's own test purchases (Dec 2026, for his home) happened before this moment; anything earlier is marked test.
+TESTS_BEFORE = 1797055200  # 2026-12-12 00:00 Central
+
+
 def purchase_rows(sessions):
     for s in sessions:
         if s.get("payment_status") != "paid":
@@ -59,6 +63,7 @@ def purchase_rows(sessions):
         items = (s.get("line_items") or {}).get("data") or []
         yield {
             "session_id": s["id"], "created": s.get("created"), "livemode": s.get("livemode"),
+            "test": (not s.get("livemode")) or (s.get("created") or 0) < TESTS_BEFORE,
             "amount_total": s.get("amount_total"), "currency": s.get("currency"),
             "products": "; ".join(i.get("description") or "" for i in items),
             "quantity": sum(i.get("quantity") or 0 for i in items),
@@ -83,8 +88,9 @@ def main() -> None:
         rows = list(purchase_rows(stripe_sessions(key)))
         src = args.work / "purchases.jsonl"
         src.write_text("".join(json.dumps(r) + "\n" for r in rows))
-        live = sum(1 for r in rows if r["livemode"])
-        print(f"purchases: {len(rows)} paid sessions ({live} live), {sum(1 for r in rows if r['home'])} tied to a home")
+        real = sum(1 for r in rows if not r["test"])
+        print(f"purchases: {len(rows)} paid sessions ({real} real, {len(rows) - real} tests), "
+              f"{sum(1 for r in rows if r['home'])} tied to a home")
         if rows and to_parquet(src, args.work / "purchases.parquet", "json"):
             store.put(args.work / "purchases.parquet", "activity/purchases.parquet")
     else:
