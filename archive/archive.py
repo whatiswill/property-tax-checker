@@ -47,6 +47,19 @@ BIG_LAYERS = {
     fp.OHIO_PARCELS: ("OH", 8),
     # Whole-US goal (Will, Dec 11): statewide parcel layers for states the checker does not cover yet.
     "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0": ("WI", 8),
+    "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1": ("NC", 14),  # 5,940,474 parcels (probe Dec 11)
+    "https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer/0": ("WV", 4),  # 1,394,081 parcels (probe Dec 11)
+    "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0": ("WA", 8),  # 3,321,859 parcels (probe Dec 11)
+    "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0": ("NJ", 8),  # 3,481,240 parcels (probe Dec 11)
+    "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_VTPARCELS_WM_NOCACHE_v2/FeatureServer/0": ("VT", 1),  # 46,907 parcels (probe Dec 11)
+    "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/MapServer/0": ("DE", 2),  # 455,804 parcels (probe Dec 11)
+    "https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6": ("AR", 5),  # 2,149,446 parcels (probe Dec 11)
+    "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/25": ("HI", 1),  # 384,035 parcels (probe Dec 11)
+    "https://services1.arcgis.com/GOcSXpzwBHyk2nog/arcgis/rest/services/NDGISHUB_Parcels/FeatureServer/0": ("ND", 2),  # 720,644 parcels (probe Dec 11)
+    "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahStatewideParcels/FeatureServer/0": ("UT", 4),  # 1,602,275 parcels (probe Dec 11)
+    "https://nhgeodata.unh.edu/nhgeodata/rest/services/CAD/ParcelMosaic/MapServer/1": ("NH", 2),  # 617,124 parcels (probe Dec 11)
+    "https://gis.colorado.gov/public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/FeatureServer/0": ("CO", 6),  # 2,599,954 parcels (probe Dec 11)
+    "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Parcels/FeatureServer/0": ("VA", 10),  # 4,174,364 parcels (probe Dec 11)
 }
 # Layers never downloaded whole (see above): the importers' own file downloads already hold the same records.
 IGNORE_LAYERS = {getattr(fp, "FL_LAYER", "")}
@@ -271,7 +284,9 @@ def sha256(path: Path) -> str:
 # Census block groups (about 600-3,000 people each) with American Community Survey figures, plus school
 # district outlines. A parcel's _lon/_lat falls inside exactly one block group and one district, so these join to
 # every record later (DuckDB spatial or any GIS tool). Area-level statistics only, nothing about any one person.
-STATE_FIPS = {"MN": "27", "OH": "39", "MA": "25", "CT": "09", "IL": "17", "TX": "48", "FL": "12"}
+STATE_FIPS = {"MN": "27", "OH": "39", "MA": "25", "CT": "09", "IL": "17", "TX": "48", "FL": "12", "WI": "55", "NC": "37",
+              "WV": "54", "WA": "53", "NJ": "34", "VT": "50", "DE": "10", "AR": "05", "HI": "15", "ND": "38", "UT": "49",
+              "NH": "33", "CO": "08", "VA": "51"}
 ACS_VARS = {
     "B01003_001E": "population", "B01002_001E": "median_age", "B11001_001E": "households",
     "B25010_001E": "avg_household_size", "B19013_001E": "median_household_income",

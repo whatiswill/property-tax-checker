@@ -1,5 +1,5 @@
 {
- "_how": "Statewide parcel layers to try for the whole-US archive. Run: python archive/archive.py --probe. Working ones move to BIG_LAYERS in archive.py.",
+ "_how": "Statewide parcel layers to try for the whole-US archive. Run: python archive/archive.py --probe. Working ones move to BIG_LAYERS in archive.py. Dec 11 probe: in BIG_LAYERS: NC, WV, WA, NJ, VT, DE, AR, HI, ND, UT, NH, CO, VA. Not answering or wrong URL (find the right service): IN (500), MT, MD (503), NY, IA, TN and AK (token), KY, PA, RI, ME, NM, NE, SC, GA, MS, WY. Not yet listed: AL, AZ, CA (county only), ID, IL, KS, LA, MI, MO, NV, OK, OR, SD, TX (StratMap refuses).",
  "NC": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
  "IN": "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0",
  "MT": "https://gisservicemt.gov/arcgis/rest/services/MSDI_Framework/Parcels/MapServer/0",
