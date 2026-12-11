@@ -2590,7 +2590,9 @@ def gdb_centers(z, key_hint: str = "acct") -> dict[str, tuple[float, float]]:
     info = pyogrio.read_info(gdb, layer=layer)
     fields = list(info["fields"])
     print("  parcel layer", layer, "fields", fields, "crs", info.get("crs"))
-    key = next(f for f in fields if key_hint.lower() in f.lower())
+    hints = (key_hint,) if isinstance(key_hint, str) else key_hint
+    key = next(f for h in hints for f in fields if h.lower() in f.lower())
+    print("  key", key)
     _, _, geoms, (keys,) = pyogrio.raw.read(gdb, layer=layer, columns=[key])
     cent = shapely.centroid(shapely.from_wkb(geoms))
     to = Transformer.from_crs(info["crs"], 4326, always_xy=True)
@@ -2743,7 +2745,25 @@ def fetch_tarrant_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Tarrant", z, points, year))
 
 
-STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx})
+EPCAD = "https://export.epcad.org/datasets/"
+
+
+def fetch_elpaso_tx(out: Path) -> int:
+    """El Paso's district posts its certified PACS export and a parcel map (file geodatabase) on its Open Government
+    page (epcad.org/OpenGovernment)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    raw = gdb_centers(open_zip(f"https://blob.epcad.org/gis/parcels{year}.zip"),
+                      ("prop_id", "propid", "property_id", "pid", "account", "acct", "geo_id"))
+    points = {}
+    for k, v in raw.items():
+        points.setdefault(k.split(".")[0].lstrip("0"), v)
+        points.setdefault(k, v)
+    print(f"  El Paso: {len(points)} map points, sample {list(points.items())[:2]}")
+    z = open_zip(EPCAD + f"{year}_Certified_Export_Files.zip")
+    return write_rows(out, pacs_rows("El Paso", z, points, year))
+
+
+STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
