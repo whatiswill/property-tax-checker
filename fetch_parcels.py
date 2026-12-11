@@ -2326,6 +2326,84 @@ def fetch_cook_il(out: Path) -> int:
 STANDALONE["Cook IL"] = fetch_cook_il
 
 
+LAKE_IL_PARCELS = "https://services3.arcgis.com/HESxeTbDliKKvec2/arcgis/rest/services/OpenData_ParcelPolygons/FeatureServer/0"
+LAKE_IL_EXTRACT = "https://www.lakecountyil.gov/DocumentCenter/View/88939/Lake-County-Updated-03032026"
+
+
+def fetch_lake_il(out: Path) -> int:
+    """Lake County, Illinois posts a yearly data extract (one spreadsheet, lakecountyil.gov/3942/Data-Extract) with
+    each parcel's market value, living area, year built, last sales and tax; its open parcel layer gives each PIN's
+    inside point. Six townships stopped sending home details to the county in 2019, so their homes lack sizes."""
+    import tempfile
+    import openpyxl
+    from collections import Counter
+    url = LAKE_IL_EXTRACT
+    try:
+        page = urllib.request.urlopen(urllib.request.Request("https://www.lakecountyil.gov/3942/Data-Extract", headers=UA),
+                                      timeout=120).read().decode("utf-8", "replace")
+        m = re.search(r'(/DocumentCenter/View/\d+/Lake-County-Updated-\d+)', page)
+        if m:
+            url = "https://www.lakecountyil.gov" + m.group(1)
+    except Exception as e:  # the page is only a convenience; the known file still works
+        print("  Lake IL: extract page not read:", repr(e)[:200])
+    print("  Lake IL extract:", url)
+    points = {}
+    for r in table_rows(LAKE_IL_PARCELS, ["PIN", "INSIDE_X", "INSIDE_Y"]):
+        try:
+            x, y = float(r["INSIDE_X"]), float(r["INSIDE_Y"])
+        except (TypeError, ValueError):
+            continue
+        if r.get("PIN") and 41 < y < 43 and -89 < x < -87:
+            points[re.sub(r"\D", "", str(r["PIN"]))] = (round(x, 6), round(y, 6))
+    print(f"  Lake IL: {len(points)} map points")
+    want = ["ASMT_YEAR", "PIN", "card", "land_use_code", "class_desc_pardat", "total_sfla", "liv_sq_ft",
+            "improve_year_built", "year_built", "mkt_total_assyr", "assess_total_assyr", "curr_yr_total_tax",
+            "sale_amt1", "sale_date1", "qual_sale1", "situs_addr_line_1", "situs_addr_city", "situs_addr_zip_legdat"]
+    rows, seen, uses, quals = [], Counter(), Counter(), Counter()
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800) as r:
+            while chunk := r.read(1 << 20):
+                tmp.write(chunk)
+        tmp.seek(0)
+        it = openpyxl.load_workbook(tmp, read_only=True).worksheets[0].iter_rows(values_only=True)
+        head = [str(h or "").strip() for h in next(it)]
+        col = {h: head.index(h) for h in want if h in head}
+        print("  Lake IL: columns missing:", [h for h in want if h not in col])
+        for raw in it:
+            g = lambda h: raw[col[h]] if h in col and col[h] < len(raw) else None
+            use = str(g("land_use_code") or "")
+            uses[use] += 1
+            size = dollars(g("total_sfla")) or dollars(g("liv_sq_ft"))
+            if not use.startswith(("40", "45", "46")) or size <= 0:
+                continue
+            pin = re.sub(r"\D", "", str(g("PIN") or ""))
+            seen[pin] += 1
+            m = re.match(r"(\d+)(?:-\d+)?\s+(\S.*)$", " ".join(str(g("situs_addr_line_1") or "").upper().split()))
+            pt = points.get(pin)
+            value = dollars(g("mkt_total_assyr")) or dollars(g("assess_total_assyr")) * 3
+            if not m or not int(m.group(1)) or not pt or value <= 0:
+                continue
+            q = str(g("qual_sale1") or "").strip().upper()
+            quals[q] += 1
+            price, when = dollars(g("sale_amt1")), str(g("sale_date1") or "")[:10]
+            sale_ok = q in ("Y", "Q", "YES", "QUALIFIED", "1", "TRUE") and price >= 10000 and re.match(r"\d{4}-\d\d-\d\d", when)
+            kind = "condo" if "CONDO" in use.upper() else "single family"
+            rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                         "CTU_NAME": " ".join(str(g("situs_addr_city") or "").split()).title(),
+                         "ZIP": str(g("situs_addr_zip_legdat") or "")[:5], "CO_NAME": "Lake", "EMV_TOTAL": value,
+                         "TOTAL_TAX": round(float(g("curr_yr_total_tax") or 0)), "FIN_SQ_FT": size,
+                         "YEAR_BUILT": dollars(g("improve_year_built")) or dollars(g("year_built")),
+                         "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                         "SALE_DATE": when if sale_ok else None, "SALE_VALUE": price if sale_ok else None,
+                         "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": dollars(g("ASMT_YEAR")) or 2025})
+    rows = [r for r in rows if seen[r["COUNTY_PIN"]] == 1]  # several building cards on one PIN: skip
+    print(f"  Lake IL: land uses {uses.most_common(15)}; sale flags {quals.most_common(8)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Lake")))
+
+
+STANDALONE["Lake IL"] = fetch_lake_il
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
