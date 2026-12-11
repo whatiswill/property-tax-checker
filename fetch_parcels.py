@@ -3114,13 +3114,46 @@ def fetch_bastrop_tx(out: Path) -> int:
     return write_rows(out, bis_rows("Bastrop", open_zip(roll), points, year))
 
 
+def layer_points(url: str, county: str) -> dict:
+    """Parcel key -> (lon, lat) from a district's public parcel layer keyed by prop_id (BIS Consultants hosts one
+    '<District>CADWebService' layer per district on ArcGIS Online)."""
+    meta = get_json(url, {"f": "json"})
+    names = [f["name"] for f in meta["fields"]]
+    keys = [k for k in ("prop_id", "PROP_ID", "geo_id", "pid") if k in names]
+    points = {}
+    for r in table_rows(url, keys, geom=True, oid=meta.get("objectIdField") or "objectid"):
+        if r["_pt"]:
+            for k in keys:
+                v = str(r.get(k) or "").strip().split(".")[0]
+                if v:
+                    points.setdefault(v, r["_pt"])
+                    points.setdefault(v.lstrip("0"), r["_pt"])
+    print(f"  {county}: {len(points)} map keys ({keys}), sample {list(points.items())[:2]}")
+    return points
+
+
+BELL_PARCELS = "https://services7.arcgis.com/EHW2HuuyZNO7DZct/arcgis/rest/services/BellCADWebService/FeatureServer/0"
+
+
+def fetch_bell_tx(out: Path) -> int:
+    """Bell's district posts its certified roll (BIS export) on bellcad.org/data-portal; the map is its public
+    BellCADWebService parcel layer."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://bellcad.org/data-portal/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'(//bellcad\.org/wp-content/uploads/[^"&\s<>]+\.zip)', page)
+    roll = "https:" + next(u for u in links if f"{year}-Bell-County-Certified-Export" in u)
+    print("  Bell roll:", roll)
+    return write_rows(out, bis_rows("Bell", open_zip(roll), layer_points(BELL_PARCELS, "Bell"), year))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
                    "Gregg TX": fetch_gregg_tx, "Grayson TX": fetch_grayson_tx,
                    "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
                    "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
-                   "Ector TX": fetch_ector_tx})
+                   "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
