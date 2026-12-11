@@ -568,6 +568,36 @@
   "with_size": 0.962,
   "year_basis": "Stated in the county's file."
  },
+ "collin-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 353252,
+  "pay_year": 2027,
+  "rows": 353373,
+  "source": "Collin Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    342073
+   ],
+   [
+    "Res condo",
+    11300
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
@@ -700,6 +730,36 @@
   "value_year": 2026,
   "with_sale": 0.671,
   "with_size": 0.973,
+  "year_basis": "Stated in the county's file."
+ },
+ "dallas-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.98
+  },
+  "homes": 569136,
+  "pay_year": 2027,
+  "rows": 569378,
+  "source": "Dallas Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    569377
+   ],
+   [
+    "Res condo",
+    1
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
  "delaware-oh": {
@@ -1141,6 +1201,33 @@
   "with_sale": 0.641,
   "with_size": 0.989
  },
+ "hardee-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.04,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 4458,
+  "pay_year": 2027,
+  "rows": 4458,
+  "source": "Hardee County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    4458
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.042,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "hennepin": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1192,6 +1279,37 @@
   ],
   "with_sale": 0.931,
   "with_size": 0.206
+ },
+ "highlands-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.07,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 36742,
+  "pay_year": 2027,
+  "rows": 36820,
+  "source": "Highlands County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    35578
+   ],
+   [
+    "Res condo",
+    1242
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.072,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "holmes-oh": {
   "filled": {
@@ -1419,6 +1537,37 @@
   "with_sale": 0.625,
   "with_size": 1.0
  },
+ "martin-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.07,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.97
+  },
+  "homes": 64867,
+  "pay_year": 2027,
+  "rows": 64868,
+  "source": "Martin County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    49895
+   ],
+   [
+    "Res condo",
+    14973
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.072,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
  "medina-oh": {
   "carried_into": 2026,
   "filled": {
@@ -1480,6 +1629,37 @@
   ],
   "with_sale": 0.665,
   "with_size": 0.931
+ },
+ "monroe-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.06,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 36135,
+  "pay_year": 2027,
+  "rows": 36136,
+  "source": "Monroe County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    29449
+   ],
+   [
+    "Res condo",
+    6687
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.064,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
  },
  "muskingum-oh": {
   "carried_into": 2026,
@@ -1571,6 +1751,37 @@
   ],
   "with_sale": 0.654,
   "with_size": 0.993
+ },
+ "okeechobee-fl": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.06,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 7935,
+  "pay_year": 2027,
+  "rows": 7941,
+  "source": "Okeechobee County Property Appraiser, via the Florida Department of Revenue's tax roll file",
+  "useclass_top": [
+   [
+    "Res single family",
+    7706
+   ],
+   [
+    "Res condo",
+    235
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.059,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
  },
  "ottawa-oh": {
   "filled": {
@@ -2186,6 +2397,58 @@
   "with_sale": 0.86,
   "with_size": 1.0,
   "year_basis": "The Fiscal Office's file labels its values tax year 2027, the year it is now working on. They were set in the 2026 reappraisal; homes recalculated after September 2026 are left out."
+ },
+ "tarrant-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.11
+  },
+  "homes": 186,
+  "rows": 186,
+  "useclass_top": [
+   [
+    "Res single family",
+    186
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 1.0
+ },
+ "travis-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 256514,
+  "pay_year": 2027,
+  "rows": 256596,
+  "source": "Travis Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    254956
+   ],
+   [
+    "Res condo",
+    1640
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "union-oh": {
   "filled": {
