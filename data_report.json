@@ -1392,6 +1392,31 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "ector-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0
+  },
+  "homes": 48751,
+  "pay_year": 2026,
+  "rows": 51060,
+  "source": "Ector Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    51060
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.989,
+  "year_basis": "Stated in the county's file."
+ },
  "el-paso-tx": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1900,20 +1925,20 @@
    "LAT": 1.0,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 0.16
+   "ZIP": 0.18
   },
-  "homes": 17891,
+  "homes": 40930,
   "pay_year": 2026,
-  "rows": 17897,
+  "rows": 40939,
   "source": "Grayson Central Appraisal District",
   "useclass_top": [
    [
     "Res single family",
-    17886
+    40896
    ],
    [
     "Res condo",
-    11
+    43
    ]
   ],
   "value_year": 2026,
@@ -2572,6 +2597,36 @@
   "value_year": 2026,
   "with_sale": 0.065,
   "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
+ "jefferson-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 73205,
+  "pay_year": 2026,
+  "rows": 73589,
+  "source": "Jefferson Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    73579
+   ],
+   [
+    "Res condo",
+    10
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "johnson-tx": {
@@ -4548,6 +4603,36 @@
   "value_year": 2026,
   "with_sale": 0.053,
   "with_size": 0.987,
+  "year_basis": "Stated in the county's file."
+ },
+ "taylor-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 0.16,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.16
+  },
+  "homes": 41010,
+  "pay_year": 2026,
+  "rows": 41173,
+  "source": "Taylor Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    41172
+   ],
+   [
+    "Res condo",
+    1
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "travis-tx": {

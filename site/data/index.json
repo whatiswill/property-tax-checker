@@ -7364,6 +7364,30 @@
    "source": "Duval County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Ector",
+   "slug": "ector-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "City Of Odessa",
+     "file": "city-of-odessa.json",
+     "homes": 35694
+    },
+    {
+     "name": "Ector County",
+     "file": "ector-county.json",
+     "homes": 12532
+    }
+   ],
+   "homes": 48751,
+   "with_size": 0.989,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Ector Central Appraisal District"
+  },
+  {
    "name": "El Paso",
    "slug": "el-paso-tx",
    "state": "TX",
@@ -10672,6 +10696,11 @@
    "state": "TX",
    "cities": [
     {
+     "name": "\"Cardinal Creek Ranch\" Gunter",
+     "file": "cardinal-creek-ranch-gunter.json",
+     "homes": 1
+    },
+    {
      "name": "07288992",
      "file": "07288992.json",
      "homes": 1
@@ -10679,47 +10708,62 @@
     {
      "name": "Bells",
      "file": "bells.json",
-     "homes": 136
+     "homes": 634
     },
     {
      "name": "Collinsville",
      "file": "collinsville.json",
-     "homes": 233
+     "homes": 816
     },
     {
      "name": "Denison",
      "file": "denison.json",
-     "homes": 4100
+     "homes": 10536
+    },
+    {
+     "name": "Denison Tx",
+     "file": "denison-tx.json",
+     "homes": 1
     },
     {
      "name": "Dension",
      "file": "dension.json",
-     "homes": 37
+     "homes": 44
     },
     {
      "name": "Dorchester",
      "file": "dorchester.json",
-     "homes": 5
+     "homes": 20
     },
     {
      "name": "Gainesville",
      "file": "gainesville.json",
-     "homes": 1
+     "homes": 5
     },
     {
      "name": "Gordonville",
      "file": "gordonville.json",
-     "homes": 300
+     "homes": 783
     },
     {
      "name": "Gunter",
      "file": "gunter.json",
-     "homes": 561
+     "homes": 1184
     },
     {
      "name": "Howe",
      "file": "howe.json",
-     "homes": 531
+     "homes": 1301
+    },
+    {
+     "name": "Knollwood",
+     "file": "knollwood.json",
+     "homes": 1
+    },
+    {
+     "name": "P0Ttsboro",
+     "file": "p0ttsboro.json",
+     "homes": 1
     },
     {
      "name": "Parnell",
@@ -10729,57 +10773,87 @@
     {
      "name": "Pilot Point",
      "file": "pilot-point.json",
-     "homes": 81
+     "homes": 97
     },
     {
      "name": "Pottsboro",
      "file": "pottsboro.json",
-     "homes": 1148
+     "homes": 3011
+    },
+    {
+     "name": "Pottsobo",
+     "file": "pottsobo.json",
+     "homes": 1
     },
     {
      "name": "Sadler",
      "file": "sadler.json",
-     "homes": 36
+     "homes": 191
+    },
+    {
+     "name": "Savoy",
+     "file": "savoy.json",
+     "homes": 2
     },
     {
      "name": "Sheman",
      "file": "sheman.json",
-     "homes": 6
+     "homes": 8
     },
     {
      "name": "Sherman",
      "file": "sherman.json",
-     "homes": 7072
+     "homes": 14385
     },
     {
      "name": "Southmayd",
      "file": "southmayd.json",
-     "homes": 19
+     "homes": 44
     },
     {
      "name": "Tioga",
      "file": "tioga.json",
-     "homes": 138
+     "homes": 471
     },
     {
      "name": "Tom Bean",
      "file": "tom-bean.json",
-     "homes": 104
+     "homes": 363
+    },
+    {
+     "name": "Trenton",
+     "file": "trenton.json",
+     "homes": 1
     },
     {
      "name": "Van Alstyne",
      "file": "van-alstyne.json",
-     "homes": 2501
+     "homes": 4145
+    },
+    {
+     "name": "Van Alsytne",
+     "file": "van-alsytne.json",
+     "homes": 7
+    },
+    {
+     "name": "Van Asltyne",
+     "file": "van-asltyne.json",
+     "homes": 7
     },
     {
      "name": "Whitesboro",
      "file": "whitesboro.json",
-     "homes": 562
+     "homes": 1875
     },
     {
      "name": "Whitewright",
      "file": "whitewright.json",
-     "homes": 237
+     "homes": 820
+    },
+    {
+     "name": "Whitewright (Pilot Grove)",
+     "file": "whitewright-pilot-grove.json",
+     "homes": 1
     },
     {
      "name": "ZIP 75021",
@@ -10790,9 +10864,19 @@
      "name": "ZIP 75495",
      "file": "zip-75495.json",
      "homes": 1
+    },
+    {
+     "name": "ZIP 76233",
+     "file": "zip-76233.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 76273",
+     "file": "zip-76273.json",
+     "homes": 1
     }
    ],
-   "homes": 17891,
+   "homes": 40930,
    "with_size": 0.999,
    "with_sale": 0.0,
    "value_year": 2026,
@@ -14051,6 +14135,110 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Jackson County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Jefferson",
+   "slug": "jefferson-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Beaumont",
+     "file": "beaumont.json",
+     "homes": 37807
+    },
+    {
+     "name": "China",
+     "file": "china.json",
+     "homes": 358
+    },
+    {
+     "name": "Groves",
+     "file": "groves.json",
+     "homes": 5862
+    },
+    {
+     "name": "Hamshire",
+     "file": "hamshire.json",
+     "homes": 371
+    },
+    {
+     "name": "Nederland",
+     "file": "nederland.json",
+     "homes": 7454
+    },
+    {
+     "name": "Nome",
+     "file": "nome.json",
+     "homes": 194
+    },
+    {
+     "name": "Outside Beaumont",
+     "file": "outside-beaumont.json",
+     "homes": 2
+    },
+    {
+     "name": "Port Arthur",
+     "file": "port-arthur.json",
+     "homes": 15962
+    },
+    {
+     "name": "Port Neches",
+     "file": "port-neches.json",
+     "homes": 4807
+    },
+    {
+     "name": "Sabine Pass",
+     "file": "sabine-pass.json",
+     "homes": 1
+    },
+    {
+     "name": "Winnie",
+     "file": "winnie.json",
+     "homes": 287
+    },
+    {
+     "name": "ZIP 77613",
+     "file": "zip-77613.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 77619",
+     "file": "zip-77619.json",
+     "homes": 3
+    },
+    {
+     "name": "ZIP 77627",
+     "file": "zip-77627.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 77701",
+     "file": "zip-77701.json",
+     "homes": 2
+    },
+    {
+     "name": "ZIP 77705",
+     "file": "zip-77705.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 77707",
+     "file": "zip-77707.json",
+     "homes": 14
+    },
+    {
+     "name": "ZIP 77713",
+     "file": "zip-77713.json",
+     "homes": 31
+    }
+   ],
+   "homes": 73205,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Jefferson Central Appraisal District"
   },
   {
    "name": "Jefferson",
@@ -23448,6 +23636,70 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Tarrant Central Appraisal District"
+  },
+  {
+   "name": "Taylor",
+   "slug": "taylor-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Abilene",
+     "file": "abilene.json",
+     "homes": 6340
+    },
+    {
+     "name": "Bufallo Gap",
+     "file": "bufallo-gap.json",
+     "homes": 1
+    },
+    {
+     "name": "Buffalo Gap",
+     "file": "buffalo-gap.json",
+     "homes": 1
+    },
+    {
+     "name": "Merkel",
+     "file": "merkel.json",
+     "homes": 92
+    },
+    {
+     "name": "Tuscola",
+     "file": "tuscola.json",
+     "homes": 46
+    },
+    {
+     "name": "Tye",
+     "file": "tye.json",
+     "homes": 5
+    },
+    {
+     "name": "ZIP 79530",
+     "file": "zip-79530.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 79562",
+     "file": "zip-79562.json",
+     "homes": 2
+    },
+    {
+     "name": "ZIP 79601",
+     "file": "zip-79601.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 79602",
+     "file": "zip-79602.json",
+     "homes": 3
+    }
+   ],
+   "homes": 41010,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Taylor Central Appraisal District"
   },
   {
    "name": "Taylor",
