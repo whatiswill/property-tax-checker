@@ -2424,7 +2424,7 @@ def fl_points(z) -> dict[str, tuple[float, float]]:
     r = shapefile.Reader(shp=io.BytesIO(z.read(shp)), shx=io.BytesIO(z.read(names[base + ".shx"])),
                          dbf=io.BytesIO(z.read(names[base + ".dbf"])), encoding="latin-1")
     fields = [f[0] for f in r.fields[1:]]
-    key = pick(fields, r"^PARCEL_?ID$", r"^PARCELNO$", r"PARCEL", r"^PIN$")
+    key = pick(fields, r"^PARCEL_?ID$", r"^PARCELNO$", r"PARCEL", r"^PIN$", r"^FOLIO$")
     print(f"  point file fields {fields}, key {key}")
     at, out = fields.index(key), {}
     for sr in r.iterShapeRecords():
@@ -2450,9 +2450,13 @@ def fetch_fl(number: int):
         pins = fl_folder(f"Map Data/{year}F/{year}F PIN")
         want = re.sub(r"[^a-z]", "", county.lower())
         tries = {want, want.replace("st", "saint", 1), want.replace("miamidade", "dade"), want.replace("miamidade", "miami")}
-        pin_path = next((p for n, p in pins.items() if re.sub(r"[^a-z]", "", n.lower().split("_")[0]) in tries), None)
-        print(f"  {county}: roll {nal_path}; points {pin_path}")
-        points = fl_points(open_zip(FL_PORTAL + urllib.parse.quote(pin_path))) if pin_path else {}
+        found = sorted((p for n, p in pins.items() if re.sub(r"[^a-z]", "", n.lower().split("_")[0]) in tries),
+                       key=lambda p: "condo" in p.lower())  # Miami-Dade also posts a separate condo point file
+        print(f"  {county}: roll {nal_path}; points {found}")
+        points = {}
+        for pin_path in found:
+            for k, v in fl_points(open_zip(FL_PORTAL + urllib.parse.quote(pin_path))).items():
+                points.setdefault(k, v)
         z = open_zip(FL_PORTAL + urllib.parse.quote(nal_path))
         member = next(n for n in z.namelist() if n.lower().endswith(".csv"))
         cols = ["PARCEL_ID", "ASMNT_YR", "DOR_UC", "JV", "ACT_YR_BLT", "TOT_LVG_AREA", "NO_RES_UNTS", "SALE_PRC1",
@@ -2806,17 +2810,23 @@ def geo_center(geom) -> tuple[float, float] | None:
 def fetch_williamson_tx(out: Path) -> int:
     """Williamson's district publishes its parcel map (home size, year built, address, outline) and its property
     export (market value) on its open-data site."""
+    from collections import Counter
     year = date.today().year if date.today().month >= 8 else date.today().year - 1
     vals = {}
     for r in socrata_rows("ij43-xknu", "propertyid,marketvalue,situsstreetnumber,situsstreetname,situsstreetsuffix,"
                           "situscity,situszip", "marketvalue > 0", base=WCAD):
         vals[str(r.get("propertyid") or "")] = r
     print(f"  Williamson: {len(vals)} values, sample {list(vals.values())[:1]}")
-    rows = []
-    for r in socrata_rows("an3x-cnmw", "propertyid,usecd,resflrarea,resyrblt,geometry", "resflrarea > 0", page=5000,
-                          base=WCAD):
-        v = vals.get(str(r.get("propertyid") or ""))
-        if not v or str(r.get("usecd") or "").upper() != "RES":
+    vals = {re.sub(r"\D", "", k).lstrip("0"): v for k, v in vals.items()}
+    rows, seen, uses = [], 0, Counter()
+    for r in socrata_rows("an3x-cnmw", "propertyid,usecd,resflrarea,resyrblt,geometry", "resflrarea IS NOT NULL",
+                          page=5000, base=WCAD):
+        seen += 1
+        if seen == 1:
+            print("  Williamson parcel sample", {k: v for k, v in r.items() if k != "geometry"})
+        uses[str(r.get("usecd") or "")] += 1
+        v = vals.get(re.sub(r"\D", "", str(r.get("propertyid") or "")).lstrip("0"))
+        if not v or dollars(r.get("resflrarea")) <= 0 or not str(r.get("usecd") or "").upper().startswith("R"):
             continue
         street = " ".join(str(v.get(k) or "").strip() for k in ("situsstreetname", "situsstreetsuffix") if v.get(k))
         row = tx_row("Williamson", r["propertyid"], tx_address(v.get("situsstreetnumber"), street), v.get("situscity"),
@@ -2824,6 +2834,7 @@ def fetch_williamson_tx(out: Path) -> int:
                      geo_center(r.get("geometry")), year)
         if row:
             rows.append(row)
+    print(f"  Williamson: {seen} parcels read, uses {uses.most_common(8)}, {len(rows)} homes")
     return write_rows(out, split_big_cities(rows))
 
 
@@ -2872,24 +2883,25 @@ def pick(fields, *patterns) -> str | None:
 def fetch_fortbend_tx(out: Path) -> int:
     year = date.today().year if date.today().month >= 8 else date.today().year - 1
     fields, recs, pts = gdb_records(open_zip(FBCAD_GIS.format(y=year)), "CamaSummary")
-    f = {"id": pick(fields, r"^prop(erty)?_?id$", r"quickref", r"^pid$"),
-         "num": pick(fields, r"situs.*(num|no)\b", r"str.*num"), "street": pick(fields, r"situs.*str.*name", r"situs.*street"),
-         "addr": pick(fields, r"^situs$", r"situs_?addr", r"situs"), "city": pick(fields, r"situs.*city", r"city"),
-         "zip": pick(fields, r"situs.*zip", r"zip"), "value": pick(fields, r"^(curr)?market", r"market", r"appr.*val"),
+    f = {"id": pick(fields, r"^Property_Number$", r"^prop(erty)?_?id$", r"CAD_Reference"),
+         "num": pick(fields, r"^Situs_Street_Number$"), "street": None,
+         "addr": pick(fields, r"^situs$", r"situs_?addr"), "city": None, "zip": None,
+         "value": pick(fields, r"^Total_Value$", r"^(curr)?market", r"market", r"appr.*val"),
          "area": pick(fields, r"living", r"sq.*f(oo)?t", r"square", r"bldg.*area"),
-         "year": pick(fields, r"act.*yr", r"yr.*bu?i?lt", r"year.*built"), "state": pick(fields, r"state.*c(o)?d")}
+         "year": pick(fields, r"^Year_Built$", r"act.*yr", r"yr.*bu?i?lt", r"year.*built"),
+         "state": pick(fields, r"Building_SPTB", r"state.*c(o)?d"), "apt": pick(fields, r"Situs_APT")}
     print("  Fort Bend columns used:", f, "sample", {k: recs[100].get(v) for k, v in f.items() if v} if len(recs) > 100 else "")
     rows = []
     for r, pt in zip(recs, pts):
         st = str(r.get(f["state"]) or "").upper() if f["state"] else "A1"
         if not st.startswith("A") or st.startswith("A2"):
             continue
-        if f["num"] and f["street"]:
-            addr = tx_address(r.get(f["num"]), r.get(f["street"]))
-        else:
-            m = re.match(r"\s*(\d+)\s+([^,]+)", str(r.get(f["addr"]) or ""))
-            addr = tx_address(m.group(1), m.group(2)) if m else None
-        row = tx_row("Fort Bend", r.get(f["id"]), addr, r.get(f["city"]) if f["city"] else "", r.get(f["zip"]) if f["zip"] else "",
+        # Situs reads "3111 Point Clear DR, Missouri City, TX  77459"
+        m = re.match(r"\s*(\d+)\s+([^,]+?)\s*,\s*([^,]+?)\s*,\s*TX\s+(\d{5})", str(r.get(f["addr"]) or ""), re.I)
+        if not m:
+            continue
+        addr = tx_address(m.group(1), m.group(2), r.get(f["apt"]) if f["apt"] else "")
+        row = tx_row("Fort Bend", r.get(f["id"]), addr, m.group(3), m.group(4), "condo" if st.startswith("A4") else
                      "single family", r.get(f["value"]), r.get(f["area"]), r.get(f["year"]) if f["year"] else 0, pt, year)
         if row:
             rows.append(row)
