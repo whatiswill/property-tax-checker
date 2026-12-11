@@ -11,12 +11,9 @@ on:
       groups:
         description: 'JSON list of groups (see archive.py --list), or "all"'
         default: "all"
-  push:
-    branches: ["claude/**"]
-    paths: [archive/**, .github/workflows/property-archive.yml]
 permissions:
   contents: read
-concurrency: property-archive
+concurrency: property-archive-${{ github.ref_name }}   # by hand or monthly only: a push never starts a full run
 jobs:
   plan:
     runs-on: ubuntu-latest
