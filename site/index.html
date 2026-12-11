@@ -626,11 +626,15 @@ const yearTag=(countySlug,path)=>{const c=countyOf(countySlug),y=c.value_year,k=
 const countyLabel=(countySlug,name)=>{const st=stateOf(countySlug);return `${name} County${st==='MN'?'':', '+st}`};
 /* "What to do" for Massachusetts homes: one abatement application to the town's assessors, due with the first actual
    tax bill (February 1 where bills come quarterly). Checked December 2026 against the state's abatement guide. */
-const maSteps=town=>`
+const maSteps=(town,path)=>{const open=FAC.maOpen(path),closed=FAC.maClosed(path);return `
       <li><b>Check your home's record first.</b> Find your property record card on the ${esc(town)} assessors' website and check the living area, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
-      <li><b>Wait for your actual tax bill.</b> In most cities and towns it is mailed in late December and shows your fiscal ${MA_FY} value. A preliminary bill can't be appealed.</li>
-      <li><b>File a free abatement application by ${MA_DUE}.</b> It is one form (State Tax Form 128) that goes to the ${esc(town)} board of assessors, and it must reach them or be postmarked by the due date of that bill. That is ${MA_DUE} where bills come four times a year. Check the date on your own bill: a few towns differ. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>
-      <li><b>Keep paying your bill on time.</b> If the assessors say no, or don't answer within three months, you have three months to appeal to the state Appellate Tax Board.</li>`;
+      ${open?`<li><b>Wait for your actual tax bill.</b> It is mailed in late December and shows your fiscal ${MA_FY} value. A preliminary bill can't be appealed.</li>
+      <li><b>File a free abatement application by ${MA_DUE}.</b> It is one form (State Tax Form 128) that goes to the ${esc(town)} board of assessors, and it must reach them or be postmarked by the due date of that bill. Check the date on your own bill. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`
+      :closed?`<li><b>This year's deadline has passed.</b> ${esc(town)} took abatement applications for fiscal ${MA_FY} until ${closed}. The next chance comes with next fall's actual tax bill.</li>
+      <li><b>Next time, file a free abatement application.</b> It is one form (State Tax Form 128) that goes to the ${esc(town)} board of assessors by the due date of the first actual tax bill. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`
+      :`<li><b>Find your actual tax bill.</b> Towns that bill four times a year mail it in late December. Towns that bill twice a year mailed it in the fall. A preliminary bill can't be appealed.</li>
+      <li><b>File a free abatement application by that bill's due date.</b> It is one form (State Tax Form 128) that goes to the ${esc(town)} board of assessors. Where bills come four times a year the date is usually ${MA_DUE}. Where they come twice a year it was last fall, so this year's window may already be closed. Ask the assessors' office for your date. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`}
+      <li><b>Keep paying your bill on time.</b> If the assessors say no, or don't answer within three months, you have three months to appeal to the state Appellate Tax Board.</li>`};
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
 const ohSteps=(county,site,how,deadline,window)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${site?`<a href="${site}">${county} County Auditor's site</a>`:`${county} County Auditor's website`} and check the size, bedrooms and baths. A wrong record is the easiest thing to fix.</li>
@@ -659,7 +663,7 @@ const REMIND={
   MN:{tag:'Minnesota homes · coming March 2027',price:true,letters:'Ready-to-sign assessor and review board letters',head:'Get a reminder in March',note:"One email when it's ready. No spam.",
       teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
   MA:{tag:'Massachusetts homes · abatements due Feb 1',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder before the Massachusetts deadline',note:'One email before the February 1 abatement deadline, and one if a packet opens for your town. No spam.',
-      teaser:'<b>Massachusetts abatement applications are due February 1, 2027 in most towns.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
+      teaser:'<b>Massachusetts abatement applications are due February 1, 2027 where tax bills come four times a year.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
   OH:{tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get a reminder before the Ohio deadline',note:'One email before the March 31 complaint deadline, and one if a packet opens for your county. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
   /* Ohio counties where the packet is on sale (FAC.SELL_IN). */
@@ -671,16 +675,16 @@ function setReminder(state){
   if(r.teaser){$('teaserTxt').innerHTML=r.teaser;$('teaserBtn').textContent=r.btn}
 }
 let mnSteps=null;
-function setSteps(countySlug,town){
+function setSteps(countySlug,town,path){
   const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
   const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',c=index&&index.counties.find(x=>x.slug===countySlug);
-  st.innerHTML=ma?maSteps(town||'city or town'):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
+  st.innerHTML=ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
   $('stepsNote').textContent=ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
-function setReview(countySlug,countyName,town){
-  setSteps(countySlug,town);if(stateOf(countySlug)!=='MN')return;
+function setReview(countySlug,countyName,town,path){
+  setSteps(countySlug,town,path);if(stateOf(countySlug)!=='MN')return;
   const r=REVIEW[countySlug];
   $('review').innerHTML=r?`<b>Ask the county for a free review.</b> ${esc(r[0])} takes questions and appeals on its <a href="${r[1]}">review page</a>. Bring the similar homes above.`
    :`<b>Ask your assessor for a free review.</b> The office named on your ${esc(countyName)} County valuation notice will look again, free. Bring the similar homes above.`;
@@ -910,7 +914,7 @@ function render(you,r,m){
   $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
-  const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,st==='MA'?townYear(m.path):FAC.standsFor(countyOf(cs)));$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
+  const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,st==='MA'?townYear(m.path):FAC.standsFor(countyOf(cs)),m.path);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
   setReminder(mn?'MN':st==='MA'?'MA':FAC.SELL_IN.includes(cs)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
   if(offer){const ownBuy=!mn&&FAC.ownSaleGap(you)>=10000;
     $('buyBtn').textContent=`Get my ${FAC.PRICE} packet`;
@@ -918,12 +922,12 @@ function render(you,r,m){
     $('buyWhat').textContent=mn?'A printable packet made for this home:':st==='MA'?(ownBuy?`You bought it for ${money(FAC.ownSaleGap(you))} less than its assessed value, which is strong evidence for an abatement. Your packet:`:r.verdict==='over'?'A printable abatement packet made for this home:':'Recent nearby sales point below your assessed value. Your abatement packet:'):ownBuy?`You bought it for ${money(FAC.ownSaleGap(you))} less than the auditor's value. That is the evidence Ohio boards weigh most. Your packet:`:"Recent nearby sales point below the auditor's value, the kind of evidence Ohio boards accept. Your packet:";
     $('buyList').innerHTML=(st==='MA'?['Recent sales and assessments of similar homes, side by side','A worksheet for the abatement form and a statement to sign',`${m.city} steps and dates`]:mn?['The similar homes, side by side',"Ready-to-sign letters for the assessor and review boards","Your county's steps and dates"]
       :[ownBuy?'Your purchase and recent sales of similar homes':'Recent sales of similar homes','A worksheet for the complaint form and a statement to sign',`${m.county} County Board of Revision steps and dates`]).map(x=>`<li>${esc(x)}</li>`).join('');
-    $('buyDue').textContent=mn?'':st==='MA'?`Abatement deadline in most towns: ${MA_DUE}.`:`${m.county} County deadline: March 31, 2027.`;
+    $('buyDue').textContent=mn?'':st==='MA'?`${m.city} abatement deadline: ${MA_DUE}.`:`${m.county} County deadline: March 31, 2027.`;
     $('buySample').href='packet.html?sample=1'+(mn?'':st==='MA'?'&state=ma':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref+FAC.utmQuery()}
-  setReview(m.path.split('/')[0],m.county,m.city);
+  setReview(m.path.split('/')[0],m.county,m.city,m.path);
   $('result').style.display='block';drawStrip(r);drawMap(you,r);
 }
 $('more').addEventListener('click',()=>{const on=$('comps').classList.toggle('all');$('more').textContent=on?'Show fewer':`Show all ${last.comps.length} similar homes`;$('more').setAttribute('aria-expanded',on)});
