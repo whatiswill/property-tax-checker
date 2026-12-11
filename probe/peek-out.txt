@@ -1,19 +1,6 @@
 
-===== https://services7.arcgis.com/EHW2HuuyZNO7DZct/arcgis/rest/services/BellCADWebService/FeatureServer/0
- name: Parcels | max rows per page: 2000
- rows: 169406
-  columns: prop_id_text | prop_id | owner_tax_yr | file_as_name | legal_acreage | hood_cd | school | city | county | next_appraisal_dt | legal_desc | legal_desc2 | legal_desc3 | tract_or_lot | abs_subdv_cd | land_val | imprv_val | market | block | map_id | geo_id | situs_num | situs_street_prefx | situs_street | situs_street_sufix | situs_city | situs_state | situs_zip | addr_line1 | addr_line2 | addr_line3 | addr_city | addr_state | zip | Deed_Seq | Deed_Date | Volume | Page | Number | ObjectID_1 | Shape__Area | Shape__Length
-  row: {"prop_id_text": "533089", "prop_id": 533089, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": "LSALSARURE", "school": null, "city": null, "county": null, "next_appraisal_dt": null, "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": "0024", "abs_subdv_cd": "(hidden)", "land_val": 75000, "imprv_val": 0, "market": 60000, "block": "001", "map_id": "80A01", "geo_id": null, "situs_num": "1354", "situs_street_prefx": null, "situs_street": "WHEATGRASS", "situs_street_sufix": null, "situs_city": null, "situs_state": "TX", "situs_zip": null, "addr_line1": "4965 PRESTON PARK BLVD STE 300", "addr_line2": null, "addr_line3": null, "addr_city": "PLANO", "addr_state": "TX", "zip": "75093-3638", "Deed_Seq": 1, "Deed_Date": "02/04/2025", "Volume": null, "Page": null, "Number": "2025005637", "ObjectID_1": 5001, "Shape__Area": 21903.6328125, "Shape__Length": 627.211560753399}
-  row: {"prop_id_text": "533138", "prop_id": 533138, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": "LSALSARURE", "school": null, "city": null, "county": null, "next_appraisal_dt": null, "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": "0010", "abs_subdv_cd": "(hidden)", "land_val": 75000, "imprv_val": 0, "market": 75000, "block": "002", "map_id": "80A01", "geo_id": null, "situs_num": "1066", "situs_street_prefx": null, "situs_street": "FEATHER GRASS", "situs_street_sufix": null, "situs_city": null, "situs_state": "TX", "situs_zip": null, "addr_line1": "PO BOX 306", "addr_line2": null, "addr_line3": null, "addr_city": "WEIR", "addr_state": "TX", "zip": "78674", "Deed_Seq": 1, "Deed_Date": "06/16/2025", "Volume": null, "Page": null, "Number": "2025029103", "ObjectID_1": 5002, "Shape__Area": 23040.068359375, "Shape__Length": 639.4293236886607}
+===== https://www.arcgis.com/sharing/rest/search?q=CADWebService&f=json&num=100
 
-===== https://services7.arcgis.com/EHW2HuuyZNO7DZct/arcgis/rest/services/BellCADWebService/FeatureServer/1
- name: Abstracts | max rows per page: 2000
- rows: 1217
-  columns: AREA | GlobalID | OBJECTID | PERIMETER | ABSTRACT_ | ABSTRACT_I | ANUM | L1SURNAM | L2BLOCK | L3SURNUM | L4SURNAM | L5SFORMF | PROBFLAG | DUPLICAT | CONTROL_NU | Shape__Area | Shape__Length
+===== https://www.arcgis.com/sharing/rest/search?q=CADWebService&f=json&num=100&start=101
 
-===== https://www.arcgis.com/sharing/rest/search?q=CADWebService%20owner%3Abisconsulting&f=json&num=100
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ACADWebService&f=json&num=100
-
-===== https://www.arcgis.com/sharing/rest/search?q=smith%20cad%20parcels%20texas&f=json&num=25
-  Land Reparations Research_test_WFL1 | Feature Service | https://services1.arcgis.com/7uJv7I3kgh2y7Pe0/arcgis/rest/services/Land_Reparations_Research_test_WFL1/FeatureServer | ege24_yalemaps
+===== https://www.arcgis.com/sharing/rest/search?q=CADWebService_Public&f=json&num=100
