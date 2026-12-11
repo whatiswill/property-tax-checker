@@ -492,15 +492,41 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     return manifest
 
 
+VALUE_HINT = re.compile(r"(VAL|ASSESS|APPR|MARKET|EMV|PRICE|SALE|TAX|BLD|SQ|AREA|YEAR|YR)", re.I)
+
+
+def probe() -> None:
+    """One line per candidate statewide layer: does it answer, how many records, how many columns, which look like
+    values/sales/size. Column names only, never records."""
+    cands = {k: v for k, v in json.loads((Path(__file__).parent / "us_candidates.json").read_text()).items() if k != "_how"}
+    out = ["| state | answers | records | columns | value/sale/size columns |", "|---|---|---|---|---|"]
+    for st, url in cands.items():
+        try:
+            meta = fp.get_json(url, {"f": "json"}, tries=2)
+            fields = [f["name"] for f in meta.get("fields", [])]
+            count = fp.get_json(url + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}, tries=2).get("count")
+            hints = [f for f in fields if VALUE_HINT.search(f)]
+            out.append(f"| {st} | yes | {count} | {len(fields)} | {', '.join(hints[:15])} |")
+        except Exception as e:  # noqa: BLE001
+            out.append(f"| {st} | no: {type(e).__name__} {str(e)[:80]} | | | |")
+        print(out[-1], flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(out) + "\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true", help="print the groups as a JSON list and stop")
+    ap.add_argument("--probe", action="store_true", help="check each statewide layer in us_candidates.json and stop")
     ap.add_argument("--group")
     ap.add_argument("--work", type=Path, default=Path("archive-work"))
     ap.add_argument("--upload", action="store_true", help="send to R2 (needs R2_ACCOUNT_ID and AWS_* keys)")
     args = ap.parse_args()
     if args.list:
         print(json.dumps(groups()))
+        return
+    if args.probe:
+        probe()
         return
     store = Store(args.upload)
     missing = [k for k in ("R2_ACCOUNT_ID", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_BUCKET", "CENSUS_API_KEY")
