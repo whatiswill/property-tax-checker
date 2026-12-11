@@ -2128,6 +2128,160 @@ def fetch_fl(number: int):
 STANDALONE.update({f"{name} FL": fetch_fl(no) for no, name in FL_COUNTIES.items()})
 
 
+# ---- Texas: each county's appraisal district posts its whole certified roll as free downloads. Texas does not make
+# sale prices public, so Texas homes carry no sales; the comparison is with nearby homes' values, which is also
+# what a Texas "unequal appraisal" protest asks about. Owner columns are in the files and are never read.
+def shp_centers(z, member_dbf: str, key: str) -> dict[str, tuple[float, float]]:
+    """Parcel key -> (lon, lat) of the middle of its outline's box, from a zipped shapefile in any projection."""
+    import io
+    import shapefile
+    from pyproj import CRS, Transformer
+    base = member_dbf[:-4]
+    names = {n.lower(): n for n in z.namelist()}
+    prj = z.read(names[(base + ".prj").lower()]).decode("latin-1")
+    to = Transformer.from_crs(CRS.from_wkt(prj), 4326, always_xy=True)
+    r = shapefile.Reader(shp=io.BytesIO(z.read(names[(base + ".shp").lower()])),
+                         shx=io.BytesIO(z.read(names[(base + ".shx").lower()])),
+                         dbf=io.BytesIO(z.read(names[(base + ".dbf").lower()])), encoding="latin-1")
+    at = [f[0] for f in r.fields[1:]].index(key)
+    out = {}
+    for i in range(len(r)):
+        try:
+            b = r.shape(i).bbox
+        except Exception:
+            continue
+        lon, lat = to.transform((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+        out[str(r.record(i)[at]).strip()] = (round(lon, 6), round(lat, 6))
+    return out
+
+
+def tx_address(num, street, unit="") -> tuple[str, str] | None:
+    num, street = str(num or "").strip(), " ".join(str(street or "").upper().split())
+    if not num.isdigit() or not int(num) or not street:
+        return None
+    unit = " ".join(str(unit or "").upper().replace("#", " ").split())
+    return str(int(num)), street + (f" #{unit}" if unit else "")
+
+
+def tx_row(county, pin, addr, city, zipcode, kind, value, size, year, pt, value_year):
+    if not addr or not pt or not kind or dollars(value) <= 0:
+        return None
+    return {"COUNTY_PIN": str(pin).strip(), "ANUMBER": addr[0], "ST_NAME": addr[1],
+            "CTU_NAME": " ".join(str(city or "").split()).title(), "ZIP": str(zipcode or "").strip()[:5],
+            "CO_NAME": county, "EMV_TOTAL": dollars(value), "TOTAL_TAX": 0, "FIN_SQ_FT": dollars(size),
+            "YEAR_BUILT": dollars(year), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+            "SALE_DATE": None, "SALE_VALUE": None, "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": value_year}
+
+
+DCAD = "https://www.dallascad.org/ViewPDFs.aspx?type=3&id=\\\\DCAD.ORG\\WEB\\WEBDATA\\WEBFORMS\\"
+
+
+def fetch_dallas_tx(out: Path) -> int:
+    from collections import Counter
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1  # rolls are certified in July
+    z = open_zip(DCAD + f"DATA%20PRODUCTS\\DCAD{year}_CURRENT.ZIP")
+    use = {}
+    for r in zip_csv(z, "LAND.CSV", ["ACCOUNT_NUM", "SECTION_NUM", "SPTD_CD"]):
+        if r["SECTION_NUM"] == "1":
+            use[r["ACCOUNT_NUM"]] = r["SPTD_CD"]
+    print("  Dallas use codes:", Counter(use.values()).most_common(12))
+    res: dict[str, tuple | None] = {}
+    for r in zip_csv(z, "RES_DETAIL.CSV", ["ACCOUNT_NUM", "BLDG_CLASS_DESC", "YR_BUILT", "TOT_LIVING_AREA_SF"]):
+        a = r["ACCOUNT_NUM"]
+        res[a] = None if a in res else ("condo" if "CONDO" in r["BLDG_CLASS_DESC"].upper() else "single family",
+                                        r["TOT_LIVING_AREA_SF"], r["YR_BUILT"])
+    vals = {r["ACCOUNT_NUM"]: (r["TOT_VAL"], r["CITY_JURIS_DESC"]) for r in
+            zip_csv(z, "ACCOUNT_APPRL_YEAR.CSV", ["ACCOUNT_NUM", "TOT_VAL", "CITY_JURIS_DESC"])}
+    gz = open_zip(DCAD + f"GIS%20PRODUCTS\\PARCEL{year}.zip")
+    dbf = next(n for n in gz.namelist() if n.lower().endswith(".dbf"))
+    pts = shp_centers(gz, dbf, "Acct")
+    print(f"  Dallas: {len(use)} land rows, {len(res)} houses, {len(vals)} values, {len(pts)} map points")
+    rows = []
+    for r in zip_csv(z, "ACCOUNT_INFO.CSV", ["ACCOUNT_NUM", "DIVISION_CD", "STREET_NUM", "FULL_STREET_NAME", "UNIT_ID",
+                                             "PROPERTY_CITY", "PROPERTY_ZIPCODE"]):
+        a = r["ACCOUNT_NUM"]
+        h, v = res.get(a), vals.get(a)
+        if r["DIVISION_CD"] != "RES" or not h or not v or not use.get(a, "").startswith("A1"):
+            continue
+        city = r["PROPERTY_CITY"] or v[1]
+        row = tx_row("Dallas", a, tx_address(r["STREET_NUM"], r["FULL_STREET_NAME"], r["UNIT_ID"]), city,
+                     r["PROPERTY_ZIPCODE"], h[0], v[0], h[1], h[2], pts.get(a), year)
+        if row:
+            rows.append(row)
+    return write_rows(out, split_big_cities(rows))
+
+
+HCAD = "https://download.hcad.org/data/"
+
+
+def tab_rows(z, member: str, want: list[str]):
+    """Rows of one tab-separated table inside a zip, wanted columns only (by heading)."""
+    import csv
+    import io
+    name = next(n for n in z.namelist() if n.lower().endswith(member.lower()))
+    with z.open(name) as raw:
+        rd = csv.reader(io.TextIOWrapper(raw, encoding="latin-1", newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
+        header = [h.strip() for h in next(rd)]
+        keep = [(header.index(w), w) for w in want]
+        for row in rd:
+            yield {w: (row[i].strip() if i < len(row) else "") for i, w in keep}
+
+
+def gdb_centers(z, key_hint: str = "acct") -> dict[str, tuple[float, float]]:
+    """Parcel number -> (lon, lat) from a zipped file geodatabase's parcel layer (read with GDAL via pyogrio)."""
+    import tempfile
+    import pyogrio
+    import shapely
+    from pyproj import Transformer
+    d = tempfile.mkdtemp()
+    z.extractall(d)
+    gdb = next(p for p in Path(d).rglob("*.gdb") if p.is_dir())
+    layers = pyogrio.list_layers(gdb)
+    print("  layers:", [tuple(x) for x in layers][:10])
+    layer = next(str(n) for n, g in layers if g and "polygon" in str(g).lower())
+    info = pyogrio.read_info(gdb, layer=layer)
+    fields = list(info["fields"])
+    print("  parcel layer", layer, "fields", fields, "crs", info.get("crs"))
+    key = next(f for f in fields if key_hint in f.lower())
+    _, _, geoms, (keys,) = pyogrio.raw.read(gdb, layer=layer, columns=[key])
+    cent = shapely.centroid(shapely.from_wkb(geoms))
+    to = Transformer.from_crs(info["crs"], 4326, always_xy=True)
+    lon, lat = to.transform(shapely.get_x(cent), shapely.get_y(cent))
+    return {str(k).strip(): (round(float(x), 6), round(float(y), 6)) for k, x, y in zip(keys, lon, lat) if k}
+
+
+def fetch_harris_tx(out: Path) -> int:
+    from collections import Counter
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    b = open_zip(HCAD + f"CAMA/{year}/Real_building_land.zip")
+    homes: dict[str, tuple | None] = {}
+    for r in tab_rows(b, "building_res.txt", ["acct", "property_use_cd", "impr_tp", "date_erected", "heat_ar"]):
+        a = r["acct"]
+        homes[a] = None if a in homes else (r["property_use_cd"], r["impr_tp"], r["heat_ar"], r["date_erected"])
+    print("  Harris building uses:", Counter((h[0], h[1]) for h in homes.values() if h).most_common(15))
+    del b
+    pts = gdb_centers(open_zip(HCAD + "GIS/Parcels.zip"), "acct")
+    print(f"  Harris: {len(homes)} buildings, {len(pts)} map points, sample {list(pts.items())[:2]}")
+    a = open_zip(HCAD + f"CAMA/{year}/Real_acct_owner.zip")
+    rows = []
+    want = ["acct", "str_num", "str", "str_sfx", "str_sfx_dir", "str_pfx", "str_unit", "site_addr_2", "site_addr_3",
+            "state_class", "tot_mkt_val"]
+    for r in tab_rows(a, "real_acct.txt", want):
+        h = homes.get(r["acct"])
+        if not h or r["state_class"] not in ("A1",) or h[0] != "A1":
+            continue
+        street = " ".join(x for x in (r["str_pfx"], r["str"], r["str_sfx"], r["str_sfx_dir"]) if x)
+        kind = "condo" if h[1] in ("1005", "1006") or r["str_unit"] else "single family"
+        row = tx_row("Harris", r["acct"], tx_address(r["str_num"], street, r["str_unit"]), r["site_addr_2"],
+                     r["site_addr_3"], kind, r["tot_mkt_val"], h[2], h[3], pts.get(r["acct"]), year)
+        if row:
+            rows.append(row)
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE.update({"Dallas TX": fetch_dallas_tx, "Harris TX": fetch_harris_tx})
+
+
 # Built but not published yet: left out of the weekly run until they are ready.
 PAUSED: set[str] = set(SHARED_DOWNLOADS)  # their full-export downloads fail (server error) or lack addresses
 
