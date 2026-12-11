@@ -2699,11 +2699,16 @@ def pacs_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
     from collections import Counter
     first_imp: dict[str, str] = {}
     nres: Counter = Counter()
+    imp_states: Counter = Counter()
     for line in pacs_lines(z, "IMP_INFO.TXT"):
         r = pacs_cut(line, PACS_IMP)
-        if r["imprv_state_cd"].upper().startswith("A") and r["imprv_state_cd"].upper() != "A2":
+        st, tp = r["imprv_state_cd"].upper(), r["imprv_type_cd"].upper()
+        imp_states[(tp, st)] += 1
+        if (st.startswith("A") and st != "A2") or (not st and tp in ("R", "RES")):
             nres[r["prop_id"]] += 1
             first_imp.setdefault(r["prop_id"], r["imprv_id"])
+    print(f"  {county}: improvement type/state {imp_states.most_common(15)}; "
+          f"{sum(1 for n in nres.values() if n > 1)} properties with several houses skipped")
     size: Counter = Counter()
     built: dict[str, int] = {}
     codes: Counter = Counter()
