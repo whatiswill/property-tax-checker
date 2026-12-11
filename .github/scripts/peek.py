@@ -99,7 +99,7 @@ def one(name, fh):
                     seen.add(href)
                     print("  link:", href[:200], "|", " ".join(re.sub(r"<[^>]+>", " ", label).split())[:80])
         else:
-            print("  first bytes:", body[:1500])
+            print("  first bytes:", body[:6000])
             try:  # an ArcGIS services directory: list the services and layers a parcel search would want
                 d = json.loads(body)
                 print("  parcel-like services:", [f"{x.get('name')}/{x.get('type')}" for x in d.get("services", [])
