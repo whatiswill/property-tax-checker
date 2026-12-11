@@ -298,7 +298,9 @@ def acs_block_groups(st: str, dest: Path) -> dict:
         try:
             counties = [r[-1] for r in census_get(year, {"get": "NAME", "for": "county:*", "in": f"state:{fips}"})[1:]]
             break
-        except Exception:  # noqa: BLE001 - that year not released yet
+        except Exception as e:  # noqa: BLE001 - that year not released yet
+            body = e.read()[:300].decode("utf8", "replace") if hasattr(e, "read") else ""
+            print(f"  ACS {year}: {type(e).__name__} {str(e)[:200]} {body}")
             continue
     else:
         raise RuntimeError("no ACS year answered")
@@ -342,8 +344,11 @@ def reference_group(st: str, work: Path, store: Store, entries: list, table) -> 
             dest.unlink()
             break
     dest = work / f"acs-bg-{st}.csv"
-    info = acs_block_groups(st, dest)
-    table(f"Census ACS block groups {st}", "https://api.census.gov/data/acs/acs5", dest, "csv", info)
+    try:
+        info = acs_block_groups(st, dest)
+        table(f"Census ACS block groups {st}", "https://api.census.gov/data/acs/acs5", dest, "csv", info)
+    except Exception as e:  # noqa: BLE001 - keep the outlines even if the statistics fail
+        print(f"  ACS FAILED: {type(e).__name__} {str(e)[:200]}")
     dest.unlink(missing_ok=True)
 
 
