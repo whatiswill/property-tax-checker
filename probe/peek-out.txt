@@ -1,122 +1,1043 @@
 
-===== https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0
- name: Connecticut_CAMA_and_Parcel_Layer | max rows per page: 2000
- rows: 1320686
-  columns: OBJECTID | Source_Date | Source_Type | Source_Name | Editor | Editor_Comment | Edit_Date | Edit_Method | Edit_Type | Location | Link | Parcel_Type | Town_Name | Unit_Type | Parcel_ID | ZIP_CODE | FIPS | CAMA_Link | COG | Parcel_Collection_Year | OBJECTID_1 | Location_1 | Property_Zip | link_1 | Property_City | Owner | Co_Owner | Mailing_Address | Mailing_City | Mailing_State | Mailing_Zip | Assessed_Total | Assessed_Land | Assessed_Building | Pre_Yr_Assessed_Total | Appraised_Land | Appraised_Building | Appraised_Outbuilding | Valuation_Year | Land_Acres | Zone | State_Use | State_Use_Description | Model | Condition | Living_Area | Effective_Area | Total_Rooms | Number_of_Bedroom | Number_of_Baths | Number_of_Half_Baths | Sale_Price | Sale_Date | Prior_Sale_Date | Prior_Book_Page | Prior_Sale_Price | Occupancy | AYB | EYB | CAMA_Collection_Year | Shape__Area | Shape__Length
-  row: {"OBJECTID": 5001, "Source_Date": null, "Source_Type": " ", "Source_Name": "(hidden)", "Editor": null, "Editor_Comment": null, "Edit_Date": null, "Edit_Method": null, "Edit_Type": null, "Location": null, "Link": "3060437", "Parcel_Type": "PARCEL", "Town_Name": "(hidden)", "Unit_Type": null, "Parcel_ID": "3060437", "ZIP_CODE": "06001", "FIPS": "09003462102", "CAMA_Link": "02060-3060437", "COG": "Capitol Region", "Parcel_Collection_Year": "2026", "OBJECTID_1": null, "Location_1": "LOVELY STREET", "Property_Zip": null, "link_1": "02060-3060437", "Property_City": "Avon", "Owner": "(hidden)", "Co_Owner": "(hidden)", "Mailing_Address": "(hidden)", "Mailing_City": "(hidden)", "Mailing_State": "(hidden)", "Mailing_Zip": "(hidden)", "Assessed_Total": 361300, "Assessed_Land": 126650, "Assessed_Building": null, "Pre_Yr_Assessed_Total": null, "Appraised_Land": null, "Appraised_Building": null, "Appraised_Outbuilding": null, "Valuation_Year": null, "Land_Acres": 1, "Zone": "R30", "State_Use": "11.0", "State_Use_Description": "Resident Land", "Model": null, "Condition": null, "Living_Area": null, "Effective_Area": null, "Total_Rooms": null, "Number_of_Bedroom": null, "Number_of_Baths": null, "Number_of_Half_Baths": null, "Sale_Price": null, "Sale_Date": "12-Nov-24", "Prior_Sale_Date": null, "Prior_Book_Page": null, "Prior_Sale_Price": null, "Occupancy": null, "AYB": null, "EYB": null, "CAMA_Collection_Year": 2026, "Shape__Area": 42419.731201171875, "Shape__Length": 913.7035080971762}
-  row: {"OBJECTID": 5002, "Source_Date": null, "Source_Type": " ", "Source_Name": "(hidden)", "Editor": null, "Editor_Comment": null, "Edit_Date": null, "Edit_Method": null, "Edit_Type": null, "Location": null, "Link": "1980010", "Parcel_Type": "PARCEL", "Town_Name": "(hidden)", "Unit_Type": null, "Parcel_ID": "1980010", "ZIP_CODE": "06001", "FIPS": "09003462102", "CAMA_Link": "02060-1980010", "COG": "Capitol Region", "Parcel_Collection_Year": "2026", "OBJECTID_1": null, "Location_1": "CRICKET LANE", "Property_Zip": null, "link_1": "02060-1980010", "Property_City": "Avon", "Owner": "(hidden)", "Co_Owner": "(hidden)", "Mailing_Address": "(hidden)", "Mailing_City": "(hidden)", "Mailing_State": "(hidden)", "Mailing_Zip": "(hidden)", "Assessed_Total": 614330, "Assessed_Land": 138450, "Assessed_Building": null, "Pre_Yr_Assessed_Total": null, "Appraised_Land": null, "Appraised_Building": null, "Appraised_Outbuilding": null, "Valuation_Year": null, "Land_Acres": 1, "Zone": "R40", "State_Use": "11.0", "State_Use_Description": "Resident Land", "Model": null, "Condition": null, "Living_Area": null, "Effective_Area": null, "Total_Rooms": null, "Number_of_Bedroom": null, "Number_of_Baths": null, "Number_of_Half_Baths": null, "Sale_Price": 410000, "Sale_Date": "21-Jul-22", "Prior_Sale_Date": null, "Prior_Book_Page": null, "Prior_Sale_Price": null, "Occupancy": null, "AYB": null, "EYB": null, "CAMA_Collection_Year": 2026, "Shape__Area": 62122.635498046875, "Shape__Length": 995.6553276739454}
+== all rows by town 169
+   {"n": 1692, "Town_Name": "Andover"}
+   {"n": 5784, "Town_Name": "Ansonia"}
+   {"n": 2392, "Town_Name": "Ashford"}
+   {"n": 7736, "Town_Name": "Avon"}
+   {"n": 2004, "Town_Name": "Barkhamsted"}
+   {"n": 2835, "Town_Name": "Beacon Falls"}
+   {"n": 9100, "Town_Name": "Berlin"}
+   {"n": 2465, "Town_Name": "Bethany"}
+   {"n": 7828, "Town_Name": "Bethel"}
+   {"n": 1823, "Town_Name": "Bethlehem"}
+   {"n": 8486, "Town_Name": "Bloomfield"}
+   {"n": 2358, "Town_Name": "Bolton"}
+   {"n": 1391, "Town_Name": "Bozrah"}
+   {"n": 13575, "Town_Name": "Branford"}
+   {"n": 34365, "Town_Name": "Bridgeport"}
+   {"n": 1167, "Town_Name": "Bridgewater"}
+   {"n": 22072, "Town_Name": "Bristol"}
+   {"n": 7630, "Town_Name": "Brookfield"}
+   {"n": 3736, "Town_Name": "Brooklyn"}
+   {"n": 4045, "Town_Name": "Burlington"}
+   {"n": 919, "Town_Name": "Canaan"}
+   {"n": 2700, "Town_Name": "Canterbury"}
+   {"n": 3965, "Town_Name": "Canton"}
+   {"n": 1254, "Town_Name": "Chaplin"}
+   {"n": 11009, "Town_Name": "Cheshire"}
+   {"n": 1980, "Town_Name": "Chester"}
+   {"n": 7031, "Town_Name": "Clinton"}
+   {"n": 6630, "Town_Name": "Colchester"}
+   {"n": 973, "Town_Name": "Colebrook"}
+   {"n": 2641, "Town_Name": "Columbia"}
+   {"n": 1394, "Town_Name": "Cornwall"}
+   {"n": 6831, "Town_Name": "Coventry"}
+   {"n": 6138, "Town_Name": "Cromwell"}
+   {"n": 24675, "Town_Name": "Danbury"}
+   {"n": 7602, "Town_Name": "Darien"}
+   {"n": 2219, "Town_Name": "Deep_river"}
+   {"n": 4491, "Town_Name": "Derby"}
+   {"n": 3180, "Town_Name": "Durham"}
+   {"n": 2130, "Town_Name": "East Granby"}
+   {"n": 5902, "Town_Name": "East Haddam"}
+   {"n": 6280, "Town_Name": "East Hampton"}
+   {"n": 16364, "Town_Name": "East Hartford"}
+   {"n": 11316, "Town_Name": "East Haven"}
+   {"n": 9536, "Town_Name": "East Lyme"}
+   {"n": 4980, "Town_Name": "East Windsor"}
+   {"n": 1259, "Town_Name": "Eastford"}
+   {"n": 3838, "Town_Name": "Easton"}
+   {"n": 6100, "Town_Name": "Ellington"}
+   {"n": 16034, "Town_Name": "Enfield"}
+   {"n": 3450, "Town_Name": "Essex"}
+   {"n": 21756, "Town_Name": "Fairfield"}
+   {"n": 11231, "Town_Name": "Farmington"}
+   {"n": 1112, "Town_Name": "Franklin"}
+   {"n": 15356, "Town_Name": "Glastonbury"}
+   {"n": 2314, "Town_Name": "Goshen"}
+   {"n": 5191, "Town_Name": "Granby"}
+   {"n": 19363, "Town_Name": "Greenwhich"}
+   {"n": 5194, "Town_Name": "Griswold"}
+   {"n": 13113, "Town_Name": "Groton"}
+   {"n": 10957, "Town_Name": "Guilford"}
+   {"n": 4421, "Town_Name": "Haddam"}
+   {"n": 16750, "Town_Name": "Hamden"}
+   {"n": 1230, "Town_Name": "Hampton"}
+   {"n": 28529, "Town_Name": "Hartford"}
+   {"n": 1110, "Town_Name": "Hartland"}
+   {"n": 3369, "Town_Name": "Harwinton"}
+   {"n": 4462, "Town_Name": "Hebron"}
+   {"n": 2035, "Town_Name": "Kent"}
+   {"n": 7928, "Town_Name": "Killingly"}
+   {"n": 3153, "Town_Name": "Killingworth"}
+   {"n": 3909, "Town_Name": "Lebanon"}
+   {"n": 6855, "Town_Name": "Ledyard"}
+   {"n": 1926, "Town_Name": "Lisbon"}
+   {"n": 4585, "Town_Name": "Litchfield"}
+   {"n": 1738, "Town_Name": "Lyme"}
+   {"n": 8598, "Town_Name": "Madison"}
+   {"n": 18865, "Town_Name": "Manchester"}
+   {"n": 5234, "Town_Name": "Mansfield"}
+   {"n": 2730, "Town_Name": "Marlborough"}
+   {"n": 19657, "Town_Name": "Meriden"}
+   {"n": 3501, "Town_Name": "Middlebury"}
+   {"n": 2294, "Town_Name": "Middlefield"}
+   {"n": 15907, "Town_Name": "Middletown"}
+   {"n": 23096, "Town_Name": "Milford"}
+   {"n": 8471, "Town_Name": "Monroe"}
+   {"n": 7574, "Town_Name": "Montville"}
+   {"n": 1336, "Town_Name": "Morris"}
+   {"n": 11518, "Town_Name": "Naugatuck"}
+   {"n": 15732, "Town_Name": "New Britain"}
+   {"n": 7659, "Town_Name": "New Canaan"}
+   {"n": 6579, "Town_Name": "New Fairfield"}
+   {"n": 3497, "Town_Name": "New Hartford"}
+   {"n": 27194, "Town_Name": "New Haven"}
+   {"n": 7321, "Town_Name": "New London"}
+   {"n": 13707, "Town_Name": "New Milford"}
+   {"n": 12528, "Town_Name": "Newington"}
+   {"n": 11211, "Town_Name": "Newtown"}
+   {"n": 1256, "Town_Name": "Norfolk"}
+   {"n": 5792, "Town_Name": "North Branford"}
+   {"n": 1723, "Town_Name": "North Canaan"}
+   {"n": 9160, "Town_Name": "North Haven"}
+   {"n": 3104, "Town_Name": "North Stonington"}
+   {"n": 22101, "Town_Name": "Norwalk"}
+   {"n": 14164, "Town_Name": "Norwich"}
+   {"n": 5747, "Town_Name": "Old Lyme"}
+   {"n": 6712, "Town_Name": "Old Saybrook"}
+   {"n": 6088, "Town_Name": "Orange"}
+   {"n": 5098, "Town_Name": "Oxford"}
+   {"n": 6672, "Town_Name": "Plainfield"}
+   {"n": 7674, "Town_Name": "Plainville"}
+   {"n": 10534, "Town_Name": "Plymouth"}
+   {"n": 2286, "Town_Name": "Pomfret"}
+   {"n": 4732, "Town_Name": "Portland"}
+   {"n": 2475, "Town_Name": "Preston"}
+   {"n": 4166, "Town_Name": "Prospect"}
+   {"n": 3934, "Town_Name": "Putnam"}
+   {"n": 4203, "Town_Name": "Redding"}
+   {"n": 10676, "Town_Name": "Ridgefield"}
+   {"n": 7808, "Town_Name": "Rocky Hill"}
+   {"n": 1538, "Town_Name": "Roxbury"}
+   {"n": 2051, "Town_Name": "Salem"}
+   {"n": 2803, "Town_Name": "Salisbury"}
+   {"n": 906, "Town_Name": "Scotland"}
+   {"n": 6652, "Town_Name": "Seymour"}
+   {"n": 2500, "Town_Name": "Sharon"}
+   {"n": 16402, "Town_Name": "Shelton"}
+   {"n": 2669, "Town_Name": "Sherman"}
+   {"n": 10610, "Town_Name": "Simsbury"}
+   {"n": 3890, "Town_Name": "Somers"}
+   {"n": 11206, "Town_Name": "South Windsor"}
+   {"n": 10190, "Town_Name": "Southbury"}
+   {"n": 19009, "Town_Name": "Southington"}
+   {"n": 1268, "Town_Name": "Sprague"}
+   {"n": 5694, "Town_Name": "Stafford"}
+   {"n": 25717, "Town_Name": "Stamford"}
+   {"n": 1816, "Town_Name": "Sterling"}
+   {"n": 10253, "Town_Name": "Stonington"}
+   {"n": 21347, "Town_Name": "Stratford"}
+   {"n": 6420, "Town_Name": "Suffield"}
+   {"n": 3337, "Town_Name": "Thomaston"}
+   {"n": 5920, "Town_Name": "Thompson"}
+   {"n": 6564, "Town_Name": "Tolland"}
+   {"n": 14703, "Town_Name": "Torrington"}
+   {"n": 12890, "Town_Name": "Trumbull"}
+   {"n": 782, "Town_Name": "Union"}
+   {"n": 10130, "Town_Name": "Vernon"}
+   {"n": 1599, "Town_Name": "Voluntown"}
+   {"n": 16773, "Town_Name": "Wallingford"}
+   {"n": 1125, "Town_Name": "Warren"}
+   {"n": 2632, "Town_Name": "Washington"}
+   {"n": 28979, "Town_Name": "Waterbury"}
+   {"n": 9631, "Town_Name": "Waterford"}
+   {"n": 9742, "Town_Name": "Watertown"}
+   {"n": 21656, "Town_Name": "West Hartford"}
+   {"n": 16945, "Town_Name": "West Haven"}
+   {"n": 4570, "Town_Name": "Westbrook"}
+   {"n": 4211, "Town_Name": "Weston"}
+   {"n": 10543, "Town_Name": "Westport"}
+   {"n": 10725, "Town_Name": "Wethersfield"}
+   {"n": 2525, "Town_Name": "Willington"}
+   {"n": 7058, "Town_Name": "Wilton"}
+   {"n": 7372, "Town_Name": "Winchester"}
+   {"n": 7078, "Town_Name": "Windham"}
+   {"n": 12187, "Town_Name": "Windsor"}
+   {"n": 5399, "Town_Name": "Windsor Locks"}
+   {"n": 6820, "Town_Name": "Wolcott"}
+   {"n": 3793, "Town_Name": "Woodbridge"}
+   {"n": 3866, "Town_Name": "Woodbury"}
+   {"n": 4984, "Town_Name": "Woodstock"}
 
-===== https://data.ct.gov/resource/rny9-6ak2.json?$limit=2&$offset=5000
- status 200 application/json;charset=utf-8 None
-  first bytes: b'[{"link":"02060-3000035","pid":"3000035.0","account_number":"807800.0","map":"7.0","location":"LAWRENCE AVENUE","property_city":"Avon","owner":"MCCLURE  NANCY E","mailing_address":"35 LAWRENCE AVENUE","mailing_city":"AVON CT","mailing_zip":"6001.0","assessed_total":"261650.0","assessed_building":"125752.0","assessed_land":"135900.0","land_acres":"0.46","zone":"R15","state_use":"11.0","state_use_description":"Resident Land","septic":"P","well":"W","sale_price":"145500.0","sale_date":"2/11/2002","collection_year":"2025.0"}\n,{"link":"02060-3000036","pid":"3000036.0","account_number":"93650.0","map":"7.0","location":"LAWRENCE AVENUE","property_city":"Avon","owner":"DELGADO  DANIEL &","mailing_address":"36 LAWRENCE AVENUE","mailing_city":"AVON CT","mailing_zip":"6001.0","assessed_total":"329830.0","assessed_building":"191304.0","assessed_land":"136425.0","land_acres":"0.53","zone":"R15","state_use":"11.0","state_use_description":"Resident Land","heat_fuel_description":"Y","septic":"P","well":"W","sale_price":"402000.0","sale_date":"4/4/2023","collection_year":"2025.0"}]\n'
- FAILED AttributeError("'list' object has no attribute 'get'")
+== rows with home size by town and valuation year 169
+   {"n": 1279, "Town_Name": "Andover", "Valuation_Year": 2021, "CAMA_Collection_Year": 2026}
+   {"n": 5452, "Town_Name": "Ansonia", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1664, "Town_Name": "Ashford", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1340, "Town_Name": "Barkhamsted", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 2570, "Town_Name": "Beacon Falls", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 8057, "Town_Name": "Berlin", "Valuation_Year": 2022, "CAMA_Collection_Year": 2026}
+   {"n": 2112, "Town_Name": "Bethany", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 6716, "Town_Name": "Bethel", "Valuation_Year": null, "CAMA_Collection_Year": 2026}
+   {"n": 1481, "Town_Name": "Bethlehem", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 6530, "Town_Name": "Bloomfield", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1942, "Town_Name": "Bolton", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1018, "Town_Name": "Bozrah", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 12251, "Town_Name": "Branford", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 31591, "Town_Name": "Bridgeport", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 793, "Town_Name": "Bridgewater", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 20518, "Town_Name": "Bristol", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 6862, "Town_Name": "Brookfield", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 2911, "Town_Name": "Brooklyn", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3606, "Town_Name": "Burlington", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 552, "Town_Name": "Canaan", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 2019, "Town_Name": "Canterbury", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3409, "Town_Name": "Canton", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 871, "Town_Name": "Chaplin", "Valuation_Year": 2023, "CAMA_Collection_Year": 2026}
+   {"n": 10251, "Town_Name": "Cheshire", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1679, "Town_Name": "Chester", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5904, "Town_Name": "Clinton", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 5756, "Town_Name": "Colchester", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 699, "Town_Name": "Colebrook", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 2286, "Town_Name": "Columbia", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 875, "Town_Name": "Cornwall", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5130, "Town_Name": "Coventry", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 5452, "Town_Name": "Cromwell", "Valuation_Year": 2022, "CAMA_Collection_Year": 2026}
+   {"n": 22287, "Town_Name": "Danbury", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 6700, "Town_Name": "Darien", "Valuation_Year": 2023, "CAMA_Collection_Year": 2026}
+   {"n": 1909, "Town_Name": "Deep_river", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 4174, "Town_Name": "Derby", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 2736, "Town_Name": "Durham", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1843, "Town_Name": "East Granby", "Valuation_Year": 2023, "CAMA_Collection_Year": 2026}
+   {"n": 4288, "Town_Name": "East Haddam", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5404, "Town_Name": "East Hampton", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 14958, "Town_Name": "East Hartford", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 10472, "Town_Name": "East Haven", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 8371, "Town_Name": "East Lyme", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 4166, "Town_Name": "East Windsor", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 819, "Town_Name": "Eastford", "Valuation_Year": 2027, "CAMA_Collection_Year": 2026}
+   {"n": 2931, "Town_Name": "Easton", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5112, "Town_Name": "Ellington", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 14990, "Town_Name": "Enfield", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 3046, "Town_Name": "Essex", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 20606, "Town_Name": "Fairfield", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 10111, "Town_Name": "Farmington", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 844, "Town_Name": "Franklin", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 13285, "Town_Name": "Glastonbury", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1760, "Town_Name": "Goshen", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 4328, "Town_Name": "Granby", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 17529, "Town_Name": "Greenwhich", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 4156, "Town_Name": "Griswold", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 9775, "Town_Name": "Groton", "Valuation_Year": 2021, "CAMA_Collection_Year": 2026}
+   {"n": 9217, "Town_Name": "Guilford", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3490, "Town_Name": "Haddam", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 15655, "Town_Name": "Hamden", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 782, "Town_Name": "Hampton", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 19207, "Town_Name": "Hartford", "Valuation_Year": 2021, "CAMA_Collection_Year": 2026}
+   {"n": 823, "Town_Name": "Hartland", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 2300, "Town_Name": "Harwinton", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 3461, "Town_Name": "Hebron", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1372, "Town_Name": "Kent", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 6696, "Town_Name": "Killingly", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 2615, "Town_Name": "Killingworth", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3094, "Town_Name": "Lebanon", "Valuation_Year": 2023, "CAMA_Collection_Year": 2023}
+   {"n": 5839, "Town_Name": "Ledyard", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1649, "Town_Name": "Lisbon", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3643, "Town_Name": "Litchfield", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1167, "Town_Name": "Lyme", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 7597, "Town_Name": "Madison", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 17766, "Town_Name": "Manchester", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 4314, "Town_Name": "Mansfield", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 2392, "Town_Name": "Marlborough", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 18419, "Town_Name": "Meriden", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 2547, "Town_Name": "Middlebury", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1841, "Town_Name": "Middlefield", "Valuation_Year": 2021, "CAMA_Collection_Year": 2026}
+   {"n": 14005, "Town_Name": "Middletown", "Valuation_Year": 2022, "CAMA_Collection_Year": 2026}
+   {"n": 21085, "Town_Name": "Milford", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 7071, "Town_Name": "Monroe", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 6426, "Town_Name": "Montville", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1031, "Town_Name": "Morris", "Valuation_Year": 2022, "CAMA_Collection_Year": 2026}
+   {"n": 10363, "Town_Name": "Naugatuck", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 14971, "Town_Name": "New Britain", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 6928, "Town_Name": "New Canaan", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5718, "Town_Name": "New Fairfield", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 2823, "Town_Name": "New Hartford", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 23913, "Town_Name": "New Haven", "Valuation_Year": 2021, "CAMA_Collection_Year": 2026}
+   {"n": 6606, "Town_Name": "New London", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 11573, "Town_Name": "New Milford", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 11910, "Town_Name": "Newington", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 9385, "Town_Name": "Newtown", "Valuation_Year": 2022, "CAMA_Collection_Year": 2026}
+   {"n": 860, "Town_Name": "Norfolk", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5210, "Town_Name": "North Branford", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 1316, "Town_Name": "North Canaan", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 8538, "Town_Name": "North Haven", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 2277, "Town_Name": "North Stonington", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 20627, "Town_Name": "Norwalk", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 12145, "Town_Name": "Norwich", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 4783, "Town_Name": "Old Lyme", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 5855, "Town_Name": "Old Saybrook", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 5279, "Town_Name": "Orange", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 4308, "Town_Name": "Oxford", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5275, "Town_Name": "Plainfield", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 6832, "Town_Name": "Plainville", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 8936, "Town_Name": "Plymouth", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1504, "Town_Name": "Pomfret", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 3530, "Town_Name": "Portland", "Valuation_Year": 2021, "CAMA_Collection_Year": 2026}
+   {"n": 2014, "Town_Name": "Preston", "Valuation_Year": 2023, "CAMA_Collection_Year": 2026}
+   {"n": 3810, "Town_Name": "Prospect", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3270, "Town_Name": "Putnam", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3191, "Town_Name": "Redding", "Valuation_Year": 2023, "CAMA_Collection_Year": 2026}
+   {"n": 8340, "Town_Name": "Ridgefield", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 7273, "Town_Name": "Rocky Hill", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1128, "Town_Name": "Roxbury", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1721, "Town_Name": "Salem", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 2151, "Town_Name": "Salisbury", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 635, "Town_Name": "Scotland", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5995, "Town_Name": "Seymour", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1572, "Town_Name": "Sharon", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 15069, "Town_Name": "Shelton", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1809, "Town_Name": "Sherman", "Valuation_Year": null, "CAMA_Collection_Year": 2026}
+   {"n": 8647, "Town_Name": "Simsbury", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3367, "Town_Name": "Somers", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 10305, "Town_Name": "South Windsor", "Valuation_Year": 2022, "CAMA_Collection_Year": 2026}
+   {"n": 8554, "Town_Name": "Southbury", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 17620, "Town_Name": "Southington", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 1003, "Town_Name": "Sprague", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 4488, "Town_Name": "Stafford", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 23892, "Town_Name": "Stamford", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 1434, "Town_Name": "Sterling", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 8302, "Town_Name": "Stonington", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 18907, "Town_Name": "Stratford", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5466, "Town_Name": "Suffield", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 2566, "Town_Name": "Thomaston", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 3901, "Town_Name": "Thompson", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 5504, "Town_Name": "Tolland", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 13292, "Town_Name": "Torrington", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 12239, "Town_Name": "Trumbull", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 405, "Town_Name": "Union", "Valuation_Year": 2023, "CAMA_Collection_Year": 2026}
+   {"n": 9279, "Town_Name": "Vernon", "Valuation_Year": 2027, "CAMA_Collection_Year": 2026}
+   {"n": 1219, "Town_Name": "Voluntown", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 15766, "Town_Name": "Wallingford", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 751, "Town_Name": "Warren", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1946, "Town_Name": "Washington", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 24604, "Town_Name": "Waterbury", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 8501, "Town_Name": "Waterford", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 8325, "Town_Name": "Watertown", "Valuation_Year": null, "CAMA_Collection_Year": 2026}
+   {"n": 20946, "Town_Name": "West Hartford", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 15759, "Town_Name": "West Haven", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 3520, "Town_Name": "Westbrook", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3614, "Town_Name": "Weston", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 9518, "Town_Name": "Westport", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 10124, "Town_Name": "Wethersfield", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1994, "Town_Name": "Willington", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 6212, "Town_Name": "Wilton", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 4881, "Town_Name": "Winchester", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 5924, "Town_Name": "Windham", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 11274, "Town_Name": "Windsor", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 1, "Town_Name": "Windsor Locks", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 5133, "Town_Name": "Windsor Locks", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
+   {"n": 6168, "Town_Name": "Wolcott", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3337, "Town_Name": "Woodbridge", "Valuation_Year": 2024, "CAMA_Collection_Year": 2026}
+   {"n": 3216, "Town_Name": "Woodbury", "Valuation_Year": 2026, "CAMA_Collection_Year": 2026}
+   {"n": 3490, "Town_Name": "Woodstock", "Valuation_Year": 2025, "CAMA_Collection_Year": 2026}
 
-===== https://data.ct.gov/api/catalog/v1?q=CAMA%20parcel&domains=data.ct.gov&limit=8
- status 200 application/json;charset=utf-8 None
-  page: 
-  link: https://geodata.ct.gov/pages/parcels | Parcels Page
-  link: https://geodata.ct.gov/ | Geodata Portal
+== with size, by state use 2000
+   {"n": 16580, "State_Use": "105", "State_Use_Description": "Condominium"}
+   {"n": 13108, "State_Use": "200", "State_Use_Description": "Commercial"}
+   {"n": 10901, "State_Use": "101", "State_Use_Description": "One Family"}
+   {"n": 9551, "State_Use": "105", "State_Use_Description": "Condo"}
+   {"n": 8525, "State_Use": null, "State_Use_Description": null}
+   {"n": 7894, "State_Use": "1021", "State_Use_Description": "Condo NL  MDL-05"}
+   {"n": 7241, "State_Use": "101.0", "State_Use_Description": "ONE FAMILY"}
+   {"n": 5975, "State_Use": "102", "State_Use_Description": "2 Family"}
+   {"n": 5971, "State_Use": "108", "State_Use_Description": "Condominium"}
+   {"n": 4999, "State_Use": "105", "State_Use_Description": "Condo Res."}
+   {"n": 4401, "State_Use": "1020", "State_Use_Description": "Condominium"}
+   {"n": 4170, "State_Use": "105.0", "State_Use_Description": "CONDOMINIUM"}
+   {"n": 3590, "State_Use": "1020", "State_Use_Description": "Condo MDL05"}
+   {"n": 3410, "State_Use": "1020", "State_Use_Description": "Condo"}
+   {"n": 3103, "State_Use": "300", "State_Use_Description": "Industrial"}
+   {"n": 2752, "State_Use": "201", "State_Use_Description": "Commercial"}
+   {"n": 2350, "State_Use": "1010", "State_Use_Description": "One Family"}
+   {"n": 2326, "State_Use": "1021", "State_Use_Description": "Condo"}
+   {"n": 2271, "State_Use": "150.0", "State_Use_Description": "CONDO CONV RES"}
+   {"n": 2092, "State_Use": "103", "State_Use_Description": "3 Family"}
+   {"n": 2069, "State_Use": "1-1", "State_Use_Description": "1-Family"}
+   {"n": 1739, "State_Use": "1050", "State_Use_Description": "3 Family"}
+   {"n": 1418, "State_Use": "1021", "State_Use_Description": "Condo NL"}
+   {"n": 1343, "State_Use": "301", "State_Use_Description": "Industrial"}
+   {"n": 1216, "State_Use": "1040", "State_Use_Description": "2-Family"}
+   {"n": 1134, "State_Use": "1020", "State_Use_Description": "Condo M-05"}
+   {"n": 1078, "State_Use": "200", "State_Use_Description": "Commercial  MDL-94"}
+   {"n": 1078, "State_Use": "102", "State_Use_Description": "Condo"}
+   {"n": 920, "State_Use": "106", "State_Use_Description": "Manufactured Home"}
+   {"n": 919, "State_Use": "1090", "State_Use_Description": "Multi Hses"}
+   {"n": 892, "State_Use": "103", "State_Use_Description": "Mobile Home"}
+   {"n": 853, "State_Use": "201", "State_Use_Description": "Commercial Improv"}
+   {"n": 828, "State_Use": "1040", "State_Use_Description": "2 Family"}
+   {"n": 816, "State_Use": "201V", "State_Use_Description": "Commercial Improved"}
+   {"n": 783, "State_Use": "104", "State_Use_Description": "Four Family"}
+   {"n": 777, "State_Use": "201.0", "State_Use_Description": "Commercial"}
+   {"n": 773, "State_Use": "801.0", "State_Use_Description": "APARTMENT"}
+   {"n": 710, "State_Use": "109", "State_Use_Description": "Half Duplex"}
+   {"n": 655, "State_Use": "200.0", "State_Use_Description": "Commercial"}
+   {"n": 654, "State_Use": "104", "State_Use_Description": "4 Family"}
+   {"n": 630, "State_Use": "102", "State_Use_Description": "CONDOMINIUM"}
+   {"n": 626, "State_Use": "1012", "State_Use_Description": "OCN FT  MDL-01"}
+   {"n": 592, "State_Use": "1021", "State_Use_Description": "Condo NL M05"}
+   {"n": 587, "State_Use": "107", "State_Use_Description": "Multiple Dwellings"}
+   {"n": 508, "State_Use": "103R", "State_Use_Description": "Mobile Home"}
+   {"n": 498, "State_Use": "1090", "State_Use_Description": "Multi Houses"}
+   {"n": 496, "State_Use": "205", "State_Use_Description": "Commercial Condo"}
+   {"n": 483, "State_Use": "3030", "State_Use_Description": "MIXED USE  MDL-94"}
+   {"n": 467, "State_Use": "1110", "State_Use_Description": "APT 4-UNIT"}
+   {"n": 463, "State_Use": "800", "State_Use_Description": "Apartment"}
+   {"n": 458, "State_Use": "1020", "State_Use_Description": "Condo / PUD"}
+   {"n": 391, "State_Use": "3400", "State_Use_Description": "Office Bld  MDL-94"}
+   {"n": 362, "State_Use": "106", "State_Use_Description": "Mobile Home"}
+   {"n": 352, "State_Use": "403", "State_Use_Description": "Ind Condo"}
+   {"n": 345, "State_Use": "280", "State_Use_Description": "Mix Use Comm"}
+   {"n": 331, "State_Use": null, "State_Use_Description": "Commercial"}
+   {"n": 326, "State_Use": "3401", "State_Use_Description": "Off Condo  MDL-06"}
+   {"n": 319, "State_Use": "1111", "State_Use_Description": "5-8 Units"}
+   {"n": 316, "State_Use": "101L", "State_Use_Description": "One Family - Lake Region"}
+   {"n": 315, "State_Use": "1090", "State_Use_Description": "MULTI HSES  MDL-01"}
+   {"n": 313, "State_Use": "1050", "State_Use_Description": "3-Family"}
+   {"n": 306, "State_Use": "1021", "State_Use_Description": "Condo Res M05"}
+   {"n": 306, "State_Use": "901", "State_Use_Description": "Exempt Res"}
+   {"n": 305, "State_Use": "400", "State_Use_Description": "Industrial"}
+   {"n": 300, "State_Use": "200", "State_Use_Description": "Commercial 94"}
+   {"n": 300, "State_Use": "925", "State_Use_Description": "Exempt Comm"}
+   {"n": 299, "State_Use": "920", "State_Use_Description": "Exempt Comm"}
+   {"n": 298, "State_Use": "340", "State_Use_Description": "Off Bldg"}
+   {"n": 296, "State_Use": "105.0", "State_Use_Description": "Condo"}
+   {"n": 292, "State_Use": "1-12", "State_Use_Description": "2-Family"}
+   {"n": 290, "State_Use": "205", "State_Use_Description": "Comm Condo"}
+   {"n": 281, "State_Use": "800C", "State_Use_Description": "Apartment  MDL-94"}
+   {"n": 277, "State_Use": "100U", "State_Use_Description": "Condo Unit"}
+   {"n": 264, "State_Use": "112C", "State_Use_Description": "APT Over12  MDL-94"}
+   {"n": 262, "State_Use": "235.0", "State_Use_Description": "Mixed - Use"}
+   {"n": 260, "State_Use": "225", "State_Use_Description": "Com Garage Shop"}
+   {"n": 257, "State_Use": "1012", "State_Use_Description": "Ocean Frt Residential"}
+   {"n": 248, "State_Use": "103U", "State_Use_Description": "Mobile Hom  MDL-07"}
+   {"n": 248, "State_Use": "112", "State_Use_Description": "Multiple Houses"}
+   {"n": 245, "State_Use": "1111", "State_Use_Description": "APT5 - 12 R  MDL-03"}
 
-===== https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services?f=json
- status 200 application/json; charset=utf-8 59503
-  first bytes: b'{"currentVersion":12,"services":[{"name":"2018_2023_Final_Adopted_Locational_Guide_Map_WFL1","type":"FeatureServer","url":"https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2018_2023_Final_Adopted_Locational_Guide_Map_WFL1/FeatureServer"},{"name":"2018JulyCommSupII201807126KSB","type":"FeatureServer","url":"https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2018JulyCommSupII201807126KSB/FeatureServer"},{"name":"2023_Connecticut_Contours","type":"FeatureServer","url":"https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2023_Connecticut_Contours/FeatureServer"},{"name":"2024_Parcels_for_Forestry_Intake_Survey_123","type":"FeatureServer","url":"https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2024_Parcels_for_Forestry_Intake_Survey_123/FeatureServer"},{"name":"2024_Special_Taxing_Districts","type":"FeatureServer","url":"https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2024_Special_Taxing_Districts/FeatureServer"},{"name":"2025_Broadband_Availability_WFL1","type":"FeatureServer","url":"https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2025_Broadband_Availability_WFL1/FeatureServer"},{"name":"2025_Collection","type":"FeatureServer","url":"https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2025_Collection/FeatureServer"},{"name":"2025_December_CQ7_fgdb_view","type":"FeatureServer","url":"https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2025_December'
-  parcel-like services: ['2024_Parcels_for_Forestry_Intake_Survey_123/FeatureServer', '2024_Special_Taxing_Districts/FeatureServer', 'Connecticut_CAMA_and_Parcel_Layer_2024/FeatureServer', 'Connecticut_CAMA_and_Parcel_Layer_Open_Space_Parcels/FeatureServer', 'Connecticut_CAMA_and_Parcel_Layer_Public_Parcels/FeatureServer', 'Connecticut_CAMA_and_Parcel_Layer_Vacant_Parcels/FeatureServer', 'Connecticut_State_Parcel_Layer_2023/FeatureServer', 'CT_Parcels_2024/FeatureServer', 'CT_Parcels_2024_10ac_only/FeatureServer', 'CT_Parcels_2024_fc/FeatureServer', 'CT_Parcels_2024_vt_labels/FeatureServer', 'FEMA_Flood_Zone__Buildings_and_Parcels_WFL1/FeatureServer', 'Forest_Land_Cover_Per_Parcel/FeatureServer', 'parcel_test_geo_2023/FeatureServer', 'Protected_Open_Space/FeatureServer', 'R9_test_parcel_subset_exportagolv2/FeatureServer', 'Special_Taxing_Districts_4_28_25/FeatureServer', 'Special_Taxing_Districts_5_22_2025/FeatureServer', 'Special_Taxing_Districts_6_10_25/FeatureServer', 'Special_Taxing_Districts_6_18_2025/FeatureServer', 'Special_Taxing_Districts_7_11_25/FeatureServer', 'Special_Taxing_Districts_7_16_2025/FeatureServer', 'Special_Taxing_Districts_8_19_25/FeatureServer', 'Special_Taxing_Districts_9_25_25/FeatureServer', 'Special_Taxing_Districts_9_8_25/FeatureServer', 'Special_Taxing_Districts_9_9_2025/FeatureServer', 'Connecticut_CAMA_and_Parcel_Layer_2025/FeatureServer', 'Connecticut_CAMA_and_Parcel_Layer/FeatureServer', 'Special_Taxing_Districts_9_30_26/FeatureServer']
-  layers: []
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2018JulyCommSupII201807126KSB/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2018_2023_Final_Adopted_Locational_Guide_Map_WFL1/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2023_Connecticut_Contours/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2024_Parcels_for_Forestry_Intake_Survey_123/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2024_Special_Taxing_Districts/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2025_Broadband_Availability_WFL1/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2025_Collection/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2025_December_CQ7_fgdb_view/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2026_Broadband_Availability_by_Municipality/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2026_Broadband_Availability_by_Planning_Region/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2026_Broadband_Availability_by_Tract/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2026_Connecticut_Broadband_Adoption_Data/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2026_Connecticut_Broadband_Adoption_Data_by_Planning_Region/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2026_Connecticut_Broadband_Adoption_Data_by_Town/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2026_Connecticut_Broadband_Availability_Data_by_Block/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2026_Percent_of_Locations_Meeting_State_Broadband_Goal/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/2D_Building_Footprints/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/ACPEnrollmentDeviceSupport2/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/ACP_Enrollment_Rate_and_Underenrollment_Estimates_for_CT_as_of_September_1/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/ACP_Nov_ByVerificationMethod/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/ACP_November22/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/ARPA_Expenditures_by_Project_and_Region_WFL1/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Activity_Zones_Final/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Affordable_Connectivity_Program_Enrollment__July_2022__WFL1/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Aquifer_Protection_Areas/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/ArchaeologyGrid/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Availability_by_Block__State_Goal_of_1000_100_f/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Availability_by_Block__Unserved/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/BDC5G/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/BILT_Municipalities_Single_View/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/BILT_towns_single/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Basic/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/BestTechResOnly/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Blocks_Unserved/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/BroadbandDataBlock23/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/BroadbandDataTown23/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/BroadbandDataTract23/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Adoption_Data_by_Town_2025/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Adoption_Data_by_Tract/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Availability_Data_by_Town_2025/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Availability_by_COG_2025/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Availability_by_Town_2026/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Availability_by_Tract_2025/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Block_State_Goal_2024/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Data_by_Block_2024/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Data_by_Tract_2024/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Broadband_Subscription_Data_by_Planning_Region_2025/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CAI_template/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CAS_Buildings/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CAS_Loop/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CAS_Loop_Layers_for_App/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CCMSurveyResults_suppressed/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CEPA_Screening_Map_Data_Sources/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CHFA_MF_Updated_Data_Jan10_2024/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/COGS_basedon_CTMunicipalities/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CQ8_Tract_Subs/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CTBroadbandData/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CTHospitals/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CTHouseDistricts_testing/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CTHousingPrograms/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CTPublicHealthDepartments/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CTUrgentCare/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Above_Ground_Resources_Geodata_Portal/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Broadband_Adoption_and_Availability_(Town)/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Buildings/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Congressional_Districts/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Councils_of_Governments/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Counties/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_DCF_Area_Boundaries/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_DCF_Region_Boundaries/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_DCF_Town_Boundaries/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Full_State/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_House_Districts/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Municipalities_(with_FIPS)/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Municipalities_Project/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Parcels_2024/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Parcels_2024_10ac_only/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Parcels_2024_fc/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Parcels_2024_vt_labels/FeatureServer
-  service: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/CT_Planning_Regions/FeatureServer
+== with size, by occupancy 304
+   {"n": 956589, "Occupancy": 1}
+   {"n": 75519, "Occupancy": 2}
+   {"n": 46562, "Occupancy": null}
+   {"n": 26788, "Occupancy": 3}
+   {"n": 18647, "Occupancy": 0}
+   {"n": 5884, "Occupancy": 4}
+   {"n": 2475, "Occupancy": 6}
+   {"n": 1646, "Occupancy": 5}
+   {"n": 834, "Occupancy": 8}
+   {"n": 676, "Occupancy": 7}
+   {"n": 526, "Occupancy": 12}
+   {"n": 471, "Occupancy": 9}
+   {"n": 436, "Occupancy": 10}
+   {"n": 221, "Occupancy": 11}
+   {"n": 198, "Occupancy": 16}
+   {"n": 174, "Occupancy": 13}
+   {"n": 158, "Occupancy": 18}
+   {"n": 158, "Occupancy": 15}
+   {"n": 155, "Occupancy": 14}
+   {"n": 135, "Occupancy": 20}
+   {"n": 126, "Occupancy": 24}
+   {"n": 101, "Occupancy": 17}
+   {"n": 99, "Occupancy": 51}
+   {"n": 74, "Occupancy": 30}
+   {"n": 71, "Occupancy": 21}
+   {"n": 66, "Occupancy": 19}
+   {"n": 65, "Occupancy": 28}
+   {"n": 63, "Occupancy": 22}
+   {"n": 58, "Occupancy": 40}
+   {"n": 46, "Occupancy": 25}
 
-===== https://gis.boston.gov/arcgis/rest/services/Assessing?f=json
- status 200 application/json;charset=UTF-8 2074
-  first bytes: b'{"folders":[],"services":[{"name":"Assessing/ASG_all_annotation","type":"MapServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY18","type":"FeatureServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY18","type":"MapServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY19","type":"FeatureServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY19","type":"MapServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY20","type":"FeatureServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY20","type":"MapServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY21","type":"FeatureServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY21","type":"MapServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY22","type":"FeatureServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY22","type":"MapServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY23","type":"FeatureServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY23","type":"MapServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY24","type":"FeatureServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY24","type":"MapServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY25","type":"FeatureServer"},{"name":"Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY25","type":"MapServer"},{"name":"Assessing/DOIT_buildings","type":"MapServer"},{"name":"Assessing/DOIT_rail_and'
-  parcel-like services: ['Assessing/ASG_all_annotation/MapServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY18/FeatureServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY18/MapServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY19/FeatureServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY19/MapServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY20/FeatureServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY20/MapServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY21/FeatureServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY21/MapServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY22/FeatureServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY22/MapServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY23/FeatureServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY23/MapServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY24/FeatureServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY24/MapServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY25/FeatureServer', 'Assessing/ASG_PROPERTY_ASSESSMENT_PARCEL_JOIN_FY25/MapServer', 'Assessing/DOIT_buildings/MapServer', 'Assessing/DOIT_rail_and_hydro/MapServer', 'Assessing/DOIT_wards/MapServer', 'Assessing/half_sheets/MapServer', 'Assessing/properties_boston_gov/FeatureServer', 'Assessing/properties_boston_gov/MapServer', 'Assessing/Property_Assessment_FY25/FeatureServer', 'Assessing/Property_Assessment_FY25/MapServer', 'Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26/FeatureServer', 'Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26/MapServer']
-  layers: []
+== with size, by model 25
+   {"n": 581161, "Model": "1.0"}
+   {"n": 362307, "Model": null}
+   {"n": 71022, "Model": "5.0"}
+   {"n": 26818, "Model": "94.0"}
+   {"n": 24252, "Model": "3.0"}
+   {"n": 19769, "Model": "DWELLING"}
+   {"n": 14399, "Model": "2.0"}
+   {"n": 12597, "Model": "01"}
+   {"n": 9699, "Model": "96.0"}
+   {"n": 5774, "Model": "1"}
+   {"n": 3179, "Model": "6.0"}
+   {"n": 2353, "Model": "05"}
+   {"n": 1711, "Model": "03"}
+   {"n": 1630, "Model": "7.0"}
+   {"n": 1153, "Model": "COMMERCIAL"}
+   {"n": 1106, "Model": "95.0"}
+   {"n": 594, "Model": "94"}
+   {"n": 417, "Model": "96"}
+   {"n": 325, "Model": "4.0"}
+   {"n": 95, "Model": "8.0"}
+   {"n": 92, "Model": "06"}
+   {"n": 29, "Model": "06I"}
+   {"n": 29, "Model": "95"}
+   {"n": 4, "Model": "0.0"}
+   {"n": 2, "Model": "97.0"}
 
-===== https://gis.boston.gov/arcgis/rest/services/Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY27/MapServer/0
- name: None | max rows per page: None
- rows: None
-  columns: 
+== with size and a year built, by town 168
+   {"n": 1279, "Town_Name": "Andover"}
+   {"n": 5452, "Town_Name": "Ansonia"}
+   {"n": 1664, "Town_Name": "Ashford"}
+   {"n": 1340, "Town_Name": "Barkhamsted"}
+   {"n": 2570, "Town_Name": "Beacon Falls"}
+   {"n": 8057, "Town_Name": "Berlin"}
+   {"n": 2112, "Town_Name": "Bethany"}
+   {"n": 6716, "Town_Name": "Bethel"}
+   {"n": 1481, "Town_Name": "Bethlehem"}
+   {"n": 6530, "Town_Name": "Bloomfield"}
+   {"n": 1942, "Town_Name": "Bolton"}
+   {"n": 1018, "Town_Name": "Bozrah"}
+   {"n": 12251, "Town_Name": "Branford"}
+   {"n": 31588, "Town_Name": "Bridgeport"}
+   {"n": 791, "Town_Name": "Bridgewater"}
+   {"n": 20517, "Town_Name": "Bristol"}
+   {"n": 6861, "Town_Name": "Brookfield"}
+   {"n": 2911, "Town_Name": "Brooklyn"}
+   {"n": 3606, "Town_Name": "Burlington"}
+   {"n": 552, "Town_Name": "Canaan"}
+   {"n": 2019, "Town_Name": "Canterbury"}
+   {"n": 3409, "Town_Name": "Canton"}
+   {"n": 871, "Town_Name": "Chaplin"}
+   {"n": 10251, "Town_Name": "Cheshire"}
+   {"n": 1679, "Town_Name": "Chester"}
+   {"n": 5902, "Town_Name": "Clinton"}
+   {"n": 5755, "Town_Name": "Colchester"}
+   {"n": 699, "Town_Name": "Colebrook"}
+   {"n": 2286, "Town_Name": "Columbia"}
+   {"n": 875, "Town_Name": "Cornwall"}
+   {"n": 5130, "Town_Name": "Coventry"}
+   {"n": 5452, "Town_Name": "Cromwell"}
+   {"n": 22287, "Town_Name": "Danbury"}
+   {"n": 6700, "Town_Name": "Darien"}
+   {"n": 1908, "Town_Name": "Deep_river"}
+   {"n": 4174, "Town_Name": "Derby"}
+   {"n": 2736, "Town_Name": "Durham"}
+   {"n": 1843, "Town_Name": "East Granby"}
+   {"n": 4288, "Town_Name": "East Haddam"}
+   {"n": 5404, "Town_Name": "East Hampton"}
+   {"n": 14954, "Town_Name": "East Hartford"}
+   {"n": 10472, "Town_Name": "East Haven"}
+   {"n": 8371, "Town_Name": "East Lyme"}
+   {"n": 4165, "Town_Name": "East Windsor"}
+   {"n": 819, "Town_Name": "Eastford"}
+   {"n": 2931, "Town_Name": "Easton"}
+   {"n": 5111, "Town_Name": "Ellington"}
+   {"n": 14989, "Town_Name": "Enfield"}
+   {"n": 3046, "Town_Name": "Essex"}
+   {"n": 20606, "Town_Name": "Fairfield"}
+   {"n": 10110, "Town_Name": "Farmington"}
+   {"n": 844, "Town_Name": "Franklin"}
+   {"n": 13285, "Town_Name": "Glastonbury"}
+   {"n": 1760, "Town_Name": "Goshen"}
+   {"n": 4327, "Town_Name": "Granby"}
+   {"n": 17529, "Town_Name": "Greenwhich"}
+   {"n": 4154, "Town_Name": "Griswold"}
+   {"n": 9775, "Town_Name": "Groton"}
+   {"n": 9216, "Town_Name": "Guilford"}
+   {"n": 3490, "Town_Name": "Haddam"}
+   {"n": 15654, "Town_Name": "Hamden"}
+   {"n": 782, "Town_Name": "Hampton"}
+   {"n": 19207, "Town_Name": "Hartford"}
+   {"n": 823, "Town_Name": "Hartland"}
+   {"n": 2300, "Town_Name": "Harwinton"}
+   {"n": 3461, "Town_Name": "Hebron"}
+   {"n": 1369, "Town_Name": "Kent"}
+   {"n": 6696, "Town_Name": "Killingly"}
+   {"n": 2615, "Town_Name": "Killingworth"}
+   {"n": 3094, "Town_Name": "Lebanon"}
+   {"n": 5839, "Town_Name": "Ledyard"}
+   {"n": 1649, "Town_Name": "Lisbon"}
+   {"n": 3642, "Town_Name": "Litchfield"}
+   {"n": 1166, "Town_Name": "Lyme"}
+   {"n": 7597, "Town_Name": "Madison"}
+   {"n": 17766, "Town_Name": "Manchester"}
+   {"n": 4314, "Town_Name": "Mansfield"}
+   {"n": 2392, "Town_Name": "Marlborough"}
+   {"n": 18419, "Town_Name": "Meriden"}
+   {"n": 2546, "Town_Name": "Middlebury"}
+   {"n": 1841, "Town_Name": "Middlefield"}
+   {"n": 14004, "Town_Name": "Middletown"}
+   {"n": 21085, "Town_Name": "Milford"}
+   {"n": 7071, "Town_Name": "Monroe"}
+   {"n": 6426, "Town_Name": "Montville"}
+   {"n": 1031, "Town_Name": "Morris"}
+   {"n": 10363, "Town_Name": "Naugatuck"}
+   {"n": 14971, "Town_Name": "New Britain"}
+   {"n": 6928, "Town_Name": "New Canaan"}
+   {"n": 5718, "Town_Name": "New Fairfield"}
+   {"n": 2822, "Town_Name": "New Hartford"}
+   {"n": 23913, "Town_Name": "New Haven"}
+   {"n": 6605, "Town_Name": "New London"}
+   {"n": 11572, "Town_Name": "New Milford"}
+   {"n": 11910, "Town_Name": "Newington"}
+   {"n": 9385, "Town_Name": "Newtown"}
+   {"n": 860, "Town_Name": "Norfolk"}
+   {"n": 5208, "Town_Name": "North Branford"}
+   {"n": 1316, "Town_Name": "North Canaan"}
+   {"n": 8538, "Town_Name": "North Haven"}
+   {"n": 2277, "Town_Name": "North Stonington"}
+   {"n": 20624, "Town_Name": "Norwalk"}
+   {"n": 12145, "Town_Name": "Norwich"}
+   {"n": 4783, "Town_Name": "Old Lyme"}
+   {"n": 5855, "Town_Name": "Old Saybrook"}
+   {"n": 5278, "Town_Name": "Orange"}
+   {"n": 4308, "Town_Name": "Oxford"}
+   {"n": 5275, "Town_Name": "Plainfield"}
+   {"n": 6832, "Town_Name": "Plainville"}
+   {"n": 8936, "Town_Name": "Plymouth"}
+   {"n": 1504, "Town_Name": "Pomfret"}
+   {"n": 3530, "Town_Name": "Portland"}
+   {"n": 2014, "Town_Name": "Preston"}
+   {"n": 3810, "Town_Name": "Prospect"}
+   {"n": 3270, "Town_Name": "Putnam"}
+   {"n": 3191, "Town_Name": "Redding"}
+   {"n": 8338, "Town_Name": "Ridgefield"}
+   {"n": 7273, "Town_Name": "Rocky Hill"}
+   {"n": 1128, "Town_Name": "Roxbury"}
+   {"n": 1721, "Town_Name": "Salem"}
+   {"n": 2151, "Town_Name": "Salisbury"}
+   {"n": 634, "Town_Name": "Scotland"}
+   {"n": 5995, "Town_Name": "Seymour"}
+   {"n": 1571, "Town_Name": "Sharon"}
+   {"n": 15065, "Town_Name": "Shelton"}
+   {"n": 1801, "Town_Name": "Sherman"}
+   {"n": 8647, "Town_Name": "Simsbury"}
+   {"n": 3366, "Town_Name": "Somers"}
+   {"n": 10305, "Town_Name": "South Windsor"}
+   {"n": 8552, "Town_Name": "Southbury"}
+   {"n": 17619, "Town_Name": "Southington"}
+   {"n": 1003, "Town_Name": "Sprague"}
+   {"n": 4488, "Town_Name": "Stafford"}
+   {"n": 23892, "Town_Name": "Stamford"}
+   {"n": 1434, "Town_Name": "Sterling"}
+   {"n": 8302, "Town_Name": "Stonington"}
+   {"n": 18906, "Town_Name": "Stratford"}
+   {"n": 5466, "Town_Name": "Suffield"}
+   {"n": 2566, "Town_Name": "Thomaston"}
+   {"n": 3901, "Town_Name": "Thompson"}
+   {"n": 5504, "Town_Name": "Tolland"}
+   {"n": 13292, "Town_Name": "Torrington"}
+   {"n": 12238, "Town_Name": "Trumbull"}
+   {"n": 404, "Town_Name": "Union"}
+   {"n": 9279, "Town_Name": "Vernon"}
+   {"n": 1219, "Town_Name": "Voluntown"}
+   {"n": 15766, "Town_Name": "Wallingford"}
+   {"n": 751, "Town_Name": "Warren"}
+   {"n": 1946, "Town_Name": "Washington"}
+   {"n": 24604, "Town_Name": "Waterbury"}
+   {"n": 8501, "Town_Name": "Waterford"}
+   {"n": 8325, "Town_Name": "Watertown"}
+   {"n": 20946, "Town_Name": "West Hartford"}
+   {"n": 15759, "Town_Name": "West Haven"}
+   {"n": 3520, "Town_Name": "Westbrook"}
+   {"n": 3614, "Town_Name": "Weston"}
+   {"n": 9518, "Town_Name": "Westport"}
+   {"n": 10124, "Town_Name": "Wethersfield"}
+   {"n": 1992, "Town_Name": "Willington"}
+   {"n": 6212, "Town_Name": "Wilton"}
+   {"n": 4876, "Town_Name": "Winchester"}
+   {"n": 5924, "Town_Name": "Windham"}
+   {"n": 11274, "Town_Name": "Windsor"}
+   {"n": 5134, "Town_Name": "Windsor Locks"}
+   {"n": 6167, "Town_Name": "Wolcott"}
+   {"n": 3337, "Town_Name": "Woodbridge"}
+   {"n": 3216, "Town_Name": "Woodbury"}
+   {"n": 3490, "Town_Name": "Woodstock"}
 
-===== https://gis.boston.gov/arcgis/rest/services/Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26/MapServer/0
+== with size and appraised building, by town 167
+   {"n": 1279, "Town_Name": "Andover"}
+   {"n": 5452, "Town_Name": "Ansonia"}
+   {"n": 1664, "Town_Name": "Ashford"}
+   {"n": 1340, "Town_Name": "Barkhamsted"}
+   {"n": 2570, "Town_Name": "Beacon Falls"}
+   {"n": 8051, "Town_Name": "Berlin"}
+   {"n": 2112, "Town_Name": "Bethany"}
+   {"n": 6716, "Town_Name": "Bethel"}
+   {"n": 1481, "Town_Name": "Bethlehem"}
+   {"n": 6529, "Town_Name": "Bloomfield"}
+   {"n": 1942, "Town_Name": "Bolton"}
+   {"n": 1017, "Town_Name": "Bozrah"}
+   {"n": 12250, "Town_Name": "Branford"}
+   {"n": 31590, "Town_Name": "Bridgeport"}
+   {"n": 792, "Town_Name": "Bridgewater"}
+   {"n": 20512, "Town_Name": "Bristol"}
+   {"n": 6862, "Town_Name": "Brookfield"}
+   {"n": 2911, "Town_Name": "Brooklyn"}
+   {"n": 3605, "Town_Name": "Burlington"}
+   {"n": 552, "Town_Name": "Canaan"}
+   {"n": 2019, "Town_Name": "Canterbury"}
+   {"n": 3409, "Town_Name": "Canton"}
+   {"n": 871, "Town_Name": "Chaplin"}
+   {"n": 10251, "Town_Name": "Cheshire"}
+   {"n": 1679, "Town_Name": "Chester"}
+   {"n": 5901, "Town_Name": "Clinton"}
+   {"n": 5755, "Town_Name": "Colchester"}
+   {"n": 699, "Town_Name": "Colebrook"}
+   {"n": 2286, "Town_Name": "Columbia"}
+   {"n": 875, "Town_Name": "Cornwall"}
+   {"n": 5127, "Town_Name": "Coventry"}
+   {"n": 5452, "Town_Name": "Cromwell"}
+   {"n": 22286, "Town_Name": "Danbury"}
+   {"n": 6700, "Town_Name": "Darien"}
+   {"n": 1909, "Town_Name": "Deep_river"}
+   {"n": 4174, "Town_Name": "Derby"}
+   {"n": 2736, "Town_Name": "Durham"}
+   {"n": 1843, "Town_Name": "East Granby"}
+   {"n": 4288, "Town_Name": "East Haddam"}
+   {"n": 5402, "Town_Name": "East Hampton"}
+   {"n": 14958, "Town_Name": "East Hartford"}
+   {"n": 10472, "Town_Name": "East Haven"}
+   {"n": 8371, "Town_Name": "East Lyme"}
+   {"n": 4165, "Town_Name": "East Windsor"}
+   {"n": 819, "Town_Name": "Eastford"}
+   {"n": 2931, "Town_Name": "Easton"}
+   {"n": 5112, "Town_Name": "Ellington"}
+   {"n": 14984, "Town_Name": "Enfield"}
+   {"n": 3044, "Town_Name": "Essex"}
+   {"n": 20567, "Town_Name": "Fairfield"}
+   {"n": 10110, "Town_Name": "Farmington"}
+   {"n": 844, "Town_Name": "Franklin"}
+   {"n": 13285, "Town_Name": "Glastonbury"}
+   {"n": 1759, "Town_Name": "Goshen"}
+   {"n": 4327, "Town_Name": "Granby"}
+   {"n": 17529, "Town_Name": "Greenwhich"}
+   {"n": 4153, "Town_Name": "Griswold"}
+   {"n": 9772, "Town_Name": "Groton"}
+   {"n": 9217, "Town_Name": "Guilford"}
+   {"n": 3490, "Town_Name": "Haddam"}
+   {"n": 15653, "Town_Name": "Hamden"}
+   {"n": 782, "Town_Name": "Hampton"}
+   {"n": 19204, "Town_Name": "Hartford"}
+   {"n": 823, "Town_Name": "Hartland"}
+   {"n": 2300, "Town_Name": "Harwinton"}
+   {"n": 3461, "Town_Name": "Hebron"}
+   {"n": 1371, "Town_Name": "Kent"}
+   {"n": 6675, "Town_Name": "Killingly"}
+   {"n": 2615, "Town_Name": "Killingworth"}
+   {"n": 3094, "Town_Name": "Lebanon"}
+   {"n": 5838, "Town_Name": "Ledyard"}
+   {"n": 1649, "Town_Name": "Lisbon"}
+   {"n": 3642, "Town_Name": "Litchfield"}
+   {"n": 1167, "Town_Name": "Lyme"}
+   {"n": 7597, "Town_Name": "Madison"}
+   {"n": 17762, "Town_Name": "Manchester"}
+   {"n": 4314, "Town_Name": "Mansfield"}
+   {"n": 2390, "Town_Name": "Marlborough"}
+   {"n": 18419, "Town_Name": "Meriden"}
+   {"n": 2546, "Town_Name": "Middlebury"}
+   {"n": 1841, "Town_Name": "Middlefield"}
+   {"n": 14005, "Town_Name": "Middletown"}
+   {"n": 21083, "Town_Name": "Milford"}
+   {"n": 7069, "Town_Name": "Monroe"}
+   {"n": 6426, "Town_Name": "Montville"}
+   {"n": 1031, "Town_Name": "Morris"}
+   {"n": 10363, "Town_Name": "Naugatuck"}
+   {"n": 14970, "Town_Name": "New Britain"}
+   {"n": 6928, "Town_Name": "New Canaan"}
+   {"n": 5715, "Town_Name": "New Fairfield"}
+   {"n": 2823, "Town_Name": "New Hartford"}
+   {"n": 23894, "Town_Name": "New Haven"}
+   {"n": 6606, "Town_Name": "New London"}
+   {"n": 11573, "Town_Name": "New Milford"}
+   {"n": 11906, "Town_Name": "Newington"}
+   {"n": 9383, "Town_Name": "Newtown"}
+   {"n": 860, "Town_Name": "Norfolk"}
+   {"n": 5210, "Town_Name": "North Branford"}
+   {"n": 1316, "Town_Name": "North Canaan"}
+   {"n": 8530, "Town_Name": "North Haven"}
+   {"n": 2275, "Town_Name": "North Stonington"}
+   {"n": 20608, "Town_Name": "Norwalk"}
+   {"n": 12144, "Town_Name": "Norwich"}
+   {"n": 4783, "Town_Name": "Old Lyme"}
+   {"n": 5854, "Town_Name": "Old Saybrook"}
+   {"n": 5278, "Town_Name": "Orange"}
+   {"n": 4308, "Town_Name": "Oxford"}
+   {"n": 5273, "Town_Name": "Plainfield"}
+   {"n": 6831, "Town_Name": "Plainville"}
+   {"n": 8936, "Town_Name": "Plymouth"}
+   {"n": 1504, "Town_Name": "Pomfret"}
+   {"n": 3530, "Town_Name": "Portland"}
+   {"n": 2011, "Town_Name": "Preston"}
+   {"n": 3810, "Town_Name": "Prospect"}
+   {"n": 3269, "Town_Name": "Putnam"}
+   {"n": 3191, "Town_Name": "Redding"}
+   {"n": 8339, "Town_Name": "Ridgefield"}
+   {"n": 7273, "Town_Name": "Rocky Hill"}
+   {"n": 1122, "Town_Name": "Roxbury"}
+   {"n": 1721, "Town_Name": "Salem"}
+   {"n": 2151, "Town_Name": "Salisbury"}
+   {"n": 635, "Town_Name": "Scotland"}
+   {"n": 5995, "Town_Name": "Seymour"}
+   {"n": 1569, "Town_Name": "Sharon"}
+   {"n": 15069, "Town_Name": "Shelton"}
+   {"n": 8647, "Town_Name": "Simsbury"}
+   {"n": 3365, "Town_Name": "Somers"}
+   {"n": 10305, "Town_Name": "South Windsor"}
+   {"n": 8553, "Town_Name": "Southbury"}
+   {"n": 17616, "Town_Name": "Southington"}
+   {"n": 999, "Town_Name": "Sprague"}
+   {"n": 4486, "Town_Name": "Stafford"}
+   {"n": 23889, "Town_Name": "Stamford"}
+   {"n": 1434, "Town_Name": "Sterling"}
+   {"n": 8302, "Town_Name": "Stonington"}
+   {"n": 18906, "Town_Name": "Stratford"}
+   {"n": 5461, "Town_Name": "Suffield"}
+   {"n": 2566, "Town_Name": "Thomaston"}
+   {"n": 3900, "Town_Name": "Thompson"}
+   {"n": 5504, "Town_Name": "Tolland"}
+   {"n": 13291, "Town_Name": "Torrington"}
+   {"n": 12239, "Town_Name": "Trumbull"}
+   {"n": 404, "Town_Name": "Union"}
+   {"n": 9273, "Town_Name": "Vernon"}
+   {"n": 1219, "Town_Name": "Voluntown"}
+   {"n": 15766, "Town_Name": "Wallingford"}
+   {"n": 751, "Town_Name": "Warren"}
+   {"n": 1943, "Town_Name": "Washington"}
+   {"n": 24602, "Town_Name": "Waterbury"}
+   {"n": 8497, "Town_Name": "Waterford"}
+   {"n": 8322, "Town_Name": "Watertown"}
+   {"n": 20945, "Town_Name": "West Hartford"}
+   {"n": 15757, "Town_Name": "West Haven"}
+   {"n": 3508, "Town_Name": "Westbrook"}
+   {"n": 3609, "Town_Name": "Weston"}
+   {"n": 9517, "Town_Name": "Westport"}
+   {"n": 10124, "Town_Name": "Wethersfield"}
+   {"n": 1991, "Town_Name": "Willington"}
+   {"n": 6212, "Town_Name": "Wilton"}
+   {"n": 4876, "Town_Name": "Winchester"}
+   {"n": 5924, "Town_Name": "Windham"}
+   {"n": 11269, "Town_Name": "Windsor"}
+   {"n": 5132, "Town_Name": "Windsor Locks"}
+   {"n": 6168, "Town_Name": "Wolcott"}
+   {"n": 3332, "Town_Name": "Woodbridge"}
+   {"n": 3215, "Town_Name": "Woodbury"}
+   {"n": 3490, "Town_Name": "Woodstock"}
+
+== with size and sale price over 10000, by town 168
+   {"n": 822, "Town_Name": "Andover"}
+   {"n": 4219, "Town_Name": "Ansonia"}
+   {"n": 1195, "Town_Name": "Ashford"}
+   {"n": 728, "Town_Name": "Barkhamsted"}
+   {"n": 1496, "Town_Name": "Beacon Falls"}
+   {"n": 4584, "Town_Name": "Berlin"}
+   {"n": 1436, "Town_Name": "Bethany"}
+   {"n": 5027, "Town_Name": "Bethel"}
+   {"n": 780, "Town_Name": "Bethlehem"}
+   {"n": 3115, "Town_Name": "Bloomfield"}
+   {"n": 1022, "Town_Name": "Bolton"}
+   {"n": 525, "Town_Name": "Bozrah"}
+   {"n": 6422, "Town_Name": "Branford"}
+   {"n": 20296, "Town_Name": "Bridgeport"}
+   {"n": 627, "Town_Name": "Bridgewater"}
+   {"n": 13492, "Town_Name": "Bristol"}
+   {"n": 4444, "Town_Name": "Brookfield"}
+   {"n": 1791, "Town_Name": "Brooklyn"}
+   {"n": 2221, "Town_Name": "Burlington"}
+   {"n": 400, "Town_Name": "Canaan"}
+   {"n": 1015, "Town_Name": "Canterbury"}
+   {"n": 2235, "Town_Name": "Canton"}
+   {"n": 436, "Town_Name": "Chaplin"}
+   {"n": 8125, "Town_Name": "Cheshire"}
+   {"n": 1455, "Town_Name": "Chester"}
+   {"n": 3419, "Town_Name": "Clinton"}
+   {"n": 3885, "Town_Name": "Colchester"}
+   {"n": 439, "Town_Name": "Colebrook"}
+   {"n": 1555, "Town_Name": "Columbia"}
+   {"n": 617, "Town_Name": "Cornwall"}
+   {"n": 2593, "Town_Name": "Coventry"}
+   {"n": 2795, "Town_Name": "Cromwell"}
+   {"n": 17119, "Town_Name": "Danbury"}
+   {"n": 4598, "Town_Name": "Darien"}
+   {"n": 1104, "Town_Name": "Deep_river"}
+   {"n": 3477, "Town_Name": "Derby"}
+   {"n": 1862, "Town_Name": "Durham"}
+   {"n": 1135, "Town_Name": "East Granby"}
+   {"n": 1815, "Town_Name": "East Haddam"}
+   {"n": 3860, "Town_Name": "East Hampton"}
+   {"n": 10436, "Town_Name": "East Hartford"}
+   {"n": 8094, "Town_Name": "East Haven"}
+   {"n": 4758, "Town_Name": "East Lyme"}
+   {"n": 2605, "Town_Name": "East Windsor"}
+   {"n": 573, "Town_Name": "Eastford"}
+   {"n": 2687, "Town_Name": "Easton"}
+   {"n": 4278, "Town_Name": "Ellington"}
+   {"n": 9353, "Town_Name": "Enfield"}
+   {"n": 1768, "Town_Name": "Essex"}
+   {"n": 13876, "Town_Name": "Fairfield"}
+   {"n": 9038, "Town_Name": "Farmington"}
+   {"n": 590, "Town_Name": "Franklin"}
+   {"n": 8908, "Town_Name": "Glastonbury"}
+   {"n": 978, "Town_Name": "Goshen"}
+   {"n": 2737, "Town_Name": "Granby"}
+   {"n": 10355, "Town_Name": "Greenwhich"}
+   {"n": 2319, "Town_Name": "Griswold"}
+   {"n": 5635, "Town_Name": "Groton"}
+   {"n": 7151, "Town_Name": "Guilford"}
+   {"n": 2173, "Town_Name": "Haddam"}
+   {"n": 9862, "Town_Name": "Hamden"}
+   {"n": 495, "Town_Name": "Hampton"}
+   {"n": 11499, "Town_Name": "Hartford"}
+   {"n": 482, "Town_Name": "Hartland"}
+   {"n": 1452, "Town_Name": "Harwinton"}
+   {"n": 3187, "Town_Name": "Hebron"}
+   {"n": 750, "Town_Name": "Kent"}
+   {"n": 5253, "Town_Name": "Killingly"}
+   {"n": 2015, "Town_Name": "Killingworth"}
+   {"n": 1548, "Town_Name": "Lebanon"}
+   {"n": 3617, "Town_Name": "Ledyard"}
+   {"n": 732, "Town_Name": "Lisbon"}
+   {"n": 1940, "Town_Name": "Litchfield"}
+   {"n": 609, "Town_Name": "Lyme"}
+   {"n": 4658, "Town_Name": "Madison"}
+   {"n": 12285, "Town_Name": "Manchester"}
+   {"n": 2614, "Town_Name": "Mansfield"}
+   {"n": 1963, "Town_Name": "Marlborough"}
+   {"n": 11753, "Town_Name": "Meriden"}
+   {"n": 1536, "Town_Name": "Middlebury"}
+   {"n": 947, "Town_Name": "Middlefield"}
+   {"n": 7887, "Town_Name": "Middletown"}
+   {"n": 12371, "Town_Name": "Milford"}
+   {"n": 4157, "Town_Name": "Monroe"}
+   {"n": 5606, "Town_Name": "Montville"}
+   {"n": 479, "Town_Name": "Morris"}
+   {"n": 8322, "Town_Name": "Naugatuck"}
+   {"n": 8553, "Town_Name": "New Britain"}
+   {"n": 6641, "Town_Name": "New Canaan"}
+   {"n": 3274, "Town_Name": "New Fairfield"}
+   {"n": 1449, "Town_Name": "New Hartford"}
+   {"n": 14562, "Town_Name": "New Haven"}
+   {"n": 4255, "Town_Name": "New London"}
+   {"n": 7229, "Town_Name": "New Milford"}
+   {"n": 9272, "Town_Name": "Newington"}
+   {"n": 4927, "Town_Name": "Newtown"}
+   {"n": 659, "Town_Name": "Norfolk"}
+   {"n": 2956, "Town_Name": "North Branford"}
+   {"n": 924, "Town_Name": "North Canaan"}
+   {"n": 5605, "Town_Name": "North Haven"}
+   {"n": 1731, "Town_Name": "North Stonington"}
+   {"n": 12927, "Town_Name": "Norwalk"}
+   {"n": 7253, "Town_Name": "Norwich"}
+   {"n": 2395, "Town_Name": "Old Lyme"}
+   {"n": 2974, "Town_Name": "Old Saybrook"}
+   {"n": 2698, "Town_Name": "Orange"}
+   {"n": 2863, "Town_Name": "Oxford"}
+   {"n": 2960, "Town_Name": "Plainfield"}
+   {"n": 4704, "Town_Name": "Plainville"}
+   {"n": 6840, "Town_Name": "Plymouth"}
+   {"n": 843, "Town_Name": "Pomfret"}
+   {"n": 2061, "Town_Name": "Portland"}
+   {"n": 1097, "Town_Name": "Preston"}
+   {"n": 2476, "Town_Name": "Prospect"}
+   {"n": 2167, "Town_Name": "Putnam"}
+   {"n": 2030, "Town_Name": "Redding"}
+   {"n": 5248, "Town_Name": "Ridgefield"}
+   {"n": 5132, "Town_Name": "Rocky Hill"}
+   {"n": 867, "Town_Name": "Roxbury"}
+   {"n": 1064, "Town_Name": "Salem"}
+   {"n": 1712, "Town_Name": "Salisbury"}
+   {"n": 403, "Town_Name": "Scotland"}
+   {"n": 5109, "Town_Name": "Seymour"}
+   {"n": 975, "Town_Name": "Sharon"}
+   {"n": 12184, "Town_Name": "Shelton"}
+   {"n": 717, "Town_Name": "Sherman"}
+   {"n": 6952, "Town_Name": "Simsbury"}
+   {"n": 2177, "Town_Name": "Somers"}
+   {"n": 7317, "Town_Name": "South Windsor"}
+   {"n": 5656, "Town_Name": "Southbury"}
+   {"n": 10423, "Town_Name": "Southington"}
+   {"n": 525, "Town_Name": "Sprague"}
+   {"n": 2315, "Town_Name": "Stafford"}
+   {"n": 14306, "Town_Name": "Stamford"}
+   {"n": 721, "Town_Name": "Sterling"}
+   {"n": 4269, "Town_Name": "Stonington"}
+   {"n": 12684, "Town_Name": "Stratford"}
+   {"n": 4674, "Town_Name": "Suffield"}
+   {"n": 1608, "Town_Name": "Thomaston"}
+   {"n": 1974, "Town_Name": "Thompson"}
+   {"n": 3575, "Town_Name": "Tolland"}
+   {"n": 10418, "Town_Name": "Torrington"}
+   {"n": 7818, "Town_Name": "Trumbull"}
+   {"n": 198, "Town_Name": "Union"}
+   {"n": 6088, "Town_Name": "Vernon"}
+   {"n": 687, "Town_Name": "Voluntown"}
+   {"n": 9397, "Town_Name": "Wallingford"}
+   {"n": 421, "Town_Name": "Warren"}
+   {"n": 1439, "Town_Name": "Washington"}
+   {"n": 20463, "Town_Name": "Waterbury"}
+   {"n": 4708, "Town_Name": "Waterford"}
+   {"n": 4793, "Town_Name": "Watertown"}
+   {"n": 14021, "Town_Name": "West Hartford"}
+   {"n": 9277, "Town_Name": "West Haven"}
+   {"n": 1768, "Town_Name": "Westbrook"}
+   {"n": 2805, "Town_Name": "Weston"}
+   {"n": 6522, "Town_Name": "Westport"}
+   {"n": 8792, "Town_Name": "Wethersfield"}
+   {"n": 1133, "Town_Name": "Willington"}
+   {"n": 5849, "Town_Name": "Wilton"}
+   {"n": 2905, "Town_Name": "Winchester"}
+   {"n": 3687, "Town_Name": "Windham"}
+   {"n": 7285, "Town_Name": "Windsor"}
+   {"n": 4073, "Town_Name": "Windsor Locks"}
+   {"n": 3308, "Town_Name": "Wolcott"}
+   {"n": 2713, "Town_Name": "Woodbridge"}
+   {"n": 2614, "Town_Name": "Woodbury"}
+   {"n": 1974, "Town_Name": "Woodstock"}
+
+== sample Hartford 
+   {"Town_Name": "Hartford", "Property_City": "Hartford", "Location": null, "Location_1": "97 MONTROSE ST", "Unit_Type": null, "ZIP_CODE": "06106", "Property_Zip": "6106.0", "Parcel_ID": "143704003", "CAMA_Link": "37070-143704003", "Assessed_Total": 63504, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 17600, "Appraised_Building": 153700, "Appraised_Outbuilding": 1500, "Valuation_Year": 2021, "State_Use": "101.0", "State_Use_Description": "ONE FAMILY", "Model": null, "Occupancy": 1, "Living_Area": 1120, "Effective_Area": 1008, "Sale_Price": 125000, "Sale_Date": "8/3/2009", "AYB": 1939, "EYB": null, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.71218580545472, "y": 41.72863355328325}}
+   {"Town_Name": "Hartford", "Property_City": "Hartford", "Location": null, "Location_1": "271 PRINCETON ST", "Unit_Type": null, "ZIP_CODE": "06106", "Property_Zip": "6106.0", "Parcel_ID": "166714007", "CAMA_Link": "37070-166714007", "Assessed_Total": 78645, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 22300, "Appraised_Building": 188700, "Appraised_Outbuilding": 3000, "Valuation_Year": 2021, "State_Use": "101.0", "State_Use_Description": "ONE FAMILY", "Model": null, "Occupancy": 1, "Living_Area": 1632, "Effective_Area": 1223, "Sale_Price": null, "Sale_Date": null, "AYB": 1941, "EYB": null, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.70297169100299, "y": 41.728468836964936}}
+   {"Town_Name": "Hartford", "Property_City": "Hartford", "Location": null, "Location_1": "115 TREDEAU ST", "Unit_Type": null, "ZIP_CODE": "06114", "Property_Zip": "6114.0", "Parcel_ID": "255783012", "CAMA_Link": "37070-255783012", "Assessed_Total": 128100, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 35700, "Appraised_Building": 143700, "Appraised_Outbuilding": 3600, "Valuation_Year": 2021, "State_Use": "962.0", "State_Use_Description": "CONVENT", "Model": null, "Occupancy": 1, "Living_Area": 1564, "Effective_Area": 1322, "Sale_Price": 139900, "Sale_Date": "5/31/2001", "AYB": 1928, "EYB": null, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.67927820907691, "y": 41.728542191598955}}
+   {"Town_Name": "Hartford", "Property_City": "Hartford", "Location": null, "Location_1": "267 PRINCETON ST", "Unit_Type": null, "ZIP_CODE": "06106", "Property_Zip": "6106.0", "Parcel_ID": "166714006", "CAMA_Link": "37070-166714006", "Assessed_Total": 91030, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 22400, "Appraised_Building": 221400, "Appraised_Outbuilding": 3900, "Valuation_Year": 2021, "State_Use": "101.0", "State_Use_Description": "ONE FAMILY", "Model": null, "Occupancy": 1, "Living_Area": 1727, "Effective_Area": 1406, "Sale_Price": 152000, "Sale_Date": "12/11/2012", "AYB": 1942, "EYB": null, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.70278896142902, "y": 41.72847818207289}}
+
+== sample New Haven 
+   {"Town_Name": "New Haven", "Property_City": "New Haven", "Location": "643 WASHINGTON AV", "Location_1": "643 WASHINGTON AV", "Unit_Type": null, "ZIP_CODE": "06519", "Property_Zip": null, "Parcel_ID": "19315", "CAMA_Link": "52070-19315", "Assessed_Total": 65800, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 29300, "Appraised_Building": 64700, "Appraised_Outbuilding": 0, "Valuation_Year": 2021, "State_Use": "1010", "State_Use_Description": "Single Family", "Model": "1.0", "Occupancy": 1, "Living_Area": 586, "Effective_Area": 704, "Sale_Price": 0, "Sale_Date": "3/24/2025 0:00", "AYB": 1900, "EYB": 1999, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.93920509170275, "y": 41.2940095600528}}
+   {"Town_Name": "New Haven", "Property_City": "New Haven", "Location": "311 SAINT RONAN ST #B-4", "Location_1": "311  SAINT RONAN ST  B-4", "Unit_Type": null, "ZIP_CODE": "06511", "Property_Zip": null, "Parcel_ID": "12500", "CAMA_Link": "52070-12500", "Assessed_Total": 350700, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 0, "Appraised_Building": 497200, "Appraised_Outbuilding": 0, "Valuation_Year": 2021, "State_Use": "1020", "State_Use_Description": "Condominium", "Model": "5.0", "Occupancy": 1, "Living_Area": 1241, "Effective_Area": 1241, "Sale_Price": 175000, "Sale_Date": "10/21/2013 0:00", "AYB": 1926, "EYB": 2001, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.91839326033995, "y": 41.32378598131137}}
+   {"Town_Name": "New Haven", "Property_City": "New Haven", "Location": "135 CLINTON AV ", "Location_1": "135  CLINTON AV", "Unit_Type": null, "ZIP_CODE": "06513", "Property_Zip": "6513.0", "Parcel_ID": "7416", "CAMA_Link": "52070-7416", "Assessed_Total": 317030, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 70500, "Appraised_Building": 378900, "Appraised_Outbuilding": 3500, "Valuation_Year": 2021, "State_Use": "1040", "State_Use_Description": "Two Family", "Model": "2.0", "Occupancy": 2, "Living_Area": 2730, "Effective_Area": 3032, "Sale_Price": 0, "Sale_Date": "1/25/2022 0:00", "AYB": 1905, "EYB": 1999, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.89095427233397, "y": 41.31328918185497}}
+   {"Town_Name": "New Haven", "Property_City": "New Haven", "Location": "34 CHAMBERLAIN ST #A", "Location_1": "34  CHAMBERLAIN ST  A", "Unit_Type": null, "ZIP_CODE": "06512", "Property_Zip": null, "Parcel_ID": "3529", "CAMA_Link": "52070-3529", "Assessed_Total": 74270, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 0, "Appraised_Building": 106100, "Appraised_Outbuilding": 0, "Valuation_Year": 2021, "State_Use": "9039", "State_Use_Description": "Mun R Cndo  MDL-05", "Model": "5.0", "Occupancy": 1, "Living_Area": 990, "Effective_Area": 990, "Sale_Price": 0, "Sale_Date": "12/31/1992 0:00", "AYB": 1989, "EYB": 2005, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.89604150594741, "y": 41.29383422617511}}
+
+== sample West Hartford 
+   {"Town_Name": "West Hartford", "Property_City": "West Hartford", "Location": "69 PIONEER DRIVE", "Location_1": "69 PIONEER DRIVE", "Unit_Type": null, "ZIP_CODE": "06117", "Property_Zip": "06117", "Parcel_ID": "4281 1 69    0001", "CAMA_Link": "82590-4281 1 69    0001", "Assessed_Total": 357910, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 181500, "Appraised_Building": 318000, "Appraised_Outbuilding": 700, "Valuation_Year": 2026, "State_Use": "101", "State_Use_Description": "Res Dwelling", "Model": "1.0", "Occupancy": 1, "Living_Area": 2611, "Effective_Area": 2945, "Sale_Price": 750000, "Sale_Date": "3/22/2024 0:00", "AYB": 1955, "EYB": 1983, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.75284342757163, "y": 41.78135760083722}}
+   {"Town_Name": "West Hartford", "Property_City": "West Hartford", "Location": "546 MOUNTAIN ROAD ", "Location_1": "546 MOUNTAIN ROAD ", "Unit_Type": null, "ZIP_CODE": "06117", "Property_Zip": "06117", "Parcel_ID": "3701 2 546   0001", "CAMA_Link": "82590-3701 2 546   0001", "Assessed_Total": 253140, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 115400, "Appraised_Building": 232700, "Appraised_Outbuilding": 4200, "Valuation_Year": 2026, "State_Use": "101", "State_Use_Description": "Res Dwelling", "Model": "1.0", "Occupancy": 1, "Living_Area": 2535, "Effective_Area": 2763, "Sale_Price": 0, "Sale_Date": "3/25/2002 0:00", "AYB": 1953, "EYB": 1977, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.76498858788874, "y": 41.78130903584769}}
+   {"Town_Name": "West Hartford", "Property_City": "West Hartford", "Location": "1741 ASYLUM AVENUE", "Location_1": "1741 ASYLUM AVENUE", "Unit_Type": null, "ZIP_CODE": "06119", "Property_Zip": "6117", "Parcel_ID": "0181 1 1741  0001", "CAMA_Link": "82590-0181 1 1741  0001", "Assessed_Total": 227830, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 121500, "Appraised_Building": 191800, "Appraised_Outbuilding": 1000, "Valuation_Year": 2026, "State_Use": "101", "State_Use_Description": "Res Dwelling", "Model": "1.0", "Occupancy": 1, "Living_Area": 1760, "Effective_Area": 1960, "Sale_Price": 0, "Sale_Date": "2/9/2026 0:00", "AYB": 1946, "EYB": 1980, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.73522857618835, "y": 41.77861078801589}}
+   {"Town_Name": "West Hartford", "Property_City": "West Hartford", "Location": "1675 ASYLUM AVENUE", "Location_1": "1675 ASYLUM AVENUE", "Unit_Type": null, "ZIP_CODE": "06119", "Property_Zip": "06117", "Parcel_ID": "0181 1 1675  0001", "CAMA_Link": "82590-0181 1 1675  0001", "Assessed_Total": 194980, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 118100, "Appraised_Building": 152000, "Appraised_Outbuilding": 0, "Valuation_Year": 2026, "State_Use": "101", "State_Use_Description": "Res Dwelling", "Model": "1.0", "Occupancy": 1, "Living_Area": 1594, "Effective_Area": 1780, "Sale_Price": 160000, "Sale_Date": "5/1/2000 0:00", "AYB": 1938, "EYB": 1978, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.72911834426961, "y": 41.778434635895266}}
+
+== sample Manchester 
+   {"Town_Name": "Manchester", "Property_City": "Manchester", "Location": null, "Location_1": "29 GRANT FARM ROAD", "Unit_Type": null, "ZIP_CODE": "06040", "Property_Zip": null, "Parcel_ID": "251300029", "CAMA_Link": "44700-6264", "Assessed_Total": 221600, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 70000, "Appraised_Building": 245400, "Appraised_Outbuilding": 1100, "Valuation_Year": 2026, "State_Use": "101", "State_Use_Description": "Single Family", "Model": "01", "Occupancy": 1, "Living_Area": 1736, "Effective_Area": 2271, "Sale_Price": 145500, "Sale_Date": "5/14/1993 12:00:00 AM", "AYB": 1993, "EYB": 2007, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.54134364704015, "y": 41.74882827732565}}
+   {"Town_Name": "Manchester", "Property_City": "Manchester", "Location": null, "Location_1": "73 BRAESIDE CRESCENT", "Unit_Type": null, "ZIP_CODE": "06040", "Property_Zip": null, "Parcel_ID": "065000073", "CAMA_Link": "44700-1521", "Assessed_Total": 237800, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 77500, "Appraised_Building": 259500, "Appraised_Outbuilding": 2600, "Valuation_Year": 2026, "State_Use": "101", "State_Use_Description": "Single Family", "Model": "01", "Occupancy": 1, "Living_Area": 2534, "Effective_Area": 3043, "Sale_Price": 375000, "Sale_Date": "7/30/2007 12:00:00 AM", "AYB": 1985, "EYB": 2003, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.54931913807282, "y": 41.74893557753972}}
+   {"Town_Name": "Manchester", "Property_City": "Manchester", "Location": null, "Location_1": "111 VALLEY VIEW ROAD", "Unit_Type": null, "ZIP_CODE": "06040", "Property_Zip": null, "Parcel_ID": "566000111", "CAMA_Link": "44700-16326", "Assessed_Total": 259700, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 87800, "Appraised_Building": 283100, "Appraised_Outbuilding": 0, "Valuation_Year": 2026, "State_Use": "101", "State_Use_Description": "Single Family", "Model": "01", "Occupancy": 1, "Living_Area": 2283, "Effective_Area": 2826, "Sale_Price": null, "Sale_Date": "5/5/2025 12:00:00 AM", "AYB": 2005, "EYB": 2005, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.54842757059234, "y": 41.74899732986775}}
+   {"Town_Name": "Manchester", "Property_City": "Manchester", "Location": null, "Location_1": "156 WYNEDING HILL ROAD", "Unit_Type": null, "ZIP_CODE": "06040", "Property_Zip": null, "Parcel_ID": "617000156", "CAMA_Link": "44700-17951", "Assessed_Total": 261600, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 100300, "Appraised_Building": 273400, "Appraised_Outbuilding": 0, "Valuation_Year": 2026, "State_Use": "101", "State_Use_Description": "Single Family", "Model": "01", "Occupancy": 1, "Living_Area": 2790, "Effective_Area": 3126, "Sale_Price": null, "Sale_Date": "12/5/2024 12:00:00 AM", "AYB": 1980, "EYB": 2001, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.49713220789246, "y": 41.74881984261025}}
+
+== sample Avon 
+
+== sample Groton 
+   {"Town_Name": "Groton", "Property_City": "Groton", "Location": "54 MUMFORD COVE RD", "Location_1": null, "Unit_Type": null, "ZIP_CODE": "06340", "Property_Zip": null, "Parcel_ID": "260706483782", "CAMA_Link": "34250-260706483782", "Assessed_Total": 375410, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 225100, "Appraised_Building": 311200, "Appraised_Outbuilding": null, "Valuation_Year": 2021, "State_Use": "101", "State_Use_Description": "Single family", "Model": "1.0", "Occupancy": null, "Living_Area": 2360, "Effective_Area": null, "Sale_Price": null, "Sale_Date": null, "AYB": 1987, "EYB": null, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.00603177785231, "y": 41.32141866836692}}
+   {"Town_Name": "Groton", "Property_City": "Groton", "Location": "69 NOBLE AVE", "Location_1": null, "Unit_Type": null, "ZIP_CODE": "06340", "Property_Zip": null, "Parcel_ID": "260707689773", "CAMA_Link": "34250-260707689773", "Assessed_Total": 472360, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 511000, "Appraised_Building": 163800, "Appraised_Outbuilding": null, "Valuation_Year": 2021, "State_Use": "101", "State_Use_Description": "Single family", "Model": "1.0", "Occupancy": null, "Living_Area": 1166, "Effective_Area": null, "Sale_Price": 0, "Sale_Date": "6/23/2009", "AYB": 1920, "EYB": null, "CAMA_Collection_Year": 2026, "centroid": {"x": -71.99648582967981, "y": 41.32139865289192}}
+   {"Town_Name": "Groton", "Property_City": "Groton", "Location": "77 TYLER AVE", "Location_1": null, "Unit_Type": null, "ZIP_CODE": "06340", "Property_Zip": null, "Parcel_ID": "168707687699", "CAMA_Link": "34250-168707687699", "Assessed_Total": 309470, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 131000, "Appraised_Building": 311100, "Appraised_Outbuilding": null, "Valuation_Year": 2021, "State_Use": "101", "State_Use_Description": "Single family", "Model": "1.0", "Occupancy": null, "Living_Area": 2076, "Effective_Area": null, "Sale_Price": 495000, "Sale_Date": "3/10/2022", "AYB": 1966, "EYB": null, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.06994696174021, "y": 41.321738125882106}}
+   {"Town_Name": "Groton", "Property_City": "Groton", "Location": "38 SPRING ST", "Location_1": null, "Unit_Type": null, "ZIP_CODE": "06340", "Property_Zip": null, "Parcel_ID": "260708883773", "CAMA_Link": "34250-260708883773", "Assessed_Total": 1141910, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 960500, "Appraised_Building": 670800, "Appraised_Outbuilding": null, "Valuation_Year": 2021, "State_Use": "101", "State_Use_Description": "Single family", "Model": "1.0", "Occupancy": null, "Living_Area": 3514, "Effective_Area": null, "Sale_Price": 0, "Sale_Date": "3/6/2025", "AYB": 1999, "EYB": null, "CAMA_Collection_Year": 2026, "centroid": {"x": -71.99143989717584, "y": 41.32134853122405}}
+
+== sample Stamford 
+   {"Town_Name": "Stamford", "Property_City": "Stamford", "Location": null, "Location_1": "32 BLACKBERRY DRIVE", "Unit_Type": null, "ZIP_CODE": "06903", "Property_Zip": null, "Parcel_ID": null, "CAMA_Link": "73070-S 003 0740", "Assessed_Total": 553340, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 390070, "Appraised_Building": 379200, "Appraised_Outbuilding": 8110, "Valuation_Year": 2025, "State_Use": "101", "State_Use_Description": "Single Family", "Model": "1.0", "Occupancy": 1, "Living_Area": 2866, "Effective_Area": 3177, "Sale_Price": 881000, "Sale_Date": "12/18/2024 0:00", "AYB": 1986, "EYB": 1994, "CAMA_Collection_Year": 2026, "centroid": {"x": -73.58215587746135, "y": 41.15636187279861}}
+   {"Town_Name": "Stamford", "Property_City": "Stamford", "Location": null, "Location_1": "498 OLD LONG RIDGE ROAD", "Unit_Type": null, "ZIP_CODE": "06903", "Property_Zip": null, "Parcel_ID": null, "CAMA_Link": "73070-W 030 6320", "Assessed_Total": 399960, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 365830, "Appraised_Building": 156850, "Appraised_Outbuilding": 10360, "Valuation_Year": 2025, "State_Use": "101", "State_Use_Description": "Single Family", "Model": "1.0", "Occupancy": 1, "Living_Area": 1204, "Effective_Area": 1204, "Sale_Price": null, "Sale_Date": "9/29/2021 0:00", "AYB": 1942, "EYB": 1992, "CAMA_Collection_Year": 2026, "centroid": {"x": -73.59558632739088, "y": 41.15680706590936}}
+   {"Town_Name": "Stamford", "Property_City": "Stamford", "Location": null, "Location_1": "26 BLACKBERRY DRIVE", "Unit_Type": null, "ZIP_CODE": "06903", "Property_Zip": null, "Parcel_ID": null, "CAMA_Link": "73070-S 002 0740", "Assessed_Total": 679390, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 364930, "Appraised_Building": 507360, "Appraised_Outbuilding": 65510, "Valuation_Year": 2025, "State_Use": "101", "State_Use_Description": "Single Family", "Model": "1.0", "Occupancy": 1, "Living_Area": 4696, "Effective_Area": 4645, "Sale_Price": null, "Sale_Date": "12/7/2023 0:00", "AYB": 1979, "EYB": 1994, "CAMA_Collection_Year": 2026, "centroid": {"x": -73.58201223072062, "y": 41.1568299392886}}
+   {"Town_Name": "Stamford", "Property_City": "Stamford", "Location": null, "Location_1": "746 ROCK RIMMON ROAD", "Unit_Type": null, "ZIP_CODE": "06903", "Property_Zip": null, "Parcel_ID": null, "CAMA_Link": "73070-W 044 7336", "Assessed_Total": 460440, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 392540, "Appraised_Building": 256930, "Appraised_Outbuilding": 8300, "Valuation_Year": 2025, "State_Use": "101", "State_Use_Description": "Single Family", "Model": "1.0", "Occupancy": 1, "Living_Area": 2156, "Effective_Area": 2156, "Sale_Price": 789000, "Sale_Date": "11/7/2005 0:00", "AYB": 1782, "EYB": 1988, "CAMA_Collection_Year": 2026, "centroid": {"x": -73.57548250402596, "y": 41.156879464375}}
+
+== sample Guilford 
+   {"Town_Name": "Guilford", "Property_City": "Guilford", "Location": "20 CHELWIN LN", "Location_1": "20 CHELWIN LN", "Unit_Type": null, "ZIP_CODE": "06437", "Property_Zip": "64372611", "Parcel_ID": "038019", "CAMA_Link": "34950-1331", "Assessed_Total": 200130, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 188100, "Appraised_Building": 97800, "Appraised_Outbuilding": 0, "Valuation_Year": 2026, "State_Use": "100", "State_Use_Description": "Residential", "Model": null, "Occupancy": 1, "Living_Area": 1120, "Effective_Area": null, "Sale_Price": 345000, "Sale_Date": "9/12/2022 12:00:00 AM", "AYB": 1957, "EYB": 1998, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.69260490859726, "y": 41.28439703989472}}
+   {"Town_Name": "Guilford", "Property_City": "Guilford", "Location": "95 GREAT HARBOR RD", "Location_1": "95 GREAT HARBOR RD", "Unit_Type": null, "ZIP_CODE": "06437", "Property_Zip": "64372611", "Parcel_ID": "007006", "CAMA_Link": "34950-1332", "Assessed_Total": 474740, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 607600, "Appraised_Building": 70600, "Appraised_Outbuilding": 0, "Valuation_Year": 2026, "State_Use": "100", "State_Use_Description": "Residential", "Model": null, "Occupancy": 1, "Living_Area": 828, "Effective_Area": null, "Sale_Price": 0, "Sale_Date": "1/1/1900 12:00:00 AM", "AYB": 1940, "EYB": 1997, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.71044904982821, "y": 41.258131290666235}}
+   {"Town_Name": "Guilford", "Property_City": "Guilford", "Location": "41 TALCOTT RD", "Location_1": "41 TALCOTT RD", "Unit_Type": null, "ZIP_CODE": "06437", "Property_Zip": "64372611", "Parcel_ID": "09103725", "CAMA_Link": "34950-1333", "Assessed_Total": 348250, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 261100, "Appraised_Building": 236400, "Appraised_Outbuilding": 0, "Valuation_Year": 2026, "State_Use": "100", "State_Use_Description": "Residential", "Model": null, "Occupancy": 1, "Living_Area": 2196, "Effective_Area": null, "Sale_Price": 0, "Sale_Date": "1/1/1900 12:00:00 AM", "AYB": 1973, "EYB": 2015, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.6998541667782, "y": 41.32872572211767}}
+   {"Town_Name": "Guilford", "Property_City": "Guilford", "Location": "23 ALPHA AVE", "Location_1": "23 ALPHA AVE", "Unit_Type": null, "ZIP_CODE": "06437", "Property_Zip": "64372611", "Parcel_ID": "057202", "CAMA_Link": "34950-1335", "Assessed_Total": 142940, "Pre_Yr_Assessed_Total": null, "Appraised_Land": 133400, "Appraised_Building": 70800, "Appraised_Outbuilding": 0, "Valuation_Year": 2026, "State_Use": "100", "State_Use_Description": "Residential", "Model": null, "Occupancy": 1, "Living_Area": 960, "Effective_Area": null, "Sale_Price": 118400, "Sale_Date": "6/2/1999 12:00:00 AM", "AYB": 1958, "EYB": 1998, "CAMA_Collection_Year": 2026, "centroid": {"x": -72.72612291106338, "y": 41.33919566155927}}
+
+===== https://gis.boston.gov/arcgis/rest/services/Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26/FeatureServer/0
  name: ASG.PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26 | max rows per page: 2000
  rows: 184548
-  columns: objectid | map_par_id | loc_id | poly_type | map_no | source | plan_id | bnd_chk | no_match | town_id | last_edited_date | created_date | pid | cm_id | gis_id | full_address | st_num | st_num2 | st_name | unit_num | city | zip_code | bldg_seq | num_bldgs | luc | lu | lu_desc | bldg_type | own_occ | owner | mail_addressee | mail_street_address | mail_city | mail_state | mail_zip_code | res_floor | cd_floor | res_units | com_units | rc_units | land_sf | gross_area | living_area | land_value | bldg_value | sfyi_value | total_value | gross_tax | yr_built | yr_remodel | structure_class | roof_structure | roof_cover | int_wall | ext_fnished | int_cond | ext_cond | overall_cond | bed_rms | full_bth | hlf_bth | kitchens | tt_rms | bdrm_cond | bthrm_style1 | bthrm_style2 | bthrm_style3 | kitchen_type | kitchen_style1 | kitchen_style2 | kitchen_style3 | heat_type | heat_system | ac_type | fireplaces | orientation | num_parking | prop_view | corner_unit | shape | st_area(shape) | st_perimeter(shape)
-  row: {"objectid": 5001, "map_par_id": "0103834000", "loc_id": "F_781546_2960914", "poly_type": "FEE", "map_no": "1", "source": "ASSESS", "plan_id": null, "bnd_chk": null, "no_match": "N", "town_id": "(hidden)", "last_edited_date": 1772725996000, "created_date": null, "pid": "0103834000", "cm_id": null, "gis_id": "0103834000", "full_address": "87 Chelsea ST, EAST BOSTON, MA 02128", "st_num": 87, "st_num2": null, "st_name": "(hidden)", "unit_num": null, "city": "EAST BOSTON", "zip_code": "02128", "bldg_seq": 1, "num_bldgs": 1, "luc": "105", "lu": "R3", "lu_desc": "THREE-FAM DWELLING", "bldg_type": "DK - Decker", "own_occ": "(hidden)", "owner": "(hidden)", "mail_addressee": "(hidden)", "mail_street_address": "(hidden)", "mail_city": "(hidden)", "mail_state": "(hidden)", "mail_zip_code": "(hidden)", "res_floor": 3.0, "cd_floor": null, "res_units": null, "com_units": null, "rc_units": null, "land_sf": 1973, "gross_area": 4232, "living_area": 3156.0, "land_value": 288900, "bldg_value": 724300, "sfyi_value": 0, "total_value": 1013200.0, "gross_tax": 12564.0, "yr_built": 1910, "yr_remodel": null, "structure_class": null, "roof_structure": "F - Flat", "roof_cover": "C - Composition", "int_wall": "N - Normal", "ext_fnished": "P - Asphalt", "int_cond": "A - Average", "ext_cond": "A - Average", "overall_cond": "A - Average", "bed_rms": 6, "full_bth": 3, "hlf_bth": 0, "kitchens": 3, "tt_rms": 14, "bdrm_cond": null, "bthrm_style1": "S - Semi-Modern", "bthrm_style2": "M - Modern", "bthrm_style3": "S - Semi-Modern", "kitchen_type": "3F - 3 Full Eat In Kitchens", "kitchen_style1": "S - Semi-Modern", "kitchen_style2": "M - Modern", "kitchen_style3": "S - Semi-Modern", "heat_type": "S - Space Heat", "heat_system": null, "ac_type": "N - None", "fireplaces": 0, "orientation": null, "num_parking": 0, "prop_view": "A - Average", "corner_unit": null, "shape": null, "st_area(shape)": 2086.6526009066743, "st_perimeter(shape)": 210.76145191469493}
-  row: {"objectid": 5002, "map_par_id": "0103835000", "loc_id": "F_781563_2960933", "poly_type": "FEE", "map_no": "1", "source": "ASSESS", "plan_id": null, "bnd_chk": null, "no_match": "N", "town_id": "(hidden)", "last_edited_date": 1772725996000, "created_date": null, "pid": "0103835000", "cm_id": null, "gis_id": "0103835000", "full_address": "89 Chelsea ST, EAST BOSTON, MA 02128", "st_num": 89, "st_num2": null, "st_name": "(hidden)", "unit_num": null, "city": "EAST BOSTON", "zip_code": "02128", "bldg_seq": 1, "num_bldgs": 1, "luc": "105", "lu": "R3", "lu_desc": "THREE-FAM DWELLING", "bldg_type": "DK - Decker", "own_occ": "(hidden)", "owner": "(hidden)", "mail_addressee": "(hidden)", "mail_street_address": "(hidden)", "mail_city": "(hidden)", "mail_state": "(hidden)", "mail_zip_code": "(hidden)", "res_floor": 3.0, "cd_floor": null, "res_units": null, "com_units": null, "rc_units": null, "land_sf": 1973, "gross_area": 4628, "living_area": 3156.0, "land_value": 325000, "bldg_value": 721800, "sfyi_value": 0, "total_value": 1046800.0, "gross_tax": 12980.0, "yr_built": 1910, "yr_remodel": null, "structure_class": null, "roof_structure": "F - Flat", "roof_cover": "C - Composition", "int_wall": "N - Normal", "ext_fnished": "M - Vinyl", "int_cond": "A - Average", "ext_cond": "A - Average", "overall_cond": "A - Average", "bed_rms": 5, "full_bth": 3, "hlf_bth": 0, "kitchens": 3, "tt_rms": 14, "bdrm_cond": null, "bthrm_style1": "S - Semi-Modern", "bthrm_style2": "S - Semi-Modern", "bthrm_style3": "S - Semi-Modern", "kitchen_type": "3F - 3 Full Eat In Kitchens", "kitchen_style1": "S - Semi-Modern", "kitchen_style2": "S - Semi-Modern", "kitchen_style3": "S - Semi-Modern", "heat_type": "W - Ht Water/Steam", "heat_system": null, "ac_type": "N - None", "fireplaces": 0, "orientation": null, "num_parking": 0, "prop_view": "A - Average", "corner_unit": null, "shape": null, "st_area(shape)": 1946.4865597357016, "st_perimeter(shape)": 207.2753865191205}
+  columns: objectid | map_par_id | loc_id | poly_type | map_no | source | plan_id | bnd_chk | no_match | town_id | last_edited_date | created_date | pid | cm_id | gis_id | full_address | st_num | st_num2 | st_name | unit_num | city | zip_code | bldg_seq | num_bldgs | luc | lu | lu_desc | bldg_type | own_occ | owner | mail_addressee | mail_street_address | mail_city | mail_state | mail_zip_code | res_floor | cd_floor | res_units | com_units | rc_units | land_sf | gross_area | living_area | land_value | bldg_value | sfyi_value | total_value | gross_tax | yr_built | yr_remodel | structure_class | roof_structure | roof_cover | int_wall | ext_fnished | int_cond | ext_cond | overall_cond | bed_rms | full_bth | hlf_bth | kitchens | tt_rms | bdrm_cond | bthrm_style1 | bthrm_style2 | bthrm_style3 | kitchen_type | kitchen_style1 | kitchen_style2 | kitchen_style3 | heat_type | heat_system | ac_type | fireplaces | orientation | num_parking | prop_view | corner_unit | Shape__Area | Shape__Length
+  row: {"objectid": 5001, "map_par_id": "0103834000", "loc_id": "F_781546_2960914", "poly_type": "FEE", "map_no": "1", "source": "ASSESS", "plan_id": null, "bnd_chk": null, "no_match": "N", "town_id": "(hidden)", "last_edited_date": 1772725996000, "created_date": null, "pid": "0103834000", "cm_id": null, "gis_id": "0103834000", "full_address": "87 Chelsea ST, EAST BOSTON, MA 02128", "st_num": 87, "st_num2": null, "st_name": "(hidden)", "unit_num": null, "city": "EAST BOSTON", "zip_code": "02128", "bldg_seq": 1, "num_bldgs": 1, "luc": "105", "lu": "R3", "lu_desc": "THREE-FAM DWELLING", "bldg_type": "DK - Decker", "own_occ": "(hidden)", "owner": "(hidden)", "mail_addressee": "(hidden)", "mail_street_address": "(hidden)", "mail_city": "(hidden)", "mail_state": "(hidden)", "mail_zip_code": "(hidden)", "res_floor": 3.0, "cd_floor": null, "res_units": null, "com_units": null, "rc_units": null, "land_sf": 1973, "gross_area": 4232, "living_area": 3156.0, "land_value": 288900, "bldg_value": 724300, "sfyi_value": 0, "total_value": 1013200.0, "gross_tax": 12564.0, "yr_built": 1910, "yr_remodel": null, "structure_class": null, "roof_structure": "F - Flat", "roof_cover": "C - Composition", "int_wall": "N - Normal", "ext_fnished": "P - Asphalt", "int_cond": "A - Average", "ext_cond": "A - Average", "overall_cond": "A - Average", "bed_rms": 6, "full_bth": 3, "hlf_bth": 0, "kitchens": 3, "tt_rms": 14, "bdrm_cond": null, "bthrm_style1": "S - Semi-Modern", "bthrm_style2": "M - Modern", "bthrm_style3": "S - Semi-Modern", "kitchen_type": "3F - 3 Full Eat In Kitchens", "kitchen_style1": "S - Semi-Modern", "kitchen_style2": "M - Modern", "kitchen_style3": "S - Semi-Modern", "heat_type": "S - Space Heat", "heat_system": null, "ac_type": "N - None", "fireplaces": 0, "orientation": null, "num_parking": 0, "prop_view": "A - Average", "corner_unit": null, "Shape__Area": 2086.6526009066743, "Shape__Length": 210.76145191469493}
+  row: {"objectid": 5002, "map_par_id": "0103835000", "loc_id": "F_781563_2960933", "poly_type": "FEE", "map_no": "1", "source": "ASSESS", "plan_id": null, "bnd_chk": null, "no_match": "N", "town_id": "(hidden)", "last_edited_date": 1772725996000, "created_date": null, "pid": "0103835000", "cm_id": null, "gis_id": "0103835000", "full_address": "89 Chelsea ST, EAST BOSTON, MA 02128", "st_num": 89, "st_num2": null, "st_name": "(hidden)", "unit_num": null, "city": "EAST BOSTON", "zip_code": "02128", "bldg_seq": 1, "num_bldgs": 1, "luc": "105", "lu": "R3", "lu_desc": "THREE-FAM DWELLING", "bldg_type": "DK - Decker", "own_occ": "(hidden)", "owner": "(hidden)", "mail_addressee": "(hidden)", "mail_street_address": "(hidden)", "mail_city": "(hidden)", "mail_state": "(hidden)", "mail_zip_code": "(hidden)", "res_floor": 3.0, "cd_floor": null, "res_units": null, "com_units": null, "rc_units": null, "land_sf": 1973, "gross_area": 4628, "living_area": 3156.0, "land_value": 325000, "bldg_value": 721800, "sfyi_value": 0, "total_value": 1046800.0, "gross_tax": 12980.0, "yr_built": 1910, "yr_remodel": null, "structure_class": null, "roof_structure": "F - Flat", "roof_cover": "C - Composition", "int_wall": "N - Normal", "ext_fnished": "M - Vinyl", "int_cond": "A - Average", "ext_cond": "A - Average", "overall_cond": "A - Average", "bed_rms": 5, "full_bth": 3, "hlf_bth": 0, "kitchens": 3, "tt_rms": 14, "bdrm_cond": null, "bthrm_style1": "S - Semi-Modern", "bthrm_style2": "S - Semi-Modern", "bthrm_style3": "S - Semi-Modern", "kitchen_type": "3F - 3 Full Eat In Kitchens", "kitchen_style1": "S - Semi-Modern", "kitchen_style2": "S - Semi-Modern", "kitchen_style3": "S - Semi-Modern", "heat_type": "W - Ht Water/Steam", "heat_system": null, "ac_type": "N - None", "fireplaces": 0, "orientation": null, "num_parking": 0, "prop_view": "A - Average", "corner_unit": null, "Shape__Area": 1946.4865597357016, "Shape__Length": 207.2753865191205}
