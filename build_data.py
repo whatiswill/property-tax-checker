@@ -375,7 +375,8 @@ def county_name(stem: str) -> tuple[str, str]:
     """'st.-louis' -> ('St. Louis', 'MN'); 'franklin-oh' -> ('Franklin', 'OH')."""
     head, _, tail = stem.rpartition("-")
     if head and tail in STATES:
-        return head.replace("-", " ").title(), STATES[tail]
+        name = head.replace("-", " ").title()
+        return {"Miami Dade": "Miami-Dade", "Desoto": "DeSoto"}.get(name, name), STATES[tail]
     return stem.replace("-", " ").title(), "MN"
 
 

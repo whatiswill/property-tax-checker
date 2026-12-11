@@ -2054,10 +2054,78 @@ def fetch_cook_il(out: Path) -> int:
                                    "sale_filter_deed_type,sale_filter_same_sale_within_365",
                                    f"sale_date >= '{COOK_YEAR - 5}-01-01T00:00:00'"))
     print(f"  sales kept: {len(sales)}")
-    return write_rows(out, cook_rows(values, houses, condos, addresses, points, sales))
+    return write_rows(out, split_big_cities(list(cook_rows(values, houses, condos, addresses, points, sales))))
 
 
 STANDALONE["Cook IL"] = fetch_cook_il
+
+
+# ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
+# every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
+# value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
+# in the layer and are never asked for. County numbers are the Department of Revenue's (11 Alachua ... 77 Washington).
+FL_LAYER = "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0"
+FL_FIELDS = ["PARCEL_ID", "ASMNT_YR", "DOR_UC", "JV", "ACT_YR_BLT", "TOT_LVG_AR", "NO_RES_UNT", "SALE_PRC1", "SALE_YR1",
+             "SALE_MO1", "QUAL_CD1", "VI_CD1", "PHY_ADDR1", "PHY_CITY", "PHY_ZIPCD"]
+FL_COUNTIES = dict(zip(range(11, 78), [
+    "Alachua", "Baker", "Bay", "Bradford", "Brevard", "Broward", "Calhoun", "Charlotte", "Citrus", "Clay", "Collier",
+    "Columbia", "Miami-Dade", "DeSoto", "Dixie", "Duval", "Escambia", "Flagler", "Franklin", "Gadsden", "Gilchrist",
+    "Glades", "Gulf", "Hamilton", "Hardee", "Hendry", "Hernando", "Highlands", "Hillsborough", "Holmes", "Indian River",
+    "Jackson", "Jefferson", "Lafayette", "Lake", "Lee", "Leon", "Levy", "Liberty", "Madison", "Manatee", "Marion",
+    "Martin", "Monroe", "Nassau", "Okaloosa", "Okeechobee", "Orange", "Osceola", "Palm Beach", "Pasco", "Pinellas",
+    "Polk", "Putnam", "St. Johns", "St. Lucie", "Santa Rosa", "Sarasota", "Seminole", "Sumter", "Suwannee", "Taylor",
+    "Union", "Volusia", "Wakulla", "Walton", "Washington"]))
+# State use codes: 001 single family, 004 condominium unit. Qualified sales carry qualification code 01.
+FL_KINDS = {"001": "single family", "004": "condo"}
+
+
+def split_big_cities(rows: list[dict], limit: int = 40000) -> list[dict]:
+    """A city with more homes than one file should hold is grouped by ZIP: 'Miami (33133)'."""
+    from collections import Counter
+    n = Counter(r["CTU_NAME"] for r in rows)
+    for r in rows:
+        if n[r["CTU_NAME"]] > limit and r.get("ZIP"):
+            r["CTU_NAME"] = f"{r['CTU_NAME']} ({r['ZIP']})"
+    return rows
+
+
+def fl_rows(county: str, records) -> list[dict]:
+    from collections import Counter
+    rows, seen, quals = [], Counter(), Counter()
+    for r in records:
+        kind = FL_KINDS.get(str(r.get("DOR_UC") or "").strip())
+        m = re.match(r"(\d+)(?:-\d+)?\s+(\S.*)$", " ".join(str(r.get("PHY_ADDR1") or "").upper().split()))
+        pt = r.get("_pt")
+        if not kind or not m or not int(m.group(1)) or not pt or dollars(r.get("NO_RES_UNT")) > 1:
+            continue
+        price, yr, mo = dollars(r.get("SALE_PRC1")), dollars(r.get("SALE_YR1")), dollars(r.get("SALE_MO1"))
+        qual = str(r.get("QUAL_CD1") or "").strip()
+        quals[qual] += 1
+        sold = price >= 10000 and yr > 1900 and 1 <= mo <= 12 and qual == "01"
+        street = m.group(2)
+        rows.append({"COUNTY_PIN": str(r.get("PARCEL_ID") or "").strip(), "ANUMBER": str(int(m.group(1))), "ST_NAME": street,
+                     "CTU_NAME": " ".join(str(r.get("PHY_CITY") or "").split()).title() or "Unincorporated",
+                     "ZIP": str(r.get("PHY_ZIPCD") or "")[:5], "CO_NAME": county,
+                     "EMV_TOTAL": dollars(r.get("JV")), "TOTAL_TAX": 0, "FIN_SQ_FT": dollars(r.get("TOT_LVG_AR")),
+                     "YEAR_BUILT": dollars(r.get("ACT_YR_BLT")), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                     "SALE_DATE": f"{yr}-{mo:02d}-01" if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": dollars(r.get("ASMNT_YR")) or None})
+        seen[(rows[-1]["ANUMBER"], street, rows[-1]["CTU_NAME"])] += 1
+    print(f"  {county}: sale qualification codes {quals.most_common(8)}")
+    # condo units that share one address with no unit number can't be told apart: left out
+    rows = [r for r in rows if r["COUNTY_PIN"] and seen[(r["ANUMBER"], r["ST_NAME"], r["CTU_NAME"])] == 1]
+    return split_big_cities(rows)
+
+
+def fetch_fl(number: int):
+    def run(out: Path) -> int:
+        county = FL_COUNTIES[number]
+        records = table_rows(FL_LAYER, FL_FIELDS, f"CO_NO = {number} AND DOR_UC IN ('001','004')", geom=True)
+        return write_rows(out, fl_rows(county, records))
+    return run
+
+
+STANDALONE.update({f"{name} FL": fetch_fl(no) for no, name in FL_COUNTIES.items()})
 
 
 # Built but not published yet: left out of the weekly run until they are ready.
