@@ -1921,6 +1921,1019 @@
    "source": "Clinton County Auditor"
   },
   {
+   "name": "Connecticut",
+   "slug": "connecticut-ct",
+   "state": "CT",
+   "cities": [
+    {
+     "name": "Andover",
+     "file": "andover.json",
+     "homes": 1205,
+     "vy": 2022
+    },
+    {
+     "name": "Ansonia",
+     "file": "ansonia.json",
+     "homes": 3500,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Ashford",
+     "file": "ashford.json",
+     "homes": 1225,
+     "vy": 2025
+    },
+    {
+     "name": "Barkhamsted",
+     "file": "barkhamsted.json",
+     "homes": 1217,
+     "vy": 2023
+    },
+    {
+     "name": "Beacon Falls",
+     "file": "beacon-falls.json",
+     "homes": 2242,
+     "vy": 2025
+    },
+    {
+     "name": "Berlin",
+     "file": "berlin.json",
+     "homes": 7073,
+     "vy": 2022
+    },
+    {
+     "name": "Bethany",
+     "file": "bethany.json",
+     "homes": 1756,
+     "vy": 2023
+    },
+    {
+     "name": "Bethlehem",
+     "file": "bethlehem.json",
+     "homes": 1262,
+     "vy": 2023
+    },
+    {
+     "name": "Bloomfield",
+     "file": "bloomfield.json",
+     "homes": 5788,
+     "vy": 2024
+    },
+    {
+     "name": "Bolton",
+     "file": "bolton.json",
+     "homes": 1801,
+     "vy": 2023
+    },
+    {
+     "name": "Bozrah",
+     "file": "bozrah.json",
+     "homes": 679,
+     "vy": 2022
+    },
+    {
+     "name": "Branford",
+     "file": "branford.json",
+     "homes": 9874,
+     "vy": 2024
+    },
+    {
+     "name": "Bridgeport",
+     "file": "bridgeport.json",
+     "homes": 18853,
+     "vy": 2025
+    },
+    {
+     "name": "Bridgewater",
+     "file": "bridgewater.json",
+     "homes": 667,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Bristol",
+     "file": "bristol.json",
+     "homes": 17146,
+     "vy": 2022
+    },
+    {
+     "name": "Brookfield",
+     "file": "brookfield.json",
+     "homes": 6264,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Brooklyn",
+     "file": "brooklyn.json",
+     "homes": 2540,
+     "vy": 2024
+    },
+    {
+     "name": "Burlington",
+     "file": "burlington.json",
+     "homes": 3448,
+     "vy": 2023
+    },
+    {
+     "name": "Canaan",
+     "file": "canaan.json",
+     "homes": 462,
+     "vy": 2022
+    },
+    {
+     "name": "Canterbury",
+     "file": "canterbury.json",
+     "homes": 1745,
+     "vy": 2024
+    },
+    {
+     "name": "Canton",
+     "file": "canton.json",
+     "homes": 2903,
+     "vy": 2023
+    },
+    {
+     "name": "Chaplin",
+     "file": "chaplin.json",
+     "homes": 775,
+     "vy": 2023
+    },
+    {
+     "name": "Cheshire",
+     "file": "cheshire.json",
+     "homes": 8927,
+     "vy": 2023
+    },
+    {
+     "name": "Chester",
+     "file": "chester.json",
+     "homes": 1181,
+     "vy": 2023
+    },
+    {
+     "name": "Clinton",
+     "file": "clinton.json",
+     "homes": 5018,
+     "vy": 2025
+    },
+    {
+     "name": "Colchester",
+     "file": "colchester.json",
+     "homes": 5040,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Colebrook",
+     "file": "colebrook.json",
+     "homes": 607,
+     "vy": 2025
+    },
+    {
+     "name": "Columbia",
+     "file": "columbia.json",
+     "homes": 2111,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Cornwall",
+     "file": "cornwall.json",
+     "homes": 738,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Coventry",
+     "file": "coventry.json",
+     "homes": 4822,
+     "vy": 2024
+    },
+    {
+     "name": "Cromwell",
+     "file": "cromwell.json",
+     "homes": 5055,
+     "vy": 2022
+    },
+    {
+     "name": "Danbury",
+     "file": "danbury.json",
+     "homes": 17012,
+     "vy": 2022
+    },
+    {
+     "name": "Darien",
+     "file": "darien.json",
+     "homes": 5916,
+     "vy": 2023
+    },
+    {
+     "name": "Deep_River",
+     "file": "deep-river.json",
+     "homes": 1635
+    },
+    {
+     "name": "Derby",
+     "file": "derby.json",
+     "homes": 3002,
+     "vy": 2024
+    },
+    {
+     "name": "Durham",
+     "file": "durham.json",
+     "homes": 2227,
+     "vy": 2025
+    },
+    {
+     "name": "East Haddam",
+     "file": "east-haddam.json",
+     "homes": 3812,
+     "vy": 2022
+    },
+    {
+     "name": "East Hampton",
+     "file": "east-hampton.json",
+     "homes": 4965,
+     "vy": 2025
+    },
+    {
+     "name": "East Hartford",
+     "file": "east-hartford.json",
+     "homes": 12304,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "East Haven",
+     "file": "east-haven.json",
+     "homes": 8933,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "East Lyme",
+     "file": "east-lyme.json",
+     "homes": 7668,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "East Windsor",
+     "file": "east-windsor.json",
+     "homes": 3269,
+     "vy": 2022
+    },
+    {
+     "name": "Eastford",
+     "file": "eastford.json",
+     "homes": 678,
+     "vy": 2023
+    },
+    {
+     "name": "Easton",
+     "file": "easton.json",
+     "homes": 2355,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Ellington",
+     "file": "ellington.json",
+     "homes": 4544,
+     "vy": 2025
+    },
+    {
+     "name": "Enfield",
+     "file": "enfield.json",
+     "homes": 13159,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Essex",
+     "file": "essex.json",
+     "homes": 271,
+     "vy": 2023
+    },
+    {
+     "name": "Fairfield",
+     "file": "fairfield.json",
+     "homes": 18357,
+     "vy": 2025
+    },
+    {
+     "name": "Farmington",
+     "file": "farmington.json",
+     "homes": 8467,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Franklin",
+     "file": "franklin.json",
+     "homes": 691,
+     "vy": 2023
+    },
+    {
+     "name": "Glastonbury",
+     "file": "glastonbury.json",
+     "homes": 11589,
+     "vy": 2022
+    },
+    {
+     "name": "Goshen",
+     "file": "goshen.json",
+     "homes": 1620,
+     "vy": 2022
+    },
+    {
+     "name": "Granby",
+     "file": "granby.json",
+     "homes": 4027,
+     "vy": 2022
+    },
+    {
+     "name": "Greenwhich",
+     "file": "greenwhich.json",
+     "homes": 13690
+    },
+    {
+     "name": "Griswold",
+     "file": "griswold.json",
+     "homes": 3509,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Groton",
+     "file": "groton.json",
+     "homes": 7548,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Guilford",
+     "file": "guilford.json",
+     "homes": 8219,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Haddam",
+     "file": "haddam.json",
+     "homes": 2954,
+     "vy": 2025
+    },
+    {
+     "name": "Hamden",
+     "file": "hamden.json",
+     "homes": 13588,
+     "vy": 2024
+    },
+    {
+     "name": "Hampton",
+     "file": "hampton.json",
+     "homes": 678,
+     "vy": 2023
+    },
+    {
+     "name": "Hartford",
+     "file": "hartford.json",
+     "homes": 7229,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Hartland",
+     "file": "hartland.json",
+     "homes": 1,
+     "vy": 2025
+    },
+    {
+     "name": "Hebron",
+     "file": "hebron.json",
+     "homes": 3061,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Kent",
+     "file": "kent.json",
+     "homes": 1103,
+     "vy": 2023
+    },
+    {
+     "name": "Killingly",
+     "file": "killingly.json",
+     "homes": 5266,
+     "vy": 2023
+    },
+    {
+     "name": "Killingworth",
+     "file": "killingworth.json",
+     "homes": 2367,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Lebanon",
+     "file": "lebanon.json",
+     "homes": 2875,
+     "vy": 2023
+    },
+    {
+     "name": "Ledyard",
+     "file": "ledyard.json",
+     "homes": 4889,
+     "vy": 2025
+    },
+    {
+     "name": "Lisbon",
+     "file": "lisbon.json",
+     "homes": 1496,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Litchfield",
+     "file": "litchfield.json",
+     "homes": 2890,
+     "vy": 2023
+    },
+    {
+     "name": "Lyme",
+     "file": "lyme.json",
+     "homes": 764,
+     "vy": 2023
+    },
+    {
+     "name": "Madison",
+     "file": "madison.json",
+     "homes": 7145,
+     "vy": 2023
+    },
+    {
+     "name": "Manchester",
+     "file": "manchester.json",
+     "homes": 12740,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Mansfield",
+     "file": "mansfield.json",
+     "homes": 3597,
+     "vy": 2024
+    },
+    {
+     "name": "Marlborough",
+     "file": "marlborough.json",
+     "homes": 2206,
+     "vy": 2025
+    },
+    {
+     "name": "Meriden",
+     "file": "meriden.json",
+     "homes": 14751,
+     "vy": 2025
+    },
+    {
+     "name": "Middlebury",
+     "file": "middlebury.json",
+     "homes": 2347,
+     "vy": 2025
+    },
+    {
+     "name": "Middlefield",
+     "file": "middlefield.json",
+     "homes": 1658,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Middletown",
+     "file": "middletown.json",
+     "homes": 11458,
+     "vy": 2022
+    },
+    {
+     "name": "Milford",
+     "file": "milford.json",
+     "homes": 18168,
+     "vy": 2025
+    },
+    {
+     "name": "Monroe",
+     "file": "monroe.json",
+     "homes": 6687,
+     "vy": 2024
+    },
+    {
+     "name": "Montville",
+     "file": "montville.json",
+     "homes": 5569,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Morris",
+     "file": "morris.json",
+     "homes": 892,
+     "vy": 2022
+    },
+    {
+     "name": "Naugatuck",
+     "file": "naugatuck.json",
+     "homes": 7265,
+     "vy": 2022
+    },
+    {
+     "name": "New Britain",
+     "file": "new-britain.json",
+     "homes": 9081,
+     "vy": 2022
+    },
+    {
+     "name": "New Canaan",
+     "file": "new-canaan.json",
+     "homes": 5537,
+     "vy": 2023
+    },
+    {
+     "name": "New Fairfield",
+     "file": "new-fairfield.json",
+     "homes": 5036,
+     "vy": 2024
+    },
+    {
+     "name": "New Hartford",
+     "file": "new-hartford.json",
+     "homes": 2559,
+     "vy": 2023
+    },
+    {
+     "name": "New Haven",
+     "file": "new-haven.json",
+     "homes": 12481,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "New London",
+     "file": "new-london.json",
+     "homes": 4035,
+     "vy": 2023
+    },
+    {
+     "name": "New Milford",
+     "file": "new-milford.json",
+     "homes": 10144,
+     "vy": 2025
+    },
+    {
+     "name": "Newington",
+     "file": "newington.json",
+     "homes": 10792,
+     "vy": 2025
+    },
+    {
+     "name": "Newtown",
+     "file": "newtown.json",
+     "homes": 8651,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Norfolk",
+     "file": "norfolk.json",
+     "homes": 687,
+     "vy": 2023
+    },
+    {
+     "name": "North Branford",
+     "file": "north-branford.json",
+     "homes": 4677,
+     "vy": 2024
+    },
+    {
+     "name": "North Canaan",
+     "file": "north-canaan.json",
+     "homes": 973,
+     "vy": 2022
+    },
+    {
+     "name": "North Haven",
+     "file": "north-haven.json",
+     "homes": 7605,
+     "vy": 2024
+    },
+    {
+     "name": "North Stonington",
+     "file": "north-stonington.json",
+     "homes": 1938,
+     "vy": 2025
+    },
+    {
+     "name": "Norwalk",
+     "file": "norwalk.json",
+     "homes": 16089,
+     "vy": 2023
+    },
+    {
+     "name": "Norwich",
+     "file": "norwich.json",
+     "homes": 8463,
+     "vy": 2023
+    },
+    {
+     "name": "Old Lyme",
+     "file": "old-lyme.json",
+     "homes": 4027,
+     "vy": 2024
+    },
+    {
+     "name": "Old Saybrook",
+     "file": "old-saybrook.json",
+     "homes": 5247,
+     "vy": 2023
+    },
+    {
+     "name": "Orange",
+     "file": "orange.json",
+     "homes": 4963,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Oxford",
+     "file": "oxford.json",
+     "homes": 3746,
+     "vy": 2024
+    },
+    {
+     "name": "Plainfield",
+     "file": "plainfield.json",
+     "homes": 4203,
+     "vy": 2022
+    },
+    {
+     "name": "Plainville",
+     "file": "plainville.json",
+     "homes": 5663,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Pomfret",
+     "file": "pomfret.json",
+     "homes": 1188,
+     "vy": 2024
+    },
+    {
+     "name": "Portland",
+     "file": "portland.json",
+     "homes": 3189,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Preston",
+     "file": "preston.json",
+     "homes": 1827,
+     "vy": 2022
+    },
+    {
+     "name": "Prospect",
+     "file": "prospect.json",
+     "homes": 3350,
+     "vy": 2024
+    },
+    {
+     "name": "Putnam",
+     "file": "putnam.json",
+     "homes": 2359,
+     "vy": 2024
+    },
+    {
+     "name": "Redding",
+     "file": "redding.json",
+     "homes": 2913,
+     "vy": 2022
+    },
+    {
+     "name": "Ridgefield",
+     "file": "ridgefield.json",
+     "homes": 6982,
+     "vy": 2022
+    },
+    {
+     "name": "Rocky Hill",
+     "file": "rocky-hill.json",
+     "homes": 6365,
+     "vy": 2023
+    },
+    {
+     "name": "Roxbury",
+     "file": "roxbury.json",
+     "homes": 996,
+     "vy": 2022
+    },
+    {
+     "name": "Salem",
+     "file": "salem.json",
+     "homes": 1621,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Salisbury",
+     "file": "salisbury.json",
+     "homes": 1849,
+     "vy": 2025
+    },
+    {
+     "name": "Scotland",
+     "file": "scotland.json",
+     "homes": 494,
+     "vy": 2023
+    },
+    {
+     "name": "Seymour",
+     "file": "seymour.json",
+     "homes": 4490,
+     "vy": 2024
+    },
+    {
+     "name": "Sharon",
+     "file": "sharon.json",
+     "homes": 1314,
+     "vy": 2023
+    },
+    {
+     "name": "Shelton",
+     "file": "shelton.json",
+     "homes": 13253,
+     "vy": 2025
+    },
+    {
+     "name": "Simsbury",
+     "file": "simsbury.json",
+     "homes": 8042,
+     "vy": 2022
+    },
+    {
+     "name": "Somers",
+     "file": "somers.json",
+     "homes": 3098,
+     "vy": 2025
+    },
+    {
+     "name": "South Windsor",
+     "file": "south-windsor.json",
+     "homes": 8654,
+     "vy": 2022
+    },
+    {
+     "name": "Southbury",
+     "file": "southbury.json",
+     "homes": 8060,
+     "vy": 2022
+    },
+    {
+     "name": "Southington",
+     "file": "southington.json",
+     "homes": 13649,
+     "vy": 2025
+    },
+    {
+     "name": "Sprague",
+     "file": "sprague.json",
+     "homes": 724,
+     "vy": 2022
+    },
+    {
+     "name": "Stafford",
+     "file": "stafford.json",
+     "homes": 3879,
+     "vy": 2025
+    },
+    {
+     "name": "Stamford",
+     "file": "stamford.json",
+     "homes": 18658,
+     "vy": 2022
+    },
+    {
+     "name": "Sterling",
+     "file": "sterling.json",
+     "homes": 1187,
+     "vy": 2022
+    },
+    {
+     "name": "Stonington",
+     "file": "stonington.json",
+     "homes": 6509,
+     "vy": 2022
+    },
+    {
+     "name": "Stratford",
+     "file": "stratford.json",
+     "homes": 13611,
+     "vy": 2024
+    },
+    {
+     "name": "Suffield",
+     "file": "suffield.json",
+     "homes": 4860,
+     "vy": 2023
+    },
+    {
+     "name": "Thomaston",
+     "file": "thomaston.json",
+     "homes": 2032,
+     "vy": 2025
+    },
+    {
+     "name": "Thompson",
+     "file": "thompson.json",
+     "homes": 2903,
+     "vy": 2024
+    },
+    {
+     "name": "Tolland",
+     "file": "tolland.json",
+     "homes": 5188,
+     "vy": 2024
+    },
+    {
+     "name": "Torrington",
+     "file": "torrington.json",
+     "homes": 9331,
+     "vy": 2024
+    },
+    {
+     "name": "Trumbull",
+     "file": "trumbull.json",
+     "homes": 11805,
+     "vy": 2025
+    },
+    {
+     "name": "Union",
+     "file": "union.json",
+     "homes": 314,
+     "vy": 2023
+    },
+    {
+     "name": "Vernon",
+     "file": "vernon.json",
+     "homes": 7843,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Voluntown",
+     "file": "voluntown.json",
+     "homes": 969,
+     "vy": 2024
+    },
+    {
+     "name": "Wallingford",
+     "file": "wallingford.json",
+     "homes": 12783,
+     "vy": 2024
+    },
+    {
+     "name": "Warren",
+     "file": "warren.json",
+     "homes": 641,
+     "vy": 2022
+    },
+    {
+     "name": "Washington",
+     "file": "washington.json",
+     "homes": 1582,
+     "vy": 2023
+    },
+    {
+     "name": "Waterbury",
+     "file": "waterbury.json",
+     "homes": 16655,
+     "vy": 2022
+    },
+    {
+     "name": "Waterford",
+     "file": "waterford.json",
+     "homes": 7882,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "West Hartford",
+     "file": "west-hartford.json",
+     "homes": 18563,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "West Haven",
+     "file": "west-haven.json",
+     "homes": 12642,
+     "vy": 2024
+    },
+    {
+     "name": "Westbrook",
+     "file": "westbrook.json",
+     "homes": 2986,
+     "vy": 2021,
+     "rv": 2026
+    },
+    {
+     "name": "Weston",
+     "file": "weston.json",
+     "homes": 3448,
+     "vy": 2023
+    },
+    {
+     "name": "Westport",
+     "file": "westport.json",
+     "homes": 8704,
+     "vy": 2025
+    },
+    {
+     "name": "Wethersfield",
+     "file": "wethersfield.json",
+     "homes": 9385,
+     "vy": 2023
+    },
+    {
+     "name": "Willington",
+     "file": "willington.json",
+     "homes": 1676,
+     "vy": 2023
+    },
+    {
+     "name": "Wilton",
+     "file": "wilton.json",
+     "homes": 5836,
+     "vy": 2022
+    },
+    {
+     "name": "Winchester",
+     "file": "winchester.json",
+     "homes": 2366,
+     "vy": 2022
+    },
+    {
+     "name": "Windham",
+     "file": "windham.json",
+     "homes": 4010,
+     "vy": 2023
+    },
+    {
+     "name": "Windsor",
+     "file": "windsor.json",
+     "homes": 10056,
+     "vy": 2023
+    },
+    {
+     "name": "Windsor Locks",
+     "file": "windsor-locks.json",
+     "homes": 4487,
+     "vy": 2023
+    },
+    {
+     "name": "Wolcott",
+     "file": "wolcott.json",
+     "homes": 5259,
+     "vy": 2025
+    },
+    {
+     "name": "Woodbridge",
+     "file": "woodbridge.json",
+     "homes": 2995,
+     "vy": 2024
+    },
+    {
+     "name": "Woodbury",
+     "file": "woodbury.json",
+     "homes": 2627,
+     "vy": 2023
+    },
+    {
+     "name": "Woodstock",
+     "file": "woodstock.json",
+     "homes": 3085,
+     "vy": 2025
+    }
+   ],
+   "homes": 905711,
+   "with_size": 0.99,
+   "with_sale": 0.574,
+   "source": "Your town's assessor, via the State of Connecticut's parcel file"
+  },
+  {
    "name": "Cuyahoga",
    "slug": "cuyahoga-oh",
    "state": "OH",
@@ -8632,6 +9645,180 @@
    "state": "MA",
    "cities": [
     {
+     "name": "Boston (02108)",
+     "file": "boston-02108.json",
+     "homes": 1307,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02109)",
+     "file": "boston-02109.json",
+     "homes": 1265,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02110)",
+     "file": "boston-02110.json",
+     "homes": 2020,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02111)",
+     "file": "boston-02111.json",
+     "homes": 1866,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02113)",
+     "file": "boston-02113.json",
+     "homes": 1318,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02114)",
+     "file": "boston-02114.json",
+     "homes": 3322,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02115)",
+     "file": "boston-02115.json",
+     "homes": 3179,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02116)",
+     "file": "boston-02116.json",
+     "homes": 6910,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02118)",
+     "file": "boston-02118.json",
+     "homes": 5673,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02119)",
+     "file": "boston-02119.json",
+     "homes": 2071,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02120)",
+     "file": "boston-02120.json",
+     "homes": 634,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02121)",
+     "file": "boston-02121.json",
+     "homes": 908,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02122)",
+     "file": "boston-02122.json",
+     "homes": 2741,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02124)",
+     "file": "boston-02124.json",
+     "homes": 4682,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02125)",
+     "file": "boston-02125.json",
+     "homes": 3117,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02126)",
+     "file": "boston-02126.json",
+     "homes": 2045,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02127)",
+     "file": "boston-02127.json",
+     "homes": 9288,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02128)",
+     "file": "boston-02128.json",
+     "homes": 4721,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02129)",
+     "file": "boston-02129.json",
+     "homes": 4678,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02130)",
+     "file": "boston-02130.json",
+     "homes": 7319,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02131)",
+     "file": "boston-02131.json",
+     "homes": 5540,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02132)",
+     "file": "boston-02132.json",
+     "homes": 7876,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02134)",
+     "file": "boston-02134.json",
+     "homes": 2495,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02135)",
+     "file": "boston-02135.json",
+     "homes": 7682,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02136)",
+     "file": "boston-02136.json",
+     "homes": 5464,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02199)",
+     "file": "boston-02199.json",
+     "homes": 79,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02210)",
+     "file": "boston-02210.json",
+     "homes": 1424,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02215)",
+     "file": "boston-02215.json",
+     "homes": 2498,
+     "vy": 2025
+    },
+    {
+     "name": "Boston (02467)",
+     "file": "boston-02467.json",
+     "homes": 970,
+     "vy": 2025
+    },
+    {
      "name": "Chelsea",
      "file": "chelsea.json",
      "homes": 2867,
@@ -8650,13 +9837,10 @@
      "vy": 2025
     }
    ],
-   "homes": 14007,
-   "with_size": 0.999,
-   "with_sale": 0.693,
-   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
-   "except": [
-    "Boston"
-   ]
+   "homes": 117618,
+   "with_size": 0.995,
+   "with_sale": 0.083,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
   },
   {
    "name": "Summit",
