@@ -550,3 +550,50 @@ def test_massachusetts_county_is_built_town_by_town(tmp_path, monkeypatch):
     assert county["except"] == ["Holbrook"] and "value_year" not in county
     first = json.loads((tmp_path / "out" / "norfolk-ma" / "quincy.json").read_text())[0]
     assert first[build_data.ROW.index("tax")] == round(first[build_data.ROW.index("emv")] * 0.0109)
+
+
+def test_ct_rows_keep_houses_and_condos_market_value_and_never_owner_columns():
+    base = {"ZIP_CODE": "06106", "Occupancy": 1, "Living_Area": 1120, "AYB": 1939, "_pt": (-72.7, 41.7)}
+    recs = [
+        {**base, "Town_Name": "West Hartford", "Location": "69 PIONEER DRIVE", "CAMA_Link": "82590-1", "Assessed_Total": 357910,
+         "Appraised_Land": 181500, "Appraised_Building": 318000, "Appraised_Outbuilding": 700,
+         "State_Use_Description": "Res Dwelling", "Sale_Price": 750000, "Sale_Date": "3/22/2024 0:00", "Owner": "SOMEBODY"},
+        {**base, "Town_Name": "Hartford", "Location": None, "Location_1": "97 MONTROSE ST", "CAMA_Link": "37070-1",
+         "Assessed_Total": 63504, "Appraised_Land": 17600, "Appraised_Building": 153700, "Appraised_Outbuilding": 1500,
+         "State_Use_Description": "ONE FAMILY", "Sale_Price": 0, "Sale_Date": "1/1/1900 12:00:00 AM"},
+        {**base, "Town_Name": "New Haven", "Location": "311 SAINT RONAN ST #B-4", "CAMA_Link": "52070-2", "Assessed_Total": 350700,
+         "State_Use_Description": "Condominium", "Sale_Price": 175000, "Sale_Date": "12-Nov-24"},
+        {**base, "Town_Name": "New Haven", "Location": "135 CLINTON AV", "CAMA_Link": "52070-3", "Assessed_Total": 317030,
+         "State_Use_Description": "Two Family", "Occupancy": 2},  # two-family: left out
+        {**base, "Town_Name": "Avon", "Location_1": "LOVELY STREET", "CAMA_Link": "02060-1", "Assessed_Total": 361300,
+         "State_Use_Description": "One Family"},  # no house number: left out
+    ]
+    rows = list(fetch_parcels.ct_rows(recs))
+    assert [r["COUNTY_PIN"] for r in rows] == ["82590-1", "37070-1", "52070-2"]
+    wh, hartford, condo = rows
+    assert (wh["ANUMBER"], wh["ST_NAME"], wh["CTU_NAME"], wh["CO_NAME"]) == ("69", "PIONEER DRIVE", "West Hartford", "Connecticut")
+    assert wh["EMV_TOTAL"] == round(357910 / 0.7) and (wh["SALE_DATE"], wh["SALE_VALUE"]) == ("2024-03-22", 750000)
+    assert wh["VALUE_YEAR"] == 2021 and (wh["LON"], wh["LAT"]) == (-72.7, 41.7)  # revalues in 2026: the file holds 2021 values
+    assert hartford["EMV_TOTAL"] == 172800 and hartford["SALE_VALUE"] is None  # Hartford's lower assessment share
+    assert (condo["DWELL_TYPE"], condo["ST_NAME"], condo["SALE_DATE"]) == ("condo", "SAINT RONAN ST #B-4", "2024-11-12")
+    assert not any("OWNER" in k.upper() for r in rows for k in r)
+    assert not any(f.lower().startswith(("owner", "co_owner", "mailing")) for f in fetch_parcels.CT_FIELDS)
+    assert len(fetch_parcels.CT_VALUED) == 169 and fetch_parcels.CT_VALUED["Stamford"] == 2022
+
+
+def test_connecticut_marks_towns_whose_new_values_are_not_in_the_file(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    raw = tmp_path / "raw"
+    raw.mkdir()
+
+    def row(i, town, year):
+        return {"COUNTY_PIN": f"{town}{i}", "ANUMBER": str(i + 1), "ST_NAME": "ELM ST", "CTU_NAME": town, "CO_NAME": "Connecticut",
+                "EMV_TOTAL": 300000 + i, "TOTAL_TAX": 0, "FIN_SQ_FT": 1500, "YEAR_BUILT": 1950, "USECLASS1": "Res single family",
+                "DWELL_TYPE": "single family", "LAT": 41.7, "LON": -72.7, "VALUE_YEAR": year}
+    rows = [row(i, "Hartford", 2021) for i in range(600)] + [row(i, "Stamford", 2022) for i in range(600)]
+    (raw / "connecticut-ct.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+    county = build_data.build(raw, tmp_path / "out")["counties"][0]
+    assert (county["name"], county["state"], county["slug"]) == ("Connecticut", "CT", "connecticut-ct")
+    towns = {c["name"]: c for c in county["cities"]}
+    assert towns["Hartford"]["vy"] == 2021 and towns["Hartford"]["rv"] == 2026
+    assert towns["Stamford"]["vy"] == 2022 and "rv" not in towns["Stamford"]

@@ -11,3 +11,9 @@ Free "Is my home over-assessed?" checker for Minnesota homeowners, covering nine
 - Tests: `python -m pytest tests -q`.
 
 Rules: the page shows the county's own public numbers and never states what a home is worth (Minnesota licenses appraisers, ch. 82B); only owners or Minnesota lawyers appear in Tax Court (Minn. R. 8610.0010), so this is self-help only. No owner names, emails or keys in the repo.
+
+## Connecticut
+
+Every town comes from the State of Connecticut's CAMA and parcel layer (`fetch_ct` in `fetch_parcels.py`; only GitHub Actions can reach it). Raw file `connecticut-ct.jsonl`, site folder `site/data/connecticut-ct/`. Values are stored as market value (the assessment divided by 70%, or the table's appraised total where a town such as Hartford assesses at a different share). Each town's value year (`vy` in `index.json`) is its last revaluation, from the state's five-year schedule (`CT_NEXT_REVALUATION`). The 32 towns that revalued for October 1, 2026 are marked `rv`: the state's file still holds their 2021 values, so the checker asks the owner to type the new appraised value from the notice and compares it with recent nearby sales. Appeals go to the town's Board of Assessment Appeals by February 20, 2027. No Connecticut packet is sold.
+
+Boston comes from the city assessor's own fiscal-year layer (`boston_records`), because the state's copy runs years behind; its homes are grouped by ZIP.

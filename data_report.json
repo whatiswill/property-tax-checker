@@ -598,6 +598,34 @@
   "with_size": 0.998,
   "year_basis": "Stated in the county's file."
  },
+ "connecticut-ct": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.57,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 905711,
+  "rows": 905711,
+  "source": "Your town's assessor, via the State of Connecticut's parcel file",
+  "useclass_top": [
+   [
+    "Res single family",
+    839084
+   ],
+   [
+    "Res condo",
+    66627
+   ]
+  ],
+  "with_sale": 0.574,
+  "with_size": 0.99
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
@@ -1228,6 +1256,34 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "hardin-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.45,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.99
+  },
+  "homes": 5260,
+  "rows": 5277,
+  "source": "Hardin County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    5203
+   ],
+   [
+    "Res condo",
+    74
+   ]
+  ],
+  "with_sale": 0.453,
+  "with_size": 0.997
+ },
  "hennepin": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1596,6 +1652,37 @@
   ],
   "with_sale": 0.571,
   "with_size": 1.0
+ },
+ "mercer-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.64,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.77
+  },
+  "homes": 13076,
+  "pay_year": 2026,
+  "rows": 13151,
+  "source": "Mercer County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    13043
+   ],
+   [
+    "Res condo",
+    108
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.645,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "middlesex-ma": {
   "filled": {
@@ -2342,29 +2429,26 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.69,
+   "SALE_VALUE": 0.08,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "held_back_older_values": {
-   "Boston": 2022
-  },
-  "homes": 14007,
-  "rows": 114298,
+  "homes": 117618,
+  "rows": 117619,
   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
   "useclass_top": [
    [
     "Res condo",
-    76727
+    80225
    ],
    [
     "Res single family",
-    37571
+    37394
    ]
   ],
-  "with_sale": 0.693,
-  "with_size": 0.999
+  "with_sale": 0.083,
+  "with_size": 0.995
  },
  "summit-oh": {
   "filled": {
