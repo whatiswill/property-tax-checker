@@ -2791,7 +2791,25 @@ def fetch_elpaso_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("El Paso", z, points, year))
 
 
-STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx})
+def fetch_kaufman_tx(out: Path) -> int:
+    """Kaufman's district posts its certified PACS export and a parcel shapefile (kaufman-cad.org/public-info)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://kaufman-cad.org/public-info/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    roll = next(u for u in re.findall(r'href="([^"]+\.zip)"', page) if f"{year}-Certified" in u)
+    maps = urllib.request.urlopen(urllib.request.Request("https://kaufman-cad.org/digital-mapping-information/",
+                                                         headers=UA), timeout=120).read().decode("utf-8", "replace")
+    parcels = next(u for u in re.findall(r'href="([^"]+Parcels\.zip)"', maps, re.I))
+    print("  Kaufman roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith(".dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "PROP_ID").items()}
+    print(f"  Kaufman: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Kaufman", open_zip(roll), points, year))
+
+
+STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
+                   "Kaufman TX": fetch_kaufman_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
@@ -2856,33 +2874,42 @@ def geo_center(geom) -> tuple[float, float] | None:
 
 
 def fetch_williamson_tx(out: Path) -> int:
-    """Williamson's district publishes its parcel map (home size, year built, address, outline) and its property
-    export (market value) on its open-data site."""
+    """Williamson's district publishes its property export on its open-data site: values and situs (ij43-xknu),
+    building segments with area and year built (4kxj-e8c3), and the parcel map (an3x-cnmw)."""
     from collections import Counter
     year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    key = lambda v: re.sub(r"\D", "", str(v or "")).lstrip("0")
     vals = {}
     for r in socrata_rows("ij43-xknu", "propertyid,marketvalue,situsstreetnumber,situsstreetname,situsstreetsuffix,"
                           "situscity,situszip", "marketvalue > 0", base=WCAD):
-        vals[str(r.get("propertyid") or "")] = r
+        vals[key(r.get("propertyid"))] = r
     print(f"  Williamson: {len(vals)} values, sample {list(vals.values())[:1]}")
-    vals = {re.sub(r"\D", "", k).lstrip("0"): v for k, v in vals.items()}
+    size: Counter = Counter()
+    built: dict[str, int] = {}
+    codes: Counter = Counter()
+    for r in socrata_rows("4kxj-e8c3", "propertyid,type,description,area,actyrbuilt", "area > 0", base=WCAD):
+        p, t, d = key(r.get("propertyid")), str(r.get("type") or ""), str(r.get("description") or "")
+        codes[(t, d)] += 1
+        if PACS_LIVING.search(t) or PACS_LIVING.search(d):
+            size[p] += dollars(r.get("area"))
+            y = dollars(r.get("actyrbuilt"))
+            if 1800 < y <= year and (p not in built or y < built[p]):
+                built[p] = y
+    print(f"  Williamson segment codes {codes.most_common(25)}; {len(size)} homes with living area")
     rows, seen, uses = [], 0, Counter()
-    for r in socrata_rows("an3x-cnmw", "propertyid,usecd,resflrarea,resyrblt,geometry", "resflrarea IS NOT NULL",
-                          page=5000, base=WCAD):
+    for r in socrata_rows("an3x-cnmw", "propertyid,usecd,geometry", "usecd = 'RES'", page=5000, base=WCAD):
         seen += 1
-        if seen == 1:
-            print("  Williamson parcel sample", {k: v for k, v in r.items() if k != "geometry"})
-        uses[str(r.get("usecd") or "")] += 1
-        v = vals.get(re.sub(r"\D", "", str(r.get("propertyid") or "")).lstrip("0"))
-        if not v or dollars(r.get("resflrarea")) <= 0 or not str(r.get("usecd") or "").upper().startswith("R"):
+        p = key(r.get("propertyid"))
+        v = vals.get(p)
+        if not v or size.get(p, 0) <= 0:
             continue
         street = " ".join(str(v.get(k) or "").strip() for k in ("situsstreetname", "situsstreetsuffix") if v.get(k))
         row = tx_row("Williamson", r["propertyid"], tx_address(v.get("situsstreetnumber"), street), v.get("situscity"),
-                     v.get("situszip"), "single family", v.get("marketvalue"), r.get("resflrarea"), r.get("resyrblt"),
+                     v.get("situszip"), "single family", v.get("marketvalue"), size[p], built.get(p, 0),
                      geo_center(r.get("geometry")), year)
         if row:
             rows.append(row)
-    print(f"  Williamson: {seen} parcels read, uses {uses.most_common(8)}, {len(rows)} homes")
+    print(f"  Williamson: {seen} residential parcels, {len(rows)} homes")
     return write_rows(out, split_big_cities(rows))
 
 
