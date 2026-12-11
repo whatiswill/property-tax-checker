@@ -362,10 +362,13 @@ def write_finder(out: Path, index: dict) -> int:
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
 COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017}
-STATES = {"oh": "OH", "ma": "MA"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+STATES = {"oh": "OH", "ma": "MA", "il": "IL", "tx": "TX", "fl": "FL"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 # States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
 # the state's fiscal 2026 average single-family bill ($8,113) over the average value ($742,986).
-STATE_TAX_RATE = {"MA": 0.0109}
+STATE_TAX_RATE = {"MA": 0.0109,
+                  # Rough stand-ins until local rates are added: Cook County's typical home pays about 2.1% of its
+                  # market value a year; Texas about 1.8%; Florida homesteads about 0.9%.
+                  "IL": 0.021, "TX": 0.018, "FL": 0.009}
 
 
 def county_name(stem: str) -> tuple[str, str]:
@@ -423,6 +426,12 @@ def source_name(stem: str, name: str, state: str) -> str:
         return f"{name} County Auditor"
     if state == "MA":
         return "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
+    if state == "IL":
+        return f"{name} County Assessor's Office"
+    if state == "TX":
+        return f"{name} Central Appraisal District"
+    if state == "FL":
+        return f"{name} County Property Appraiser, via the Florida Department of Revenue's tax roll file"
     return f"{name} County, via the State of Minnesota's parcel data"
 
 

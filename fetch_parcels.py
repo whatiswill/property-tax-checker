@@ -1928,6 +1928,138 @@ def fetch_ma(name: str):
 STANDALONE.update({f"{county} MA": fetch_ma(f"{county} MA") for county in MA_TOWNS})
 
 
+# ---- Illinois: Cook County Assessor's open data (datacatalog.cookcountyil.gov, Socrata). One table per subject,
+# joined by the 14-digit PIN: assessed values, house and condo characteristics, property addresses, map points and
+# sales. Only the columns named below are asked for; the address table's owner and mailing columns never are.
+# Cook assesses homes at 10% of market value, so market value = assessed value x 10.
+COOK = "https://datacatalog.cookcountyil.gov/resource/"
+COOK_YEAR = 2026
+# Residential classes: 202-210 and 234 one-story to two-story houses, 278 large two-story, 295 townhouse; 299 condo.
+COOK_HOUSE = {"202", "203", "204", "205", "206", "207", "208", "209", "210", "234", "278", "295"}
+
+
+def socrata_rows(dataset: str, select: str, where: str, page: int = 50000):
+    """Every row of a Cook County open-data table that matches, wanted columns only, paged by row id."""
+    after = ""
+    while True:
+        cond = f"({where}) AND :id > '{after}'" if after else where
+        rows = get_json(COOK + dataset + ".json", {"$select": ":id," + select, "$where": cond, "$order": ":id",
+                                                   "$limit": page})
+        if not rows:
+            return
+        yield from rows
+        after = rows[-1][":id"]
+        if len(rows) < page:
+            return
+
+
+def cook_year(dataset: str) -> str:
+    """The table's year column is a number in some tables and text in others."""
+    try:
+        get_json(COOK + dataset + ".json", {"$where": f"year = {COOK_YEAR}", "$limit": 1})
+        return f"year = {COOK_YEAR}"
+    except Exception:
+        return f"year = '{COOK_YEAR}'"
+
+
+def cook_value(r: dict) -> int:
+    """The newest stage of the year's assessed value: Board of Review, else Assessor certified, else mailed."""
+    for stage in ("board_tot", "certified_tot", "mailed_tot"):
+        v = dollars(r.get(stage))
+        if v > 0:
+            return v
+    return 0
+
+
+def cook_place(city, zipcode) -> str:
+    """Chicago is too big for one file: its homes are grouped by ZIP, 'Chicago (60614)'."""
+    c = " ".join(str(city or "").split()).title()
+    z = str(zipcode or "")[:5]
+    if c == "Chicago" and z.isdigit():
+        return f"Chicago ({z})"
+    return c
+
+
+def cook_sale(rows) -> dict[str, tuple[str, int]]:
+    """PIN -> (date, price) of its newest arm's-length single-parcel sale."""
+    best: dict[str, tuple[str, int]] = {}
+    for r in rows:
+        if r.get("is_multisale") in (True, "true") or any(r.get(f) in (True, "true") for f in
+                                                           ("sale_filter_less_than_10k", "sale_filter_deed_type",
+                                                            "sale_filter_same_sale_within_365")):
+            continue
+        d, price = str(r.get("sale_date") or "")[:10], dollars(r.get("sale_price"))
+        if price >= 10000 and d > best.get(r["pin"], ("",))[0]:
+            best[r["pin"]] = (d, price)
+    return best
+
+
+def cook_rows(values, houses, condos, addresses, points, sales):
+    """Joined tables -> homes in the Minnesota standard's field names. A PIN with two house cards (two buildings)
+    is left out; condo parking spaces and common areas are left out."""
+    val = {r["pin"]: (str(r.get("class") or ""), cook_value(r)) for r in values}
+    homes: dict[str, tuple[str, int, int]] = {}
+    for r in houses:
+        cls = str(r.get("class") or "").split(".")[0]
+        if cls not in COOK_HOUSE:
+            continue
+        if r.get("pin_is_multicard") in (True, "true") or r["pin"] in homes:
+            homes[r["pin"]] = None
+            continue
+        homes[r["pin"]] = ("townhouse" if cls == "295" else "single family", dollars(r.get("char_bldg_sf")),
+                           dollars(r.get("char_yrblt")))
+    for r in condos:
+        if r.get("is_parking_space") in (True, "true") or r.get("is_common_area") in (True, "true"):
+            continue
+        homes[r["pin"]] = None if r["pin"] in homes else ("condo", dollars(r.get("char_unit_sf")),
+                                                         dollars(r.get("char_yrblt")))
+    addr = {r["pin"]: r for r in addresses}
+    for pin, home in homes.items():
+        a, pt, v = addr.get(pin), points.get(pin), val.get(pin)
+        if not home or not a or not pt or not v or v[1] <= 0:
+            continue
+        m = re.match(r"(\d+)(?:-\d+)?\s+(\S.*)$", " ".join(str(a.get("prop_address_full") or "").upper().split()))
+        if not m or not int(m.group(1)):
+            continue
+        street = m.group(2)
+        if home[0] == "condo":  # the unit is the last word: '5632 W PARK AVE 2' -> 'W PARK AVE #2'
+            words = street.replace("#", " ").split()
+            if len(words) >= 3 and words[-2] in ("UNIT", "APT"):
+                words = words[:-2] + words[-1:]
+            if len(words) >= 3 and (re.search(r"\d", words[-1]) or len(words[-1]) == 1) and len(words[-1]) <= 6:
+                street = " ".join(words[:-1]) + " #" + words[-1]
+        sale = sales.get(pin)
+        yield {"COUNTY_PIN": pin, "ANUMBER": str(int(m.group(1))), "ST_NAME": street,
+               "CTU_NAME": cook_place(a.get("prop_address_city_name"), a.get("prop_address_zipcode_1")),
+               "ZIP": str(a.get("prop_address_zipcode_1") or "")[:5], "CO_NAME": "Cook",
+               "EMV_TOTAL": v[1] * 10, "TOTAL_TAX": 0, "FIN_SQ_FT": home[1], "YEAR_BUILT": home[2],
+               "USECLASS1": f"Res {home[0]}", "DWELL_TYPE": home[0],
+               "SALE_DATE": sale[0] if sale else None, "SALE_VALUE": sale[1] if sale else None,
+               "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": COOK_YEAR}
+
+
+def fetch_cook_il(out: Path) -> int:
+    def table(dataset, select, extra=""):
+        where = cook_year(dataset) + (f" AND {extra}" if extra else "")
+        rows = list(socrata_rows(dataset, select, where))
+        print(f"  {dataset}: {len(rows)} rows, sample {rows[:1]}")
+        return rows
+    values = table("uzyt-m557", "pin,class,mailed_tot,certified_tot,board_tot")
+    houses = table("x54s-btds", "pin,class,card,pin_is_multicard,char_bldg_sf,char_yrblt")
+    condos = table("3r7i-mrz4", "pin,char_unit_sf,char_yrblt,is_parking_space,is_common_area")
+    addresses = table("3723-97qp", "pin,prop_address_full,prop_address_city_name,prop_address_zipcode_1")
+    points = {r["pin"]: (round(float(r["lon"]), 6), round(float(r["lat"]), 6))
+              for r in table("nj4t-kc8j", "pin,lon,lat", "lat IS NOT NULL")}
+    sales = cook_sale(socrata_rows("wvhk-k5uv", "pin,sale_date,sale_price,is_multisale,sale_filter_less_than_10k,"
+                                   "sale_filter_deed_type,sale_filter_same_sale_within_365",
+                                   f"sale_date >= '{COOK_YEAR - 5}-01-01T00:00:00'"))
+    print(f"  sales kept: {len(sales)}")
+    return write_rows(out, cook_rows(values, houses, condos, addresses, points, sales))
+
+
+STANDALONE["Cook IL"] = fetch_cook_il
+
+
 # Built but not published yet: left out of the weekly run until they are ready.
 PAUSED: set[str] = set(SHARED_DOWNLOADS)  # their full-export downloads fail (server error) or lack addresses
 
