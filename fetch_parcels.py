@@ -2075,7 +2075,7 @@ FL_COUNTIES = dict(zip(range(11, 78), [
     "Martin", "Monroe", "Nassau", "Okaloosa", "Okeechobee", "Orange", "Osceola", "Palm Beach", "Pasco", "Pinellas",
     "Polk", "Putnam", "St. Johns", "St. Lucie", "Santa Rosa", "Sarasota", "Seminole", "Sumter", "Suwannee", "Taylor",
     "Union", "Volusia", "Wakulla", "Walton", "Washington"]))
-# State use codes: 001 single family, 004 condominium unit. Qualified sales carry qualification code 01.
+# State use codes: 001 single family, 004 condominium unit.
 FL_KINDS = {"001": "single family", "004": "condo"}
 
 
@@ -2101,7 +2101,8 @@ def fl_rows(county: str, records) -> list[dict]:
         price, yr, mo = dollars(r.get("SALE_PRC1")), dollars(r.get("SALE_YR1")), dollars(r.get("SALE_MO1"))
         qual = str(r.get("QUAL_CD1") or "").strip()
         quals[qual] += 1
-        sold = price >= 10000 and yr > 1900 and 1 <= mo <= 12 and qual == "01"
+        # Department of Revenue codes 01-10 mark sales it counts as arm's length (qualified); 11 and up do not.
+        sold = price >= 10000 and yr > 1900 and 1 <= mo <= 12 and qual.isdigit() and 1 <= int(qual) <= 10
         street = m.group(2)
         rows.append({"COUNTY_PIN": str(r.get("PARCEL_ID") or "").strip(), "ANUMBER": str(int(m.group(1))), "ST_NAME": street,
                      "CTU_NAME": " ".join(str(r.get("PHY_CITY") or "").split()).title() or "Unincorporated",
