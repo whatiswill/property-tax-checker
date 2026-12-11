@@ -1,493 +1,53 @@
 
-===== https://dentoncad.com/?p=2815
- FAILED URLError(gaierror(-5, 'No address associated with hostname'))
+===== https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip
+ status 200 application/zip 170180875
+ in zip: parcels_with_appraisal_data_R5/ 0
+ in zip: parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.cpg 5
+ in zip: parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.dbf 1500879362
+  rows: 441824
+  columns: PROP_ID | GEO_ID | created_us | created_da | last_edite | last_edi_1 | GlobalID | prop_id_1 | geo_id_1 | file_as_na | confidenti | pct_owners | dba_name | addr_line1 | addr_line2 | addr_line3 | addr_city | addr_state | addr_zip | ml_deliver | abs_subdv_ | abs_subdv1 | abs_subd_1 | block | tract_or_l | legal_desc | legal_de_1 | mapsco | udi_parent | condo_pct | situs_num | situs_stre | situs_st_1 | situs_st_2 | situs_city | situs_stat | situs_zip | situs_disp | city | school | tif | exemptions | all_entiti | deed_book_ | deed_book1 | deed_num | deed_dt | deed_type_ | legal_acre | eff_size_a | land_sqft | land_total | living_are | hood_cd | state_cd | class_cd | property_u | prop_type_ | commercial | eff_yr_blt | yr_blt | zoning | land_type_ | beds | baths | stories | units | percent_co | pool | prop_creat | property_s | curr_val_y | curr_imprv | curr_imp_1 | curr_land_ | curr_land1 | curr_ag_us | curr_ag_ma | curr_marke | curr_ag_lo | curr_appra | curr_ten_p | curr_asses | cert_val_y | cert_imprv | cert_imp_1 | cert_land_ | cert_land1 | cert_ag_us | cert_ag_ma | cert_marke | cert_ag_lo | cert_appra | cert_ten_p | cert_asses | parent_yea | parent_id | parent_blo | parent_tra | parent_acr
+  row: {"PROP_ID": 2576194, "GEO_ID": "R-8737-00J-0050-1", "created_us": "", "created_da": null, "last_edite": "", "last_edi_1": null, "GlobalID": "{39E3469C-EEC1-4F8E-A5DA-3430930C3EFB}", "prop_id_1": 2576194, "geo_id_1": "R-8737-00J-0050-1", "file_as_na": "FRICKE RYAN DOUGLAS & LINDSEY STONE", "confidenti": "F", "pct_owners": "(hidden)", "dba_name": "(hidden)", "addr_line1": "", "addr_line2": "7516 POWDER HORN LN", "addr_line3": "", "addr_city": "MCKINNEY", "addr_state": "TX", "addr_zip": "75070-6005", "ml_deliver": "Y", "abs_subdv_": "(hidden)", "abs_subdv1": "(hidden)", "abs_subd_1": "(hidden)", "block": "J", "tract_or_l": "5", "legal_desc": "(hidden)", "legal_de_1": "(hidden)", "mapsco": "", "udi_parent": 0, "condo_pct": 0.0, "situs_num": "7516", "situs_stre": "", "situs_st_1": "POWDER HORN", "situs_st_2": "LN", "situs_city": "MCKINNEY", "situs_stat": "TX", "situs_zip": "75070", "situs_disp": "7516 POWDER HORN LN \r\nMCKINNEY, TX 75070", "city": "CMC", "school": "SFR", "tif": "", "exemptions": "HS", "all_entiti": "GCN,JCN,SFR,CMC", "deed_book_": "", "deed_book1": "", "deed_num": "20191111001429080", "deed_dt": "2019-11-04", "deed_type_": "WDNL", "legal_acre": "(hidden)", "eff_size_a": 0.0, "land_sqft": 0.0, "land_total": 0.0, "living_are": 3318, "hood_cd": "N8737", "state_cd": "A1", "class_cd": "R05", "property_u": "", "prop_type_": "R", "commercial": "F", "eff_yr_blt": 2010, "yr_blt": 2005, "zoning": "", "land_type_": "A1", "beds": "4", "baths": "3.5", "stories": 2, "units": 0, "percent_co": 100.0, "pool": "N", "prop_creat": "2005-08-02", "property_s": "InProgress", "curr_val_y": 2027, "curr_imprv": 0, "curr_imp_1": 0, "curr_land_": 0, "curr_land1": 0, "curr_ag_us": 0, "curr_ag_ma": 0, "curr_marke": 0, "curr_ag_lo": 0, "curr_appra": 0, "curr_ten_p": 0, "curr_asses": 0, "cert_val_y": 2026, "cert_imprv": 447350, "cert_imp_1": 0, "cert_land_": 177650, "cert_land1": 0, "cert_ag_us": 0, "cert_ag_ma": 0, "cert_marke": 625000, "cert_ag_lo": 0, "cert_appra": 625000, "cert_ten_p": 0, "cert_asses": 625000, "parent_yea": 2006, "parent_id": 2576138, "parent_blo": "J", "parent_tra": "1", "parent_acr": 0.0}
+  row: {"PROP_ID": 1995631, "GEO_ID": "R-2734-00C-0070-1", "created_us": "", "created_da": null, "last_edite": "", "last_edi_1": null, "GlobalID": "{3F7BCCF7-B48F-4117-A38C-0B084D4374CC}", "prop_id_1": 1995631, "geo_id_1": "R-2734-00C-0070-1", "file_as_na": "AGARWAL FAMILY TRUST THE", "confidenti": "F", "pct_owners": "(hidden)", "dba_name": "(hidden)", "addr_line1": "C/O VINAY AGARWAL", "addr_line2": "2900 BEAUCHAMP DR", "addr_line3": "", "addr_city": "PLANO", "addr_state": "TX", "addr_zip": "75093-3429", "ml_deliver": "Y", "abs_subdv_": "(hidden)", "abs_subdv1": "(hidden)", "abs_subd_1": "(hidden)", "block": "C", "tract_or_l": "7", "legal_desc": "(hidden)", "legal_de_1": "(hidden)", "mapsco": "", "udi_parent": 0, "condo_pct": 0.0, "situs_num": "2900", "situs_stre": "", "situs_st_1": "BEAUCHAMP", "situs_st_2": "DR", "situs_city": "PLANO", "situs_stat": "TX", "situs_zip": "75093", "situs_disp": "2900 BEAUCHAMP DR \r\nPLANO, TX 75093", "city": "CPL", "school": "SPL", "tif": "", "exemptions": "HS", "all_entiti": "GCN,JCN,SPL,CPL", "deed_book_": "", "deed_book1": "", "deed_num": "2026000047214", "deed_dt": "2025-02-02", "deed_type_": "CORRD", "legal_acre": "(hidden)", "eff_size_a": 0.0, "land_sqft": 0.0, "land_total": 0.0, "living_are": 5111, "hood_cd": "N2734", "state_cd": "A1", "class_cd": "R08", "property_u": "", "prop_type_": "R", "commercial": "F", "eff_yr_blt": 2015, "yr_blt": 1994, "zoning": "", "land_type_": "A1", "beds": "5", "baths": "5", "stories": 2, "units": 0, "percent_co": 100.0, "pool": "Y", "prop_creat": "1992-09-23", "property_s": "InProgress", "curr_val_y": 2027, "curr_imprv": 0, "curr_imp_1": 0, "curr_land_": 0, "curr_land1": 0, "curr_ag_us": 0, "curr_ag_ma": 0, "curr_marke": 0, "curr_ag_lo": 0, "curr_appra": 0, "curr_ten_p": 0, "curr_asses": 0, "cert_val_y": 2026, "cert_imprv": 1444000, "cert_imp_1": 0, "cert_land_": 630000, "cert_land1": 0, "cert_ag_us": 0, "cert_ag_ma": 0, "cert_marke": 2074000, "cert_ag_lo": 0, "cert_appra": 2074000, "cert_ten_p": 0, "cert_asses": 2074000, "parent_yea": 0, "parent_id": 0, "parent_blo": "", "parent_tra": "", "parent_acr": 0.0}
+  row: {"PROP_ID": 2781538, "GEO_ID": "R-11592-00E-004X-1", "created_us": "", "created_da": null, "last_edite": "", "last_edi_1": null, "GlobalID": "{E5B24367-DBF2-4762-A7F6-B3975552A7EB}", "prop_id_1": 2781538, "geo_id_1": "R-11592-00E-004X-1", "file_as_na": "VILLAGE AT TWIN CREEKS MASTER COMMUNITY INC THE", "confidenti": "F", "pct_owners": "(hidden)", "dba_name": "(hidden)", "addr_line1": "C/O NEIGHBORHOOD MGMNT INC", "addr_line2": "1024 S GREENVILLE AVE STE 230", "addr_line3": "", "addr_city": "ALLEN", "addr_state": "TX", "addr_zip": "75002-3351", "ml_deliver": "Y", "abs_subdv_": "(hidden)", "abs_subdv1": "(hidden)", "abs_subd_1": "(hidden)", "block": "E", "tract_or_l": "4X", "legal_desc": "(hidden)", "legal_de_1": "(hidden)", "mapsco": "", "udi_parent": 0, "condo_pct": 0.0, "situs_num": "1025", "situs_stre": "", "situs_st_1": "SPRANGLETOP", "situs_st_2": "ST", "situs_city": "ALLEN", "situs_stat": "TX", "situs_zip": "75013", "situs_disp": "1025 SPRANGLETOP ST \r\nALLEN, TX 75013", "city": "CAL", "school": "SAL", "tif": "TA2", "exemptions": "", "all_entiti": "GCN,JCN,SAL,CAL", "deed_book_": "", "deed_book1": "", "deed_num": "2022000128147", "deed_dt": "2022-05-03", "deed_type_": "CORRD", "legal_acre": "(hidden)", "eff_size_a": 0.0, "land_sqft": 2086.52, "land_total": 2086.52, "living_are": 0, "hood_cd": "HOA-COMMON", "state_cd": "M4", "class_cd": "", "property_u": "", "prop_type_": "R", "commercial": "F", "eff_yr_blt": 0, "yr_blt": 0, "zoning": "PD", "land_type_": "M4", "beds": "", "baths": "", "stories": 0, "units": 0, "percent_co": 0.0, "pool": "N", "prop_creat": "2018-07-24", "property_s": "InProgress", "curr_val_y": 2027, "curr_imprv": 0, "curr_imp_1": 0, "curr_land_": 0, "curr_land1": 0, "curr_ag_us": 0, "curr_ag_ma": 0, "curr_marke": 0, "curr_ag_lo": 0, "curr_appra": 0, "curr_ten_p": 0, "curr_asses": 0, "cert_val_y": 2026, "cert_imprv": 0, "cert_imp_1": 0, "cert_land_": 0, "cert_land1": 2000, "cert_ag_us": 0, "cert_ag_ma": 0, "cert_marke": 2000, "cert_ag_lo": 0, "cert_appra": 2000, "cert_ten_p": 0, "cert_asses": 2000, "parent_yea": 0, "parent_id": 0, "parent_blo": "", "parent_tra": "", "parent_acr": 0.0}
+ in zip: parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.prj 582
+ in zip: parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.sbn 3910844
+ in zip: parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.sbx 114188
+ in zip: parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.shp 104999020
+ in zip: parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.shp.xml 591
+  xml tags: metadata | Esri | CreaDate | CreaTime | ArcGISFormat | SyncOnce | DataProperties | lineage | Process
+ in zip: parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.shx 3534692
 
-===== https://collincad.org/open-data-portal/
- status 200 text/html; charset=UTF-8 None
-  page: Downloads &amp; Open Data Portal &#8211; Collin Central Appraisal District
-  link: https://collincad.org | 
-  link: https://collincad.org/ | Home
-  link: https://esearch.collincad.org/ | Property Search
-  link: https://gis.bisclient.com/collincad/ | Interactive Map
-  link: https://onlineportal.collincad.org/ | Taxpayer Portal
-  link: https://collincad.org/category/faqs/ | FAQ&#8217;s
-  link: http://collincad.org/category/forms/ | Forms &#038; Applications
-  link: https://collincad.org/open-data-portal/ | Downloads &#038; Open Data
-  link: https://collincad.org/category/reports/ | Reports
-  link: https://collin.countytaxrates.com/tax | Tax Transparency
-  link: https://collincad.org/tax-rates-and-exemptions | Taxing Entity Exemptions &#038; Rates
-  link: https://collincad.org/property-tax-calendar/ | Property Tax Calendar
-  link: https://collincad.org/press-releases/ | Press Releases
-  link: https://collincad.org/district-information/ | District Information
-  link: https://collincad.org/open-records/ | Open Records Request
-  link: https://collincad.org/training/ | Training
-  link: https://collincad.org/careers/ | Careers
-  link: https://collincad.org/district-information/board-of-directors/ | Board of Directors
-  link: https://collincad.org/taxpayer-liaison-officer/ | Taxpayer Liaison Officer
-  link: https://collincad.org/helpful-links/ | Helpful Links
-  link: https://collincad.org/appraisal-districts/ | Appraisal Districts
-  link: https://collincad.org/texas-comptroller-property-tax-links/ | Texas Comptroller Property Tax Links
-  link: https://collincad.org/tax-offices/ | Tax Offices
-  link: https://collincad.org/site-search/ | 
-  link: https://collincad.org/category/appraisal-data-exports/ | Appraisal Data Exports
-  link: https://data.texas.gov/stories/s/mz7k-urqw | Texas.gov Open Data Portal
-  link: https://collincad.org/category/gis-downloads/ | GIS Downloads
-  link: https://open-data-ccad.hub.arcgis.com/ | ArcGIS.com Open Data Hub
-  link: https://maps.app.goo.gl/yq8cHB14muxSWsrJ7 | Collin Central Appraisal District 250 Eldorado Pkwy McKinney, Texas 75069
-  link: https://collincad.org/privacy-policy/ | Privacy Policy
+===== https://www.fbcad.org/wp-content/uploads/2026/12/December-2026-Property-Data-Export.zip
+ status 200 application/zip 161870329
+ in zip: December 2026-Property Data Export/ 0
+ in zip: December 2026-Property Data Export/Property Data - Improvement.zip 6517876
+ in zip: December 2026-Property Data Export/Property Data - Land.zip 9738923
+ in zip: December 2026-Property Data Export/Property Data - Owner.zip 20345490
+ in zip: December 2026-Property Data Export/Property Data - Property.zip 38213268
+ in zip: December 2026-Property Data Export/Property Data - Sales.zip 18391863
+ in zip: December 2026-Property Data Export/Property Data - Segment.zip 68856454
 
-===== https://collincad.org/category/gis-downloads/
- status 200 text/html; charset=UTF-8 None
-  page: GIS Downloads &#8211; Collin Central Appraisal District
-  link: https://collincad.org | 
-  link: https://collincad.org/ | Home
-  link: https://esearch.collincad.org/ | Property Search
-  link: https://gis.bisclient.com/collincad/ | Interactive Map
-  link: https://onlineportal.collincad.org/ | Taxpayer Portal
-  link: https://collincad.org/category/faqs/ | FAQ&#8217;s
-  link: http://collincad.org/category/forms/ | Forms &#038; Applications
-  link: https://collincad.org/open-data-portal/ | Downloads &#038; Open Data
-  link: https://collincad.org/category/reports/ | Reports
-  link: https://collin.countytaxrates.com/tax | Tax Transparency
-  link: https://collincad.org/tax-rates-and-exemptions | Taxing Entity Exemptions &#038; Rates
-  link: https://collincad.org/property-tax-calendar/ | Property Tax Calendar
-  link: https://collincad.org/press-releases/ | Press Releases
-  link: https://collincad.org/district-information/ | District Information
-  link: https://collincad.org/open-records/ | Open Records Request
-  link: https://collincad.org/training/ | Training
-  link: https://collincad.org/careers/ | Careers
-  link: https://collincad.org/district-information/board-of-directors/ | Board of Directors
-  link: https://collincad.org/taxpayer-liaison-officer/ | Taxpayer Liaison Officer
-  link: https://collincad.org/helpful-links/ | Helpful Links
-  link: https://collincad.org/appraisal-districts/ | Appraisal Districts
-  link: https://collincad.org/texas-comptroller-property-tax-links/ | Texas Comptroller Property Tax Links
-  link: https://collincad.org/tax-offices/ | Tax Offices
-  link: https://collincad.org/site-search/ | 
-  link: https://collincad.org/category/forms/ | Forms
-  link: https://collincad.org/category/commercial-business-personal-property/ | Commercial / Business Personal Property
-  link: https://collincad.org/category/forms/residential-exemptions/ | Residential Exemptions
-  link: https://collincad.org/category/forms/agricultural-special-use-forms/ | Agricultural / Special Use
-  link: https://collincad.org/category/forms/files-forms/ | Other Forms
-  link: https://collincad.org/category/reports/annual-reports/ | Annual Reports
-  link: https://collincad.org/category/reports/certified-totals/ | Certified Totals
-  link: https://collincad.org/category/reports/certified-value-summaries/ | Certified Value Summaries
-  link: https://collincad.org/category/reports/estimated-taxable-values/ | Estimated Taxable Values
-  link: https://collincad.org/category/reports/mass-appraisal-reports/ | Mass Appraisal Reports
-  link: https://collincad.org/category/reports/top-taxpayer-reports/ | Top Taxpayer Reports
-  link: https://collincad.org/category/reappraisal-plans/ | Reappraisal Plans
-  link: https://collincad.org/category/reports/other-reports/ | Other Reports
-  link: https://collincad.org/category/appraisal-data-exports/ | Appraisal Data Exports
-  link: https://collincad.org/category/gis-downloads/ | GIS Data Exports
-  link: https://collincad.org/category/miscellaneous-downloads/ | Miscellaneous Files
-  link: https://collincad.org/category/miscellaneous-downloads/ag-advisory-board-miscellaneous-downloads/ | Ag Advisory Board
-  link: https://collincad.org/category/miscellaneous-downloads/appraisal-review-board/ | Appraisal Review Board
-  link: https://collincad.org/category/miscellaneous-downloads/informal-appraisal-reviews/ | Informal Appraisal Reviews
-  link: https://collincad.org/category/miscellaneous-downloads/miscellaneous-files/ | Other Files
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip | Parcels Shapefile with Appraisal Data (.zip)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_column_definitions.xls | Parcels Shapefile Column Definitions (.xls)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/CodeFileLists.xls | Code File List (.xls)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/AbstractsMap.pdf | Abstracts Map (.pdf)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/Abstracts.zip | Abstracts Shapefile (.zip)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/City_limits.zip | Cities Shapefile (.zip)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/Condo.zip | Condos Shapefile (.zip)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/countyline.zip | County Line Shapefile (.zip)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/Schools.zip | Schools Shapefile (.zip)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/MUDs.zip | Special Districts Shapefile (.zip)
-  link: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/subdivisions.zip | Subdivisions Shapefile (.zip)
-  link: https://maps.app.goo.gl/yq8cHB14muxSWsrJ7 | Collin Central Appraisal District 250 Eldorado Pkwy McKinney, Texas 75069
-  link: https://collincad.org/privacy-policy/ | Privacy Policy
+===== https://www.fbcad.org/wp-content/uploads/2026/12/12-1WebsiteResidentialSegs.zip
+ status 200 application/zip 66469650
+ in zip: 12-1WebsiteResidentialSegs.csv 440892275
+  columns: ï»¿vwPropertyGeneral_AdHocTaxYear | PropertyStatusCode | QuickRefID | PropertyNumber | PropertyTypeCode | PropertyID | InstanceID | cama_TSGRSeg_AdHocTaxYear | NodeID | TreeNodeID | LBound | ParentNodeID | LPParentNodeID | FirstPage | fActYear | fAddlFixtures | fApexMapping | fApprMethod | fArea | fAreaFactor | fBedrooms | fCapPercent | fCapStatus | fCapYear | fCDU | fChangeFinder | fCondition | fConstStyle | fEconCd | fEconomic | fEffYear | fExtFinish | fFireplace | fFlatValue | fFlooring | fFoundation | fFunctional | fFuntionalCd | fHeatAC | fIntFinish | fNumHalfBath | fNumQuaterBath | fPercentComplete | fPercentGood | fPerimeter | fPhysical | fPhysicalCd | fPlumbing | fRemodComments | fRemodType | fRemodYear | fRoof | fRooms | fSegClass | fSegType | fUpgrade | fUpgradeReason | fUpgradeReasons | fVectors | vTSGRSeg_AdjArea | vTSGRSeg_AdjFactor | vTSGRSeg_CalcPctGood | vTSGRSeg_DefaultCDU | vTSGRSeg_EconPercent | vTSGRSeg_FixedIncrement | vTSGRSeg_FixedIncUnAdj | vTSGRSeg_FPValue | vTSGRSeg_FuncPercent | vTSGRSeg_ImpNum | vTSGRSeg_ImpSegNum | vTSGRSeg_MktUnitPrice | vTSGRSeg_NbhdPercent | vTSGRSeg_PercentGood | vTSGRSeg_PhysPercent | vTSGRSeg_SegmentValNbhd | vTSGRSeg_SegmentValue | vTSGRSeg_SegmentValueUnadj | vTSGRSeg_SegNewValue | vTSGRSeg_SegNewYear | vTSGRSeg_SumPorch | vTSGRSeg_TableClass | vTSGRSeg_TempVar | vTSGRSeg_UnitPrice | vTSGRSeg_UnitPrUnAdj | vTSGRSeg_YearNewValue | vTSGRSeg_FireplaceValue | vTSGRSeg_UpgradeValue | vTSGRSeg_PoolValue | vTSGRSeg_OutdoorKitchenValue | vTSGRSeg_MiscImps | vTSGRSeg_MiscImpValue | vTSGRSeg_Bedroom | fGarBay
+  row: {"\u00ef\u00bb\u00bfvwPropertyGeneral_AdHocTaxYear": "2026", "PropertyStatusCode": "A", "QuickRefID": "R100000", "PropertyNumber": "5910-04-022-0700-907", "PropertyTypeCode": "RR", "PropertyID": "50090", "InstanceID": "505669", "cama_TSGRSeg_AdHocTaxYear": "2026", "NodeID": "11", "TreeNodeID": "93037036", "LBound": "9", "ParentNodeID": "93037035", "LPParentNodeID": "93037034", "FirstPage": "1", "fActYear": "1976", "fAddlFixtures": "", "fApexMapping": "21", "fApprMethod": "RMS", "fArea": "1305", "fAreaFactor": "", "fBedrooms": "4", "fCapPercent": "", "fCapStatus": "", "fCapYear": "", "fCDU": "0", "fChangeFinder": "0", "fCondition": "0", "fConstStyle": "CV", "fEconCd": "", "fEconomic": "", "fEffYear": "1976", "fExtFinish": "MF", "fFireplace": "ASG", "fFlatValue": "", "fFlooring": "CR, VS", "fFoundation": "CS", "fFunctional": "", "fFuntionalCd": "", "fHeatAC": "CHA", "fIntFinish": "SR, WP", "fNumHalfBath": "1", "fNumQuaterBath": "", "fPercentComplete": "", "fPercentGood": "70", "fPerimeter": "164", "fPhysical": "", "fPhysicalCd": "", "fPlumbing": "2", "fRemodComments": "", "fRemodType": "", "fRemodYear": "", "fRoof": "GH, CS", "fRooms": "", "fSegClass": "RA2", "fSegType": "MA", "fUpgrade": "", "fUpgradeReason": "", "fUpgradeReasons": "", "fVectors": "A0CU4L27U28R32D9R18D18L5D5L18", "vTSGRSeg_AdjArea": "1305", "vTSGRSeg_AdjFactor": "0.57", "vTSGRSeg_CalcPctGood": "57", "vTSGRSeg_DefaultCDU": "", "vTSGRSeg_EconPercent": "100", "vTSGRSeg_FixedIncrement": "18788", "vTSGRSeg_FixedIncUnAdj": "15030", "vTSGRSeg_FPValue": "18788", "vTSGRSeg_FuncPercent": "100", "vTSGRSeg_ImpNum": "1", "vTSGRSeg_ImpSegNum": "1", "vTSGRSeg_MktUnitPrice": "0", "vTSGRSeg_NbhdPercent": "125", "vTSGRSeg_PercentGood": "57", "vTSGRSeg_PhysPercent": "100", "vTSGRSeg_SegmentValNbhd": "194702", "vTSGRSeg_SegmentValue": "110980", "vTSGRSeg_SegmentValueUnadj": "155761", "vTSGRSeg_SegNewValue": "", "vTSGRSeg_SegNewYear": "", "vTSGRSeg_SumPorch": "0", "vTSGRSeg_TableClass": "", "vTSGRSeg_TempVar": "", "vTSGRSeg_UnitPrice": "134.8", "vTSGRSeg_UnitPrUnAdj": "107.84", "vTSGRSeg_YearNewValue": "", "vTSGRSeg_FireplaceValue": "10104", "vTSGRSeg_UpgradeValue": "0", "vTSGRSeg_PoolValue": "0", "vTSGRSeg_OutdoorKitchenValue": "0", "vTSGRSeg_MiscImps": "0", "vTSGRSeg_MiscImpValue": "0", "vTSGRSeg_Bedroom": "4", "fGarBay": ""}
+  row: {"\u00ef\u00bb\u00bfvwPropertyGeneral_AdHocTaxYear": "2026", "PropertyStatusCode": "A", "QuickRefID": "R100000", "PropertyNumber": "5910-04-022-0700-907", "PropertyTypeCode": "RR", "PropertyID": "50090", "InstanceID": "505670", "cama_TSGRSeg_AdHocTaxYear": "2026", "NodeID": "11", "TreeNodeID": "93037037", "LBound": "11", "ParentNodeID": "93037035", "LPParentNodeID": "93037034", "FirstPage": "0", "fActYear": "1976", "fAddlFixtures": "", "fApexMapping": "28", "fApprMethod": "RMS", "fArea": "783", "fAreaFactor": "", "fBedrooms": "", "fCapPercent": "", "fCapStatus": "", "fCapYear": "", "fCDU": "0", "fChangeFinder": "", "fCondition": "0", "fConstStyle": "", "fEconCd": "", "fEconomic": "", "fEffYear": "1976", "fExtFinish": "", "fFireplace": "", "fFlatValue": "", "fFlooring": "", "fFoundation": "", "fFunctional": "", "fFuntionalCd": "", "fHeatAC": "", "fIntFinish": "", "fNumHalfBath": "", "fNumQuaterBath": "", "fPercentComplete": "", "fPercentGood": "70", "fPerimeter": "112", "fPhysical": "", "fPhysicalCd": "", "fPlumbing": "", "fRemodComments": "", "fRemodType": "", "fRemodYear": "", "fRoof": "", "fRooms": "", "fSegClass": "RA2", "fSegType": "MA2", "fUpgrade": "", "fUpgradeReason": "", "fUpgradeReasons": "", "fVectors": "A1CL27U29R27D29", "vTSGRSeg_AdjArea": "783", "vTSGRSeg_AdjFactor": "0.57", "vTSGRSeg_CalcPctGood": "57", "vTSGRSeg_DefaultCDU": "", "vTSGRSeg_EconPercent": "100", "vTSGRSeg_FixedIncrement": "0", "vTSGRSeg_FixedIncUnAdj": "0", "vTSGRSeg_FPValue": "0", "vTSGRSeg_FuncPercent": "100", "vTSGRSeg_ImpNum": "1", "vTSGRSeg_ImpSegNum": "2", "vTSGRSeg_MktUnitPrice": "0", "vTSGRSeg_NbhdPercent": "125", "vTSGRSeg_PercentGood": "57", "vTSGRSeg_PhysPercent": "100", "vTSGRSeg_SegmentValNbhd": "105548", "vTSGRSeg_SegmentValue": "60163", "vTSGRSeg_SegmentValueUnadj": "0", "vTSGRSeg_SegNewValue": "", "vTSGRSeg_SegNewYear": "", "vTSGRSeg_SumPorch": "0", "vTSGRSeg_TableClass": "", "vTSGRSeg_TempVar": "", "vTSGRSeg_UnitPrice": "134.8", "vTSGRSeg_UnitPrUnAdj": "107.84", "vTSGRSeg_YearNewValue": "", "vTSGRSeg_FireplaceValue": "0", "vTSGRSeg_UpgradeValue": "0", "vTSGRSeg_PoolValue": "0", "vTSGRSeg_OutdoorKitchenValue": "0", "vTSGRSeg_MiscImps": "0", "vTSGRSeg_MiscImpValue": "0", "vTSGRSeg_Bedroom": "0", "fGarBay": ""}
+  row: {"\u00ef\u00bb\u00bfvwPropertyGeneral_AdHocTaxYear": "2026", "PropertyStatusCode": "A", "QuickRefID": "R100000", "PropertyNumber": "5910-04-022-0700-907", "PropertyTypeCode": "RR", "PropertyID": "50090", "InstanceID": "505671", "cama_TSGRSeg_AdHocTaxYear": "2026", "NodeID": "11", "TreeNodeID": "93037038", "LBound": "13", "ParentNodeID": "93037035", "LPParentNodeID": "93037034", "FirstPage": "0", "fActYear": "1976", "fAddlFixtures": "", "fApexMapping": "47", "fApprMethod": "RMS", "fArea": "439", "fAreaFactor": "", "fBedrooms": "", "fCapPercent": "", "fCapStatus": "", "fCapYear": "", "fCDU": "0", "fChangeFinder": "", "fCondition": "0", "fConstStyle": "", "fEconCd": "", "fEconomic": "", "fEffYear": "1976", "fExtFinish": "MF", "fFireplace": "", "fFlatValue": "", "fFlooring": "", "fFoundation": "", "fFunctional": "", "fFuntionalCd": "", "fHeatAC": "", "fIntFinish": "", "fNumHalfBath": "", "fNumQuaterBath": "", "fPercentComplete": "", "fPercentGood": "70", "fPerimeter": "92", "fPhysical": "", "fPhysicalCd": "", "fPlumbing": "", "fRemodComments": "", "fRemodType": "", "fRemodYear": "", "fRoof": "", "fRooms": "", "fSegClass": "RA2", "fSegType": "AG", "fUpgrade": "", "fUpgradeReason": "", "fUpgradeReasons": "", "fVectors": "A2CD18R23U23L5D5L18", "vTSGRSeg_AdjArea": "439", "vTSGRSeg_AdjFactor": "0.57", "vTSGRSeg_CalcPctGood": "57", "vTSGRSeg_DefaultCDU": "", "vTSGRSeg_EconPercent": "100", "vTSGRSeg_FixedIncrement": "0", "vTSGRSeg_FixedIncUnAdj": "0", "vTSGRSeg_FPValue": "0", "vTSGRSeg_FuncPercent": "100", "vTSGRSeg_ImpNum": "1", "vTSGRSeg_ImpSegNum": "3", "vTSGRSeg_MktUnitPrice": "0", "vTSGRSeg_NbhdPercent": "125", "vTSGRSeg_PercentGood": "57", "vTSGRSeg_PhysPercent": "100", "vTSGRSeg_SegmentValNbhd": "22823", "vTSGRSeg_SegmentValue": "13009", "vTSGRSeg_SegmentValueUnadj": "18258", "vTSGRSeg_SegNewValue": "", "vTSGRSeg_SegNewYear": "", "vTSGRSeg_SumPorch": "0", "vTSGRSeg_TableClass": "", "vTSGRSeg_TempVar": "", "vTSGRSeg_UnitPrice": "51.99", "vTSGRSeg_UnitPrUnAdj": "41.59", "vTSGRSeg_YearNewValue": "", "vTSGRSeg_FireplaceValue": "0", "vTSGRSeg_UpgradeValue": "0", "vTSGRSeg_PoolValue": "0", "vTSGRSeg_OutdoorKitchenValue": "0", "vTSGRSeg_MiscImps": "0", "vTSGRSeg_MiscImpValue": "0", "vTSGRSeg_Bedroom": "0", "fGarBay": ""}
+  more rows: 1533847
 
-===== https://www.fbcad.org/District-Information/Certified-and-Supplements-Reports
- status 200 text/html; charset=UTF-8 None
-  page: PCS Data &#8211; Fort Bend Central Appraisal District
-  link: https://www.fbcad.org | 
-  link: https://www.fbcad.org/about-fbcad/ | Our Story
-  link: https://www.fbcad.org/contact/ | Send Us A Message
-  link: https://www.fbcad.org/employment/ | Work With Us
-  link: https://www.fbcad.org/calendar/ | Calendar
-  link: https://www.fbcad.org/events | Events
-  link: https://www.fbcad.org/holiday-schedule/ | Holidays
-  link: https://www.fbcad.org/workshops/ | Workshops
-  link: https://www.fbcad.org/chief-appraiser/ | Chief Appraiser
-  link: https://www.fbcad.org/board-members/ | Board of Directors
-  link: https://www.fbcad.org/agendas-and-minutes/ | Agenda
-  link: https://www.fbcad.org/wp-content/uploads/2020/01/2021-BOD-Policy-Manual-PublicAccessPolicy.pdf | Public Access Policy
-  link: https://www.fbcad.org/taxpayer-liaison-officer-tlo/ | Taxpayer Liaison Officer (TLO)
-  link: https://www.fbcad.org/bod-election/ | Elections
-  link: https://www.fbcad.org/news | News
-  link: https://www.fbcad.org/eservices/ | ESERVICES
-  link: /knowledge-base/2/ | Agricultural
-  link: /knowledge-base/8/ | Appeals
-  link: /knowledge-base/7/ | BPP
-  link: /knowledge-base/6/ | Commercial
-  link: /knowledge-base/5/ | Exemptions
-  link: /knowledge-base/4/ | General
-  link: /knowledge-base/3/ | Residential
-  link: https://www.fbcad.org/who-do-i-talk-to-about/ | Who Do I Talk To
-  link: https://www.fbcad.org/the-appraisal-process/ | Appraisal Process
-  link: https://www.fbcad.org/timeline/ | Appraisal Timeline
-  link: https://www.fbcad.org/markettrends | Market Trends
-  link: https://www.fbcad.org/2024values/ | 2024 Values
-  link: https://www.fbcad.org/2023values/ | 2023 Values
-  link: https://www.fbcad.org/2025values/ | 2025 Values
-  link: https://www.fbcad.org/2026values/ | 2026 Values
-  link: https://www.fbcad.org/property-tax-basics/ | Property Tax Basics
-  link: https://www.fbcad.org/property-tax-deferrals-for-homeowners/ | Property Tax Deferrals
-  link: https://www.fbcad.org/property-tax-videos/ | Property Tax Videos
-  link: https://www.fbcad.org/abstracts/ | Abstracts
-  link: https://www.fbcad.org/certified-and-supplements-reports/ | Prelim/Certified/Supplemental
-  link: https://www.fbcad.org/depreciation-schedule/ | Depreciation Schedule
-  link: https://www.fbcad.org/exemption-amounts/ | Exemption Amounts
-  link: https://www.fbcad.org/gis-data/ | GIS Data
-  link: https://fbcad-open-data-hub-fortbend.hub.arcgis.com/ | Open Data Hub
-  link: https://www.fbcad.org/manuals/ | Manuals
-  link: https://www.fbcad.org/neighborhoods/ | Neighborhoods
-  link: https://www.fbcad.org/taxing-units/ | Taxing Units
-  link: https://www.fbcad.org/tax-rates/ | Tax Rates
-  link: https://www.fbcad.org/reports/ | Reports
-  link: https://www.fbcad.org/rfp/ | Request For Proposals
-  link: https://www.fbcad.org/residential-valuation-reports/ | Residential Valuation Reports
-  link: https://www.fbcad.org/segment-codes/ | Segment Codes
-  link: https://www.fbcad.org/subdivisions/ | Subdivisions
-  link: https://www.fbcad.org/property-owners-login/ | LOGIN
-  link: https://www.fbcad.org/arb/ | ARB
-  link: https://www.fbcad.org/arb-agenda/ | Agenda
-  link: https://www.fbcad.org/arb-protest-evidence-packet-request/ | Evidence Packet Request
-  link: https://www.fbcad.org/aoe-upload/ | Upload Affidavit
-  link: https://www.fbcad.org/wp-content/uploads/2026/04/2026-ARB-Information-Packet.pdf | Information Packet
-  link: https://www.fbcad.org/arb-reschedule-request/ | Request a Reschedule
-  link: https://www.fbcad.org/apply-for-arb/ | Work with ARB
-  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-1776-23.pdf | Survey Results
-  link: https://www.fbcad.org/virtual-arb-hearings/ | Tel/Vid Hearings
-  link: https://www.fbcad.org/wp-content/uploads/2026/11/GFOA-Budget-Awards-2024-2026.pdf | 
-  link: https://www.fbcad.org/wp-content/uploads/2026/02/Top.Workplaces.2022-2025.pdf | 
-  link: https://www.fbcad.org/wp-content/uploads/2022/06/TylerExcellenceAwardExternalPRFinal.pdf | 
-  link: https://www.fbcad.org/wp-content/uploads/2022/09/IAAOCEAAPR9062022.pdf | 
-  link: https://www.fbcad.org/wp-content/uploads/2026/12/2026_12_10_0942-Orion-2026-Supplement-6-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/11/2026_11_18_1328-Orion-2026-Supplement-5-Export-Redacted-1.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/10/2026_10_23_1427-Orion-2026-Supplement-4-Export-_Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/10/2026_09_16_0927-Orion-2026-Supplement-3-Export-Redacted-_Update3.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2026_08_18_1404-Orion-2026-Supplement-2-Export-Redacted-1.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/07/2026_07_23_0856-Orion-2026-Supplement-1-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/12/December-2026-Property-Data-Export.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/12/12-1WebsiteResidentialSegs.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/12/12-1Website_CommerialSegments.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/12/12-1_Website-MineralRoll.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/11/November-PropertyData-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/10/October2026-PropertyDataExport.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/10/WebsiteResidentialSegments-October.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/10/WebsiteCommercialSegs-October.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/10/Website-MineralRoll-October.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/07/WebsiteResidentialSegs.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/07/WebsiteCommercialSegs.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/07/PropertyData-Post2026Cert-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2026_07_07_1746-Orion-2026-Certified-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/07/2026-Cert-MineralRoll.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/07/2026-Certification-GrandTotals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/6-15_Website_ResidentialSegments.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/6-15-Website_Commercial-Segments.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2026_06_15_1742-Orion-2026-Preliminary-Export-Redacted-2.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/6-15-Preliminary-GrandTotals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/6-15-2026_PropertyDataExport-Redacted-1.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/5-30_Website_ResidentialSegments.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/5-30_Website_Commercial-Segments.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/2026_06_01_1751-Orion-2026-Preliminary-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/5-30-Preliminary-GrandTotals-1.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/6-2-2026_PropertyDataExport.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/5-18_Website_ResidentialSegments.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/5-18_Website_Commercial-Segments.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/2026_05_18_1057-Orion-2026-Preliminary-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/May-16_PreliminaryGrandTotals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/May-18-PropertyDataExport-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/WebsiteResidentialSegs.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/WebsiteCommercialSegs.txt | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/2026_05_03_1345-Orion-2026-Preliminary-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/May-1_PreliminaryGrandTotals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/05/May4_PropertyDataExport-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/04/WebsiteResidentialSegs.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/04/WebsiteCommercialSegments.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/04/2026_04_21_0828-Orion-2026-Preliminary-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/04/4-18-Preliminary-Grand-Totals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/04/Property-Data-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/03/Website_ResidentialSegments.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/03/Website_Commercial-Segments20260327.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/03/2026_03_27_1646-Orion-2026-Preliminary-Export_MinusSecured-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/03/2026PrelimGrandTotals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/03/Property-Data-3-27-2026-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/06/2026_06_01_1748-Orion-2025-Supplement-10-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/04/2026_04_23_0907-Orion-2025-Supplement-9-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/03/2026_03_19_1625-Orion-2025-Supplement-8-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/02/2026_02_23_1743-Orion-2025-Supplement-7-Export_Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/02/2026_02_03_1438-Orion-2025-Supplement-6-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/12/2025_12_11_1725-Orion-2025-Supplement-5-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/11/2025_11_21_1050-Orion-2025-Supplement-4-Export.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/10/2025_10_16_1640-Orion-2025-Supplement-3-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/09/2025_09_24_0849-Orion-2025-Supplement-2-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2025_09_02_1800-Orion-2025-Supplement-1-Export2-Updated.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/02/2026_02_27_1209-Orion-2025-Certified-7-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/07/WebsiteResidentialSegs-7-22.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/07/Commercial-Segments-7-22-2025.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/07/Property-Data-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2026_08_17_1646-Orion-2025-Certified-Export-Redacted-1.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/10/2025-MineralRoll-1.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/07/2025-Certification-Grand-Total-All.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/02/February-Property-Data-Redacted_2.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/01/WebsiteResidentialSegs-12-30.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/01/WebsiteCommercialSegs_12-30.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/01/December-Property-Data.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/11/November-Property-Data-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/11/WebsiteResidentialSegs-11-6.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/11/Commercial-Segments-11-6-2025.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/11/October-Property-Data-Export-Redacted2.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/07/Commercial-Segments-7-2-2025.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/07/WebsiteResidentialSegs-7-2.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/07/July-Property-Data-Export_Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2025_07_08_0040-Orion-2025-Preliminary-Export-Redacted-Updated.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/07/Preliminary-Grand-Total-_7-5.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/06/Commercial-Segments-6-18-2025.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/06/WebsiteResidentialSegs-6-18.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/06/June-Property-Data-Export_6-17-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2025_06_15_Orion-2025-Preliminary-Export_Redacted-Updated-1.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/06/Preliminary-Grand-Total-_6-15.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/06/Commercial-Segments-6-2-2025.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/06/WebsiteResidentialSegs-6-2.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/06/June-Property-Data-Files.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2025_05_31_1738-Orion-2025-Preliminary-Export-Redacted-Updated.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/06/Preliminary-Grand-Total-_5-31.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/05/Commercial-Segments-5-20-2025.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/05/WebsiteResidentialSegs-5-20.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/05/5-17_PropertyDataExport-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2025_05_21_0520-Orion-2025-Preliminary-Export-Redacted2-Update.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/05/Preliminary-Grand-Total-_5-17.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/05/WebsiteResidentialSegs-5-6-_.txt | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/05/Commercial-Segments-5-6-2025.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/05/Preliminary-Grand-Total-_5-6.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/05/2025_05_06_0636-Orion-2025-Preliminary-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/05/5-2_Property-Data-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/04/WebsiteResidentialSegs-4-22.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/04/WebsiteCommercialSegs_4-22.txt | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/04/4-23-PropertyDateFile-all-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/04/Preliminary-Grand-Total-_4-22.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/03/WebsiteResidentialSegs-3-22-2025.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/03/Cemmercial-Segments-3-22-2025.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2025_04_01_1551-Orion-2025-Preliminary-Export-Updated.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/03/2025-PreliminaryGrandTotals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/03/2025-Property-Data-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/03/2025_03_20_0950-Orion-2024-Supplement-8-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/02/2025_02_25_1341-Orion-2024-Supplement-7-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/02/Supplement-6-Grand-Totals-Data-File-01-2024.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/02/2025_01_02_0932-Orion-2024-Supplement-5-Export-Redatcted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/11/2024_11_21_1340-Orion-2024-Supplement-4-Export-Redacted-1.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/10/2024_10_17_1137-Orion-2024-Supplement-3-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/09/2024_09_19_1342-Orion-2024-Supplement-2-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/09/2024_09_11_0938-Orion-2024-Supplement-1-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/02/2025_02_26_0911-Orion-2024-Certified-THRU-Sup7-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2025/02/2025_02_18_2024-Certified-Sup-6-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/08/2024-PostCert_WebsiteResidentialSegs.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/08/2024-PostCert_WebsiteCommercialSegs.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/PropertyDataExport_7-30-2024.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2026_08_19_1831-Orion-2024-Certified-Export.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/2024_Certified-Mineral-Roll_07-26_2024.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/2024-Certified-Grand-Totals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/12/December10-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/10/2024_Residential-Segments-Updated.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/11/2024-PostCert_WebsiteCommercialSegs.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/11/November12Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/10/2024_OCTOBERDataExport-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/July15-prelims.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/2024_07-15_Grand-Total-Prelim.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/July_PropertyDataExport_Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/WebsiteResidentialSegs.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/WebsiteCommercialSegs.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/GrandTotals_Prelims-6-30.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/July-2024.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/6-20_WebsiteResidentialSegs.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/6-20_WebsiteCommercialSegs.csv | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/PropertyDataExport_6-21.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/2024_6-20_PreliminaryDataFile_RADACTED.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/2024_06_20-Orion-Preliminary-Grand-Totals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/2024_06-02_PreliminaryDataFile-REDACTED.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/2024_06_02-Orion-Preliminary-Grand-Totals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/6-2_WebsiteResidentialSegs.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/6-2_WebsiteCommercialSegs-1.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/6-2_PropertyExportFile-REDACTED.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/05/5-17Prelim.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/05/5-17-2024-PrelimGrandTotals.xls | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/05/5-17_WebsiteResidentialSegments.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/05/5-17_WebsiteCommericialSegments.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/05/April-_PropertyFileExport-1.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/04/2024_04_23_1028-Orion-2024-Preliminary-Export.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/04/2024_Commericial-Segments-4-15.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/04/April_2024_Residential_Segments.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/04/2024-Preliminary-Export_4-1.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/04/Property-Data-Export.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/05/2024_04_02-Preliminary-Grand-Totals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/07/2024_07_26_1017_Orion-2023-Supplement-12-Export-Redacted.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/2024_06_27_1650_Orion-2023-Supplement-11-Export.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/05/Sup10-Data-File-and-Grand-Totalst.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/04/Sup9-Datafile_Grand-Totals.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/06/2023_-Supplement-8-Export.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/03/Sup7-Data-File-Grand-Totals.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/01/Supplement-6-Grand-Totals-Data-File-01-2024.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/04/Sup-5_Data-File-and-Grand-Totals.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/03/Sup4-Data-File-Grand-Totals.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/10/Sup3DataFileandGrandTotals.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/09/2023_Supplement2-DataFileExportandGrandTotals.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/09/PostCert_Sup1DataFileandGrandTotals.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/11/11-21-2023_ResidentialSegments.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/11/11-21-2023_CommericialSegments.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/08/PropertyDataExport-August-08012023.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/07/2023_Certification_Grand-Totals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2026/08/2026_08_19_1816-Orion-2023-Certified-Export.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/07/2023_Certified-Mineral-Roll_07-27_2023.xlsx | Download
-  link: https://www.fbcad.org/wp-content/uploads/2024/01/PropertyFileExport-FBCAD-01042024.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/06/PropertyDataExport-June.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/05/Preliminary-Residential-Segments_5-11-2023.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/05/Preliminary-Commercial-Segments-_5-11-2023.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/04/2023-Preliminary-Grand-Totals.pdf | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/03/PropertyDataExport-March2023.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/03/20230321PreliminaryFiles.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/03/20230323CommercialSegments.zip | Download
-  link: https://www.fbcad.org/wp-content/uploads/2023/03/20230323ResidentialSegment.zip | Download
-  link: /certified-and-supplements-reports/2/ | Historical Data
+===== https://data.wcad.org/api/catalog/v1?q=gis
+ status 200 application/json;charset=utf-8 None
+  page: 
 
-===== https://www.wcad.org/data-downloads/
- status 200 text/html; charset=UTF-8 None
-  page: Data Downloads and Documentation &#8211; Williamson CAD
-  link: https://search.wcad.org/Advanced-Search | Advanced Search
-  link: https://www.wcad.org | 
-  link: https://www.wcad.org/ | Home
-  link: https://www.wcad.org/forms-and-applications/ | Forms &#038; Applications
-  link: https://search.wcad.org | Property Search
-  link: https://www.wcad.org/organization/ | Organization
-  link: https://www.wcad.org/administration/ | Administration
-  link: https://www.wcad.org/appraisal-department/ | Appraisal Department
-  link: https://www.wcad.org/agricultural-appraisal/ | Agricultural Appraisal
-  link: https://www.wcad.org/property-tax-law-deadlines/ | Appraisal Calendar
-  link: https://www.wcad.org/business-personal-property/ | Business Personal Property
-  link: https://www.wcad.org/commercial-appraisal/ | Commercial Appraisal
-  link: https://www.wcad.org/land-appraisal/ | Land Appraisal
-  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-297-25.pdf | Property Tax Code 2025
-  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-1740.pdf | Property Tax Exemptions
-  link: https://www.wcad.org/residential-appraisal/ | Residential Appraisal
-  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-295.pdf | Taxpayer Rights &#038; Remedies
-  link: https://www.wcad.org/understanding-the-property-tax-system/ | Understanding The Property Tax System
-  link: https://www.wcad.org/board-of-directors/ | Board of Directors
-  link: https://www.wcad.org/board-of-directors-meeting/ | Board Meetings
-  link: https://www.wcad.org/board-of-directors-elections/ | Board Elections
-  link: https://www.wcad.org/bod-documents/ | Board Policies
-  link: https://www.wcad.org/customer-services/ | Customer Services
-  link: https://www.wcad.org/employment/ | Employment
-  link: https://www.wcad.org/maps-and-records/ | Maps &#038; Records
-  link: https://www.wcad.org/transparency-stars/ | Transparency Stars
-  link: https://www.wcad.org/transparency-star-contracts-and-procurement/ | Contracts &#038; Procurement
-  link: https://www.wcad.org/transparency-star-debt-obligations/ | Debt Obligations
-  link: https://www.wcad.org/transparency-star-economic-development/ | Economic Development
-  link: https://www.wcad.org/transparency-star-open-government-and-compliance/ | Open Government &#038; Compliance
-  link: https://www.wcad.org/transparency-star-public-pensions/ | Public Pensions
-  link: https://www.wcad.org/transparency-star-traditional-finances/ | Traditional Finances
-  link: https://www.wcad.org/info/ | Info
-  link: https://www.wcad.org/calendar/ | Calendar
-  link: https://www.wcad.org/common-misconceptions/ | Common Misconceptions
-  link: https://www.wcad.org/category/community-outreach/ | Community Outreach
-  link: https://support.wcad.org/portal/en/kb/williamson-central-appraisal-district/general-exemption | Exemptions
-  link: https://www.wcad.org/glossary-of-terms/ | Glossary of Terms
-  link: https://www.wcad.org/helpful-links/ | Helpful Links
-  link: https://www.wcad.org/category/important-notice/ | Important Notice
-  link: https://www.wcad.org/category/news/ | News
-  link: https://www.wcad.org/online-protest-filing/ | Online Protest Filing
-  link: https://www.wcad.org/reports/ | Reports
-  link: https://www.wcad.org/taxpayer-liaison-officer/ | Taxpayer Liaison Officer (TLO)
-  link: https://www.wcad.org/texas-property-tax-code/ | Texas Property Tax Code
-  link: https://williamsonpropertytaxes.org/tax | Truth in Taxation
-  link: https://www.wcad.org/category/videos/ | Videos
-  link: https://www.wcad.org/eservices/ | E-Services
-  link: https://zforms.wcad.org/williamsoncentralappraisaldist/form/41461Request/formperma/UMgfEJwU0U08XZLOFoJz1N4PdmbFxsCKioT_h6HICic | 41.461 &#8211; Protest Evidence Packet Request
-  link: https://creatorapp.zohopublic.com/williamsoncad/ag-application/page-perma/Application_Page/4H3QdqSMezUxQ1QNDtPXgGQbHqvOTAOd6Pb1D3JSKPFxzEUub1hprQ45jK0SMZNGuqXKY1Sade6u1kze5KG8C29Z2F8WEDk6d7v5 | AG 1-D-1 Application
-  link: https://creatorapp.zohopublic.com/williamsoncad/bpp-rendition/page-perma/BPP_Rendition_Page/DTpqNKGpQOKqMnHZxKnONHFjPzQKg2xhx2KWBsAg17NMBt35pMO9zmaSyFSKECfXsO4W7MdHBmEEEGtHjkXKAgf9jdJBRU9NanUF | Business Personal Property Rendition
-  link: https://www.wcad.org/update-contact-information/ | Contact Information Update
-  link: https://www.wcad.org/data-base-update-sign-up/ | Data Base Update Sign-Up
-  link: https://www.wcad.org/request-to-receive-electronic-communication/ | E-Communication Request
-  link: https://www.wcad.org/exemption-contact/ | Exemption Contact
-  link: https://creatorapp.zohopublic.com/williamsoncad/bpp-rendition/page-perma/Freeport_Page/ZYbvhPWDnWUdVZzEhMgVBAppDTRV6kz01dAQMb7nSzwC4mw99Uqjhe9yJk9tyYMHJm6gMyyhM1gE8e0vypu1sVg2sup5MgSrjFwp | Freeport Exemption
-  link: https://zforms.wcad.org/williamsoncentralappraisaldist/form/MapsRecordsInquiriesForm/formperma/KYg2nrv4VgCHrxJ9XDIB-R3jkCc-HMXniqcWWpzrP24 | Maps &#038; Records &#8211; Inquiries &#038; Requests
-  link: https://zforms.wcad.org/williamsoncentralappraisaldist/form/NameSitusUpdate1/formperma/DSZ_xv7Ao-nejL2-iDpC81klaMC2wPX7nU-OJx6CzMw | Name/Situs Update
-  link: https://creatorapp.zohopublic.com/williamsoncad/disabled-veterans-or-survivors-exemption/form-perma/Disabled_Veteran_s_or_Survivor_s_Exemption/wy1NqQNjem9gxN5juR9NnKSWjE9ayNx9PnCS2b2VOjdUqJCzWbJ3ubw8D | Online Disabled Veteran Exemption Application
-  link: https://www.wcad.org/online-exemption-information/ | Online Homestead Exemption
-  link: https://www.wcad.org/online-business-personal-property-renditions/ | Personal Property Rendition Filing
-  link: https://www.wcad.org/public-information-open-records-request/ | Public Information Request (PIR)
-  link: https://forms.zohopublic.com/williamsoncentralappraisaldist/form/Form50813RevocationofAppointmentofAgentforProperty/formperma/DOaeDPuITS4LYthVMpInHUzqztm9xUVeAHpJhm2ExP8 | Revocation of Appointment of Agent
-  link: https://www.wcad.org/williamson-county-arb/ | ARB
-  link: https://support.wcad.org/portal/en/home | Help Center
-  link: https://www.wcad.org/contact-us-2/ | Contact WCAD
-  link: https://zfrmz.com/L8MMMa3YDUdSTA4UE3Bm | Exemptions Contact Form
-  link: https://www.wcad.org/contact-us/ | Location &#038; Office Info
-  link: https://www.wcad.org/closed-staff-training/ | WCAD is CLOSED for Staff Training &#8211; Thursday, December 17, 2026
-  link: https://data.wcad.org/browse?q=additionaldata&amp;sortBy=relevance | Additional Data
-  link: https://data.wcad.org/browse?q=agent&amp;sortBy=relevance | Agents Data
-  link: https://data.wcad.org/browse?q=certified&amp;sortBy=relevance | Certified Data
-  link: https://data.wcad.org/browse?q=propertydataexport&amp;sortBy=relevance | Certified Property Data Export
-  link: https://data.wcad.org/browse?q=gis&amp;sortBy=relevance | GIS Data
-  link: https://www.wcad.org/historical-data/ | Historical Data
-  link: https://data.wcad.org/browse?q=propertyowner&amp;sortBy=relevance | Owners Data
-  link: https://data.wcad.org/browse?q=preliminary&amp;sortBy=relevance | Preliminary Data
-  link: https://documents.wcad.org/DataDownloads/AdditionalDataFileLayout.pdf | Additional Open Records File Layout
-  link: https://documents.wcad.org/DataDownloads/CertifiedSupplementRollFileLayout.pdf | Certified/Supplement Roll File Layout
-  link: https://documents.wcad.org/DataDownloads/DailyUpdatedTables.pdf | File Layout for Tables - Updated Daily
-  link: https://documents.wcad.org/DataDownloads/PropertyDataExportFileLayout.pdf | Property Data Export File Layout
-  link: tel:512-930-3787 | 512-930-3787
-  link: https://maps.app.goo.gl/s5FhJo1kF9yvBaTJ7 | 625 FM 1460 Georgetown TX 78626-8050
-  link: https://www.wcad.org/wp-content/uploads/2025/09/Customer-Service-Surveys-2015-Present.png | WCAD is very proud to receive a 98% customer satisfaction rating with over 23,80
-  link: https://www.google.com/search?q=wcad | 4.6 Star Rating with 424 Google Reviews.
-  link: https://www.wcad.org/wp-content/uploads/2026/09/AI-System-Facts-2026.pdf | AI System Facts
-  link: https://bisconsultants.com | 
-  link: https://bisconsultants.com/ | Â© 2026 Copyright Williamson Central Appraisal District - Official Site - Web De
+===== https://data.wcad.org/api/catalog/v1?q=propertydataexport
+ status 200 application/json;charset=utf-8 None
+  first bytes: b'{\n  "results" :\n    [\n      {\n        "resource" :\n          {\n            "name" : "Property - PropertyDataExport",\n            "id" : "ij43-xknu",\n            "resource_name" : null,\n            "parent_fxf" : [],\n            "description" : "",\n            "attribution" : null,\n            "attribution_link" : null,\n            "contact_email" : null,\n            "type" : "dataset",\n            "updatedAt" : "2026-12-08T15:06:36.000Z",\n            "createdAt" : "2021-03-31T13:57:15.000Z",\n            "metadata_updated_at" : "2026-12-08T15:04:29.000Z",\n            "data_updated_at" : "2026-12-08T15:06:36.000Z",\n            "page_views" :\n              {\n                "page_views_last_week" : 26,\n                "page_views_last_month" : 178,\n                "page_views_total" : 5647,\n                "page_views_last_week_log" : 4.754887502163469,\n                "page_views_last_month_log" : 7.483815777264256,\n                "page_views_total_log" : 12.46352437327118\n              },\n            "columns_name" :\n              [\n                "LegalLocationDesc",\n                "SitusPostDirectional",\n                "SitusState",\n                "RecordType",\n                "SubLot",\n                "SubSection",\n                "SitusZip",\n                "PropertyID",\n                "LegalDesc",\n                "SubUnit",\n                "CurrAgValue",\n                "MarketValue",\n                "SitusStreetNumber",\n                "QuickRefID",\n               '
+  parcel-like services: []
+  layers: []
 
-===== https://mcad-tx.org/data-downloads
+===== https://www.dentoncad.com/data-extracts/
  status 200 text/html 2966
   page: Public Portal
   link: https://www.google.com/chrome/ | Link to Download Google Chrome
   link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
-
-===== https://bcad.org/
- status 200 text/html; charset=UTF-8 None
-  page: Bexar Central Appraisal District &#8211; Official Site
-  link: https://bcad.org | 
-  link: https://bcad.org/ | Home
-  link: https://bcad.org/bcad-mission/ | BCAD Mission
-  link: https://bcad.org/board-meetings/ | Transparency &#8211; Board of Directors
-  link: https://bcad.org/election-and-appointment-information/ | BOD Election and Appointment Information
-  link: https://bcad.org/chief-appraiser/ | Chief Appraiser
-  link: https://bcad.org/agricultural-advisory-board/ | Agricultural Advisory Board
-  link: https://bcad.org/arb-members/ | Appraisal Review Board
-  link: https://bcad.org/t/ | Taxpayer Liaison Officer
-  link: https://help.bcad.org/ | Help Center
-  link: https://bcad.org/forms/ | Forms
-  link: https://hgo.harrisgovern.com/bexar/property/search | Property Search
-  link: https://bcad.org/online-portal/ | Online Applications
-  link: https://bcad.org/ptt-info-page/ | Truth in Taxation
-  link: https://bcad.org/electronic-communication/ | Electronic Communication
-  link: https://bcad.org/reports/ | Reports
-  link: https://bcad.org/video-library/ | Video Library
-  link: https://bcad.org/announcements/ | Events
-  link: https://bcad.org/public-notices/ | News Releases and Public Notices
-  link: https://bcad.org/low-income-housing-tax-credit-chodo-apartment-capitalization-rates/ | Notice of Capitalization Rates
-  link: https://bcad.org/taxpayer-resources/ | Taxpayer Information
-  link: https://www.surveymonkey.com/r/bcad | We value your feedback! Have you visited our office recently? Click the link to 
-  link: https://bcad.org/bod-meeting-agendas/ | 
-  link: https://help.bcad.org/hc/en-us/articles/39968491816595-Homestead-Exemption-How-to-Apply | 
-  link: https://www.bexar.org/1515/Tax-Assessor-Collector | Bexar County Tax Assessor-Collectorâs Office
-  link: https://bcad.org/employment-2/ | 
-  link: https://topworkplaces.com | 
-  link: https://www.iaao.org/designations/ceaa/ | 
-  link: https://bexar.trueautomation.com/mapSearch/?cid=110 | MAP SEARCH Interactive Map Plats Available Here
-  link: https://bcad.org/wp-content/uploads/2026/11/Tax-Rate-Chart.pdf | TAX RATE CHART List of Current Tax Rates
-  link: https://bcad.org/wp-content/uploads/2026/04/Bexar-ARB-Hearing-Procedures.pdf | HEARING PROCEDURES Bexar Central Appraisal Review Board Protest Hearing Procedur
-  link: https://bcad.org/employment-not-currently-hiring-page/ | EMPLOYMENT Come join us, check out our employment opportunities
-  link: https://help.bcad.org/hc/en-us/requests/new | CONTACT US Have a questions for us? Use this form to contact us
-  link: https://goo.gl/maps/MwhtYgRxT925qCxB8 | 411 North Frio Street San Antonio, TX 78207
-  link: https://bcad.org/wp-content/uploads/2026/04/BCAD-Public-Information-Act-Request.pdf | Open Records Request
-  link: https://www.facebook.com/BexarAppraisalDistrict | Facebook
-  link: https://twitter.com/i/flow/login?redirect_after_login=%2FBexarDistrict | X-twitter
-  link: https://www.linkedin.com/company/bexar-appraisal-district/ | Linkedin
-  link: https://bcad.org/holidays/ | 
