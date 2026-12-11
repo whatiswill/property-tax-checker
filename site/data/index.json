@@ -1405,6 +1405,50 @@
    "source": "Bradford County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Brazos",
+   "slug": "brazos-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Bryan",
+     "file": "bryan.json",
+     "homes": 24231
+    },
+    {
+     "name": "College Station",
+     "file": "college-station.json",
+     "homes": 26752
+    },
+    {
+     "name": "Hearne",
+     "file": "hearne.json",
+     "homes": 24
+    },
+    {
+     "name": "Millican",
+     "file": "millican.json",
+     "homes": 12
+    },
+    {
+     "name": "Navasota",
+     "file": "navasota.json",
+     "homes": 137
+    },
+    {
+     "name": "Wellborn",
+     "file": "wellborn.json",
+     "homes": 8
+    }
+   ],
+   "homes": 51183,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Brazos Central Appraisal District"
+  },
+  {
    "name": "Brevard",
    "slug": "brevard-fl",
    "state": "FL",
@@ -2123,6 +2167,220 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Calhoun County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Cameron",
+   "slug": "cameron-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Arroyo City",
+     "file": "arroyo-city.json",
+     "homes": 36
+    },
+    {
+     "name": "Bayview",
+     "file": "bayview.json",
+     "homes": 188
+    },
+    {
+     "name": "Brownsville",
+     "file": "brownsville.json",
+     "homes": 38492
+    },
+    {
+     "name": "Brownsville (78520)",
+     "file": "brownsville-78520.json",
+     "homes": 3528
+    },
+    {
+     "name": "Brownsville (78521)",
+     "file": "brownsville-78521.json",
+     "homes": 3477
+    },
+    {
+     "name": "Brownsville (78522)",
+     "file": "brownsville-78522.json",
+     "homes": 10
+    },
+    {
+     "name": "Brownsville (78523)",
+     "file": "brownsville-78523.json",
+     "homes": 14
+    },
+    {
+     "name": "Brownsville (78526)",
+     "file": "brownsville-78526.json",
+     "homes": 2634
+    },
+    {
+     "name": "Brownsville (78566)",
+     "file": "brownsville-78566.json",
+     "homes": 18
+    },
+    {
+     "name": "Brownsville (78575)",
+     "file": "brownsville-78575.json",
+     "homes": 60
+    },
+    {
+     "name": "Brownsville (78586)",
+     "file": "brownsville-78586.json",
+     "homes": 18
+    },
+    {
+     "name": "Brownsville (Tx)",
+     "file": "brownsville-tx.json",
+     "homes": 1
+    },
+    {
+     "name": "Cameron County",
+     "file": "cameron-county.json",
+     "homes": 6
+    },
+    {
+     "name": "Combes",
+     "file": "combes.json",
+     "homes": 393
+    },
+    {
+     "name": "Combs",
+     "file": "combs.json",
+     "homes": 9
+    },
+    {
+     "name": "El Ranchito",
+     "file": "el-ranchito.json",
+     "homes": 88
+    },
+    {
+     "name": "Harlingen",
+     "file": "harlingen.json",
+     "homes": 21581
+    },
+    {
+     "name": "Indian Lake",
+     "file": "indian-lake.json",
+     "homes": 87
+    },
+    {
+     "name": "La Feria",
+     "file": "la-feria.json",
+     "homes": 3153
+    },
+    {
+     "name": "La Paloma",
+     "file": "la-paloma.json",
+     "homes": 98
+    },
+    {
+     "name": "Laguna Heights",
+     "file": "laguna-heights.json",
+     "homes": 211
+    },
+    {
+     "name": "Laguna Vista",
+     "file": "laguna-vista.json",
+     "homes": 1773
+    },
+    {
+     "name": "Los Fresnos",
+     "file": "los-fresnos.json",
+     "homes": 4715
+    },
+    {
+     "name": "Los Indios",
+     "file": "los-indios.json",
+     "homes": 110
+    },
+    {
+     "name": "Lozano",
+     "file": "lozano.json",
+     "homes": 56
+    },
+    {
+     "name": "Luguna Vista",
+     "file": "luguna-vista.json",
+     "homes": 7
+    },
+    {
+     "name": "Olmito",
+     "file": "olmito.json",
+     "homes": 383
+    },
+    {
+     "name": "Palm Valley",
+     "file": "palm-valley.json",
+     "homes": 336
+    },
+    {
+     "name": "Port Isabel",
+     "file": "port-isabel.json",
+     "homes": 1898
+    },
+    {
+     "name": "Primera",
+     "file": "primera.json",
+     "homes": 565
+    },
+    {
+     "name": "Rancho Viejo",
+     "file": "rancho-viejo.json",
+     "homes": 986
+    },
+    {
+     "name": "Rio Hondo",
+     "file": "rio-hondo.json",
+     "homes": 1325
+    },
+    {
+     "name": "River Bend Resort",
+     "file": "river-bend-resort.json",
+     "homes": 57
+    },
+    {
+     "name": "San Benito",
+     "file": "san-benito.json",
+     "homes": 9695
+    },
+    {
+     "name": "Santa Maria",
+     "file": "santa-maria.json",
+     "homes": 252
+    },
+    {
+     "name": "Santa Rosa",
+     "file": "santa-rosa.json",
+     "homes": 921
+    },
+    {
+     "name": "Santa Rosa, Tx",
+     "file": "santa-rosa-tx.json",
+     "homes": 6
+    },
+    {
+     "name": "South Padre",
+     "file": "south-padre.json",
+     "homes": 9
+    },
+    {
+     "name": "South Padre Island",
+     "file": "south-padre-island.json",
+     "homes": 1309
+    },
+    {
+     "name": "Starbase",
+     "file": "starbase.json",
+     "homes": 50
+    }
+   ],
+   "homes": 98996,
+   "with_size": 0.996,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Cameron Central Appraisal District"
   },
   {
    "name": "Carroll",
@@ -6816,6 +7074,30 @@
    "source": "Duval County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Ector",
+   "slug": "ector-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Ector County",
+     "file": "ector-county.json",
+     "homes": 12532
+    },
+    {
+     "name": "Odessa",
+     "file": "odessa.json",
+     "homes": 35694
+    }
+   ],
+   "homes": 48751,
+   "with_size": 0.989,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Ector Central Appraisal District"
+  },
+  {
    "name": "El Paso",
    "slug": "el-paso-tx",
    "state": "TX",
@@ -10119,6 +10401,130 @@
    "source": "Goodhue County"
   },
   {
+   "name": "Grayson",
+   "slug": "grayson-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Bells",
+     "file": "bells.json",
+     "homes": 641
+    },
+    {
+     "name": "Collinsville",
+     "file": "collinsville.json",
+     "homes": 822
+    },
+    {
+     "name": "Denison",
+     "file": "denison.json",
+     "homes": 10542
+    },
+    {
+     "name": "Dension",
+     "file": "dension.json",
+     "homes": 44
+    },
+    {
+     "name": "Dorchester",
+     "file": "dorchester.json",
+     "homes": 21
+    },
+    {
+     "name": "Gainesville",
+     "file": "gainesville.json",
+     "homes": 6
+    },
+    {
+     "name": "Gordonville",
+     "file": "gordonville.json",
+     "homes": 800
+    },
+    {
+     "name": "Gunter",
+     "file": "gunter.json",
+     "homes": 1189
+    },
+    {
+     "name": "Howe",
+     "file": "howe.json",
+     "homes": 1304
+    },
+    {
+     "name": "Pilot Point",
+     "file": "pilot-point.json",
+     "homes": 97
+    },
+    {
+     "name": "Pottsboro",
+     "file": "pottsboro.json",
+     "homes": 3048
+    },
+    {
+     "name": "Sadler",
+     "file": "sadler.json",
+     "homes": 193
+    },
+    {
+     "name": "Sheman",
+     "file": "sheman.json",
+     "homes": 8
+    },
+    {
+     "name": "Sherman",
+     "file": "sherman.json",
+     "homes": 14406
+    },
+    {
+     "name": "Southmayd",
+     "file": "southmayd.json",
+     "homes": 44
+    },
+    {
+     "name": "Tioga",
+     "file": "tioga.json",
+     "homes": 471
+    },
+    {
+     "name": "Tom Bean",
+     "file": "tom-bean.json",
+     "homes": 365
+    },
+    {
+     "name": "Van Alstyne",
+     "file": "van-alstyne.json",
+     "homes": 4164
+    },
+    {
+     "name": "Van Alsytne",
+     "file": "van-alsytne.json",
+     "homes": 7
+    },
+    {
+     "name": "Van Asltyne",
+     "file": "van-asltyne.json",
+     "homes": 7
+    },
+    {
+     "name": "Whitesboro",
+     "file": "whitesboro.json",
+     "homes": 1885
+    },
+    {
+     "name": "Whitewright",
+     "file": "whitewright.json",
+     "homes": 826
+    }
+   ],
+   "homes": 40930,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Grayson Central Appraisal District"
+  },
+  {
    "name": "Greene",
    "slug": "greene-oh",
    "state": "OH",
@@ -10216,6 +10622,45 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Greene County Auditor"
+  },
+  {
+   "name": "Gregg",
+   "slug": "gregg-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Gilmer",
+     "file": "gilmer.json",
+     "homes": 37
+    },
+    {
+     "name": "Gladewater",
+     "file": "gladewater.json",
+     "homes": 1896
+    },
+    {
+     "name": "Kilgore",
+     "file": "kilgore.json",
+     "homes": 3908
+    },
+    {
+     "name": "Longview",
+     "file": "longview.json",
+     "homes": 24843
+    },
+    {
+     "name": "White Oak",
+     "file": "white-oak.json",
+     "homes": 1811
+    }
+   ],
+   "homes": 32506,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Gregg Central Appraisal District"
   },
   {
    "name": "Gulf",
@@ -13315,6 +13760,65 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Jackson County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Jefferson",
+   "slug": "jefferson-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Beaumont",
+     "file": "beaumont.json",
+     "homes": 37878
+    },
+    {
+     "name": "China",
+     "file": "china.json",
+     "homes": 359
+    },
+    {
+     "name": "Groves",
+     "file": "groves.json",
+     "homes": 5865
+    },
+    {
+     "name": "Hamshire",
+     "file": "hamshire.json",
+     "homes": 372
+    },
+    {
+     "name": "Nederland",
+     "file": "nederland.json",
+     "homes": 7455
+    },
+    {
+     "name": "Nome",
+     "file": "nome.json",
+     "homes": 195
+    },
+    {
+     "name": "Port Arthur",
+     "file": "port-arthur.json",
+     "homes": 15965
+    },
+    {
+     "name": "Port Neches",
+     "file": "port-neches.json",
+     "homes": 4807
+    },
+    {
+     "name": "Winnie",
+     "file": "winnie.json",
+     "homes": 287
+    }
+   ],
+   "homes": 73205,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Jefferson Central Appraisal District"
   },
   {
    "name": "Jefferson",
@@ -22712,6 +23216,45 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Tarrant Central Appraisal District"
+  },
+  {
+   "name": "Taylor",
+   "slug": "taylor-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Abilene",
+     "file": "abilene.json",
+     "homes": 37636
+    },
+    {
+     "name": "Merkel",
+     "file": "merkel.json",
+     "homes": 947
+    },
+    {
+     "name": "Taylor County",
+     "file": "taylor-county.json",
+     "homes": 1336
+    },
+    {
+     "name": "Tuscola",
+     "file": "tuscola.json",
+     "homes": 932
+    },
+    {
+     "name": "Tye",
+     "file": "tye.json",
+     "homes": 147
+    }
+   ],
+   "homes": 41010,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Taylor Central Appraisal District"
   },
   {
    "name": "Taylor",

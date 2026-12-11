@@ -2345,6 +2345,36 @@ FL_COUNTIES = dict(zip(range(11, 78), [
 FL_KINDS = {"001": "single family", "004": "condo"}
 
 
+def tidy_cities(rows: list[dict], county: str) -> list[dict]:
+    """District rolls leave some situs cities blank, misspelled or holding a ZIP. A home whose city name is rare (under
+    5 homes) or has digits takes the most common good city name among homes within about a mile; failing that, the
+    county's name."""
+    from collections import Counter, defaultdict
+    counts = Counter(r["CTU_NAME"] for r in rows if r["CTU_NAME"])
+    good = {c for c, n in counts.items() if n >= 5 and not re.search(r"\d", c)}
+    cells: dict = defaultdict(Counter)
+    cell = lambda r: (round(r["LAT"] * 100), round(r["LON"] * 100))
+    for r in rows:
+        if r["CTU_NAME"] in good:
+            cells[cell(r)][r["CTU_NAME"]] += 1
+    fixed = 0
+    for r in rows:
+        if r["CTU_NAME"] in good:
+            continue
+        y, x = cell(r)
+        near: Counter = Counter()
+        for d in (1, 2):
+            for dy in range(-d, d + 1):
+                for dx in range(-d, d + 1):
+                    near.update(cells.get((y + dy, x + dx), {}))
+            if near:
+                break
+        r["CTU_NAME"] = near.most_common(1)[0][0] if near else f"{county} County"
+        fixed += 1
+    print(f"  {county}: {fixed} homes given a nearby city name")
+    return rows
+
+
 def split_big_cities(rows: list[dict], limit: int = 40000) -> list[dict]:
     """A city with more homes than one file should hold is grouped by ZIP: 'Miami (33133)'."""
     from collections import Counter
@@ -2669,10 +2699,10 @@ PACS_PROP = {"prop_id": (1, 12), "prop_type_cd": (13, 5), "prop_val_yr": (18, 5)
              "situs_city": (1110, 30), "situs_zip": (1140, 10), "imprv_state_cd": (2732, 10),
              "market_value": (4214, 14), "situs_num": (4460, 15), "situs_unit": (4475, 5)}
 PACS_IMP = {"prop_id": (1, 12), "imprv_id": (17, 12), "imprv_type_cd": (29, 10), "imprv_state_cd": (64, 5)}
-PACS_DET = {"prop_id": (1, 12), "imprv_id": (17, 12), "type_cd": (41, 10), "type_desc": (51, 25), "yr_built": (86, 4),
+PACS_DET = {"prop_id": (1, 12), "imprv_id": (17, 12), "det_id": (29, 12), "type_cd": (41, 10), "type_desc": (51, 25), "yr_built": (86, 4),
             "area": (94, 15)}
 # Pieces of a house that count as living area (main area and its upper floors), by code or description.
-PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN|RESMAIN|RESUPPER|RESADDN)$|MAIN AREA|LIVING|FLOOR|STORY",
+PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN|RESMAIN|RESUPPER|RESADDN|HSE|HOUSE)$|MAIN AREA|LIVING|FLOOR|STORY",
                          re.I)
 
 
@@ -2699,25 +2729,48 @@ def pacs_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
     from collections import Counter
     first_imp: dict[str, str] = {}
     nres: Counter = Counter()
+    imp_states: Counter = Counter()
+    imps: dict[str, set] = {}
     for line in pacs_lines(z, "IMP_INFO.TXT"):
         r = pacs_cut(line, PACS_IMP)
-        if r["imprv_state_cd"].upper().startswith("A") and r["imprv_state_cd"].upper() != "A2":
-            nres[r["prop_id"]] += 1
+        st, tp = r["imprv_state_cd"].upper(), r["imprv_type_cd"].upper()
+        imp_states[(tp, st)] += 1
+        if (st.startswith("A") and st != "A2") or (not st and tp in ("R", "RES")):
+            if r["imprv_id"] not in imps.setdefault(r["prop_id"], set()):  # some exports repeat a line per owner
+                imps[r["prop_id"]].add(r["imprv_id"])
+                nres[r["prop_id"]] += 1
             first_imp.setdefault(r["prop_id"], r["imprv_id"])
-    size: Counter = Counter()
-    built: dict[str, int] = {}
+    print(f"  {county}: improvement type/state {imp_states.most_common(15)}")
+    # Living area per residential improvement. A property counts when exactly one of its residential improvements has
+    # living area (a garage or shed booked as its own improvement doesn't stop it; two houses on one lot do).
+    imp_size: Counter = Counter()
+    imp_built: dict[tuple, int] = {}
     codes: Counter = Counter()
+    pieces: set = set()
     for line in pacs_lines(z, "IMP_DET.TXT"):
         r = pacs_cut(line, PACS_DET)
-        p = r["prop_id"]
-        if nres.get(p) != 1 or first_imp.get(p) != r["imprv_id"]:
+        p, imp = r["prop_id"], r["imprv_id"]
+        if p not in imps or imp not in imps[p] or (p, r["det_id"]) in pieces:
             continue
+        pieces.add((p, r["det_id"]))
         codes[(r["type_cd"], r["type_desc"])] += 1
         if PACS_LIVING.search(r["type_cd"]) or PACS_LIVING.search(r["type_desc"]):
-            size[p] += dollars(r["area"])
+            imp_size[(p, imp)] += dollars(r["area"])
             y = dollars(r["yr_built"])
-            if 1800 < y <= value_year and (p not in built or y < built[p]):
-                built[p] = y
+            if 1800 < y <= value_year and ((p, imp) not in imp_built or y < imp_built[(p, imp)]):
+                imp_built[(p, imp)] = y
+    living: dict[str, list] = {}
+    for (p, imp), a in imp_size.items():
+        if a > 0:
+            living.setdefault(p, []).append(imp)
+    size: Counter = Counter()
+    built: dict[str, int] = {}
+    for p, ims in living.items():
+        if len(ims) == 1:
+            size[p] = imp_size[(p, ims[0])]
+            if (p, ims[0]) in imp_built:
+                built[p] = imp_built[(p, ims[0])]
+    print(f"  {county}: {sum(1 for v in living.values() if len(v) > 1)} properties with several houses skipped")
     print(f"  {county}: improvement piece codes {codes.most_common(25)}")
     rows, states, seen = [], Counter(), set()
     for line in pacs_lines(z, "PROP.TXT"):
@@ -2738,7 +2791,7 @@ def pacs_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
         if row:
             rows.append(row)
     print(f"  {county}: state codes {states.most_common(15)}; {len(size)} houses with area; {len(rows)} homes")
-    return split_big_cities(rows)
+    return split_big_cities(tidy_cities(rows, county))
 
 
 TRAVIS_PARCELS = "https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/FeatureServer/0"
@@ -2860,7 +2913,7 @@ def bis_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
                 row["TOTAL_TAX"] = round(tax) if tax > 0 else 0
                 rows.append(row)
     print(f"  {county}: use codes {uses.most_common(12)}; {hit} homes placed on the map; {len(rows)} homes")
-    return split_big_cities(rows)
+    return split_big_cities(tidy_cities(rows, county))
 
 
 def fetch_johnson_tx(out: Path) -> int:
@@ -2881,6 +2934,157 @@ def fetch_johnson_tx(out: Path) -> int:
         points[k] = v
         points.setdefault(k.split(".")[0].lstrip("0"), v)
     return write_rows(out, bis_rows("Johnson", open_zip(roll), points, year))
+
+
+def fetch_gregg_tx(out: Path) -> int:
+    """Gregg's district posts its certified roll (BIS export) and a parcel shapefile (key prop_id) on gcad.org/download."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://gcad.org/download/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    roll = next(u for u in links if f"{year}-Certified-Real" in u)
+    parcels = next(u for u in links if f"{year}-Parcel-Shape" in u)
+    print("  Gregg roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith(".dbf") and "parcel" in n.lower())
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "prop_id").items()}
+    print(f"  Gregg: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, bis_rows("Gregg", open_zip(roll), points, year))
+
+
+def fetch_grayson_tx(out: Path) -> int:
+    """Grayson's district posts its PACS export (as of the latest supplement) and parcel shapefiles (key PROP_ID)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    pz = open_zip("https://maps.graysonappraisal.org/shapefilesforwebsite/graysoncad.zip")
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, "Parcels.dbf", "PROP_ID").items()}
+    print(f"  Grayson: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Grayson", open_zip("https://maps.graysonappraisal.org/ORR_Export/GCAD_Export.zip"),
+                                     points, year))
+
+
+def fetch_brazos_tx(out: Path) -> int:
+    """Brazos' district posts its certified PACS export (brazoscad.org/certified-data-downloads) and certified parcel
+    shapefiles (brazoscad.org/tax-information/gis, key PROP_ID)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read().decode("utf-8", "replace")
+    roll = next(u for u in re.findall(r'href="([^"]+\.zip)"', get("https://brazoscad.org/certified-data-downloads/"))
+                if f"/{year}-CERTIFIED" in u.upper())
+    gis = re.findall(r'href="([^"]+BrazosCADParcels_[^"]+\.zip)"[^>]*>([^<]*)', get("https://brazoscad.org/tax-information/gis/"))
+    parcels = next((u for u, label in gis if f"{year} Certified" in label), gis[0][0])
+    print("  Brazos roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith(".dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "PROP_ID").items()}
+    print(f"  Brazos: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Brazos", open_zip(roll), points, year))
+
+
+def fetch_cameron_tx(out: Path) -> int:
+    """Cameron's district posts its certified PACS export and a public parcel shapefile (key PROP_ID) on
+    cameroncad.org/Pages/Data."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://www.cameroncad.org/Pages/Data", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = [urllib.parse.urljoin("https://www.cameroncad.org/", u) for u in re.findall(r'href="([^"]+\.zip)"', page)]
+    roll = next(u for u in links if f"cameron-{year}-certified-appraisal-export" in u)
+    parcels = next(u for u in links if "parcels_public" in u)
+    print("  Cameron roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, "parcels_public.dbf", "PROP_ID").items()
+              if k.split(".")[0].lstrip("0")}
+    print(f"  Cameron: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Cameron", open_zip(roll), points, year))
+
+
+def fetch_jefferson_tx(out: Path) -> int:
+    """Jefferson's district posts its certified PACS export and a parcel shapefile (key Prop_ID) on jcad.org/data-download."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://jcad.org/data-download/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    roll = next(u for u in links if f"CERTIFIED-{year}_0_PUBLIC" in u or f"{year}-CERTIFIED_{year}_0_PUBLIC" in u)
+    parcels = next(u for u in links if "JCAD_GIS" in u)
+    print("  Jefferson roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith("parcels.dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "Prop_ID").items()
+              if k.split(".")[0].lstrip("0")}
+    print(f"  Jefferson: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Jefferson", open_zip(roll), points, year))
+
+
+def fetch_taylor_tx(out: Path) -> int:
+    """Taylor's district posts its certified PACS roll and parcel shapefiles (key PROP_ID) on taylor-cad.org/data-downloads."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://taylor-cad.org/data-downloads/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    roll = next(u for u in links if f"TaylorCAD_{year}_Certified_Appr_Roll" in u)
+    parcels = next(u for u in links if "GIS_Shapefile" in u)
+    print("  Taylor roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith("parcels.dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "PROP_ID").items()
+              if k.split(".")[0].lstrip("0")}
+    print(f"  Taylor: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Taylor", open_zip(roll), points, year))
+
+
+def fetch_ector_tx(out: Path) -> int:
+    """Ector's district posts its certified real-property roll as a spreadsheet and a parcel file with each parcel's
+    latitude and longitude (ectorcad.org/home/downloads). The roll has no situs city, so the city taxing unit names it."""
+    import io
+    import tempfile
+    import openpyxl
+    import shapefile
+    from collections import Counter
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://www.ectorcad.org/home/downloads", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = [urllib.parse.urljoin("https://www.ectorcad.org/", u) for u in re.findall(r'href="([^"]+\.ZIP)"', page, re.I)]
+    roll = next(u for u in links if f"{year}_CERTIFIED_RE_APPRAISAL_ROLL" in u.upper())
+    parcels = next(u for u in links if "SURFACEPARCEL" in u.upper())
+    print("  Ector roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    names = {n.lower(): n for n in pz.namelist()}
+    r = shapefile.Reader(dbf=io.BytesIO(pz.read(names["surfaceparcel.dbf"])), encoding="latin-1")
+    fields = [f[0] for f in r.fields[1:]]
+    ip, ilat, ilon = fields.index("PIN"), fields.index("Latitude"), fields.index("Longitude")
+    points = {}
+    for rec in r.iterRecords():
+        try:
+            lat, lon = float(rec[ilat]), float(rec[ilon])
+        except (TypeError, ValueError):
+            continue
+        if 25 < lat < 37 and -107 < lon < -93:
+            points[str(rec[ip]).strip()] = (round(lon, 6), round(lat, 6))
+    print(f"  Ector: {len(points)} map points, sample {list(points.items())[:2]}")
+    z = open_zip(roll)
+    with tempfile.TemporaryFile() as tmp:
+        tmp.write(z.read(next(n for n in z.namelist() if n.lower().endswith(".xlsx"))))
+        tmp.seek(0)
+        it = openpyxl.load_workbook(tmp, read_only=True).worksheets[0].iter_rows(values_only=True)
+        head = [str(h or "").strip() for h in next(it)]
+        col = {h: i for i, h in enumerate(head) if h != "CITY"}
+        tax_city = max(i for i, h in enumerate(head) if h == "CITY")  # the second CITY column is the taxing city
+        g = lambda row, h: str(row[col[h]] if col[h] < len(row) and row[col[h]] is not None else "").strip()
+        rows, uses = [], Counter()
+        for row in it:
+            use = g(row, "PROPERTY_CLASSIFICATION_CODE").upper()
+            uses[use] += 1
+            if not use.startswith("A") or use.startswith("A2"):
+                continue
+            city = str(row[tax_city] or "").strip() if tax_city < len(row) else ""
+            city = re.sub(r"^CITY OF\s+", "", re.sub(r"^\d+-", "", city.upper()).strip()).strip() or "Ector County"
+            street = " ".join(x for x in (g(row, "STREET_DIRECTION"), g(row, "STREET_NAME"), g(row, "STREET_SUFFIX")) if x)
+            kind = "condo" if "CONDO" in g(row, "IMPROVEMENT_TYPE").upper() else "single family"
+            out_row = tx_row("Ector", g(row, "ACCOUNT_NUMBER"), tx_address(g(row, "STREET_NUMBER"), street, ""), city, "",
+                             kind, g(row, "TOTAL_VALUE"), g(row, "IMPROVEMENT_AREA"), g(row, "YEAR_BUILT"),
+                             points.get(g(row, "GIS_IDENTIFICATION_NUM")), year)
+            if out_row and out_row["FIN_SQ_FT"] > 0:
+                rows.append(out_row)
+    print(f"  Ector: use codes {uses.most_common(12)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Ector")))
 
 
 BASTROP_PARCELS = "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/ArcGIS/rest/services/ParcelARI/FeatureServer/0"
@@ -2912,7 +3116,11 @@ def fetch_bastrop_tx(out: Path) -> int:
 
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
-                   "Bastrop TX": fetch_bastrop_tx})
+                   "Bastrop TX": fetch_bastrop_tx,
+                   "Gregg TX": fetch_gregg_tx, "Grayson TX": fetch_grayson_tx,
+                   "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
+                   "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
+                   "Ector TX": fetch_ector_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
