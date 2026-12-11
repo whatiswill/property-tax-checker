@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: [archive/us_candidates.json]
+    paths: [archive/us_candidates.json, .github/workflows/archive-probe.yml]
 permissions:
   contents: read
 jobs:
@@ -16,4 +16,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: python archive/archive.py --discover
       - run: python archive/archive.py --probe

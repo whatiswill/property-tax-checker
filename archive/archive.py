@@ -543,10 +543,33 @@ def probe() -> None:
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(out) + "\n")
 
 
+STATE_NAMES = {"IN": "Indiana", "MT": "Montana", "MD": "Maryland", "NY": "New York", "IA": "Iowa", "TN": "Tennessee",
+               "AK": "Alaska", "KY": "Kentucky", "PA": "Pennsylvania", "RI": "Rhode Island", "ME": "Maine",
+               "NM": "New Mexico", "NE": "Nebraska", "SC": "South Carolina", "GA": "Georgia", "MS": "Mississippi",
+               "WY": "Wyoming", "AL": "Alabama", "AZ": "Arizona", "CA": "California", "ID": "Idaho", "KS": "Kansas",
+               "LA": "Louisiana", "MI": "Michigan", "MO": "Missouri", "NV": "Nevada", "OK": "Oklahoma", "OR": "Oregon",
+               "SD": "South Dakota", "DC": "District of Columbia"}
+
+
+def discover() -> None:
+    """Search ArcGIS Online for public statewide parcel services in states not covered yet; print candidates."""
+    for st, name in STATE_NAMES.items():
+        q = f'(parcels OR parcel) AND ("{name}") AND (statewide OR state) AND type:"Feature Service"'
+        try:
+            data = fp.get_json("https://www.arcgis.com/sharing/rest/search",
+                               {"q": q, "f": "json", "num": 8, "sortField": "numviews", "sortOrder": "desc"}, tries=2)
+        except Exception as e:  # noqa: BLE001
+            print(f"{st}: search failed {type(e).__name__}")
+            continue
+        for r in data.get("results", []):
+            print(f"{st}\t{r.get('title')}\t{r.get('url')}\t{r.get('owner')}\tviews={r.get('numViews')}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true", help="print the groups as a JSON list and stop")
     ap.add_argument("--probe", action="store_true", help="check each statewide layer in us_candidates.json and stop")
+    ap.add_argument("--discover", action="store_true", help="search ArcGIS Online for statewide parcel services")
     ap.add_argument("--group")
     ap.add_argument("--work", type=Path, default=Path("archive-work"))
     ap.add_argument("--upload", action="store_true", help="send to R2 (needs R2_ACCOUNT_ID and AWS_* keys)")
@@ -556,6 +579,9 @@ def main() -> None:
         return
     if args.probe:
         probe()
+        return
+    if args.discover:
+        discover()
         return
     store = Store(args.upload)
     missing = [k for k in ("R2_ACCOUNT_ID", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_BUCKET", "CENSUS_API_KEY")
