@@ -47,6 +47,9 @@ BIG_LAYERS = {
     fp.OHIO_PARCELS: ("OH", 8),
     # Whole-US goal (Will, Dec 11): statewide parcel layers for states the checker does not cover yet.
     "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0": ("WI", 8),
+    "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0": ("MD", 6),  # 2,395,737 parcels (probe Dec 11)
+    "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1": ("NY", 9),  # 3,827,530 parcels (probe Dec 11)
+    "https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Public_Idaho_Parcels_/FeatureServer/0": ("ID", 1),  # 380,988 parcels (probe Dec 11)
     "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1": ("NC", 14),  # 5,940,474 parcels (probe Dec 11)
     "https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer/0": ("WV", 4),  # 1,394,081 parcels (probe Dec 11)
     "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0": ("WA", 8),  # 3,321,859 parcels (probe Dec 11)
@@ -286,7 +289,7 @@ def sha256(path: Path) -> str:
 # every record later (DuckDB spatial or any GIS tool). Area-level statistics only, nothing about any one person.
 STATE_FIPS = {"MN": "27", "OH": "39", "MA": "25", "CT": "09", "IL": "17", "TX": "48", "FL": "12", "WI": "55", "NC": "37",
               "WV": "54", "WA": "53", "NJ": "34", "VT": "50", "DE": "10", "AR": "05", "HI": "15", "ND": "38", "UT": "49",
-              "NH": "33", "CO": "08", "VA": "51"}
+              "NH": "33", "CO": "08", "VA": "51", "MD": "24", "NY": "36", "ID": "16"}
 ACS_VARS = {
     "B01003_001E": "population", "B01002_001E": "median_age", "B11001_001E": "households",
     "B25010_001E": "avg_household_size", "B19013_001E": "median_household_income",

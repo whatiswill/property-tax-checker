@@ -1,9 +1,7 @@
 {
- "_how": "Statewide parcel layers to try for the whole-US archive. Run: python archive/archive.py --probe. Working ones move to BIG_LAYERS in archive.py. Dec 11 probe: in BIG_LAYERS: NC, WV, WA, NJ, VT, DE, AR, HI, ND, UT, NH, CO, VA. Not answering or wrong URL (find the right service): IN (500), MT, MD (503), NY, IA, TN and AK (token), KY, PA, RI, ME, NM, NE, SC, GA, MS, WY. Not yet listed: AL, AZ, CA (county only), ID, IL, KS, LA, MI, MO, NV, OK, OR, SD, TX (StratMap refuses).",
+ "_how": "Statewide parcel layers to try for the whole-US archive. Run: python archive/archive.py --probe. Working ones move to BIG_LAYERS in archive.py. Dec 11 probe: in BIG_LAYERS: NC, WV, WA, NJ, VT, DE, AR, HI, ND, UT, NH, CO, VA. Not answering or wrong URL (find the right service): IN (500), MT, MD (503), NY, IA, TN and AK (token), KY, PA, RI, ME, NM, NE, SC, GA, MS, WY. Not yet listed: AL, AZ, CA (county only), ID, IL, KS, LA, MI, MO, NV, OK, OR, SD, TX (StratMap refuses). Added Dec 11 (2nd probe): MD (mdgeodata.md.gov), NY (services6 NYS_Tax_Parcels_Public/1), ID.",
  "IN": "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0",
  "MT": "https://gisservicemt.gov/arcgis/rest/services/MSDI_Framework/Parcels/MapServer/0",
- "MD": "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0",
- "NY": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
  "IA": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/Iowa_Parcels_2017/FeatureServer/0",
  "TN": "https://tnmap.tn.gov/arcgis/rest/services/CADASTRAL/STATEWIDE_PARCELS_WEB_MERCATOR/MapServer/0",
  "KY": "https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_PVA_Parcels_WGS84WM/MapServer/0",
@@ -16,7 +14,5 @@
  "GA": "https://services1.arcgis.com/2iUE8l8JKrP2tygQ/arcgis/rest/services/GA_Parcels/FeatureServer/0",
  "AK": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/AK_Parcels/FeatureServer/0",
  "MS": "https://gis.mississippi.edu/server/rest/services/Cadastral/MS_Parcels/MapServer/0",
- "WY": "https://services.wygisc.org/HostGIS/rest/services/GeoHub/WyomingParcels/MapServer/0",
- "NY0": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/0",
- "ID": "https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Public_Idaho_Parcels_/FeatureServer/0"
+ "WY": "https://services.wygisc.org/HostGIS/rest/services/GeoHub/WyomingParcels/MapServer/0"
 }
