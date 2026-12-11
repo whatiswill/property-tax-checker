@@ -148,9 +148,10 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
             params = {"where": f"{oid} >= {lo} AND {oid} <= {hi}", "outFields": "*",
                       "returnGeometry": "true" if has_geom else "false", "f": "json"}
             if has_geom:
-                params.update({"outSR": 4326, "geometryPrecision": 6})
+                params.update({"outSR": 4326, "geometryPrecision": 6, "maxAllowableOffset": 0.00001})  # ~1 m
             try:
-                data = fp.get_json(url + "/query", params)
+                # two tries, then split: a window that times out twice is usually just too heavy
+                data = fp.get_json(url + "/query", params, tries=2 if hi - lo >= 20 else 4)
                 if data.get("exceededTransferLimit") and hi - lo >= 20:
                     raise OverflowError
             except Exception:
