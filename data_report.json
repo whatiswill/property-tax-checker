@@ -1831,6 +1831,36 @@
   "with_sale": 0.47,
   "with_size": 0.999
  },
+ "grayson-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.16
+  },
+  "homes": 17891,
+  "pay_year": 2026,
+  "rows": 17897,
+  "source": "Grayson Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    17886
+   ],
+   [
+    "Res condo",
+    11
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
  "greene-oh": {
   "filled": {
    "ANUMBER": 1.0,
