@@ -126,18 +126,18 @@ class Recorder:
 
 # ---- downloading a whole map layer -------------------------------------------------------------------------
 
-def layer_windows(url: str, oid: str, page: int) -> list[tuple[int, int]]:
+def layer_windows(url: str, oid: str, page: int, where: str = "1=1") -> list[tuple[int, int]]:
     """Object-id ranges of about `page` records each that together cover the whole layer. Uses the exact id list
     when the server returns all of it; some servers cap that list (Florida's stops at 1,000,000), so then the id
     span from the layer's lowest to highest id is cut into equal windows instead."""
-    count = fp.get_json(url + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count") or 0
+    count = fp.get_json(url + "/query", {"where": where, "returnCountOnly": "true", "f": "json"}).get("count") or 0
     try:
-        ids = sorted(fp.get_json(url + "/query", {"where": "1=1", "returnIdsOnly": "true", "f": "json"}).get("objectIds") or [])
+        ids = sorted(fp.get_json(url + "/query", {"where": where, "returnIdsOnly": "true", "f": "json"}).get("objectIds") or [])
     except Exception:  # noqa: BLE001 - some servers refuse a very long id list
         ids = []
     if ids and len(ids) >= count:
         return [(ids[i], ids[min(i + page, len(ids)) - 1]) for i in range(0, len(ids), page)]
-    stats = fp.get_json(url + "/query", {"where": "1=1", "f": "json", "outStatistics": json.dumps([
+    stats = fp.get_json(url + "/query", {"where": where, "f": "json", "outStatistics": json.dumps([
         {"statisticType": "min", "onStatisticField": oid, "outStatisticFieldName": "lo"},
         {"statisticType": "max", "onStatisticField": oid, "outStatisticFieldName": "hi"}])})
     a = stats["features"][0]["attributes"]
@@ -145,7 +145,7 @@ def layer_windows(url: str, oid: str, page: int) -> list[tuple[int, int]]:
     return [(x, min(x + page - 1, hi)) for x in range(lo, hi + 1, page)]
 
 
-def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
+def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1, where: str = "1=1") -> dict:
     """Every column of every record (one slice of `parts` if split), with the outline in lon/lat, as gzipped
     JSON lines. Returns a summary without any record contents."""
     meta = fp.get_json(url, {"f": "json"})
@@ -153,7 +153,7 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
         (f["name"] for f in meta.get("fields", []) if f.get("type") == "esriFieldTypeOID"), "OBJECTID")
     has_geom = bool(meta.get("geometryType"))
     page = max(100, min(1000, meta.get("maxRecordCount") or 1000))
-    windows = layer_windows(url, oid, page)
+    windows = layer_windows(url, oid, page, where)
     if parts > 1:
         size = -(-len(windows) // parts)
         windows = windows[part * size:(part + 1) * size]
@@ -163,7 +163,7 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
     with gzip.open(dest, "wt", compresslevel=6) as fh:
         while todo:
             lo, hi = todo.pop()
-            params = {"where": f"{oid} >= {lo} AND {oid} <= {hi}", "outFields": "*",
+            params = {"where": f"({where}) AND {oid} >= {lo} AND {oid} <= {hi}", "outFields": "*",
                       "returnGeometry": "true" if has_geom else "false", "f": "json"}
             if has_geom:
                 params.update({"outSR": 4326, "geometryPrecision": 6, "maxAllowableOffset": 0.00001})  # ~1 m
@@ -382,6 +382,12 @@ def reference_group(st: str, work: Path, store: Store, entries: list, table) -> 
     dest.unlink(missing_ok=True)
 
 
+# ---- FEMA flood zones ------------------------------------------------------------------------------------
+# The National Flood Hazard Layer's flood zone areas (zone A/AE/X..., base flood elevation), one state at a time
+# (DFIRM_ID starts with the state's FIPS code). A parcel's _lon/_lat falls in one zone. Public domain (FEMA).
+NFHL_ZONES = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
+
+
 # ---- groups -----------------------------------------------------------------------------------------------
 
 MN_LOCAL = "MN local sources"
@@ -391,6 +397,7 @@ def groups() -> list[str]:
     out = [f"layer {i + 1}/{parts} {st}" for url, (st, parts) in BIG_LAYERS.items() for i in range(parts)]
     out.append(MN_LOCAL)
     out += [f"reference {st}" for st in STATE_FIPS]
+    out += [f"flood {st}" for st in STATE_FIPS]
     out += sorted(n for n in fp.STANDALONE if n not in ("Ramsey", "Goodhue"))
     return out
 
@@ -453,7 +460,14 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
 
     m = re.match(r"layer (\d+)/(\d+) ([A-Z]{2})$", group)
     ref = re.match(r"reference ([A-Z]{2})$", group)
-    if ref:
+    flood = re.match(r"flood ([A-Z]{2})$", group)
+    if flood:
+        st = flood.group(1)
+        dest = work / f"flood-{st}.jsonl.gz"
+        info = dump_layer(NFHL_ZONES, dest, where=f"DFIRM_ID LIKE '{STATE_FIPS[st]}%'")
+        table(f"FEMA flood zones {st}", NFHL_ZONES, dest, "json", info)
+        dest.unlink(missing_ok=True)
+    elif ref:
         reference_group(ref.group(1), work, store, entries, table)
     elif m:
         part, parts, st = int(m.group(1)) - 1, int(m.group(2)), m.group(3)
