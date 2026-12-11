@@ -1,73 +1,295 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AHaysCADWebService&f=json&num=10
-  HaysCADWebService1 | Feature Service | https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/HaysCADWebService1/FeatureServer | bisconsulting
-  HaysCADWebService1_Public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/02e3ae8dad2b4fba9d1927407c322e27/rest/services/HaysCADWebService1/FeatureServer | bisconsulting
+===== https://services2.arcgis.com/oGBvyq0nPROvpcSn/arcgis/rest/services/HidalgoCADWebService/FeatureServer/0
+ name: None | max rows per page: None
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AComalCADWebService&f=json&num=10
-  ComalCADWebService | Feature Service | https://services7.arcgis.com/Yz6eib2o8WvEgWq8/arcgis/rest/services/ComalCADWebService/FeatureServer | bis_comalcad
-  ComalCADWebService_Public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/5d37dc8436c24c70aa3cdcec26923b60/rest/services/ComalCADWebService/FeatureServer | bis_comalcad
+===== https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/BrazoriaCADWebService/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+ rows: 282887
+  columns: prop_id_text | created_date | last_edited_date | prop_id | owner_tax_yr | file_as_name | legal_acreage | hood_cd | school | city | county | next_appraisal_dt | legal_desc | legal_desc2 | legal_desc3 | tract_or_lot | abs_subdv_cd | land_val | imprv_val | market | block | map_id | geo_id | situs_num | situs_street_prefx | situs_street | situs_street_sufix | situs_city | situs_state | situs_zip | addr_line1 | addr_line2 | addr_line3 | addr_city | addr_state | zip | Deed_Seq | Deed_Date | Volume | Page | Number | ObjectID_1 | Shape__Area | Shape__Length
+  row: {"prop_id_text": "726143", "created_date": null, "last_edited_date": null, "prop_id": 726143, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": null, "school": "SAL  ", "city": "CMV  ", "county": "GBC  ", "next_appraisal_dt": null, "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": "26", "abs_subdv_cd": "(hidden)", "land_val": 88610, "imprv_val": 0, "market": 88610, "block": "1", "map_id": null, "geo_id": "6574-7101-026", "situs_num": "6423", "situs_street_prefx": null, "situs_street": "KING RANCH", "situs_street_sufix": null, "situs_city": "MANVEL", "situs_state": "TX", "situs_zip": "77578", "addr_line1": null, "addr_line2": "3200 SOUTHWEST FWY STE 2800", "addr_line3": "", "addr_city": "HOUSTON", "addr_state": "TX", "zip": "77027", "Deed_Seq": 0, "Deed_Date": "07/30/2026", "Volume": "2026                ", "Page": "043761              ", "Number": null, "ObjectID_1": 5001, "Shape__Area": 7685.109375, "Shape__Length": 380.01229671667863}
+  row: {"prop_id_text": "726142", "created_date": null, "last_edited_date": null, "prop_id": 726142, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": null, "school": "SAL  ", "city": "CMV  ", "county": "GBC  ", "next_appraisal_dt": null, "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": "25", "abs_subdv_cd": "(hidden)", "land_val": 88610, "imprv_val": 0, "market": 88610, "block": "1", "map_id": null, "geo_id": "6574-7101-025", "situs_num": "6419", "situs_street_prefx": null, "situs_street": "KING RANCH", "situs_street_sufix": null, "situs_city": "MANVEL", "situs_state": "TX", "situs_zip": "77578", "addr_line1": null, "addr_line2": "3200 SOUTHWEST FWY STE 2800", "addr_line3": "", "addr_city": "HOUSTON", "addr_state": "TX", "zip": "77027", "Deed_Seq": 0, "Deed_Date": "04/20/2026", "Volume": "2026                ", "Page": "018559              ", "Number": null, "ObjectID_1": 5002, "Shape__Area": 8090.91796875, "Shape__Length": 385.64256471146683}
 
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ALubbockCADWebService&f=json&num=10
-  LubbockCADWebService | Map Service | https://gis.lubbockcad.org/arcgis/rest/services/LubbockCADWebService/MapServer | bisconsulting
+===== https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/HaysCADWebService1/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+ rows: 123966
+  columns: prop_id_text | prop_id | owner_tax_yr | file_as_name | legal_acreage | hood_cd | school | city | county | next_appraisal_dt | legal_desc | legal_desc2 | legal_desc3 | tract_or_lot | abs_subdv_cd | land_val | imprv_val | market | block | map_id | geo_id | situs_num | situs_street_prefx | situs_street | situs_street_sufix | situs_city | situs_state | situs_zip | addr_line1 | addr_line2 | addr_line3 | addr_city | addr_state | zip | Deed_Seq | Deed_Date | Volume | Page | Number | ObjectID_1 | Shape__Area | Shape__Length
+  row: {"prop_id_text": "122792", "prop_id": 122792, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": "GARL", "school": "SHA", "city": "BUDA", "county": null, "next_appraisal_dt": null, "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": null, "abs_subdv_cd": "(hidden)", "land_val": 99120, "imprv_val": 343650, "market": 426580, "block": null, "map_id": "R122792", "geo_id": "11-3126-000S-07200-2", "situs_num": "195", "situs_street_prefx": null, "situs_street": "HARTUNG", "situs_street_sufix": "CV", "situs_city": "BUDA", "situs_state": "TX", "situs_zip": "78610", "addr_line1": "195 HARTUNG CV ", "addr_line2": null, "addr_line3": null, "addr_city": "BUDA", "addr_state": "TX", "zip": "78610-5085", "Deed_Seq": 0, "Deed_Date": "06/03/2022", "Volume": null, "Page": null, "Number": "22027931", "ObjectID_1": 5001, "Shape__Area": 13743.63671875, "Shape__Length": 482.4431967446973}
+  row: {"prop_id_text": "122781", "prop_id": 122781, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": "GARL", "school": "SHA", "city": "BUDA", "county": null, "next_appraisal_dt": null, "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": null, "abs_subdv_cd": "(hidden)", "land_val": 99120, "imprv_val": 375565, "market": 479480, "block": null, "map_id": "R122781", "geo_id": "11-3126-000S-06100-2", "situs_num": "150", "situs_street_prefx": null, "situs_street": "CRIZER", "situs_street_sufix": "CT", "situs_city": "BUDA", "situs_state": "TX", "situs_zip": "78610", "addr_line1": "150 CRIZER CT ", "addr_line2": null, "addr_line3": null, "addr_city": "BUDA", "addr_state": "TX", "zip": "78610-5084", "Deed_Seq": 0, "Deed_Date": "04/01/2020", "Volume": null, "Page": null, "Number": "20012844", "ObjectID_1": 5002, "Shape__Area": 15069.990234375, "Shape__Length": 506.7962090107969}
 
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AGuadalupeCADWebService&f=json&num=10
-  GuadalupeCADWebService | Feature Service | https://services9.arcgis.com/1l4hbpt78hjlsIcl/arcgis/rest/services/GuadalupeCADWebService/FeatureServer | bis_guadalupecad
-  GuadalupeCADWebService_Public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/4a5a0e55fa144e5e966a7a937c925aca/rest/services/GuadalupeCADWebService/FeatureServer | bis_guadalupecad
+===== https://services.arcgis.com/79g1H99xInKSRRK3/arcgis/rest/services/ParkerCADWebService/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+ rows: 102817
+  columns: prop_id_text | created_date | last_edited_date | prop_id | owner_tax_yr | file_as_name | legal_acreage | hood_cd | school | city | county | next_appraisal_dt | legal_desc | legal_desc2 | legal_desc3 | tract_or_lot | abs_subdv_cd | land_val | imprv_val | market | Block | map_id | geo_id | situs_num | situs_street_prefx | situs_street | situs_street_sufix | situs_city | situs_state | situs_zip | addr_line1 | addr_line2 | addr_line3 | addr_city | addr_state | zip | Deed_Seq | Deed_Date | Volume | Page | Number | ObjectID_1 | CreationDate | Creator | EditDate | Editor | Shape__Area | Shape__Length
+  row: {"prop_id_text": "21028.003.000.00", "created_date": "2024-06-20 00:00:00.00000", "last_edited_date": "2025-08-07 16:24:51.00000", "prop_id": 49660, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": null, "school": "WE", "city": null, "county": "PAR", "next_appraisal_dt": "Jan  1 1900 12:00AM", "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": "", "abs_subdv_cd": "(hidden)", "land_val": 5000, "imprv_val": 252230, "market": 257230, "Block": "", "map_id": "R000049660", "geo_id": "21028.003.000.00", "situs_num": "8130", "situs_street_prefx": "", "situs_street": "GRANBURY HWY", "situs_street_sufix": "", "situs_city": "", "situs_state": "TX", "situs_zip": "", "addr_line1": null, "addr_line2": null, "addr_line3": null, "addr_city": null, "addr_state": null, "zip": null, "Deed_Seq": null, "Deed_Date": "07/01/2020", "Volume": "", "Page": "", "Number": "202019517", "ObjectID_1": 5001, "CreationDate": 1797015401393, "Creator": "bis_parkercad", "EditDate": 1797015401393, "Editor": "bis_parkercad", "Shape__Area": 899028.349609375, "Shape__Length": 4031.800146245316}
+  row: {"prop_id_text": "20744.002.001.00", "created_date": "2024-06-20 00:00:00.00000", "last_edited_date": "2025-08-07 16:24:51.00000", "prop_id": 44786, "owner_tax_yr": "(hidden)", "file_as_name": "(hidden)", "legal_acreage": "(hidden)", "hood_cd": null, "school": "WE", "city": null, "county": "PAR", "next_appraisal_dt": "Jan  1 1900 12:00AM", "legal_desc": "(hidden)", "legal_desc2": "(hidden)", "legal_desc3": "(hidden)", "tract_or_lot": "", "abs_subdv_cd": "(hidden)", "land_val": 0, "imprv_val": 0, "market": 527760, "Block": "", "map_id": "R000044786", "geo_id": "20744.002.001.00", "situs_num": "1300", "situs_street_prefx": "", "situs_street": "ZION HILL LP", "situs_street_sufix": "", "situs_city": "", "situs_state": "TX", "situs_zip": "", "addr_line1": "617 N RETTA ST", "addr_line2": "", "addr_line3": "", "addr_city": "FORT WORTH", "addr_state": "TX", "zip": "76111-4110", "Deed_Seq": null, "Deed_Date": "02/22/2015", "Volume": "", "Page": "", "Number": "201515284", "ObjectID_1": 5002, "CreationDate": 1797015401393, "Creator": "bis_parkercad", "EditDate": 1797015401393, "Editor": "bis_parkercad", "Shape__Area": 926415.8046875, "Shape__Length": 3898.8657327322157}
 
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AWichitaCADWebService&f=json&num=10
+===== https://brazoriacad.org/?p=6276
+ status 200 text/html; charset=UTF-8 None
+  page: Public GIS and Property Data Downloads &#8211; The Brazoria Central Appraisal District
+  link: https://brazoriacad.org | 
+  link: https://brazoriacad.org/ | Home
+  link: https://brazoriacad.org/keeping-you-current/ | Keeping You Current
+  link: https://brazoriacad.org/general-questions/ | General Questions
+  link: https://brazoriacad.org/2023-community-housing-development-organization-property-capitalization-rate/ | 2026 Community HousingÂ Development OrganizationÂ Property Capitalization RateÂ
+  link: https://brazoriacad.org/property-tax-videos/ | Videos
+  link: https://brazoriacad.org/reports/ | Reports
+  link: https://brazoriacad.org/property-owner-rights/ | Your Rights
+  link: https://brazoriacad.org/property-assistance/ | Property Assistance
+  link: https://brazoriacad.org/property-tax-forms/ | Property Tax Forms
+  link: https://brazoriacad.org/residential-property/ | Residential
+  link: https://brazoriacad.org/residence-homestead-exemptions/ | Exemptions
+  link: https://brazoriacad.org/exemptions-for-disabled-veterans/ | Exemptions for Disabled Veterans
+  link: https://brazoriacad.org/property-tax-exemption-forms/ | Residential Property Forms
+  link: https://brazoriacad.org/property-owner-contact-information-form/ | Update Your Information (Personal Property)
+  link: https://brazoriacad.org/industrial-mineral-pipeline-and-utility-properties/ | Industrial, Mineral, Pipeline and Utility Properties
+  link: https://brazoriacad.org/mapping-department/ | Mapping Department
+  link: https://brazoriacad.org/property-account-tract-creation-schedule/ | Property Account Creation Schedule
+  link: https://brazoriacad.org/public-gis-and-property-data-downloads/ | Tax Roll and GIS Downloads
+  link: https://brazoriacad.org/mobile-homes/ | Mobile Homes
+  link: https://brazoriacad.org/special-valuation/ | Agriculture
+  link: https://www.brazoriacountytx.gov/departments/tax-office | Tax Collection
+  link: https://brazoriacad.org/historical-tax-rates/ | Historical Tax Rates
+  link: https://brazoriacad.org/related-links/ | Related Links
+  link: https://brazoriacad.org/taxing-entities-jurisdictions/ | Taxing Entities/Jurisdictions
+  link: https://brazoriacad.org/2026-tax-rates-3/ | 2026 Tax Rates
+  link: https://brazoriacad.org/tax-assessor-collectors-ofbrazoria-county-taxing-jurisdictions/ | Tax Assessor-Collectors of Brazoria County Taxing Jurisdictions
+  link: https://brazoriacad.org/college-district-information/ | Brazoria County College DistrictÂ Information
+  link: https://brazoriacad.org/drainage-district-information/ | Brazoria County Drainage DistrictÂ Information
+  link: https://brazoriacad.org/hospital-district-information/ | Brazoria County Hospital DistrictÂ Information
+  link: https://brazoriacad.org/municipal-utility-districts-of-brazoria-county/ | Municipal Utility Districts of Brazoria County
+  link: https://brazoriacad.org/school-district-information/ | Brazoria County School DistrictÂ Information
+  link: https://brazoriacad.org/surrounding-appraisal-district-information/ | Brazoria County Surrounding Appraisal DistrictÂ Information
+  link: https://brazoriacad.org/agencies/ | Agencies
+  link: https://brazoriacad.org/local-agency-information/ | Local AgencyÂ Information
+  link: https://brazoriacad.org/state-agency-information/ | State AgencyÂ Information
+  link: https://brazoriacad.org/federal-agency-information/ | Federal Agency Information
+  link: https://brazoriacad.org/related-associations-information/ | Related Associations Information
+  link: https://brazoriacad.org/?page_id=8663 | Protest Forms
+  link: https://brazoriacad.org/agent-protest-submissions/ | Agent Protest Submissions
+  link: https://form.platoforms.com/frwc5btub9u | Agent Removal Form
+  link: https://form.platoforms.com/frev1ve3aiu | Personal Property Rendition
+  link: https://form.platoforms.com/fro39q6i134/ | Real Property Rendition
+  link: https://form.platoforms.com/frznscfc8b3 | Agriculture 1-d-1 Application
+  link: https://form.platoforms.com/frig3y7ae1t/ | Change of Use
+  link: https://app.qpointsurvey.com/s/pmlhakt5i6iqxnu9 | Ag Productivity Questionnaire
+  link: https://brazoriacad.org/faqs/ | FAQs
+  link: https://taxpayer.justappraised.com/brazoriacadtx | Homestead &#8211; English
+  link: https://form.platoforms.com/frfeq151b1h/ | Freeport Exemption
+  link: https://form.platoforms.com/fry6t1ex2d4/ | Disabled Veteran Application
+  link: https://form.platoforms.com/frqwrxkyq9a/ | Combine/Split Requests
+  link: https://form.platoforms.com/frbcwd64ckn/ | Email Update
+  link: https://brazoria.countytaxrates.com/tax | TNT Property Search
+  link: https://portal.brazoriacad.org/ | Online Portal
+  link: https://agentappeals.brazoriacad.org/ | Agent Protest
+  link: https://eprotest.brazoriacad.org | Online Protest
+  link: https://brazoriacad.org/eprotest-help-page/ | Portal Help Page
+  link: https://brazoriacad.org/appraisal-review-board-meeting-information/ | Appraisal Review Board (ARB) Meetings
+  link: https://brazoriacad.org/administration/ | Administration
+  link: https://brazoriacad.org/2024-public-notices-for-board-of-director-meetings/ | 2026 Public Notices and Minutes for Board of Director Meetings
+  link: https://brazoriacad.org/2026-board-of-directors-election-information/ | 2026 Board of Directors Election Information
+  link: https://brazoriacad.org/board-of-director-meetings-historical/ | Historical Public Notices and Minutes for Board of Director Meetings
+  link: https://brazoriacad.org/taxpayer-liaison/ | Taxpayer Liaison OfficerÂ â Chris Lindelof â 2018
+  link: https://brazoriacad.org/agricultural-advisory-board/ | 2026 Agricultural Advisory BoardÂ of the Brazoria Central Appraisal District
+  link: https://brazoriacad.org/the-2026-brazoria-county-appraisal-review-board-arb/ | The 2026 Brazoria CentralÂ Appraisal Review Board (ARB)
+  link: https://brazoriacad.org/historical-public-notices-forappraisal-review-board-arb-meetings/ | Historical Public Notices forAppraisal Review Board (ARB) Meetings
+  link: https://brazoriacad.org/contact-us/ | Contact Us
+  link: https://brazoriacad.org/employment-opportunities/ | Employment Opportunities
+  link: https://brazoriacad.org/brazoria-county-appraisal-district-audit/ | Brazoria Central Appraisal District Audits
+  link: https://brazoriacad.org/2023-holidays/ | 2026 Holiday Schedule
+  link: https://brazoriacad.org/our-mission/ | Our Mission
+  link: https://esearch.brazoriacad.org/ | 
+  link: https://gis.bisclient.com/brazoriacad/ | 
+  link: mailto:mowens@brazoriacad.org | mowens@brazoriacad.org
+  link: https://u.pcloud.link/publink/show?code=XZoaOV7ZDXfv8FJbc6zmTrGFHd9XPHC8gWgk | ABSTRACTS
+  link: https://u.pcloud.link/publink/show?code=XZPwqyVZkmCYQhKlz1hRfyI17bOM20uPuO2y | ROADS
+  link: https://u.pcloud.link/publink/show?code=XZECqyVZ88sk3WeCksuXuJl3zkXfu5HCa500 | BLOCKS
+  link: https://u.pcloud.link/publink/show?code=XZz4UV7Zg3Qq265V9qyAiLPFObDeo0hijgaX | SCHOOL DISTRICTS
+  link: https://u.pcloud.link/publink/show?code=kZrFUV7ZCCc7Bsh5gh7qLtoCygRNeV9dKvty | CITY LIMITS
+  link: https://u.pcloud.link/publink/show?code=XZAwqyVZ8mH3jHJWJT0G4KHTc3P4S0TYMegy | SUBDIVISIONS
+  link: https://u.pcloud.link/publink/show?code=XZuUKM7ZdctetXxDtsSeDeHfndyuf47ENPSX | COLLEGE DISTRICTS
+  link: https://u.pcloud.link/publink/show?code=kZ98UV7ZRQvH5faEWCS2iXWmnSP3fbPaFfsk | IMPROVEMENT FTPRTS
+  link: https://u.pcloud.link/publink/show?code=kZ7IKM7ZCfSEnMeC1BJ72w0LIlktjRwUJzX7 | COUNTY LINE
+  link: https://u.pcloud.link/publink/show?code=XZU8UV7ZK25ADL8Rl0f8tU7eKJ4OKVDVGBwX | WATER
+  link: https://u.pcloud.link/publink/show?code=XZcz70kZdJeD5YQymumVYfTc9fRCPzlWyfNk | DRAINAGE DIST
+  link: https://u.pcloud.link/publink/show?code=XZ8QUV7ZPjdKwVmjHBScBV5kyie6kf0jMub7 | MUD LAYER
+  link: https://u.pcloud.link/publink/show?code=kZkHUV7ZSpclHXjSyaQeF6GnjPvBmzpK78GV | EMERGENCY MGMT DISTS
+  link: https://u.pcloud.link/publink/show?code=XZDQUV7ZI5GOfXJMxMzVKVjDgsWUwp8GGbXk | DIVISIONS
+  link: https://u.pcloud.link/publink/show?code=XZp0TDVZYCASbkIK68ftyuCIxYkmPuA0Tz77 | HOSPITAL DISTS
+  link: https://u.pcloud.link/publink/show?code=XZTwqyVZYPFR80nTjHk91QY8jX97XmDAxv87 | NAVIGATION DISTS
+  link: https://u.pcloud.link/publink/show?code=kZoNOV7ZOPpNSuilWqzXtn2DVMVYTuQWx1tV | PARCELS
+  link: https://u.pcloud.link/publink/show?code=XZozEI5Z1PGl0VyK0YktEOohtankuS3KPWYV | 2026 Preliminary (Real, Mobile Home, &amp; Minerals)
+  link: https://brazoriacad.org/wp-content/uploads/2026/05/2026-PRELIM-TOTALS-TIRZ.zip | 2026 Preliminary Totals TIRZ
+  link: https://u.pcloud.link/publink/show?code=kZYMUV7ZD6GgiyP3moR0gLKHGc1l5Qd0c9xV | 2026 Certified Roll Data
+  link: https://u.pcloud.link/publink/show?code=kZ7TUV7ZBuXG17Vks7VzWAqrBodUFXWz2jx7 | Tax Roll Supplements (All Years)
+  link: https://brazoriacad.org/wp-content/uploads/2026/05/Notices-05.26.2026.xlsx | 2026 Notice Date
+  link: https://brazoriacad.org/wp-content/uploads/2026/11/ProTax_November_2026.zip | ProTax Export
+  link: https://brazoriacad.org/wp-content/uploads/2026/04/Property-use-04162026.xlsx | Property Use
+  link: https://u.pcloud.link/publink/show?code=kZBTUV7ZwUX5wspLmiLjLgFsMP7FQHTsmYX7 | Historic Years 1998-2021
+  link: http://www.esri.com/ | http://www.esri.com
+  link: https://www.qgis.org/en/site/forusers/download.html | https://www.qgis.org/en/site/forusers/download.htmlâ&nbsp;
+  link: https://www.whiteboxgeo.com/ | Whitebox Geospatial
+  link: https://saga-gis.sourceforge.io/en/index.html | The System for Automated Geoscientific Analyses (SAGA)
+  link: https://www.google.com/maps/place/Appraisal+District,+500+N+Chenango+St,+Angleton,+TX+77515/@29.1688866,-95.4329898,17z/data=!3m1!4b1!4m6!3m5!1s0x86405da9fe5a7c7f:0x86a5c2ec5959c184!8m2!3d29.1688866!4 | 500 N Chenango St Angleton TX 77515-4650
+  link: mailto:help@brazoriacad.org | help@brazoriacad.org*
+  link: https://brazoriacad.org/privacy-policy/ | Privacy Policy
+  link: https://brazoriacad.org/blog/ | Blog
+  link: https://brazoriacad.org/news-releases/ | News Releases Page
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/news_release_april_13th_2023-1.pdf | News Release PDF
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/homestead_cap.pdf | Residential Homestead &#8220;Cap&#8221;
+  link: https://brazoriacad.org/wp-content/uploads/2024/05/50-114.pdf | Residential Homestead Application
+  link: https://brazoriacad.org/wp-content/uploads/2024/05/50-135.pdf | Disabled Veteran&#8217;s Application
+  link: https://comptroller.texas.gov/forms/50-144.pdf | Bus. Personal Property Rendition
+  link: https://u.pcloud.link/publink/show?code=kZkASw7Zb8hiBUA451F8VyHJdWLQXQi8y5Lk | Type Codes and Appraiser Codes
+  link: https://tpwd.texas.gov/landwater/land/private/agricultural_land/ | Wildlife Management
+  link: https://brazoriacad.org/business-personal-property/ | Business Personal Property
+  link: https://brazoriacad.org/commercial-property/ | Commercial
+  link: https://comptroller.texas.gov/taxes/property-tax/video/homeowner-protest-ce/story.html | Present Your ARB CaseÂ (Homeowner)
+  link: https://comptroller.texas.gov/taxes/property-tax/video/business-protest-ce/story.html | Present Your ARB Case (Business)
+  link: https://comptroller.texas.gov/taxes/property-tax/video//2015-arbitration-videos/binding-arbitration-case/presentation.html | Binding Arbitration
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-1425.pdf | Property Tax Basics
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-1425s.pdf | Property Tax Basics (Spanish)
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-295.pdf | Property Tax Remedies
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-295s.pdf | Property Tax Remedies (Spanish)
+  link: https://comptroller.texas.gov/taxes/property-tax/protests/index.php | Protests and Appeals
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/heirproperty-1.pdf | âInherited Property Brochure
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/heirproperty_s.pdf | Inherited Property Brochure (sp)
+  link: https://brazoriacad.org/take-our-surveys/ | Surveys
+  link: https://propaccess.trueautomation.com/mapSearch/?cid=51 | Link To Property Map
+  link: https://brazoriacad.org/wp-content/uploads/2024/02/how_to_access_the_interactive_map_and_use_the_mapping_tools1.pdf | How-to guide for our Interactive Map
+  link: https://bisconsultants.com | 
 
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AMcLennanCADWebService&f=json&num=10
+===== https://www.angelinacad.org/
+ status 200 text/html; charset=UTF-8 None
+  page: Angelina County Appraisal District | Property Appraisals in Lufkin, Texas
+  link: https://www.angelinacad.org/ | Angelina County Appraisal District Angelina CAD Â· Lufkin, Texas
+  link: tel:+19366348456 | (936) 634-8456
+  link: https://esearch.angelinacad.org/ | Property search
+  link: https://www.angelinacad.org/news | News
+  link: https://www.angelinacad.org/forms | Forms &amp; Information
+  link: https://www.angelinacad.org/open-records | Open Records
+  link: https://www.angelinacad.org/policies | Policies
+  link: https://www.angelinacad.org/site/links | Resource Links
+  link: https://www.angelinacad.org/contact | Contact
+  link: https://eprotest.angelinacad.org/ | File a protest online Appeal your appraised value or check on a protest online. 
+  link: https://www.angelinacad.org/news/notice_of_regular_meeting_of_the_angelina_county_board_of_directors | Notice of Regular Meeting of the Angelina County Board of Directors
+  link: https://www.angelinacad.org/news/angelina_county_appraisal_district_board_of_directors_meeting | Notice of a Public Meeting for 2027 Budget and Reappraisal Plan and Impact State
+  link: https://www.angelinacad.org/news/notice_of_estimated_taxes | Notice of Estimated Taxes
+  link: https://www.angelinacad.org/news/order_of_general_election | Order of General Election
+  link: https://www.angelinacad.org/news/new_property_search_website | New Online Appeals/Protest and Property Search Websites
+  link: https://www.angelinacad.org/media/USPAP_Mass_Appraisal_Report_2026.pdf | 2026 Mass Appraisal Report PDF 4.1 MB Â· Updated Nov 19, 2026
+  link: https://www.angelinacad.org/media/Annual_Report_2026_IAAO.pdf | 2026 Annual Report PDF 307 KB Â· Updated Nov 19, 2026
+  link: https://www.angelinacad.org/media-records/2026_Tax_Rates_Per_Entity.pdf | 2026 Tax Rates Per Entity PDF 78 KB Â· Updated Nov 17, 2026
+  link: https://www.angelinacad.org/media/Address_Change_Form_2026b.pdf | Address Change Form PDF 94 KB Â· Updated Nov 4, 2026
+  link: https://www.angelinacad.org/media/2027-2028_Reappraisal_Plan.pdf | 2027-2028 Reappraisal Plan PDF 2.3 MB Â· Updated Oct 20, 2026
+  link: https://www.angelinacad.org/media/2026_Certified_Totals_ALL.zip | 2026 Certified Totals - ALL ZIP 1.6 MB Â· Updated Oct 1, 2026
+  link: https://comptroller.texas.gov/taxes/property-tax/bill-of-rights.php | about your rights
+  link: https://www.angelinacounty.net | Angelina County
+  link: https://www.angelina.edu | Angelina College
+  link: https://www.centralisd.com | Central ISD
+  link: https://www.dibollisd.com | Diboll ISD
+  link: https://www.hudsonisd.org | Hudson I.S.D.
+  link: https://www.huntingtonisd.com | Huntington ISD
+  link: https://www.lufkinisd.org | Lufkin ISD
+  link: https://www.zavallaisd.org | Zavalla ISD
+  link: https://www.cityofdiboll.com | City of Diboll
+  link: https://hudsontx.com | City of Hudson
+  link: https://www.cityofhuntington.org | City of Huntington
+  link: https://www.cityoflufkin.com | City of Lufkin
+  link: https://www.cityofzavalla.com | City of Zavalla
+  link: https://www.acfwater.org | Angelina County Fresh Water Supply District #1
+  link: https://www.angelinacad.org/search | Search
 
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AHidalgoCADWebService&f=json&num=10
-  HidalgoCADWebService | Feature Service | https://services2.arcgis.com/oGBvyq0nPROvpcSn/arcgis/rest/services/HidalgoCADWebService/FeatureServer | hcad_admin
+===== https://www.coryellcad.org/
+ status 200 text/html; charset=UTF-8 None
+  page: Coryell CAD &#8211; Official Site
+  link: https://coryellcad.org | 
+  link: https://coryellcad.org/ | Home
+  link: https://coryellcad.org/calendar/ | Calendar
+  link: https://coryellcad.org/commonly-used-forms/ | Forms
+  link: https://coryellcad.org/frequently-asked-questions/ | FAQ
+  link: https://coryellcad.org/arb-panel-members/ | Appraisal Review Board
+  link: https://coryellcad.org/arb-faq/ | ARB FAQ
+  link: https://coryellcad.org/wp-content/uploads/2022/05/Coryell-ARB-2022-Adopted-Procedures.pdf | ARB Hearing Procedures
+  link: https://coryellcad.org/arb-agendas/ | ARB Agendas
+  link: https://coryellcad.org/board-members/ | Board of Directors
+  link: //srv/htdocs/wp-content/uploads/2018/08/Complaint-Procedures-from-Coryell-CAD-Board-Policy.pdf | Complaint Procedures
+  link: https://coryellcad.org/bod-meetings/ | BOD Meetings
+  link: https://coryellcad.org/staff-members/ | Staff Members
+  link: https://coryellcad.org/wp-content/uploads/2024/02/Taxpayer-Liaison-Officer-1.pdf | Taxpayer Liaison Officer
+  link: https://coryellcad.org/wp-content/uploads/2021/12/County-Holidays-2022.pdf | Holiday Schedule 2022
+  link: https://coryellcad.org/wp-content/uploads/2022/11/2023-County-Holidays.pdf | Holiday Schedule 2023
+  link: https://coryellcad.org/employment/ | Employment
+  link: https://coryellcad.org/wp-content/uploads/2021/06/Ag-Wildlife-Procedures-Manual-2021.pdf | Ag Manual
+  link: https://coryellcad.org/wp-content/uploads/2018/08/Basics-of-Appraising-Property.pdf | Basics of Appraising Property
+  link: https://coryellcad.org/wp-content/uploads/2023/01/2023-BPP-Depreciation-Schedule.pdf | BPP Depcreciation Schedule
+  link: https://coryellcad.org/budgets-reports-plans/ | Budgets, Reports &#038; Plans
+  link: https://msc.fema.gov/portal/search | Fema Flood Map
+  link: https://coryellcad.org/low-income-housing-cap-rate/ | Low Income Housing Cap Rate
+  link: https://comptroller.texas.gov/taxes/property-tax/docs/96-1740.pdf | Property Tax Exemptions
+  link: https://coryellcad.org/appraisal-entity-information/ | Entity Information
+  link: https://coryellcad.org/data-portal/ | Data Portal
+  link: https://coryellcad.org/historical-appraisal-rolls/ | Historical Appraisal Rolls
+  link: https://coryellcad.org/links/ | Links
+  link: https://coryellcad.org/contact-us-2/ | Office Info &#038; Location
+  link: https://coryellcad.org/customer-service-survey/ | Customer Service Survey
+  link: https://coryellcad.org/wp-content/uploads/2021/08/Open-Records-Request.pdf | Open Records Request
+  link: https://coryellcad.org/wp-content/uploads/2022/08/Exemption-Removal.pdf | Exemption Removal Request Form
+  link: //srv/htdocs/wp-content/uploads/2018/08/NEW-ADDRESS-CHANGE-FORM.pdf | Mailing Address Change Request Form
+  link: https://coryellcad.org/wp-content/uploads/2022/10/Combination-Form.pdf | Combination Form
+  link: https://coryell.propertytaxportal.com/ | Request for Electronic Notifications
+  link: https://esearch.coryellcad.org/ | Property Search
+  link: https://gis.bisclient.com/coryellcad/ | Interactive Map
+  link: https://eprotest.coryellcad.org/ | Online Protest
+  link: https://forms.coryellcad.org/ | Online Forms
+  link: https://portal.coryellcad.org/ | ONLINE PROTEST
+  link: https://coryellcad.org/wp-content/uploads/2023/02/Complaint-Procedures-from-Coryell-CAD-Board-Policy-1.pdf | Complaint Procedures
+  link: https://coryellcad.org/wp-content/uploads/2024/03/Taxpayer-Liaison-Officer.pdf | Taxpayer Liaison Officer
+  link: https://coryellcad.org/wp-content/uploads/2026/12/2027-HOLIDAY-SCHEDULE.pdf | Holiday Schedule 2027
+  link: https://coryellcad.org/wp-content/uploads/2025/05/Ag-Wildlife-Procedures-Manual-2025.pdf | Ag Manual
+  link: https://coryellcad.org/business-personal-property/ | Business Personal Property
+  link: https://coryellcad.org/wp-content/uploads/2026/01/2026-BPP-Depreciation-Schedule.pdf | BPP Depcreciation Schedule
+  link: https://coryellcad.org/truth-in-taxation-information/ | Truth in Taxation Information
+  link: https://coryellcad.org/wp-content/uploads/2026/10/Open-Record-Request-new.pdf | Open Records Request
+  link: https://coryellcad.org/wp-content/uploads/2024/12/Exemption-Removal.pdf | Exemption Removal Request Form
+  link: https://coryellcad.org/wp-content/uploads/2024/11/Address-Change-Form.pdf | Mailing Address Change Request Form
+  link: https://coryellcad.org/wp-content/uploads/2025/04/Combination-Form.pdf | Combination Form
+  link: https://coryellcad.org/request-for-electronic-communication/ | Request for Electronic Communication
+  link: https://coryellcad.org/our-offices-will-be-closed-at-noon-on-november-25th/ | Our offices will be closed at 11AM on December 17th.
+  link: https://coryellcad.org/appraisers-are-in-the-field-you-may-see-appraisers-in-your-area-now-through-january/ | Appraisers are in the field! You may see Appraisers in your area now through Jan
+  link: https://coryellcad.org/the-office-will-be-closed-11-23-and-11-24-2023-for-thanksgiving/ | Our offices will be closed from Noon on December 23rd through the 25th in observ
+  link: https://coryellcad.org/there-is-no-fee-to-file-a-homestead/ | There is NO fee to file a Homestead
+  link: https://coryellcad.org/sales-survey-3/ | VIEW SURVEY
+  link: https://coryellcad.org/videos/ | VIEW VIDEOS
+  link: https://coryellcad.org/category/news/ | VIEW NEWS
+  link: https://coryellcad.org/how-to-protest-online/ | How to Protest Online
+  link: https://coryellcad.org/exemptions-2/ | Exemptions
+  link: https://coryellcad.org/wp-content/uploads/2021/01/Heir-Property-Information.pdf | Heir Property
+  link: https://coryellcad.org/wp-content/uploads/2023/02/Complaint-Procedures-from-Coryell-CAD-Board-Policy.pdf | VIEW NOW
+  link: https://coryellcad.org/wp-content/uploads/2026/07/general-elections.pdf | Click Here for Ballot and Voting Information
+  link: http://coryellcountytax.com/ | coryellcountytax.com
+  link: https://coryell.countytaxrates.com/tax | coryell.countytaxrates.com
+  link: https://coryellcad.org/wp-content/uploads/2026/07/ESTIMATED-TAXES.pdf | Notice of Estimated Taxes
+  link: http://coryellcountyclerk.com | coryellcountyclerk.com
+  link: mailto:info@coryellcad.org | info@coryellcad.org
+  link: http://comptroller.texas.gov/propertytax/references/directory/cad/ | Appraisal District Offices
+  link: http://taad.org/ | Texas Association of Appraisal Districts
+  link: http://www.county.org/Pages/default.aspx | Texas Association of Counties
+  link: http://comptroller.texas.gov/ | Texas Comptroller of Public Accounts
+  link: http://www.capitol.state.tx.us/ | Texas Legislature
+  link: http://www.taao.org/ | Texas Association of Assessing Officers
+  link: https://tpwd.texas.gov/ | Texas Parks &amp; Wildlife
+  link: https://www.tdlr.texas.gov/ | Texas Department of Licensing &amp; Regulation
+  link: https://www.recenter.tamu.edu/ | Texas A&amp;M Real Estate CenterÂ
+  link: https://www.iaao.org/ | International Association of Assessing Officers
+  link: https://statutes.capitol.texas.gov/ | Texas Constitution
+  link: https://www.coryellcountytax.com/ | Coryell County Tax Office
+  link: https://coryellcountytx.gov/ | Coryell County
+  link: https://coryell.countytaxrates.com/ | Coryell County Truth-In-Taxation
+  link: https://bisconsultants.com | 
+  link: https://bisconsultants.com/ | Â© Copyright Coryell Central Appraisal District â Official Site - Web Design B
 
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AMidlandCADWebService&f=json&num=10
-  MidlandCADWebService | Feature Service | https://services5.arcgis.com/1pOc2HE5GDuzMESK/arcgis/rest/services/MidlandCADWebService/FeatureServer | bis_midlandcad
-  MidlandCADWebService_Public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/8339294169c14381bcdf05ad8b4d63cc/rest/services/MidlandCADWebService/FeatureServer | bis_midlandcad
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ARandallCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3APotterCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AWebbCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AVictoriaCADWebService&f=json&num=10
-  VictoriaCADWebService | Feature Service | https://services6.arcgis.com/TFRbpkUZXMMkfhmY/arcgis/rest/services/VictoriaCADWebService/FeatureServer | BIS_VICTORIACAD
-  VictoriaCADWebService_public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/e65d43a56b124077a7a6eb19ef464e1b/rest/services/VictoriaCADWebService/FeatureServer | BIS_VICTORIACAD
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ASmithCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AMontgomeryCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ADentonCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ABexarCADWebService&f=json&num=10
-  BexarCADWebService | Map Service | https://maps.bcad.org/arcgis/rest/services/PAMapSearch/MapServer | bis_bexarcad
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AEllisCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AParkerCADWebService&f=json&num=10
-  ParkerCADWebService | Feature Service | https://services.arcgis.com/79g1H99xInKSRRK3/arcgis/rest/services/ParkerCADWebService/FeatureServer | bis_parkercad
-  ParkerCADWebService_Public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/fe7855da9ed843c5a5cc7f090447b478/rest/services/ParkerCADWebService/FeatureServer | bis_parkercad
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ARockwallCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AHuntCADWebService&f=json&num=10
-  HuntCADWebService | Feature Service | https://services3.arcgis.com/GIIiqmeq0npieHV9/arcgis/rest/services/HuntCADWebService/FeatureServer | bis_huntcad
-  HuntCADWebService_Public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/4238fe5e3e5145d18559cab3e996426d/rest/services/HuntCADWebService/FeatureServer | bis_huntcad
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AGalvestonCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ABrazoriaCADWebService&f=json&num=10
-  BrazoriaCADWebService | Feature Service | https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/BrazoriaCADWebService/FeatureServer | bisconsulting
-  BrazoriaCADWebService_Public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/0e0346eb015e4d909ded72428b777376/rest/services/BrazoriaCADWebService/FeatureServer | bisconsulting
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3AAngelinaCADWebService&f=json&num=10
-  AngelinaCADWebService | Feature Service | https://services3.arcgis.com/Ku30AWcUhD95wd6b/arcgis/rest/services/AngelinaCADWebService/FeatureServer | bis_angelinacad
-  AngelinaCADWebService_Public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/0d57665b0361492397b48cbd4ad88ad6/rest/services/AngelinaCADWebService/FeatureServer | bis_angelinacad
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ATom%20GreenCADWebService&f=json&num=10
-
-===== https://www.arcgis.com/sharing/rest/search?q=title%3ACoryellCADWebService&f=json&num=10
-  CoryellCADWebService | Feature Service | https://services3.arcgis.com/qmqVEYNCt8dhXqHl/arcgis/rest/services/CoryellCADWebService/FeatureServer | bis_coryellcad
-  CoryellCADWebService_Public | Feature Service | https://utility.arcgis.com/usrsvcs/servers/4ecc64c337814bc3a0886db1810b5f20/rest/services/CoryellCADWebService/FeatureServer | bis_coryellcad
+===== https://www.huntcad.org/
+ status 200 text/html None
+  page: 
