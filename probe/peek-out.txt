@@ -1,62 +1,69 @@
 
-===== http://gistech.countyofkane.org/arcgis/rest/services/KaneGIS_Parcels/MapServer/0?f=json
- status 200 application/json;charset=UTF-8 92
-  first bytes: b'{"error":{"code":500,"message":"Service KaneGIS_Parcels/MapServer not found ","details":[]}}'
-  parcel-like services: []
-  layers: []
+===== https://services.arcgis.com/Z0kKj2K728ngqqrp/arcgis/rest/services/County_Parcels/FeatureServer/0
+ name: None | max rows per page: None
+ rows: None
+  columns: 
 
-===== https://gis.dupageco.org/arcgis/rest/services/DuPage_County_IL/ParcelsWithRealEstateCC/MapServer/0?f=json
- status 200 application/json; charset=UTF-8 None
-  first bytes: b'{"currentVersion":11.3,"cimVersion":"3.3.0","id":0,"name":"ParcelsRealEstate","type":"Feature Layer","description":"This real estate dataset details parcel information for DuPage County, Illinois. The dataset was created and is maintained by the DuPage County Information Technology Department, GIS Division in conjunction with the DuPage County Clerk for the visual and spatial representation of deeds, road rights-of-way, and subdivision plats. The data are complete up to and including Assessment Year 2016. -- \\"Assessment Year\\" refers to a complete inventory list of all parcels including billing address and taxing body jurisdictional boundaries by January 1st of the assessment year. In DuPage County, this is information is maintained in a County provided assessment administration computer system. The feature class contains the Assessment Parcels Current as well as the current Real Estate File Current which is joined to the parcels on a weekly basis (see feature class name for the date of creation). ","geometryType":"esriGeometryPolygon","sourceSpatialReference":{"wkid":102671,"latestWkid":3435,"xyTolerance":0.003280833333333333,"zTolerance":0.001,"mTolerance":0.001,"falseX":-17463800,"falseY":-46132600,"xyUnits":3048.0060960121928,"falseZ":0,"zUnits":1,"falseM":0,"mUnits":1},"copyrightText":"DuPage County Information Technology Department, GIS Division 630-407-5000","parentLayer":null,"subLayers":[],"minScale":0,"maxScale":0,"referenceScale":0.0,"drawingInfo":{"renderer":{"type":"simple","symbol":{"type":"esriSFS","style":"esriSFSSolid","color":[0,0,0,0],"outline":{"type":"esriSLS","style":"esriSLSSolid","color":[168,0,0,255],"width":1}}},"scaleSymbols":true,"transparency":0,"labelingInfo":null},"defaultVisibility":true,"extent":{"xmin":1003391.9034688286,"ymin":1828044.6296999902,"xmax":1098655.8399090804,"ymax":1940635.300843656,"spatialReference":{"wkid":102671,"latestWkid":3435,"xyTolerance":0.003280833333333333,"zTolerance":2,"mTolerance":0.001,"falseX":-17463800,"falseY":-46132600,"xyUnits":1.3724482207846552E8,"falseZ":0,"zUnits":1,"falseM":-100000,"mUnits":10000}},"hasAttachments":false,"htmlPopupType":"esriServerHTMLPopupTypeAsHTMLText","displayField":"BILLNAME","typeIdField":null,"subtypeFieldName":null,"subtypeField":null,"defaultSubtypeCode":null,"fields":[{"name":"OBJECTID","type":"esriFieldTypeOID","alias":"OBJECTID","domain":null},{"name":"PIN","type":"esriFieldTypeString","alias":"PIN","length":10,"domain":null},{"name":"ACREAGE","type":"esriFieldTypeDouble","alias":"ACREAGE","domain":null},{"name":"ACRE_SOURCE","type":"esriFieldTypeString","alias":"ACRE_SOURCE","length":30,"domain":null},{"name":"BILLNAME","type":"esriFieldTypeString","alias":"BILLNAME","length":25,"domain":null},{"name":"BILLSTNUM","type":"esriFieldTypeString","alias":"BILLSTNUM","length":6,"domain":null},{"name":"BILLSTDIR","type":"esriFieldTypeString","alias":"BILLSTDIR","length":1,"domain":null},{"name":"BILLSTNAME","type":"esriFieldTypeString","alias":"BILLSTNAME","length":29,"domain":null},{"name":"BILLAPT","type":"esriFieldTypeString","alias":"BILLAPT","length":6,"domain":null},{"name":"BILLCITY","type":"esriFieldTypeString","alias":"BILLCITY","length":18,"domain":null},{"name":"BILLSTATE","type":"esriFieldTypeString","alias":"BILLSTATE","length":2,"domain":null},{"name":"BILLZIP","type":"esriFieldTypeString","alias":"BILLZIP","length":5,"domain":null},{"name":"BILLZIPSUF","type":"esriFieldTypeString","alias":"BILLZIPSUF","length":4,"domain":null},{"name":"PROPNAME","type":"esriFieldTypeString","alias":"PROPNAME","length":25,"domain":null},{"name":"PROPSTNUM","type":"esriFieldTypeString","alias":"PROPSTNUM","length":6,"domain":null},{"name":"PROPSTDIR","type":"esriFieldTypeString","alias":"PROPSTDIR","length":1,"domain":null},{"name":"PROPSTNAME","type":"esriFieldTypeString","alias":"PROPSTNAME","length":29,"domain":null},{"name":"PROPAPT","type":"esriFieldTypeString","alias":"PROPAPT","length":6,"domain":null},{"name":"PROPCITY","type":"esriFieldTypeString","alias":"PROPCITY","length":18,"domain":null},{"name":"PROPSTATE","type":"esriFieldTypeString","alias":"PROPSTATE","length":2,"domain":null},{"name":"PROPZIP","type":"esriFieldTypeString","alias":"PROPZIP","length":5,"domain":null},{"name":"PROPZIPSUF","type":"esriFieldTypeString","alias":"PROPZIPSUF","length":4,"domain":null},{"name":"PARCELSTAT","type":"esriFieldTypeString","alias":"PARCELSTAT","length":3,"domain":null},{"name":"EXEMPTCODE","type":"esriFieldTypeString","alias":"EXEMPTCODE","length":1,"domain":null},{"name":"TAXCODE","type":"esriFieldTypeString","alias":"TAXCODE","length":4,"domain":null},{"name":"BILLVALUE","type":"esriFieldTypeInteger","alias":"BILLVALUE","domain":null},{"name":"TAXRATE","type":"esriFieldTypeDouble","alias":"TAXRATE","domain":null},{"name":"TAXAMOUNT","type":"esriFieldTypeDouble","alias":"TAXAMOUNT","domain":null},{"name":"MUNICIPALITY","type":"esriFieldTypeString","alias":"MUNICIPALITY","length":50,"domain":null},{"name":"SPECIALSERVICEDISTRICT","type":"esriFieldTypeString","alias":"SPECIALSERVICEDISTRICT","length":50,"domain":null},{"name":"SPECIALPOLICEDISTRICT","type":"esriFieldTypeString","alias":"SPECIALPOLICEDISTRICT","length":50,"domain":null},{"name":"FIREPROTECTIONDISTRICT","type":"esriFieldTypeString","alias":"FIREPROTECTIONDISTRICT","length":50,"domain":null},{"name":"LIBRARYDISTRICT","type":"esriFieldTypeString","alias":"LIBRARYDISTRICT","length":50,"domain":null},{"name":"PARKDISTRICT","type":"esriFieldTypeString","alias":"PARKDISTRICT","length":50,"domain":null},{"name":"SANITARYDISTRICT","type":"esriFieldTypeString","alias":"SANITARYDISTRICT","length":50,"domain":null},{"name":"MOSQUITOABATEMENTDISTRICT","type":"esriFieldTypeString","alias":"MOSQUITOABATEMENTDISTRICT","length":50,"domain":null},{"name":"SURFACEWATERDISTRICT","type":"esriFieldTypeString","alias":"SURFACEWATERDISTRICT","length":50,"domain":null},{"name":"GRADESCHOOLDISTRICT","type":"esriFieldTypeString","alias":"GRADESCHOOLDIS'
-  parcel-like services: []
-  layers: []
+===== https://services.arcgis.com/iPiPjILCMYxPZWTc/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+ name: None | max rows per page: None
+ rows: None
+  columns: 
 
-===== https://utility.arcgis.com/usrsvcs/servers/70e0fc5c3f304b38b8e3466247818b5b/rest/services/Kane_Parcels/FeatureServer/0?f=json
- status 200 application/json;charset=utf-8 151
-  first bytes: b'{"error":{"code":403,"messageCode":"GWM_0003","message":"You do not have permissions to access this resource or perform this operation.","details":[]}}'
-  parcel-like services: []
-  layers: []
+===== https://services.arcgis.com/pPTAs43AFhhk0pXQ/arcgis/rest/services/Tax_Parcels_/FeatureServer/0
+ name: None | max rows per page: None
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?q=Will%20County%20GIS%20parcels&f=json&num=15
-  Will County Unincorporated Zoning - Reference | Feature Service | https://gis.willcountyillinois.com/hosting/rest/services/Basemap/Zoning/MapServer | ssmma_master
-  SSMMA Tax Assessor Parcels (2017) | Feature Service | https://services1.arcgis.com/kZsOWCED80XbRyJ0/arcgis/rest/services/SSMMA_Tax_Assessor_Parcels/FeatureServer | ssmma_master
-  King County Tax Parcel Centroids with select City of Seattle geographic overlays | Feature Service | https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/King_County_Tax_Parcel_Centroids_with_select_City_of_Seattle_geographic_overlays/FeatureServer | Planning_SeattleCityGIS
-  Regrid USA Nationwide Parcel Boundaries | Map Service | https://tiles.arcgis.com/tiles/KzeiCaQsMoeCfoCq/arcgis/rest/services/Regrid_Nationwide_Parcel_Boundaries_v1/MapServer | data_regrid
-  LA County Parcel Map Service | Map Service | https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Parcel/MapServer | lacounty_isd
-  Maine Parcels Organized Towns Feature | Feature Service | https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Parcels_Organized_Towns/FeatureServer | Emily.Pettit@maine.gov_maine
-  Milwaukee County Foreclosed Parcels_Retiring Dec 2026.  Static Data | Feature Service | https://services2.arcgis.com/s1wgJQKbKJihhhaT/arcgis/rest/services/Foreclosed_Parcels/FeatureServer | DataCurator
-  King County Assessor Residential Unit Types and Sizes | Feature Service | https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/ALL_UNITS_GEO_CENTROID/FeatureServer | Planning_SeattleCityGIS
-  Parcels, Compiled from Opt-In Open Data Counties, Minnesota | Feature Service | https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer | commons_etl_user
-  Pima County Geospatial Data Portal | Hub Site Application | https://pima-county-open-data-pimamaps.hub.arcgis.com | david.shafer@pima.gov_Pima
-  Parcels with Redacted Owner Name | Feature Service | https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/Parcels_for_San_Bernardino_County/FeatureServer | County_Of_San_Bernardino
-  Gloucester County Parcels | Feature Service | https://services8.arcgis.com/CBiB2HwHGXUi8D4Y/arcgis/rest/services/Gloucester_County_Parcels/FeatureServer | shand_rowanuniversity
-  Parcels and MOD-IV of Gloucester County, NJ (shp download) | Document Link | https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Gloucester.zip | NJOGIS
-  Parcels and MOD-IV of Burlington County, NJ (shp download) | Document Link | https://geoapps.nj.gov/njgin/parcel/parcels_shp_dbf_Burlington.zip | NJOGIS
-  Will County Forest Preserves | Feature Service | https://services.arcgis.com/fGsbyIOAuxHnF97m/arcgis/rest/services/Will_County_Forest_Preserves/FeatureServer | jpilbeam
+===== https://services1.arcgis.com/kZsOWCED80XbRyJ0/arcgis/rest/services/SSMMA_Tax_Assessor_Parcels/FeatureServer/0
+ name: SSMMA Cook County Parcels (2016 Tax Assessor Data) | max rows per page: 2000
+ rows: 238979
+  columns: OBJECTID | PIN14 | ST_NAME | PARCEL_ADD | CITY | TAXPAYER_Z | TYPE_RES | USE_ | NUM_ROOMS | NUM_BEDROO | NUM_FULL_B | NUM_HALF_B | EXT_WALL_C | GARAGE_CON | GARAGE_SIZ | BASE_TYPE | BASE_FIN | ATTIC_TYPE | ATTIC_FIN | CENTRAL_AC | NUM_APT | AGE | LAND_SQ_FT | BUILDING_S | IMP_VALUE | LAND_AV | TAXPAYER_N | TOTAL_VALU | TAXCODE | OVERALL_CL | EX_AG_CODE | EXEMPT_AGE | ASSESSOR_U | Shape__Area | Shape__Length
+  row: {"OBJECTID": 5001, "PIN14": "30312250270000", "ST_NAME": "(hidden)", "PARCEL_ADD": "18126 LORENZ AVE", "CITY": "Lansing", "TAXPAYER_Z": "(hidden)", "TYPE_RES": "1", "USE_": "1", "NUM_ROOMS": 5, "NUM_BEDROO": 3, "NUM_FULL_B": 1, "NUM_HALF_B": 0, "EXT_WALL_C": "1", "GARAGE_CON": "1", "GARAGE_SIZ": "3", "BASE_TYPE": "1", "BASE_FIN": "1", "ATTIC_TYPE": "2", "ATTIC_FIN": "3", "CENTRAL_AC": "1", "NUM_APT": 0, "AGE": 59, "LAND_SQ_FT": 3125, "BUILDING_S": 1080, "IMP_VALUE": "000003815", "LAND_AV": 1015, "TAXPAYER_N": "(hidden)", "TOTAL_VALU": 4830, "TAXCODE": "37072", "OVERALL_CL": "203", "EX_AG_CODE": "00000", "EXEMPT_AGE": " ", "ASSESSOR_U": "http://www.cookcountyassessor.com/Property.aspx?mode=details&pin=30312250270000", "Shape__Area": 3044.924560546875, "Shape__Length": 295.2926540006538}
+  row: {"OBJECTID": 5002, "PIN14": "29361180100000", "ST_NAME": "(hidden)", "PARCEL_ADD": "18131 S CRYSTAL LN", "CITY": "Lansing", "TAXPAYER_Z": "(hidden)", "TYPE_RES": "2", "USE_": "1", "NUM_ROOMS": 9, "NUM_BEDROO": 4, "NUM_FULL_B": 2, "NUM_HALF_B": 1, "EXT_WALL_C": "3", "GARAGE_CON": "2", "GARAGE_SIZ": "5", "BASE_TYPE": "1", "BASE_FIN": "3", "ATTIC_TYPE": "3", "ATTIC_FIN": "0", "CENTRAL_AC": "1", "NUM_APT": 0, "AGE": 19, "LAND_SQ_FT": 8591, "BUILDING_S": 2691, "IMP_VALUE": "000013347", "LAND_AV": 3221, "TAXPAYER_N": "(hidden)", "TOTAL_VALU": 16568, "TAXCODE": "37072", "OVERALL_CL": "278", "EX_AG_CODE": "00000", "EXEMPT_AGE": " ", "ASSESSOR_U": "http://www.cookcountyassessor.com/Property.aspx?mode=details&pin=29361180100000", "Shape__Area": 8735.989379882812, "Shape__Length": 388.27969500367254}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Madison%20County%20Illinois%20parcels&f=json&num=15
-  Madison County Parcels | Feature Service | https://services.arcgis.com/Z0kKj2K728ngqqrp/arcgis/rest/services/County_Parcels/FeatureServer | MadCoGISAdmin
-  Madison County Unincorporated Zoning | Feature Service | https://services.arcgis.com/Z0kKj2K728ngqqrp/arcgis/rest/services/Unincorporated_Zoning/FeatureServer | MadCoGISAdmin
-  Madison County Address Points | Feature Service | https://services.arcgis.com/Z0kKj2K728ngqqrp/arcgis/rest/services/Address_Points/FeatureServer | MadCoGISAdmin
-  Illinois Judicial Subcircuits in Madison County | Feature Service | https://services.arcgis.com/Z0kKj2K728ngqqrp/arcgis/rest/services/Judicial_Subcircuits/FeatureServer | MadCoGISAdmin
-  Madison County Building Outlines | Feature Service | https://services.arcgis.com/Z0kKj2K728ngqqrp/arcgis/rest/services/Building_Outlines/FeatureServer | MadCoGISAdmin
-  Madison County Tax Code Boundaries | Feature Service | https://services.arcgis.com/Z0kKj2K728ngqqrp/arcgis/rest/services/Tax_Codes/FeatureServer | MadCoGISAdmin
-  Godfrey Parcels for Permitting | Feature Service | https://services.arcgis.com/Z0kKj2K728ngqqrp/arcgis/rest/services/Godfrey_CloudPermit/FeatureServer | MadCoGISAdmin
+===== https://www.arcgis.com/sharing/rest/search?q=Kendall%20County%20Illinois%20parcels&f=json&num=10
+  Industrial | Feature Service | https://services1.arcgis.com/RKHOEYhbKFt1KpD3/arcgis/rest/services/Industrial/FeatureServer | neigerc
+  CMAPLandUseOS | Feature Service | https://services1.arcgis.com/kZsOWCED80XbRyJ0/arcgis/rest/services/CMAPLandUseOS/FeatureServer | gdonahue_SSMMA
+  CMAP_Land_Use_Inventory__2020 | Feature Service | https://services7.arcgis.com/8kZv9DESIQ1hYuyJ/arcgis/rest/services/CMAP_Land_Use_Inventory__2020/FeatureServer | AKLIMCZ1_depaul_edu
+  Vacant Land Chicagoland | Feature Service | https://services6.arcgis.com/OO2s4OoyCZkYJ6oE/arcgis/rest/services/Vacant_Land_Chicagoland/FeatureServer | F19_HM_cmc1224
+  ChiVacant2AcreLILA | Layer Package |  | cgoss4@uic.edu_UnivofIllinois_388246857
+  Industrial | Service Definition |  | neigerc
+  LandUse2010 | Feature Service | https://services.arcgis.com/5UFHFK7ZmWoapZj1/arcgis/rest/services/LandUse2010/FeatureServer | jmm0310_AU_STDT
+  Joliet Resource Lookup | Feature Service | https://gis.jolietcity.org/arcgis1/rest/services/Public/Resource_Lookup/FeatureServer | mdigiannantonio_COJ
+  Land Use Inventory, northeastern Illinois (2010) | Feature Service | https://services5.arcgis.com/LcMXE3TFhi1BSaCY/arcgis/rest/services/Land_Use_Inventory_for_Northeast_Illinois_2010_v3/FeatureServer | gispublisher_CMAPGIS
+  Land Use Inventory, northeastern Illinois (2015) | Feature Service | https://services5.arcgis.com/LcMXE3TFhi1BSaCY/arcgis/rest/services/Landuse2015_CMAP_v1/FeatureServer | gispublisher_CMAPGIS
+
+===== https://www.arcgis.com/sharing/rest/search?q=St.%20Clair%20County%20Illinois%20parcels&f=json&num=10
+  St_Clair_County_Parcels view | Feature Service | https://services5.arcgis.com/NhRCDiozXxukD769/arcgis/rest/services/St_Clair_County_Parcels_view/FeatureServer | mbrown@BA2
+  READ Public Gray Map | Web Map | None | cquinn@ofallon.org_ofallon
+  Public Gray Map | Feature Service | https://services.arcgis.com/K8hCj4l2z1EMabnx/arcgis/rest/services/READ_Public_Gray_Map/FeatureServer | cquinn@ofallon.org_ofallon
+  BAM PROPERTIES ST CLAIR COUNTY | Feature Service | https://services7.arcgis.com/f4diowh62ikfhgaw/arcgis/rest/services/BAMBL_PROPERTIES_ST_CLAIR_COUNTY_IL/FeatureServer | Jennifer_BAMBL
+  Annexations | Feature Service | https://services.arcgis.com/K8hCj4l2z1EMabnx/arcgis/rest/services/Annexations/FeatureServer | OFallonMapsandApps
+  City Owned Parcels | Feature Service | https://services.arcgis.com/K8hCj4l2z1EMabnx/arcgis/rest/services/Parcels_CityOwned/FeatureServer | OFallonMapsandApps
   MetroEastStoryMapFinal | Feature Service | https://services6.arcgis.com/27cTpg5KhGu0zyjv/arcgis/rest/services/MetroEastStoryMapFinal/FeatureServer | USACE_MVS_PS
+  PublicWorksInfrastructure | Feature Service | https://services.arcgis.com/K8hCj4l2z1EMabnx/arcgis/rest/services/PublicWorksInfrastructure/FeatureServer | OFallonMapsandApps
+  DAV 2024_WFL1 | Feature Service | https://services.arcgis.com/K8hCj4l2z1EMabnx/arcgis/rest/services/DAV_2024_WFL1/FeatureServer | OFallonMapsandApps
 
-===== https://www.arcgis.com/sharing/rest/search?q=Peoria%20County%20parcels&f=json&num=15
-  Peoria County Zones for Economic Growth | Web Map |  | GISAdmin
-  Peoria County Zones for Economic Growth | Web Mapping Application | https://peoriacountygis.maps.arcgis.com/apps/instant/basic/index.html?appid=f26b44ecbeda41128dee4e2c9a5ce4c8 | GISAdmin
-  Peoria County Parcel Viewer | Web Map |  | GISAdmin
-  Tax_Parcels | Feature Service | https://services.arcgis.com/iPiPjILCMYxPZWTc/arcgis/rest/services/Tax_Parcels/FeatureServer | GISAdmin
-  Tax Parcel History | Feature Service | https://services.arcgis.com/iPiPjILCMYxPZWTc/arcgis/rest/services/Tax_Parcel_History/FeatureServer | GISAdmin
-  Tax Parcel Lines History | Feature Service | https://services.arcgis.com/iPiPjILCMYxPZWTc/arcgis/rest/services/Tax_Parcel_Lines_History/FeatureServer | GISAdmin
-  Tax_Parcels_ | Feature Service | https://services.arcgis.com/pPTAs43AFhhk0pXQ/arcgis/rest/services/Tax_Parcels_/FeatureServer | tcrpcgisadmin
-  Tax Parcel Viewer | Web Map |  | GISAdmin
-  City of Elmwood | Web Map |  | GISAdmin
-  Planning and Zoning - Marijuana Dispensary Zoning | Web Map |  | GISAdmin
-  Tax Parcel Viewer | Web Experience | https://experience.arcgis.com/experience/f743f934c63647c29b2b28ceedce110c | GISAdmin
-  City of Elmwood | Web Experience | https://experience.arcgis.com/experience/c1c79126d04d473eb54feb4a1fae9f16 | GISAdmin
-  Planning and Zoning - Marijuana Cultivation Zoning | Web Map | None | GISAdmin
-  Food Distribution Sites New | Feature Service | https://services.arcgis.com/iPiPjILCMYxPZWTc/arcgis/rest/services/Food_Distribution_Sites_New/FeatureServer | GISAdmin
-  Assessment Areas | Feature Service | https://services.arcgis.com/iPiPjILCMYxPZWTc/arcgis/rest/services/Assessment_Areas/FeatureServer | GISAdmin
+===== https://www.arcgis.com/sharing/rest/search?q=McLean%20County%20parcels&f=json&num=10
+  Sales_Ratio_Parcels | Feature Service | https://services1.arcgis.com/BJrdGkaoNV5kaUCP/arcgis/rest/services/Sales_Ratio_Parcels/FeatureServer | Viviana.Ramos
+  McLean County Parcels 2022 | Feature Service | https://services1.arcgis.com/utVR6GjejYAZciWt/arcgis/rest/services/McLean_County_Parcels_2022/FeatureServer | ckraime
+  Special Tax Areas | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Special_Tax_Areas/FeatureServer | FX.AuthData
+  Parcels | Feature Service | https://www.mcgisweb.org/mcgc/rest/services/OpenData/OpenData/MapServer/2 | crystal.williams
+  Open Data | Map Service | https://www.mcgisweb.org/mcgc/rest/services/OpenData/OpenData/FeatureServer | crystal.williams
+  Parcels_Backup | Feature Service | https://services3.arcgis.com/8EQ1HhogM827boPC/arcgis/rest/services/Parcels_Backup/FeatureServer | hmray_CityBlm
+  McLean County Parcels 2022-Copy | Feature Service | https://services1.arcgis.com/utVR6GjejYAZciWt/arcgis/rest/services/McLean_County_Parcels_2022/FeatureServer | JBRAND34
+  Unincorporated Areas | Feature Service | https://www.mcgisweb.org/mcgc/rest/services/OpenData/OpenData/MapServer/14 | crystal.williams
+  Parcels Available | Feature Service | https://services1.arcgis.com/utVR6GjejYAZciWt/arcgis/rest/services/Parcels_Available/FeatureServer | ckraime
+  Available Parcels | Feature Service | https://services1.arcgis.com/utVR6GjejYAZciWt/arcgis/rest/services/Available_Parcels/FeatureServer | ckraime
+
+===== https://www.arcgis.com/sharing/rest/search?q=Rock%20Island%20County%20parcels&f=json&num=10
+  Tax Parcels (Inside Village) | Feature Service | https://services9.arcgis.com/6FnscPPlUa9DXXOk/ArcGIS/rest/services/Parcels/FeatureServer/0 | PortByronAdministrator
+  Tax Parcels (Outside Village) | Feature Service | https://services9.arcgis.com/6FnscPPlUa9DXXOk/ArcGIS/rest/services/Parcels/FeatureServer | PortByronAdministrator
+  Owners | Feature Service | https://gis.rockislandcountyil.gov/arcgis/rest/services/Hosted/Parcels/FeatureServer/0 | thirty34jb
+  Parcels | Feature Service | https://services9.arcgis.com/6FnscPPlUa9DXXOk/arcgis/rest/services/Parcels/FeatureServer | thirty34jb
+  City Owned Parcels | Web Map |  | Josephm68
+  Occupants | Feature Service | https://gis.rockislandcountyil.gov/arcgis/rest/services/Hosted/Parcels/FeatureServer/0 | thirty34jb
+  City Owned Parcels with parcel addresses | Web Map |  | Josephm68
+  City Infrastructure Storm Sewer | Web Map |  | East_Moline_Floating
+  City Owned Parcels | Web Map |  | East_Moline_Floating
+  City Infrastructure Sanitary Sewer System | Web Map |  | EMDUser
