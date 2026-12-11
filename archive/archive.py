@@ -39,12 +39,15 @@ import fetch_parcels as fp  # noqa: E402
 _real_urlopen = urllib.request.urlopen
 
 # Statewide layers are far too big to download once per county, so each gets its own jobs, split by object id.
-# Every per-county importer that queries one of them is skipped by the recorder.
+# Every per-county importer that queries one of them is skipped by the recorder. (Florida's statewide layer is left
+# out: it times out under full downloads, and each Florida county's own tax-roll and parcel-map files, which the
+# importers download whole, hold the same records and outlines.)
 BIG_LAYERS = {
     fp.SERVICE: ("MN", 6),
     fp.OHIO_PARCELS: ("OH", 8),
-    "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0": ("FL", 16),
 }
+# Layers never downloaded whole (see above): the importers' own file downloads already hold the same records.
+IGNORE_LAYERS = {getattr(fp, "FL_LAYER", "")}
 # Reference layers that are not property records (census place outlines used to name towns).
 SKIP_HOSTS = {"tigerweb.geo.census.gov"}
 SMALL = 1 << 20  # text responses under 1 MB (folder listings, web pages) are not worth keeping
@@ -88,7 +91,7 @@ class Recorder:
         host = urllib.parse.urlparse(url).netloc
         base = layer_base(url)
         if base or host in SKIP_HOSTS:
-            if base and host not in SKIP_HOSTS and base not in BIG_LAYERS:
+            if base and host not in SKIP_HOSTS and base not in BIG_LAYERS and base not in IGNORE_LAYERS:
                 self.layers.setdefault(base)
             return _real_urlopen(req, *args, **kwargs)
         if socrata_id(url):
@@ -139,7 +142,7 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
     if parts > 1:
         size = -(-len(windows) // parts)
         windows = windows[part * size:(part + 1) * size]
-    n = 0
+    n = skipped = 0
     columns: dict[str, None] = {}
     todo = list(reversed(windows))
     with gzip.open(dest, "wt", compresslevel=6) as fh:
@@ -154,12 +157,14 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
                 data = fp.get_json(url + "/query", params, tries=2 if hi - lo >= 20 else 4)
                 if data.get("exceededTransferLimit") and hi - lo >= 20:
                     raise OverflowError
-            except Exception:
+            except Exception as e:  # noqa: BLE001
                 if hi - lo >= 20:   # too much at once (big outlines, server limit): split the window and retry
                     mid = (lo + hi) // 2
                     todo += [(mid + 1, hi), (lo, mid)]
                     continue
-                raise
+                skipped += hi - lo + 1   # a handful of ids the server will not serve: note it and carry on
+                print(f"    skipped ids {lo}-{hi}: {type(e).__name__}")
+                continue
             for f in data.get("features", []):
                 rec = dict(f.get("attributes") or {})
                 columns.update(dict.fromkeys(rec))
@@ -172,7 +177,8 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1) -> dict:
                 fh.write(json.dumps(rec, separators=(",", ":"), default=str) + "\n")
                 n += 1
     return {"rows": n, "columns": list(columns), "layer_name": meta.get("name"),
-            "copyright": (meta.get("copyrightText") or "")[:500], "windows": len(windows)}
+            "copyright": (meta.get("copyrightText") or "")[:500], "windows": len(windows),
+            "skipped_id_span": skipped}
 
 
 def dump_socrata(host: str, dataset: str, dest: Path) -> dict:
