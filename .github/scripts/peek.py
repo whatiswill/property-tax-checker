@@ -217,7 +217,25 @@ def richland_layout():
             print("  FAILED", repr(e)[:200])
 
 
+def xlsx_dump(url):
+    """Every row of every sheet of each spreadsheet in a zip (file layouts), pipe-joined."""
+    import openpyxl
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
+        z = zipfile.ZipFile(io.BytesIO(r.read()))
+    for n in z.namelist():
+        if n.lower().endswith(".xlsx"):
+            wb = openpyxl.load_workbook(io.BytesIO(z.read(n)), read_only=True)
+            for ws in wb.worksheets:
+                print(" sheet", ws.title)
+                for row in ws.iter_rows(values_only=True):
+                    if any(c is not None for c in row):
+                        print("  |", " | ".join("" if c is None else str(c) for c in row)[:300])
+
+
 for url in open(sys.argv[1]).read().split():
+    if url.startswith("xlsxdump:"):
+        xlsx_dump(url[9:])
+        continue
     if url == "richland-layout":
         richland_layout()
         continue
