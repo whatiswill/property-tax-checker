@@ -2126,7 +2126,14 @@ def fl_records(number: int):
     while True:
         q = {"where": f"{where} AND OBJECTID > {last}", "outFields": ",".join(FL_FIELDS + ["OBJECTID"]),
              "orderByFields": "OBJECTID", "resultRecordCount": 2000, "outSR": 4326, "f": "json"}
-        feats = get_json(FL_LAYER + "/query", {**q, **shape}, tries=6, timeout=300).get("features", [])
+        try:
+            feats = get_json(FL_LAYER + "/query", {**q, **shape}, tries=2 if "returnCentroid" in shape else 6,
+                             timeout=300).get("features", [])
+        except RuntimeError as e:  # the server refuses centroids for some counties' parcels: outlines instead
+            if "returnCentroid" not in shape:
+                raise
+            print(f"  centroids refused ({e}); asking for outlines")
+            feats = [{}]
         if feats and "centroid" not in feats[0] and "geometry" not in feats[0]:  # no centroids here: outlines instead
             print("  no centroids from the server; asking for outlines")
             shape = {"returnGeometry": "true", "geometryPrecision": 5, "maxAllowableOffset": 0.0005}
