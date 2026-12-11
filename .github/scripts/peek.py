@@ -46,7 +46,7 @@ def one(name, fh):
             print(" in zip:", info.filename, info.file_size)
             if info.filename.lower().endswith(".zip") and info.file_size < 300e6:  # a zip inside the zip
                 one(info.filename, io.BytesIO(z.read(info)))
-            elif info.filename.lower().endswith((".csv", ".txt", ".xlsx")) and info.file_size < 600e6:
+            elif info.filename.lower().endswith((".csv", ".txt", ".tab", ".xlsx")) and info.file_size < 600e6:
                 with z.open(info) as inner:
                     one(info.filename, io.BytesIO(inner.read()) if info.filename.lower().endswith(".xlsx") else inner)
             elif info.filename.lower().endswith((".sqlite", ".db", ".sqlite3")) and info.file_size < 9e9:
