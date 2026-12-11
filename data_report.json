@@ -396,6 +396,36 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "brazos-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 0.97,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 44886,
+  "pay_year": 2026,
+  "rows": 44886,
+  "source": "Brazos Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    44548
+   ],
+   [
+    "Res condo",
+    338
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "brevard-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -543,6 +573,36 @@
   "value_year": 2026,
   "with_sale": 0.042,
   "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
+ "cameron-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 0.93,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.35
+  },
+  "homes": 97954,
+  "pay_year": 2026,
+  "rows": 98027,
+  "source": "Cameron Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    97601
+   ],
+   [
+    "Res condo",
+    426
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.996,
   "year_basis": "Stated in the county's file."
  },
  "carroll-oh": {

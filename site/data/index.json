@@ -1405,6 +1405,55 @@
    "source": "Bradford County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Brazos",
+   "slug": "brazos-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Bryan",
+     "file": "bryan.json",
+     "homes": 21837
+    },
+    {
+     "name": "College Station",
+     "file": "college-station.json",
+     "homes": 21462
+    },
+    {
+     "name": "Hearne",
+     "file": "hearne.json",
+     "homes": 8
+    },
+    {
+     "name": "Millican",
+     "file": "millican.json",
+     "homes": 6
+    },
+    {
+     "name": "Navasota",
+     "file": "navasota.json",
+     "homes": 70
+    },
+    {
+     "name": "Wellborn",
+     "file": "wellborn.json",
+     "homes": 6
+    },
+    {
+     "name": "ZIP 77845",
+     "file": "zip-77845.json",
+     "homes": 4
+    }
+   ],
+   "homes": 44886,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Brazos Central Appraisal District"
+  },
+  {
    "name": "Brevard",
    "slug": "brevard-fl",
    "state": "FL",
@@ -2123,6 +2172,505 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Calhoun County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Cameron",
+   "slug": "cameron-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "(Near Beach)",
+     "file": "near-beach.json",
+     "homes": 1
+    },
+    {
+     "name": "4083",
+     "file": "4083.json",
+     "homes": 1
+    },
+    {
+     "name": "78521",
+     "file": "78521.json",
+     "homes": 1
+    },
+    {
+     "name": "78537",
+     "file": "78537.json",
+     "homes": 1
+    },
+    {
+     "name": "78552",
+     "file": "78552.json",
+     "homes": 2
+    },
+    {
+     "name": "78597",
+     "file": "78597.json",
+     "homes": 1
+    },
+    {
+     "name": "Arroyo City",
+     "file": "arroyo-city.json",
+     "homes": 35
+    },
+    {
+     "name": "Bayview",
+     "file": "bayview.json",
+     "homes": 135
+    },
+    {
+     "name": "Bayview Palms",
+     "file": "bayview-palms.json",
+     "homes": 1
+    },
+    {
+     "name": "Bayview, 78566",
+     "file": "bayview-78566.json",
+     "homes": 1
+    },
+    {
+     "name": "Bluetown",
+     "file": "bluetown.json",
+     "homes": 3
+    },
+    {
+     "name": "Bro",
+     "file": "bro.json",
+     "homes": 1
+    },
+    {
+     "name": "Brownsville",
+     "file": "brownsville.json",
+     "homes": 35544
+    },
+    {
+     "name": "Brownsville (78520)",
+     "file": "brownsville-78520.json",
+     "homes": 3483
+    },
+    {
+     "name": "Brownsville (78521)",
+     "file": "brownsville-78521.json",
+     "homes": 3448
+    },
+    {
+     "name": "Brownsville (78522)",
+     "file": "brownsville-78522.json",
+     "homes": 10
+    },
+    {
+     "name": "Brownsville (78523)",
+     "file": "brownsville-78523.json",
+     "homes": 14
+    },
+    {
+     "name": "Brownsville (78526)",
+     "file": "brownsville-78526.json",
+     "homes": 2626
+    },
+    {
+     "name": "Brownsville (78566)",
+     "file": "brownsville-78566.json",
+     "homes": 18
+    },
+    {
+     "name": "Brownsville (78575)",
+     "file": "brownsville-78575.json",
+     "homes": 57
+    },
+    {
+     "name": "Brownsville (78586)",
+     "file": "brownsville-78586.json",
+     "homes": 18
+    },
+    {
+     "name": "Brownsville (Tx)",
+     "file": "brownsville-tx.json",
+     "homes": 1
+    },
+    {
+     "name": "Carricitos",
+     "file": "carricitos.json",
+     "homes": 1
+    },
+    {
+     "name": "Combes",
+     "file": "combes.json",
+     "homes": 345
+    },
+    {
+     "name": "Combes, 78535",
+     "file": "combes-78535.json",
+     "homes": 2
+    },
+    {
+     "name": "Combes, Tx",
+     "file": "combes-tx.json",
+     "homes": 1
+    },
+    {
+     "name": "Combes, Tx 78535",
+     "file": "combes-tx-78535.json",
+     "homes": 1
+    },
+    {
+     "name": "Combs",
+     "file": "combs.json",
+     "homes": 9
+    },
+    {
+     "name": "El Ranchito",
+     "file": "el-ranchito.json",
+     "homes": 87
+    },
+    {
+     "name": "El Ranchito San Benito",
+     "file": "el-ranchito-san-benito.json",
+     "homes": 1
+    },
+    {
+     "name": "Harl;Ingen",
+     "file": "harl-ingen.json",
+     "homes": 1
+    },
+    {
+     "name": "Harlingen",
+     "file": "harlingen.json",
+     "homes": 20008
+    },
+    {
+     "name": "Indian Lake",
+     "file": "indian-lake.json",
+     "homes": 85
+    },
+    {
+     "name": "Indian Lake, Tx 785",
+     "file": "indian-lake-tx-785.json",
+     "homes": 2
+    },
+    {
+     "name": "L;A Feria",
+     "file": "l-a-feria.json",
+     "homes": 1
+    },
+    {
+     "name": "La Feria",
+     "file": "la-feria.json",
+     "homes": 2649
+    },
+    {
+     "name": "La Paloma",
+     "file": "la-paloma.json",
+     "homes": 98
+    },
+    {
+     "name": "La Tina",
+     "file": "la-tina.json",
+     "homes": 1
+    },
+    {
+     "name": "Laferia",
+     "file": "laferia.json",
+     "homes": 1
+    },
+    {
+     "name": "Laguna Heights",
+     "file": "laguna-heights.json",
+     "homes": 140
+    },
+    {
+     "name": "Laguna Vista",
+     "file": "laguna-vista.json",
+     "homes": 1664
+    },
+    {
+     "name": "Las Rusias",
+     "file": "las-rusias.json",
+     "homes": 3
+    },
+    {
+     "name": "Laureles",
+     "file": "laureles.json",
+     "homes": 4
+    },
+    {
+     "name": "Los Fresnos",
+     "file": "los-fresnos.json",
+     "homes": 4186
+    },
+    {
+     "name": "Los Indios",
+     "file": "los-indios.json",
+     "homes": 100
+    },
+    {
+     "name": "Lozano",
+     "file": "lozano.json",
+     "homes": 54
+    },
+    {
+     "name": "Luguna Vista",
+     "file": "luguna-vista.json",
+     "homes": 7
+    },
+    {
+     "name": "Lyford",
+     "file": "lyford.json",
+     "homes": 1
+    },
+    {
+     "name": "Mercedes",
+     "file": "mercedes.json",
+     "homes": 1
+    },
+    {
+     "name": "Olimto",
+     "file": "olimto.json",
+     "homes": 1
+    },
+    {
+     "name": "Olmiti",
+     "file": "olmiti.json",
+     "homes": 1
+    },
+    {
+     "name": "Olmito",
+     "file": "olmito.json",
+     "homes": 380
+    },
+    {
+     "name": "Olnito",
+     "file": "olnito.json",
+     "homes": 1
+    },
+    {
+     "name": "Outdoor Resort",
+     "file": "outdoor-resort.json",
+     "homes": 1
+    },
+    {
+     "name": "Padre Island",
+     "file": "padre-island.json",
+     "homes": 2
+    },
+    {
+     "name": "Palm Valley",
+     "file": "palm-valley.json",
+     "homes": 336
+    },
+    {
+     "name": "Palm Valley, Tx 785",
+     "file": "palm-valley-tx-785.json",
+     "homes": 1
+    },
+    {
+     "name": "Port Isabel",
+     "file": "port-isabel.json",
+     "homes": 1664
+    },
+    {
+     "name": "Primera",
+     "file": "primera.json",
+     "homes": 551
+    },
+    {
+     "name": "Primera Rd",
+     "file": "primera-rd.json",
+     "homes": 1
+    },
+    {
+     "name": "Rancho Jeijo",
+     "file": "rancho-jeijo.json",
+     "homes": 1
+    },
+    {
+     "name": "Rancho Viejo",
+     "file": "rancho-viejo.json",
+     "homes": 929
+    },
+    {
+     "name": "Rancho Viejo, 78575",
+     "file": "rancho-viejo-78575.json",
+     "homes": 17
+    },
+    {
+     "name": "Rancho Viejo, Tx 78",
+     "file": "rancho-viejo-tx-78.json",
+     "homes": 1
+    },
+    {
+     "name": "Rangerville",
+     "file": "rangerville.json",
+     "homes": 1
+    },
+    {
+     "name": "Rio Hondo",
+     "file": "rio-hondo.json",
+     "homes": 1064
+    },
+    {
+     "name": "River Bend Resort",
+     "file": "river-bend-resort.json",
+     "homes": 56
+    },
+    {
+     "name": "S P I, 78597",
+     "file": "s-p-i-78597.json",
+     "homes": 1
+    },
+    {
+     "name": "S P Island, 78597",
+     "file": "s-p-island-78597.json",
+     "homes": 1
+    },
+    {
+     "name": "S Padre",
+     "file": "s-padre.json",
+     "homes": 1
+    },
+    {
+     "name": "San Benito",
+     "file": "san-benito.json",
+     "homes": 8868
+    },
+    {
+     "name": "San Ebnito",
+     "file": "san-ebnito.json",
+     "homes": 1
+    },
+    {
+     "name": "Sant Rosa, Tx",
+     "file": "sant-rosa-tx.json",
+     "homes": 1
+    },
+    {
+     "name": "Santa Maria",
+     "file": "santa-maria.json",
+     "homes": 211
+    },
+    {
+     "name": "Santa Rosa",
+     "file": "santa-rosa.json",
+     "homes": 829
+    },
+    {
+     "name": "Santa Rosa, 78593",
+     "file": "santa-rosa-78593.json",
+     "homes": 3
+    },
+    {
+     "name": "Santa Rosa, Tx",
+     "file": "santa-rosa-tx.json",
+     "homes": 6
+    },
+    {
+     "name": "Santa Rosa, Tx 7859",
+     "file": "santa-rosa-tx-7859.json",
+     "homes": 1
+    },
+    {
+     "name": "South Padre",
+     "file": "south-padre.json",
+     "homes": 9
+    },
+    {
+     "name": "South Padre Blvd",
+     "file": "south-padre-blvd.json",
+     "homes": 1
+    },
+    {
+     "name": "South Padre Island",
+     "file": "south-padre-island.json",
+     "homes": 1176
+    },
+    {
+     "name": "Spi",
+     "file": "spi.json",
+     "homes": 1
+    },
+    {
+     "name": "Spi, 78597",
+     "file": "spi-78597.json",
+     "homes": 1
+    },
+    {
+     "name": "Star",
+     "file": "star.json",
+     "homes": 1
+    },
+    {
+     "name": "Starbase",
+     "file": "starbase.json",
+     "homes": 42
+    },
+    {
+     "name": "Tx",
+     "file": "tx.json",
+     "homes": 2
+    },
+    {
+     "name": "ZIP 78520",
+     "file": "zip-78520.json",
+     "homes": 2
+    },
+    {
+     "name": "ZIP 78521",
+     "file": "zip-78521.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 78526",
+     "file": "zip-78526.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 78550",
+     "file": "zip-78550.json",
+     "homes": 3
+    },
+    {
+     "name": "ZIP 78552",
+     "file": "zip-78552.json",
+     "homes": 4
+    },
+    {
+     "name": "ZIP 78559",
+     "file": "zip-78559.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 78566",
+     "file": "zip-78566.json",
+     "homes": 2
+    },
+    {
+     "name": "ZIP 78575",
+     "file": "zip-78575.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 78578",
+     "file": "zip-78578.json",
+     "homes": 2
+    },
+    {
+     "name": "ZIP 78583",
+     "file": "zip-78583.json",
+     "homes": 1
+    },
+    {
+     "name": "ZIP 78586",
+     "file": "zip-78586.json",
+     "homes": 6
+    }
+   ],
+   "homes": 97954,
+   "with_size": 0.996,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Cameron Central Appraisal District"
   },
   {
    "name": "Carroll",
