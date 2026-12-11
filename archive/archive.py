@@ -6,7 +6,7 @@ they query is downloaded again with ALL columns, ALL property types and the parc
 private Cloudflare R2 bucket, never to the git repo or the website:
 
     raw/<sha256>.<ext>                         each downloaded file, stored once however often it is seen
-    tables/<source>/<YYYY-MM-DD>.parquet       each map layer / open-data table, one snapshot per run
+    tables/<source>/<hash>.parquet             each map layer / open-data table, stored again only when it changed
     manifests/<YYYY-MM-DD>/<group>.json        what each run saw: source URL, rows, columns, bytes, storage key
 
 The records can include owner names. That is allowed for this private archive only (Will, Dec 11 2026). This
@@ -192,7 +192,7 @@ def to_parquet(src: Path, dest: Path, kind: str) -> dict | None:
     for extra in ("", ", all_varchar=true") if kind == "csv" else ("", ", maximum_depth=1"):
         try:
             con = duckdb.connect()
-            con.execute("SET memory_limit='5GB'; SET preserve_insertion_order=false")
+            con.execute("SET memory_limit='5GB'; SET threads=1")   # one thread: same input gives the same bytes
             con.execute(f"COPY (SELECT * FROM {reader.format(p=p, x=extra)}) TO '{dest}' (FORMAT parquet, COMPRESSION zstd)")
             rows = con.execute(f"SELECT count(*) FROM '{dest}'").fetchone()[0]
             cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM '{dest}'").fetchall()]
@@ -396,13 +396,17 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     entries = []
 
     def table(source_name: str, url: str, src: Path, kind: str, extra: dict) -> None:
-        key = f"tables/{slug(source_name)}/{today}.parquet"
         pq = work / (src.name + ".parquet")
         info = to_parquet(src, pq, kind)
         entry = {"source": source_name, "url": url, "kind": "table", **extra}
         if info:
-            store.put(pq, key)
-            entry.update(info, key=key)
+            # stored by content, so a month with no changes costs no extra space
+            digest = sha256(pq)
+            key = f"tables/{slug(source_name)}/{digest[:20]}.parquet"
+            fresh = not store.has(key)
+            if fresh:
+                store.put(pq, key)
+            entry.update(info, key=key, sha256=digest, new=fresh)
             pq.unlink()
         else:   # keep the gzipped original when it will not convert
             key = f"tables/{slug(source_name)}/{today}{''.join(src.suffixes)}"
