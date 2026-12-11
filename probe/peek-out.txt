@@ -1,7 +1,19 @@
 
-===== https://data.wcad.org/resource/ij43-xknu.json?$limit=2&$where=RecordType%3D'R'
- FAILED <HTTPError 400: 'Bad Request'>
+===== https://data.wcad.org/resource/ij43-xknu.json?$limit=1
+ status 200 application/json;charset=utf-8 None
+  first bytes: b'[{"recordtype":"1","propertyid":"412950","quickrefid":"R589627","propertynumber":"R-15-3330-031B-D036","legaldesc":"S12202 - MORNINGSTAR PH 3 SEC 1B, BLOCK D, Lot 36","legallocationcode":"S12202","legallocationdesc":"S12202 - MORNINGSTAR PH 3 SEC 1B","subblock":"D","sublot":"36","taxingunitlist":"CAD,F01,GWI,RFM,SLH,M67","mapnumber":"4-1228","currmarketvalue":"363552.000000","currassessedvalue":"363552.000000","currlandvalue":"95000.000000","currimprovmentvalue":"268552.000000","curragvalue":"0.000000","marketvalue":"388453.000000","assessedvalue":"388453.000000","landvalue":"85000.000000","improvmentvalue":"303453.000000","agvalue":"0.000000","squarefootage":"2116.000000","nbhdcode":"I411416C","nbhddesc":"I411416C - MORNING STAR","situs":"132 EVENING STAR LN, GEORGETOWN, TX  78628","situsstreetnumber":"132","situsstreetname":"EVENING STAR","situsstreetsuffix":"LN","situscity":"GEORGETOWN","situsstate":"TX","situszip":"78628"}]\n'
+ FAILED AttributeError("'list' object has no attribute 'get'")
 
-===== https://data.wcad.org/api/catalog/v1?q=gis&only=dataset,map,file&limit=20
+===== https://data.wcad.org/api/catalog/v1?q=parcel&limit=10
  status 200 application/json;charset=utf-8 None
   page: 
+
+===== https://www.fbcad.org/wp-content/uploads/2026/12/December-2026-Property-Data-Export.zip
+ status 200 application/zip 161870329
+ in zip: December 2026-Property Data Export/ 0
+ in zip: December 2026-Property Data Export/Property Data - Improvement.zip 6517876
+ in zip: December 2026-Property Data Export/Property Data - Land.zip 9738923
+ in zip: December 2026-Property Data Export/Property Data - Owner.zip 20345490
+ in zip: December 2026-Property Data Export/Property Data - Property.zip 38213268
+ in zip: December 2026-Property Data Export/Property Data - Sales.zip 18391863
+ in zip: December 2026-Property Data Export/Property Data - Segment.zip 68856454
