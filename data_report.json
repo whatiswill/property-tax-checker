@@ -2027,6 +2027,36 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "guadalupe-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.3
+  },
+  "homes": 57401,
+  "pay_year": 2026,
+  "rows": 57408,
+  "source": "Guadalupe Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    57395
+   ],
+   [
+    "Res condo",
+    13
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
  "gulf-fl": {
   "filled": {
    "ANUMBER": 1.0,
