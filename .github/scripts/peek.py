@@ -260,6 +260,14 @@ for url in open(sys.argv[1]).read().split():
     if not url.startswith("http"):
         continue
     print("\n=====", url)
+    if "sharing/rest/search" in url:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+                for it in json.load(r).get("results", []):
+                    print(" ", it.get("title"), "|", it.get("type"), "|", it.get("url"), "|", it.get("owner"))
+        except Exception as e:
+            print(" FAILED", repr(e)[:300])
+        continue
     if re.search(r"/(FeatureServer|MapServer)/\d+$", url):
         try:
             layer(url)
