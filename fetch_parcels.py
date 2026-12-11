@@ -2919,6 +2919,40 @@ def fetch_grayson_tx(out: Path) -> int:
                                      points, year))
 
 
+def fetch_brazos_tx(out: Path) -> int:
+    """Brazos' district posts its certified PACS export (brazoscad.org/certified-data-downloads) and certified parcel
+    shapefiles (brazoscad.org/tax-information/gis, key PROP_ID)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read().decode("utf-8", "replace")
+    roll = next(u for u in re.findall(r'href="([^"]+\.zip)"', get("https://brazoscad.org/certified-data-downloads/"))
+                if f"/{year}-CERTIFIED" in u.upper())
+    gis = re.findall(r'href="([^"]+BrazosCADParcels_[^"]+\.zip)"[^>]*>([^<]*)', get("https://brazoscad.org/tax-information/gis/"))
+    parcels = next((u for u, label in gis if f"{year} Certified" in label), gis[0][0])
+    print("  Brazos roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith(".dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "PROP_ID").items()}
+    print(f"  Brazos: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Brazos", open_zip(roll), points, year))
+
+
+def fetch_cameron_tx(out: Path) -> int:
+    """Cameron's district posts its certified PACS export and a public parcel shapefile (key PROP_ID) on
+    cameroncad.org/Pages/Data."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://www.cameroncad.org/Pages/Data", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = [urllib.parse.urljoin("https://www.cameroncad.org/", u) for u in re.findall(r'href="([^"]+\.zip)"', page)]
+    roll = next(u for u in links if f"cameron-{year}-certified-appraisal-export" in u)
+    parcels = next(u for u in links if "parcels_public" in u)
+    print("  Cameron roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, "parcels_public.dbf", "PROP_ID").items()
+              if k.split(".")[0].lstrip("0")}
+    print(f"  Cameron: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Cameron", open_zip(roll), points, year))
+
+
 BASTROP_PARCELS = "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/ArcGIS/rest/services/ParcelARI/FeatureServer/0"
 
 
@@ -2949,7 +2983,8 @@ def fetch_bastrop_tx(out: Path) -> int:
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
-                   "Gregg TX": fetch_gregg_tx, "Grayson TX": fetch_grayson_tx})
+                   "Gregg TX": fetch_gregg_tx, "Grayson TX": fetch_grayson_tx,
+                   "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
