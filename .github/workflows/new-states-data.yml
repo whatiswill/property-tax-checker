@@ -1,0 +1,33 @@
+name: new-states-data
+# Pulls homes for states being added (Illinois, Texas, Florida) on a claude/* branch, without waiting in line
+# behind the weekly county-data run. Same scripts; the result is committed to the branch it ran on.
+on:
+  workflow_dispatch:
+    inputs:
+      counties:
+        description: "Comma-separated counties, e.g. Cook IL"
+        required: true
+permissions:
+  contents: write
+concurrency: new-states-data-${{ github.ref_name }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest pyshp pyproj openpyxl && python -m pytest tests -q
+      - name: Download parcels
+        run: python fetch_parcels.py --out raw --counties "${{ inputs.counties }}"
+      - name: Build site data
+        run: python build_data.py --raw raw --out site/data
+      - name: Save if changed
+        run: |
+          git config user.name "county-data robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data data_report.json
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "New state data (${{ inputs.counties }})" && git pull --rebase && git push
