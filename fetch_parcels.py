@@ -2282,6 +2282,107 @@ def fetch_harris_tx(out: Path) -> int:
 STANDALONE.update({"Dallas TX": fetch_dallas_tx, "Harris TX": fetch_harris_tx})
 
 
+# Many Texas appraisal districts post their roll in the same fixed-width "appraisal export" layout (Legacy 8.0.x):
+# PROP.TXT (one line per property-owner; owner columns sit between the columns read here and are never cut out),
+# IMP_INFO.TXT (improvements) and IMP_DET.TXT (improvement pieces with area and year built). Positions are 1-based
+# from the districts' published layout.
+PACS_PROP = {"prop_id": (1, 12), "prop_type_cd": (13, 5), "prop_val_yr": (18, 5), "geo_id": (547, 50),
+             "situs_street_prefx": (1040, 10), "situs_street": (1050, 50), "situs_street_suffix": (1100, 10),
+             "situs_city": (1110, 30), "situs_zip": (1140, 10), "imprv_state_cd": (2732, 10),
+             "market_value": (4214, 14), "situs_num": (4460, 15), "situs_unit": (4475, 5)}
+PACS_IMP = {"prop_id": (1, 12), "imprv_id": (17, 12), "imprv_type_cd": (29, 10), "imprv_state_cd": (64, 5)}
+PACS_DET = {"prop_id": (1, 12), "imprv_id": (17, 12), "type_cd": (41, 10), "type_desc": (51, 25), "yr_built": (86, 4),
+            "area": (94, 15)}
+# Pieces of a house that count as living area (main area and its upper floors), by code or description.
+PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN)$|MAIN AREA|LIVING|FLOOR|STORY", re.I)
+
+
+def pacs_cut(line: str, cols: dict) -> dict:
+    return {k: line[a - 1:a - 1 + n].strip() for k, (a, n) in cols.items()}
+
+
+PACS_LONG = {"PROP.TXT": "APPRAISAL_INFO.TXT", "IMP_INFO.TXT": "APPRAISAL_IMPROVEMENT_INFO.TXT",
+             "IMP_DET.TXT": "APPRAISAL_IMPROVEMENT_DETAIL.TXT"}
+
+
+def pacs_lines(z, suffix: str):
+    """One table's lines; districts name the files either way (short 'PROP.TXT' or long 'APPRAISAL_INFO.TXT')."""
+    import io
+    name = next((n for n in z.namelist() if n.upper().endswith(PACS_LONG[suffix])), None) or \
+        next(n for n in z.namelist() if n.upper().endswith(suffix))
+    with z.open(name) as f:
+        yield from io.TextIOWrapper(f, encoding="latin-1", newline="")
+
+
+def pacs_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
+    from collections import Counter
+    first_imp: dict[str, str] = {}
+    nres: Counter = Counter()
+    for line in pacs_lines(z, "IMP_INFO.TXT"):
+        r = pacs_cut(line, PACS_IMP)
+        if r["imprv_state_cd"].upper().startswith("A") and r["imprv_state_cd"].upper() != "A2":
+            nres[r["prop_id"]] += 1
+            first_imp.setdefault(r["prop_id"], r["imprv_id"])
+    size: Counter = Counter()
+    built: dict[str, int] = {}
+    codes: Counter = Counter()
+    for line in pacs_lines(z, "IMP_DET.TXT"):
+        r = pacs_cut(line, PACS_DET)
+        p = r["prop_id"]
+        if nres.get(p) != 1 or first_imp.get(p) != r["imprv_id"]:
+            continue
+        codes[(r["type_cd"], r["type_desc"])] += 1
+        if PACS_LIVING.search(r["type_cd"]) or PACS_LIVING.search(r["type_desc"]):
+            size[p] += dollars(r["area"])
+            y = dollars(r["yr_built"])
+            if 1800 < y <= value_year and (p not in built or y < built[p]):
+                built[p] = y
+    print(f"  {county}: improvement piece codes {codes.most_common(25)}")
+    rows, states, seen = [], Counter(), set()
+    for line in pacs_lines(z, "PROP.TXT"):
+        r = pacs_cut(line, PACS_PROP)
+        p = r["prop_id"]
+        if p in seen or r["prop_type_cd"] != "R":
+            continue
+        seen.add(p)
+        st = r["imprv_state_cd"].upper()
+        states[st] += 1
+        if p not in size or not st.startswith("A") or st == "A2":
+            continue
+        street = " ".join(x for x in (r["situs_street_prefx"], r["situs_street"], r["situs_street_suffix"]) if x)
+        kind = "condo" if r["situs_unit"] else "single family"
+        row = tx_row(county, p, tx_address(r["situs_num"], street, r["situs_unit"]), r["situs_city"], r["situs_zip"],
+                     kind, r["market_value"], size[p], built.get(p, 0), points.get(p) or points.get(r["geo_id"]),
+                     dollars(r["prop_val_yr"]) or value_year)
+        if row:
+            rows.append(row)
+    print(f"  {county}: state codes {states.most_common(15)}; {len(size)} houses with area; {len(rows)} homes")
+    return split_big_cities(rows)
+
+
+TRAVIS_PARCELS = "https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/FeatureServer/0"
+
+
+def fetch_travis_tx(out: Path) -> int:
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://traviscad.org/publicinformation", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    link = next(u for u in re.findall(r'href="([^"]+\.zip)"', page)
+                if f"{year}" in u and "Certified" in urllib.parse.unquote(u) and "JSON" not in u.upper())
+    print("  Travis roll:", link)
+    z = open_zip(link)
+    print("  files:", z.namelist()[:30])
+    meta = get_json(TRAVIS_PARCELS, {"f": "json"})
+    key = next(f["name"] for f in meta["fields"] if f["name"].upper() in ("PROP_ID", "PROPID", "PID"))
+    points = {str(r[key]).strip(): r["_pt"] for r in table_rows(TRAVIS_PARCELS, [key], geom=True,
+                                                                oid=meta.get("objectIdField") or "OBJECTID") if r["_pt"]}
+    print(f"  Travis: {len(points)} map points")
+    return write_rows(out, pacs_rows("Travis", z, points, year))
+
+
+STANDALONE["Travis TX"] = fetch_travis_tx
+
+
 # Built but not published yet: left out of the weekly run until they are ready.
 PAUSED: set[str] = set(SHARED_DOWNLOADS)  # their full-export downloads fail (server error) or lack addresses
 
