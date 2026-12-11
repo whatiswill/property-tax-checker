@@ -2710,24 +2710,37 @@ def pacs_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
                 imps[r["prop_id"]].add(r["imprv_id"])
                 nres[r["prop_id"]] += 1
             first_imp.setdefault(r["prop_id"], r["imprv_id"])
-    print(f"  {county}: improvement type/state {imp_states.most_common(15)}; "
-          f"{sum(1 for n in nres.values() if n > 1)} properties with several houses skipped")
-    size: Counter = Counter()
-    built: dict[str, int] = {}
+    print(f"  {county}: improvement type/state {imp_states.most_common(15)}")
+    # Living area per residential improvement. A property counts when exactly one of its residential improvements has
+    # living area (a garage or shed booked as its own improvement doesn't stop it; two houses on one lot do).
+    imp_size: Counter = Counter()
+    imp_built: dict[tuple, int] = {}
     codes: Counter = Counter()
     pieces: set = set()
     for line in pacs_lines(z, "IMP_DET.TXT"):
         r = pacs_cut(line, PACS_DET)
-        p = r["prop_id"]
-        if nres.get(p) != 1 or first_imp.get(p) != r["imprv_id"] or (p, r["det_id"]) in pieces:
+        p, imp = r["prop_id"], r["imprv_id"]
+        if p not in imps or imp not in imps[p] or (p, r["det_id"]) in pieces:
             continue
         pieces.add((p, r["det_id"]))
         codes[(r["type_cd"], r["type_desc"])] += 1
         if PACS_LIVING.search(r["type_cd"]) or PACS_LIVING.search(r["type_desc"]):
-            size[p] += dollars(r["area"])
+            imp_size[(p, imp)] += dollars(r["area"])
             y = dollars(r["yr_built"])
-            if 1800 < y <= value_year and (p not in built or y < built[p]):
-                built[p] = y
+            if 1800 < y <= value_year and ((p, imp) not in imp_built or y < imp_built[(p, imp)]):
+                imp_built[(p, imp)] = y
+    living: dict[str, list] = {}
+    for (p, imp), a in imp_size.items():
+        if a > 0:
+            living.setdefault(p, []).append(imp)
+    size: Counter = Counter()
+    built: dict[str, int] = {}
+    for p, ims in living.items():
+        if len(ims) == 1:
+            size[p] = imp_size[(p, ims[0])]
+            if (p, ims[0]) in imp_built:
+                built[p] = imp_built[(p, ims[0])]
+    print(f"  {county}: {sum(1 for v in living.values() if len(v) > 1)} properties with several houses skipped")
     print(f"  {county}: improvement piece codes {codes.most_common(25)}")
     rows, states, seen = [], Counter(), set()
     for line in pacs_lines(z, "PROP.TXT"):
