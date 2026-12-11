@@ -2117,11 +2117,41 @@ def fl_rows(county: str, records) -> list[dict]:
     return split_big_cities(rows)
 
 
+def fl_ranges() -> dict[int, tuple[int, int]]:
+    """County number -> (lowest, highest) row id in the state layer. The layer is loaded county by county, so paging
+    a county by row id seeks straight to it instead of scanning 10.9 million rows for every page."""
+    stats = [{"statisticType": t, "onStatisticField": "OBJECTID", "outStatisticFieldName": t} for t in ("min", "max")]
+    data = get_json(FL_LAYER + "/query", {"where": "1=1", "outStatistics": json.dumps(stats),
+                                          "groupByFieldsForStatistics": "CO_NO", "f": "json"}, timeout=600)
+    return {int(f["attributes"]["CO_NO"]): (int(f["attributes"]["min"]), int(f["attributes"]["max"]))
+            for f in data.get("features", []) if f["attributes"].get("CO_NO")}
+
+
+def fl_records(number: int):
+    """Homes of one county, read in row-id blocks; each parcel's centre comes from the server (centroid)."""
+    lo, hi = fl_ranges()[number]
+    print(f"  rows {lo}..{hi}")
+    step, shape = 2000, {"returnGeometry": "false", "returnCentroid": "true"}
+    for a in range(lo - 1, hi, step):
+        q = {"where": f"OBJECTID > {a} AND OBJECTID <= {a + step}", "outFields": ",".join(FL_FIELDS + ["CO_NO"]),
+             "outSR": 4326, "f": "json"}
+        feats = get_json(FL_LAYER + "/query", {**q, **shape}, tries=6, timeout=300).get("features", [])
+        if feats and "centroid" not in feats[0] and "geometry" not in feats[0]:  # no centroids here: outlines instead
+            print("  no centroids from the server; asking for outlines")
+            shape = {"returnGeometry": "true", "geometryPrecision": 5, "maxAllowableOffset": 0.0005}
+            feats = get_json(FL_LAYER + "/query", {**q, **shape}, tries=6, timeout=300).get("features", [])
+        for f in feats:
+            r = f["attributes"]
+            if r.get("CO_NO") != number or str(r.get("DOR_UC") or "").strip() not in FL_KINDS:
+                continue
+            c = f.get("centroid") or {}
+            r["_pt"] = (round(c["x"], 6), round(c["y"], 6)) if "x" in c else center(f.get("geometry"))
+            yield r
+
+
 def fetch_fl(number: int):
     def run(out: Path) -> int:
-        county = FL_COUNTIES[number]
-        records = table_rows(FL_LAYER, FL_FIELDS, f"CO_NO = {number} AND DOR_UC IN ('001','004')", geom=True)
-        return write_rows(out, fl_rows(county, records))
+        return write_rows(out, fl_rows(FL_COUNTIES[number], fl_records(number)))
     return run
 
 
