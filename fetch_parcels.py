@@ -2426,12 +2426,21 @@ def fl_points(z) -> dict[str, tuple[float, float]]:
     fields = [f[0] for f in r.fields[1:]]
     key = pick(fields, r"^PARCEL_?ID$", r"^PARCELNO$", r"PARCEL", r"^PIN$", r"^FOLIO$")
     print(f"  point file fields {fields}, key {key}")
-    at, out = fields.index(key), {}
-    for sr in r.iterShapeRecords():
-        pts = sr.shape.points
-        if pts:
-            lon, lat = to.transform(*pts[0])
-            out[fl_key(sr.record[at])] = (round(lon, 6), round(lat, 6))
+    at, out, bad = fields.index(key), {}, 0
+    for i in range(len(r)):
+        try:  # some counties' files are outlines, a few with empty shapes that the reader refuses
+            shp = r.shape(i)
+            pts = shp.points
+        except Exception:
+            bad += 1
+            continue
+        if not pts:
+            continue
+        x, y = pts[0] if len(pts) == 1 else ((shp.bbox[0] + shp.bbox[2]) / 2, (shp.bbox[1] + shp.bbox[3]) / 2)
+        lon, lat = to.transform(x, y)
+        out[fl_key(r.record(i)[at])] = (round(lon, 6), round(lat, 6))
+    if bad:
+        print(f"  {bad} empty shapes skipped")
     return out
 
 
