@@ -86,7 +86,9 @@ def test_packet_quotes_our_value_only_when_the_years_match():
 def test_massachusetts_packet_sells_only_fiscal_2027_towns_and_keeps_to_the_abatement_rules():
     compare = (ROOT / "site" / "compare.js").read_text()
     assert "MA_SELLING=true" in compare  # Will switched Massachusetts on, December 10, 2026
-    assert "MA_SELLING&&valueYear===MA_FY-1&&" in compare  # never where the data is an older fiscal year
+    assert "MA_SELLING&&MA_OPEN.includes(path)&&valueYear===MA_FY-1&&" in compare  # only confirmed quarterly-bill towns, on fiscal 2027 values
+    assert "cambridge" not in compare.split("const MA_OPEN=")[1].split(";")[0]  # its deadline was November 18, 2026
+    assert "FAC.standsFor(countyOf(cs)),m.path)" in (ROOT / "site" / "index.html").read_text()
     app = (ROOT / "server" / "packet_app.js").read_text()
     for needed in ("State Tax Form 128", "February 1, 2027", "cannot extend or waive", "three months", "Appellate Tax Board",
                    "not an opinion of what your home is worth", "It is not the form and cannot be filed",
