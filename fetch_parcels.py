@@ -1576,7 +1576,8 @@ def fetch_arc_oh(name: str):
         dwellings = [{"PropertyNumber": d["Parcel"], "FinishedLivingArea": d["Living Area"], "YearBuilt": d["AgeYear"]}
                      for d in table("TB_ARC_Dwellings.txt", ["Parcel", "Living Area", "AgeYear"])]
         parcels = []
-        for p in table("TB_ARC_Parcels.txt", ["Parcel", "ParcelType", "Class Number", "Property Address Number",
+        map_numbers = {}
+        for p in table("TB_ARC_Parcels.txt", ["Parcel", "ParcelType", "Class Number", "Map Number", "Property Address Number",
                                               "Property Address Direction", "Property Address Street",
                                               "Property Address Street Suffix", "Property Address City",
                                               "Property Address Zip Code", "AppraisedMarketLandValue",
@@ -1584,6 +1585,7 @@ def fetch_arc_oh(name: str):
             if p["ParcelType"] != "RE" or p["Retirement Date"]:
                 continue
             bill, sale = bills.get(p["Parcel"], {}), sales.get(p["Parcel"])
+            map_numbers[p["Parcel"]] = p["Map Number"]
             parcels.append({
                 "mpropertyNumber": p["Parcel"], "mlocStrDir": p["Property Address Direction"],
                 "mlocStrNo": p["Property Address Number"], "mlocStrName": p["Property Address Street"],
@@ -1594,10 +1596,12 @@ def fetch_arc_oh(name: str):
                 "MKT_Tot_Total": dollars(p["AppraisedMarketLandValue"]) + dollars(p["AppraisedImprovementsValue"]),
                 "SaleDate": sale[0] if sale else "", "ValidSale": "Y" if sale else "", "SaleAmount": sale[1] if sale else "",
                 "AnnualTax": dollars(bill.get("1HREChg")) + dollars(bill.get("2HREChg"))})
-        points = ohio_points(county)
+        # The state's map layer numbers Mercer parcels by the county's map number, not its parcel number.
+        by_map = ohio_points(county)
+        points = {pin_key(pin): by_map[pin_key(m)] for pin, m in map_numbers.items() if m and pin_key(m) in by_map}
         find = place_finder(census_areas(list(points.values())))
         places = {p["mpropertyNumber"]: find(points.get(pin_key(p["mpropertyNumber"]))) for p in parcels if not p["mlocCity"]}
-        print(f"  {county}: tax year {year}; {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings "
+        print(f"  {county}: tax year {year}; {len(by_map)} map points, map numbers {list(map_numbers.values())[1000:1003]}; {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings "
               f"{dwellings[:1]}, {len(parcels)} parcels {[{k: v for k, v in p.items() if k != 'mlocStrName'} for p in parcels[1000:1002]]}; "
               f"{sum(1 for p in parcels if p['mlocCity'])} with a city, {len(sales)} with a sale")
 
