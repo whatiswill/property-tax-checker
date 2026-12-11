@@ -2264,7 +2264,7 @@ def gdb_centers(z, key_hint: str = "acct") -> dict[str, tuple[float, float]]:
     info = pyogrio.read_info(gdb, layer=layer)
     fields = list(info["fields"])
     print("  parcel layer", layer, "fields", fields, "crs", info.get("crs"))
-    key = next(f for f in fields if key_hint in f.lower())
+    key = next(f for f in fields if key_hint.lower() in f.lower())
     _, _, geoms, (keys,) = pyogrio.raw.read(gdb, layer=layer, columns=[key])
     cent = shapely.centroid(shapely.from_wkb(geoms))
     to = Transformer.from_crs(info["crs"], 4326, always_xy=True)
@@ -2282,7 +2282,7 @@ def fetch_harris_tx(out: Path) -> int:
         homes[a] = None if a in homes else (r["property_use_cd"], r["impr_tp"], r["heat_ar"], r["date_erected"])
     print("  Harris building uses:", Counter((h[0], h[1]) for h in homes.values() if h).most_common(15))
     del b
-    pts = gdb_centers(open_zip(HCAD + "GIS/Parcels.zip"), "acct")
+    pts = gdb_centers(open_zip(HCAD + "GIS/Parcels.zip"), "HCAD_NUM")
     print(f"  Harris: {len(homes)} buildings, {len(pts)} map points, sample {list(pts.items())[:2]}")
     a = open_zip(HCAD + f"CAMA/{year}/Real_acct_owner.zip")
     rows = []
