@@ -30,12 +30,12 @@ WANT = ["COUNTY_PIN", "ANUMBER", "ST_PRE_DIR", "ST_NAME", "ST_POS_TYP", "ST_POS_
 UA = {"User-Agent": "property-tax-checker data robot"}
 
 
-def get_json(url: str, params: dict | None = None, tries: int = 4) -> dict:
+def get_json(url: str, params: dict | None = None, tries: int = 4, timeout: int = 120) -> dict:
     if params:
         url = url + "?" + urllib.parse.urlencode(params)
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 data = json.load(r)
             if "error" in data:
                 raise RuntimeError(data["error"])
@@ -1938,13 +1938,13 @@ COOK_YEAR = 2026
 COOK_HOUSE = {"202", "203", "204", "205", "206", "207", "208", "209", "210", "234", "278", "295"}
 
 
-def socrata_rows(dataset: str, select: str, where: str, page: int = 50000):
+def socrata_rows(dataset: str, select: str, where: str, page: int = 25000):
     """Every row of a Cook County open-data table that matches, wanted columns only, paged by row id."""
     after = ""
     while True:
         cond = f"({where}) AND :id > '{after}'" if after else where
         rows = get_json(COOK + dataset + ".json", {"$select": ":id," + select, "$where": cond, "$order": ":id",
-                                                   "$limit": page})
+                                                   "$limit": page}, tries=6, timeout=600)
         if not rows:
             return
         yield from rows
@@ -2049,7 +2049,7 @@ def fetch_cook_il(out: Path) -> int:
     condos = table("3r7i-mrz4", "pin,char_unit_sf,char_yrblt,is_parking_space,is_common_area")
     addresses = table("3723-97qp", "pin,prop_address_full,prop_address_city_name,prop_address_zipcode_1")
     points = {r["pin"]: (round(float(r["lon"]), 6), round(float(r["lat"]), 6))
-              for r in table("nj4t-kc8j", "pin,lon,lat", "lat IS NOT NULL")}
+              for r in table("nj4t-kc8j", "pin,lon,lat") if r.get("lat") and r.get("lon")}
     sales = cook_sale(socrata_rows("wvhk-k5uv", "pin,sale_date,sale_price,is_multisale,sale_filter_less_than_10k,"
                                    "sale_filter_deed_type,sale_filter_same_sale_within_365",
                                    f"sale_date >= '{COOK_YEAR - 5}-01-01T00:00:00'"))
