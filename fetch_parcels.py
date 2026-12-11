@@ -2808,8 +2808,24 @@ def fetch_kaufman_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Kaufman", open_zip(roll), points, year))
 
 
+def fetch_nueces_tx(out: Path) -> int:
+    """Nueces' district posts its certified PACS export and parcel shapefiles on nuecescad.net/downloads-reports."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://nuecescad.net/downloads-reports/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    roll = next(u for u in links if "Certified" in u and "Export" in u and f"/{year}/" in u)
+    parcels = next(u for u in links if "NCAD_Parcels_" in u)  # newest is listed first
+    print("  Nueces roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith(".dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "PROP_ID").items()}
+    print(f"  Nueces: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Nueces", open_zip(roll), points, year))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
-                   "Kaufman TX": fetch_kaufman_tx})
+                   "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
