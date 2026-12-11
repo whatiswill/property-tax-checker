@@ -2326,6 +2326,84 @@ def fetch_cook_il(out: Path) -> int:
 STANDALONE["Cook IL"] = fetch_cook_il
 
 
+LAKE_IL_PARCELS = "https://services3.arcgis.com/HESxeTbDliKKvec2/arcgis/rest/services/OpenData_ParcelPolygons/FeatureServer/0"
+LAKE_IL_EXTRACT = "https://www.lakecountyil.gov/DocumentCenter/View/88939/Lake-County-Updated-03032026"
+
+
+def fetch_lake_il(out: Path) -> int:
+    """Lake County, Illinois posts a yearly data extract (one spreadsheet, lakecountyil.gov/3942/Data-Extract) with
+    each parcel's market value, living area, year built, last sales and tax; its open parcel layer gives each PIN's
+    inside point. Six townships stopped sending home details to the county in 2019, so their homes lack sizes."""
+    import tempfile
+    import openpyxl
+    from collections import Counter
+    url = LAKE_IL_EXTRACT
+    try:
+        page = urllib.request.urlopen(urllib.request.Request("https://www.lakecountyil.gov/3942/Data-Extract", headers=UA),
+                                      timeout=120).read().decode("utf-8", "replace")
+        m = re.search(r'(/DocumentCenter/View/\d+/Lake-County-Updated-\d+)', page)
+        if m:
+            url = "https://www.lakecountyil.gov" + m.group(1)
+    except Exception as e:  # the page is only a convenience; the known file still works
+        print("  Lake IL: extract page not read:", repr(e)[:200])
+    print("  Lake IL extract:", url)
+    points = {}
+    for r in table_rows(LAKE_IL_PARCELS, ["PIN", "INSIDE_X", "INSIDE_Y"]):
+        try:
+            x, y = float(r["INSIDE_X"]), float(r["INSIDE_Y"])
+        except (TypeError, ValueError):
+            continue
+        if r.get("PIN") and 41 < y < 43 and -89 < x < -87:
+            points[re.sub(r"\D", "", str(r["PIN"]))] = (round(x, 6), round(y, 6))
+    print(f"  Lake IL: {len(points)} map points")
+    want = ["ASMT_YEAR", "PIN", "card", "land_use_code", "class_desc_pardat", "total_sfla", "liv_sq_ft",
+            "improve_year_built", "year_built", "mkt_total_assyr", "assess_total_assyr", "curr_yr_total_tax",
+            "sale_amt1", "sale_date1", "qual_sale1", "situs_addr_line_1", "situs_addr_city", "situs_addr_zip_legdat"]
+    rows, seen, uses, quals = [], Counter(), Counter(), Counter()
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800) as r:
+            while chunk := r.read(1 << 20):
+                tmp.write(chunk)
+        tmp.seek(0)
+        it = openpyxl.load_workbook(tmp, read_only=True).worksheets[0].iter_rows(values_only=True)
+        head = [str(h or "").strip() for h in next(it)]
+        col = {h: head.index(h) for h in want if h in head}
+        print("  Lake IL: columns missing:", [h for h in want if h not in col])
+        for raw in it:
+            g = lambda h: raw[col[h]] if h in col and col[h] < len(raw) else None
+            use = str(g("land_use_code") or "")
+            uses[use] += 1
+            size = dollars(g("total_sfla")) or dollars(g("liv_sq_ft"))
+            if not use.startswith(("40", "45", "46")) or size <= 0:
+                continue
+            pin = re.sub(r"\D", "", str(g("PIN") or ""))
+            seen[pin] += 1
+            m = re.match(r"(\d+)(?:-\d+)?\s+(\S.*)$", " ".join(str(g("situs_addr_line_1") or "").upper().split()))
+            pt = points.get(pin)
+            value = dollars(g("mkt_total_assyr")) or dollars(g("assess_total_assyr")) * 3
+            if not m or not int(m.group(1)) or not pt or value <= 0:
+                continue
+            q = str(g("qual_sale1") or "").strip().upper()
+            quals[q] += 1
+            price, when = dollars(g("sale_amt1")), str(g("sale_date1") or "")[:10]
+            sale_ok = q in ("Y", "Q", "YES", "QUALIFIED", "1", "TRUE") and price >= 10000 and re.match(r"\d{4}-\d\d-\d\d", when)
+            kind = "condo" if "CONDO" in use.upper() else "single family"
+            rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                         "CTU_NAME": " ".join(str(g("situs_addr_city") or "").split()).title(),
+                         "ZIP": str(g("situs_addr_zip_legdat") or "")[:5], "CO_NAME": "Lake", "EMV_TOTAL": value,
+                         "TOTAL_TAX": round(float(g("curr_yr_total_tax") or 0)), "FIN_SQ_FT": size,
+                         "YEAR_BUILT": dollars(g("improve_year_built")) or dollars(g("year_built")),
+                         "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                         "SALE_DATE": when if sale_ok else None, "SALE_VALUE": price if sale_ok else None,
+                         "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": dollars(g("ASMT_YEAR")) or 2025})
+    rows = [r for r in rows if seen[r["COUNTY_PIN"]] == 1]  # several building cards on one PIN: skip
+    print(f"  Lake IL: land uses {uses.most_common(15)}; sale flags {quals.most_common(8)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Lake")))
+
+
+STANDALONE["Lake IL"] = fetch_lake_il
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
@@ -3147,13 +3225,91 @@ def fetch_bell_tx(out: Path) -> int:
     return write_rows(out, bis_rows("Bell", open_zip(roll), layer_points(BELL_PARCELS, "Bell"), year))
 
 
+GUADALUPE_PARCELS = "https://services9.arcgis.com/1l4hbpt78hjlsIcl/arcgis/rest/services/GuadalupeCADWebService/FeatureServer/0"
+
+
+def fetch_guadalupe_tx(out: Path) -> int:
+    """Guadalupe's district posts its certified PACS roll (newest supplement) on guadalupead.org/certified-appraisal-roll;
+    the map is its public GuadalupeCADWebService parcel layer (prop_id)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://guadalupead.org/certified-appraisal-roll/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = [u for u in re.findall(r'href="([^"]+\.zip)"', page)
+             if f"/{year}-GCO-" in u and "MINERAL" not in u.upper()]
+    supp = lambda u: int((re.findall(r"Supp\D*(\d+)", u, re.I) or ["0"])[-1])
+    roll = max(links, key=supp)
+    print("  Guadalupe roll:", roll)
+    return write_rows(out, pacs_rows("Guadalupe", open_zip(roll), layer_points(GUADALUPE_PARCELS, "Guadalupe"), year))
+
+
+SMITH_PARCELS = "https://services5.arcgis.com/KgTmADyzXWOLUPKd/arcgis/rest/services/Parcels/FeatureServer/0"
+
+
+def fetch_smith_tx(out: Path) -> int:
+    """Smith's district posts its certified real-property roll as CSV (smithcad.org/downloads.html); the roll has no
+    situs city, so the county 911 district's public parcel layer (PIN = roll account) gives the point, city and ZIP."""
+    from collections import Counter
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    places = {}
+    for r in table_rows(SMITH_PARCELS, ["PIN", "POSTAL_CITY", "ZIPCODE"], geom=True):
+        pin = str(r.get("PIN") or "").strip().upper()
+        if pin and r["_pt"]:
+            places.setdefault(pin, (r["_pt"], r.get("POSTAL_CITY") or "", str(r.get("ZIPCODE") or "")))
+    print(f"  Smith: {len(places)} map points, sample {list(places.items())[:2]}")
+    z = open_zip(f"https://www.smithcad.org/data/{year}/{year}_Real_Property_Certifled_AppraisalRoll_cd.zip")
+    member = next(n for n in z.namelist() if n.lower().endswith("extract1.csv"))
+    taxes = [f"D{i}_TAX" for i in range(1, 28)]
+    want = ["ACCOUNT NUM", "USE CODE", "STREET_NUMBER", "STREET_DIRECTION", "STREET_NAME", "STREET_SUFFIX", "MKT VAL",
+            "IMPROVEMENT TYPE", "HEATED AREA", "YEAR_BUILT"] + taxes
+    rows, uses, kinds = [], Counter(), Counter()
+    for r in zip_csv(z, member, want):
+        use = r["USE CODE"].strip().upper()
+        imp = r["IMPROVEMENT TYPE"].strip().upper()
+        uses[use[:2]] += 1
+        if not use.startswith("A"):
+            continue
+        kinds[imp] += 1
+        if "MOBILE" in imp or "MANUF" in imp:
+            continue
+        place = places.get(r["ACCOUNT NUM"].strip().upper())
+        if not place:
+            continue
+        street = " ".join(x for x in (r["STREET_DIRECTION"], r["STREET_NAME"], r["STREET_SUFFIX"]) if x.strip())
+        kind = "condo" if "CONDO" in imp or "TOWN" in imp else "single family"
+        row = tx_row("Smith", r["ACCOUNT NUM"], tx_address(r["STREET_NUMBER"], street), place[1], place[2], kind,
+                     r["MKT VAL"], r["HEATED AREA"], r["YEAR_BUILT"], place[0], year)
+        if row and row["FIN_SQ_FT"] > 0:
+            row["TOTAL_TAX"] = round(sum(float(v) for v in (r[t].replace(",", "") for t in taxes)
+                                         if re.fullmatch(r"-?[\d.]+", v)))
+            rows.append(row)
+    print(f"  Smith: use codes {uses.most_common(12)}; improvement types {kinds.most_common(12)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Smith")))
+
+
+def fetch_galveston_tx(out: Path) -> int:
+    """Galveston's district posts its certified PACS roll (galvestoncad.org/preliminary-and-certified-roll-export-data)
+    and a parcel shapefile keyed by PID, the property id (galvestoncad.org/gis-data)."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read().decode("utf-8", "replace")
+    rolls = re.findall(r'href="([^"]+\.zip)"', get("https://galvestoncad.org/preliminary-and-certified-roll-export-data/"))
+    roll = next(u for u in rolls if f"/{year}" in u and "CERT" in u.upper())
+    parcels = next(u for u in re.findall(r'href="([^"]+\.zip)"', get("https://galvestoncad.org/gis-data/"))
+                   if u.rstrip("/").endswith("/parcels.zip"))
+    print("  Galveston roll:", roll, "map:", parcels)
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(open_zip(parcels), "parcels.dbf", "PID").items()}
+    print(f"  Galveston: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Galveston", open_zip(roll), points, year))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
                    "Gregg TX": fetch_gregg_tx, "Grayson TX": fetch_grayson_tx,
                    "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
                    "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
-                   "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx})
+                   "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx,
+                   "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx,
+                   "Galveston TX": fetch_galveston_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"

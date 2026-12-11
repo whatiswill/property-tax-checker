@@ -1831,6 +1831,36 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "galveston-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.89,
+   "ZIP": 1.0
+  },
+  "homes": 118936,
+  "pay_year": 2026,
+  "rows": 118943,
+  "source": "Galveston County appraisal district",
+  "useclass_top": [
+   [
+    "Res single family",
+    114461
+   ],
+   [
+    "Res condo",
+    4482
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.889,
+  "year_basis": "Stated in the county's file."
+ },
  "gilchrist-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -2025,6 +2055,36 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "guadalupe-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.3
+  },
+  "homes": 57401,
+  "pay_year": 2026,
+  "rows": 57408,
+  "source": "Guadalupe Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    57395
+   ],
+   [
+    "Res condo",
+    13
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.998,
   "year_basis": "Stated in the county's file."
  },
  "gulf-fl": {
@@ -2796,6 +2856,33 @@
   "value_year": 2026,
   "with_sale": 0.098,
   "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
+ "lake-il": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.31,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 137240,
+  "pay_year": 2026,
+  "rows": 137310,
+  "source": "Lake County Assessor's Office",
+  "useclass_top": [
+   [
+    "Res single family",
+    137310
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.315,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "lee-fl": {
@@ -4204,6 +4291,32 @@
   ],
   "with_sale": 0.0,
   "with_size": 0.0
+ },
+ "smith-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 63060,
+  "pay_year": 2026,
+  "rows": 63097,
+  "source": "Smith Central Appraisal District",
+  "useclass_top": [
+   [
+    "Res single family",
+    63097
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "st.-johns-fl": {
   "filled": {

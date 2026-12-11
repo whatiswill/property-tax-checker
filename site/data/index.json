@@ -934,7 +934,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Bastrop Central Appraisal District"
+   "source": "Bastrop County appraisal district"
   },
   {
    "name": "Bay",
@@ -1227,7 +1227,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Bell Central Appraisal District"
+   "source": "Bell County appraisal district"
   },
   {
    "name": "Berkshire",
@@ -1525,7 +1525,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Brazos Central Appraisal District"
+   "source": "Brazos County appraisal district"
   },
   {
    "name": "Brevard",
@@ -2459,7 +2459,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Cameron Central Appraisal District"
+   "source": "Cameron County appraisal district"
   },
   {
    "name": "Carroll",
@@ -3677,7 +3677,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Collin Central Appraisal District"
+   "source": "Collin County appraisal district"
   },
   {
    "name": "Columbia",
@@ -6723,7 +6723,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Dallas Central Appraisal District"
+   "source": "Dallas County appraisal district"
   },
   {
    "name": "DeSoto",
@@ -7174,7 +7174,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Ector Central Appraisal District"
+   "source": "Ector County appraisal district"
   },
   {
    "name": "El Paso",
@@ -7393,7 +7393,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "El Paso Central Appraisal District"
+   "source": "El Paso County appraisal district"
   },
   {
    "name": "Erie",
@@ -8302,7 +8302,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Fort Bend Central Appraisal District"
+   "source": "Fort Bend County appraisal district"
   },
   {
    "name": "Franklin",
@@ -10186,6 +10186,125 @@
    "source": "Gadsden County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Galveston",
+   "slug": "galveston-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Algoa",
+     "file": "algoa.json",
+     "homes": 564
+    },
+    {
+     "name": "Alvin",
+     "file": "alvin.json",
+     "homes": 13
+    },
+    {
+     "name": "Bacliff",
+     "file": "bacliff.json",
+     "homes": 1775
+    },
+    {
+     "name": "Bayou Vista",
+     "file": "bayou-vista.json",
+     "homes": 878
+    },
+    {
+     "name": "Clear Lake Shores",
+     "file": "clear-lake-shores.json",
+     "homes": 470
+    },
+    {
+     "name": "Crystal Beach",
+     "file": "crystal-beach.json",
+     "homes": 3212
+    },
+    {
+     "name": "Dickinson",
+     "file": "dickinson.json",
+     "homes": 4904
+    },
+    {
+     "name": "Friendswood",
+     "file": "friendswood.json",
+     "homes": 9597
+    },
+    {
+     "name": "Galveston",
+     "file": "galveston.json",
+     "homes": 18790
+    },
+    {
+     "name": "Gilchrist",
+     "file": "gilchrist.json",
+     "homes": 383
+    },
+    {
+     "name": "High Island",
+     "file": "high-island.json",
+     "homes": 61
+    },
+    {
+     "name": "Hitchcock",
+     "file": "hitchcock.json",
+     "homes": 1791
+    },
+    {
+     "name": "Jamaica Beach",
+     "file": "jamaica-beach.json",
+     "homes": 1152
+    },
+    {
+     "name": "Kemah",
+     "file": "kemah.json",
+     "homes": 1051
+    },
+    {
+     "name": "La Marque",
+     "file": "la-marque.json",
+     "homes": 6090
+    },
+    {
+     "name": "League City",
+     "file": "league-city.json",
+     "homes": 34716
+    },
+    {
+     "name": "Port Bolivar",
+     "file": "port-bolivar.json",
+     "homes": 720
+    },
+    {
+     "name": "San Leon",
+     "file": "san-leon.json",
+     "homes": 1293
+    },
+    {
+     "name": "Santa Fe",
+     "file": "santa-fe.json",
+     "homes": 5618
+    },
+    {
+     "name": "Texas City",
+     "file": "texas-city.json",
+     "homes": 11720
+    },
+    {
+     "name": "Tiki Island",
+     "file": "tiki-island.json",
+     "homes": 902
+    }
+   ],
+   "homes": 118936,
+   "with_size": 0.889,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Galveston County appraisal district"
+  },
+  {
    "name": "Gilchrist",
    "slug": "gilchrist-fl",
    "state": "FL",
@@ -10496,7 +10615,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Grayson Central Appraisal District"
+   "source": "Grayson County appraisal district"
   },
   {
    "name": "Greene",
@@ -10634,7 +10753,106 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Gregg Central Appraisal District"
+   "source": "Gregg County appraisal district"
+  },
+  {
+   "name": "Guadalupe",
+   "slug": "guadalupe-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Cibolo",
+     "file": "cibolo.json",
+     "homes": 8760
+    },
+    {
+     "name": "Guadalupe County",
+     "file": "guadalupe-county.json",
+     "homes": 61
+    },
+    {
+     "name": "Kingsbury",
+     "file": "kingsbury.json",
+     "homes": 203
+    },
+    {
+     "name": "La Vernia",
+     "file": "la-vernia.json",
+     "homes": 105
+    },
+    {
+     "name": "Luling",
+     "file": "luling.json",
+     "homes": 38
+    },
+    {
+     "name": "Marion",
+     "file": "marion.json",
+     "homes": 2253
+    },
+    {
+     "name": "Martindale",
+     "file": "martindale.json",
+     "homes": 141
+    },
+    {
+     "name": "Mc Queeney",
+     "file": "mc-queeney.json",
+     "homes": 25
+    },
+    {
+     "name": "Mcqueeney",
+     "file": "mcqueeney.json",
+     "homes": 1165
+    },
+    {
+     "name": "New Braufels",
+     "file": "new-braufels.json",
+     "homes": 21
+    },
+    {
+     "name": "New Braunfels",
+     "file": "new-braunfels.json",
+     "homes": 12606
+    },
+    {
+     "name": "New Braunsfels",
+     "file": "new-braunsfels.json",
+     "homes": 48
+    },
+    {
+     "name": "San Marcos",
+     "file": "san-marcos.json",
+     "homes": 641
+    },
+    {
+     "name": "Schertz",
+     "file": "schertz.json",
+     "homes": 15433
+    },
+    {
+     "name": "Seguin",
+     "file": "seguin.json",
+     "homes": 15649
+    },
+    {
+     "name": "Selma",
+     "file": "selma.json",
+     "homes": 86
+    },
+    {
+     "name": "Staples",
+     "file": "staples.json",
+     "homes": 67
+    }
+   ],
+   "homes": 57401,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Guadalupe County appraisal district"
   },
   {
    "name": "Gulf",
@@ -12727,7 +12945,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Harris Central Appraisal District"
+   "source": "Harris County appraisal district"
   },
   {
    "name": "Hendry",
@@ -13792,7 +14010,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Jefferson Central Appraisal District"
+   "source": "Jefferson County appraisal district"
   },
   {
    "name": "Jefferson",
@@ -13920,7 +14138,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Johnson Central Appraisal District"
+   "source": "Johnson County appraisal district"
   },
   {
    "name": "Kaufman",
@@ -14019,7 +14237,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Kaufman Central Appraisal District"
+   "source": "Kaufman County appraisal district"
   },
   {
    "name": "Knox",
@@ -14248,6 +14466,235 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Lafayette County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Lake",
+   "slug": "lake-il",
+   "state": "IL",
+   "cities": [
+    {
+     "name": "Antioch",
+     "file": "antioch.json",
+     "homes": 9120
+    },
+    {
+     "name": "Bannockburn",
+     "file": "bannockburn.json",
+     "homes": 228
+    },
+    {
+     "name": "Barrington",
+     "file": "barrington.json",
+     "homes": 110
+    },
+    {
+     "name": "Beach Park",
+     "file": "beach-park.json",
+     "homes": 4228
+    },
+    {
+     "name": "Deerfield",
+     "file": "deerfield.json",
+     "homes": 6503
+    },
+    {
+     "name": "Fox Lake",
+     "file": "fox-lake.json",
+     "homes": 1428
+    },
+    {
+     "name": "Grayslake",
+     "file": "grayslake.json",
+     "homes": 10487
+    },
+    {
+     "name": "Gurnee",
+     "file": "gurnee.json",
+     "homes": 11909
+    },
+    {
+     "name": "Hainesville",
+     "file": "hainesville.json",
+     "homes": 1287
+    },
+    {
+     "name": "Hawthorn Woods",
+     "file": "hawthorn-woods.json",
+     "homes": 625
+    },
+    {
+     "name": "Highland Park",
+     "file": "highland-park.json",
+     "homes": 10878
+    },
+    {
+     "name": "Highwood",
+     "file": "highwood.json",
+     "homes": 980
+    },
+    {
+     "name": "Ingleside",
+     "file": "ingleside.json",
+     "homes": 92
+    },
+    {
+     "name": "Island Lake",
+     "file": "island-lake.json",
+     "homes": 1362
+    },
+    {
+     "name": "Lake Barrington",
+     "file": "lake-barrington.json",
+     "homes": 100
+    },
+    {
+     "name": "Lake Forest",
+     "file": "lake-forest.json",
+     "homes": 3220
+    },
+    {
+     "name": "Lake Villa",
+     "file": "lake-villa.json",
+     "homes": 6576
+    },
+    {
+     "name": "Lake Zurich",
+     "file": "lake-zurich.json",
+     "homes": 5
+    },
+    {
+     "name": "Lakemoor",
+     "file": "lakemoor.json",
+     "homes": 316
+    },
+    {
+     "name": "Libertyville",
+     "file": "libertyville.json",
+     "homes": 112
+    },
+    {
+     "name": "Lincolnshire",
+     "file": "lincolnshire.json",
+     "homes": 16
+    },
+    {
+     "name": "Lindenhurst",
+     "file": "lindenhurst.json",
+     "homes": 5081
+    },
+    {
+     "name": "Long Grove",
+     "file": "long-grove.json",
+     "homes": 28
+    },
+    {
+     "name": "Mchenry",
+     "file": "mchenry.json",
+     "homes": 80
+    },
+    {
+     "name": "Mundelein",
+     "file": "mundelein.json",
+     "homes": 8074
+    },
+    {
+     "name": "North Chicago",
+     "file": "north-chicago.json",
+     "homes": 1475
+    },
+    {
+     "name": "Old Mill Creek",
+     "file": "old-mill-creek.json",
+     "homes": 34
+    },
+    {
+     "name": "Park City",
+     "file": "park-city.json",
+     "homes": 328
+    },
+    {
+     "name": "Port Barrington",
+     "file": "port-barrington.json",
+     "homes": 128
+    },
+    {
+     "name": "Riverwoods",
+     "file": "riverwoods.json",
+     "homes": 343
+    },
+    {
+     "name": "Round Lake",
+     "file": "round-lake.json",
+     "homes": 4380
+    },
+    {
+     "name": "Round Lake Beach",
+     "file": "round-lake-beach.json",
+     "homes": 7981
+    },
+    {
+     "name": "Round Lake Heights",
+     "file": "round-lake-heights.json",
+     "homes": 772
+    },
+    {
+     "name": "Round Lake Park",
+     "file": "round-lake-park.json",
+     "homes": 1368
+    },
+    {
+     "name": "Russell",
+     "file": "russell.json",
+     "homes": 7
+    },
+    {
+     "name": "Spring Grove",
+     "file": "spring-grove.json",
+     "homes": 589
+    },
+    {
+     "name": "Third Lake",
+     "file": "third-lake.json",
+     "homes": 431
+    },
+    {
+     "name": "Volo",
+     "file": "volo.json",
+     "homes": 1174
+    },
+    {
+     "name": "Wadsworth",
+     "file": "wadsworth.json",
+     "homes": 1438
+    },
+    {
+     "name": "Wauconda",
+     "file": "wauconda.json",
+     "homes": 5753
+    },
+    {
+     "name": "Waukegan",
+     "file": "waukegan.json",
+     "homes": 19144
+    },
+    {
+     "name": "Winthrop Harbor",
+     "file": "winthrop-harbor.json",
+     "homes": 2457
+    },
+    {
+     "name": "Zion",
+     "file": "zion.json",
+     "homes": 6570
+    }
+   ],
+   "homes": 137240,
+   "with_size": 1.0,
+   "with_sale": 0.315,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Lake County Assessor's Office"
   },
   {
    "name": "Lake",
@@ -17977,7 +18424,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Nueces Central Appraisal District"
+   "source": "Nueces County appraisal district"
   },
   {
    "name": "Okaloosa",
@@ -21034,6 +21481,135 @@
    "source": "Shelby County Auditor"
   },
   {
+   "name": "Smith",
+   "slug": "smith-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Arp",
+     "file": "arp.json",
+     "homes": 843
+    },
+    {
+     "name": "Bullard",
+     "file": "bullard.json",
+     "homes": 3113
+    },
+    {
+     "name": "Flint",
+     "file": "flint.json",
+     "homes": 4663
+    },
+    {
+     "name": "Gladewater",
+     "file": "gladewater.json",
+     "homes": 209
+    },
+    {
+     "name": "Grand Saline",
+     "file": "grand-saline.json",
+     "homes": 13
+    },
+    {
+     "name": "Kilgore",
+     "file": "kilgore.json",
+     "homes": 40
+    },
+    {
+     "name": "Lindale",
+     "file": "lindale.json",
+     "homes": 6523
+    },
+    {
+     "name": "Mineola",
+     "file": "mineola.json",
+     "homes": 138
+    },
+    {
+     "name": "Overton",
+     "file": "overton.json",
+     "homes": 106
+    },
+    {
+     "name": "Troup",
+     "file": "troup.json",
+     "homes": 1281
+    },
+    {
+     "name": "Tyler",
+     "file": "tyler.json",
+     "homes": 205
+    },
+    {
+     "name": "Tyler (75701)",
+     "file": "tyler-75701.json",
+     "homes": 10848
+    },
+    {
+     "name": "Tyler (75702)",
+     "file": "tyler-75702.json",
+     "homes": 7101
+    },
+    {
+     "name": "Tyler (75703)",
+     "file": "tyler-75703.json",
+     "homes": 11595
+    },
+    {
+     "name": "Tyler (75704)",
+     "file": "tyler-75704.json",
+     "homes": 2050
+    },
+    {
+     "name": "Tyler (75705)",
+     "file": "tyler-75705.json",
+     "homes": 511
+    },
+    {
+     "name": "Tyler (75706)",
+     "file": "tyler-75706.json",
+     "homes": 1743
+    },
+    {
+     "name": "Tyler (75707)",
+     "file": "tyler-75707.json",
+     "homes": 4529
+    },
+    {
+     "name": "Tyler (75708)",
+     "file": "tyler-75708.json",
+     "homes": 1085
+    },
+    {
+     "name": "Tyler (75709)",
+     "file": "tyler-75709.json",
+     "homes": 1423
+    },
+    {
+     "name": "Van",
+     "file": "van.json",
+     "homes": 11
+    },
+    {
+     "name": "Whitehouse",
+     "file": "whitehouse.json",
+     "homes": 4134
+    },
+    {
+     "name": "Winona",
+     "file": "winona.json",
+     "homes": 852
+    }
+   ],
+   "homes": 63060,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Smith County appraisal district"
+  },
+  {
    "name": "St. Johns",
    "slug": "st.-johns-fl",
    "state": "FL",
@@ -23069,7 +23645,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Tarrant Central Appraisal District"
+   "source": "Tarrant County appraisal district"
   },
   {
    "name": "Taylor",
@@ -23108,7 +23684,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Taylor Central Appraisal District"
+   "source": "Taylor County appraisal district"
   },
   {
    "name": "Taylor",
@@ -23636,7 +24212,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Travis Central Appraisal District"
+   "source": "Travis County appraisal district"
   },
   {
    "name": "Union",
@@ -24855,7 +25431,7 @@
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
-   "source": "Williamson Central Appraisal District"
+   "source": "Williamson County appraisal district"
   },
   {
    "name": "Wood",
