@@ -77,7 +77,11 @@ const standsFor=c=>c?c.carried_into||c.value_year||0:0;
    usable evidence in Massachusetts, alongside sales, so the offer shows when the home stands well above similar
    homes' assessments, or when the owner's own purchase or nearby sales point at least MA_MIN_GAP lower. */
 const MA_SELLING=true,MA_FY=2027,MA_MIN_GAP=10000;
-const MA_OPEN=['norfolk-ma/quincy','essex-ma/haverhill','plymouth-ma/hingham','bristol-ma/new-bedford'];
+const MA_OPEN=['norfolk-ma/quincy','essex-ma/haverhill','plymouth-ma/hingham','bristol-ma/new-bedford','essex-ma/lynn',
+  'middlesex-ma/natick','plymouth-ma/marshfield','norfolk-ma/needham','barnstable-ma/mashpee','middlesex-ma/tewksbury',
+  'bristol-ma/seekonk','hampshire-ma/ware','franklin-ma/greenfield','middlesex-ma/townsend','worcester-ma/lunenburg',
+  'essex-ma/saugus','essex-ma/swampscott','essex-ma/marblehead','middlesex-ma/boxborough','norfolk-ma/randolph',
+  'norfolk-ma/franklin','bristol-ma/north-attleborough','worcester-ma/westminster','berkshire-ma/great-barrington'];
 const MA_CLOSED={'middlesex-ma/cambridge':'November 18, 2026'};
 const maTown=path=>String(path||'').replace(/\.json$/,'');
 const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTown(path)]||'';
