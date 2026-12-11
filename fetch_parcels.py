@@ -2672,7 +2672,7 @@ PACS_IMP = {"prop_id": (1, 12), "imprv_id": (17, 12), "imprv_type_cd": (29, 10),
 PACS_DET = {"prop_id": (1, 12), "imprv_id": (17, 12), "det_id": (29, 12), "type_cd": (41, 10), "type_desc": (51, 25), "yr_built": (86, 4),
             "area": (94, 15)}
 # Pieces of a house that count as living area (main area and its upper floors), by code or description.
-PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN|RESMAIN|RESUPPER|RESADDN)$|MAIN AREA|LIVING|FLOOR|STORY",
+PACS_LIVING = re.compile(r"^(MA\d?|1ST|2ND|3RD|1/2|LA\d?|RES|MAIN|RESMAIN|RESUPPER|RESADDN|HSE|HOUSE)$|MAIN AREA|LIVING|FLOOR|STORY",
                          re.I)
 
 
@@ -2953,6 +2953,40 @@ def fetch_cameron_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Cameron", open_zip(roll), points, year))
 
 
+def fetch_jefferson_tx(out: Path) -> int:
+    """Jefferson's district posts its certified PACS export and a parcel shapefile (key Prop_ID) on jcad.org/data-download."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://jcad.org/data-download/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    roll = next(u for u in links if f"CERTIFIED-{year}_0_PUBLIC" in u or f"{year}-CERTIFIED_{year}_0_PUBLIC" in u)
+    parcels = next(u for u in links if "JCAD_GIS" in u)
+    print("  Jefferson roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith("parcels.dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "Prop_ID").items()
+              if k.split(".")[0].lstrip("0")}
+    print(f"  Jefferson: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Jefferson", open_zip(roll), points, year))
+
+
+def fetch_taylor_tx(out: Path) -> int:
+    """Taylor's district posts its certified PACS roll and parcel shapefiles (key PROP_ID) on taylor-cad.org/data-downloads."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request("https://taylor-cad.org/data-downloads/", headers=UA),
+                                  timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    roll = next(u for u in links if f"TaylorCAD_{year}_Certified_Appr_Roll" in u)
+    parcels = next(u for u in links if "GIS_Shapefile" in u)
+    print("  Taylor roll:", roll, "map:", parcels)
+    pz = open_zip(parcels)
+    dbf = next(n for n in pz.namelist() if n.lower().endswith("parcels.dbf"))
+    points = {k.split(".")[0].lstrip("0"): v for k, v in shp_centers(pz, dbf, "PROP_ID").items()
+              if k.split(".")[0].lstrip("0")}
+    print(f"  Taylor: {len(points)} map points, sample {list(points.items())[:2]}")
+    return write_rows(out, pacs_rows("Taylor", open_zip(roll), points, year))
+
+
 BASTROP_PARCELS = "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/ArcGIS/rest/services/ParcelARI/FeatureServer/0"
 
 
@@ -2984,7 +3018,8 @@ STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
                    "Gregg TX": fetch_gregg_tx, "Grayson TX": fetch_grayson_tx,
-                   "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx})
+                   "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
+                   "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
