@@ -38,6 +38,17 @@ def one(name, fh):
     low = name.lower()
     if low.endswith(".xlsx"):
         xlsx(fh)
+    elif low.endswith(".xls"):
+        import xlrd
+        data = fh.read()
+        try:
+            wb = xlrd.open_workbook(file_contents=data)
+            for ws in wb.sheets()[:3]:
+                print(" sheet", ws.name, ws.nrows, "rows")
+                for i in range(min(ws.nrows, 12)):
+                    print("  r%d:" % i, " | ".join(str(v) for v in ws.row_values(i))[:1500])
+        except Exception as e:  # some ".xls" files are HTML or text tables
+            print(" xls FAILED", repr(e)[:200], "first bytes", data[:600])
     elif low.endswith((".csv", ".txt", ".tab")):
         text(fh, name)
     elif low.endswith(".zip"):
