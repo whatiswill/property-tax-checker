@@ -2798,6 +2798,33 @@
   "with_size": 0.998,
   "year_basis": "Stated in the county's file."
  },
+ "lake-il": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.31,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 137240,
+  "pay_year": 2026,
+  "rows": 137310,
+  "source": "Lake County Assessor's Office",
+  "useclass_top": [
+   [
+    "Res single family",
+    137310
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.315,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "lee-fl": {
   "filled": {
    "ANUMBER": 1.0,

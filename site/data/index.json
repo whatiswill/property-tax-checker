@@ -14251,6 +14251,235 @@
   },
   {
    "name": "Lake",
+   "slug": "lake-il",
+   "state": "IL",
+   "cities": [
+    {
+     "name": "Antioch",
+     "file": "antioch.json",
+     "homes": 9120
+    },
+    {
+     "name": "Bannockburn",
+     "file": "bannockburn.json",
+     "homes": 228
+    },
+    {
+     "name": "Barrington",
+     "file": "barrington.json",
+     "homes": 110
+    },
+    {
+     "name": "Beach Park",
+     "file": "beach-park.json",
+     "homes": 4228
+    },
+    {
+     "name": "Deerfield",
+     "file": "deerfield.json",
+     "homes": 6503
+    },
+    {
+     "name": "Fox Lake",
+     "file": "fox-lake.json",
+     "homes": 1428
+    },
+    {
+     "name": "Grayslake",
+     "file": "grayslake.json",
+     "homes": 10487
+    },
+    {
+     "name": "Gurnee",
+     "file": "gurnee.json",
+     "homes": 11909
+    },
+    {
+     "name": "Hainesville",
+     "file": "hainesville.json",
+     "homes": 1287
+    },
+    {
+     "name": "Hawthorn Woods",
+     "file": "hawthorn-woods.json",
+     "homes": 625
+    },
+    {
+     "name": "Highland Park",
+     "file": "highland-park.json",
+     "homes": 10878
+    },
+    {
+     "name": "Highwood",
+     "file": "highwood.json",
+     "homes": 980
+    },
+    {
+     "name": "Ingleside",
+     "file": "ingleside.json",
+     "homes": 92
+    },
+    {
+     "name": "Island Lake",
+     "file": "island-lake.json",
+     "homes": 1362
+    },
+    {
+     "name": "Lake Barrington",
+     "file": "lake-barrington.json",
+     "homes": 100
+    },
+    {
+     "name": "Lake Forest",
+     "file": "lake-forest.json",
+     "homes": 3220
+    },
+    {
+     "name": "Lake Villa",
+     "file": "lake-villa.json",
+     "homes": 6576
+    },
+    {
+     "name": "Lake Zurich",
+     "file": "lake-zurich.json",
+     "homes": 5
+    },
+    {
+     "name": "Lakemoor",
+     "file": "lakemoor.json",
+     "homes": 316
+    },
+    {
+     "name": "Libertyville",
+     "file": "libertyville.json",
+     "homes": 112
+    },
+    {
+     "name": "Lincolnshire",
+     "file": "lincolnshire.json",
+     "homes": 16
+    },
+    {
+     "name": "Lindenhurst",
+     "file": "lindenhurst.json",
+     "homes": 5081
+    },
+    {
+     "name": "Long Grove",
+     "file": "long-grove.json",
+     "homes": 28
+    },
+    {
+     "name": "Mchenry",
+     "file": "mchenry.json",
+     "homes": 80
+    },
+    {
+     "name": "Mundelein",
+     "file": "mundelein.json",
+     "homes": 8074
+    },
+    {
+     "name": "North Chicago",
+     "file": "north-chicago.json",
+     "homes": 1475
+    },
+    {
+     "name": "Old Mill Creek",
+     "file": "old-mill-creek.json",
+     "homes": 34
+    },
+    {
+     "name": "Park City",
+     "file": "park-city.json",
+     "homes": 328
+    },
+    {
+     "name": "Port Barrington",
+     "file": "port-barrington.json",
+     "homes": 128
+    },
+    {
+     "name": "Riverwoods",
+     "file": "riverwoods.json",
+     "homes": 343
+    },
+    {
+     "name": "Round Lake",
+     "file": "round-lake.json",
+     "homes": 4380
+    },
+    {
+     "name": "Round Lake Beach",
+     "file": "round-lake-beach.json",
+     "homes": 7981
+    },
+    {
+     "name": "Round Lake Heights",
+     "file": "round-lake-heights.json",
+     "homes": 772
+    },
+    {
+     "name": "Round Lake Park",
+     "file": "round-lake-park.json",
+     "homes": 1368
+    },
+    {
+     "name": "Russell",
+     "file": "russell.json",
+     "homes": 7
+    },
+    {
+     "name": "Spring Grove",
+     "file": "spring-grove.json",
+     "homes": 589
+    },
+    {
+     "name": "Third Lake",
+     "file": "third-lake.json",
+     "homes": 431
+    },
+    {
+     "name": "Volo",
+     "file": "volo.json",
+     "homes": 1174
+    },
+    {
+     "name": "Wadsworth",
+     "file": "wadsworth.json",
+     "homes": 1438
+    },
+    {
+     "name": "Wauconda",
+     "file": "wauconda.json",
+     "homes": 5753
+    },
+    {
+     "name": "Waukegan",
+     "file": "waukegan.json",
+     "homes": 19144
+    },
+    {
+     "name": "Winthrop Harbor",
+     "file": "winthrop-harbor.json",
+     "homes": 2457
+    },
+    {
+     "name": "Zion",
+     "file": "zion.json",
+     "homes": 6570
+    }
+   ],
+   "homes": 137240,
+   "with_size": 1.0,
+   "with_sale": 0.315,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Lake County Assessor's Office"
+  },
+  {
+   "name": "Lake",
    "slug": "lake-fl",
    "state": "FL",
    "cities": [
