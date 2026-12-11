@@ -2345,6 +2345,36 @@ FL_COUNTIES = dict(zip(range(11, 78), [
 FL_KINDS = {"001": "single family", "004": "condo"}
 
 
+def tidy_cities(rows: list[dict], county: str) -> list[dict]:
+    """District rolls leave some situs cities blank, misspelled or holding a ZIP. A home whose city name is rare (under
+    5 homes) or has digits takes the most common good city name among homes within about a mile; failing that, the
+    county's name."""
+    from collections import Counter, defaultdict
+    counts = Counter(r["CTU_NAME"] for r in rows if r["CTU_NAME"])
+    good = {c for c, n in counts.items() if n >= 5 and not re.search(r"\d", c)}
+    cells: dict = defaultdict(Counter)
+    cell = lambda r: (round(r["LAT"] * 100), round(r["LON"] * 100))
+    for r in rows:
+        if r["CTU_NAME"] in good:
+            cells[cell(r)][r["CTU_NAME"]] += 1
+    fixed = 0
+    for r in rows:
+        if r["CTU_NAME"] in good:
+            continue
+        y, x = cell(r)
+        near: Counter = Counter()
+        for d in (1, 2):
+            for dy in range(-d, d + 1):
+                for dx in range(-d, d + 1):
+                    near.update(cells.get((y + dy, x + dx), {}))
+            if near:
+                break
+        r["CTU_NAME"] = near.most_common(1)[0][0] if near else f"{county} County"
+        fixed += 1
+    print(f"  {county}: {fixed} homes given a nearby city name")
+    return rows
+
+
 def split_big_cities(rows: list[dict], limit: int = 40000) -> list[dict]:
     """A city with more homes than one file should hold is grouped by ZIP: 'Miami (33133)'."""
     from collections import Counter
@@ -2761,7 +2791,7 @@ def pacs_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
         if row:
             rows.append(row)
     print(f"  {county}: state codes {states.most_common(15)}; {len(size)} houses with area; {len(rows)} homes")
-    return split_big_cities(rows)
+    return split_big_cities(tidy_cities(rows, county))
 
 
 TRAVIS_PARCELS = "https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/FeatureServer/0"
@@ -2883,7 +2913,7 @@ def bis_rows(county: str, z, points: dict, value_year: int) -> list[dict]:
                 row["TOTAL_TAX"] = round(tax) if tax > 0 else 0
                 rows.append(row)
     print(f"  {county}: use codes {uses.most_common(12)}; {hit} homes placed on the map; {len(rows)} homes")
-    return split_big_cities(rows)
+    return split_big_cities(tidy_cities(rows, county))
 
 
 def fetch_johnson_tx(out: Path) -> int:
@@ -3054,7 +3084,7 @@ def fetch_ector_tx(out: Path) -> int:
             if out_row and out_row["FIN_SQ_FT"] > 0:
                 rows.append(out_row)
     print(f"  Ector: use codes {uses.most_common(12)}; {len(rows)} homes")
-    return write_rows(out, split_big_cities(rows))
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Ector")))
 
 
 BASTROP_PARCELS = "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/ArcGIS/rest/services/ParcelARI/FeatureServer/0"
