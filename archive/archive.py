@@ -520,9 +520,10 @@ def mn_local_jobs(sink: Path) -> dict:
 # Building permits from open-data sites (property-level records: address, work, value, dates).
 PERMITS = {("data.cityofchicago.org", "ydr8-5enu"), ("data.austintexas.gov", "3syk-w9eu"),
            ("data.seattle.gov", "76t5-zqzr"), ("data.sfgov.org", "i98e-djp9"),
-           ("data.cityofnewyork.us", "ipu4-2q9a")}
+           ("data.cityofnewyork.us", "ipu4-2q9a"),
+           ("data.lacity.org", "pi9x-tg5x"), ("data.lacity.org", "dyxf-7hc4"), ("data.lacity.org", "e67z-kt2n")}
 SOCRATA_HOST_STATE = {"cookcounty": "IL", "chicago": "IL", "wcad": "TX", "austintexas": "TX", "seattle": "WA",
-                      "sfgov": "CA", "newyork": "NY"}
+                      "sfgov": "CA", "newyork": "NY", "lacity": "CA"}
 SOCRATA_ALONE = {(urllib.parse.urlparse(base).netloc, ds) for base, ids in (
     (getattr(fp, "COOK", ""), ["uzyt-m557", "x54s-btds", "3r7i-mrz4", "3723-97qp", "nj4t-kc8j", "wvhk-k5uv"]),
     (getattr(fp, "WCAD", ""), ["ij43-xknu", "4kxj-e8c3"])) if base for ds in ids}
