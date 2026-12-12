@@ -3374,6 +3374,47 @@ def fetch_bexar_tx(out: Path) -> int:
     return write_rows(out, split_big_cities(tidy_cities(rows, "Bexar")))
 
 
+DENTON_PARCELS = "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/Denton_CAD_Parcels/FeatureServer/0"
+
+
+def fetch_denton_tx(out: Path) -> int:
+    """Denton's appraisal roll as a public parcel layer (Denton_CAD_Parcels: tax year, state code, market value, main
+    living area, year built, situs). A property with several owners has one row per owner, so values are summed by pid."""
+    from collections import Counter
+    want = ["pid", "pYear", "stateCodes", "situsStreetNumb", "situs_street_address", "situsCity", "situsZip",
+            "imprvActualYearBuilt", "imprvMainArea", "imprvClasses", "ownerMarketValue", "ownerPct"]
+    props, states, years = {}, Counter(), Counter()
+    for r in table_rows(DENTON_PARCELS, want, geom=True):
+        st = str(r.get("stateCodes") or "").strip().upper()
+        states[st] += 1
+        if not st.startswith("A") or st.startswith("A2") or not r["_pt"]:
+            continue
+        pid = str(r.get("pid") or "").split(".")[0]
+        p = props.get(pid)
+        if p:
+            p["value"] += dollars(r.get("ownerMarketValue"))
+        else:
+            props[pid] = {**r, "value": dollars(r.get("ownerMarketValue"))}
+    rows = []
+    for pid, r in props.items():
+        yr = int(r.get("pYear") or 0)
+        years[yr] += 1
+        num = str(r.get("situsStreetNumb") or "").strip()
+        full = " ".join(str(r.get("situs_street_address") or "").upper().split())
+        street = full[len(num):].strip() if num and full.startswith(num + " ") else ""
+        unit = ""
+        m = re.search(r"\s+(?:UNIT|APT|#|STE)\s*([\w-]+)$", street)
+        if m:
+            street, unit = street[:m.start()].strip(), m.group(1)
+        row = tx_row("Denton", pid, tx_address(num, street, unit), r.get("situsCity"), r.get("situsZip"),
+                     "condo" if unit else "single family", r["value"], r.get("imprvMainArea"),
+                     r.get("imprvActualYearBuilt"), r["_pt"], yr)
+        if row and row["FIN_SQ_FT"] > 0:
+            rows.append(row)
+    print(f"  Denton: state codes {states.most_common(12)}; tax years {years.most_common(4)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Denton")))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
@@ -3383,7 +3424,7 @@ STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx,
                    "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx,
                    "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx,
                    "Galveston TX": fetch_galveston_tx, "Brazoria TX": fetch_brazoria_tx,
-                   "Bexar TX": fetch_bexar_tx})
+                   "Bexar TX": fetch_bexar_tx, "Denton TX": fetch_denton_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"
