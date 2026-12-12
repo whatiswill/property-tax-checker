@@ -79,7 +79,8 @@ SMALL = 1 << 20  # text responses under 1 MB (folder listings, web pages) are no
 def state_of(group: str) -> str:
     m = re.search(r"\b([A-Z]{2})$", group)
     if group.startswith("socrata "):
-        return "IL" if "cookcounty" in group else "TX"
+        host = group.split()[1]
+        return next((st for h, st in SOCRATA_HOST_STATE.items() if h in host), "US")
     return m.group(1) if m else "US" if group == "extras" else "MN"
 
 
@@ -210,6 +211,9 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1, where: str =
             "skipped_id_span": skipped}
 
 
+NOT_KEPT = re.compile(r"(phone|e_?mail|fax)", re.I)   # person-level contact details are not approved for the archive
+
+
 def dump_socrata(host: str, dataset: str, dest: Path, page: int = 100_000) -> dict:
     """Whole dataset as one CSV, fetched in pages (big full exports drop mid-stream). Pages key on the row id
     when the site allows selecting it, otherwise on an offset in row-id order."""
@@ -254,9 +258,10 @@ def dump_socrata(host: str, dataset: str, dest: Path, page: int = 100_000) -> di
                 break
             if header is None:
                 header = rows[0]
-                out.writerow(header)
+                keep = [i for i, c in enumerate(header) if not NOT_KEPT.search(c)]   # no phone/email columns
+                out.writerow([header[i] for i in keep])
             body = rows[1:]
-            out.writerows(body)
+            out.writerows([[r[i] if i < len(r) else "" for i in keep] for r in body])
             if keyed and ":id" not in rows[0]:
                 keyed = False   # offset paging from here on (same row-id order, same columns)
             if keyed:
@@ -512,6 +517,12 @@ def mn_local_jobs(sink: Path) -> dict:
 
 
 # Big open-data tables get their own jobs; the importer groups that query them skip them.
+# Building permits from open-data sites (property-level records: address, work, value, dates).
+PERMITS = {("data.cityofchicago.org", "ydr8-5enu"), ("data.austintexas.gov", "3syk-w9eu"),
+           ("data.seattle.gov", "76t5-zqzr"), ("data.sfgov.org", "i98e-djp9"),
+           ("data.cityofnewyork.us", "ipu4-2q9a")}
+SOCRATA_HOST_STATE = {"cookcounty": "IL", "chicago": "IL", "wcad": "TX", "austintexas": "TX", "seattle": "WA",
+                      "sfgov": "CA", "newyork": "NY"}
 SOCRATA_ALONE = {(urllib.parse.urlparse(base).netloc, ds) for base, ids in (
     (getattr(fp, "COOK", ""), ["uzyt-m557", "x54s-btds", "3r7i-mrz4", "3723-97qp", "nj4t-kc8j", "wvhk-k5uv"]),
     (getattr(fp, "WCAD", ""), ["ij43-xknu", "4kxj-e8c3"])) if base for ds in ids}
@@ -520,7 +531,7 @@ SOCRATA_ALONE = {(urllib.parse.urlparse(base).netloc, ds) for base, ids in (
 def groups() -> list[str]:
     out = [f"layer {i + 1}/{parts} {st}" for url, (st, parts) in BIG_LAYERS.items() for i in range(parts)]
     out += [MN_LOCAL_PREFIX + name for name in mn_local_jobs(Path("unused"))]
-    out += [f"socrata {host} {ds}" for host, ds in sorted(SOCRATA_ALONE)]
+    out += [f"socrata {host} {ds}" for host, ds in sorted(SOCRATA_ALONE | PERMITS)]
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
