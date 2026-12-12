@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11",
+ "built": "2026-12-12",
  "fields": [
   "pin",
   "addr",
@@ -1430,6 +1430,380 @@
    ]
   },
   {
+   "name": "Bexar",
+   "slug": "bexar-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Adkins",
+     "file": "adkins.json",
+     "homes": 295
+    },
+    {
+     "name": "Atascosa",
+     "file": "atascosa.json",
+     "homes": 531
+    },
+    {
+     "name": "Boerne",
+     "file": "boerne.json",
+     "homes": 8616
+    },
+    {
+     "name": "Converse",
+     "file": "converse.json",
+     "homes": 22208
+    },
+    {
+     "name": "Elmendorf",
+     "file": "elmendorf.json",
+     "homes": 1488
+    },
+    {
+     "name": "Helotes",
+     "file": "helotes.json",
+     "homes": 9540
+    },
+    {
+     "name": "Lytle",
+     "file": "lytle.json",
+     "homes": 27
+    },
+    {
+     "name": "Marion",
+     "file": "marion.json",
+     "homes": 64
+    },
+    {
+     "name": "Saint Hedwig",
+     "file": "saint-hedwig.json",
+     "homes": 2024
+    },
+    {
+     "name": "San Antonio (78201)",
+     "file": "san-antonio-78201.json",
+     "homes": 10722
+    },
+    {
+     "name": "San Antonio (78202)",
+     "file": "san-antonio-78202.json",
+     "homes": 3726
+    },
+    {
+     "name": "San Antonio (78203)",
+     "file": "san-antonio-78203.json",
+     "homes": 1897
+    },
+    {
+     "name": "San Antonio (78204)",
+     "file": "san-antonio-78204.json",
+     "homes": 3256
+    },
+    {
+     "name": "San Antonio (78205)",
+     "file": "san-antonio-78205.json",
+     "homes": 8
+    },
+    {
+     "name": "San Antonio (78207)",
+     "file": "san-antonio-78207.json",
+     "homes": 11447
+    },
+    {
+     "name": "San Antonio (78208)",
+     "file": "san-antonio-78208.json",
+     "homes": 893
+    },
+    {
+     "name": "San Antonio (78209)",
+     "file": "san-antonio-78209.json",
+     "homes": 10046
+    },
+    {
+     "name": "San Antonio (78210)",
+     "file": "san-antonio-78210.json",
+     "homes": 10398
+    },
+    {
+     "name": "San Antonio (78211)",
+     "file": "san-antonio-78211.json",
+     "homes": 8632
+    },
+    {
+     "name": "San Antonio (78212)",
+     "file": "san-antonio-78212.json",
+     "homes": 6813
+    },
+    {
+     "name": "San Antonio (78213)",
+     "file": "san-antonio-78213.json",
+     "homes": 9949
+    },
+    {
+     "name": "San Antonio (78214)",
+     "file": "san-antonio-78214.json",
+     "homes": 6151
+    },
+    {
+     "name": "San Antonio (78215)",
+     "file": "san-antonio-78215.json",
+     "homes": 111
+    },
+    {
+     "name": "San Antonio (78216)",
+     "file": "san-antonio-78216.json",
+     "homes": 7001
+    },
+    {
+     "name": "San Antonio (78217)",
+     "file": "san-antonio-78217.json",
+     "homes": 7218
+    },
+    {
+     "name": "San Antonio (78218)",
+     "file": "san-antonio-78218.json",
+     "homes": 8998
+    },
+    {
+     "name": "San Antonio (78219)",
+     "file": "san-antonio-78219.json",
+     "homes": 4195
+    },
+    {
+     "name": "San Antonio (78220)",
+     "file": "san-antonio-78220.json",
+     "homes": 5763
+    },
+    {
+     "name": "San Antonio (78221)",
+     "file": "san-antonio-78221.json",
+     "homes": 11641
+    },
+    {
+     "name": "San Antonio (78222)",
+     "file": "san-antonio-78222.json",
+     "homes": 7420
+    },
+    {
+     "name": "San Antonio (78223)",
+     "file": "san-antonio-78223.json",
+     "homes": 15498
+    },
+    {
+     "name": "San Antonio (78224)",
+     "file": "san-antonio-78224.json",
+     "homes": 5573
+    },
+    {
+     "name": "San Antonio (78225)",
+     "file": "san-antonio-78225.json",
+     "homes": 4062
+    },
+    {
+     "name": "San Antonio (78226)",
+     "file": "san-antonio-78226.json",
+     "homes": 1415
+    },
+    {
+     "name": "San Antonio (78227)",
+     "file": "san-antonio-78227.json",
+     "homes": 11142
+    },
+    {
+     "name": "San Antonio (78228)",
+     "file": "san-antonio-78228.json",
+     "homes": 15546
+    },
+    {
+     "name": "San Antonio (78229)",
+     "file": "san-antonio-78229.json",
+     "homes": 1853
+    },
+    {
+     "name": "San Antonio (78230)",
+     "file": "san-antonio-78230.json",
+     "homes": 9836
+    },
+    {
+     "name": "San Antonio (78231)",
+     "file": "san-antonio-78231.json",
+     "homes": 2963
+    },
+    {
+     "name": "San Antonio (78232)",
+     "file": "san-antonio-78232.json",
+     "homes": 10354
+    },
+    {
+     "name": "San Antonio (78233)",
+     "file": "san-antonio-78233.json",
+     "homes": 13999
+    },
+    {
+     "name": "San Antonio (78235)",
+     "file": "san-antonio-78235.json",
+     "homes": 6
+    },
+    {
+     "name": "San Antonio (78236)",
+     "file": "san-antonio-78236.json",
+     "homes": 5
+    },
+    {
+     "name": "San Antonio (78237)",
+     "file": "san-antonio-78237.json",
+     "homes": 10112
+    },
+    {
+     "name": "San Antonio (78238)",
+     "file": "san-antonio-78238.json",
+     "homes": 5597
+    },
+    {
+     "name": "San Antonio (78239)",
+     "file": "san-antonio-78239.json",
+     "homes": 9780
+    },
+    {
+     "name": "San Antonio (78240)",
+     "file": "san-antonio-78240.json",
+     "homes": 10858
+    },
+    {
+     "name": "San Antonio (78242)",
+     "file": "san-antonio-78242.json",
+     "homes": 8833
+    },
+    {
+     "name": "San Antonio (78244)",
+     "file": "san-antonio-78244.json",
+     "homes": 11145
+    },
+    {
+     "name": "San Antonio (78245)",
+     "file": "san-antonio-78245.json",
+     "homes": 31303
+    },
+    {
+     "name": "San Antonio (78247)",
+     "file": "san-antonio-78247.json",
+     "homes": 16946
+    },
+    {
+     "name": "San Antonio (78248)",
+     "file": "san-antonio-78248.json",
+     "homes": 4574
+    },
+    {
+     "name": "San Antonio (78249)",
+     "file": "san-antonio-78249.json",
+     "homes": 14362
+    },
+    {
+     "name": "San Antonio (78250)",
+     "file": "san-antonio-78250.json",
+     "homes": 17471
+    },
+    {
+     "name": "San Antonio (78251)",
+     "file": "san-antonio-78251.json",
+     "homes": 13044
+    },
+    {
+     "name": "San Antonio (78252)",
+     "file": "san-antonio-78252.json",
+     "homes": 9797
+    },
+    {
+     "name": "San Antonio (78253)",
+     "file": "san-antonio-78253.json",
+     "homes": 25133
+    },
+    {
+     "name": "San Antonio (78254)",
+     "file": "san-antonio-78254.json",
+     "homes": 28176
+    },
+    {
+     "name": "San Antonio (78255)",
+     "file": "san-antonio-78255.json",
+     "homes": 5933
+    },
+    {
+     "name": "San Antonio (78256)",
+     "file": "san-antonio-78256.json",
+     "homes": 2036
+    },
+    {
+     "name": "San Antonio (78257)",
+     "file": "san-antonio-78257.json",
+     "homes": 2331
+    },
+    {
+     "name": "San Antonio (78258)",
+     "file": "san-antonio-78258.json",
+     "homes": 12522
+    },
+    {
+     "name": "San Antonio (78259)",
+     "file": "san-antonio-78259.json",
+     "homes": 8832
+    },
+    {
+     "name": "San Antonio (78260)",
+     "file": "san-antonio-78260.json",
+     "homes": 13073
+    },
+    {
+     "name": "San Antonio (78261)",
+     "file": "san-antonio-78261.json",
+     "homes": 9448
+    },
+    {
+     "name": "San Antonio (78263)",
+     "file": "san-antonio-78263.json",
+     "homes": 1155
+    },
+    {
+     "name": "San Antonio (78264)",
+     "file": "san-antonio-78264.json",
+     "homes": 1957
+    },
+    {
+     "name": "San Antonio (78266)",
+     "file": "san-antonio-78266.json",
+     "homes": 963
+    },
+    {
+     "name": "Schertz",
+     "file": "schertz.json",
+     "homes": 4379
+    },
+    {
+     "name": "Somerset",
+     "file": "somerset.json",
+     "homes": 324
+    },
+    {
+     "name": "Universal City",
+     "file": "universal-city.json",
+     "homes": 5635
+    },
+    {
+     "name": "Von Ormy",
+     "file": "von-ormy.json",
+     "homes": 2047
+    }
+   ],
+   "homes": 561139,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2025,
+   "source": "Bexar County appraisal district"
+  },
+  {
    "name": "Bradford",
    "slug": "bradford-fl",
    "state": "FL",
@@ -1482,6 +1856,150 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Bradford County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Brazoria",
+   "slug": "brazoria-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Alvin",
+     "file": "alvin.json",
+     "homes": 10267
+    },
+    {
+     "name": "Angleton",
+     "file": "angleton.json",
+     "homes": 8299
+    },
+    {
+     "name": "Bailey'S Prairie",
+     "file": "bailey-s-prairie.json",
+     "homes": 314
+    },
+    {
+     "name": "Brazoria",
+     "file": "brazoria.json",
+     "homes": 2134
+    },
+    {
+     "name": "Brazoria County",
+     "file": "brazoria-county.json",
+     "homes": 4026
+    },
+    {
+     "name": "Brookside",
+     "file": "brookside.json",
+     "homes": 407
+    },
+    {
+     "name": "Brookside Village",
+     "file": "brookside-village.json",
+     "homes": 23
+    },
+    {
+     "name": "Clute",
+     "file": "clute.json",
+     "homes": 2558
+    },
+    {
+     "name": "Damon",
+     "file": "damon.json",
+     "homes": 327
+    },
+    {
+     "name": "Danbury",
+     "file": "danbury.json",
+     "homes": 771
+    },
+    {
+     "name": "Freeport",
+     "file": "freeport.json",
+     "homes": 2715
+    },
+    {
+     "name": "Hillcrest Village",
+     "file": "hillcrest-village.json",
+     "homes": 559
+    },
+    {
+     "name": "Holiday Lakes",
+     "file": "holiday-lakes.json",
+     "homes": 382
+    },
+    {
+     "name": "Iowa Colony",
+     "file": "iowa-colony.json",
+     "homes": 3761
+    },
+    {
+     "name": "Jones Creek",
+     "file": "jones-creek.json",
+     "homes": 649
+    },
+    {
+     "name": "Lake Jackson",
+     "file": "lake-jackson.json",
+     "homes": 8945
+    },
+    {
+     "name": "Liverpool",
+     "file": "liverpool.json",
+     "homes": 558
+    },
+    {
+     "name": "Manvel",
+     "file": "manvel.json",
+     "homes": 8295
+    },
+    {
+     "name": "Oyster Creek",
+     "file": "oyster-creek.json",
+     "homes": 535
+    },
+    {
+     "name": "Pearland",
+     "file": "pearland.json",
+     "homes": 38556
+    },
+    {
+     "name": "Quintana",
+     "file": "quintana.json",
+     "homes": 4
+    },
+    {
+     "name": "Richwood",
+     "file": "richwood.json",
+     "homes": 1831
+    },
+    {
+     "name": "Rosharon",
+     "file": "rosharon.json",
+     "homes": 5640
+    },
+    {
+     "name": "Surfside",
+     "file": "surfside.json",
+     "homes": 1287
+    },
+    {
+     "name": "Sweeny",
+     "file": "sweeny.json",
+     "homes": 1377
+    },
+    {
+     "name": "West Columbia",
+     "file": "west-columbia.json",
+     "homes": 2568
+    }
+   ],
+   "homes": 106813,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Brazoria County appraisal district"
   },
   {
    "name": "Brazos",

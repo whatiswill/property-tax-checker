@@ -3301,6 +3301,79 @@ def fetch_galveston_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Galveston", open_zip(roll), points, year))
 
 
+BRAZORIA_ROLLS = "kZYMUV7ZD6GgiyP3moR0gLKHGc1l5Qd0c9xV"  # pCloud public folder "2026 Certified Roll Data" on brazoriacad.org
+BRAZORIA_PARCELS = "https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/BrazoriaCADWebService/FeatureServer/0"
+
+
+def fetch_brazoria_tx(out: Path) -> int:
+    """Brazoria's district shares its certified PACS roll in a public pCloud folder linked from
+    brazoriacad.org/public-gis-and-property-data-downloads; the map is its public BrazoriaCADWebService layer."""
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    files = []
+
+    def walk(node):
+        if node.get("isfolder"):
+            for c in node.get("contents") or []:
+                walk(c)
+        elif node.get("name", "").lower().endswith(".zip"):
+            files.append(node)
+    walk(get_json("https://api.pcloud.com/showpublink", {"code": BRAZORIA_ROLLS})["metadata"])
+    roll = next(f for f in files if re.match(rf"{year}-\d\d-\d\d_{year}_BRAZORIA_COUNTY_CERTIFIED", f["name"].upper()))
+    link = get_json("https://api.pcloud.com/getpublinkdownload", {"code": BRAZORIA_ROLLS, "fileid": roll["fileid"]})
+    url = "https://" + link["hosts"][0] + link["path"]
+    print("  Brazoria roll:", roll["name"], roll.get("size"))
+    z = open_zip(url)
+    print("  Brazoria files:", [n for n in z.namelist()][:30])
+    return write_rows(out, pacs_rows("Brazoria", z, layer_points(BRAZORIA_PARCELS, "Brazoria"), year))
+
+
+BEXAR_SARA = "https://gis.sara-tx.org/ags1/rest/services/FW_Bexar/BCAD_Parcels_PROD/FeatureServer/0"
+BEXAR_CITIES = "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Bexar_parcels_all/FeatureServer/0"
+
+
+def fetch_bexar_tx(out: Path) -> int:
+    """Bexar's appraisal roll as the San Antonio River Authority republishes it (BCAD_Parcels_PROD: value, living area,
+    year built, state code, situs); its situs city is blank, so a public copy of the district's parcel file gives the city."""
+    from collections import Counter
+    cities = {}
+    for r in table_rows(BEXAR_CITIES, ["Prop_ID", "SITUS_CITY"], oid="FID"):
+        c = str(r.get("SITUS_CITY") or "").strip()
+        if c and r.get("Prop_ID") is not None:
+            cities[str(r["Prop_ID"]).split(".")[0]] = c
+    print(f"  Bexar: {len(cities)} city names, {Counter(cities.values()).most_common(8)}")
+    want = ["Prop_id", "Prop_yr", "Yr_blt", "Sq_ft", "State_cd", "Market_val", "Situs_num", "Situs_street_prefix",
+            "Situs_street", "Situs_street_sufix", "Situs_unit", "Situs_Zip"]
+    rows, states, years = [], Counter(), Counter()
+    for r in table_rows(BEXAR_SARA, want, geom=True):
+        st = str(r.get("State_cd") or "").strip().upper()
+        states[st] += 1
+        if not st.startswith("A") or st.startswith("A2") or not r["_pt"]:
+            continue
+        yr = int(r.get("Prop_yr") or 0)
+        years[yr] += 1
+        pid = str(r.get("Prop_id") or "").split(".")[0]
+        street = " ".join(str(r.get(k) or "").strip() for k in ("Situs_street_prefix", "Situs_street", "Situs_street_sufix")
+                          if str(r.get(k) or "").strip())
+        unit = str(r.get("Situs_unit") or "").strip()
+        zipcode = str(r.get("Situs_Zip") or "").strip()[:5]
+        row = tx_row("Bexar", pid, tx_address(r.get("Situs_num"), street, unit), cities.get(pid, ""), zipcode,
+                     "condo" if unit else "single family", r.get("Market_val"), r.get("Sq_ft"), r.get("Yr_blt"),
+                     r["_pt"], yr)
+        if row and row["FIN_SQ_FT"] > 0:
+            rows.append(row)
+    # That copy's city is often the owner's mailing city (Houston, Anchorage...): name each home by its ZIP's usual city.
+    by_zip: dict[str, Counter] = {}
+    for row in rows:
+        if row["CTU_NAME"]:
+            by_zip.setdefault(row["ZIP"], Counter())[row["CTU_NAME"]] += 1
+    for row in rows:
+        top = by_zip.get(row["ZIP"])
+        row["CTU_NAME"] = top.most_common(1)[0][0] if top else ""
+    print(f"  Bexar: state codes {states.most_common(12)}; value years {years.most_common(4)}; {len(rows)} homes; "
+          f"cities {Counter(r['CTU_NAME'] for r in rows).most_common(25)}")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Bexar")))
+
+
 STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx, "El Paso TX": fetch_elpaso_tx,
                    "Kaufman TX": fetch_kaufman_tx, "Nueces TX": fetch_nueces_tx, "Johnson TX": fetch_johnson_tx,
                    "Bastrop TX": fetch_bastrop_tx,
@@ -3309,7 +3382,8 @@ STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx,
                    "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
                    "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx,
                    "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx,
-                   "Galveston TX": fetch_galveston_tx})
+                   "Galveston TX": fetch_galveston_tx, "Brazoria TX": fetch_brazoria_tx,
+                   "Bexar TX": fetch_bexar_tx})
 
 
 COLLIN = "https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip"

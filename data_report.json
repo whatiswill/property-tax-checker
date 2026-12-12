@@ -390,6 +390,36 @@
   "with_sale": 0.572,
   "with_size": 0.983
  },
+ "bexar-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 561139,
+  "pay_year": 2025,
+  "rows": 561251,
+  "source": "Bexar County appraisal district",
+  "useclass_top": [
+   [
+    "Res single family",
+    560207
+   ],
+   [
+    "Res condo",
+    1044
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "bradford-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -419,6 +449,36 @@
   "value_year": 2026,
   "with_sale": 0.057,
   "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "brazoria-tx": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.95
+  },
+  "homes": 106813,
+  "pay_year": 2026,
+  "rows": 106844,
+  "source": "Brazoria County appraisal district",
+  "useclass_top": [
+   [
+    "Res single family",
+    106794
+   ],
+   [
+    "Res condo",
+    50
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "brazos-tx": {
