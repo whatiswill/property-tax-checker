@@ -111,9 +111,42 @@ def search(q: str) -> list:
         return []
 
 
+# State services that hold one parcel layer per county (layer names like "LINCOLN_PARCELS").
+COUNTY_LAYER_SERVICES = {"MS": "https://gis.mississippi.edu/server/rest/services/Cadastral/MS_Parcels_Aprl2024/MapServer"}
+
+
+def from_state_service(st: str, names: list[str]) -> dict:
+    """County -> layer from a state service with one layer per county; checked the same way as search finds."""
+    out = {}
+    url = COUNTY_LAYER_SERVICES.get(st)
+    if not url:
+        return out
+    try:
+        layers = fp.get_json(url, {"f": "json"}, tries=2).get("layers", [])
+    except Exception:  # noqa: BLE001
+        return out
+    by_key = {re.sub(r"[^a-z]", "", n.lower().replace(" county", "")): n for n in names}
+    for l in layers:
+        m = re.match(r"(.+?)_?PARCELS?$", l.get("name", ""), re.I)
+        county = m and by_key.get(re.sub(r"[^a-z]", "", m.group(1).lower()))
+        if not county:
+            continue
+        try:
+            cand = best_layer(f"{url}/{l['id']}")
+        except Exception:  # noqa: BLE001
+            continue
+        if cand:
+            cand["in_state"] = in_state(cand["url"], st)
+            if cand["in_state"] is not False:
+                out[county] = cand
+    return out
+
+
 def discover(st: str) -> dict:
     out = Path(__file__).resolve().parent / "county_layers" / f"{st}.json"
     found = json.loads(out.read_text()) if out.exists() else {}   # keep earlier finds; look only for the rest
+    for county, cand in from_state_service(st, counties(st)).items():   # a state's own per-county layers win
+        found[county] = cand
     for county, v in list(found.items()):           # drop earlier finds whose parcels lie in another state
         if "in_state" not in v:
             v["in_state"] = in_state(v["url"], st)
