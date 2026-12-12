@@ -1,0 +1,63 @@
+{
+ "Carbon County": {
+  "count": 12508,
+  "fields": 30,
+  "url": "https://services1.arcgis.com/qEJ3hgR2R81AFChw/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "tax_id",
+   "acres_tax",
+   "total_val",
+   "taxyear",
+   "taxdist"
+  ]
+ },
+ "Fremont County": {
+  "count": 24698,
+  "fields": 7,
+  "url": "https://services8.arcgis.com/rlGvD2ZEQWYJHMZp/arcgis/rest/services/Parcel_Polygon/FeatureServer/10",
+  "value_fields": []
+ },
+ "Laramie County": {
+  "count": 45920,
+  "fields": 34,
+  "url": "https://maps.laramiecounty.com/arcgis/rest/services/features/CountyBaseMapFeatures/MapServer/2",
+  "value_fields": [
+   "taxyear",
+   "assessedv"
+  ]
+ },
+ "Lincoln County": {
+  "count": 30945,
+  "fields": 17,
+  "url": "https://services1.arcgis.com/mAJPyaZkZWzjRIy7/arcgis/rest/services/Public_Download_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Natrona County": {
+  "count": 42874,
+  "fields": 18,
+  "url": "https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Land_Ownership_1/FeatureServer/6",
+  "value_fields": []
+ },
+ "Sheridan County": {
+  "count": 19198,
+  "fields": 63,
+  "url": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "tax_id",
+   "area_tax",
+   "totalval",
+   "taxyear",
+   "taxdist",
+   "ValPerAcre",
+   "Value_SqFt"
+  ]
+ },
+ "Washakie County": {
+  "count": 5012,
+  "fields": 28,
+  "url": "https://services6.arcgis.com/ZaepYkZEwJCIdB2c/arcgis/rest/services/PublishParcel2/FeatureServer/0",
+  "value_fields": [
+   "DEFAULTTAX"
+  ]
+ }
+}

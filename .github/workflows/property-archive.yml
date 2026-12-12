@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       groups: ${{ steps.list.outputs.groups }}
+      groups2: ${{ steps.list.outputs.groups2 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,8 +28,10 @@ jobs:
         env:
           WANTED: ${{ inputs.groups || 'all' }}
         run: |
-          if [ "$WANTED" = "all" ]; then echo "groups=$(python archive/archive.py --list)" >> "$GITHUB_OUTPUT"
-          else echo "groups=$WANTED" >> "$GITHUB_OUTPUT"; fi
+          [ "$WANTED" = "all" ] && WANTED="$(python archive/archive.py --list)"
+          # GitHub allows 256 jobs per matrix, so the list is split across two matrix jobs.
+          python -c "import json,os,sys; g=json.loads(sys.argv[1]); h=(len(g)+1)//2
+          open(os.environ['GITHUB_OUTPUT'],'a').write('groups='+json.dumps(g[:h])+'\\n'+'groups2='+json.dumps(g[h:] or [g[0]][:0])+'\\n')" "$WANTED"
   archive:
     needs: plan
     runs-on: ubuntu-latest
@@ -63,8 +66,43 @@ jobs:
           path: ${{ runner.temp }}/archive/manifest.json
           retention-days: 30
           if-no-files-found: ignore
+  archive2:
+    needs: plan
+    if: needs.plan.outputs.groups2 != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups2) }}
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq mdbtools   # an unrelated broken package source must not stop the job
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q duckdb pyshp pyproj openpyxl
+      - name: Archive ${{ matrix.group }}
+        run: python archive/archive.py --group "${{ matrix.group }}" --work "$RUNNER_TEMP/archive" --upload
+      - name: Name the manifest
+        id: name
+        env: { G: "${{ matrix.group }}" }
+        run: echo "name=manifest-$(echo "$G" | tr -c 'A-Za-z0-9' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: ${{ runner.temp }}/archive/manifest.json
+          retention-days: 30
+          if-no-files-found: ignore
   catalog:
-    needs: archive
+    needs: [archive, archive2]
     if: always()
     runs-on: ubuntu-latest
     env:

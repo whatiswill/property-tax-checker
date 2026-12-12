@@ -1,0 +1,178 @@
+{
+ "Adams County": {
+  "count": 2345,
+  "fields": 52,
+  "url": "https://services7.arcgis.com/RN7qZgb70CZgBPCl/arcgis/rest/services/SCEDD_Parcel_Data/FeatureServer/0",
+  "value_fields": [
+   "Total_Assessed_Value",
+   "Land_Value",
+   "Improvements_Value",
+   "Other_Impr_Value",
+   "Ag_Land_Value",
+   "FIPS_TaxDistrict",
+   "TaxDistrict_Adjusted",
+   "Total_Taxes",
+   "Sale_Usability",
+   "structuresappropriate_options",
+   "structures_appropriate"
+  ]
+ },
+ "Cass County": {
+  "count": 20484,
+  "fields": 103,
+  "url": "https://services3.arcgis.com/oIhWXTph9P1clNT3/arcgis/rest/services/Tax_Parcel/FeatureServer/0",
+  "value_fields": [
+   "PropertyValue",
+   "LandValue",
+   "BuildingValue",
+   "ImprovementValue",
+   "AgLandValue",
+   "TaxingDistrict",
+   "SaleDate",
+   "SaleAmount",
+   "StateTaxabilityCode",
+   "AppraisalID",
+   "AssessmentImage",
+   "LandValue2023"
+  ]
+ },
+ "Douglas County": {
+  "count": 216645,
+  "fields": 60,
+  "url": "https://services.arcgis.com/pDAi2YK0L0QxVJHj/arcgis/rest/services/Parcels_for_BOE/FeatureServer/0",
+  "value_fields": [
+   "TAX_DIST",
+   "BLDG_YRBLT",
+   "SQ_FEET",
+   "ASSESSOR"
+  ]
+ },
+ "Hall County": {
+  "count": 28653,
+  "fields": 11,
+  "url": "https://services3.arcgis.com/H1fomogcAqX4720J/ArcGIS/rest/services/PV1_ParcelManagement/FeatureServer/1",
+  "value_fields": [
+   "AREASQFT"
+  ]
+ },
+ "Lancaster County": {
+  "count": 122964,
+  "fields": 72,
+  "url": "https://gis.lincoln.ne.gov/public/rest/services/Assessor/TaxParcels/MapServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG",
+   "VALMETHOD"
+  ]
+ },
+ "Lincoln County": {
+  "count": 4442,
+  "fields": 68,
+  "url": "https://services1.arcgis.com/wpJGOi6N4Rq5cqFv/arcgis/rest/services/Greenprint_2_0_WFL1/FeatureServer/1",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG",
+   "VALMETHOD"
+  ]
+ },
+ "Madison County": {
+  "count": 21268,
+  "fields": 43,
+  "url": "https://services5.arcgis.com/Gbmp5qaBUbr846rq/arcgis/rest/services/Madison_Parcel_Data_01012025_view/FeatureServer/1",
+  "value_fields": [
+   "TAXDISTCODE2",
+   "TAXDISTCODE3",
+   "TAXDISTCODE4",
+   "TAXDISTCODE5",
+   "TAXDISTCODE6",
+   "TAXDISTCODE7"
+  ]
+ },
+ "Merrick County": {
+  "count": 2345,
+  "fields": 52,
+  "url": "https://services7.arcgis.com/RN7qZgb70CZgBPCl/arcgis/rest/services/SCEDD_Parcel_Data/FeatureServer/0",
+  "value_fields": [
+   "Total_Assessed_Value",
+   "Land_Value",
+   "Improvements_Value",
+   "Other_Impr_Value",
+   "Ag_Land_Value",
+   "FIPS_TaxDistrict",
+   "TaxDistrict_Adjusted",
+   "Total_Taxes",
+   "Sale_Usability",
+   "structuresappropriate_options",
+   "structures_appropriate"
+  ]
+ },
+ "Platte County": {
+  "count": 145535,
+  "fields": 19,
+  "url": "https://services2.arcgis.com/iTf0MCf7KYGMrPY1/arcgis/rest/services/Parcels_in_LPSNRD_view/FeatureServer/0",
+  "value_fields": []
+ },
+ "Richardson County": {
+  "count": 10360,
+  "fields": 3,
+  "url": "https://services1.arcgis.com/32wfTde6zPzZl2pZ/arcgis/rest/services/Richardson_Parcel_Assess_Anywhere_Test/FeatureServer/0",
+  "value_fields": []
+ },
+ "Sarpy County": {
+  "count": 77668,
+  "fields": 40,
+  "url": "https://geodata.sarpy.gov/arcgis/rest/services/Cadastral/LandRecordsSearch/MapServer/5",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "CNTASSDVAL",
+   "CNTTXBLVAL",
+   "IMPVALUE"
+  ]
+ },
+ "Scotts Bluff County": {
+  "count": 21491,
+  "fields": 53,
+  "url": "https://services3.arcgis.com/ZY6RPCPg3T324XgF/arcgis/rest/services/Sex_Offender_Registry_Parcel_Map_WFL1/FeatureServer/2",
+  "value_fields": [
+   "LandValue",
+   "SaleBook",
+   "SalePage",
+   "SaleDate",
+   "SaleAmount",
+   "AssessorLo",
+   "YearBuilt"
+  ]
+ },
+ "Thayer County": {
+  "count": 8000,
+  "fields": 64,
+  "url": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_ThayerNE/FeatureServer/0",
+  "value_fields": [
+   "Tax_District",
+   "Tax_Rate",
+   "Taxpayer_Name_1",
+   "Taxpayer_Name_2",
+   "Drainage_Tax",
+   "Land_Value",
+   "GB_Value_Loss",
+   "Impr_Value",
+   "HS_Value_Loss",
+   "Taxable_Value",
+   "UU_Tax_Credit",
+   "Taxes_Due"
+  ]
+ }
+}

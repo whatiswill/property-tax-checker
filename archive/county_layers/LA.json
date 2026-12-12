@@ -1,0 +1,50 @@
+{
+ "Acadia Parish": {
+  "count": 46677,
+  "fields": 50,
+  "url": "https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/Tax_Parcel_CAMA_One_to_One_View/FeatureServer/0",
+  "value_fields": [
+   "ASSESSMENT_NO",
+   "assessment_no_1778606572396",
+   "tax_dist",
+   "purchase_price",
+   "tax_sale",
+   "taxsale_date",
+   "assess_date",
+   "tax_year",
+   "taxpayer_id",
+   "taxpayer_name",
+   "taxpayer_addr1",
+   "taxpayer_addr2"
+  ]
+ },
+ "Assumption Parish": {
+  "count": 14275,
+  "fields": 11,
+  "url": "https://services.arcgis.com/FqQ2BQIKVGpUWqAa/arcgis/rest/services/Assumption_Parish_Parcels_2019/FeatureServer/0",
+  "value_fields": [
+   "Taxpayer"
+  ]
+ },
+ "St. James Parish": {
+  "count": 10489,
+  "fields": 38,
+  "url": "https://services7.arcgis.com/UgFir2NPOBP6GiJV/arcgis/rest/services/Tax_Parcels_View_2/FeatureServer/0",
+  "value_fields": [
+   "TAXPAYER",
+   "Assessed_V",
+   "Assessment",
+   "LandValue",
+   "ImpValue"
+  ]
+ },
+ "St. Tammany Parish": {
+  "count": 5639,
+  "fields": 35,
+  "url": "https://services6.arcgis.com/h1LBEEg2MI7tkz4N/arcgis/rest/services/Parcels/FeatureServer/107",
+  "value_fields": [
+   "Tax_Dist",
+   "Sqfootage"
+  ]
+ }
+}

@@ -289,7 +289,8 @@ def sha256(path: Path) -> str:
 # every record later (DuckDB spatial or any GIS tool). Area-level statistics only, nothing about any one person.
 STATE_FIPS = {"MN": "27", "OH": "39", "MA": "25", "CT": "09", "IL": "17", "TX": "48", "FL": "12", "WI": "55", "NC": "37",
               "WV": "54", "WA": "53", "NJ": "34", "VT": "50", "DE": "10", "AR": "05", "HI": "15", "ND": "38", "UT": "49",
-              "NH": "33", "CO": "08", "VA": "51", "MD": "24", "NY": "36", "ID": "16"}
+              "NH": "33", "CO": "08", "VA": "51", "MD": "24", "NY": "36", "ID": "16",
+              "AL": "01", "AZ": "04", "CA": "06", "GA": "13", "IA": "19", "IN": "18", "KS": "20", "KY": "21", "LA": "22", "ME": "23", "MI": "26", "MO": "29", "MS": "28", "MT": "30", "NE": "31", "NM": "35", "NV": "32", "OK": "40", "OR": "41", "PA": "42", "SC": "45", "SD": "46", "TN": "47", "WY": "56"}
 ACS_VARS = {
     "B01003_001E": "population", "B01002_001E": "median_age", "B11001_001E": "households",
     "B25010_001E": "avg_household_size", "B19013_001E": "median_household_income",
@@ -425,6 +426,11 @@ def extras_group(work: Path, store: Store, entries: list, table) -> None:
         dest.unlink(missing_ok=True)
 
 
+def county_layers() -> dict[str, dict]:
+    folder = Path(__file__).resolve().parent / "county_layers"
+    return {p.stem: json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))} if folder.exists() else {}
+
+
 # ---- groups -----------------------------------------------------------------------------------------------
 
 MN_LOCAL = "MN local sources"
@@ -436,6 +442,12 @@ def groups() -> list[str]:
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
+    for st, layers in county_layers().items():   # county-by-county states (archive/county_layers/<ST>.json)
+        if not layers:
+            continue
+        unique = {v["url"]: v["count"] for v in layers.values()}
+        parts = max(1, -(-sum(unique.values()) // 1_500_000))
+        out += [f"counties {i + 1}/{parts} {st}" for i in range(parts)]
     out += sorted(n for n in fp.STANDALONE if n not in ("Ramsey", "Goodhue"))
     return out
 
@@ -499,7 +511,24 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     m = re.match(r"layer (\d+)/(\d+) ([A-Z]{2})$", group)
     ref = re.match(r"reference ([A-Z]{2})$", group)
     flood = re.match(r"flood ([A-Z]{2})$", group)
-    if group == "extras":
+    cm = re.match(r"counties (\d+)/(\d+) ([A-Z]{2})$", group)
+    if cm:
+        part, parts, st = int(cm.group(1)) - 1, int(cm.group(2)), cm.group(3)
+        seen, names = set(), []
+        for county, info in sorted(county_layers().get(st, {}).items()):   # a regional layer can serve several counties
+            if info["url"] not in seen:
+                seen.add(info["url"])
+                names.append((county, info))
+        for i, (county, info) in enumerate(names):
+            if i % parts != part:
+                continue
+            dest = work / f"{slug(county)}-{st}.jsonl.gz"
+            try:
+                table(f"{county} {st} parcels", info["url"], dest, "json", dump_layer(info["url"], dest))
+            except Exception as e:  # noqa: BLE001
+                print(f"  {county} {st}: FAILED {type(e).__name__} {str(e)[:150]}")
+            dest.unlink(missing_ok=True)
+    elif group == "extras":
         extras_group(work, store, entries, table)
     elif flood:
         st = flood.group(1)

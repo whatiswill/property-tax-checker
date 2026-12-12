@@ -1,0 +1,63 @@
+{
+ "Apache County": {
+  "count": 57674,
+  "fields": 15,
+  "url": "https://services8.arcgis.com/KyZIQDOsXnGaTxj2/arcgis/rest/services/Apache_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "ASSESSOR_SITUS"
+  ]
+ },
+ "Cochise County": {
+  "count": 124900,
+  "fields": 7,
+  "url": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_Parcel_Geometry/FeatureServer/0",
+  "value_fields": [
+   "tax_area_code"
+  ]
+ },
+ "Gila County": {
+  "count": 35739,
+  "fields": 13,
+  "url": "https://services1.arcgis.com/PEZ16KoOWXoETFQ5/arcgis/rest/services/Parcels_View3/FeatureServer/0",
+  "value_fields": [
+   "TaxAreaID"
+  ]
+ },
+ "Maricopa County": {
+  "count": 1763250,
+  "fields": 98,
+  "url": "https://gis.maricopa.gov/arcgis/rest/services/IndividualService/Parcel/MapServer/1",
+  "value_fields": [
+   "SalePrice",
+   "SaleAffidavitWebLink",
+   "SaleDate",
+   "AssessorWebLink",
+   "ParcelValuationYear",
+   "FullCashValue",
+   "LimitedPropertyValue",
+   "AssessmentRatio_Pct",
+   "AssessedFullCashValue",
+   "AssessedLimitedPropertyValue",
+   "LandFullCashValue",
+   "ImprovementFullCashValue"
+  ]
+ },
+ "Navajo County": {
+  "count": 86954,
+  "fields": 28,
+  "url": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxReportPath"
+  ]
+ },
+ "Yavapai County": {
+  "count": 188375,
+  "fields": 44,
+  "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Parcels/FeatureServer/1",
+  "value_fields": [
+   "TAX_AREA_CODE",
+   "MARKETAREA",
+   "MARKETSUBAREA"
+  ]
+ }
+}

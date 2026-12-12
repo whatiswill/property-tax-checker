@@ -1,0 +1,68 @@
+{
+ "Carson City": {
+  "count": 61273,
+  "fields": 54,
+  "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
+  "value_fields": [
+   "AS_LANDVALUE",
+   "AS_IMPROVALUE",
+   "TAX_LANDVALUE",
+   "TAX_IMPROVALUE",
+   "TAX_SUM",
+   "BUILDING_SQFT",
+   "IMPERVIOUS_SURFACE_SQFT",
+   "PARCEL_SQFT",
+   "YEAR_BUILT",
+   "TAX_YEAR"
+  ]
+ },
+ "Churchill County": {
+  "count": 14145,
+  "fields": 12,
+  "url": "https://services2.arcgis.com/uPb1UC2HwTkBAlth/arcgis/rest/services/Churchill_County_Tax_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Douglas County": {
+  "count": 61273,
+  "fields": 54,
+  "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
+  "value_fields": [
+   "AS_LANDVALUE",
+   "AS_IMPROVALUE",
+   "TAX_LANDVALUE",
+   "TAX_IMPROVALUE",
+   "TAX_SUM",
+   "BUILDING_SQFT",
+   "IMPERVIOUS_SURFACE_SQFT",
+   "PARCEL_SQFT",
+   "YEAR_BUILT",
+   "TAX_YEAR"
+  ]
+ },
+ "Lyon County": {
+  "count": 35511,
+  "fields": 210,
+  "url": "https://gis.lyon-county.org/server/rest/services/Landbase/Parcels/MapServer/1",
+  "value_fields": [
+   "PSQFT",
+   "YTAXSV"
+  ]
+ },
+ "Washoe County": {
+  "count": 61273,
+  "fields": 54,
+  "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
+  "value_fields": [
+   "AS_LANDVALUE",
+   "AS_IMPROVALUE",
+   "TAX_LANDVALUE",
+   "TAX_IMPROVALUE",
+   "TAX_SUM",
+   "BUILDING_SQFT",
+   "IMPERVIOUS_SURFACE_SQFT",
+   "PARCEL_SQFT",
+   "YEAR_BUILT",
+   "TAX_YEAR"
+  ]
+ }
+}

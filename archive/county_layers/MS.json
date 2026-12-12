@@ -1,0 +1,101 @@
+{
+ "Carroll County": {
+  "count": 11912,
+  "fields": 31,
+  "url": "https://services2.arcgis.com/kQPfxbSKhIDcSFXL/arcgis/rest/services/CarrollParcelViewer/FeatureServer/10",
+  "value_fields": [
+   "TAX_DIST"
+  ]
+ },
+ "Coahoma County": {
+  "count": 15926,
+  "fields": 54,
+  "url": "https://services1.arcgis.com/MES2ORwJqb7OUkpO/arcgis/rest/services/parcels_Coahoma2020/FeatureServer/0",
+  "value_fields": [
+   "TAXACRES",
+   "TAXMAP",
+   "TAXSTATUS",
+   "LANDVAL",
+   "IMPVAL1",
+   "IMPVAL2",
+   "TOTVAL",
+   "TAXYEAR"
+  ]
+ },
+ "DeSoto County": {
+  "count": 85570,
+  "fields": 39,
+  "url": "https://gis.obms.us/arcgis/rest/services/Tax_Parcels_local/FeatureServer/1",
+  "value_fields": [
+   "Tax_Info",
+   "Tax_Map",
+   "LANDVALUE",
+   "TOT_APVAL",
+   "TOT_ASVAL",
+   "Tax_District"
+  ]
+ },
+ "Grenada County": {
+  "count": 16054,
+  "fields": 57,
+  "url": "https://services8.arcgis.com/S3dLnd050JR6e9ve/arcgis/rest/services/GRENADA_PARCELS_2023/FeatureServer/0",
+  "value_fields": [
+   "TAXACRES",
+   "TAXMAP",
+   "TAXSTATUS",
+   "LANDVAL",
+   "IMPVAL1",
+   "IMPVAL2",
+   "TOTVAL",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "TAXYEAR"
+  ]
+ },
+ "Tallahatchie County": {
+  "count": 11751,
+  "fields": 56,
+  "url": "https://services2.arcgis.com/TQnmvJ4NICOaocHd/arcgis/rest/services/Tallahatchie_Parcels/FeatureServer/0",
+  "value_fields": [
+   "taxacres",
+   "taxmap",
+   "taxstatus",
+   "landval",
+   "impval1",
+   "impval2",
+   "totval",
+   "taxyear"
+  ]
+ },
+ "Tate County": {
+  "count": 1981235,
+  "fields": 54,
+  "url": "https://gis.waggonereng.com/server/rest/services/Hosted/Mississippi_Parcels_Staewide/FeatureServer/3",
+  "value_fields": [
+   "taxacres",
+   "taxmap",
+   "taxstatus",
+   "landval",
+   "impval1",
+   "impval2",
+   "totval",
+   "taxyear"
+  ]
+ },
+ "Yazoo County": {
+  "count": 148284,
+  "fields": 56,
+  "url": "https://services1.arcgis.com/cYEfxjk21j8UlsTQ/arcgis/rest/services/Delta_Parcels_WFL1/FeatureServer/2",
+  "value_fields": [
+   "TAXACRES",
+   "TAXMAP",
+   "TAXSTATUS",
+   "LANDVAL",
+   "IMPVAL1",
+   "IMPVAL2",
+   "TOTVAL",
+   "TAXYEAR"
+  ]
+ }
+}
