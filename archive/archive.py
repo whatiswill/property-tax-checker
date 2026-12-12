@@ -312,6 +312,28 @@ def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
     return out
 
 
+def sheet_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
+    """Each sheet of a spreadsheet as a CSV, for conversion (the spreadsheet itself is kept whole too)."""
+    import csv
+    try:
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for ws in wb.worksheets:
+        target = work / f"{path.stem}-{slug(ws.title)}.csv"
+        with open(target, "w", newline="") as fh:
+            w = csv.writer(fh)
+            for row in ws.iter_rows(values_only=True):
+                w.writerow(["" if v is None else v for v in row])
+        if target.stat().st_size > 200:
+            out.append((ws.title, target))
+        else:
+            target.unlink()
+    return out
+
+
 # ---- storage ----------------------------------------------------------------------------------------------
 
 class Store:
@@ -594,6 +616,30 @@ SALES_SKIP = re.compile(r"(sales? tax|use tax|liquor|alcohol|cannabis|tobacco|ve
                         r"equipment|meals|hotel|electric|water)", re.I)
 
 
+# ---- assessment quality studies (dataset 4): states' own sales ratio studies (median ratio, COD, PRD) ----------
+# Kept whole as published (many are PDF); spreadsheets also become tables. Parsed into one ranking table later.
+TXC = "https://comptroller.texas.gov/taxes/property-tax/docs/"
+RATIO_FILES = {
+    "TX": [TXC + f"cad-summary-worksheet-{y}.xlsx" for y in range(2021, 2026)] + [TXC + f"96-1930-{y}.pdf" for y in (21, 22, 23, 24)]
+          + [TXC + f"2025-final-{n}.xlsx" for n in ("confidence-interval-detail-export", "isd-self-report-export-detail",
+                                                     "isd-self-report-export-summary", "isd-worksheet-export-detail",
+                                                     "isd-worksheet-export-summary")],
+    "KS": [f"https://www.ksrevenue.gov/pdf/{y}FinalRatioStudy.pdf" for y in range(15, 26)],
+    "NC": [f"https://www.ncdor.gov/{y}salesratiobookpdf/open" for y in (2023, 2024, 2025)],
+    "WV": ["https://tax.wv.gov/Documents/PropertyTax/2025/AssessmentRatioStudy.Tax-Year.2025.pdf",
+           "https://tax.wv.gov/Documents/PropertyTax/2024/AssessmentRatioStudy.Tax-Year-2024.pdf",
+           "https://tax.wv.gov/Documents/PropertyTax/2022/AssessmentRatioStudyTaxYear2022.pdf"],
+    "AR": ["https://www.dfa.arkansas.gov/wp-content/uploads/2025_RatioStudySummaryReport.pdf"],
+    "TN": ["https://www.comptroller.tn.gov/content/dam/cot/pa/documents/manualsandreports/real-estate-appraisal-ratio-reports/2025AppraisalRatioStudyReport.pdf"],
+    "MD": ["https://dat.maryland.gov/SiteAssets/Pages/Ratio-Report/2025%20Ratio%20Report%20-%20Final%20signed.pdf"],
+    "WA": ["https://dor.wa.gov/sites/default/files/2025-01/2024RatioReport.pdf",
+           "https://dor.wa.gov/sites/default/files/2025-01/2024-ratios-2025%20taxes.pdf",
+           "https://www.dor.wa.gov/sites/default/files/2024-01/2023-ratios-for-2024-taxes.pdf"],
+    "ID": ["https://tax.idaho.gov/wp-content/uploads/pubs/EPB00660/EPB00660_07-20-2026.pdf"],
+}
+RATIO_SOCRATA = [("data.ny.gov", "4sut-q3dt")]   # NY ORPTS assessment equity statistics (COD/PRD) by municipality
+
+
 def sales_datasets() -> list[tuple[str, str, str]]:
     found = catalog_datasets(("property sales", "real estate sales", "real property sales", "property transfers",
                               "deed transfers", "sales ratio", "assessor sales", "rolling sales"), SALES_MUST, SALES_SKIP)
@@ -629,6 +675,7 @@ def groups() -> list[str]:
     out.append("appeal rules")
     out += [f"sales {st}" for st in ("FL", *SALES_FILES)]
     out += [f"sales {i + 1}/{SALES_PARTS}" for i in range(SALES_PARTS)]
+    out += [f"ratio {st}" for st in ("NY", *RATIO_FILES)]
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
@@ -702,7 +749,7 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
         print(f"  file {Path(urllib.parse.urlparse(url).path).name}: {size / 1e6:.1f} MB"
               f"{'' if fresh else ' (already stored)'}")
         members = zip_tables(path, work) if path.suffix == ".zip" else (
-            [(path.name, path)] if path.suffix == ".csv" else [])
+            [(path.name, path)] if path.suffix == ".csv" else sheet_tables(path, work) if path.suffix == ".xlsx" else [])
         for member, csv in members:
             table(f"{source} {member}", url + "#" + member, csv, "csv", {})
             if csv != path:
@@ -716,15 +763,24 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     sm = re.match(r"socrata (\S+) (\S+)$", group)
     pm = re.match(r"permits (\d+)/(\d+)$", group)
     salm = re.match(r"sales (\d+)/(\d+)$", group)
-    salf = re.match(r"sales ([A-Z]{2})$", group)
+    salf = re.match(r"(sales|ratio) ([A-Z]{2})$", group)
     if salf:
-        for i, url in enumerate(sales_files(salf.group(1))):
+        kind, st = salf.groups()
+        urls = sales_files(st) if kind == "sales" else RATIO_FILES[st]
+        if kind == "ratio" and st == "NY":
+            urls = []
+            for host, ds in RATIO_SOCRATA:
+                dest = work / f"{ds}.csv"
+                info = dump_socrata(host, ds, dest)
+                table(f"ratio NY {host} {ds}", info["url"], dest, "csv", {})
+                dest.unlink(missing_ok=True)
+        for i, url in enumerate(urls):
             name = Path(urllib.parse.urlparse(url).path).name
             dest = work / f"{i:03d}-{slug(name)[:60]}{Path(name).suffix.lower()}"
             try:
                 with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=900) as r, open(dest, "wb") as fh:
                     shutil.copyfileobj(r, fh, 1 << 20)
-                keep_file(f"{salf.group(1)} sales {name}", url, dest, dest.stat().st_size)
+                keep_file(f"{st} {kind} {name}", url, dest, dest.stat().st_size)
             except Exception as e:  # noqa: BLE001
                 print(f"  {name}: FAILED {type(e).__name__} {str(e)[:150]}")
                 dest.unlink(missing_ok=True)
