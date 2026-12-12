@@ -1,0 +1,31 @@
+[
+ {
+  "jurisdiction": "Minnesota",
+  "level": "state",
+  "steps": [
+   {"name": "Talk to the county or city assessor",
+    "deadline": {"value": "Before the local board or open book meeting", "source": "https://www.minneapolismn.gov/resident-services/property-housing/property-values-taxes/market-value/appeal/process", "checked": "2026-12-12"},
+    "how_to_file": {"value": "Contact the assessor's office listed on the valuation notice", "source": "https://www.revenue.state.mn.us/sites/default/files/2026-09/2027-valuation-notice-instructions.pdf", "checked": "2026-12-12"},
+    "form": {"value": "not published", "checked": "2026-12-12"},
+    "fee": {"value": "not published", "checked": "2026-12-12"}},
+   {"name": "Local Board of Appeal and Equalization or Open Book meeting",
+    "deadline": {"value": "Meeting dates are on the valuation notice; Open Book meetings fall between April 1 and May 30; notices mail at least 10 days before the meeting", "source": "https://www.revenue.state.mn.us/sites/default/files/2026-09/2027-valuation-notice-instructions.pdf", "checked": "2026-12-12"},
+    "how_to_file": {"value": "Appear at the meeting or by appointment as stated on the notice; a missed appointment deadline does not forfeit the right to be heard", "source": "https://www.revenue.state.mn.us/sites/default/files/2026-09/2027-valuation-notice-instructions.pdf", "checked": "2026-12-12"},
+    "form": {"value": "not published", "checked": "2026-12-12"},
+    "fee": {"value": "not published", "checked": "2026-12-12"}},
+   {"name": "County Board of Appeal and Equalization",
+    "deadline": {"value": "Board may convene any day after the second Friday in June (after Friday, June 11 for the 2027 assessment); up to ten meeting days", "source": "https://www.revenue.state.mn.us/sites/default/files/2026-09/2027-valuation-notice-instructions.pdf", "checked": "2026-12-12"},
+    "how_to_file": {"value": "As stated on the valuation notice (appointment may be required)", "source": "https://www.revenue.state.mn.us/sites/default/files/2026-09/2027-valuation-notice-instructions.pdf", "checked": "2026-12-12"},
+    "form": {"value": "not published", "checked": "2026-12-12"},
+    "fee": {"value": "not published", "checked": "2026-12-12"}},
+   {"name": "Minnesota Tax Court (Regular or Small Claims Division)",
+    "deadline": {"value": "April 30 of the year the taxes are payable", "source": "https://mn.gov/tax-court/assets/Tax%20Court%20instructions%20-%20FINAL%204-1-26_tcm1039-738030.pdf", "checked": "2026-12-12"},
+    "how_to_file": {"value": "File the petition with the district court in the property's county: in person, online at mncourts.gov/file-a-case, or by mail (counts as filed when received)", "source": "https://mn.gov/tax-court/assets/Tax%20Court%20instructions%20-%20FINAL%204-1-26_tcm1039-738030.pdf", "checked": "2026-12-12"},
+    "form": {"value": "Minnesota Tax Court - Real Property Tax Petition; Affidavit of Personal Service or Admission of Service", "source": "https://mn.gov/tax-court/assets/Tax%20Court%20instructions%20-%20FINAL%204-1-26_tcm1039-738030.pdf", "checked": "2026-12-12"},
+    "fee": {"value": "$310 Regular Division, $150 Small Claims Division, plus county law library fee of $10-15. Small Claims if: homestead denial, one homestead parcel with one dwelling unit, class 2a/1b agricultural homestead, or estimated market value under $300,000", "source": "https://mn.gov/tax-court/assets/Tax%20Court%20instructions%20-%20FINAL%204-1-26_tcm1039-738030.pdf", "checked": "2026-12-12"}}
+  ],
+  "representation": {"value": "Petition form has boxes for an attorney or a self-represented petitioner; the petitioner generally must be the owner or hold a qualifying interest", "source": "https://mn.gov/tax-court/assets/Tax%20Court%20instructions%20-%20FINAL%204-1-26_tcm1039-738030.pdf", "checked": "2026-12-12"},
+  "notice_mailing": {"value": "Valuation notices mail at least 10 calendar days before the local board or open book meeting (spring)", "source": "https://www.revenue.state.mn.us/sites/default/files/2026-09/2027-valuation-notice-instructions.pdf", "checked": "2026-12-12"},
+  "contact": {"value": "Department of Revenue property tax: proptax.questions@state.mn.us; Tax Court: info@taxcourt.state.mn.us, 651-539-3260", "source": "https://mn.gov/tax-court/assets/Tax%20Court%20instructions%20-%20FINAL%204-1-26_tcm1039-738030.pdf", "checked": "2026-12-12"}
+ }
+]
