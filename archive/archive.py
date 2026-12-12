@@ -81,7 +81,7 @@ def state_of(group: str) -> str:
     if group.startswith("socrata "):
         host = group.split()[1]
         return next((st for h, st in SOCRATA_HOST_STATE.items() if h in host), "US")
-    return m.group(1) if m else "US" if group in ("extras", "appeal rules") or re.match(r"(permits|sales) \d", group) else "MN"
+    return m.group(1) if m else "US" if group in ("extras", "appeal rules") or re.match(r"(permits|sales|licence terms) \d", group) else "MN"
 
 
 def slug(text: str) -> str:
@@ -610,6 +610,7 @@ SALES_FILES = {
           + [f"https://www.nj.gov/treasury/taxation/pdf/lpt/modiv-{y}.zip" for y in range(2021, 2027)],
 }
 SALES_PARTS = 4
+LICENCE_PARTS = 4
 SALES_MUST = r"(sale|transfer|deed|conveyance)"
 SALES_SKIP = re.compile(r"(sales? tax|use tax|liquor|alcohol|cannabis|tobacco|vehicle|retail|food|vendor|ticket|"
                         r"lottery|gasoline|fuel|cigarette|business|revenue|permit|license|surplus|auction|"
@@ -638,6 +639,88 @@ RATIO_FILES = {
     "ID": ["https://tax.idaho.gov/wp-content/uploads/pubs/EPB00660/EPB00660_07-20-2026.pdf"],
 }
 RATIO_SOCRATA = [("data.ny.gov", "4sut-q3dt")]   # NY ORPTS assessment equity statistics (COD/PRD) by municipality
+
+
+# ---- source licence terms (dataset 6): what each publisher itself says about reuse -------------------------
+# Read from the source's own metadata (ArcGIS item licence / access constraints / copyright; Socrata licence and
+# attribution), never guessed. A field the publisher does not fill in says "not published". Sources flagged
+# "restricted" mention non-commercial use, no resale or similar limits: read them before any commercial use.
+OPEN_LICENCES = re.compile(r"(public domain|cc0|creative commons|cc[- ]by|odbl|open data commons|open government|"
+                           r"pddl|odc[- ]by|us government works)", re.I)
+RESTRICT = re.compile(r"(non[- ]?commercial|not for (commercial|resale|sale)|may not be (sold|resold|redistributed|used for commercial)|"
+                      r"resale (is )?(prohibited|not permitted)|prohibited from (selling|reselling)|"
+                      r"commercial (use|purposes) (is |are )?(prohibited|not (permitted|allowed))|"
+                      r"written (permission|consent)|license agreement|licensing agreement|subscription)", re.I)
+ATTRIB = re.compile(r"(attribution|credit|acknowledg|cite|courtesy of)", re.I)
+
+
+def licence_row(url: str, host: str, publisher, licence, link, text: str) -> dict:
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    text = re.sub(r"\s+", " ", text).strip()
+    open_lic = bool(licence and OPEN_LICENCES.search(licence))
+    restricted = bool(RESTRICT.search(text) or (licence and RESTRICT.search(licence)))
+    if restricted:
+        commercial = "restricted: read terms"
+    elif open_lic:
+        commercial = f"allowed under {licence}"
+    else:
+        commercial = "not published"
+    if licence and re.search(r"(public domain|cc0|pddl)", licence, re.I):
+        attribution = "not required (" + licence + ")"
+    elif licence and re.search(r"(cc[- ]by|creative commons attribution|odbl|odc[- ]by)", licence, re.I):
+        attribution = "required (" + licence + ")"
+    elif ATTRIB.search(text):
+        attribution = "requested in publisher's text"
+    else:
+        attribution = "not published"
+    return {"source_url": url, "host": host, "publisher": publisher or "not published", "licence": licence or "not published",
+            "terms_link": link or "not published", "terms_text": text[:4000] or "not published",
+            "commercial_use": commercial, "attribution": attribution, "restricted": restricted,
+            "checked": date.today().isoformat()}
+
+
+def arcgis_terms(url: str) -> dict:
+    service = re.sub(r"/\d+/?$", "", url)
+    host = urllib.parse.urlparse(url).netloc
+    texts, licence, publisher = [], None, None
+    for target in (service + "/info/iteminfo", url):
+        try:
+            info = fp.get_json(target, {"f": "json"}, tries=2, timeout=60)
+        except Exception:  # noqa: BLE001
+            continue
+        for k in ("licenseInfo", "accessInformation", "copyrightText", "description"):
+            if info.get(k) and (k != "description" or RESTRICT.search(str(info[k]))):
+                texts.append(str(info[k]))
+        licence = licence or (info.get("licenseInfo") and re.sub(r"<[^>]+>", " ", info["licenseInfo"])[:200].strip())
+        publisher = publisher or info.get("accessInformation") or info.get("owner")
+    return licence_row(url, host, publisher and re.sub(r"<[^>]+>", " ", str(publisher))[:200], licence, None, " ".join(texts))
+
+
+def socrata_terms(host: str, ds: str) -> dict:
+    url = f"https://{host}/api/views/{ds}.json"
+    try:
+        v = fp.get_json(url, tries=2, timeout=60)
+    except Exception:  # noqa: BLE001
+        return licence_row(f"https://{host}/d/{ds}", host, None, None, None, "")
+    lic = v.get("license") or {}
+    text = " ".join(str(x) for x in (v.get("attribution"), (v.get("metadata") or {}).get("custom_fields"),
+                                      v.get("description")) if x and (x is not v.get("description") or RESTRICT.search(str(x))))
+    return licence_row(f"https://{host}/d/{ds}", host, v.get("attribution"), lic.get("name") or v.get("licenseId"),
+                       lic.get("termsLink") or v.get("attributionLink"), text)
+
+
+def licence_sources() -> tuple[list[str], list[tuple[str, str]]]:
+    arc = set(BIG_LAYERS)
+    for layers in county_layers().values():
+        arc |= {v["url"] for v in layers.values()}
+    text = Path(fp.__file__).read_text()
+    arc |= {m for m in re.findall(r"https?://[^\s\"'<>)]+/(?:FeatureServer|MapServer)/\d+", text)}
+    soc = set(SOCRATA_ALONE | PERMITS) | set(RATIO_SOCRATA)
+    try:
+        soc |= {(h, d) for h, d, _ in permit_datasets() + sales_datasets()}
+    except Exception:  # noqa: BLE001
+        pass
+    return sorted(arc), sorted(soc)
 
 
 def sales_datasets() -> list[tuple[str, str, str]]:
@@ -676,6 +759,7 @@ def groups() -> list[str]:
     out += [f"sales {st}" for st in ("FL", *SALES_FILES)]
     out += [f"sales {i + 1}/{SALES_PARTS}" for i in range(SALES_PARTS)]
     out += [f"ratio {st}" for st in ("NY", *RATIO_FILES)]
+    out += [f"licence terms {i + 1}/{LICENCE_PARTS}" for i in range(LICENCE_PARTS)]
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
@@ -764,7 +848,22 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     pm = re.match(r"permits (\d+)/(\d+)$", group)
     salm = re.match(r"sales (\d+)/(\d+)$", group)
     salf = re.match(r"(sales|ratio) ([A-Z]{2})$", group)
-    if salf:
+    if group.startswith("licence terms "):
+        part, parts = map(int, group.split()[-1].split("/"))
+        arc, soc = licence_sources()
+        items = [("a", u) for u in arc] + [("s", x) for x in soc]
+        dest = work / "licence-terms.jsonl"
+        n = 0
+        with open(dest, "w") as fh:
+            for i, (k, x) in enumerate(items):
+                if i % parts != part - 1:
+                    continue
+                fh.write(json.dumps(arcgis_terms(x) if k == "a" else socrata_terms(*x)) + "\n")
+                n += 1
+        print(f"  licence terms: {n} sources read")
+        table(f"licence terms part {part} of {parts}", "metadata of each source", dest, "json", {})
+        dest.unlink(missing_ok=True)
+    elif salf:
         kind, st = salf.groups()
         urls = sales_files(st) if kind == "sales" else RATIO_FILES[st]
         if kind == "ratio" and st == "NY":
