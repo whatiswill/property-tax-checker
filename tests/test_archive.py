@@ -39,3 +39,13 @@ def test_purchase_rows_keep_paid_and_decode_home():
     assert len(rows) == 1 and rows[0]["home_county"] == "dakota" and rows[0]["home_pin"] == "01-123"
     assert rows[0]["products"] == "Packet"
     assert customers.unpack_home("zz")["home"] is None
+
+
+def test_appeal_rule_files_are_sourced():
+    import json
+    from pathlib import Path
+    for f in (Path(archive.__file__).parent / "appeal_rules").glob("*.json"):
+        rows = archive.appeal_rows(json.loads(f.read_text()), f.stem)
+        assert rows
+        for r in rows:   # every fact has an official source, or says it is not published
+            assert r["checked"] and (r["source"] or r["value"] == "not published"), (f.name, r)

@@ -81,7 +81,7 @@ def state_of(group: str) -> str:
     if group.startswith("socrata "):
         host = group.split()[1]
         return next((st for h, st in SOCRATA_HOST_STATE.items() if h in host), "US")
-    return m.group(1) if m else "US" if group == "extras" or group.startswith("permits ") else "MN"
+    return m.group(1) if m else "US" if group in ("extras", "appeal rules") or group.startswith("permits ") else "MN"
 
 
 def slug(text: str) -> str:
@@ -526,6 +526,24 @@ PERMITS = {("data.cityofchicago.org", "ydr8-5enu"), ("data.austintexas.gov", "3s
            ("data.nola.gov", "72f9-bi28")}
 SOCRATA_HOST_STATE = {"cookcounty": "IL", "chicago": "IL", "wcad": "TX", "austintexas": "TX", "seattle": "WA",
                       "sfgov": "CA", "newyork": "NY", "lacity": "CA", "montgomerycountymd": "MD", "nola": "LA"}
+def appeal_rows(records: list, st: str) -> list[dict]:
+    """One row per fact: state, jurisdiction, level, step order/name, field, value, official source, date checked."""
+    rows = []
+    for r in records:
+        base = {"state": st, "jurisdiction": r.get("jurisdiction"), "level": r.get("level")}
+        for i, step in enumerate(r.get("steps", []), 1):
+            for field in ("deadline", "how_to_file", "form", "fee"):
+                fact = step.get(field) or {"value": "not published"}
+                rows.append({**base, "step": i, "step_name": step.get("name"), "field": field,
+                             "value": fact.get("value"), "source": fact.get("source"), "checked": fact.get("checked")})
+        for field in ("representation", "notice_mailing", "contact", "notes"):
+            fact = r.get(field)
+            if fact:
+                rows.append({**base, "step": None, "step_name": None, "field": field,
+                             "value": fact.get("value"), "source": fact.get("source"), "checked": fact.get("checked")})
+    return rows
+
+
 PERMIT_PARTS = 8
 PERMIT_SKIP = re.compile(r"(parking|film|event|right[- ]of[- ]way|street|sidewalk|sign|special|alcohol|liquor|"
                          r"vendor|food|taxi|tree|dumpster|block party|fireworks|noise|summary|count|map)", re.I)
@@ -562,6 +580,7 @@ def groups() -> list[str]:
     out += [MN_LOCAL_PREFIX + name for name in mn_local_jobs(Path("unused"))]
     out += [f"socrata {host} {ds}" for host, ds in sorted(SOCRATA_ALONE | PERMITS)]
     out += [f"permits {i + 1}/{PERMIT_PARTS}" for i in range(PERMIT_PARTS)]
+    out.append("appeal rules")
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
@@ -630,7 +649,15 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     cm = re.match(r"counties (\d+)/(\d+) ([A-Z]{2})$", group)
     sm = re.match(r"socrata (\S+) (\S+)$", group)
     pm = re.match(r"permits (\d+)/(\d+)$", group)
-    if pm:
+    if group == "appeal rules":
+        dest = work / "appeal-rules.jsonl"
+        with open(dest, "w") as fh:
+            for f in sorted((Path(__file__).parent / "appeal_rules").glob("*.json")):
+                for row in appeal_rows(json.loads(f.read_text()), f.stem):
+                    fh.write(json.dumps(row) + "\n")
+        table("appeal rules", "repo:archive/appeal_rules", dest, "json", {})
+        dest.unlink(missing_ok=True)
+    elif pm:
         part, parts = int(pm.group(1)) - 1, int(pm.group(2))
         for i, (host, ds, name) in enumerate(permit_datasets()):
             if i % parts != part:
