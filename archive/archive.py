@@ -73,6 +73,8 @@ SMALL = 1 << 20  # text responses under 1 MB (folder listings, web pages) are no
 
 def state_of(group: str) -> str:
     m = re.search(r"\b([A-Z]{2})$", group)
+    if group.startswith("socrata "):
+        return "IL" if "cookcounty" in group else "TX"
     return m.group(1) if m else "US" if group == "extras" else "MN"
 
 
@@ -113,7 +115,8 @@ class Recorder:
                 self.layers.setdefault(base)
             return _real_urlopen(req, *args, **kwargs)
         if socrata_id(url):
-            self.socrata.setdefault(socrata_id(url))
+            if socrata_id(url) not in SOCRATA_ALONE:
+                self.socrata.setdefault(socrata_id(url))
             return _real_urlopen(req, *args, **kwargs)
         r = _real_urlopen(req, *args, **kwargs)
         kind = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
@@ -433,12 +436,32 @@ def county_layers() -> dict[str, dict]:
 
 # ---- groups -----------------------------------------------------------------------------------------------
 
-MN_LOCAL = "MN local sources"
+MN_LOCAL_PREFIX = "MN local "
+
+
+def mn_local_jobs(sink: Path) -> dict:
+    """Minnesota's county and city sources outside the state service, one archive job each (together they ran
+    past the 6-hour job limit)."""
+    jobs = {"Ramsey": lambda: fp.STANDALONE["Ramsey"](sink), "Goodhue": lambda: fp.STANDALONE["Goodhue"](sink),
+            "Becker": lambda: fp.fetch_becker(open(sink, "w")), "Stearns": lambda: fp.fetch_stearns(open(sink, "w"))}
+    for srcs in fp.EXTRAS.values():
+        for src in srcs:
+            jobs[src["city"]] = lambda src=src: fp.fetch_extra(src, open(sink, "w"))
+    for county, args in fp.COUNTY_LAYERS.items():
+        jobs[county] = lambda args=args: fp.fetch_layer(open(sink, "w"), *args)
+    return jobs
+
+
+# Big open-data tables get their own jobs; the importer groups that query them skip them.
+SOCRATA_ALONE = {(urllib.parse.urlparse(base).netloc, ds) for base, ids in (
+    (getattr(fp, "COOK", ""), ["uzyt-m557", "x54s-btds", "3r7i-mrz4", "3723-97qp", "nj4t-kc8j", "wvhk-k5uv"]),
+    (getattr(fp, "WCAD", ""), ["ij43-xknu", "4kxj-e8c3"])) if base for ds in ids}
 
 
 def groups() -> list[str]:
     out = [f"layer {i + 1}/{parts} {st}" for url, (st, parts) in BIG_LAYERS.items() for i in range(parts)]
-    out.append(MN_LOCAL)
+    out += [MN_LOCAL_PREFIX + name for name in mn_local_jobs(Path("unused"))]
+    out += [f"socrata {host} {ds}" for host, ds in sorted(SOCRATA_ALONE)]
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
@@ -457,15 +480,8 @@ def run_importers(group: str, folder: Path) -> Recorder:
     rec = Recorder(folder / "files")
     sink = folder / "slim.jsonl"
     jobs = []
-    if group == MN_LOCAL:
-        jobs += [("Ramsey", lambda: fp.STANDALONE["Ramsey"](sink)), ("Goodhue", lambda: fp.STANDALONE["Goodhue"](sink))]
-        for county, srcs in fp.EXTRAS.items():
-            for src in srcs:
-                jobs.append((src["city"], lambda src=src: fp.fetch_extra(src, open(sink, "w"))))
-        jobs.append(("Becker", lambda: fp.fetch_becker(open(sink, "w"))))
-        for county, args in fp.COUNTY_LAYERS.items():
-            jobs.append((county, lambda args=args: fp.fetch_layer(open(sink, "w"), *args)))
-        jobs.append(("Stearns", lambda: fp.fetch_stearns(open(sink, "w"))))
+    if group.startswith(MN_LOCAL_PREFIX):
+        jobs.append((group, lambda: mn_local_jobs(sink)[group[len(MN_LOCAL_PREFIX):]]()))
     else:
         jobs.append((group, lambda: fp.STANDALONE[group](sink)))
     urllib.request.urlopen = rec
@@ -512,7 +528,14 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     ref = re.match(r"reference ([A-Z]{2})$", group)
     flood = re.match(r"flood ([A-Z]{2})$", group)
     cm = re.match(r"counties (\d+)/(\d+) ([A-Z]{2})$", group)
-    if cm:
+    sm = re.match(r"socrata (\S+) (\S+)$", group)
+    if sm:
+        host, ds = sm.groups()
+        dest = work / f"{ds}.csv"
+        info = dump_socrata(host, ds, dest)
+        table(f"{host} {ds}", info["url"], dest, "csv", {})
+        dest.unlink(missing_ok=True)
+    elif cm:
         part, parts, st = int(cm.group(1)) - 1, int(cm.group(2)), cm.group(3)
         seen, names = set(), []
         for county, info in sorted(county_layers().get(st, {}).items()):   # a regional layer can serve several counties

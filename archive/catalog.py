@@ -38,7 +38,7 @@ def main() -> None:
              f"({'stored in R2' if catalog['uploaded'] else 'measured only, nothing stored'})", "",
              "| state | records (tables) | GB |", "|---|---|---|"]
     lines += [f"| {k} | {v['rows']:,} | {v['bytes'] / 1e9:.2f} |" for k, v in sorted(states.items())]
-    unreviewed = sorted({s["url"].split("/")[2] for v in states.values() for s in v["sources"]
+    unreviewed = sorted({(s["url"].split("/") + ["", "", ""])[2] for v in states.values() for s in v["sources"]
                          if s["terms"].get("note") == "Not reviewed yet."})
     if unreviewed:
         lines += ["", "Hosts without reuse notes yet: " + ", ".join(unreviewed)]

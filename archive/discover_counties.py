@@ -63,22 +63,32 @@ def best_layer(service: str) -> dict | None:
     return best
 
 
+def search(q: str) -> list:
+    try:
+        return fp.get_json("https://www.arcgis.com/sharing/rest/search",
+                           {"q": q, "f": "json", "num": 15, "sortField": "numviews", "sortOrder": "desc"}, tries=2).get("results", [])
+    except Exception:  # noqa: BLE001
+        return []
+
+
 def discover(st: str) -> dict:
-    found = {}
+    out = Path(__file__).resolve().parent / "county_layers" / f"{st}.json"
+    found = json.loads(out.read_text()) if out.exists() else {}   # keep earlier finds; look only for the rest
     for county in counties(st):
-        short = county.replace(" County", "").replace(" Parish", "").replace(" Borough", "")
-        q = f'parcels "{short}" "{STATE_NAMES[st]}" type:"Feature Service" OR type:"Map Service"'
-        try:
-            hits = fp.get_json("https://www.arcgis.com/sharing/rest/search",
-                               {"q": q, "f": "json", "num": 10, "sortField": "numviews", "sortOrder": "desc"}, tries=2)
-        except Exception:  # noqa: BLE001
+        if county in found:
             continue
+        short = county.replace(" County", "").replace(" Parish", "").replace(" Borough", "")
+        kinds = '(type:"Feature Service" OR type:"Map Service")'
+        hits = []
+        for q in (f'parcels "{short}" "{STATE_NAMES[st]}" {kinds}', f'"{county}" parcel {kinds}',
+                  f'"{county}" "{STATE_NAMES[st]}" (assessor OR "tax parcels" OR cadastral) {kinds}'):
+            hits += search(q)
         best = None
-        for h in hits.get("results", []):
+        for h in hits:
             title = f"{h.get('title', '')} {h.get('snippet') or ''}"
             if not h.get("url") or not re.search(r"parcel", title, re.I) or SKIP.search(title):
                 continue
-            if short.lower() not in (title + " " + (h.get("owner") or "")).lower():
+            if short.lower() not in (title + " " + (h.get("owner") or "") + " " + (h.get("url") or "")).lower():
                 continue
             try:
                 cand = best_layer(h["url"].rstrip("/"))
@@ -95,7 +105,7 @@ def discover(st: str) -> dict:
 def main() -> None:
     for st in sys.argv[1:]:
         found = discover(st)
-        out = Path(__file__).resolve().parent / "county_layers" / f"{st}.json"
+        out = Path(__file__).resolve().parent / "county_layers" / f"{st}.json"   # (earlier finds are kept)
         out.parent.mkdir(exist_ok=True)
         out.write_text(json.dumps(found, indent=1, sort_keys=True) + "\n")
         print(f"{st}: {len(found)} counties with a parcel layer, {sum(v['count'] for v in found.values()):,} parcels")
