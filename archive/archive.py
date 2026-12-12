@@ -425,6 +425,11 @@ def extras_group(work: Path, store: Store, entries: list, table) -> None:
         dest.unlink(missing_ok=True)
 
 
+def county_layers() -> dict[str, dict]:
+    folder = Path(__file__).resolve().parent / "county_layers"
+    return {p.stem: json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))} if folder.exists() else {}
+
+
 # ---- groups -----------------------------------------------------------------------------------------------
 
 MN_LOCAL = "MN local sources"
@@ -436,6 +441,9 @@ def groups() -> list[str]:
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
+    for st, layers in county_layers().items():   # county-by-county states (archive/county_layers/<ST>.json)
+        parts = max(1, -(-sum(v["count"] for v in layers.values()) // 1_500_000))
+        out += [f"counties {i + 1}/{parts} {st}" for i in range(parts)]
     out += sorted(n for n in fp.STANDALONE if n not in ("Ramsey", "Goodhue"))
     return out
 
@@ -499,7 +507,20 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     m = re.match(r"layer (\d+)/(\d+) ([A-Z]{2})$", group)
     ref = re.match(r"reference ([A-Z]{2})$", group)
     flood = re.match(r"flood ([A-Z]{2})$", group)
-    if group == "extras":
+    cm = re.match(r"counties (\d+)/(\d+) ([A-Z]{2})$", group)
+    if cm:
+        part, parts, st = int(cm.group(1)) - 1, int(cm.group(2)), cm.group(3)
+        names = sorted(county_layers().get(st, {}).items())
+        for i, (county, info) in enumerate(names):
+            if i % parts != part:
+                continue
+            dest = work / f"{slug(county)}-{st}.jsonl.gz"
+            try:
+                table(f"{county} {st} parcels", info["url"], dest, "json", dump_layer(info["url"], dest))
+            except Exception as e:  # noqa: BLE001
+                print(f"  {county} {st}: FAILED {type(e).__name__} {str(e)[:150]}")
+            dest.unlink(missing_ok=True)
+    elif group == "extras":
         extras_group(work, store, entries, table)
     elif flood:
         st = flood.group(1)
