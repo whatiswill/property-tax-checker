@@ -1,98 +1,29 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=Bexar%20Appraisal%20District%20parcels&f=json&num=15
-  Parcels | PDF | None | GIS@BEXAR.ORG
-  Undeveloped Lands | Feature Service | https://services1.arcgis.com/8onVmslF2KXErTHT/arcgis/rest/services/Undeveloped_Lands/FeatureServer | GIS@BEXAR.ORG
-  Undeveloped_PRCT4 | Feature Service | https://services1.arcgis.com/8onVmslF2KXErTHT/arcgis/rest/services/Undeveloped_PRCT4/FeatureServer | RHupp
-  Bexar parcels all | Feature Service | https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Bexar_parcels_all/FeatureServer | cannon@dhrp.us_CCIM
-  Bexar County Undeveloped Lands | Web Map |  | GIS@BEXAR.ORG
-  Bexar County Education | Feature Service | https://services1.arcgis.com/hVMNhMnY75fwfIFy/arcgis/rest/services/Bexar County Education/FeatureServer | Samantha.Hensley
-  FFE Site Locations | Feature Service | https://services2.arcgis.com/tUcNZGjl0sYxJaxf/arcgis/rest/services/FFE_Site_Locations/FeatureServer | ESP_Stephens
-  BCAD_Parcels_PROD | Feature Service | https://gis.sara-tx.org/ags1/rest/services/FW_Bexar/BCAD_Parcels_PROD/FeatureServer/0 | sariverauthority
-  Structures In Floodplain | Feature Service | https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Structures_In_Floodplain/FeatureServer | og18443
-  Prosper West Parcels_Updated | Feature Service | https://services3.arcgis.com/GbLAOKIbdbU1QjGh/arcgis/rest/services/Prosper_West_Parcels_Updated/FeatureServer | ramgonzales
-  Beitel Creek North Parcel | Feature Service | https://services3.arcgis.com/N4UWl2SdrjHPEpTv/arcgis/rest/services/Beitel_Creek_North_Parcel/FeatureServer | kenny@greatspringsproject
-  GLO_SurveyTRacking_FFEs | WFS | https://dservices2.arcgis.com/tUcNZGjl0sYxJaxf/arcgis/services/GLO_SurveyTRacking_FFEs/WFSServer | ESP_Stephens
-  Structures in Floodplain Dashboard | Dashboard |  | og18443
-  FFE Site Locations | Service Definition |  | ESP_Stephens
-  Bexar parcels all | Feature Service | https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Bexar_parcels_all/FeatureServer | iperalta7_gtmaps
+===== https://gis.sara-tx.org/ags1/rest/services/FW_Bexar/BCAD_Parcels_PROD/FeatureServer/0
+ name: BCAD_Parcels_PROD | max rows per page: 2000
+ rows: 705976
+  columns: OBJECTID | Prop_id | Prop_yr | Geo_id | Owner_id | Owner_name | Addr_line1 | Addr_line2 | Addr_line3 | Addr_city | Addr_state | Country_cd | Zip | Zip_Plus_4 | Yr_blt | Sq_ft | Land_acres | Imprv_hstd_val | Land_hstd_val | State_cd | Market_val | School | City | Exemptions | Situs_num | Situs_street_prefix | Situs_street | Situs_street_sufix | Situs_unit | Dba_name | Imprv_Type | Ext_Wall | Roof | Foundation | Bedrooms | Whole_Bath | Half_Bath | Imprv_non_hstd_val | Land_non_hstd_val | AG_Use_val | AG_Market | Property_use_cd | Neighboorhood_Code | Legal_desc | Situs_Zip | Num_Units | Last_Deed_Date | Agent_iD | Agent_name | Agent_Addr_L1 | Agent_Addr_L2 | Agent_Addr_L3 | Agent_Addr_city | Agent_Addr_state | Agent_CO_code | Agent_Zip | Agent_Zip_Plus_4 | Prior_Imp_HS_val | Prior__Imp_non_HS_val | Prior_LD_HS_val | Prior_LD_non_HS_val | Prior_AG_mkt | Prior_Mkt_val | BPP_Late_Rend_penalty | MAPSCO | Shape_STAr | Shape_STLe | Shape_ST_1 | Shape_ST_2 | Ownership_Type | Situs | Shape__Area | Shape__Length
+  row: {"OBJECTID": 5001, "Prop_id": 158567.0, "Prop_yr": 2025.0, "Geo_id": "04007-607-0520", "Owner_id": "(hidden)", "Owner_name": "(hidden)", "Addr_line1": " ", "Addr_line2": "10606 GREEN VISTA ST", "Addr_line3": " ", "Addr_city": "SAN ANTONIO", "Addr_state": "TX", "Country_cd": "US   ", "Zip": "78223", "Zip_Plus_4": "4251", "Yr_blt": 1981.0, "Sq_ft": 1868.0, "Land_acres": 0.1515, "Imprv_hstd_val": 201360.0, "Land_hstd_val": 47850.0, "State_cd": "A1", "Market_val": 249210.0, "School": "EAST CENTRAL ISD", "City": " ", "Exemptions": "DV4-2011, HS-1982, OV65-2010", "Situs_num": "10606", "Situs_street_prefix": "", "Situs_street": "GREEN VISTA ST", "Situs_street_sufix": " ", "Situs_unit": " ", "Dba_name": "(hidden)", "Imprv_Type": "LA  OP  LA1  PA  RMS", "Ext_Wall": " ", "Roof": "AS", "Foundation": "SL", "Bedrooms": "3", "Whole_Bath": "2", "Half_Bath": "0", "Imprv_non_hstd_val": 0.0, "Land_non_hstd_val": 0.0, "AG_Use_val": 0.0, "AG_Market": 0.0, "Property_use_cd": "001", "Neighboorhood_Code": "95108", "Legal_desc": "(hidden)", "Situs_Zip": "78223", "Num_Units": 1.0, "Last_Deed_Date": " ", "Agent_iD": "         ", "Agent_name": "(hidden)", "Agent_Addr_L1": " ", "Agent_Addr_L2": " ", "Agent_Addr_L3": " ", "Agent_Addr_city": " ", "Agent_Addr_state": " ", "Agent_CO_code": "     ", "Agent_Zip": " ", "Agent_Zip_Plus_4": " ", "Prior_Imp_HS_val": 218250.0, "Prior__Imp_non_HS_val": 0.0, "Prior_LD_HS_val": 47850.0, "Prior_LD_non_HS_val": 0.0, "Prior_AG_mkt": 0.0, "Prior_Mkt_val": 266100.0, "BPP_Late_Rend_penalty": " ", "MAPSCO": "685A5", "Shape_STAr": null, "Shape_STLe": null, "Shape_ST_1": null, "Shape_ST_2": null, "Ownership_Type": "(hidden)", "Situs": "10606 GREEN VISTA ST ", "Shape__Area": 11507.035840029856, "Shape__Length": 501.6423300611944}
+  row: {"OBJECTID": 5002, "Prop_id": 158590.0, "Prop_yr": 2025.0, "Geo_id": "04007-607-0750", "Owner_id": "(hidden)", "Owner_name": "(hidden)", "Addr_line1": " ", "Addr_line2": "10619 GREEN NOOK ST", "Addr_line3": " ", "Addr_city": "SAN ANTONIO", "Addr_state": "TX", "Country_cd": "US   ", "Zip": "78223", "Zip_Plus_4": "4250", "Yr_blt": 1981.0, "Sq_ft": 1144.0, "Land_acres": 0.1708, "Imprv_hstd_val": 148690.0, "Land_hstd_val": 51340.0, "State_cd": "A1", "Market_val": 200030.0, "School": "EAST CENTRAL ISD", "City": " ", "Exemptions": "HS-1997, OV65-2025", "Situs_num": "10619", "Situs_street_prefix": "", "Situs_street": "GREEN NOOK ST", "Situs_street_sufix": " ", "Situs_unit": " ", "Dba_name": "(hidden)", "Imprv_Type": "LA  PA  AG  OP  RMS", "Ext_Wall": " ", "Roof": "AS", "Foundation": "SL", "Bedrooms": "3", "Whole_Bath": "2", "Half_Bath": "0", "Imprv_non_hstd_val": 0.0, "Land_non_hstd_val": 0.0, "AG_Use_val": 0.0, "AG_Market": 0.0, "Property_use_cd": "001", "Neighboorhood_Code": "95108", "Legal_desc": "(hidden)", "Situs_Zip": "78223", "Num_Units": 1.0, "Last_Deed_Date": " ", "Agent_iD": "         ", "Agent_name": "(hidden)", "Agent_Addr_L1": " ", "Agent_Addr_L2": " ", "Agent_Addr_L3": " ", "Agent_Addr_city": " ", "Agent_Addr_state": " ", "Agent_CO_code": "     ", "Agent_Zip": " ", "Agent_Zip_Plus_4": " ", "Prior_Imp_HS_val": 161160.0, "Prior__Imp_non_HS_val": 0.0, "Prior_LD_HS_val": 51340.0, "Prior_LD_non_HS_val": 0.0, "Prior_AG_mkt": 0.0, "Prior_Mkt_val": 212500.0, "BPP_Late_Rend_penalty": " ", "MAPSCO": "684F5", "Shape_STAr": null, "Shape_STLe": null, "Shape_ST_1": null, "Shape_ST_2": null, "Ownership_Type": "(hidden)", "Situs": "10619 GREEN NOOK ST ", "Shape__Area": 7669.696347278012, "Shape__Length": 372.4124182931027}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Denton%20CAD%20parcels&f=json&num=15
-  New Fairview Parcels | Feature Service | https://services1.arcgis.com/bYwPXLF6B338QSdx/arcgis/rest/services/New_Fairview_Parcels/FeatureServer | EPhillips_Dunaway
-  Denton CAD Parcels | Feature Service | https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/Denton_CAD_Parcels/FeatureServer | csandwell4
-  Denton County Parcels | Feature Service | https://services8.arcgis.com/ovJOFQdikJNb2dMW/arcgis/rest/services/Denton_County_Parcels/FeatureServer | SangerTexas
-  Denton CAD Parcels 10 Acres and Above_WFL1 | Feature Service | https://services2.arcgis.com/5oT8HvWEU27oLutD/arcgis/rest/services/Denton_CAD_Parcels_10_Acres_and_Above_WFL1/FeatureServer | rdarnell_Weitzman
-  Denton CAD Parcels 10 Acres and Above | Web Map | None | rdarnell_Weitzman
-  ISD owned parcels | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/ISD_Parcels_View/FeatureServer | CFW_AGOL_ADMIN
-  Parcels_Public_View | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/Parcels_Public_Vview/FeatureServer | CFW_AGOL_ADMIN
-  Tarrant County owned parcels | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/Tarrant_County_Parcels_View/FeatureServer | CFW_AGOL_ADMIN
-  Higher Education owned parcels | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/HigherEd_Parcels_View/FeatureServer | CFW_AGOL_ADMIN
-  Boys& Girls Club owned parcels | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/BoysGirlsClub_Parcels_View/FeatureServer | CFW_AGOL_ADMIN
-  CFW owned parcels | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/CFW_Parcels_View/FeatureServer | CFW_AGOL_ADMIN
-  TXDOT owned parcels | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/TXDOT_Parcels_View/FeatureServer | CFW_AGOL_ADMIN
-  YMCA owned parcels | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/YMCA_Parcels_View/FeatureServer | CFW_AGOL_ADMIN
-  TRWD owned parcels | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/TRWD_Parcels_View/FeatureServer | CFW_AGOL_ADMIN
-  State of TX owned parcels | Feature Service | https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/StateTX_Parcels_View/FeatureServer | CFW_AGOL_ADMIN
+===== https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/Denton_CAD_Parcels/FeatureServer/0
+ name: Denton CAD Parcels | max rows per page: 2000
+ rows: 377334
+ FAILED <HTTPError 502: 'Bad Gateway'>
 
-===== https://www.arcgis.com/sharing/rest/search?q=Montgomery%20Central%20Appraisal%20District%20parcels&f=json&num=15
-  MCAD Tax Parcels Owned by Montgomery County View | Feature Service | https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/Tax_Parcels_Owned_by_Montgomery_County_View/FeatureServer | GIS.Data_MOCO
-  MCAD Tax Parcel per Class | Feature Service | https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/TaxParcelperClass/FeatureServer | GIS.Data_MOCO
-  MCAD Tax Parcel View | Feature Service | https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/Tax_Parcel_view/FeatureServer | GIS.Data_MOCO
-  MCAD Tax Parcel Point View | Feature Service | https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/Tax_Parcel_Point_Public_View/FeatureServer | GIS.Data_MOCO
-  Permit Application Data View | Feature Service | https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/PermitAppDataView/FeatureServer | GIS.Data_MOCO
-  MCTX Imagery (2022) | Web Map |  | GIS.Data_MOCO
-  MCTX Imagery (2023) | Web Map |  | GIS.Administrator_MOCO
+===== https://services8.arcgis.com/ovJOFQdikJNb2dMW/arcgis/rest/services/Denton_County_Parcels/FeatureServer/0
+ name: None | max rows per page: None
+ rows: None
+  columns: 
 
-===== https://www.bcad.org/
- status 200 text/html; charset=UTF-8 None
-  page: Bexar Central Appraisal District &#8211; Official Site
-  link: https://bcad.org | 
-  link: https://bcad.org/ | Home
-  link: https://bcad.org/bcad-mission/ | BCAD Mission
-  link: https://bcad.org/board-meetings/ | Transparency &#8211; Board of Directors
-  link: https://bcad.org/election-and-appointment-information/ | BOD Election and Appointment Information
-  link: https://bcad.org/chief-appraiser/ | Chief Appraiser
-  link: https://bcad.org/agricultural-advisory-board/ | Agricultural Advisory Board
-  link: https://bcad.org/arb-members/ | Appraisal Review Board
-  link: https://bcad.org/t/ | Taxpayer Liaison Officer
-  link: https://help.bcad.org/ | Help Center
-  link: https://bcad.org/forms/ | Forms
-  link: https://hgo.harrisgovern.com/bexar/property/search | Property Search
-  link: https://bcad.org/online-portal/ | Online Applications
-  link: https://bcad.org/ptt-info-page/ | Truth in Taxation
-  link: https://bcad.org/electronic-communication/ | Electronic Communication
-  link: https://bcad.org/reports/ | Reports
-  link: https://bcad.org/video-library/ | Video Library
-  link: https://bcad.org/announcements/ | Events
-  link: https://bcad.org/public-notices/ | News Releases and Public Notices
-  link: https://bcad.org/low-income-housing-tax-credit-chodo-apartment-capitalization-rates/ | Notice of Capitalization Rates
-  link: https://bcad.org/taxpayer-resources/ | Taxpayer Information
-  link: https://www.surveymonkey.com/r/bcad | We value your feedback! Have you visited our office recently? Click the link to 
-  link: https://bcad.org/bod-meeting-agendas/ | 
-  link: https://help.bcad.org/hc/en-us/articles/39968491816595-Homestead-Exemption-How-to-Apply | 
-  link: https://www.bexar.org/1515/Tax-Assessor-Collector | Bexar County Tax Assessor-Collectorâs Office
-  link: https://bcad.org/employment-2/ | 
-  link: https://topworkplaces.com | 
-  link: https://www.iaao.org/designations/ceaa/ | 
-  link: https://bexar.trueautomation.com/mapSearch/?cid=110 | MAP SEARCH Interactive Map Plats Available Here
-  link: https://bcad.org/wp-content/uploads/2026/11/Tax-Rate-Chart.pdf | TAX RATE CHART List of Current Tax Rates
-  link: https://bcad.org/wp-content/uploads/2026/04/Bexar-ARB-Hearing-Procedures.pdf | HEARING PROCEDURES Bexar Central Appraisal Review Board Protest Hearing Procedur
-  link: https://bcad.org/employment-not-currently-hiring-page/ | EMPLOYMENT Come join us, check out our employment opportunities
-  link: https://help.bcad.org/hc/en-us/requests/new | CONTACT US Have a questions for us? Use this form to contact us
-  link: https://goo.gl/maps/MwhtYgRxT925qCxB8 | 411 North Frio Street San Antonio, TX 78207
-  link: https://bcad.org/wp-content/uploads/2026/04/BCAD-Public-Information-Act-Request.pdf | Open Records Request
-  link: https://www.facebook.com/BexarAppraisalDistrict | Facebook
-  link: https://twitter.com/i/flow/login?redirect_after_login=%2FBexarDistrict | X-twitter
-  link: https://www.linkedin.com/company/bexar-appraisal-district/ | Linkedin
-  link: https://bcad.org/holidays/ | 
+===== https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/Tax_Parcel_view/FeatureServer/0
+ name: TaxParcel | max rows per page: 2000
+ rows: 347834
+ FAILED <HTTPError 502: 'Bad Gateway'>
 
-===== https://www.dentoncad.com/
- status 200 text/html 2966
-  page: Public Portal
-  link: https://www.google.com/chrome/ | Link to Download Google Chrome
-  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
-
-===== https://mcad-tx.org/
- status 200 text/html 2966
-  page: Public Portal
-  link: https://www.google.com/chrome/ | Link to Download Google Chrome
-  link: https://www.microsoft.com/en-us/edge | Link to Download MS Edge
+===== https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Bexar_parcels_all/FeatureServer/0
+ name: Bexar_parcels_all | max rows per page: 2000
+ rows: 665130
+  columns: FID | Prop_ID | GEO_ID | OWNER_NAME | NAME_CARE | LEGAL_AREA | LGL_AREA_U | GIS_AREA | GIS_AREA_U | LEGAL_DESC | STAT_LAND_ | LOC_LAND_U | LAND_VALUE | IMP_VALUE | MKT_VALUE | SITUS_ADDR | SITUS_NUM | SITUS_STRE | SITUS_ST_1 | SITUS_ST_2 | SITUS_CITY | SITUS_STAT | SITUS_ZIP | MAIL_ADDR | MAIL_LINE1 | MAIL_LINE2 | MAIL_CITY | MAIL_STAT | MAIL_ZIP | SOURCE | DATE_ACQ | FIPS | COUNTY | TAX_YEAR | YEAR_BUILT | OBJECTID_1 | Shape_Leng | Shape_Area | Shape__Area | Shape__Length
+  row: {"FID": 5001, "Prop_ID": "1072280", "GEO_ID": "04007-708-0250", "OWNER_NAME": "(hidden)", "NAME_CARE": "(hidden)", "LEGAL_AREA": "(hidden)", "LGL_AREA_U": "ACRES", "GIS_AREA": 0.144222099019, "GIS_AREA_U": "ACRES", "LEGAL_DESC": "(hidden)", "STAT_LAND_": "A1", "LOC_LAND_U": " ", "LAND_VALUE": 29770, "IMP_VALUE": 234380, "MKT_VALUE": 264150, "SITUS_ADDR": "4910 GREEN CORAL SAN ANTONIO TX 78223", "SITUS_NUM": " ", "SITUS_STRE": " ", "SITUS_ST_1": "4910 GREEN CORAL", "SITUS_ST_2": " ", "SITUS_CITY": "SAN ANTONIO", "SITUS_STAT": "TX", "SITUS_ZIP": "78223", "MAIL_ADDR": "(hidden)", "MAIL_LINE1": "(hidden)", "MAIL_LINE2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_STAT": "(hidden)", "MAIL_ZIP": "(hidden)", "SOURCE": "BEXAR CAD", "DATE_ACQ": 202201, "FIPS": "48029", "COUNTY": "BEXAR", "TAX_YEAR": 2022, "YEAR_BUILT": 0, "OBJECTID_1": 0, "Shape_Leng": 0.00098712131763, "Shape_Area": 5.42034472188e-08, "Shape__Area": 770.31640625, "Shape__Length": 117.86536185004267}
+  row: {"FID": 5002, "Prop_ID": "336337", "GEO_ID": "05145-000-0198", "OWNER_NAME": "(hidden)", "NAME_CARE": "(hidden)", "LEGAL_AREA": "(hidden)", "LGL_AREA_U": "ACRES", "GIS_AREA": 11.1418514112, "GIS_AREA_U": "ACRES", "LEGAL_DESC": "(hidden)", "STAT_LAND_": "E1", "LOC_LAND_U": " ", "LAND_VALUE": 225980, "IMP_VALUE": 228060, "MKT_VALUE": 454040, "SITUS_ADDR": "10562 E LOOP 1604 S SAN ANTONIO TX 78263-9507", "SITUS_NUM": " ", "SITUS_STRE": " ", "SITUS_ST_1": "10562 E LOOP 1604 S", "SITUS_ST_2": " ", "SITUS_CITY": "SAN ANTONIO", "SITUS_STAT": "TX", "SITUS_ZIP": "78263", "MAIL_ADDR": "(hidden)", "MAIL_LINE1": "(hidden)", "MAIL_LINE2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_STAT": "(hidden)", "MAIL_ZIP": "(hidden)", "SOURCE": "BEXAR CAD", "DATE_ACQ": 202201, "FIPS": "48029", "COUNTY": "BEXAR", "TAX_YEAR": 2022, "YEAR_BUILT": 0, "OBJECTID_1": 0, "Shape_Leng": 0.0121153037338, "Shape_Area": 4.18760240543e-06, "Shape__Area": 59513.94140625, "Shape__Length": 1382.9935963245703}
