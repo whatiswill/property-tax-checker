@@ -308,6 +308,22 @@
    "TAX_DIST"
   ]
  },
+ "Lincoln County": {
+  "count": 25078,
+  "fields": 53,
+  "in_state": true,
+  "url": "https://gis.mississippi.edu/server/rest/services/Cadastral/MS_Parcels_Aprl2024/MapServer/19",
+  "value_fields": [
+   "TAXACRES",
+   "TAXMAP",
+   "TAXSTATUS",
+   "LANDVAL",
+   "IMPVAL1",
+   "IMPVAL2",
+   "TOTVAL",
+   "TAXYEAR"
+  ]
+ },
  "Neshoba County": {
   "count": 20455,
   "fields": 45,
