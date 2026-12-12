@@ -1,0 +1,161 @@
+{
+ "Big Horn County": {
+  "count": 15288,
+  "fields": 46,
+  "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/OwnerParcel/FeatureServer/24",
+  "value_fields": [
+   "TAXYEAR",
+   "ASSESSMENT",
+   "TOTALVALUE",
+   "CAREOFTAXP"
+  ]
+ },
+ "Blaine County": {
+  "count": 12991,
+  "fields": 44,
+  "url": "https://services8.arcgis.com/lc8uIACZfrvb7Y11/arcgis/rest/services/BlaineCountyParcels/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "TotalValue",
+   "CareOfTaxpayer"
+  ]
+ },
+ "Custer County": {
+  "count": 11866,
+  "fields": 8,
+  "url": "https://services1.arcgis.com/BdATyziEJtlnKTHi/arcgis/rest/services/Custer_County_Parcel__view/FeatureServer/0",
+  "value_fields": []
+ },
+ "Deer Lodge County": {
+  "count": 7716,
+  "fields": 45,
+  "url": "https://services8.arcgis.com/GsIKSroHaZl9sPL9/arcgis/rest/services/Deer_Lodge_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "TotalValue",
+   "CareOfTaxpayer"
+  ]
+ },
+ "Granite County": {
+  "count": 7699,
+  "fields": 46,
+  "url": "https://services8.arcgis.com/GsIKSroHaZl9sPL9/arcgis/rest/services/Granite_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "TotalValue",
+   "CareOfTaxpayer"
+  ]
+ },
+ "Lake County": {
+  "count": 23696,
+  "fields": 37,
+  "url": "https://services2.arcgis.com/qQ6tqy9VSUry3ySt/arcgis/rest/services/9_1_2020_Lake_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "Assessment",
+   "TotalValue",
+   "CareOfTaxp"
+  ]
+ },
+ "Lincoln County": {
+  "count": 23066,
+  "fields": 47,
+  "url": "https://services.arcgis.com/M8seqoJdDgYgyFge/arcgis/rest/services/AddressRoadParcelESN/FeatureServer/2",
+  "value_fields": [
+   "TaxYear",
+   "TotalValue",
+   "Assessment",
+   "CareOfTaxp",
+   "tax"
+  ]
+ },
+ "Madison County": {
+  "count": 19203,
+  "fields": 45,
+  "url": "https://services7.arcgis.com/xh3dsZbIkSAmWWRV/arcgis/rest/services/Madison_Parcels_FTP/FeatureServer/99",
+  "value_fields": [
+   "TaxYear",
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "TotalValue",
+   "CareOfTaxpayer"
+  ]
+ },
+ "Park County": {
+  "count": 1447,
+  "fields": 14,
+  "url": "https://services3.arcgis.com/Cdxz8r11hT0MGzg1/arcgis/rest/services/FWPLND_FWPLANDS_PARCELS/FeatureServer/0",
+  "value_fields": []
+ },
+ "Pondera County": {
+  "count": 8355,
+  "fields": 47,
+  "url": "https://services7.arcgis.com/rRSNuoHt1mUvAdds/arcgis/rest/services/Pondera_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "TotalValue",
+   "CareOfTaxpayer"
+  ]
+ },
+ "Powell County": {
+  "count": 33248,
+  "fields": 45,
+  "url": "https://services2.arcgis.com/mBg9n9aKqrhON2E8/arcgis/rest/services/Powell_Parcels/FeatureServer/0",
+  "value_fields": [
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "CareOfTaxpayer",
+   "TaxYear",
+   "TotalValue"
+  ]
+ },
+ "Prairie County": {
+  "count": 587,
+  "fields": 44,
+  "url": "https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/AP_COParcelMerge/FeatureServer/71",
+  "value_fields": [
+   "TaxYear",
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "TotalValue",
+   "CareOfTaxpayer"
+  ]
+ },
+ "Sanders County": {
+  "count": 15685,
+  "fields": 19,
+  "url": "https://services.arcgis.com/lyaiBovac00Ony4j/arcgis/rest/services/PARCELS_PLAT_SANDERS/FeatureServer/521",
+  "value_fields": [
+   "Assessment",
+   "CareOfTaxp"
+  ]
+ },
+ "Teton County": {
+  "count": 10385,
+  "fields": 44,
+  "url": "https://services2.arcgis.com/CSJxiUjasbdZXxL3/arcgis/rest/services/MyMapService_parcels_Teton/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "TotalValue",
+   "CareOfTaxpayer"
+  ]
+ }
+}

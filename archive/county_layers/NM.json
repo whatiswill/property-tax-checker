@@ -1,0 +1,45 @@
+{
+ "Catron County": {
+  "count": 17950,
+  "fields": 24,
+  "url": "https://services3.arcgis.com/fneA3L2J0387Pb3S/arcgis/rest/services/Tax_Parcel_Polygon20241007/FeatureServer/0",
+  "value_fields": []
+ },
+ "Do\u00f1a Ana County": {
+  "count": 96814,
+  "fields": 35,
+  "url": "https://services7.arcgis.com/JMIoqakAkedEx0oU/arcgis/rest/services/DAC_Parcels/FeatureServer/0",
+  "value_fields": [
+   "RESIDENTIAL_YEAR_BUILT",
+   "TAXAREA",
+   "TOTALSQFT",
+   "BLDGVALUE",
+   "LANDVALUE"
+  ]
+ },
+ "Grant County": {
+  "count": 44621,
+  "fields": 13,
+  "url": "https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/Grant_County_Interactive_Parcel_Map/FeatureServer/0",
+  "value_fields": []
+ },
+ "San Miguel County": {
+  "count": 29612,
+  "fields": 30,
+  "url": "https://services5.arcgis.com/kpHNTxyC2khk5uUM/arcgis/rest/services/San_Miguel_Assessor_parcel_Map_June_06_09_2023_WFL1/FeatureServer/217",
+  "value_fields": [
+   "TaxYear",
+   "TaxDistric",
+   "TaxDistr_1",
+   "AssessedVa"
+  ]
+ },
+ "Santa Fe County": {
+  "count": 80927,
+  "fields": 63,
+  "url": "https://services7.arcgis.com/p0Gk2nDbPs7KEqSZ/arcgis/rest/services/SFC_Parcels_20250415/FeatureServer/0",
+  "value_fields": [
+   "TaxDistric"
+  ]
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "Baldwin County": {
+  "count": 48789,
+  "fields": 65,
+  "url": "https://services6.arcgis.com/Nx0Kxzo2nhFhIbCV/arcgis/rest/services/Parcel_export_2023_Dec/FeatureServer/0",
+  "value_fields": [
+   "AssessedRa",
+   "UserValue",
+   "TaxDist",
+   "TaxYearDue",
+   "TotalTaxDu",
+   "CImpValue",
+   "CLandValue"
+  ]
+ },
+ "Elmore County": {
+  "count": 52831,
+  "fields": 26,
+  "url": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/OwnerParcel/FeatureServer/0",
+  "value_fields": []
+ },
+ "Houston County": {
+  "count": 61769,
+  "fields": 43,
+  "url": "https://al38portal.kcsgis.com/al38server/rest/services/Houston_Parcels/MapServer/0",
+  "value_fields": [
+   "TotalMktValue",
+   "TotalAssdValue",
+   "TaxYear",
+   "TotalTaxDue",
+   "ImprovementsValue",
+   "LandValue",
+   "TaxDist",
+   "SalePrice"
+  ]
+ },
+ "Lauderdale County": {
+  "count": 163206,
+  "fields": 6,
+  "url": "https://services7.arcgis.com/y6YW10u0XkJDr4YY/arcgis/rest/services/Parcels_North_Alabama/FeatureServer/3",
+  "value_fields": []
+ },
+ "Lawrence County": {
+  "count": 163206,
+  "fields": 6,
+  "url": "https://services7.arcgis.com/y6YW10u0XkJDr4YY/arcgis/rest/services/Parcels_North_Alabama/FeatureServer/3",
+  "value_fields": []
+ },
+ "Limestone County": {
+  "count": 1562,
+  "fields": 37,
+  "url": "https://services2.arcgis.com/8uN5i97bMkq2Mzrt/arcgis/rest/services/RefugeLimestoneParcels/FeatureServer/170",
+  "value_fields": [
+   "AssessmentClass",
+   "TotalLandValue",
+   "TotalImpValue",
+   "TotalValue"
+  ]
+ },
+ "Madison County": {
+  "count": 163206,
+  "fields": 6,
+  "url": "https://services7.arcgis.com/y6YW10u0XkJDr4YY/arcgis/rest/services/Parcels_North_Alabama/FeatureServer/3",
+  "value_fields": []
+ },
+ "Mobile County": {
+  "count": 213790,
+  "fields": 18,
+  "url": "https://services5.arcgis.com/iTkvnIp1V0G8Aliu/arcgis/rest/services/MCHD_Environmental_Health_Public_Service_Map/FeatureServer/1",
+  "value_fields": [
+   "Sqft"
+  ]
+ },
+ "Morgan County": {
+  "count": 48789,
+  "fields": 65,
+  "url": "https://services6.arcgis.com/Nx0Kxzo2nhFhIbCV/arcgis/rest/services/Parcel_export_2023_Dec/FeatureServer/0",
+  "value_fields": [
+   "AssessedRa",
+   "UserValue",
+   "TaxDist",
+   "TaxYearDue",
+   "TotalTaxDu",
+   "CImpValue",
+   "CLandValue"
+  ]
+ },
+ "Talladega County": {
+  "count": 5889,
+  "fields": 17,
+  "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/Talladega_GIS_Floodzones/FeatureServer/0",
+  "value_fields": [
+   "TaxDist",
+   "LastSaleDa"
+  ]
+ }
+}

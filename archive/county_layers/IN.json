@@ -1,0 +1,106 @@
+{
+ "Delaware County": {
+  "count": 59925,
+  "fields": 58,
+  "url": "https://services.arcgis.com/VyRjdyMziYNF5Bwe/arcgis/rest/services/ParcelWebpublish/FeatureServer/0",
+  "value_fields": [
+   "tax_link",
+   "TaxID",
+   "TaxDistrictNum",
+   "TaxDistrictName",
+   "MarketAreaName"
+  ]
+ },
+ "Lake County": {
+  "count": 245223,
+  "fields": 44,
+  "url": "https://services5.arcgis.com/8CXRnvSfSpwdf0R6/arcgis/rest/services/Lake_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "mtaxsetcode",
+   "mtaxsetdescr",
+   "AssessorLink"
+  ]
+ },
+ "Marion County": {
+  "count": 347514,
+  "fields": 50,
+  "url": "https://gis.indy.gov/server/rest/services/MapIndy/MapIndyProperty/MapServer/10",
+  "value_fields": [
+   "ESTSQFT",
+   "ASSESSORYEAR_LANDTOTAL",
+   "ASSESSORYEAR_IMPTOTAL",
+   "ASSESSORYEAR_TOTALAV",
+   "TAX_DISTRICT_ID",
+   "ASSESSOR_DISTRICT"
+  ]
+ },
+ "Monroe County": {
+  "count": 64282,
+  "fields": 56,
+  "url": "https://services1.arcgis.com/nYfGJ9xFTKW6VPqW/arcgis/rest/services/Monroe_County_Survey_Utility/FeatureServer/6",
+  "value_fields": [
+   "TAX_10",
+   "Sales",
+   "Calc_Sq_Ft",
+   "Latest_Sale_Price",
+   "Latest_Sale_Date",
+   "landvalue",
+   "improvval",
+   "TotalValue",
+   "assess_year",
+   "TaxDistrictNum",
+   "LowTaxInfo"
+  ]
+ },
+ "Shelby County": {
+  "count": 30848,
+  "fields": 52,
+  "url": "https://services6.arcgis.com/dip9433X97rf7xgg/arcgis/rest/services/ShelbyCountyIN_BeaconUpdated/FeatureServer/17",
+  "value_fields": [
+   "TaxID",
+   "Tax_10",
+   "latest_sale_year",
+   "latest_sale_date2",
+   "latest_sale_date",
+   "latest_sale_price",
+   "assessment_date",
+   "land_value",
+   "improv_value",
+   "tot_assessed_value",
+   "TaxDistrictNum",
+   "TaxDistrictName"
+  ]
+ },
+ "Sullivan County": {
+  "count": 18518,
+  "fields": 48,
+  "url": "https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Sullivan_Indiana_Parcels/FeatureServer/0",
+  "value_fields": [
+   "pinNAMETAX",
+   "pinTAXDUPN",
+   "pinSALESPR",
+   "taxPropert",
+   "taxLLLOWFo",
+   "taxImpDupN",
+   "taxCounty",
+   "taxArea",
+   "taxSection",
+   "taxBlock",
+   "taxParcel",
+   "taxSplit"
+  ]
+ },
+ "Vanderburgh County": {
+  "count": 79407,
+  "fields": 48,
+  "url": "https://maps.evansvillegis.com/arcgis_server/rest/services/PROPERTY/PARCELS/MapServer/0",
+  "value_fields": [
+   "land_assess",
+   "imp_assess",
+   "tot_assess",
+   "YearBuilt",
+   "LastSaleDate",
+   "LastSalePrice"
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "Beaufort County": {
+  "count": 104904,
+  "fields": 62,
+  "url": "https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/Parcels_W_owner/FeatureServer/7",
+  "value_fields": [
+   "EFF_TAX_YR",
+   "SaleDate",
+   "SalePrice",
+   "SaleQualCo",
+   "SaleQualif",
+   "Appraised",
+   "Assessed",
+   "Taxable"
+  ]
+ },
+ "Berkeley County": {
+  "count": 437707,
+  "fields": 11,
+  "url": "https://services1.arcgis.com/G0z1RCvykC1mcsVI/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Charleston County": {
+  "count": 437707,
+  "fields": 11,
+  "url": "https://services1.arcgis.com/G0z1RCvykC1mcsVI/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Colleton County": {
+  "count": 5565,
+  "fields": 26,
+  "url": "https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/Edisto_Parcels_Major_Flooding_MLC/FeatureServer/0",
+  "value_fields": []
+ },
+ "Darlington County": {
+  "count": 1101,
+  "fields": 5,
+  "url": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Darlington_Affected_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Dorchester County": {
+  "count": 437707,
+  "fields": 11,
+  "url": "https://services1.arcgis.com/G0z1RCvykC1mcsVI/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Georgetown County": {
+  "count": 47955,
+  "fields": 13,
+  "url": "https://gis1.georgetowncountysc.org/portal/rest/services/GCGIS_OpenData/FeatureServer/2",
+  "value_fields": []
+ },
+ "Horry County": {
+  "count": 20429,
+  "fields": 12,
+  "url": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/HorryCountySCParcels/FeatureServer/0",
+  "value_fields": [
+   "IMPROVVAL",
+   "LANDVAL",
+   "PARVAL"
+  ]
+ },
+ "Lancaster County": {
+  "count": 31436,
+  "fields": 94,
+  "url": "https://services3.arcgis.com/rJcpRneDUBgTeCT3/arcgis/rest/services/SDE_County_Parcels_Patriot_View/FeatureServer/0",
+  "value_fields": [
+   "YearBuilt",
+   "EffYearBuilt",
+   "SalePrice",
+   "PrevSalePrice",
+   "TotalLandValue",
+   "TotalYardItemValue",
+   "TotalValue"
+  ]
+ },
+ "York County": {
+  "count": 134561,
+  "fields": 67,
+  "url": "https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXMAPID",
+   "SchSpeTaxDist",
+   "MuniTaxDist",
+   "FireTaxDist",
+   "SalePrice",
+   "Assessed_Area",
+   "Assessed_Units",
+   "FinishedSQFT",
+   "SaleLandUse",
+   "SaleLandUseDesc",
+   "ParentTaxID",
+   "AprLandVal"
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "Fayette County": {
+  "count": 114517,
+  "fields": 21,
+  "url": "https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/Parcel/FeatureServer/0",
+  "value_fields": [
+   "TAX"
+  ]
+ },
+ "Green County": {
+  "count": 24689,
+  "fields": 11,
+  "url": "https://webgis.bgky.org/server/rest/services/Hosted/BGKY_Impervious_Surfaces_Parcel_Summary/FeatureServer/0",
+  "value_fields": []
+ },
+ "Henderson County": {
+  "count": 22680,
+  "fields": 9,
+  "url": "https://services.arcgis.com/Iwwqwcdc5CWG2jt9/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Henry County": {
+  "count": 9449,
+  "fields": 44,
+  "url": "https://services5.arcgis.com/SRuaqVyoD8TEQJga/arcgis/rest/services/HenryCoParcels/FeatureServer/13",
+  "value_fields": [
+   "TAX_DIST",
+   "TAXABLE"
+  ]
+ },
+ "Oldham County": {
+  "count": 961,
+  "fields": 6,
+  "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Jeff_Oldham_Boundary/FeatureServer/2",
+  "value_fields": []
+ },
+ "Scott County": {
+  "count": 25857,
+  "fields": 41,
+  "url": "https://gis.gscplanning.com/arcgis/rest/services/Parcels/MapServer/0",
+  "value_fields": [
+   "gscrep.DBO.PVAOwnership.YearBuilt",
+   "gscrep.DBO.PVAOwnership.SalePrice",
+   "gscrep.DBO.PVAOwnership.SaleDate",
+   "gscrep.DBO.PVAOwnership.TaxDist",
+   "gscrep.DBO.PVAOwnership.sqft"
+  ]
+ },
+ "Simpson County": {
+  "count": 11980,
+  "fields": 28,
+  "url": "https://services6.arcgis.com/P3u2F80lQaN3sLkC/arcgis/rest/services/Public_Access_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Webster County": {
+  "count": 13298,
+  "fields": 24,
+  "url": "https://services3.arcgis.com/ghsX9CKghMvyYjBU/arcgis/rest/services/Ky_Webster_Parcels_WM_gdb/FeatureServer/0",
+  "value_fields": [
+   "TAX_DIST"
+  ]
+ }
+}

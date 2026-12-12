@@ -1,0 +1,63 @@
+{
+ "Butler County": {
+  "count": 35042,
+  "fields": 47,
+  "url": "https://ww1.bucoks.com/bucogis1/rest/services/PublicOutreach/Parcels_Data_BldgLL_Condos/FeatureServer/0",
+  "value_fields": [
+   "approval_",
+   "TaxUnit"
+  ]
+ },
+ "Coffey County": {
+  "count": 8453,
+  "fields": 13,
+  "url": "https://services6.arcgis.com/cdij5k796ilcvPYN/arcgis/rest/services/CF_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Taxunit"
+  ]
+ },
+ "Douglas County": {
+  "count": 14386,
+  "fields": 7,
+  "url": "https://services1.arcgis.com/4TXrdeWh0RyCqPgB/arcgis/rest/services/Douglas_County_Parcel_Suitability_v1/FeatureServer/0",
+  "value_fields": [
+   "Area_SqFt"
+  ]
+ },
+ "Lyon County": {
+  "count": 17248,
+  "fields": 17,
+  "url": "https://services8.arcgis.com/dw5aksXsLRAhbdxH/arcgis/rest/services/Lyon_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Nemaha County": {
+  "count": 8771,
+  "fields": 12,
+  "url": "https://services3.arcgis.com/6xqgnnfHDAKxg22k/arcgis/rest/services/NM_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Riley County": {
+  "count": 24756,
+  "fields": 33,
+  "url": "https://services.arcgis.com/6WmEmDp2YlKJjhJt/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "Taxing_Uni",
+   "SchoolTaxingUnits",
+   "Living_Uni",
+   "LandVal17",
+   "BldgVal17",
+   "TotalVal17",
+   "LandVal18",
+   "BldgVal18",
+   "TotalVal18"
+  ]
+ },
+ "Sumner County": {
+  "count": 18153,
+  "fields": 13,
+  "url": "https://services6.arcgis.com/1T9VnnU2vFIMRmpS/arcgis/rest/services/SU_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Taxunit"
+  ]
+ }
+}

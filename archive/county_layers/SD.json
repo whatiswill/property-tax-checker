@@ -1,0 +1,53 @@
+{
+ "Brule County": {
+  "count": 1984,
+  "fields": 33,
+  "url": "https://services3.arcgis.com/vssqvYEEteaRZxxE/arcgis/rest/services/Lower_Brule_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Lawrence County": {
+  "count": 21895,
+  "fields": 24,
+  "url": "https://services8.arcgis.com/YKIZLV97YLZN6bol/arcgis/rest/services/Lawrence_Parcels_YrBlt/FeatureServer/0",
+  "value_fields": [
+   "TaxingUnit",
+   "fyrblt"
+  ]
+ },
+ "Lincoln County": {
+  "count": 33019,
+  "fields": 55,
+  "url": "https://gis.lincolncountysd.gov/arcgis/rest/services/Pro29/Base/MapServer/2",
+  "value_fields": [
+   "DBO.Parcel.SqFtCalc",
+   "DBO.GIS_Parcels.Value1",
+   "DBO.GIS_Parcels.SqFeet",
+   "DBO.GIS_Parcels.Value2",
+   "DBO.GIS_Parcels.Value3",
+   "DBO.GIS_Parcels.Value4",
+   "DBO.GIS_Parcels.Value5"
+  ]
+ },
+ "Miner County": {
+  "count": 838,
+  "fields": 12,
+  "url": "https://services3.arcgis.com/8mRVhBBtAu5eqZUu/arcgis/rest/services/ER_BLM/FeatureServer/3",
+  "value_fields": [
+   "tax_dist"
+  ]
+ },
+ "Pennington County": {
+  "count": 54804,
+  "fields": 81,
+  "url": "https://gis.rcgov.org/server/rest/services/OpenData/TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "TaxID",
+   "ExTaxCode",
+   "ExTaxPct",
+   "ValueNAStructure",
+   "ValueAgStructure",
+   "ValueLand",
+   "ValueTotal"
+  ]
+ }
+}

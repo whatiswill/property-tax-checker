@@ -1,0 +1,237 @@
+{
+ "Baldwin County": {
+  "count": 19294,
+  "fields": 10,
+  "url": "https://services3.arcgis.com/2apYAev6EzpKDen5/arcgis/rest/services/Baldwin_GA_BaseMap_WFL1/FeatureServer/2",
+  "value_fields": []
+ },
+ "Bibb County": {
+  "count": 68899,
+  "fields": 56,
+  "url": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG"
+  ]
+ },
+ "Brantley County": {
+  "count": 13301,
+  "fields": 165,
+  "url": "https://services3.arcgis.com/86pyA5PND5NdokIc/arcgis/rest/services/Brantley_Parcels_view/FeatureServer/0",
+  "value_fields": [
+   "return_val",
+   "assess_rsn",
+   "val_chg",
+   "prev_val",
+   "curr_val",
+   "valchgdate",
+   "taxdistric",
+   "orighomval",
+   "currhomval",
+   "appraiser",
+   "ovrideval",
+   "a_value"
+  ]
+ },
+ "Bulloch County": {
+  "count": 14643,
+  "fields": 7,
+  "url": "https://services6.arcgis.com/XxfLDid4CNOqpdhy/arcgis/rest/services/BC_Parcels_DBO_Bulloch_Wetlands/FeatureServer/0",
+  "value_fields": []
+ },
+ "Chatham County": {
+  "count": 125326,
+  "fields": 65,
+  "url": "https://pub.sagis.org/arcgis/rest/services/OpenData/Parcels/MapServer/27",
+  "value_fields": [
+   "FairMarketValue",
+   "YearBuilt",
+   "Sale_Price",
+   "Sale_YY",
+   "Sale_MM",
+   "Sale_DD",
+   "Sale_Quality",
+   "Total_Assessment",
+   "Sale_Book",
+   "Sale_Page"
+  ]
+ },
+ "Dade County": {
+  "count": 7811,
+  "fields": 16,
+  "url": "https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/Dade_Parcels_2020LLLT/FeatureServer/5",
+  "value_fields": []
+ },
+ "Dawson County": {
+  "count": 1982,
+  "fields": 5,
+  "url": "https://services7.arcgis.com/Ptz860OPLeIY55cX/arcgis/rest/services/DawsonvilleCityParcels/FeatureServer/12",
+  "value_fields": []
+ },
+ "DeKalb County": {
+  "count": 245518,
+  "fields": 89,
+  "url": "https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRC",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRC"
+  ]
+ },
+ "Decatur County": {
+  "count": 8431,
+  "fields": 5,
+  "url": "https://services.arcgis.com/36QtML6Mf01B1N0W/arcgis/rest/services/Parcel_Impervious/FeatureServer/0",
+  "value_fields": [
+   "IMPER_SQFT"
+  ]
+ },
+ "Dougherty County": {
+  "count": 38002,
+  "fields": 61,
+  "url": "https://services6.arcgis.com/VKHi8CC6pMIyYUIs/arcgis/rest/services/Parcels_Public_View/FeatureServer/0",
+  "value_fields": [
+   "YearBuilt",
+   "YearBuiltInt"
+  ]
+ },
+ "Emanuel County": {
+  "count": 15107,
+  "fields": 165,
+  "url": "https://services8.arcgis.com/oi3j4zWzPc3hzTpc/arcgis/rest/services/Emanuel_Parcels_view/FeatureServer/0",
+  "value_fields": [
+   "return_val",
+   "assess_rsn",
+   "val_chg",
+   "prev_val",
+   "curr_val",
+   "valchgdate",
+   "taxdistric",
+   "orighomval",
+   "currhomval",
+   "appraiser",
+   "ovrideval",
+   "a_value"
+  ]
+ },
+ "Forsyth County": {
+  "count": 88765,
+  "fields": 42,
+  "url": "https://services1.arcgis.com/bNp08bZUn8547UQY/arcgis/rest/services/ResidentialParcels_Foco/FeatureServer/12",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRC",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRC",
+   "TAXYEAR",
+   "TaxBillLin"
+  ]
+ },
+ "Fulton County": {
+  "count": 27029,
+  "fields": 50,
+  "url": "https://services1.arcgis.com/bqfNVPUK3HOnCFmA/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "TaxDist",
+   "TotAssess",
+   "LandAssess",
+   "ImprAssess",
+   "TotAppr",
+   "LandAppr",
+   "ImprAppr"
+  ]
+ },
+ "Jackson County": {
+  "count": 45113,
+  "fields": 37,
+  "url": "https://services8.arcgis.com/bcbi4lYRFOsss0F5/arcgis/rest/services/Tax_Parcels/FeatureServer/9",
+  "value_fields": [
+   "tax_id",
+   "TAXDISTRIC",
+   "TAXDISTR"
+  ]
+ },
+ "Macon County": {
+  "count": 68899,
+  "fields": 56,
+  "url": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG"
+  ]
+ },
+ "Meriwether County": {
+  "count": 16511,
+  "fields": 165,
+  "url": "https://services9.arcgis.com/Xv8vRekQ4FVHSSIe/arcgis/rest/services/MeriwetherParcels/FeatureServer/0",
+  "value_fields": [
+   "return_val",
+   "assess_rsn",
+   "val_chg",
+   "prev_val",
+   "curr_val",
+   "valchgdate",
+   "taxdistric",
+   "orighomval",
+   "currhomval",
+   "appraiser",
+   "ovrideval",
+   "a_value"
+  ]
+ },
+ "Peach County": {
+  "count": 10752,
+  "fields": 59,
+  "url": "https://services3.arcgis.com/jEYjQXUX2JTVoctH/arcgis/rest/services/PTC_Parcels_2022/FeatureServer/118",
+  "value_fields": [
+   "TAXPIN",
+   "SDEPROD_ITS_P_TAX_MASTER_OBJECTID",
+   "DWLGVAL1",
+   "LANDVAL1",
+   "TOTVAL1",
+   "TAXTOT1"
+  ]
+ },
+ "Rockdale County": {
+  "count": 36514,
+  "fields": 113,
+  "url": "https://services.arcgis.com/Tbke9ca9DhtF4VIx/arcgis/rest/services/Tax_Maps_WFL1/FeatureServer/28",
+  "value_fields": [
+   "tax_Dist",
+   "Tax_Alloca",
+   "TaxSale201",
+   "Sales_2014",
+   "Valuation",
+   "tax_DESCR",
+   "Tax_Year"
+  ]
+ },
+ "Spalding County": {
+  "count": 33889,
+  "fields": 7,
+  "url": "https://services5.arcgis.com/IBG8fFojdkoiHAvQ/arcgis/rest/services/Parcels_Public_View/FeatureServer/1",
+  "value_fields": []
+ }
+}
