@@ -75,6 +75,63 @@ def purchase_rows(sessions):
         }
 
 
+# ---- customer outcomes (Will's brief, Dec 12 2026, dataset 2) ---------------------------------------------
+# One row per packet buyer: did they file, how far they got, the result and the dollars saved. Nothing here is
+# guessed: every answer field stays empty until the buyer tells us (survey reply), and "not answered" says so.
+# Answers are recorded one file per purchase in the private bucket, activity/outcomes/answers/<session_id>.json,
+# and survey sends in activity/outcomes/sent/<session_id>.json. No survey is sent without Will's yes.
+ANSWER_FIELDS = ("filed", "step_reached", "result", "value_before", "value_after", "tax_saved_dollars",
+                 "decision_date", "answered_at", "answer_source", "comment")
+
+# The last day to file for the year the packet covers, per state (from archive/appeal_rules; see survey.md).
+FILING_DEADLINE = {"oh": "2027-03-31", "ma": "2027-02-01"}
+
+
+def state_of_home(county: str | None) -> str | None:
+    if not county:
+        return None
+    tail = county.rsplit("-", 1)[-1]
+    return tail if len(tail) == 2 and "-" in county else "mn"
+
+
+def outcome_rows(purchases, answers: dict, sent: dict):
+    from datetime import date, timedelta
+    for p in purchases:
+        st = state_of_home(p.get("home_county"))
+        deadline = FILING_DEADLINE.get(st or "")
+        a = answers.get(p["session_id"]) or {}
+        row = {"session_id": p["session_id"], "created": p.get("created"), "test": p.get("test"),
+               "home": p.get("home"), "home_county": p.get("home_county"), "state": st,
+               "products": p.get("products"), "filing_deadline": deadline,
+               "survey_due": str(date.fromisoformat(deadline) + timedelta(days=14)) if deadline else None,
+               "survey_sent_at": (sent.get(p["session_id"]) or {}).get("sent_at"),
+               "status": "answered" if a else "not answered"}
+        row.update({k: a.get(k) for k in ANSWER_FIELDS})
+        yield row
+
+
+def read_folder(store, prefix: str, folder: Path) -> dict:
+    """session_id -> record, from one-file-per-purchase JSON in the bucket."""
+    if not store.live:
+        return {}
+    subprocess.run(["aws", "--endpoint-url", store.endpoint, "--region", "auto", "s3", "sync", "--only-show-errors",
+                    f"s3://{store.bucket}/{prefix}", str(folder)], check=True)
+    out = {}
+    for f in folder.rglob("*.json"):
+        try:
+            out[f.stem] = json.loads(f.read_text())
+        except ValueError:
+            print(f"skipped unreadable record in {prefix}")
+    return out
+
+
+def keep_copy(store, path: Path, name: str) -> None:
+    """Latest table, plus a dated copy so a refresh never overwrites an older day."""
+    from datetime import date
+    store.put(path, f"activity/{name}.parquet")
+    store.put(path, f"activity/history/{name}/{date.today().isoformat()}.parquet")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", type=Path, default=Path("customers-work"))
@@ -92,7 +149,16 @@ def main() -> None:
         print(f"purchases: {len(rows)} paid sessions ({real} real, {len(rows) - real} tests), "
               f"{sum(1 for r in rows if r['home'])} tied to a home")
         if rows and to_parquet(src, args.work / "purchases.parquet", "json"):
-            store.put(args.work / "purchases.parquet", "activity/purchases.parquet")
+            keep_copy(store, args.work / "purchases.parquet", "purchases")
+        answers = read_folder(store, "activity/outcomes/answers/", args.work / "answers")
+        sent = read_folder(store, "activity/outcomes/sent/", args.work / "sent")
+        outs = list(outcome_rows(rows, answers, sent))
+        src = args.work / "outcomes.jsonl"
+        src.write_text("".join(json.dumps(r) + "\n" for r in outs))
+        print(f"outcomes: {len(outs)} purchases, {sum(1 for r in outs if r['status'] == 'answered')} answered, "
+              f"{sum(1 for r in outs if r['survey_sent_at'])} surveys sent")
+        if outs and to_parquet(src, args.work / "outcomes.parquet", "json"):
+            keep_copy(store, args.work / "outcomes.parquet", "outcomes")
     else:
         print("purchases: skipped (no STRIPE_READ_KEY secret)")
 
@@ -109,7 +175,7 @@ def main() -> None:
                 for f in sorted(files):
                     out.write(f.read_text().strip() + "\n")
             if to_parquet(src, args.work / "lookups.parquet", "json"):
-                store.put(args.work / "lookups.parquet", "activity/lookups.parquet")
+                keep_copy(store, args.work / "lookups.parquet", "lookups")
     else:
         print("lookups: skipped (no R2 keys)")
 

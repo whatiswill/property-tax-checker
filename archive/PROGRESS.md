@@ -5,8 +5,8 @@ Counts, places and roadblocks only (this repo is public; no records, names or cu
 | # | Dataset | Covered | Left | Roadblocks |
 |---|---|---|---|---|
 | 1 | Appeal rules | all 50 states + DC (60 records: 47 state-level, 13 county/city: Franklin OH, Cuyahoga OH, Cook IL, Richland SC, Oklahoma County OK, Orleans Parish LA, Santa Fe NM, New Castle DE, Laramie WY, Honolulu HI, Anchorage AK, Providence RI, DC); 740 facts, 387 marked "not published" | county/city records for the rest; fill "not published" gaps as pages turn up | some state pages give no deadlines or fees (left blank) |
-| 2 | Customer outcomes | not started | | |
-| 3 | Verified sales (arm's-length) | not started | | |
+| 2 | Customer outcomes | table built daily (one row per purchase, private); survey drafted in archive/outcomes/survey.md, not sent | first real sale; survey send waits for Will's yes | none (0 real purchases so far) |
+| 3 | Verified sales (arm's-length) | in progress | | |
 | 4 | Assessment quality studies | not started | | |
 | 5 | Funnel data | not started | | |
 | 6 | Source licence terms | first pass in terms.json (most "not reviewed") | all sources | |
