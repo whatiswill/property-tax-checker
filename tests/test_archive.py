@@ -19,7 +19,7 @@ def test_socrata_id():
 
 def test_groups_split_big_layers_and_skip_them_in_importers():
     g = archive.groups()
-    assert "layer 1/6 MN" in g and "Franklin OH" in g and archive.MN_LOCAL in g
+    assert "layer 1/6 MN" in g and "Franklin OH" in g and "MN local Ramsey" in g and any(x.startswith("socrata ") for x in g)
     assert "Ramsey" not in g   # run inside the MN local group
 
 
