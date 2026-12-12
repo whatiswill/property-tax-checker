@@ -1,13 +1,73 @@
 {
+ "Beadle County": {
+  "count": 16909,
+  "fields": 120,
+  "in_state": true,
+  "url": "https://www.1stdistrict.org/arcgis/rest/services/Beadle/beadleparcels/MapServer/0",
+  "value_fields": [
+   "RECENT_SALE",
+   "YEAR_BUILT",
+   "SALE_PR",
+   "SALE_SEQUE",
+   "SALE_TYPE",
+   "SALE_YEAR",
+   "SALE_NUMBE",
+   "AVG_VALUE_",
+   "AVG_VALUE2",
+   "AVG_VALUE3",
+   "NA_MH_VALU",
+   "OO_BLD_VAL"
+  ]
+ },
+ "Brookings County": {
+  "count": 1136,
+  "fields": 9,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/JCziLTGjBndbCOf7/arcgis/rest/services/Volga_Parcels_Feb_17_2026_Public_View/FeatureServer/2",
+  "value_fields": []
+ },
  "Brule County": {
   "count": 1984,
   "fields": 33,
+  "in_state": true,
   "url": "https://services3.arcgis.com/vssqvYEEteaRZxxE/arcgis/rest/services/Lower_Brule_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Codington County": {
+  "count": 18479,
+  "fields": 50,
+  "in_state": true,
+  "url": "https://www.1stdistrict.org/arcgis/rest/services/Codington/codingtonparcels/MapServer/10",
+  "value_fields": [
+   "ASSESSED_L",
+   "ASSESSED_B",
+   "ASSESSED_T",
+   "YEAR_BUILT",
+   "SALE_PR",
+   "SALE_SEQUE",
+   "SALE_TYPE",
+   "SALE_YEAR",
+   "SALE_NUMBE"
+  ]
+ },
+ "Dewey County": {
+  "count": 12523,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/VaWuldDb7HYFU2ja/ArcGIS/rest/services/DEWEY_COUNTY_LAYERS/FeatureServer/4",
+  "value_fields": []
+ },
+ "Hughes County": {
+  "count": 12886,
+  "fields": 19,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/15GJI8WbC3n3DIUU/arcgis/rest/services/Hughes_County_Parcels_2023/FeatureServer/13",
   "value_fields": []
  },
  "Lawrence County": {
   "count": 21895,
   "fields": 24,
+  "in_state": true,
   "url": "https://services8.arcgis.com/YKIZLV97YLZN6bol/arcgis/rest/services/Lawrence_Parcels_YrBlt/FeatureServer/0",
   "value_fields": [
    "TaxingUnit",
@@ -17,6 +77,7 @@
  "Lincoln County": {
   "count": 33019,
   "fields": 55,
+  "in_state": true,
   "url": "https://gis.lincolncountysd.gov/arcgis/rest/services/Pro29/Base/MapServer/2",
   "value_fields": [
    "DBO.Parcel.SqFtCalc",
@@ -28,17 +89,39 @@
    "DBO.GIS_Parcels.Value5"
   ]
  },
- "Miner County": {
-  "count": 838,
-  "fields": 12,
-  "url": "https://services3.arcgis.com/8mRVhBBtAu5eqZUu/arcgis/rest/services/ER_BLM/FeatureServer/3",
+ "Lyman County": {
+  "count": 10788,
+  "fields": 242,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/15GJI8WbC3n3DIUU/arcgis/rest/services/Lyman_County_Parcels/FeatureServer/14",
   "value_fields": [
-   "tax_dist"
+   "CAMA_YEAR_BUILT",
+   "CAMA_AG_EXEMPT_VAL",
+   "CAMA_AG_BLD_RES_VALUE",
+   "CAMA_AG_BLD_COM_VALUE",
+   "CAMA_AG_LND_RES_VALUE",
+   "CAMA_AG_LND_COM_VALUE",
+   "CAMA_NA_BLD_RES_VALUE",
+   "CAMA_NA_BLD_COM_VALUE",
+   "CAMA_NA_LND_RES_VALUE",
+   "CAMA_NA_LND_COM_VALUE",
+   "CAMA_NA_MH_VALUE",
+   "CAMA_OO_BLD_VALUE"
+  ]
+ },
+ "Minnehaha County": {
+  "count": 23153,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://gis.minnehahacounty.gov/minnemap/rest/services/Parcels/MapServer/0",
+  "value_fields": [
+   "SQFT"
   ]
  },
  "Pennington County": {
   "count": 54804,
   "fields": 81,
+  "in_state": true,
   "url": "https://gis.rcgov.org/server/rest/services/OpenData/TaxParcels/FeatureServer/0",
   "value_fields": [
    "TaxID",
@@ -48,6 +131,46 @@
    "ValueAgStructure",
    "ValueLand",
    "ValueTotal"
+  ]
+ },
+ "Stanley County": {
+  "count": 10801,
+  "fields": 74,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/15GJI8WbC3n3DIUU/arcgis/rest/services/Stanley_County_Parcels_2023/FeatureServer/15",
+  "value_fields": [
+   "CAMA_TAXAB",
+   "CAMA_TAX_1",
+   "CAMA_TAX_2",
+   "VAL_YEAR_2",
+   "VAL_ASSESS",
+   "VAL_ASSE_1",
+   "VAL_ASSE_2",
+   "VAL_TOTAL_",
+   "TAX_YEAR_D",
+   "TAX_OWNER_",
+   "TAX_TOTAL_",
+   "TAX_YEAR_1"
+  ]
+ },
+ "Yankton County": {
+  "count": 9458,
+  "fields": 179,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/aVepqWph7Jkj1aWl/arcgis/rest/services/YanktonCountyParcels_new/FeatureServer/0",
+  "value_fields": [
+   "PropVal11",
+   "PropVal21",
+   "PropVal31",
+   "PropVal41",
+   "PropVal51",
+   "PropVal61",
+   "PropVal12",
+   "PropVal22",
+   "PropVal32",
+   "PropVal42",
+   "PropVal52",
+   "PropVal62"
   ]
  }
 }

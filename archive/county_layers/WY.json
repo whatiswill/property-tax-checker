@@ -2,6 +2,7 @@
  "Carbon County": {
   "count": 12508,
   "fields": 30,
+  "in_state": true,
   "url": "https://services1.arcgis.com/qEJ3hgR2R81AFChw/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": [
    "tax_id",
@@ -14,12 +15,34 @@
  "Fremont County": {
   "count": 24698,
   "fields": 7,
+  "in_state": true,
   "url": "https://services8.arcgis.com/rlGvD2ZEQWYJHMZp/arcgis/rest/services/Parcel_Polygon/FeatureServer/10",
   "value_fields": []
+ },
+ "Goshen County": {
+  "count": 8628,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/HGQgPu4V7Rwvw86U/arcgis/rest/services/GoshenWAB_Parcels/FeatureServer/1",
+  "value_fields": [
+   "Tax_Distri"
+  ]
+ },
+ "Hot Springs County": {
+  "count": 3897,
+  "fields": 89,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/Hot_Springs_County_Parcels_(View)/FeatureServer/1",
+  "value_fields": [
+   "tax_id",
+   "taxdist",
+   "permitvalu"
+  ]
  },
  "Laramie County": {
   "count": 45920,
   "fields": 34,
+  "in_state": true,
   "url": "https://maps.laramiecounty.com/arcgis/rest/services/features/CountyBaseMapFeatures/MapServer/2",
   "value_fields": [
    "taxyear",
@@ -29,18 +52,21 @@
  "Lincoln County": {
   "count": 30945,
   "fields": 17,
+  "in_state": true,
   "url": "https://services1.arcgis.com/mAJPyaZkZWzjRIy7/arcgis/rest/services/Public_Download_Parcels/FeatureServer/0",
   "value_fields": []
  },
  "Natrona County": {
   "count": 42874,
   "fields": 18,
+  "in_state": true,
   "url": "https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Land_Ownership_1/FeatureServer/6",
   "value_fields": []
  },
  "Sheridan County": {
   "count": 19198,
   "fields": 63,
+  "in_state": true,
   "url": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": [
    "tax_id",
@@ -52,12 +78,47 @@
    "Value_SqFt"
   ]
  },
+ "Sweetwater County": {
+  "count": 4902,
+  "fields": 32,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/KuLOZPy3lKDA07LB/arcgis/rest/services/Tax_Parcel/FeatureServer/910619",
+  "value_fields": [
+   "tax_id",
+   "area_tax",
+   "totalval",
+   "landval",
+   "taxdist",
+   "taxclass",
+   "valuemeas"
+  ]
+ },
+ "Teton County": {
+  "count": 12503,
+  "fields": 20,
+  "in_state": true,
+  "url": "https://services.arcgis.com/GL0fWlNkwysZaKeV/arcgis/rest/services/Teton_County_Parcels/FeatureServer/3",
+  "value_fields": [
+   "taxyear",
+   "actualvalu",
+   "assessedva",
+   "defaulttax"
+  ]
+ },
  "Washakie County": {
   "count": 5012,
   "fields": 28,
+  "in_state": true,
   "url": "https://services6.arcgis.com/ZaepYkZEwJCIdB2c/arcgis/rest/services/PublishParcel2/FeatureServer/0",
   "value_fields": [
    "DEFAULTTAX"
   ]
+ },
+ "Weston County": {
+  "count": 5859,
+  "fields": 28,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/3vf4sgqBAWcEpmNB/arcgis/rest/services/WestonViewer/FeatureServer/7",
+  "value_fields": []
  }
 }

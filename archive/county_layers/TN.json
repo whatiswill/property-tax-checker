@@ -1,15 +1,64 @@
 {
+ "Bledsoe County": {
+  "count": 11387,
+  "fields": 92,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Parcels_Joined_3_7_25/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
+ "Blount County": {
+  "count": 67352,
+  "fields": 147,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/NIOS5f3vobGvnGtD/arcgis/rest/services/BlountParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
  "Bradley County": {
   "count": 64064,
   "fields": 8,
+  "in_state": true,
   "url": "https://services8.arcgis.com/QXQAkIJanx4EuI50/arcgis/rest/services/Parcels_2023_view/FeatureServer/0",
   "value_fields": [
    "yearbuilt"
   ]
  },
+ "Cannon County": {
+  "count": 8162,
+  "fields": 11,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Cannon_County_Parcels_220906/FeatureServer/0",
+  "value_fields": []
+ },
  "Carter County": {
   "count": 183731,
   "fields": 104,
+  "in_state": true,
   "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
   "value_fields": [
    "TAXYR",
@@ -26,9 +75,30 @@
    "PRICE_SQFT"
   ]
  },
+ "Cheatham County": {
+  "count": 21842,
+  "fields": 91,
+  "in_state": true,
+  "url": "https://apnsgis4.apsu.edu/arcgis/rest/services/Cheatham/CheatGIS/MapServer/9",
+  "value_fields": [
+   "taxyr",
+   "taxyr_num",
+   "marketarea",
+   "landmktval",
+   "landuseval",
+   "impval",
+   "appraisal",
+   "usevalue",
+   "assessment",
+   "saledate",
+   "price",
+   "yrblt"
+  ]
+ },
  "Chester County": {
   "count": 21756,
   "fields": 67,
+  "in_state": true,
   "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer/0",
   "value_fields": [
    "TAXYR",
@@ -44,9 +114,50 @@
    "PRICE"
   ]
  },
+ "Cocke County": {
+  "count": 25006,
+  "fields": 165,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/Cocke_county_parcels/FeatureServer/10",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
+ "Coffee County": {
+  "count": 32297,
+  "fields": 165,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/PCqaN0DanqMk18pL/arcgis/rest/services/PARCELS/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
  "Cumberland County": {
   "count": 65395,
   "fields": 75,
+  "in_state": true,
   "url": "https://services1.arcgis.com/TSNNo8H51qYl31gq/arcgis/rest/services/CumberlandCoParcels_0423/FeatureServer/0",
   "value_fields": [
    "TAXYR",
@@ -65,6 +176,7 @@
  "Davidson County": {
   "count": 288094,
   "fields": 56,
+  "in_state": true,
   "url": "https://maps.nashville.gov/arcgis/rest/services/Cadastral/Parcels/MapServer/0",
   "value_fields": [
    "TaxDist",
@@ -78,9 +190,26 @@
    "TotlAppr"
   ]
  },
+ "Hamblen County": {
+  "count": 30983,
+  "fields": 41,
+  "in_state": true,
+  "url": "https://services.mh-gis.com/server/rest/services/ParcelPublishing/Parcels/FeatureServer/0",
+  "value_fields": [
+   "APPRAISAL",
+   "V_SALEDATE",
+   "V_PRICE",
+   "Tax_Card",
+   "LANDVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "YRBLT"
+  ]
+ },
  "Hamilton County": {
   "count": 5369,
   "fields": 57,
+  "in_state": true,
   "url": "https://services9.arcgis.com/b7VbpZSIoQ7S1Sl6/arcgis/rest/services/parcels_redbank/FeatureServer/0",
   "value_fields": [
    "TAX_MAP_NO",
@@ -100,12 +229,33 @@
  "Hardin County": {
   "count": 27846,
   "fields": 5,
+  "in_state": true,
   "url": "https://services8.arcgis.com/QuuhNNKD3xQ6RqEv/arcgis/rest/services/Hardin_Parcels_(Public)/FeatureServer/12",
   "value_fields": []
+ },
+ "Hawkins County": {
+  "count": 883,
+  "fields": 67,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/duOXQT76rrwCBokY/arcgis/rest/services/April_2017_BullsGap_Hawkins_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE"
+  ]
  },
  "Hickman County": {
   "count": 21756,
   "fields": 67,
+  "in_state": true,
   "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer/0",
   "value_fields": [
    "TAXYR",
@@ -121,9 +271,169 @@
    "PRICE"
   ]
  },
+ "Humphreys County": {
+  "count": 13719,
+  "fields": 91,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/pXGyp7DHTIE4RXOJ/arcgis/rest/services/Humphreys_Parcels_2025/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
+ "Johnson County": {
+  "count": 183731,
+  "fields": 104,
+  "in_state": true,
+  "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
+  "value_fields": [
+   "TAXYR",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE",
+   "SALELABEL",
+   "PRICE_SQFT"
+  ]
+ },
+ "Knox County": {
+  "count": 21756,
+  "fields": 67,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE"
+  ]
+ },
+ "Lawrence County": {
+  "count": 26039,
+  "fields": 167,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/5SWQTB2G8AH9RQYE/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
+ "Marshall County": {
+  "count": 18735,
+  "fields": 91,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/PCqaN0DanqMk18pL/arcgis/rest/services/Marshall_County_GDB_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
+ "Maury County": {
+  "count": 53273,
+  "fields": 149,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/ubRvNDgGwwJuZMcL/arcgis/rest/services/Parcels/FeatureServer/1",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
+ "McMinn County": {
+  "count": 31430,
+  "fields": 91,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/McMinn_Parcels_Joined_3_7_25/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
+ "Meigs County": {
+  "count": 9615,
+  "fields": 91,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Meigs_Parcels_Joined_3_7_25/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
  "Monroe County": {
   "count": 29445,
   "fields": 157,
+  "in_state": true,
   "url": "https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer/0",
   "value_fields": [
    "TAXYR",
@@ -140,9 +450,49 @@
    "PRICE"
   ]
  },
+ "Montgomery County": {
+  "count": 21756,
+  "fields": 67,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE"
+  ]
+ },
+ "Obion County": {
+  "count": 19760,
+  "fields": 123,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/DbbLhLFEB4kIrNAR/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE",
+   "SALELABEL",
+   "V_SALEDATE",
+   "V_SALEYEAR",
+   "V_PRICE"
+  ]
+ },
  "Overton County": {
   "count": 14836,
   "fields": 122,
+  "in_state": true,
   "url": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Overton_Parcels/FeatureServer/0",
   "value_fields": [
    "TAXYR",
@@ -162,6 +512,7 @@
  "Polk County": {
   "count": 64064,
   "fields": 8,
+  "in_state": true,
   "url": "https://services8.arcgis.com/QXQAkIJanx4EuI50/arcgis/rest/services/Parcels_2023_view/FeatureServer/0",
   "value_fields": [
    "yearbuilt"
@@ -170,6 +521,7 @@
  "Putnam County": {
   "count": 37134,
   "fields": 20,
+  "in_state": true,
   "url": "https://services8.arcgis.com/qJpn8feEWHB40aWm/arcgis/rest/services/Putnam_County_Parcels_VPA/FeatureServer/0",
   "value_fields": [
    "LANDVAL",
@@ -179,9 +531,57 @@
    "APPRAISAL"
   ]
  },
+ "Rhea County": {
+  "count": 21781,
+  "fields": 91,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Rhea_Parcels_Joined_3_7_25/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
+ "Roane County": {
+  "count": 81238,
+  "fields": 26,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/roane_county_parcels/FeatureServer/11",
+  "value_fields": []
+ },
+ "Robertson County": {
+  "count": 37810,
+  "fields": 92,
+  "in_state": true,
+  "url": "https://apnsgis4.apsu.edu/arcgis/rest/services/Robertson/RobertsonGIS/MapServer/3",
+  "value_fields": [
+   "taxyr",
+   "taxyr_num",
+   "marketarea",
+   "landmktval",
+   "landuseval",
+   "impval",
+   "appraisal",
+   "usevalue",
+   "assessment",
+   "saledate",
+   "price",
+   "yrblt"
+  ]
+ },
  "Rutherford County": {
   "count": 123695,
   "fields": 101,
+  "in_state": true,
   "url": "https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1",
   "value_fields": [
    "AppraisalArea",
@@ -198,9 +598,69 @@
    "VALUEAREAID"
   ]
  },
+ "Sequatchie County": {
+  "count": 12646,
+  "fields": 91,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Parcels_Joined_1625/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
+ "Sevier County": {
+  "count": 86193,
+  "fields": 85,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/Parcel_Sevier_County/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
+ "Shelby County": {
+  "count": 21756,
+  "fields": 67,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE"
+  ]
+ },
  "Sullivan County": {
   "count": 183731,
   "fields": 104,
+  "in_state": true,
   "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
   "value_fields": [
    "TAXYR",
@@ -217,9 +677,30 @@
    "PRICE_SQFT"
   ]
  },
+ "Sumner County": {
+  "count": 92398,
+  "fields": 170,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/8jhIZBvwlxdbJdGN/ArcGIS/rest/services/ParcelsCAMA/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
  "Unicoi County": {
   "count": 183731,
   "fields": 104,
+  "in_state": true,
   "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
   "value_fields": [
    "TAXYR",
@@ -239,6 +720,7 @@
  "Washington County": {
   "count": 183731,
   "fields": 104,
+  "in_state": true,
   "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
   "value_fields": [
    "TAXYR",
@@ -258,6 +740,7 @@
  "White County": {
   "count": 6518,
   "fields": 97,
+  "in_state": true,
   "url": "https://services3.arcgis.com/pFngyvIqq2CUcLpI/arcgis/rest/services/WhiteHouseTN_EnergovAGOL/FeatureServer/4",
   "value_fields": [
    "TAXYR",
@@ -277,6 +760,7 @@
  "Williamson County": {
   "count": 21756,
   "fields": 67,
+  "in_state": true,
   "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer/0",
   "value_fields": [
    "TAXYR",
@@ -291,5 +775,12 @@
    "SALEDATE",
    "PRICE"
   ]
+ },
+ "Wilson County": {
+  "count": 99773,
+  "fields": 26,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/tYbyA2CnUcjfSnwp/arcgis/rest/services/Wilson_County_Parcels/FeatureServer/11",
+  "value_fields": []
  }
 }

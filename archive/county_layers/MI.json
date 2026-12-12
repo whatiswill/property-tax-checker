@@ -1,7 +1,50 @@
 {
+ "Allegan County": {
+  "count": 67988,
+  "fields": 63,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/abcn8A25PPQFVHHF/arcgis/rest/services/Parcels/FeatureServer/4",
+  "value_fields": [
+   "taxpayname",
+   "taxpaycareof",
+   "taxpaystreetaddr",
+   "taxpaycity",
+   "taxpaystate",
+   "taxpayzip",
+   "tax"
+  ]
+ },
+ "Antrim County": {
+  "count": 37568,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/ZcCP0G3kEnUDVego/arcgis/rest/services/AllParcels_shp/FeatureServer/0",
+  "value_fields": [
+   "TAXVAL"
+  ]
+ },
+ "Arenac County": {
+  "count": 18348,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/SWvtgOskziun2bFF/arcgis/rest/services/Arenac_Parcel_2026/FeatureServer/37",
+  "value_fields": [
+   "Taxable_St",
+   "Tax_Info",
+   "SummerTax",
+   "VilTax",
+   "WinterTax",
+   "SummerTax2",
+   "VillageTax2",
+   "WinterTax3",
+   "Summertax3",
+   "VilTax3"
+  ]
+ },
  "Barry County": {
   "count": 33976,
   "fields": 30,
+  "in_state": true,
   "url": "https://services.arcgis.com/i0SsdDzLI3mLGmPR/arcgis/rest/services/Parcels2025/FeatureServer/1",
   "value_fields": [
    "VALIDATIONSTATUS",
@@ -9,15 +52,31 @@
    "last_sale_price"
   ]
  },
+ "Benzie County": {
+  "count": 20928,
+  "fields": 12,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/lcdRo4JSOTVu3FMR/arcgis/rest/services/Benzie_County_Parcels/FeatureServer/1",
+  "value_fields": []
+ },
  "Berrien County": {
   "count": 1778,
   "fields": 22,
+  "in_state": true,
   "url": "https://services2.arcgis.com/djh8oO0rYU7YdX5J/arcgis/rest/services/23_Parcel_Fire_Zone_School_online/FeatureServer/0",
+  "value_fields": []
+ },
+ "Branch County": {
+  "count": 26860,
+  "fields": 18,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/OHynDFZ1SVDsGFwm/arcgis/rest/services/BranchCountyParcels/FeatureServer/191",
   "value_fields": []
  },
  "Cass County": {
   "count": 1869,
   "fields": 24,
+  "in_state": true,
   "url": "https://services8.arcgis.com/PrsPdsflms4LbDeT/arcgis/rest/services/Cassopolis_Parcels/FeatureServer/0",
   "value_fields": [
    "Taxable_Va",
@@ -28,24 +87,125 @@
  "Clinton County": {
   "count": 37780,
   "fields": 3,
+  "in_state": true,
   "url": "https://services7.arcgis.com/f1RRY3KdfLkWdWvF/arcgis/rest/services/Clinton_Parcels_2025_Public_View/FeatureServer/0",
   "value_fields": []
  },
  "Delta County": {
   "count": 22456,
   "fields": 6,
+  "in_state": true,
   "url": "https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/Parcel_Viewer_WFL1/FeatureServer/3",
   "value_fields": []
+ },
+ "Eaton County": {
+  "count": 46161,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services.arcgis.com/edGXqVKidagzAIPB/arcgis/rest/services/2023_Eaton_County_Parcels/FeatureServer/87",
+  "value_fields": [
+   "CNTASSDVAL",
+   "CNTTXBLVAL",
+   "CAPVALUE"
+  ]
+ },
+ "Emmet County": {
+  "count": 3536,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/0I2hlin9sDQmVvTO/arcgis/rest/services/Walloon_Parcels_2026/FeatureServer/0",
+  "value_fields": [
+   "validation",
+   "taxable",
+   "taxcurrent"
+  ]
+ },
+ "Gladwin County": {
+  "count": 28020,
+  "fields": 21,
+  "in_state": true,
+  "url": "https://services.arcgis.com/edGXqVKidagzAIPB/arcgis/rest/services/Gladwin_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Grand Traverse County": {
+  "count": 56797,
+  "fields": 80,
+  "in_state": true,
+  "url": "https://gis.gtcountymi.gov/arcgis/rest/services/Public_Services/Tax_Parcel_Public/MapServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "IMPVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG",
+   "Current_summer_tax",
+   "Current_winter_tax",
+   "Previous_summer_tax"
+  ]
+ },
+ "Ingham County": {
+  "count": 1876,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services.arcgis.com/edGXqVKidagzAIPB/arcgis/rest/services/InghamParcelsInsideDistrict/FeatureServer/0",
+  "value_fields": [
+   "CNTASSDVAL",
+   "CNTTXBLVAL",
+   "CAPVALUE"
+  ]
+ },
+ "Ionia County": {
+  "count": 31652,
+  "fields": 17,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/i2awudUyJK8gxxEe/arcgis/rest/services/Ionia_County_Tax_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Kalamazoo County": {
+  "count": 100505,
+  "fields": 35,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Parcels_2025/FeatureServer/11",
+  "value_fields": [
+   "TAX",
+   "prv_tax"
+  ]
  },
  "Kent County": {
   "count": 3793,
   "fields": 12,
+  "in_state": true,
   "url": "https://services1.arcgis.com/FNjlrOFR0aGJ71Tg/arcgis/rest/services/Parcel_Status_from_February_2020_Consent_Decree/FeatureServer/0",
   "value_fields": []
+ },
+ "Lapeer County": {
+  "count": 43573,
+  "fields": 36,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/n1QQsnAVBkeegRxs/arcgis/rest/services/Parcels_2023/FeatureServer/0",
+  "value_fields": [
+   "SaleAmt",
+   "Assessed"
+  ]
+ },
+ "Leelanau County": {
+  "count": 25223,
+  "fields": 27,
+  "in_state": true,
+  "url": "https://services.arcgis.com/F7SeTaZ2Nijdg6lG/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+  "value_fields": [
+   "ASSVAL",
+   "TAXVAL"
+  ]
  },
  "Lenawee County": {
   "count": 55237,
   "fields": 19,
+  "in_state": true,
   "url": "https://services6.arcgis.com/mjEvhc9AE3ceAXtG/arcgis/rest/services/Lenawee_Parcels_Public/FeatureServer/2",
   "value_fields": [
    "TAXID",
@@ -55,6 +215,7 @@
  "Livingston County": {
   "count": 12944,
   "fields": 44,
+  "in_state": true,
   "url": "https://services2.arcgis.com/PrYwGqAi1wKjoFb1/arcgis/rest/services/Livingston_County_Parcels/FeatureServer/0",
   "value_fields": [
    "PRE_VAL",
@@ -64,17 +225,40 @@
    "TENT_VAL"
   ]
  },
+ "Luce County": {
+  "count": 3947,
+  "fields": 52,
+  "in_state": true,
+  "url": "https://services.arcgis.com/r3fID69a2yHQdVc4/arcgis/rest/services/LuceCoCensusParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYEAR"
+  ]
+ },
  "Mackinac County": {
   "count": 22416,
   "fields": 30,
+  "in_state": true,
   "url": "https://services7.arcgis.com/wWwid2HdqJ8HIOOi/arcgis/rest/services/MackinacCo_Parcels/FeatureServer/0",
   "value_fields": [
    "TaxPIN"
   ]
  },
+ "Macomb County": {
+  "count": 333069,
+  "fields": 17,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/K0qS4r8AEJxrE8em/arcgis/rest/services/Macomb_County_Parcel_Data/FeatureServer/10",
+  "value_fields": [
+   "TAX_ID",
+   "TAX_TYPE",
+   "TAX_URL",
+   "mbortax"
+  ]
+ },
  "Marquette County": {
   "count": 46071,
   "fields": 92,
+  "in_state": true,
   "url": "https://services.arcgis.com/oOYhhFJlpjePln8M/arcgis/rest/services/Marquette_Parcel_Risk_Analysis/FeatureServer/181",
   "value_fields": [
    "ValueRisk",
@@ -87,9 +271,40 @@
    "SALE_PRICE"
   ]
  },
+ "Midland County": {
+  "count": 24588,
+  "fields": 26,
+  "in_state": true,
+  "url": "https://services.arcgis.com/edGXqVKidagzAIPB/arcgis/rest/services/Midland_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxableSta",
+   "TaxingUnit"
+  ]
+ },
+ "Montcalm County": {
+  "count": 44011,
+  "fields": 22,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/GJ2uZAPsEvtmqpe1/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxParcel_PARCELID"
+  ]
+ },
+ "Newaygo County": {
+  "count": 40047,
+  "fields": 55,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/pcT1Mx8rlQHDmzpy/arcgis/rest/services/PivotPointParcelsNewaygo/FeatureServer/0",
+  "value_fields": [
+   "ASSESSED",
+   "TAXABLE",
+   "AreaSqFt"
+  ]
+ },
  "Oakland County": {
   "count": 490797,
   "fields": 24,
+  "in_state": true,
   "url": "https://gisservices.oakgov.com/arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1",
   "value_fields": [
    "CVTTAXCODE",
@@ -99,9 +314,27 @@
    "LIVING_AREA_SQFT"
   ]
  },
+ "Oceana County": {
+  "count": 26734,
+  "fields": 13,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/qB4jROUe2zYBi3yY/arcgis/rest/services/Parcel_View_Layer_New/FeatureServer/0",
+  "value_fields": []
+ },
+ "Osceola County": {
+  "count": 21618,
+  "fields": 35,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/FmKMwUEmDSC75SQm/arcgis/rest/services/OsceolaCountyParcels_view20240111/FeatureServer/0",
+  "value_fields": [
+   "ApproxAcreage",
+   "TAXABLE"
+  ]
+ },
  "Ottawa County": {
   "count": 115405,
   "fields": 40,
+  "in_state": true,
   "url": "https://gis.miottawa.org/arcgis/rest/services/HostedServices/ParcelsPublic/MapServer/0",
   "value_fields": [
    "AssessedValue",
@@ -110,13 +343,57 @@
    "TaxableValue"
   ]
  },
+ "Roscommon County": {
+  "count": 34515,
+  "fields": 14,
+  "in_state": true,
+  "url": "https://services.arcgis.com/edGXqVKidagzAIPB/arcgis/rest/services/Roscommon_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Saginaw County": {
+  "count": 511,
+  "fields": 57,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/CmHnqlf5e6ltOCrY/arcgis/rest/services/Saginaw_County__Tax_Class_101_or_102_Parcels_With_Over_50__Woods_WFL1/FeatureServer/0",
+  "value_fields": [
+   "lastSaleDa",
+   "lastSalePr",
+   "tax",
+   "taxpaystre"
+  ]
+ },
+ "St. Joseph County": {
+  "count": 28346,
+  "fields": 19,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/jvZ2ldpSLd1kK0tx/arcgis/rest/services/StJoeCoParcelsAGOWM/FeatureServer/0",
+  "value_fields": [
+   "Tax_ID",
+   "SSALEDATE"
+  ]
+ },
+ "Van Buren County": {
+  "count": 51318,
+  "fields": 33,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/fOViEAUKl91t9cT6/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": []
+ },
  "Washtenaw County": {
   "count": 11569,
   "fields": 14,
+  "in_state": true,
   "url": "https://services1.arcgis.com/ZyuQAFDZ3HsELH0k/arcgis/rest/services/Millage_PARCELS_2025/FeatureServer/83",
   "value_fields": [
    "TAX_YEAR",
    "tax2025"
   ]
+ },
+ "Wayne County": {
+  "count": 768119,
+  "fields": 14,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/WXQyaFovsjw3xuqW/arcgis/rest/services/wayne_county_parcelsGIS5101Lab2/FeatureServer/0",
+  "value_fields": []
  }
 }

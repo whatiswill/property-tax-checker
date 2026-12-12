@@ -1,7 +1,18 @@
 {
+ "Breathitt County": {
+  "count": 9842,
+  "fields": 44,
+  "in_state": true,
+  "url": "https://services.arcgis.com/9Dz5quHPmab2pMtb/arcgis/rest/services/Breathitt_Parcels/FeatureServer/1",
+  "value_fields": [
+   "Tax_Distri",
+   "Sale_Price"
+  ]
+ },
  "Fayette County": {
   "count": 114517,
   "fields": 21,
+  "in_state": true,
   "url": "https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/Parcel/FeatureServer/0",
   "value_fields": [
    "TAX"
@@ -10,33 +21,84 @@
  "Green County": {
   "count": 24689,
   "fields": 11,
+  "in_state": true,
   "url": "https://webgis.bgky.org/server/rest/services/Hosted/BGKY_Impervious_Surfaces_Parcel_Summary/FeatureServer/0",
   "value_fields": []
+ },
+ "Hardin County": {
+  "count": 48129,
+  "fields": 36,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/fYwcHOBzInDTQxh0/arcgis/rest/services/Hardin_Parcels_08_11_22/FeatureServer/0",
+  "value_fields": [
+   "TAX_DIST"
+  ]
  },
  "Henderson County": {
   "count": 22680,
   "fields": 9,
+  "in_state": true,
   "url": "https://services.arcgis.com/Iwwqwcdc5CWG2jt9/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": []
  },
  "Henry County": {
   "count": 9449,
   "fields": 44,
+  "in_state": true,
   "url": "https://services5.arcgis.com/SRuaqVyoD8TEQJga/arcgis/rest/services/HenryCoParcels/FeatureServer/13",
   "value_fields": [
    "TAX_DIST",
    "TAXABLE"
   ]
  },
+ "Jefferson County": {
+  "count": 289963,
+  "fields": 12,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/New_AllParcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Kenton County": {
+  "count": 64321,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://maps.linkgis.org/server/rest/services/CC_KC_PCTheme/MapServer/15",
+  "value_fields": []
+ },
+ "McCracken County": {
+  "count": 35369,
+  "fields": 37,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/xkOPDyh2DVxtFEGe/arcgis/rest/services/PVAParcels/FeatureServer/1",
+  "value_fields": [
+   "TAX_DIST"
+  ]
+ },
+ "Nelson County": {
+  "count": 26720,
+  "fields": 31,
+  "in_state": true,
+  "url": "https://bardstownmaps.spatialitics.net/server/rest/services/Global/Parcels/MapServer/0",
+  "value_fields": []
+ },
  "Oldham County": {
   "count": 961,
   "fields": 6,
+  "in_state": true,
   "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Jeff_Oldham_Boundary/FeatureServer/2",
+  "value_fields": []
+ },
+ "Pendleton County": {
+  "count": 9020,
+  "fields": 42,
+  "in_state": true,
+  "url": "https://maps.linkgis.org/server/rest/services/CC_KC_PCTheme/MapServer/18",
   "value_fields": []
  },
  "Scott County": {
   "count": 25857,
   "fields": 41,
+  "in_state": true,
   "url": "https://gis.gscplanning.com/arcgis/rest/services/Parcels/MapServer/0",
   "value_fields": [
    "gscrep.DBO.PVAOwnership.YearBuilt",
@@ -46,15 +108,31 @@
    "gscrep.DBO.PVAOwnership.sqft"
   ]
  },
+ "Shelby County": {
+  "count": 23062,
+  "fields": 12,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/VqPd1Ybcc46AvijK/arcgis/rest/services/Parcels_Service121324/FeatureServer/0",
+  "value_fields": []
+ },
  "Simpson County": {
   "count": 11980,
   "fields": 28,
+  "in_state": true,
   "url": "https://services6.arcgis.com/P3u2F80lQaN3sLkC/arcgis/rest/services/Public_Access_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Warren County": {
+  "count": 61814,
+  "fields": 24,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/7e3keeeTDDSxPouL/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": []
  },
  "Webster County": {
   "count": 13298,
   "fields": 24,
+  "in_state": true,
   "url": "https://services3.arcgis.com/ghsX9CKghMvyYjBU/arcgis/rest/services/Ky_Webster_Parcels_WM_gdb/FeatureServer/0",
   "value_fields": [
    "TAX_DIST"

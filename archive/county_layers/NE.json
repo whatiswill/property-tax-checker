@@ -2,6 +2,7 @@
  "Adams County": {
   "count": 2345,
   "fields": 52,
+  "in_state": true,
   "url": "https://services7.arcgis.com/RN7qZgb70CZgBPCl/arcgis/rest/services/SCEDD_Parcel_Data/FeatureServer/0",
   "value_fields": [
    "Total_Assessed_Value",
@@ -20,6 +21,7 @@
  "Cass County": {
   "count": 20484,
   "fields": 103,
+  "in_state": true,
   "url": "https://services3.arcgis.com/oIhWXTph9P1clNT3/arcgis/rest/services/Tax_Parcel/FeatureServer/0",
   "value_fields": [
    "PropertyValue",
@@ -36,9 +38,36 @@
    "LandValue2023"
   ]
  },
+ "Colfax County": {
+  "count": 8702,
+  "fields": 4,
+  "in_state": true,
+  "url": "https://gis3.gworks.com/arcgis/rest/services/Colfax_County_NE_Assessor/MapServer/9",
+  "value_fields": []
+ },
+ "Deuel County": {
+  "count": 2610,
+  "fields": 37,
+  "in_state": true,
+  "url": "https://services.arcgis.com/mq0BGE5kHpm8mHFz/arcgis/rest/services/Deuel_County_Parcels/FeatureServer/2",
+  "value_fields": [
+   "Deuel_County_NE_CAMA_Tax_Distri",
+   "Deuel_County_NE_CAMA_Land_Value",
+   "Deuel_County_NE_CAMA_Sale_Date",
+   "Deuel_County_NE_CAMA_Sale_Value"
+  ]
+ },
+ "Dixon County": {
+  "count": 6477,
+  "fields": 3,
+  "in_state": true,
+  "url": "https://gis3.gworks.com/arcgis/rest/services/Dixon_County_NE_Assessor/MapServer/0",
+  "value_fields": []
+ },
  "Douglas County": {
   "count": 216645,
   "fields": 60,
+  "in_state": true,
   "url": "https://services.arcgis.com/pDAi2YK0L0QxVJHj/arcgis/rest/services/Parcels_for_BOE/FeatureServer/0",
   "value_fields": [
    "TAX_DIST",
@@ -50,6 +79,7 @@
  "Hall County": {
   "count": 28653,
   "fields": 11,
+  "in_state": true,
   "url": "https://services3.arcgis.com/H1fomogcAqX4720J/ArcGIS/rest/services/PV1_ParcelManagement/FeatureServer/1",
   "value_fields": [
    "AREASQFT"
@@ -58,6 +88,7 @@
  "Lancaster County": {
   "count": 122964,
   "fields": 72,
+  "in_state": true,
   "url": "https://gis.lincoln.ne.gov/public/rest/services/Assessor/TaxParcels/MapServer/0",
   "value_fields": [
    "RESYRBLT",
@@ -74,6 +105,7 @@
  "Lincoln County": {
   "count": 4442,
   "fields": 68,
+  "in_state": true,
   "url": "https://services1.arcgis.com/wpJGOi6N4Rq5cqFv/arcgis/rest/services/Greenprint_2_0_WFL1/FeatureServer/1",
   "value_fields": [
    "RESYRBLT",
@@ -90,6 +122,7 @@
  "Madison County": {
   "count": 21268,
   "fields": 43,
+  "in_state": true,
   "url": "https://services5.arcgis.com/Gbmp5qaBUbr846rq/arcgis/rest/services/Madison_Parcel_Data_01012025_view/FeatureServer/1",
   "value_fields": [
    "TAXDISTCODE2",
@@ -103,6 +136,7 @@
  "Merrick County": {
   "count": 2345,
   "fields": 52,
+  "in_state": true,
   "url": "https://services7.arcgis.com/RN7qZgb70CZgBPCl/arcgis/rest/services/SCEDD_Parcel_Data/FeatureServer/0",
   "value_fields": [
    "Total_Assessed_Value",
@@ -118,21 +152,45 @@
    "structures_appropriate"
   ]
  },
+ "Morrill County": {
+  "count": 1068,
+  "fields": 23,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/ekp6zcmQrlPGio0z/arcgis/rest/services/Bridgeport_Parcels_(view)/FeatureServer/0",
+  "value_fields": []
+ },
+ "Nance County": {
+  "count": 4969,
+  "fields": 4,
+  "in_state": true,
+  "url": "https://gis2.gworks.com/arcgis/rest/services/Nance_County_NE_Assessor/Mapserver/1",
+  "value_fields": []
+ },
+ "Perkins County": {
+  "count": 4973,
+  "fields": 5,
+  "in_state": true,
+  "url": "https://gis2.gworks.com/arcgis/rest/services/Perkins_County_NE_Assessor/Mapserver/0",
+  "value_fields": []
+ },
  "Platte County": {
   "count": 145535,
   "fields": 19,
+  "in_state": true,
   "url": "https://services2.arcgis.com/iTf0MCf7KYGMrPY1/arcgis/rest/services/Parcels_in_LPSNRD_view/FeatureServer/0",
   "value_fields": []
  },
  "Richardson County": {
   "count": 10360,
   "fields": 3,
+  "in_state": true,
   "url": "https://services1.arcgis.com/32wfTde6zPzZl2pZ/arcgis/rest/services/Richardson_Parcel_Assess_Anywhere_Test/FeatureServer/0",
   "value_fields": []
  },
  "Sarpy County": {
   "count": 77668,
   "fields": 40,
+  "in_state": true,
   "url": "https://geodata.sarpy.gov/arcgis/rest/services/Cadastral/LandRecordsSearch/MapServer/5",
   "value_fields": [
    "RESYRBLT",
@@ -145,6 +203,7 @@
  "Scotts Bluff County": {
   "count": 21491,
   "fields": 53,
+  "in_state": true,
   "url": "https://services3.arcgis.com/ZY6RPCPg3T324XgF/arcgis/rest/services/Sex_Offender_Registry_Parcel_Map_WFL1/FeatureServer/2",
   "value_fields": [
    "LandValue",
@@ -156,9 +215,17 @@
    "YearBuilt"
   ]
  },
+ "Seward County": {
+  "count": 11246,
+  "fields": 10,
+  "in_state": true,
+  "url": "https://gis2.gworks.com/arcgis/rest/services/Seward_County_NE_Assessor/MapServer/3",
+  "value_fields": []
+ },
  "Thayer County": {
   "count": 8000,
   "fields": 64,
+  "in_state": true,
   "url": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_ThayerNE/FeatureServer/0",
   "value_fields": [
    "Tax_District",

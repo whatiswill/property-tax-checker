@@ -1,7 +1,27 @@
 {
+ "Black Hawk County": {
+  "count": 76159,
+  "fields": 58,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/ya62ECiavqTkK0wv/ArcGIS/rest/services/ParcelFabricPublished_gdb/FeatureServer/15",
+  "value_fields": [
+   "VALIDATION",
+   "taxmailto1",
+   "taxmailto2",
+   "taxmailto3",
+   "taxmailto4",
+   "taxmailto5",
+   "taxmailtoc",
+   "taxdistric",
+   "landval",
+   "bldgval",
+   "dwlgval"
+  ]
+ },
  "Calhoun County": {
   "count": 1377,
   "fields": 129,
+  "in_state": true,
   "url": "https://services9.arcgis.com/yFGFONeiriTdq7Eq/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": [
    "TAXDISTCOD",
@@ -18,9 +38,27 @@
    "TAXDIST_11"
   ]
  },
+ "Cedar County": {
+  "count": 19901,
+  "fields": 61,
+  "in_state": true,
+  "url": "https://services.arcgis.com/PFvIQefqmvWD9XbB/arcgis/rest/services/Cedar_County_IA_Parcels_and_Muni/FeatureServer/1",
+  "value_fields": []
+ },
+ "Dallas County": {
+  "count": 31820,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/PsFb8xDKjNyDsxki/arcgis/rest/services/Dallas_County_Data_Public/FeatureServer/1",
+  "value_fields": [
+   "AssessedValue",
+   "TaxDistrictLevy"
+  ]
+ },
  "Dubuque County": {
   "count": 23993,
   "fields": 77,
+  "in_state": true,
   "url": "https://services.arcgis.com/527lum9o4TRWxIoH/arcgis/rest/services/Parcels_to_Develop_WFL1/FeatureServer/7",
   "value_fields": [
    "TaxYear",
@@ -40,12 +78,14 @@
  "Grundy County": {
   "count": 10574,
   "fields": 23,
+  "in_state": true,
   "url": "https://services9.arcgis.com/OByJ3xhDbxAXgMbp/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": []
  },
  "Iowa County": {
   "count": 105958,
   "fields": 94,
+  "in_state": true,
   "url": "https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/RealEstateParcel/FeatureServer/0",
   "value_fields": [
    "TaxDistrictCode",
@@ -65,6 +105,7 @@
  "Jasper County": {
   "count": 910,
   "fields": 66,
+  "in_state": true,
   "url": "https://services9.arcgis.com/8APsKg3DfFJUzaUY/arcgis/rest/services/Parcels_2020/FeatureServer/0",
   "value_fields": [
    "TaxYear",
@@ -74,15 +115,24 @@
    "DwellVal"
   ]
  },
+ "Jones County": {
+  "count": 22205,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/Jones_County_Data/FeatureServer/1",
+  "value_fields": []
+ },
  "Lee County": {
   "count": 30783,
   "fields": 9,
+  "in_state": true,
   "url": "https://services7.arcgis.com/zeL4k07rMtB4v9Yi/arcgis/rest/services/Auditor_Data_Public_View/FeatureServer/32",
   "value_fields": []
  },
  "Linn County": {
   "count": 105958,
   "fields": 94,
+  "in_state": true,
   "url": "https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/RealEstateParcel/FeatureServer/0",
   "value_fields": [
    "TaxDistrictCode",
@@ -99,9 +149,23 @@
    "ValueAssessedImproved"
   ]
  },
+ "Marshall County": {
+  "count": 27313,
+  "fields": 36,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/Q3OrXXlwkXgDadxe/arcgis/rest/services/Marshall_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "assessed_v",
+   "taxable_va",
+   "tax_distri",
+   "tax_dist_1",
+   "land_value"
+  ]
+ },
  "Mills County": {
   "count": 17492,
   "fields": 46,
+  "in_state": true,
   "url": "https://services1.arcgis.com/20XE3PmEegLQbaze/arcgis/rest/services/parcels_iworq/FeatureServer/0",
   "value_fields": [
    "TaxDist",
@@ -111,6 +175,7 @@
  "Pottawattamie County": {
   "count": 53900,
   "fields": 30,
+  "in_state": true,
   "url": "https://gis.pottcounty-ia.gov/arcgis/rest/services/PublicDataEnterprise/PublicData_Parcels/FeatureServer/0",
   "value_fields": [
    "LANDVALUE",
@@ -125,6 +190,7 @@
  "Scott County": {
   "count": 75501,
   "fields": 56,
+  "in_state": true,
   "url": "https://services.arcgis.com/ovln19YRWV44nBqV/arcgis/rest/services/Cadastral/FeatureServer/3",
   "value_fields": [
    "LandVal",
@@ -141,6 +207,7 @@
  "Story County": {
   "count": 42113,
   "fields": 73,
+  "in_state": true,
   "url": "https://apps.storycounty.com/arcgis/rest/services/parcels/MapServer/0",
   "value_fields": [
    "TaxYear",
@@ -160,6 +227,7 @@
  "Warren County": {
   "count": 35498,
   "fields": 64,
+  "in_state": true,
   "url": "https://services.arcgis.com/lcU85Lh3UvDs5Naw/arcgis/rest/services/Parcels051622/FeatureServer/0",
   "value_fields": [
    "TotalValue"
@@ -168,6 +236,7 @@
  "Wayne County": {
   "count": 14002,
   "fields": 58,
+  "in_state": true,
   "url": "https://services5.arcgis.com/JzjHkPYdZx3hBL2l/arcgis/rest/services/WayneCoParcelsJan2023_view/FeatureServer/1",
   "value_fields": [
    "APPR_LAND",
@@ -183,6 +252,7 @@
  "Winneshiek County": {
   "count": 21005,
   "fields": 74,
+  "in_state": true,
   "url": "https://services1.arcgis.com/iTD9H5n0iOsV1oub/arcgis/rest/services/Winn_Parcels/FeatureServer/0",
   "value_fields": [
    "taxdist",
@@ -202,6 +272,7 @@
  "Woodbury County": {
   "count": 55596,
   "fields": 78,
+  "in_state": true,
   "url": "https://services.arcgis.com/kd1jFI4TM5bZHeP8/arcgis/rest/services/Woodbury_County_IA_Parcel_Data_Feature/FeatureServer/0",
   "value_fields": [
    "sale_price",

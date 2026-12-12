@@ -2,6 +2,7 @@
  "Apache County": {
   "count": 57674,
   "fields": 15,
+  "in_state": true,
   "url": "https://services8.arcgis.com/KyZIQDOsXnGaTxj2/arcgis/rest/services/Apache_County_Parcels/FeatureServer/0",
   "value_fields": [
    "ASSESSOR_SITUS"
@@ -10,22 +11,48 @@
  "Cochise County": {
   "count": 124900,
   "fields": 7,
+  "in_state": true,
   "url": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_Parcel_Geometry/FeatureServer/0",
   "value_fields": [
    "tax_area_code"
   ]
  },
+ "Coconino County": {
+  "count": 111955,
+  "fields": 27,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/County_Permits/FeatureServer/0",
+  "value_fields": [
+   "ApprovedDate"
+  ]
+ },
  "Gila County": {
   "count": 35739,
   "fields": 13,
+  "in_state": true,
   "url": "https://services1.arcgis.com/PEZ16KoOWXoETFQ5/arcgis/rest/services/Parcels_View3/FeatureServer/0",
   "value_fields": [
    "TaxAreaID"
   ]
  },
+ "Graham County": {
+  "count": 19278,
+  "fields": 30,
+  "in_state": true,
+  "url": "https://services.arcgis.com/rr5PkYU3R3HXxyDH/arcgis/rest/services/Graham_County_Parcels_New/FeatureServer/7",
+  "value_fields": []
+ },
+ "Greenlee County": {
+  "count": 4810,
+  "fields": 19,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/Greenlee_Harris/FeatureServer/4",
+  "value_fields": []
+ },
  "Maricopa County": {
   "count": 1763250,
   "fields": 98,
+  "in_state": true,
   "url": "https://gis.maricopa.gov/arcgis/rest/services/IndividualService/Parcel/MapServer/1",
   "value_fields": [
    "SalePrice",
@@ -42,22 +69,87 @@
    "ImprovementFullCashValue"
   ]
  },
+ "Mohave County": {
+  "count": 267613,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://mcgis.mohave.gov/arcgis/rest/services/PARCELS/MapServer/3",
+  "value_fields": [
+   "TAXPIN",
+   "TAXPARCELTYPE",
+   "TAX_YEAR",
+   "ASSESSED_FULL_CASH_VALUE",
+   "TOTAL_FCV_VALUE",
+   "ASSESSED_LIMITED",
+   "SALEP",
+   "SALEDT",
+   "ASSESSMENT_RATIO",
+   "RESPONSIBLE_FOR_VALUATION",
+   "FULL_CASH_VALUE",
+   "LIMITED_VALUE"
+  ]
+ },
  "Navajo County": {
   "count": 86954,
   "fields": 28,
+  "in_state": true,
   "url": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": [
    "TaxReportPath"
   ]
  },
+ "Pima County": {
+  "count": 120446,
+  "fields": 23,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Tucson_Single_Family_Home_Characteristics/FeatureServer/0",
+  "value_fields": [
+   "SQFT"
+  ]
+ },
+ "Pinal County": {
+  "count": 13085,
+  "fields": 79,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/46wD0ZNLGkFjYDrl/arcgis/rest/services/Parcels11292023/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRC",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRC",
+   "SALEDATE",
+   "SALEPRICE",
+   "VALUEMEASU",
+   "VALUEPER"
+  ]
+ },
  "Yavapai County": {
   "count": 188375,
   "fields": 44,
+  "in_state": true,
   "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Parcels/FeatureServer/1",
   "value_fields": [
    "TAX_AREA_CODE",
    "MARKETAREA",
    "MARKETSUBAREA"
+  ]
+ },
+ "Yuma County": {
+  "count": 70616,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://gis.ci.yuma.az.us/server/rest/services/pan/Parcels/MapServer/0",
+  "value_fields": [
+   "SQFT_GISCALC",
+   "TAXYEAR",
+   "SALEDOCNUM",
+   "SALE_DATE",
+   "SALE_PRICE",
+   "TAX_AREA_I"
   ]
  }
 }

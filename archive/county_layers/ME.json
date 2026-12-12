@@ -1,19 +1,8 @@
 {
- "Franklin County": {
-  "count": 4901,
-  "fields": 49,
-  "url": "https://services5.arcgis.com/XDpoW8lLscMx0xwE/arcgis/rest/services/FRANKLIN_Coastal_Data/FeatureServer/0",
-  "value_fields": [
-   "IMPROVVAL",
-   "LNDVAL",
-   "ACTYRBLT",
-   "EFFYRBLT",
-   "TAXAUTHCD"
-  ]
- },
  "Hancock County": {
   "count": 2455,
   "fields": 53,
+  "in_state": true,
   "url": "https://services7.arcgis.com/ZPe1JFmhdSkQVj8o/arcgis/rest/services/deer_isle_parcels20260114_trio/FeatureServer/0",
   "value_fields": [
    "Current_Land_Value",
@@ -25,17 +14,42 @@
  "Kennebec County": {
   "count": 938,
   "fields": 23,
+  "in_state": true,
   "url": "https://services7.arcgis.com/8reqIUumvYktzomD/arcgis/rest/services/Smithfield__Maine_WFL1/FeatureServer/1",
+  "value_fields": []
+ },
+ "Oxford County": {
+  "count": 61254,
+  "fields": 20,
+  "in_state": null,
+  "url": "https://public.oxfordcounty.ca/gis/rest/services/OpenData/OXFORD_OpenData/MapServer/10",
   "value_fields": []
  },
  "Penobscot County": {
   "count": 27219,
   "fields": 56,
+  "in_state": true,
   "url": "https://services7.arcgis.com/vZE8iWev3YlXRRXa/arcgis/rest/services/Penobscot_Parcels_StudyArea_Final/FeatureServer/0",
   "value_fields": [
    "LS_PRICE",
    "LAND_VAL",
    "BLDG_VAL"
+  ]
+ },
+ "Washington County": {
+  "count": 14729,
+  "fields": 7,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/qSt2aGzXtminsti6/arcgis/rest/services/Washington_County_Housing_Summit_Map_v2_WFL1/FeatureServer/7",
+  "value_fields": []
+ },
+ "York County": {
+  "count": 11451,
+  "fields": 29,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/3WqUflJyxCOQjBCT/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+  "value_fields": [
+   "Year_Built"
   ]
  }
 }
