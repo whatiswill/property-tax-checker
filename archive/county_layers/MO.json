@@ -100,3 +100,101 @@
   ]
  }
 }
+dt",
+   "salebook",
+   "salepage",
+   "taxdist"
+  ]
+ },
+ "Johnson County": {
+  "count": 9213,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://gis.warrensburg-mo.com/arcgis/rest/services/third-party/Johnson_County_Pracels_FILTERED/FeatureServer/3",
+  "value_fields": []
+ },
+ "Newton County": {
+  "count": 32162,
+  "fields": 8,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/g6eV2CrSSwCZj8Mc/arcgis/rest/services/Newton_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Ozark County": {
+  "count": 6986,
+  "fields": 62,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/1107UTfqeg4EWnbL/arcgis/rest/services/ozark_parcels/FeatureServer/0",
+  "value_fields": [
+   "valuation",
+   "appr_res",
+   "appr_ag",
+   "appr_comm",
+   "appr_resln",
+   "appr_aglnd",
+   "appr_comln"
+  ]
+ },
+ "Platte County": {
+  "count": 44843,
+  "fields": 63,
+  "in_state": true,
+  "url": "https://services.arcgis.com/KP64F8Xif9MkUwD4/arcgis/rest/services/Tax_Parcels_2023/FeatureServer/0",
+  "value_fields": [
+   "Master_Tax",
+   "Tax_Distri"
+  ]
+ },
+ "St. Charles County": {
+  "count": 161860,
+  "fields": 73,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/n2n27A5sWjEWTpfF/arcgis/rest/services/St_Charles_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "YearBuilt",
+   "SaleCode1",
+   "SalePrice1",
+   "SaleDate1",
+   "SaleCode2",
+   "SalePrice2",
+   "SaleDate2",
+   "SaleCode3",
+   "SalePrice3",
+   "SaleDate3",
+   "SaleCode4",
+   "SalePrice4"
+  ]
+ },
+ "St. Louis County": {
+  "count": 73646,
+  "fields": 73,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/Pardata_JurisFeb2024/FeatureServer/5",
+  "value_fields": [
+   "TAXYR",
+   "TAXCODE",
+   "ASSTIMPVAL",
+   "APPLANDVAL",
+   "APPIMPVAL",
+   "TOTAPVAL",
+   "RESQFT"
+  ]
+ },
+ "Taney County": {
+  "count": 49862,
+  "fields": 33,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/kNS2ppBA4rwAQQZy/arcgis/rest/services/Taney_County_NG911_Tax_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxCode",
+   "AssessedTotal"
+  ]
+ },
+ "Wright County": {
+  "count": 2483,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/5fBksrmhqE9Y6xQi/arcgis/rest/services/MountainGrove_AddressPoints/FeatureServer/1",
+  "value_fields": []
+ }
+}

@@ -58,3 +58,90 @@
   ]
  }
 }
+ "McClain County": {
+  "count": 28158,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/Tkj64juGWKKHPp01/arcgis/rest/services/County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "taxarea",
+   "landvalue",
+   "imprvalue",
+   "mobhvalue",
+   "totalvalue",
+   "taxable",
+   "saledate"
+  ]
+ },
+ "Oklahoma County": {
+  "count": 339264,
+  "fields": 51,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/euhkr1dAJeQBIjV0/arcgis/rest/services/TaxParcelsPublics_view/FeatureServer/0",
+  "value_fields": [
+   "taxdistrict",
+   "taxdistrictname",
+   "currentmarket",
+   "currentassessed",
+   "currenttaxable",
+   "netassessed",
+   "landvalue",
+   "saledate",
+   "SalePrice",
+   "SalesValidity"
+  ]
+ },
+ "Payne County": {
+  "count": 33322,
+  "fields": 54,
+  "in_state": true,
+  "url": "https://services.arcgis.com/RPfJX2yEEVtopacQ/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxDist",
+   "LandMarket",
+   "ImprMarket",
+   "MHMarket",
+   "CurrentTax",
+   "SaleDate",
+   "SaleYear",
+   "SalePrice",
+   "PrevTaxabl"
+  ]
+ },
+ "Rogers County": {
+  "count": 9823,
+  "fields": 21,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/VJvqwZ3JnU52C9ua/arcgis/rest/services/Roco_Parcel20May2021_Pairwis/FeatureServer/0",
+  "value_fields": [
+   "YEARBUILT"
+  ]
+ },
+ "Tulsa County": {
+  "count": 285168,
+  "fields": 75,
+  "in_state": true,
+  "url": "https://map11.incog.org/arcgis11wa/rest/services/Parcels_TulsaCo/FeatureServer/0",
+  "value_fields": [
+   "SaleDate",
+   "SaleConfirmation",
+   "ValidFlag",
+   "YearBuilt",
+   "SalePrice",
+   "TotalImpValue",
+   "TotalLandValue",
+   "TotalAcctValue",
+   "TaxableValue"
+  ]
+ },
+ "Wagoner County": {
+  "count": 53962,
+  "fields": 31,
+  "in_state": true,
+  "url": "https://map11.incog.org/arcgis11wa/rest/services/Parcels_WagonerCo/FeatureServer/0",
+  "value_fields": [
+   "TAXAREA",
+   "TAXABLEV"
+  ]
+ }
+}

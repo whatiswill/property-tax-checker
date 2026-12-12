@@ -177,3 +177,378 @@
   ]
  }
 }
+[
+   "PRC_TTL_ASSESS_BLDG",
+   "PRC_TTL_ASSESS_IMPROVEMENTS",
+   "PRC_TTL_ASSESS_LND",
+   "PRC_TTL_ASSESS_OB",
+   "PRC_VALUE",
+   "PRC_TTL_MRKT_ASSESS",
+   "PRC_TTL_ASSESS",
+   "SLH_SALE_DATE",
+   "SLH_PRICE"
+  ]
+ },
+ "Cumberland County": {
+  "count": 104605,
+  "fields": 59,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/1Cfo0re3un0w6a30/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+  "value_fields": [
+   "SQFT",
+   "TAX_STAT",
+   "LAND_VAL",
+   "BLDG_VAL",
+   "TOTAL_VAL",
+   "SALEPRICE",
+   "SALEDATE",
+   "COUNTYTAX",
+   "MUNICIPALTAX",
+   "SCHOOLTAX",
+   "TOTALTAX",
+   "SALEPRICE_FORMATTED"
+  ]
+ },
+ "Dauphin County": {
+  "count": 117760,
+  "fields": 43,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/IqEe3YDHhqT8n4KU/arcgis/rest/services/Dauphin_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Elk County": {
+  "count": 7465,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/s0MwppvGT3g8a79x/arcgis/rest/services/County_Data_2023/FeatureServer/2",
+  "value_fields": [
+   "taxparcels"
+  ]
+ },
+ "Forest County": {
+  "count": 27521,
+  "fields": 122,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/lxPSavCK7mIcseOC/arcgis/rest/services/JKPLO/FeatureServer/5",
+  "value_fields": [
+   "TaxMap",
+   "TaxID_Num",
+   "TaxMap_1",
+   "TaxParcel",
+   "TSQFT",
+   "TYRBLT",
+   "TCTAX",
+   "TMTAX",
+   "TSTAX",
+   "TXTAX1",
+   "TXTAX2",
+   "TXTAX3"
+  ]
+ },
+ "Greene County": {
+  "count": 30762,
+  "fields": 9,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/0JhPFgxDlwicqVHq/arcgis/rest/services/TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXIDNUM"
+  ]
+ },
+ "Huntingdon County": {
+  "count": 30140,
+  "fields": 81,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1",
+  "value_fields": [
+   "TAXIDNUM",
+   "Tax_Map",
+   "Sale_Date",
+   "Sale_Price",
+   "Year_Built",
+   "Living_Are",
+   "County_Tax",
+   "School_Tax",
+   "Land_Value",
+   "Total_Valu",
+   "SaleDate2"
+  ]
+ },
+ "Jefferson County": {
+  "count": 33556,
+  "fields": 45,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/qXvbYftT9ld1YWzi/arcgis/rest/services/Jefferson_County_Parcels_View/FeatureServer/0",
+  "value_fields": [
+   "AssesValue",
+   "ImpValue",
+   "LandValue",
+   "TotalValue",
+   "TaxCode",
+   "TaxArea"
+  ]
+ },
+ "Juniata County": {
+  "count": 13316,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://cicgis.org/arcgis/rest/services/Delisting_Development/QuadCounty_Rapid_Stream_Delisting_Parcel_Prioritization/MapServer/2",
+  "value_fields": [
+   "Tax_ID",
+   "CDL_value"
+  ]
+ },
+ "Lancaster County": {
+  "count": 189165,
+  "fields": 58,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/I6XnrlnguPDoEObn/arcgis/rest/services/Parcels_HUBnew/FeatureServer/0",
+  "value_fields": [
+   "SALE_PRICE",
+   "LANDASSESS",
+   "BLDGASSESS",
+   "TOTLASSESS",
+   "TAX_EXEMPT",
+   "SALE_DATE"
+  ]
+ },
+ "Lawrence County": {
+  "count": 58719,
+  "fields": 44,
+  "in_state": true,
+  "url": "https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA_LawrenceGIS/MapServer/1",
+  "value_fields": [
+   "SALE_DATE",
+   "SALE_PRICE",
+   "LAND_VALUE",
+   "BUILDING_VALUE",
+   "TOTAL_VALUE",
+   "SQFT",
+   "TAX_CODE",
+   "SP_PER_SQFT"
+  ]
+ },
+ "Lehigh County": {
+  "count": 69766,
+  "fields": 45,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/msvwBSym92cmf7k2/arcgis/rest/services/Lehigh_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "YEARBUILT",
+   "SALE_TYPE",
+   "SALE_DATE",
+   "SALE_PRICE",
+   "PREV_SALED",
+   "PREV_SALEP",
+   "LIVINGUNIT"
+  ]
+ },
+ "Lycoming County": {
+  "count": 32526,
+  "fields": 69,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Lycoming_Parcels_with_Infrastructure_Available/FeatureServer/0",
+  "value_fields": [
+   "TAX_MAP",
+   "SALE_DATE",
+   "SALE_AMT",
+   "VAL_2_SALE",
+   "PP_SQFT",
+   "LAND_VAL",
+   "BLDG_VAL",
+   "OUT_VAL",
+   "PROP_VAL",
+   "SALE_TYPE",
+   "VALID_SALE"
+  ]
+ },
+ "McKean County": {
+  "count": 27517,
+  "fields": 122,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/lxPSavCK7mIcseOC/arcgis/rest/services/GRPLO/FeatureServer/4",
+  "value_fields": [
+   "TaxMap",
+   "TaxID_Num",
+   "TaxMap_1",
+   "TaxParcel",
+   "TSQFT",
+   "TYRBLT",
+   "TCTAX",
+   "TMTAX",
+   "TSTAX",
+   "TXTAX1",
+   "TXTAX2",
+   "TXTAX3"
+  ]
+ },
+ "Montgomery County": {
+  "count": 310164,
+  "fields": 122,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/kOChldNuKsox8qZD/arcgis/rest/services/Montgomery_County_Parcels/FeatureServer/6",
+  "value_fields": [
+   "TAXPIN",
+   "TOTAL_APPR",
+   "OBYVAL",
+   "EST_CO_TAX",
+   "SALE_DATE",
+   "STATE_TAX_",
+   "YEAR_BUILT",
+   "ASSESSMENT",
+   "SALE_DATE_"
+  ]
+ },
+ "Montour County": {
+  "count": 2893,
+  "fields": 44,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/s1AaOBMRat2Zd1Tj/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "FairMarket",
+   "YearBuilt",
+   "SaleDate",
+   "SalePrice",
+   "LIVING_UNI"
+  ]
+ },
+ "Northampton County": {
+  "count": 123291,
+  "fields": 64,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/NlbUAihbvA50xxJw/arcgis/rest/services/Northampton_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TOTAL_VALU",
+   "BLDG_VALUE",
+   "LAND_VALUE",
+   "SALE_PRICE",
+   "SALE_DATE",
+   "SALE_VALID",
+   "SALE_TYPE",
+   "SQFT_LIVIN",
+   "YEAR_BUILT"
+  ]
+ },
+ "Pike County": {
+  "count": 61673,
+  "fields": 35,
+  "in_state": true,
+  "url": "https://services.arcgis.com/zIzHhk5p87uNK9TM/arcgis/rest/services/PikeCo_Parcels_06192017/FeatureServer/0",
+  "value_fields": []
+ },
+ "Potter County": {
+  "count": 17696,
+  "fields": 31,
+  "in_state": true,
+  "url": "https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0",
+  "value_fields": [
+   "Living_Area",
+   "Year_Built",
+   "Current_Land_Value",
+   "Current_Improvement_Value",
+   "Current_Total_Value",
+   "Sale_Amount",
+   "Sale_Date",
+   "Taxable",
+   "SALE_DEED_REFERENCE"
+  ]
+ },
+ "Snyder County": {
+  "count": 24187,
+  "fields": 50,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/SnyderOnlineParcels_July302025/FeatureServer/2",
+  "value_fields": [
+   "CurLandVal",
+   "CurImprVal",
+   "CurMinlVal",
+   "CurTotlVal",
+   "TaxExempt",
+   "SaleAmt",
+   "SaleMo",
+   "SaleDa",
+   "SaleCn",
+   "SaleYr"
+  ]
+ },
+ "Sullivan County": {
+  "count": 8995,
+  "fields": 20,
+  "in_state": true,
+  "url": "https://services.arcgis.com/v23hD9oBVGlp45Zy/arcgis/rest/services/Sullivan_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Venango County": {
+  "count": 38373,
+  "fields": 68,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/ue5fMdTkPeHLCobS/arcgis/rest/services/Venango_County_Parcels_Assessment/FeatureServer/0",
+  "value_fields": [
+   "LotSqFt",
+   "YearBuilt",
+   "BsmtFinSqFt",
+   "HomesteadValue",
+   "FarmsteadValue",
+   "OutbldgValue",
+   "SalesCount",
+   "LastSaleDate",
+   "LastSalePrice",
+   "LastQualSaleDate",
+   "LastQualSalePrice"
+  ]
+ },
+ "Wayne County": {
+  "count": 57602,
+  "fields": 189,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/VMKRr2Ecl6EFwJpm/arcgis/rest/services/TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXMAPNO",
+   "VALIDATIONSTATUS",
+   "TAXMAPNO_1",
+   "TOTALVAL",
+   "LandAssessment",
+   "ImprovementAssessment",
+   "TaxMap",
+   "TaxMapPrevious1",
+   "LandValue",
+   "LandMktValue",
+   "CostValue",
+   "WtdMktValue"
+  ]
+ },
+ "Westmoreland County": {
+  "count": 189912,
+  "fields": 168,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/eQgAMgHr2CRobt2r/arcgis/rest/services/2021_Westmoreland_County_Parcels/FeatureServer/1",
+  "value_fields": [
+   "SQFT",
+   "YRBLT",
+   "CTAX_OLD",
+   "MTAX_OLD",
+   "STAX_OLD",
+   "XTAX1",
+   "XTAX2",
+   "XTAX3",
+   "TAXMO",
+   "TAXDA",
+   "TAXCN",
+   "TAXYR"
+  ]
+ },
+ "York County": {
+  "count": 176509,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/FeatureServer/0",
+  "value_fields": [
+   "RES_LIVING_AREA",
+   "YRBLT",
+   "SALEDT",
+   "PRICE",
+   "PREV_PRICE",
+   "COMM_YEAR_BUILT",
+   "COMM_BUILDING_SQ_FT"
+  ]
+ }
+}
