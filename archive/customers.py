@@ -125,6 +125,60 @@ def read_folder(store, prefix: str, folder: Path) -> dict:
     return out
 
 
+# ---- funnel (Will's brief, dataset 5): each home checked and each purchase, county-level only ----------------
+# What was shown, where the visitor came from (ad codes or referring site) and whether the home was bought within
+# 30 days. Built only from what lookups and purchases already hold: no new personal data, no visitor city.
+BUY_WINDOW = 30 * 86400
+
+
+def traffic(utm: dict, ref: str | None) -> tuple[str, str | None, str | None, str | None]:
+    utm = utm or {}
+    if utm.get("utm_source"):
+        return utm["utm_source"], utm.get("utm_medium"), utm.get("utm_campaign"), utm.get("utm_term")
+    if ref and "fairassessmentcheck" not in ref:
+        return ref, "referral", None, None
+    return "direct", None, None, None
+
+
+def funnel_rows(lookups, purchases):
+    from datetime import datetime
+    def ts(t):
+        try:
+            return datetime.fromisoformat(str(t).replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            return None
+    bought = {}
+    for p in purchases:
+        if p.get("home"):
+            bought.setdefault(p["home"], []).append(p)
+    matched = set()
+    for lk in lookups:
+        home = lk.get("home") or ""
+        if home.startswith("test|"):
+            continue
+        county = home.split("|")[0]
+        t = ts(lk.get("t"))
+        hit = next((p for p in bought.get(home, []) if t is not None and p.get("created") is not None
+                    and 0 <= p["created"] - t <= BUY_WINDOW), None)
+        if hit:
+            matched.add(hit["session_id"])
+        src, medium, campaign, term = traffic(lk.get("utm"), lk.get("ref"))
+        yield {"event": "lookup", "t": lk.get("t"), "home_county": county, "state": state_of_home(county),
+               "verdict": lk.get("verdict"), "pct": lk.get("pct"), "offer_shown": lk.get("offer"),
+               "source": src, "medium": medium, "campaign": campaign, "search_term": term,
+               "bought": bool(hit), "purchase_test": hit.get("test") if hit else None,
+               "session_id": hit["session_id"] if hit else None}
+    for p in purchases:
+        if p["session_id"] not in matched:
+            meta = json.loads(p.get("metadata") or "{}")
+            src, medium, campaign, term = traffic({k: v for k, v in meta.items() if k.startswith("utm_")}, None)
+            yield {"event": "purchase without a recorded check", "t": p.get("created"),
+                   "home_county": p.get("home_county"), "state": state_of_home(p.get("home_county")),
+                   "verdict": None, "pct": None, "offer_shown": None, "source": src, "medium": medium,
+                   "campaign": campaign, "search_term": term, "bought": True, "purchase_test": p.get("test"),
+                   "session_id": p["session_id"]}
+
+
 def keep_copy(store, path: Path, name: str) -> None:
     """Latest table, plus a dated copy so a refresh never overwrites an older day."""
     from datetime import date
@@ -141,6 +195,7 @@ def main() -> None:
     store = Store(args.upload)
 
     key = os.environ.get("STRIPE_READ_KEY")
+    rows = []
     if key:
         rows = list(purchase_rows(stripe_sessions(key)))
         src = args.work / "purchases.jsonl"
@@ -176,6 +231,14 @@ def main() -> None:
                     out.write(f.read_text().strip() + "\n")
             if to_parquet(src, args.work / "lookups.parquet", "json"):
                 keep_copy(store, args.work / "lookups.parquet", "lookups")
+            lookups = [json.loads(line) for line in src.read_text().splitlines() if line.strip()]
+            fun = list(funnel_rows(lookups, rows))
+            src = args.work / "funnel.jsonl"
+            src.write_text("".join(json.dumps(r) + "\n" for r in fun))
+            print(f"funnel: {sum(1 for r in fun if r['event'] == 'lookup')} checks, "
+                  f"{sum(1 for r in fun if r['bought'] and not r['purchase_test'])} real purchases")
+            if fun and to_parquet(src, args.work / "funnel.parquet", "json"):
+                keep_copy(store, args.work / "funnel.parquet", "funnel")
     else:
         print("lookups: skipped (no R2 keys)")
 
