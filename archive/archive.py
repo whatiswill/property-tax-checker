@@ -81,7 +81,7 @@ def state_of(group: str) -> str:
     if group.startswith("socrata "):
         host = group.split()[1]
         return next((st for h, st in SOCRATA_HOST_STATE.items() if h in host), "US")
-    return m.group(1) if m else "US" if group in ("extras", "appeal rules") or group.startswith("permits ") else "MN"
+    return m.group(1) if m else "US" if group in ("extras", "appeal rules") or re.match(r"(permits|sales) \d", group) else "MN"
 
 
 def slug(text: str) -> str:
@@ -549,11 +549,10 @@ PERMIT_SKIP = re.compile(r"(parking|film|event|right[- ]of[- ]way|street|sidewal
                          r"vendor|food|taxi|tree|dumpster|block party|fireworks|noise|summary|count|map)", re.I)
 
 
-def permit_datasets() -> list[tuple[str, str, str]]:
-    """Every public building-permit dataset on US Socrata open-data sites (catalog search), minus the hand-listed
-    PERMITS, which have their own groups."""
+def catalog_datasets(queries, must: str, skip: re.Pattern) -> dict[tuple[str, str], str]:
+    """(host, id) -> name for every public dataset on US Socrata open-data sites matching a catalog search."""
     found = {}
-    for q in ("building permits", "construction permits", "residential permits", "permits issued"):
+    for q in queries:
         for offset in (0, 100, 200, 300):
             try:
                 r = fp.get_json("https://api.us.socrata.com/api/catalog/v1",
@@ -563,11 +562,58 @@ def permit_datasets() -> list[tuple[str, str, str]]:
             for x in r.get("results", []):
                 res, meta = x.get("resource", {}), x.get("metadata", {})
                 name, host, ds = res.get("name", ""), meta.get("domain", ""), res.get("id", "")
-                if host and ds and re.search(r"permit", name, re.I) and not PERMIT_SKIP.search(name):
+                if host and ds and re.search(must, name, re.I) and not skip.search(name):
                     found[(host, ds)] = name
             if len(r.get("results", [])) < 100:
                 break
+    return found
+
+
+def permit_datasets() -> list[tuple[str, str, str]]:
+    """Every public building-permit dataset on US Socrata open-data sites (catalog search), minus the hand-listed
+    PERMITS, which have their own groups."""
+    found = catalog_datasets(("building permits", "construction permits", "residential permits", "permits issued"),
+                             r"permit", PERMIT_SKIP)
     return sorted((h, d, n) for (h, d), n in found.items() if (h, d) not in PERMITS)
+
+
+# ---- verified sales (Will's brief, dataset 3): real prices with the government's own arm's-length / validity flag
+# Official files only. Each is kept whole (raw/) plus a table per CSV inside. NJ: Treasury SR1A deed sales (with the
+# usable/non-usable code) and MOD IV assessment lists. FL: Department of Revenue sale data files (SDF, qualification
+# codes). Open-data sales tables (CT OPM real estate sales with non-use codes, NYC Finance, county sites) come from a
+# catalog search like permits.
+NJ_STAT = "https://www.nj.gov/treasury/taxation/lpt/statdata/"
+SALES_FILES = {
+    "NJ": [NJ_STAT + f"Sales{y}.zip" for y in range(2020, 2027)] + [NJ_STAT + "YTDSR1A2027.zip"]
+          + [f"https://www.nj.gov/treasury/taxation/pdf/lpt/modiv-{y}.zip" for y in range(2021, 2027)],
+}
+SALES_PARTS = 4
+SALES_MUST = r"(sale|transfer|deed|conveyance)"
+SALES_SKIP = re.compile(r"(sales? tax|use tax|liquor|alcohol|cannabis|tobacco|vehicle|retail|food|vendor|ticket|"
+                        r"lottery|gasoline|fuel|cigarette|business|revenue|permit|license|surplus|auction|"
+                        r"equipment|meals|hotel|electric|water)", re.I)
+
+
+def sales_datasets() -> list[tuple[str, str, str]]:
+    found = catalog_datasets(("property sales", "real estate sales", "real property sales", "property transfers",
+                              "deed transfers", "sales ratio", "assessor sales", "rolling sales"), SALES_MUST, SALES_SKIP)
+    return sorted((h, d, n) for (h, d), n in found.items() if (h, d) not in PERMITS and (h, d) not in SOCRATA_ALONE)
+
+
+def sales_files(st: str) -> list[str]:
+    if st == "FL":
+        year = date.today().year if date.today().month >= 11 else date.today().year - 1
+        for folder in (f"Tax Roll Data Files/SDF/{year}F", f"Tax Roll Data Files/SDF/{year}P",
+                       f"Tax Roll Data Files/SDF/{year - 1}F"):
+            try:
+                files = fp.fl_folder(folder)
+            except Exception:  # noqa: BLE001
+                continue
+            if files:
+                print(f"  FL sale files: {len(files)} in {folder}")
+                return [fp.FL_PORTAL + urllib.parse.quote(p) for p in sorted(files.values())]
+        raise RuntimeError("no FL sale data file folder answered")
+    return SALES_FILES[st]
 
 
 SOCRATA_ALONE = {(urllib.parse.urlparse(base).netloc, ds) for base, ids in (
@@ -581,6 +627,8 @@ def groups() -> list[str]:
     out += [f"socrata {host} {ds}" for host, ds in sorted(SOCRATA_ALONE | PERMITS)]
     out += [f"permits {i + 1}/{PERMIT_PARTS}" for i in range(PERMIT_PARTS)]
     out.append("appeal rules")
+    out += [f"sales {st}" for st in ("FL", *SALES_FILES)]
+    out += [f"sales {i + 1}/{SALES_PARTS}" for i in range(SALES_PARTS)]
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
@@ -643,13 +691,56 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
         print(f"  {source_name}: {entry.get('rows', '?')} rows, {len(entry.get('columns', []))} columns, "
               f"{entry['bytes'] / 1e6:.1f} MB")
 
+    def keep_file(source: str, url: str, path: Path, size: int) -> None:
+        digest = sha256(path)
+        key = f"raw/{digest}{path.suffix}"
+        fresh = not store.has(key)
+        if fresh:
+            store.put(path, key)
+        entries.append({"source": source, "url": url, "kind": "file", "key": key, "bytes": size,
+                        "sha256": digest, "new": fresh})
+        print(f"  file {Path(urllib.parse.urlparse(url).path).name}: {size / 1e6:.1f} MB"
+              f"{'' if fresh else ' (already stored)'}")
+        members = zip_tables(path, work) if path.suffix == ".zip" else (
+            [(path.name, path)] if path.suffix == ".csv" else [])
+        for member, csv in members:
+            table(f"{source} {member}", url + "#" + member, csv, "csv", {})
+            if csv != path:
+                csv.unlink(missing_ok=True)
+        path.unlink(missing_ok=True)
+
     m = re.match(r"layer (\d+)/(\d+) ([A-Z]{2})$", group)
     ref = re.match(r"reference ([A-Z]{2})$", group)
     flood = re.match(r"flood ([A-Z]{2})$", group)
     cm = re.match(r"counties (\d+)/(\d+) ([A-Z]{2})$", group)
     sm = re.match(r"socrata (\S+) (\S+)$", group)
     pm = re.match(r"permits (\d+)/(\d+)$", group)
-    if group == "appeal rules":
+    salm = re.match(r"sales (\d+)/(\d+)$", group)
+    salf = re.match(r"sales ([A-Z]{2})$", group)
+    if salf:
+        for i, url in enumerate(sales_files(salf.group(1))):
+            name = Path(urllib.parse.urlparse(url).path).name
+            dest = work / f"{i:03d}-{slug(name)[:60]}{Path(name).suffix.lower()}"
+            try:
+                with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=900) as r, open(dest, "wb") as fh:
+                    shutil.copyfileobj(r, fh, 1 << 20)
+                keep_file(f"{salf.group(1)} sales {name}", url, dest, dest.stat().st_size)
+            except Exception as e:  # noqa: BLE001
+                print(f"  {name}: FAILED {type(e).__name__} {str(e)[:150]}")
+                dest.unlink(missing_ok=True)
+    elif salm:
+        part, parts = int(salm.group(1)) - 1, int(salm.group(2))
+        for i, (host, ds, name) in enumerate(sales_datasets()):
+            if i % parts != part:
+                continue
+            dest = work / f"{ds}.csv"
+            try:
+                info = dump_socrata(host, ds, dest)
+                table(f"sales {host} {ds}", info["url"], dest, "csv", {"title": name[:120]})
+            except Exception as e:  # noqa: BLE001
+                print(f"  sales {host} {ds}: FAILED {type(e).__name__} {str(e)[:150]}")
+            dest.unlink(missing_ok=True)
+    elif group == "appeal rules":
         dest = work / "appeal-rules.jsonl"
         with open(dest, "w") as fh:
             for f in sorted((Path(__file__).parent / "appeal_rules").glob("*.json")):
@@ -728,23 +819,7 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
                 print(f"  open-data table FAILED {host}/{ds}: {type(e).__name__}")
             dest.unlink(missing_ok=True)
         for f in rec.files:
-            path = Path(f["path"])
-            digest = sha256(path)
-            key = f"raw/{digest}{path.suffix}"
-            fresh = not store.has(key)
-            if fresh:
-                store.put(path, key)
-            entries.append({"source": group, "url": f["url"], "kind": "file", "key": key, "bytes": f["bytes"],
-                            "sha256": digest, "new": fresh})
-            print(f"  file {Path(urllib.parse.urlparse(f['url']).path).name}: {f['bytes'] / 1e6:.1f} MB"
-                  f"{'' if fresh else ' (already stored)'}")
-            members = zip_tables(path, work) if path.suffix == ".zip" else (
-                [(path.name, path)] if path.suffix == ".csv" else [])
-            for member, csv in members:
-                table(f"{group} {member}", f["url"] + "#" + member, csv, "csv", {})
-                if csv != path:
-                    csv.unlink(missing_ok=True)
-            path.unlink(missing_ok=True)
+            keep_file(group, f["url"], Path(f["path"]), f["bytes"])
     manifest = {"group": group, "state": state_of(group), "date": today,
                 "uploaded": bool(store.live), "bytes": store.bytes, "entries": entries}
     path = work / "manifest.json"
