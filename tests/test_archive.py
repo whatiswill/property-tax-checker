@@ -59,3 +59,15 @@ def test_outcomes_never_guess():
     assert rows[0]["state"] == "oh" and rows[0]["survey_due"] == "2027-04-14" and rows[0]["filed"] == "yes"
     assert rows[0]["tax_saved_dollars"] is None
     assert rows[1]["state"] == "mn" and rows[1]["status"] == "not answered" and rows[1]["survey_due"] is None
+
+
+def test_funnel_links_purchase_to_check():
+    import customers
+    lk = [{"t": "2026-12-20T10:00:00Z", "home": "franklin-oh|columbus.json|1", "verdict": "over", "offer": True,
+           "utm": {"utm_source": "google", "utm_term": "property tax appeal"}, "city": "X"},
+          {"t": "2026-12-20T10:00:00Z", "home": "test|test.json|PING"}]
+    pu = [{"session_id": "cs", "home": "franklin-oh|columbus.json|1", "home_county": "franklin-oh",
+           "created": 1797760800 + 3600, "test": False, "metadata": "{}"}]
+    rows = list(customers.funnel_rows(lk, pu))
+    assert len(rows) == 1 and rows[0]["bought"] and rows[0]["search_term"] == "property tax appeal"
+    assert "city" not in rows[0]
