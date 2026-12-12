@@ -653,7 +653,17 @@ def probe() -> None:
     values/sales/size. Column names only, never records."""
     cands = {k: v for k, v in json.loads((Path(__file__).parent / "us_candidates.json").read_text()).items() if k != "_how"}
     out = ["| state | answers | records | columns | value/sale/size columns |", "|---|---|---|---|---|"]
-    for st, url in cands.items():
+    todo = []
+    for st, url in cands.items():            # a service URL (no layer number) stands for each of its first layers
+        try:
+            meta = fp.get_json(url, {"f": "json"}, tries=2)
+            if not meta.get("fields") and meta.get("layers"):
+                todo += [(f"{st} /{l['id']} {l.get('name', '')[:30]}", f"{url}/{l['id']}") for l in meta["layers"][:6]]
+                continue
+        except Exception:  # noqa: BLE001
+            pass
+        todo.append((st, url))
+    for st, url in todo:
         try:
             meta = fp.get_json(url, {"f": "json"}, tries=2)
             fields = [f["name"] for f in meta.get("fields", [])]
