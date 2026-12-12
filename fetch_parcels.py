@@ -3355,12 +3355,22 @@ def fetch_bexar_tx(out: Path) -> int:
         street = " ".join(str(r.get(k) or "").strip() for k in ("Situs_street_prefix", "Situs_street", "Situs_street_sufix")
                           if str(r.get(k) or "").strip())
         unit = str(r.get("Situs_unit") or "").strip()
-        row = tx_row("Bexar", pid, tx_address(r.get("Situs_num"), street, unit), cities.get(pid, ""), r.get("Situs_Zip"),
+        zipcode = str(r.get("Situs_Zip") or "").strip()[:5]
+        row = tx_row("Bexar", pid, tx_address(r.get("Situs_num"), street, unit), cities.get(pid, ""), zipcode,
                      "condo" if unit else "single family", r.get("Market_val"), r.get("Sq_ft"), r.get("Yr_blt"),
                      r["_pt"], yr)
         if row and row["FIN_SQ_FT"] > 0:
             rows.append(row)
-    print(f"  Bexar: state codes {states.most_common(12)}; value years {years.most_common(4)}; {len(rows)} homes")
+    # That copy's city is often the owner's mailing city (Houston, Anchorage...): name each home by its ZIP's usual city.
+    by_zip: dict[str, Counter] = {}
+    for row in rows:
+        if row["CTU_NAME"]:
+            by_zip.setdefault(row["ZIP"], Counter())[row["CTU_NAME"]] += 1
+    for row in rows:
+        top = by_zip.get(row["ZIP"])
+        row["CTU_NAME"] = top.most_common(1)[0][0] if top else ""
+    print(f"  Bexar: state codes {states.most_common(12)}; value years {years.most_common(4)}; {len(rows)} homes; "
+          f"cities {Counter(r['CTU_NAME'] for r in rows).most_common(25)}")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Bexar")))
 
 
