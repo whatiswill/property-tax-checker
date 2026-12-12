@@ -1,0 +1,67 @@
+[
+ {
+  "jurisdiction": "Indiana",
+  "level": "state",
+  "steps": [
+   {
+    "name": "Form 130 appeal to the assessing official (heard by the county PTABOA)",
+    "deadline": {
+     "value": "June 15 of the assessment year if the Form 11 notice was mailed before May 1; otherwise June 15 of the year the tax bill is mailed",
+     "source": "https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Assessment-Appeals.pdf",
+     "checked": "2026-12-12"
+    },
+    "how_to_file": {
+     "value": "File Form 130 with the assessing official, one per parcel; PTABOA hearing within 180 days, notice 30 days ahead",
+     "source": "https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Assessment-Appeals.pdf",
+     "checked": "2026-12-12"
+    },
+    "form": {
+     "value": "Form 130, Taxpayer's Notice to Initiate an Appeal",
+     "source": "https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Assessment-Appeals.pdf",
+     "checked": "2026-12-12"
+    },
+    "fee": {
+     "value": "No filing fee listed; $50 penalty possible for not appearing without a continuance",
+     "source": "https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Assessment-Appeals.pdf",
+     "checked": "2026-12-12"
+    }
+   },
+   {
+    "name": "Indiana Board of Tax Review (Form 131), then Indiana Tax Court",
+    "deadline": {
+     "value": "not published",
+     "checked": "2026-12-12"
+    },
+    "how_to_file": {
+     "value": "File Form 131 after the PTABOA decision or if it does not decide within 180 days",
+     "source": "https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Assessment-Appeals.pdf",
+     "checked": "2026-12-12"
+    },
+    "form": {
+     "value": "Form 131",
+     "source": "https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Assessment-Appeals.pdf",
+     "checked": "2026-12-12"
+    },
+    "fee": {
+     "value": "not published",
+     "checked": "2026-12-12"
+    }
+   }
+  ],
+  "representation": {
+   "value": "Taxpayers may represent themselves; a relative may represent the owner before the PTABOA but not before the IBTR",
+   "source": "https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Assessment-Appeals.pdf",
+   "checked": "2026-12-12"
+  },
+  "notice_mailing": {
+   "value": "Form 11 notice of assessment",
+   "source": "https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Assessment-Appeals.pdf",
+   "checked": "2026-12-12"
+  },
+  "contact": {
+   "value": "Local assessing official; in.gov/ibtr",
+   "source": "https://www.in.gov/dlgf/files/user-guides/251113-Fact-Sheet-Assessment-Appeals.pdf",
+   "checked": "2026-12-12"
+  }
+ }
+]
