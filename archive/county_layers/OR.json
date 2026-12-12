@@ -1,0 +1,64 @@
+{
+ "Baker County": {
+  "count": 14196,
+  "fields": 23,
+  "url": "https://services3.arcgis.com/QNL6ESLaMOiSE2DQ/arcgis/rest/services/M56_OwnershipLayer/FeatureServer/0",
+  "value_fields": [
+   "TAXLT",
+   "YRBLT",
+   "BLDSQFT",
+   "LOTSQFT"
+  ]
+ },
+ "Jefferson County": {
+  "count": 30007,
+  "fields": 52,
+  "url": "https://services.arcgis.com/grGantog6t6Ry3Fi/arcgis/rest/services/Parcels_2022/FeatureServer/0",
+  "value_fields": [
+   "Tax_Code",
+   "CTaxable_T",
+   "Sale_Reet",
+   "Sale_Deed",
+   "Sale_Price",
+   "Sale_Date",
+   "Sale_Multi",
+   "Sale_RCode",
+   "Sale_RDesc"
+  ]
+ },
+ "Klamath County": {
+  "count": 39703,
+  "fields": 74,
+  "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_ParcelSales/FeatureServer/0",
+  "value_fields": [
+   "SALE_PRICE",
+   "SALE_DATE",
+   "SALEBK",
+   "SUM_LND_APPR",
+   "SUM_IMP_APPR",
+   "SUM_Tot_Appr",
+   "SUM_M50_VALUE",
+   "SUM_FINSQFT",
+   "FIRST_Taxcode",
+   "LAST_Taxcode",
+   "MIN_YRBLT",
+   "MAX_YRBLT"
+  ]
+ },
+ "Lane County": {
+  "count": 159186,
+  "fields": 75,
+  "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/PlanMaps/AddressParcel/MapServer/1",
+  "value_fields": [
+   "TAXMAP",
+   "MAPTAXLOT",
+   "TAXLOT",
+   "ASSDTOTVAL",
+   "IMPVAL",
+   "LANDVAL",
+   "TAXCODE",
+   "EXM_AMT_REG_VALUE",
+   "TAXABLE_VALUE"
+  ]
+ }
+}

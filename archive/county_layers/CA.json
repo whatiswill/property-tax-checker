@@ -1,0 +1,176 @@
+{
+ "Amador County": {
+  "count": 24388,
+  "fields": 28,
+  "url": "https://services8.arcgis.com/uzb563eo87NppqyM/arcgis/rest/services/Amador_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Tax_Rate_A"
+  ]
+ },
+ "Contra Costa County": {
+  "count": 387980,
+  "fields": 52,
+  "url": "https://gis.cccounty.us/arcgis/rest/services/CCMAP/Assessment_Parcels_ArcPro/MapServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VAL",
+   "BLDG_SQFT"
+  ]
+ },
+ "El Dorado County": {
+  "count": 61273,
+  "fields": 54,
+  "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
+  "value_fields": [
+   "AS_LANDVALUE",
+   "AS_IMPROVALUE",
+   "TAX_LANDVALUE",
+   "TAX_IMPROVALUE",
+   "TAX_SUM",
+   "BUILDING_SQFT",
+   "IMPERVIOUS_SURFACE_SQFT",
+   "PARCEL_SQFT",
+   "YEAR_BUILT",
+   "TAX_YEAR"
+  ]
+ },
+ "Kern County": {
+  "count": 11018,
+  "fields": 9,
+  "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/KernCountyCAWilliamsonActEligibleAgriculturalPreserve/FeatureServer/0",
+  "value_fields": []
+ },
+ "Marin County": {
+  "count": 96239,
+  "fields": 6,
+  "url": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Mendocino County": {
+  "count": 62051,
+  "fields": 16,
+  "url": "https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Parcels_Public_/FeatureServer/0",
+  "value_fields": []
+ },
+ "Monterey County": {
+  "count": 123653,
+  "fields": 89,
+  "url": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "GIS_SQFT",
+   "Tax_Rate_Area",
+   "Land_Value",
+   "Improved_Value"
+  ]
+ },
+ "Napa County": {
+  "count": 51296,
+  "fields": 69,
+  "url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Napa_County_Public_Parcels/FeatureServer/1",
+  "value_fields": [
+   "Prcl_Size_SqFt",
+   "CurrentMarketLandValue",
+   "CurrentStructuralImprValue",
+   "TotalLandImprValue",
+   "NetAssessedValues",
+   "Building_Size_SqFt",
+   "Building_Size_Unfinished_SqFt",
+   "GarageSize_SqFt",
+   "YearBuilt"
+  ]
+ },
+ "Nevada County": {
+  "count": 68097,
+  "fields": 20,
+  "url": "https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County/FeatureServer/100",
+  "value_fields": []
+ },
+ "Placer County": {
+  "count": 61273,
+  "fields": 54,
+  "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
+  "value_fields": [
+   "AS_LANDVALUE",
+   "AS_IMPROVALUE",
+   "TAX_LANDVALUE",
+   "TAX_IMPROVALUE",
+   "TAX_SUM",
+   "BUILDING_SQFT",
+   "IMPERVIOUS_SURFACE_SQFT",
+   "PARCEL_SQFT",
+   "YEAR_BUILT",
+   "TAX_YEAR"
+  ]
+ },
+ "Riverside County": {
+  "count": 36894,
+  "fields": 56,
+  "url": "https://services2.arcgis.com/i4mrGZu1Isvl0rWt/arcgis/rest/services/Palm_Desert_Parcels_CREST/FeatureServer/0",
+  "value_fields": [
+   "TAX_RATE_AREA",
+   "PARCEL_SQFT",
+   "YEAR_BUILT",
+   "LIVING_AREA"
+  ]
+ },
+ "Santa Cruz County": {
+  "count": 1016,
+  "fields": 23,
+  "url": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Phase_I_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Assessment",
+   "Assessme_1",
+   "Assessme_2"
+  ]
+ },
+ "Siskiyou County": {
+  "count": 53982,
+  "fields": 7,
+  "url": "https://services8.arcgis.com/OIWo5HBuSbOZBUoF/arcgis/rest/services/siskiyouparcelsnov2017/FeatureServer/0",
+  "value_fields": []
+ },
+ "Solano County": {
+  "count": 10166,
+  "fields": 87,
+  "url": "https://services6.arcgis.com/iVgNFX4ihW7gLK3K/arcgis/rest/services/Dixon_TylerEPL/FeatureServer/2",
+  "value_fields": [
+   "taxmapno",
+   "taxmaplink",
+   "taxinfo",
+   "valland",
+   "valimp",
+   "valtv",
+   "valfme",
+   "valpp",
+   "valpen"
+  ]
+ },
+ "Sonoma County": {
+  "count": 70018,
+  "fields": 79,
+  "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/CDR_Parcels/FeatureServer/0",
+  "value_fields": [
+   "LANDSQFT",
+   "VALUE_LAND",
+   "VALUE_STRUCTURE"
+  ]
+ },
+ "Trinity County": {
+  "count": 16620,
+  "fields": 51,
+  "url": "https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Parcel_Service/FeatureServer/0",
+  "value_fields": [
+   "TAX_RATE_AREA"
+  ]
+ },
+ "Yuba County": {
+  "count": 35889,
+  "fields": 60,
+  "url": "https://services1.arcgis.com/SIYkiqjmENweC50g/arcgis/rest/services/Yuba_County_Parcel_Map/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "TRA_Tax",
+   "Acres_Tax"
+  ]
+ }
+}

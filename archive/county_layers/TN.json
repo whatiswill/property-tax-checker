@@ -1,0 +1,295 @@
+{
+ "Bradley County": {
+  "count": 64064,
+  "fields": 8,
+  "url": "https://services8.arcgis.com/QXQAkIJanx4EuI50/arcgis/rest/services/Parcels_2023_view/FeatureServer/0",
+  "value_fields": [
+   "yearbuilt"
+  ]
+ },
+ "Carter County": {
+  "count": 183731,
+  "fields": 104,
+  "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
+  "value_fields": [
+   "TAXYR",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE",
+   "SALELABEL",
+   "PRICE_SQFT"
+  ]
+ },
+ "Chester County": {
+  "count": 21756,
+  "fields": 67,
+  "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE"
+  ]
+ },
+ "Cumberland County": {
+  "count": 65395,
+  "fields": 75,
+  "url": "https://services1.arcgis.com/TSNNo8H51qYl31gq/arcgis/rest/services/CumberlandCoParcels_0423/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE"
+  ]
+ },
+ "Davidson County": {
+  "count": 288094,
+  "fields": 56,
+  "url": "https://maps.nashville.gov/arcgis/rest/services/Cadastral/Parcels/MapServer/0",
+  "value_fields": [
+   "TaxDist",
+   "SaleCode",
+   "SaleSrc",
+   "ValidSale",
+   "AssessDate",
+   "SalePrice",
+   "LandAppr",
+   "ImprAppr",
+   "TotlAppr"
+  ]
+ },
+ "Hamilton County": {
+  "count": 5369,
+  "fields": 57,
+  "url": "https://services9.arcgis.com/b7VbpZSIoQ7S1Sl6/arcgis/rest/services/parcels_redbank/FeatureServer/0",
+  "value_fields": [
+   "TAX_MAP_NO",
+   "LANDVALUE",
+   "BUILDVALUE",
+   "YardItemsValue",
+   "APPVALUE",
+   "ASSVALUE",
+   "SALE1DATE",
+   "SALE1CONSD",
+   "SALE1BOOK",
+   "SALE1PAGE",
+   "SALE2DATE",
+   "SALE2CONSD"
+  ]
+ },
+ "Hardin County": {
+  "count": 27846,
+  "fields": 5,
+  "url": "https://services8.arcgis.com/QuuhNNKD3xQ6RqEv/arcgis/rest/services/Hardin_Parcels_(Public)/FeatureServer/12",
+  "value_fields": []
+ },
+ "Hickman County": {
+  "count": 21756,
+  "fields": 67,
+  "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE"
+  ]
+ },
+ "Monroe County": {
+  "count": 29445,
+  "fields": 157,
+  "url": "https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
+ "Overton County": {
+  "count": 14836,
+  "fields": 122,
+  "url": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Overton_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
+ "Polk County": {
+  "count": 64064,
+  "fields": 8,
+  "url": "https://services8.arcgis.com/QXQAkIJanx4EuI50/arcgis/rest/services/Parcels_2023_view/FeatureServer/0",
+  "value_fields": [
+   "yearbuilt"
+  ]
+ },
+ "Putnam County": {
+  "count": 37134,
+  "fields": 20,
+  "url": "https://services8.arcgis.com/qJpn8feEWHB40aWm/arcgis/rest/services/Putnam_County_Parcels_VPA/FeatureServer/0",
+  "value_fields": [
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL"
+  ]
+ },
+ "Rutherford County": {
+  "count": 123695,
+  "fields": 101,
+  "url": "https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1",
+  "value_fields": [
+   "AppraisalArea",
+   "SalePrice",
+   "TotalLandValue",
+   "TotalYardItemValue",
+   "TotalBuildingValue",
+   "TotalValue",
+   "TotalAssessedValue",
+   "YearBuilt",
+   "TotalLandValueWithAg",
+   "UMVALUE",
+   "TAXYEAR",
+   "VALUEAREAID"
+  ]
+ },
+ "Sullivan County": {
+  "count": 183731,
+  "fields": 104,
+  "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
+  "value_fields": [
+   "TAXYR",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE",
+   "SALELABEL",
+   "PRICE_SQFT"
+  ]
+ },
+ "Unicoi County": {
+  "count": 183731,
+  "fields": 104,
+  "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
+  "value_fields": [
+   "TAXYR",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE",
+   "SALELABEL",
+   "PRICE_SQFT"
+  ]
+ },
+ "Washington County": {
+  "count": 183731,
+  "fields": 104,
+  "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
+  "value_fields": [
+   "TAXYR",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE",
+   "SALELABEL",
+   "PRICE_SQFT"
+  ]
+ },
+ "White County": {
+  "count": 6518,
+  "fields": 97,
+  "url": "https://services3.arcgis.com/pFngyvIqq2CUcLpI/arcgis/rest/services/WhiteHouseTN_EnergovAGOL/FeatureServer/4",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
+ "Williamson County": {
+  "count": 21756,
+  "fields": 67,
+  "url": "https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE"
+  ]
+ }
+}

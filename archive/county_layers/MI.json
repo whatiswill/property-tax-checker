@@ -1,0 +1,122 @@
+{
+ "Barry County": {
+  "count": 33976,
+  "fields": 30,
+  "url": "https://services.arcgis.com/i0SsdDzLI3mLGmPR/arcgis/rest/services/Parcels2025/FeatureServer/1",
+  "value_fields": [
+   "VALIDATIONSTATUS",
+   "last_sale_date",
+   "last_sale_price"
+  ]
+ },
+ "Berrien County": {
+  "count": 1778,
+  "fields": 22,
+  "url": "https://services2.arcgis.com/djh8oO0rYU7YdX5J/arcgis/rest/services/23_Parcel_Fire_Zone_School_online/FeatureServer/0",
+  "value_fields": []
+ },
+ "Cass County": {
+  "count": 1869,
+  "fields": 24,
+  "url": "https://services8.arcgis.com/PrsPdsflms4LbDeT/arcgis/rest/services/Cassopolis_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Taxable_Va",
+   "Sale_Price",
+   "Sale_Date"
+  ]
+ },
+ "Clinton County": {
+  "count": 37780,
+  "fields": 3,
+  "url": "https://services7.arcgis.com/f1RRY3KdfLkWdWvF/arcgis/rest/services/Clinton_Parcels_2025_Public_View/FeatureServer/0",
+  "value_fields": []
+ },
+ "Delta County": {
+  "count": 22456,
+  "fields": 6,
+  "url": "https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/Parcel_Viewer_WFL1/FeatureServer/3",
+  "value_fields": []
+ },
+ "Kent County": {
+  "count": 3793,
+  "fields": 12,
+  "url": "https://services1.arcgis.com/FNjlrOFR0aGJ71Tg/arcgis/rest/services/Parcel_Status_from_February_2020_Consent_Decree/FeatureServer/0",
+  "value_fields": []
+ },
+ "Lenawee County": {
+  "count": 55237,
+  "fields": 19,
+  "url": "https://services6.arcgis.com/mjEvhc9AE3ceAXtG/arcgis/rest/services/Lenawee_Parcels_Public/FeatureServer/2",
+  "value_fields": [
+   "TAXID",
+   "TAXUNIT"
+  ]
+ },
+ "Livingston County": {
+  "count": 12944,
+  "fields": 44,
+  "url": "https://services2.arcgis.com/PrYwGqAi1wKjoFb1/arcgis/rest/services/Livingston_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "PRE_VAL",
+   "ASSESS_VAL",
+   "TAXABL_VAL",
+   "EQ_VAL",
+   "TENT_VAL"
+  ]
+ },
+ "Mackinac County": {
+  "count": 22416,
+  "fields": 30,
+  "url": "https://services7.arcgis.com/wWwid2HdqJ8HIOOi/arcgis/rest/services/MackinacCo_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxPIN"
+  ]
+ },
+ "Marquette County": {
+  "count": 46071,
+  "fields": 92,
+  "url": "https://services.arcgis.com/oOYhhFJlpjePln8M/arcgis/rest/services/Marquette_Parcel_Risk_Analysis/FeatureServer/181",
+  "value_fields": [
+   "ValueRisk",
+   "YEARBUILT",
+   "SALEPRICE",
+   "SALEDATE",
+   "TAXABLE",
+   "PREV_TAXAB",
+   "SALE_DATE",
+   "SALE_PRICE"
+  ]
+ },
+ "Oakland County": {
+  "count": 490797,
+  "fields": 24,
+  "url": "https://gisservices.oakgov.com/arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1",
+  "value_fields": [
+   "CVTTAXCODE",
+   "CVTTAXDESCRIPTION",
+   "ASSESSEDVALUE",
+   "TAXABLEVALUE",
+   "LIVING_AREA_SQFT"
+  ]
+ },
+ "Ottawa County": {
+  "count": 115405,
+  "fields": 40,
+  "url": "https://gis.miottawa.org/arcgis/rest/services/HostedServices/ParcelsPublic/MapServer/0",
+  "value_fields": [
+   "AssessedValue",
+   "SEVValue",
+   "CappedValue",
+   "TaxableValue"
+  ]
+ },
+ "Washtenaw County": {
+  "count": 11569,
+  "fields": 14,
+  "url": "https://services1.arcgis.com/ZyuQAFDZ3HsELH0k/arcgis/rest/services/Millage_PARCELS_2025/FeatureServer/83",
+  "value_fields": [
+   "TAX_YEAR",
+   "tax2025"
+  ]
+ }
+}

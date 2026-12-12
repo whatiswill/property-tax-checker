@@ -1,0 +1,41 @@
+{
+ "Franklin County": {
+  "count": 4901,
+  "fields": 49,
+  "url": "https://services5.arcgis.com/XDpoW8lLscMx0xwE/arcgis/rest/services/FRANKLIN_Coastal_Data/FeatureServer/0",
+  "value_fields": [
+   "IMPROVVAL",
+   "LNDVAL",
+   "ACTYRBLT",
+   "EFFYRBLT",
+   "TAXAUTHCD"
+  ]
+ },
+ "Hancock County": {
+  "count": 2455,
+  "fields": 53,
+  "url": "https://services7.arcgis.com/ZPe1JFmhdSkQVj8o/arcgis/rest/services/deer_isle_parcels20260114_trio/FeatureServer/0",
+  "value_fields": [
+   "Current_Land_Value",
+   "Current_Building_Value",
+   "Current_Total_Value",
+   "Square_Foot_Living_Area__SFLA_"
+  ]
+ },
+ "Kennebec County": {
+  "count": 938,
+  "fields": 23,
+  "url": "https://services7.arcgis.com/8reqIUumvYktzomD/arcgis/rest/services/Smithfield__Maine_WFL1/FeatureServer/1",
+  "value_fields": []
+ },
+ "Penobscot County": {
+  "count": 27219,
+  "fields": 56,
+  "url": "https://services7.arcgis.com/vZE8iWev3YlXRRXa/arcgis/rest/services/Penobscot_Parcels_StudyArea_Final/FeatureServer/0",
+  "value_fields": [
+   "LS_PRICE",
+   "LAND_VAL",
+   "BLDG_VAL"
+  ]
+ }
+}

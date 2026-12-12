@@ -1,0 +1,179 @@
+{
+ "Adams County": {
+  "count": 46908,
+  "fields": 13,
+  "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/AdamsCounty/MapServer/2",
+  "value_fields": [
+   "SALE_DATE"
+  ]
+ },
+ "Allegheny County": {
+  "count": 580039,
+  "fields": 16,
+  "url": "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer/0",
+  "value_fields": []
+ },
+ "Berks County": {
+  "count": 156939,
+  "fields": 37,
+  "url": "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_V2/FeatureServer/2",
+  "value_fields": [
+   "TAX_DIST",
+   "VALULNDMKT",
+   "VALULAND",
+   "VALUBLDG",
+   "VALUTOTAL",
+   "TAX_DIST_NAME"
+  ]
+ },
+ "Bucks County": {
+  "count": 238306,
+  "fields": 15,
+  "url": "https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "BUILDING_VALUE",
+   "TOTAL_VALUE"
+  ]
+ },
+ "Chester County": {
+  "count": 194771,
+  "fields": 59,
+  "url": "https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Parcels_owners/FeatureServer/0",
+  "value_fields": [
+   "SQFT_PLAN_TOT",
+   "TAXYR",
+   "LOT_ASSESS",
+   "PROP_ASSESS",
+   "TOT_ASSESS",
+   "LAST_SALE_PRICE"
+  ]
+ },
+ "Crawford County": {
+  "count": 59841,
+  "fields": 78,
+  "url": "https://services1.arcgis.com/CcJI8wbz22fo71LO/arcgis/rest/services/CivQuest_Core/FeatureServer/1",
+  "value_fields": [
+   "PRC_TTL_ASSESS_BLDG",
+   "PRC_TTL_ASSESS_IMPROVEMENTS",
+   "PRC_TTL_ASSESS_LND",
+   "PRC_TTL_ASSESS_OB",
+   "PRC_VALUE",
+   "PRC_TTL_MRKT_ASSESS",
+   "PRC_TTL_ASSESS",
+   "SLH_SALE_DATE",
+   "SLH_PRICE"
+  ]
+ },
+ "Cumberland County": {
+  "count": 104605,
+  "fields": 59,
+  "url": "https://services1.arcgis.com/1Cfo0re3un0w6a30/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+  "value_fields": [
+   "SQFT",
+   "TAX_STAT",
+   "LAND_VAL",
+   "BLDG_VAL",
+   "TOTAL_VAL",
+   "SALEPRICE",
+   "SALEDATE",
+   "COUNTYTAX",
+   "MUNICIPALTAX",
+   "SCHOOLTAX",
+   "TOTALTAX",
+   "SALEPRICE_FORMATTED"
+  ]
+ },
+ "Dauphin County": {
+  "count": 117760,
+  "fields": 43,
+  "url": "https://services1.arcgis.com/IqEe3YDHhqT8n4KU/arcgis/rest/services/Dauphin_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Greene County": {
+  "count": 30762,
+  "fields": 9,
+  "url": "https://services7.arcgis.com/0JhPFgxDlwicqVHq/arcgis/rest/services/TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXIDNUM"
+  ]
+ },
+ "Jefferson County": {
+  "count": 33556,
+  "fields": 45,
+  "url": "https://services1.arcgis.com/qXvbYftT9ld1YWzi/arcgis/rest/services/Jefferson_County_Parcels_View/FeatureServer/0",
+  "value_fields": [
+   "AssesValue",
+   "ImpValue",
+   "LandValue",
+   "TotalValue",
+   "TaxCode",
+   "TaxArea"
+  ]
+ },
+ "Montgomery County": {
+  "count": 310164,
+  "fields": 122,
+  "url": "https://services1.arcgis.com/kOChldNuKsox8qZD/arcgis/rest/services/Montgomery_County_Parcels/FeatureServer/6",
+  "value_fields": [
+   "TAXPIN",
+   "TOTAL_APPR",
+   "OBYVAL",
+   "EST_CO_TAX",
+   "SALE_DATE",
+   "STATE_TAX_",
+   "YEAR_BUILT",
+   "ASSESSMENT",
+   "SALE_DATE_"
+  ]
+ },
+ "Northampton County": {
+  "count": 123291,
+  "fields": 64,
+  "url": "https://services2.arcgis.com/NlbUAihbvA50xxJw/arcgis/rest/services/Northampton_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TOTAL_VALU",
+   "BLDG_VALUE",
+   "LAND_VALUE",
+   "SALE_PRICE",
+   "SALE_DATE",
+   "SALE_VALID",
+   "SALE_TYPE",
+   "SQFT_LIVIN",
+   "YEAR_BUILT"
+  ]
+ },
+ "Wayne County": {
+  "count": 57602,
+  "fields": 189,
+  "url": "https://services1.arcgis.com/VMKRr2Ecl6EFwJpm/arcgis/rest/services/TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXMAPNO",
+   "VALIDATIONSTATUS",
+   "TAXMAPNO_1",
+   "TOTALVAL",
+   "LandAssessment",
+   "ImprovementAssessment",
+   "TaxMap",
+   "TaxMapPrevious1",
+   "LandValue",
+   "LandMktValue",
+   "CostValue",
+   "WtdMktValue"
+  ]
+ },
+ "York County": {
+  "count": 176509,
+  "fields": 48,
+  "url": "https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/FeatureServer/0",
+  "value_fields": [
+   "RES_LIVING_AREA",
+   "YRBLT",
+   "SALEDT",
+   "PRICE",
+   "PREV_PRICE",
+   "COMM_YEAR_BUILT",
+   "COMM_BUILDING_SQ_FT"
+  ]
+ }
+}
