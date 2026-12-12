@@ -137,9 +137,10 @@ def layer(url):
     meta = get(url, {"f": "json"})
     names = [f["name"] for f in meta.get("fields") or []]
     print(" name:", meta.get("name"), "| max rows per page:", meta.get("maxRecordCount"))
+    print("  fields:", " | ".join(names))
     print(" rows:", get(url + "/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count"))
     feats = get(url + "/query", {"where": "1=1", "outFields": "*", "returnGeometry": "false",
-                                 "resultRecordCount": 2, "resultOffset": 5000, "f": "json"}).get("features") or []
+                                 "resultRecordCount": 2, "f": "json"}).get("features") or []
     show(names, [[f["attributes"].get(n) for n in names] for f in feats])
 
 

@@ -5,7 +5,7 @@ name: new-states-data
 # site files from everything downloaded and commits them to the branch.
 on:
   push:
-    branches: ["claude/**"]
+    branches: ["claude/project-thread-7a71k1"]  # only the data thread; branches that merge this file must not run it
     paths: [probe/new-states.txt]
 permissions:
   contents: write
@@ -58,11 +58,13 @@ jobs:
       - run: ls -la raw raw/extra 2>/dev/null | head -100; wc -l raw/*.jsonl
       - name: Build site data
         run: python build_data.py --raw raw --out site/data
+      - name: Rebuild local sold-below-value pages
+        run: node local_pages.js
       - name: Save if changed
         run: |
           git config user.name "county-data robot"
           git config user.email "actions@users.noreply.github.com"
-          git add site/data data_report.json
+          git add site/data data_report.json site/local site/sitemap.xml site/robots.txt
           git diff --cached --quiet && echo "No change" && exit 0
           git commit -m "New state data ($(head -c 200 probe/new-states.txt | tr '\n' ';'))" 
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i * 7)); done
