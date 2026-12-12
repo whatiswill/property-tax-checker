@@ -81,7 +81,7 @@ def state_of(group: str) -> str:
     if group.startswith("socrata "):
         host = group.split()[1]
         return next((st for h, st in SOCRATA_HOST_STATE.items() if h in host), "US")
-    return m.group(1) if m else "US" if group == "extras" else "MN"
+    return m.group(1) if m else "US" if group == "extras" or group.startswith("permits ") else "MN"
 
 
 def slug(text: str) -> str:
@@ -526,6 +526,32 @@ PERMITS = {("data.cityofchicago.org", "ydr8-5enu"), ("data.austintexas.gov", "3s
            ("data.nola.gov", "72f9-bi28")}
 SOCRATA_HOST_STATE = {"cookcounty": "IL", "chicago": "IL", "wcad": "TX", "austintexas": "TX", "seattle": "WA",
                       "sfgov": "CA", "newyork": "NY", "lacity": "CA", "montgomerycountymd": "MD", "nola": "LA"}
+PERMIT_PARTS = 8
+PERMIT_SKIP = re.compile(r"(parking|film|event|right[- ]of[- ]way|street|sidewalk|sign|special|alcohol|liquor|"
+                         r"vendor|food|taxi|tree|dumpster|block party|fireworks|noise|summary|count|map)", re.I)
+
+
+def permit_datasets() -> list[tuple[str, str, str]]:
+    """Every public building-permit dataset on US Socrata open-data sites (catalog search), minus the hand-listed
+    PERMITS, which have their own groups."""
+    found = {}
+    for q in ("building permits", "construction permits", "residential permits", "permits issued"):
+        for offset in (0, 100, 200, 300):
+            try:
+                r = fp.get_json("https://api.us.socrata.com/api/catalog/v1",
+                                {"q": q, "only": "dataset", "limit": 100, "offset": offset}, tries=3)
+            except Exception:  # noqa: BLE001
+                break
+            for x in r.get("results", []):
+                res, meta = x.get("resource", {}), x.get("metadata", {})
+                name, host, ds = res.get("name", ""), meta.get("domain", ""), res.get("id", "")
+                if host and ds and re.search(r"permit", name, re.I) and not PERMIT_SKIP.search(name):
+                    found[(host, ds)] = name
+            if len(r.get("results", [])) < 100:
+                break
+    return sorted((h, d, n) for (h, d), n in found.items() if (h, d) not in PERMITS)
+
+
 SOCRATA_ALONE = {(urllib.parse.urlparse(base).netloc, ds) for base, ids in (
     (getattr(fp, "COOK", ""), ["uzyt-m557", "x54s-btds", "3r7i-mrz4", "3723-97qp", "nj4t-kc8j", "wvhk-k5uv"]),
     (getattr(fp, "WCAD", ""), ["ij43-xknu", "4kxj-e8c3"])) if base for ds in ids}
@@ -535,6 +561,7 @@ def groups() -> list[str]:
     out = [f"layer {i + 1}/{parts} {st}" for url, (st, parts) in BIG_LAYERS.items() for i in range(parts)]
     out += [MN_LOCAL_PREFIX + name for name in mn_local_jobs(Path("unused"))]
     out += [f"socrata {host} {ds}" for host, ds in sorted(SOCRATA_ALONE | PERMITS)]
+    out += [f"permits {i + 1}/{PERMIT_PARTS}" for i in range(PERMIT_PARTS)]
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
@@ -602,7 +629,20 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     flood = re.match(r"flood ([A-Z]{2})$", group)
     cm = re.match(r"counties (\d+)/(\d+) ([A-Z]{2})$", group)
     sm = re.match(r"socrata (\S+) (\S+)$", group)
-    if sm:
+    pm = re.match(r"permits (\d+)/(\d+)$", group)
+    if pm:
+        part, parts = int(pm.group(1)) - 1, int(pm.group(2))
+        for i, (host, ds, name) in enumerate(permit_datasets()):
+            if i % parts != part:
+                continue
+            dest = work / f"{ds}.csv"
+            try:
+                info = dump_socrata(host, ds, dest)
+                table(f"permits {host} {ds}", info["url"], dest, "csv", {"title": name[:120]})
+            except Exception as e:  # noqa: BLE001
+                print(f"  permits {host} {ds}: FAILED {type(e).__name__} {str(e)[:150]}")
+            dest.unlink(missing_ok=True)
+    elif sm:
         host, ds = sm.groups()
         dest = work / f"{ds}.csv"
         info = dump_socrata(host, ds, dest)
