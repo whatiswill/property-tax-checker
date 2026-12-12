@@ -50,6 +50,10 @@ BIG_LAYERS = {
     "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0": ("MD", 6),  # 2,395,737 parcels (probe Dec 11)
     "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1": ("NY", 9),  # 3,827,530 parcels (probe Dec 11)
     "https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Public_Idaho_Parcels_/FeatureServer/0": ("ID", 1),  # 380,988 parcels (probe Dec 11)
+    "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0": ("IN", 8),  # 3,682,675 (probe Dec 12)
+    "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_cadastral_map_v1/MapServer/1": ("MT", 2),  # 921,301 with values
+    "https://giscat.ne.gov/enterprise/rest/services/StatewideParcelsExternal/MapServer/0": ("NE", 3),  # 1,154,898, sales
+    "https://services3.arcgis.com/kd9gaiUExYqUbnoq/ArcGIS/rest/services/Iowa_Parcels_2017/FeatureServer/0": ("IA", 6),  # 2,450,589 outlines (2017)
     "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1": ("NC", 14),  # 5,940,474 parcels (probe Dec 11)
     "https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer/0": ("WV", 4),  # 1,394,081 parcels (probe Dec 11)
     "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0": ("WA", 8),  # 3,321,859 parcels (probe Dec 11)
@@ -653,7 +657,17 @@ def probe() -> None:
     values/sales/size. Column names only, never records."""
     cands = {k: v for k, v in json.loads((Path(__file__).parent / "us_candidates.json").read_text()).items() if k != "_how"}
     out = ["| state | answers | records | columns | value/sale/size columns |", "|---|---|---|---|---|"]
-    for st, url in cands.items():
+    todo = []
+    for st, url in cands.items():            # a service URL (no layer number) stands for each of its first layers
+        try:
+            meta = fp.get_json(url, {"f": "json"}, tries=2)
+            if not meta.get("fields") and meta.get("layers"):
+                todo += [(f"{st} /{l['id']} {l.get('name', '')[:30]}", f"{url}/{l['id']}") for l in meta["layers"][:6]]
+                continue
+        except Exception:  # noqa: BLE001
+            pass
+        todo.append((st, url))
+    for st, url in todo:
         try:
             meta = fp.get_json(url, {"f": "json"}, tries=2)
             fields = [f["name"] for f in meta.get("fields", [])]
