@@ -1,4 +1,10 @@
 {
+ "Autauga County": {
+  "count": 32938,
+  "fields": 33,
+  "url": "https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/Autauga_County_Parcels_26/FeatureServer/0",
+  "value_fields": []
+ },
  "Baldwin County": {
   "count": 48789,
   "fields": 65,
@@ -13,11 +19,287 @@
    "CLandValue"
   ]
  },
+ "Barbour County": {
+  "count": 25165,
+  "fields": 29,
+  "url": "https://maps.capturecama.com/arcgis/rest/services/Barbour/Barbour05202021/MapServer/146",
+  "value_fields": [
+   "LANDVALUET",
+   "REVALPRICE",
+   "REVALRATIO",
+   "SALEPRICE",
+   "SALEYEAR",
+   "TOTALVALUE",
+   "TAXDISTRIC"
+  ]
+ },
+ "Bibb County": {
+  "count": 68899,
+  "fields": 56,
+  "url": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG"
+  ]
+ },
+ "Blount County": {
+  "count": 67352,
+  "fields": 147,
+  "url": "https://services3.arcgis.com/NIOS5f3vobGvnGtD/arcgis/rest/services/BlountParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
+ "Butler County": {
+  "count": 167820,
+  "fields": 86,
+  "url": "https://gismaps.bceo.org/server/rest/services/ReadOnly/AccelaMobile/MapServer/3",
+  "value_fields": [
+   "YRBLT",
+   "CA31_YRBLT",
+   "LANDVAL",
+   "SALEDT",
+   "PRICE",
+   "SALETYPE",
+   "SALEVAL",
+   "VSALEDT",
+   "VPRICE",
+   "VSALETYPE",
+   "VSALEVAL",
+   "PRICERPERSQFT"
+  ]
+ },
+ "Calhoun County": {
+  "count": 1377,
+  "fields": 129,
+  "url": "https://services9.arcgis.com/yFGFONeiriTdq7Eq/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXDISTCOD",
+   "TAXDISTC_1",
+   "TAXDISTC_2",
+   "TAXDISTC_3",
+   "TAXDISTC_4",
+   "TAXDISTC_5",
+   "TAXDISTC_6",
+   "TAXDISTC_7",
+   "TAXDISTC_8",
+   "TAXDISTC_9",
+   "TAXDIST_10",
+   "TAXDIST_11"
+  ]
+ },
+ "Chambers County": {
+  "count": 38529,
+  "fields": 51,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Chambers/ChambersCADPublic/MapServer/0",
+  "value_fields": [
+   "ChambersCADWeb.DBO.TaxParcels.OBJECTID",
+   "ChambersCADWeb.DBO.TaxParcels.Name",
+   "ChambersCADWeb.DBO.TaxParcels.StatedArea",
+   "ChambersCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "ChambersCADWeb.DBO.TaxParcels.SHAPE",
+   "ChambersCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "Cherokee County": {
+  "count": 35782,
+  "fields": 35,
+  "url": "https://services5.arcgis.com/UmQCfTNQbyTzAV5N/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "SaleMonth",
+   "SaleYear",
+   "SalePrice",
+   "TaxCard"
+  ]
+ },
+ "Cleburne County": {
+  "count": 2149446,
+  "fields": 39,
+  "url": "https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6",
+  "value_fields": [
+   "assessvalue",
+   "impvalue",
+   "landvalue",
+   "totalvalue",
+   "taxcode",
+   "taxarea"
+  ]
+ },
+ "Coffee County": {
+  "count": 32297,
+  "fields": 165,
+  "url": "https://services5.arcgis.com/PCqaN0DanqMk18pL/arcgis/rest/services/PARCELS/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
+ "Colbert County": {
+  "count": 24179,
+  "fields": 81,
+  "url": "https://services1.arcgis.com/uujCiiEZAflDbdxE/arcgis/rest/services/Colbert_County_Parcels/FeatureServer/39",
+  "value_fields": [
+   "ASSD_VAL",
+   "TAX_YR",
+   "SALE_DT",
+   "SALE_PRICE",
+   "SALE_TYP_T",
+   "SALE_TYP",
+   "LAND_SQ_FT",
+   "GR_SQ_FT",
+   "BSMT_SQ_FT",
+   "YR_BLT"
+  ]
+ },
+ "Covington County": {
+  "count": 14694,
+  "fields": 41,
+  "url": "https://utility.arcgis.com/usrsvcs/servers/9dcc3ddfd0b7466cb9d3ba689e7e5c01/rest/services/Covington_County_Parcel_Data/FeatureServer/0",
+  "value_fields": [
+   "TAXAPN"
+  ]
+ },
+ "Dallas County": {
+  "count": 31820,
+  "fields": 6,
+  "url": "https://services2.arcgis.com/PsFb8xDKjNyDsxki/arcgis/rest/services/Dallas_County_Data_Public/FeatureServer/1",
+  "value_fields": [
+   "AssessedValue",
+   "TaxDistrictLevy"
+  ]
+ },
+ "DeKalb County": {
+  "count": 171175,
+  "fields": 54,
+  "url": "https://gis.atlantaga.gov/dpcd/rest/services/AdministrativeArea/TaxParcel/MapServer/0",
+  "value_fields": [
+   "LNDVALUE",
+   "TOT_APPR",
+   "IMPR_APPR",
+   "LANDASSESS",
+   "IMPRASSESS",
+   "LANDAPPR",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "TAXYEAR"
+  ]
+ },
  "Elmore County": {
   "count": 52831,
   "fields": 26,
   "url": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/OwnerParcel/FeatureServer/0",
   "value_fields": []
+ },
+ "Escambia County": {
+  "count": 9155,
+  "fields": 45,
+  "url": "https://services5.arcgis.com/XDpoW8lLscMx0xwE/arcgis/rest/services/ESCAMBIA_Coastal_Data/FeatureServer/1",
+  "value_fields": [
+   "ACTYRBLT",
+   "EFFYRBLT",
+   "TAXAUTHCD"
+  ]
+ },
+ "Etowah County": {
+  "count": 75757,
+  "fields": 57,
+  "url": "https://web3.kcsgis.com/kcsgis/rest/services/Etowah/Etowah_Public_ISV/MapServer/91",
+  "value_fields": [
+   "UserValue",
+   "TaxDist",
+   "TaxYearDue",
+   "TotalTaxDue",
+   "CImpValue",
+   "CLandValue",
+   "CurrentUseValue"
+  ]
+ },
+ "Fayette County": {
+  "count": 114517,
+  "fields": 21,
+  "url": "https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/Parcel/FeatureServer/0",
+  "value_fields": [
+   "TAX"
+  ]
+ },
+ "Franklin County": {
+  "count": 851396,
+  "fields": 120,
+  "url": "https://maps.columbus.gov/arcgis/rest/services/CityServices/KeyLayers/MapServer/3",
+  "value_fields": [
+   "SALEDATE",
+   "SALEPRICE",
+   "RESYRBLT",
+   "RESYRBLTEFF",
+   "LNDVALUEBASE",
+   "BLDVALUEBASE",
+   "TOTVALUEBASE",
+   "LNDVALUETIF",
+   "BLDVALUETIF",
+   "TOTVALUETIF",
+   "LNDVALUEEXP",
+   "BLDVALUEEXP"
+  ]
+ },
+ "Greene County": {
+  "count": 77955,
+  "fields": 78,
+  "url": "https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer/1",
+  "value_fields": [
+   "Tax_Year",
+   "Sale_Date",
+   "Sale_Price",
+   "Valid_Sale",
+   "Year_Built",
+   "Living_Area",
+   "Taxing_District",
+   "Taxpayer_Contact",
+   "Tax_Mailing_Address",
+   "Tax_Mailing_City_St_Zip",
+   "Appraised_Land",
+   "Appraised_Buildings"
+  ]
+ },
+ "Henry County": {
+  "count": 19833,
+  "fields": 36,
+  "url": "https://services.arcgis.com/osmyvTbXDC07yFxn/arcgis/rest/services/HenryParcels/FeatureServer/0",
+  "value_fields": [
+   "ASSESSEDVAL",
+   "TOTALTAX",
+   "SALEDATE",
+   "PURPRICE",
+   "MKTVALL100",
+   "LANDVAL100",
+   "MKTVALTOT100"
+  ]
  },
  "Houston County": {
   "count": 61769,
@@ -34,6 +316,36 @@
    "SalePrice"
   ]
  },
+ "Jefferson County": {
+  "count": 410205,
+  "fields": 68,
+  "url": "https://jccgis.jccal.org/server/rest/services/Basemap/Parcels/MapServer/0",
+  "value_fields": [
+   "TAX_TOWNSH",
+   "TotalMHValue",
+   "TAX_CODE",
+   "AssdValue"
+  ]
+ },
+ "Lamar County": {
+  "count": 34130,
+  "fields": 119,
+  "url": "https://services1.arcgis.com/nelKfx0uyTKT0d0C/arcgis/rest/services/Lamar_County_Parcels/FeatureServer/1",
+  "value_fields": [
+   "Taxinfo",
+   "SaleVerificationCode",
+   "TaxDistrict4",
+   "DRAINAGE_PRICE_CODE001",
+   "DRAINAGE_PRICE_CODE002",
+   "DRAINAGE_PRICE_CODE003",
+   "OLD_TAX_DISTRICT",
+   "CultValue1",
+   "CultValue2",
+   "UncultValue1",
+   "UncultValue2",
+   "ImpValue1"
+  ]
+ },
  "Lauderdale County": {
   "count": 163206,
   "fields": 6,
@@ -46,6 +358,18 @@
   "url": "https://services7.arcgis.com/y6YW10u0XkJDr4YY/arcgis/rest/services/Parcels_North_Alabama/FeatureServer/3",
   "value_fields": []
  },
+ "Lee County": {
+  "count": 565438,
+  "fields": 127,
+  "url": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/ParcelAddress/MapServer/0",
+  "value_fields": [
+   "TAXINGDIST",
+   "TAXDISTDES",
+   "ASSESSED",
+   "TAXABLE",
+   "STATEDAREA_SQFT"
+  ]
+ },
  "Limestone County": {
   "count": 1562,
   "fields": 37,
@@ -57,11 +381,72 @@
    "TotalValue"
   ]
  },
+ "Lowndes County": {
+  "count": 66316,
+  "fields": 290,
+  "url": "https://www.valorgis.com/arcgis/rest/services/Valor/Parcels/MapServer/0",
+  "value_fields": [
+   "RETURN_VAL",
+   "ASSESS_RSN",
+   "VAL_CHG",
+   "PREV_VAL",
+   "CURR_VAL",
+   "VALCHGDATE",
+   "TAXDISTRIC",
+   "ORIGHOMVAL",
+   "CURRHOMVAL",
+   "APPRAISER",
+   "OVRIDEVAL",
+   "A_VALUE"
+  ]
+ },
+ "Macon County": {
+  "count": 57096,
+  "fields": 91,
+  "url": "https://services1.arcgis.com/a3k0qIja5SolIRYR/arcgis/rest/services/Parcels2021/FeatureServer/1",
+  "value_fields": [
+   "VALIDATION",
+   "TaxCode"
+  ]
+ },
  "Madison County": {
   "count": 163206,
   "fields": 6,
   "url": "https://services7.arcgis.com/y6YW10u0XkJDr4YY/arcgis/rest/services/Parcels_North_Alabama/FeatureServer/3",
   "value_fields": []
+ },
+ "Marion County": {
+  "count": 291924,
+  "fields": 89,
+  "url": "https://gis.ocalafl.org/arcgis/rest/services/Public/Parcels/FeatureServer/0",
+  "value_fields": [
+   "yrblt1",
+   "assd_val",
+   "tot_val",
+   "tot_tax_va",
+   "tot_taxes",
+   "cl_val",
+   "lavalue"
+  ]
+ },
+ "Marshall County": {
+  "count": 18735,
+  "fields": 91,
+  "url": "https://services5.arcgis.com/PCqaN0DanqMk18pL/arcgis/rest/services/Marshall_County_GDB_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
  },
  "Mobile County": {
   "count": 213790,
@@ -69,6 +454,40 @@
   "url": "https://services5.arcgis.com/iTkvnIp1V0G8Aliu/arcgis/rest/services/MCHD_Environmental_Health_Public_Service_Map/FeatureServer/1",
   "value_fields": [
    "Sqft"
+  ]
+ },
+ "Monroe County": {
+  "count": 64282,
+  "fields": 56,
+  "url": "https://services1.arcgis.com/nYfGJ9xFTKW6VPqW/arcgis/rest/services/Monroe_County_Survey_Utility/FeatureServer/6",
+  "value_fields": [
+   "TAX_10",
+   "Sales",
+   "Calc_Sq_Ft",
+   "Latest_Sale_Price",
+   "Latest_Sale_Date",
+   "landvalue",
+   "improvval",
+   "TotalValue",
+   "assess_year",
+   "TaxDistrictNum",
+   "LowTaxInfo"
+  ]
+ },
+ "Montgomery County": {
+  "count": 310164,
+  "fields": 122,
+  "url": "https://services1.arcgis.com/kOChldNuKsox8qZD/arcgis/rest/services/Montgomery_County_Parcels/FeatureServer/6",
+  "value_fields": [
+   "TAXPIN",
+   "TOTAL_APPR",
+   "OBYVAL",
+   "EST_CO_TAX",
+   "SALE_DATE",
+   "STATE_TAX_",
+   "YEAR_BUILT",
+   "ASSESSMENT",
+   "SALE_DATE_"
   ]
  },
  "Morgan County": {
@@ -85,6 +504,79 @@
    "CLandValue"
   ]
  },
+ "Perry County": {
+  "count": 30496,
+  "fields": 29,
+  "url": "https://services7.arcgis.com/xdw4bqNcVlUgWjU8/ArcGIS/rest/services/PCEOParcels/FeatureServer/0",
+  "value_fields": [
+   "Acres_Tax_"
+  ]
+ },
+ "Pike County": {
+  "count": 62813,
+  "fields": 30,
+  "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1",
+  "value_fields": [
+   "TaxMapURL"
+  ]
+ },
+ "Randolph County": {
+  "count": 81298,
+  "fields": 37,
+  "url": "https://gis.randolphcountync.gov/arcgis/rest/services/ParcelBasemap/MapServer/5",
+  "value_fields": [
+   "TAX_ACRES",
+   "TAX_ACRIND",
+   "DEF_VALUE",
+   "LAND_VALUE",
+   "BLDG_VALUE",
+   "TOT_REAL_VALUE",
+   "TAXABLE_FROM",
+   "TAXABLE_TO",
+   "TAXABLE_STATUS"
+  ]
+ },
+ "Shelby County": {
+  "count": 31801,
+  "fields": 57,
+  "url": "https://services6.arcgis.com/fzPZZJiNVtryYcsC/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "Tax_Year",
+   "Valid_Sale",
+   "Appraised_Land_100",
+   "Appraised_Improvement_100",
+   "Appraised_Total_100",
+   "Taxable_Land_100",
+   "Taxable_Improvement_100",
+   "Taxable_Total_100",
+   "Current_Tax",
+   "Prior_Tax",
+   "Taxpayer_Contact_Name",
+   "Taxpayer_Contact_Address"
+  ]
+ },
+ "St. Clair County": {
+  "count": 2047,
+  "fields": 24,
+  "url": "https://services5.arcgis.com/NhRCDiozXxukD769/arcgis/rest/services/St_Clair_County_Parcels_view/FeatureServer/1",
+  "value_fields": [
+   "landval",
+   "bldgval"
+  ]
+ },
+ "Sumter County": {
+  "count": 61723,
+  "fields": 26,
+  "url": "https://gis.sumter-sc.com/server/rest/services/BaseMaps/Sumter_City_County/MapServer/7",
+  "value_fields": [
+   "assessed_value_land",
+   "assessed_value_building",
+   "market_value_land",
+   "market_value_sfyi",
+   "market_value_building",
+   "market_value_total"
+  ]
+ },
  "Talladega County": {
   "count": 5889,
   "fields": 17,
@@ -92,6 +584,50 @@
   "value_fields": [
    "TaxDist",
    "LastSaleDa"
+  ]
+ },
+ "Tuscaloosa County": {
+  "count": 111377,
+  "fields": 34,
+  "url": "https://services2.arcgis.com/3u10F1chkeawsUZY/arcgis/rest/services/ParcelShapeFiles/FeatureServer/0",
+  "value_fields": [
+   "appraised",
+   "TaxClass"
+  ]
+ },
+ "Washington County": {
+  "count": 118461,
+  "fields": 75,
+  "url": "https://services1.arcgis.com/3fjYPqJf7qalQMlb/arcgis/rest/services/TaxParcel/FeatureServer/0",
+  "value_fields": [
+   "TAX_NAME",
+   "TAX_ADD_L1",
+   "TAX_ADD_L2",
+   "TAX_ADD_L3",
+   "TAX_CAPAC",
+   "TOTAL_TAX",
+   "TAX_EXEMPT",
+   "FIN_SQ_FT",
+   "GARAGESQFT",
+   "YEAR_BUILT",
+   "SALE_DATE",
+   "SALE_VALUE"
+  ]
+ },
+ "Winston County": {
+  "count": 16757,
+  "fields": 51,
+  "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Winston_Service/FeatureServer/9",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
   ]
  }
 }

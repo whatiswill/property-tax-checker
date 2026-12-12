@@ -1,0 +1,1234 @@
+{
+ "Adams County": {
+  "count": 39592,
+  "fields": 48,
+  "url": "https://services5.arcgis.com/cmcEK45KcVMmaCd7/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "IVALUE",
+   "LVALUE",
+   "TVALUE",
+   "TOTTAX",
+   "TAXAC",
+   "TAX_YEAR"
+  ]
+ },
+ "Boone County": {
+  "count": 65346,
+  "fields": 61,
+  "url": "https://services1.arcgis.com/GkTTq9BaSPUnctWP/arcgis/rest/services/BC_Parcels2020/FeatureServer/0",
+  "value_fields": [
+   "ASSESS_VAL",
+   "IMP_VAL",
+   "LAND_VAL",
+   "TOTAL_VAL",
+   "ASSESS_DAT"
+  ]
+ },
+ "Brown County": {
+  "count": 37808,
+  "fields": 91,
+  "url": "https://services7.arcgis.com/qWymSnMRrQR7OiJ3/arcgis/rest/services/AGO_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Tax_Year",
+   "Valid_Sale",
+   "Appraised_Land_100",
+   "Appraised_Improvement_100",
+   "Appraised_Total_100",
+   "Taxable_Land_100",
+   "Taxable_Improvement_100",
+   "Taxable_Total_100",
+   "Current_Tax",
+   "Prior_Tax",
+   "Taxpayer_Contact_Name",
+   "Taxpayer_Contact_Address"
+  ]
+ },
+ "Bureau County": {
+  "count": 27950,
+  "fields": 41,
+  "url": "https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/BureauParcels_polygons/FeatureServer/29",
+  "value_fields": [
+   "TaxCode",
+   "Sale_Price",
+   "Tax_Code",
+   "Taxable_Value",
+   "Tax_District"
+  ]
+ },
+ "Calhoun County": {
+  "count": 1377,
+  "fields": 129,
+  "url": "https://services9.arcgis.com/yFGFONeiriTdq7Eq/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXDISTCOD",
+   "TAXDISTC_1",
+   "TAXDISTC_2",
+   "TAXDISTC_3",
+   "TAXDISTC_4",
+   "TAXDISTC_5",
+   "TAXDISTC_6",
+   "TAXDISTC_7",
+   "TAXDISTC_8",
+   "TAXDISTC_9",
+   "TAXDIST_10",
+   "TAXDIST_11"
+  ]
+ },
+ "Carroll County": {
+  "count": 28690,
+  "fields": 57,
+  "url": "https://services8.arcgis.com/dZSJY7MSQPhysZUz/arcgis/rest/services/Carroll_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Tax_Year",
+   "Valid_Sale",
+   "Appraised_Land_100",
+   "Appraised_Improvement_100",
+   "Appraised_Total_100",
+   "Taxable_Land_100",
+   "Taxable_Improvement_100",
+   "Taxable_Total_100",
+   "Current_Tax",
+   "Prior_Tax",
+   "Taxpayer_Contact_Name",
+   "Taxpayer_Contact_Address"
+  ]
+ },
+ "Cass County": {
+  "count": 20484,
+  "fields": 103,
+  "url": "https://services3.arcgis.com/oIhWXTph9P1clNT3/arcgis/rest/services/Tax_Parcel/FeatureServer/0",
+  "value_fields": [
+   "PropertyValue",
+   "LandValue",
+   "BuildingValue",
+   "ImprovementValue",
+   "AgLandValue",
+   "TaxingDistrict",
+   "SaleDate",
+   "SaleAmount",
+   "StateTaxabilityCode",
+   "AppraisalID",
+   "AssessmentImage",
+   "LandValue2023"
+  ]
+ },
+ "Champaign County": {
+  "count": 26582,
+  "fields": 19,
+  "url": "https://services5.arcgis.com/HBIN2hfRscrws7eM/arcgis/rest/services/TaxParcel/FeatureServer/0",
+  "value_fields": []
+ },
+ "Clark County": {
+  "count": 841417,
+  "fields": 138,
+  "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/CC_PARCELS_SHP/FeatureServer/1",
+  "value_fields": [
+   "TAXDIST_SP",
+   "TAXDIST",
+   "SALEPRICE",
+   "SALETYPE",
+   "SALEDATE",
+   "LANDVAL1",
+   "LANDVAL2",
+   "IMPVAL",
+   "PRVAL1",
+   "PRVAL2",
+   "PRVAL3",
+   "EXMPVAL"
+  ]
+ },
+ "Clinton County": {
+  "count": 38414,
+  "fields": 13,
+  "url": "https://services3.arcgis.com/33FPYaVQYNa7sFJ5/arcgis/rest/services/Parcels_ClintonWeb1_view/FeatureServer/0",
+  "value_fields": [
+   "TaxID"
+  ]
+ },
+ "Cook County": {
+  "count": 12682,
+  "fields": 94,
+  "url": "https://services.arcgis.com/L3KwVADPEG6iD24f/arcgis/rest/services/Tax_Parcel_Layer_(Current)/FeatureServer/0",
+  "value_fields": [
+   "TAX_NAME",
+   "TAX_ADD_L1",
+   "TAX_ADD_L2",
+   "TAX_ADD_L3",
+   "TAX_ADD_L4",
+   "TAX_YEAR",
+   "TAX_CAPAC",
+   "TOTAL_TAX",
+   "TAX_EXEMPT",
+   "FIN_SQ_FT",
+   "GARAGESQFT",
+   "YEAR_BUILT"
+  ]
+ },
+ "Crawford County": {
+  "count": 59841,
+  "fields": 78,
+  "url": "https://services1.arcgis.com/CcJI8wbz22fo71LO/arcgis/rest/services/CivQuest_Core/FeatureServer/1",
+  "value_fields": [
+   "PRC_TTL_ASSESS_BLDG",
+   "PRC_TTL_ASSESS_IMPROVEMENTS",
+   "PRC_TTL_ASSESS_LND",
+   "PRC_TTL_ASSESS_OB",
+   "PRC_VALUE",
+   "PRC_TTL_MRKT_ASSESS",
+   "PRC_TTL_ASSESS",
+   "SLH_SALE_DATE",
+   "SLH_PRICE"
+  ]
+ },
+ "Cumberland County": {
+  "count": 140853,
+  "fields": 92,
+  "url": "https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0",
+  "value_fields": [
+   "TOTAL_PROP_VALUE",
+   "TOTAL_LAND_VALUE_ASSESSED",
+   "TOTAL_BLDG_VALUE_ASSESSED",
+   "LAND_USE_VALUE",
+   "USE_VALUE_DEFERRED",
+   "HISTORIC_VALUE_DEFERRED",
+   "TOTAL_DEFERRED_VALUE",
+   "COST_TOTAL_VALUE",
+   "INCOME_TOTAL_VALUE",
+   "SALES_COMP_TOTAL_VALUE",
+   "VALUE_APPROACH",
+   "PKG_SALE_DATE"
+  ]
+ },
+ "DeKalb County": {
+  "count": 171175,
+  "fields": 54,
+  "url": "https://gis.atlantaga.gov/dpcd/rest/services/AdministrativeArea/TaxParcel/MapServer/0",
+  "value_fields": [
+   "LNDVALUE",
+   "TOT_APPR",
+   "IMPR_APPR",
+   "LANDASSESS",
+   "IMPRASSESS",
+   "LANDAPPR",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "TAXYEAR"
+  ]
+ },
+ "Douglas County": {
+  "count": 71321,
+  "fields": 38,
+  "url": "https://services6.arcgis.com/nxEeSkbuddqUS9zv/arcgis/rest/services/DouglasCountyORData/FeatureServer/7",
+  "value_fields": [
+   "TAXID",
+   "ASSD_VALUE",
+   "LAND_MKT_VALUE",
+   "MARKET_VALUE",
+   "IMPRV_VALUE",
+   "SaleDate"
+  ]
+ },
+ "DuPage County": {
+  "count": 338544,
+  "fields": 92,
+  "url": "https://services.arcgis.com/neJvtQ4PXvnQ86MJ/arcgis/rest/services/AssessmentParcels2022_RealEstateFile2022/FeatureServer/3",
+  "value_fields": [
+   "TAXCODE",
+   "BILLVALUE",
+   "TAXRATE",
+   "TAXAMOUNT"
+  ]
+ },
+ "Edwards County": {
+  "count": 7574,
+  "fields": 63,
+  "url": "https://services5.arcgis.com/anr3PwUmzQdlCbyr/arcgis/rest/services/PARCELS/FeatureServer/0",
+  "value_fields": [
+   "tax_code",
+   "tax_status",
+   "date_of_sale",
+   "assessed_last",
+   "tax_billed"
+  ]
+ },
+ "Effingham County": {
+  "count": 23731,
+  "fields": 67,
+  "url": "https://services5.arcgis.com/4aeqJB5xSs86LgEv/arcgis/rest/services/parcels/FeatureServer/0",
+  "value_fields": [
+   "PinAssesso",
+   "TaxStatus",
+   "TaxCode",
+   "TaxBilled",
+   "TaxBillAdd",
+   "LastTaxedA",
+   "DateOfSale",
+   "SaleType",
+   "ValidSale",
+   "YearBuilt"
+  ]
+ },
+ "Fayette County": {
+  "count": 114517,
+  "fields": 21,
+  "url": "https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/Parcel/FeatureServer/0",
+  "value_fields": [
+   "TAX"
+  ]
+ },
+ "Ford County": {
+  "count": 32689,
+  "fields": 15,
+  "url": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/FOCO_Parcel_Mosaic/FeatureServer/0",
+  "value_fields": []
+ },
+ "Franklin County": {
+  "count": 851396,
+  "fields": 120,
+  "url": "https://maps.columbus.gov/arcgis/rest/services/CityServices/KeyLayers/MapServer/3",
+  "value_fields": [
+   "SALEDATE",
+   "SALEPRICE",
+   "RESYRBLT",
+   "RESYRBLTEFF",
+   "LNDVALUEBASE",
+   "BLDVALUEBASE",
+   "TOTVALUEBASE",
+   "LNDVALUETIF",
+   "BLDVALUETIF",
+   "TOTVALUETIF",
+   "LNDVALUEEXP",
+   "BLDVALUEEXP"
+  ]
+ },
+ "Fulton County": {
+  "count": 171175,
+  "fields": 54,
+  "url": "https://gis.atlantaga.gov/dpcd/rest/services/AdministrativeArea/TaxParcel/MapServer/0",
+  "value_fields": [
+   "LNDVALUE",
+   "TOT_APPR",
+   "IMPR_APPR",
+   "LANDASSESS",
+   "IMPRASSESS",
+   "LANDAPPR",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "TAXYEAR"
+  ]
+ },
+ "Gallatin County": {
+  "count": 38498,
+  "fields": 20,
+  "url": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/Gallatin_County_Parcels_WFL1/FeatureServer/19",
+  "value_fields": [
+   "Assessment",
+   "Assessment_1",
+   "YearBuiltData",
+   "Assessment_12",
+   "YearBuiltData_1",
+   "YearBuiltAge"
+  ]
+ },
+ "Greene County": {
+  "count": 77955,
+  "fields": 78,
+  "url": "https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer/1",
+  "value_fields": [
+   "Tax_Year",
+   "Sale_Date",
+   "Sale_Price",
+   "Valid_Sale",
+   "Year_Built",
+   "Living_Area",
+   "Taxing_District",
+   "Taxpayer_Contact",
+   "Tax_Mailing_Address",
+   "Tax_Mailing_City_St_Zip",
+   "Appraised_Land",
+   "Appraised_Buildings"
+  ]
+ },
+ "Grundy County": {
+  "count": 27032,
+  "fields": 22,
+  "url": "https://maps.grundyco.org/arcgis/rest/services/CountyWebsiteMaps/CountyParcelsBaseLayer_SPIE/MapServer/0",
+  "value_fields": [
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.VPTaxCode",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.TaxRecordCardURL"
+  ]
+ },
+ "Hamilton County": {
+  "count": 86178,
+  "fields": 96,
+  "url": "https://pwgis.chattanooga.gov/arcgis/rest/services/Misc/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAX_MAP_NO",
+   "LANDVALUE",
+   "BUILDVALUE",
+   "YardItemsValue",
+   "APPVALUE",
+   "ASSVALUE",
+   "TAXRLFCODE",
+   "BCKTAXYRS",
+   "SALE1DATE",
+   "SALE1CONSD",
+   "SALE1BOOK",
+   "SALE1PAGE"
+  ]
+ },
+ "Hancock County": {
+  "count": 21182,
+  "fields": 70,
+  "url": "https://services6.arcgis.com/BN5dINZZvv0oeIev/arcgis/rest/services/Hancock_Parcel/FeatureServer/54",
+  "value_fields": [
+   "VALIDATIONSTATUS",
+   "tax_code",
+   "tax_status",
+   "date_of_sale",
+   "assessed_last",
+   "tax_billed"
+  ]
+ },
+ "Hardin County": {
+  "count": 48129,
+  "fields": 36,
+  "url": "https://services1.arcgis.com/fYwcHOBzInDTQxh0/arcgis/rest/services/Hardin_Parcels_08_11_22/FeatureServer/0",
+  "value_fields": [
+   "TAX_DIST"
+  ]
+ },
+ "Henderson County": {
+  "count": 71608,
+  "fields": 91,
+  "url": "https://gisweb.hendersoncountync.gov/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TOTAL_LAND_VALUE_ASSESSED",
+   "TOTAL_BLDG_VALUE_ASSESSED",
+   "LAND_USE_VALUE",
+   "USE_VALUE_DEFERRED",
+   "HISTORIC_VALUE_DEFERRED",
+   "TOTAL_DEFERRED_VALUE",
+   "TOTAL_PROP_VALUE",
+   "COST_TOTAL_VALUE",
+   "INCOME_TOTAL_VALUE",
+   "VALUE_APPROACH",
+   "PKG_SALE_DATE",
+   "PKG_SALE_PRICE"
+  ]
+ },
+ "Henry County": {
+  "count": 19833,
+  "fields": 36,
+  "url": "https://services.arcgis.com/osmyvTbXDC07yFxn/arcgis/rest/services/HenryParcels/FeatureServer/0",
+  "value_fields": [
+   "ASSESSEDVAL",
+   "TOTALTAX",
+   "SALEDATE",
+   "PURPRICE",
+   "MKTVALL100",
+   "LANDVAL100",
+   "MKTVALTOT100"
+  ]
+ },
+ "Iroquois County": {
+  "count": 28198,
+  "fields": 43,
+  "url": "https://services6.arcgis.com/6FZQl5a5SiSFMv8P/ArcGIS/rest/services/Parcels_REACH/FeatureServer/0",
+  "value_fields": [
+   "date_of_sale",
+   "assessed_last",
+   "tax_billed",
+   "tax_code",
+   "current_assessment_year",
+   "current_assess_category",
+   "date_last_sale",
+   "gross_sale_price",
+   "net_sale_price",
+   "taxbill_addr1",
+   "taxbill_addr2",
+   "taxbill_csz"
+  ]
+ },
+ "Jackson County": {
+  "count": 41462,
+  "fields": 31,
+  "url": "https://gis.jacksonnc.org/jcgis/rest/services/Tax_Admin/Parcels_Cached/FeatureServer/2",
+  "value_fields": [
+   "SaleDate",
+   "SalePrice",
+   "TotBldgValue",
+   "TotLandValue",
+   "TaxableValue",
+   "SaleDate_UTC",
+   "AssessedAcres"
+  ]
+ },
+ "Jasper County": {
+  "count": 20257,
+  "fields": 41,
+  "url": "https://services6.arcgis.com/UXJOITFCLbn0Ibm0/arcgis/rest/services/Jasper_County_Parcels_View/FeatureServer/2",
+  "value_fields": [
+   "TaxPIN",
+   "TotMarketAppr",
+   "TotMarketAcres",
+   "TotMarketBldgs",
+   "TotMarketLots",
+   "YearBuilt"
+  ]
+ },
+ "Jefferson County": {
+  "count": 410205,
+  "fields": 68,
+  "url": "https://jccgis.jccal.org/server/rest/services/Basemap/Parcels/MapServer/0",
+  "value_fields": [
+   "TAX_TOWNSH",
+   "TotalMHValue",
+   "TAX_CODE",
+   "AssdValue"
+  ]
+ },
+ "Johnson County": {
+  "count": 7968,
+  "fields": 107,
+  "url": "https://services7.arcgis.com/buaX4zIazMan3Lm0/arcgis/rest/services/Johnson_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "LAND_SQFT",
+   "LAND_MKT_VALUE",
+   "COMMON_LAND_VAL",
+   "PROD_LAND_VAL",
+   "LAND_ASSESSED_VALUE",
+   "YEAR_BUILT",
+   "BUILDING_VALUE",
+   "EXTRA_FEATURE_VALUE",
+   "TOTAL_BUILDING_VALUE",
+   "NEW_CON_VALUE",
+   "MKT_VAL",
+   "APPRAISED_VAL"
+  ]
+ },
+ "Kane County": {
+  "count": 29136,
+  "fields": 29,
+  "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Kane_LIR/FeatureServer/0",
+  "value_fields": [
+   "ASSESSOR_SRC",
+   "TAXEXEMPT_TYPE",
+   "TAX_DISTRICT",
+   "TOTAL_MKT_VALUE",
+   "LAND_MKT_VALUE",
+   "BLDG_SQFT",
+   "BLDG_SQFT_INFO"
+  ]
+ },
+ "Kankakee County": {
+  "count": 54929,
+  "fields": 64,
+  "url": "https://k3gis.net/arcgis/rest/services/Cadastral/Tax_Parcels_and_Subdivisions_2025/MapServer/0",
+  "value_fields": [
+   "tax_status",
+   "assessed_last",
+   "tax_billed",
+   "tax_code",
+   "sale_date"
+  ]
+ },
+ "Kendall County": {
+  "count": 59273,
+  "fields": 35,
+  "url": "https://maps.co.kendall.il.us/server/rest/services/Hosted/Current_Cadastral_Features/FeatureServer/1",
+  "value_fields": [
+   "tax_code",
+   "tax_status",
+   "total_assessed",
+   "tax_billed"
+  ]
+ },
+ "LaSalle County": {
+  "count": 72300,
+  "fields": 25,
+  "url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/0",
+  "value_fields": [
+   "TAXCODE",
+   "TAXNAME",
+   "TaxADDRESS1",
+   "TaxADDRESS2",
+   "TaxCITY",
+   "TaxSTATE",
+   "TaxZIP",
+   "ASSESSYEAR",
+   "SALEDATE",
+   "SALEPRICE",
+   "SALETYPE",
+   "SALEYEAR"
+  ]
+ },
+ "Lake County": {
+  "count": 399130,
+  "fields": 58,
+  "url": "https://apps.saltlakecounty.gov/slcogis/rest/services/Land/MapServer/1",
+  "value_fields": [
+   "tax_dist",
+   "tax_class1",
+   "tax_class2",
+   "tax_class3",
+   "nbhrd_low_sale",
+   "nbhrd_high_sale",
+   "nbhrd_av_sale",
+   "new_growth_value",
+   "tax_rate",
+   "tax_year",
+   "total_assessed",
+   "taxable_value"
+  ]
+ },
+ "Lawrence County": {
+  "count": 26039,
+  "fields": 167,
+  "url": "https://services9.arcgis.com/5SWQTB2G8AH9RQYE/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "MARKETAREA",
+   "YRBLT",
+   "EFFYRBLT",
+   "LANDVAL",
+   "LANDUSEVAL",
+   "OBYVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "SALEDATE",
+   "SALEYEAR",
+   "PRICE"
+  ]
+ },
+ "Lee County": {
+  "count": 565438,
+  "fields": 127,
+  "url": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/ParcelAddress/MapServer/0",
+  "value_fields": [
+   "TAXINGDIST",
+   "TAXDISTDES",
+   "ASSESSED",
+   "TAXABLE",
+   "STATEDAREA_SQFT"
+  ]
+ },
+ "Livingston County": {
+  "count": 12944,
+  "fields": 44,
+  "url": "https://services2.arcgis.com/PrYwGqAi1wKjoFb1/arcgis/rest/services/Livingston_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "PRE_VAL",
+   "ASSESS_VAL",
+   "TAXABL_VAL",
+   "EQ_VAL",
+   "TENT_VAL"
+  ]
+ },
+ "Logan County": {
+  "count": 37274,
+  "fields": 59,
+  "url": "https://services7.arcgis.com/GDh5B8c0QIrErtao/arcgis/rest/services/Logan_County_Parcels/FeatureServer/60",
+  "value_fields": [
+   "Tax_Year",
+   "Valid_Sale",
+   "Appraised",
+   "Appraise_1",
+   "Appraise_2",
+   "Taxable_La",
+   "Taxable_Im",
+   "Taxable_To",
+   "Prior_Tax",
+   "Taxpayer_C",
+   "Taxpayer_1",
+   "Taxpayer_2"
+  ]
+ },
+ "Macon County": {
+  "count": 57096,
+  "fields": 91,
+  "url": "https://services1.arcgis.com/a3k0qIja5SolIRYR/ArcGIS/rest/services/Parcels2021/FeatureServer/1",
+  "value_fields": [
+   "VALIDATION",
+   "TaxCode"
+  ]
+ },
+ "Madison County": {
+  "count": 26071,
+  "fields": 106,
+  "url": "https://services8.arcgis.com/HCOT30BFUWvevW8A/arcgis/rest/services/Parcels_Engineer/FeatureServer/13",
+  "value_fields": [
+   "TAXPIN",
+   "TAXPIN_1",
+   "Tax_Year",
+   "Taxpayer_C",
+   "Taxpayer_1",
+   "Taxpayer_2",
+   "Taxpayer_3",
+   "Taxpayer_4",
+   "Taxpayer_5",
+   "Tax_Year_1"
+  ]
+ },
+ "Marion County": {
+  "count": 291924,
+  "fields": 89,
+  "url": "https://gis.ocalafl.org/arcgis/rest/services/Public/Parcels/FeatureServer/0",
+  "value_fields": [
+   "yrblt1",
+   "assd_val",
+   "tot_val",
+   "tot_tax_va",
+   "tot_taxes",
+   "cl_val",
+   "lavalue"
+  ]
+ },
+ "Marshall County": {
+  "count": 18735,
+  "fields": 91,
+  "url": "https://services5.arcgis.com/PCqaN0DanqMk18pL/arcgis/rest/services/Marshall_County_GDB_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAXYR_NUM",
+   "MARKETAREA",
+   "LANDMKTVAL",
+   "LANDUSEVAL",
+   "IMPVAL",
+   "APPRAISAL",
+   "USEVALUE",
+   "ASSESSMENT",
+   "SALEDATE",
+   "PRICE",
+   "YRBLT"
+  ]
+ },
+ "Mason County": {
+  "count": 60278,
+  "fields": 48,
+  "url": "https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Mason_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Taxlot",
+   "MARKET_VAL",
+   "ASSESS_VAL",
+   "MARKET_LV",
+   "MARKET_BV",
+   "ASSESS_LV",
+   "ASSESS_BV",
+   "TAX_VALUE"
+  ]
+ },
+ "McDonough County": {
+  "count": 18355,
+  "fields": 85,
+  "url": "https://gis.wiu.edu/arcgis/rest/services/mcdonough_highway/MapServer/21",
+  "value_fields": [
+   "tax_code",
+   "tax_status",
+   "date_of_sale",
+   "assessed_last",
+   "tax_billed"
+  ]
+ },
+ "McHenry County": {
+  "count": 150506,
+  "fields": 53,
+  "url": "https://services1.arcgis.com/6iYC5AXXYapRVNzl/arcgis/rest/services/McHenry_County_TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "TaxCode",
+   "TaxStatus"
+  ]
+ },
+ "McLean County": {
+  "count": 9834,
+  "fields": 27,
+  "url": "https://services1.arcgis.com/BJrdGkaoNV5kaUCP/arcgis/rest/services/Sales_Ratio_Parcels/FeatureServer/14",
+  "value_fields": [
+   "sale_amount",
+   "py_sales_ratio",
+   "current_sales_ratio",
+   "sale_notes",
+   "sale_date",
+   "sale_year",
+   "sale_type",
+   "valid_sale"
+  ]
+ },
+ "Menard County": {
+  "count": 5710,
+  "fields": 53,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Menard/MenardCADPublic/MapServer/0",
+  "value_fields": [
+   "MenardCADWeb.DBO.TaxParcels.OBJECTID",
+   "MenardCADWeb.DBO.TaxParcels.Name",
+   "MenardCADWeb.DBO.TaxParcels.StatedArea",
+   "MenardCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "MenardCADWeb.DBO.TaxParcels.SHAPE",
+   "MenardCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "Mercer County": {
+  "count": 14012,
+  "fields": 57,
+  "url": "https://services1.arcgis.com/p5CKEkDVdYePfy0g/arcgis/rest/services/Parcel/FeatureServer/39",
+  "value_fields": [
+   "tax_code",
+   "tax_status",
+   "date_of_sale",
+   "assessed_last",
+   "tax_billed"
+  ]
+ },
+ "Monroe County": {
+  "count": 64282,
+  "fields": 56,
+  "url": "https://services1.arcgis.com/nYfGJ9xFTKW6VPqW/arcgis/rest/services/Monroe_County_Survey_Utility/FeatureServer/6",
+  "value_fields": [
+   "TAX_10",
+   "Sales",
+   "Calc_Sq_Ft",
+   "Latest_Sale_Price",
+   "Latest_Sale_Date",
+   "landvalue",
+   "improvval",
+   "TotalValue",
+   "assess_year",
+   "TaxDistrictNum",
+   "LowTaxInfo"
+  ]
+ },
+ "Montgomery County": {
+  "count": 310164,
+  "fields": 122,
+  "url": "https://services1.arcgis.com/kOChldNuKsox8qZD/arcgis/rest/services/Montgomery_County_Parcels/FeatureServer/6",
+  "value_fields": [
+   "TAXPIN",
+   "TOTAL_APPR",
+   "OBYVAL",
+   "EST_CO_TAX",
+   "SALE_DATE",
+   "STATE_TAX_",
+   "YEAR_BUILT",
+   "ASSESSMENT",
+   "SALE_DATE_"
+  ]
+ },
+ "Morgan County": {
+  "count": 8319,
+  "fields": 56,
+  "url": "https://services5.arcgis.com/9zdKz4c9IFXMrlCe/arcgis/rest/services/ParcelService/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRC",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRC"
+  ]
+ },
+ "Peoria County": {
+  "count": 90350,
+  "fields": 59,
+  "url": "https://services.arcgis.com/iPiPjILCMYxPZWTc/arcgis/rest/services/Tax_Parcels/FeatureServer/5",
+  "value_fields": [
+   "TAX_",
+   "year_built",
+   "eff_year_built",
+   "total_living_area",
+   "main_living_area",
+   "land_lot_value",
+   "improvements_value",
+   "total_assessed_value",
+   "ValPerSqft",
+   "non_farm_assessed_value",
+   "farm_building_value",
+   "farm_lot_value"
+  ]
+ },
+ "Perry County": {
+  "count": 30496,
+  "fields": 29,
+  "url": "https://services7.arcgis.com/xdw4bqNcVlUgWjU8/ArcGIS/rest/services/PCEOParcels/FeatureServer/0",
+  "value_fields": [
+   "Acres_Tax_"
+  ]
+ },
+ "Piatt County": {
+  "count": 4501,
+  "fields": 85,
+  "url": "https://services9.arcgis.com/OjHfU34Et3kVRT5y/arcgis/rest/services/IL_Piatt_County_Parcels_gdb/FeatureServer/0",
+  "value_fields": [
+   "SALE_PRICE",
+   "BLDG_SQFT",
+   "MKT_VAL_LA",
+   "MKT_VAL_BL",
+   "MKT_VAL_TO",
+   "YEAR_BUILT"
+  ]
+ },
+ "Pike County": {
+  "count": 62813,
+  "fields": 30,
+  "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1",
+  "value_fields": [
+   "TaxMapURL"
+  ]
+ },
+ "Pope County": {
+  "count": 32352,
+  "fields": 41,
+  "url": "https://services1.arcgis.com/g2qMSCNar9dcOtYq/arcgis/rest/services/Pope_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "ASSESSVALU",
+   "IMPVALUE",
+   "LANDVALUE",
+   "TOTALVALUE",
+   "TAXCODE",
+   "TAXAREA"
+  ]
+ },
+ "Randolph County": {
+  "count": 81298,
+  "fields": 37,
+  "url": "https://gis.randolphcountync.gov/arcgis/rest/services/ParcelBasemap/MapServer/5",
+  "value_fields": [
+   "TAX_ACRES",
+   "TAX_ACRIND",
+   "DEF_VALUE",
+   "LAND_VALUE",
+   "BLDG_VALUE",
+   "TOT_REAL_VALUE",
+   "TAXABLE_FROM",
+   "TAXABLE_TO",
+   "TAXABLE_STATUS"
+  ]
+ },
+ "Richland County": {
+  "count": 17502,
+  "fields": 146,
+  "url": "https://services.arcgis.com/unxYrwb3eK5uevNZ/arcgis/rest/services/Richland_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Assess_Val",
+   "Taxable_Va",
+   "Cons_Tax",
+   "assess_yea",
+   "lot_sqfeet",
+   "bfullsqft",
+   "bpartsqft",
+   "decksqft",
+   "garsqft",
+   "FM_Val",
+   "RA_Val",
+   "RS_Val"
+  ]
+ },
+ "Rock Island County": {
+  "count": 65901,
+  "fields": 83,
+  "url": "https://services9.arcgis.com/6FnscPPlUa9DXXOk/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "taxbill_name",
+   "Taxbill_last",
+   "Taxbill_first",
+   "taxbill_addr1",
+   "taxbill_addr2",
+   "taxbill_addr",
+   "taxbill_csz",
+   "Taxbill_CS",
+   "Taxbill_Zip",
+   "date_last_sale",
+   "gross_sale_price",
+   "net_sale_price"
+  ]
+ },
+ "Schuyler County": {
+  "count": 13379,
+  "fields": 37,
+  "url": "https://services9.arcgis.com/wGGTeQ7ADSSKDWnb/arcgis/rest/services/Schuyler_County_Parcels_2024/FeatureServer/0",
+  "value_fields": [
+   "OLD_TAX_NU",
+   "NEW_TAX_NU"
+  ]
+ },
+ "Scott County": {
+  "count": 62207,
+  "fields": 70,
+  "url": "https://services.arcgis.com/DqIh9WAsIZcPlBEF/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "TaxDistrictCode",
+   "TaxDistrict",
+   "TaxPayerName",
+   "TaxpayerAddress",
+   "TaxAddress1",
+   "TaxAddress2",
+   "AssessmentYear",
+   "YearBuilt",
+   "BasementSqft",
+   "AGLASqFt",
+   "BasementFinishedSqft"
+  ]
+ },
+ "Shelby County": {
+  "count": 31801,
+  "fields": 57,
+  "url": "https://services6.arcgis.com/fzPZZJiNVtryYcsC/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "Tax_Year",
+   "Valid_Sale",
+   "Appraised_Land_100",
+   "Appraised_Improvement_100",
+   "Appraised_Total_100",
+   "Taxable_Land_100",
+   "Taxable_Improvement_100",
+   "Taxable_Total_100",
+   "Current_Tax",
+   "Prior_Tax",
+   "Taxpayer_Contact_Name",
+   "Taxpayer_Contact_Address"
+  ]
+ },
+ "St. Clair County": {
+  "count": 2047,
+  "fields": 24,
+  "url": "https://services5.arcgis.com/NhRCDiozXxukD769/arcgis/rest/services/St_Clair_County_Parcels_view/FeatureServer/1",
+  "value_fields": [
+   "landval",
+   "bldgval"
+  ]
+ },
+ "Stark County": {
+  "count": 202792,
+  "fields": 64,
+  "url": "https://scgisa.starkcountyohio.gov/arcgis/rest/services/Auditor/StarkCountyParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXYR",
+   "TAX_DIXTRICT_CODE",
+   "TAX_DISTRICT_NAME",
+   "GROSS_TAX_RATE",
+   "EFFECTIVE_TAX_RATE",
+   "APPRAISED_LAND_VALUE",
+   "APPRAISED_BUILDING_VALUE",
+   "APPRAISED_TOTAL_VALUE",
+   "ASSESSED_TOTAL_VALUE",
+   "MOST_RECENT_SALE_DATE",
+   "MOST_RECENT_SALE_PRICE",
+   "ASSESSED_LAND_VALUE"
+  ]
+ },
+ "Tazewell County": {
+  "count": 68098,
+  "fields": 88,
+  "url": "https://gis.tazewell-il.gov/arcgis/rest/services/WAB/TazCo_Parcels_WithOwner/MapServer/1",
+  "value_fields": [
+   "tax_status",
+   "date_of_sale",
+   "assessed_last",
+   "tax_billed",
+   "tax_code",
+   "current_assessment_year",
+   "current_assess_category",
+   "taxbill_name_id",
+   "taxbill_name",
+   "taxbill_addr1",
+   "taxbill_addr2",
+   "taxbill_csz"
+  ]
+ },
+ "Union County": {
+  "count": 851396,
+  "fields": 120,
+  "url": "https://maps.columbus.gov/arcgis/rest/services/CityServices/KeyLayers/MapServer/3",
+  "value_fields": [
+   "SALEDATE",
+   "SALEPRICE",
+   "RESYRBLT",
+   "RESYRBLTEFF",
+   "LNDVALUEBASE",
+   "BLDVALUEBASE",
+   "TOTVALUEBASE",
+   "LNDVALUETIF",
+   "BLDVALUETIF",
+   "TOTVALUETIF",
+   "LNDVALUEEXP",
+   "BLDVALUEEXP"
+  ]
+ },
+ "Vermilion County": {
+  "count": 25660,
+  "fields": 26,
+  "url": "https://gis.cityofdanville.org/arcgis/rest/services/Hosted/Tax_Parcels_Public/FeatureServer/0",
+  "value_fields": [
+   "tax_card"
+  ]
+ },
+ "Wabash County": {
+  "count": 17323,
+  "fields": 94,
+  "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_co_wabasha/plan_parcelspolygon/FeatureServer/0",
+  "value_fields": [
+   "tax_name",
+   "tax_add_l1",
+   "tax_add_l2",
+   "tax_add_l3",
+   "tax_add_l4",
+   "tax_year",
+   "tax_capac",
+   "total_tax",
+   "tax_exempt",
+   "fin_sq_ft",
+   "garagesqft",
+   "year_built"
+  ]
+ },
+ "Warren County": {
+  "count": 45856,
+  "fields": 77,
+  "url": "https://services6.arcgis.com/Fg3XpDIUTR3JZZES/arcgis/rest/services/WCNY_Parcels_MASTER_new_view/FeatureServer/0",
+  "value_fields": [
+   "CNTY_TAXAB",
+   "TOWN_TAXAB",
+   "VLG_TAXABL",
+   "SCH_TAXABL",
+   "SALE_DATE",
+   "SALE_PRICE",
+   "SQ_FT",
+   "SALESHIST"
+  ]
+ },
+ "Washington County": {
+  "count": 118461,
+  "fields": 75,
+  "url": "https://services1.arcgis.com/3fjYPqJf7qalQMlb/arcgis/rest/services/TaxParcel/FeatureServer/0",
+  "value_fields": [
+   "TAX_NAME",
+   "TAX_ADD_L1",
+   "TAX_ADD_L2",
+   "TAX_ADD_L3",
+   "TAX_CAPAC",
+   "TOTAL_TAX",
+   "TAX_EXEMPT",
+   "FIN_SQ_FT",
+   "GARAGESQFT",
+   "YEAR_BUILT",
+   "SALE_DATE",
+   "SALE_VALUE"
+  ]
+ },
+ "Wayne County": {
+  "count": 57602,
+  "fields": 189,
+  "url": "https://services1.arcgis.com/VMKRr2Ecl6EFwJpm/arcgis/rest/services/TaxParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXMAPNO",
+   "VALIDATIONSTATUS",
+   "TAXMAPNO_1",
+   "TOTALVAL",
+   "LandAssessment",
+   "ImprovementAssessment",
+   "TaxMap",
+   "TaxMapPrevious1",
+   "LandValue",
+   "LandMktValue",
+   "CostValue",
+   "WtdMktValue"
+  ]
+ },
+ "White County": {
+  "count": 36457,
+  "fields": 70,
+  "url": "https://services.arcgis.com/l0M0OC6J9QAHCiGx/arcgis/rest/services/Tax_Parcels_Ver_2_Parcels_Only/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG"
+  ]
+ },
+ "Whiteside County": {
+  "count": 36457,
+  "fields": 70,
+  "url": "https://services.arcgis.com/l0M0OC6J9QAHCiGx/arcgis/rest/services/Tax_Parcels_Ver_2_Parcels_Only/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG"
+  ]
+ },
+ "Will County": {
+  "count": 34114,
+  "fields": 58,
+  "url": "https://services1.arcgis.com/D85sDZoJyameepNh/ArcGIS/rest/services/ParcelsWeb/FeatureServer/0",
+  "value_fields": [
+   "p_AgricultureLandValue",
+   "p_ResidentialLandValue",
+   "p_ResidentialStructureValue",
+   "p_CommercialLandValue",
+   "p_CommercialStructureValue",
+   "p_TotalValue",
+   "p_TaxRollYear",
+   "p_TaxingDistrict",
+   "p_ExemptLandValue",
+   "p_ExemptStructureValue",
+   "p_TaxwiseURL"
+  ]
+ },
+ "Williamson County": {
+  "count": 292370,
+  "fields": 67,
+  "url": "https://services1.arcgis.com/Xff0bbfp6vwIWmlU/arcgis/rest/services/WCAD_Tax_Parcels/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG",
+   "AssessedAc"
+  ]
+ },
+ "Winnebago County": {
+  "count": 83341,
+  "fields": 67,
+  "url": "https://wcgis3.co.winnebago.wi.us/wings/rest/services/ParcelPublishing/TaxParcelsForAerial/MapServer/4",
+  "value_fields": [
+   "LNDVALUE",
+   "CNTASSDVAL",
+   "CNTTXBLVAL",
+   "TAX_PAR_ID",
+   "RESYRBLT",
+   "PRVASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "TXBLVALYRCHG"
+  ]
+ },
+ "Woodford County": {
+  "count": 26016,
+  "fields": 93,
+  "url": "https://services1.arcgis.com/iOG1OLysrxLAswZi/arcgis/rest/services/Parcels_with_Devnet_Public_View/FeatureServer/36",
+  "value_fields": [
+   "VALIDATIONSTATUS",
+   "Tax_Code",
+   "Value_1977",
+   "Sale_Exist_Y_N",
+   "Sale_Date",
+   "Net_Sale_Price",
+   "Senior_Assessment_Flag"
+  ]
+ }
+}
