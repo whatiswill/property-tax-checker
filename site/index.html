@@ -674,9 +674,9 @@ const ilSteps=slug=>slug==='lake-il'?lakeIlSteps():`
       <li><b>Appeal to the Assessor, free.</b> Each township has its own window, about 30 days after its reassessment notices are mailed. <a href="https://www.cookcountyassessoril.gov/appeals">Dates and the online form</a>.</li>
       <li><b>Then the Board of Review, also free.</b> It opens each township for appeals after the Assessor finishes there, whether or not you appealed to the Assessor. <a href="https://www.cookcountyboardofreview.com/">Board of Review dates</a>.</li>
       <li><b>Bring the similar homes above.</b> Cook County assesses homes at 10% of market value, and the values here are that market value. Similar homes valued lower per square foot, and recent sales, are the evidence both offices ask for.</li>`;
-const txSteps=county=>`
+const txSteps=(county,vy)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County appraisal district's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
-      <li><b>Watch for your 2027 notice.</b> Appraisal districts mail new values in April and May. The values here are 2026 values; the 2027 value on your notice is the one you can protest.</li>
+      <li><b>Watch for your 2027 notice.</b> Appraisal districts mail new values in April and May. The values here are ${vy||2026} values; the 2027 value on your notice is the one you can protest.</li>
       <li><b>File a free protest by May 15</b>, or within 30 days of the date your notice was mailed if that is later. Most districts take protests online; the state's form is 50-132. You can name both "value is over market value" and "value is unequal compared with other properties".</li>
       <li><b>Bring the similar homes above.</b> An unequal-appraisal protest compares your value with similar homes' values, which is the comparison this check makes. Many protests settle at an informal meeting with the district; if not, the Appraisal Review Board holds a hearing.</li>`;
 const flSteps=county=>`
@@ -731,7 +731,7 @@ function setSteps(countySlug,town,path){
   const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
   const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
   const nw=NEW_STATES[state],cn=c?c.name:'';
-  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn):state==='FL'?flSteps(cn):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
+  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
   $('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
