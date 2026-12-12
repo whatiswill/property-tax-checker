@@ -1,15 +1,86 @@
 {
+ "Alameda County": {
+  "count": 489746,
+  "fields": 42,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TotalNetValue"
+  ]
+ },
+ "Alpine County": {
+  "count": 2305,
+  "fields": 139,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/Alpine_OperationalLayers_Service/FeatureServer/0",
+  "value_fields": [
+   "Assessment_Year",
+   "Assessor",
+   "Impr__Value",
+   "Land_Value",
+   "Lot_SqFt",
+   "Other_Value",
+   "Price_SqFt",
+   "Sale1_Doc_Type",
+   "Sale1_Doc_",
+   "Sale1_Recording_Date",
+   "Sale1_Seller_Name",
+   "Sale1_Transfer_Amt"
+  ]
+ },
  "Amador County": {
   "count": 24388,
   "fields": 28,
+  "in_state": true,
   "url": "https://services8.arcgis.com/uzb563eo87NppqyM/arcgis/rest/services/Amador_County_Parcels/FeatureServer/0",
   "value_fields": [
    "Tax_Rate_A"
   ]
  },
+ "Butte County": {
+  "count": 96283,
+  "fields": 73,
+  "in_state": true,
+  "url": "https://utility.arcgis.com/usrsvcs/servers/83665acd50924c729837ea0b0e0de4b3/rest/services/Hosted/ParcelAndAssessorData/FeatureServer/0",
+  "value_fields": [
+   "lt_sqft",
+   "taxcode",
+   "taxrate",
+   "tax_amnt",
+   "yr_blt"
+  ]
+ },
+ "Calaveras County": {
+  "count": 43492,
+  "fields": 115,
+  "in_state": true,
+  "url": "https://services.arcgis.com/mXosPCpkF9n8TYTE/arcgis/rest/services/Calaveras_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXABILITY",
+   "TAXYEAR",
+   "LANDVALUE",
+   "STRCTVALUE",
+   "PPMH_VALUE",
+   "PP_VALUE",
+   "NETVALUE",
+   "APPR_ACRES"
+  ]
+ },
+ "Colusa County": {
+  "count": 15056,
+  "fields": 18,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0",
+  "value_fields": [
+   "ASSESSOR",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
  "Contra Costa County": {
   "count": 387980,
   "fields": 52,
+  "in_state": true,
   "url": "https://gis.cccounty.us/arcgis/rest/services/CCMAP/Assessment_Parcels_ArcPro/MapServer/0",
   "value_fields": [
    "LAND_VALUE",
@@ -17,9 +88,20 @@
    "BLDG_SQFT"
   ]
  },
+ "Del Norte County": {
+  "count": 16079,
+  "fields": 32,
+  "in_state": true,
+  "url": "https://services.arcgis.com/q3Zg9ERurv23iysr/arcgis/rest/services/Del_Norte_ParcelsF/FeatureServer/0",
+  "value_fields": [
+   "LAND_VAL",
+   "TAX"
+  ]
+ },
  "El Dorado County": {
   "count": 61273,
   "fields": 54,
+  "in_state": true,
   "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
   "value_fields": [
    "AS_LANDVALUE",
@@ -34,27 +116,123 @@
    "TAX_YEAR"
   ]
  },
+ "Fresno County": {
+  "count": 296449,
+  "fields": 9,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/Gs01XZPFhKUG8tKU/arcgis/rest/services/Fresno_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Imperial County": {
+  "count": 88490,
+  "fields": 79,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/Parcels_07272022/FeatureServer/0",
+  "value_fields": [
+   "Assessee",
+   "Taxability"
+  ]
+ },
+ "Inyo County": {
+  "count": 15968,
+  "fields": 35,
+  "in_state": true,
+  "url": "https://services.arcgis.com/0jRlQ17Qmni5zEMr/arcgis/rest/services/ParcelsPublic/FeatureServer/0",
+  "value_fields": [
+   "AssessYear",
+   "LandVal",
+   "ImproveVal",
+   "TotalVal",
+   "ExemptVal",
+   "FixtureVal",
+   "LotSqFeet",
+   "SqFeet_gis",
+   "Taxmaps"
+  ]
+ },
  "Kern County": {
   "count": 11018,
   "fields": 9,
+  "in_state": true,
   "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/KernCountyCAWilliamsonActEligibleAgriculturalPreserve/FeatureServer/0",
   "value_fields": []
+ },
+ "Lassen County": {
+  "count": 47354,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://services.arcgis.com/q3Zg9ERurv23iysr/arcgis/rest/services/Lassen_Parcel_Final_Schema1/FeatureServer/0",
+  "value_fields": [
+   "LAND_VAL",
+   "TAX",
+   "AREA_SQFT"
+  ]
+ },
+ "Los Angeles County": {
+  "count": 2433845,
+  "fields": 92,
+  "in_state": true,
+  "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0",
+  "value_fields": [
+   "TaxRateArea",
+   "TaxRateCity",
+   "YearBuilt1",
+   "SQFTmain1",
+   "YearBuilt2",
+   "SQFTmain2",
+   "YearBuilt3",
+   "SQFTmain3",
+   "YearBuilt4",
+   "SQFTmain4",
+   "YearBuilt5",
+   "SQFTmain5"
+  ]
  },
  "Marin County": {
   "count": 96239,
   "fields": 6,
+  "in_state": true,
   "url": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Mariposa County": {
+  "count": 14339,
+  "fields": 8,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Parcels_Public_View/FeatureServer/0",
   "value_fields": []
  },
  "Mendocino County": {
   "count": 62051,
   "fields": 16,
+  "in_state": true,
   "url": "https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Parcels_Public_/FeatureServer/0",
   "value_fields": []
+ },
+ "Merced County": {
+  "count": 88028,
+  "fields": 17,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/pp15b0fTKaiCm2n7/arcgis/rest/services/Merced_County_Parcels_View_Layer/FeatureServer/0",
+  "value_fields": [
+   "GIS_SQ_FT"
+  ]
+ },
+ "Mono County": {
+  "count": 29474,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://services.arcgis.com/q3Zg9ERurv23iysr/arcgis/rest/services/Mono_County/FeatureServer/0",
+  "value_fields": [
+   "LAND_VAL",
+   "TAX",
+   "AREA_SQFT"
+  ]
  },
  "Monterey County": {
   "count": 123653,
   "fields": 89,
+  "in_state": true,
   "url": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": [
    "GIS_SQFT",
@@ -66,6 +244,7 @@
  "Napa County": {
   "count": 51296,
   "fields": 69,
+  "in_state": true,
   "url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Napa_County_Public_Parcels/FeatureServer/1",
   "value_fields": [
    "Prcl_Size_SqFt",
@@ -82,12 +261,14 @@
  "Nevada County": {
   "count": 68097,
   "fields": 20,
+  "in_state": true,
   "url": "https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County/FeatureServer/100",
   "value_fields": []
  },
  "Placer County": {
   "count": 61273,
   "fields": 54,
+  "in_state": true,
   "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
   "value_fields": [
    "AS_LANDVALUE",
@@ -102,9 +283,17 @@
    "TAX_YEAR"
   ]
  },
+ "Plumas County": {
+  "count": 25841,
+  "fields": 21,
+  "in_state": true,
+  "url": "https://services.arcgis.com/ipj52cMAgRJ1n7e3/arcgis/rest/services/Plumas_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
  "Riverside County": {
   "count": 36894,
   "fields": 56,
+  "in_state": true,
   "url": "https://services2.arcgis.com/i4mrGZu1Isvl0rWt/arcgis/rest/services/Palm_Desert_Parcels_CREST/FeatureServer/0",
   "value_fields": [
    "TAX_RATE_AREA",
@@ -113,9 +302,101 @@
    "LIVING_AREA"
   ]
  },
+ "Sacramento County": {
+  "count": 7263,
+  "fields": 17,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/LFA3JyIdWiaAeCGL/arcgis/rest/services/Sacramento_County_Parcel_Maps/FeatureServer/380",
+  "value_fields": []
+ },
+ "San Benito County": {
+  "count": 26163,
+  "fields": 32,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/Open_Data_Parcels/FeatureServer/0",
+  "value_fields": [
+   "Taxability"
+  ]
+ },
+ "San Bernardino County": {
+  "count": 840352,
+  "fields": 21,
+  "in_state": true,
+  "url": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/Parcels_for_San_Bernardino_County/FeatureServer/0",
+  "value_fields": [
+   "LandValue",
+   "ImprovementValue",
+   "PersonalPropertyValue",
+   "ExemptionValue",
+   "TaxStatus",
+   "TaxRateArea",
+   "AssessDescription",
+   "AssessClass"
+  ]
+ },
+ "San Diego County": {
+  "count": 2425343,
+  "fields": 26,
+  "in_state": true,
+  "url": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/SCAG_Zone_and_San_Diego_Master_Parcel_Map_WFL1/FeatureServer/5",
+  "value_fields": [
+   "TaxRateAre",
+   "TaxRateCit",
+   "YearBuilt1",
+   "SQFTmain1"
+  ]
+ },
+ "San Joaquin County": {
+  "count": 253738,
+  "fields": 73,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/GQhSReJEO6f7tsvy/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "VALUE_ROLL_YEAR",
+   "LAND_VALUE",
+   "STRUCTURE_VALUE",
+   "FIXED_EQUIP_VALUE",
+   "TREE_VINE_VALUE",
+   "PERS_PROP_VALUE",
+   "IMPROVEMENT_VALUE",
+   "LANDSIZE_SQFT",
+   "YEAR_BUILT",
+   "FD_SQFT",
+   "RENTSQFT",
+   "OUTBLDGSSQFT"
+  ]
+ },
+ "Santa Barbara County": {
+  "count": 129893,
+  "fields": 82,
+  "in_state": true,
+  "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Santa_Barbara_Parcels/FeatureServer/0",
+  "value_fields": [
+   "ASSD_VAL",
+   "TAX_YR",
+   "SALE_DT",
+   "SALE_PRICE",
+   "SALE_TYP_T",
+   "SALE_TYP",
+   "LAND_SQ_FT",
+   "GR_SQ_FT",
+   "BSMT_SQ_FT",
+   "YR_BLT"
+  ]
+ },
+ "Santa Clara County": {
+  "count": 504717,
+  "fields": 20,
+  "in_state": true,
+  "url": "https://maps.santaclaracounty.gov/server/rest/services/property/SCCProperty/MapServer/0",
+  "value_fields": [
+   "TAX_RATE_AREA"
+  ]
+ },
  "Santa Cruz County": {
   "count": 1016,
   "fields": 23,
+  "in_state": true,
   "url": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Phase_I_Parcels/FeatureServer/0",
   "value_fields": [
    "Assessment",
@@ -123,15 +404,31 @@
    "Assessme_2"
   ]
  },
+ "Shasta County": {
+  "count": 100225,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/22p1CUjMjjRWlw6O/arcgis/rest/services/ParcelSitusAddress/FeatureServer/0",
+  "value_fields": []
+ },
+ "Sierra County": {
+  "count": 32275,
+  "fields": 8,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/2yQutf5QqkjGa5Rs/arcgis/rest/services/Sierra_County_Parcels2014/FeatureServer/0",
+  "value_fields": []
+ },
  "Siskiyou County": {
   "count": 53982,
   "fields": 7,
+  "in_state": true,
   "url": "https://services8.arcgis.com/OIWo5HBuSbOZBUoF/arcgis/rest/services/siskiyouparcelsnov2017/FeatureServer/0",
   "value_fields": []
  },
  "Solano County": {
   "count": 10166,
   "fields": 87,
+  "in_state": true,
   "url": "https://services6.arcgis.com/iVgNFX4ihW7gLK3K/arcgis/rest/services/Dixon_TylerEPL/FeatureServer/2",
   "value_fields": [
    "taxmapno",
@@ -148,6 +445,7 @@
  "Sonoma County": {
   "count": 70018,
   "fields": 79,
+  "in_state": true,
   "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/CDR_Parcels/FeatureServer/0",
   "value_fields": [
    "LANDSQFT",
@@ -155,17 +453,88 @@
    "VALUE_STRUCTURE"
   ]
  },
+ "Stanislaus County": {
+  "count": 331297,
+  "fields": 8,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/pp15b0fTKaiCm2n7/arcgis/rest/services/Stanislaus_County_Parcels_View_Layer/FeatureServer/0",
+  "value_fields": []
+ },
+ "Sutter County": {
+  "count": 40628,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://services.arcgis.com/q3Zg9ERurv23iysr/arcgis/rest/services/Sutter_Parcels_Final_Schema/FeatureServer/0",
+  "value_fields": [
+   "LAND_VAL",
+   "TAX",
+   "AREA_SQFT"
+  ]
+ },
+ "Tehama County": {
+  "count": 5482,
+  "fields": 11,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/Oy2JTCD10wkoelxS/arcgis/rest/services/Fires_2024_Parcel_Layer_Public_View/FeatureServer/0",
+  "value_fields": [
+   "assessmentdate"
+  ]
+ },
  "Trinity County": {
   "count": 16620,
   "fields": 51,
+  "in_state": true,
   "url": "https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Parcel_Service/FeatureServer/0",
   "value_fields": [
    "TAX_RATE_AREA"
   ]
  },
+ "Tulare County": {
+  "count": 159318,
+  "fields": 56,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/bYBANhmQGwSSLC0l/arcgis/rest/services/Public_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXABILITY",
+   "LAND_VAL",
+   "IMP_VAL",
+   "PP_VAL",
+   "EX_1_VAL",
+   "EX_2_VAL"
+  ]
+ },
+ "Tuolumne County": {
+  "count": 48413,
+  "fields": 22,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress_view/FeatureServer/2",
+  "value_fields": []
+ },
+ "Ventura County": {
+  "count": 262354,
+  "fields": 113,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/umIjvohPcWJU5ij6/arcgis/rest/services/Ventura_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "SQ_FT_L",
+   "DT_SALE",
+   "YR_BLT"
+  ]
+ },
+ "Yolo County": {
+  "count": 3301,
+  "fields": 36,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/eQvj8DwdViKNjB0j/arcgis/rest/services/Yolo_Parcels_WilliamsonAct/FeatureServer/0",
+  "value_fields": [
+   "Char_LandSqFt",
+   "Char_YearBuilt"
+  ]
+ },
  "Yuba County": {
   "count": 35889,
   "fields": 60,
+  "in_state": true,
   "url": "https://services1.arcgis.com/SIYkiqjmENweC50g/arcgis/rest/services/Yuba_County_Parcel_Map/FeatureServer/0",
   "value_fields": [
    "TaxYear",

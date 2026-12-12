@@ -1,0 +1,1450 @@
+{
+ "Andrews County": {
+  "count": 10219,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/92QfOMBKWMM8i1Q5/arcgis/rest/services/Andrews_Parcels/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Angelina County": {
+  "count": 60764,
+  "fields": 37,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/Cj2HGLAAprJTsy8b/arcgis/rest/services/AngelinaParcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Aransas County": {
+  "count": 26232,
+  "fields": 44,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/oZUKK4Ly4H4yw8UZ/arcgis/rest/services/OwnershipParcels20250426/FeatureServer/0",
+  "value_fields": [
+   "tax_yr",
+   "next_appra",
+   "land_val",
+   "imprv_val",
+   "market"
+  ]
+ },
+ "Atascosa County": {
+  "count": 32997,
+  "fields": 23,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/FQqRYEf8oZEgwaX9/arcgis/rest/services/Atascosa_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Austin County": {
+  "count": 21297,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/VPrBcXpTAXqMTZ3Y/arcgis/rest/services/Austin_County_2024_Parcels/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Bailey County": {
+  "count": 6030,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://webmap.trueautomation.com/arcgis/rest/services/BaileyMapSearchNoLabels/MapServer/0",
+  "value_fields": []
+ },
+ "Bandera County": {
+  "count": 501,
+  "fields": 26,
+  "in_state": true,
+  "url": "https://webmap.trueautomation.com/arcgis/rest/services/BanderaAnalysis/MapServer/2",
+  "value_fields": [
+   "prop_val_y",
+   "sale_id",
+   "sale_date",
+   "Total_Sale",
+   "Sale_Type",
+   "Sale_price",
+   "Market_Val",
+   "Living_Are"
+  ]
+ },
+ "Bastrop County": {
+  "count": 65283,
+  "fields": 46,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/ParcelARI/FeatureServer/0",
+  "value_fields": [
+   "imprv_val",
+   "land_val",
+   "market",
+   "next_appraisal_dt",
+   "owner_tax_yr"
+  ]
+ },
+ "Bell County": {
+  "count": 160779,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Bell_County_Parcel_Map_2023_TRNIS/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Bexar County": {
+  "count": 705976,
+  "fields": 73,
+  "in_state": true,
+  "url": "https://gis.sara-tx.org/ags1/rest/services/FW_Bexar/BCAD_Parcels_PROD/FeatureServer/0",
+  "value_fields": [
+   "Yr_blt",
+   "Sq_ft",
+   "Imprv_hstd_val",
+   "Land_hstd_val",
+   "Market_val",
+   "Imprv_non_hstd_val",
+   "Land_non_hstd_val",
+   "AG_Use_val",
+   "AG_Market",
+   "Prior_Imp_HS_val",
+   "Prior__Imp_non_HS_val",
+   "Prior_LD_HS_val"
+  ]
+ },
+ "Blanco County": {
+  "count": 12152,
+  "fields": 37,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/eNPJk90aMrXNOKF8/arcgis/rest/services/Blanco_County_Parcels/FeatureServer/41",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Borden County": {
+  "count": 3199,
+  "fields": 66,
+  "in_state": true,
+  "url": "https://services.arcgis.com/EZzgO87vB4k7XLB1/arcgis/rest/services/BordenCounty/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG",
+   "Sale_Date",
+   "Market_Value",
+   "Market_Taxable",
+   "Sale_Adj_Price"
+  ]
+ },
+ "Bowie County": {
+  "count": 53240,
+  "fields": 47,
+  "in_state": true,
+  "url": "https://twugis.newedgeservices.com/arcgis/rest/services/BCParcelwCity/MapServer/1",
+  "value_fields": [
+   "APPRDATE",
+   "APPRID",
+   "APPRAISED",
+   "TAXYEAR",
+   "SQFOOT"
+  ]
+ },
+ "Brazoria County": {
+  "count": 260104,
+  "fields": 63,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/VPrBcXpTAXqMTZ3Y/arcgis/rest/services/Brazoria_County_Parcels_2024/FeatureServer/0",
+  "value_fields": [
+   "SQ_FT",
+   "market",
+   "appraised_",
+   "assessed_v",
+   "ag_market",
+   "ag_use_val"
+  ]
+ },
+ "Brazos County": {
+  "count": 65528,
+  "fields": 47,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Brazos_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "market",
+   "Land_Val",
+   "Imprv_Val",
+   "land_sqft",
+   "living_are",
+   "yr_blt"
+  ]
+ },
+ "Brooks County": {
+  "count": 5797,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://webmap.trueautomation.com/arcgis/rest/services/BrooksMapSearchNoLabels/MapServer/0",
+  "value_fields": []
+ },
+ "Burnet County": {
+  "count": 48733,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/2023_Burnet_County_Parcel_Map_/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Caldwell County": {
+  "count": 27511,
+  "fields": 8,
+  "in_state": true,
+  "url": "https://services.arcgis.com/rVxY74DxxIDrDbc0/arcgis/rest/services/Caldwell_County_Parcel_Map/FeatureServer/1",
+  "value_fields": []
+ },
+ "Cameron County": {
+  "count": 185069,
+  "fields": 73,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/6oaLMZEZlktbQpyi/arcgis/rest/services/City_of_Brownsville_Properties_Jan_2025_view/FeatureServer/3",
+  "value_fields": [
+   "sqFt",
+   "market",
+   "appraised",
+   "assessed"
+  ]
+ },
+ "Chambers County": {
+  "count": 38529,
+  "fields": 51,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Chambers/ChambersCADPublic/MapServer/0",
+  "value_fields": [
+   "ChambersCADWeb.DBO.TaxParcels.OBJECTID",
+   "ChambersCADWeb.DBO.TaxParcels.Name",
+   "ChambersCADWeb.DBO.TaxParcels.StatedArea",
+   "ChambersCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "ChambersCADWeb.DBO.TaxParcels.SHAPE",
+   "ChambersCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "Collin County": {
+  "count": 441826,
+  "fields": 114,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/uXyoacYrZTPTKD3R/arcgis/rest/services/CCAD_Parcel_Feature_Set/FeatureServer/4",
+  "value_fields": [
+   "marketAreaCode",
+   "taxAgentID",
+   "taxAgentName",
+   "imprvYearBuilt",
+   "landSizeSqft",
+   "currValYear",
+   "currValImprv",
+   "currValLand",
+   "currValMarket",
+   "currValAgLoss",
+   "currValAppraised",
+   "currValHSCapLoss"
+  ]
+ },
+ "Comal County": {
+  "count": 185802,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/stratmap21_landparcels_48091_lp/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Coryell County": {
+  "count": 5444,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/AIKMFC1P7gpNycCX/arcgis/rest/services/ECWSC_Parcels/FeatureServer/43",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Dallas County": {
+  "count": 500156,
+  "fields": 42,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/CRMHostedLayers/FeatureServer/13",
+  "value_fields": [
+   "APPRAISALYEAR",
+   "TAXPANAME1",
+   "TAXPANAME2",
+   "TAXPAADD1",
+   "TAXPAADD2",
+   "TAXPAADD3",
+   "TAXPAADD4",
+   "TAXPACITY",
+   "TAXPASTA",
+   "TAXPAZIP",
+   "TAXPACNTY"
+  ]
+ },
+ "Dawson County": {
+  "count": 9602,
+  "fields": 53,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Dawson/DawsonCADPublic/MapServer/0",
+  "value_fields": [
+   "DawsonCADWeb.DBO.TaxParcels.OBJECTID",
+   "DawsonCADWeb.DBO.TaxParcels.Name",
+   "DawsonCADWeb.DBO.TaxParcels.StatedArea",
+   "DawsonCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "DawsonCADWeb.DBO.TaxParcels.SHAPE",
+   "DawsonCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "DeWitt County": {
+  "count": 20830,
+  "fields": 53,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Dewitt/DewittCADPublic/MapServer/0",
+  "value_fields": [
+   "DewittCADWeb.DBO.TaxParcels.OBJECTID",
+   "DewittCADWeb.DBO.TaxParcels.Name",
+   "DewittCADWeb.DBO.TaxParcels.StatedArea",
+   "DewittCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "DewittCADWeb.DBO.TaxParcels.SHAPE",
+   "DewittCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "Denton County": {
+  "count": 386556,
+  "fields": 72,
+  "in_state": true,
+  "url": "https://gis.dentoncounty.gov/arcgis/rest/services/Parcels_FC/MapServer/0",
+  "value_fields": [
+   "land_sqft",
+   "taxingUnits",
+   "schoolTaxingUnitCode",
+   "schoolTaxingUnitName",
+   "cityTaxingUnitCode",
+   "cityTaxingUnitName",
+   "imprvActualYearBuilt",
+   "landTotalSqft",
+   "imprvEffYearBuilt",
+   "improvementValue",
+   "ownerTaxLimitationValue",
+   "ownerImprovementHSValue"
+  ]
+ },
+ "Eastland County": {
+  "count": 21487,
+  "fields": 55,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Eastland/EastlandCADPublic/MapServer/0",
+  "value_fields": [
+   "DBO.TaxParcels.OBJECTID",
+   "DBO.TaxParcels.Name",
+   "DBO.TaxParcels.StatedArea",
+   "DBO.TaxParcels.Parcel_CAMA",
+   "DBO.TaxParcels.SHAPE",
+   "DBO.Accounts.Sale_Date",
+   "DBO.Accounts.Market_Value"
+  ]
+ },
+ "Ector County": {
+  "count": 77042,
+  "fields": 42,
+  "in_state": true,
+  "url": "https://gis11.cama.io/arcgis/rest/services/Ector/EctorCounty_Basemap/MapServer/0",
+  "value_fields": [
+   "bxcm_val",
+   "land_val",
+   "cap_val",
+   "adj_cap_val",
+   "ex_val",
+   "tax_val",
+   "tax",
+   "price",
+   "adj_price",
+   "land1_val"
+  ]
+ },
+ "Edwards County": {
+  "count": 9712,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://webmap.trueautomation.com/arcgis/rest/services/EdwardsMapSearchNoLabels/MapServer/0",
+  "value_fields": []
+ },
+ "El Paso County": {
+  "count": 5516,
+  "fields": 26,
+  "in_state": true,
+  "url": "https://gis.elpasotexas.gov/dev/rest/services/RealEstate/CityOwnedParcels/MapServer/9",
+  "value_fields": [
+   "YR_BLT",
+   "SQ_FT"
+  ]
+ },
+ "Ellis County": {
+  "count": 5570,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://maps.bgeinc.com/server/rest/services/Hosted/Ellis_County_Parcels_Loop_9/FeatureServer/43",
+  "value_fields": [
+   "land_value",
+   "imp_value",
+   "mkt_value",
+   "tax_year",
+   "year_built"
+  ]
+ },
+ "Erath County": {
+  "count": 173514,
+  "fields": 42,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/gIWyxqmQ0YHPVqA2/arcgis/rest/services/ErathCADWebService/FeatureServer/0",
+  "value_fields": [
+   "owner_tax_yr",
+   "next_appraisal_dt",
+   "land_val",
+   "imprv_val",
+   "market"
+  ]
+ },
+ "Fannin County": {
+  "count": 29043,
+  "fields": 45,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/qTm1V8xBrvBZUdSz/arcgis/rest/services/Fannin_County_Private_Easement_Parcel_Data/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Floyd County": {
+  "count": 866,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/TjA0ysuXmC5nducZ/arcgis/rest/services/stratmap25_landparcels_48153_lp/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Fort Bend County": {
+  "count": 373357,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://utility.arcgis.com/usrsvcs/servers/506a384a93bc40a8b1108364e3067c2b/rest/services/Hosted/SPYGLASS_Fort_Bend_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "totalvalue",
+   "landvalue",
+   "impvalue",
+   "yearbuilt",
+   "totsqftlvg",
+   "taxunits"
+  ]
+ },
+ "Freestone County": {
+  "count": 24017,
+  "fields": 33,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/LHv9vJs7EplGwleT/arcgis/rest/services/stratmap25_landparcels_48161_lp/FeatureServer/0",
+  "value_fields": []
+ },
+ "Frio County": {
+  "count": 13395,
+  "fields": 53,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Frio/FrioCADPublic/MapServer/0",
+  "value_fields": [
+   "FrioCADWeb.DBO.TaxParcels.OBJECTID",
+   "FrioCADWeb.DBO.TaxParcels.Name",
+   "FrioCADWeb.DBO.TaxParcels.StatedArea",
+   "FrioCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "FrioCADWeb.DBO.TaxParcels.SHAPE",
+   "FrioCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "Galveston County": {
+  "count": 8522,
+  "fields": 37,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/FyvlHTnrGrMFAbTq/arcgis/rest/services/DickinsonLandParcels_TNRIS2021/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Goliad County": {
+  "count": 9965,
+  "fields": 30,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/Q6vsXnxTnYcWB7qg/arcgis/rest/services/GOLIAD_PARCELS/FeatureServer/0",
+  "value_fields": [
+   "tax_yr"
+  ]
+ },
+ "Gonzales County": {
+  "count": 19480,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/Q6vsXnxTnYcWB7qg/arcgis/rest/services/GONZALES_PARCELS/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Gray County": {
+  "count": 83577,
+  "fields": 51,
+  "in_state": true,
+  "url": "https://services.arcgis.com/z8PunAra8x6Evxcv/arcgis/rest/services/Grayson_County_MPO_Thoroughfare_Plan_Precinct_2_WFL1/FeatureServer/9",
+  "value_fields": [
+   "NextApprai",
+   "LandValue",
+   "MarketValu"
+  ]
+ },
+ "Grayson County": {
+  "count": 88359,
+  "fields": 51,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/EVxyUkKpll765a5X/arcgis/rest/services/Grayson_Appraisal_Parcel_Map_WFL1/FeatureServer/13",
+  "value_fields": [
+   "NextAppraisalDate",
+   "LandValue",
+   "ImprovementValue",
+   "MarketValue"
+  ]
+ },
+ "Guadalupe County": {
+  "count": 87097,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/stratmap23_landparcels_48187_lp/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Hall County": {
+  "count": 6382,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Hall/HallCADClient/MapServer/0",
+  "value_fields": [
+   "HallCADWeb.DBO.TaxParcels.OBJECTID",
+   "HallCADWeb.DBO.TaxParcels.Name",
+   "HallCADWeb.DBO.TaxParcels.StatedArea",
+   "HallCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "HallCADWeb.DBO.TaxParcels.SHAPE",
+   "HallCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "HallCADWeb.DBO.AccountsConfidential.Market_Value",
+   "HallCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "HallCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "HallCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "HallCADWeb.DBO.AccountsConfidential.Value",
+   "HallCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Hardeman County": {
+  "count": 6946,
+  "fields": 53,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Hardeman/HardemanCADPublic/MapServer/0",
+  "value_fields": [
+   "HardemanCADWeb.DBO.TaxParcels.OBJECTID",
+   "HardemanCADWeb.DBO.TaxParcels.Name",
+   "HardemanCADWeb.DBO.TaxParcels.StatedArea",
+   "HardemanCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "HardemanCADWeb.DBO.TaxParcels.SHAPE",
+   "HardemanCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "Harris County": {
+  "count": 1553410,
+  "fields": 63,
+  "in_state": true,
+  "url": "https://www.gis.hctx.net/arcgishcpid/rest/services/HCAD/Parcels/MapServer/0",
+  "value_fields": [
+   "tax_year",
+   "land_value",
+   "bld_value",
+   "impr_value",
+   "productivity_value",
+   "total_appraised_val",
+   "total_market_val",
+   "land_sqft",
+   "tax_value"
+  ]
+ },
+ "Haskell County": {
+  "count": 9422,
+  "fields": 53,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Haskell/HaskellCADPublic/MapServer/0",
+  "value_fields": [
+   "HaskellCADWeb.DBO.TaxParcels.OBJECTID",
+   "HaskellCADWeb.DBO.TaxParcels.Name",
+   "HaskellCADWeb.DBO.TaxParcels.StatedArea",
+   "HaskellCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "HaskellCADWeb.DBO.TaxParcels.SHAPE",
+   "HaskellCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "Hays County": {
+  "count": 120913,
+  "fields": 42,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/bVphnK8rPe5MHUSr/arcgis/rest/services/Hays_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "owner_tax_yr",
+   "next_appraisal_dt",
+   "land_val",
+   "imprv_val",
+   "market"
+  ]
+ },
+ "Henderson County": {
+  "count": 108070,
+  "fields": 9,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Henderson_County_TX_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Hidalgo County": {
+  "count": 5838,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/pp0wkqkFnyISMkfp/arcgis/rest/services/HCAD_Palmview_Parcels_Official/FeatureServer/12",
+  "value_fields": [
+   "yr_blt",
+   "imp_sqft",
+   "land_sqft",
+   "F2023_market",
+   "F2023_assessed",
+   "F2023_imprv_val",
+   "F2023_land_val"
+  ]
+ },
+ "Hill County": {
+  "count": 38944,
+  "fields": 51,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/qwMz1Ra8Qny9RDxC/arcgis/rest/services/WCADParcels_240917/FeatureServer/178",
+  "value_fields": [
+   "assessedac",
+   "resyrblt",
+   "lndvalue",
+   "prvassdval",
+   "cntassdval",
+   "assdvalyrc",
+   "prvtxblval",
+   "cnttxblval",
+   "txblvalyrc"
+  ]
+ },
+ "Hood County": {
+  "count": 48089,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/ufxkOGGtW27pGICf/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "vm_saledt",
+   "vm_saleamt"
+  ]
+ },
+ "Hopkins County": {
+  "count": 25155,
+  "fields": 41,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/S14quRRuDSaYoUKA/arcgis/rest/services/Hopkins_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Howard County": {
+  "count": 20590,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/T3dTslR6IXXsd0JO/arcgis/rest/services/HowardCADWebService/FeatureServer/0",
+  "value_fields": [
+   "owner_tax_yr",
+   "next_appraisal_dt",
+   "land_val",
+   "imprv_val",
+   "market"
+  ]
+ },
+ "Hudspeth County": {
+  "count": 23667,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/iDGPUUUgFO4fjN9P/arcgis/rest/services/HUDSPETH_County_Parcels_WFL1/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Jeff Davis County": {
+  "count": 7177,
+  "fields": 53,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/JeffDavis/JeffDavisCADPublic/MapServer/0",
+  "value_fields": [
+   "JeffDavisCADWeb.DBO.TaxParcels.OBJECTID",
+   "JeffDavisCADWeb.DBO.TaxParcels.Name",
+   "JeffDavisCADWeb.DBO.TaxParcels.StatedArea",
+   "JeffDavisCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "JeffDavisCADWeb.DBO.TaxParcels.SHAPE",
+   "JeffDavisCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "Johnson County": {
+  "count": 7968,
+  "fields": 107,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/buaX4zIazMan3Lm0/arcgis/rest/services/Johnson_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "LAND_SQFT",
+   "LAND_MKT_VALUE",
+   "COMMON_LAND_VAL",
+   "PROD_LAND_VAL",
+   "LAND_ASSESSED_VALUE",
+   "YEAR_BUILT",
+   "BUILDING_VALUE",
+   "EXTRA_FEATURE_VALUE",
+   "TOTAL_BUILDING_VALUE",
+   "NEW_CON_VALUE",
+   "MKT_VAL",
+   "APPRAISED_VAL"
+  ]
+ },
+ "Jones County": {
+  "count": 91649,
+  "fields": 97,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/iBFmWI3dYPQqS1KF/arcgis/rest/services/Courier_Parcels_Beta/FeatureServer/0",
+  "value_fields": [
+   "IMPVALUE",
+   "LANDVALUE",
+   "TOTALVALUE",
+   "BLD_SQ_FT",
+   "YR_BLT",
+   "OWNER_TAX"
+  ]
+ },
+ "Kaufman County": {
+  "count": 99799,
+  "fields": 12,
+  "in_state": true,
+  "url": "https://webmap.trueautomation.com/arcgis/rest/services/KaufmanMapSearchNoLabels/MapServer/0",
+  "value_fields": []
+ },
+ "Kendall County": {
+  "count": 31112,
+  "fields": 55,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/KenzhPpScXZWWBrv/arcgis/rest/services/Parcel/FeatureServer/0",
+  "value_fields": [
+   "owner_tax_",
+   "land_val",
+   "imprv_val",
+   "market"
+  ]
+ },
+ "Kerr County": {
+  "count": 35267,
+  "fields": 51,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/Ijqs2ihddUy84otW/arcgis/rest/services/Tax_Parcel_2026/FeatureServer/0",
+  "value_fields": [
+   "assessed_val",
+   "market_val",
+   "ag_market_val",
+   "land_hstd_val",
+   "land_nonhstd_val",
+   "imprv_hstd_val",
+   "imprv_nonhstd_val",
+   "tax_entities",
+   "prop_val_yr",
+   "living_area"
+  ]
+ },
+ "Lamb County": {
+  "count": 13776,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://webmap.trueautomation.com/arcgis/rest/services/LambMapSearchNoLabels/MapServer/0",
+  "value_fields": []
+ },
+ "Leon County": {
+  "count": 27602,
+  "fields": 41,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/LHv9vJs7EplGwleT/arcgis/rest/services/stratmap25_landparcels_48289_lp/FeatureServer/0",
+  "value_fields": [
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Liberty County": {
+  "count": 38944,
+  "fields": 51,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/qwMz1Ra8Qny9RDxC/arcgis/rest/services/WCADParcels_240917/FeatureServer/178",
+  "value_fields": [
+   "assessedac",
+   "resyrblt",
+   "lndvalue",
+   "prvassdval",
+   "cntassdval",
+   "assdvalyrc",
+   "prvtxblval",
+   "cnttxblval",
+   "txblvalyrc"
+  ]
+ },
+ "Live Oak County": {
+  "count": 5450,
+  "fields": 32,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/xdpiCgT89eSIEpbi/arcgis/rest/services/LO_Parcels_2021_Fall/FeatureServer/0",
+  "value_fields": [
+   "TaxYr",
+   "LandSqft"
+  ]
+ },
+ "Lubbock County": {
+  "count": 513,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/TjA0ysuXmC5nducZ/arcgis/rest/services/Lubbock_Co_TrimmedDown/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Madison County": {
+  "count": 2876,
+  "fields": 41,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/FyvlHTnrGrMFAbTq/arcgis/rest/services/Madisonville_Parcels/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Maverick County": {
+  "count": 52155,
+  "fields": 46,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/BqkIAsYysjLDjmUf/arcgis/rest/services/Parcels20/FeatureServer/0",
+  "value_fields": [
+   "MARKETAREA"
+  ]
+ },
+ "Medina County": {
+  "count": 47267,
+  "fields": 44,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/j94FvPaik4etwHFk/ArcGIS/rest/services/MedinaCADWebService/FeatureServer/0",
+  "value_fields": [
+   "owner_tax_yr",
+   "next_appraisal_dt",
+   "land_val",
+   "imprv_val",
+   "market"
+  ]
+ },
+ "Menard County": {
+  "count": 5710,
+  "fields": 53,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Menard/MenardCADPublic/MapServer/0",
+  "value_fields": [
+   "MenardCADWeb.DBO.TaxParcels.OBJECTID",
+   "MenardCADWeb.DBO.TaxParcels.Name",
+   "MenardCADWeb.DBO.TaxParcels.StatedArea",
+   "MenardCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "MenardCADWeb.DBO.TaxParcels.SHAPE",
+   "MenardCADWeb.DBO.Accounts.Market_Value"
+  ]
+ },
+ "Midland County": {
+  "count": 77396,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://utility.arcgis.com/usrsvcs/servers/8339294169c14381bcdf05ad8b4d63cc/rest/services/MidlandCADWebService/FeatureServer/0",
+  "value_fields": [
+   "owner_tax_yr",
+   "next_appraisal_dt",
+   "land_val",
+   "imprv_val",
+   "market"
+  ]
+ },
+ "Milam County": {
+  "count": 39009,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Milam_County_Parcel_Map_Tnris/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Montague County": {
+  "count": 26729,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Montague/MontagueCADClient/MapServer/0",
+  "value_fields": [
+   "MontagueCADWeb.DBO.TaxParcels.OBJECTID",
+   "MontagueCADWeb.DBO.TaxParcels.Name",
+   "MontagueCADWeb.DBO.TaxParcels.StatedArea",
+   "MontagueCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "MontagueCADWeb.DBO.TaxParcels.SHAPE",
+   "MontagueCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "MontagueCADWeb.DBO.AccountsConfidential.Market_Value",
+   "MontagueCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "MontagueCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "MontagueCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "MontagueCADWeb.DBO.AccountsConfidential.Value",
+   "MontagueCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Montgomery County": {
+  "count": 347834,
+  "fields": 23,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/Tax_Parcel_view/FeatureServer/0",
+  "value_fields": [
+   "imprvActualYearBuilt",
+   "taxingUnits",
+   "marketArea"
+  ]
+ },
+ "Morris County": {
+  "count": 11698,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/SBVelvjTzPGISLro/arcgis/rest/services/MORRIS_PARCELS/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Nolan County": {
+  "count": 13185,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Nolan/NolanCADClient/MapServer/0",
+  "value_fields": [
+   "NolanCADWeb.DBO.TaxParcels.OBJECTID",
+   "NolanCADWeb.DBO.TaxParcels.Name",
+   "NolanCADWeb.DBO.TaxParcels.StatedArea",
+   "NolanCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "NolanCADWeb.DBO.TaxParcels.SHAPE",
+   "NolanCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "NolanCADWeb.DBO.AccountsConfidential.Market_Value",
+   "NolanCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "NolanCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "NolanCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "NolanCADWeb.DBO.AccountsConfidential.Value",
+   "NolanCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Nueces County": {
+  "count": 156737,
+  "fields": 57,
+  "in_state": true,
+  "url": "https://services.arcgis.com/QiFO0pStAs0GCOKW/arcgis/rest/services/Nueces_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXID",
+   "market",
+   "land_sqft",
+   "assessed_v",
+   "appraised_",
+   "sl_price",
+   "last_appra",
+   "prop_val_y",
+   "yr_blt"
+  ]
+ },
+ "Orange County": {
+  "count": 60450,
+  "fields": 44,
+  "in_state": null,
+  "url": "https://gis-portal.townofchapelhill.org/server/rest/services/OpenData/OrangeCountyParcels/MapServer/0",
+  "value_fields": [
+   "GISADMIN.PARCELVIEW.LANDVALUE",
+   "GISADMIN.PARCELVIEW.BLDGVALUE",
+   "GISADMIN.PARCELVIEW.VALUATION",
+   "GISADMIN.PARCELVIEW.TAXSTATUS",
+   "GISADMIN.PARCELVIEW.USEVALUE",
+   "GISADMIN.PARCELVIEW.TAXSTAMPS"
+  ]
+ },
+ "Palo Pinto County": {
+  "count": 37741,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/OCHBpyHMBFOeBqny/arcgis/rest/services/stratmap23_landparcels_48363_palopinto_202307/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Panola County": {
+  "count": 19002,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Panola/PanolaCADClient/MapServer/0",
+  "value_fields": [
+   "PanolaCADWeb.DBO.TaxParcels.OBJECTID",
+   "PanolaCADWeb.DBO.TaxParcels.Name",
+   "PanolaCADWeb.DBO.TaxParcels.StatedArea",
+   "PanolaCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "PanolaCADWeb.DBO.TaxParcels.SHAPE",
+   "PanolaCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "PanolaCADWeb.DBO.AccountsConfidential.Market_Value",
+   "PanolaCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "PanolaCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "PanolaCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "PanolaCADWeb.DBO.AccountsConfidential.Value",
+   "PanolaCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Parker County": {
+  "count": 96381,
+  "fields": 14,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/qbgLzNkDjS8hfNXf/arcgis/rest/services/parker_county_parcels_with_rnumber_and_address_(2)/FeatureServer/0",
+  "value_fields": []
+ },
+ "Pecos County": {
+  "count": 16079,
+  "fields": 4,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/HqkR3CySve4NGHdL/arcgis/rest/services/Proposed_Pecos_Annexations_2022_2028_WFL1/FeatureServer/9",
+  "value_fields": []
+ },
+ "Reagan County": {
+  "count": 4599,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Reagan/ReaganCADClient/MapServer/0",
+  "value_fields": [
+   "ReaganCADWeb.DBO.TaxParcels.OBJECTID",
+   "ReaganCADWeb.DBO.TaxParcels.Name",
+   "ReaganCADWeb.DBO.TaxParcels.StatedArea",
+   "ReaganCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "ReaganCADWeb.DBO.TaxParcels.SHAPE",
+   "ReaganCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "ReaganCADWeb.DBO.AccountsConfidential.Market_Value",
+   "ReaganCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "ReaganCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "ReaganCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "ReaganCADWeb.DBO.AccountsConfidential.Value",
+   "ReaganCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Real County": {
+  "count": 3304,
+  "fields": 11,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/1Q69X8bhNiDzwAVJ/arcgis/rest/services/CoastalTexas_RealEstate_Authoritative/FeatureServer/3",
+  "value_fields": []
+ },
+ "Refugio County": {
+  "count": 12502,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Refugio/RefugioCADClient/MapServer/0",
+  "value_fields": [
+   "RefugioCADWeb.DBO.TaxParcels.OBJECTID",
+   "RefugioCADWeb.DBO.TaxParcels.Name",
+   "RefugioCADWeb.DBO.TaxParcels.StatedArea",
+   "RefugioCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "RefugioCADWeb.DBO.TaxParcels.SHAPE",
+   "RefugioCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "RefugioCADWeb.DBO.AccountsConfidential.Market_Value",
+   "RefugioCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "RefugioCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "RefugioCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "RefugioCADWeb.DBO.AccountsConfidential.Value",
+   "RefugioCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Rockwall County": {
+  "count": 538,
+  "fields": 58,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/6qzfxgiNv7oGnzvU/arcgis/rest/services/RockwallCAD_Feb2024replacement/FeatureServer/10",
+  "value_fields": [
+   "valueyear",
+   "marketarea"
+  ]
+ },
+ "San Augustine County": {
+  "count": 12876,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/SanAugustine/SanAugustineCADClient/MapServer/0",
+  "value_fields": [
+   "SanAugustineCADWeb.DBO.TaxParcels.SHAPE",
+   "SanAugustineCADWeb.DBO.TaxParcels.OBJECTID",
+   "SanAugustineCADWeb.DBO.TaxParcels.Name",
+   "SanAugustineCADWeb.DBO.TaxParcels.StatedArea",
+   "SanAugustineCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "SanAugustineCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "SanAugustineCADWeb.DBO.AccountsConfidential.Market_Value",
+   "SanAugustineCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "SanAugustineCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "SanAugustineCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "SanAugustineCADWeb.DBO.AccountsConfidential.Value",
+   "SanAugustineCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "San Saba County": {
+  "count": 2229,
+  "fields": 37,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/FyvlHTnrGrMFAbTq/arcgis/rest/services/SanSabaLandParcels2021/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Sherman County": {
+  "count": 3509,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Sherman/ShermanCADClient/MapServer/0",
+  "value_fields": [
+   "ShermanCADWeb.DBO.TaxParcels.OBJECTID",
+   "ShermanCADWeb.DBO.TaxParcels.Name",
+   "ShermanCADWeb.DBO.TaxParcels.StatedArea",
+   "ShermanCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "ShermanCADWeb.DBO.TaxParcels.SHAPE",
+   "ShermanCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "ShermanCADWeb.DBO.AccountsConfidential.Market_Value",
+   "ShermanCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "ShermanCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "ShermanCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "ShermanCADWeb.DBO.AccountsConfidential.Value",
+   "ShermanCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Smith County": {
+  "count": 142390,
+  "fields": 25,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/KgTmADyzXWOLUPKd/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Starr County": {
+  "count": 40817,
+  "fields": 44,
+  "in_state": true,
+  "url": "https://services.arcgis.com/eeOR7tCg5imWJmGV/arcgis/rest/services/StarrCADWebService/FeatureServer/0",
+  "value_fields": [
+   "owner_tax_yr",
+   "next_appraisal_dt",
+   "land_val",
+   "imprv_val",
+   "market"
+  ]
+ },
+ "Sterling County": {
+  "count": 2364,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Sterling/SterlingCADClient/MapServer/0",
+  "value_fields": [
+   "SterlingCADWeb.DBO.TaxParcels.OBJECTID",
+   "SterlingCADWeb.DBO.TaxParcels.Name",
+   "SterlingCADWeb.DBO.TaxParcels.StatedArea",
+   "SterlingCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "SterlingCADWeb.DBO.TaxParcels.SHAPE",
+   "SterlingCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "SterlingCADWeb.DBO.AccountsConfidential.Market_Value",
+   "SterlingCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "SterlingCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "SterlingCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "SterlingCADWeb.DBO.AccountsConfidential.Value",
+   "SterlingCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Stonewall County": {
+  "count": 5136,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Stonewall/StonewallCADClient/MapServer/0",
+  "value_fields": [
+   "StonewallCADWeb.DBO.TaxParcels.OBJECTID",
+   "StonewallCADWeb.DBO.TaxParcels.Name",
+   "StonewallCADWeb.DBO.TaxParcels.StatedArea",
+   "StonewallCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "StonewallCADWeb.DBO.TaxParcels.SHAPE",
+   "StonewallCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "StonewallCADWeb.DBO.AccountsConfidential.Market_Value",
+   "StonewallCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "StonewallCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "StonewallCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "StonewallCADWeb.DBO.AccountsConfidential.Value",
+   "StonewallCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Tarrant County": {
+  "count": 758632,
+  "fields": 57,
+  "in_state": true,
+  "url": "https://mapit.tarrantcounty.com/arcgis/rest/services/Dynamic/TADParcels/MapServer/0",
+  "value_fields": [
+   "TAXPIN",
+   "YEAR_BUILT",
+   "LIVING_ARE",
+   "LAND_SQFT",
+   "APPRAISAL_",
+   "APPRAISEDV",
+   "LAND_VALUE",
+   "IMPR_VALUE",
+   "TOTAL_VALU"
+  ]
+ },
+ "Taylor County": {
+  "count": 81689,
+  "fields": 131,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/iBFmWI3dYPQqS1KF/arcgis/rest/services/Abilene_Taylor_County_WFL1/FeatureServer/2",
+  "value_fields": [
+   "IMPVALUE",
+   "LANDVALUE",
+   "TOTALVALUE",
+   "BLD_SQ_FT",
+   "YR_BLT",
+   "OWNER_TAX",
+   "PROPERSQFT"
+  ]
+ },
+ "Terrell County": {
+  "count": 5547,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://webmap.trueautomation.com/arcgis/rest/services/TerrellMapSearchNoLabels/MapServer/0",
+  "value_fields": []
+ },
+ "Titus County": {
+  "count": 26671,
+  "fields": 40,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/WZmLIEWWo5y2UnpH/arcgis/rest/services/MtPleasantParcels/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Travis County": {
+  "count": 106061,
+  "fields": 52,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/L0MLvN0Ay0iEjnCT/arcgis/rest/services/Parcels/FeatureServer/9001",
+  "value_fields": [
+   "assessedac",
+   "resyrblt",
+   "lndvalue",
+   "prvassdval",
+   "cntassdval",
+   "assdvalyrc",
+   "prvtxblval",
+   "cnttxblval",
+   "txblvalyrc"
+  ]
+ },
+ "Upton County": {
+  "count": 7698,
+  "fields": 68,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Upton/UptonCADClient/MapServer/0",
+  "value_fields": [
+   "UptonCADWeb.DBO.TaxParcels.OBJECTID",
+   "UptonCADWeb.DBO.TaxParcels.Name",
+   "UptonCADWeb.DBO.TaxParcels.StatedArea",
+   "UptonCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "UptonCADWeb.DBO.TaxParcels.SHAPE",
+   "UptonCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "UptonCADWeb.DBO.AccountsConfidential.Market_Value",
+   "UptonCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "UptonCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "UptonCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "UptonCADWeb.DBO.AccountsConfidential.Value",
+   "UptonCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Uvalde County": {
+  "count": 12956,
+  "fields": 113,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/Uvalde_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "tax_id",
+   "yearbuilt",
+   "parvaltype",
+   "improvval",
+   "landval",
+   "parval",
+   "agval",
+   "saleprice",
+   "saledate",
+   "taxamt",
+   "taxyear",
+   "sqft"
+  ]
+ },
+ "Victoria County": {
+  "count": 43989,
+  "fields": 31,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/Q6vsXnxTnYcWB7qg/arcgis/rest/services/VICTORIA_PARCELS/FeatureServer/0",
+  "value_fields": [
+   "owner_tax_"
+  ]
+ },
+ "Webb County": {
+  "count": 3896,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services.arcgis.com/7ZWi1K9jN4pVNWq3/arcgis/rest/services/Parcels_Webb_2mi/FeatureServer/0",
+  "value_fields": [
+   "LAND_VALUE",
+   "IMP_VALUE",
+   "MKT_VALUE",
+   "TAX_YEAR",
+   "YEAR_BUILT"
+  ]
+ },
+ "Wheeler County": {
+  "count": 7654,
+  "fields": 70,
+  "in_state": true,
+  "url": "https://gisdata.pandai.com/pamaps02/rest/services/Wheeler/WheelerCADClient/MapServer/0",
+  "value_fields": [
+   "WheelerCADWeb.DBO.TaxParcels.OBJECTID",
+   "WheelerCADWeb.DBO.TaxParcels.Name",
+   "WheelerCADWeb.DBO.TaxParcels.StatedArea",
+   "WheelerCADWeb.DBO.TaxParcels.Parcel_CAMA",
+   "WheelerCADWeb.DBO.TaxParcels.SHAPE",
+   "WheelerCADWeb.DBO.AccountsConfidential.Adjusted_Price",
+   "WheelerCADWeb.DBO.AccountsConfidential.Market_Value",
+   "WheelerCADWeb.DBO.AccountsConfidential.Ag_Value",
+   "WheelerCADWeb.DBO.AccountsConfidential.Appraisal_Date",
+   "WheelerCADWeb.DBO.AccountsConfidential.Appraiser_Code",
+   "WheelerCADWeb.DBO.AccountsConfidential.Value",
+   "WheelerCADWeb.DBO.AccountsConfidential.Extra_Value"
+  ]
+ },
+ "Willacy County": {
+  "count": 14239,
+  "fields": 9,
+  "in_state": true,
+  "url": "https://webmap.trueautomation.com/arcgis/rest/services/WillacyMapSearchNoLabels/MapServer/0",
+  "value_fields": []
+ },
+ "Williamson County": {
+  "count": 292370,
+  "fields": 67,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/Xff0bbfp6vwIWmlU/arcgis/rest/services/WCAD_Tax_Parcels/FeatureServer/0",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRCG",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRCHG",
+   "AssessedAc"
+  ]
+ },
+ "Wise County": {
+  "count": 45741,
+  "fields": 35,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/PLOR6Lqgjdua9pO5/arcgis/rest/services/WCAD_GISDATA/FeatureServer/0",
+  "value_fields": []
+ }
+}

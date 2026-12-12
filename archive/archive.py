@@ -202,11 +202,43 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1, where: str =
             "skipped_id_span": skipped}
 
 
-def dump_socrata(host: str, dataset: str, dest: Path) -> dict:
-    url = f"https://{host}/api/views/{dataset}/rows.csv?accessType=DOWNLOAD"
-    with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=7200) as r, open(dest, "wb") as f:
-        shutil.copyfileobj(r, f, 1 << 20)
-    return {"url": url}
+def dump_socrata(host: str, dataset: str, dest: Path, page: int = 100_000) -> dict:
+    """Whole dataset as one CSV, fetched in pages keyed on the row id (big full exports drop mid-stream)."""
+    import csv
+    import io
+    import time
+    base = f"https://{host}/resource/{dataset}.csv"
+    last, pages, header = None, 0, None
+    with open(dest, "w", newline="") as f:
+        out = csv.writer(f)
+        while True:
+            q = {"$select": ":id,*", "$order": ":id", "$limit": page}
+            if last is not None:
+                q["$where"] = f":id > '{last}'"
+            url = base + "?" + urllib.parse.urlencode(q)
+            for i in range(6):
+                try:
+                    with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=900) as r:
+                        rows = list(csv.reader(io.StringIO(r.read().decode("utf-8"))))
+                    break
+                except Exception:  # noqa: BLE001
+                    if i == 5:
+                        raise
+                    time.sleep(20 * (i + 1))
+            if not rows:
+                break
+            if header is None:
+                header = rows[0]
+                out.writerow(header)
+            body = rows[1:]
+            if not body:
+                break
+            out.writerows(body)
+            last = body[-1][rows[0].index(":id")]
+            pages += 1
+            if len(body) < page:
+                break
+    return {"url": f"https://{host}/api/views/{dataset}", "pages": pages}
 
 
 # ---- tables -----------------------------------------------------------------------------------------------

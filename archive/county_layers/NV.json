@@ -1,68 +1,149 @@
 {
  "Carson City": {
-  "count": 61273,
-  "fields": 54,
-  "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
+  "count": 64736,
+  "fields": 84,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/1KtlSd2mklZMBKaz/arcgis/rest/services/Parcel_Master_20240430/FeatureServer/0",
   "value_fields": [
    "AS_LANDVALUE",
    "AS_IMPROVALUE",
    "TAX_LANDVALUE",
    "TAX_IMPROVALUE",
    "TAX_SUM",
+   "TAX_YEAR",
+   "YEAR_BUILT",
    "BUILDING_SQFT",
    "IMPERVIOUS_SURFACE_SQFT",
-   "PARCEL_SQFT",
-   "YEAR_BUILT",
-   "TAX_YEAR"
+   "PARCEL_SQFT"
   ]
  },
  "Churchill County": {
   "count": 14145,
   "fields": 12,
+  "in_state": true,
   "url": "https://services2.arcgis.com/uPb1UC2HwTkBAlth/arcgis/rest/services/Churchill_County_Tax_Parcels/FeatureServer/0",
   "value_fields": []
  },
- "Douglas County": {
-  "count": 61273,
-  "fields": 54,
-  "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
+ "Clark County": {
+  "count": 841417,
+  "fields": 138,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/CC_PARCELS_SHP/FeatureServer/1",
   "value_fields": [
-   "AS_LANDVALUE",
-   "AS_IMPROVALUE",
-   "TAX_LANDVALUE",
-   "TAX_IMPROVALUE",
-   "TAX_SUM",
-   "BUILDING_SQFT",
-   "IMPERVIOUS_SURFACE_SQFT",
-   "PARCEL_SQFT",
-   "YEAR_BUILT",
-   "TAX_YEAR"
+   "TAXDIST_SP",
+   "TAXDIST",
+   "SALEPRICE",
+   "SALETYPE",
+   "SALEDATE",
+   "LANDVAL1",
+   "LANDVAL2",
+   "IMPVAL",
+   "PRVAL1",
+   "PRVAL2",
+   "PRVAL3",
+   "EXMPVAL"
+  ]
+ },
+ "Douglas County": {
+  "count": 30962,
+  "fields": 25,
+  "in_state": true,
+  "url": "https://gisservices.douglasnv.us/server/rest/services/OpenData/Parcels_Open_Data/FeatureServer/0",
+  "value_fields": []
+ },
+ "Esmeralda County": {
+  "count": 2868,
+  "fields": 9,
+  "in_state": true,
+  "url": "https://services.arcgis.com/XTbjwl1v3wMpPNWi/arcgis/rest/services/Esmeralda_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Lander County": {
+  "count": 7777,
+  "fields": 56,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/pO52tJVU1A7DeQKH/arcgis/rest/services/Lander_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "ASSESSED",
+   "YEARBUILT",
+   "bxcm_val",
+   "cap_val",
+   "adj_cap_val",
+   "ex_val",
+   "tax_val",
+   "tax",
+   "price",
+   "adj_price"
+  ]
+ },
+ "Lincoln County": {
+  "count": 5195,
+  "fields": 52,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/zEd0UM6DWpfqnURg/arcgis/rest/services/Tax_Parcels_Viewer/FeatureServer/0",
+  "value_fields": [
+   "bxcm_val",
+   "cap_val",
+   "adj_cap_val",
+   "ex_val",
+   "tax_val",
+   "tax",
+   "price",
+   "adj_price",
+   "sale_this_year",
+   "sale_last_year",
+   "tax_dist"
   ]
  },
  "Lyon County": {
   "count": 35511,
   "fields": 210,
+  "in_state": true,
   "url": "https://gis.lyon-county.org/server/rest/services/Landbase/Parcels/MapServer/1",
   "value_fields": [
    "PSQFT",
    "YTAXSV"
   ]
  },
- "Washoe County": {
-  "count": 61273,
-  "fields": 54,
-  "url": "https://maps.trpa.org/server/rest/services/DataDownloader_Parcels/MapServer/0",
+ "Pershing County": {
+  "count": 12494,
+  "fields": 86,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/cbx6hozJyAREK9DB/arcgis/rest/services/Pershing_County_Parcels/FeatureServer/0",
   "value_fields": [
-   "AS_LANDVALUE",
-   "AS_IMPROVALUE",
-   "TAX_LANDVALUE",
-   "TAX_IMPROVALUE",
-   "TAX_SUM",
-   "BUILDING_SQFT",
-   "IMPERVIOUS_SURFACE_SQFT",
-   "PARCEL_SQFT",
-   "YEAR_BUILT",
-   "TAX_YEAR"
+   "assess_nam",
+   "improv_val",
+   "land_value",
+   "net_assess",
+   "ResSqFt",
+   "GarSqFt",
+   "basemtsqft",
+   "taxid"
+  ]
+ },
+ "Storey County": {
+  "count": 4712,
+  "fields": 7,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/qe6okgF7Ps3J2RdO/arcgis/rest/services/Parcels_Storey/FeatureServer/5",
+  "value_fields": [
+   "TAXROLL_APN"
+  ]
+ },
+ "Washoe County": {
+  "count": 181680,
+  "fields": 78,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/RjM4BJrv5ZkqP4XC/arcgis/rest/services/WahoeCountyParcels/FeatureServer/0",
+  "value_fields": [
+   "TAXDIST",
+   "SALEDATE",
+   "SALEPRICE",
+   "TAXYEAR",
+   "SQFEET",
+   "NetTax",
+   "GROSSTAX",
+   "TAXVALUE"
   ]
  }
 }

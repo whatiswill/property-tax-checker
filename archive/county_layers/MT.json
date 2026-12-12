@@ -2,6 +2,7 @@
  "Big Horn County": {
   "count": 15288,
   "fields": 46,
+  "in_state": true,
   "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/OwnerParcel/FeatureServer/24",
   "value_fields": [
    "TAXYEAR",
@@ -13,6 +14,7 @@
  "Blaine County": {
   "count": 12991,
   "fields": 44,
+  "in_state": true,
   "url": "https://services8.arcgis.com/lc8uIACZfrvb7Y11/arcgis/rest/services/BlaineCountyParcels/FeatureServer/0",
   "value_fields": [
    "TaxYear",
@@ -26,12 +28,14 @@
  "Custer County": {
   "count": 11866,
   "fields": 8,
+  "in_state": true,
   "url": "https://services1.arcgis.com/BdATyziEJtlnKTHi/arcgis/rest/services/Custer_County_Parcel__view/FeatureServer/0",
   "value_fields": []
  },
  "Deer Lodge County": {
   "count": 7716,
   "fields": 45,
+  "in_state": true,
   "url": "https://services8.arcgis.com/GsIKSroHaZl9sPL9/arcgis/rest/services/Deer_Lodge_Parcels/FeatureServer/0",
   "value_fields": [
    "TaxYear",
@@ -42,9 +46,31 @@
    "CareOfTaxpayer"
   ]
  },
+ "Flathead County": {
+  "count": 116360,
+  "fields": 8,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/K08Ti8IHU6QaR33e/arcgis/rest/services/Flathead_County_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Gallatin County": {
+  "count": 38498,
+  "fields": 20,
+  "in_state": true,
+  "url": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/Gallatin_County_Parcels_WFL1/FeatureServer/19",
+  "value_fields": [
+   "Assessment",
+   "Assessment_1",
+   "YearBuiltData",
+   "Assessment_12",
+   "YearBuiltData_1",
+   "YearBuiltAge"
+  ]
+ },
  "Granite County": {
   "count": 7699,
   "fields": 46,
+  "in_state": true,
   "url": "https://services8.arcgis.com/GsIKSroHaZl9sPL9/arcgis/rest/services/Granite_Parcels/FeatureServer/0",
   "value_fields": [
    "TaxYear",
@@ -55,9 +81,17 @@
    "CareOfTaxpayer"
   ]
  },
+ "Hill County": {
+  "count": 17325,
+  "fields": 28,
+  "in_state": null,
+  "url": "https://services3.arcgis.com/ZodxtEQLxna7cqhd/arcgis/rest/services/CHC_ParcelInformation_Public_View/FeatureServer/0",
+  "value_fields": []
+ },
  "Lake County": {
   "count": 23696,
   "fields": 37,
+  "in_state": true,
   "url": "https://services2.arcgis.com/qQ6tqy9VSUry3ySt/arcgis/rest/services/9_1_2020_Lake_Parcels/FeatureServer/0",
   "value_fields": [
    "TaxYear",
@@ -66,9 +100,24 @@
    "CareOfTaxp"
   ]
  },
+ "Lewis and Clark County": {
+  "count": 11838,
+  "fields": 50,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/zy02xMI7T6QrPvfO/arcgis/rest/services/OnsiteWWProjects_gdb/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "TotalValue",
+   "CareOfTaxpayer"
+  ]
+ },
  "Lincoln County": {
   "count": 23066,
   "fields": 47,
+  "in_state": true,
   "url": "https://services.arcgis.com/M8seqoJdDgYgyFge/arcgis/rest/services/AddressRoadParcelESN/FeatureServer/2",
   "value_fields": [
    "TaxYear",
@@ -81,6 +130,7 @@
  "Madison County": {
   "count": 19203,
   "fields": 45,
+  "in_state": true,
   "url": "https://services7.arcgis.com/xh3dsZbIkSAmWWRV/arcgis/rest/services/Madison_Parcels_FTP/FeatureServer/99",
   "value_fields": [
    "TaxYear",
@@ -94,12 +144,14 @@
  "Park County": {
   "count": 1447,
   "fields": 14,
+  "in_state": true,
   "url": "https://services3.arcgis.com/Cdxz8r11hT0MGzg1/arcgis/rest/services/FWPLND_FWPLANDS_PARCELS/FeatureServer/0",
   "value_fields": []
  },
  "Pondera County": {
   "count": 8355,
   "fields": 47,
+  "in_state": true,
   "url": "https://services7.arcgis.com/rRSNuoHt1mUvAdds/arcgis/rest/services/Pondera_Parcels/FeatureServer/0",
   "value_fields": [
    "TaxYear",
@@ -113,6 +165,7 @@
  "Powell County": {
   "count": 33248,
   "fields": 45,
+  "in_state": true,
   "url": "https://services2.arcgis.com/mBg9n9aKqrhON2E8/arcgis/rest/services/Powell_Parcels/FeatureServer/0",
   "value_fields": [
    "AssessmentCode",
@@ -126,6 +179,7 @@
  "Prairie County": {
   "count": 587,
   "fields": 44,
+  "in_state": true,
   "url": "https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/AP_COParcelMerge/FeatureServer/71",
   "value_fields": [
    "TaxYear",
@@ -136,19 +190,64 @@
    "CareOfTaxpayer"
   ]
  },
+ "Ravalli County": {
+  "count": 33123,
+  "fields": 47,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/M9lBa5KYtuKzdhNy/arcgis/rest/services/Ravalli_County_Parcels/FeatureServer/42",
+  "value_fields": [
+   "TaxYear",
+   "Assessment",
+   "TotalValue",
+   "CareOfTaxp",
+   "TaxID",
+   "SqFt"
+  ]
+ },
  "Sanders County": {
   "count": 15685,
   "fields": 19,
+  "in_state": true,
   "url": "https://services.arcgis.com/lyaiBovac00Ony4j/arcgis/rest/services/PARCELS_PLAT_SANDERS/FeatureServer/521",
   "value_fields": [
    "Assessment",
    "CareOfTaxp"
   ]
  },
+ "Sheridan County": {
+  "count": 18864,
+  "fields": 60,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/Parcels_Layer/FeatureServer/0",
+  "value_fields": [
+   "tax_id",
+   "area_tax",
+   "totalval",
+   "taxyear",
+   "taxdist",
+   "ValPerAcre",
+   "Value_SqFt"
+  ]
+ },
  "Teton County": {
   "count": 10385,
   "fields": 44,
+  "in_state": true,
   "url": "https://services2.arcgis.com/CSJxiUjasbdZXxL3/arcgis/rest/services/MyMapService_parcels_Teton/FeatureServer/0",
+  "value_fields": [
+   "TaxYear",
+   "AssessmentCode",
+   "TotalBuildingValue",
+   "TotalLandValue",
+   "TotalValue",
+   "CareOfTaxpayer"
+  ]
+ },
+ "Valley County": {
+  "count": 18144,
+  "fields": 45,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/5BK3lwbKADPKMA0k/arcgis/rest/services/Valley_County_Parcels/FeatureServer/0",
   "value_fields": [
    "TaxYear",
    "AssessmentCode",

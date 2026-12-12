@@ -1,13 +1,70 @@
 {
+ "Atkinson County": {
+  "count": 4716,
+  "fields": 188,
+  "in_state": true,
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Atkinson/PropertyInformation/MapServer/1",
+  "value_fields": [
+   "RETURN_VAL",
+   "ASSESS_RSN",
+   "VAL_CHG",
+   "PREV_VAL",
+   "CURR_VAL",
+   "VALCHGDATE",
+   "TAXDISTRIC",
+   "ORIGHOMVAL",
+   "CURRHOMVAL",
+   "APPRAISER",
+   "OVRIDEVAL",
+   "A_VALUE"
+  ]
+ },
  "Baldwin County": {
   "count": 19294,
   "fields": 10,
+  "in_state": true,
   "url": "https://services3.arcgis.com/2apYAev6EzpKDen5/arcgis/rest/services/Baldwin_GA_BaseMap_WFL1/FeatureServer/2",
   "value_fields": []
+ },
+ "Barrow County": {
+  "count": 35234,
+  "fields": 192,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/Za9Nk6CPIPbvR1t7/arcgis/rest/services/Barrow_Parcels_w_WinGAP/FeatureServer/0",
+  "value_fields": [
+   "Yr_Blt",
+   "return_val",
+   "assess_rsn",
+   "val_chg",
+   "prev_val",
+   "curr_val",
+   "valchgdate",
+   "taxdistric",
+   "orighomval",
+   "currhomval",
+   "appraiser",
+   "ovrideval"
+  ]
+ },
+ "Bartow County": {
+  "count": 64140,
+  "fields": 30,
+  "in_state": true,
+  "url": "https://www.bartowgis.org/arcgis/rest/services/AGOServices/BartowLand/FeatureServer/2",
+  "value_fields": [
+   "Tax_District",
+   "Tax_District_Desc",
+   "LandValue",
+   "BuildingValue",
+   "AccessoryValue",
+   "Total_Taxable_FMV",
+   "YearBuilt"
+  ]
  },
  "Bibb County": {
   "count": 68899,
   "fields": 56,
+  "in_state": true,
   "url": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/TaxParcels/FeatureServer/0",
   "value_fields": [
    "RESYRBLT",
@@ -23,6 +80,7 @@
  "Brantley County": {
   "count": 13301,
   "fields": 165,
+  "in_state": true,
   "url": "https://services3.arcgis.com/86pyA5PND5NdokIc/arcgis/rest/services/Brantley_Parcels_view/FeatureServer/0",
   "value_fields": [
    "return_val",
@@ -39,15 +97,64 @@
    "a_value"
   ]
  },
+ "Brooks County": {
+  "count": 10037,
+  "fields": 209,
+  "in_state": true,
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Brooks/Boundaries/MapServer/0",
+  "value_fields": [
+   "RETURN_VAL",
+   "ASSESS_RSN",
+   "VAL_CHG",
+   "PREV_VAL",
+   "CURR_VAL",
+   "VALCHGDATE",
+   "TAXDISTRIC",
+   "ORIGHOMVAL",
+   "CURRHOMVAL",
+   "APPRAISER",
+   "OVRIDEVAL",
+   "A_VALUE"
+  ]
+ },
  "Bulloch County": {
   "count": 14643,
   "fields": 7,
+  "in_state": true,
   "url": "https://services6.arcgis.com/XxfLDid4CNOqpdhy/arcgis/rest/services/BC_Parcels_DBO_Bulloch_Wetlands/FeatureServer/0",
+  "value_fields": []
+ },
+ "Candler County": {
+  "count": 7183,
+  "fields": 79,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/iG8fhK5OCgXOEoXg/arcgis/rest/services/Parcel/FeatureServer/0",
+  "value_fields": [
+   "return_val",
+   "assess_rsn",
+   "val_chg",
+   "prev_val",
+   "curr_val",
+   "valchgdate",
+   "taxdistric",
+   "orighomval",
+   "currhomval",
+   "appraiser",
+   "a_value",
+   "p_value"
+  ]
+ },
+ "Charlton County": {
+  "count": 7357,
+  "fields": 5,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/fYt1jp3hqamxgSvI/arcgis/rest/services/Parcels_Charlton_County/FeatureServer/7",
   "value_fields": []
  },
  "Chatham County": {
   "count": 125326,
   "fields": 65,
+  "in_state": true,
   "url": "https://pub.sagis.org/arcgis/rest/services/OpenData/Parcels/MapServer/27",
   "value_fields": [
    "FairMarketValue",
@@ -62,21 +169,100 @@
    "Sale_Page"
   ]
  },
+ "Cherokee County": {
+  "count": 115005,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/CAVmSZdRT9pdZgEk/arcgis/rest/services/Cherokee_County_Parcels_2025/FeatureServer/2",
+  "value_fields": [
+   "TaxYear",
+   "CURR_VAL",
+   "TaxDistric"
+  ]
+ },
+ "Clayton County": {
+  "count": 1290,
+  "fields": 92,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Susceptibility_to_Change_Clayton_County_Parcels/FeatureServer/5",
+  "value_fields": [
+   "APPRVAL",
+   "ASSESSVAL",
+   "PRVAPPRSED",
+   "YEARBUILT",
+   "SALEDATE",
+   "SALEPRICE",
+   "BLDGS1SQFT",
+   "BLDGS2SQFT",
+   "BLDGS3SQFT",
+   "BLDGS4SQFT",
+   "LandValueR"
+  ]
+ },
+ "Cobb County": {
+  "count": 2411,
+  "fields": 60,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/YTEiMboNgBJ8eQ72/arcgis/rest/services/TaxParcelData/FeatureServer/0",
+  "value_fields": [
+   "LAND_SQFT",
+   "TAXDIST",
+   "CIDTax26",
+   "CIDTax25",
+   "CIDTax24",
+   "CIDTax23",
+   "CIDTax22",
+   "CIDTax21",
+   "CIDTaxChg2425",
+   "CIDTaxChg2526",
+   "TaxDist25"
+  ]
+ },
+ "Coffee County": {
+  "count": 21364,
+  "fields": 161,
+  "in_state": true,
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Coffee/CoffeeBackgroundLayers/MapServer/2",
+  "value_fields": [
+   "RETURN_VAL",
+   "ASSESS_RSN",
+   "VAL_CHG",
+   "PREV_VAL",
+   "CURR_VAL",
+   "VALCHGDATE",
+   "TAXDISTRIC",
+   "ORIGHOMVAL",
+   "CURRHOMVAL",
+   "APPRAISER",
+   "OVRIDEVAL",
+   "A_VALUE"
+  ]
+ },
+ "Columbia County": {
+  "count": 66097,
+  "fields": 8,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/XqCfDEcWKHtcTHsa/arcgis/rest/services/Parcels_Columbia_County_GA/FeatureServer/0",
+  "value_fields": []
+ },
  "Dade County": {
   "count": 7811,
   "fields": 16,
+  "in_state": true,
   "url": "https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/Dade_Parcels_2020LLLT/FeatureServer/5",
   "value_fields": []
  },
  "Dawson County": {
   "count": 1982,
   "fields": 5,
+  "in_state": true,
   "url": "https://services7.arcgis.com/Ptz860OPLeIY55cX/arcgis/rest/services/DawsonvilleCityParcels/FeatureServer/12",
   "value_fields": []
  },
  "DeKalb County": {
   "count": 245518,
   "fields": 89,
+  "in_state": true,
   "url": "https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": [
    "RESYRBLT",
@@ -92,23 +278,88 @@
  "Decatur County": {
   "count": 8431,
   "fields": 5,
+  "in_state": true,
   "url": "https://services.arcgis.com/36QtML6Mf01B1N0W/arcgis/rest/services/Parcel_Impervious/FeatureServer/0",
   "value_fields": [
    "IMPER_SQFT"
   ]
  },
+ "Dooly County": {
+  "count": 7362,
+  "fields": 164,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/x9uoDq5JB3OouaRv/arcgis/rest/services/Parcel_Regions_w_WinGAP/FeatureServer/0",
+  "value_fields": [
+   "return_val",
+   "assess_rsn",
+   "val_chg",
+   "prev_val",
+   "curr_val",
+   "valchgdate",
+   "taxdistric",
+   "orighomval",
+   "currhomval",
+   "appraiser",
+   "ovrideval",
+   "a_value"
+  ]
+ },
  "Dougherty County": {
   "count": 38002,
   "fields": 61,
+  "in_state": true,
   "url": "https://services6.arcgis.com/VKHi8CC6pMIyYUIs/arcgis/rest/services/Parcels_Public_View/FeatureServer/0",
   "value_fields": [
    "YearBuilt",
    "YearBuiltInt"
   ]
  },
+ "Early County": {
+  "count": 8701,
+  "fields": 33,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/aYlIod9kh71mtnDG/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAX_DISTRI"
+  ]
+ },
+ "Echols County": {
+  "count": 2206,
+  "fields": 205,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/HA2thkMWRBDb77XN/arcgis/rest/services/Echols_Tax_Parcels/FeatureServer/11",
+  "value_fields": [
+   "RETURN_VAL",
+   "ASSESS_RSN",
+   "VAL_CHG",
+   "PREV_VAL",
+   "CURR_VAL",
+   "VALCHGDATE",
+   "TAXDISTRIC",
+   "ORIGHOMVAL",
+   "CURRHOMVAL",
+   "APPRAISER",
+   "OVRIDEVAL",
+   "A_VALUE"
+  ]
+ },
+ "Effingham County": {
+  "count": 32941,
+  "fields": 99,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Effingham_County_GA_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXDISTRIC",
+   "SalesDate",
+   "SALEPRICE",
+   "CURR_VAL",
+   "esttax"
+  ]
+ },
  "Emanuel County": {
   "count": 15107,
   "fields": 165,
+  "in_state": true,
   "url": "https://services8.arcgis.com/oi3j4zWzPc3hzTpc/arcgis/rest/services/Emanuel_Parcels_view/FeatureServer/0",
   "value_fields": [
    "return_val",
@@ -125,9 +376,46 @@
    "a_value"
   ]
  },
+ "Evans County": {
+  "count": 6711,
+  "fields": 210,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/vgwS5Le2XfU2EPjI/arcgis/rest/services/Join_Features_to_Evans_County_Parcels_3/FeatureServer/0",
+  "value_fields": [
+   "RETURN_VAL",
+   "ASSESS_RSN",
+   "VAL_CHG",
+   "PREV_VAL",
+   "CURR_VAL",
+   "VALCHGDATE",
+   "TAXDISTRIC",
+   "ORIGHOMVAL",
+   "CURRHOMVAL",
+   "APPRAISER",
+   "OVRIDEVAL",
+   "A_VALUE"
+  ]
+ },
+ "Floyd County": {
+  "count": 50273,
+  "fields": 28,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/nV67H1IJR8GS6SAA/arcgis/rest/services/CurrentParcels_2_view/FeatureServer/0",
+  "value_fields": [
+   "TAXDISTRIC",
+   "LAND_VAL",
+   "IMP_VAL",
+   "VALUE_2026",
+   "VALUE_2025",
+   "VALUE_2024",
+   "VALUE_2023",
+   "VALUE_2022"
+  ]
+ },
  "Forsyth County": {
   "count": 88765,
   "fields": 42,
+  "in_state": true,
   "url": "https://services1.arcgis.com/bNp08bZUn8547UQY/arcgis/rest/services/ResidentialParcels_Foco/FeatureServer/12",
   "value_fields": [
    "RESYRBLT",
@@ -145,6 +433,7 @@
  "Fulton County": {
   "count": 27029,
   "fields": 50,
+  "in_state": true,
   "url": "https://services1.arcgis.com/bqfNVPUK3HOnCFmA/arcgis/rest/services/Parcels/FeatureServer/0",
   "value_fields": [
    "TaxYear",
@@ -157,9 +446,80 @@
    "ImprAppr"
   ]
  },
+ "Glynn County": {
+  "count": 46561,
+  "fields": 42,
+  "in_state": true,
+  "url": "https://gis-web.glynncounty-ga.gov/gis-server/rest/services/Parcels/Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Grady County": {
+  "count": 14057,
+  "fields": 14,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/Pf7RRv4QttHB3VbR/arcgis/rest/services/WebParcels/FeatureServer/0",
+  "value_fields": [
+   "TAX_DISTRI"
+  ]
+ },
+ "Gwinnett County": {
+  "count": 244852,
+  "fields": 92,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/HPK9d3vzjakSFUjJ/arcgis/rest/services/Tri_County_Parcels_and_Addresses/FeatureServer/4",
+  "value_fields": [
+   "RESYRBLT",
+   "LNDVALUE",
+   "PRVASSDVAL",
+   "CNTASSDVAL",
+   "ASSDVALYRC",
+   "PRVTXBLVAL",
+   "CNTTXBLVAL",
+   "TXBLVALYRC"
+  ]
+ },
+ "Henry County": {
+  "count": 98616,
+  "fields": 22,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/W8nsWsU3ZKxVPuk7/arcgis/rest/services/HenryCountyParcels/FeatureServer/0",
+  "value_fields": [
+   "BldgActualYearBuilt"
+  ]
+ },
+ "Houston County": {
+  "count": 68166,
+  "fields": 18,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/HoustonCoParcels_withOwner/FeatureServer/0",
+  "value_fields": [
+   "CURR_VAL"
+  ]
+ },
+ "Irwin County": {
+  "count": 7073,
+  "fields": 198,
+  "in_state": true,
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Irwin/ParcelInformation/MapServer/5",
+  "value_fields": [
+   "RETURN_VAL",
+   "ASSESS_RSN",
+   "VAL_CHG",
+   "PREV_VAL",
+   "CURR_VAL",
+   "VALCHGDATE",
+   "TAXDISTRIC",
+   "ORIGHOMVAL",
+   "CURRHOMVAL",
+   "APPRAISER",
+   "OVRIDEVAL",
+   "A_VALUE"
+  ]
+ },
  "Jackson County": {
   "count": 45113,
   "fields": 37,
+  "in_state": true,
   "url": "https://services8.arcgis.com/bcbi4lYRFOsss0F5/arcgis/rest/services/Tax_Parcels/FeatureServer/9",
   "value_fields": [
    "tax_id",
@@ -167,9 +527,49 @@
    "TAXDISTR"
   ]
  },
+ "Lanier County": {
+  "count": 5968,
+  "fields": 9,
+  "in_state": true,
+  "url": "https://www.sgrcmaps.com/alma/rest/services/Lanier/Parcels/MapServer/2",
+  "value_fields": [
+   "TAXDISTRIC"
+  ]
+ },
+ "Lowndes County": {
+  "count": 66316,
+  "fields": 290,
+  "in_state": true,
+  "url": "https://www.valorgis.com/arcgis/rest/services/Valor/Parcels/MapServer/0",
+  "value_fields": [
+   "RETURN_VAL",
+   "ASSESS_RSN",
+   "VAL_CHG",
+   "PREV_VAL",
+   "CURR_VAL",
+   "VALCHGDATE",
+   "TAXDISTRIC",
+   "ORIGHOMVAL",
+   "CURRHOMVAL",
+   "APPRAISER",
+   "OVRIDEVAL",
+   "A_VALUE"
+  ]
+ },
+ "Lumpkin County": {
+  "count": 18489,
+  "fields": 44,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/gVx1YCdWTpppaijl/arcgis/rest/services/Base_Map/FeatureServer/3",
+  "value_fields": [
+   "TaxDist",
+   "TAXDISTNAM"
+  ]
+ },
  "Macon County": {
   "count": 68899,
   "fields": 56,
+  "in_state": true,
   "url": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/TaxParcels/FeatureServer/0",
   "value_fields": [
    "RESYRBLT",
@@ -185,6 +585,7 @@
  "Meriwether County": {
   "count": 16511,
   "fields": 165,
+  "in_state": true,
   "url": "https://services9.arcgis.com/Xv8vRekQ4FVHSSIe/arcgis/rest/services/MeriwetherParcels/FeatureServer/0",
   "value_fields": [
    "return_val",
@@ -201,9 +602,32 @@
    "a_value"
   ]
  },
+ "Newton County": {
+  "count": 45755,
+  "fields": 65,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/Newton_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxDistric",
+   "SaleDate",
+   "SalesPrice",
+   "LandValue",
+   "LandValueP"
+  ]
+ },
+ "Oconee County": {
+  "count": 19966,
+  "fields": 27,
+  "in_state": true,
+  "url": "https://ocgis.oconee.ga.us/server/rest/services/Services_Public/Parcel_Fabric_Public/FeatureServer/2",
+  "value_fields": [
+   "VALIDATIONSTATUS"
+  ]
+ },
  "Peach County": {
   "count": 10752,
   "fields": 59,
+  "in_state": true,
   "url": "https://services3.arcgis.com/jEYjQXUX2JTVoctH/arcgis/rest/services/PTC_Parcels_2022/FeatureServer/118",
   "value_fields": [
    "TAXPIN",
@@ -217,6 +641,7 @@
  "Rockdale County": {
   "count": 36514,
   "fields": 113,
+  "in_state": true,
   "url": "https://services.arcgis.com/Tbke9ca9DhtF4VIx/arcgis/rest/services/Tax_Maps_WFL1/FeatureServer/28",
   "value_fields": [
    "tax_Dist",
@@ -231,7 +656,75 @@
  "Spalding County": {
   "count": 33889,
   "fields": 7,
+  "in_state": true,
   "url": "https://services5.arcgis.com/IBG8fFojdkoiHAvQ/arcgis/rest/services/Parcels_Public_View/FeatureServer/1",
+  "value_fields": []
+ },
+ "Thomas County": {
+  "count": 24832,
+  "fields": 27,
+  "in_state": true,
+  "url": "https://www.thomascountymaps.org/arcgis/rest/services/parcels_addresses/MapServer/4",
+  "value_fields": [
+   "TAXDISTRIC",
+   "SALE_VAL",
+   "CURR_VAL"
+  ]
+ },
+ "Troup County": {
+  "count": 35511,
+  "fields": 127,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/WjqAE1SlQxuk7dsk/arcgis/rest/services/Troup_County_GA_Parcel_Feature_Layer/FeatureServer/0",
+  "value_fields": [
+   "tax_id",
+   "yearbuilt",
+   "year_built",
+   "parvaltype",
+   "improvval",
+   "landval",
+   "parval",
+   "agval",
+   "saleprice",
+   "saledate",
+   "taxamt",
+   "taxyear"
+  ]
+ },
+ "Turner County": {
+  "count": 5714,
+  "fields": 165,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/HA2thkMWRBDb77XN/arcgis/rest/services/TunerParcels/FeatureServer/4",
+  "value_fields": [
+   "return_val",
+   "assess_rsn",
+   "val_chg",
+   "prev_val",
+   "curr_val",
+   "valchgdate",
+   "taxdistric",
+   "orighomval",
+   "currhomval",
+   "appraiser",
+   "ovrideval",
+   "a_value"
+  ]
+ },
+ "Twiggs County": {
+  "count": 7069,
+  "fields": 13,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Twiggs_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "CURR_VAL"
+  ]
+ },
+ "Whitfield County": {
+  "count": 1236,
+  "fields": 11,
+  "in_state": true,
+  "url": "https://gis.whitfieldcountyga.com/server/rest/services/Parcels_and_Development/MapServer/5",
   "value_fields": []
  }
 }

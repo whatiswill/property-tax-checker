@@ -2,6 +2,7 @@
  "Baker County": {
   "count": 14196,
   "fields": 23,
+  "in_state": true,
   "url": "https://services3.arcgis.com/QNL6ESLaMOiSE2DQ/arcgis/rest/services/M56_OwnershipLayer/FeatureServer/0",
   "value_fields": [
    "TAXLT",
@@ -10,25 +11,116 @@
    "LOTSQFT"
   ]
  },
- "Jefferson County": {
-  "count": 30007,
-  "fields": 52,
-  "url": "https://services.arcgis.com/grGantog6t6Ry3Fi/arcgis/rest/services/Parcels_2022/FeatureServer/0",
+ "Clatsop County": {
+  "count": 35472,
+  "fields": 32,
+  "in_state": true,
+  "url": "https://delta.co.clatsop.or.us/server/rest/services/Taxlots/FeatureServer/1",
   "value_fields": [
-   "Tax_Code",
-   "CTaxable_T",
-   "Sale_Reet",
-   "Sale_Deed",
-   "Sale_Price",
-   "Sale_Date",
-   "Sale_Multi",
-   "Sale_RCode",
-   "Sale_RDesc"
+   "Taxlot",
+   "ORTaxlot",
+   "TAXMAPKEY",
+   "TAXMAPNUM",
+   "TAXLOTKEY",
+   "YEAR_BUILT",
+   "TAXCODE",
+   "SIMapTax"
+  ]
+ },
+ "Coos County": {
+  "count": 42395,
+  "fields": 102,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/W1uyphp8h2tna3qJ/arcgis/rest/services/Coos_County_Parcels_March2024/FeatureServer/0",
+  "value_fields": [
+   "YRBLT",
+   "FINSQFT",
+   "MTAXLOT",
+   "TAXDUE",
+   "ORTAXLOT",
+   "GROSSTAX",
+   "SALEBK",
+   "SALEPR",
+   "OSD_M5_VAL"
+  ]
+ },
+ "Curry County": {
+  "count": 21919,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://gateway.maps.rlid.org/maps1/rest/services/Curry/GeneralMap/MapServer/20",
+  "value_fields": [
+   "CurryTaxlots_MapTaxlot",
+   "CurryTaxlots_MapNumber",
+   "CurryTaxlots_Taxlot",
+   "CurryTaxlots_ORTaxlot",
+   "CurryAssessmentRollExport_Property",
+   "CurryAssessmentRollExport_Situs_addr",
+   "CurryAssessmentRollExport_Situs_City",
+   "CurryAssessmentRollExport_Situs_State",
+   "CurryAssessmentRollExport_Situs_Zip",
+   "CurryAssessmentRollExport_Owner_Name",
+   "CurryAssessmentRollExport_Address_1",
+   "CurryAssessmentRollExport_Address_2"
+  ]
+ },
+ "Douglas County": {
+  "count": 71321,
+  "fields": 38,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/nxEeSkbuddqUS9zv/arcgis/rest/services/DouglasCountyORData/FeatureServer/7",
+  "value_fields": [
+   "TAXID",
+   "ASSD_VALUE",
+   "LAND_MKT_VALUE",
+   "MARKET_VALUE",
+   "IMPRV_VALUE",
+   "SaleDate"
+  ]
+ },
+ "Gilliam County": {
+  "count": 3171,
+  "fields": 71,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Gilliam01_TL/FeatureServer/6",
+  "value_fields": [
+   "MapTaxlot",
+   "Taxlot",
+   "TaxlotAcre",
+   "TAX_STATUS",
+   "EFFECTIVE_YEAR_BUILT",
+   "YEAR_BUILT",
+   "TOTAL_SQFT",
+   "APPRAISAL_YEAR"
+  ]
+ },
+ "Harney County": {
+  "count": 10974,
+  "fields": 25,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/02_arcgis_online_Address_and_Tax_Lots_1/FeatureServer/1",
+  "value_fields": [
+   "MapTaxlot",
+   "TaxlotAcre",
+   "Taxlot",
+   "Taxlot_leading"
+  ]
+ },
+ "Josephine County": {
+  "count": 41998,
+  "fields": 16,
+  "in_state": true,
+  "url": "https://gis.co.josephine.or.us/arcgis/rest/services/Planning/JOCO_PLN_TAXLOTS/MapServer/1",
+  "value_fields": [
+   "Taxlot",
+   "TaxMapLink",
+   "AssessorDataLink"
   ]
  },
  "Klamath County": {
   "count": 39703,
   "fields": 74,
+  "in_state": true,
   "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_ParcelSales/FeatureServer/0",
   "value_fields": [
    "SALE_PRICE",
@@ -48,6 +140,7 @@
  "Lane County": {
   "count": 159186,
   "fields": 75,
+  "in_state": true,
   "url": "https://lcmaps.lanecounty.org/arcgis/rest/services/PlanMaps/AddressParcel/MapServer/1",
   "value_fields": [
    "TAXMAP",
@@ -59,6 +152,88 @@
    "TAXCODE",
    "EXM_AMT_REG_VALUE",
    "TAXABLE_VALUE"
+  ]
+ },
+ "Marion County": {
+  "count": 115385,
+  "fields": 46,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/SXXjryU22GsO8OEC/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TAXLOT",
+   "TAXACCT",
+   "ALT_TAXLOT",
+   "ALT_TAXACCT",
+   "SALEPRICE",
+   "YEARBUILT",
+   "ASSDVAL",
+   "TAXCODE"
+  ]
+ },
+ "Multnomah County": {
+  "count": 284560,
+  "fields": 56,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Multnomah_County_Taxlot_Parcels/FeatureServer/0",
+  "value_fields": [
+   "MAPTAXLOT",
+   "SALE_PRICE",
+   "SALE_DATE",
+   "SIZESQFT",
+   "ACTYEARBUILT",
+   "MAIN_SQFT",
+   "AssessorMap"
+  ]
+ },
+ "Umatilla County": {
+  "count": 45665,
+  "fields": 46,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/tNPgIZWOB0Efvm0g/ArcGIS/rest/services/Tax_Lots/FeatureServer/0",
+  "value_fields": [
+   "tax_status",
+   "map_tax",
+   "Taxlot",
+   "SUM_OF_SQF"
+  ]
+ },
+ "Wasco County": {
+  "count": 15516,
+  "fields": 12,
+  "in_state": true,
+  "url": "https://public.co.wasco.or.us/gisserver/rest/services/Taxlots/MapServer/0",
+  "value_fields": [
+   "MapTaxlot",
+   "Taxpayer"
+  ]
+ },
+ "Wheeler County": {
+  "count": 2675,
+  "fields": 42,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Wheeler01_TL/FeatureServer/0",
+  "value_fields": [
+   "TAXLOT",
+   "MAPTAXLOT",
+   "TAXLOTACRE",
+   "TAX_STATUS",
+   "TAXLOT_1",
+   "APPRAISER_ID",
+   "xref_taxlot"
+  ]
+ },
+ "Yamhill County": {
+  "count": 47419,
+  "fields": 30,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlot_Parcels/FeatureServer/1",
+  "value_fields": [
+   "maptaxlot",
+   "sqft",
+   "saledate",
+   "saleprice",
+   "yearbuilt",
+   "parent_taxlot"
   ]
  }
 }

@@ -2,6 +2,7 @@
  "Canadian County": {
   "count": 86430,
   "fields": 43,
+  "in_state": true,
   "url": "https://services2.arcgis.com/0NjdXxmJp53hZWPd/arcgis/rest/services/ParcelDataService_2_view/FeatureServer/3",
   "value_fields": [
    "tax_area",
@@ -18,15 +19,64 @@
    "tax_rate"
   ]
  },
+ "Cleveland County": {
+  "count": 115180,
+  "fields": 110,
+  "in_state": true,
+  "url": "https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/Cleveland_County_Parcels_Nov_2021/FeatureServer/0",
+  "value_fields": [
+   "MarketArea",
+   "AppraisalA",
+   "AssessorMa",
+   "SalePrice",
+   "SaleDate",
+   "SaleLandUs",
+   "YearBuilt",
+   "TotalValue"
+  ]
+ },
  "Comanche County": {
   "count": 56109,
   "fields": 15,
+  "in_state": true,
   "url": "https://services6.arcgis.com/eNPJk90aMrXNOKF8/arcgis/rest/services/Comanche_Parcels/FeatureServer/0",
   "value_fields": []
+ },
+ "Kay County": {
+  "count": 30464,
+  "fields": 37,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/1096yitfwoXld7mE/arcgis/rest/services/Basemap1/FeatureServer/0",
+  "value_fields": [
+   "taxarea",
+   "landvalue",
+   "imprvalue",
+   "mobhvalue",
+   "totalvalue",
+   "taxable",
+   "saledate",
+   "yearbuilt"
+  ]
+ },
+ "McClain County": {
+  "count": 28158,
+  "fields": 39,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/Tkj64juGWKKHPp01/arcgis/rest/services/County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "taxarea",
+   "landvalue",
+   "imprvalue",
+   "mobhvalue",
+   "totalvalue",
+   "taxable",
+   "saledate"
+  ]
  },
  "Oklahoma County": {
   "count": 339264,
   "fields": 51,
+  "in_state": true,
   "url": "https://services8.arcgis.com/euhkr1dAJeQBIjV0/arcgis/rest/services/TaxParcelsPublics_view/FeatureServer/0",
   "value_fields": [
    "taxdistrict",
@@ -41,9 +91,36 @@
    "SalesValidity"
   ]
  },
+ "Payne County": {
+  "count": 33322,
+  "fields": 54,
+  "in_state": true,
+  "url": "https://services.arcgis.com/RPfJX2yEEVtopacQ/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxDist",
+   "LandMarket",
+   "ImprMarket",
+   "MHMarket",
+   "CurrentTax",
+   "SaleDate",
+   "SaleYear",
+   "SalePrice",
+   "PrevTaxabl"
+  ]
+ },
+ "Rogers County": {
+  "count": 9823,
+  "fields": 21,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/VJvqwZ3JnU52C9ua/arcgis/rest/services/Roco_Parcel20May2021_Pairwis/FeatureServer/0",
+  "value_fields": [
+   "YEARBUILT"
+  ]
+ },
  "Tulsa County": {
   "count": 285168,
   "fields": 75,
+  "in_state": true,
   "url": "https://map11.incog.org/arcgis11wa/rest/services/Parcels_TulsaCo/FeatureServer/0",
   "value_fields": [
    "SaleDate",
@@ -55,6 +132,16 @@
    "TotalLandValue",
    "TotalAcctValue",
    "TaxableValue"
+  ]
+ },
+ "Wagoner County": {
+  "count": 569,
+  "fields": 29,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/nj9ncbfaytLCyS0D/arcgis/rest/services/Wagoner_Co_Parcels_Dec_2025/FeatureServer/2",
+  "value_fields": [
+   "TAXAREA",
+   "TAXABLEV"
   ]
  }
 }

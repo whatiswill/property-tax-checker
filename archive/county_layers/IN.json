@@ -1,7 +1,27 @@
 {
+ "Boone County": {
+  "count": 46351,
+  "fields": 26,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/KJPL6pyHyEhFAxWN/ArcGIS/rest/services/Boone_County_Parcel/FeatureServer/1",
+  "value_fields": [
+   "avalue",
+   "pvalue"
+  ]
+ },
+ "Decatur County": {
+  "count": 17908,
+  "fields": 31,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Decatur_Indiana_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxDist_1"
+  ]
+ },
  "Delaware County": {
   "count": 59925,
   "fields": 58,
+  "in_state": true,
   "url": "https://services.arcgis.com/VyRjdyMziYNF5Bwe/arcgis/rest/services/ParcelWebpublish/FeatureServer/0",
   "value_fields": [
    "tax_link",
@@ -11,9 +31,76 @@
    "MarketAreaName"
   ]
  },
+ "Dubois County": {
+  "count": 34474,
+  "fields": 37,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/NeqUvyCk0dGfMzvP/arcgis/rest/services/Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxID",
+   "taxPROVALP",
+   "taxMVPParc",
+   "taxOwnerNa",
+   "taxOwner_1",
+   "taxOwnerSt",
+   "taxOwnerCi",
+   "taxOwner_2",
+   "taxOwnerZi",
+   "taxPropert",
+   "taxPrope_1",
+   "taxPrope_2"
+  ]
+ },
+ "Floyd County": {
+  "count": 37910,
+  "fields": 228,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/fhY0REQd0M65vDjz/arcgis/rest/services/parcels_2022/FeatureServer/0",
+  "value_fields": [
+   "TAXTYPE",
+   "TAXUNITUID",
+   "HIGHVALUE",
+   "TAXRATEUID",
+   "TAXRATEHIS",
+   "ASSESSMENT",
+   "ASSESSME_1",
+   "ASSESSME_2",
+   "CERTASSESS",
+   "TAXPAYERID",
+   "TaxID",
+   "TaxDistric"
+  ]
+ },
+ "Hamilton County": {
+  "count": 154626,
+  "fields": 71,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/beYj0ONLvCt8qxHA/ArcGIS/rest/services/Parcels_Current/FeatureServer/0",
+  "value_fields": [
+   "TAXDISTCOD",
+   "TAXDISTNAM",
+   "TAX_YEAR",
+   "AVTAXYR",
+   "sq_ft_comm",
+   "sq_ft_res",
+   "year_built"
+  ]
+ },
+ "Johnson County": {
+  "count": 67247,
+  "fields": 35,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/6DdnNWEqLRF18ltQ/arcgis/rest/services/Parcel_Johnson_County_removed/FeatureServer/0",
+  "value_fields": [
+   "SUB_MARKET",
+   "SALE_PRICE",
+   "CERT_VALUE"
+  ]
+ },
  "Lake County": {
   "count": 245223,
   "fields": 44,
+  "in_state": true,
   "url": "https://services5.arcgis.com/8CXRnvSfSpwdf0R6/arcgis/rest/services/Lake_County_Parcels/FeatureServer/0",
   "value_fields": [
    "mtaxsetcode",
@@ -24,6 +111,7 @@
  "Marion County": {
   "count": 347514,
   "fields": 50,
+  "in_state": true,
   "url": "https://gis.indy.gov/server/rest/services/MapIndy/MapIndyProperty/MapServer/10",
   "value_fields": [
    "ESTSQFT",
@@ -37,6 +125,7 @@
  "Monroe County": {
   "count": 64282,
   "fields": 56,
+  "in_state": true,
   "url": "https://services1.arcgis.com/nYfGJ9xFTKW6VPqW/arcgis/rest/services/Monroe_County_Survey_Utility/FeatureServer/6",
   "value_fields": [
    "TAX_10",
@@ -52,9 +141,87 @@
    "LowTaxInfo"
   ]
  },
+ "Noble County": {
+  "count": 37429,
+  "fields": 18,
+  "in_state": true,
+  "url": "https://gisserver.nobleco.us/server/rest/services/Addressing_BaseMap/MapServer/21",
+  "value_fields": [
+   "TAXID",
+   "Tax_Date"
+  ]
+ },
+ "Owen County": {
+  "count": 17754,
+  "fields": 36,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Owen_Indiana_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxID",
+   "taxPropAdd",
+   "taxPropCit",
+   "taxPropSta",
+   "taxPropZip",
+   "taxOwnerNa",
+   "taxOwner1",
+   "taxOwnerAd",
+   "taxOwner2",
+   "taxOwnerCi",
+   "taxOwnerSt",
+   "taxOwnerZi"
+  ]
+ },
+ "Porter County": {
+  "count": 83137,
+  "fields": 27,
+  "in_state": true,
+  "url": "https://services6.arcgis.com/TQ2Al5QIvv4tMBL7/arcgis/rest/services/PropertyParcel/FeatureServer/0",
+  "value_fields": []
+ },
+ "Posey County": {
+  "count": 20436,
+  "fields": 51,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/jBeGgtzv02uT84fC/arcgis/rest/services/Posey_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "spTaxDistr",
+   "taxRouting",
+   "taxOwnerNa",
+   "taxOwnerAd",
+   "taxOwnerCi",
+   "taxOwnerSt",
+   "taxOwnerZi",
+   "taxPropert",
+   "taxPrope1",
+   "taxPrope2",
+   "taxPrope3",
+   "taxDeedBoo"
+  ]
+ },
+ "Putnam County": {
+  "count": 25970,
+  "fields": 47,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/qusulK7yjf2bvIrj/arcgis/rest/services/PutnamIN_Parcels/FeatureServer/0",
+  "value_fields": [
+   "TaxID",
+   "taxDitchDa",
+   "taxTif",
+   "taxOwnerNa",
+   "taxMailing",
+   "taxMaili1",
+   "taxMaili2",
+   "taxMaili3",
+   "taxPropAdd",
+   "taxPropCit",
+   "taxPropSta",
+   "taxPropZip"
+  ]
+ },
  "Shelby County": {
   "count": 30848,
   "fields": 52,
+  "in_state": true,
   "url": "https://services6.arcgis.com/dip9433X97rf7xgg/arcgis/rest/services/ShelbyCountyIN_BeaconUpdated/FeatureServer/17",
   "value_fields": [
    "TaxID",
@@ -71,9 +238,28 @@
    "TaxDistrictName"
   ]
  },
+ "St. Joseph County": {
+  "count": 119780,
+  "fields": 64,
+  "in_state": true,
+  "url": "https://gis.southbendin.gov/arcgis/rest/services/LandRecords/Parcels/MapServer/1",
+  "value_fields": [
+   "TAXTYPE",
+   "TAXUNIT",
+   "TAXDIST",
+   "SALESDATE",
+   "SALESPRICE",
+   "PTaxPayYr",
+   "TAXPAYYR",
+   "TNETTAX",
+   "PAYTAXURL",
+   "TaxInfoURL"
+  ]
+ },
  "Sullivan County": {
   "count": 18518,
   "fields": 48,
+  "in_state": true,
   "url": "https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Sullivan_Indiana_Parcels/FeatureServer/0",
   "value_fields": [
    "pinNAMETAX",
@@ -90,9 +276,26 @@
    "taxSplit"
   ]
  },
+ "Tipton County": {
+  "count": 12488,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://services9.arcgis.com/pH6fw9gU2oojPvt8/arcgis/rest/services/tipton_county_parcels/FeatureServer/0",
+  "value_fields": [
+   "VALID_TAX_",
+   "CNTY_TAX_D",
+   "TAX_COUNTY",
+   "TAX_TOWNSH",
+   "TAX_CITY",
+   "TAX_SCHOOL",
+   "TAX_LIBRAR",
+   "TAX_SPECIA"
+  ]
+ },
  "Vanderburgh County": {
   "count": 79407,
   "fields": 48,
+  "in_state": true,
   "url": "https://maps.evansvillegis.com/arcgis_server/rest/services/PROPERTY/PARCELS/MapServer/0",
   "value_fields": [
    "land_assess",
@@ -101,6 +304,48 @@
    "YearBuilt",
    "LastSaleDate",
    "LastSalePrice"
+  ]
+ },
+ "Wayne County": {
+  "count": 35278,
+  "fields": 37,
+  "in_state": true,
+  "url": "http://gisweb3.co.wayne.in.us/arcgis/rest/services/Parcel_BND_Cama/MapServer/0",
+  "value_fields": [
+   "TAX_ID",
+   "TAXHALF",
+   "YEARBUILT",
+   "TAXDEDUCTI",
+   "ASSESSACR",
+   "TAX_YEAR",
+   "G_IMP_VAL",
+   "G_LND_VAL",
+   "G_AS_VAL"
+  ]
+ },
+ "Wells County": {
+  "count": 18317,
+  "fields": 41,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/QSBMiYcWqQVP5NZq/arcgis/rest/services/WC_Parcels/FeatureServer/42",
+  "value_fields": [
+   "AssessedValue"
+  ]
+ },
+ "Whitley County": {
+  "count": 280845,
+  "fields": 33,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/DXfJ1UFKElRbbqT4/arcgis/rest/services/Whitley___Allen_County_Property_Classification_WFL1/FeatureServer/2",
+  "value_fields": [
+   "valid_tax_code",
+   "cnty_tax_dist_cd",
+   "tax_county",
+   "tax_township",
+   "tax_city",
+   "tax_school",
+   "tax_library",
+   "tax_special"
   ]
  }
 }

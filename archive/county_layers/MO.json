@@ -1,7 +1,31 @@
 {
+ "Andrew County": {
+  "count": 5489,
+  "fields": 88,
+  "in_state": true,
+  "url": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/property_parcel/FeatureServer/0",
+  "value_fields": [
+   "improvement_value_amt",
+   "land_value_amt",
+   "total_value_amt",
+   "agricultural_value_amt",
+   "sale_price_amt",
+   "sale_date_dt",
+   "datavals",
+   "datavals_pivvotparcel"
+  ]
+ },
+ "Bollinger County": {
+  "count": 12518,
+  "fields": 24,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/Vn2AABxp7qIdWLwq/arcgis/rest/services/BollingerData_gdb/FeatureServer/5",
+  "value_fields": []
+ },
  "Cass County": {
   "count": 8580,
   "fields": 40,
+  "in_state": true,
   "url": "https://services6.arcgis.com/ZxotJxQo35Sx0jNg/arcgis/rest/services/Belton_Lots/FeatureServer/50",
   "value_fields": [
    "SaleDate",
@@ -13,12 +37,35 @@
  "Clay County": {
   "count": 3063,
   "fields": 8,
+  "in_state": true,
   "url": "https://services1.arcgis.com/ZPYKEpBdn7iNrHbF/arcgis/rest/services/Clayton_Parcels/FeatureServer/0",
+  "value_fields": []
+ },
+ "Cole County": {
+  "count": 35097,
+  "fields": 8,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/arvIfgKo58Na22mN/arcgis/rest/services/Parcels/FeatureServer/1",
+  "value_fields": []
+ },
+ "Cooper County": {
+  "count": 2608,
+  "fields": 79,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/VVapzOPgBae5joyC/arcgis/rest/services/Cooper_Co_Parcels/FeatureServer/9",
+  "value_fields": []
+ },
+ "Howell County": {
+  "count": 299861,
+  "fields": 23,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/vlbfeUFWgxfykYSC/arcgis/rest/services/Howell_County_Parcels/FeatureServer/0",
   "value_fields": []
  },
  "Jackson County": {
   "count": 73154,
   "fields": 63,
+  "in_state": true,
   "url": "https://services.arcgis.com/sbDzK061dd6DNPHv/arcgis/rest/services/COI_Parcels_2_view/FeatureServer/0",
   "value_fields": [
    "year_built",
@@ -38,6 +85,7 @@
  "Jasper County": {
   "count": 62322,
   "fields": 30,
+  "in_state": true,
   "url": "https://www.joplingis.org/hosting/rest/services/Hosted/JascoParcels52626_view/FeatureServer/0",
   "value_fields": [
    "price",
@@ -47,15 +95,24 @@
    "taxdist"
   ]
  },
+ "Johnson County": {
+  "count": 9213,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://gis.warrensburg-mo.com/arcgis/rest/services/third-party/Johnson_County_Pracels_FILTERED/FeatureServer/3",
+  "value_fields": []
+ },
  "Newton County": {
   "count": 32162,
   "fields": 8,
+  "in_state": true,
   "url": "https://services3.arcgis.com/g6eV2CrSSwCZj8Mc/arcgis/rest/services/Newton_Parcels/FeatureServer/0",
   "value_fields": []
  },
  "Ozark County": {
   "count": 6986,
   "fields": 62,
+  "in_state": true,
   "url": "https://services1.arcgis.com/1107UTfqeg4EWnbL/arcgis/rest/services/ozark_parcels/FeatureServer/0",
   "value_fields": [
    "valuation",
@@ -70,15 +127,37 @@
  "Platte County": {
   "count": 44843,
   "fields": 63,
+  "in_state": true,
   "url": "https://services.arcgis.com/KP64F8Xif9MkUwD4/arcgis/rest/services/Tax_Parcels_2023/FeatureServer/0",
   "value_fields": [
    "Master_Tax",
    "Tax_Distri"
   ]
  },
+ "St. Charles County": {
+  "count": 161860,
+  "fields": 73,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/n2n27A5sWjEWTpfF/arcgis/rest/services/St_Charles_County_Parcels/FeatureServer/0",
+  "value_fields": [
+   "YearBuilt",
+   "SaleCode1",
+   "SalePrice1",
+   "SaleDate1",
+   "SaleCode2",
+   "SalePrice2",
+   "SaleDate2",
+   "SaleCode3",
+   "SalePrice3",
+   "SaleDate3",
+   "SaleCode4",
+   "SalePrice4"
+  ]
+ },
  "St. Louis County": {
   "count": 73646,
   "fields": 73,
+  "in_state": true,
   "url": "https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/Pardata_JurisFeb2024/FeatureServer/5",
   "value_fields": [
    "TAXYR",
@@ -93,10 +172,18 @@
  "Taney County": {
   "count": 49862,
   "fields": 33,
+  "in_state": true,
   "url": "https://services2.arcgis.com/kNS2ppBA4rwAQQZy/arcgis/rest/services/Taney_County_NG911_Tax_Parcels/FeatureServer/0",
   "value_fields": [
    "TaxCode",
    "AssessedTotal"
   ]
+ },
+ "Wright County": {
+  "count": 2483,
+  "fields": 6,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/5fBksrmhqE9Y6xQi/arcgis/rest/services/MountainGrove_AddressPoints/FeatureServer/1",
+  "value_fields": []
  }
 }

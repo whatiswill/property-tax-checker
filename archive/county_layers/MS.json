@@ -1,15 +1,105 @@
 {
+ "Alcorn County": {
+  "count": 22709,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/rctJwRL1kWp2v5Fa/arcgis/rest/services/AlcornMS_Service/FeatureServer/7",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Amite County": {
+  "count": 17036,
+  "fields": 47,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/bwkhoa15cu27wZz2/arcgis/rest/services/Amite_Service/FeatureServer/6",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Bolivar County": {
+  "count": 24460,
+  "fields": 46,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/sFQLjv0V3W4Oeq4y/arcgis/rest/services/Bolivar_Service/FeatureServer/14",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
  "Carroll County": {
   "count": 11912,
   "fields": 31,
+  "in_state": true,
   "url": "https://services2.arcgis.com/kQPfxbSKhIDcSFXL/arcgis/rest/services/CarrollParcelViewer/FeatureServer/10",
   "value_fields": [
    "TAX_DIST"
   ]
  },
+ "Chickasaw County": {
+  "count": 13849,
+  "fields": 47,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/wtSztI8X9HW88PUR/arcgis/rest/services/Chickasaw_Service/FeatureServer/8",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Claiborne County": {
+  "count": 8370,
+  "fields": 124,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/yORpI2ZlUXsQxdVi/arcgis/rest/services/PARCELS_2021_(PUBLIC_VIEW)/FeatureServer/0",
+  "value_fields": [
+   "appraised_ac",
+   "tax_block",
+   "tax_year",
+   "CULTIVATED_VALUE_1",
+   "CULTIVATED_VALUE_2",
+   "UNCULTIVATED_VALUE_1",
+   "UNCULTIVATED_VALUE_2",
+   "IMPROVED_VALUE_1",
+   "IMPROVED_VALUE_2",
+   "NEW_VALUE",
+   "TAX_DISTRICT_1",
+   "TAX_DISTRICT_2"
+  ]
+ },
  "Coahoma County": {
   "count": 15926,
   "fields": 54,
+  "in_state": true,
   "url": "https://services1.arcgis.com/MES2ORwJqb7OUkpO/arcgis/rest/services/parcels_Coahoma2020/FeatureServer/0",
   "value_fields": [
    "TAXACRES",
@@ -22,9 +112,36 @@
    "TAXYEAR"
   ]
  },
+ "Copiah County": {
+  "count": 22651,
+  "fields": 47,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/iqAQqfs1eYVq1Ugs/arcgis/rest/services/Copiah_Service/FeatureServer/8",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Covington County": {
+  "count": 14694,
+  "fields": 41,
+  "in_state": true,
+  "url": "https://utility.arcgis.com/usrsvcs/servers/9dcc3ddfd0b7466cb9d3ba689e7e5c01/rest/services/Covington_County_Parcel_Data/FeatureServer/0",
+  "value_fields": [
+   "TAXAPN"
+  ]
+ },
  "DeSoto County": {
   "count": 85570,
   "fields": 39,
+  "in_state": true,
   "url": "https://gis.obms.us/arcgis/rest/services/Tax_Parcels_local/FeatureServer/1",
   "value_fields": [
    "Tax_Info",
@@ -35,9 +152,27 @@
    "Tax_District"
   ]
  },
+ "Forrest County": {
+  "count": 42698,
+  "fields": 50,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/LORmbCB5yqZHgkD7/arcgis/rest/services/Forrest_Service/FeatureServer/9",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
  "Grenada County": {
   "count": 16054,
   "fields": 57,
+  "in_state": true,
   "url": "https://services8.arcgis.com/S3dLnd050JR6e9ve/arcgis/rest/services/GRENADA_PARCELS_2023/FeatureServer/0",
   "value_fields": [
    "TAXACRES",
@@ -53,9 +188,283 @@
    "TAXYEAR"
   ]
  },
+ "Harrison County": {
+  "count": 108901,
+  "fields": 23,
+  "in_state": true,
+  "url": "https://geo.co.harrison.ms.us/server/rest/services/AGO/HarrisonCounty_ApprovedParcels/FeatureServer/0",
+  "value_fields": [
+   "TOTALVALUE",
+   "TAXDISTRIC"
+  ]
+ },
+ "Jones County": {
+  "count": 9191,
+  "fields": 90,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/XLuEJ91DvyKhOASj/arcgis/rest/services/Parcels2022NoJoin/FeatureServer/319",
+  "value_fields": [
+   "TAXROLL2021_OBJECTID",
+   "TAXROLL2021_PPIN",
+   "TAXROLL2021_MUNICIPAL",
+   "TAXROLL2021_ACCOUNT",
+   "TAXROLL2021_PARCEL_ID",
+   "TAXROLL2021_OLD_PARCEL",
+   "TAXROLL2021_OWNERNAME",
+   "TAXROLL2021_ADDRESS1",
+   "TAXROLL2021_ADDRESS2",
+   "TAXROLL2021_ADDRESS3",
+   "TAXROLL2021_CITY",
+   "TAXROLL2021_STATE"
+  ]
+ },
+ "Lafayette County": {
+  "count": 32280,
+  "fields": 55,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/HJKXwJwr6cXL7ioD/arcgis/rest/services/Parcel_View_Layer/FeatureServer/6",
+  "value_fields": [
+   "TAXACRES",
+   "TAXMAP",
+   "TAXSTATUS",
+   "LANDVAL",
+   "IMPVAL1",
+   "IMPVAL2",
+   "TOTVAL",
+   "TAXYEAR"
+  ]
+ },
+ "Lamar County": {
+  "count": 34130,
+  "fields": 119,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/nelKfx0uyTKT0d0C/arcgis/rest/services/Lamar_County_Parcels/FeatureServer/1",
+  "value_fields": [
+   "Taxinfo",
+   "SaleVerificationCode",
+   "TaxDistrict4",
+   "DRAINAGE_PRICE_CODE001",
+   "DRAINAGE_PRICE_CODE002",
+   "DRAINAGE_PRICE_CODE003",
+   "OLD_TAX_DISTRICT",
+   "CultValue1",
+   "CultValue2",
+   "UncultValue1",
+   "UncultValue2",
+   "ImpValue1"
+  ]
+ },
+ "Lauderdale County": {
+  "count": 720,
+  "fields": 62,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/deoj2Y8l1tBr7P5X/arcgis/rest/services/LauderdaleService/FeatureServer/4",
+  "value_fields": [
+   "GetTax",
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "NEW_VAL",
+   "TOTALVALUE",
+   "TAX_DIST",
+   "GetTax2"
+  ]
+ },
+ "Leake County": {
+  "count": 17381,
+  "fields": 42,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Leake_County_E911_Parcels/FeatureServer/0",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Leflore County": {
+  "count": 17082,
+  "fields": 46,
+  "in_state": true,
+  "url": "https://services8.arcgis.com/LjOIwJPFdUCsqx6B/arcgis/rest/services/Leflore_Service_GISsite/FeatureServer/8",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Neshoba County": {
+  "count": 20455,
+  "fields": 45,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/ZMdhv2O0udo61dNH/arcgis/rest/services/Neshoba_Service/FeatureServer/9",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Noxubee County": {
+  "count": 10399,
+  "fields": 49,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/dcmid0r7lFL6vKDX/arcgis/rest/services/NoxubeeService/FeatureServer/8",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST",
+   "GET_TAX"
+  ]
+ },
+ "Oktibbeha County": {
+  "count": 25347,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/04ut98nBnbmQo8Q0/arcgis/rest/services/Oktibbeha_Service/FeatureServer/9",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Panola County": {
+  "count": 24974,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/I6c0KK3K6U5XeoUz/arcgis/rest/services/Panola_Service/FeatureServer/12",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Pontotoc County": {
+  "count": 20797,
+  "fields": 52,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Pontotoc_Service/FeatureServer/7",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Prentiss County": {
+  "count": 18621,
+  "fields": 49,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Prentiss_Service/FeatureServer/8",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Rankin County": {
+  "count": 81166,
+  "fields": 56,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/nbwtrV1EDhKfIQhm/arcgis/rest/services/RANKIN_PARCELS_2023/FeatureServer/0",
+  "value_fields": [
+   "TAXACRES",
+   "TAXMAP",
+   "TAXSTATUS",
+   "LANDVAL",
+   "IMPVAL1",
+   "IMPVAL2",
+   "TOTVAL",
+   "TAXYEAR"
+  ]
+ },
+ "Simpson County": {
+  "count": 21762,
+  "fields": 49,
+  "in_state": true,
+  "url": "https://services5.arcgis.com/Leo27bLmBYQ9pcCt/arcgis/rest/services/SimpsonService/FeatureServer/7",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Sunflower County": {
+  "count": 16602,
+  "fields": 48,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/SFuZL5t619NQWAos/arcgis/rest/services/Sunflower_Service/FeatureServer/11",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
  "Tallahatchie County": {
   "count": 11751,
   "fields": 56,
+  "in_state": true,
   "url": "https://services2.arcgis.com/TQnmvJ4NICOaocHd/arcgis/rest/services/Tallahatchie_Parcels/FeatureServer/0",
   "value_fields": [
    "taxacres",
@@ -71,6 +480,7 @@
  "Tate County": {
   "count": 1981235,
   "fields": 54,
+  "in_state": true,
   "url": "https://gis.waggonereng.com/server/rest/services/Hosted/Mississippi_Parcels_Staewide/FeatureServer/3",
   "value_fields": [
    "taxacres",
@@ -83,9 +493,105 @@
    "taxyear"
   ]
  },
+ "Tippah County": {
+  "count": 17780,
+  "fields": 50,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/deoj2Y8l1tBr7P5X/arcgis/rest/services/TippahService/FeatureServer/8",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Tishomingo County": {
+  "count": 17377,
+  "fields": 43,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/deoj2Y8l1tBr7P5X/arcgis/rest/services/Tishomingo_Service/FeatureServer/6",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Tunica County": {
+  "count": 6447,
+  "fields": 49,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Tunica_Service/FeatureServer/2",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Walthall County": {
+  "count": 15303,
+  "fields": 45,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/OqdQxdZa7T1cTgDz/arcgis/rest/services/Walthall_Service/FeatureServer/11",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
+ "Wilkinson County": {
+  "count": 746,
+  "fields": 130,
+  "in_state": true,
+  "url": "https://services7.arcgis.com/m31DJq6U9sFo0HSy/arcgis/rest/services/Wilkinson_ROE_Status_Public_20260706_134531/FeatureServer/3",
+  "value_fields": [
+   "Tax_Account_No",
+   "Mail_Validated"
+  ]
+ },
+ "Winston County": {
+  "count": 16757,
+  "fields": 51,
+  "in_state": true,
+  "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Winston_Service/FeatureServer/9",
+  "value_fields": [
+   "CULT_VAL1",
+   "CULT_VAL2",
+   "UNCUL_VAL1",
+   "UNCUL_VAL2",
+   "IMP_VAL1",
+   "IMP_VAL2",
+   "LAND_VAL",
+   "TOTALVALUE",
+   "TAX_DIST"
+  ]
+ },
  "Yazoo County": {
   "count": 148284,
   "fields": 56,
+  "in_state": true,
   "url": "https://services1.arcgis.com/cYEfxjk21j8UlsTQ/arcgis/rest/services/Delta_Parcels_WFL1/FeatureServer/2",
   "value_fields": [
    "TAXACRES",

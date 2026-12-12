@@ -1,7 +1,15 @@
 {
+ "Autauga County": {
+  "count": 32938,
+  "fields": 33,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/Autauga_County_Parcels_26/FeatureServer/0",
+  "value_fields": []
+ },
  "Baldwin County": {
   "count": 48789,
   "fields": 65,
+  "in_state": true,
   "url": "https://services6.arcgis.com/Nx0Kxzo2nhFhIbCV/arcgis/rest/services/Parcel_export_2023_Dec/FeatureServer/0",
   "value_fields": [
    "AssessedRa",
@@ -13,15 +21,65 @@
    "CLandValue"
   ]
  },
+ "Barbour County": {
+  "count": 25165,
+  "fields": 29,
+  "in_state": true,
+  "url": "https://maps.capturecama.com/arcgis/rest/services/Barbour/Barbour05202021/MapServer/146",
+  "value_fields": [
+   "LANDVALUET",
+   "REVALPRICE",
+   "REVALRATIO",
+   "SALEPRICE",
+   "SALEYEAR",
+   "TOTALVALUE",
+   "TAXDISTRIC"
+  ]
+ },
+ "Colbert County": {
+  "count": 24179,
+  "fields": 81,
+  "in_state": true,
+  "url": "https://services1.arcgis.com/uujCiiEZAflDbdxE/arcgis/rest/services/Colbert_County_Parcels/FeatureServer/39",
+  "value_fields": [
+   "ASSD_VAL",
+   "TAX_YR",
+   "SALE_DT",
+   "SALE_PRICE",
+   "SALE_TYP_T",
+   "SALE_TYP",
+   "LAND_SQ_FT",
+   "GR_SQ_FT",
+   "BSMT_SQ_FT",
+   "YR_BLT"
+  ]
+ },
  "Elmore County": {
   "count": 52831,
   "fields": 26,
+  "in_state": true,
   "url": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/OwnerParcel/FeatureServer/0",
   "value_fields": []
+ },
+ "Etowah County": {
+  "count": 75757,
+  "fields": 57,
+  "in_state": true,
+  "url": "https://web3.kcsgis.com/kcsgis/rest/services/Etowah/Etowah_Public_ISV/MapServer/91",
+  "value_fields": [
+   "UserValue",
+   "TaxDist",
+   "TaxYearDue",
+   "TotalTaxDue",
+   "CImpValue",
+   "CLandValue",
+   "CurrentUseValue"
+  ]
  },
  "Houston County": {
   "count": 61769,
   "fields": 43,
+  "in_state": true,
   "url": "https://al38portal.kcsgis.com/al38server/rest/services/Houston_Parcels/MapServer/0",
   "value_fields": [
    "TotalMktValue",
@@ -34,21 +92,36 @@
    "SalePrice"
   ]
  },
+ "Jefferson County": {
+  "count": 410205,
+  "fields": 68,
+  "in_state": true,
+  "url": "https://jccgis.jccal.org/server/rest/services/Basemap/Parcels/MapServer/0",
+  "value_fields": [
+   "TAX_TOWNSH",
+   "TotalMHValue",
+   "TAX_CODE",
+   "AssdValue"
+  ]
+ },
  "Lauderdale County": {
   "count": 163206,
   "fields": 6,
+  "in_state": true,
   "url": "https://services7.arcgis.com/y6YW10u0XkJDr4YY/arcgis/rest/services/Parcels_North_Alabama/FeatureServer/3",
   "value_fields": []
  },
  "Lawrence County": {
   "count": 163206,
   "fields": 6,
+  "in_state": true,
   "url": "https://services7.arcgis.com/y6YW10u0XkJDr4YY/arcgis/rest/services/Parcels_North_Alabama/FeatureServer/3",
   "value_fields": []
  },
  "Limestone County": {
   "count": 1562,
   "fields": 37,
+  "in_state": true,
   "url": "https://services2.arcgis.com/8uN5i97bMkq2Mzrt/arcgis/rest/services/RefugeLimestoneParcels/FeatureServer/170",
   "value_fields": [
    "AssessmentClass",
@@ -60,12 +133,14 @@
  "Madison County": {
   "count": 163206,
   "fields": 6,
+  "in_state": true,
   "url": "https://services7.arcgis.com/y6YW10u0XkJDr4YY/arcgis/rest/services/Parcels_North_Alabama/FeatureServer/3",
   "value_fields": []
  },
  "Mobile County": {
   "count": 213790,
   "fields": 18,
+  "in_state": true,
   "url": "https://services5.arcgis.com/iTkvnIp1V0G8Aliu/arcgis/rest/services/MCHD_Environmental_Health_Public_Service_Map/FeatureServer/1",
   "value_fields": [
    "Sqft"
@@ -74,6 +149,7 @@
  "Morgan County": {
   "count": 48789,
   "fields": 65,
+  "in_state": true,
   "url": "https://services6.arcgis.com/Nx0Kxzo2nhFhIbCV/arcgis/rest/services/Parcel_export_2023_Dec/FeatureServer/0",
   "value_fields": [
    "AssessedRa",
@@ -88,10 +164,21 @@
  "Talladega County": {
   "count": 5889,
   "fields": 17,
+  "in_state": true,
   "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/Talladega_GIS_Floodzones/FeatureServer/0",
   "value_fields": [
    "TaxDist",
    "LastSaleDa"
+  ]
+ },
+ "Tuscaloosa County": {
+  "count": 111377,
+  "fields": 34,
+  "in_state": true,
+  "url": "https://services2.arcgis.com/3u10F1chkeawsUZY/arcgis/rest/services/ParcelShapeFiles/FeatureServer/0",
+  "value_fields": [
+   "appraised",
+   "TaxClass"
   ]
  }
 }
