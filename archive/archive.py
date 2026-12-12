@@ -73,7 +73,7 @@ SMALL = 1 << 20  # text responses under 1 MB (folder listings, web pages) are no
 
 def state_of(group: str) -> str:
     m = re.search(r"\b([A-Z]{2})$", group)
-    return m.group(1) if m else "MN"
+    return m.group(1) if m else "US" if group == "extras" else "MN"
 
 
 def slug(text: str) -> str:
@@ -391,6 +391,40 @@ def reference_group(st: str, work: Path, store: Store, entries: list, table) -> 
 NFHL_ZONES = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
 
 
+# ---- extras: the checker's own results and national price indexes ----------------------------------------
+# The checker's per-home files (value per sq ft vs. 25 similar homes) are this project's own data; a monthly copy
+# keeps their history. FHFA house price indexes (public domain) give area price trends.
+FHFA = ["https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv", "https://www.fhfa.gov/HPI_master.csv",
+        "https://www.fhfa.gov/hpi/download/annual/hpi_at_bdl_tract.csv", "https://www.fhfa.gov/hpi/download/annual/hpi_at_bdl_zip5.csv"]
+
+
+def extras_group(work: Path, store: Store, entries: list, table) -> None:
+    import tarfile
+    site = Path(__file__).resolve().parent.parent / "site" / "data"
+    if site.exists():
+        dest = work / "checker-site-data.tar.gz"
+        with tarfile.open(dest, "w:gz") as tar:
+            tar.add(site, arcname="site-data")
+        digest = sha256(dest)
+        key = f"raw/{digest}.tar.gz"
+        fresh = not store.has(key)
+        if fresh:
+            store.put(dest, key)
+        entries.append({"source": "checker site data (own results)", "url": "repo:site/data", "kind": "file",
+                        "key": key, "bytes": dest.stat().st_size, "sha256": digest, "new": fresh})
+        print(f"  checker site data: {dest.stat().st_size / 1e6:.1f} MB{'' if fresh else ' (unchanged)'}")
+        dest.unlink()
+    for url in FHFA:
+        dest = work / Path(url).name
+        try:
+            with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=600) as r, open(dest, "wb") as f:
+                shutil.copyfileobj(r, f, 1 << 20)
+            table(f"FHFA {Path(url).stem}", url, dest, "csv", {})
+        except Exception as e:  # noqa: BLE001
+            print(f"  FHFA {Path(url).name}: FAILED {type(e).__name__}")
+        dest.unlink(missing_ok=True)
+
+
 # ---- groups -----------------------------------------------------------------------------------------------
 
 MN_LOCAL = "MN local sources"
@@ -399,6 +433,7 @@ MN_LOCAL = "MN local sources"
 def groups() -> list[str]:
     out = [f"layer {i + 1}/{parts} {st}" for url, (st, parts) in BIG_LAYERS.items() for i in range(parts)]
     out.append(MN_LOCAL)
+    out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
     out += sorted(n for n in fp.STANDALONE if n not in ("Ramsey", "Goodhue"))
@@ -464,7 +499,9 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     m = re.match(r"layer (\d+)/(\d+) ([A-Z]{2})$", group)
     ref = re.match(r"reference ([A-Z]{2})$", group)
     flood = re.match(r"flood ([A-Z]{2})$", group)
-    if flood:
+    if group == "extras":
+        extras_group(work, store, entries, table)
+    elif flood:
         st = flood.group(1)
         dest = work / f"flood-{st}.jsonl.gz"
         info = dump_layer(NFHL_ZONES, dest, where=f"DFIRM_ID LIKE '{STATE_FIPS[st]}%'")
