@@ -49,3 +49,13 @@ def test_appeal_rule_files_are_sourced():
         assert rows
         for r in rows:   # every fact has an official source, or says it is not published
             assert r["checked"] and (r["source"] or r["value"] == "not published"), (f.name, r)
+
+
+def test_outcomes_never_guess():
+    import customers
+    rows = list(customers.outcome_rows(
+        [{"session_id": "a", "home_county": "franklin-oh"}, {"session_id": "b", "home_county": "anoka"}],
+        {"a": {"filed": "yes"}}, {}))
+    assert rows[0]["state"] == "oh" and rows[0]["survey_due"] == "2027-04-14" and rows[0]["filed"] == "yes"
+    assert rows[0]["tax_saved_dollars"] is None
+    assert rows[1]["state"] == "mn" and rows[1]["status"] == "not answered" and rows[1]["survey_due"] is None
