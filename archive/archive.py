@@ -28,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -167,7 +168,7 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1, where: str =
     if parts > 1:
         size = -(-len(windows) // parts)
         windows = windows[part * size:(part + 1) * size]
-    n = skipped = 0
+    n = skipped = fails = 0
     columns: dict[str, None] = {}
     todo = list(reversed(windows))
     with gzip.open(dest, "wt", compresslevel=6) as fh:
@@ -183,6 +184,9 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1, where: str =
                 if data.get("exceededTransferLimit") and hi - lo >= 20:
                     raise OverflowError
             except Exception as e:  # noqa: BLE001
+                fails += 1
+                if n == 0 and fails >= 12:   # the server refuses every query on this layer: give up on it
+                    raise RuntimeError(f"layer refuses queries: {e}") from e
                 if hi - lo >= 20:   # too much at once (big outlines, server limit): split the window and retry
                     mid = (lo + hi) // 2
                     todo += [(mid + 1, hi), (lo, mid)]
@@ -207,42 +211,61 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1, where: str =
 
 
 def dump_socrata(host: str, dataset: str, dest: Path, page: int = 100_000) -> dict:
-    """Whole dataset as one CSV, fetched in pages keyed on the row id (big full exports drop mid-stream)."""
+    """Whole dataset as one CSV, fetched in pages (big full exports drop mid-stream). Pages key on the row id
+    when the site allows selecting it, otherwise on an offset in row-id order."""
     import csv
     import io
     import time
     base = f"https://{host}/resource/{dataset}.csv"
-    last, pages, header = None, 0, None
+
+    def get(q: dict) -> list:
+        url = base + "?" + urllib.parse.urlencode(q)
+        for i in range(6):
+            try:
+                with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=900) as r:
+                    return list(csv.reader(io.StringIO(r.read().decode("utf-8"))))
+            except urllib.error.HTTPError as e:
+                if e.code == 400 or i == 5:
+                    raise
+            except Exception:  # noqa: BLE001
+                if i == 5:
+                    raise
+            time.sleep(20 * (i + 1))
+        return []
+
+    keyed = True
+    try:
+        get({"$select": ":*,*", "$order": ":id", "$limit": 1})
+    except urllib.error.HTTPError:
+        keyed = False
+    last, offset, pages, header = None, 0, 0, None
     with open(dest, "w", newline="") as f:
         out = csv.writer(f)
         while True:
-            q = {"$select": ":id,*", "$order": ":id", "$limit": page}
-            if last is not None:
-                q["$where"] = f":id > '{last}'"
-            url = base + "?" + urllib.parse.urlencode(q)
-            for i in range(6):
-                try:
-                    with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=900) as r:
-                        rows = list(csv.reader(io.StringIO(r.read().decode("utf-8"))))
-                    break
-                except Exception:  # noqa: BLE001
-                    if i == 5:
-                        raise
-                    time.sleep(20 * (i + 1))
-            if not rows:
+            q = {"$order": ":id", "$limit": page}
+            if keyed:
+                q["$select"] = ":*,*"
+                if last is not None:
+                    q["$where"] = f":id > '{last}'"
+            else:
+                q["$offset"] = offset
+            rows = get(q)
+            if len(rows) < 2:
                 break
             if header is None:
                 header = rows[0]
                 out.writerow(header)
             body = rows[1:]
-            if not body:
-                break
             out.writerows(body)
-            last = body[-1][rows[0].index(":id")]
+            if keyed and ":id" not in rows[0]:
+                keyed = False   # offset paging from here on (same row-id order, same columns)
+            if keyed:
+                last = body[-1][rows[0].index(":id")]
+            offset += len(body)
             pages += 1
             if len(body) < page:
                 break
-    return {"url": f"https://{host}/api/views/{dataset}", "pages": pages}
+    return {"url": f"https://{host}/api/views/{dataset}", "pages": pages, "keyed": keyed}
 
 
 # ---- tables -----------------------------------------------------------------------------------------------
