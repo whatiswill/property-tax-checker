@@ -14576,6 +14576,55 @@
    "source": "Indian River County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Iredell",
+   "slug": "iredell-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Davidson",
+     "file": "davidson.json",
+     "homes": 350
+    },
+    {
+     "name": "Harmony",
+     "file": "harmony.json",
+     "homes": 636
+    },
+    {
+     "name": "Iredell County",
+     "file": "iredell-county.json",
+     "homes": 10968
+    },
+    {
+     "name": "Love Valley",
+     "file": "love-valley.json",
+     "homes": 301
+    },
+    {
+     "name": "Mooresville",
+     "file": "mooresville.json",
+     "homes": 26539
+    },
+    {
+     "name": "Statesville",
+     "file": "statesville.json",
+     "homes": 17733
+    },
+    {
+     "name": "Troutman",
+     "file": "troutman.json",
+     "homes": 7658
+    }
+   ],
+   "homes": 64191,
+   "with_size": 1.0,
+   "with_sale": 0.74,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Iredell County Assessor's Office"
+  },
+  {
    "name": "Isanti",
    "slug": "isanti",
    "state": "MN",
