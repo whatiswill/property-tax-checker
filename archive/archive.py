@@ -629,6 +629,34 @@ SR1A_LAYOUT = [("county_code", 1, 2), ("district_code", 3, 2), ("total_assessmen
                ("class_4_type", 630, 3), ("assessor_nu_code", 639, 3), ("year_built", 653, 4), ("living_space", 657, 7)]
 
 
+# NJ MOD IV assessment roll, 700-byte records (nj.gov/treasury/taxation/pdf/lpt/MODIVLayoutandDescrip.pdf).
+# Social security numbers, bank code and mortgage account number are never kept (left out of the layout).
+MODIV_LAYOUT = [(n.lower().replace("-", "_"), a, b - a + 1) for n, a, b in [
+    ("COUNTY-DISTRICT", 1, 4), ("BLOCK", 5, 13), ("LOT", 14, 22), ("QUALIFIER", 23, 33), ("RECORD-ID", 34, 35),
+    ("TRANSACTION-DATE-MMDDYY", 38, 43), ("TRANSACTION-UPDATE-NO", 44, 47), ("TAX-ACCOUNT-NUMBER", 48, 55),
+    ("PROPERTY-CLASS", 56, 58), ("PROPERTY-LOCATION", 59, 83), ("BUILDING-DESCRIPTION", 84, 98),
+    ("LAND-DESCRIPTION", 99, 118), ("CALCULATED-ACREAGE", 119, 127), ("ADDITION-LOTS1", 128, 147),
+    ("ADDITION-LOTS2", 148, 167), ("ZONING", 168, 171), ("TAX-MAP-PAGE-NUMBER", 172, 175), ("OWNER-NAME", 176, 210),
+    ("STREET-ADDRESS", 211, 235), ("CITY-STATE", 236, 260), ("ZIP-CODE", 261, 269), ("NUMBER-OF-OWNERS", 270, 273),
+    ("DEDUCTION-AMOUNT", 274, 279), ("DEED-BOOK", 296, 300), ("DEED-PAGE", 301, 305), ("SALES-PRICE-CODE", 306, 306),
+    ("DEED-DATE-MMDDYY", 307, 312), ("SALE-PRICE", 313, 321), ("SALE-ASSESSMENT", 322, 330), ("SALE-SR1A-UN-CODE", 331, 332),
+    ("NO-OF-DWELLINGS", 351, 352), ("NO-OF-COMMERCIAL-DW", 353, 354), ("MULTIPLE-OCCUPANCY", 355, 355),
+    ("PERCENT-OWNED-CODE", 356, 356), ("REBATE-CODE", 357, 358), ("DELINQUENT-CODE", 359, 359),
+    ("EPL-OWN", 360, 361), ("EPL-USE", 362, 363), ("EPL-DESC", 364, 366), ("INITIAL-DATE-MMDDYY", 367, 372),
+    ("FURTHER-DATE-MMDDYY", 373, 378), ("STATUTE-NUMBER", 379, 390), ("FACILITY-NAME", 391, 410),
+    ("BUILDING-CLASS-CODE", 411, 415), ("YEAR-CONSTRUCTED", 416, 419), ("ASSESSMENT-CODE", 420, 420),
+    ("LAND-VALUE", 421, 429), ("IMPROVEMENT-VALUE", 430, 438), ("NET-VALUE", 439, 447),
+    ("SPECIAL-TAX-CODE1", 448, 450), ("SPECIAL-TAX-CODE2", 451, 453), ("SPECIAL-TAX-CODE3", 454, 456),
+    ("SPECIAL-TAX-CODE4", 457, 459), ("EXEMPTION-CODE1", 460, 460), ("EXEMPTION-AMT1", 461, 468),
+    ("EXEMPTION-CODE2", 469, 469), ("EXEMPTION-AMT2", 470, 477), ("EXEMPTION-CODE3", 478, 478),
+    ("EXEMPTION-AMT3", 479, 486), ("EXEMPTION-CODE4", 487, 487), ("EXEMPTION-AMT4", 488, 495),
+    ("SENIOR-CITIZENS-CNT", 496, 499), ("VETERANS-CNT", 500, 503), ("WIDOWS-CNT", 504, 507),
+    ("SURV-SPOUSE-CNT", 508, 510), ("DISABLED-CNT", 511, 513), ("OLD-PROPERTY-ID", 522, 550),
+    ("CENSUS-TRACT", 551, 555), ("CENSUS-BLOCK", 556, 559), ("PROPERTY-USE-CODE", 560, 562),
+    ("PROPERTY-FLAGS", 563, 572), ("LAST-YEAR-TAX", 601, 609), ("CURRENT-YEAR-TAX", 610, 618),
+    ("BILL-STATUS-FLAG", 673, 673), ("PRIOR-YR-NET-VALUE", 683, 691)]]
+
+
 def fixed_to_csv(src: Path, layout, dest: Path) -> Path:
     import csv
     with open(src, encoding="latin-1") as fh, open(dest, "w", newline="") as out:
@@ -961,9 +989,13 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
         members = zip_tables(path, work) if path.suffix == ".zip" else (
             [(path.name, path)] if path.suffix == ".csv" else sheet_tables(path, work) if path.suffix == ".xlsx" else [])
         for member, csv in members:
-            if re.search(r"(sales\d{4}|sr1a)", member, re.I) and source.startswith("NJ "):
+            nj_layout = None
+            if source.startswith("NJ "):
+                nj_layout = (SR1A_LAYOUT if re.search(r"(sales\d{4}|sr1a)", member, re.I)
+                             else MODIV_LAYOUT if re.search(r"\d{2}re\.txt$", member, re.I) else None)
+            if nj_layout:
                 fixed = csv.with_suffix(".fields.csv")
-                fixed_to_csv(csv, SR1A_LAYOUT, fixed)
+                fixed_to_csv(csv, nj_layout, fixed)
                 csv.unlink(missing_ok=True)
                 csv = fixed
             table(f"{source} {member}", url + "#" + member, csv, "csv", {})
