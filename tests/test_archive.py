@@ -71,3 +71,11 @@ def test_funnel_links_purchase_to_check():
     rows = list(customers.funnel_rows(lk, pu))
     assert len(rows) == 1 and rows[0]["bought"] and rows[0]["search_term"] == "property tax appeal"
     assert "city" not in rows[0]
+
+
+def test_ratio_ranking_within_state():
+    rows = [{"state": "NY", "county": c, "jurisdiction": j, "year": 2025, "property_type": "residential",
+             "median_ratio": m, "cod": 10.0, "prd": 1.0, "target_level": 1.0, "relative_level": m, "source": "x"}
+            for c, j, m in (("A", "a1", 1.10), ("A", "a2", 1.20), ("B", "b1", 0.90))]
+    out = archive.ratio_ranking(rows)
+    assert [r["county"] for r in out] == ["A", "B"] and out[0]["relative_level"] == 1.15
