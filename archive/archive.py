@@ -214,17 +214,21 @@ def dump_layer(url: str, dest: Path, part: int = 0, parts: int = 1, where: str =
 NOT_KEPT = re.compile(r"(phone|e_?mail|fax)", re.I)   # person-level contact details are not approved for the archive
 
 
-def dump_socrata(host: str, dataset: str, dest: Path, page: int = 100_000) -> dict:
+def dump_socrata(host: str, dataset: str, dest: Path, page: int = 100_000, max_seconds: float | None = None) -> dict:
     """Whole dataset as one CSV, fetched in pages (big full exports drop mid-stream). Pages key on the row id
-    when the site allows selecting it, otherwise on an offset in row-id order."""
+    when the site allows selecting it, otherwise on an offset in row-id order. With max_seconds, gives up
+    (TimeoutError) once that much time has passed, so one huge table can't eat a whole catalog job."""
     import csv
     import io
     import time
     base = f"https://{host}/resource/{dataset}.csv"
+    stop = time.monotonic() + max_seconds if max_seconds else None
 
     def get(q: dict) -> list:
         url = base + "?" + urllib.parse.urlencode(q)
         for i in range(6):
+            if stop and time.monotonic() > stop:
+                raise TimeoutError(f"{host}/{dataset} longer than {max_seconds / 60:.0f} min: give it its own group")
             try:
                 with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=900) as r:
                     return list(csv.reader(io.StringIO(r.read().decode("utf-8"))))
@@ -639,6 +643,8 @@ SALES_FILES = {
           + [f"https://www.nj.gov/treasury/taxation/pdf/lpt/modiv-{y}.zip" for y in range(2021, 2027)],
 }
 SALES_PARTS = 4
+CATALOG_MAX_SECONDS = 75 * 60    # one table in a catalog group; longer ones get their own "socrata <host> <id>" group
+GROUP_MAX_SECONDS = 300 * 60     # stop starting new tables after this, so the job ends before GitHub's 350-minute cut
 LICENCE_PARTS = 4
 SALES_MUST = r"(sale|transfer|deed|conveyance)"
 SALES_SKIP = re.compile(r"(sales? tax|use tax|liquor|alcohol|cannabis|tobacco|vehicle|retail|food|vendor|ticket|"
@@ -917,6 +923,7 @@ def run_importers(group: str, folder: Path) -> Recorder:
 
 def archive_group(group: str, work: Path, store: Store) -> dict:
     today = date.today().isoformat()
+    group_stop = time.monotonic() + GROUP_MAX_SECONDS   # leave room to save before the 350-minute job limit
     work.mkdir(parents=True, exist_ok=True)
     entries = []
 
@@ -1052,9 +1059,13 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
         for i, (host, ds, name) in enumerate(sales_datasets()):
             if i % parts != part:
                 continue
+            if time.monotonic() > group_stop:
+                print(f"  sales {host} {ds}: SKIPPED (job time budget used; next run)")
+                continue
             dest = work / f"{ds}.csv"
+            print(f"  sales {host} {ds}: start")
             try:
-                info = dump_socrata(host, ds, dest)
+                info = dump_socrata(host, ds, dest, max_seconds=CATALOG_MAX_SECONDS)
                 table(f"sales {host} {ds}", info["url"], dest, "csv", {"title": name[:120]})
             except Exception as e:  # noqa: BLE001
                 print(f"  sales {host} {ds}: FAILED {type(e).__name__} {str(e)[:150]}")
@@ -1072,9 +1083,13 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
         for i, (host, ds, name) in enumerate(permit_datasets()):
             if i % parts != part:
                 continue
+            if time.monotonic() > group_stop:
+                print(f"  permits {host} {ds}: SKIPPED (job time budget used; next run)")
+                continue
             dest = work / f"{ds}.csv"
+            print(f"  permits {host} {ds}: start")
             try:
-                info = dump_socrata(host, ds, dest)
+                info = dump_socrata(host, ds, dest, max_seconds=CATALOG_MAX_SECONDS)
                 table(f"permits {host} {ds}", info["url"], dest, "csv", {"title": name[:120]})
             except Exception as e:  # noqa: BLE001
                 print(f"  permits {host} {ds}: FAILED {type(e).__name__} {str(e)[:150]}")
