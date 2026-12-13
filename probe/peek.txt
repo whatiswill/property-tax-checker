@@ -1,2 +1,5 @@
-https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Durham%27&outFields=parno%2Caltparno%2Cnparno%2Cstructyear%2Csiteadd%2Cscity%2Cszip%2Cparval%2Cparusedesc%2Csourcedatx%2Crevisedate&resultRecordCount=4&returnGeometry=true&outSR=4326&f=json
-https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=cntyname&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22objectid%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&orderByFields=n+DESC&resultRecordCount=30&f=json
+https://gis.buncombecounty.org/arcgis/rest/services?f=json
+https://gis.nhcgov.com/server/rest/services?f=json
+https://www.arcgis.com/sharing/rest/search?q=title%3Aparcels%20Wake%20County%20NC&num=40&f=json
+https://www.arcgis.com/sharing/rest/search?q=heated%20area%20parcels%20North%20Carolina%20type%3A%22Feature%20Service%22&num=60&f=json
+https://www.arcgis.com/sharing/rest/search?q=Forsyth%20County%20NC%20tax%20parcels&num=40&f=json
