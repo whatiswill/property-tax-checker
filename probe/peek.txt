@@ -1,3 +1,2 @@
-https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0/query?where=1%3D1&outFields=%2A&resultRecordCount=2&returnGeometry=false&f=json
-https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0/query?where=OBJECTID%3C5&outFields=PIN%2CLOCATION_ADDR%2CTOTAL_PROP_VALUE%2CHEATED_AREA%2CYEAR_BUILT&returnGeometry=false&f=json
-https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer?f=json
+https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Iredell%27+AND+structyear%3E1990&outFields=parno%2Caltparno%2Cscity%2Cszip%2Csiteadd&resultRecordCount=3&returnGeometry=false&f=json
+https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Cumberland%27+AND+structyear%3E1990&outFields=parno%2Caltparno%2Cscity%2Cszip%2Csiteadd&resultRecordCount=3&returnGeometry=false&f=json

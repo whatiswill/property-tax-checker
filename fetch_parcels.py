@@ -2645,6 +2645,63 @@ def fetch_iredell_nc(out: Path) -> int:
 STANDALONE["Iredell NC"] = fetch_iredell_nc
 
 
+CUMBERLAND_PARCELS = "https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0"
+
+
+def fetch_cumberland_nc(out: Path) -> int:
+    """Cumberland County's public tax parcel layer (gis.co.cumberland.nc.us Tax/Parcels): value, heated area, year
+    built, building type, last sale, site address and centroid. HEATED_AREA is text there, so filtering is done here.
+    CITY/ZIP are the owner's mailing address; the site city and ZIP come from the state's NC OneMap layer. Owner and
+    mailing fields are never requested. No sale-qualification code: a sale counts only between half and twice the
+    current value."""
+    from collections import Counter
+    places = nc1map_points("Cumberland")
+    want = ["PIN", "LOCATION_ADDR", "TOTAL_PROP_VALUE", "HEATED_AREA", "YEAR_BUILT", "PKG_SALE_DATE", "PKG_SALE_PRICE",
+            "LAND_CLASS", "BLDG_TYPE", "UNITS", "CENTROID_LAT", "CENTROID_LONG"]
+    seen, recs, classes, types = Counter(), [], Counter(), Counter()
+    for r in table_rows(CUMBERLAND_PARCELS, want, oid="OBJECTID"):
+        if dollars(r.get("HEATED_AREA")) <= 0:
+            continue
+        pin = re.sub(r"\D", "", str(r.get("PIN") or ""))
+        seen[pin] += 1
+        recs.append((pin, r))
+    rows = []
+    for pin, r in recs:
+        cls = " ".join(str(r.get("LAND_CLASS") or "").upper().split())
+        btype = " ".join(str(r.get("BLDG_TYPE") or "").upper().split())
+        classes[cls] += 1
+        types[btype] += 1
+        if seen[pin] != 1 or not cls.startswith("RES") or \
+                re.search(r"VAC|2-FAM|3-FAM|4-FAM|MULTI|DUPLEX|MOBILE|MANUF|COMMON|\bMH\b", cls + " " + btype):
+            continue
+        size, value, year = dollars(r.get("HEATED_AREA")), dollars(r.get("TOTAL_PROP_VALUE")), dollars(r.get("YEAR_BUILT"))
+        m = re.match(r"(\d+)\s+(.+)$", " ".join(str(r.get("LOCATION_ADDR") or "").upper().split()))
+        try:
+            lat, lon = float(r.get("CENTROID_LAT")), float(r.get("CENTROID_LONG"))
+        except (TypeError, ValueError):
+            continue
+        if not m or not int(m.group(1)) or size < 300 or value <= 0 or not (33 < lat < 37 and -80 < lon < -78):
+            continue
+        place = places.get(pin) or (None, 0, "", "")
+        when = str(r.get("PKG_SALE_DATE") or "").replace("/", "-")[:10]
+        if isinstance(r.get("PKG_SALE_DATE"), (int, float)):
+            from datetime import datetime, timezone
+            when = datetime.fromtimestamp(int(r["PKG_SALE_DATE"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("PKG_SALE_PRICE"))
+        sold = price >= 10000 and re.fullmatch(r"\d{4}-\d\d-\d\d", when) and value / 2 <= price <= value * 2
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2), "CTU_NAME": place[2],
+                     "ZIP": place[3], "CO_NAME": "Cumberland", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": year or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": "condo" if re.search(r"CONDO|TOWN", cls + " " + btype) else "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": lon, "LAT": lat, "VALUE_YEAR": 2026})
+    print(f"  Cumberland: land classes {classes.most_common(15)}; building types {types.most_common(15)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Cumberland")))
+
+
+STANDALONE["Cumberland NC"] = fetch_cumberland_nc
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
