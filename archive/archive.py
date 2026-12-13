@@ -878,7 +878,12 @@ def ratio_ranking(rows: list[dict]) -> list[dict]:
 def sales_datasets() -> list[tuple[str, str, str]]:
     found = catalog_datasets(("property sales", "real estate sales", "real property sales", "property transfers",
                               "deed transfers", "sales ratio", "assessor sales", "rolling sales"), SALES_MUST, SALES_SKIP)
-    return sorted((h, d, n) for (h, d), n in found.items() if (h, d) not in PERMITS and (h, d) not in SOCRATA_ALONE)
+    return sorted((h, d, n) for (h, d), n in found.items()
+                  if (h, d) not in PERMITS and (h, d) not in SOCRATA_ALONE and (h, d) not in SALES_LEFT_OUT)
+
+
+# Too big for a 350-minute job and not real sales: Cook's archived experimental "comparables" (94M model pairs).
+SALES_LEFT_OUT = {("datacatalog.cookcountyil.gov", "nkgs-v4fc")}
 
 
 def sales_files(st: str) -> list[str]:
