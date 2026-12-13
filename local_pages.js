@@ -99,7 +99,7 @@ footer{font-size:13px;color:var(--mute);padding:26px 0 40px}`;
 const head = (title, desc, url) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${ORIGIN}${url}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${ORIGIN}/brand/share.png"><meta property="og:type" content="article">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${ORIGIN}/brand/share.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#26282c"><link rel="icon" href="/brand/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
@@ -146,7 +146,7 @@ ${rows ? `<section><h2>By area</h2><p>Areas with at least ${MIN_PLACE_SALES} cou
 
 function hub() {
   const by = st => places.filter(p => p.state === st).map(p => `<a href="/local/${p.slug}/">${esc(p.name)}<span>${pct(p.below, p.n)}%</span></a>`).join('');
-  return head('Recent home sales below the county value, by place | Fair Assessment Check',
+  return head('Property assessments by place: recent sales below the value | Fair Assessment Check',
     'For each Ohio county and Massachusetts town covered: the share of homes sold since January 2025 for $10,000 or more below the value on record.', '/local/') + `
 <div class="hero"><div class="wrap"><div class="eyebrow">Public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
 <h1>Where recent home sales came in below the value on record</h1>
@@ -155,17 +155,156 @@ function hub() {
 <main class="wrap">
 <section><h2>Ohio counties</h2><p>Board of Revision complaints are due March 31, 2027.</p><div class="list">${by('Ohio')}</div></section>
 <section><h2>Massachusetts towns</h2><p>Abatement applications are due February 1, 2027.</p><div class="list">${by('Massachusetts')}</div></section>
+<section><h2>Every place we cover</h2><p>Pick your state to find your county, city or town.</p><div class="list">${hubStates.map(st => `<a href="/local/${slug(STATE[st])}/">${esc(STATE[st])}</a>`).join('')}</div></section>
 </main>` + FOOT;
 }
+
+/* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
+   town with enough homes, so people searching for their own place find the free check. These pages never mention the
+   packet outside the places where it is on sale, and state each state's appeal window only in general terms. ---------- */
+const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina' };
+const CITY_MIN = 1500;               // a city (all its ZIP parts together) needs this many homes for its own page
+const TOWN_MIN = 300;                // Massachusetts and Connecticut towns: each town is its own assessor
+const RULES = {
+  OH: 'In Ohio, complaints about the 2026 value go to the county Board of Revision from January 1 to March 31, 2027. Filing is free.',
+  MA: "In Massachusetts, abatement applications go to the town's Board of Assessors by the due date of the first actual tax bill of the fiscal year: February 1 in towns that bill four times a year, earlier in towns that bill twice. Filing is free.",
+  CT: "In Connecticut, appeals go to the town's Board of Assessment Appeals. Applications are usually due February 20 (March 20 in some revaluation years).",
+  MN: 'In Minnesota, valuation notices arrive in March. You can ask the assessor to take another look, then appeal to the local or county board, which meets from April to June.',
+  TX: 'In Texas, the appraisal district mails notices in spring. A protest is due May 15 or 30 days after your notice was mailed, whichever is later. Filing is free.',
+  FL: "In Florida, the property appraiser mails proposed values (the TRIM notice) in August. A petition to the Value Adjustment Board is due 25 days after that mailing; you can ask the property appraiser for an informal review first.",
+  IL: "In Illinois, appeals are taken for about 30 days after a township's new values are published: in Cook County first by the Assessor, then by the Board of Review; elsewhere by the county Board of Review.",
+  NC: "In North Carolina, you can ask the county assessor for an informal review, then appeal to the county Board of Equalization and Review, which usually meets in the first months of the year.",
+};
+const baseName = n => String(n).replace(/\s*\([^)]*\)\s*$/, '').trim();
+const sellingSlugs = new Set(places.map(p => p.slug));
+const general = [], cityRows = {};      // cityRows[countyPageSlug] = rows for that county's table
+
+/* Samples a few homes per file and runs the same comparison the checker shows; returns per-file results. */
+function sampleFile(homes) {
+  const want = Math.min(100, Math.max(10, Math.ceil(homes.length / 200))), step = Math.max(1, Math.floor(homes.length / want));
+  let tested = 0, over = 0;
+  for (let i = 0; i < homes.length; i += step) { const r = FAC.compare(homes[i], homes); if (!r) continue; tested++; if (r.verdict === 'over') over++; }
+  return { tested, over };
+}
+function summarize(files) {
+  const homes = files.flatMap(f => f.homes), s = salesStats(homes);
+  const vals = [], per = [], tax = [];
+  for (const h of homes) { if (h.emv > 0) vals.push(h.emv); if (h.emv > 0 && h.sqft > 0) per.push(h.emv / h.sqft); if (h.tax > 0) tax.push(h.tax); }
+  const tested = files.reduce((a, f) => a + f.t.tested, 0), over = files.reduce((a, f) => a + f.t.over, 0);
+  return { homes: homes.length, ...s, tested, over, midValue: FAC.median(vals), midPer: FAC.median(per), midTax: FAC.median(tax) };
+}
+
+for (const c of index.counties) {
+  const st = c.state, stName = STATE[st] || st, cslug = slug(c.name);
+  const files = c.cities.map(t => {
+    const homes = load(c, t.file);
+    return { name: t.name, file: t.file, base: baseName(t.name), homes, t: sampleFile(homes) };
+  });
+  const sells = st === 'OH' && FAC.SELL_IN.includes(c.slug);
+  const check = sells ? `/?c=${c.slug}` : `/?st=${st.toLowerCase()}`;
+  const town = st === 'MA' || st === 'CT';
+  const countyPage = town ? '' : `${cslug}-county-${st.toLowerCase()}`;
+  if (!town && !sellingSlugs.has(countyPage) && files.length) {
+    general.push({ kind: 'county', st, state: stName, name: `${c.name} County`, slug: countyPage, county: c, check, sells, ...summarize(files) });
+  }
+  /* Cities: join a city's ZIP parts ("San Antonio (78245)") into one page. */
+  const groups = new Map();
+  for (const f of files) { if (!groups.has(f.base)) groups.set(f.base, []); groups.get(f.base).push(f); }
+  const rows = [];
+  for (const [name, fs_] of groups) {
+    const sum = summarize(fs_);
+    if (town && st === 'MA' && fs_.some(f => FAC.maOpen(`${c.slug}/${f.file}`))) continue;   // has its own sales page
+    let pslug = '';
+    if (sum.homes >= (town ? TOWN_MIN : CITY_MIN)) {
+      pslug = `${slug(name)}-${st.toLowerCase()}`;
+      general.push({ kind: town ? 'town' : 'city', st, state: stName, name, slug: pslug, county: c, countyPage, check, sells, ...sum });
+    }
+    rows.push({ name, slug: pslug, ...sum });
+  }
+  if (countyPage) cityRows[countyPage] = rows.sort((a, b) => b.homes - a.homes);
+  console.log(`${c.slug}: ${files.length} files`);
+}
+/* The same city name in two counties of one state: add the county to both slugs. */
+{
+  const seen = {};
+  for (const g of general) (seen[g.slug] = seen[g.slug] || []).push(g);
+  for (const [s, gs] of Object.entries(seen)) if (gs.length > 1 || sellingSlugs.has(s)) for (const g of gs) {
+    if (g.kind === 'county') continue;
+    const ns = `${slug(g.name)}-${slug(g.county.name)}-county-${g.st.toLowerCase()}`;
+    for (const r of cityRows[g.countyPage] || []) if (r.slug === s && r.name === g.name) r.slug = ns;
+    g.slug = ns;
+  }
+}
+general.sort((a, b) => a.state.localeCompare(b.state) || (a.kind === 'county' ? 0 : 1) - (b.kind === 'county' ? 0 : 1) || a.name.localeCompare(b.name));
+
+const money0 = n => '$' + num(n);
+function gpage(g) {
+  const above = pct(g.over, g.tested), zip = /^ZIP /.test(g.name), where = zip ? `${g.name}, ${g.county.name} County, ${g.state}` : `${g.name}, ${g.state}`;
+  const valueWord = g.st === 'MA' || g.st === 'CT' ? 'assessment' : 'value on record';
+  const hasSales = g.n >= MIN_PLACE_SALES, share = pct(g.below, g.n);
+  const title = `${where} property assessments: is yours too high?`;
+  const desc = `${above}% of ${zip ? 'homes in ' + g.name : g.name + ' homes'} are valued higher per square foot than most similar homes nearby. Compare yours with the 25 nearest similar homes, free, from public records.`;
+  const rows = g.kind === 'county' ? (cityRows[g.slug] || []).filter(r => r.homes >= 200).slice(0, 40) : [];
+  const table = rows.length ? `<section><h2>By city</h2><p>Typical value per square foot, and the share of homes valued higher than at least 3 of 4 similar homes nearby.</p><table><thead><tr><th>City</th><th class="n">Homes</th><th class="n">Per sq ft</th><th class="n">Above</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.slug ? `<a href="/local/${r.slug}/">${esc(r.name)}</a>` : esc(r.name)}</td><td class="n">${num(r.homes)}</td><td class="n">${r.midPer ? money0(r.midPer) : '–'}</td><td class="n">${r.tested >= 10 ? pct(r.over, r.tested) + '%' : '–'}</td></tr>`).join('')}</tbody></table></section>` : '';
+  const up = g.countyPage && g.kind === 'city' ? `<p><a href="/local/${g.countyPage}/">All of ${esc(g.county.name)} County</a></p>` : '';
+  const sellLine = g.sells ? ' An optional $39 do-it-yourself packet is offered when recent sales support asking for a review.' : '';
+  return head(title, desc, `/local/${g.slug}/`) + `
+<div class="hero"><div class="wrap">
+<div class="eyebrow">${esc(where)} · public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
+<h1>${zip ? `Is your home in ${esc(g.name)} assessed too high?` : `Is your ${esc(g.name)} home assessed too high?`}</h1>
+<p>Type your address and see how your ${valueWord} compares with the 25 nearest similar homes. Free, no sign-up.</p>
+<div class="stats">
+<div class="stat"><b>${above}%</b><span>of ${zip ? 'homes in ' + esc(g.name) : esc(g.name) + ' homes'} are valued higher per square foot than at least 3 of 4 similar homes nearby, by $10,000 or more</span></div>
+${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes sold since Jan 2025 went for at least $10,000 less than the ${valueWord}</span></div>`
+    : `<div class="stat"><b>${g.midPer ? money0(g.midPer) : '–'}</b><span>typical ${valueWord} per square foot, across ${num(g.homes)} houses and condos</span></div>`}
+</div>
+<a class="btn" href="${g.check}">Check your address free</a>
+</div></div>
+<main class="wrap">
+<section><h2>What the records show</h2>
+<p>We looked at ${num(g.homes)} houses and condos in the public parcel records for ${esc(g.name)}. The typical ${valueWord} is ${money0(g.midValue)}${g.midPer ? `, or ${money0(g.midPer)} per square foot` : ''}.</p>
+<p>Homes of the same size and age, a few streets apart, are often valued differently. The free check finds the 25 nearest similar homes and shows where yours stands, so you can decide whether to ask for a review.</p>
+${up}</section>
+${table}
+<section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
+<p><a href="${g.check}">Check your address</a>. The check is free with no sign-up.${sellLine}</p></section>
+</main>` + FOOT;
+}
+function stateHub(st) {
+  const list = general.filter(g => g.st === st), name = STATE[st];
+  const sell = places.filter(p => p.state === name);
+  const link = x => `<a href="/local/${x.slug}/">${esc(x.name)}</a>`;
+  const counties = list.filter(g => g.kind === 'county');
+  const towns = list.filter(g => g.kind !== 'county');
+  return head(`${name} property assessments by place | Fair Assessment Check`,
+    `Free check for ${name} homeowners: see how your home's value compares with similar homes nearby. Pick your ${st === 'MA' || st === 'CT' ? 'town' : 'county or city'}.`, `/local/${slug(name)}/`) + `
+<div class="hero"><div class="wrap"><div class="eyebrow">${esc(name)} · public records</div>
+<h1>Is your ${esc(name)} home assessed too high?</h1><p>Pick your place, or check your address right away.</p>
+<a class="btn" href="/?st=${st.toLowerCase()}">Check your address free</a></div></div>
+<main class="wrap">
+${sell.length ? `<section><h2>Recent sales below the value</h2><div class="list">${sell.map(link).join('')}</div></section>` : ''}
+${counties.length ? `<section><h2>Counties</h2><div class="list">${counties.map(link).join('')}</div></section>` : ''}
+${towns.length ? `<section><h2>${st === 'MA' || st === 'CT' ? 'Towns' : 'Cities'}</h2><div class="list">${towns.map(link).join('')}</div></section>` : ''}
+</main>` + FOOT;
+}
+const hubStates = Object.keys(STATE).filter(st => general.some(g => g.st === st) || places.some(p => p.state === STATE[st]));
 
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const p of places) {
   fs.mkdirSync(path.join(OUT, p.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, p.slug, 'index.html'), page(p));
 }
+for (const g of general) {
+  fs.mkdirSync(path.join(OUT, g.slug), { recursive: true });
+  fs.writeFileSync(path.join(OUT, g.slug, 'index.html'), gpage(g));
+}
+for (const st of hubStates) {
+  fs.mkdirSync(path.join(OUT, slug(STATE[st])), { recursive: true });
+  fs.writeFileSync(path.join(OUT, slug(STATE[st]), 'index.html'), stateHub(st));
+}
 fs.writeFileSync(path.join(OUT, 'index.html'), hub());
-const urls = ['/', '/local/', ...places.map(p => `/local/${p.slug}/`)];
+const urls = ['/', '/local/', ...hubStates.map(st => `/local/${slug(STATE[st])}/`), ...places.map(p => `/local/${p.slug}/`), ...general.map(g => `/local/${g.slug}/`)];
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /packet\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, 'numbers.json'), JSON.stringify(places.map(p => ({ place: `${p.name}, ${p.state}`, page: `/local/${p.slug}/`, homes: p.homes, sales: p.n, below: p.below, below_pct: pct(p.below, p.n), stands_above_pct: pct(p.over, p.tested) })), null, 1) + '\n');
-console.log(`${places.length} local pages written to ${path.relative(ROOT, OUT)}/`);
+console.log(`${places.length} sales pages, ${general.length} place pages, ${hubStates.length} state pages written to ${path.relative(ROOT, OUT)}/`);
