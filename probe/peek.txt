@@ -1,3 +1,3 @@
-https://maps.wakegov.com/arcgis/rest/services/Property/Parcels/MapServer/0
-https://gis.buncombecounty.org/arcgis/rest/services/opendata/FeatureServer?f=json
-https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/Parcels_for_Mailing_Labels_in_Temp_Viewer/FeatureServer/0
+https://maps.wakegov.com/arcgis/rest/services/Property/Parcels/MapServer/0/query?where=1%3D1&groupByFieldsForStatistics=TYPE_USE_DECODE&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
+https://maps.wakegov.com/arcgis/rest/services/Property/Parcels/MapServer/0/query?where=HEATEDAREA%3E0&outFields=PIN_NUM%2CREID%2CTOTAL_VALUE_ASSD%2CHEATEDAREA%2CYEAR_BUILT%2CTOTSALPRICE%2CSALE_DATE%2CSITE_ADDRESS%2CCITY_DECODE%2CZIPNUM%2CTYPE_USE_DECODE%2CDESIGN_STYLE_DECODE%2CUNITS%2CTOTSTRUCTS%2CLAND_CLASS_DECODE%2CBILLING_CLASS_DECODE&resultRecordCount=3&returnGeometry=false&f=json
+https://gis.buncombecounty.org/arcgis/rest/services/opendata/FeatureServer/1
