@@ -1,24 +1,192 @@
 
-===== https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0
- name: Parcels (pts) | max rows per page: 5000
-  fields: objectid | parno | altparno | ownname | improvval | landval | parval | mailadd | munit | mcity | mstate | mzip | siteadd | sunit | scity | gisacres | struct | multistruc | saledate | saledatetx | legdecfull | parusecode | parusedesc | parusecd2 | parusedsc2 | parvaltype | owntype | recareano | recareatx | revisedate | sourceref | sourcedate | sourcedatx | subdivisio | nparno | cntyname | cntyfips | stfips | stcntyfips | gnisid | sourceagnt | transfdate | maddpref | maddrno | maddstname | maddstr | maddstsuf | maddsttyp | ownfrst | ownlast | revdatetx | reviseyear | saddno | saddpref | saddstname | saddstr | saddstsuf | saddsttyp | sstate | stname | subowntype | subsurfown | szip | structno | structyear | ownname2 | mapref | presentval
- rows: 5929071
-  columns: objectid | parno | altparno | ownname | improvval | landval | parval | mailadd | munit | mcity | mstate | mzip | siteadd | sunit | scity | gisacres | struct | multistruc | saledate | saledatetx | legdecfull | parusecode | parusedesc | parusecd2 | parusedsc2 | parvaltype | owntype | recareano | recareatx | revisedate | sourceref | sourcedate | sourcedatx | subdivisio | nparno | cntyname | cntyfips | stfips | stcntyfips | gnisid | sourceagnt | transfdate | maddpref | maddrno | maddstname | maddstr | maddstsuf | maddsttyp | ownfrst | ownlast | revdatetx | reviseyear | saddno | saddpref | saddstname | saddstr | saddstsuf | saddsttyp | sstate | stname | subowntype | subsurfown | szip | structno | structyear | ownname2 | mapref | presentval
-  row: {"objectid": 10114105, "parno": "5032-41-4749", "altparno": "0302029", "ownname": "(hidden)", "improvval": 0.0, "landval": 155637.0, "parval": 155637.0, "mailadd": "(hidden)", "munit": "", "mcity": "", "mstate": "", "mzip": "", "siteadd": "10138 NC 35 HWY", "sunit": "", "scity": "", "gisacres": 295.12, "struct": "", "multistruc": "U", "saledate": 1727326800000, "saledatetx": "", "legdecfull": "MAHERRIN", "parusecode": "AR", "parusedesc": "", "parusecd2": "", "parusedsc2": "", "parvaltype": "ASSESSED", "owntype": "(hidden)", "recareano": 0.0, "recareatx": "", "revisedate": null, "sourceref": "1113/533", "sourcedate": null, "sourcedatx": "", "subdivisio": "(hidden)", "nparno": "37131_5032-41-4749", "cntyname": "(hidden)", "cntyfips": "131", "stfips": "37", "stcntyfips": "37131", "gnisid": 1008575, "sourceagnt": "Northampton County Assessor", "transfdate": 1749186000000, "maddpref": "", "maddrno": "(hidden)", "maddstname": "(hidden)", "maddstr": "", "maddstsuf": "", "maddsttyp": "", "ownfrst": "(hidden)", "ownlast": "(hidden)", "revdatetx": "", "reviseyear": "", "saddno": "", "saddpref": "", "saddstname": "(hidden)", "saddstr": "", "saddstsuf": "", "saddsttyp": "", "sstate": "NC", "stname": "(hidden)", "subowntype": "(hidden)", "subsurfown": "(hidden)", "szip": "", "structno": 0, "structyear": 1920, "ownname2": "(hidden)", "mapref": "", "presentval": ""}
-  row: {"objectid": 10114106, "parno": "5032-71-5345", "altparno": "0304041", "ownname": "(hidden)", "improvval": 0.0, "landval": 61683.0, "parval": 61683.0, "mailadd": "(hidden)", "munit": "", "mcity": "", "mstate": "", "mzip": "", "siteadd": "", "sunit": "", "scity": "", "gisacres": 102.89, "struct": "", "multistruc": "U", "saledate": 1607922000000, "saledatetx": "", "legdecfull": "JUDKINS & JENKINS", "parusecode": "AR", "parusedesc": "", "parusecd2": "", "parusedsc2": "", "parvaltype": "ASSESSED", "owntype": "(hidden)", "recareano": 0.0, "recareatx": "", "revisedate": null, "sourceref": "1067/853", "sourcedate": null, "sourcedatx": "", "subdivisio": "(hidden)", "nparno": "37131_5032-71-5345", "cntyname": "(hidden)", "cntyfips": "131", "stfips": "37", "stcntyfips": "37131", "gnisid": 1008575, "sourceagnt": "Northampton County Assessor", "transfdate": 1749186000000, "maddpref": "", "maddrno": "(hidden)", "maddstname": "(hidden)", "maddstr": "", "maddstsuf": "", "maddsttyp": "", "ownfrst": "(hidden)", "ownlast": "(hidden)", "revdatetx": "", "reviseyear": "", "saddno": "", "saddpref": "", "saddstname": "(hidden)", "saddstr": "", "saddstsuf": "", "saddsttyp": "", "sstate": "NC", "stname": "(hidden)", "subowntype": "(hidden)", "subsurfown": "(hidden)", "szip": "", "structno": 0, "structyear": 0, "ownname2": "(hidden)", "mapref": "", "presentval": ""}
+===== https://www.wake.gov/departments-government/tax-administration/data-files-statistics-and-reports/real-estate-property-data-files
+ status 200 text/html; charset=utf-8 64319
+  page: Real Estate Property Data Files | Wake County Government
+  link: / | 
+  link: /living-visiting | Living &amp; Visiting
+  link: /doing-business | Doing Business
+  link: /doing-business/business-resources | Business Resources
+  link: /doing-business/find-planning-zoning-info | Find Planning &amp; Zoning Info
+  link: /doing-business/local-and-state-permits | Local &amp; State Permits
+  link: /doing-business/mwbe-business-resources | MWBE Business Resources
+  link: /doing-business/municipal-requirements | Municipal Requirements
+  link: /doing-business/starting-business | Starting a Business
+  link: /doing-business/state-license-information-federal-referrals | State License Information &amp; Federal Referrals
+  link: /doing-business/vendor-faq | Vendor FAQ
+  link: /doing-business/wake-county-tax-information | Wake County Tax Information
+  link: /departments-government | Departments &amp; Government
+  link: /departments-government/strategic-plan | Strategic Plan
+  link: /departments-government/86it-anti-litter-campaign | 86it Anti-Litter Campaign
+  link: /departments-government/advisory-boards | Advisory Boards
+  link: /departments-government/behavioral-health | Behavioral Health
+  link: /departments-government/comprehensive-planning | Comprehensive Planning
+  link: /departments-government/wake-county-continuum-care | Continuum of Care
+  link: /departments-government/employee-benefits | Employee Benefits
+  link: /departments-government/wake-county-food-security-program | Food Security Program
+  link: /departments-government/job-titles-salary-structure | Job Titles &amp; Salary Structure
+  link: /departments-government/language-access-support | Language Access &amp; Support
+  link: /departments-government/nc-cooperative-extension-wake-county-center | NC Cooperative Extension â Wake County Center
+  link: /departments-government/office-organizational-excellence | Office of Organizational Excellence
+  link: /departments-government/onsite-water-protection | Onsite Water Protection
+  link: /departments-government/permits-and-inspections | Permits &amp; Inspections
+  link: /departments-government/public-health | Public Health
+  link: /departments-government/social-services | Social Services
+  link: /departments-government/what-we-do | What We Do
+  link: /departments-government/zoning-and-subdivision | Zoning and Subdivision
+  link: /departments-government/animal-services | Animal Services
+  link: /departments-government/board-commissioners | Board of Commissioners
+  link: /departments-government/core-values | Core Values
+  link: /departments-government/board-elections | Board of Elections
+  link: /departments-government/budget-management-services | Budget &amp; Management Services
+  link: /departments-government/wake-county-bureau-forensic-services | Wake County Bureau of Forensic Services
+  link: /departments-government/communications-office | Communications Office
+  link: /departments-government/community-services | Community Services
+  link: /departments-government/county-attorneys-office | County Attorney Office
+  link: /departments-government/county-managers-office | County Manager&#039;s Office
+  link: /departments-government/emergency-medical-services-ems | Emergency Medical Services (EMS)
+  link: /departments-government/facilities-design-construction | Facilities Design &amp; Construction
+  link: /departments-government/finance | Finance
+  link: /departments-government/fire-services-emergency-management | Fire Services &amp; Emergency Management
+  link: /departments-government/general-services-administration | General Services Administration
+  link: /departments-government/geographic-information-services-gis | Geographic Information Services (GIS)
+  link: /departments-government/housing-affordability-community-revitalization | Housing Affordability &amp; Community Revitalization
+  link: /departments-government/wake-county-human-services-agency | Health &amp; Human Services
+  link: /departments-government/information-technology | Information Technology
+  link: /departments-government/libraries | Libraries
+  link: /departments-government/parks-recreation-open-space | Parks, Recreation &amp; Open Space
+  link: /departments-government/planning-and-development-services | Planning &amp; Development Services
+  link: /departments-government/register-deeds | Register of Deeds
+  link: /departments-government/sheriffs-office-willie-rowe-sheriff | Sheriff&#039;s Office
+  link: /departments-government/soil-and-water-conservation-district | Soil &amp; Water Conservation
+  link: /departments-government/tax-administration | Tax Administration
+  link: /departments-government/veterans-services | Veterans Services
+  link: /departments-government/solid-waste-management | Solid Waste Management
+  link: /departments-government/watershed-management | Watershed Management
+  link: /news | News
+  link: /events | Events
+  link: /departments-government/human-resources | Careers
+  link: /departments-government/tax-administration/data-files-statistics-and-reports | Data Files, Statistics &amp; Reports
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/real-estate-property-data-files | Real Estate Property Data Files
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/real-estate-tax-bill-files | Real Estate Tax Bill Files
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/multi-family-residential-reports | Multi-Family Residential
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/personal-property-classified-residential | Personal Property Classified Residential
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/single-family-residential | Single-Family Residential
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/gross-receipts-tax-collection | Gross Receipts Tax Collection
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/building-permit-data | Building Permit Data
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/residential-properties-sold-year | Residential Properties Sold by Year
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/residential-sales-zip-code | Residential Sales by Zip Code
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/tax-base-components | Tax Base Components
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/tax-levy-wake-county | Tax Levy for Wake County
+  link: /departments-government/tax-administration/data-files-statistics-and-reports/top-taxpayers | Top Taxpayers
+  link: https://services.wake.gov/realestate/ | Real Estate
+  link: https://services.wake.gov/ptax/main/billing/ | Bill Search
+  link: https://services.wake.gov/ptax/secure/default.aspx | Pay Online
+  link: https://services.wake.gov/realdata_extracts/ | RealEstDataMMDDYYYY.xlsx
+  link: https://s3.us-west-1.amazonaws.com/wakegov.com.if-us-west-1/s3fs-public/documents/2020-10/CodeDescriptions.pdf | Code Description
+  link: https://s3.us-west-1.amazonaws.com/wakegov.com.if-us-west-1/s3fs-public/documents/2020-10/Record Layout.pdf | Record Layout
+  link: https://thewire.wake.gov/ | Employee Access
+  link: /about-wake-county | About Wake County
+  link: /public-records-information | Public Records
+  link: /departments-government/libraries/books-more | Books &amp; More
+  link: /transparency-portal | Transparency Portal
+  link: https://www.facebook.com/wakegov | 
+  link: https://x.com/wakegov | 
+  link: https://www.instagram.com/wakegov | 
+  link: https://www.youtube.com/user/wakegov | 
+  link: https://www.linkedin.com/company/wake-county | 
+  link: /disclaimers | Disclaimers
+  link: /accessibility | Accessibility
+  link: /website-help-support | Site Help
 
-===== https://gcgis.guilfordcountync.gov/arcgis/rest/services/Hosted/Parcel_Boundaries/FeatureServer/0
- name: Parcel Boundaries | max rows per page: 2000
-  fields: objectid | calculated_acres | geopin | acl_number | is_container | reid | comments | editor_name | editor_date
- rows: 213726
-  columns: objectid | calculated_acres | geopin | acl_number | is_container | reid | comments | editor_name | editor_date
-  row: {"objectid": 1, "calculated_acres": 0.42, "geopin": "7802160604", "acl_number": "180003540000100061", "is_container": null, "reid": "201124", "comments": null, "editor_name": "(hidden)", "editor_date": null}
-  row: {"objectid": 2, "calculated_acres": 0.05, "geopin": "7822873029", "acl_number": null, "is_container": null, "reid": "218560", "comments": null, "editor_name": "(hidden)", "editor_date": null}
+===== https://dconc.gov/Tax-Administration/Real-Property/Real-Property-Database
+ status 200 text/html; charset=utf-8 26307
+  page: Durham County | Real Property Database
+  link: https://www.livechatinc.com/chat-with/12214029/ | Chat with us
+  link: https://www.livechatinc.com/?welcome | LiveChat
+  link: /PublicSite.htm | Home Page
+  link: /PublicSite/I-Want-To | I Want Toâ¦
+  link: /PublicSite/I-Want-To/Apply | Apply
+  link: /PublicSite/I-Want-To/Find | Find
+  link: /PublicSite/I-Want-To/Pay | Pay
+  link: /PublicSite/Residents | Residents
+  link: /Register-of-Deeds/Vital-Records | Birth, Death & Marriage Records
+  link: /General-Services/County-Stadium | County Stadium
+  link: https://www.dcovotes.dconc.gov/ | Elections
+  link: /Emergency-Services/Services-and-Special-Operations/Permits-and-Inspections | Permits & Licenses
+  link: /Public-Health/Clinical-Services | Public Health Clinics
+  link: /Tax-Administration | Taxes
+  link: /General-Services/Waste-and-Recycling | Waste & Recycling
+  link: /PublicSite/Business | Business
+  link: /Finance/Purchasing/Bid-Opportunities | Bidding & Vendor Opportunities
+  link: /Register-of-Deeds/Business-Records | Business Records
+  link: /Tax-Administration/Personal-Property/Business-Personal-Property | Business Taxes
+  link: /Economic-Development/Why-Durham-County | Doing Business In Durham County
+  link: /Economic-Development | Economic Development
+  link: /Economic-Development/Small-Business-Support-and-Programming | Entrepreneurs
+  link: /Public-Health/Environmental-Health/General-Inspections | Health Inspections
+  link: /PublicSite/Departments | Departments
+  link: /County-Manager-Office/County-Manager | County Manager's Office
+  link: /PublicSite/About | About
+  link: /Board-of-Commissioners | Board of County Commissioners
+  link: /Budget-and-Management-Services | County Budget
+  link: /PublicSite/About/Durham-County-History | Durham County History
+  link: /PublicSite/About/Government-Holiday-Schedule | Government Holiday Schedule
+  link: /PublicSite/About/Local-Resources | Local Resources
+  link: /PublicSite/About/News | News
+  link: https://alertdurham.com/ | Sign Up for Alerts
+  link: /PublicSite/Utility-Nav/Calendar | Calendar
+  link: /PublicSite/Utility-Nav/Contact-Us | Contact Us
+  link: /Tax-Administration/Real-Property | Â Real Property
+  link: /Tax-Administration/Real-Property/Real-Estate-Appraisal | Real Estate Appraisal
+  link: https://taxcama.dconc.gov/camapwa/ | Real Property Search
+  link: /Tax-Administration/Real-Property/FAQs1 | Real Property/Reappraisal FAQs
+  link: /Tax-Administration/Tax-Help | Tax Help
+  link: /Tax-Administration/Real-Property/Real-Property-Database | Real Property Database
+  link: /Tax-Administration/Real-Property/Real-Property-Database/Land-Record-GIS | Land Record/GIS
+  link: /Tax-Administration/Real-Property/Reappraisal | Reappraisal
+  link: /Tax-Administration/Real-Property/Land-Use | Land Use
+  link: /Tax-Administration/Real-Property/Appealing-Your-Property-Value | Appealing Your Property Value
+  link: /Tax-Administration/Personal-Property | Â Personal Property
+  link: /Tax-Administration/Personal-Property/Individual-Personal-Property | Individual Personal Property
+  link: /Tax-Administration/License-and-Fees | Â License & Fees
+  link: /Tax-Administration/License-and-Fees/Privilege-License | Privilege License
+  link: /Tax-Administration/License-and-Fees/Gross-Receipts | Gross Receipts
+  link: /Tax-Administration/License-and-Fees/Hotel-Motel-Room-Occupancy-Tax | Hotel / Motel Room Occupancy Tax
+  link: /Tax-Administration/Property-Tax-Relief-Programs | Â Tax Relief
+  link: /Tax-Administration/Property-Tax-Relief-Programs/Property-Tax-Relief-for-Homeowners | Property Tax Relief for Homeowners
+  link: /Tax-Administration/Property-Tax-Relief-Programs/Property-Tax-Relief-for-Builders | Property Tax Relief for Builders
+  link: /Tax-Administration/Property-Tax-Relief-Programs/Property-Tax-Relief-for-Evaluator | Property Tax Relief for Evaluator
+  link: /Tax-Administration/Property-Tax-Relief-Programs/DSS-Low-Income-Homeowner-Relief-LIHR-Program | DSS Low Income Homeowner Relief (LIHR) Program
+  link: /Tax-Administration/Tax-Forms-and-Publications | Â Tax Forms & Publications
+  link: https://dconc.jotform.com/91553715191155 | Address Change Form
+  link: https://www.ncdor.gov/news/reports-and-statistics/billboard-structures-valuation-guide | Billboard Valuation Guide
+  link: https://dconc.jotform.com/91566080800151 | Hardship Payment Form - Fillable
+  link: https://www.ncdor.gov/property-tax-forms | NCDOR Approved Forms for Previous Years
+  link: /Tax-Administration/Payment-Options-and-Collections | Â Payment & Collections
+  link: /Tax-Administration/Payment-Options-and-Collections/Billing-and-Collections/Billing-and-Collections-FAQs | Billing and Collections FAQs
+  link: /Tax-Administration/Payment-Options-and-Collections/Billing-and-Collections | Billing and Collections
+  link: /Tax-Administration/Payment-Options-and-Collections/Foreclosure | Foreclosure
+  link: https://pay.dconc.gov/ | Pay My Bill
+  link: /Tax-Administration/Payment-Options-and-Collections/Solid-WasteStorm-Water-FAQs | Solid Waste/Storm Water FAQs
+  link: /Tax-Administration/Payment-Options-and-Collections/Tax-Payment-Help-Programs | Tax Payment Help Programs
+  link: /Tax-Administration/Payment-Options-and-Collections/Tax-Rates1 | Tax Rates
+  link: /Tax-Administration1/Documents/2026_real_property_db_with_bill_amount.csv | 2026 Real Property Database
+  link: /Tax-Administration1/Documents/Land-Use-codes.xlsx | Land Use Codes
+  link: https://form.jotform.com/91554582099165 | Outside Request Form
+  link: mailto:publicinformationoffice@dconc.gov?subject=Website Inquiry - General | Email
+  link: https://www.facebook.com/DurhamCountyGov | &nbsp;
+  link: https://bsky.app/profile/durhamcounty.bsky.social | &nbsp;
+  link: https://www.youtube.com/user/DCoWebmaster | &nbsp;
+  link: /Human-Resources/Careers-in-Durham-County | County Careers
+  link: https://durhamcountylibrary.org/ | Durham County Library
+  link: https://www.durhamsheriff.com/ | Sheriff&#39;s Department
+  link: https://www.durhamnc.gov/ | City of Durham
+  link: /PublicSite/Bottom-Nav/Sitemap | Sitemap
+  link: /PublicSite/Bottom-Nav/Linking-Policy | Linking Policy&nbsp;
+  link: /PublicSite/Bottom-Nav/Privacy-Policy-Disclaimer | Privacy Policy&nbsp;
+  link: /PublicSite/Bottom-Nav/Legal-Notices | Legal Notices
+  link: /PublicSite/Bottom-Nav/Accessibility-Policy | Accessibility Policy
+  link: /PublicSite/Bottom-Nav/Nondiscrimination | Nondiscrimination Policy
 
-===== https://gcgis.guilfordcountync.gov/arcgis/rest/services?f=json
- status 200 application/json; charset=UTF-8 941
-  first bytes: b'{"currentVersion":11.4,"folders":["AddressingBV","Animal_Control","Appraisal_NBHD","AreaPlans","Broadband","Data_Download","Deveolpment_Tracking","EH_Food_Lodging","EH_WQ_Prod","Elections","EnerGov","Fire","Foreclosure","ForsythGuilfordCountyLineResurvey","GC_Cadastral_Current","Geocode_Services","GISDV","Guilfor_Forsyth_Co_Line-Proj","GuilfordMetro911","HighVisibilityInitiatives","Hosted","Map_Metrics","Mobile_Kiosk","Parks_Trails","Planning_Zoning","PublicSafety","RoutingService","Sex_Offenders","Tax","Utilities","Watershed"],"services":[{"name":"CityLimits","type":"FeatureServer"},{"name":"CityLimits","type":"MapServer"},{"name":"CountyBoundary","type":"FeatureServer"},{"name":"CountyBoundary","type":"MapServer"},{"name":"RoadCenterlines","type":"FeatureServer"},{"name":"RoadCenterlines","type":"MapServer"},{"name":"SiteStructureAddressPoints","type":"FeatureServer"},{"name":"SiteStructureAddressPoints","type":"MapServer"}]}'
-  parcel-like services: []
-  layers: []
-
-===== https://www.arcgis.com/sharing/rest/search?q=CAMA%20North%20Carolina%20heated&num=50&f=json
+===== https://gisdownload.buncombecounty.org/parcels.htm
+ FAILED URLError(gaierror(-2, 'Name or service not known'))
