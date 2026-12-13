@@ -2522,7 +2522,7 @@ def fetch_durham_nc(out: Path) -> int:
         g = lambda k: "" if str(r.get(k) or "").strip().upper() == "NULL" else str(r.get(k) or "").strip()
         cls = " ".join(g("LAND_CLASS").upper().split())
         classes[cls] += 1
-        if not cls.startswith("RES") or re.search(r"VAC|2-FAM|3-FAM|4-FAM|MULTI|DUPLEX|MOBILE|MANUF|COMMON", cls):
+        if not cls.startswith("RES") or re.search(r"VAC|2-FAM|3-FAM|4-FAM|MULTI|DUPLEX|MOBILE|MANUF|COMMON|\bMH\b", cls):
             continue
         size, value = dollars(g("HEATED_AREA")), dollars(g("TOTAL_PROP_VALUE"))
         if size < 300 or value <= 0 or dollars(g("Number_of_Buildings")) != 1:
@@ -2546,6 +2546,46 @@ def fetch_durham_nc(out: Path) -> int:
 
 
 STANDALONE["Durham NC"] = fetch_durham_nc
+
+
+WAKE_PARCELS = "https://maps.wakegov.com/arcgis/rest/services/Property/Parcels/MapServer/0"
+
+
+def fetch_wake_nc(out: Path) -> int:
+    """Wake County's public parcel layer (maps.wakegov.com; maps.wake.gov and services.wake.gov time out from GitHub):
+    assessed value, heated area, year built, last sale, site address, city and ZIP per parcel. Owner fields are never
+    requested. No sale-qualification code, so a sale counts only between half and twice the current value."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    want = ["PIN_NUM", "TOTAL_VALUE_ASSD", "HEATEDAREA", "YEAR_BUILT", "TOTSALPRICE", "SALE_DATE", "SITE_ADDRESS",
+            "CITY_DECODE", "ZIPNUM", "TYPE_USE_DECODE", "DESIGN_STYLE_DECODE", "UNITS", "TOTSTRUCTS"]
+    rows, styles = [], Counter()
+    for r in table_rows(WAKE_PARCELS, want, where="HEATEDAREA > 0", oid="OBJECTID", geom=True):
+        if str(r.get("TYPE_USE_DECODE") or "").strip().upper() != "SINGLFAM" or int(r.get("TOTSTRUCTS") or 0) > 1 \
+                or float(r.get("UNITS") or 0) > 1:
+            continue
+        style = str(r.get("DESIGN_STYLE_DECODE") or "").strip()
+        styles[style] += 1
+        size, value = dollars(r.get("HEATEDAREA")), dollars(r.get("TOTAL_VALUE_ASSD"))
+        m = re.match(r"(\d+)\s+(.+)$", " ".join(str(r.get("SITE_ADDRESS") or "").upper().split()))
+        if not m or not int(m.group(1)) or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        price, when = dollars(r.get("TOTSALPRICE")), None
+        if r.get("SALE_DATE"):
+            when = datetime.fromtimestamp(int(r["SALE_DATE"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        sold = price >= 10000 and when and value / 2 <= price <= value * 2
+        rows.append({"COUNTY_PIN": str(r.get("PIN_NUM") or "").strip(), "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                     "CTU_NAME": " ".join(str(r.get("CITY_DECODE") or "").split()).title(),
+                     "ZIP": str(r.get("ZIPNUM") or "").strip()[:5], "CO_NAME": "Wake", "EMV_TOTAL": value, "TOTAL_TAX": 0,
+                     "FIN_SQ_FT": size, "YEAR_BUILT": r.get("YEAR_BUILT"), "USECLASS1": "Residential",
+                     "DWELL_TYPE": "condo" if re.search(r"CONDO|TOWN", style.upper()) else "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    print(f"  Wake: styles {styles.most_common(15)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Wake")))
+
+
+STANDALONE["Wake NC"] = fetch_wake_nc
 
 
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
