@@ -54,7 +54,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q duckdb pyshp pyproj openpyxl
       - name: Archive ${{ matrix.group }}
-        run: python archive/archive.py --group "${{ matrix.group }}" --work "$RUNNER_TEMP/archive" --upload
+        run: python -u archive/archive.py --group "${{ matrix.group }}" --work "$RUNNER_TEMP/archive" --upload
       - name: Name the manifest
         id: name
         env: { G: "${{ matrix.group }}" }
@@ -89,7 +89,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q duckdb pyshp pyproj openpyxl
       - name: Archive ${{ matrix.group }}
-        run: python archive/archive.py --group "${{ matrix.group }}" --work "$RUNNER_TEMP/archive" --upload
+        run: python -u archive/archive.py --group "${{ matrix.group }}" --work "$RUNNER_TEMP/archive" --upload
       - name: Name the manifest
         id: name
         env: { G: "${{ matrix.group }}" }
