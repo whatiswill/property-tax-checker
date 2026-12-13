@@ -2645,6 +2645,52 @@ def fetch_iredell_nc(out: Path) -> int:
 STANDALONE["Iredell NC"] = fetch_iredell_nc
 
 
+ZCTA_FILE = "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip"
+
+
+def zips_at(points: list) -> list[str]:
+    """The Census ZIP code tabulation area holding each (lon, lat), or "" (for files with no site ZIP)."""
+    import io
+    import shapefile
+    if not points:
+        return []
+    z = open_zip(ZCTA_FILE)
+    names = z.namelist()
+    shp = shapefile.Reader(shp=io.BytesIO(z.read(next(n for n in names if n.endswith(".shp")))),
+                           dbf=io.BytesIO(z.read(next(n for n in names if n.endswith(".dbf")))))
+    key = next(f[0] for f in shp.fields[1:] if f[0].upper().startswith("ZCTA5"))
+    x0, x1 = min(p[0] for p in points) - 0.2, max(p[0] for p in points) + 0.2
+    y0, y1 = min(p[1] for p in points) - 0.2, max(p[1] for p in points) + 0.2
+    grid: dict[tuple, list] = {}
+    for sr in shp.iterShapeRecords():
+        b = sr.shape.bbox
+        if b[2] < x0 or b[0] > x1 or b[3] < y0 or b[1] > y1:
+            continue
+        parts = list(sr.shape.parts) + [len(sr.shape.points)]
+        rings = [sr.shape.points[parts[i]:parts[i + 1]] for i in range(len(parts) - 1)]
+        item = (sr.record[key], b, rings)
+        for gx in range(int(b[0] * 10) - 1, int(b[2] * 10) + 1):
+            for gy in range(int(b[1] * 10) - 1, int(b[3] * 10) + 1):
+                grid.setdefault((gx, gy), []).append(item)
+
+    def inside(x, y, rings):
+        hit = False
+        for ring in rings:
+            for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]):
+                if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+                    hit = not hit
+        return hit
+    out = []
+    for x, y in points:
+        found = ""
+        for code, b, rings in grid.get((int(x * 10), int(y * 10)), []):
+            if b[0] <= x <= b[2] and b[1] <= y <= b[3] and inside(x, y, rings):
+                found = str(code)
+                break
+        out.append(found)
+    return out
+
+
 CUMBERLAND_PARCELS = "https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0"
 
 
@@ -2655,9 +2701,8 @@ def fetch_cumberland_nc(out: Path) -> int:
     mailing fields are never requested. No sale-qualification code: a sale counts only between half and twice the
     current value."""
     from collections import Counter
-    places = nc1map_points("Cumberland")
     want = ["PIN", "LOCATION_ADDR", "TOTAL_PROP_VALUE", "HEATED_AREA", "YEAR_BUILT", "PKG_SALE_DATE", "PKG_SALE_PRICE",
-            "LAND_CLASS", "BLDG_TYPE", "UNITS", "CENTROID_LAT", "CENTROID_LONG"]
+            "LAND_CLASS", "BLDG_TYPE", "UNITS", "CENTROID_LAT", "CENTROID_LONG", "City_Limits"]
     seen, recs, classes, types = Counter(), [], Counter(), Counter()
     for r in table_rows(CUMBERLAND_PARCELS, want, oid="OBJECTID"):
         if dollars(r.get("HEATED_AREA")) <= 0:
@@ -2671,8 +2716,8 @@ def fetch_cumberland_nc(out: Path) -> int:
         btype = " ".join(str(r.get("BLDG_TYPE") or "").upper().split())
         classes[cls] += 1
         types[btype] += 1
-        if seen[pin] != 1 or not cls.startswith("RES") or \
-                re.search(r"VAC|2-FAM|3-FAM|4-FAM|MULTI|DUPLEX|MOBILE|MANUF|COMMON|\bMH\b", cls + " " + btype):
+        if seen[pin] != 1 or not re.match(r"R\d+-RES", cls) or \
+                re.search(r"VAC|2-FAM|3-FAM|4-FAM|MULTI|DUPLEX|MOBILE|MANUF|COMMON|\bMH\b", btype):
             continue
         size, value, year = dollars(r.get("HEATED_AREA")), dollars(r.get("TOTAL_PROP_VALUE")), dollars(r.get("YEAR_BUILT"))
         m = re.match(r"(\d+)\s+(.+)$", " ".join(str(r.get("LOCATION_ADDR") or "").upper().split()))
@@ -2682,20 +2727,24 @@ def fetch_cumberland_nc(out: Path) -> int:
             continue
         if not m or not int(m.group(1)) or size < 300 or value <= 0 or not (33 < lat < 37 and -80 < lon < -78):
             continue
-        place = places.get(pin) or (None, 0, "", "")
+        town = str(r.get("City_Limits") or "").split(",")[0].replace(" TWN", "").strip()
         when = str(r.get("PKG_SALE_DATE") or "").replace("/", "-")[:10]
         if isinstance(r.get("PKG_SALE_DATE"), (int, float)):
             from datetime import datetime, timezone
             when = datetime.fromtimestamp(int(r["PKG_SALE_DATE"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
         price = dollars(r.get("PKG_SALE_PRICE"))
         sold = price >= 10000 and re.fullmatch(r"\d{4}-\d\d-\d\d", when) and value / 2 <= price <= value * 2
-        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2), "CTU_NAME": place[2],
-                     "ZIP": place[3], "CO_NAME": "Cumberland", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2), "CTU_NAME": town.title(),
+                     "ZIP": "", "CO_NAME": "Cumberland", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
                      "YEAR_BUILT": year or None, "USECLASS1": "Residential",
                      "DWELL_TYPE": "condo" if re.search(r"CONDO|TOWN", cls + " " + btype) else "single family",
                      "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
                      "LON": lon, "LAT": lat, "VALUE_YEAR": 2026})
     print(f"  Cumberland: land classes {classes.most_common(15)}; building types {types.most_common(15)}; {len(rows)} homes")
+    zips = zips_at([(r["LON"], r["LAT"]) for r in rows])
+    for r, z in zip(rows, zips):
+        r["ZIP"] = z
+    print(f"  Cumberland: {sum(1 for z in zips if z)} homes placed in a ZIP area")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Cumberland")))
 
 
