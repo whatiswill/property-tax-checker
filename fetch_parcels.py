@@ -2642,7 +2642,7 @@ def split_big_cities(rows: list[dict], limit: int = 40000) -> list[dict]:
     from collections import Counter
     n = Counter(r["CTU_NAME"] for r in rows)
     for r in rows:
-        if n[r["CTU_NAME"]] > limit and r.get("ZIP"):
+        if n[r["CTU_NAME"]] > limit and r.get("ZIP") and r["ZIP"] != "00000":
             r["CTU_NAME"] = f"{r['CTU_NAME']} ({r['ZIP']})"
     return rows
 
