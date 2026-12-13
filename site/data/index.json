@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12",
+ "built": "2026-12-13",
  "fields": [
   "pin",
   "addr",
@@ -17150,6 +17150,65 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Martin County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Mecklenburg",
+   "slug": "mecklenburg-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Charlotte",
+     "file": "charlotte.json",
+     "homes": 204321
+    },
+    {
+     "name": "Cornelius",
+     "file": "cornelius.json",
+     "homes": 8858
+    },
+    {
+     "name": "Davidson",
+     "file": "davidson.json",
+     "homes": 3714
+    },
+    {
+     "name": "Huntersville",
+     "file": "huntersville.json",
+     "homes": 20216
+    },
+    {
+     "name": "Matthews",
+     "file": "matthews.json",
+     "homes": 8358
+    },
+    {
+     "name": "Mint Hill",
+     "file": "mint-hill.json",
+     "homes": 9937
+    },
+    {
+     "name": "Pineville",
+     "file": "pineville.json",
+     "homes": 1998
+    },
+    {
+     "name": "Stallings",
+     "file": "stallings.json",
+     "homes": 103
+    },
+    {
+     "name": "Uninc",
+     "file": "uninc.json",
+     "homes": 21973
+    }
+   ],
+   "homes": 279495,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Mecklenburg County Assessor's Office"
   },
   {
    "name": "Medina",
