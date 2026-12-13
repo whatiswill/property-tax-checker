@@ -81,7 +81,7 @@ def state_of(group: str) -> str:
     if group.startswith("socrata "):
         host = group.split()[1]
         return next((st for h, st in SOCRATA_HOST_STATE.items() if h in host), "US")
-    return m.group(1) if m else "US" if group in ("extras", "appeal rules") or re.match(r"(permits|sales|licence terms) \d", group) else "MN"
+    return m.group(1) if m else "US" if group in ("extras", "appeal rules", "ratio ranking") or re.match(r"(permits|sales|licence terms) \d", group) else "MN"
 
 
 def slug(text: str) -> str:
@@ -723,6 +723,86 @@ def licence_sources() -> tuple[list[str], list[tuple[str, str]]]:
     return sorted(arc), sorted(soc)
 
 
+# ---- combined ratio table + ranking: states whose studies are machine-readable ---------------------------
+# relative_level = the study's median assessment/sale ratio divided by the level the law targets (1.0 in Texas; the
+# town's stated uniform percentage in New York). Above 1 means homes are assessed higher than the target level.
+# Rankings compare counties within one state only: states measure differently.
+def _num(v):
+    try:
+        return float(str(v).replace(",", "").replace("%", "").strip())
+    except ValueError:
+        return None
+
+
+def tx_ratio_rows(path: Path, year: int) -> list[dict]:
+    import openpyxl
+    ws = openpyxl.load_workbook(path, read_only=True, data_only=True).worksheets[0]
+    rows = list(ws.iter_rows(values_only=True))
+    hi = next(i for i, r in enumerate(rows) if any(str(c or "").strip().upper() == "PVS YR" for c in r))
+    head = [str(c or "").strip().upper() for c in rows[hi]]
+    print(f"  TX {year} columns: {head}")
+    def col(*pats):
+        return next((i for i, h in enumerate(head) for p in pats if re.search(p, h)), None)
+    c_cad, c_cat = col(r"CAD NAME", r"^CAD$", r"COUNTY", r"CAD"), col(r"CAT")
+    c_med, c_cod, c_prd = col(r"MEDIAN", r"MED"), col(r"COD", r"DISPERSION"), col(r"PRD", r"PRICE.RELATED")
+    out = []
+    for r in rows[hi + 1:]:
+        if c_med is None or c_cad is None or not r[c_cad]:
+            continue
+        med = _num(r[c_med])
+        if med is None:
+            continue
+        med = med / 100 if med > 3 else med
+        out.append({"state": "TX", "county": str(r[c_cad]).strip(), "jurisdiction": str(r[c_cad]).strip(),
+                    "year": year, "property_type": str(r[c_cat]).strip() if c_cat is not None else None,
+                    "median_ratio": med, "cod": _num(r[c_cod]) if c_cod is not None else None,
+                    "prd": _num(r[c_prd]) if c_prd is not None else None, "target_level": 1.0,
+                    "relative_level": med, "source": TXC + f"cad-summary-worksheet-{year}.xlsx"})
+    return out
+
+
+def ny_ratio_rows(path: Path) -> list[dict]:
+    import csv
+    out = []
+    with open(path, newline="") as fh:
+        for r in csv.DictReader(fh):
+            rar, target = _num(r.get("Residential Market Value Ratio")), _num(r.get("Municipality Stated Uniform Percentage"))
+            if rar is None:
+                continue
+            out.append({"state": "NY", "county": r.get("County"), "jurisdiction": r.get("Municipality"),
+                        "year": int(_num(r.get("Survey Year")) or 0), "property_type": "residential",
+                        "median_ratio": rar / 100, "cod": _num(r.get("Residential Coefficient of Dispersion")),
+                        "prd": _num(r.get("Residential Price Related Differential")),
+                        "target_level": target / 100 if target else None,
+                        "relative_level": rar / target if target else None,
+                        "source": "https://data.ny.gov/d/4sut-q3dt"})
+    return out
+
+
+def ratio_ranking(rows: list[dict]) -> list[dict]:
+    """Per state, the latest year: one row per county, ranked by how far above the target level homes sit."""
+    from statistics import median
+    out = []
+    for st in sorted({r["state"] for r in rows}):
+        sr = [r for r in rows if r["state"] == st and r["relative_level"] is not None]
+        if st == "TX":   # single-family homes only (state category A)
+            sr = [r for r in sr if re.match(r"^\s*A\b", r["property_type"] or "")] or sr
+        if not sr:
+            continue
+        latest = max(r["year"] for r in sr)
+        by = {}
+        for r in sr:
+            if r["year"] == latest:
+                by.setdefault(r["county"], []).append(r)
+        ranked = sorted(((c, median(x["relative_level"] for x in v), v) for c, v in by.items()), key=lambda t: -t[1])
+        for rank, (c, lvl, v) in enumerate(ranked, 1):
+            cods = [x["cod"] for x in v if x["cod"] is not None]
+            out.append({"state": st, "county": c, "year": latest, "rank_in_state": rank, "counties_in_state": len(ranked),
+                        "relative_level": round(lvl, 4), "median_cod": median(cods) if cods else None,
+                        "jurisdictions": len(v), "note": "within-state ranking; above 1 = assessed above target level"})
+    return out
+
+
 def sales_datasets() -> list[tuple[str, str, str]]:
     found = catalog_datasets(("property sales", "real estate sales", "real property sales", "property transfers",
                               "deed transfers", "sales ratio", "assessor sales", "rolling sales"), SALES_MUST, SALES_SKIP)
@@ -759,6 +839,7 @@ def groups() -> list[str]:
     out += [f"sales {st}" for st in ("FL", *SALES_FILES)]
     out += [f"sales {i + 1}/{SALES_PARTS}" for i in range(SALES_PARTS)]
     out += [f"ratio {st}" for st in ("NY", *RATIO_FILES)]
+    out.append("ratio ranking")
     out += [f"licence terms {i + 1}/{LICENCE_PARTS}" for i in range(LICENCE_PARTS)]
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
@@ -848,7 +929,33 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     pm = re.match(r"permits (\d+)/(\d+)$", group)
     salm = re.match(r"sales (\d+)/(\d+)$", group)
     salf = re.match(r"(sales|ratio) ([A-Z]{2})$", group)
-    if group.startswith("licence terms "):
+    if group == "ratio ranking":
+        rows = []
+        ny = work / "ny-equity.csv"
+        try:
+            dump_socrata("data.ny.gov", "4sut-q3dt", ny)
+            rows += ny_ratio_rows(ny)
+        except Exception as e:  # noqa: BLE001
+            print(f"  NY ratios: FAILED {type(e).__name__} {str(e)[:150]}")
+        for y in range(2021, 2026):
+            dest = work / f"tx-{y}.xlsx"
+            try:
+                with _real_urlopen(urllib.request.Request(TXC + f"cad-summary-worksheet-{y}.xlsx", headers=fp.UA), timeout=300) as r, open(dest, "wb") as fh:
+                    shutil.copyfileobj(r, fh)
+                rows += tx_ratio_rows(dest, y)
+            except Exception as e:  # noqa: BLE001
+                print(f"  TX {y} ratios: FAILED {type(e).__name__} {str(e)[:150]}")
+        print(f"  ratio rows: {sum(r['state'] == 'NY' for r in rows)} NY, {sum(r['state'] == 'TX' for r in rows)} TX")
+        for name, data in (("ratio studies combined", rows), ("ratio county ranking", ratio_ranking(rows))):
+            dest = work / f"{slug(name)}.jsonl"
+            dest.write_text("".join(json.dumps(r) + "\n" for r in data))
+            if data:
+                table(name, "built from state ratio studies", dest, "json", {})
+            dest.unlink(missing_ok=True)
+        for r in ratio_ranking(rows):
+            if r["rank_in_state"] <= 5:
+                print(f"  top {r['state']} {r['rank_in_state']}: {r['county']} {r['relative_level']} ({r['year']})")
+    elif group.startswith("licence terms "):
         part, parts = map(int, group.split()[-1].split("/"))
         arc, soc = licence_sources()
         items = [("a", u) for u in arc] + [("s", x) for x in soc]
