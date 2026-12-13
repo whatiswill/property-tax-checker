@@ -1,21 +1,11 @@
 
-===== https://services.arcgis.com/wo5fW92fw29t7IR3/arcgis/rest/services/Tax_Parcels_2025/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://services.arcgis.com/wo5fW92fw29t7IR3/arcgis/rest/services?f=json
- status 200 application/json; charset=utf-8 1454
-  first bytes: b'{"currentVersion":12,"services":[{"name":"Durham_Base_Data","type":"FeatureServer","url":"https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Durham_Base_Data/FeatureServer"},{"name":"Misc_Layers","type":"FeatureServer","url":"https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Misc_Layers/FeatureServer"},{"name":"Parcels_with_Assessing_2023","type":"FeatureServer","url":"https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Parcels_with_Assessing_2023/FeatureServer"},{"name":"Tax_Parcels_2025","type":"FeatureServer","url":"https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Tax_Parcels_2025/FeatureServer"},{"name":"TaxParcels2024","type":"FeatureServer","url":"https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/TaxParcels2024/FeatureServer"},{"name":"Zoning_2023","type":"FeatureServer","url":"https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Zoning_2023/FeatureServer"},{"name":"Zoning_2025","type":"FeatureServer","url":"https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Zoning_2025/FeatureServer"},{"name":"TaxParcels2026","type":"FeatureServer","url":"https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/TaxParcels2026/FeatureServer"},{"name":"EMS_District_Boundaries_20261110","type":"FeatureServer","url":"https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/EMS_District_Boundaries_20261110/FeatureServer"}]}'
-  parcel-like services: ['Parcels_with_Assessing_2023/FeatureServer', 'Tax_Parcels_2025/FeatureServer', 'TaxParcels2024/FeatureServer', 'TaxParcels2026/FeatureServer']
+===== https://webgis2.durhamnc.gov/server/rest/services?f=json
+ status 200 application/json;charset=UTF-8 336
+  first bytes: b'{"currentVersion":10.91,"folders":["CachedServices","CartographicServices","CityworksServices","DCo_StormwaterErosionServices","DCo_WasteWaterServices","OpenDataServices","PoliceServices","PrivateServices","ProjectServices","PublicServices","PublicWorksServices","Rasters","TestServices","ThirdPartyServices","Utilities"],"services":[]}'
+  parcel-like services: []
   layers: []
-  service: https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Durham_Base_Data/FeatureServer
-  service: https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/EMS_District_Boundaries_20261110/FeatureServer
-  service: https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Misc_Layers/FeatureServer
-  service: https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Parcels_with_Assessing_2023/FeatureServer
-  service: https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/TaxParcels2024/FeatureServer
-  service: https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/TaxParcels2026/FeatureServer
-  service: https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Tax_Parcels_2025/FeatureServer
-  service: https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Zoning_2023/FeatureServer
-  service: https://services.arcgis.com/wo5fW92fw29t7IR3/ArcGIS/rest/services/Zoning_2025/FeatureServer
+
+===== https://gisweb2.durhamnc.gov/arcgis/rest/services?f=json
+ FAILED URLError(TimeoutError(110, 'Connection timed out'))
+
+===== https://www.arcgis.com/sharing/rest/search?q=owner%3ADurham%20NC%20parcels&num=40&f=json
