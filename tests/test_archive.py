@@ -79,3 +79,10 @@ def test_ratio_ranking_within_state():
             for c, j, m in (("A", "a1", 1.10), ("A", "a2", 1.20), ("B", "b1", 0.90))]
     out = archive.ratio_ranking(rows)
     assert [r["county"] for r in out] == ["A", "B"] and out[0]["relative_level"] == 1.15
+
+
+def test_modiv_layout_never_keeps_ssn():
+    import archive as a
+    names = [n for n, _, _ in a.MODIV_LAYOUT]
+    assert not any("social" in n or "ssn" in n or "mortgage" in n or "bank" in n for n in names)
+    assert all(start + size - 1 <= 700 for _, start, size in a.MODIV_LAYOUT)
