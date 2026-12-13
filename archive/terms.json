@@ -179,5 +179,35 @@
   "publisher": "Federal Housing Finance Agency house price indexes",
   "note": "Public domain U.S. government data; credit FHFA.",
   "checked": true
+ },
+ "nj.gov/treasury/taxation": {
+  "publisher": "New Jersey Division of Taxation",
+  "licence": "State legal statement: anyone may view, copy or distribute State information without obligation, unless a restriction is stated on particular material",
+  "commercial_use": "allowed (no restriction stated; state seals restricted)",
+  "attribution": "not published",
+  "terms_link": "https://www.nj.gov/nj/legal.shtml",
+  "restricted": false,
+  "checked": "2026-12-13",
+  "note": "SR1A deed files and MOD IV lists; grantor/grantee names stay in the private archive."
+ },
+ "floridarevenue.com": {
+  "publisher": "Florida Department of Revenue, Property Tax Oversight",
+  "licence": "not published",
+  "commercial_use": "not published",
+  "attribution": "not published",
+  "terms_link": "https://floridarevenue.com/property/Pages/DataPortal.aspx",
+  "restricted": false,
+  "checked": "2026-12-13",
+  "note": "Data portal page states no terms of use or restrictions for the tax roll and sale files."
+ },
+ "comptroller.texas.gov": {
+  "publisher": "Texas Comptroller of Public Accounts",
+  "licence": "not published",
+  "commercial_use": "not published",
+  "attribution": "not published",
+  "terms_link": "https://www.comptroller.texas.gov/about/policies/",
+  "restricted": false,
+  "checked": "2026-12-13",
+  "note": "Site policies page has no statement on reuse of content or data."
  }
 }

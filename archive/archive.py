@@ -1010,6 +1010,20 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
                     continue
                 fh.write(json.dumps(arcgis_terms(x) if k == "a" else socrata_terms(*x)) + "\n")
                 n += 1
+            if part == 1:   # file sources reviewed by hand (terms.json)
+                for pattern, v in json.loads((Path(__file__).parent / "terms.json").read_text()).items():
+                    if pattern.startswith("_") or not isinstance(v, dict):
+                        continue
+                    fh.write(json.dumps({"source_url": pattern, "host": pattern.split("/")[0],
+                                         "publisher": v.get("publisher") or "not published",
+                                         "licence": v.get("licence") or "not published",
+                                         "terms_link": v.get("terms_link") or "not published",
+                                         "terms_text": v.get("note") or "not published",
+                                         "commercial_use": v.get("commercial_use") or "not published",
+                                         "attribution": v.get("attribution") or "not published",
+                                         "restricted": bool(v.get("restricted")),
+                                         "checked": v.get("checked") or "not checked (first-pass note)"}) + "\n")
+                    n += 1
         print(f"  licence terms: {n} sources read")
         table(f"licence terms part {part} of {parts}", "metadata of each source", dest, "json", {})
         dest.unlink(missing_ok=True)
