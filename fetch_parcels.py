@@ -2404,6 +2404,7 @@ def fetch_lake_il(out: Path) -> int:
 STANDALONE["Lake IL"] = fetch_lake_il
 
 
+MECK_ZIPS = "https://meckgis.mecklenburgcountync.gov/server/rest/services/ParcelsZoningZipcode/FeatureServer/0"
 MECK_CAMA = "https://meckgis.mecklenburgcountync.gov/server/rest/services/CamaDataTables/FeatureServer"
 
 
@@ -2419,6 +2420,12 @@ def fetch_mecklenburg_nc(out: Path) -> int:
         if pid and dollars(r.get("finishedarea")) > 0:
             builds.setdefault(pid, []).append(r)
     print(f"  Mecklenburg: {len(builds)} parcels with a building")
+    zips: dict[str, tuple] = {}  # the CAMA table's zipcode is the owner's billing ZIP; this layer has the parcel's own
+    for r in table_rows(MECK_ZIPS, ["pid", "zip", "po_name"], oid="objectid"):
+        z = str(r.get("zip") or "").strip()[:5]
+        if r.get("pid") and re.fullmatch(r"\d{5}", z):
+            zips[str(r["pid"]).strip()] = (z, " ".join(str(r.get("po_name") or "").split()).title())
+    print(f"  Mecklenburg: {len(zips)} parcels with a ZIP")
     want = ["parcelid", "yearid", "landusecode", "gis1", "gis2", "totalmarketvalue", "num_heatedarea", "location_address",
             "streetnumber", "locationcity", "saleprice", "saledate", "salesvalidity"]
     rows, uses, valid, years = [], Counter(), Counter(), Counter()
@@ -2440,6 +2447,9 @@ def fetch_mecklenburg_nc(out: Path) -> int:
         city = " ".join(str(r.get("locationcity") or "").split())
         full = " ".join(str(r.get("location_address") or "").upper().split())
         full = re.sub(rf"\s+{re.escape(city.upper())}\s+NC$" if city else r"\s+NC$", "", full)
+        zp, po = zips.get(pid, ("", ""))
+        if city.upper() in ("", "UNINC"):  # unincorporated: the post office name, e.g. Charlotte or Huntersville
+            city = po
         m = re.match(r"(\d+)\s+(.+)$", full)
         if not m:
             continue
@@ -2454,7 +2464,7 @@ def fetch_mecklenburg_nc(out: Path) -> int:
         # Blank validity = a qualified sale: 18k blank R100 sales since 2025 ran at a 0.78 value/price ratio, the coded ones are exclusions.
         sale_ok = v == "" and price >= 10000 and when
         rows.append({"COUNTY_PIN": pid, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
-                     "CTU_NAME": city.title(), "ZIP": "", "CO_NAME": "Mecklenburg",
+                     "CTU_NAME": city.title(), "ZIP": zp, "CO_NAME": "Mecklenburg",
                      "EMV_TOTAL": dollars(r.get("totalmarketvalue")), "TOTAL_TAX": 0,
                      "FIN_SQ_FT": dollars(r.get("num_heatedarea")) or dollars(b[0].get("finishedarea")),
                      "YEAR_BUILT": dollars(b[0].get("yearbuilt")), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
