@@ -2487,9 +2487,13 @@ def nc1map_points(county: str) -> dict:
     """The state's NC OneMap parcel points for one county: parcel number -> ((lon, lat), structure year).
     The state layer has values but no home sizes, so it only places homes and dates them; sizes come from the county."""
     pts = {}
-    for r in table_rows(NC1MAP, ["parno", "structyear"], where=f"cntyname='{county}'", oid="objectid", geom=True):
+    for r in table_rows(NC1MAP, ["parno", "structyear", "scity", "szip"], where=f"cntyname='{county}'", oid="objectid",
+                        geom=True):
         if r.get("parno") and r.get("_pt"):
-            pts[str(r["parno"]).strip()] = (r["_pt"], int(r.get("structyear") or 0))
+            v = (r["_pt"], int(r.get("structyear") or 0), " ".join(str(r.get("scity") or "").split()).title(),
+                 str(r.get("szip") or "").strip()[:5])
+            pts[str(r["parno"]).strip()] = v
+            pts.setdefault(re.sub(r"\D", "", str(r["parno"]).split(".")[0]), v)  # "4676599232.000" -> "4676599232"
     print(f"  {county}: {len(pts)} state parcel points")
     return pts
 
@@ -2586,6 +2590,59 @@ def fetch_wake_nc(out: Path) -> int:
 
 
 STANDALONE["Wake NC"] = fetch_wake_nc
+
+
+IREDELL_PARCELS = "https://maps.iredellcountync.gov/server/rest/services/Data/TaxSQL_Parcels/FeatureServer/0"
+
+
+def fetch_iredell_nc(out: Path) -> int:
+    """Iredell County's public tax parcel layer (maps.iredellcountync.gov TaxSQL_Parcels): value, heated area, actual
+    year built, last sale with its qualification code (Q = qualified), site address. Its CITY/ZIP columns are the
+    owner's mailing address, so the site city and ZIP come from the state's NC OneMap layer (PIN = parno). Owner and
+    mailing fields are never requested."""
+    from collections import Counter
+    from datetime import datetime
+    places = nc1map_points("Iredell")
+    want = ["PIN", "HouseNumber", "SDIR", "STREET", "STYPE", "ST_SUFFIX", "CityLocationDescription", "Total_Value",
+            "Actual_Heated_Area", "AYB", "Sale_Date", "Sales_Price", "QualifiedCode", "Building_Use", "Tax_Year"]
+    seen, recs = Counter(), []
+    for r in table_rows(IREDELL_PARCELS, want, where="Actual_Heated_Area > 0", oid="OBJECTID", geom=True):
+        pin = re.sub(r"\D", "", str(r.get("PIN") or "").split(".")[0])
+        seen[pin] += 1
+        recs.append((pin, r))
+    rows, years = [], Counter()
+    for pin, r in recs:
+        if seen[pin] != 1 or str(r.get("Building_Use") or "").strip() != "01":
+            continue  # 01 = single-family dwelling; a parcel listed twice has two buildings
+        years[r.get("Tax_Year")] += 1
+        num = re.sub(r"\D", "", str(r.get("HouseNumber") or ""))
+        street = " ".join(str(r.get(k) or "").strip() for k in ("SDIR", "STREET", "STYPE", "ST_SUFFIX")).upper()
+        street = " ".join(street.split())
+        size, value = dollars(r.get("Actual_Heated_Area")), dollars(r.get("Total_Value"))
+        pt = r.get("_pt")
+        if not num or not int(num) or not street or size < 300 or value <= 0 or not pt:
+            continue
+        place = places.get(pin) or (None, 0, "", "")
+        town = str(r.get("CityLocationDescription") or "").strip()
+        city = town if re.fullmatch(r"[A-Za-z .]+", town) else place[2]
+        when = None
+        try:
+            when = datetime.strptime(str(r.get("Sale_Date") or "").strip()[:10], "%m/%d/%Y").strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+        price = dollars(r.get("Sales_Price"))
+        sold = price >= 10000 and when and str(r.get("QualifiedCode") or "").strip().upper() == "Q"
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(num)), "ST_NAME": street, "CTU_NAME": city.title(),
+                     "ZIP": place[3], "CO_NAME": "Iredell", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": r.get("AYB"), "USECLASS1": "Residential", "DWELL_TYPE": "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": int(r.get("Tax_Year") or 2026)})
+    print(f"  Iredell: tax years {years.most_common(3)}; {len(rows)} homes; "
+          f"{sum(1 for r in rows if r['ZIP'])} with a state ZIP")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Iredell")))
+
+
+STANDALONE["Iredell NC"] = fetch_iredell_nc
 
 
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
