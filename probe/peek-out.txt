@@ -1,118 +1,12 @@
 
-===== https://dconc.gov/Tax-Administration1/Documents/2026_real_property_db_with_bill_amount.csv
- status 200 application/vnd.ms-excel 57960145
-  columns: YEAR | REID | IS_PENDING | PIN | PIN_EXT | PROPERTY_DESCR | LOCATION_ADDR | PHYADDR_CITY | PHYADDR_STATE | PHYADDR_ZIP | VCS | CITY | CITY_PCNT | FIRE_DISTRICT | FIRE_PCNT | SPEC_DIST | SPEC_DIST_PCNT | PROPERTY_CLASS | LAND_CLASS | CALCULATED_ACRES | ZONING | ETJ | PROPERTY_OWNER | OWNER_MAIL_1 | OWNER_MAIL_2 | OWNER_MAIL_CITY | OWNER_MAIL_STATE | OWNER_MAIL_ZIP | TOTAL_LAND_VALUE_ASSESSED | TOTAL_BLDG_VALUE_ASSESSED | LAND_USE_VALUE | USE_VALUE_DEFERRED | HISTORIC_VALUE_DEFERRED | TOTAL_DEFERRED_VALUE | TOTAL_PROP_VALUE | DEED_DATE | DEED_BOOK | DEED_PAGE | REVENUE_STAMPS | PKG_SALE_DATE | PKG_SALE_PRICE | LAND_SALE_DATE | LAND_SALE_PRICE | HEATED_AREA | GROSS_LEASABLE_AREA | Number_of_Buildings | Total_Bedrooms | Total_Bathrooms | Total_Half_Bathrooms | OTHER_EXMPT | EXEMPTION_DESC | NEIGHBORHOOD | TOTAL_OBLDG_VALUE | GROSS_LEASABLE_AREA | PLAT_BOOK | PLAT_PAGE | ORIGINAL_BILL_AMOUNT
-  row: {"YEAR": "2026", "REID": "100000", "IS_PENDING": "N", "PIN": "0822419440", "PIN_EXT": "000", "PROPERTY_DESCR": "PROP-DUKE UNIVERSITY/EAST CAMPUS PL:000000-000000", "LOCATION_ADDR": "1500 W MAIN ST", "PHYADDR_CITY": "DURHAM", "PHYADDR_STATE": "NC", "PHYADDR_ZIP": "27705", "VCS": "C822N", "CITY": "DURHAM", "CITY_PCNT": "100", "FIRE_DISTRICT": "NULL", "FIRE_PCNT": "NULL", "SPEC_DIST": "CAPITAL FINANCE", "SPEC_DIST_PCNT": "100", "PROPERTY_CLASS": "NULL", "LAND_CLASS": "CMNTY SVC/ COLLEGE", "CALCULATED_ACRES": "97.24", "ZONING": "UC(D)", "ETJ": "DURHAM CITY", "PROPERTY_OWNER": "(hidden)", "OWNER_MAIL_1": "(hidden)", "OWNER_MAIL_2": "(hidden)", "OWNER_MAIL_CITY": "(hidden)", "OWNER_MAIL_STATE": "(hidden)", "OWNER_MAIL_ZIP": "(hidden)", "TOTAL_LAND_VALUE_ASSESSED": "36840006", "TOTAL_BLDG_VALUE_ASSESSED": "0", "LAND_USE_VALUE": "36840006", "USE_VALUE_DEFERRED": "NULL", "HISTORIC_VALUE_DEFERRED": "0", "TOTAL_DEFERRED_VALUE": "0", "TOTAL_PROP_VALUE": "0", "DEED_DATE": "1997/01/01", "DEED_BOOK": "000013", "DEED_PAGE": "00335", "REVENUE_STAMPS": "0", "PKG_SALE_DATE": "NULL", "PKG_SALE_PRICE": "NULL", "LAND_SALE_DATE": "NULL", "LAND_SALE_PRICE": "NULL", "HEATED_AREA": "NULL", "GROSS_LEASABLE_AREA": "0", "Number_of_Buildings": "0", "Total_Bedrooms": "0", "Total_Bathrooms": "0", "Total_Half_Bathrooms": "0", "OTHER_EXMPT": "36840006", "EXEMPTION_DESC": "EDUCATIONAL (NONGOV)", "NEIGHBORHOOD": "W PETTIGREW ST", "TOTAL_OBLDG_VALUE": "0", "PLAT_BOOK": "000000", "PLAT_PAGE": "000000", "ORIGINAL_BILL_AMOUNT": "0.00"}
-  row: {"YEAR": "2026", "REID": "100001", "IS_PENDING": "N", "PIN": "0822537639", "PIN_EXT": "000", "PROPERTY_DESCR": "THE SUBURBAN L&P CO/BLK:1 5/LT#01 PL:00005A-000041", "LOCATION_ADDR": "922 LANCASTER ST", "PHYADDR_CITY": "DURHAM", "PHYADDR_STATE": "NC", "PHYADDR_ZIP": "27701", "VCS": "R822D", "CITY": "DURHAM", "CITY_PCNT": "100", "FIRE_DISTRICT": "NULL", "FIRE_PCNT": "NULL", "SPEC_DIST": "CAPITAL FINANCE", "SPEC_DIST_PCNT": "100", "PROPERTY_CLASS": "RESIDENTIAL", "LAND_CLASS": "RES/ 2-FAMILY", "CALCULATED_ACRES": "0.16", "ZONING": "RU-5(2)", "ETJ": "DURHAM CITY", "PROPERTY_OWNER": "(hidden)", "OWNER_MAIL_1": "(hidden)", "OWNER_MAIL_2": "(hidden)", "OWNER_MAIL_CITY": "(hidden)", "OWNER_MAIL_STATE": "(hidden)", "OWNER_MAIL_ZIP": "(hidden)", "TOTAL_LAND_VALUE_ASSESSED": "278400", "TOTAL_BLDG_VALUE_ASSESSED": "81057", "LAND_USE_VALUE": "278400", "USE_VALUE_DEFERRED": "NULL", "HISTORIC_VALUE_DEFERRED": "0", "TOTAL_DEFERRED_VALUE": "0", "TOTAL_PROP_VALUE": "359457", "DEED_DATE": "2026/05/15", "DEED_BOOK": "010544", "DEED_PAGE": "00352", "REVENUE_STAMPS": "650", "PKG_SALE_DATE": "2026/05/15", "PKG_SALE_PRICE": "325000", "LAND_SALE_DATE": "NULL", "LAND_SALE_PRICE": "NULL", "HEATED_AREA": "1216", "GROSS_LEASABLE_AREA": "0", "Number_of_Buildings": "1", "Total_Bedrooms": "2", "Total_Bathrooms": "2", "Total_Half_Bathrooms": "0", "OTHER_EXMPT": "0", "EXEMPTION_DESC": "NULL", "NEIGHBORHOOD": "WALL TOWN", "TOTAL_OBLDG_VALUE": "0", "PLAT_BOOK": "00005A", "PLAT_PAGE": "000041", "ORIGINAL_BILL_AMOUNT": "3653.17"}
-  row: {"YEAR": "2026", "REID": "100002", "IS_PENDING": "N", "PIN": "0822537634", "PIN_EXT": "000", "PROPERTY_DESCR": "THE SUBURBAN L&P CO/BLK:1 5/LT#03 PL:00005A-000041", "LOCATION_ADDR": "920 LANCASTER ST", "PHYADDR_CITY": "DURHAM", "PHYADDR_STATE": "NC", "PHYADDR_ZIP": "27701", "VCS": "R822D", "CITY": "DURHAM", "CITY_PCNT": "100", "FIRE_DISTRICT": "NULL", "FIRE_PCNT": "NULL", "SPEC_DIST": "CAPITAL FINANCE", "SPEC_DIST_PCNT": "100", "PROPERTY_CLASS": "RESIDENTIAL", "LAND_CLASS": "RES/ 2-FAMILY", "CALCULATED_ACRES": "0.16", "ZONING": "RU-5(2)", "ETJ": "DURHAM CITY", "PROPERTY_OWNER": "(hidden)", "OWNER_MAIL_1": "(hidden)", "OWNER_MAIL_2": "(hidden)", "OWNER_MAIL_CITY": "(hidden)", "OWNER_MAIL_STATE": "(hidden)", "OWNER_MAIL_ZIP": "(hidden)", "TOTAL_LAND_VALUE_ASSESSED": "278400", "TOTAL_BLDG_VALUE_ASSESSED": "81132", "LAND_USE_VALUE": "278400", "USE_VALUE_DEFERRED": "NULL", "HISTORIC_VALUE_DEFERRED": "0", "TOTAL_DEFERRED_VALUE": "0", "TOTAL_PROP_VALUE": "359532", "DEED_DATE": "1997/01/01", "DEED_BOOK": "001456", "DEED_PAGE": "00111", "REVENUE_STAMPS": "0", "PKG_SALE_DATE": "NULL", "PKG_SALE_PRICE": "NULL", "LAND_SALE_DATE": "NULL", "LAND_SALE_PRICE": "NULL", "HEATED_AREA": "1216", "GROSS_LEASABLE_AREA": "0", "Number_of_Buildings": "1", "Total_Bedrooms": "4", "Total_Bathrooms": "2", "Total_Half_Bathrooms": "0", "OTHER_EXMPT": "0", "EXEMPTION_DESC": "NULL", "NEIGHBORHOOD": "WALL TOWN", "TOTAL_OBLDG_VALUE": "0", "PLAT_BOOK": "00005A", "PLAT_PAGE": "000041", "ORIGINAL_BILL_AMOUNT": "3653.92"}
-  more rows: 132645
+===== https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Durham%27&outFields=parno%2Caltparno%2Cnparno%2Cstructyear%2Csiteadd%2Cscity%2Cszip%2Cparval%2Cparusedesc%2Csourcedatx%2Crevisedate&resultRecordCount=4&returnGeometry=true&outSR=4326&f=json
+ status 200 application/json;charset=UTF-8 2431
+  first bytes: b'{"objectIdFieldName":"objectid","globalIdFieldName":"","geometryType":"esriGeometryPoint","spatialReference":{"wkid":4326,"latestWkid":4326},"fields":[{"name":"parno","alias":"Local Parcel Number","type":"esriFieldTypeString","length":100},{"name":"altparno","alias":"Alternate Parcel Number","type":"esriFieldTypeString","length":25},{"name":"nparno","alias":"National Parcel Number","type":"esriFieldTypeString","length":100},{"name":"structyear","alias":"Structure Year\\n","type":"esriFieldTypeInteger"},{"name":"siteadd","alias":"Full Site Address","type":"esriFieldTypeString","length":200},{"name":"scity","alias":"Site Address City","type":"esriFieldTypeString","length":100},{"name":"szip","alias":"Site Address Zip\\n","type":"esriFieldTypeString","length":25},{"name":"parval","alias":"Parcel Value","type":"esriFieldTypeDouble"},{"name":"parusedesc","alias":"Tax Parcel Use Code Description","type":"esriFieldTypeString","length":125},{"name":"sourcedatx","alias":"Source Document Date Text","type":"esriFieldTypeString","length":25},{"name":"revisedate","alias":"Revised Date","type":"esriFieldTypeDate","length":8}],"features":[{"attributes":{"parno":"0801632245","altparno":"138038","nparno":"37063_0801632245","structyear":null,"siteadd":"3317 ANNANDALE RD","scity":"DURHAM","szip":"27705","parval":193320.0,"parusedesc":"VACANT COMMUNITY SER","sourcedatx":null,"revisedate":null},"geometry":{"x":-78.978885304008998,"y":35.984503193758229}},{"attributes":{"parno":"0801635377","altparno":"138040","nparno":"37063_0801635377","structyear":null,"siteadd":"3120 DOUBLEDAY PL","scity":"DURHAM","szip":"27705","parval":259987.0,"parusedesc":"VACRES/LT-SMLTR/REAR","sourcedatx":null,"revisedate":null},"geometry":{"x":-78.97778685057699,"y":35.984842755328081}},{"attributes":{"parno":"0801636705","altparno":"138041","nparno":"37063_0801636705","structyear":null,"siteadd":"3116 DOUBLEDAY PL","scity":"DURHAM","szip":"27705","parval":33776.0,"parusedesc":"VACRES/LT-SMLTR/REAR","sourcedatx":null,"revisedate":null},"geometry":{"x":-78.977693139421859,"y":35.985872497098697}},{"attributes":{"parno":"0801635661","altparno":"138042","nparno":"37063_0801635661","structyear":null,"siteadd":"3118 DOUBLEDAY PL","scity":"DURHAM","szip":"27705","parval":77624.0,"parusedesc":"VACRES/LT-SMLTR/REAR","sourcedatx":null,"revisedate":null},"geometry":{"x":-78.977821275932016,"y":35.985481461681445}}],"exceededTransferLimit":true}'
+  parcel-like services: []
+  layers: []
 
-===== https://dconc.gov/Tax-Administration/Real-Property/Real-Property-Database/Land-Record-GIS
- status 200 text/html; charset=utf-8 53949
-  page: Durham County | Land Record/GIS
-  link: https://www.livechatinc.com/chat-with/12214029/ | Chat with us
-  link: https://www.livechatinc.com/?welcome | LiveChat
-  link: /PublicSite.htm | Home Page
-  link: /PublicSite/I-Want-To | I Want Toâ¦
-  link: /PublicSite/I-Want-To/Apply | Apply
-  link: /PublicSite/I-Want-To/Find | Find
-  link: /PublicSite/I-Want-To/Pay | Pay
-  link: /PublicSite/Residents | Residents
-  link: /Register-of-Deeds/Vital-Records | Birth, Death & Marriage Records
-  link: /General-Services/County-Stadium | County Stadium
-  link: https://www.dcovotes.dconc.gov/ | Elections
-  link: /Emergency-Services/Services-and-Special-Operations/Permits-and-Inspections | Permits & Licenses
-  link: /Public-Health/Clinical-Services | Public Health Clinics
-  link: /Tax-Administration | Taxes
-  link: /General-Services/Waste-and-Recycling | Waste & Recycling
-  link: /PublicSite/Business | Business
-  link: /Finance/Purchasing/Bid-Opportunities | Bidding & Vendor Opportunities
-  link: /Register-of-Deeds/Business-Records | Business Records
-  link: /Tax-Administration/Personal-Property/Business-Personal-Property | Business Taxes
-  link: /Economic-Development/Why-Durham-County | Doing Business In Durham County
-  link: /Economic-Development | Economic Development
-  link: /Economic-Development/Small-Business-Support-and-Programming | Entrepreneurs
-  link: /Public-Health/Environmental-Health/General-Inspections | Health Inspections
-  link: /PublicSite/Departments | Departments
-  link: /County-Manager-Office/County-Manager | County Manager's Office
-  link: /PublicSite/About | About
-  link: /Board-of-Commissioners | Board of County Commissioners
-  link: /Budget-and-Management-Services | County Budget
-  link: /PublicSite/About/Durham-County-History | Durham County History
-  link: /PublicSite/About/Government-Holiday-Schedule | Government Holiday Schedule
-  link: /PublicSite/About/Local-Resources | Local Resources
-  link: /PublicSite/About/News | News
-  link: https://alertdurham.com/ | Sign Up for Alerts
-  link: /PublicSite/Utility-Nav/Calendar | Calendar
-  link: /PublicSite/Utility-Nav/Contact-Us | Contact Us
-  link: /Tax-Administration/Real-Property | Â Real Property
-  link: /Tax-Administration/Real-Property/Real-Estate-Appraisal | Real Estate Appraisal
-  link: https://taxcama.dconc.gov/camapwa/ | Real Property Search
-  link: /Tax-Administration/Real-Property/FAQs1 | Real Property/Reappraisal FAQs
-  link: /Tax-Administration/Tax-Help | Tax Help
-  link: /Tax-Administration/Real-Property/Real-Property-Database | Real Property Database
-  link: /Tax-Administration/Real-Property/Real-Property-Database/Land-Record-GIS | Land Record/GIS
-  link: /Tax-Administration/Real-Property/Reappraisal | Reappraisal
-  link: /Tax-Administration/Real-Property/Land-Use | Land Use
-  link: /Tax-Administration/Real-Property/Appealing-Your-Property-Value | Appealing Your Property Value
-  link: /Tax-Administration/Personal-Property | Â Personal Property
-  link: /Tax-Administration/Personal-Property/Individual-Personal-Property | Individual Personal Property
-  link: /Tax-Administration/License-and-Fees | Â License & Fees
-  link: /Tax-Administration/License-and-Fees/Privilege-License | Privilege License
-  link: /Tax-Administration/License-and-Fees/Gross-Receipts | Gross Receipts
-  link: /Tax-Administration/License-and-Fees/Hotel-Motel-Room-Occupancy-Tax | Hotel / Motel Room Occupancy Tax
-  link: /Tax-Administration/Property-Tax-Relief-Programs | Â Tax Relief
-  link: /Tax-Administration/Property-Tax-Relief-Programs/Property-Tax-Relief-for-Homeowners | Property Tax Relief for Homeowners
-  link: /Tax-Administration/Property-Tax-Relief-Programs/Property-Tax-Relief-for-Builders | Property Tax Relief for Builders
-  link: /Tax-Administration/Property-Tax-Relief-Programs/Property-Tax-Relief-for-Evaluator | Property Tax Relief for Evaluator
-  link: /Tax-Administration/Property-Tax-Relief-Programs/DSS-Low-Income-Homeowner-Relief-LIHR-Program | DSS Low Income Homeowner Relief (LIHR) Program
-  link: /Tax-Administration/Tax-Forms-and-Publications | Â Tax Forms & Publications
-  link: https://dconc.jotform.com/91553715191155 | Address Change Form
-  link: https://www.ncdor.gov/news/reports-and-statistics/billboard-structures-valuation-guide | Billboard Valuation Guide
-  link: https://dconc.jotform.com/91566080800151 | Hardship Payment Form - Fillable
-  link: https://www.ncdor.gov/property-tax-forms | NCDOR Approved Forms for Previous Years
-  link: /Tax-Administration/Payment-Options-and-Collections | Â Payment & Collections
-  link: /Tax-Administration/Payment-Options-and-Collections/Billing-and-Collections/Billing-and-Collections-FAQs | Billing and Collections FAQs
-  link: /Tax-Administration/Payment-Options-and-Collections/Billing-and-Collections | Billing and Collections
-  link: /Tax-Administration/Payment-Options-and-Collections/Foreclosure | Foreclosure
-  link: https://pay.dconc.gov/ | Pay My Bill
-  link: /Tax-Administration/Payment-Options-and-Collections/Solid-WasteStorm-Water-FAQs | Solid Waste/Storm Water FAQs
-  link: /Tax-Administration/Payment-Options-and-Collections/Tax-Payment-Help-Programs | Tax Payment Help Programs
-  link: /Tax-Administration/Payment-Options-and-Collections/Tax-Rates1 | Tax Rates
-  link: https://www.durhamnc.gov/1455/Interactive-Maps | Interactive GIS website
-  link: /Tax-Administration1/Documents/2025-AV9-Secure.pdf | AV-9 Application
-  link: /Tax-Administration1/Documents/Property-Tax-Relief-Applications1/Certification-for-Disabled-Veterans-Property-Tax-Exclusion-NCDVA-9.pdf | NCDVA-9 Disabled Military Veteran Certification
-  link: /Tax-Administration1/Documents/Property-Tax-Relief-Applications1/Certification-of-Disability-for-Homestead-Exclusion-Disabled-AV-9A.pdf | AV-9A Permanently Disabled Certification
-  link: /Tax-Administration1/Documents/AV10-202003.pdf | AV-10 Application
-  link: tel:+1-919-560-0300 | 919-560-0300
-  link: https://www.dconc.gov/home/showpublisheddocument/4963/635914805165170000 | Form AV-10V
-  link: mailto:taxpersonalproperty@dconc.gov?subject=Website Inquiry | &nbsp;taxpersonalproperty@dconc.gov
-  link: /Tax-Administration1/Documents/Property-Tax-Appeal-Forms/Request-for-Approval-of-Property-Tax-Exemption-Exclusion-or-Deferral-Due-to-Showing-of-Good-Cuase-for-Failure-to-Make-a-Timely-Application.pdf | Request for Approval of Property Tax Exemption, Exclusion or Deferral Due to Sho
-  link: /Tax-Administration1/Documents/Property-Tax-Appeal-Forms/2023-Exemption-Exclusion-Appeal-Form.pdf | Exemption/Exclusion Appeal Form
-  link: https://www2.dconc.gov/TaxAssistanceEval/ | Property Tax Assistance Evaluator
-  link: /Tax-Administration1/Documents/Which-program-is-right-for-me1.pdf | &#39;Which Program is Right for Me&quot;
-  link: https://dconc2.jotform.com/230035362825046 | Property Tax Relief - Survey
-  link: mailto:Taxlandrecords@dconc.gov | Taxlandrecords@dconc.gov
-  link: mailto:Tax-MappingGIS@dconc.gov | Tax-MappingGIS@dconc.gov
-  link: mailto:publicinformationoffice@dconc.gov?subject=Website Inquiry - General | Email
-  link: https://www.facebook.com/DurhamCountyGov | &nbsp;
-  link: https://bsky.app/profile/durhamcounty.bsky.social | &nbsp;
-  link: https://www.youtube.com/user/DCoWebmaster | &nbsp;
-  link: /Human-Resources/Careers-in-Durham-County | County Careers
-  link: https://durhamcountylibrary.org/ | Durham County Library
-  link: https://www.durhamsheriff.com/ | Sheriff&#39;s Department
-  link: https://www.durhamnc.gov/ | City of Durham
-  link: /PublicSite/Bottom-Nav/Sitemap | Sitemap
-  link: /PublicSite/Bottom-Nav/Linking-Policy | Linking Policy&nbsp;
-  link: /PublicSite/Bottom-Nav/Privacy-Policy-Disclaimer | Privacy Policy&nbsp;
-  link: /PublicSite/Bottom-Nav/Legal-Notices | Legal Notices
-  link: /PublicSite/Bottom-Nav/Accessibility-Policy | Accessibility Policy
-  link: /PublicSite/Bottom-Nav/Nondiscrimination | Nondiscrimination Policy
-
-===== https://dconc.gov/Tax-Administration1/Documents/Land-Use-codes.xlsx
- status 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 19933
- sheet Land Use codes 377 rows
-  columns: CODE  | None | DESCRIPTION
-  row: {"CODE ": 100, "None": null, "DESCRIPTION": "RES/ RESIDENTIAL (UNDIFF)"}
-  row: {"CODE ": 105, "None": null, "DESCRIPTION": "RES/ W/ LEASEHOLD"}
-  row: {"CODE ": 110, "None": null, "DESCRIPTION": "RES/ YEAR-ROUND"}
+===== https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=cntyname&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22objectid%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&orderByFields=n+DESC&resultRecordCount=30&f=json
+ status 200 application/json;charset=UTF-8 5026
+  first bytes: b'{"displayFieldName":"","fieldAliases":{"cntyname":"cntyname","n":"n"},"fields":[{"name":"cntyname","type":"esriFieldTypeString","alias":"cntyname","length":50},{"name":"n","type":"esriFieldTypeDouble","alias":"n"}],"features":[{"attributes":{"cntyname":"Mecklenburg","n":442290}},{"attributes":{"cntyname":"Wake","n":435379}},{"attributes":{"cntyname":"Guilford","n":222442}},{"attributes":{"cntyname":"Forsyth","n":166755}},{"attributes":{"cntyname":"Brunswick","n":151753}},{"attributes":{"cntyname":"Cumberland","n":140513}},{"attributes":{"cntyname":"Buncombe","n":134741}},{"attributes":{"cntyname":"Durham","n":133909}},{"attributes":{"cntyname":"Johnston","n":125583}},{"attributes":{"cntyname":"Union","n":117539}},{"attributes":{"cntyname":"Gaston","n":117252}},{"attributes":{"cntyname":"Iredell","n":109254}},{"attributes":{"cntyname":"Cabarrus","n":107657}},{"attributes":{"cntyname":"New Hanover","n":103489}},{"attributes":{"cntyname":"Davidson","n":98799}},{"attributes":{"cntyname":"Onslow","n":95297}},{"attributes":{"cntyname":"Catawba","n":93505}},{"attributes":{"cntyname":"Harnett","n":84508}},{"attributes":{"cntyname":"Rowan","n":83292}},{"attributes":{"cntyname":"Pitt","n":81390}},{"attributes":{"cntyname":"Randolph","n":81104}},{"attributes":{"cntyname":"Robeson","n":80391}},{"attributes":{"cntyname":"Alamance","n":79916}},{"attributes":{"cntyname":"Moore","n":76657}},{"attributes":{"cntyname":"Henderson","n":75373}},{"attributes":{"cntyname":"Wayne","n":70711}},{"attributes":{"cntyname":"Carteret","n":64301}},{"attributes":{"cntyname":"Craven","n":60044}},{"attributes":{"cntyname":"Cleveland","n":59964}},{"attributes":{"cntyname":"Burke","n":59374}},{"attributes":{"cntyname":"Orange","n":59366}},{"attributes":{"cntyname":"Rutherford","n":57678}},{"attributes":{"cntyname":"Lincoln","n":57148}},{"attributes":{"cntyname":"Rockingham","n":56446}},{"attributes":{"cntyname":"Nash","n":55717}},{"attributes":{"cntyname":"Pender","n":55229}},{"attributes":{"cntyname":"Haywood","n":53202}},{"attributes":{"cntyname":"Wilkes","n":52847}},{"attributes":{"cntyname":"Caldwell","n":52779}},{"attributes":{"cntyname":"Columbus","n":51706}},{"attributes":{"cntyname":"Sampson","n":50538}},{"attributes":{"cntyname":"Chatham","n":49616}},{"attributes":{"cntyname":"Franklin","n":48732}},{"attributes":{"cntyname":"Watauga","n":47388}},{"attributes":{"cntyname":"Beaufort","n":46401}},{"attributes":{"cntyname":"Macon","n":44698}},{"attributes":{"cntyname":"Surry","n":44417}},{"attributes":{"cntyname":"Stanly","n":44171}},{"attributes":{"cntyname":"Duplin","n":43776}},{"attributes":{"cntyname":"Wilson","n":43308}},{"attributes":{"cntyname":"Jackson","n":41375}},{"attributes":{"cntyname":"Dare","n":40483}},{"attributes":{"cntyname":"Halifax","n":39403}},{"attributes":{"cntyname":"Ashe","n":38844}},{"attributes":{"cntyname":"Lenoir","n":36474}},{"attributes":{"cntyname":"Cherokee","n":35669}},{"attributes":{"cntyname":"Lee","n":35541}},{"attributes":{"cntyname":"Granville","n":34952}},{"attributes":{"cntyname":"Bladen","n":34161}},{"attributes":{"cntyname":"McDowell","n":33449}},{"attributes":{"cntyname":"Richmond","n":32625}},{"attributes":{"cntyname":"Stokes","n":31982}},{"attributes":{"cntyname":"Transylvania","n":31755}},{"attributes":{"cntyname":"Edgecombe","n":31591}},{"attributes":{"cntyname":"Hoke","n":30524}},{"attributes":{"cntyname":"Montgomery","n":30283}},{"attributes":{"cntyname":"Yadkin","n":28320}},{"attributes":{"cntyname":"Person","n":28272}},{"attributes":{"cntyname":"Currituck","n":27900}},{"attributes":{"cntyname":"Vance","n":26547}},{"attributes":{"cntyname":"Davie","n":26424}},{"attributes":{"cntyname":"Alexander","n":25265}},{"attributes":{"cntyname":"Avery","n":24617}},{"attributes":{"cntyname":"Warren","n":23477}},{"attributes":{"cntyname":"Pasquotank","n":22788}},{"attributes":{"cntyname":"Scotland","n":21992}},{"attributes":{"cntyname":"Madison","n":21381}},{"attributes":{"cntyname":"Northampton","n":20504}},{"attributes":{"cntyname":"Anson","n":19127}},{"attributes":{"cntyname":"Bertie","n":18788}},{"attributes":{"cntyname":"Polk","n":18211}},{"attributes":{"cntyname":"Mitchell","n":17671}},{"attributes":{"cntyname":"Martin","n":17415}},{"attributes":{"cntyname":"Yancey","n":17378}},{"attributes":{"cntyname":"Pamlico","n":17107}},{"attributes":{"cntyname":"Caswell","n":17039}},{"attributes":{"cntyname":"Clay","n":17025}},{"attributes":{"cntyname":"Hertford","n":16115}},{"attributes":{"cntyname":"Perquimans","n":15071}},{"attributes":{"cntyname":"Alleghany","n":14811}},{"attributes":{"cntyname":"Chowan","n":12845}},{"attributes":{"cntyname":"Greene","n":12830}},{"attributes":{"cntyname":"Swain","n":12669}},{"attributes":{"cntyname":"Washington","n":12630}},{"attributes":{"cntyname":"Graham","n":9840}},{"attributes":{"cntyname":"Jones","n":9521}},{"attributes":{"cntyname":"Gates","n":8014}},{"attributes":{"cntyname":"Camden","n":7955}},{"attributes":{"cntyname":"Hyde","n":7698}},{"attributes":{"cntyname":"Tyrrell","n":4368}}]}'
+  parcel-like services: []
+  layers: []
