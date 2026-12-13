@@ -3338,26 +3338,27 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.61,
+   "SALE_VALUE": 0.65,
    "ST_NAME": 1.0,
-   "YEAR_BUILT": 1.0
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.92
   },
-  "homes": 279495,
+  "homes": 338197,
   "pay_year": 2026,
-  "rows": 279495,
+  "rows": 338197,
   "source": "Mecklenburg County Assessor's Office",
   "useclass_top": [
    [
     "Res single family",
-    279490
+    264912
    ],
    [
     "Res condo",
-    5
+    73285
    ]
   ],
   "value_year": 2026,
-  "with_sale": 0.614,
+  "with_sale": 0.647,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
