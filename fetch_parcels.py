@@ -2702,9 +2702,9 @@ def fetch_cumberland_nc(out: Path) -> int:
     current value."""
     from collections import Counter
     want = ["PIN", "LOCATION_ADDR", "TOTAL_PROP_VALUE", "HEATED_AREA", "YEAR_BUILT", "PKG_SALE_DATE", "PKG_SALE_PRICE",
-            "LAND_CLASS", "BLDG_TYPE", "UNITS", "CENTROID_LAT", "CENTROID_LONG", "City_Limits"]
+            "LAND_CLASS", "BLDG_TYPE", "UNITS", "City_Limits"]
     seen, recs, classes, types = Counter(), [], Counter(), Counter()
-    for r in table_rows(CUMBERLAND_PARCELS, want, oid="OBJECTID"):
+    for r in table_rows(CUMBERLAND_PARCELS, want, oid="OBJECTID", geom=True):
         if dollars(r.get("HEATED_AREA")) <= 0:
             continue
         pin = re.sub(r"\D", "", str(r.get("PIN") or ""))
@@ -2716,15 +2716,14 @@ def fetch_cumberland_nc(out: Path) -> int:
         btype = " ".join(str(r.get("BLDG_TYPE") or "").upper().split())
         classes[cls] += 1
         types[btype] += 1
-        if seen[pin] != 1 or not re.match(r"R\d+-RES", cls) or \
-                re.search(r"VAC|2-FAM|3-FAM|4-FAM|MULTI|DUPLEX|MOBILE|MANUF|COMMON|\bMH\b", btype):
+        if seen[pin] != 1 or not re.match(r"[RF]\d+-(RES|RURAL)", cls) or \
+                not re.match(r"(R1-SINGLE|R5-TOWN|RM-MODULAR|RL-RES-LOG)", btype):
             continue
         size, value, year = dollars(r.get("HEATED_AREA")), dollars(r.get("TOTAL_PROP_VALUE")), dollars(r.get("YEAR_BUILT"))
         m = re.match(r"(\d+)\s+(.+)$", " ".join(str(r.get("LOCATION_ADDR") or "").upper().split()))
-        try:
-            lat, lon = float(r.get("CENTROID_LAT")), float(r.get("CENTROID_LONG"))
-        except (TypeError, ValueError):
+        if not r.get("_pt"):
             continue
+        lon, lat = r["_pt"]
         if not m or not int(m.group(1)) or size < 300 or value <= 0 or not (33 < lat < 37 and -80 < lon < -78):
             continue
         town = str(r.get("City_Limits") or "").split(",")[0].replace(" TWN", "").strip()
@@ -2737,7 +2736,7 @@ def fetch_cumberland_nc(out: Path) -> int:
         rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2), "CTU_NAME": town.title(),
                      "ZIP": "", "CO_NAME": "Cumberland", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
                      "YEAR_BUILT": year or None, "USECLASS1": "Residential",
-                     "DWELL_TYPE": "condo" if re.search(r"CONDO|TOWN", cls + " " + btype) else "single family",
+                     "DWELL_TYPE": "condo" if "TOWN" in btype else "single family",
                      "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
                      "LON": lon, "LAT": lat, "VALUE_YEAR": 2026})
     print(f"  Cumberland: land classes {classes.most_common(15)}; building types {types.most_common(15)}; {len(rows)} homes")
