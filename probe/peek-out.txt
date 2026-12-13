@@ -1,11 +1,12 @@
 
-===== https://webgis2.durhamnc.gov/server/rest/services?f=json
- status 200 application/json;charset=UTF-8 336
-  first bytes: b'{"currentVersion":10.91,"folders":["CachedServices","CartographicServices","CityworksServices","DCo_StormwaterErosionServices","DCo_WasteWaterServices","OpenDataServices","PoliceServices","PrivateServices","ProjectServices","PublicServices","PublicWorksServices","Rasters","TestServices","ThirdPartyServices","Utilities"],"services":[]}'
-  parcel-like services: []
+===== https://webgis2.durhamnc.gov/server/rest/services/OpenDataServices?f=json
+ status 200 application/json;charset=UTF-8 117
+  first bytes: b'{"currentVersion":10.91,"folders":[],"services":[{"name":"OpenDataServices/Finance_Assessments","type":"MapServer"}]}'
+  parcel-like services: ['OpenDataServices/Finance_Assessments/MapServer']
   layers: []
 
-===== https://gisweb2.durhamnc.gov/arcgis/rest/services?f=json
- FAILED URLError(TimeoutError(110, 'Connection timed out'))
-
-===== https://www.arcgis.com/sharing/rest/search?q=owner%3ADurham%20NC%20parcels&num=40&f=json
+===== https://webgis2.durhamnc.gov/server/rest/services/PublicServices?f=json
+ status 200 application/json;charset=UTF-8 942
+  first bytes: b'{"currentVersion":10.91,"folders":[],"services":[{"name":"PublicServices/Administrative","type":"MapServer"},{"name":"PublicServices/Community","type":"MapServer"},{"name":"PublicServices/EconomicDevelopment","type":"MapServer"},{"name":"PublicServices/Education","type":"MapServer"},{"name":"PublicServices/Electoral","type":"MapServer"},{"name":"PublicServices/Environmental","type":"FeatureServer"},{"name":"PublicServices/Environmental","type":"MapServer"},{"name":"PublicServices/Flood_Zones_Development","type":"MapServer"},{"name":"PublicServices/Flood_Zones_Insurance","type":"MapServer"},{"name":"PublicServices/Food_Resources","type":"MapServer"},{"name":"PublicServices/Inspections","type":"MapServer"},{"name":"PublicServices/Planning","type":"MapServer"},{"name":"PublicServices/Property","type":"MapServer"},{"name":"PublicServices/Public_Safety","type":"MapServer"},{"name":"PublicServices/Transportation","type":"MapServer"}]}'
+  parcel-like services: ['PublicServices/Property/MapServer']
+  layers: []
