@@ -2427,13 +2427,14 @@ def fetch_mecklenburg_nc(out: Path) -> int:
             zips[str(r["pid"]).strip()] = (z, " ".join(str(r.get("po_name") or "").split()).title())
     print(f"  Mecklenburg: {len(zips)} parcels with a ZIP")
     want = ["parcelid", "yearid", "landusecode", "gis1", "gis2", "totalmarketvalue", "num_heatedarea", "location_address",
-            "streetnumber", "locationcity", "saleprice", "saledate", "salesvalidity"]
+            "streetnumber", "locationcity", "landuse_description", "saleprice", "saledate", "salesvalidity"]
     rows, uses, valid, years = [], Counter(), Counter(), Counter()
     for r in table_rows(MECK_CAMA + "/3", want, oid="objectid"):
-        use = str(r.get("landusecode") or "").strip().upper()
+        use = " ".join(str(r.get("landuse_description") or "").upper().split())
         uses[use] += 1
-        if not use.startswith("R1"):
-            continue
+        if "COMMON" in use or not re.match(r"(SINGLE FAMILY RESIDENTIAL|RURAL HOMESITE|RESIDENTIAL AFFORDABLE|TOWN ?HOUSE|"
+                                           r"MULTI FAMILY TOWNHOUSE|CONDOMINIUM)", use):
+            continue  # land use names, not codes: the R1xx codes also cover some schools, churches and common areas
         pid = str(r.get("parcelid") or "").strip()
         b = builds.get(pid) or []
         if len(b) != 1:
@@ -2453,7 +2454,7 @@ def fetch_mecklenburg_nc(out: Path) -> int:
         m = re.match(r"(\d+)\s+(.+)$", full)
         if not m:
             continue
-        kind = "condo" if "CONDO" in str(b[0].get("buildingtype") or "").upper() else "single family"
+        kind = "condo" if "CONDO" in use or "TOWN" in use or "CONDO" in str(b[0].get("buildingtype") or "").upper() else "single family"
         yr = int(r.get("yearid") or 0)
         years[yr] += 1
         v = str(r.get("salesvalidity") or "").strip().upper()
