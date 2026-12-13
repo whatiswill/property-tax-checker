@@ -2451,7 +2451,8 @@ def fetch_mecklenburg_nc(out: Path) -> int:
         price, when = dollars(r.get("saleprice")), None
         if r.get("saledate"):
             when = datetime.fromtimestamp(int(r["saledate"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
-        sale_ok = v == "V" and price >= 10000 and when
+        # Blank validity = a qualified sale: 18k blank R100 sales since 2025 ran at a 0.78 value/price ratio, the coded ones are exclusions.
+        sale_ok = v == "" and price >= 10000 and when
         rows.append({"COUNTY_PIN": pid, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
                      "CTU_NAME": city.title(), "ZIP": "", "CO_NAME": "Mecklenburg",
                      "EMV_TOTAL": dollars(r.get("totalmarketvalue")), "TOTAL_TAX": 0,
