@@ -2480,6 +2480,74 @@ def fetch_mecklenburg_nc(out: Path) -> int:
 STANDALONE["Mecklenburg NC"] = fetch_mecklenburg_nc
 
 
+NC1MAP = "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0"
+
+
+def nc1map_points(county: str) -> dict:
+    """The state's NC OneMap parcel points for one county: parcel number -> ((lon, lat), structure year).
+    The state layer has values but no home sizes, so it only places homes and dates them; sizes come from the county."""
+    pts = {}
+    for r in table_rows(NC1MAP, ["parno", "structyear"], where=f"cntyname='{county}'", oid="objectid", geom=True):
+        if r.get("parno") and r.get("_pt"):
+            pts[str(r["parno"]).strip()] = (r["_pt"], int(r.get("structyear") or 0))
+    print(f"  {county}: {len(pts)} state parcel points")
+    return pts
+
+
+DURHAM_DB = "https://dconc.gov/Tax-Administration1/Documents/{year}_real_property_db_with_bill_amount.csv"
+
+
+def fetch_durham_nc(out: Path) -> int:
+    """Durham County's real property database CSV (dconc.gov Real Property Database page): value, heated area,
+    last sale, bill amount, site address; owner and mailing columns are never kept. Map points and year built come
+    from the state's NC OneMap parcel layer (parno = PIN). The file has no sale-qualification code, so a sale counts
+    only when its price is between half and twice the current value (drops gifts, foreclosures and bulk deeds)."""
+    import csv
+    import io
+    from collections import Counter
+    from datetime import date
+    pts = nc1map_points("Durham")
+    text = None
+    for year in (date.today().year + 1, date.today().year, date.today().year - 1):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(DURHAM_DB.format(year=year), headers=UA), timeout=900) as r:
+                text, vy = r.read().decode("utf-8-sig", "replace"), year
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"  Durham {year}: {e}")
+    if not text:
+        return 0
+    rows, classes, missing = [], Counter(), 0
+    for r in csv.DictReader(io.StringIO(text)):
+        g = lambda k: "" if str(r.get(k) or "").strip().upper() == "NULL" else str(r.get(k) or "").strip()
+        cls = " ".join(g("LAND_CLASS").upper().split())
+        classes[cls] += 1
+        if not cls.startswith("RES") or re.search(r"VAC|2-FAM|3-FAM|4-FAM|MULTI|DUPLEX|MOBILE|MANUF|COMMON", cls):
+            continue
+        size, value = dollars(g("HEATED_AREA")), dollars(g("TOTAL_PROP_VALUE"))
+        if size < 300 or value <= 0 or dollars(g("Number_of_Buildings")) != 1:
+            continue
+        m = re.match(r"(\d+)\s+(.+)$", " ".join(g("LOCATION_ADDR").upper().split()))
+        p = pts.get(g("PIN"))
+        if not m or not int(m.group(1)) or not p:
+            missing += not p
+            continue
+        price, when = dollars(g("PKG_SALE_PRICE")), g("PKG_SALE_DATE").replace("/", "-")[:10]
+        sold = price >= 10000 and re.fullmatch(r"\d{4}-\d\d-\d\d", when) and value / 2 <= price <= value * 2
+        kind = "condo" if re.search(r"CONDO|TOWN", cls) else "single family"
+        rows.append({"COUNTY_PIN": g("PIN"), "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                     "CTU_NAME": g("PHYADDR_CITY").title(), "ZIP": g("PHYADDR_ZIP")[:5], "CO_NAME": "Durham",
+                     "EMV_TOTAL": value, "TOTAL_TAX": dollars(g("ORIGINAL_BILL_AMOUNT")), "FIN_SQ_FT": size,
+                     "YEAR_BUILT": p[1] or None, "USECLASS1": "Residential", "DWELL_TYPE": kind,
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": p[0][0], "LAT": p[0][1], "VALUE_YEAR": int(g("YEAR") or vy)})
+    print(f"  Durham: land classes {classes.most_common(25)}; {missing} homes without a state map point; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Durham")))
+
+
+STANDALONE["Durham NC"] = fetch_durham_nc
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
