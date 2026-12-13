@@ -685,11 +685,15 @@ const flSteps=county=>`
       <li><b>This year's window has closed.</b> 2026 values came on the TRIM notice mailed in August, with 25 days to file. The next chance is the 2027 TRIM notice, mailed in mid-August 2027.</li>
       <li><b>Talk to the property appraiser first.</b> An informal meeting is free and often the quickest fix. Bring the similar homes above.</li>
       <li><b>Then petition the Value Adjustment Board</b> within 25 days of the TRIM notice, for a small filing fee. If your home has a homestead exemption, its taxable value can rise only 3% a year, so a lower market value may not lower your bill right away.</li>`;
-const ncSteps=county=>`
-      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County Assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
-      <li><b>New values are coming.</b> ${esc(county)} County revalues every home as of January 1, 2027, and new notices go out in early 2027. The values shown here are the current 2026 values.</li>
-      <li><b>Ask for an informal review first.</b> It is free. Do it soon after your notice arrives, and bring the similar homes and sales above.</li>
-      <li><b>Then appeal to the Board of Equalization and Review</b> by the deadline printed on your notice, usually a few weeks after it arrives. It is free. After that, you can appeal to the North Carolina Property Tax Commission.</li>`;
+/* North Carolina counties revaluing as of January 1, 2027 (notices early 2027); the rest keep their last revaluation's values. */
+const NC_REVAL={'mecklenburg-nc':2027,'wake-nc':2027};
+const ncSteps=(county,slug)=>`
+      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County tax assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      ${NC_REVAL[slug]?`<li><b>New values are coming.</b> ${esc(county)} County revalues every home as of January 1, ${NC_REVAL[slug]}, and new notices go out in early ${NC_REVAL[slug]}. The values shown here are the current 2026 values.</li>`
+      :`<li><b>Values stay put between revaluations.</b> The values shown here are ${esc(county)} County's 2026 values, set at its last revaluation. They stay the same each year until the next one, unless your home changed.</li>`}
+      <li><b>Ask for an informal review first.</b> It is free. Bring the similar homes and sales above.</li>
+      ${NC_REVAL[slug]?`<li><b>Then appeal to the Board of Equalization and Review</b> by the deadline printed on your notice, usually a few weeks after it arrives. It is free. After that, you can appeal to the North Carolina Property Tax Commission.</li>`
+      :`<li><b>Then appeal to the Board of Equalization and Review.</b> It is free and takes appeals each spring, often until about June. Check ${esc(county)} County's 2027 dates. After that, you can appeal to the North Carolina Property Tax Commission.</li>`}`;
 const OH_STEPS={
   'franklin-oh':ohSteps('Franklin','https://property.franklincountyauditor.com/','https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions','March 31, 2027','online, by mail or in person until March 31, 2027'),
   'cuyahoga-oh':ohSteps('Cuyahoga','https://myplace.cuyahogacounty.gov/','https://www.cuyahogacounty.gov/bor','March 31, 2027','from January 1 to March 31, 2027'),
@@ -723,8 +727,8 @@ const REMIND={
       teaser:'<b>Texas protests for 2027 values are due May 15, 2027</b>, or 30 days after your notice if later. We can send you one reminder.',btn:'Remind me'},
   FL:{tag:'Florida homes · next window August 2027',price:false,letters:'Value Adjustment Board petition worksheet',head:'Get a reminder before Florida notices go out',note:'One email before the 2027 TRIM notices arrive in August. No spam.',
       teaser:"<b>Florida's next chance to appeal comes with the August 2027 TRIM notice.</b> We can send you one reminder.",btn:'Remind me'},
-  NC:{tag:'North Carolina homes · new values early 2027',price:false,letters:'Board of Equalization and Review appeal worksheet',head:'Get a reminder when the new values arrive',note:'One email when the 2027 revaluation notices go out. No spam.',
-      teaser:'<b>Many North Carolina counties send new values in early 2027</b>, with only weeks to appeal. We can send you one reminder.',btn:'Remind me'},
+  NC:{tag:'North Carolina homes · appeals open spring 2027',price:false,letters:'Board of Equalization and Review appeal worksheet',head:'Get a reminder when the new values arrive',note:'One email before the 2027 appeal window. No spam.',
+      teaser:'<b>North Carolina appeals open each spring</b>, and many counties send new values in early 2027. We can send you one reminder.',btn:'Remind me'},
   /* Ohio counties where the packet is on sale (FAC.SELL_IN). */
   OHSELL:{tag:'Ohio · on sale now',price:true,letters:'Board of Revision complaint worksheet and owner statement',head:'Not ready yet? Get one reminder',note:'The packet is offered only when recent sales point below your value, so check your address above first. One reminder email before March 31. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'}};
@@ -739,8 +743,8 @@ function setSteps(countySlug,town,path){
   const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
   const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
   const nw=NEW_STATES[state],cn=c?c.name:'';
-  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
-  $('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
+  $('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
