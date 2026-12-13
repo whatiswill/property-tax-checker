@@ -309,6 +309,13 @@ def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
                     out.append((info.filename, target))
     except zipfile.BadZipFile:
         pass
+    except NotImplementedError:   # Deflate64 and other methods Python can't read: use the unzip tool
+        folder = work / f"{path.stem}-unzipped"
+        folder.mkdir(exist_ok=True)
+        subprocess.run(["unzip", "-o", "-q", str(path), "-d", str(folder)], check=False)
+        for f in sorted(folder.rglob("*")):
+            if f.is_file() and re.search(r"\.(csv|txt)$", f.name, re.I) and f.stat().st_size > 10_000:
+                out.append((str(f.relative_to(folder)), f))
     return out
 
 
@@ -605,6 +612,28 @@ def permit_datasets() -> list[tuple[str, str, str]]:
 # codes). Open-data sales tables (CT OPM real estate sales with non-use codes, NYC Finance, county sites) come from a
 # catalog search like permits.
 NJ_STAT = "https://www.nj.gov/treasury/taxation/lpt/statdata/"
+# SR1A deed file: fixed-width, 663 bytes a record (layout: nj.gov/treasury/taxation/pdf/lpt/SR1Afilelayout.pdf)
+SR1A_LAYOUT = [("county_code", 1, 2), ("district_code", 3, 2), ("total_assessment", 5, 12), ("last_update_date", 20, 6),
+               ("u_n_type", 34, 1), ("sr_nu_code", 35, 3), ("reported_sales_price", 38, 9), ("verified_sales_price", 47, 9),
+               ("land_value", 56, 9), ("bldg_value", 65, 9), ("total_value", 74, 9), ("sales_ratio", 83, 5),
+               ("realty_transfer_fee", 88, 9), ("rtf_exempt_code", 98, 1), ("serial_number", 99, 7),
+               ("grantor_name", 110, 35), ("grantor_street", 145, 25), ("grantor_city_state", 170, 25), ("grantor_zip", 195, 9),
+               ("grantee_name", 204, 35), ("grantee_street", 239, 25), ("grantee_city_state", 264, 25), ("grantee_zip", 289, 9),
+               ("property_location", 298, 25), ("deed_book", 329, 5), ("deed_page", 334, 5), ("deed_date", 339, 6),
+               ("date_recorded", 345, 6), ("block", 351, 5), ("block_suffix", 356, 4), ("lot", 360, 5), ("lot_suffix", 365, 4),
+               ("addl_lots_flag", 369, 1), ("qualification_codes", 620, 5), ("assess_year", 625, 2), ("property_class", 627, 3),
+               ("class_4_type", 630, 3), ("assessor_nu_code", 639, 3), ("year_built", 653, 4), ("living_space", 657, 7)]
+
+
+def fixed_to_csv(src: Path, layout, dest: Path) -> Path:
+    import csv
+    with open(src, encoding="latin-1") as fh, open(dest, "w", newline="") as out:
+        w = csv.writer(out)
+        w.writerow([n for n, _, _ in layout])
+        for line in fh:
+            if line.strip():
+                w.writerow([line[a - 1:a - 1 + n].strip() for _, a, n in layout])
+    return dest
 SALES_FILES = {
     "NJ": [NJ_STAT + f"Sales{y}.zip" for y in range(2020, 2027)] + [NJ_STAT + "YTDSR1A2027.zip"]
           + [f"https://www.nj.gov/treasury/taxation/pdf/lpt/modiv-{y}.zip" for y in range(2021, 2027)],
@@ -742,9 +771,10 @@ def tx_ratio_rows(path: Path, year: int) -> list[dict]:
     head = [str(c or "").strip().upper() for c in rows[hi]]
     print(f"  TX {year} columns: {head}")
     def col(*pats):
-        return next((i for i, h in enumerate(head) for p in pats if re.search(p, h)), None)
-    c_cad, c_cat = col(r"CAD NAME", r"^CAD$", r"COUNTY", r"CAD"), col(r"CAT")
-    c_med, c_cod, c_prd = col(r"MEDIAN", r"MED"), col(r"COD", r"DISPERSION"), col(r"PRD", r"PRICE.RELATED")
+        return next((i for p in pats for i, h in enumerate(head) if re.search(p, h)), None)
+    c_cad, c_cat = col(r"SHRT NM", r"CAD NAME", r"COUNTY", r"^CAD$"), col(r"^CATEGORY$", r"^CAT")
+    c_med, c_cod = col(r"MED_QY", r"MEDIAN", r"MED"), col(r"COEF", r"\bCOD\b", r"DISPERSION")
+    c_prd = col(r"PRDF", r"\bPRD\b", r"PRICE.RELATED")
     out = []
     for r in rows[hi + 1:]:
         if c_med is None or c_cad is None or not r[c_cad]:
@@ -765,7 +795,15 @@ def ny_ratio_rows(path: Path) -> list[dict]:
     import csv
     out = []
     with open(path, newline="") as fh:
-        for r in csv.DictReader(fh):
+        for raw in csv.DictReader(fh):
+            norm = {re.sub(r"[^a-z0-9]+", "_", k.lower()).strip("_"): v for k, v in raw.items() if k}
+            def g(*words):
+                return next((v for k, v in norm.items() if all(w in k for w in words)), None)
+            r = {"Residential Market Value Ratio": g("residential", "market", "ratio"),
+                 "Municipality Stated Uniform Percentage": g("uniform", "percent"),
+                 "County": g("county"), "Municipality": next((v for k, v in norm.items() if k.startswith("municipality") and "uniform" not in k and "plan" not in k and "have" not in k), None),
+                 "Survey Year": g("survey", "year"), "Residential Coefficient of Dispersion": g("residential", "dispersion"),
+                 "Residential Price Related Differential": g("residential", "price", "related")}
             rar, target = _num(r.get("Residential Market Value Ratio")), _num(r.get("Municipality Stated Uniform Percentage"))
             if rar is None:
                 continue
@@ -916,6 +954,11 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
         members = zip_tables(path, work) if path.suffix == ".zip" else (
             [(path.name, path)] if path.suffix == ".csv" else sheet_tables(path, work) if path.suffix == ".xlsx" else [])
         for member, csv in members:
+            if re.search(r"(sales\d{4}|sr1a)", member, re.I) and source.startswith("NJ "):
+                fixed = csv.with_suffix(".fields.csv")
+                fixed_to_csv(csv, SR1A_LAYOUT, fixed)
+                csv.unlink(missing_ok=True)
+                csv = fixed
             table(f"{source} {member}", url + "#" + member, csv, "csv", {})
             if csv != path:
                 csv.unlink(missing_ok=True)
@@ -972,7 +1015,7 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
         dest.unlink(missing_ok=True)
     elif salf:
         kind, st = salf.groups()
-        urls = sales_files(st) if kind == "sales" else RATIO_FILES[st]
+        urls = sales_files(st) if kind == "sales" else RATIO_FILES.get(st, [])
         if kind == "ratio" and st == "NY":
             urls = []
             for host, ds in RATIO_SOCRATA:
