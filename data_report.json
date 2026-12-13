@@ -1483,15 +1483,15 @@
    "ST_NAME": 1.0,
    "ZIP": 1.0
   },
-  "homes": 97668,
-  "rows": 97670,
+  "homes": 97198,
+  "rows": 97200,
   "useclass_top": [
    [
     "Residential",
-    97670
+    97200
    ]
   ],
-  "with_sale": 0.421,
+  "with_sale": 0.422,
   "with_size": 0.0
  },
  "duval-fl": {
@@ -5089,6 +5089,33 @@
   "value_year": 2026,
   "with_sale": 0.223,
   "with_size": 0.934,
+  "year_basis": "Stated in the county's file."
+ },
+ "wake-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.64,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 360422,
+  "pay_year": 2026,
+  "rows": 360425,
+  "source": "Wake County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    360425
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.641,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "wakulla-fl": {

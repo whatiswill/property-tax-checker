@@ -25637,6 +25637,255 @@
    "source": "Wabasha County, via the State of Minnesota's parcel data"
   },
   {
+   "name": "Wake",
+   "slug": "wake-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Angier",
+     "file": "angier.json",
+     "homes": 1602
+    },
+    {
+     "name": "Apex",
+     "file": "apex.json",
+     "homes": 27063
+    },
+    {
+     "name": "Cary",
+     "file": "cary.json",
+     "homes": 11
+    },
+    {
+     "name": "Cary (00000)",
+     "file": "cary-00000.json",
+     "homes": 2
+    },
+    {
+     "name": "Cary (27511)",
+     "file": "cary-27511.json",
+     "homes": 9833
+    },
+    {
+     "name": "Cary (27513)",
+     "file": "cary-27513.json",
+     "homes": 12993
+    },
+    {
+     "name": "Cary (27518)",
+     "file": "cary-27518.json",
+     "homes": 6189
+    },
+    {
+     "name": "Cary (27519)",
+     "file": "cary-27519.json",
+     "homes": 18600
+    },
+    {
+     "name": "Cary (27523)",
+     "file": "cary-27523.json",
+     "homes": 621
+    },
+    {
+     "name": "Cary (27526)",
+     "file": "cary-27526.json",
+     "homes": 5
+    },
+    {
+     "name": "Cary (27539)",
+     "file": "cary-27539.json",
+     "homes": 3732
+    },
+    {
+     "name": "Cary (27560)",
+     "file": "cary-27560.json",
+     "homes": 878
+    },
+    {
+     "name": "Cary (27606)",
+     "file": "cary-27606.json",
+     "homes": 2216
+    },
+    {
+     "name": "Cary (27607)",
+     "file": "cary-27607.json",
+     "homes": 616
+    },
+    {
+     "name": "Cary (27713)",
+     "file": "cary-27713.json",
+     "homes": 9
+    },
+    {
+     "name": "Durham",
+     "file": "durham.json",
+     "homes": 316
+    },
+    {
+     "name": "Fuquay-Varina",
+     "file": "fuquay-varina.json",
+     "homes": 28568
+    },
+    {
+     "name": "Garner",
+     "file": "garner.json",
+     "homes": 22269
+    },
+    {
+     "name": "Holly Springs",
+     "file": "holly-springs.json",
+     "homes": 17835
+    },
+    {
+     "name": "Knightdale",
+     "file": "knightdale.json",
+     "homes": 9731
+    },
+    {
+     "name": "Morrisville",
+     "file": "morrisville.json",
+     "homes": 6632
+    },
+    {
+     "name": "Raleigh",
+     "file": "raleigh.json",
+     "homes": 273
+    },
+    {
+     "name": "Raleigh (00000)",
+     "file": "raleigh-00000.json",
+     "homes": 1
+    },
+    {
+     "name": "Raleigh (27529)",
+     "file": "raleigh-27529.json",
+     "homes": 203
+    },
+    {
+     "name": "Raleigh (27545)",
+     "file": "raleigh-27545.json",
+     "homes": 101
+    },
+    {
+     "name": "Raleigh (27587)",
+     "file": "raleigh-27587.json",
+     "homes": 1028
+    },
+    {
+     "name": "Raleigh (27591)",
+     "file": "raleigh-27591.json",
+     "homes": 83
+    },
+    {
+     "name": "Raleigh (27601)",
+     "file": "raleigh-27601.json",
+     "homes": 1710
+    },
+    {
+     "name": "Raleigh (27603)",
+     "file": "raleigh-27603.json",
+     "homes": 4540
+    },
+    {
+     "name": "Raleigh (27604)",
+     "file": "raleigh-27604.json",
+     "homes": 13204
+    },
+    {
+     "name": "Raleigh (27605)",
+     "file": "raleigh-27605.json",
+     "homes": 628
+    },
+    {
+     "name": "Raleigh (27606)",
+     "file": "raleigh-27606.json",
+     "homes": 5555
+    },
+    {
+     "name": "Raleigh (27607)",
+     "file": "raleigh-27607.json",
+     "homes": 4377
+    },
+    {
+     "name": "Raleigh (27608)",
+     "file": "raleigh-27608.json",
+     "homes": 4043
+    },
+    {
+     "name": "Raleigh (27609)",
+     "file": "raleigh-27609.json",
+     "homes": 9088
+    },
+    {
+     "name": "Raleigh (27610)",
+     "file": "raleigh-27610.json",
+     "homes": 21178
+    },
+    {
+     "name": "Raleigh (27612)",
+     "file": "raleigh-27612.json",
+     "homes": 10697
+    },
+    {
+     "name": "Raleigh (27613)",
+     "file": "raleigh-27613.json",
+     "homes": 12370
+    },
+    {
+     "name": "Raleigh (27614)",
+     "file": "raleigh-27614.json",
+     "homes": 8329
+    },
+    {
+     "name": "Raleigh (27615)",
+     "file": "raleigh-27615.json",
+     "homes": 13499
+    },
+    {
+     "name": "Raleigh (27616)",
+     "file": "raleigh-27616.json",
+     "homes": 17858
+    },
+    {
+     "name": "Raleigh (27617)",
+     "file": "raleigh-27617.json",
+     "homes": 4305
+    },
+    {
+     "name": "Rolesville",
+     "file": "rolesville.json",
+     "homes": 6675
+    },
+    {
+     "name": "Wake County",
+     "file": "wake-county.json",
+     "homes": 11772
+    },
+    {
+     "name": "Wake Forest",
+     "file": "wake-forest.json",
+     "homes": 20503
+    },
+    {
+     "name": "Wendell",
+     "file": "wendell.json",
+     "homes": 11759
+    },
+    {
+     "name": "Zebulon",
+     "file": "zebulon.json",
+     "homes": 6919
+    }
+   ],
+   "homes": 360422,
+   "with_size": 1.0,
+   "with_sale": 0.641,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Wake County Assessor's Office"
+  },
+  {
    "name": "Wakulla",
    "slug": "wakulla-fl",
    "state": "FL",
@@ -27036,9 +27285,9 @@
   {
    "name": "Durham",
    "slug": "durham-nc",
-   "homes": 97668,
+   "homes": 97198,
    "with_size": 0.0,
-   "with_sale": 0.421
+   "with_sale": 0.422
   },
   {
    "name": "Crow Wing",
