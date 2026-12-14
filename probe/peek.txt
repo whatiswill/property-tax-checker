@@ -1,4 +1,8 @@
-https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0/query?where=1%3D1&groupByFieldsForStatistics=ETJ&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
-https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0/query?where=1%3D1&groupByFieldsForStatistics=CITY_CODE&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
-https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0/query?where=1%3D1&groupByFieldsForStatistics=City_Limits&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
-https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0/query?where=1%3D1&groupByFieldsForStatistics=LAND_CLASS&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
+https://gcgis.guilfordcountync.gov/arcgis/rest/services?f=json
+https://gis.unioncountync.gov/server/rest/services?f=json
+https://apps.alamance-nc.com/arcgis/rest/services?f=json
+https://www.arcgis.com/sharing/rest/search?q=Johnston%20County%20tax%20parcels%20heated&num=25&f=json
+https://www.arcgis.com/sharing/rest/search?q=Henderson%20County%20NC%20parcels&num=25&f=json
+https://www.arcgis.com/sharing/rest/search?q=Onslow%20County%20parcels&num=25&f=json
+https://www.arcgis.com/sharing/rest/search?q=Pitt%20County%20NC%20parcels&num=25&f=json
+https://www.arcgis.com/sharing/rest/search?q=Brunswick%20County%20tax%20parcels&num=25&f=json
