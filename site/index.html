@@ -167,7 +167,7 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
 .sug li b{color:var(--ink);font-weight:600;font-size:16px}
 .sug li span{font-size:13px;color:var(--mute);font-weight:400}
 .sug li[aria-selected=true],.sug li:hover{background:var(--brand-soft)}
-.sug li.info{cursor:default;min-height:0;font-size:13px;color:var(--mute);background:none}
+.sug li.info{cursor:default;min-height:0;font-size:13px;color:var(--mute);background:none}.sug li.info .linkbtn{font-size:13px;padding:6px 0 0;display:block}
 .askfoot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:flex-start;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .linkbtn{background:none;color:var(--brand);font-weight:500;font-size:14px;min-height:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;border-radius:4px}
 .linkbtn:hover{background:none;color:var(--brand-d)}
@@ -434,6 +434,9 @@ input,button{min-height:52px}
  .faq details p{padding:0 0 18px}
  #faq{background:var(--paper)}
 }
+.askcard .mode.live b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.askcard .mode.live::before{animation:live 2.4s ease-out infinite}@keyframes live{0%{box-shadow:0 0 0 0 rgb(74 222 128/.55)}70%,100%{box-shadow:0 0 0 7px rgb(74 222 128/0)}}}
+@media(max-width:719px){.askcard .mode.live{color:#a9acb2;font:500 13px/1.5 var(--mono);letter-spacing:.01em}.askcard .mode.live b{color:#4ade80;font-weight:600}.askcard .mode.live::before{top:6px;margin-top:0}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -454,7 +457,7 @@ input,button{min-height:52px}
 
 <section class="hero" id="top"><div class="wrap">
   <div class="hero-copy">
-  <span class="eyebrow" id="eyebrow">For Minnesota, Ohio, Massachusetts and Connecticut homeowners</span>
+  <span class="eyebrow" id="eyebrow">Free check · public records</span>
   <h1>Is your home assessed too high?</h1>
   <p class="lede" id="lede">Compare your home's assessed value with 25 similar nearby homes. Free, no sign-up.</p>
   
@@ -482,7 +485,7 @@ input,button{min-height:52px}
     </form>
     <div class="err" id="err" role="alert"></div>
     <div class="askfoot">
-      <div class="mode"><span id="mode">Loading county data…</span><details class="cov" id="covWrap" hidden><summary>See which</summary><p id="covList"></p></details></div>
+      <div class="mode live" role="status"><span id="mode">Loading homes…</span></div>
       <button type="button" class="linkbtn" id="otherBtn" aria-expanded="false" aria-controls="other">My county isn't listed</button>
     </div>
     <div class="other" id="other" hidden>
@@ -536,14 +539,14 @@ input,button{min-height:52px}
     <h2>The similar homes we compared</h2>
     <p id="compNote">The closest homes of the same type, about the same size and age. Values are the county's estimated market value; sales are from county records.</p>
   </div>
-  <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Address</th><th class="n">Sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Address</th><th class="n">Sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody></tbody></table></div>
   <button type="button" class="ghost more" id="more" hidden></button>
 </div></section>
 
 <section class="band packet-band" id="packet"><div class="wrap">
   <div class="packet" id="remind">
     <div class="p-copy">
-      <span class="p-tag" id="pTag">Ohio and Massachusetts: on sale now · Minnesota: March 2027</span>
+      <span class="p-tag" id="pTag">Made for your home</span>
       <h2>Your appeal packet</h2>
       <p class="p-price" id="pPrice"><b>$39</b> one-time payment</p>
       <ul class="p-list">
@@ -565,7 +568,7 @@ input,button{min-height:52px}
 
 <section class="band tint" id="next"><div class="wrap narrow">
     <h2>What to do if yours looks high</h2>
-    <p class="fine" id="stepsNote">These are Minnesota's steps. Check a home in Ohio, Massachusetts or Connecticut and you'll see that state's steps here instead.</p>
+    <p class="fine" id="stepsNote">These are Minnesota's steps. Check your address and you'll see your own state's steps here.</p>
     <ol class="steps" id="steps">
       <li><b>Watch for your 2027 valuation notice this spring, usually in March.</b> It shows the value for taxes paid in 2028.</li>
       <li id="review"><b>Ask your assessor for a free review.</b> The office named on your valuation notice will look again, free. Bring the similar homes above.</li>
@@ -593,7 +596,7 @@ input,button{min-height:52px}
 <footer><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
   <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, an attorney or licensed appraiser can give you an opinion on your home's value.</p>
-  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: Minnesota and Ohio county public parcel records, Massachusetts assessors' records published by the state (MassGIS), and Connecticut assessors' records published by the state.</p>
+  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: public assessor and parcel records published by counties, towns and states, including MassGIS (Massachusetts) and the State of Connecticut.</p>
   <p class="fine"><a href="/local/" style="color:inherit">Recent sales below the value on record, by county and town</a></p>
   <p class="fine">We keep a record of which homes are checked here, to improve the tool. We don't record your name or IP address.</p>
   <p class="fine">This site uses a Google Ads tag, which may set a cookie to count whether an ad led to a visit or a purchase. The address you check and your email are never sent to Google.</p>
@@ -714,7 +717,7 @@ const OH_STEPS={
 /* The reminder box follows the state of the home just checked. Minnesota: values arrive in March.
    Ohio: March 31 is the deadline, so the email is "packet ready" plus a nudge before the deadline. The Ohio packet is sold only where FAC.sells says so. */
 const REMIND={
-  '':{tag:'Ohio and Massachusetts: on sale now · Minnesota: March 2027',price:true,letters:'Ready-to-sign letters for your county',head:'Get a deadline reminder',note:"One email before your county's deadline. No spam."},
+  '':{tag:'Made for your home',price:true,letters:'Ready-to-sign letters for your county',head:'Get a deadline reminder',note:"One email before your county's deadline. No spam."},
   MN:{tag:'Minnesota homes · coming March 2027',price:true,letters:'Ready-to-sign assessor and review board letters',head:'Get a reminder in March',note:"One email when it's ready. No spam.",
       teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
   CT:{tag:'Connecticut homes · appeals due Feb 20',price:false,letters:'Board of Assessment Appeals worksheet and letter',head:'Get a reminder before the Connecticut deadline',note:'One email before the February 20 appeal deadline, and one if a packet opens for your town. No spam.',
@@ -756,24 +759,17 @@ function setReview(countySlug,countyName,town,path){
   $('review').innerHTML=r?`<b>Ask the county for a free review.</b> ${esc(r[0])} takes questions and appeals on its <a href="${r[1]}">review page</a>. Bring the similar homes above.`
    :`<b>Ask your assessor for a free review.</b> The office named on your ${esc(countyName)} County valuation notice will look again, free. Bring the similar homes above.`;
 }
-async function loadIndex(){
+let indexP=null;
+function loadIndex(){return indexP||(indexP=loadIndexOnce())}
+async function loadIndexOnce(){
   try{
     index=await getJSON('data/index.json');buckets=index.find_buckets||1000;
     /* A county marked partial covers only the cities listed, and one with "except" leaves those cities out, so both stay in the "not listed" choices. */
     /* Massachusetts is listed as one line: people there know their city or town, not their county. */
-    const mass=index.counties.filter(c=>c.state==='MA'),massTowns=new Set(mass.flatMap(c=>c.cities.map(x=>x.name.replace(/\s*\(\d{5}\)$/,'')))).size,massOut=mass.flatMap(c=>c.except||[]).sort();
-    const conn=index.counties.filter(c=>c.state==='CT'),connTowns=conn.reduce((n,c)=>n+c.cities.length,0);
-    const names=index.counties.filter(c=>c.state!=='MA'&&c.state!=='CT').map(c=>c.state==='OH'?`${c.name} (Ohio)`:NEW_STATES[c.state]?`${c.name} (${NEW_STATES[c.state]})`:c.partial?`${c.name} (${c.cities.map(x=>x.name).join(', ')} only)`:c.except?`${c.name} (except ${c.except.join(', ')})`:c.name),full=index.counties.filter(c=>(c.state||'MN')==='MN'&&!c.partial&&!c.except).map(c=>c.name);
-    if(massTowns)names.push(`${massTowns} Massachusetts cities and towns${massOut.length?` (not yet ${massOut.join(', ')})`:''}`);
-    if(connTowns)names.push(`${connTowns} Connecticut towns`);
-    const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    const mn=index.counties.filter(c=>(c.state||'MN')==='MN').length,oh=index.counties.filter(c=>c.state==='OH');
-    const more=['IL','TX','FL','NC'].map(s=>[s,index.counties.filter(c=>c.state===s).length]).filter(x=>x[1]).map(([s,n])=>s==='IL'&&n===1?'Cook County, Illinois':`${n} ${NEW_STATES[s]} ${n===1?'county':'counties'}`);
-    if(more.length){const parts=[`${mn} Minnesota counties`,`${oh.length} Ohio counties`,massTowns&&`${massTowns} Massachusetts towns`,connTowns&&`${connTowns} Connecticut towns`,...more].filter(Boolean);
-      $('mode').textContent=`${parts.slice(0,-1).join(', ')} and ${parts[parts.length-1]}, updated ${when}.`}
-    else $('mode').textContent=massTowns?`${mn} Minnesota counties, ${oh.length} Ohio counties, ${massTowns} Massachusetts towns${connTowns?` and ${connTowns} Connecticut towns`:''}, updated ${when}.`
-      :`${mn} Minnesota ${oh.length>1?`and ${oh.length} Ohio counties`:oh.length?`counties and ${oh[0].name} County, Ohio`:'counties'}, updated ${when}.`;
-    $('covList').textContent=`${names.slice(0,-1).join(', ')} and ${names[names.length-1]}.`;$('covWrap').hidden=false;
+    /* A live-status line with the number of homes covered, not a list of places (Will, Dec 13). */
+    const homes=index.counties.reduce((n,c)=>n+(c.homes||0),0),full=index.counties.filter(c=>(c.state||'MN')==='MN'&&!c.partial&&!c.except).map(c=>c.name);
+    const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    $('mode').innerHTML=`<b>${homes.toLocaleString('en-US')} homes</b> covered · updated ${esc(when)}`;
     $('otherCounty').insertAdjacentHTML('beforeend','<optgroup label="Minnesota">'+MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join('')
       +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another Massachusetts town">Another Massachusetts town</option><option value="Another Connecticut town">Another Connecticut town</option><option value="Another Illinois county">Another Illinois county</option><option value="Another Texas county">Another Texas county</option><option value="Another Florida county">Another Florida county</option><option value="Another North Carolina county">Another North Carolina county</option><option value="Another state">Another state</option></optgroup>');
   }catch{
@@ -825,11 +821,11 @@ async function onType(){
   const found=await findMatches(v);if(my!==seq)return;
   matches=found||[];active=-1;
   if(matches.length)renderSug();
-  else showSug(`<li class="info" role="presentation">No match yet. Check the house number and street, or your county may not be covered.</li>`);
+  else showSug(`<li class="info" role="presentation">No match yet. Check the house number and street. <button type="button" class="linkbtn" data-other>Not covered? Tell us your county</button></li>`);
 }
 function busy(on){const b=$('go');b.disabled=on;b.textContent=on?'Checking…':'Check my home'}
 function notFound(){
-  $('err').innerHTML='We could not find that address. Check the house number and street name. If your county is not in the list below, <button type="button" class="linkbtn" id="errOther">tell us your county</button> and we will let you know when it is added.';
+  $('err').innerHTML='We could not find that address. Check the house number and street name. If your county is not covered yet, <button type="button" class="linkbtn" id="errOther">tell us your county</button> and we will let you know when it is added.';
 }
 async function submit(e){
   e&&e.preventDefault();$('err').textContent='';
@@ -1065,7 +1061,9 @@ $('addr').addEventListener('keydown',e=>{
   else if(e.key==='Escape'){showSug('')}
 });
 $('sug').addEventListener('pointerdown',e=>e.preventDefault());
-$('sug').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)choose(matches[+li.dataset.i])});
+$('sug').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)return choose(matches[+li.dataset.i]);
+  /* A tap on a hint closes it, so it never sits over the button underneath. */
+  if(e.target.closest('li.info')){e.preventDefault();showSug('');if(e.target.closest('[data-other]'))toggleOther(true)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.combo'))showSug('')});
 $('ask').addEventListener('submit',submit);
 
@@ -1110,7 +1108,7 @@ async function fromHash(){
   const m=/^#home=([a-z0-9.-]+)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(location.hash);if(!m||!index)return;
   const county=index.counties.find(c=>c.slug===m[1]),city=county&&county.cities.find(c=>c.file===m[2]+'.json');if(!city)return;
   try{const homes=await loadCityFile(`${m[1]}/${city.file}`),you=homes.find(h=>slug(h.addr)===m[3]);
-    if(you)await choose({addr:you.addr,path:`${m[1]}/${city.file}`,city:city.name,county:county.name},true)}catch{}
+    if(you)await choose({addr:you.addr,path:`${m[1]}/${city.file}`,city:city.name,county:county.name})}catch{}
 }
 /* Ad landing pages: ?c=franklin-oh (or ?st=oh) opens with an Ohio top, the Ohio packet band and that county's
    steps. Only the words change; the checker is the same. */
@@ -1132,6 +1130,7 @@ if(LAND.get('st')==='ct'){
   $('lede').textContent='See how your home\'s value compares with similar homes and recent sales nearby. Free, no sign-up. Appeals to your town\'s Board of Assessment Appeals are due February 20, 2027.';
   setReminder('CT');
 }
+{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`For ${nm} homeowners`}
 loadIndex().then(()=>{const want=({ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>c.state===want);if(c)setSteps(c.slug);return fromHash()});
 }
 </script>
