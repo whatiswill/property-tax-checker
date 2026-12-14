@@ -1,111 +1,139 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=Fairfax%20County%20real%20estate%20dwelling%20type:%22Feature%20Service%22&num=8&f=json
-  Tax Administration Real Estate Dwelling Data | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Tax_Administration_Real_Estate_Dwelling_Data/FeatureServer | FX.AuthData
-  Tax Administration Real Estate Dwelling Addition Data | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Tax_Administration_Real_Estate_Dwelling_Addition_Data/FeatureServer | FX.AuthData
-  2026 Residential Market Sales | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/XB_All_Sales_T_ExportFeatureFeb9/FeatureServer | FairfaxCounty
-  Tax Administration's Real Estate - Dwelling Addition Data (deprecated - do not use) | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_A4/FeatureServer/1 | FairfaxCounty
-  Tax Administration's Real Estate - Dwelling Data (deprecated - do not use) | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_A7/FeatureServer/2 | FairfaxCounty
-  OpenData_A7 (DEPRECATED - DO NOT USE) | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/OpenData_A7/FeatureServer | FairfaxCounty
-  OpenData_A4 (DEPRECATED - DO NOT USE) | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/OpenData_A4/FeatureServer | FairfaxCounty
+===== https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Tax_Administration_Real_Estate_Dwelling_Data/FeatureServer/0
+ name: Tax Administration Real Estate Dwelling Data | max rows per page: 2000
+  fields: OBJECTID | PARID | STYLE_DESC | YRBLT | EFFYR | YRREMOD | RMBED | FIXBATH | FIXHALF | RECROMAREA | WBFP_PF | BSMTCAR | USER6 | USER10 | GRADE_DESC | SFLA | BSMT_DESC | CDU_DESC | EXTWALL_DESC | HEAT_DESC | USER13_DESC | USER7_DESC | USER9_DESC
+ rows: 340952
+  columns: OBJECTID | PARID | STYLE_DESC | YRBLT | EFFYR | YRREMOD | RMBED | FIXBATH | FIXHALF | RECROMAREA | WBFP_PF | BSMTCAR | USER6 | USER10 | GRADE_DESC | SFLA | BSMT_DESC | CDU_DESC | EXTWALL_DESC | HEAT_DESC | USER13_DESC | USER7_DESC | USER9_DESC
+  row: {"OBJECTID": 1, "PARID": "0604 16F 0017", "STYLE_DESC": "1 Story", "YRBLT": 1960, "EFFYR": null, "YRREMOD": null, "RMBED": 4, "FIXBATH": 2, "FIXHALF": 1, "RECROMAREA": 416, "WBFP_PF": 2, "BSMTCAR": null, "USER6": "TYPE F", "USER10": "1", "GRADE_DESC": "Average 10", "SFLA": 1350, "BSMT_DESC": "Full", "CDU_DESC": "Average", "EXTWALL_DESC": "Brick w/some wood", "HEAT_DESC": "Central A/C", "USER13_DESC": "Composition Shingle", "USER7_DESC": null, "USER9_DESC": "Daylight"}
+  row: {"OBJECTID": 2, "PARID": "0604 16F 0014", "STYLE_DESC": "Split Level 2-Levels", "YRBLT": 1960, "EFFYR": null, "YRREMOD": 2012, "RMBED": 4, "FIXBATH": 3, "FIXHALF": null, "RECROMAREA": 378, "WBFP_PF": 2, "BSMTCAR": null, "USER6": "TYPE H", "USER10": "1", "GRADE_DESC": "Average 10", "SFLA": 1670, "BSMT_DESC": "Full", "CDU_DESC": "Good", "EXTWALL_DESC": "Brick", "HEAT_DESC": "Central A/C", "USER13_DESC": "Composition Shingle", "USER7_DESC": null, "USER9_DESC": "Daylight"}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Loudoun%20parcels%20assessment%20type:%22Feature%20Service%22&num=8&f=json
-  Loudoun Parcels | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5 | LoudounCounty
-  Existing_Data_Center_Parcel | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/Existing_Data_Center_Parcel/FeatureServer | Doug.Gibson@loudoun.gov_LoudounGIS
-  Pipeline_Data_Center_Areas | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/Pipeline_Data_Center_Areas/FeatureServer | Doug.Gibson@loudoun.gov_LoudounGIS
-  LCBOS_LCPS_OwnedLand_11032025 | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/LCBOS_LCPS_OwnedLand_11032025/FeatureServer | Dena.Gentilcore@loudoun.gov_LoudounGIS
-  LCBOS_LCPS_OwnedLand_DevOpp_12312025 | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/LCBOS_LCPS_OwnedLand_DevOpp_12312025/FeatureServer | Dena.Gentilcore@loudoun.gov_LoudounGIS
-  TOL_ARTS_CULTURAL | Feature Service | https://services1.arcgis.com/7owdfh5mgjEgbCSM/arcgis/rest/services/TOL_ARTS_CULTURAL/FeatureServer | jkucenic_TOL_VA
-  Data Centers | Feature Service | https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/Data_Centers/FeatureServer | jkaneff_NVRC
-  Parcels within Rural Policy Area | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/Parcels_RPA/FeatureServer | Doug.Gibson@loudoun.gov_LoudounGIS
+===== https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/XB_All_Sales_T_ExportFeatureFeb9/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?q=Prince%20William%20County%20parcels%20assessment%20type:%22Feature%20Service%22&num=8&f=json
-  County Lands | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/1 | PrinceWilliamCounty
-  Planning Special Planning Areas | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/Planning_Special_Planning_Areas/FeatureServer | jmccleary@pwcgov.org
-  Underdeveloped A1 Parcels | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/Planning/Build_Out_Analysis/MapServer/2 | PrinceWilliamCounty
-  Long-Range Land Use Developable Areas | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/Planning/Build_Out_Analysis/MapServer/0 | PrinceWilliamCounty
-  Digital Gateway Property Owner Interest Applications | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/DigitalGateway_Applications_20211221/FeatureServer | jmccleary@pwcgov.org
-  Land use Change Requests v1 | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/Land use Change Requests v1/FeatureServer | jmccleary@pwcgov.org
-  PW Digital Gateway Property Owner Requests 20220330 | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/PW_Digital_Gateway_Property_Owner_Requests_20220330/FeatureServer | jmccleary@pwcgov.org
-  DigitalGateway_Applications v211201 | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/DigitalGateway_Applications_v211201/FeatureServer | jmccleary@pwcgov.org
+===== https://www.arcgis.com/sharing/rest/search?q=owner:FX.AuthData&num=60&f=json
+  Driveways and Parking Lots | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Driveways_and_Parking_Lots/FeatureServer | FX.AuthData
+  2017 Aerial Photography | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/AerialPhotography/2017AerialPhotography3inch/ImageServer | FX.AuthData
+  Subdivisions | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Subdivisions/FeatureServer | FX.AuthData
+  Fairfax County Boundary | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Fairfax_County_Boundary/FeatureServer | FX.AuthData
+  Potential Wetlands | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Potential_Wetlands/FeatureServer | FX.AuthData
+  Tree Canopy 2021 | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Tree_Canopy_2021/FeatureServer | FX.AuthData
+  Water Features - polys | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Water_Features_polys/FeatureServer | FX.AuthData
+  Recorded Floodplain Easements | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Recorded_Floodplain_Easements/FeatureServer | FX.AuthData
+  LiDAR Digital Surface Model -2018 | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/LiDAR/2018_LiDAR_Digital_Surface_Model/ImageServer | FX.AuthData
+  Common Areas | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Common_Areas/FeatureServer | FX.AuthData
+  2023 Aerial Photography | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/AerialPhotography/2023AerialPhotography3inch/ImageServer | FX.AuthData
+  2025 Aerial Photography | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/AerialPhotography/2025AerialPhotography3inch/ImageServer | FX.AuthData
+  Physiographic Provinces | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Physiographic_Provinces/FeatureServer | FX.AuthData
+  Water Features - lines | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Water_Features_lines/FeatureServer | FX.AuthData
+  Easements | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Easements/FeatureServer | FX.AuthData
+  Sidewalks Centerline | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Sidewalks_Centerline/FeatureServer | FX.AuthData
+  LiDAR Digital Terrain Model - 2018 | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/LiDAR/2018_LiDAR_Digital_Terrain_Model/ImageServer | FX.AuthData
+  Inventory of Historic Sites | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Historic_Sites_Inventory/FeatureServer | FX.AuthData
+  Development Centers | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Development_Centers/FeatureServer | FX.AuthData
+  Roadways and Bridges | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Roadways_and_Bridges/FeatureServer | FX.AuthData
+  Recreational Features | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Recreational_Features/FeatureServer | FX.AuthData
+  Existing Bicycle and Pedestrian Network | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Existing_Bicycle_and_Pedestrian_Network/FeatureServer | FX.AuthData
+  2002 Aerial Photography | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/AerialPhotography/2002AerialPhotography1ft/ImageServer | FX.AuthData
+  Community Pools | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Community_Pools/FeatureServer | FX.AuthData
+  Building Type of Construction | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Building_Type_of_Construction/FeatureServer | FX.AuthData
+  Land Cover - 2015 | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/LandCover/2015LandCover/ImageServer | FX.AuthData
+  Libraries | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Libraries/FeatureServer | FX.AuthData
+  Subdivision Blocks | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Subdivision_Blocks/FeatureServer | FX.AuthData
+  LiDAR Height Above Ground - 2018 | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/LiDAR/2018_LiDAR_Height_Above_Ground/ImageServer | FX.AuthData
+  Inadequate Outfalls | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Inadequate_Outfalls/FeatureServer | FX.AuthData
+  2017 Countywide Impervious | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/CountytImperviousSurfaces2017/FeatureServer | FX.AuthData
+  Vulnerability Index Census Tract 2020 | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Vulnerability_Index_Census_Tract1/FeatureServer | FX.AuthData
+  USGS Floodplain Study Cross Sections | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Historical_USGS_Floodplain_Study_Cross_Sections/FeatureServer | FX.AuthData
+  Tree Canopy 2021 by 2020 Census Tract | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Tree_Canopy_2021_by_2020_Census_Tract/FeatureServer | FX.AuthData
+  2023 Countywide Impervious | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/2023_Countywide_Impervious/FeatureServer | FX.AuthData
+  Zoning | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Zoning/FeatureServer | FX.AuthData
+  LiDAR Digital Terrain Model - 2022 | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/LiDAR/2022_LiDAR_Digital_Terrain_Model/ImageServer | FX.AuthData
+  Community Parking District Restricted Streets | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Community_Parking_District_Restricted_Streets/FeatureServer | FX.AuthData
+  2024 Aerial Photography | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/AerialPhotography/2024AerialPhotography3inch/ImageServer | FX.AuthData
+  Commercial Revitalization Districts and Areas | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Commercial_Revitalization_District_and_Areas/FeatureServer | FX.AuthData
+  Building Additions | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Building_Additions/FeatureServer | FX.AuthData
+  Metrorail Stations | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Metrorail_Stations/FeatureServer | FX.AuthData
+  Address Points | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Address_Points/FeatureServer | FX.AuthData
+  Resource Protection Areas | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Resource_Protection_Areas/FeatureServer | FX.AuthData
+  NGVD29 Contours - 2018 | Vector Tile Service | https://tiles.arcgis.com/tiles/ioennV6PpG5Xodq0/arcgis/rest/services/NGVD29Contours/VectorTileServer | FX.AuthData
+  Zoning Overlay Districts | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Zoning_Overlay_Districts/FeatureServer | FX.AuthData
+  Zoning Case Locations Prior 2000 | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Zoning_Case_Locations_Prior_2000/FeatureServer | FX.AuthData
+  Community Parking District Restricted Areas | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Community_Parking_District_Restricted_Areas/FeatureServer | FX.AuthData
+  Tidal Wetlands and Shoreline Edges | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Tidal_Wetlands_and_Shoreline_Edges/FeatureServer | FX.AuthData
+  Agricultural and Forestal Districts | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Agricultural_and_Forestal_Districts/FeatureServer | FX.AuthData
+  Vulnerability Index Census Tract 2021 | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Vulnerability_Index_Census_Tract_2021/FeatureServer | FX.AuthData
+  PLUS Zoning Applications | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/PLUS_Zoning_Applications/FeatureServer | FX.AuthData
+  Vulnerability Index Block Group 2021 | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Vulnerability_Index_Block_Group_2021/FeatureServer | FX.AuthData
+  Rights of Way | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Rights_of_Way/FeatureServer | FX.AuthData
+  Airports | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Airports/FeatureServer | FX.AuthData
+  Special Tax Areas | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Special_Tax_Areas/FeatureServer | FX.AuthData
+  LiDAR Height Above Ground - 2012/2014 | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/LiDAR/HeightAboveGround/ImageServer | FX.AuthData
+  Bicycle Route Classification | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Bicycle_Route_Classification/FeatureServer | FX.AuthData
+  Inadequate Outfalls Pour Points | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Inadequate_Outfall_Pour_Points/FeatureServer | FX.AuthData
+  Overland Relief Flow Accumulation | Image Service | https://www.fairfaxcounty.gov/gisimagery/rest/services/WatershedDelineation/OverlandReliefAcres2022/ImageServer | FX.AuthData
 
-===== https://www.arcgis.com/sharing/rest/search?q=Chesterfield%20County%20parcels%20type:%22Feature%20Service%22&num=8&f=json
-  Chesterfield County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/chesterfield_county_va_parcels/FeatureServer | wharcgisdeveloper
-  ParcelsEnriched_layer | Feature Service | https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Cadastral_ProdA/FeatureServer/3 | Chesterfield_County
-  CountyParks_layer | Feature Service | https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Administrative_ProdA/FeatureServer/0 | Chesterfield_County
-  MOD4Parcels | Feature Service | https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/MOD4Parcels/FeatureServer | jstarkus_burlconj
-  Burlington County NJ Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/burlington_county_nj_parcels/FeatureServer | wharcgisdeveloper
-  RCG_RCBC_20ftBuf_Parcels | Feature Service | https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/RCG_RCBC_20ftBuf_Parcels/FeatureServer | jstarkus_burlconj
-  Chesterfield Data Center Map_WFL1 | Feature Service | https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/Chesterfield_Data_Center_Map_WFL1/FeatureServer | bzizzami_urichmond
-  IneligibleParcelsLegacy | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/IneligibleParcels/FeatureServer | richmondvagis
+===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer
+ status 200 text/html;charset=utf-8 None
+  page: GTS/CAMA_Parcels (MapServer)
+  link: https://gisweb.pwcva.gov/arcgis/rest/login | Login
+  link: https://gisweb.pwcva.gov/arcgis/tokens/ | Get Token
+  link: /arcgis/rest/services | Home
+  link: /arcgis/rest/services/GTS | GTS
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer | CAMA_Parcels (MapServer)
+  link: https://gisweb.pwcva.gov/arcgis/sdk/rest/02ss/02ss00000057000000.htm | Help
+  link: https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer?f=help | API Reference
+  link: ?f=pjson | JSON
+  link: https://gisweb.pwcva.gov/arcgis/services/GTS/CAMA_Parcels/MapServer?wsdl | SOAP
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer?f=jsapi | ArcGIS JavaScript
+  link: http://www.arcgis.com/home/webmap/viewer.html?url=https%3A%2F%2Fgisweb.pwcva.gov%2Farcgis%2Frest%2Fservices%2FGTS%2FCAMA_Parcels%2FMapServer&amp;source=sd | ArcGIS Online Map Viewer
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/kml/mapImage.kmz | ArcGIS Earth
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer?f=lyr&v=9.3 | ArcMap
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer?f=pitemx | ArcGIS Pro
+  link: http://www.arcgis.com/home/webmap/viewer.html?featurecollection=https%3A%2F%2Fgisweb.pwcva.gov%2Farcgis%2Frest%2Fservices%2FGTS%2FCAMA_Parcels%2FMapServer%3Ff%3Djson%26option%3Dfootprints&supportsProj | ArcGIS Online Map Viewer
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/legend | Legend
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/layers | All Layers and Tables
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/legend?dynamicLayers=%5B%5D& | Dynamic Legend
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/layers?dynamicLayers=%5B%5D& | Dynamic All Layers
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/0 | Apartment
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/1 | County Land
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/2 | Federal Land
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/3 | Managed BOCS Parcels
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/4 | Parcel CAMA Public
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/5 | State Land
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/6 | School Land
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/info | Info
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/dynamicLayer | Dynamic Layer
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/export?bbox=1.1665556599980433E7,6859630.837534571,1.1889008166092765E7,7035647.103513142 | Export Map
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/identify | Identify
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/queryLegends | QueryLegends
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/queryDomains | QueryDomains
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/find | Find
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer?f=pjson&returnUpdates=true& | Return Updates
+  link: /arcgis/rest/services/GTS/CAMA_Parcels/MapServer/queryDataElements | Query Data Elements
 
-===== https://www.arcgis.com/sharing/rest/search?q=Henrico%20parcels%20type:%22Feature%20Service%22&num=8&f=json
-  Henrico County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/henrico_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Regional__Water_Sewer_combined_Service_Area_2018 | Feature Service | https://services1.arcgis.com/7SazdyBTbp9w1Fga/arcgis/rest/services/Regional__Water_Sewer_combined_Service_Area_2018/FeatureServer | egreenwell_PlanRVA
-  Owner_Parcels | Feature Service | https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/Owner_Parcels/FeatureServer | bzizzami_urichmond
-  University of Richmond Campus Boundary | Feature Service | https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/UR_Bnd_2023/FeatureServer | bzizzami_urichmond
-  Hen VA | Feature Service | http://gis.henrico.us/arcgis/rest/services/OpenData/MapServer/35 | ev.kenneth4224
-  Parcels300AcresOrMore | Feature Service | https://services.arcgis.com/F73Ro8RvAKtwKSO4/arcgis/rest/services/Parcels300AcresOrMore/FeatureServer | bur121_HenricoFire4
-  Henrico County Tax Parcels 0322 | Feature Service | https://services.arcgis.com/LxWK4CxNTBBlLshT/arcgis/rest/services/Henrico_County_Tax_Parcels_0322/FeatureServer | cow003@henrico.gov
-  Nearest_Interstate_Ramp_Intersections_RVA_to_Henrico_ManualFilter_Point | Feature Service | https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Nearest_Interstate_Ramp_Intersections_RVA_to_Henrico_ManualFilter_Point/FeatureServer | Matt.Franklin@timmons.com_Timmons_Group
+===== https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Cadastral_ProdA/FeatureServer/3
+ name: ParcelsEnriched | max rows per page: 2000
+  fields: OBJECTID | Name | MPN | TaxID | ParcelType | GPIN | CornerLot | LotNum | StateCode | CountyCode | NeighborhoodNum | OwnerName | DeededAcres | BPSizeType | AssessmentYear | FairMarketValue | LandUseValue | ImprovementValue | TotalAssessment | Exempt | SubdivisionName | SubdivisionSec | Block | Lot | YearBuilt | UseCode | Stories | Style | ConstructionType | FoundationType | ExteriorFinish | Roof | Rooms | Bedrooms | FullBath | HalfBath | HeatType | AC | Chimney | Basement | FinishedBasement | LowerLevelFinished | AdditionalDep | FinishedArea | UnfinishedArea | FinishBasementArea | UnfinishBasementArea | DeedBook | Page | SaleDate | NumberLots | SalePrice | OwnerAddress | OwnerCity | OwnerState | OwnerZip | WaterConnect | ElectConnect | SewerConnect | GasConnect | Well | Septic | PavedStreet | CurbGutter | StDrain | EsmtPercent | FloodPercent | HouseNum | StreetName | StreetType | StreetDir | ZipZip | Address | Zip | EsmtAcres | FloodAcres | RpaAcres | RpaPercent | CreationDate | Creator | EditDate | Editor | Shape__Area | Shape__Length
+ rows: 151060
+  columns: OBJECTID | Name | MPN | TaxID | ParcelType | GPIN | CornerLot | LotNum | StateCode | CountyCode | NeighborhoodNum | OwnerName | DeededAcres | BPSizeType | AssessmentYear | FairMarketValue | LandUseValue | ImprovementValue | TotalAssessment | Exempt | SubdivisionName | SubdivisionSec | Block | Lot | YearBuilt | UseCode | Stories | Style | ConstructionType | FoundationType | ExteriorFinish | Roof | Rooms | Bedrooms | FullBath | HalfBath | HeatType | AC | Chimney | Basement | FinishedBasement | LowerLevelFinished | AdditionalDep | FinishedArea | UnfinishedArea | FinishBasementArea | UnfinishBasementArea | DeedBook | Page | SaleDate | NumberLots | SalePrice | OwnerAddress | OwnerCity | OwnerState | OwnerZip | WaterConnect | ElectConnect | SewerConnect | GasConnect | Well | Septic | PavedStreet | CurbGutter | StDrain | EsmtPercent | FloodPercent | HouseNum | StreetName | StreetType | StreetDir | ZipZip | Address | Zip | EsmtAcres | FloodAcres | RpaAcres | RpaPercent | CreationDate | Creator | EditDate | Editor | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "Name": "(hidden)", "MPN": " ", "TaxID": null, "ParcelType": "Hole", "GPIN": "6976472433", "CornerLot": 0, "LotNum": null, "StateCode": null, "CountyCode": null, "NeighborhoodNum": null, "OwnerName": "(hidden)", "DeededAcres": "(hidden)", "BPSizeType": null, "AssessmentYear": null, "FairMarketValue": null, "LandUseValue": null, "ImprovementValue": null, "TotalAssessment": null, "Exempt": null, "SubdivisionName": "(hidden)", "SubdivisionSec": "(hidden)", "Block": null, "Lot": null, "YearBuilt": null, "UseCode": null, "Stories": null, "Style": null, "ConstructionType": null, "FoundationType": null, "ExteriorFinish": null, "Roof": null, "Rooms": null, "Bedrooms": null, "FullBath": null, "HalfBath": null, "HeatType": null, "AC": null, "Chimney": null, "Basement": null, "FinishedBasement": null, "LowerLevelFinished": null, "AdditionalDep": null, "FinishedArea": null, "UnfinishedArea": null, "FinishBasementArea": null, "UnfinishBasementArea": null, "DeedBook": null, "Page": null, "SaleDate": null, "NumberLots": null, "SalePrice": null, "OwnerAddress": "(hidden)", "OwnerCity": "(hidden)", "OwnerState": "(hidden)", "OwnerZip": "(hidden)", "WaterConnect": null, "ElectConnect": null, "SewerConnect": null, "GasConnect": null, "Well": null, "Septic": null, "PavedStreet": null, "CurbGutter": null, "StDrain": null, "EsmtPercent": null, "FloodPercent": null, "HouseNum": null, "StreetName": "(hidden)", "StreetType": null, "StreetDir": null, "ZipZip": null, "Address": null, "Zip": null, "EsmtAcres": null, "FloodAcres": null, "RpaAcres": null, "RpaPercent": null, "CreationDate": 1797218350696, "Creator": "ChesterfieldVA", "EditDate": 1797218350696, "Editor": "ChesterfieldVA", "Shape__Area": 85870.9375, "Shape__Length": 1379.305344713528}
+  row: {"OBJECTID": 2, "Name": "(hidden)", "MPN": null, "TaxID": null, "ParcelType": "Parcel", "GPIN": "7137017806", "CornerLot": 1, "LotNum": null, "StateCode": null, "CountyCode": null, "NeighborhoodNum": null, "OwnerName": "(hidden)", "DeededAcres": "(hidden)", "BPSizeType": null, "AssessmentYear": null, "FairMarketValue": null, "LandUseValue": null, "ImprovementValue": null, "TotalAssessment": null, "Exempt": null, "SubdivisionName": "(hidden)", "SubdivisionSec": "(hidden)", "Block": null, "Lot": null, "YearBuilt": null, "UseCode": null, "Stories": null, "Style": null, "ConstructionType": null, "FoundationType": null, "ExteriorFinish": null, "Roof": null, "Rooms": null, "Bedrooms": null, "FullBath": null, "HalfBath": null, "HeatType": null, "AC": null, "Chimney": null, "Basement": null, "FinishedBasement": null, "LowerLevelFinished": null, "AdditionalDep": null, "FinishedArea": null, "UnfinishedArea": null, "FinishBasementArea": null, "UnfinishBasementArea": null, "DeedBook": null, "Page": null, "SaleDate": null, "NumberLots": null, "SalePrice": null, "OwnerAddress": "(hidden)", "OwnerCity": "(hidden)", "OwnerState": "(hidden)", "OwnerZip": "(hidden)", "WaterConnect": null, "ElectConnect": null, "SewerConnect": null, "GasConnect": null, "Well": null, "Septic": null, "PavedStreet": null, "CurbGutter": null, "StDrain": null, "EsmtPercent": null, "FloodPercent": null, "HouseNum": null, "StreetName": "(hidden)", "StreetType": null, "StreetDir": null, "ZipZip": null, "Address": null, "Zip": null, "EsmtAcres": null, "FloodAcres": null, "RpaAcres": null, "RpaPercent": null, "CreationDate": 1797218350696, "Creator": "ChesterfieldVA", "EditDate": 1797218350696, "Editor": "ChesterfieldVA", "Shape__Area": 0.5078125, "Shape__Length": 16.22182829820858}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Greenville%20County%20SC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
-  Greer_All_Parcels_Current | Feature Service | https://services1.arcgis.com/bskBH6JV42oEWJvZ/arcgis/rest/services/Greer_All_Parcels_1/FeatureServer | DLarkCOG
-  Greenville Parcels | Feature Service | https://services9.arcgis.com/pH6fw9gU2oojPvt8/arcgis/rest/services/Greenville_Parcels/FeatureServer | WGI_Geospatial
-  Parcels - SC - Greenville County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/22 | GDITAdmin
-  kx_greenville_county_sc_tax_parcel_SHP | Feature Service | https://services.arcgis.com/zTM0LZtJeE1HzO09/arcgis/rest/services/kx_greenville_county_sc_tax_parcel_SHP/FeatureServer | FungiFaery
+===== https://gisportal.horrycounty.org/server/rest/services/OpenData/Parcels/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | PARCELTYPE | PIN | MAPSUBBLOCK | TMS | CONDOLABEL | LOT | EffectiveDate | LRSN | ParentPIN | WorkflowID | FacilityID | GlobalID | Shape__Area | Shape__Length
+ rows: 302904
+  columns: OBJECTID | PARCELTYPE | PIN | MAPSUBBLOCK | TMS | CONDOLABEL | LOT | EffectiveDate | LRSN | ParentPIN | WorkflowID | FacilityID | GlobalID | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "PARCELTYPE": 5, "PIN": 39308040324, "MAPSUBBLOCK": "(hidden)", "TMS": "1668037030", "CONDOLABEL": null, "LOT": " ", "EffectiveDate": null, "LRSN": 832607, "ParentPIN": null, "WorkflowID": null, "FacilityID": "2", "GlobalID": "{AC301419-A914-4F6C-BBF1-920B8FC83E81}", "Shape__Area": 2597.2143623948527, "Shape__Length": 205.77710849267413}
+  row: {"OBJECTID": 2, "PARCELTYPE": 5, "PIN": 39308040330, "MAPSUBBLOCK": "(hidden)", "TMS": "1668037036", "CONDOLABEL": null, "LOT": " ", "EffectiveDate": null, "LRSN": 832612, "ParentPIN": null, "WorkflowID": null, "FacilityID": "4", "GlobalID": "{C8DCF470-1E90-44B3-9467-BCD888213804}", "Shape__Area": 1840.3111062516718, "Shape__Length": 176.09969246999472}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Charleston%20County%20parcels%20type:%22Feature%20Service%22&num=8&f=json
-  Land Use Classification | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Land_Use/FeatureServer | mradams_chascogis
-  North Area Unincorporated Addresses | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/North_Area_Unincorporated_Addresses/FeatureServer | mradams_chascogis
-  Edisto Parcels_Major Flooding_MLC | Feature Service | https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/Edisto_Parcels_Major_Flooding_MLC/FeatureServer | callahanml@g.cofc.edu_SCGIS
-  Edisto Parcels_ Moderate Flooding_MLC2 | Feature Service | https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/Edisto_Parcels__Moderate_Flooding_MLC2/FeatureServer | callahanml@g.cofc.edu_SCGIS
-  Edisto Parcels_ Minor Flooding_MLC_2 | Feature Service | https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/Edisto_Parcels__Minor_Flooding_MLC_2/FeatureServer | callahanml@g.cofc.edu_SCGIS
-  Charleston County Parcels with Tax data joined 2025 | Feature Service | https://services7.arcgis.com/wooIevDLYznutGEM/arcgis/rest/services/CHS_Parcels_Taxdata2025/FeatureServer | kaufmanc_sac
-  Charleston County Parcels | Feature Service | https://services1.arcgis.com/G0z1RCvykC1mcsVI/arcgis/rest/services/Parcels/FeatureServer | ebrabec_UMass_Amherst
-  Charleston County Service Territory Parcels_BEC | Feature Service | https://services2.arcgis.com/XKtirPJRlDP0BQT7/arcgis/rest/services/Charleston_County_Service_Territory_Parcels_BEC/FeatureServer | fieldgl40
-
-===== https://www.arcgis.com/sharing/rest/search?q=Horry%20County%20parcels%20type:%22Feature%20Service%22&num=8&f=json
-  HORRY COUNTY PARCELS | Feature Service | https://gisportal.horrycounty.org/server/rest/services/OpenData/Parcels/FeatureServer | stwECU1122
-  Horry County SC Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/HorryCountySCParcels/FeatureServer | Photogrammetry.NCDOT.GOV
-  Horry County Owned Properties | Feature Service | https://services1.arcgis.com/If0JkGr8ABreBTuS/arcgis/rest/services/Horry_County_Owned_Properties/FeatureServer | MapManager
-  ReZoning3162023 | Feature Service | https://services1.arcgis.com/If0JkGr8ABreBTuS/arcgis/rest/services/ReZoning3162023/FeatureServer | MapManager
-  RealEstate2022 | Feature Service | https://services1.arcgis.com/If0JkGr8ABreBTuS/arcgis/rest/services/RealEstate2022/FeatureServer | MapManager
-  EagleTrace | Feature Service | https://services1.arcgis.com/If0JkGr8ABreBTuS/arcgis/rest/services/EagleTrace/FeatureServer | MapManager
-  PARCELS_IPS | Feature Service | https://terra.cityofmyrtlebeach.com/server/rest/services/PARCELS_IPS/FeatureServer | bnies@cityofmyrtlebeach.com_comb
-  R-5876 Alt1 CGIA and SC Parcels ROW Area Analysis 2021-10-21 | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R_5876_Alt1_CGIA_and_SC_Parcels_ROW_Area_Analysis_2021_10_21/FeatureServer | Photogrammetry.NCDOT.GOV
-
-===== https://www.arcgis.com/sharing/rest/search?q=Richland%20County%20SC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
-  University of South Carolina System Parcels  | Feature Service | https://services1.arcgis.com/pRKvFlmLlelBHFfD/arcgis/rest/services/USC_System_Parcels/FeatureServer | kevinbhaynes
-  ColumbiaSC_Parcels_Address | Feature Service | https://services5.arcgis.com/74bZbbuf05Ctvbzv/arcgis/rest/services/ColumbiaSC_Parcels_Address/FeatureServer | sshrestha_hla
-  Parcels - SC - Richland County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/39 | GDITAdmin
-  Parcels - SC - Richland County -Latest | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/39 | mcadirci
-
-===== https://www.arcgis.com/sharing/rest/search?q=Spartanburg%20parcels%20type:%22Feature%20Service%22&num=8&f=json
-  University of South Carolina System Parcels  | Feature Service | https://services1.arcgis.com/pRKvFlmLlelBHFfD/arcgis/rest/services/USC_System_Parcels/FeatureServer | kevinbhaynes
-  Greer_All_Parcels_Current | Feature Service | https://services1.arcgis.com/bskBH6JV42oEWJvZ/arcgis/rest/services/Greer_All_Parcels_1/FeatureServer | DLarkCOG
-  Spartanburg CSD 2 Development | Feature Service | https://services.arcgis.com/obpUicnfIYG1DOsR/arcgis/rest/services/Spartanburg_CSD_2_Development/FeatureServer | mrao@mgt.us_DDP
-  Spartanburg County Parcels 1 7 2019 | Feature Service | https://services9.arcgis.com/HoRra3ATPLGmyjn6/arcgis/rest/services/Spartanburg_County_Parcels_1_7_2019/FeatureServer | nzhou_CitySpartanburg
-  Zoning and Parcel Data February 1 2021 | Feature Service | https://services9.arcgis.com/HoRra3ATPLGmyjn6/arcgis/rest/services/Zoning_and_Parcel_Data_February_1_2021/FeatureServer | nzhou_CitySpartanburg
-  Parcel and CAMA Feb 1 2021 | Feature Service | https://services9.arcgis.com/HoRra3ATPLGmyjn6/arcgis/rest/services/Parcel_and_CAMA_Feb_1_2021/FeatureServer | nzhou_CitySpartanburg
-  Spartanburg County Parcel 2626196 | Feature Service | https://services1.arcgis.com/GuzKGtwBFbX83DiX/arcgis/rest/services/Spartanburg_County_Parcel_2626196/FeatureServer | NLRGIS
-  Median Percent Change in Parcel Sale Price for Spartanburg County | Feature Service | https://gis.furman.edu/server/rest/services/Hosted/Median_Percent_Change_in_Parcel_Sale_Price_for_Spartanburg_County/FeatureServer | jack.buehner_Furman
-
-===== https://www.arcgis.com/sharing/rest/search?q=York%20County%20SC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
-  Parcels | Feature Service | https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Parcels/FeatureServer | yorkcountysc_gisonline
-  Jurisdiction Boundaries | Feature Service | https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Jurisdiction_Boundaries/FeatureServer | yorkcountysc_gisonline
-  ChesterYork_BoundaryParcels | Feature Service | https://services8.arcgis.com/h9JHFVWvWofKfQhH/arcgis/rest/services/ChesterYork_BoundaryParcels/FeatureServer | catawba_cog
-  Schenectady County New York Parcels Final21 | Feature Service | https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/Final21/FeatureServer | jkennedy_SpatialDataLogic
-  Schenectady | Feature Service | https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/Schenectady/FeatureServer | jkennedy_SpatialDataLogic
-  SchenectadyA | Feature Service | https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/SchenectadyA/FeatureServer | jkennedy_SpatialDataLogic
-  Parcels (Construction Date of Oldest Known Structure) | Feature Service | https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Parcels/FeatureServer | yorkcountysc_gisonline
-  Schenectady County NY Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/schenectady_county_ny_parcels/FeatureServer | wharcgisdeveloper
-
-===== https://www.arcgis.com/sharing/rest/search?q=Virginia%20Beach%20parcels%20type:%22Feature%20Service%22&num=8&f=json
-  Virginia Beach City VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/virginia_beach_city_va_parcels/FeatureServer | wharcgisdeveloper
-  Agricultural_Lands | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Agricultural_Lands/FeatureServer | zand.bakhtiari
-  Land Use Elizabeth River Watershed | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/ElizabethRiver_Watershed_LandUse/FeatureServer | zand.bakhtiari
-  Land Use Lynnhaven Watershed | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Lynnhaven_Watershed_LandUse/FeatureServer | zand.bakhtiari
-  Land Use Oceanfront Watershed | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Oceanfront_Watershed_LandUse/FeatureServer | zand.bakhtiari
-  Land Use Southern Watershed | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/LandUse_SouthernWatershed2/FeatureServer | zand.bakhtiari
-  Undeveloped Private Land | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Undeveloped_Private_Land/FeatureServer | zand.bakhtiari
-  Historic Parcels | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Historic_Parcels/FeatureServer | nigarrido@vbgov.com
+===== https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5
+ name: Parcel Boundaries | max rows per page: 3000
+  fields: OBJECTID | SHAPE | PA_TYPE | PA_UNITS | PA_PLAT_NUM | PA_PLAT_LOT | PA_LEGAL_ACRE | PA_SUBD_NAME | PA_SUBD_PHASE | PA_SUBD_SECT | PA_SUBD_BLOCK | PA_LEGAL_SQFT | PA_UPD_DATE | PA_MCPI | SHAPE_Length | SHAPE_Area
+ rows: 132925
+  columns: OBJECTID | SHAPE | PA_TYPE | PA_UNITS | PA_PLAT_NUM | PA_PLAT_LOT | PA_LEGAL_ACRE | PA_SUBD_NAME | PA_SUBD_PHASE | PA_SUBD_SECT | PA_SUBD_BLOCK | PA_LEGAL_SQFT | PA_UPD_DATE | PA_MCPI | SHAPE_Length | SHAPE_Area
+  row: {"OBJECTID": 1, "SHAPE": null, "PA_TYPE": "A", "PA_UNITS": 0, "PA_PLAT_NUM": "2017-0404", "PA_PLAT_LOT": "A2B", "PA_LEGAL_ACRE": "(hidden)", "PA_SUBD_NAME": "(hidden)", "PA_SUBD_PHASE": "(hidden)", "PA_SUBD_SECT": "(hidden)", "PA_SUBD_BLOCK": "(hidden)", "PA_LEGAL_SQFT": "(hidden)", "PA_UPD_DATE": 1512104400000, "PA_MCPI": "089360535000", "SHAPE_Length": 1204.4642658089138, "SHAPE_Area": 67132.99927140077}
+  row: {"OBJECTID": 2, "SHAPE": null, "PA_TYPE": "A", "PA_UNITS": 0, "PA_PLAT_NUM": "2017-0404", "PA_PLAT_LOT": "A2A", "PA_LEGAL_ACRE": "(hidden)", "PA_SUBD_NAME": "(hidden)", "PA_SUBD_PHASE": "(hidden)", "PA_SUBD_SECT": "(hidden)", "PA_SUBD_BLOCK": "(hidden)", "PA_LEGAL_SQFT": "(hidden)", "PA_UPD_DATE": 1669006800000, "PA_MCPI": "089456692000", "SHAPE_Length": 1834.091139891774, "SHAPE_Area": 70244.85500291784}
