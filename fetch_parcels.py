@@ -2839,6 +2839,51 @@ def fetch_henderson_nc(out: Path) -> int:
 STANDALONE["Henderson NC"] = fetch_henderson_nc
 
 
+PITT_PARCELS = "https://gis.pittcountync.gov/gis/rest/services/PittOpenData/CadastralPitt/MapServer/0"
+
+
+def fetch_pitt_nc(out: Path) -> int:
+    """Pitt County's open-data parcel layer (gis.pittcountync.gov CadastralPitt): current tax value, heated square
+    feet, year built, use code, last sale month and price, site address, town. No site ZIP, so homes are placed in
+    Census ZIP areas. Owner fields are never requested. No sale-qualification code: a sale counts only between half
+    and twice the current value."""
+    from collections import Counter
+    want = ["NCPIN", "PhysicalAddress", "Municipality", "UseCode", "YearBuilt", "HeatedSqFt", "SalesMonthYear",
+            "SalesPrice", "CurTaxValue", "NumBldgs"]
+    rows, uses = [], Counter()
+    for r in table_rows(PITT_PARCELS, want, where="HeatedSqFt > 0", oid="OBJECTID", geom=True):
+        use = str(r.get("UseCode") or "").upper()
+        uses[use] += 1
+        m_use = re.search(r"\((\d+)-", use)
+        code = m_use.group(1) if m_use else ""
+        if not ((use.startswith("01-SFR") and code in ("01", "05", "07", "50", "51", "95")) or code == "04"):
+            continue  # houses, patio homes, rural homesteads, modular, townhouses; 04 = condo/townhouse
+        if int(r.get("NumBldgs") or 0) != 1:
+            continue
+        size, value = dollars(r.get("HeatedSqFt")), dollars(r.get("CurTaxValue"))
+        m = re.match(r"(\d+)\s+(.+)$", " ".join(str(r.get("PhysicalAddress") or "").upper().split()))
+        if not m or not int(m.group(1)) or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        sm = re.fullmatch(r"(\d\d)/(\d{4})", str(r.get("SalesMonthYear") or "").strip())
+        when = f"{sm.group(2)}-{sm.group(1)}-15" if sm else None
+        price = dollars(r.get("SalesPrice"))
+        sold = price >= 10000 and when and value / 2 <= price <= value * 2
+        rows.append({"COUNTY_PIN": str(r.get("NCPIN") or "").strip(), "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                     "CTU_NAME": " ".join(str(r.get("Municipality") or "").split()).title(), "ZIP": "", "CO_NAME": "Pitt",
+                     "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": r.get("YearBuilt"),
+                     "USECLASS1": "Residential", "DWELL_TYPE": "condo" if code in ("04", "51") else "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    zips = zips_at([(r["LON"], r["LAT"]) for r in rows])
+    for r, z in zip(rows, zips):
+        r["ZIP"] = z
+    print(f"  Pitt: uses {uses.most_common(12)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Pitt")))
+
+
+STANDALONE["Pitt NC"] = fetch_pitt_nc
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
