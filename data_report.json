@@ -1211,6 +1211,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "cumberland-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.44,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 94979,
+  "pay_year": 2026,
+  "rows": 95086,
+  "source": "Cumberland County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    95086
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.445,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "cuyahoga-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -2687,6 +2714,32 @@
   ],
   "value_year": 2026,
   "with_sale": 0.086,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "iredell-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.74,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0
+  },
+  "homes": 64191,
+  "pay_year": 2026,
+  "rows": 64253,
+  "source": "Iredell County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    64253
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.74,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },

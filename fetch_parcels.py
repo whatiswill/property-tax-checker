@@ -2487,9 +2487,13 @@ def nc1map_points(county: str) -> dict:
     """The state's NC OneMap parcel points for one county: parcel number -> ((lon, lat), structure year).
     The state layer has values but no home sizes, so it only places homes and dates them; sizes come from the county."""
     pts = {}
-    for r in table_rows(NC1MAP, ["parno", "structyear"], where=f"cntyname='{county}'", oid="objectid", geom=True):
+    for r in table_rows(NC1MAP, ["parno", "structyear", "scity", "szip"], where=f"cntyname='{county}'", oid="objectid",
+                        geom=True):
         if r.get("parno") and r.get("_pt"):
-            pts[str(r["parno"]).strip()] = (r["_pt"], int(r.get("structyear") or 0))
+            v = (r["_pt"], int(r.get("structyear") or 0), " ".join(str(r.get("scity") or "").split()).title(),
+                 str(r.get("szip") or "").strip()[:5])
+            pts[str(r["parno"]).strip()] = v
+            pts.setdefault(re.sub(r"\D", "", str(r["parno"]).split(".")[0]), v)  # "4676599232.000" -> "4676599232"
     print(f"  {county}: {len(pts)} state parcel points")
     return pts
 
@@ -2586,6 +2590,164 @@ def fetch_wake_nc(out: Path) -> int:
 
 
 STANDALONE["Wake NC"] = fetch_wake_nc
+
+
+IREDELL_PARCELS = "https://maps.iredellcountync.gov/server/rest/services/Data/TaxSQL_Parcels/FeatureServer/0"
+
+
+def fetch_iredell_nc(out: Path) -> int:
+    """Iredell County's public tax parcel layer (maps.iredellcountync.gov TaxSQL_Parcels): value, heated area, actual
+    year built, last sale with its qualification code (Q = qualified), site address. Its CITY/ZIP columns are the
+    owner's mailing address, so the site city and ZIP come from the state's NC OneMap layer (PIN = parno). Owner and
+    mailing fields are never requested."""
+    from collections import Counter
+    from datetime import datetime
+    places = nc1map_points("Iredell")
+    want = ["PIN", "HouseNumber", "SDIR", "STREET", "STYPE", "ST_SUFFIX", "CityLocationDescription", "Total_Value",
+            "Actual_Heated_Area", "AYB", "Sale_Date", "Sales_Price", "QualifiedCode", "Building_Use", "Tax_Year"]
+    seen, recs = Counter(), []
+    for r in table_rows(IREDELL_PARCELS, want, where="Actual_Heated_Area > 0", oid="OBJECTID", geom=True):
+        pin = re.sub(r"\D", "", str(r.get("PIN") or "").split(".")[0])
+        seen[pin] += 1
+        recs.append((pin, r))
+    rows, years = [], Counter()
+    for pin, r in recs:
+        if seen[pin] != 1 or str(r.get("Building_Use") or "").strip() != "01":
+            continue  # 01 = single-family dwelling; a parcel listed twice has two buildings
+        years[r.get("Tax_Year")] += 1
+        num = re.sub(r"\D", "", str(r.get("HouseNumber") or ""))
+        street = " ".join(str(r.get(k) or "").strip() for k in ("SDIR", "STREET", "STYPE", "ST_SUFFIX")).upper()
+        street = " ".join(street.split())
+        size, value = dollars(r.get("Actual_Heated_Area")), dollars(r.get("Total_Value"))
+        pt = r.get("_pt")
+        if not num or not int(num) or not street or size < 300 or value <= 0 or not pt:
+            continue
+        place = places.get(pin) or (None, 0, "", "")
+        town = str(r.get("CityLocationDescription") or "").strip()
+        city = town if re.fullmatch(r"[A-Za-z .]+", town) else place[2]
+        when = None
+        try:
+            when = datetime.strptime(str(r.get("Sale_Date") or "").strip()[:10], "%m/%d/%Y").strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+        price = dollars(r.get("Sales_Price"))
+        sold = price >= 10000 and when and str(r.get("QualifiedCode") or "").strip().upper() == "Q"
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(num)), "ST_NAME": street, "CTU_NAME": city.title(),
+                     "ZIP": place[3], "CO_NAME": "Iredell", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": r.get("AYB"), "USECLASS1": "Residential", "DWELL_TYPE": "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": int(r.get("Tax_Year") or 2026)})
+    print(f"  Iredell: tax years {years.most_common(3)}; {len(rows)} homes; "
+          f"{sum(1 for r in rows if r['ZIP'])} with a state ZIP")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Iredell")))
+
+
+STANDALONE["Iredell NC"] = fetch_iredell_nc
+
+
+ZCTA_FILE = "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip"
+
+
+def zips_at(points: list) -> list[str]:
+    """The Census ZIP code tabulation area holding each (lon, lat), or "" (for files with no site ZIP)."""
+    import io
+    import shapefile
+    if not points:
+        return []
+    z = open_zip(ZCTA_FILE)
+    names = z.namelist()
+    shp = shapefile.Reader(shp=io.BytesIO(z.read(next(n for n in names if n.endswith(".shp")))),
+                           dbf=io.BytesIO(z.read(next(n for n in names if n.endswith(".dbf")))))
+    key = next(f[0] for f in shp.fields[1:] if f[0].upper().startswith("ZCTA5"))
+    x0, x1 = min(p[0] for p in points) - 0.2, max(p[0] for p in points) + 0.2
+    y0, y1 = min(p[1] for p in points) - 0.2, max(p[1] for p in points) + 0.2
+    grid: dict[tuple, list] = {}
+    for sr in shp.iterShapeRecords():
+        b = sr.shape.bbox
+        if b[2] < x0 or b[0] > x1 or b[3] < y0 or b[1] > y1:
+            continue
+        parts = list(sr.shape.parts) + [len(sr.shape.points)]
+        rings = [sr.shape.points[parts[i]:parts[i + 1]] for i in range(len(parts) - 1)]
+        item = (sr.record[key], b, rings)
+        for gx in range(int(b[0] * 10) - 1, int(b[2] * 10) + 1):
+            for gy in range(int(b[1] * 10) - 1, int(b[3] * 10) + 1):
+                grid.setdefault((gx, gy), []).append(item)
+
+    def inside(x, y, rings):
+        hit = False
+        for ring in rings:
+            for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]):
+                if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+                    hit = not hit
+        return hit
+    out = []
+    for x, y in points:
+        found = ""
+        for code, b, rings in grid.get((int(x * 10), int(y * 10)), []):
+            if b[0] <= x <= b[2] and b[1] <= y <= b[3] and inside(x, y, rings):
+                found = str(code)
+                break
+        out.append(found)
+    return out
+
+
+CUMBERLAND_PARCELS = "https://gis.co.cumberland.nc.us/server/rest/services/Tax/Parcels/MapServer/0"
+
+
+def fetch_cumberland_nc(out: Path) -> int:
+    """Cumberland County's public tax parcel layer (gis.co.cumberland.nc.us Tax/Parcels): value, heated area, year
+    built, building type, last sale, site address and centroid. HEATED_AREA is text there, so filtering is done here.
+    CITY/ZIP are the owner's mailing address; the site city and ZIP come from the state's NC OneMap layer. Owner and
+    mailing fields are never requested. No sale-qualification code: a sale counts only between half and twice the
+    current value."""
+    from collections import Counter
+    want = ["PIN", "LOCATION_ADDR", "TOTAL_PROP_VALUE", "HEATED_AREA", "YEAR_BUILT", "PKG_SALE_DATE", "PKG_SALE_PRICE",
+            "LAND_CLASS", "BLDG_TYPE", "UNITS", "CITY_LIMITS"]
+    seen, recs, classes, types = Counter(), [], Counter(), Counter()
+    for r in table_rows(CUMBERLAND_PARCELS, want, oid="OBJECTID", geom=True):
+        if dollars(r.get("HEATED_AREA")) <= 0:
+            continue
+        pin = re.sub(r"\D", "", str(r.get("PIN") or ""))
+        seen[pin] += 1
+        recs.append((pin, r))
+    rows = []
+    for pin, r in recs:
+        cls = " ".join(str(r.get("LAND_CLASS") or "").upper().split())
+        btype = " ".join(str(r.get("BLDG_TYPE") or "").upper().split())
+        classes[cls] += 1
+        types[btype] += 1
+        if seen[pin] != 1 or not re.match(r"[RF]\d+-(RES|RURAL)", cls) or \
+                not re.match(r"(R1-SINGLE|R5-TOWN|RM-MODULAR|RL-RES-LOG)", btype):
+            continue
+        size, value, year = dollars(r.get("HEATED_AREA")), dollars(r.get("TOTAL_PROP_VALUE")), dollars(r.get("YEAR_BUILT"))
+        m = re.match(r"(\d+)\s+(.+)$", " ".join(str(r.get("LOCATION_ADDR") or "").upper().split()))
+        if not r.get("_pt"):
+            continue
+        lon, lat = r["_pt"]
+        if not m or not int(m.group(1)) or size < 300 or value <= 0 or not (33 < lat < 37 and -80 < lon < -78):
+            continue
+        town = str(r.get("CITY_LIMITS") or r.get("City_Limits") or "").split(",")[0].replace(" TWN", "").strip()
+        when = str(r.get("PKG_SALE_DATE") or "").replace("/", "-")[:10]
+        if isinstance(r.get("PKG_SALE_DATE"), (int, float)):
+            from datetime import datetime, timezone
+            when = datetime.fromtimestamp(int(r["PKG_SALE_DATE"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("PKG_SALE_PRICE"))
+        sold = price >= 10000 and re.fullmatch(r"\d{4}-\d\d-\d\d", when) and value / 2 <= price <= value * 2
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2), "CTU_NAME": town.title(),
+                     "ZIP": "", "CO_NAME": "Cumberland", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": year or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": "condo" if "TOWN" in btype else "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": lon, "LAT": lat, "VALUE_YEAR": 2026})
+    print(f"  Cumberland: land classes {classes.most_common(15)}; building types {types.most_common(15)}; {len(rows)} homes")
+    zips = zips_at([(r["LON"], r["LAT"]) for r in rows])
+    for r, z in zip(rows, zips):
+        r["ZIP"] = z
+    print(f"  Cumberland: {sum(1 for z in zips if z)} homes placed in a ZIP area")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Cumberland")))
+
+
+STANDALONE["Cumberland NC"] = fetch_cumberland_nc
 
 
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
