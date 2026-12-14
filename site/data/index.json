@@ -19258,6 +19258,80 @@
    "source": "Monroe County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Moore",
+   "slug": "moore-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Aberdeen",
+     "file": "aberdeen.json",
+     "homes": 3474
+    },
+    {
+     "name": "Cameron",
+     "file": "cameron.json",
+     "homes": 540
+    },
+    {
+     "name": "Carthage",
+     "file": "carthage.json",
+     "homes": 2174
+    },
+    {
+     "name": "Foxfire",
+     "file": "foxfire.json",
+     "homes": 834
+    },
+    {
+     "name": "Moore County",
+     "file": "moore-county.json",
+     "homes": 9887
+    },
+    {
+     "name": "Pinebluff",
+     "file": "pinebluff.json",
+     "homes": 1215
+    },
+    {
+     "name": "Pinehurst",
+     "file": "pinehurst.json",
+     "homes": 9324
+    },
+    {
+     "name": "Robbins",
+     "file": "robbins.json",
+     "homes": 982
+    },
+    {
+     "name": "Southern Pines",
+     "file": "southern-pines.json",
+     "homes": 6803
+    },
+    {
+     "name": "Taylortown",
+     "file": "taylortown.json",
+     "homes": 466
+    },
+    {
+     "name": "Vass",
+     "file": "vass.json",
+     "homes": 1454
+    },
+    {
+     "name": "Whispering Pines",
+     "file": "whispering-pines.json",
+     "homes": 2704
+    }
+   ],
+   "homes": 39866,
+   "with_size": 1.0,
+   "with_sale": 0.421,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Moore County Assessor's Office"
+  },
+  {
    "name": "Muskingum",
    "slug": "muskingum-oh",
    "state": "OH",
