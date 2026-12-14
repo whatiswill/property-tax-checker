@@ -1616,6 +1616,80 @@ def fetch_arc_oh(name: str):
 STANDALONE.update({name: fetch_arc_oh(name) for name in ARC_ZIPS})
 
 
+# ---- Counties on the shared vendor system whose auditor gave only the full export (no short file): value, address,
+# dwelling, sale and tax each come from their own table. Owner and mailing columns are never requested.
+FULL_EXPORTS = {"Tuscarawas OH": "https://auditor.co.tuscarawas.oh.us/media/Documents/PublicRecordsExcel.zip"}
+
+
+def fetch_full_export_oh(name: str):
+    def run(out: Path) -> int:
+        county = name[:-3]
+        z = open_zip(FULL_EXPORTS[name])
+        names = [n.lower() for n in z.namelist()]
+        as_xml = "parcel dwelling.xml" in names
+        print(f"  {county}: files {sorted(names)[:60]}")
+
+        def table(member, want):
+            return zip_xml(z, member + ".xml", want) if as_xml else zip_xlsx(z, member + ".xlsx", want)
+
+        def yes(v) -> bool:
+            return str(v).strip().upper() in ("YES", "TRUE", "1", "Y")
+        values = latest_year(table("Parcel Appraisal", ["Parcel Number U", "Tax Year", "Land Use Code",
+                                                        "Total Appraised Land", "Total Appraised Improvement"]))
+        year = max((dollars(v.get("Tax Year")) for v in values), default=0)
+        where = {a["Parcel Number U"]: a for a in latest_year(table("Parcel Location", [
+            "Parcel Number U", "Tax Year", "Principal", "Number", "PreDirection", "Street", "StreetSuffix",
+            "PostDirection", "City", "ZipCode"])) if yes(a.get("Principal"))}
+        dwellings = [{"PropertyNumber": d["Parcel Number U"], "FinishedLivingArea": d.get("Living Area"),
+                      "YearBuilt": d.get("Year Built")}
+                     for d in latest_year(table("Parcel Dwelling", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"]))]
+        sales = {}
+        for t in table("Parcel Transfer", ["Parcel Number U", "Date Conveyed", "Consideration", "Valid Sale", "Land Only",
+                                           "Number Of Parcels"]):
+            pin, when = str(t.get("Parcel Number U") or "").strip(), sheet_date(t.get("Date Conveyed"))
+            if (not when or not yes(t.get("Valid Sale")) or dollars(t.get("Land Only")) or yes(t.get("Land Only"))
+                    or dollars(t.get("Number Of Parcels")) > 1 or dollars(t.get("Consideration")) <= 1000):
+                continue
+            if when > sales.get(pin, ("",))[0]:
+                sales[pin] = (when, dollars(t.get("Consideration")))
+        tax: dict[str, float] = {}
+        try:
+            for t in latest_year(table("Parcel Tax", ["Parcel Number U", "Tax Year", "Type", "Net1st", "Net2nd"])):
+                if str(t.get("Type") or "").strip() == "Property Taxes":
+                    tax[t["Parcel Number U"]] = tax.get(t["Parcel Number U"], 0) + sum(
+                        float(t.get(k) or 0) for k in ("Net1st", "Net2nd"))
+        except Exception as e:  # the tax table is the largest; a county without it still gets an estimate later
+            print(f"  {county}: tax table not read ({e})")
+        parcels = []
+        for v in values:
+            pin = v["Parcel Number U"]
+            a, sale = where.get(pin, {}), sales.get(pin)
+            parcels.append({
+                "mpropertyNumber": pin, "mlocStrDir": a.get("PreDirection") or "", "mlocStrNo": a.get("Number") or "",
+                "mlocStrName": a.get("Street") or "", "mlocStrSuffix": a.get("StreetSuffix") or "",
+                "mlocStrSuffixDir": a.get("PostDirection") or "", "mlocCity": a.get("City") or "",
+                "mlocZipCode": a.get("ZipCode") or "", "mClassificationId": v.get("Land Use Code"),
+                "MKT_Tot_Total": dollars(v.get("Total Appraised Land")) + dollars(v.get("Total Appraised Improvement")),
+                "SaleDate": sale[0] if sale else "", "ValidSale": "Y" if sale else "", "SaleAmount": sale[1] if sale else "",
+                "AnnualTax": round(tax.get(pin, 0), 2)})
+        points = ohio_points(county)
+        find = place_finder(census_areas(list(points.values())))
+        places = {p["mpropertyNumber"]: find(points.get(pin_key(p["mpropertyNumber"]))) for p in parcels if not p["mlocCity"]}
+        print(f"  {county}: tax year {year}; {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings "
+              f"{dwellings[:1]}, {len(parcels)} parcels {[{k: v for k, v in p.items() if k != 'mlocStrName'} for p in parcels[1000:1002]]}; "
+              f"{sum(1 for p in parcels if p['mlocCity'])} with a city, {len(sales)} with a sale, {len(tax)} with tax")
+
+        def rows():
+            for row in governmax_rows(county, parcels, dwellings, points, places):
+                row["VALUE_YEAR"] = year or None
+                yield row
+        return write_rows(out, rows())
+    return run
+
+
+STANDALONE.update({name: fetch_full_export_oh(name) for name in FULL_EXPORTS})
+
+
 # ---- Place names from Census boundaries, for counties whose files give no city for a home.
 TIGER_PLACES = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer"
 
