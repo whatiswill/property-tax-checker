@@ -2702,7 +2702,7 @@ def fetch_cumberland_nc(out: Path) -> int:
     current value."""
     from collections import Counter
     want = ["PIN", "LOCATION_ADDR", "TOTAL_PROP_VALUE", "HEATED_AREA", "YEAR_BUILT", "PKG_SALE_DATE", "PKG_SALE_PRICE",
-            "LAND_CLASS", "BLDG_TYPE", "UNITS", "City_Limits"]
+            "LAND_CLASS", "BLDG_TYPE", "UNITS", "CITY_LIMITS"]
     seen, recs, classes, types = Counter(), [], Counter(), Counter()
     for r in table_rows(CUMBERLAND_PARCELS, want, oid="OBJECTID", geom=True):
         if dollars(r.get("HEATED_AREA")) <= 0:
@@ -2726,7 +2726,7 @@ def fetch_cumberland_nc(out: Path) -> int:
         lon, lat = r["_pt"]
         if not m or not int(m.group(1)) or size < 300 or value <= 0 or not (33 < lat < 37 and -80 < lon < -78):
             continue
-        town = str(r.get("City_Limits") or "").split(",")[0].replace(" TWN", "").strip()
+        town = str(r.get("CITY_LIMITS") or r.get("City_Limits") or "").split(",")[0].replace(" TWN", "").strip()
         when = str(r.get("PKG_SALE_DATE") or "").replace("/", "-")[:10]
         if isinstance(r.get("PKG_SALE_DATE"), (int, float)):
             from datetime import datetime, timezone
