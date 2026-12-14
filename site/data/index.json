@@ -6286,6 +6286,135 @@
    "source": "Cook County Assessor's Office"
   },
   {
+   "name": "Cumberland",
+   "slug": "cumberland-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Cumberland County (28301)",
+     "file": "cumberland-county-28301.json",
+     "homes": 4720
+    },
+    {
+     "name": "Cumberland County (28303)",
+     "file": "cumberland-county-28303.json",
+     "homes": 9606
+    },
+    {
+     "name": "Cumberland County (28304)",
+     "file": "cumberland-county-28304.json",
+     "homes": 12702
+    },
+    {
+     "name": "Cumberland County (28305)",
+     "file": "cumberland-county-28305.json",
+     "homes": 2341
+    },
+    {
+     "name": "Cumberland County (28306)",
+     "file": "cumberland-county-28306.json",
+     "homes": 12699
+    },
+    {
+     "name": "Cumberland County (28310)",
+     "file": "cumberland-county-28310.json",
+     "homes": 17
+    },
+    {
+     "name": "Cumberland County (28311)",
+     "file": "cumberland-county-28311.json",
+     "homes": 10891
+    },
+    {
+     "name": "Cumberland County (28312)",
+     "file": "cumberland-county-28312.json",
+     "homes": 5982
+    },
+    {
+     "name": "Cumberland County (28314)",
+     "file": "cumberland-county-28314.json",
+     "homes": 16226
+    },
+    {
+     "name": "Cumberland County (28318)",
+     "file": "cumberland-county-28318.json",
+     "homes": 213
+    },
+    {
+     "name": "Cumberland County (28331)",
+     "file": "cumberland-county-28331.json",
+     "homes": 12
+    },
+    {
+     "name": "Cumberland County (28334)",
+     "file": "cumberland-county-28334.json",
+     "homes": 127
+    },
+    {
+     "name": "Cumberland County (28342)",
+     "file": "cumberland-county-28342.json",
+     "homes": 46
+    },
+    {
+     "name": "Cumberland County (28344)",
+     "file": "cumberland-county-28344.json",
+     "homes": 226
+    },
+    {
+     "name": "Cumberland County (28348)",
+     "file": "cumberland-county-28348.json",
+     "homes": 12108
+    },
+    {
+     "name": "Cumberland County (28356)",
+     "file": "cumberland-county-28356.json",
+     "homes": 1203
+    },
+    {
+     "name": "Cumberland County (28371)",
+     "file": "cumberland-county-28371.json",
+     "homes": 774
+    },
+    {
+     "name": "Cumberland County (28382)",
+     "file": "cumberland-county-28382.json",
+     "homes": 177
+    },
+    {
+     "name": "Cumberland County (28384)",
+     "file": "cumberland-county-28384.json",
+     "homes": 120
+    },
+    {
+     "name": "Cumberland County (28390)",
+     "file": "cumberland-county-28390.json",
+     "homes": 2161
+    },
+    {
+     "name": "Cumberland County (28391)",
+     "file": "cumberland-county-28391.json",
+     "homes": 1681
+    },
+    {
+     "name": "Cumberland County (28395)",
+     "file": "cumberland-county-28395.json",
+     "homes": 939
+    },
+    {
+     "name": "Cumberland County (28399)",
+     "file": "cumberland-county-28399.json",
+     "homes": 7
+    }
+   ],
+   "homes": 94979,
+   "with_size": 1.0,
+   "with_sale": 0.445,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Cumberland County Assessor's Office"
+  },
+  {
    "name": "Cuyahoga",
    "slug": "cuyahoga-oh",
    "state": "OH",
@@ -27321,13 +27450,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Cumberland",
-   "slug": "cumberland-nc",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Durham",
    "slug": "durham-nc",
