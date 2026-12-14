@@ -3093,6 +3093,52 @@ def fetch_haywood_nc(out: Path) -> int:
 STANDALONE["Haywood NC"] = fetch_haywood_nc
 
 
+# ---- Virginia ----
+CHESTERFIELD_PARCELS = "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Cadastral_ProdA/FeatureServer/3"
+CHESTERFIELD_HOME_USES = {"SD": "single family", "TH": "condo", "TN": "condo", "CD": "condo", "CN": "condo"}
+
+
+def fetch_chesterfield_va(out: Path) -> int:
+    """Chesterfield County's public enriched parcel layer (Cadastral_ProdA ParcelsEnriched): assessment year, total
+    assessment (Virginia assesses at full market value), finished area, year built, use code, last sale, site address
+    and ZIP. No sale qualification code, so a sale counts only at 0.5-2x the current value. Owner fields are never
+    requested."""
+    from collections import Counter
+    want = ["TaxID", "AssessmentYear", "TotalAssessment", "FinishedArea", "YearBuilt", "UseCode", "SaleDate",
+            "SalePrice", "HouseNum", "StreetDir", "StreetName", "StreetType", "Zip"]
+    seen, recs = Counter(), []
+    for r in table_rows(CHESTERFIELD_PARCELS, want, where="FinishedArea > 0", oid="OBJECTID", geom=True):
+        seen[str(r.get("TaxID") or "")] += 1
+        recs.append(r)
+    years = Counter(int(r.get("AssessmentYear") or 0) for r in recs)
+    year = years.most_common(1)[0][0]
+    rows = []
+    for r in recs:
+        use = str(r.get("UseCode") or "").strip().upper()
+        pin = str(r.get("TaxID") or "")
+        if use not in CHESTERFIELD_HOME_USES or seen[pin] != 1 or int(r.get("AssessmentYear") or 0) != year:
+            continue
+        num = dollars(r.get("HouseNum"))
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("StreetDir", "StreetName", "StreetType")).upper().split())
+        size, value = dollars(r.get("FinishedArea")), dollars(r.get("TotalAssessment"))
+        if not num or not street or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        when = str(r.get("SaleDate") or "")[:10] or None
+        price = dollars(r.get("SalePrice"))
+        sold = price >= 10000 and when and re.match(r"\d{4}-\d\d-\d\d$", when) and 0.5 * value <= price <= 2 * value
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(num), "ST_NAME": street, "CTU_NAME": "Chesterfield",
+                     "ZIP": str(r.get("Zip") or "").strip()[:5], "CO_NAME": "Chesterfield", "EMV_TOTAL": value,
+                     "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(r.get("YearBuilt")) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": CHESTERFIELD_HOME_USES[use],
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": year})
+    print(f"  Chesterfield: years {years.most_common(3)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Chesterfield VA"] = fetch_chesterfield_va
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
