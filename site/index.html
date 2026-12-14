@@ -688,7 +688,7 @@ const flSteps=county=>`
       <li><b>Talk to the property appraiser first.</b> An informal meeting is free and often the quickest fix. Bring the similar homes above.</li>
       <li><b>Then petition the Value Adjustment Board</b> within 25 days of the TRIM notice, for a small filing fee. If your home has a homestead exemption, its taxable value can rise only 3% a year, so a lower market value may not lower your bill right away.</li>`;
 /* North Carolina counties revaluing as of January 1, 2027 (notices early 2027); the rest keep their last revaluation's values. */
-const NC_REVAL={'mecklenburg-nc':2027,'wake-nc':2027};
+const NC_REVAL={'mecklenburg-nc':2027,'wake-nc':2027,'henderson-nc':2027};
 const ncSteps=(county,slug)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County tax assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
       ${NC_REVAL[slug]?`<li><b>New values are coming.</b> ${esc(county)} County revalues every home as of January 1, ${NC_REVAL[slug]}, and new notices go out in early ${NC_REVAL[slug]}. The values shown here are the current 2026 values.</li>`
