@@ -437,6 +437,23 @@ input,button{min-height:52px}
 .askcard .mode.live b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:no-preference){.askcard .mode.live::before{animation:live 2.4s ease-out infinite}@keyframes live{0%{box-shadow:0 0 0 0 rgb(74 222 128/.55)}70%,100%{box-shadow:0 0 0 7px rgb(74 222 128/0)}}}
 @media(max-width:719px){.askcard .mode.live{color:#a9acb2;font:500 13px/1.5 var(--mono);letter-spacing:.01em}.askcard .mode.live b{color:#4ade80;font-weight:600}.askcard .mode.live::before{top:6px;margin-top:0}}
+/* The $39 offer, easy to see (Will, Dec 13): a solid teal block on phones, and a bar at the bottom of the screen
+   until the block itself scrolls into view. Shown only where FAC.sells says the home qualifies. */
+.stickybuy{display:none}
+@media(max-width:719px){
+ .buy{background:#0e7490;border:0;color:#d6eef3;margin:0 0 4px;border-radius:0;padding:22px 20px}
+ .buy h3{color:#fff;font:800 22px/1.15 var(--disp);letter-spacing:-.02em}
+ .buy p,.buylist{color:#e3f4f8}.buylist{padding-left:18px}
+ .buy .btn{background:#fff;color:#0b5d74!important;min-height:56px;font-size:18px;font-weight:700;border-radius:12px;box-shadow:0 6px 16px -6px rgb(0 0 0/.35)}
+ .buy .btn:hover{background:#f0f9fb}
+ .buyact .note{color:#bfe6ef}.buyact .note b{color:#fff}.buyact .note a{color:#fff}
+ .stickybuy{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#0e7490;color:#fff!important;text-decoration:none;border-radius:14px;padding:12px 14px 12px 18px;box-shadow:0 12px 30px -8px rgb(14 116 144/.6),0 2px 6px rgb(0 0 0/.15);
+  font:600 15px/1.3 Inter,system-ui,sans-serif;transition:transform .25s,opacity .25s}
+ .stickybuy b{background:#fff;color:#0b5d74;border-radius:10px;padding:9px 14px;font-size:15px;white-space:nowrap}
+ .stickybuy.off{transform:translateY(140%);opacity:0;pointer-events:none}
+ @media print{.stickybuy{display:none!important}}
+}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -502,6 +519,7 @@ input,button{min-height:52px}
   <svg class="skyline" viewBox="0 0 390 64" aria-hidden="true"><g style="--i:0" opacity="0.24"><path d="M2.8 45.75 7.8 42 12.8 45.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.8 49.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:1" opacity="0.19"><path d="M18.4 51.75 23.4 48 28.4 51.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.4 55.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:2" opacity="0.23"><path d="M34.0 46.75 39.0 43 44.0 46.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.0 50.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:3" opacity="0.28"><path d="M49.6 52.75 54.6 49 59.6 52.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M54.6 56.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:4" opacity="0.22"><path d="M65.2 44.75 70.2 41 75.2 44.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70.2 48.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:5" opacity="0.27"><path d="M80.8 48.75 85.8 45 90.8 48.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M85.8 52.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:6" opacity="0.17"><path d="M96.4 42.75 101.4 39 106.4 42.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M101.4 46.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:7" opacity="0.19"><path d="M112.0 45.75 117.0 42 122.0 45.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M117.0 49.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:8" opacity="0.18"><path d="M127.6 42.75 132.6 39 137.6 42.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M132.6 46.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:9" opacity="0.23"><path d="M143.2 44.75 148.2 41 153.2 44.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M148.2 48.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:10" opacity="0.17"><path d="M158.8 50.75 163.8 47 168.8 50.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M163.8 54.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:11" opacity="0.30"><path d="M174.4 38.75 179.4 35 184.4 38.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M179.4 42.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:12" opacity="0.22"><path d="M190.0 51.75 195.0 48 200.0 51.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M195.0 55.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:13" opacity="0.19"><path d="M205.6 38.75 210.6 35 215.6 38.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M210.6 42.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:14" opacity="0.24"><path d="M221.2 46.75 226.2 43 231.2 46.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M226.2 50.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:15" opacity="0.20"><path d="M236.8 42.75 241.8 39 246.8 42.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M241.8 46.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:16" opacity="0.30"><path d="M252.4 50.75 257.4 47 262.4 50.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.4 54.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:17" opacity="1"><path d="M266.0 29.25 273.0 24 280.0 29.25" fill="none" stroke="#ff5a4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M273.0 33.25V64" stroke="#ff5a4e" stroke-width="3.4" stroke-linecap="round"/></g><g style="--i:18" opacity="0.19"><path d="M283.6 46.75 288.6 43 293.6 46.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M288.6 50.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:19" opacity="0.21"><path d="M299.2 44.75 304.2 41 309.2 44.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M304.2 48.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:20" opacity="0.27"><path d="M314.8 51.75 319.8 48 324.8 51.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M319.8 55.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:21" opacity="0.21"><path d="M330.4 47.75 335.4 44 340.4 47.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M335.4 51.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:22" opacity="0.29"><path d="M346.0 52.75 351.0 49 356.0 52.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M351.0 56.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:23" opacity="0.28"><path d="M361.6 49.75 366.6 46 371.6 49.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M366.6 53.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g><g style="--i:24" opacity="0.19"><path d="M377.2 45.75 382.2 42 387.2 45.75" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M382.2 49.75V64" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></g></svg>
 </div>
 
+<a class="stickybuy off" id="stickyBuy" href="#buy" aria-hidden="true" tabindex="-1"><span>A $39 packet is ready for this home</span><b>See it</b></a>
 <section id="result" aria-live="polite"><div class="wrap">
   <div class="card">
     <div class="top">
@@ -848,7 +866,7 @@ async function submit(e){
 function hideKeyboard(){const a=$('addr');a.setAttribute('readonly','');a.blur();
   const f=document.activeElement;if(f&&f!==document.body&&f.blur)f.blur();setTimeout(()=>a.removeAttribute('readonly'),300)}
 async function choose(m,quiet){
-  picked=m;matches=[];showSug('');$('addr').value=nice(m.addr);hideKeyboard();$('err').textContent='';
+  picked=m;matches=[];showSug('');$('addr').value=nice(m.addr);hideKeyboard();stickyFor(false);$('err').textContent='';
   busy(true);
   try{
     const homes=await loadCityFile(m.path);
@@ -1040,7 +1058,7 @@ function render(you,r,m){
     fetch('/api/lookup',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({home:[cs,file,you.pin].join('|'),verdict:r.verdict,pct:r.pct,offer:!!offer,utm})}).catch(()=>{})}catch{}
   if(offer){const ownBuy=!mn&&FAC.ownSaleGap(you)>=10000;
     $('buyBtn').textContent=`Get my ${FAC.PRICE} packet`;
-    $('buyHead').textContent=st==='MA'?'Ask your assessors for a second look, with your numbers ready':'Ask your county for a second look, with your numbers ready';
+    $('buyHead').textContent=st==='MA'?'Ask your assessors to take a second look':'Ask your county to take a second look';
     $('buyWhat').textContent=mn?'A printable packet made for this home:':st==='MA'?(ownBuy?`You bought it for ${money(FAC.ownSaleGap(you))} less than its assessed value, which is strong evidence for an abatement. Your packet:`:r.verdict==='over'?'A printable abatement packet made for this home:':'Recent nearby sales point below your assessed value. Your abatement packet:'):ownBuy?`You bought it for ${money(FAC.ownSaleGap(you))} less than the auditor's value. That is the evidence Ohio boards weigh most. Your packet:`:"Recent nearby sales point below the auditor's value, the kind of evidence Ohio boards accept. Your packet:";
     $('buyList').innerHTML=(st==='MA'?['Recent sales and assessments of similar homes, side by side','A worksheet for the abatement form and a statement to sign',`${m.city} steps and dates`]:mn?['The similar homes, side by side',"Ready-to-sign letters for the assessor and review boards","Your county's steps and dates"]
       :[ownBuy?'Your purchase and recent sales of similar homes':'Recent sales of similar homes','A worksheet for the complaint form and a statement to sign',`${m.county} County Board of Revision steps and dates`]).map(x=>`<li>${esc(x)}</li>`).join('');
@@ -1050,8 +1068,18 @@ function render(you,r,m){
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref+FAC.utmQuery()}
   setReview(m.path.split('/')[0],m.county,m.city,m.path);
-  $('result').style.display='block';drawStrip(r);drawMap(you,r);
+  $('result').style.display='block';drawStrip(r);drawMap(you,r);stickyFor(!!offer);
 }
+/* Phones: the bottom bar shows while a qualifying result is on screen and the offer block itself is not. */
+let stickyOn=false,buySeen=false,resSeen=false;
+const stickyPaint=()=>{const on=stickyOn&&resSeen&&!buySeen&&innerWidth<720;$('stickyBuy').classList.toggle('off',!on);$('stickyBuy').setAttribute('aria-hidden',on?'false':'true');$('stickyBuy').tabIndex=on?0:-1};
+if('IntersectionObserver' in window){
+  /* "Seen" once 40% of the offer is on screen, or after scrolling past it. */
+  new IntersectionObserver(e=>{const x=e[0];buySeen=x.intersectionRatio>=.4||x.boundingClientRect.bottom<0;stickyPaint()},{threshold:[0,.4]}).observe($('buy'));
+  new IntersectionObserver(e=>{resSeen=e[0].isIntersecting;stickyPaint()}).observe($('result'));
+}
+function stickyFor(on){stickyOn=on&&'IntersectionObserver' in window;stickyPaint()}
+$('stickyBuy').addEventListener('click',e=>{e.preventDefault();$('buy').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
 $('more').addEventListener('click',()=>{const on=$('comps').classList.toggle('all');$('more').textContent=on?'Show fewer':`Show all ${last.comps.length} similar homes`;$('more').setAttribute('aria-expanded',on)});
 
 /* Search box events */
@@ -1077,7 +1105,7 @@ $('otherBtn').addEventListener('click',()=>toggleOther());
 $('err').addEventListener('click',e=>{if(e.target.id==='errOther')toggleOther(true)});
 
 /* Print and share */
-$('againBtn').addEventListener('click',()=>{$('addr').value='';picked=null;history.replaceState(null,'',location.pathname);$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('addr').focus({preventScroll:true}),350)});
+$('againBtn').addEventListener('click',()=>{stickyFor(false);$('addr').value='';picked=null;history.replaceState(null,'',location.pathname);$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('addr').focus({preventScroll:true}),350)});
 /* On a phone the keyboard covers half the screen: lift the search box to the top so the matches show above it. */
 $('addr').addEventListener('focus',()=>{if(innerWidth<720)setTimeout(()=>{const y=$('addr').getBoundingClientRect().top+scrollY-70;if(Math.abs(y-scrollY)>40)scrollTo({top:y,behavior:'smooth'})},250)});
 $('printBtn').addEventListener('click',()=>{$('comps').classList.add('all');window.print()});
