@@ -3139,6 +3139,85 @@ def fetch_chesterfield_va(out: Path) -> int:
 STANDALONE["Chesterfield VA"] = fetch_chesterfield_va
 
 
+FAIRFAX_TABLES = "https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/"
+FAIRFAX_HOME_USES = {"SINGLE-FAMILY, DETACHED": "single family", "SINGLE-FAMILY, SEMIDETACHED,GARDEN COURT": "single family",
+                     "TOWNHOUSE IN OWNERSHIP DEVELOPMENT": "condo", "TOWNHOUSE IN CONDOMINIUM DEVELOPMENT": "condo"}
+
+
+def fetch_fairfax_va(out: Path) -> int:
+    """Fairfax County Department of Tax Administration's open data tables, joined by parcel id: land use (Parcels
+    Data), assessed total (Assessed Values), living area and year built (Dwelling Data), site address, city and ZIP
+    (Legal Data), verified sales (Sales Data), and the county's address points for the map position. Condominium
+    flats have no dwelling record there and are left out. Owner fields are never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    key = lambda v: " ".join(str(v or "").split())
+    t = lambda name: FAIRFAX_TABLES + name + "/FeatureServer/0"
+    use = {}
+    for r in table_rows(t("Tax_Administration_Real_Estate_Parcels_Data"), ["PARID", "LUC_DESC"]):
+        u = " ".join(str(r.get("LUC_DESC") or "").upper().split())
+        if u in FAIRFAX_HOME_USES:
+            use[key(r["PARID"])] = FAIRFAX_HOME_USES[u]
+    print(f"  Fairfax: {len(use)} house and townhouse parcels")
+    cards, dwell = Counter(), {}
+    for r in table_rows(t("Tax_Administration_Real_Estate_Dwelling_Data"), ["PARID", "SFLA", "YRBLT"]):
+        k = key(r["PARID"])
+        if k in use:
+            cards[k] += 1
+            dwell[k] = (dollars(r.get("SFLA")), dollars(r.get("YRBLT")))
+    value, vyear = {}, Counter()
+    for r in table_rows(t("Tax_Administration_Real_Estate_Assessed_Values"), ["PARID", "TAXYR", "APRTOT"]):
+        k = key(r["PARID"])
+        if k in dwell:
+            value[k] = (dollars(r.get("APRTOT")), int(r.get("TAXYR") or 0))
+            vyear[int(r.get("TAXYR") or 0)] += 1
+    year = vyear.most_common(1)[0][0]
+    addr = {}
+    for r in table_rows(t("Tax_Administration_Real_Estate_Legal_Data"),
+                        ["PARID", "ADRNO", "ADRADD", "ADRDIR", "ADRSTR", "ADRSUF", "ADRSUF2", "CITYNAME", "ZIP1"]):
+        k = key(r["PARID"])
+        if k in dwell:
+            street = " ".join(" ".join(str(r.get(f) or "") for f in ("ADRDIR", "ADRSTR", "ADRSUF", "ADRSUF2")).upper().split())
+            addr[k] = (dollars(r.get("ADRNO")), street, " ".join(str(r.get("CITYNAME") or "").split()).title(),
+                       str(r.get("ZIP1") or "").strip()[:5])
+    sales = {}
+    for r in table_rows(t("Tax_Administration_Real_Estate_Sales_Data"), ["PARID", "SALEDT", "PRICE", "SALEVAL_DESC"],
+                        where="SALEDT >= DATE '2023-01-01' AND SALEVAL_DESC = 'Valid and verified sale'"):
+        k = key(r["PARID"])
+        if k in dwell and isinstance(r.get("SALEDT"), (int, float)):
+            when = datetime.fromtimestamp(int(r["SALEDT"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+            if when > sales.get(k, ("",))[0]:
+                sales[k] = (when, dollars(r.get("PRICE")))
+    pts, npts = {}, Counter()
+    for r in table_rows(t("Address_Points"), ["PARCEL_PIN", "ADDRESS_STATUS"], where="ADDRESS_STATUS = 'Current'",
+                        geom=True):
+        k = key(r.get("PARCEL_PIN"))
+        if k in dwell and r.get("_pt"):
+            npts[k] += 1
+            pts.setdefault(k, r["_pt"])
+    rows = []
+    for k, (size, built) in dwell.items():
+        if cards[k] != 1 or k not in value or k not in addr or k not in pts or value[k][1] != year:
+            continue
+        num, street, city, zipc = addr[k]
+        v = value[k][0]
+        if not num or not street or size < 300 or v <= 0:
+            continue
+        when, price = sales.get(k, (None, 0))
+        sold = price >= 10000 and when
+        rows.append({"COUNTY_PIN": k, "ANUMBER": str(num), "ST_NAME": street, "CTU_NAME": city, "ZIP": zipc,
+                     "CO_NAME": "Fairfax", "EMV_TOTAL": v, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": built or None, "USECLASS1": "Residential", "DWELL_TYPE": use[k],
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": pts[k][0], "LAT": pts[k][1], "VALUE_YEAR": year})
+    print(f"  Fairfax: dwellings {len(dwell)}, values {len(value)} (years {vyear.most_common(3)}), addresses {len(addr)}, "
+          f"sales {len(sales)}, points {len(pts)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Fairfax")))
+
+
+STANDALONE["Fairfax VA"] = fetch_fairfax_va
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
