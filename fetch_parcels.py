@@ -2884,6 +2884,52 @@ def fetch_pitt_nc(out: Path) -> int:
 STANDALONE["Pitt NC"] = fetch_pitt_nc
 
 
+CARTERET_PARCELS = "https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Layers/Parceldata/FeatureServer/0"
+CARTERET_HOME_USES = ("RESIDENTIAL PRIMARY", "WATER PROXIMITY PRIMARY", "CANALFRONT", "SOUNDFRONT", "WATERFRONT PRIMARY",
+                      "RESIDENTIAL TOWNHOUSE", "OCEANFRONT", "GOLF COURSE LOT", "WATERFRONT HOMESITE",
+                      "RESIDENTIAL AGRICULTURE FRONTAGE")
+
+
+def fetch_carteret_nc(out: Path) -> int:
+    """Carteret County's public tax parcel layer (arcgisweb.carteretcountync.gov Layers/Parceldata): market value,
+    heated square feet, year built, use, building count, last sale with a qualified flag, site address and city.
+    No site ZIP, so homes are placed in Census ZIP areas. Owner and mailing fields are never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    want = ["PIN15", "SITE_HOUSE", "SITE_DIR", "SITE_ST", "SITE_STTYP", "SITE_CITY", "BuildingCount", "Y_BLT_HOUSE",
+            "HtdSqFt", "Total_EMV", "SALE_PRICE", "SaleDate", "IsQualified", "Use_desc"]
+    rows, uses = [], Counter()
+    for r in table_rows(CARTERET_PARCELS, want, where="HtdSqFt > 0", oid="OBJECTID", geom=True):
+        use = " ".join(str(r.get("Use_desc") or "").upper().split())
+        uses[use] += 1
+        if use not in CARTERET_HOME_USES or int(r.get("BuildingCount") or 0) != 1:
+            continue
+        num = re.sub(r"\D", "", str(r.get("SITE_HOUSE") or ""))
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("SITE_DIR", "SITE_ST", "SITE_STTYP")).upper().split())
+        size, value = dollars(r.get("HtdSqFt")), dollars(r.get("Total_EMV"))
+        if not num or not int(num) or not street or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        when = None
+        if isinstance(r.get("SaleDate"), (int, float)) and r["SaleDate"] > 0:
+            when = datetime.fromtimestamp(int(r["SaleDate"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("SALE_PRICE"))
+        sold = price >= 10000 and when and int(r.get("IsQualified") or 0) == 1
+        rows.append({"COUNTY_PIN": str(r.get("PIN15") or "").strip(), "ANUMBER": str(int(num)), "ST_NAME": street,
+                     "CTU_NAME": " ".join(str(r.get("SITE_CITY") or "").split()).title(), "ZIP": "", "CO_NAME": "Carteret",
+                     "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": r.get("Y_BLT_HOUSE"),
+                     "USECLASS1": "Residential", "DWELL_TYPE": "condo" if "TOWNHOUSE" in use else "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    zips = zips_at([(r["LON"], r["LAT"]) for r in rows])
+    for r, z in zip(rows, zips):
+        r["ZIP"] = z
+    print(f"  Carteret: uses {uses.most_common(12)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Carteret")))
+
+
+STANDALONE["Carteret NC"] = fetch_carteret_nc
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
