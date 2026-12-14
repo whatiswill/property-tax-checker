@@ -1,6 +1,57 @@
 
-===== https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Address_Points/FeatureServer/0/query?where=1%3D1&outFields=PARCEL_PIN,STREET_NUM,STREET_NAME,CITY,ZIP,ADDRESS_TYPE,POINT_TYPE,ADDRESS_STATUS,UNIT_NUMBER&resultRecordCount=4&returnGeometry=true&outSR=4326&f=json
- status 200 application/json; charset=utf-8 2734
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","geometryType":"esriGeometryPoint","spatialReference":{"wkid":4326,"latestWkid":4326},"fields":[{"name":"PARCEL_PIN","type":"esriFieldTypeString","alias":"Parcel Identification Number","sqlType":"sqlTypeOther","length":15,"domain":null,"defaultValue":null},{"name":"STREET_NUM","type":"esriFieldTypeString","alias":"Address Number","sqlType":"sqlTypeOther","length":8,"domain":null,"defaultValue":null},{"name":"STREET_NAME","type":"esriFieldTypeString","alias":"Street Name","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null},{"name":"CITY","type":"esriFieldTypeString","alias":"City","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null},{"name":"ZIP","type":"esriFieldTypeString","alias":"Zip Code","sqlType":"sqlTypeOther","length":5,"domain":null,"defaultValue":null},{"name":"ADDRESS_TYPE","type":"esriFieldTypeString","alias":"Address Type","sqlType":"sqlTypeOther","length":30,"domain":null,"defaultValue":null},{"name":"POINT_TYPE","type":"esriFieldTypeString","alias":"Point Type","sqlType":"sqlTypeOther","length":30,"domain":null,"defaultValue":null},{"name":"ADDRESS_STATUS","type":"esriFieldTypeString","alias":"Address Status","sqlType":"sqlTypeOther","length":30,"domain":null,"defaultValue":null},{"name":"UNIT_NUMBER","type":"esriFieldTypeString","alias":"Unit Number","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"PARCEL_PIN":"0902 09  0098","STREET_NUM":"6512","STREET_NAME":"WINDHAM","CITY":"ALEXANDRIA","ZIP":"22315","ADDRESS_TYPE":"MAR Residential Address","POINT_TYPE":"Parcel","ADDRESS_STATUS":"Current","UNIT_NUMBER":null},"geometry":{"x":-77.167631325308932,"y":38.76570924064486}},{"attributes":{"PARCEL_PIN":"0911 10  0165","STREET_NUM":"6512","STREET_NAME":"YADKIN","CITY":"ALEXANDRIA","ZIP":"22310","ADDRESS_TYPE":"MAR Residential Address","POINT_TYPE":"Parcel","ADDRESS_STATUS":"Current","UNIT_NUMBER":null},"geometry":{"x":-77.154235361229226,"y":38.775539642054355}},{"attributes":{"PARCEL_PIN":"0723 07  0076A","STREET_NUM":"6513","STREET_NAME":"ANNANDALE","CITY":"ALEXANDRIA","ZIP":"22312","ADDRESS_TYPE":"MAR Residential Address","POINT_TYPE":"Parcel","ADDRESS_STATUS":"Current","UNIT_NUMBER":null},"geometry":{"x":-77.157049009130048,"y":38.81886294400568}},{"attributes":{"PARCEL_PIN":"0214 18  0173","STREET_NUM":"6513","STREET_NAME":"BELLAMINE","CITY":"MCLEAN","ZIP":"22101","ADDRESS_TYPE":"MAR Residential Address","POINT_TYPE":"Parcel","ADDRESS_STATUS":"Current","UNIT_NUMBER":null},"geometry":{"x":-77.1666102090815,"y":38.957582900346736}}]}'
-  parcel-like services: []
-  layers: []
+===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/0
+ name: Apartment | max rows per page: 2000
+  fields: objectid | ApartmentName | ApartmentWebsite | shape | shape_Length | shape_Area
+ rows: 134
+  columns: objectid | ApartmentName | ApartmentWebsite | shape | shape_Length | shape_Area
+  row: {"objectid": 1, "ApartmentName": "(hidden)", "ApartmentWebsite": "http://www.landingsatmarkhamsgrant.com/", "shape": null, "shape_Length": 7325.446392626697, "shape_Area": 951114.1364980391}
+  row: {"objectid": 2, "ApartmentName": "(hidden)", "ApartmentWebsite": "http://www.cccapts.com/", "shape": null, "shape_Length": 3477.167058866157, "shape_Area": 580715.1719148883}
+
+===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/2
+ name: Federal Land | max rows per page: 2000
+  fields: OBJECTID | GPIN | owner_cur | Account | SHAPE | SHAPE_Length | SHAPE_Area
+ rows: 212
+  columns: OBJECTID | GPIN | owner_cur | Account | SHAPE | SHAPE_Length | SHAPE_Area
+  row: {"OBJECTID": 2841, "GPIN": "7599-61-8928", "owner_cur": "(hidden)", "Account": "090832", "SHAPE": null, "SHAPE_Length": 1409.3300482720933, "SHAPE_Area": 54563.39515932014}
+  row: {"OBJECTID": 2842, "GPIN": "7599-70-2290", "owner_cur": "(hidden)", "Account": "090833", "SHAPE": null, "SHAPE_Length": 2468.2028065258223, "SHAPE_Area": 265268.84975476476}
+
+===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/3
+ name: Managed BOCS Parcels | max rows per page: 2000
+  fields: objectid | GPIN | SHAPE | StreetNumber | StreetName | StreetType | CITY | ZipCode | OWNER_CUR | OWN_ADD2 | OWN_ADD3 | OWN_CITY | OWN_ST | OWN_ZIP | DeedAcreage | USECODE | SHAPE_Length | SHAPE_Area
+ rows: 507
+  columns: objectid | GPIN | SHAPE | StreetNumber | StreetName | StreetType | CITY | ZipCode | OWNER_CUR | OWN_ADD2 | OWN_ADD3 | OWN_CITY | OWN_ST | OWN_ZIP | DeedAcreage | USECODE | SHAPE_Length | SHAPE_Area
+  row: {"objectid": 1, "GPIN": "7199-67-7216", "SHAPE": null, "StreetNumber": 4519, "StreetName": "(hidden)", "StreetType": "DR", "CITY": "HAYMARKET", "ZipCode": "20169", "OWNER_CUR": "(hidden)", "OWN_ADD2": "(hidden)", "OWN_ADD3": "(hidden)", "OWN_CITY": "(hidden)", "OWN_ST": "(hidden)", "OWN_ZIP": "(hidden)", "DeedAcreage": 1.3532, "USECODE": "971", "SHAPE_Length": 967.7449551104147, "SHAPE_Area": 58757.91433115191}
+  row: {"objectid": 2, "GPIN": "7897-53-5599", "SHAPE": null, "StreetNumber": 7415, "StreetName": "(hidden)", "StreetType": "DR", "CITY": "MANASSAS", "ZipCode": "20111", "OWNER_CUR": "(hidden)", "OWN_ADD2": "(hidden)", "OWN_ADD3": "(hidden)", "OWN_CITY": "(hidden)", "OWN_ST": "(hidden)", "OWN_ZIP": "(hidden)", "DeedAcreage": 0.5225, "USECODE": "971", "SHAPE_Length": 1011.1229987422938, "SHAPE_Area": 22341.011177452237}
+
+===== http://gis.henrico.us/arcgis/rest/services/OpenData/MapServer/35
+ FAILED URLError(gaierror(-2, 'Name or service not known'))
+
+===== https://www.arcgis.com/sharing/rest/search?q=Prince%20William%20County%20CAMA&num=10&f=json
+  Smart Growth Map for Prince William County_WFL1 | Feature Service | https://services1.arcgis.com/F0vhUq4tw1G4PoRg/arcgis/rest/services/Smart_Growth_Map_for_Prince_William_County_WFL1/FeatureServer | vicflo2024dpw
+
+===== https://www.arcgis.com/sharing/rest/search?q=Arlington%20County%20real%20estate%20assessment&num=10&f=json
+  REA Property Polygons | Feature Service | https://services1.arcgis.com/JrtUzVcH8S2wnzVH/arcgis/rest/services/REA_Property_Polygons/FeatureServer | arlgis
+  Master Housing Unit Database (MHUD) | Feature Service | https://services1.arcgis.com/JrtUzVcH8S2wnzVH/arcgis/rest/services/Master_Housing_Unit_Database/FeatureServer | arlgis
+  Arlington County Real Property Identification App | Web Mapping Application | https://arlgis.maps.arcgis.com/apps/instant/sidebar/index.html?appid=b4d9b8bd2c804c2db784bf9742f8a123 | arlgis
+  Arlington County Real Property Identification Map | Web Map |  | arlgis
+  Data Centers | Feature Service | https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/Data_Centers/FeatureServer | jkaneff_NVRC
+  data_centers_nova_snapshot_apr2026 | Feature Service | https://services4.arcgis.com/qyXbcmIW5f9UB6HS/arcgis/rest/services/data_centers_nova_snapshot_apr2026/FeatureServer | 1067545_JCH_JCHSci
+
+===== https://www.arcgis.com/sharing/rest/search?q=Stafford%20County%20VA%20parcels&num=10&f=json
+  Stafford County Atlas | Web Map |  | jamie_cvg
+  Stafford County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/stafford_county_va_parcels/FeatureServer | wharcgisdeveloper
+  Stafford County, VA Public View | Feature Service | https://services1.arcgis.com/qKiA6JuCrE2l72iL/arcgis/rest/services/51bda3408e854613a90b6c1e609ae753_public_view_1623159097980/FeatureServer | staffordgis1
+  Sea, Lake and Overland Surges from Hurricanes (SLOSH) | Group Layer |  | SkidawayGeology
+  Forest Lane data center map_WFL1 | Feature Service | https://services9.arcgis.com/3Uashgo1dIULEkdu/arcgis/rest/services/Forest_Lane_data_center_map_WFL1/FeatureServer | hurley@gwu.edu_gwu
+
+===== https://www.arcgis.com/sharing/rest/search?q=Spotsylvania%20parcels&num=10&f=json
+  Route 1 Addresses / Parcels Renamed (2022) | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/PatriotHWY_Addresses/FeatureServer | Spotsy_SiteAdmin
+  Spotsylvania County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/spotsylvania_county_va_parcels/FeatureServer | wharcgisdeveloper
+  LakeAnnaVillage | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/LakeAnnaVillage/FeatureServer | Spotsy_SiteAdmin
+  SpotsyBoundary | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/SpotsyBoundary/FeatureServer | SChritton_SpotsyGIS
+  Future Land Use 2020 - Proposed | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/FLU_Final_2020_Merged20200831/FeatureServer | Spotsy_SiteAdmin
+  Spotsylvania Subdivision | Feature Service | https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/Subdivision/FeatureServer | mhackman_UofMD
+  AddressPoints | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/AddressPoints/FeatureServer | SChritton_SpotsyGIS
+  BuildingsFootprints | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/BuildingsFootprints/FeatureServer | SChritton_SpotsyGIS
+  Spotsylvania County Atlas | Web Map |  | jamie_cvg
+  SpotsyParcels | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/SpotsyParcels/FeatureServer | SChritton_SpotsyGIS
