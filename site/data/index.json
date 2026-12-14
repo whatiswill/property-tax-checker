@@ -3155,6 +3155,140 @@
    "source": "Carroll County Auditor"
   },
   {
+   "name": "Carteret",
+   "slug": "carteret-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Atlantic",
+     "file": "atlantic.json",
+     "homes": 369
+    },
+    {
+     "name": "Atlantic Beach",
+     "file": "atlantic-beach.json",
+     "homes": 1894
+    },
+    {
+     "name": "Beaufort",
+     "file": "beaufort.json",
+     "homes": 5321
+    },
+    {
+     "name": "Bogue",
+     "file": "bogue.json",
+     "homes": 290
+    },
+    {
+     "name": "Cape Carteret",
+     "file": "cape-carteret.json",
+     "homes": 1181
+    },
+    {
+     "name": "Cedar Island",
+     "file": "cedar-island.json",
+     "homes": 201
+    },
+    {
+     "name": "Cedar Point",
+     "file": "cedar-point.json",
+     "homes": 897
+    },
+    {
+     "name": "Davis",
+     "file": "davis.json",
+     "homes": 212
+    },
+    {
+     "name": "Emerald Isle",
+     "file": "emerald-isle.json",
+     "homes": 4649
+    },
+    {
+     "name": "Gloucester",
+     "file": "gloucester.json",
+     "homes": 227
+    },
+    {
+     "name": "Harkers Island",
+     "file": "harkers-island.json",
+     "homes": 952
+    },
+    {
+     "name": "Indian Beach",
+     "file": "indian-beach.json",
+     "homes": 167
+    },
+    {
+     "name": "Marshallberg",
+     "file": "marshallberg.json",
+     "homes": 279
+    },
+    {
+     "name": "Morehead City",
+     "file": "morehead-city.json",
+     "homes": 6095
+    },
+    {
+     "name": "Newport",
+     "file": "newport.json",
+     "homes": 6534
+    },
+    {
+     "name": "Peletier",
+     "file": "peletier.json",
+     "homes": 467
+    },
+    {
+     "name": "Pine Knoll Shores",
+     "file": "pine-knoll-shores.json",
+     "homes": 1184
+    },
+    {
+     "name": "Salter Path",
+     "file": "salter-path.json",
+     "homes": 163
+    },
+    {
+     "name": "Sea Level",
+     "file": "sea-level.json",
+     "homes": 146
+    },
+    {
+     "name": "Smyrna",
+     "file": "smyrna.json",
+     "homes": 180
+    },
+    {
+     "name": "Stacy",
+     "file": "stacy.json",
+     "homes": 100
+    },
+    {
+     "name": "Stella",
+     "file": "stella.json",
+     "homes": 534
+    },
+    {
+     "name": "Swansboro",
+     "file": "swansboro.json",
+     "homes": 848
+    },
+    {
+     "name": "Williston",
+     "file": "williston.json",
+     "homes": 146
+    }
+   ],
+   "homes": 33052,
+   "with_size": 1.0,
+   "with_sale": 0.371,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Carteret County Assessor's Office"
+  },
+  {
    "name": "Carver",
    "slug": "carver",
    "state": "MN",
@@ -19122,6 +19256,80 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Monroe County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Moore",
+   "slug": "moore-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Aberdeen",
+     "file": "aberdeen.json",
+     "homes": 3474
+    },
+    {
+     "name": "Cameron",
+     "file": "cameron.json",
+     "homes": 540
+    },
+    {
+     "name": "Carthage",
+     "file": "carthage.json",
+     "homes": 2174
+    },
+    {
+     "name": "Foxfire",
+     "file": "foxfire.json",
+     "homes": 834
+    },
+    {
+     "name": "Moore County",
+     "file": "moore-county.json",
+     "homes": 9887
+    },
+    {
+     "name": "Pinebluff",
+     "file": "pinebluff.json",
+     "homes": 1215
+    },
+    {
+     "name": "Pinehurst",
+     "file": "pinehurst.json",
+     "homes": 9324
+    },
+    {
+     "name": "Robbins",
+     "file": "robbins.json",
+     "homes": 982
+    },
+    {
+     "name": "Southern Pines",
+     "file": "southern-pines.json",
+     "homes": 6803
+    },
+    {
+     "name": "Taylortown",
+     "file": "taylortown.json",
+     "homes": 466
+    },
+    {
+     "name": "Vass",
+     "file": "vass.json",
+     "homes": 1454
+    },
+    {
+     "name": "Whispering Pines",
+     "file": "whispering-pines.json",
+     "homes": 2704
+    }
+   ],
+   "homes": 39866,
+   "with_size": 1.0,
+   "with_sale": 0.421,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Moore County Assessor's Office"
   },
   {
    "name": "Muskingum",
