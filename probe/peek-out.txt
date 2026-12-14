@@ -1,24 +1,166 @@
 
-===== https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer/2/query?where=TOTLVGAREA%3E0&groupByFieldsForStatistics=CLASS&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
- status 200 application/json; charset=utf-8 972
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102719,"latestWkid":2264},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"CLASS","type":"esriFieldTypeString","alias":"CLASS","sqlType":"sqlTypeOther","length":4,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":35698,"CLASS":"RI"}},{"attributes":{"n":2720,"CLASS":"FI"}},{"attributes":{"n":1908,"CLASS":"TH"}},{"attributes":{"n":1439,"CLASS":"PI"}},{"attributes":{"n":29,"CLASS":"EX"}},{"attributes":{"n":14,"CLASS":"RV"}},{"attributes":{"n":6,"CLASS":"RA"}},{"attributes":{"n":6,"CLASS":"FV"}},{"attributes":{"n":3,"CLASS":"FA"}},{"attributes":{"n":1,"CLASS":"CI"}}]}\r\n'
-  parcel-like services: []
-  layers: []
+===== https://www.arcgis.com/sharing/rest/search?q=Johnston%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  Johnston County NC Parcels 2023 | Feature Service | https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/Johnston_County_NC_Parcels_2020/FeatureServer | Account_Archive
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  Johnston County Station Site Selection | Feature Service | https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Johnston_County_Station_Site_Selection/FeatureServer | Carson.Coggins@timmons.com_Timmons_Group
+  R2828_fgdb | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R2828_fgdb/FeatureServer | Photogrammetry.NCDOT.GOV
+  CAMPO_All_SafetyAnalysis_Layers | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/CAMPO_All_SafetyAnalysis_Layers/FeatureServer | nluftman@vhb.com_VHB
+  CAMPO Blueprint for Safety | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/CAMPO_Blueprint_for_Safety/FeatureServer | IHamilton@vhb.com_VHB
+  Communities_of_Concern | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Communities_of_Concern/FeatureServer | IHamilton@vhb.com_VHB
 
-===== https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer/2/query?where=RECENT_SALE_PRICE%3E10000&groupByFieldsForStatistics=RECENT_VALIDITY&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
- status 200 application/json; charset=utf-8 667
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102719,"latestWkid":2264},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"RECENT_VALIDITY","type":"esriFieldTypeString","alias":"RECENT_VALIDITY","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":20962,"RECENT_VALIDITY":"VS"}}]}\r\n'
-  parcel-like services: []
-  layers: []
+===== https://www.arcgis.com/sharing/rest/search?q=Harnett%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Nonprofits Servicing Domestic Violence Survivors Around Wake County, NC, USA | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Nonprofits_That_Service_DV_Survivors_Around_Wake_Coutny_WFL1/FeatureServer | jrgilmo2_NCSU
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  Nonprofits Serving Domestic Violence Survivors Around Wake County_ NC_ USA_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Nonprofits_Serving_Domestic_Violence_Survivors_Around_Wake_County__NC__USA_WFL1/FeatureServer | jrgilmo2_NCSU
+  Nonprofits That Serve Domestic Violence Survivors Around Wake County_ NC_ USA_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Nonprofits_That_Serve_Domestic_Violence_Survivors_Around_Wake_County__NC__USA_WFL1/FeatureServer | jrgilmo2_NCSU
+  CAMPO_All_SafetyAnalysis_Layers | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/CAMPO_All_SafetyAnalysis_Layers/FeatureServer | nluftman@vhb.com_VHB
+  CAMPO Blueprint for Safety | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/CAMPO_Blueprint_for_Safety/FeatureServer | IHamilton@vhb.com_VHB
+  Communities_of_Concern | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Communities_of_Concern/FeatureServer | IHamilton@vhb.com_VHB
 
-===== https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer/2/query?where=TOTLVGAREA%3E0&groupByFieldsForStatistics=CITY_CODE&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
- status 200 application/json; charset=utf-8 1117
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102719,"latestWkid":2264},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"CITY_CODE","type":"esriFieldTypeString","alias":"CITY_CODE","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":18063,"CITY_CODE":null}},{"attributes":{"n":9306,"CITY_CODE":"PH"}},{"attributes":{"n":5955,"CITY_CODE":"SP"}},{"attributes":{"n":2996,"CITY_CODE":"AB"}},{"attributes":{"n":1917,"CITY_CODE":"WP"}},{"attributes":{"n":1056,"CITY_CODE":"CG"}},{"attributes":{"n":695,"CITY_CODE":"FF"}},{"attributes":{"n":637,"CITY_CODE":"PB"}},{"attributes":{"n":433,"CITY_CODE":"VA"}},{"attributes":{"n":346,"CITY_CODE":"RB"}},{"attributes":{"n":313,"CITY_CODE":"TT"}},{"attributes":{"n":107,"CITY_CODE":"CA"}}]}\r\n'
-  parcel-like services: []
-  layers: []
+===== https://www.arcgis.com/sharing/rest/search?q=Rowan%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
 
-===== https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer/2/query?where=TOTLVGAREA%3E0&outFields=PIN%2CPROPNUM%2CPROPDIR%2CPROPST%2CCITY_CODE%2CCLASS%2CTOTAL_VAL%2CTOTLVGAREA%2CYEARBUILT%2CRECENT_SALEDT%2CRECENT_SALE_PRICE%2CRECENT_VALIDITY%2CX%2CY%2CPROPIND&resultRecordCount=2&returnGeometry=false&f=json
- status 200 application/json; charset=utf-8 2828
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102719,"latestWkid":2264},"fields":[{"name":"PIN","type":"esriFieldTypeString","alias":"PIN","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"PROPNUM","type":"esriFieldTypeString","alias":"PROPNUM","sqlType":"sqlTypeOther","length":46,"domain":null,"defaultValue":null},{"name":"PROPDIR","type":"esriFieldTypeString","alias":"PROPDIR","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"PROPST","type":"esriFieldTypeString","alias":"PROPST","sqlType":"sqlTypeOther","length":47,"domain":null,"defaultValue":null},{"name":"CITY_CODE","type":"esriFieldTypeString","alias":"CITY_CODE","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"CLASS","type":"esriFieldTypeString","alias":"CLASS","sqlType":"sqlTypeOther","length":4,"domain":null,"defaultValue":null},{"name":"TOTAL_VAL","type":"esriFieldTypeDouble","alias":"TOTAL_VAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"TOTLVGAREA","type":"esriFieldTypeDouble","alias":"TOTLVGAREA","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"YEARBUILT","type":"esriFieldTypeDouble","alias":"YEARBUILT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"RECENT_SALEDT","type":"esriFieldTypeDate","alias":"RECENT_SALEDT","sqlType":"sqlTypeOther","length":8,"domain":null,"defaultValue":null},{"name":"RECENT_SALE_PRICE","type":"esriFieldTypeDouble","alias":"RECENT_SALE_PRICE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"RECENT_VALIDITY","type":"esriFieldTypeString","alias":"RECENT_VALIDITY","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"X","type":"esriFieldTypeDouble","alias":"X","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"Y","type":"esriFieldTypeDouble","alias":"Y","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"PROPIND","type":"esriFieldTypeString","alias":"PROPIND","sqlType":"sqlTypeOther","length":5,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"PIN":"857819523244","PROPNUM":"308","PROPDIR":null,"PROPST":"MCREYNOLDS ST","CITY_CODE":"CG","CLASS":"RI","TOTAL_VAL":171040,"TOTLVGAREA":2740,"YEARBUILT":1920,"RECENT_SALEDT":1348617600000,"RECENT_SALE_PRICE":135000,"RECENT_VALIDITY":"VS","X":null,"Y":null,"PROPIND":"R"}},{"attributes":{"PIN":"857820901043","PROPNUM":"951","PROPDIR":null,"PROPST":"CURRIE ST","CITY_CODE":"CG","CLASS":"RI","TOTAL_VAL":89570,"TOTLVGAREA":1310,"YEARBUILT":1991,"RECENT_SALEDT":null,"RECENT_SALE_PRICE":null,"RECENT_VALIDITY":null,"X":null,"Y":null,"PROPIND":"R"}}]}'
-  parcel-like services: []
-  layers: []
+===== https://www.arcgis.com/sharing/rest/search?q=Craven%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+
+===== https://www.arcgis.com/sharing/rest/search?q=Wayne%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  Mine Waste_WFL1 | Feature Service | https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/Mine_Waste_WFL1/FeatureServer | Davis_lnkinder
+
+===== https://www.arcgis.com/sharing/rest/search?q=Lincoln%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  Mobile Home Parks | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/Mobile_Home_Parks/FeatureServer | lincolncountync
+  LEDA DPI Map Layers | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/LEDA_DPI_Map_Layers/FeatureServer | lincolncountync
+  Lincoln County Zoning Case Log | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/ZoningCaseLog_AllCases_Feb2018/FeatureServer | lincolncountync
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Development Data | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/Development_Data/FeatureServer | lincolncountync
+  Family Care Homes | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/Family_Care_Homes/FeatureServer | lincolncountync
+  School Boundaries and Tax Districts | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/School_Boundaries_and_Tax_Districts/FeatureServer | lincolncountync
+  County Owned Property | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/County_Owned_Property/FeatureServer | lincolncountync
+
+===== https://www.arcgis.com/sharing/rest/search?q=Rockingham%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  SSEP_NRCSmap_AGOL | Feature Service | https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/SSEP_NRCSmap_AGOL/FeatureServer | FTKaren
+  Environmental Feature Map 10_7_25_WFL1 | Feature Service | https://services.arcgis.com/mXosPCpkF9n8TYTE/arcgis/rest/services/Environmental_Feature_Map_10_7_25_WFL1/FeatureServer | zlang_dewberry
+  CR2C2 P1_1_2 Maps _temp__WFL1 | Feature Service | https://services.arcgis.com/vQ8kO5zdqETeirEL/arcgis/rest/services/CR2C2_P1_1_2_Maps__temp__WFL1/FeatureServer | xzh263@uky.edu_UKY_EDU
+
+===== https://www.arcgis.com/sharing/rest/search?q=Burke%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  Burke City Limits v2026 | Feature Service | https://services3.arcgis.com/axQ4OCSpcxALIQsV/arcgis/rest/services/Burke_City_Limits_v2026/FeatureServer | charles.myers_burkenc
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Western NC Counties that Drain to Designated Critical Habitat | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/Western_NC_Counties_that_Drain_to_Designated_Critical_Habitat_01_20_2026/FeatureServer | Atlas.NCDOT.GOV
+  WPHG Parcels | Feature Service | https://services1.arcgis.com/HFXT3ZVvUhhNGNnw/arcgis/rest/services/All_Parcels/FeatureServer | WPCOG_GIS1
+  parcel_pwa | Feature Service | https://services1.arcgis.com/HFXT3ZVvUhhNGNnw/arcgis/rest/services/parcel_pwa/FeatureServer | adminWPCOG
+  Tax Parcels | Feature Service | https://gis.burkenc.org/arcgis/rest/services/PublicAccessMain/MapServer/17 | BurkeNCGIS
+
+===== https://www.arcgis.com/sharing/rest/search?q=Cleveland%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  R2707_CPM_fgdb | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R2707_CPM_FGDB/FeatureServer | Photogrammetry.NCDOT.GOV
+  Current Conditions | Feature Service | https://services2.arcgis.com/tUcNZGjl0sYxJaxf/arcgis/rest/services/Current_Conditions/FeatureServer | efoyouz_esp_assoc
+  Gastonia Bond Prioritization Projects Map_WFL1 | Feature Service | https://services1.arcgis.com/ySdDRRYRdCC5uUJz/arcgis/rest/services/Gastonia_Bond_Prioritization_Projects_Map_WFL1/FeatureServer | CNormile_McAdams
+  NationalCityFinalEOS_WFL1 | Feature Service | https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/NationalCityFinalEOS_WFL1/FeatureServer | hgruen_UCSDOnline
+
+===== https://www.arcgis.com/sharing/rest/search?q=Caldwell%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Western NC Counties that Drain to Designated Critical Habitat | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/Western_NC_Counties_that_Drain_to_Designated_Critical_Habitat_01_20_2026/FeatureServer | Atlas.NCDOT.GOV
+  WPHG Parcels | Feature Service | https://services1.arcgis.com/HFXT3ZVvUhhNGNnw/arcgis/rest/services/All_Parcels/FeatureServer | WPCOG_GIS1
+  PropertyAcquisitionStudy_in_Hickory_Web | Feature Service | https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/PropertyAcquisitionStudy_in_Hickory_Web/FeatureServer | eddie1975
+  BHHSVP Caldwell Blowing Rock Parcels | Feature Service | https://services5.arcgis.com/qWbsNTne6eidnUv9/arcgis/rest/services/Parcels_BlowingRock/FeatureServer | Vincent_Properties0700
+  Caldwell Micro Transit Zone_WFL1 | Feature Service | https://services1.arcgis.com/HFXT3ZVvUhhNGNnw/arcgis/rest/services/Caldwell_Micro_Transit_Zone_WFL1/FeatureServer | adminWPCOG
+  ParkingDECKStudy_HillStreet | Feature Service | https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/ParkingDECKStudy_HillStreet/FeatureServer | eddie1975
+
+===== https://www.arcgis.com/sharing/rest/search?q=Wilson%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  NC County Parcels_WFL1 | Feature Service | https://services8.arcgis.com/eJ9GuQwMsO1iIOw1/arcgis/rest/services/NC_County_Parcels_WFL1/FeatureServer | UCPCOG_NCARC
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  Community Framework_WFL1 | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Community_Framework_WFL1/FeatureServer | cschneider@vhb.com_VHB
+  Future Land Use Map_WFL1 | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Future_Land_Use_Map_WFL1/FeatureServer | cschneider@vhb.com_VHB
+  Community Framework Map_WFL1 | Feature Service | https://services2.arcgis.com/EkGnQVqymucRyoIM/arcgis/rest/services/Community_Framework_Map_WFL1/FeatureServer | lvenegoni@vhb.com
+  Community Framework Map_WFL1 view | Feature Service | https://services2.arcgis.com/EkGnQVqymucRyoIM/arcgis/rest/services/Community_Framework_Map_WFL1_view/FeatureServer | lvenegoni@vhb.com
+  Existing Land Use_WFL1 | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Existing_Land_Use_WFL1/FeatureServer | cschneider@vhb.com_VHB
+
+===== https://www.arcgis.com/sharing/rest/search?q=Lee%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  Lee_County_New_School_Location_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Lee_County_New_School_Location_WFL1/FeatureServer | srmill26_NCSU
+  Lee County Safety Analysis Layers_WFL1 | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Lee_County_Safety_Analysis_Layers_WFL1/FeatureServer | nluftman@vhb.com_VHB
+  Lee County HIN_WFL1 | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Lee_County_HIN_WFL1/FeatureServer | nluftman@vhb.com_VHB
+  Lee County Schools Web Map_WFL1 | Feature Service | https://services1.arcgis.com/XuFUQlKbcaxhKrdd/arcgis/rest/services/Lee_County_Schools_Web_Map_WFL1/FeatureServer | AngelaWood5
+  JURISDICTIONS_WFL1 | Feature Service | https://services1.arcgis.com/XuFUQlKbcaxhKrdd/arcgis/rest/services/JURISDICTIONS_WFL1/FeatureServer | AngelaWood5
+  11 County GIS_WFL1 | Feature Service | https://services5.arcgis.com/y59l2kue2wCNNoZS/arcgis/rest/services/11_County_GIS_WFL1/FeatureServer | mrmahid_95
+
+===== https://www.arcgis.com/sharing/rest/search?q=Franklin%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  Delaware Area Career Center_WFL1 | Feature Service | https://services2.arcgis.com/ziXVKVy3BiopMCCU/arcgis/rest/services/Delaware_Area_Career_Center_WFL1/FeatureServer | delcoa
+  Census Database | Feature Service | https://services8.arcgis.com/ExjTxr4jfXrqykzi/arcgis/rest/services/Cultural_Fabric_Database/FeatureServer | Allison.Hockey
+  11 County GIS_WFL1 | Feature Service | https://services5.arcgis.com/y59l2kue2wCNNoZS/arcgis/rest/services/11_County_GIS_WFL1/FeatureServer | mrmahid_95
+  6 County Demography | Feature Service | https://services5.arcgis.com/y59l2kue2wCNNoZS/arcgis/rest/services/6_County_Demography/FeatureServer | mrmahid_95
+  Louisburg_Jan4_2021_WFL1 | Feature Service | https://services7.arcgis.com/aMEgp8anTOwF8p8w/arcgis/rest/services/Louisburg_Jan4_2021_WFL1/FeatureServer | UNCDMAP_Muraca
+  Census Mapper — Public | Feature Service | https://services8.arcgis.com/ExjTxr4jfXrqykzi/arcgis/rest/services/Census_Geographies_-_Public/FeatureServer | Allison.Hockey
+
+===== https://www.arcgis.com/sharing/rest/search?q=Granville%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Nonprofits Servicing Domestic Violence Survivors Around Wake County, NC, USA | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Nonprofits_That_Service_DV_Survivors_Around_Wake_Coutny_WFL1/FeatureServer | jrgilmo2_NCSU
+  Nonprofits Serving Domestic Violence Survivors Around Wake County_ NC_ USA_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Nonprofits_Serving_Domestic_Violence_Survivors_Around_Wake_County__NC__USA_WFL1/FeatureServer | jrgilmo2_NCSU
+  Nonprofits That Serve Domestic Violence Survivors Around Wake County_ NC_ USA_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Nonprofits_That_Serve_Domestic_Violence_Survivors_Around_Wake_County__NC__USA_WFL1/FeatureServer | jrgilmo2_NCSU
+  Draft Division 5 Safety Analysis_032026_WFL1 | Feature Service | https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/Draft_Division_5_Safety_Analysis_032026_WFL1/FeatureServer | cmfoster@hntb.com_HNTBCorp
+
+===== https://www.arcgis.com/sharing/rest/search?q=Stanly%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  parcel_records_base_2 | Feature Service | https://services6.arcgis.com/w1igg0Q14weqYXUh/arcgis/rest/services/parcel_records_base_2/FeatureServer | preynolds43
+  parcel_records_base | Feature Service | https://services6.arcgis.com/w1igg0Q14weqYXUh/arcgis/rest/services/parcel_records_base/FeatureServer | preynolds43
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Western NC Counties that Drain to Designated Critical Habitat | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/Western_NC_Counties_that_Drain_to_Designated_Critical_Habitat_01_20_2026/FeatureServer | Atlas.NCDOT.GOV
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  SmartGovData | Feature Service | https://services6.arcgis.com/w1igg0Q14weqYXUh/arcgis/rest/services/SmartGovData/FeatureServer | preynolds43
+  Current Development Projects | Feature Service | https://services1.arcgis.com/Npa1QfZrf1QnC64L/arcgis/rest/services/Current_Development_Projects/FeatureServer | cstiwinter@monroenc.org
+  Mine Waste_WFL1 | Feature Service | https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/Mine_Waste_WFL1/FeatureServer | Davis_lnkinder
+
+===== https://www.arcgis.com/sharing/rest/search?q=Wilkes%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  WilkesCounty_AvailableSites | Feature Service | https://services1.arcgis.com/vj28eVZMB2OMIUh5/arcgis/rest/services/WilkesCounty_AvailableSites/FeatureServer | HCCOGGIS
+  Western NC Counties that Drain to Designated Critical Habitat | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/Western_NC_Counties_that_Drain_to_Designated_Critical_Habitat_01_20_2026/FeatureServer | Atlas.NCDOT.GOV
+  BM_Parcels_Aug23 | Feature Service | https://services9.arcgis.com/w0Aghr4FUhMpT8fY/arcgis/rest/services/BM_Parcels_Sept2021/FeatureServer | radulaney
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  BM_Parcels_Aug25 | Feature Service | https://services9.arcgis.com/w0Aghr4FUhMpT8fY/arcgis/rest/services/BM_Parcels_Aug25/FeatureServer | radulaney
+  PropertyAcquisitionStudy_in_Hickory_Web | Feature Service | https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/PropertyAcquisitionStudy_in_Hickory_Web/FeatureServer | eddie1975
+  Wilkes County_WFL1 | Feature Service | https://services1.arcgis.com/KUeKSLlMUcWvuPRM/arcgis/rest/services/Wilkes_County_WFL1/FeatureServer | li.yuyan_NU
+
+===== https://www.arcgis.com/sharing/rest/search?q=Watauga%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  Watauga County Parcels | Feature Service | https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/Watauga_County_Parcels/FeatureServer | andersenlm
+  GrandfatherCorridor_Data | Feature Service | https://services1.arcgis.com/vj28eVZMB2OMIUh5/arcgis/rest/services/GrandfatherCorridor_Data/FeatureServer | HCCOGGIS
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  BlowingRockGatewayCorridor_VectorData | Feature Service | https://services1.arcgis.com/vj28eVZMB2OMIUh5/arcgis/rest/services/BlowingRockGatewayCorridor_VectorData/FeatureServer | HCCOGGIS
+  DeepGapCorridor_Data | Feature Service | https://services1.arcgis.com/vj28eVZMB2OMIUh5/arcgis/rest/services/DeepGapCorridor_Data/FeatureServer | HCCOGGIS
+  Western NC Counties that Drain to Designated Critical Habitat | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/Western_NC_Counties_that_Drain_to_Designated_Critical_Habitat_01_20_2026/FeatureServer | Atlas.NCDOT.GOV
+  BlowingRock_321_Parcels | Feature Service | https://services1.arcgis.com/vj28eVZMB2OMIUh5/arcgis/rest/services/BlowingRock_321_Parcels/FeatureServer | HCCOGGIS
+  AddressNC Points  - AddressNC | Feature Service | https://services.nconemap.gov/secure/rest/services/AddressNC/NC1Map_Addresses/MapServer/0 | ashton.bailey_nconemap
+
+===== https://www.arcgis.com/sharing/rest/search?q=Haywood%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  LOSRC Schools Latest (Public View)  | Feature Service | https://services1.arcgis.com/dUkMSguHjSnNcU9J/arcgis/rest/services/LOSRC_Schools_Latest_(Public_View)_/FeatureServer | landofsky
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Western NC Counties that Drain to Designated Critical Habitat | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/Western_NC_Counties_that_Drain_to_Designated_Critical_Habitat_01_20_2026/FeatureServer | Atlas.NCDOT.GOV
+  Haywood County NC Parcels | Feature Service | https://maps.haywoodcountync.gov/arcgis/rest/services/Land_Records/Open_Data/MapServer/3 | amartin_usnsdi
+  Parcels | Feature Service | https://maps.haywoodcountync.gov/arcgis/rest/services/Land_Records/Open_Data/MapServer/3 | joey.webb
+  Intersect_of_2_and_Haywood_County_Parcels | Feature Service | https://services1.arcgis.com/x5wCko8UnSi4h0CB/arcgis/rest/services/Intersect_of_2_and_Haywood_County_Parcels/FeatureServer | awringe@clemson.edu_Clemson
+  FBRMPO Safety Plan Mps_WFL1 | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/FBRMPO_Safety_Plan_Mps_WFL1/FeatureServer | nluftman@vhb.com_VHB
+
+===== https://www.arcgis.com/sharing/rest/search?q=Brunswick%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  Potential Wetland Restoration Sites _ Brunswick County_ NC_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Potential_Wetland_Restoration_Sites___Brunswick_County__NC_WFL1/FeatureServer | ajmart27_NCSU
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  nblanto_Project2_Layout_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/nblanto_Project2_Layout_WFL1/FeatureServer | nblanto_NCSU
+  Brunswick County Comprehensive Zoning_WFL1 | Feature Service | https://services9.arcgis.com/jljc7IvfZxFWbJrf/arcgis/rest/services/Brunswick_County_Comprehensive_Zoning_WFL1/FeatureServer | GISJess93
+  Brunswick County NC Sewer Map | Feature Service | https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Brunswick_County_NC_Sewer_Map/FeatureServer | Carson.Coggins@timmons.com_Timmons_Group
+
+===== https://www.arcgis.com/sharing/rest/search?q=Alamance%20County%20NC%20parcels%20type:%22Feature%20Service%22&num=8&f=json
+  ALAM_ETJ | Feature Service | https://maps.regisnc.org/arcgis/rest/services/sde_baselayers/ALAM_ETJ/FeatureServer | ppatterson
+  ParcelsIntxAlamanceGuilfordCountyLine | Feature Service | https://apps.alamance-nc.com/arcgis/rest/services/CountyLine/ParcelsIntxAlamanceGuilfordCountyLine/FeatureServer | ACGISAdmin
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  AlamanceParcels County Feature Service | Feature Service | https://apps.alamance-nc.com/arcgis/rest/services/Tax/AlamanceParcels/FeatureServer | ppatterson
+  NBHDReviewAndLandRates | Feature Service | https://apps.alamance-nc.com/arcgis/rest/services/Tax/NBHDReviewAndLandRates/FeatureServer | ACGISAdmin
+  ALAM_MUNICIPALITIES | Feature Service | https://maps.regisnc.org/arcgis/rest/services/sde_baselayers/ALAM_MUNICIPALITIES/FeatureServer | ppatterson
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  OrangeCountyLinePoly2022 | Feature Service | https://services5.arcgis.com/VIBXA0MYUeufZ3XC/arcgis/rest/services/OrangeCountyLinePoly2022/FeatureServer | klocklear@orangecountync.gov_orangecountync
