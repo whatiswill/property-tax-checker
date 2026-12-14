@@ -860,6 +860,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "chesterfield-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.56,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 128260,
+  "pay_year": 2026,
+  "rows": 128266,
+  "source": "Chesterfield County Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    128266
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.561,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "citrus-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1751,6 +1778,33 @@
   ],
   "with_sale": 0.642,
   "with_size": 0.984
+ },
+ "fairfax-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.11,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 281491,
+  "pay_year": 2026,
+  "rows": 281495,
+  "source": "Fairfax County Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    281495
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.114,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "fairfield-oh": {
   "carried_into": 2026,
