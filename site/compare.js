@@ -105,8 +105,14 @@ let gtagReady=false;
 function loadTag(){
   if(gtagReady||!ADS.tag||typeof document==='undefined')return;gtagReady=true;
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  /* The footer promises the address and email never go to Google. The tag's settings in Google Ads turn on automatic
+     collection of emails, phone numbers and addresses typed on the page ("enhanced conversions"), so tell the tag no:
+     ad_user_data denied stops that, while ad clicks and the purchase are still counted with Google's cookie. */
+  gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'denied',ad_personalization:'denied'});
+  /* ADS.tag is a Tag Manager container (GTM-...), so it starts the way Google's own container snippet does. */
+  dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ADS.tag;document.head.append(s);
-  gtag('js',new Date());if(ADS.id)gtag('config',ADS.id);
+  if(ADS.id){gtag('js',new Date());gtag('config',ADS.id)}
 }
 function track(kind,extra){
   if(!ADS.id||!ADS[kind]||typeof document==='undefined')return;

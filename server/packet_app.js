@@ -284,7 +284,7 @@ function renderOH(you,r,shown,c,cityName,built){
 
   $('letterA').innerHTML=`<p class="kick">Part 2</p><h2>Worksheet for form DTE 1</h2>
    <p>Get the official form, "Complaint Against the Valuation of Real Property" (DTE 1), from <a href="${o.filing}">the board's filing page</a> and answer it yourself, in your own words. This worksheet collects what the form asks for; it is not the form. Line numbers follow the state's printed form (Rev. 12/22); an online version may order them differently.</p>
-   <table><tbody>
+   <table class="kv"><tbody>
    <tr><th>Tax year</th><td>${Y}</td></tr>
    <tr><th>Lines 1 to 5: owner and contact</th><td>${f('name','Your name')} · ${f('contact','Phone or email')}. You are the owner filing for yourself, so the lines for an agent stay blank.</td></tr>
    <tr><th>Line 6: parcel and address</th><td>Parcel ${esc(you.pin)} · ${addr}</td></tr>
