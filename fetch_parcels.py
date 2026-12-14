@@ -2980,7 +2980,10 @@ STANDALONE["Moore NC"] = fetch_moore_nc
 
 
 ALAMANCE_PARCELS = "https://apps.alamance-nc.com/arcgis/rest/services/Tax/AlamanceParcels/FeatureServer/0"
-ALAMANCE_SKIP_STYLES = ("MOBILE", "MANUF", "DOUBLE", "SINGLE WIDE", "DUPLEX", "TRIPLEX", "APART", "COMMERC")
+ALAMANCE_HOME_STYLES = ("RANCH", "COLONIAL", "CONTEMPORARY", "CONVENTIONAL", "CAPE", "TOWNHOUSE", "TOWNHOME", "RESIDENTAL",
+                        "RESIDENTIAL", "MODULAR", "CONDO", "SPLIT", "BUNGALOW", "COTTAGE", "VICTORIAN", "TUDOR", "LOG",
+                        "FARMHOUSE", "A-FRAME", "A FRAME", "BI-LEVEL", "TRI-LEVEL", "SALTBOX", "TRADITIONAL", "CRAFTSMAN",
+                        "GEORGIAN", "DUTCH", "GAMBREL", "CHALET", "PATIO", "STORY", "MEDITERRANEAN", "FRENCH")
 
 
 def fetch_alamance_nc(out: Path) -> int:
@@ -2995,11 +2998,13 @@ def fetch_alamance_nc(out: Path) -> int:
     for r in table_rows(ALAMANCE_PARCELS, want, where="AHFNAR > 0", oid="OBJECTID_1", geom=True):
         seen[str(r.get("PIN") or "").strip()] += 1
         recs.append(r)
-    rows, styles = [], Counter()
+    rows, skipped = [], Counter()
     for r in recs:
         pin, style = str(r.get("PIN") or "").strip(), " ".join(str(r.get("AHDESC") or "").upper().split())
-        styles[style] += 1
-        if seen[pin] != 1 or dollars(r.get("AHFNA2")) > 0 or any(k in style for k in ALAMANCE_SKIP_STYLES):
+        if not any(k in style for k in ALAMANCE_HOME_STYLES) or "MH" in style.split():
+            skipped[style] += 1
+            continue
+        if seen[pin] != 1 or dollars(r.get("AHFNA2")) > 0:
             continue
         num = dollars(r.get("AKPST_"))
         street = " ".join(" ".join(str(r.get(k) or "") for k in ("AKPDIR", "AKPSTN", "AKPSTP", "AKPDSX")).upper().split())
@@ -3023,7 +3028,7 @@ def fetch_alamance_nc(out: Path) -> int:
     zips = zips_at([(r["LON"], r["LAT"]) for r in rows])
     for r, z in zip(rows, zips):
         r["ZIP"] = z
-    print(f"  Alamance: styles {styles.most_common(25)}; {len(rows)} homes")
+    print(f"  Alamance: skipped styles {skipped.most_common(40)}; {len(rows)} homes")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Alamance")))
 
 
