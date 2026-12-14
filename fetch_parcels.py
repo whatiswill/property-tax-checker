@@ -3068,6 +3068,7 @@ def fetch_haywood_nc(out: Path) -> int:
         if not town:
             twp = str(r.get("Township") or "")
             town = twp[8:].upper() if twp.startswith("Town of ") else ""
+        town = "MAGGIE VALLEY" if town == "MAGGIE" else town
         size, value = dollars(r.get("Heated_Area")), dollars(r.get("Mkt_Value"))
         if not int(num) or not rest or size < 300 or value <= 0 or not r.get("_pt"):
             continue
