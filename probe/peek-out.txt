@@ -1,6 +1,3 @@
 
-===== https://maps.wakegov.com/arcgis/rest/services?f=json
- status 200 application/json; charset=UTF-8 322
-  first bytes: b'{"currentVersion":11.5,"folders":["Boundaries","Electoral","EnerGov","Environmental","Geoprocessing","Imagery","Inspections","Jurisdictions","OpenSpace","Planning","Property","PublicSafety","Transportation","Utilities"],"services":[{"name":"BaseMapGreyEWakeOnly","type":"MapServer"},{"name":"BaseMap","type":"MapServer"}]}'
-  parcel-like services: []
-  layers: []
+===== https://www.tax.ny.gov/research/property/assess/sales/salesweb.htm
+ FAILED <HTTPError 404: 'Not Found'>
