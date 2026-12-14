@@ -1,24 +1,204 @@
 
-===== https://gis.pittcountync.gov/gis/rest/services/PittOpenData/CadastralPitt/MapServer/0/query?where=HeatedSqFt%3E0&groupByFieldsForStatistics=UseCode&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
- status 200 application/json; charset=UTF-8 4988
-  first bytes: b'{"displayFieldName":"","fieldAliases":{"UseCode":"UseCode","n":"n"},"fields":[{"name":"UseCode","type":"esriFieldTypeString","alias":"UseCode","length":55},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"UseCode":"01-SFR-CONST(01-SFR)","n":36740}},{"attributes":{"UseCode":"03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":9571}},{"attributes":{"UseCode":"02-MOBILE-HOME-CONST(54-MANUFHM)","n":3622}},{"attributes":{"UseCode":"01-SFR-CONST(50-RURALHMST)","n":2789}},{"attributes":{"UseCode":"03-MFR-CONST(08-DUPLEX/TRIPLEX)","n":1275}},{"attributes":{"UseCode":"01-SFR-CONST(05-PATIOHM)","n":1035}},{"attributes":{"UseCode":"07-COMM-CONST(10-COMM)","n":740}},{"attributes":{"UseCode":"01-SFR-CONST(95-SFR/MOD)","n":639}},{"attributes":{"UseCode":"03-MFR-CONST(03-GARDENAPT)","n":485}},{"attributes":{"UseCode":"04-OFF-CONST(17-OFFICE)","n":476}},{"attributes":{"UseCode":"02-MOBILE-HOME-CONST(35-MANFHMS/W)","n":462}},{"attributes":{"UseCode":"06-WHSE-CONST(49-PREFWHSE)","n":432}},{"attributes":{"UseCode":"04-OFF-CONST(71-CHURCHES)","n":350}},{"attributes":{"UseCode":"04-OFF-CONST(24-OFCCONDO)","n":280}},{"attributes":{"UseCode":"06-WHSE-CONST(48-WHSESTG)","n":237}},{"attributes":{"UseCode":"03-MFR-CONST(09-TWNHSEAPT)","n":229}},{"attributes":{"UseCode":"04-OFF-CONST(19-MEDBLDG)","n":167}},{"attributes":{"UseCode":"07-COMM-CONST(16-SHPCNSTP)","n":163}},{"attributes":{"UseCode":"03-MFR-CONST(06-HIGHRSCND)","n":155}},{"attributes":{"UseCode":"01-SFR-CONST(52-1/2-DUP)","n":152}},{"attributes":{"UseCode":"02-MOBILE-HOME-CONST(02-MANUFHMD/W)","n":150}},{"attributes":{"UseCode":"01-SFR-CONST(51-TWNHSE)","n":143}},{"attributes":{"UseCode":"01-SFR-CONST(07-SFRS/L)","n":129}},{"attributes":{"UseCode":"07-COMM-CONST(21-RESTAURANTS)","n":89}},{"attributes":{"UseCode":"04-OFF-CONST(89-OTHERMUNICP)","n":86}},{"attributes":{"UseCode":"07-COMM-CONST(11-CONVST)","n":85}},{"attributes":{"UseCode":"07-COMM-CONST(27-AUTOSALES/REP)","n":77}},{"attributes":{"UseCode":"07-COMM-CONST(22-FASTFOODS)","n":75}},{"attributes":{"UseCode":"04-OFF-CONST(31-DAYCRCNTR)","n":53}},{"attributes":{"UseCode":"06-WHSE-CONST(29-MINIWHSE)","n":52}},{"attributes":{"UseCode":"06-WHSE-CONST(40-INDUSTRIAL)","n":50}},{"attributes":{"UseCode":"07-COMM-CONST(77-CLUBS/LOUNGES)","n":46}},{"attributes":{"UseCode":"06-WHSE-CONST(47-WHSEDST)","n":45}},{"attributes":{"UseCode":"04-OFF-CONST(83-PUBLICSCHL)","n":45}},{"attributes":{"UseCode":"04-OFF-CONST(20-MEDCONDO)","n":41}},{"attributes":{"UseCode":"04-OFF-CONST(23-BANKS)","n":40}},{"attributes":{"UseCode":"07-COMM-CONST(25-COMM/SERV)","n":38}},{"attributes":{"UseCode":"04-OFF-CONST(91-UTILITIES)","n":31}},{"attributes":{"UseCode":"05-SERVICE-ST-CONST(26-SERVSTN)","n":27}},{"attributes":{"UseCode":"07-COMM-CONST(14-SPRMRKT)","n":25}},{"attributes":{"UseCode":"03-MFR-CONST(55-APRT/HOUSING)","n":24}},{"attributes":{"UseCode":"06-WHSE-CONST(41-LIGHTMFG)","n":23}},{"attributes":{"UseCode":"07-COMM-CONST(33-LOUNGE)","n":21}},{"attributes":{"UseCode":"04-OFF-CONST(86-OTHERCOUNTY)","n":21}},{"attributes":{"UseCode":"06-WHSE-CONST(12-CARWASH)","n":19}},{"attributes":{"UseCode":"07-COMM-CONST(39-HOTEL/MOTEL\\u003c3)","n":18}},{"attributes":{"UseCode":"07-COMM-CONST(74-HOMEFOR-AGED)","n":17}},{"attributes":{"UseCode":"04-OFF-CONST(87-OTHERSTATE)","n":15}},{"attributes":{"UseCode":"04-OFF-CONST(72-PVTSCH/CLG)","n":15}},{"attributes":{"UseCode":"04-OFF-CONST(84-PUBLICCLG)","n":14}},{"attributes":{"UseCode":"04-OFF-CONST(76-FUNERALMRTY)","n":11}},{"attributes":{"UseCode":"07-COMM-CONST(37-HOTEL/MOTEL\\u003e3)","n":10}},{"attributes":{"UseCode":"07-COMM-CONST(13-DEPTSTR)","n":10}},{"attributes":{"UseCode":"06-WHSE-CONST(06-FLEX WH)","n":10}},{"attributes":{"UseCode":"07-COMM-CONST(96-MINILUBE)","n":9}},{"attributes":{"UseCode":"07-COMM-CONST(97-WHSE-DISC)","n":9}},{"attributes":{"UseCode":"06-WHSE-CONST(43-LMBRSTGSHD)","n":8}},{"attributes":{"UseCode":"04-OFF-CONST(88-OTHERFED)","n":8}},{"attributes":{"UseCode":"04-OFF-CONST(78-COUNTRYCLBS)","n":7}},{"attributes":{"UseCode":"04-OFF-CONST(73-PVTHSPL)","n":5}},{"attributes":{"UseCode":"07-COMM-CONST(38-FURNST)","n":5}},{"attributes":{"UseCode":"07-COMM-CONST(32-THEATERS)","n":5}},{"attributes":{"UseCode":"07-COMM-CONST(68-FIRE-STATION)","n":4}},{"attributes":{"UseCode":"04-OFF-CONST(85-PUBLICHSPTL)","n":4}},{"attributes":{"UseCode":"07-COMM-CONST(98-VALUE-IMPR)","n":3}},{"attributes":{"UseCode":"04-OFF-CONST(79-PASSENGERTERMN)","n":2}},{"attributes":{"UseCode":"04-OFF-CONST(69-EDUCATION-MULTI)","n":2}},{"attributes":{"UseCode":"06-WHSE-CONST(42-HEAVYMFG)","n":2}},{"attributes":{"UseCode":"06-WHSE-CONST(28-PARKINGDK)","n":1}},{"attributes":{"UseCode":"06-WHSE-CONST(50-Farm Utility Bldg)","n":1}},{"attributes":{"UseCode":"07-COMM-CONST(34-BOWLALY/ARENA)","n":1}},{"attributes":{"UseCode":"07-COMM-CONST(15-SHPCNTML)","n":1}},{"attributes":{"UseCode":"04-OFF-CONST(30-LABORATORIES)","n":1}},{"attributes":{"UseCode":"03-MFR-CONST(56-STUDENTHOUSING)","n":1}}]}'
-  parcel-like services: []
-  layers: []
+===== https://www.arcgis.com/sharing/rest/search?q=Johnston%20County%20NC%20parcels&num=20&f=json
+  Johnston County NC Parcels 2023 | Feature Service | https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/Johnston_County_NC_Parcels_2020/FeatureServer | Account_Archive
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  Johnston County Station Site Selection | Feature Service | https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Johnston_County_Station_Site_Selection/FeatureServer | Carson.Coggins@timmons.com_Timmons_Group
+  R2828_fgdb | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R2828_fgdb/FeatureServer | Photogrammetry.NCDOT.GOV
+  Strategic 3-Acre Commercial Parcel-Benson's Growth Corridor | StoryMap | https://storymaps.arcgis.com/stories/f601c299d73d4da78d0aaad2351395aa | NLRGIS
+  5.87 Acres Downtown Clayton Residential Dev. Opportunity | StoryMap | https://storymaps.arcgis.com/stories/8202abfbbabc41289b8ae7d7fde0caaa | NLRGIS
+  CAMPO_All_SafetyAnalysis_Layers | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/CAMPO_All_SafetyAnalysis_Layers/FeatureServer | nluftman@vhb.com_VHB
+  CAMPO Blueprint for Safety | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/CAMPO_Blueprint_for_Safety/FeatureServer | IHamilton@vhb.com_VHB
+  Communities_of_Concern | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Communities_of_Concern/FeatureServer | IHamilton@vhb.com_VHB
+  WB_BoundariesandGen_gdb | Feature Service | https://services8.arcgis.com/c7zH8GcUwDgKkh1u/arcgis/rest/services/WB_BoundariesandGen_gdb/FeatureServer | ttownsend
 
-===== https://gis.pittcountync.gov/gis/rest/services/PittOpenData/CadastralPitt/MapServer/0/query?where=HeatedSqFt%3E0&groupByFieldsForStatistics=TypeUse&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
- status 200 application/json; charset=UTF-8 None
-  first bytes: b'{"displayFieldName":"","fieldAliases":{"TypeUse":"TypeUse","n":"n"},"fields":[{"name":"TypeUse","type":"esriFieldTypeString","alias":"TypeUse","length":70},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"TypeUse":"R9S 01-SFR-CONST(01-SFR)","n":6415}},{"attributes":{"TypeUse":"RR 01-SFR-CONST(01-SFR)","n":4921}},{"attributes":{"TypeUse":"RA20 01-SFR-CONST(01-SFR)","n":4197}},{"attributes":{"TypeUse":"R6 03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":4100}},{"attributes":{"TypeUse":"R6S 01-SFR-CONST(01-SFR)","n":3174}},{"attributes":{"TypeUse":"R10 01-SFR-CONST(01-SFR)","n":3016}},{"attributes":{"TypeUse":"OR 03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":2403}},{"attributes":{"TypeUse":"RA 01-SFR-CONST(01-SFR)","n":2348}},{"attributes":{"TypeUse":"R6 01-SFR-CONST(01-SFR)","n":1975}},{"attributes":{"TypeUse":"R6A 03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":1749}},{"attributes":{"TypeUse":"R15S 01-SFR-CONST(01-SFR)","n":1716}},{"attributes":{"TypeUse":"RA 02-MOBILE-HOME-CONST(54-MANUFHM)","n":1577}},{"attributes":{"TypeUse":"RA 01-SFR-CONST(50-RURALHMST)","n":1502}},{"attributes":{"TypeUse":"R8 01-SFR-CONST(01-SFR)","n":1424}},{"attributes":{"TypeUse":"RR 02-MOBILE-HOME-CONST(54-MANUFHM)","n":1183}},{"attributes":{"TypeUse":"AR 01-SFR-CONST(01-SFR)","n":887}},{"attributes":{"TypeUse":"R15 01-SFR-CONST(01-SFR)","n":803}},{"attributes":{"TypeUse":"R5 01-SFR-CONST(01-SFR)","n":787}},{"attributes":{"TypeUse":"R12 01-SFR-CONST(01-SFR)","n":783}},{"attributes":{"TypeUse":"RR 01-SFR-CONST(50-RURALHMST)","n":696}},{"attributes":{"TypeUse":"R40 01-SFR-CONST(01-SFR)","n":571}},{"attributes":{"TypeUse":"NR 01-SFR-CONST(01-SFR)","n":506}},{"attributes":{"TypeUse":"MR 03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":484}},{"attributes":{"TypeUse":"R9 01-SFR-CONST(01-SFR)","n":482}},{"attributes":{"TypeUse":"R6 03-MFR-CONST(08-DUPLEX/TRIPLEX)","n":452}},{"attributes":{"TypeUse":"RA20 02-MOBILE-HOME-CONST(54-MANUFHM)","n":376}},{"attributes":{"TypeUse":"R14 01-SFR-CONST(01-SFR)","n":362}},{"attributes":{"TypeUse":"R6A 01-SFR-CONST(01-SFR)","n":324}},{"attributes":{"TypeUse":"RA 01-SFR-CONST(95-SFR/MOD)","n":318}},{"attributes":{"TypeUse":"R6S 01-SFR-CONST(05-PATIOHM)","n":315}},{"attributes":{"TypeUse":"PUD 03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":304}},{"attributes":{"TypeUse":"R20 01-SFR-CONST(01-SFR)","n":279}},{"attributes":{"TypeUse":"RA20 01-SFR-CONST(50-RURALHMST)","n":274}},{"attributes":{"TypeUse":"R6 01-SFR-CONST(05-PATIOHM)","n":218}},{"attributes":{"TypeUse":"RR 01-SFR-CONST(95-SFR/MOD)","n":216}},{"attributes":{"TypeUse":"PUD 01-SFR-CONST(01-SFR)","n":197}},{"attributes":{"TypeUse":"R6 03-MFR-CONST(03-GARDENAPT)","n":195}},{"attributes":{"TypeUse":"RR 02-MOBILE-HOME-CONST(35-MANFHMS/W)","n":194}},{"attributes":{"TypeUse":"R 01-SFR-CONST(01-SFR)","n":186}},{"attributes":{"TypeUse":"RA 02-MOBILE-HOME-CONST(35-MANFHMS/W)","n":168}},{"attributes":{"TypeUse":"SFR 01-SFR-CONST(01-SFR)","n":167}},{"attributes":{"TypeUse":"R10CUD 01-SFR-CONST(01-SFR)","n":162}},{"attributes":{"TypeUse":"OR 03-MFR-CONST(06-HIGHRSCND)","n":155}},{"attributes":{"TypeUse":"PUD 01-SFR-CONST(05-PATIOHM)","n":153}},{"attributes":{"TypeUse":"OR 03-MFR-CONST(03-GARDENAPT)","n":151}},{"attributes":{"TypeUse":"R75 01-SFR-CONST(01-SFR)","n":150}},{"attributes":{"TypeUse":"R9S 01-SFR-CONST(05-PATIOHM)","n":148}},{"attributes":{"TypeUse":"R8 CUD 03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":144}},{"attributes":{"TypeUse":"R6S 03-MFR-CONST(08-DUPLEX/TRIPLEX)","n":139}},{"attributes":{"TypeUse":"OR 04-OFF-CONST(17-OFFICE)","n":139}},{"attributes":{"TypeUse":"CDF 01-SFR-CONST(01-SFR)","n":139}},{"attributes":{"TypeUse":"R9 03-MFR-CONST(08-DUPLEX/TRIPLEX)","n":121}},{"attributes":{"TypeUse":"R8 03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":115}},{"attributes":{"TypeUse":"CG 07-COMM-CONST(16-SHPCNSTP)","n":111}},{"attributes":{"TypeUse":"R9 03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":100}},{"attributes":{"TypeUse":"OR 01-SFR-CONST(51-TWNHSE)","n":96}},{"attributes":{"TypeUse":"OR 04-OFF-CONST(24-OFCCONDO)","n":96}},{"attributes":{"TypeUse":"MR 01-SFR-CONST(05-PATIOHM)","n":94}},{"attributes":{"TypeUse":"CG 07-COMM-CONST(10-COMM)","n":86}},{"attributes":{"TypeUse":"R6 03-MFR-CONST(09-TWNHSEAPT)","n":84}},{"attributes":{"TypeUse":"CBD 07-COMM-CONST(10-COMM)","n":82}},{"attributes":{"TypeUse":"R6A 01-SFR-CONST(52-1/2-DUP)","n":82}},{"attributes":{"TypeUse":"CH 06-WHSE-CONST(49-PREFWHSE)","n":78}},{"attributes":{"TypeUse":"R12.5 01-SFR-CONST(01-SFR)","n":77}},{"attributes":{"TypeUse":"RMX 01-SFR-CONST(01-SFR)","n":74}},{"attributes":{"TypeUse":"MR 03-MFR-CONST(09-TWNHSEAPT)","n":72}},{"attributes":{"TypeUse":"AR 01-SFR-CONST(50-RURALHMST)","n":70}},{"attributes":{"TypeUse":"RA20A 02-MOBILE-HOME-CONST(54-MANUFHM)","n":70}},{"attributes":{"TypeUse":"CH 07-COMM-CONST(10-COMM)","n":67}},{"attributes":{"TypeUse":"R5 03-MFR-CONST(08-DUPLEX/TRIPLEX)","n":67}},{"attributes":{"TypeUse":"CDF 03-MFR-CONST(08-DUPLEX/TRIPLEX)","n":66}},{"attributes":{"TypeUse":"RA 04-OFF-CONST(71-CHURCHES)","n":65}},{"attributes":{"TypeUse":"CDF 07-COMM-CONST(10-COMM)","n":65}},{"attributes":{"TypeUse":"R-6 SF 01-SFR-CONST(01-SFR)","n":64}},{"attributes":{"TypeUse":"RA 02-MOBILE-HOME-CONST(02-MANUFHMD/W)","n":62}},{"attributes":{"TypeUse":"R8 01-SFR-CONST(05-PATIOHM)","n":62}},{"attributes":{"TypeUse":"CG 04-OFF-CONST(24-OFCCONDO)","n":61}},{"attributes":{"TypeUse":"B1 07-COMM-CONST(10-COMM)","n":61}},{"attributes":{"TypeUse":"IU 06-WHSE-CONST(49-PREFWHSE)","n":57}},{"attributes":{"TypeUse":"R6 02-MOBILE-HOME-CONST(54-MANUFHM)","n":57}},{"attributes":{"TypeUse":"RR 03-MFR-CONST(08-DUPLEX/TRIPLEX)","n":56}},{"attributes":{"TypeUse":"RR 02-MOBILE-HOME-CONST(02-MANUFHMD/W)","n":55}},{"attributes":{"TypeUse":"CD 07-COMM-CONST(10-COMM)","n":55}},{"attributes":{"TypeUse":"RR 04-OFF-CONST(71-CHURCHES)","n":54}},{"attributes":{"TypeUse":"MO 04-OFF-CONST(19-MEDBLDG)","n":53}},{"attributes":{"TypeUse":"CDF 03-MFR-CONST(04-COND/TWN/DUP-SFR)","n":49}},{"attributes":{"TypeUse":"CD 04-OFF-CONST(17-'
-  parcel-like services: []
-  layers: []
+===== https://www.arcgis.com/sharing/rest/search?q=Catawba%20County%20NC%20parcels&num=20&f=json
+  Catawba County Line Rezoning - Layers | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/Catawba_County_Line_Rezoning/FeatureServer | lincolncountync
+  Catawba County Line Rezoning - Map | Web Map |  | lincolncountync
+  Catawba County Line Rezoning | Service Definition |  | lincolncountync
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Higher Ed Commuting Distances in Hickory NC | Web Map | None | eddie1975
+  PropertyAcquisitionStudy_in_Hickory_Web | Feature Service | https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/PropertyAcquisitionStudy_in_Hickory_Web/FeatureServer | eddie1975
+  WPHG Parcels | Feature Service | https://services1.arcgis.com/HFXT3ZVvUhhNGNnw/arcgis/rest/services/All_Parcels/FeatureServer | WPCOG_GIS1
+  PropertyAcquisitionStudy_in_Hickory_NCSSM | Feature Service | https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/PropertyAcquisitionStudy_in_Hickory_NCSSM/FeatureServer | eddie1975
+  PropertyAcquisitionStudy_in_Hickory_WebLenoirRhyneOnly | Feature Service | https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/PropertyAcquisitionStudy_in_Hickory_WebLenoirRhyneOnly/FeatureServer | eddie1975
+  WPHG Parcels | Service Definition |  | WPCOG_GIS1
+  Halifax Indigenous History | Feature Service | https://services3.arcgis.com/zStVr1xgv9Y5L83z/arcgis/rest/services/Halifax_Indigenous_History/FeatureServer | herrons_halifaxncgis
+  Catawba_Lincoln WebMap 3_WFL1 | Feature Service | https://services5.arcgis.com/gRcZqepTaRC6tVZL/arcgis/rest/services/Catawba_Lincoln_WebMap_3_WFL1/FeatureServer | ncleg.gov
+  Tree Canopy Viewer | Dashboard |  | rmurphy_belmontnc
 
-===== https://gis.pittcountync.gov/gis/rest/services/PittOpenData/CadastralPitt/MapServer/0/query?where=HeatedSqFt%3E0&groupByFieldsForStatistics=Municipality&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
- status 200 application/json; charset=UTF-8 807
-  first bytes: b'{"displayFieldName":"","fieldAliases":{"Municipality":"Municipality","n":"n"},"fields":[{"name":"Municipality","type":"esriFieldTypeString","alias":"Municipality","length":13},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"Municipality":"GREENVILLE","n":29482}},{"attributes":{"Municipality":null,"n":20626}},{"attributes":{"Municipality":"WINTERVILLE","n":4610}},{"attributes":{"Municipality":"AYDEN","n":2404}},{"attributes":{"Municipality":"FARMVILLE","n":2090}},{"attributes":{"Municipality":"GRIFTON","n":989}},{"attributes":{"Municipality":"BETHEL","n":692}},{"attributes":{"Municipality":"GRIMESLAND","n":284}},{"attributes":{"Municipality":"SIMPSON","n":207}},{"attributes":{"Municipality":"FOUNTAIN","n":204}},{"attributes":{"Municipality":"FALKLAND","n":45}}]}'
-  parcel-like services: []
-  layers: []
+===== https://www.arcgis.com/sharing/rest/search?q=Rowan%20County%20NC%20parcels&num=20&f=json
+  Zoning Information | Web Map |  | lcold_SalisburyNCGIS
+  Basic Location Information Search | Web Map |  | lcold_SalisburyNCGIS
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Tenant Occupied Property Search | Web Map | None | lcold_SalisburyNCGIS
+  Development Activity Viewer | Web Map |  | lcold_SalisburyNCGIS
+  Flood Document Mapping | Web Map | None | lcold_SalisburyNCGIS
+  Basic Location Information Search | Web Mapping Application | https://salisburyncgis.maps.arcgis.com/apps/webappviewer/index.html?id=f0b5faea41e7429495678e7672eebe68 | lcold_SalisburyNCGIS
+  Zoning Information Search | Web Mapping Application | https://salisburyncgis.maps.arcgis.com/apps/webappviewer/index.html?id=84b1c3f47b404304b38660b07c9c6a99 | lcold_SalisburyNCGIS
+  Tenant Occupied Property Search | Web Mapping Application | https://salisburyncgis.maps.arcgis.com/apps/webappviewer/index.html?id=78660cad60fd41c89d16891be01a7565 | lcold_SalisburyNCGIS
 
-===== https://gis.pittcountync.gov/gis/rest/services/PittOpenData/CadastralPitt/MapServer/0/query?where=HeatedSqFt%3E0&outFields=NCPIN%2CPhysicalAddress%2CLocationNumber%2CLocationStreet%2CMunicipality%2CUseCode%2CTypeUse%2CYearBuilt%2CHeatedSqFt%2CSalesMonthYear%2CSalesPrice%2CStampSalePrice%2CDocumentDate%2CCurTaxValue%2CNumBldgs%2CVacOrImp&resultRecordCount=3&returnGeometry=false&f=json
- status 200 application/json; charset=UTF-8 3031
-  first bytes: b'{"displayFieldName":"PARCELNUMBER","fieldAliases":{"NCPIN":"NCPIN","PhysicalAddress":"PhysicalAddress","LocationNumber":"LocationNumber","LocationStreet":"LocationStreet","Municipality":"Municipality","UseCode":"UseCode","TypeUse":"TypeUse","YearBuilt":"YearBuilt","HeatedSqFt":"HeatedSqFt","SalesMonthYear":"SalesMonthYear","SalesPrice":"SalesPrice","StampSalePrice":"StampSalePrice","DocumentDate":"DocumentDate","CurTaxValue":"CurTaxValue","NumBldgs":"NumBldgs","VacOrImp":"VacOrImp"},"fields":[{"name":"NCPIN","type":"esriFieldTypeString","alias":"NCPIN","length":16},{"name":"PhysicalAddress","type":"esriFieldTypeString","alias":"PhysicalAddress","length":75},{"name":"LocationNumber","type":"esriFieldTypeDouble","alias":"LocationNumber"},{"name":"LocationStreet","type":"esriFieldTypeString","alias":"LocationStreet","length":50},{"name":"Municipality","type":"esriFieldTypeString","alias":"Municipality","length":13},{"name":"UseCode","type":"esriFieldTypeString","alias":"UseCode","length":55},{"name":"TypeUse","type":"esriFieldTypeString","alias":"TypeUse","length":70},{"name":"YearBuilt","type":"esriFieldTypeDouble","alias":"YearBuilt"},{"name":"HeatedSqFt","type":"esriFieldTypeDouble","alias":"HeatedSqFt"},{"name":"SalesMonthYear","type":"esriFieldTypeString","alias":"SalesMonthYear","length":7},{"name":"SalesPrice","type":"esriFieldTypeDouble","alias":"SalesPrice"},{"name":"StampSalePrice","type":"esriFieldTypeDouble","alias":"StampSalePrice"},{"name":"DocumentDate","type":"esriFieldTypeDate","alias":"DocumentDate","length":8},{"name":"CurTaxValue","type":"esriFieldTypeDouble","alias":"CurTaxValue"},{"name":"NumBldgs","type":"esriFieldTypeDouble","alias":"NumBldgs"},{"name":"VacOrImp","type":"esriFieldTypeString","alias":"VacOrImp","length":1}],"features":[{"attributes":{"NCPIN":"5639933420","PhysicalAddress":"1511 SHEPPARD MILL RD","LocationNumber":1511,"LocationStreet":"SHEPPARD MILL","Municipality":null,"UseCode":"01-SFR-CONST(01-SFR)","TypeUse":"RA 01-SFR-CONST(01-SFR)","YearBuilt":1972,"HeatedSqFt":1375,"SalesMonthYear":"03/2020","SalesPrice":80000.0,"StampSalePrice":80000.0,"DocumentDate":1585198800000,"CurTaxValue":140708.0,"NumBldgs":1,"VacOrImp":"I"}},{"attributes":{"NCPIN":"4699737230","PhysicalAddress":"935 FALCON CI","LocationNumber":935,"LocationStreet":"FALCON","Municipality":null,"UseCode":"01-SFR-CONST(01-SFR)","TypeUse":"RR 01-SFR-CONST(01-SFR)","YearBuilt":1989,"HeatedSqFt":2241,"SalesMonthYear":"06/2016","SalesPrice":178000.0,"StampSalePrice":178000.0,"DocumentDate":1465275600000,"CurTaxValue":323130.0,"NumBldgs":1,"VacOrImp":"I"}},{"attributes":{"NCPIN":"4689132096","PhysicalAddress":"740 W BELVOIR RD","LocationNumber":740,"LocationStreet":"BELVOIR","Municipality":"GREENVILLE","UseCode":"01-SFR-CONST(01-SFR)","TypeUse":"R9S 01-SFR-CONST(01-SFR)","YearBuilt":1982,"HeatedSqFt":1005,"SalesMonthYear":"07/1982","SalesPrice":40000.0,"StampSalePrice":0.0,"DocumentDate":1787547600000,"CurTaxValue":108111.0,"NumBldgs":1,"VacOrImp":"I"}}],"exceededTransferLimit":true}'
-  parcel-like services: []
-  layers: []
+===== https://www.arcgis.com/sharing/rest/search?q=Randolph%20County%20NC%20parcels&num=20&f=json
+  ParcelBasemap | Map Service | https://gis.randolphcountync.gov/arcgis/rest/services/ParcelBasemap/MapServer | randcogis
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  RandolphPV_gdb | Feature Service | https://services8.arcgis.com/UUxsqsAEklljgGMe/arcgis/rest/services/RandolphPV_gdb/FeatureServer | jiali119
+  Randolph County Atlas | Web Map |  | jamie_cvg
+  Access Public GIS - Randolph County, NC | Document Link | https://gis.randolphcountync.gov/randolphjs/ | randcogis
+  CurrentParcels64Byp | Web Map | None | randcogis
+  Trinity Resource Map_WFL1 | Feature Service | https://services5.arcgis.com/Tix79LPKvtlXrKUe/arcgis/rest/services/Trinity_Resource_Map_WFL1/FeatureServer | PlannerMSI
+  Randolph_SHL_gdb | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Randolph_SHL_gdb/FeatureServer | reaustin_NCSU2
+  Access  Public GIS | Document Link | https://gis.randolphcountync.gov/randolphts/ | randcogis
+  TrinityResourceData | Feature Service | https://services.arcgis.com/aWdUyHCENLyDAyrq/arcgis/rest/services/TrinityResourceData/FeatureServer | planningCOT
+
+===== https://www.arcgis.com/sharing/rest/search?q=Davidson%20County%20NC%20parcels&num=20&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  DavidsonCountyNC_recycling_facilities | Feature Service | https://services2.arcgis.com/4Dp4hHGSSZ3xU2SR/arcgis/rest/services/DavidsonCountyNC_recycling_facilities/FeatureServer | jason.clodfelter_davidsonco
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  Davidson County, NC Parcels | Feature Service | https://webgis.co.davidson.nc.us/arcgis/rest/services/FrameworkData/FrameworkLayers/MapServer/3 | jason.clodfelter_davidsonco
+  Davidson Campus Streams | Map Package | None | abpreston_davidson
+  Urban Park Size (Southeast Blueprint Indicator) | Image Service | https://tiledimageservices.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/Urban_Park_Size_2024/ImageServer | amy_keister@fws.gov_fws
+  SSEP_NRCSmap_AGOL | Feature Service | https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/SSEP_NRCSmap_AGOL/FeatureServer | FTKaren
+  Dashboard - Large Tracts in Davidson County | Dashboard |  | jason.clodfelter_davidsonco
+  HOMES Grant Parcels | Web Experience | https://experience.arcgis.com/experience/4bf27d50b1ac4e6d984b371467f4d267 | meckgis
+  Reported Tornado Tracks by North Carolina County_ 2016–2025_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Reported_Tornado_Tracks_by_North_Carolina_County__2016–2025_WFL1/FeatureServer | qweik_NCSU
+  Lexington Commercial Lot | StoryMap | https://storymaps.arcgis.com/stories/6c90c4f7fd2740e5b40aa499944e5074 | NLRGIS
+  NC Campus Voting Access _ kgmccorm_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/NC_Campus_Voting_Access___kgmccorm_WFL1/FeatureServer | kgmccorm_NCSU
+  Large Tracts | Web Map |  | jason.clodfelter_davidsonco
+  NCDOT Passenger Rail Network_WFL1 | Feature Service | https://services1.arcgis.com/ERdCHt0sNM6dENSD/arcgis/rest/services/NCDOT_Passenger_Rail_Network_WFL1/FeatureServer | tk274227_umontana
+  TrinityResourceData | Feature Service | https://services.arcgis.com/aWdUyHCENLyDAyrq/arcgis/rest/services/TrinityResourceData/FeatureServer | planningCOT
+  2026HPBP_Plan2 | Feature Service | https://services1.arcgis.com/NP9XRUGtccDdwVYa/arcgis/rest/services/2026HPBP_Plan2/FeatureServer | gwen.ford@highpointnc.gov_HighPoint
+  CR2C2 P1_1_2 Maps _temp__WFL1 | Feature Service | https://services.arcgis.com/vQ8kO5zdqETeirEL/arcgis/rest/services/CR2C2_P1_1_2_Maps__temp__WFL1/FeatureServer | xzh263@uky.edu_UKY_EDU
+  Elk Land Use 2016 _2__WFL1 | Feature Service | https://services7.arcgis.com/ApyMmQVe17KvkmzP/arcgis/rest/services/Elk_Land_Use_2016__2__WFL1/FeatureServer | ztstewart1_wcuedu
+  CBFNC Church Map with Sections_WFL1 | Feature Service | https://services8.arcgis.com/Pqlh7EblF1iP9Uqh/arcgis/rest/services/CBFNC_Church_Map_with_Sections_WFL1/FeatureServer | bruce.myers
+  Elk Land Use 2025_WFL1 | Feature Service | https://services7.arcgis.com/ApyMmQVe17KvkmzP/arcgis/rest/services/Elk_Land_Use_2025_WFL1/FeatureServer | tjrees1_WCUEDU
+
+===== https://www.arcgis.com/sharing/rest/search?q=Harnett%20County%20NC%20parcels&num=20&f=json
+  Harnett County, NC GIS Viewer | Web Mapping Application | http://gistoolbox.harnett.org/GISViewer/ | dere3194@esri.com_PM
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Nonprofits Servicing Domestic Violence Survivors Around Wake County, NC, USA | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Nonprofits_That_Service_DV_Survivors_Around_Wake_Coutny_WFL1/FeatureServer | jrgilmo2_NCSU
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  Harnett County Parcel 1475803846 | Web Map | None | NLRGIS
+  Harnett County Parcel 1475803846_location | Web Map | None | NLRGIS
+  Harnett County Parcel 1475803846_Flood | Web Map | None | NLRGIS
+  Nonprofits Serving Domestic Violence Survivors Around Wake County_ NC_ USA_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Nonprofits_Serving_Domestic_Violence_Survivors_Around_Wake_County__NC__USA_WFL1/FeatureServer | jrgilmo2_NCSU
+  Nonprofits That Serve Domestic Violence Survivors Around Wake County_ NC_ USA_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Nonprofits_That_Serve_Domestic_Violence_Survivors_Around_Wake_County__NC__USA_WFL1/FeatureServer | jrgilmo2_NCSU
+  9_3_ChathamHarnett line PP Presentation | PDF | None | chathamplanninghub
+  9_4_ChathamHarnett County Line Rezoning | PDF | None | chathamplanninghub
+  9_2_Five Properties | PDF | None | chathamplanninghub
+  9_1_CH Line Properties | PDF | None | chathamplanninghub
+  9_6_ChathamHarnett Co Zoning | PDF | None | chathamplanninghub
+  9_5_ChathamHarnett Co Zoning | PDF | None | chathamplanninghub
+  CAMPO_All_SafetyAnalysis_Layers | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/CAMPO_All_SafetyAnalysis_Layers/FeatureServer | nluftman@vhb.com_VHB
+  9_7_Consistancy Statement | PDF | None | chathamplanninghub
+  9_8_Ordinance | PDF | None | chathamplanninghub
+  CAMPO Blueprint for Safety | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/CAMPO_Blueprint_for_Safety/FeatureServer | IHamilton@vhb.com_VHB
+  Communities_of_Concern | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/Communities_of_Concern/FeatureServer | IHamilton@vhb.com_VHB
+
+===== https://www.arcgis.com/sharing/rest/search?q=Moore%20County%20NC%20parcels&num=20&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Current Buildings on the O'Neal School Parcel in Southern Pines, NC - 2023 | Web Map |  | mmwatki3_NCSU
+  Current Buildings on the O'Neal School Parcel in Southern Pines, NC - 2023 | Web Mapping Application | https://ncsu.maps.arcgis.com/apps/instant/sidebar/index.html?appid=9a4cac77c2b04966ad482ab649990721 | mmwatki3_NCSU
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  25_5_Public Hearing Written Comments | PDF | None | chathamplanninghub
+  25_10_Maps | PDF | None | chathamplanninghub
+  25_2_1 | PDF | None | chathamplanninghub
+  25_7_Planning Board Notes | PDF | None | chathamplanninghub
+  25_8_Agenda Abstract | PDF | None | chathamplanninghub
+  25_3_2 | PDF | None | chathamplanninghub
+  25_4_3 | PDF | None | chathamplanninghub
+  25_6_List of Properties for Board Action_Discussion | PDF | None | chathamplanninghub
+  25_11_Resolution to Deny Rezonings | PDF | None | chathamplanninghub
+  25_9_Ordinance to Approve Rezonings | PDF | None | chathamplanninghub
+  MoorePublic_AGO | Feature Service | https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer | mcgis
+  Fire Service Operations_WFL1 | Feature Service | https://services7.arcgis.com/WOKJvFrknOcT2chj/arcgis/rest/services/Fire_Service_Operations_WFL1/FeatureServer | jsurratt_pinehurst
+  Carthage Pinehurst Annexation Boundary Agreement Map_WFL1 | Feature Service | https://services7.arcgis.com/WOKJvFrknOcT2chj/arcgis/rest/services/Carthage_Pinehurst_Annexation_Boundary_Agreement_Map_WFL1/FeatureServer | jsurratt_pinehurst
+  Fire Services Operations_WFL1 | Feature Service | https://services7.arcgis.com/WOKJvFrknOcT2chj/arcgis/rest/services/Fire_Services_Operations_WFL1/FeatureServer | jsurratt_pinehurst
+
+===== https://www.arcgis.com/sharing/rest/search?q=Wayne%20County%20NC%20parcels&num=20&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  FEMA Flood Property Leases - Wayne County | Web Map | None | Andrew0502
+  NC Wayne County Stoney Creek Watershed | Web Map |  | chibbard_epr
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV
+  NC Wayne Stoney Creek Watershed | Web Mapping Application | https://eprusa.maps.arcgis.com/apps/webappviewer/index.html?id=ad5737ef93a144c5a6a3a9d8240fa566 | chibbard_epr
+  Mine Waste_WFL1 | Feature Service | https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/Mine_Waste_WFL1/FeatureServer | Davis_lnkinder
+
+===== https://www.arcgis.com/sharing/rest/search?q=Nash%20County%20NC%20parcels&num=20&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  NC County Parcels_WFL1 | Feature Service | https://services8.arcgis.com/eJ9GuQwMsO1iIOw1/arcgis/rest/services/NC_County_Parcels_WFL1/FeatureServer | UCPCOG_NCARC
+  Nash Parcels in the RMMPO | Feature Service | https://services.arcgis.com/4MdqIsNzxG7xyTvf/arcgis/rest/services/Nash_Parcels_in_the_RMMPO/FeatureServer | linda.rideout_CRMNC
+  25002586A - Rocky Mount - Nash_RedevelopmentCommissionOwned_Parcels | Feature Service | https://services.arcgis.com/mmindpmdbSZXPVNc/arcgis/rest/services/Nash_RedevelopmentCommissionOwned_Parcels/FeatureServer | tpursley_colliersgis
+  25002586A - Rocky Mount - NashCounty_NC_Parcels | Feature Service | https://services.arcgis.com/mmindpmdbSZXPVNc/arcgis/rest/services/NashCounty_NC_Parcels/FeatureServer | tpursley_colliersgis
+  25002586A - Rocky Mount - Nash_Vacant_Parcels | Feature Service | https://services.arcgis.com/mmindpmdbSZXPVNc/arcgis/rest/services/Nash_Vacant_Parcels/FeatureServer | tpursley_colliersgis
+  Nash County Parcels | Shapefile | None | ncataline16
+
+===== https://www.arcgis.com/sharing/rest/search?q=Craven%20County%20NC%20parcels&num=20&f=json
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+
+===== https://www.arcgis.com/sharing/rest/search?q=Carteret%20County%20NC%20parcels&num=20&f=json
+  Carteret County  - Tax Parcel Data | Feature Service | https://services1.arcgis.com/S43FtmdNwd7ad0P0/arcgis/rest/services/Morehead_City_-_Parcel_Data/FeatureServer | annie.bunnell
+  Tax Parcel Data | Feature Service | https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Layers/Parceldata/FeatureServer | maureend
+  EI_VACANT_PARCELS_May20 | Feature Service | https://services5.arcgis.com/6D0lapFpb3MJVcok/arcgis/rest/services/EI_VACANT_PARCELS_May20/FeatureServer | gpflinn
+  EI_VACANT_PARCELS_May20 | Service Definition |  | gpflinn
+  Carteret County, N.C. Cemeteries | Web Map | None | maureend
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Parcels Carteret County, NC | Web Map |  | liaqatbaloch
+  Carteret County Government Properties | Feature Service | https://services1.arcgis.com/CsRkg76wVkJL8hZq/arcgis/rest/services/Carteret_County_Government_Properties/FeatureServer | rodney.guajardo_CC_GIS
+  parcel_boundariesAGOLcopy | Feature Service | https://services1.arcgis.com/CsRkg76wVkJL8hZq/arcgis/rest/services/parcel_boundariesAGOLcopy/FeatureServer | maureend
+  Carteret Elevations Map | Web Map |  | maureend
+  Mobile_Home_Parks | Feature Service | https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Layers/Mobile_Home_Parks/FeatureServer | maureend
+  Bathymetry points (NOAA) | Feature Service | https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Layers/NOAA_bathy_pts/FeatureServer | maureend
+  Non_Vacant | Feature Service | https://services1.arcgis.com/CsRkg76wVkJL8hZq/arcgis/rest/services/Non_Vacant/FeatureServer | rodney.guajardo_CC_GIS
+  2-foot Contours (NOAA) | Feature Service | https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Layers/NOAA_2_ftcontours/FeatureServer | maureend
+  CAMA_Mobile_Master_Carteret | Feature Service | https://services5.arcgis.com/72ZZon8FQb6nYtKt/arcgis/rest/services/CAMA_Mobile_Master_Carteret/FeatureServer | pulivarthi@devnetinc.com_devnetinc
+  BathroomClusters_Nonmunicipal_carteret | Web Map |  | jb792_dukeuniv
+  Acquired EM Mitigation Properties | Feature Service | https://services1.arcgis.com/YBWrN5qiESVpqi92/arcgis/rest/services/Historic_EM_Mitigation_Properties/FeatureServer | John.Lay_NCEM_GIS
+  Layers | Feature Service | https://services1.arcgis.com/CsRkg76wVkJL8hZq/arcgis/rest/services/Layers/FeatureServer | maureend
+  CC_Farm1stTry | Feature Service | https://services1.arcgis.com/LCWc46UbpFlCIbVN/arcgis/rest/services/CC_Farm1stTry/FeatureServer | pelkins2_GRC_NATRS
+  CFN_1 | Feature Service | https://services1.arcgis.com/LCWc46UbpFlCIbVN/arcgis/rest/services/CFN_1/FeatureServer | pelkins2_GRC_NATRS
+
+===== https://www.arcgis.com/sharing/rest/search?q=Orange%20County%20NC%20parcels&num=20&f=json
+  Orange County 2025 Zoning | Feature Service | https://services9.arcgis.com/B3YuzcpeophF9xOv/arcgis/rest/services/Orange_County_2025_Zoning/FeatureServer | tjcog.lwhitson
+  Parcels WL Lake Mann 2023 | Feature Service | https://services7.arcgis.com/LCYxjuHiZEmnYIq2/arcgis/rest/services/Parcels_WL_Lake_Mann_2023/FeatureServer | andres_lift
+  Amaral_parcels_(Orange_Co) | Feature Service | https://services5.arcgis.com/WMUE3Jo2aTu7S0LK/arcgis/rest/services/Amaral_parcels_(Orange_Co)/FeatureServer | CroatanInstitute
+  J Branch County Boundary | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/J_Branch_County_Boundary/FeatureServer | jpalmer@vhb.com_VHB
+  OC_Parcels | Feature Service | https://services2.arcgis.com/N4cKzJ9dzXmsPNRs/arcgis/rest/services/orange_county_parcels/FeatureServer | RCID_GIS
+  Orange_County_Code | Feature Service | https://services1.arcgis.com/NbEF7l0gBsrypoec/arcgis/rest/services/Orange_County_Code/FeatureServer | h.hollinger_GAI
+  Orange County North Carolina Parcels 2025 | Feature Service | https://services5.arcgis.com/VIBXA0MYUeufZ3XC/arcgis/rest/services/Orange_County_North_Carolina_Parcels_2025/FeatureServer | athompkins@orangecountync.gov_orangecountync
+  Orange County NC Parcel Data July 2016 | Layer Package | None | tdcrone
+  OBT Master Planned Area Parcels March2025 | Feature Service | https://services9.arcgis.com/Coh0NSz67sSPGxui/arcgis/rest/services/OBT_Master_Planned_Area_Parcels_March2025/FeatureServer | H.Hollinger_OBTDB
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Parcels BCC | Feature Service | https://services1.arcgis.com/0U8EQ1FrumPeIqDb/arcgis/rest/services/Parcels_BCC/FeatureServer | stephanie.ruby_ocfl
+  Parcels WL Lake Mann 2023 Owner Occupied | Feature Service | https://services7.arcgis.com/LCYxjuHiZEmnYIq2/arcgis/rest/services/Parcels_WL_Lake_Mann_2023_Owner_Occupied/FeatureServer | andres_lift
+  BSA Parcels | Feature Service | https://services6.arcgis.com/dUj2ew1ea9QOFR6u/arcgis/rest/services/BSA_Parcels/FeatureServer | wgarcgis
+  Parcel Sales | Feature Service | https://services9.arcgis.com/Coh0NSz67sSPGxui/arcgis/rest/services/Parcel_Sales/FeatureServer | H.Hollinger_OBTDB
+  Debris Sites Areas | Feature Service | https://services1.arcgis.com/0U8EQ1FrumPeIqDb/arcgis/rest/services/Debris_Sites_Areas/FeatureServer | Zheng.Song_ocfl
+  OrangeCountyLinePoly2022 | Feature Service | https://services5.arcgis.com/VIBXA0MYUeufZ3XC/arcgis/rest/services/OrangeCountyLinePoly2022/FeatureServer | klocklear@orangecountync.gov_orangecountync
+  Parcels_2023_01 | Feature Service | https://services9.arcgis.com/Coh0NSz67sSPGxui/arcgis/rest/services/Parcels_2023_01/FeatureServer | H.Hollinger_OBTDB
+  pdnoe_P2_WebMap_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/pdnoe_P2_WebMap_WFL1/FeatureServer | pdnoe_NCSU
+  OBT_MSTU_PARCELS_25 | Feature Service | https://services9.arcgis.com/Coh0NSz67sSPGxui/arcgis/rest/services/OBT_MSTU_PARCELS_25/FeatureServer | k.wirthlin_OBTDB
+  VIsion_2020_NewUnitsGT_0 | Feature Service | https://services1.arcgis.com/OIHmIXKmWvkweUZp/arcgis/rest/services/VIsion_2020_NewUnitsGT_0/FeatureServer | thomas.moore2_OCPS
+
+===== https://www.arcgis.com/sharing/rest/search?q=Chatham%20County%20NC%20parcels&num=20&f=json
+  Chatham County - Parcel Annotation | Map Service | https://gisservices.chathamcountync.gov/webapps/rest/services/ApplicationMapServices/Chatham_ParcelAnnotation/MapServer | Chatham01
+  Chatham County - Parcel Polygons | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/Cadastral/Chatham_WebsiteParcels/MapServer | Chatham01
+  Chatham County - Voluntary Ag Parcels | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/AssessmentInformation/Chatham_VoluntaryAgParcels/MapServer | Chatham01
+  Chatham County - Parcel Lines | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/Cadastral/Chatham_ParcelLines/MapServer | Chatham01
+  Chatham County - Tax Parcel Neighborhoods | Map Service | http://gisservices.chathamcountync.gov/opendataagol/rest/services/AssessmentInformation/Chatham_TaxParcelNeighborhoods/MapServer | Chatham01
+  Chatham County - Chatham County Properties | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/ReferenceData/Chatham_ChathamCountyProperties/MapServer | Chatham01
+  Chatham County - Chicken Houses | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/ReferenceData/Chatham_ChickenHouses/MapServer | Chatham01
+  Chatham County - Subdivisions | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/Cadastral/Chatham_Subdivisions/MapServer | Chatham01
+  Chatham County - Parline Easements | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/Cadastral/Chatham_ParlineEasements/MapServer | Chatham01
+  Chatham County - Flood Hazard Areas | Map Service | https://gisservices.chathamcountync.gov/webapps/rest/services/ApplicationMapServices/Chatham_FloodHazardAreas/MapServer | Chatham01
+  Chatham County - Severed Mineral Rights | Map Service | https://gisservices.chathamcountync.gov/webapps/rest/services/ApplicationMapServices/Chatham_SeveredMineralRights/MapServer | Chatham01
+  Chatham County - Election Geocodes | Map Service | https://gisservices.chathamcountync.gov/projects/rest/services/Elections/ElectionGeocode/MapServer | Chatham01
+  Chatham County - County Boundaries | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/AdministrativeArea/Chatham_CountyBoundaries/MapServer | Chatham01
+  Dedicated Dataset - Land Reference | Map Service | https://gisservices.chathamcountync.gov/webapps/rest/services/DedicatedDatasets/LandReference/MapServer | Chatham01
+  Chatham County - Parcel Lines | Layer Package |  | Survey_Engineer_Consulting
+  Chatham County - Property Easements | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/Cadastral/Chatham_PropertyEasements/MapServer | Chatham01
+  Nursing Home Parcels | Feature Service | https://services3.arcgis.com/YgrExeJfxG5F4At7/arcgis/rest/services/Chatham_NursingHomeParcels/FeatureServer | Chatham01
+  Chatham County - Goldston Gulf Sanitary District | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/AdministrativeArea/Chatham_GoldstonGulfSanitaryDistrict/MapServer | Chatham01
+  Apartment Parcels | Feature Service | https://services3.arcgis.com/YgrExeJfxG5F4At7/arcgis/rest/services/Chatham_ApartmentParcels/FeatureServer | Chatham01
+  Chatham County - Fire Tax Districts | Map Service | https://gisservices.chathamcountync.gov/opendataagol/rest/services/AssessmentInformation/Chatham_FireTaxDistricts/MapServer | Chatham01
+
+===== https://gis.gastongov.com/publicgis/rest/services/PublicGIS/Parcels/FeatureServer/0
+ FAILED URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
