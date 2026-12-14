@@ -4088,6 +4088,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "pitt-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.6,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 50471,
+  "pay_year": 2026,
+  "rows": 50522,
+  "source": "Pitt County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    50522
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.601,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "plymouth-ma": {
   "filled": {
    "ANUMBER": 1.0,
