@@ -843,8 +843,12 @@ async function submit(e){
   }
   await choose(m);
 }
+/* iPhone Safari can keep its keyboard up after blur() (it covered the result). A field made read-only for a moment
+   always lets the keyboard go, so do that, and blur whatever still has focus. */
+function hideKeyboard(){const a=$('addr');a.setAttribute('readonly','');a.blur();
+  const f=document.activeElement;if(f&&f!==document.body&&f.blur)f.blur();setTimeout(()=>a.removeAttribute('readonly'),300)}
 async function choose(m,quiet){
-  picked=m;matches=[];showSug('');$('addr').value=nice(m.addr);$('addr').blur();$('err').textContent='';
+  picked=m;matches=[];showSug('');$('addr').value=nice(m.addr);hideKeyboard();$('err').textContent='';
   busy(true);
   try{
     const homes=await loadCityFile(m.path);
@@ -852,7 +856,7 @@ async function choose(m,quiet){
     if(!you){notFound();return}
     const r=compare(you,homes);
     if(!r){$('result').style.display='none';$('err').textContent='There are not enough similar homes near this one to compare fairly. This happens with unusual or very new homes.';return}
-    render(you,r,m);
+    render(you,r,m);hideKeyboard();
     history.replaceState(null,'','#home='+m.path.replace(/\.json$/,'')+'/'+slug(m.addr));
     if(!quiet)$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   }catch{
