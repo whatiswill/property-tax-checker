@@ -1,1 +1,8 @@
-https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Address_Points/FeatureServer/0/query?where=1%3D1&outFields=PARCEL_PIN,STREET_NUM,STREET_NAME,CITY,ZIP,ADDRESS_TYPE,POINT_TYPE,ADDRESS_STATUS,UNIT_NUMBER&resultRecordCount=4&returnGeometry=true&outSR=4326&f=json
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/0
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/2
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/3
+http://gis.henrico.us/arcgis/rest/services/OpenData/MapServer/35
+https://www.arcgis.com/sharing/rest/search?q=Prince%20William%20County%20CAMA&num=10&f=json
+https://www.arcgis.com/sharing/rest/search?q=Arlington%20County%20real%20estate%20assessment&num=10&f=json
+https://www.arcgis.com/sharing/rest/search?q=Stafford%20County%20VA%20parcels&num=10&f=json
+https://www.arcgis.com/sharing/rest/search?q=Spotsylvania%20parcels&num=10&f=json
