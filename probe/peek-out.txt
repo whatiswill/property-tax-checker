@@ -1,57 +1,54 @@
 
-===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/0
- name: Apartment | max rows per page: 2000
-  fields: objectid | ApartmentName | ApartmentWebsite | shape | shape_Length | shape_Area
- rows: 134
-  columns: objectid | ApartmentName | ApartmentWebsite | shape | shape_Length | shape_Area
-  row: {"objectid": 1, "ApartmentName": "(hidden)", "ApartmentWebsite": "http://www.landingsatmarkhamsgrant.com/", "shape": null, "shape_Length": 7325.446392626697, "shape_Area": 951114.1364980391}
-  row: {"objectid": 2, "ApartmentName": "(hidden)", "ApartmentWebsite": "http://www.cccapts.com/", "shape": null, "shape_Length": 3477.167058866157, "shape_Area": 580715.1719148883}
+===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/1
+ name: County Land | max rows per page: 2000
+  fields: OBJECTID | GLOBALID | GPIN | owner_cur | Account | OWN_CODE | SHAPE | SHAPE_Length | SHAPE_Area
+ rows: 908
+  columns: OBJECTID | GLOBALID | GPIN | owner_cur | Account | OWN_CODE | SHAPE | SHAPE_Length | SHAPE_Area
+  row: {"OBJECTID": 815, "GLOBALID": "{FE3155EF-5B67-41A4-B5F6-C05220D9AE29}", "GPIN": "7202-11-2739", "owner_cur": "(hidden)", "Account": "107290", "OWN_CODE": "(hidden)", "SHAPE": null, "SHAPE_Length": 768.3272252444846, "SHAPE_Area": 28114.952788193346}
+  row: {"OBJECTID": 916, "GLOBALID": "{3FE29BEF-16CD-4596-A79F-78364DD073A1}", "GPIN": "7201-38-1158", "owner_cur": "(hidden)", "Account": "107288", "OWN_CODE": "(hidden)", "SHAPE": null, "SHAPE_Length": 626.3592435245475, "SHAPE_Area": 21160.049966549363}
 
-===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/2
- name: Federal Land | max rows per page: 2000
+===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/4
+ name: Parcel CAMA Public | max rows per page: 2000
+  fields: OBJECTID | GPIN | TaxMapNumber | LotNumber | ParcelType | DataSource | ParcelRecordationStatus | Acreage | StreetNumber | StreetName | StreetType | UnitNumber | City | ZipCode | GSIN | SubdivisionName | SubdivisionLandbay | SubdivisionPhase | SubdivisionSection | SubdivisionBlock | DeedInstrument | DeedBook | DeedPage | RecordedDate | LastEditDate | Shape | GlobalID | CAMA_MAPBLOLOT | CAMA_OWNER_CUR | CAMA_ADDRESS2 | CAMA_ADDRESS3 | CAMA_UNIT | CAMA_CITY | CAMA_STATE | CAMA_ZIPCODE | CAMA_BOOK | CAMA_PAGE | CAMA_CONVEYANCE | CAMA_GPIN | CAMA_DeedAcre | CAMA_TaxAcreage1 | CAMA_TaxAcreage2 | CAMA_USECODE | CAMA_USECODE2 | CAMA_SQFTABV | CAMA_SQFTABV2 | CAMA_Account | CAMA_Account2 | Shape_Length | Shape_Area
+ rows: 158482
+  columns: OBJECTID | GPIN | TaxMapNumber | LotNumber | ParcelType | DataSource | ParcelRecordationStatus | Acreage | StreetNumber | StreetName | StreetType | UnitNumber | City | ZipCode | GSIN | SubdivisionName | SubdivisionLandbay | SubdivisionPhase | SubdivisionSection | SubdivisionBlock | DeedInstrument | DeedBook | DeedPage | RecordedDate | LastEditDate | Shape | GlobalID | CAMA_MAPBLOLOT | CAMA_OWNER_CUR | CAMA_ADDRESS2 | CAMA_ADDRESS3 | CAMA_UNIT | CAMA_CITY | CAMA_STATE | CAMA_ZIPCODE | CAMA_BOOK | CAMA_PAGE | CAMA_CONVEYANCE | CAMA_GPIN | CAMA_DeedAcre | CAMA_TaxAcreage1 | CAMA_TaxAcreage2 | CAMA_USECODE | CAMA_USECODE2 | CAMA_SQFTABV | CAMA_SQFTABV2 | CAMA_Account | CAMA_Account2 | Shape_Length | Shape_Area
+  row: {"OBJECTID": 693, "GPIN": "7202-85-9380", "TaxMapNumber": "170-01-000-0002A", "LotNumber": "0002A", "ParcelType": 1, "DataSource": 3200, "ParcelRecordationStatus": "Active", "Acreage": 3.63, "StreetNumber": 999, "StreetName": "(hidden)", "StreetType": "DR", "UnitNumber": null, "City": "HAYMARKET", "ZipCode": "20169", "GSIN": null, "SubdivisionName": "(hidden)", "SubdivisionLandbay": "(hidden)", "SubdivisionPhase": "(hidden)", "SubdivisionSection": "(hidden)", "SubdivisionBlock": "(hidden)", "DeedInstrument": "200606160091450", "DeedBook": null, "DeedPage": null, "RecordedDate": 690681600000, "LastEditDate": 1564617600000, "Shape": null, "GlobalID": "{84F09D82-B0D0-4643-879B-E89DB3D0A455}", "CAMA_MAPBLOLOT": "7202-85-9380", "CAMA_OWNER_CUR": "(hidden)", "CAMA_ADDRESS2": "42020 VILLAGE PLAZA CENTER  # 120-5", "CAMA_ADDRESS3": "ALDIE, VA", "CAMA_UNIT": "", "CAMA_CITY": "ALDIE", "CAMA_STATE": "VA", "CAMA_ZIPCODE": "20105", "CAMA_BOOK": "", "CAMA_PAGE": "", "CAMA_CONVEYANCE": "200606160091450", "CAMA_GPIN": "7202-85-9380", "CAMA_DeedAcre": 3.63, "CAMA_TaxAcreage1": 3.63, "CAMA_TaxAcreage2": null, "CAMA_USECODE": "971", "CAMA_USECODE2": null, "CAMA_SQFTABV": 0, "CAMA_SQFTABV2": null, "CAMA_Account": "089357", "CAMA_Account2": null, "Shape_Length": 1883.7160163074893, "Shape_Area": 131786.0071466276}
+  row: {"OBJECTID": 694, "GPIN": "7202-95-0436", "TaxMapNumber": "166-01-000-0001A", "LotNumber": "0001A", "ParcelType": 1, "DataSource": 3200, "ParcelRecordationStatus": "Active", "Acreage": 10.44, "StreetNumber": 1051, "StreetName": "(hidden)", "StreetType": "DR", "UnitNumber": null, "City": "HAYMARKET", "ZipCode": "20169", "GSIN": null, "SubdivisionName": "(hidden)", "SubdivisionLandbay": "(hidden)", "SubdivisionPhase": "(hidden)", "SubdivisionSection": "(hidden)", "SubdivisionBlock": "(hidden)", "DeedInstrument": "200606160091450", "DeedBook": null, "DeedPage": null, "RecordedDate": 690681600000, "LastEditDate": 1564617600000, "Shape": null, "GlobalID": "{7AA61596-F632-4D4A-9F33-57C4DA5FF867}", "CAMA_MAPBLOLOT": "7202-95-0436", "CAMA_OWNER_CUR": "(hidden)", "CAMA_ADDRESS2": "PO BOX 552", "CAMA_ADDRESS3": "ALDIE, VA", "CAMA_UNIT": "", "CAMA_CITY": "ALDIE", "CAMA_STATE": "VA", "CAMA_ZIPCODE": "20105", "CAMA_BOOK": "", "CAMA_PAGE": "", "CAMA_CONVEYANCE": "200606160091450", "CAMA_GPIN": "7202-95-0436", "CAMA_DeedAcre": 10.44, "CAMA_TaxAcreage1": 10.44, "CAMA_TaxAcreage2": null, "CAMA_USECODE": "971", "CAMA_USECODE2": null, "CAMA_SQFTABV": 0, "CAMA_SQFTABV2": null, "CAMA_Account": "089356", "CAMA_Account2": null, "Shape_Length": 2654.5627504339022, "Shape_Area": 369849.1879177376}
+
+===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/5
+ name: State Land | max rows per page: 2000
   fields: OBJECTID | GPIN | owner_cur | Account | SHAPE | SHAPE_Length | SHAPE_Area
- rows: 212
+ rows: 197
   columns: OBJECTID | GPIN | owner_cur | Account | SHAPE | SHAPE_Length | SHAPE_Area
-  row: {"OBJECTID": 2841, "GPIN": "7599-61-8928", "owner_cur": "(hidden)", "Account": "090832", "SHAPE": null, "SHAPE_Length": 1409.3300482720933, "SHAPE_Area": 54563.39515932014}
-  row: {"OBJECTID": 2842, "GPIN": "7599-70-2290", "owner_cur": "(hidden)", "Account": "090833", "SHAPE": null, "SHAPE_Length": 2468.2028065258223, "SHAPE_Area": 265268.84975476476}
+  row: {"OBJECTID": 983, "GPIN": "7100-55-2807", "owner_cur": "(hidden)", "Account": "205036", "SHAPE": null, "SHAPE_Length": 3912.127448140116, "SHAPE_Area": 441306.2054875638}
+  row: {"OBJECTID": 1504, "GPIN": "7100-67-8375", "owner_cur": "(hidden)", "Account": "078422", "SHAPE": null, "SHAPE_Length": 13716.432331698352, "SHAPE_Area": 8370234.266440299}
 
-===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/3
- name: Managed BOCS Parcels | max rows per page: 2000
-  fields: objectid | GPIN | SHAPE | StreetNumber | StreetName | StreetType | CITY | ZipCode | OWNER_CUR | OWN_ADD2 | OWN_ADD3 | OWN_CITY | OWN_ST | OWN_ZIP | DeedAcreage | USECODE | SHAPE_Length | SHAPE_Area
- rows: 507
-  columns: objectid | GPIN | SHAPE | StreetNumber | StreetName | StreetType | CITY | ZipCode | OWNER_CUR | OWN_ADD2 | OWN_ADD3 | OWN_CITY | OWN_ST | OWN_ZIP | DeedAcreage | USECODE | SHAPE_Length | SHAPE_Area
-  row: {"objectid": 1, "GPIN": "7199-67-7216", "SHAPE": null, "StreetNumber": 4519, "StreetName": "(hidden)", "StreetType": "DR", "CITY": "HAYMARKET", "ZipCode": "20169", "OWNER_CUR": "(hidden)", "OWN_ADD2": "(hidden)", "OWN_ADD3": "(hidden)", "OWN_CITY": "(hidden)", "OWN_ST": "(hidden)", "OWN_ZIP": "(hidden)", "DeedAcreage": 1.3532, "USECODE": "971", "SHAPE_Length": 967.7449551104147, "SHAPE_Area": 58757.91433115191}
-  row: {"objectid": 2, "GPIN": "7897-53-5599", "SHAPE": null, "StreetNumber": 7415, "StreetName": "(hidden)", "StreetType": "DR", "CITY": "MANASSAS", "ZipCode": "20111", "OWNER_CUR": "(hidden)", "OWN_ADD2": "(hidden)", "OWN_ADD3": "(hidden)", "OWN_CITY": "(hidden)", "OWN_ST": "(hidden)", "OWN_ZIP": "(hidden)", "DeedAcreage": 0.5225, "USECODE": "971", "SHAPE_Length": 1011.1229987422938, "SHAPE_Area": 22341.011177452237}
+===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/6
+ name: School Land | max rows per page: 2000
+  fields: OBJECTID | GPIN | owner_cur | Account | OWN_CODE | SHAPE | SHAPE_Length | SHAPE_Area
+ rows: 114
+  columns: OBJECTID | GPIN | owner_cur | Account | OWN_CODE | SHAPE | SHAPE_Length | SHAPE_Area
+  row: {"OBJECTID": 8406, "GPIN": "7297-95-0903", "owner_cur": "(hidden)", "Account": "236861", "OWN_CODE": "(hidden)", "SHAPE": null, "SHAPE_Length": 3513.6911191933523, "SHAPE_Area": 652022.6510741946}
+  row: {"OBJECTID": 11176, "GPIN": "7497-81-8893", "owner_cur": "(hidden)", "Account": "206237", "OWN_CODE": "(hidden)", "SHAPE": null, "SHAPE_Length": 3271.0823785508637, "SHAPE_Area": 466203.6664073708}
 
-===== http://gis.henrico.us/arcgis/rest/services/OpenData/MapServer/35
- FAILED URLError(gaierror(-2, 'Name or service not known'))
+===== https://services1.arcgis.com/JrtUzVcH8S2wnzVH/arcgis/rest/services/REA_Property_Polygons/FeatureServer/0
+ name: REA Property Polygons | max rows per page: 2000
+  fields: OBJECTID | EVENT_ID | RPCMSTR | GeoSyncDate | Shape__Area | Shape__Length
+ rows: 38706
+  columns: OBJECTID | EVENT_ID | RPCMSTR | GeoSyncDate | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "EVENT_ID": 2000006, "RPCMSTR": "03001009", "GeoSyncDate": 1796907747533, "Shape__Area": 30023.8203125, "Shape__Length": 1033.6434354879336}
+  row: {"OBJECTID": 2, "EVENT_ID": 2000008, "RPCMSTR": "03001010", "GeoSyncDate": 1796907747533, "Shape__Area": 34828.921875, "Shape__Length": 888.9766013033013}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Prince%20William%20County%20CAMA&num=10&f=json
-  Smart Growth Map for Prince William County_WFL1 | Feature Service | https://services1.arcgis.com/F0vhUq4tw1G4PoRg/arcgis/rest/services/Smart_Growth_Map_for_Prince_William_County_WFL1/FeatureServer | vicflo2024dpw
+===== https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/SpotsyParcels/FeatureServer/0
+ name: DBO.TaxParcels | max rows per page: 2000
+  fields: OBJECTID | CAMA_Pin | MAP_Pin | MAP | MAP_Insert | MAPInsert | SECTION | BLOCK | LOT | SUBLOT | Parcel | GPIN | NEIGHBORHOOD | SUBDIVISION_Name | SUBDIVISION_Type | COMMENTS | EDITOR | DATE_MODIFY | CentralVirginiaBattlefieldTrust | CivilWarPreservationTrustLands | CountyPark | FedLand | NPSLand | PDRLand | StatePark | TNCLand | LASTEDITOR | LASTUPDATE | CREATEDBY | CREATEDDATE | GlobalID | Shape__Area | Shape__Length
+ rows: 70181
+  columns: OBJECTID | CAMA_Pin | MAP_Pin | MAP | MAP_Insert | MAPInsert | SECTION | BLOCK | LOT | SUBLOT | Parcel | GPIN | NEIGHBORHOOD | SUBDIVISION_Name | SUBDIVISION_Type | COMMENTS | EDITOR | DATE_MODIFY | CentralVirginiaBattlefieldTrust | CivilWarPreservationTrustLands | CountyPark | FedLand | NPSLand | PDRLand | StatePark | TNCLand | LASTEDITOR | LASTUPDATE | CREATEDBY | CREATEDDATE | GlobalID | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "CAMA_Pin": "10- 1 -  -A", "MAP_Pin": "10-1-A", "MAP": "10", "MAP_Insert": "-", "MAPInsert": "10-", "SECTION": "1", "BLOCK": "-", "LOT": "-", "SUBLOT": "(hidden)", "Parcel": "10-1--A", "GPIN": "7279-37-0544", "NEIGHBORHOOD": "2537", "SUBDIVISION_Name": "(hidden)", "SUBDIVISION_Type": "(hidden)", "COMMENTS": null, "EDITOR": "GISADMIN", "DATE_MODIFY": 1579918763000, "CentralVirginiaBattlefieldTrust": null, "CivilWarPreservationTrustLands": null, "CountyPark": null, "FedLand": "Yes", "NPSLand": "Yes", "PDRLand": null, "StatePark": null, "TNCLand": null, "LASTEDITOR": "SChritton_SpotsyGIS", "LASTUPDATE": 1793888366195, "CREATEDBY": "SChritton_SpotsyGIS", "CREATEDDATE": 1793888366195, "GlobalID": "493157f3-115b-484c-ac18-4dadc88c566b", "Shape__Area": 84041.2109375, "Shape__Length": 1275.091550336712}
+  row: {"OBJECTID": 2, "CAMA_Pin": "10- 1 -  -B", "MAP_Pin": "10-1-B", "MAP": "10", "MAP_Insert": "-", "MAPInsert": "10-", "SECTION": "1", "BLOCK": "-", "LOT": "-", "SUBLOT": "(hidden)", "Parcel": "10-1--B", "GPIN": "7279-37-2540", "NEIGHBORHOOD": "2537", "SUBDIVISION_Name": "(hidden)", "SUBDIVISION_Type": "(hidden)", "COMMENTS": null, "EDITOR": "GISADMIN", "DATE_MODIFY": 1579918763000, "CentralVirginiaBattlefieldTrust": null, "CivilWarPreservationTrustLands": null, "CountyPark": null, "FedLand": "Yes", "NPSLand": "Yes", "PDRLand": null, "StatePark": null, "TNCLand": null, "LASTEDITOR": "SChritton_SpotsyGIS", "LASTUPDATE": 1793888366195, "CREATEDBY": "SChritton_SpotsyGIS", "CREATEDDATE": 1793888366195, "GlobalID": "61bfa498-b4f2-426a-826f-603f20add6b6", "Shape__Area": 41611.7734375, "Shape__Length": 895.8767146891267}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Arlington%20County%20real%20estate%20assessment&num=10&f=json
-  REA Property Polygons | Feature Service | https://services1.arcgis.com/JrtUzVcH8S2wnzVH/arcgis/rest/services/REA_Property_Polygons/FeatureServer | arlgis
-  Master Housing Unit Database (MHUD) | Feature Service | https://services1.arcgis.com/JrtUzVcH8S2wnzVH/arcgis/rest/services/Master_Housing_Unit_Database/FeatureServer | arlgis
-  Arlington County Real Property Identification App | Web Mapping Application | https://arlgis.maps.arcgis.com/apps/instant/sidebar/index.html?appid=b4d9b8bd2c804c2db784bf9742f8a123 | arlgis
-  Arlington County Real Property Identification Map | Web Map |  | arlgis
-  Data Centers | Feature Service | https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/Data_Centers/FeatureServer | jkaneff_NVRC
-  data_centers_nova_snapshot_apr2026 | Feature Service | https://services4.arcgis.com/qyXbcmIW5f9UB6HS/arcgis/rest/services/data_centers_nova_snapshot_apr2026/FeatureServer | 1067545_JCH_JCHSci
-
-===== https://www.arcgis.com/sharing/rest/search?q=Stafford%20County%20VA%20parcels&num=10&f=json
-  Stafford County Atlas | Web Map |  | jamie_cvg
-  Stafford County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/stafford_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Stafford County, VA Public View | Feature Service | https://services1.arcgis.com/qKiA6JuCrE2l72iL/arcgis/rest/services/51bda3408e854613a90b6c1e609ae753_public_view_1623159097980/FeatureServer | staffordgis1
-  Sea, Lake and Overland Surges from Hurricanes (SLOSH) | Group Layer |  | SkidawayGeology
-  Forest Lane data center map_WFL1 | Feature Service | https://services9.arcgis.com/3Uashgo1dIULEkdu/arcgis/rest/services/Forest_Lane_data_center_map_WFL1/FeatureServer | hurley@gwu.edu_gwu
-
-===== https://www.arcgis.com/sharing/rest/search?q=Spotsylvania%20parcels&num=10&f=json
-  Route 1 Addresses / Parcels Renamed (2022) | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/PatriotHWY_Addresses/FeatureServer | Spotsy_SiteAdmin
-  Spotsylvania County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/spotsylvania_county_va_parcels/FeatureServer | wharcgisdeveloper
-  LakeAnnaVillage | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/LakeAnnaVillage/FeatureServer | Spotsy_SiteAdmin
-  SpotsyBoundary | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/SpotsyBoundary/FeatureServer | SChritton_SpotsyGIS
-  Future Land Use 2020 - Proposed | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/FLU_Final_2020_Merged20200831/FeatureServer | Spotsy_SiteAdmin
-  Spotsylvania Subdivision | Feature Service | https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/Subdivision/FeatureServer | mhackman_UofMD
-  AddressPoints | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/AddressPoints/FeatureServer | SChritton_SpotsyGIS
-  BuildingsFootprints | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/BuildingsFootprints/FeatureServer | SChritton_SpotsyGIS
-  Spotsylvania County Atlas | Web Map |  | jamie_cvg
-  SpotsyParcels | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/SpotsyParcels/FeatureServer | SChritton_SpotsyGIS
+===== https://services1.arcgis.com/qKiA6JuCrE2l72iL/arcgis/rest/services/51bda3408e854613a90b6c1e609ae753_public_view_1623159097980/FeatureServer/0
+ name: UrbanEvents | max rows per page: 2000
+  fields: GlobalID | CustomID | Households | HouseholdsAfter | HouseholdsTarget | Jobs | JobsAfter | JobsTarget | Population | PopulationAfter | PopulationTarget | Address | ContextWebsceneItemId | Description | EndDate | EventName | EventType | PlanningMethod | Featured | Locked | OwnerName | Status | StartDate | Thumbnail | WebpageUrl | PublicFeedbackEnabled | PublicFeedbackEndDate | OBJECTID | Shape__Area | Shape__Length | CreationDate | Creator | EditDate | Editor | MetricsDashboardCharts
+ rows: 0
+  columns: GlobalID | CustomID | Households | HouseholdsAfter | HouseholdsTarget | Jobs | JobsAfter | JobsTarget | Population | PopulationAfter | PopulationTarget | Address | ContextWebsceneItemId | Description | EndDate | EventName | EventType | PlanningMethod | Featured | Locked | OwnerName | Status | StartDate | Thumbnail | WebpageUrl | PublicFeedbackEnabled | PublicFeedbackEndDate | OBJECTID | Shape__Area | Shape__Length | CreationDate | Creator | EditDate | Editor | MetricsDashboardCharts
