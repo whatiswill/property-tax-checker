@@ -709,6 +709,7 @@ IN_COUNTIES = ("ADAMS ALLEN BARTHOLOMEW BENTON BLACKFORD BOONE BROWN CARROLL CAS
                "NEWTON NOBLE OHIO ORANGE OWEN PARKE PERRY PIKE PORTER POSEY PULASKI PUTNAM RANDOLPH RIPLEY RUSH ST-JOSEPH "
                "SCOTT SHELBY SPENCER STARKE STEUBEN SULLIVAN SWITZERLAND TIPPECANOE TIPTON UNION VANDERBURGH VERMILLION VIGO "
                "WABASH WARREN WARRICK WASHINGTON WAYNE WELLS WHITE WHITLEY").split()
+SLOW_HOSTS = {"IN": 8}   # seconds between downloads (in.gov refuses rapid requests)
 RATIO_FILES["IN"] = [f"https://www.in.gov/dlgf/files/{y + 1}-reports/{y}-ratio-studies/{c}-{y}-RATIO-STUDY.pdf"
                      for y in (2025, 2026) for c in IN_COUNTIES]
 
@@ -1096,8 +1097,18 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
             name = Path(urllib.parse.urlparse(url).path).name
             dest = work / f"{i:03d}-{slug(name)[:60]}{Path(name).suffix.lower()}"
             try:
-                with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=900) as r, open(dest, "wb") as fh:
-                    shutil.copyfileobj(r, fh, 1 << 20)
+                for attempt in range(4):   # some state sites refuse connections when hit quickly: pace and retry
+                    try:
+                        if st in SLOW_HOSTS:
+                            time.sleep(SLOW_HOSTS[st])
+                        with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=900) as r, \
+                                open(dest, "wb") as fh:
+                            shutil.copyfileobj(r, fh, 1 << 20)
+                        break
+                    except urllib.error.URLError as e:
+                        if isinstance(e, urllib.error.HTTPError) or attempt == 3:
+                            raise
+                        time.sleep(60 * (attempt + 1))
                 keep_file(f"{st} {kind} {name}", url, dest, dest.stat().st_size)
             except Exception as e:  # noqa: BLE001
                 print(f"  {name}: FAILED {type(e).__name__} {str(e)[:150]}")
