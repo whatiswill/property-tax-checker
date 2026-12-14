@@ -53,6 +53,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "alamance-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.49,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 57086,
+  "pay_year": 2026,
+  "rows": 57154,
+  "source": "Alamance County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    57154
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.488,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "anoka": {
   "filled": {
    "ANUMBER": 0.91,
@@ -2480,6 +2507,33 @@
   ],
   "value_year": 2026,
   "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "haywood-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.46,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 23918,
+  "pay_year": 2026,
+  "rows": 23934,
+  "source": "Haywood County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    23934
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.462,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
