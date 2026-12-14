@@ -2930,6 +2930,55 @@ def fetch_carteret_nc(out: Path) -> int:
 STANDALONE["Carteret NC"] = fetch_carteret_nc
 
 
+MOORE_PARCELS = "https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer/2"
+MOORE_TOWNS = {"PH": "Pinehurst", "SP": "Southern Pines", "AB": "Aberdeen", "WP": "Whispering Pines", "CG": "Carthage",
+               "FF": "Foxfire", "PB": "Pinebluff", "VA": "Vass", "RB": "Robbins", "TT": "Taylortown", "CA": "Cameron"}
+
+
+def fetch_moore_nc(out: Path) -> int:
+    """Moore County's public parcel layer (MoorePublic_AGO Parcels): total value, living area, year built, class,
+    town code, most recent sale with its validity (VS = valid), site address. No site ZIP, so homes are placed in
+    Census ZIP areas. Owner and mailing fields are never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    want = ["PIN", "PROPNUM", "PROPDIR", "PROPST", "CITY_CODE", "CLASS", "TOTAL_VAL", "TOTLVGAREA", "YEARBUILT",
+            "RECENT_SALEDT", "RECENT_SALE_PRICE", "RECENT_VALIDITY"]
+    seen, recs = Counter(), []
+    for r in table_rows(MOORE_PARCELS, want, where="TOTLVGAREA > 0", oid="OBJECTID", geom=True):
+        seen[str(r.get("PIN") or "").strip()] += 1
+        recs.append(r)
+    rows = []
+    for r in recs:
+        pin, cls = str(r.get("PIN") or "").strip(), str(r.get("CLASS") or "").strip().upper()
+        if cls not in ("RI", "TH", "FI") or seen[pin] != 1:
+            continue
+        num = re.sub(r"\D", "", str(r.get("PROPNUM") or ""))
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("PROPDIR", "PROPST")).upper().split())
+        size, value = dollars(r.get("TOTLVGAREA")), dollars(r.get("TOTAL_VAL"))
+        if not num or not int(num) or not street or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        when = None
+        if isinstance(r.get("RECENT_SALEDT"), (int, float)) and r["RECENT_SALEDT"] > 0:
+            when = datetime.fromtimestamp(int(r["RECENT_SALEDT"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("RECENT_SALE_PRICE"))
+        sold = price >= 10000 and when and str(r.get("RECENT_VALIDITY") or "").strip().upper() == "VS"
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(int(num)), "ST_NAME": street,
+                     "CTU_NAME": MOORE_TOWNS.get(str(r.get("CITY_CODE") or "").strip().upper(), ""), "ZIP": "",
+                     "CO_NAME": "Moore", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(r.get("YEARBUILT")) or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": "condo" if cls == "TH" else "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    zips = zips_at([(r["LON"], r["LAT"]) for r in rows])
+    for r, z in zip(rows, zips):
+        r["ZIP"] = z
+    print(f"  Moore: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Moore")))
+
+
+STANDALONE["Moore NC"] = fetch_moore_nc
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
