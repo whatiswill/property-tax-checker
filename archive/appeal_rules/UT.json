@@ -60,5 +60,68 @@
    "source": "https://tax.utah.gov/commission-office/appeals/locally-assessed",
    "checked": "2026-12-12"
   }
+ },
+ {
+  "jurisdiction": "Salt Lake County (Board of Equalization)",
+  "level": "county",
+  "steps": [
+   {
+    "name": "Appeal to the Salt Lake County Board of Equalization",
+    "deadline": {
+     "value": "45 days after the notice is mailed or September 15, whichever is later (next business day if a holiday); 2026 appeals accepted from August 1, 2026",
+     "source": "https://slco.org/tax-administration/how-to-file-an-appeal/appeal-timeline",
+     "checked": "2026-12-13"
+    },
+    "how_to_file": {
+     "value": "Online; by email to propertytaxappeals@saltlakecounty.gov; by mail to Office of the Salt Lake County Auditor / Property Tax Division, 2001 South State Street, Suite N3-300, PO Box 144575, Salt Lake City, UT 84114-4575; or in person at the same office",
+     "source": "https://saltlakecounty.gov/property-tax/property-tax-appeals/how-do-i-submit-an-appeal",
+     "checked": "2026-12-13"
+    },
+    "form": {
+     "value": "Property Tax Appeal Form; Owner Authorization if the appellant is not the owner",
+     "source": "https://saltlakecounty.gov/property-tax/property-tax-appeals/how-do-i-submit-an-appeal",
+     "checked": "2026-12-13"
+    },
+    "fee": {
+     "value": "not published",
+     "checked": "2026-12-13"
+    }
+   },
+   {
+    "name": "Appeal the county decision to the Utah State Tax Commission",
+    "deadline": {
+     "value": "Within 30 days of receiving the county decision",
+     "source": "https://slco.org/tax-administration/how-to-file-an-appeal/appeal-timeline",
+     "checked": "2026-12-13"
+    },
+    "how_to_file": {
+     "value": "not published",
+     "checked": "2026-12-13"
+    },
+    "form": {
+     "value": "not published",
+     "checked": "2026-12-13"
+    },
+    "fee": {
+     "value": "not published",
+     "checked": "2026-12-13"
+    }
+   }
+  ],
+  "representation": {
+   "value": "Owner Authorization form required if the appellant differs from the owner",
+   "source": "https://saltlakecounty.gov/property-tax/property-tax-appeals/how-do-i-submit-an-appeal",
+   "checked": "2026-12-13"
+  },
+  "notice_mailing": {
+   "value": "Notice of Valuation and Tax Change received in late July",
+   "source": "https://slco.org/tax-administration/how-to-file-an-appeal/appeal-timeline",
+   "checked": "2026-12-13"
+  },
+  "contact": {
+   "value": "385-468-7200; propertytaxappeals@saltlakecounty.gov; 2001 South State Street, Ste N3-300, Salt Lake City, Utah 84190",
+   "source": "https://saltlakecounty.gov/property-tax/property-tax-appeals/how-do-i-submit-an-appeal",
+   "checked": "2026-12-13"
+  }
  }
 ]
