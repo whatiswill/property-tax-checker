@@ -2456,6 +2456,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "henderson-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.53,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 41591,
+  "pay_year": 2026,
+  "rows": 41600,
+  "source": "Henderson County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    41600
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.531,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "hendry-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3804,6 +3831,33 @@
   "value_year": 2026,
   "with_sale": 0.067,
   "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
+ "onslow-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.65,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 69186,
+  "pay_year": 2026,
+  "rows": 69213,
+  "source": "Onslow County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    69213
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.654,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "orange-fl": {
