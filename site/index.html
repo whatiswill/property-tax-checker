@@ -593,12 +593,11 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 
 <section class="band tint" id="next"><div class="wrap narrow">
     <h2>What to do if yours looks high</h2>
-    <p class="fine" id="stepsNote">Minnesota's steps. Check your address to see your state's.</p>
+    <p class="fine" id="stepsNote">Check your address above for your state's exact steps and deadlines.</p>
     <ol class="steps" id="steps">
-      <li><b>Watch for your 2027 valuation notice in March.</b> It sets taxes paid in 2028.</li>
-      <li id="review"><b>Ask your assessor for a free review.</b> Bring the similar homes above.</li>
-      <li><b>Still too high?</b> Local board of appeal (or open book) in April or May, then the county board in June.</li>
-      <li><b>Taxes you pay in 2027</b> can only change through Minnesota Tax Court, by April 30, 2027.</li>
+      <li><b>Check your home's record first.</b> Look it up on your assessor's website and check the size, bedrooms and baths.</li>
+      <li><b>Ask for a free review.</b> Bring the similar homes from your result.</li>
+      <li><b>Still too high?</b> Appeal to your local review board by the deadline on your notice.</li>
     </ol>
 </div></section>
 
@@ -766,10 +765,16 @@ function setReminder(state){
   $('pTag').textContent=r.tag;$('pPrice').hidden=!r.price;$('pLetters').textContent=r.letters;$('pHead').textContent=r.head;$('pNote').textContent=r.note;
   if(r.teaser){$('teaserTxt').innerHTML=r.teaser;$('teaserBtn').textContent=r.btn}
 }
-let mnSteps=null;
+/* Minnesota's steps, used for Minnesota homes. Before any address is checked the page shows general steps. */
+const mnSteps=`
+      <li><b>Watch for your 2027 valuation notice in March.</b> It sets taxes paid in 2028.</li>
+      <li id="review"><b>Ask your assessor for a free review.</b> Bring the similar homes above.</li>
+      <li><b>Still too high?</b> Local board of appeal (or open book) in April or May, then the county board in June.</li>
+      <li><b>Taxes you pay in 2027</b> can only change through Minnesota Tax Court, by April 30, 2027.</li>
+    `;
 function setSteps(countySlug,town,path){
   town=String(town||'').replace(/\s*\(\d{5}\)$/,'');/* "Boston (02128)" -> "Boston" */
-  const st=$('steps');if(mnSteps===null)mnSteps=st.innerHTML;
+  const st=$('steps');
   const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
   const nw=NEW_STATES[state],cn=c?c.name:'';
   st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
@@ -1169,7 +1174,7 @@ if(LAND.get('st')==='ct'){
   setReminder('CT');
 }
 {const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`For ${nm} homeowners`}
-loadIndex().then(()=>{const want=({ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>c.state===want);if(c)setSteps(c.slug);return fromHash()});
+loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()});
 }
 </script>
 </body>
