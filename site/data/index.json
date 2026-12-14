@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13",
+ "built": "2026-12-14",
  "fields": [
   "pin",
   "addr",
@@ -6284,6 +6284,135 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2027,
    "source": "Cook County Assessor's Office"
+  },
+  {
+   "name": "Cumberland",
+   "slug": "cumberland-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Cumberland County",
+     "file": "cumberland-county.json",
+     "homes": 7545
+    },
+    {
+     "name": "Eastover",
+     "file": "eastover.json",
+     "homes": 2270
+    },
+    {
+     "name": "Falcon",
+     "file": "falcon.json",
+     "homes": 166
+    },
+    {
+     "name": "Fayetteville (28301)",
+     "file": "fayetteville-28301.json",
+     "homes": 4720
+    },
+    {
+     "name": "Fayetteville (28303)",
+     "file": "fayetteville-28303.json",
+     "homes": 9606
+    },
+    {
+     "name": "Fayetteville (28304)",
+     "file": "fayetteville-28304.json",
+     "homes": 12522
+    },
+    {
+     "name": "Fayetteville (28305)",
+     "file": "fayetteville-28305.json",
+     "homes": 2341
+    },
+    {
+     "name": "Fayetteville (28306)",
+     "file": "fayetteville-28306.json",
+     "homes": 7958
+    },
+    {
+     "name": "Fayetteville (28310)",
+     "file": "fayetteville-28310.json",
+     "homes": 17
+    },
+    {
+     "name": "Fayetteville (28311)",
+     "file": "fayetteville-28311.json",
+     "homes": 10817
+    },
+    {
+     "name": "Fayetteville (28312)",
+     "file": "fayetteville-28312.json",
+     "homes": 2952
+    },
+    {
+     "name": "Fayetteville (28314)",
+     "file": "fayetteville-28314.json",
+     "homes": 16226
+    },
+    {
+     "name": "Fayetteville (28348)",
+     "file": "fayetteville-28348.json",
+     "homes": 215
+    },
+    {
+     "name": "Fayetteville (28356)",
+     "file": "fayetteville-28356.json",
+     "homes": 337
+    },
+    {
+     "name": "Fayetteville (28390)",
+     "file": "fayetteville-28390.json",
+     "homes": 16
+    },
+    {
+     "name": "Fayetteville (28391)",
+     "file": "fayetteville-28391.json",
+     "homes": 11
+    },
+    {
+     "name": "Fayetteville (28395)",
+     "file": "fayetteville-28395.json",
+     "homes": 10
+    },
+    {
+     "name": "Godwin",
+     "file": "godwin.json",
+     "homes": 179
+    },
+    {
+     "name": "Hope Mills",
+     "file": "hope-mills.json",
+     "homes": 13397
+    },
+    {
+     "name": "Linden",
+     "file": "linden.json",
+     "homes": 181
+    },
+    {
+     "name": "Spring Lake",
+     "file": "spring-lake.json",
+     "homes": 1913
+    },
+    {
+     "name": "Stedman",
+     "file": "stedman.json",
+     "homes": 1175
+    },
+    {
+     "name": "Wade",
+     "file": "wade.json",
+     "homes": 404
+    }
+   ],
+   "homes": 94979,
+   "with_size": 1.0,
+   "with_sale": 0.445,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Cumberland County Assessor's Office"
   },
   {
    "name": "Cuyahoga",
@@ -14574,6 +14703,55 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Indian River County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Iredell",
+   "slug": "iredell-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Davidson",
+     "file": "davidson.json",
+     "homes": 350
+    },
+    {
+     "name": "Harmony",
+     "file": "harmony.json",
+     "homes": 636
+    },
+    {
+     "name": "Iredell County",
+     "file": "iredell-county.json",
+     "homes": 10968
+    },
+    {
+     "name": "Love Valley",
+     "file": "love-valley.json",
+     "homes": 301
+    },
+    {
+     "name": "Mooresville",
+     "file": "mooresville.json",
+     "homes": 26539
+    },
+    {
+     "name": "Statesville",
+     "file": "statesville.json",
+     "homes": 17733
+    },
+    {
+     "name": "Troutman",
+     "file": "troutman.json",
+     "homes": 7658
+    }
+   ],
+   "homes": 64191,
+   "with_size": 1.0,
+   "with_sale": 0.74,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Iredell County Assessor's Office"
   },
   {
    "name": "Isanti",
