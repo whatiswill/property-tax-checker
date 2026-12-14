@@ -111,7 +111,7 @@ def test_connecticut_is_checker_only_and_asks_for_the_new_value_in_revalued_town
 def test_new_states_are_checker_only_with_their_own_steps():
     compare = (SITE / "compare.js").read_text()
     page = (SITE / "index.html").read_text()
-    assert "!['IL','TX','FL'].includes(state)" in compare  # no packet in Illinois, Texas or Florida
+    assert "!['IL','TX','FL','NC'].includes(state)" in compare  # no packet in Illinois, Texas, Florida or North Carolina
     for name in ("ilSteps", "txSteps", "flSteps"):
         assert f"const {name}=" in page
     for key in ("IL:{", "TX:{", "FL:{"):

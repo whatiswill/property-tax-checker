@@ -2404,6 +2404,190 @@ def fetch_lake_il(out: Path) -> int:
 STANDALONE["Lake IL"] = fetch_lake_il
 
 
+MECK_ZIPS = "https://meckgis.mecklenburgcountync.gov/server/rest/services/ParcelsZoningZipcode/FeatureServer/0"
+MECK_CAMA = "https://meckgis.mecklenburgcountync.gov/server/rest/services/CamaDataTables/FeatureServer"
+
+
+def fetch_mecklenburg_nc(out: Path) -> int:
+    """Mecklenburg County's public CAMA tables (meckgis CamaDataTables): tb_allparceldata gives each parcel's tax year,
+    land use, market value, heated area, location, latitude/longitude and last sale; tb_allbuildings gives year built.
+    Owner and billing fields are never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    builds: dict[str, list] = {}
+    for r in table_rows(MECK_CAMA + "/1", ["parcelid", "yearbuilt", "buildingtype", "finishedarea"], oid="objectid"):
+        pid = str(r.get("parcelid") or "").strip()
+        if pid and dollars(r.get("finishedarea")) > 0:
+            builds.setdefault(pid, []).append(r)
+    print(f"  Mecklenburg: {len(builds)} parcels with a building")
+    zips: dict[str, tuple] = {}  # the CAMA table's zipcode is the owner's billing ZIP; this layer has the parcel's own
+    for r in table_rows(MECK_ZIPS, ["pid", "zip", "po_name"], oid="objectid"):
+        z = str(r.get("zip") or "").strip()[:5]
+        if r.get("pid") and re.fullmatch(r"\d{5}", z):
+            zips[str(r["pid"]).strip()] = (z, " ".join(str(r.get("po_name") or "").split()).title())
+    print(f"  Mecklenburg: {len(zips)} parcels with a ZIP")
+    want = ["parcelid", "yearid", "landusecode", "gis1", "gis2", "totalmarketvalue", "num_heatedarea", "location_address",
+            "streetnumber", "locationcity", "landuse_description", "saleprice", "saledate", "salesvalidity"]
+    rows, uses, valid, years = [], Counter(), Counter(), Counter()
+    for r in table_rows(MECK_CAMA + "/3", want, oid="objectid"):
+        use = " ".join(str(r.get("landuse_description") or "").upper().split())
+        uses[use] += 1
+        if "COMMON" in use or not re.match(r"(SINGLE FAMILY RESIDENTIAL|RURAL HOMESITE|RESIDENTIAL AFFORDABLE|TOWN ?HOUSE|"
+                                           r"MULTI FAMILY TOWNHOUSE|CONDOMINIUM)", use):
+            continue  # land use names, not codes: the R1xx codes also cover some schools, churches and common areas
+        pid = str(r.get("parcelid") or "").strip()
+        b = builds.get(pid) or []
+        if len(b) != 1:
+            continue
+        try:
+            lon, lat = float(r.get("gis1")), float(r.get("gis2"))
+        except (TypeError, ValueError):
+            continue
+        if not (33 < lat < 37 and -82 < lon < -79):
+            continue
+        city = " ".join(str(r.get("locationcity") or "").split())
+        full = " ".join(str(r.get("location_address") or "").upper().split())
+        full = re.sub(rf"\s+{re.escape(city.upper())}\s+NC$" if city else r"\s+NC$", "", full)
+        zp, po = zips.get(pid, ("", ""))
+        if city.upper() in ("", "UNINC"):  # unincorporated: the post office name, e.g. Charlotte or Huntersville
+            city = po
+        m = re.match(r"(\d+)\s+(.+)$", full)
+        if not m:
+            continue
+        kind = "condo" if "CONDO" in use or "TOWN" in use or "CONDO" in str(b[0].get("buildingtype") or "").upper() else "single family"
+        yr = int(r.get("yearid") or 0)
+        years[yr] += 1
+        v = str(r.get("salesvalidity") or "").strip().upper()
+        valid[v] += 1
+        price, when = dollars(r.get("saleprice")), None
+        if r.get("saledate"):
+            when = datetime.fromtimestamp(int(r["saledate"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        # Blank validity = a qualified sale: 18k blank R100 sales since 2025 ran at a 0.78 value/price ratio, the coded ones are exclusions.
+        sale_ok = v == "" and price >= 10000 and when
+        rows.append({"COUNTY_PIN": pid, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                     "CTU_NAME": city.title(), "ZIP": zp, "CO_NAME": "Mecklenburg",
+                     "EMV_TOTAL": dollars(r.get("totalmarketvalue")), "TOTAL_TAX": 0,
+                     "FIN_SQ_FT": dollars(r.get("num_heatedarea")) or dollars(b[0].get("finishedarea")),
+                     "YEAR_BUILT": dollars(b[0].get("yearbuilt")), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
+                     "SALE_DATE": when if sale_ok else None, "SALE_VALUE": price if sale_ok else None,
+                     "LON": round(lon, 6), "LAT": round(lat, 6), "VALUE_YEAR": yr})
+    rows = [r for r in rows if r["EMV_TOTAL"] > 0 and r["FIN_SQ_FT"] > 0]
+    print(f"  Mecklenburg: land uses {uses.most_common(15)}; sale validity {valid.most_common(10)}; "
+          f"tax years {years.most_common(3)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Mecklenburg")))
+
+
+STANDALONE["Mecklenburg NC"] = fetch_mecklenburg_nc
+
+
+NC1MAP = "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0"
+
+
+def nc1map_points(county: str) -> dict:
+    """The state's NC OneMap parcel points for one county: parcel number -> ((lon, lat), structure year).
+    The state layer has values but no home sizes, so it only places homes and dates them; sizes come from the county."""
+    pts = {}
+    for r in table_rows(NC1MAP, ["parno", "structyear"], where=f"cntyname='{county}'", oid="objectid", geom=True):
+        if r.get("parno") and r.get("_pt"):
+            pts[str(r["parno"]).strip()] = (r["_pt"], int(r.get("structyear") or 0))
+    print(f"  {county}: {len(pts)} state parcel points")
+    return pts
+
+
+DURHAM_DB = "https://dconc.gov/Tax-Administration1/Documents/{year}_real_property_db_with_bill_amount.csv"
+
+
+def fetch_durham_nc(out: Path) -> int:
+    """Durham County's real property database CSV (dconc.gov Real Property Database page): value, heated area,
+    last sale, bill amount, site address; owner and mailing columns are never kept. Map points and year built come
+    from the state's NC OneMap parcel layer (parno = PIN). The file has no sale-qualification code, so a sale counts
+    only when its price is between half and twice the current value (drops gifts, foreclosures and bulk deeds)."""
+    import csv
+    import io
+    from collections import Counter
+    from datetime import date
+    pts = nc1map_points("Durham")
+    text = None
+    for year in (date.today().year + 1, date.today().year, date.today().year - 1):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(DURHAM_DB.format(year=year), headers=UA), timeout=900) as r:
+                text, vy = r.read().decode("utf-8-sig", "replace"), year
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"  Durham {year}: {e}")
+    if not text:
+        return 0
+    rows, classes, missing = [], Counter(), 0
+    for r in csv.DictReader(io.StringIO(text)):
+        g = lambda k: "" if str(r.get(k) or "").strip().upper() == "NULL" else str(r.get(k) or "").strip()
+        cls = " ".join(g("LAND_CLASS").upper().split())
+        classes[cls] += 1
+        if not cls.startswith("RES") or re.search(r"VAC|2-FAM|3-FAM|4-FAM|MULTI|DUPLEX|MOBILE|MANUF|COMMON|\bMH\b", cls):
+            continue
+        size, value = dollars(g("HEATED_AREA")), dollars(g("TOTAL_PROP_VALUE"))
+        if size < 300 or value <= 0 or dollars(g("Number_of_Buildings")) != 1:
+            continue
+        m = re.match(r"(\d+)\s+(.+)$", " ".join(g("LOCATION_ADDR").upper().split()))
+        p = pts.get(g("PIN"))
+        if not m or not int(m.group(1)) or not p:
+            missing += not p
+            continue
+        price, when = dollars(g("PKG_SALE_PRICE")), g("PKG_SALE_DATE").replace("/", "-")[:10]
+        sold = price >= 10000 and re.fullmatch(r"\d{4}-\d\d-\d\d", when) and value / 2 <= price <= value * 2
+        kind = "condo" if re.search(r"CONDO|TOWN", cls) else "single family"
+        rows.append({"COUNTY_PIN": g("PIN"), "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                     "CTU_NAME": g("PHYADDR_CITY").title(), "ZIP": g("PHYADDR_ZIP")[:5], "CO_NAME": "Durham",
+                     "EMV_TOTAL": value, "TOTAL_TAX": dollars(g("ORIGINAL_BILL_AMOUNT")), "FIN_SQ_FT": size,
+                     "YEAR_BUILT": p[1] or None, "USECLASS1": "Residential", "DWELL_TYPE": kind,
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": p[0][0], "LAT": p[0][1], "VALUE_YEAR": int(g("YEAR") or vy)})
+    print(f"  Durham: land classes {classes.most_common(25)}; {missing} homes without a state map point; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Durham")))
+
+
+STANDALONE["Durham NC"] = fetch_durham_nc
+
+
+WAKE_PARCELS = "https://maps.wakegov.com/arcgis/rest/services/Property/Parcels/MapServer/0"
+
+
+def fetch_wake_nc(out: Path) -> int:
+    """Wake County's public parcel layer (maps.wakegov.com; maps.wake.gov and services.wake.gov time out from GitHub):
+    assessed value, heated area, year built, last sale, site address, city and ZIP per parcel. Owner fields are never
+    requested. No sale-qualification code, so a sale counts only between half and twice the current value."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    want = ["PIN_NUM", "TOTAL_VALUE_ASSD", "HEATEDAREA", "YEAR_BUILT", "TOTSALPRICE", "SALE_DATE", "SITE_ADDRESS",
+            "CITY_DECODE", "ZIPNUM", "TYPE_USE_DECODE", "DESIGN_STYLE_DECODE", "UNITS", "TOTSTRUCTS"]
+    rows, styles = [], Counter()
+    for r in table_rows(WAKE_PARCELS, want, where="HEATEDAREA > 0", oid="OBJECTID", geom=True):
+        if str(r.get("TYPE_USE_DECODE") or "").strip().upper() != "SINGLFAM" or int(r.get("TOTSTRUCTS") or 0) > 1 \
+                or float(r.get("UNITS") or 0) > 1:
+            continue
+        style = str(r.get("DESIGN_STYLE_DECODE") or "").strip()
+        styles[style] += 1
+        size, value = dollars(r.get("HEATEDAREA")), dollars(r.get("TOTAL_VALUE_ASSD"))
+        m = re.match(r"(\d+)\s+(.+)$", " ".join(str(r.get("SITE_ADDRESS") or "").upper().split()))
+        if not m or not int(m.group(1)) or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        price, when = dollars(r.get("TOTSALPRICE")), None
+        if r.get("SALE_DATE"):
+            when = datetime.fromtimestamp(int(r["SALE_DATE"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        sold = price >= 10000 and when and value / 2 <= price <= value * 2
+        rows.append({"COUNTY_PIN": str(r.get("PIN_NUM") or "").strip(), "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                     "CTU_NAME": " ".join(str(r.get("CITY_DECODE") or "").split()).title(),
+                     "ZIP": str(r.get("ZIPNUM") or "").strip()[:5], "CO_NAME": "Wake", "EMV_TOTAL": value, "TOTAL_TAX": 0,
+                     "FIN_SQ_FT": size, "YEAR_BUILT": r.get("YEAR_BUILT"), "USECLASS1": "Residential",
+                     "DWELL_TYPE": "condo" if re.search(r"CONDO|TOWN", style.upper()) else "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    print(f"  Wake: styles {styles.most_common(15)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Wake")))
+
+
+STANDALONE["Wake NC"] = fetch_wake_nc
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
@@ -2458,7 +2642,7 @@ def split_big_cities(rows: list[dict], limit: int = 40000) -> list[dict]:
     from collections import Counter
     n = Counter(r["CTU_NAME"] for r in rows)
     for r in rows:
-        if n[r["CTU_NAME"]] > limit and r.get("ZIP"):
+        if n[r["CTU_NAME"]] > limit and r.get("ZIP") and r["ZIP"] != "00000":
             r["CTU_NAME"] = f"{r['CTU_NAME']} ({r['ZIP']})"
     return rows
 
