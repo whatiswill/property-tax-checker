@@ -53,6 +53,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "alamance-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.48,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 47774,
+  "pay_year": 2026,
+  "rows": 47828,
+  "source": "Alamance County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    47828
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.478,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "anoka": {
   "filled": {
    "ANUMBER": 0.91,
@@ -830,6 +857,33 @@
   ],
   "value_year": 2026,
   "with_sale": 0.115,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "chesterfield-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.56,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 128260,
+  "pay_year": 2026,
+  "rows": 128266,
+  "source": "Chesterfield County Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    128266
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.561,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -1725,6 +1779,33 @@
   "with_sale": 0.642,
   "with_size": 0.984
  },
+ "fairfax-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.11,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 281491,
+  "pay_year": 2026,
+  "rows": 281495,
+  "source": "Fairfax County Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    281495
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.114,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "fairfield-oh": {
   "carried_into": 2026,
   "filled": {
@@ -2480,6 +2561,33 @@
   ],
   "value_year": 2026,
   "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "haywood-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.46,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 23918,
+  "pay_year": 2026,
+  "rows": 23934,
+  "source": "Haywood County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    23934
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.462,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },

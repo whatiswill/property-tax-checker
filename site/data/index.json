@@ -220,6 +220,75 @@
    "source": "Alachua County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Alamance",
+   "slug": "alamance-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Alamance",
+     "file": "alamance.json",
+     "homes": 977
+    },
+    {
+     "name": "Alamance County",
+     "file": "alamance-county.json",
+     "homes": 7326
+    },
+    {
+     "name": "Burlington",
+     "file": "burlington.json",
+     "homes": 18790
+    },
+    {
+     "name": "Elon",
+     "file": "elon.json",
+     "homes": 2358
+    },
+    {
+     "name": "Gibsonville",
+     "file": "gibsonville.json",
+     "homes": 1428
+    },
+    {
+     "name": "Graham",
+     "file": "graham.json",
+     "homes": 7411
+    },
+    {
+     "name": "Green Level",
+     "file": "green-level.json",
+     "homes": 761
+    },
+    {
+     "name": "Haw River",
+     "file": "haw-river.json",
+     "homes": 719
+    },
+    {
+     "name": "Mebane",
+     "file": "mebane.json",
+     "homes": 5108
+    },
+    {
+     "name": "Ossipee",
+     "file": "ossipee.json",
+     "homes": 830
+    },
+    {
+     "name": "Swepsonville",
+     "file": "swepsonville.json",
+     "homes": 2062
+    }
+   ],
+   "homes": 47774,
+   "with_size": 1.0,
+   "with_sale": 0.478,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Alamance County Assessor's Office"
+  },
+  {
    "name": "Anoka",
    "slug": "anoka",
    "state": "MN",
@@ -3487,6 +3556,105 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Charlotte County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Chesterfield",
+   "slug": "chesterfield-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Chesterfield",
+     "file": "chesterfield.json",
+     "homes": 12
+    },
+    {
+     "name": "Chesterfield (23112)",
+     "file": "chesterfield-23112.json",
+     "homes": 20194
+    },
+    {
+     "name": "Chesterfield (23113)",
+     "file": "chesterfield-23113.json",
+     "homes": 8564
+    },
+    {
+     "name": "Chesterfield (23114)",
+     "file": "chesterfield-23114.json",
+     "homes": 7792
+    },
+    {
+     "name": "Chesterfield (23120)",
+     "file": "chesterfield-23120.json",
+     "homes": 6558
+    },
+    {
+     "name": "Chesterfield (23224)",
+     "file": "chesterfield-23224.json",
+     "homes": 778
+    },
+    {
+     "name": "Chesterfield (23225)",
+     "file": "chesterfield-23225.json",
+     "homes": 673
+    },
+    {
+     "name": "Chesterfield (23234)",
+     "file": "chesterfield-23234.json",
+     "homes": 9547
+    },
+    {
+     "name": "Chesterfield (23235)",
+     "file": "chesterfield-23235.json",
+     "homes": 8964
+    },
+    {
+     "name": "Chesterfield (23236)",
+     "file": "chesterfield-23236.json",
+     "homes": 10686
+    },
+    {
+     "name": "Chesterfield (23237)",
+     "file": "chesterfield-23237.json",
+     "homes": 8337
+    },
+    {
+     "name": "Chesterfield (23803)",
+     "file": "chesterfield-23803.json",
+     "homes": 4051
+    },
+    {
+     "name": "Chesterfield (23831)",
+     "file": "chesterfield-23831.json",
+     "homes": 12046
+    },
+    {
+     "name": "Chesterfield (23832)",
+     "file": "chesterfield-23832.json",
+     "homes": 15359
+    },
+    {
+     "name": "Chesterfield (23834)",
+     "file": "chesterfield-23834.json",
+     "homes": 2813
+    },
+    {
+     "name": "Chesterfield (23836)",
+     "file": "chesterfield-23836.json",
+     "homes": 4763
+    },
+    {
+     "name": "Chesterfield (23838)",
+     "file": "chesterfield-23838.json",
+     "homes": 7097
+    }
+   ],
+   "homes": 128260,
+   "with_size": 1.0,
+   "with_sale": 0.561,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Chesterfield County Real Estate Assessments"
   },
   {
    "name": "Citrus",
@@ -8835,6 +9003,185 @@
    "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
   },
   {
+   "name": "Fairfax",
+   "slug": "fairfax-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Alexandria (22302)",
+     "file": "alexandria-22302.json",
+     "homes": 55
+    },
+    {
+     "name": "Alexandria (22303)",
+     "file": "alexandria-22303.json",
+     "homes": 1616
+    },
+    {
+     "name": "Alexandria (22304)",
+     "file": "alexandria-22304.json",
+     "homes": 160
+    },
+    {
+     "name": "Alexandria (22306)",
+     "file": "alexandria-22306.json",
+     "homes": 5456
+    },
+    {
+     "name": "Alexandria (22307)",
+     "file": "alexandria-22307.json",
+     "homes": 2601
+    },
+    {
+     "name": "Alexandria (22308)",
+     "file": "alexandria-22308.json",
+     "homes": 4880
+    },
+    {
+     "name": "Alexandria (22309)",
+     "file": "alexandria-22309.json",
+     "homes": 6862
+    },
+    {
+     "name": "Alexandria (22310)",
+     "file": "alexandria-22310.json",
+     "homes": 8579
+    },
+    {
+     "name": "Alexandria (22311)",
+     "file": "alexandria-22311.json",
+     "homes": 503
+    },
+    {
+     "name": "Alexandria (22312)",
+     "file": "alexandria-22312.json",
+     "homes": 4725
+    },
+    {
+     "name": "Alexandria (22315)",
+     "file": "alexandria-22315.json",
+     "homes": 8720
+    },
+    {
+     "name": "Annandale",
+     "file": "annandale.json",
+     "homes": 13453
+    },
+    {
+     "name": "Arlington",
+     "file": "arlington.json",
+     "homes": 79
+    },
+    {
+     "name": "Burke",
+     "file": "burke.json",
+     "homes": 13090
+    },
+    {
+     "name": "Centreville",
+     "file": "centreville.json",
+     "homes": 19083
+    },
+    {
+     "name": "Chantilly",
+     "file": "chantilly.json",
+     "homes": 5732
+    },
+    {
+     "name": "Clifton",
+     "file": "clifton.json",
+     "homes": 4717
+    },
+    {
+     "name": "Dunn Loring",
+     "file": "dunn-loring.json",
+     "homes": 724
+    },
+    {
+     "name": "Fairfax",
+     "file": "fairfax.json",
+     "homes": 31548
+    },
+    {
+     "name": "Fairfax Station",
+     "file": "fairfax-station.json",
+     "homes": 6113
+    },
+    {
+     "name": "Falls Church",
+     "file": "falls-church.json",
+     "homes": 19662
+    },
+    {
+     "name": "Fort Belvoir",
+     "file": "fort-belvoir.json",
+     "homes": 100
+    },
+    {
+     "name": "Ft Belvoir",
+     "file": "ft-belvoir.json",
+     "homes": 169
+    },
+    {
+     "name": "Great Falls",
+     "file": "great-falls.json",
+     "homes": 5800
+    },
+    {
+     "name": "Herndon",
+     "file": "herndon.json",
+     "homes": 21927
+    },
+    {
+     "name": "Lorton",
+     "file": "lorton.json",
+     "homes": 9149
+    },
+    {
+     "name": "Mclean",
+     "file": "mclean.json",
+     "homes": 14093
+    },
+    {
+     "name": "Merrifield",
+     "file": "merrifield.json",
+     "homes": 30
+    },
+    {
+     "name": "Oak Hill",
+     "file": "oak-hill.json",
+     "homes": 406
+    },
+    {
+     "name": "Oakton",
+     "file": "oakton.json",
+     "homes": 5493
+    },
+    {
+     "name": "Reston",
+     "file": "reston.json",
+     "homes": 14937
+    },
+    {
+     "name": "Springfield",
+     "file": "springfield.json",
+     "homes": 31068
+    },
+    {
+     "name": "Vienna",
+     "file": "vienna.json",
+     "homes": 19866
+    }
+   ],
+   "homes": 281491,
+   "with_size": 1.0,
+   "with_sale": 0.114,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Fairfax County Real Estate Assessments"
+  },
+  {
    "name": "Fairfield",
    "slug": "fairfield-oh",
    "state": "OH",
@@ -13986,6 +14333,50 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Harris County appraisal district"
+  },
+  {
+   "name": "Haywood",
+   "slug": "haywood-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Canton",
+     "file": "canton.json",
+     "homes": 5559
+    },
+    {
+     "name": "Clyde",
+     "file": "clyde.json",
+     "homes": 3289
+    },
+    {
+     "name": "Haywood County",
+     "file": "haywood-county.json",
+     "homes": 10
+    },
+    {
+     "name": "Lake Junaluska",
+     "file": "lake-junaluska.json",
+     "homes": 371
+    },
+    {
+     "name": "Maggie Valley",
+     "file": "maggie-valley.json",
+     "homes": 3498
+    },
+    {
+     "name": "Waynesville",
+     "file": "waynesville.json",
+     "homes": 11191
+    }
+   ],
+   "homes": 23918,
+   "with_size": 1.0,
+   "with_sale": 0.462,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Haywood County Assessor's Office"
   },
   {
    "name": "Henderson",

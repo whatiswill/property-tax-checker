@@ -2979,6 +2979,245 @@ def fetch_moore_nc(out: Path) -> int:
 STANDALONE["Moore NC"] = fetch_moore_nc
 
 
+ALAMANCE_PARCELS = "https://apps.alamance-nc.com/arcgis/rest/services/Tax/AlamanceParcels/FeatureServer/0"
+ALAMANCE_HOME_STYLES = ("RANCH", "COLONIAL", "CONTEMPORARY", "CONVENTIONAL", "CAPE", "TOWNHOUSE", "TOWNHOME", "RESIDENTAL",
+                        "RESIDENTIAL", "MODULAR", "CONDO", "SPLIT", "BUNGALOW", "COTTAGE", "VICTORIAN", "TUDOR", "LOG",
+                        "FARMHOUSE", "A-FRAME", "A FRAME", "BI-LEVEL", "TRI-LEVEL", "SALTBOX", "TRADITIONAL", "CRAFTSMAN",
+                        "GEORGIAN", "DUTCH", "GAMBREL", "CHALET", "PATIO", "STORY", "MEDITERRANEAN", "FRENCH")
+
+
+def fetch_alamance_nc(out: Path) -> int:
+    """Alamance County's public tax parcel layer (apps.alamance-nc.com Tax/AlamanceParcels): total market value,
+    finished area and year built of the main dwelling, style, last sale with its qualify code (blank = qualified),
+    site address and city/tax district. No site ZIP, so homes are placed in Census ZIP areas. Owner, grantor and
+    mailing fields are never requested."""
+    from collections import Counter
+    want = ["PIN", "AKPST_", "AKPDIR", "AKPSTN", "AKPSTP", "AKPDSX", "XXCYDS", "JMTCTM", "AHFNAR", "AHFNA2", "AHACYR",
+            "AHDESC", "AMSLAM", "AMDTSL", "AMQFCD"]
+    seen, recs = Counter(), []
+    for r in table_rows(ALAMANCE_PARCELS, want, where="AHFNAR > 0", oid="OBJECTID_1", geom=True):
+        seen[str(r.get("PIN") or "").strip()] += 1
+        recs.append(r)
+    rows, skipped = [], Counter()
+    for r in recs:
+        pin, style = str(r.get("PIN") or "").strip(), " ".join(str(r.get("AHDESC") or "").upper().split())
+        if not any(k in style for k in ALAMANCE_HOME_STYLES) or "MH" in style.split():
+            skipped[style] += 1
+            continue
+        if seen[pin] != 1 or dollars(r.get("AHFNA2")) > 0:
+            continue
+        num = dollars(r.get("AKPST_"))
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("AKPDIR", "AKPSTN", "AKPSTP", "AKPDSX")).upper().split())
+        size, value = dollars(r.get("AHFNAR")), dollars(r.get("JMTCTM"))
+        if not num or not street or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        town = " ".join(str(r.get("XXCYDS") or "").upper().split()).replace(" CITY", "")
+        if "ALAMANCE" in town and town != "VILLAGE OF ALAMANCE" or "MULTIPLE" in town:
+            town = ""
+        d = str(int(r.get("AMDTSL") or 0))
+        when = f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) == 8 else None
+        price = dollars(r.get("AMSLAM"))
+        sold = price >= 10000 and when and not str(r.get("AMQFCD") or "").strip()
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(num), "ST_NAME": street,
+                     "CTU_NAME": town.replace("VILLAGE OF ", "").title(), "ZIP": "", "CO_NAME": "Alamance",
+                     "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(r.get("AHACYR")) or None,
+                     "USECLASS1": "Residential",
+                     "DWELL_TYPE": "condo" if ("TOWN" in style or "CONDO" in style) else "single family",
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    zips = zips_at([(r["LON"], r["LAT"]) for r in rows])
+    for r, z in zip(rows, zips):
+        r["ZIP"] = z
+    print(f"  Alamance: skipped styles {skipped.most_common(40)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Alamance")))
+
+
+STANDALONE["Alamance NC"] = fetch_alamance_nc
+
+
+HAYWOOD_PARCELS = "https://maps.haywoodcountync.gov/arcgis/rest/services/Land_Records/Open_Data/MapServer/3"
+HAYWOOD_HOME_USES = {"DWELLING": "single family", "MODULAR": "single family", "CONDO/TWNHSE/TIMESHR": "condo"}
+HAYWOOD_PLACES = ("MAGGIE VALLEY", "LAKE JUNALUSKA", "WAYNESVILLE", "CANTON", "CLYDE", "CANDLER", "CRUSO", "HAZELWOOD",
+                  "SYLVA", "LEICESTER", "BALSAM", "DELLWOOD")
+
+
+def fetch_haywood_nc(out: Path) -> int:
+    """Haywood County's public open-data parcel layer (maps.haywoodcountync.gov Land_Records/Open_Data): market
+    value, heated area, year built, building use, last sale with its valid-sale code (Y), site address with town and
+    ZIP. Owner, mailing and legal fields are never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    want = ["ALPHA", "Prop_Addr", "Sale_Date", "Sale_Price", "Mkt_Value", "Heated_Area", "Yr_Built", "Township",
+            "Bldg_Use_Desc", "VALID_SALE_CODE", "Taxbill1_Amt"]
+    rows, uses = [], Counter()
+    for r in table_rows(HAYWOOD_PARCELS, want, where="Heated_Area > 0", oid="OBJECTID", geom=True):
+        use = " ".join(str(r.get("Bldg_Use_Desc") or "").upper().split())
+        uses[use] += 1
+        if use not in HAYWOOD_HOME_USES:
+            continue
+        addr = " ".join(str(r.get("Prop_Addr") or "").upper().split())
+        m = re.match(r"^(\d+)\s+(.+?)(?:\s+NC)?(?:\s+(\d{5})(?:-\d{4})?)?$", addr)
+        if not m:
+            continue
+        num, rest, zipc = m.group(1), m.group(2), m.group(3) or ""
+        town = ""
+        for place in HAYWOOD_PLACES:
+            if rest.endswith(" " + place):
+                town, rest = place, rest[: -len(place) - 1].strip()
+                break
+        if not town:
+            twp = str(r.get("Township") or "")
+            town = twp[8:].upper() if twp.startswith("Town of ") else ""
+        town = "MAGGIE VALLEY" if town == "MAGGIE" else town
+        size, value = dollars(r.get("Heated_Area")), dollars(r.get("Mkt_Value"))
+        if not int(num) or not rest or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        when = None
+        if isinstance(r.get("Sale_Date"), (int, float)) and r["Sale_Date"] > 0:
+            when = datetime.fromtimestamp(int(r["Sale_Date"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("Sale_Price"))
+        sold = price >= 10000 and when and str(r.get("VALID_SALE_CODE") or "").strip().upper() == "Y"
+        rows.append({"COUNTY_PIN": str(r.get("ALPHA") or "").strip(), "ANUMBER": str(int(num)), "ST_NAME": rest,
+                     "CTU_NAME": town.title(), "ZIP": zipc, "CO_NAME": "Haywood", "EMV_TOTAL": value,
+                     "TOTAL_TAX": dollars(r.get("Taxbill1_Amt")), "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(r.get("Yr_Built")) or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": HAYWOOD_HOME_USES[use], "SALE_DATE": when if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    missing = [r for r in rows if not r["ZIP"]]
+    for r, z in zip(missing, zips_at([(r["LON"], r["LAT"]) for r in missing])):
+        r["ZIP"] = z
+    print(f"  Haywood: uses {uses.most_common(10)}; {len(rows)} homes, {len(missing)} without a site ZIP")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Haywood")))
+
+
+STANDALONE["Haywood NC"] = fetch_haywood_nc
+
+
+# ---- Virginia ----
+CHESTERFIELD_PARCELS = "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Cadastral_ProdA/FeatureServer/3"
+CHESTERFIELD_HOME_USES = {"SD": "single family", "TH": "condo", "TN": "condo", "CD": "condo", "CN": "condo"}
+
+
+def fetch_chesterfield_va(out: Path) -> int:
+    """Chesterfield County's public enriched parcel layer (Cadastral_ProdA ParcelsEnriched): assessment year, total
+    assessment (Virginia assesses at full market value), finished area, year built, use code, last sale, site address
+    and ZIP. No sale qualification code, so a sale counts only at 0.5-2x the current value. Owner fields are never
+    requested."""
+    from collections import Counter
+    want = ["TaxID", "AssessmentYear", "TotalAssessment", "FinishedArea", "YearBuilt", "UseCode", "SaleDate",
+            "SalePrice", "HouseNum", "StreetDir", "StreetName", "StreetType", "Zip"]
+    seen, recs = Counter(), []
+    for r in table_rows(CHESTERFIELD_PARCELS, want, where="FinishedArea > 0", oid="OBJECTID", geom=True):
+        seen[str(r.get("TaxID") or "")] += 1
+        recs.append(r)
+    years = Counter(int(r.get("AssessmentYear") or 0) for r in recs)
+    year = years.most_common(1)[0][0]
+    rows = []
+    for r in recs:
+        use = str(r.get("UseCode") or "").strip().upper()
+        pin = str(r.get("TaxID") or "")
+        if use not in CHESTERFIELD_HOME_USES or seen[pin] != 1 or int(r.get("AssessmentYear") or 0) != year:
+            continue
+        num = dollars(r.get("HouseNum"))
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("StreetDir", "StreetName", "StreetType")).upper().split())
+        size, value = dollars(r.get("FinishedArea")), dollars(r.get("TotalAssessment"))
+        if not num or not street or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        when = str(r.get("SaleDate") or "")[:10] or None
+        price = dollars(r.get("SalePrice"))
+        sold = price >= 10000 and when and re.match(r"\d{4}-\d\d-\d\d$", when) and 0.5 * value <= price <= 2 * value
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(num), "ST_NAME": street, "CTU_NAME": "Chesterfield",
+                     "ZIP": str(r.get("Zip") or "").strip()[:5], "CO_NAME": "Chesterfield", "EMV_TOTAL": value,
+                     "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(r.get("YearBuilt")) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": CHESTERFIELD_HOME_USES[use],
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": year})
+    print(f"  Chesterfield: years {years.most_common(3)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Chesterfield VA"] = fetch_chesterfield_va
+
+
+FAIRFAX_TABLES = "https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/"
+FAIRFAX_HOME_USES = {"SINGLE-FAMILY, DETACHED": "single family", "SINGLE-FAMILY, SEMIDETACHED,GARDEN COURT": "single family",
+                     "TOWNHOUSE IN OWNERSHIP DEVELOPMENT": "condo", "TOWNHOUSE IN CONDOMINIUM DEVELOPMENT": "condo"}
+
+
+def fetch_fairfax_va(out: Path) -> int:
+    """Fairfax County Department of Tax Administration's open data tables, joined by parcel id: land use (Parcels
+    Data), assessed total (Assessed Values), living area and year built (Dwelling Data), site address, city and ZIP
+    (Legal Data), verified sales (Sales Data), and the county's address points for the map position. Condominium
+    flats have no dwelling record there and are left out. Owner fields are never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    key = lambda v: " ".join(str(v or "").split())
+    t = lambda name: FAIRFAX_TABLES + name + "/FeatureServer/0"
+    use = {}
+    for r in table_rows(t("Tax_Administration_Real_Estate_Parcels_Data"), ["PARID", "LUC_DESC"]):
+        u = " ".join(str(r.get("LUC_DESC") or "").upper().split())
+        if u in FAIRFAX_HOME_USES:
+            use[key(r["PARID"])] = FAIRFAX_HOME_USES[u]
+    print(f"  Fairfax: {len(use)} house and townhouse parcels")
+    cards, dwell = Counter(), {}
+    for r in table_rows(t("Tax_Administration_Real_Estate_Dwelling_Data"), ["PARID", "SFLA", "YRBLT"]):
+        k = key(r["PARID"])
+        if k in use:
+            cards[k] += 1
+            dwell[k] = (dollars(r.get("SFLA")), dollars(r.get("YRBLT")))
+    value, vyear = {}, Counter()
+    for r in table_rows(t("Tax_Administration_Real_Estate_Assessed_Values"), ["PARID", "TAXYR", "APRTOT"]):
+        k = key(r["PARID"])
+        if k in dwell:
+            value[k] = (dollars(r.get("APRTOT")), int(r.get("TAXYR") or 0))
+            vyear[int(r.get("TAXYR") or 0)] += 1
+    year = vyear.most_common(1)[0][0]
+    addr = {}
+    for r in table_rows(t("Tax_Administration_Real_Estate_Legal_Data"),
+                        ["PARID", "ADRNO", "ADRADD", "ADRDIR", "ADRSTR", "ADRSUF", "ADRSUF2", "CITYNAME", "ZIP1"]):
+        k = key(r["PARID"])
+        if k in dwell:
+            street = " ".join(" ".join(str(r.get(f) or "") for f in ("ADRDIR", "ADRSTR", "ADRSUF", "ADRSUF2")).upper().split())
+            addr[k] = (dollars(r.get("ADRNO")), street, " ".join(str(r.get("CITYNAME") or "").split()).title(),
+                       str(r.get("ZIP1") or "").strip()[:5])
+    sales = {}
+    for r in table_rows(t("Tax_Administration_Real_Estate_Sales_Data"), ["PARID", "SALEDT", "PRICE", "SALEVAL_DESC"],
+                        where="SALEDT >= DATE '2023-01-01' AND SALEVAL_DESC = 'Valid and verified sale'"):
+        k = key(r["PARID"])
+        if k in dwell and isinstance(r.get("SALEDT"), (int, float)):
+            when = datetime.fromtimestamp(int(r["SALEDT"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+            if when > sales.get(k, ("",))[0]:
+                sales[k] = (when, dollars(r.get("PRICE")))
+    pts, npts = {}, Counter()
+    for r in table_rows(t("Address_Points"), ["PARCEL_PIN", "ADDRESS_STATUS"], where="ADDRESS_STATUS = 'Current'",
+                        geom=True):
+        k = key(r.get("PARCEL_PIN"))
+        if k in dwell and r.get("_pt"):
+            npts[k] += 1
+            pts.setdefault(k, r["_pt"])
+    rows = []
+    for k, (size, built) in dwell.items():
+        if cards[k] != 1 or k not in value or k not in addr or k not in pts or value[k][1] != year:
+            continue
+        num, street, city, zipc = addr[k]
+        v = value[k][0]
+        if not num or not street or size < 300 or v <= 0:
+            continue
+        when, price = sales.get(k, (None, 0))
+        sold = price >= 10000 and when
+        rows.append({"COUNTY_PIN": k, "ANUMBER": str(num), "ST_NAME": street, "CTU_NAME": city, "ZIP": zipc,
+                     "CO_NAME": "Fairfax", "EMV_TOTAL": v, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": built or None, "USECLASS1": "Residential", "DWELL_TYPE": use[k],
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": pts[k][0], "LAT": pts[k][1], "VALUE_YEAR": year})
+    print(f"  Fairfax: dwellings {len(dwell)}, values {len(value)} (years {vyear.most_common(3)}), addresses {len(addr)}, "
+          f"sales {len(sales)}, points {len(pts)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Fairfax")))
+
+
+STANDALONE["Fairfax VA"] = fetch_fairfax_va
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are

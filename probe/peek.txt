@@ -1,4 +1,7 @@
-https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer/2/query?where=TOTLVGAREA%3E0&groupByFieldsForStatistics=CLASS&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer/2/query?where=RECENT_SALE_PRICE%3E10000&groupByFieldsForStatistics=RECENT_VALIDITY&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer/2/query?where=TOTLVGAREA%3E0&groupByFieldsForStatistics=CITY_CODE&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://services2.arcgis.com/qTcTE4YvZO9zWz6t/arcgis/rest/services/MoorePublic_AGO/FeatureServer/2/query?where=TOTLVGAREA%3E0&outFields=PIN%2CPROPNUM%2CPROPDIR%2CPROPST%2CCITY_CODE%2CCLASS%2CTOTAL_VAL%2CTOTLVGAREA%2CYEARBUILT%2CRECENT_SALEDT%2CRECENT_SALE_PRICE%2CRECENT_VALIDITY%2CX%2CY%2CPROPIND&resultRecordCount=2&returnGeometry=false&f=json
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/1
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/4
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/5
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/6
+https://services1.arcgis.com/JrtUzVcH8S2wnzVH/arcgis/rest/services/REA_Property_Polygons/FeatureServer/0
+https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/SpotsyParcels/FeatureServer/0
+https://services1.arcgis.com/qKiA6JuCrE2l72iL/arcgis/rest/services/51bda3408e854613a90b6c1e609ae753_public_view_1623159097980/FeatureServer/0
