@@ -454,6 +454,13 @@ input,button{min-height:52px}
  .stickybuy.off{transform:translateY(140%);opacity:0;pointer-events:none}
  @media print{.stickybuy{display:none!important}}
 }
+/* Footer, condensed (Will, Dec 13): one line of limits, two links, the rest folded under "Privacy and data". */
+footer{padding:28px 0 max(28px,env(safe-area-inset-bottom));font-size:13px}
+footer .logo{font-size:15px;margin-bottom:10px}footer .logo svg{width:30px;height:26px}
+footer .f-main{margin:0 0 8px;line-height:1.5}
+footer .f-links{margin:0 0 8px}footer .f-links a,footer .f-more summary{color:#c9ccd1}
+footer .f-more summary{cursor:pointer;display:inline-block;text-decoration:underline;text-underline-offset:3px}
+footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -613,11 +620,12 @@ input,button{min-height:52px}
 
 <footer><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
-  <p>This is a comparison of public county numbers, not an appraisal and not legal advice. A higher value than similar homes can have good reasons (a new kitchen, a bigger lot, a view). The county assessor and, if needed, an attorney or licensed appraiser can give you an opinion on your home's value.</p>
-  <p class="fine">Fair Assessment Check is independent and not affiliated with any county or government office. Data: public assessor and parcel records published by counties, towns and states, including MassGIS (Massachusetts) and the State of Connecticut.</p>
-  <p class="fine"><a href="/local/" style="color:inherit">Recent sales below the value on record, by county and town</a></p>
-  <p class="fine">We keep a record of which homes are checked here, to improve the tool. We don't record your name or IP address.</p>
-  <p class="fine">This site uses a Google Ads tag, which may set a cookie to count whether an ad led to a visit or a purchase. The address you check and your email are never sent to Google.</p>
+  <p class="f-main">A comparison of public records. Not an appraisal, not legal advice, not affiliated with any county or government office.</p>
+  <p class="f-links"><a href="/local/">Recent sales by place</a><span aria-hidden="true"> · </span><a href="mailto:hello@fairassessmentcheck.com">Contact</a></p>
+  <details class="f-more"><summary>Privacy and data</summary>
+    <p>Data: public assessor and parcel records published by counties, towns and states, including MassGIS (Massachusetts) and the State of Connecticut. A higher value than similar homes can have good reasons, such as a new kitchen or a bigger lot.</p>
+    <p>We keep a record of which homes are checked here, to improve the tool, but not your name or IP address. A Google Ads tag may set a cookie to count whether an ad led to a visit or a purchase; the address you check and your email are never sent to Google.</p>
+  </details>
 </div></footer>
 
 <script src="compare.js"></script>
