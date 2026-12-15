@@ -289,6 +289,120 @@
    "source": "Alamance County Assessor's Office"
   },
   {
+   "name": "Albemarle",
+   "slug": "albemarle-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Afton",
+     "file": "afton.json",
+     "homes": 481
+    },
+    {
+     "name": "Barboursville",
+     "file": "barboursville.json",
+     "homes": 399
+    },
+    {
+     "name": "Charlottesville",
+     "file": "charlottesville.json",
+     "homes": 22932
+    },
+    {
+     "name": "Covesville",
+     "file": "covesville.json",
+     "homes": 138
+    },
+    {
+     "name": "Crozet",
+     "file": "crozet.json",
+     "homes": 4146
+    },
+    {
+     "name": "Dyke",
+     "file": "dyke.json",
+     "homes": 134
+    },
+    {
+     "name": "Earlysville",
+     "file": "earlysville.json",
+     "homes": 1918
+    },
+    {
+     "name": "Esmont",
+     "file": "esmont.json",
+     "homes": 425
+    },
+    {
+     "name": "Faber",
+     "file": "faber.json",
+     "homes": 25
+    },
+    {
+     "name": "Free Union",
+     "file": "free-union.json",
+     "homes": 317
+    },
+    {
+     "name": "Gordonsville",
+     "file": "gordonsville.json",
+     "homes": 161
+    },
+    {
+     "name": "Greenwood",
+     "file": "greenwood.json",
+     "homes": 155
+    },
+    {
+     "name": "Howardsville",
+     "file": "howardsville.json",
+     "homes": 10
+    },
+    {
+     "name": "Keene",
+     "file": "keene.json",
+     "homes": 65
+    },
+    {
+     "name": "Keswick",
+     "file": "keswick.json",
+     "homes": 1771
+    },
+    {
+     "name": "North Garden",
+     "file": "north-garden.json",
+     "homes": 595
+    },
+    {
+     "name": "Ruckersville",
+     "file": "ruckersville.json",
+     "homes": 136
+    },
+    {
+     "name": "Schuyler",
+     "file": "schuyler.json",
+     "homes": 245
+    },
+    {
+     "name": "Scottsville",
+     "file": "scottsville.json",
+     "homes": 979
+    },
+    {
+     "name": "Troy",
+     "file": "troy.json",
+     "homes": 138
+    }
+   ],
+   "homes": 37111,
+   "with_size": 0.948,
+   "with_sale": 0.518,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Albemarle County Real Estate Assessments"
+  },
+  {
    "name": "Anoka",
    "slug": "anoka",
    "state": "MN",
@@ -19738,6 +19852,35 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Monroe County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Montgomery",
+   "slug": "montgomery-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Blacksburg",
+     "file": "blacksburg.json",
+     "homes": 6816
+    },
+    {
+     "name": "Christiansburg",
+     "file": "christiansburg.json",
+     "homes": 7747
+    },
+    {
+     "name": "Montgomery County",
+     "file": "montgomery-county.json",
+     "homes": 9865
+    }
+   ],
+   "homes": 24452,
+   "with_size": 0.999,
+   "with_sale": 0.53,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Montgomery County Real Estate Assessments"
   },
   {
    "name": "Moore",
