@@ -1,65 +1,14 @@
 
-===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer
- status 200 text/html; charset=utf-8 4371
-  page: Parcels (FeatureServer)
-  link: /d6RVn1EQDwncFtWo/ArcGIS/rest/services | Home
-  link: /d6RVn1EQDwncFtWo/ArcGIS/rest/services/Parcels/FeatureServer | Parcels (FeatureServer)
-  link: http://resources.arcgis.com/en/help/arcgis-rest-api/ | API Reference
-  link: ?f=pjson | JSON
-  link: http://www.arcgis.com/apps/mapviewer/index.html?url=https://services1.arcgis.com/d6RVn1EQDwncFtWo/ArcGIS/rest/services/Parcels/FeatureServer&source=sd | Map Viewer
-  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/layers | All Layers and Tables
-  link: /d6RVn1EQDwncFtWo/ArcGIS/rest/services/Parcels/FeatureServer/12 | Parcels
-  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/info | Info
-  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/sharedTemplates | SharedTemplates
-  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/relationships | Relationships
-  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/query | Query
-  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/convertFormat | ConvertFormat
-  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/getEstimates | Get Estimates
-  link: ?f=pjson&token= | JSON
+===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/12
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | MAPNO | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | GlobalID | ParcelType | Shape__Area | Shape__Length
+ rows: 37742
+  columns: OBJECTID | MAPNO | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | GlobalID | ParcelType | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1372592, "MAPNO": "21", "INS": "B", "DC": "6", "BLK": null, "LOT": "13", "SUBLOT": "(hidden)", "ACCOUNT": " 21B  6     13", "GlobalID": "764a90c1-abd5-4592-a4e2-56d6b713f812", "ParcelType": "101", "Shape__Area": 35784.2578125, "Shape__Length": 758.0702019073547}
+  row: {"OBJECTID": 1372593, "MAPNO": "17", "INS": null, "DC": "A", "BLK": null, "LOT": "60", "SUBLOT": "(hidden)", "ACCOUNT": " 17   A     60", "GlobalID": "028e74ba-8813-478e-bc4b-784c8826863f", "ParcelType": "101", "Shape__Area": 2171077.76171875, "Shape__Length": 7767.235542936679}
 
-===== https://gis.pittgov.org/server/rest/services/Cadastral/Tax_Parcels/MapServer
- status 200 text/html; charset=utf-8 2293
-  page: Sign In
-
-===== https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData
- status 200 text/html; charset=utf-8 None
-  page: Folder: AGOL_OpenData
-  link: https://arcgis.roanokecountyva.gov/arcgisweb/login/?returnUrl=https://arcgis.roanokecountyva.gov/arcgisweb/rest/services&app=rest | Login
-  link: /arcgisweb/rest/services | Home
-  link: /arcgisweb/rest/services/AGOL_OpenData | AGOL_OpenData
-  link: https://arcgis.roanokecountyva.gov/arcgisweb/help/en/rest/router.html?f=rest/services/AGOL_OpenData | API Reference
-  link: ?f=pjson | JSON
-  link: https://arcgis.roanokecountyva.gov/arcgisweb/services/AGOL_OpenData?wsdl | SOAP
-  link: /arcgisweb/rest/services/AGOL_OpenData/OpenData_Contours/FeatureServer | AGOL_OpenData/OpenData_Contours
-  link: /arcgisweb/rest/services/AGOL_OpenData/OpenData_Contours/MapServer | AGOL_OpenData/OpenData_Contours
-  link: https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData?f=pjson | REST
-  link: https://arcgis.roanokecountyva.gov/arcgisweb/services?wsdl | SOAP
-  link: https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData?f=sitemap | Sitemap
-  link: https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData?f=geositemap | Geo Sitemap
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=owner%3AGIS_Office_CampbellVA
-  Four Foot Contours | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Four_Foot_Contours/FeatureServer | GIS_Office_CampbellVA
-  County Boundary | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/County_Boundary/FeatureServer | GIS_Office_CampbellVA
-  Parcels | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer | GIS_Office_CampbellVA
-  Land Use Proposed | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Land_Use_Proposed/FeatureServer | GIS_Office_CampbellVA
-  Building Footprints | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Building_Footprints/FeatureServer | GIS_Office_CampbellVA
-  Polling Places | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Polling_Places/FeatureServer | GIS_Office_CampbellVA
-  Road Centerlines | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Road_Centerlines/FeatureServer | GIS_Office_CampbellVA
-  Voting Precinct | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Voting_Precinct/FeatureServer | GIS_Office_CampbellVA
-  Broadband Lookup Tool Local_WFL1 | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Broadband_Lookup_Tool_Local_WFL1/FeatureServer | GIS_Office_CampbellVA
-  Parcel Ownership | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer | GIS_Office_CampbellVA
-  Emergency Service Facilities | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Emergency_Service_Facilities/FeatureServer | GIS_Office_CampbellVA
-  Campbell County_ VA Broadband Map_WFL1 | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Campbell_County__VA_Broadband_Map_WFL1/FeatureServer | GIS_Office_CampbellVA
-               The Addressing Process | StoryMap | https://storymaps.arcgis.com/stories/a257b374b4e4473abc44597b4d738300 | GIS_Office_CampbellVA
-  Land Use Proposed | Service Definition |  | GIS_Office_CampbellVA
-  Parks | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parks/FeatureServer | GIS_Office_CampbellVA
-  County Election Districts | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/County_Election_Districts/FeatureServer | GIS_Office_CampbellVA
-  School Jurisdictions | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/School_Jurisdictions/FeatureServer | GIS_Office_CampbellVA
-  Effective_FEMA_Flood_Zones | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Effective_FEMA_Flood_Zones/FeatureServer | GIS_Office_CampbellVA
-  Zoning Districts | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Zoning_Districts/FeatureServer | GIS_Office_CampbellVA
-  Broadband Lookup Tool | Web Map |  | GIS_Office_CampbellVA
-  911 Addresses | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/911_Addresses/FeatureServer | GIS_Office_CampbellVA
-  Building Footprints | Service Definition |  | GIS_Office_CampbellVA
-  Voting Precinct | Service Definition |  | GIS_Office_CampbellVA
-  Campbell County Complex Map_WFL1 | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Campbell_County_Complex_Map_WFL1/FeatureServer | GIS_Office_CampbellVA
-  Subdivision Records | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Subdivision_Records/FeatureServer | GIS_Office_CampbellVA
+===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
