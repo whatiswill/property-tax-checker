@@ -3379,6 +3379,8 @@ def fetch_montgomery_va(out: Path) -> int:
         elif isinstance(d, str) and re.match(r"\d{1,2}/\d{1,2}/\d{4}", d):
             mo, da, yr = d.split()[0].split("/")
             when = f"{yr}-{int(mo):02d}-{int(da):02d}"
+        elif isinstance(d, str) and re.match(r"\d{1,2}-[A-Za-z]{3}-\d{2}$", d.strip()):
+            when = datetime.strptime(d.strip().title(), "%d-%b-%y").strftime("%Y-%m-%d")
         price = dollars(r.get("SALE_PRICE"))
         sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
         town = str(r.get("JURISDICTI") or "").strip().title()
