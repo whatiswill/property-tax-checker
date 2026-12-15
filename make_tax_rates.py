@@ -12,6 +12,7 @@ gives the local rate instead. Rates are what applies to a dollar of the value th
     exemption (Boston, Cambridge, Somerville...) is a flat amount, so it does not change the tax on an extra dollar.
   - Texas: Comptroller 2025 rate reports (county, city, school district, all units): see texas().
   - Florida: Department of Revenue 2025 County Profiles (taxes levied / taxable value): see florida().
+  - Cook County, Illinois: the Clerk's 2024 average composite rate per municipality: see cook().
 Sources are kept in tax_sources/. Run: python make_tax_rates.py
 """
 import csv
@@ -166,6 +167,30 @@ def florida(county):
             county[c["slug"]] = round(rate, 5)
 
 
+COOK_ALIAS = {"chgo": "chicago", "chicagohts": "chicagoheights", "elkgrovevl": "elkgrovevillage",
+              "mountprospect": "mtprospect", "orlandpk": "orlandpark"}
+
+
+def cook(county, town):
+    """Cook: market value x 10% assessment x the state equalizer x the municipality's average composite rate. The
+    homeowner exemption is a flat EAV cut, so it does not change the tax on an extra dollar of value. Places the report
+    has no page for (unincorporated areas, towns mostly in other counties) get the middle suburban rate."""
+    data = json.loads((SRC / "cook-2024-composite-rates.json").read_text())
+    per = 0.10 * data["equalizer"] / 100
+    rates = {re.sub(r"[^a-z]", "", k.lower()): v * per for k, v in data["composite"].items()}
+    suburbs = sorted(v for k, v in rates.items() if k != "chicago")
+    county["cook-il"] = round(suburbs[len(suburbs) // 2], 5)
+    index = json.loads((HERE / "site" / "data" / "index.json").read_text())
+    c = next(c for c in index["counties"] if c["slug"] == "cook-il")
+    town["cook-il"] = {}
+    for t in c["cities"]:
+        name = key(re.sub(r"\s*\([^)]*\)\s*$", "", t["name"]))
+        k = re.sub(r"[^a-z]", "", name)
+        r = rates.get(COOK_ALIAS.get(k, k))
+        if r:
+            town["cook-il"][name] = round(r, 5)
+
+
 def massachusetts(town):
     rates = {}
     for line in open(SRC / "ma-fy2026-residential-rates.txt"):
@@ -196,6 +221,7 @@ def main():
     ohio(county)
     texas(county, town)
     florida(county)
+    cook(county, town)
     county.update(MN_NEIGHBOUR)
     out = {"note": "Built by make_tax_rates.py; rate per dollar of the value the site shows.",
            "county": dict(sorted(county.items())), "town": dict(sorted(town.items()))}
