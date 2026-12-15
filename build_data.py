@@ -488,6 +488,8 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "NC":
         return f"{name} County Assessor's Office"
     if state == "VA":
+        if name.endswith(" City") and name not in ("James City", "Charles City"):
+            return f"City of {name[:-5]} Real Estate Assessments"
         return f"{name} County Real Estate Assessments"
     if state == "FL":
         return f"{name} County Property Appraiser, via the Florida Department of Revenue's tax roll file"

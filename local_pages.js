@@ -203,7 +203,8 @@ for (const c of index.counties) {
   });
   const sells = st === 'OH' && FAC.SELL_IN.includes(c.slug);
   const check = sells ? `/?c=${c.slug}` : `/?st=${st.toLowerCase()}`;
-  const town = st === 'MA' || st === 'CT';
+  /* Virginia's independent cities ("Newport News City") are one city, not a county: no county page. */
+  const town = st === 'MA' || st === 'CT' || (st === 'VA' && / City$/.test(c.name) && !/^(James|Charles) City$/.test(c.name));
   const countyPage = town ? '' : `${cslug}-county-${st.toLowerCase()}`;
   if (!town && !sellingSlugs.has(countyPage) && files.length) {
     general.push({ kind: 'county', st, state: stName, name: `${c.name} County`, slug: countyPage, county: c, check, sells, ...summarize(files) });

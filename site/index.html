@@ -661,7 +661,10 @@ const yearTag=(countySlug,path)=>{const c=countyOf(countySlug),y=c.value_year,k=
   if(c.state==='MA')return `<small class="vy">${ty?`Fiscal ${ty+1} value · set as of Jan 1, ${ty}`:'Year not stated'}</small>`;
   if(c.state==='CT')return `<small class="vy">${ty?`Set at the Oct 1, ${ty} revaluation · your assessment is 70% of it`:'Year not stated'}</small>`;
   return `<small class="vy">${k&&k!==y?`Carried into ${k} · no county-wide change`:y?`${y} value · for ${c.pay_year||y+1} taxes`:'Year not stated by county'}</small>`};
-const countyLabel=(countySlug,name)=>{const st=stateOf(countySlug);return st==='CT'?'Connecticut':`${name} County${st==='MN'?'':', '+st}`};
+/* Virginia's independent cities ("Newport News City") are not counties; James City and Charles City are counties. */
+const indCity=n=>/ City$/.test(n||'')&&!/^(James|Charles) City$/.test(n);
+const place=n=>indCity(n)?'the City of '+n.replace(/ City$/,''):n+' County';
+const countyLabel=(countySlug,name)=>{const st=stateOf(countySlug);return st==='CT'?'Connecticut':`${indCity(name)?'City of '+name.replace(/ City$/,''):name+' County'}${st==='MN'?'':', '+st}`};
 /* "What to do" for Massachusetts homes: one abatement application to the town's assessors, due with the first actual
    tax bill (February 1 where bills come quarterly). Checked December 2026 against the state's abatement guide. */
 const maSteps=(town,path)=>{const open=FAC.maOpen(path),closed=FAC.maClosed(path);return `
@@ -724,8 +727,8 @@ const ncSteps=(county,slug)=>`
       :`<li><b>Then appeal to the Board of Equalization and Review.</b> It is free and takes appeals each spring, often until about June. Check ${esc(county)} County's 2027 dates. After that, you can appeal to the North Carolina Property Tax Commission.</li>`}`;
 /* Virginia counties set values as of January 1; some reassess every year, others every two to six years. */
 const vaSteps=(county,vy)=>`
-      <li><b>Check your home's record first.</b> Look your home up on ${esc(county)} County's real estate assessment website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
-      <li><b>Know which value you are checking.</b> The values shown here are ${esc(county)} County's ${vy||2026} values, set as of January 1. Some Virginia counties reassess every year and others every two to six years. If you get a new value notice, the deadline on it is the one that counts.</li>
+      <li><b>Check your home's record first.</b> Look your home up on ${esc(place(county))}'s real estate assessment website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>Know which value you are checking.</b> The values shown here are ${esc(place(county))}'s ${vy||2026} values, set as of January 1. Some Virginia counties reassess every year and others every two to six years. If you get a new value notice, the deadline on it is the one that counts.</li>
       <li><b>Ask the assessment office for a review.</b> It is free. Bring the similar homes and sales above, and file by the date on your notice.</li>
       <li><b>Then appeal to the Board of Equalization</b> by the date on your notice, usually a few weeks after the review deadline. It is free. After that, you can take it to circuit court.</li>`;
 const OH_STEPS={
@@ -786,7 +789,7 @@ function setSteps(countySlug,town,path){
   const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
   const nw=NEW_STATES[state],cn=c?c.name:'';
   st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):state==='VA'?vaSteps(cn,c&&c.value_year):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
-  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn||'this'} County.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn?place(cn):'this county'}.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
