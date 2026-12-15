@@ -3486,7 +3486,7 @@ def fetch_bedford_va(out: Path) -> int:
         price = dollars(r.get("Sale1Amt"))
         sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
         rows.append({"COUNTY_PIN": pin, "ANUMBER": addr.group(1), "ST_NAME": addr.group(2),
-                     "CTU_NAME": " ".join(str(m.get("PropertyCity") or "").split()).title(),
+                     "CTU_NAME": " ".join(re.sub(r"[^A-Za-z .'-]", " ", str(m.get("PropertyCity") or "")).split()).title(),
                      "ZIP": str(m.get("PropertyZip") or "").strip()[:5], "CO_NAME": "Bedford", "EMV_TOTAL": value,
                      "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(d.get("YrBuilt")) or None,
                      "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": when if sold else None,
