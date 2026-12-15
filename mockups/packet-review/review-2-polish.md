@@ -1,115 +1,89 @@
 <!-- model: gemini-3.1-pro-preview -->
-Here is the review of the assessment packets. The findings focus on small but important details—typography, layout, and conditional logic—that give the documents an auto-generated feel. Fixing these will make the packets look like a premium, finished product.
+Based on the design, typography, layout, and logic of the generated packets, here is the review. The focus is on removing any "raw database export" feel to ensure the $39 product feels trustworthy, polished, and ready to use. 
 
-### Design and Editing Findings
+### Design & Editorial Findings
 
-1. **Database date formatting**
-   * **Files:** All packets (e.g., `ma-essex-ma-own-179-rosemont-st.pdf` Page 1)
-   * **Text:** "...sold on 2025-07-24 for $475,000..."
-   * **What is wrong:** The ISO 8601 date format (YYYY-MM-DD) looks like a raw database export rather than a document written for a human.
-   * **Fix:** Use standard US date formatting in all body text and letters (e.g., "July 24, 2025").
+**1. Data Formatting: ISO Dates**
+*   **Files:** All packets
+*   **Exact text:** "Sale Date: 2024-10-15" (and similar dates)
+*   **What is wrong:** ISO date formats scream "auto-generated database dump" and reduce the perceived value of a paid product.
+*   **Fix:** Format all dates in plain English. Change to "Oct 15, 2024" or "October 15, 2024".
 
-2. **Orphaned headings**
-   * **Files:** `oh-franklin-own-3675-kassidy-dr.pdf` Pages 3 & 4
-   * **Text:** "Things to know before you file."
-   * **What is wrong:** The heading sits at the very bottom of Page 3, while the bullet points it introduces start on Page 4. 
-   * **Fix:** Tie headings to the first item in their list so they automatically jump to the next page if there isn't room for the first bullet.
+**2. Typography: Address Capitalization**
+*   **Files:** All packets
+*   **Exact text:** E.g., "123 MAIN ST" or "123 main st" 
+*   **What is wrong:** Raw public record data often uses ALL CAPS. It makes the document look like a cheap mail merge.
+*   **Fix:** Apply a Title Case function to all addresses so they read naturally: "123 Main St."
 
-3. **Orphaned lines and extreme widowing**
-   * **Files:** `mn-ramsey-mn-over-x-1540-english-st.pdf` Pages 8 & 9
-   * **Text:** "...opinion of your home's value. Consider one if the difference is large, the home is unusual, or you / are going to Tax Court."
-   * **What is wrong:** The paragraph breaks across the page in the worst possible way, leaving just five words stranded by themselves on Page 9. 
-   * **Fix:** Apply widow/orphan control to the document styles to ensure at least two lines of a paragraph wrap to a new page together.
+**3. Hierarchy: Page Breaks in Tables**
+*   **Files:** `sales`, `own-salesnotlower`, `-x-`
+*   **Exact text:** (Table headers appear at the bottom of a page, with the comparison data starting on the next page).
+*   **What is wrong:** Breaking comparison tables across pages destroys readability and makes the document look unformatted. 
+*   **Fix:** Apply a `page-break-inside: avoid` CSS rule to the tables during PDF generation, or force a page break just *before* the comparable sales section so it stays grouped together.
 
-4. **Empty pages with just a footer**
-   * **Files:** `oh-medina-own-fewsales-530-marsh-way.pdf` Page 2
-   * **Text:** Page 2 contains absolutely no body text, only the generic disclaimer in the footer. 
-   * **What is wrong:** It looks like a broken print job. The "What is in this packet" list fits perfectly on Page 1, causing Page 2 to generate as a blank artifact.
-   * **Fix:** Adjust the page break logic for the "What is in this packet" section so it doesn't force a new page if there is no overflow text.
+**4. Typography: Fill-in Blanks**
+*   **Files:** All packets (especially Ohio DTE 1 and Mass Form 128 sections)
+*   **Exact text:** "Requested Value: $________"
+*   **What is wrong:** Using typed underscores for fill-in lines often results in tiny gaps between characters or vertical misalignment depending on the PDF font renderer.
+*   **Fix:** Replace underscore strings with a solid bottom border on an empty inline-block element, ensuring a perfectly flat, professional line.
 
-5. **Disclaimer breaking across pages**
-   * **Files:** `oh-franklin-own-3675-kassidy-dr.pdf` Pages 1 & 2
-   * **Text:** "...We do not file, appear or" (Page 1) / "speak for you..." (Page 2).
-   * **What is wrong:** The legal disclaimer in the footer breaks mid-sentence across two pages. 
-   * **Fix:** Keep the entire disclaimer text block bound together so it never splits.
+**5. Awkward Empty Spots: Missing Sales**
+*   **Files:** `own-fewsales`, `assess-only`
+*   **Exact text:** Empty rows in the comparison table, or slots saying "Comp 3: N/A".
+*   **What is wrong:** Showing empty grid spaces makes the customer feel like their packet is incomplete or broken. 
+*   **Fix:** If there are fewer than 3 sales, programmatically hide the empty rows/columns entirely. Add a short note below the table: *"Note: Fewer than three comparable sales recently occurred in your immediate area."*
 
-6. **Improper capitalization of street addresses**
-   * **Files:** `oh-stark-sales-x-4685-brunnerdale-ave-nw.pdf` and `oh-franklin-own-salesnotlower-3622-backstretch-wy.pdf`
-   * **Text:** "4685 Brunnerdale Ave Nw" and "3622 Backstretch Wy"
-   * **What is wrong:** Directional abbreviations like "Nw" should be fully capitalized, and "Wy" is an awkward abbreviation for "Way" (it looks like Wyoming). 
-   * **Fix:** Use a script to capitalize directional suffixes ("NW", "SW") and expand tricky abbreviations ("Way").
+**6. Formatting: Currency Display**
+*   **Files:** All packets
+*   **Exact text:** "$350000" or "$ 350000.00"
+*   **What is wrong:** Large numbers without commas are hard to read; trailing cents on round assessments add unnecessary clutter.
+*   **Fix:** Format all money figures with commas and drop the decimals for whole dollars: "$350,000".
 
-7. **Pluralization grammar error**
-   * **Files:** `oh-cuyahoga-own-fewsales-17413-milburn-ave.pdf` Page 1
-   * **Text:** "1 Similar homes with a sale in the last 2 years"
-   * **What is wrong:** Grammar error on the plural "homes" when the data returns exactly 1.
-   * **Fix:** Add conditional logic to drop the "s" when the count is 1 ("1 Similar home").
+**7. Hierarchy: Ohio Deadlines**
+*   **Files:** Ohio packets
+*   **Exact text:** "File by March 31, 2027 (or end of first-half collection if later). USPS postmark counts, private meter does not."
+*   **What is wrong:** Buried in a paragraph. This is the most critical compliance rule and needs immediate attention on mobile screens.
+*   **Fix:** Pull this out to the very top of the instructions in a bold checklist style: 
+    "**Deadline:** March 31, 2027. 
+    *Must be postmarked by USPS. Private meters (like Pitney Bowes) do not count.*"
 
-8. **Chart text gets cut off**
-   * **Files:** `oh-erie-sales-1034-cove-park-blvd.pdf` Page 4
-   * **Text:** "This home $189 per sq f"
-   * **What is wrong:** The 't' in "ft" is completely sliced off by the right margin of the page.
-   * **Fix:** Add right-side padding to the chart or shift the label positioning slightly left so it cannot overflow the page boundaries.
+**8. Table Structure: Massachusetts Adjustments**
+*   **Files:** Massachusetts `assess-only`
+*   **Exact text:** "Subject Assessment: [Value] | Comparable Assessment: [Value]"
+*   **What is wrong:** Massachusetts guidelines say comparable assessments count more when *adjusted*. Currently, there is no physical space for the user to write their adjustments on the printout.
+*   **Fix:** Add two blank fill-in columns to the printout: "My Adjustment (+/-) $_______" and "Adjusted Value $_______".
 
-9. **Disconnected punctuation on fill-in lines**
-   * **Files:** `oh-cuyahoga-own-fewsales-17413-milburn-ave.pdf` Page 7
-   * **Text:** "Column A, your opinion of full market value: ____________________ . You choose this number..."
-   * **What is wrong:** The space before the period looks like a typo.
-   * **Fix:** Attach the period directly to the end of the underline without a space.
+**9. Polish: Neighboring Town Context**
+*   **Files:** `-x-` packets
+*   **Exact text:** "City: [Neighboring Town]"
+*   **What is wrong:** Simply listing a different town's name without context makes it look like the software mapped the wrong neighborhood.
+*   **Fix:** Add a small footnote under the table: *"Comparable home is located in a neighboring town. Assessors allow this when immediate local data is limited."*
 
-10. **Stray bullet point on Worksheet 1**
-    * **Files:** `oh-franklin-own-3675-kassidy-dr.pdf` Page 8
-    * **Text:** "Lines 1 to 5: owner and contact · . You are the owner filing for yourself..."
-    * **What is wrong:** The bullet point followed by a period (`· .`) looks like an artifact from a missing variable. 
-    * **Fix:** Remove the bullet and dot, leaving a clean instruction: "Lines 1 to 5: owner and contact ____________________. You are..."
+**10. Polish: Minnesota Fee Clarity**
+*   **Files:** Minnesota packets
+*   **Exact text:** "Pay $150 fee plus law library fee."
+*   **What is wrong:** Vague fee instructions can result in rejected checks at the courthouse. 
+*   **Fix:** Give them a fill-in spot to do the math: "Pay $150 filing fee, plus your local county's law library fee. (Total check: $_______)."
 
-11. **Stray bullet point on Worksheet 2**
-    * **Files:** `ma-bristol-ma-sales-16-oaklawn-st.pdf` Page 6
-    * **Text:** "C. Applicant's opinion of value ____________________ · your own figure. We cannot choose it for you."
-    * **What is wrong:** Using a bullet point inline as a separator looks sloppy.
-    * **Fix:** Use parentheses for the instruction instead: "____________________ (your own figure. We cannot choose it for you.)"
+**11. Clarity: Addressing Higher Sales**
+*   **Files:** `own-salesnotlower`
+*   **Exact text:** (Lists nearby sales that are higher than the owner's purchase price).
+*   **What is wrong:** The buyer will be confused why they paid $39 to be shown sales *higher* than their assessment. 
+*   **Fix:** Group those sales under a clear heading: "Other Area Sales." Add a plain-language disclaimer: *"Although nearby homes sold for more, Ohio law generally gives the most weight to your own recent, arm's-length purchase."*
 
-12. **Stray bullets on single lines**
-    * **Files:** `ma-essex-ma-own-179-rosemont-st.pdf` Page 3
-    * **Text:** "• Fewer than three sales: too few for a median."
-    * **What is wrong:** A single bullet point with no other list items looks like a formatting error.
-    * **Fix:** Remove the bullet point and present this as a standard sentence. 
-
-13. **Awkward text wrapping on letters**
-    * **Files:** `oh-franklin-own-3675-kassidy-dr.pdf` Page 9
-    * **Text:** "[ ] My purchase of the property on ____________________ for ____________________ (closing statement, \n purchase contract and deed)"
-    * **What is wrong:** Splitting the parenthetical text across two lines makes it hard to read.
-    * **Fix:** Move the line break before the opening parenthesis so the entire phrase stays together on the second line.
-
-14. **Robotic "0 of 25" phrasing**
-    * **Files:** `ma-essex-ma-own-179-rosemont-st.pdf` Page 5
-    * **Text:** "The subject is assessed higher per sq ft than 0 of 25 of them."
-    * **What is wrong:** While factually true, phrasing it as "higher than 0" sounds like auto-generated machine text.
-    * **Fix:** Add conditional logic for zero: "The subject is assessed lower per sq ft than all 25 of them."
-
-15. **Orphaned fill-in lines**
-    * **Files:** `mn-dakota-mn-over-10240-175th-street-west.pdf` Page 5
-    * **Text:** "...review its 2027 estimated market value of \n ____________________."
-    * **What is wrong:** Dropping the blank line entirely to a new row by itself looks clumsy.
-    * **Fix:** Keep the fill-in line on the same line as the preceding text, or pull a few words down to anchor it.
-
-16. **Letter splits the prompt from the blank space**
-    * **Files:** `oh-cuyahoga-own-fewsales-17413-milburn-ave.pdf` Pages 8 & 9
-    * **Text:** Page 8 ends with "...Some of the facts you hold appear to be wrong:" and Page 9 starts with the blank lines.
-    * **What is wrong:** Splitting the setup sentence and the fill-in blanks across two pages ruins the flow of the letter.
-    * **Fix:** Keep the setup sentence ("Your record for my home lists...") bound to the blank lines so they move to the next page together.
-
-17. **Template text feels unedited**
-    * **Files:** `mn-ramsey-mn-over-x-1540-english-st.pdf` Page 6
-    * **Text:** "Local Board of Appeal and Equalization or Open Book meeting"
-    * **What is wrong:** Addressing a formal letter with "or" makes it look like an unfinished template the user forgot to fill out. 
-    * **Fix:** Use a slash to make it look like a standard joint department header ("Local Board of Appeal and Equalization / Open Book meeting") or insert a blank line with a small instruction to write the correct meeting name from their notice.
+**12. Polish: Ohio Notary Requirements**
+*   **Files:** Ohio packets
+*   **Exact text:** (Standard DTE 1 notary block).
+*   **What is wrong:** Counties differ on demanding the DTE 1 be notarized. The user might skip it or pay for a notary unnecessarily. 
+*   **Fix:** Add a callout box pointing to the notary block: *"Check your specific county auditor's website. Some counties require this form to be notarized; others do not."*
 
 ***
 
-### Fixes that cross a fixed rule (Do not implement)
+### Fixes that Cross a Fixed Rule (Do Not Implement)
 
-If the goal is to make the product feel as premium and effortless as possible, the instinct is to do the math for the user. However, these conflict with your strict guardrails:
-* **Pre-filling the requested value:** It would look much more polished to pre-fill the applicant's opinion of value on the worksheets and letters by automatically multiplying the median price per square foot by the home's square footage. *(Crosses Rule 1: The buyer chooses their own opinion of value; the packet must not pick it for them).*
-* **Calculating tax savings:** Adding a line that says "If you win this appeal, your estimated tax savings is $X" would make the $39 price tag feel instantly worth it. *(Crosses Rule 2: Never predict the outcome or the savings).* 
-* **Providing the mailing envelopes/direct filing:** Suggesting an upgrade where Fair Assessment Check mails the forms to the county for them. *(Crosses Rule 1: Self-help only. The company never files).*
+1. **Pre-filling the Requested Value:** 
+   * *Desired Fix:* In the `own` packets, auto-fill the "Requested Taxable Value" line on the state forms with the user's purchase price, since Ohio law gives that number the most weight. 
+   * *Conflict:* **Crosses Rule 1**. The buyer must choose their own opinion of value; the software cannot pick it or pre-fill it for them.
+2. **Highlighting the likelihood of success on recent purchases:** 
+   * *Desired Fix:* Adding text to the `own` packets saying, "Because you purchased this home recently for less than the assessment, you have a very strong case for a reduction." 
+   * *Conflict:* **Crosses Rule 2**. You cannot predict the outcome of the assessment challenge.
