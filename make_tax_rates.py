@@ -10,6 +10,8 @@ gives the local rate instead. Rates are what applies to a dollar of the value th
   - Virginia: county rate per $100 (county budgets), plus town rates in Montgomery's two towns.
   - Massachusetts: the town's fiscal 2026 residential rate per $1,000 (Division of Local Services). A residential
     exemption (Boston, Cambridge, Somerville...) is a flat amount, so it does not change the tax on an extra dollar.
+  - Texas: Comptroller 2025 rate reports (county, city, school district, all units): see texas().
+  - Florida: Department of Revenue 2025 County Profiles (taxes levied / taxable value): see florida().
 Sources are kept in tax_sources/. Run: python make_tax_rates.py
 """
 import csv
@@ -92,22 +94,76 @@ def virginia(county, town):
         town[slug] = {t: round((VA_COUNTY[slug] + r) / 100, 5) for t, r in towns.items()}
 
 
-# Ohio counties whose files carry no tax bills. Ohio's own table of Class I (residential) net millage by county,
-# times 0.2665: the median ratio, across the 30 Ohio counties on the site that do publish bills, of each county's
-# typical bill per dollar of value to that millage (spread about +/-12%). Fairfield and Summit use their current rate
-# sheets instead: Fairfield's tax year 2025 Class I effective rates (median ~42 mills x 35% x 0.9 rollback = 1.32%);
-# Summit's tax year 2025 district rates (median 1.99% of value before the 10% rollback, then lower again after the
-# 2026 reappraisal raised values), so 1.7%.
-OH_NET_MILLS = {"ashtabula": 48.75, "athens": 51.85, "clark": 57.16, "clermont": 52.66, "fulton": 50.74,
-                "hardin": 40.99, "jackson": 40.97, "licking": 48.28, "richland": 50.02, "wood": 53.69}
-OH_FIXED = {"fairfield": 0.0132, "summit": 0.017}
+# Ohio counties whose files carry no tax bills: Ohio's tax year 2024 Class I (residential) effective rate for the county
+# (Department of Taxation annual report 2025, table 45; tax_sources/oh-ty2024-class1-effective-mills.json), times
+# 0.2856: the median ratio, across the 30 Ohio counties on the site that do publish bills, of each county's typical bill
+# per dollar of value to that rate (35% assessment less the state credits; spread about +/-9%).
+OH_NO_BILLS = ["ashtabula", "athens", "clark", "clermont", "fairfield", "fulton", "hardin", "jackson", "licking",
+               "richland", "summit", "wood"]
+OH_FACTOR = 0.2856
 
 
 def ohio(county):
-    for c, mills in OH_NET_MILLS.items():
-        county[f"{c}-oh"] = round(mills / 1000 * 0.2665, 5)
-    for c, r in OH_FIXED.items():
-        county[f"{c}-oh"] = r
+    mills = json.loads((SRC / "oh-ty2024-class1-effective-mills.json").read_text())
+    for c in OH_NO_BILLS:
+        county[f"{c}-oh"] = round(mills[c] / 1000 * OH_FACTOR, 5)
+
+
+def tx_rows(name):
+    ws = openpyxl.load_workbook(SRC / name, read_only=True, data_only=True)["Detail"]
+    it = ws.iter_rows(min_row=3, values_only=True)
+    head = next(it)
+    return [dict(zip(head, r)) for r in it if r[0]]
+
+
+def texas(county, town):
+    """County + school district (weighted by taxable value across the county's districts) + hospital district + the
+    middle college district rate, plus the city's own rate where the home's address names a city in the county.
+    Left out: utility, water, emergency-services and improvement districts (MUDs etc.), which only some streets pay."""
+    import collections
+    cty = {key(r["COUNTY NAME"]): (r["COUNTY ID"], r["TOTAL COUNTY TAX RATE"]) for r in tx_rows("tx-2025-county-rates.xlsx")}
+    isd = collections.defaultdict(lambda: [0.0, 0.0])
+    for r in tx_rows("tx-2025-school-rates.xlsx"):
+        v = r["TAXABLE VALUE M&O"] or 0
+        isd[key(r["COUNTY NAME"])][0] += v * (r["TOTAL TAX RATE"] or 0)
+        isd[key(r["COUNTY NAME"])][1] += v
+    city = collections.defaultdict(dict)
+    for r in tx_rows("tx-2025-city-rates.xlsx"):
+        city[key(r["COUNTY NAME"])][key(r["TAXING UNIT NAME"])] = r["TOTAL TAX RATE"] or 0
+    ws = openpyxl.load_workbook(SRC / "tx-2025-total-rates.xlsx", read_only=True, data_only=True).worksheets[0]
+    hosp, college = collections.defaultdict(list), collections.defaultdict(list)
+    for name, uid, rate in ws.iter_rows(min_row=4, values_only=True):
+        if uid and rate:
+            cid, _, kind = str(uid).split("-")
+            if kind == "11":  # hospital district
+                hosp[cid].append(rate)
+            elif kind == "15":  # junior college district
+                college[cid].append(rate)
+    index = json.loads((HERE / "site" / "data" / "index.json").read_text())
+    for c in index["counties"]:
+        if c.get("state") != "TX":
+            continue
+        n = key(c["slug"][:-3].replace("-", " "))
+        cid, crate = cty[n]
+        extra = max(hosp.get(cid, [0])) + sorted(college.get(cid, [0]))[len(college.get(cid, [0])) // 2]
+        base = crate + isd[n][0] / isd[n][1] + extra
+        county[c["slug"]] = round(base / 100, 5)
+        town[c["slug"]] = {t: round((base + r) / 100, 5) for t, r in sorted(city[n].items()) if r}
+
+
+def florida(county):
+    """Each county's 2025 property taxes over its taxable value: county + school + other districts + city taxes
+    spread over the whole county (city homes pay a little more, others less). A Save Our Homes cap can make the real
+    saving smaller; the site says so beside the figure."""
+    data = json.loads((SRC / "fl-2025-county-taxes.json").read_text())["counties"]
+    index = json.loads((HERE / "site" / "data" / "index.json").read_text())
+    by_key = {re.sub(r"[^a-z]", "", n.lower().replace("saint", "st")): v for n, v in data.items()}
+    for c in index["counties"]:
+        if c.get("state") == "FL":
+            v = by_key[re.sub(r"[^a-z]", "", c["slug"][:-3].replace("saint", "st"))]
+            rate = (v["county_tax"] + v["municipal_tax"] + v["other_tax"]) / v["county_taxable"] \
+                + v["school_tax"] / v["school_taxable"]
+            county[c["slug"]] = round(rate, 5)
 
 
 def massachusetts(town):
@@ -138,6 +194,8 @@ def main():
     virginia(county, town)
     massachusetts(town)
     ohio(county)
+    texas(county, town)
+    florida(county)
     county.update(MN_NEIGHBOUR)
     out = {"note": "Built by make_tax_rates.py; rate per dollar of the value the site shows.",
            "county": dict(sorted(county.items())), "town": dict(sorted(town.items()))}
