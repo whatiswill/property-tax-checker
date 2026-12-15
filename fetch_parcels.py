@@ -3402,6 +3402,48 @@ def fetch_montgomery_va(out: Path) -> int:
 STANDALONE["Montgomery VA"] = fetch_montgomery_va
 
 
+JAMES_CITY = "https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/17"
+
+
+def fetch_james_city_va(out: Path) -> int:
+    """James City County's public GIS and real estate layer (one record per parcel): current total assessment,
+    finished size, year built, property class, last sale, site address, post office city and ZIP. No sale
+    qualification code (0.5-2x rule). Owner and mailing fields are never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    want = ["PIN", "ADDR", "Street_Name", "LocCity", "Zip_Code", "PCDesc", "YrBuilt", "FinSize", "Sale1D", "Sale1Amt",
+            "CurTot"]
+    seen, recs = Counter(), []
+    for r in table_rows(JAMES_CITY, want, where="FinSize > 0", geom=True):
+        seen[str(r.get("PIN") or "").strip()] += 1
+        recs.append(r)
+    rows = []
+    for r in recs:
+        pin = str(r.get("PIN") or "").strip()
+        if seen[pin] != 1 or not str(r.get("PCDesc") or "").strip().startswith("Single Family"):
+            continue
+        num, street = dollars(r.get("ADDR")), " ".join(str(r.get("Street_Name") or "").upper().split())
+        size, value = dollars(r.get("FinSize")), dollars(r.get("CurTot"))
+        if not num or not street or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        when = None
+        if isinstance(r.get("Sale1D"), (int, float)) and r["Sale1D"] > 0:
+            when = datetime.fromtimestamp(int(r["Sale1D"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("Sale1Amt"))
+        sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
+        city = " ".join(str(r.get("LocCity") or "").split()).title().replace("Williasmburg", "Williamsburg")
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(num), "ST_NAME": street, "CTU_NAME": city,
+                     "ZIP": str(r.get("Zip_Code") or "").strip()[:5], "CO_NAME": "James City", "EMV_TOTAL": value,
+                     "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(r.get("YrBuilt")) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": "single family", "SALE_DATE": when if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    print(f"  James City: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "James City")))
+
+
+STANDALONE["James City VA"] = fetch_james_city_va
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
