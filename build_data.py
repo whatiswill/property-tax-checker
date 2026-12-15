@@ -457,6 +457,7 @@ VALUE_YEARS = {
                           "the tax year 2026 values were set."),
     "summit-oh": (2026, "The Fiscal Office's file labels its values tax year 2027, the year it is now working on. They "
                         "were set in the 2026 reappraisal; homes recalculated after September 2026 are left out."),
+    "jackson-oh": (2026, "The Auditor's spreadsheet, sent in December 2026, labels every value tax year 2026."),
     "union-oh": (2026, "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year "
                        "2026 values were set."),
 }

@@ -3602,6 +3602,35 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "jackson-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0
+  },
+  "homes": 7292,
+  "pay_year": 2027,
+  "rows": 7354,
+  "source": "Jackson County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    7346
+   ],
+   [
+    "Res condo",
+    8
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "The Auditor's spreadsheet, sent in December 2026, labels every value tax year 2026."
+ },
  "jefferson-fl": {
   "filled": {
    "ANUMBER": 1.0,

@@ -1781,6 +1781,9 @@ STANDALONE["Crawford OH"] = fetch_received_governmax("Crawford OH")
 # Owner, buyer, seller and mailing columns were never copied. Sales counted: warranty deeds only, one parcel, not exempt.
 # The county's second number (assessor number) is kept in mtaxsetCode in case the state map is keyed by it.
 STANDALONE["Lucas OH"] = fetch_received_governmax("Lucas OH", alt_key="mtaxsetCode")
+# Jackson: two spreadsheets the auditor's office emailed (all parcels with tax year 2026 values; dwellings with size
+# and year built). No owner columns were in them. No sale-validity flag, so no sales are counted; places from Census.
+STANDALONE["Jackson OH"] = fetch_received_governmax("Jackson OH")
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
