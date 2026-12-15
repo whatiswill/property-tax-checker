@@ -186,6 +186,33 @@ def keep_copy(store, path: Path, name: str) -> None:
     store.put(path, f"activity/history/{name}/{date.today().isoformat()}.parquet")
 
 
+
+def usage_summary(lookups, purchases) -> None:
+    """Counts only (public log): checks per day (Central), state, verdict, traffic source; repeat and test share."""
+    from collections import Counter
+    from datetime import datetime, timedelta
+    real = [lk for lk in lookups if not (lk.get("home") or "").startswith("test|")]
+    test_homes = {p.get("home") for p in purchases if p.get("test") and p.get("home")}
+    per_home = Counter(lk.get("home") for lk in real)
+    def day(t):
+        try:
+            return (datetime.fromisoformat(str(t).replace("Z", "+00:00")) - timedelta(hours=6)).date().isoformat()
+        except ValueError:
+            return "unknown"
+    def show(name, c):
+        print(f"  {name}: " + ", ".join(f"{k}={v}" for k, v in sorted(c.items(), key=lambda kv: str(kv[0]))))
+    print(f"usage: {len(real)} real checks of {len(per_home)} different homes; "
+          f"{sum(v for v in per_home.values() if v > 1)} checks were of a home checked more than once; "
+          f"{sum(per_home[h] for h in test_homes)} were of homes used for test purchases")
+    show("per day (Central)", Counter(day(lk.get("t")) for lk in real))
+    show("per state", Counter(state_of_home((lk.get("home") or "").split("|")[0]) or "?" for lk in real))
+    show("per verdict", Counter(lk.get("verdict") or "?" for lk in real))
+    from urllib.parse import urlparse
+    def src(lk):
+        s = traffic(lk.get("utm"), lk.get("ref"))[0] or "direct"
+        return urlparse(s).netloc or s if "://" in s else s
+    show("per source", Counter(src(lk) for lk in real))
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", type=Path, default=Path("customers-work"))
@@ -237,6 +264,7 @@ def main() -> None:
             src.write_text("".join(json.dumps(r) + "\n" for r in fun))
             print(f"funnel: {sum(1 for r in fun if r['event'] == 'lookup')} checks, "
                   f"{sum(1 for r in fun if r['bought'] and not r['purchase_test'])} real purchases")
+            usage_summary(lookups, rows)
             if fun and to_parquet(src, args.work / "funnel.parquet", "json"):
                 keep_copy(store, args.work / "funnel.parquet", "funnel")
     else:
