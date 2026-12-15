@@ -1,134 +1,31 @@
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Augusta%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Augusta County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/augusta_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Augusta_Dissolve | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Augusta_Dissolve/FeatureServer | vcao_washlee
-  Northern Shenandoah Valley Regional Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/Northern_Shenandoah_Valley_Regional_Map_WFL1/FeatureServer | NSVRC
-  NSVRC_RegionExplorer_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSVRC_RegionExplorer_WFL1/FeatureServer | NSVRC
+===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Rockingham%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Rockingham County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/rockingham_county_va_parcels/FeatureServer | wharcgisdeveloper
+===== https://gis.pittgov.org/server/rest/services/Cadastral/Tax_Parcels/MapServer/5
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Frederick%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Frederick County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/frederick_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Fredericksburg City VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/fredericksburg_city_va_parcels/FeatureServer | wharcgisdeveloper
-  Frederick_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Frederick_county/FeatureServer | vcao_washlee
-  City Installed Historical Markers in Fredericksburg_ Virginia_WFL1 | Feature Service | https://services3.arcgis.com/eyU1lVcSnKSGItET/arcgis/rest/services/City_Installed_Historical_Markers_in_Fredericksburg__Virginia_WFL1/FeatureServer | shanna_UMW
-  NPS Installed Historical Markers in Fredericksburg_ Virginia_WFL1 | Feature Service | https://services3.arcgis.com/eyU1lVcSnKSGItET/arcgis/rest/services/NPS_Installed_Historical_Markers_in_Fredericksburg__Virginia_WFL1/FeatureServer | shanna_UMW
-  UMW Installed Historical Markers in Fredericksburg_ Virginia_WFL1 | Feature Service | https://services3.arcgis.com/eyU1lVcSnKSGItET/arcgis/rest/services/UMW_Installed_Historical_Markers_in_Fredericksburg__Virginia_WFL1/FeatureServer | shanna_UMW
-  Northern Shenandoah Valley Regional Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/Northern_Shenandoah_Valley_Regional_Map_WFL1/FeatureServer | NSVRC
-  NSV Region BMP Inventory Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSV_Region_BMP_Inventory_Map_WFL1/FeatureServer | NSVRC
-  NSVRC_RegionExplorer_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSVRC_RegionExplorer_WFL1/FeatureServer | NSVRC
-  LandUse | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/LandUse/FeatureServer | NSVRC
+===== https://services1.arcgis.com/vzTTDUcNo7s6eLCJ/arcgis/rest/services/PageCoParcelsAssessment_Pub/FeatureServer/0
+ name: PageCoParcels | max rows per page: 1000
+  fields: OBJECTID | MAP | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | ZONING | BasicZoning | JURIS | Subdivision | GIS_MLNAM | GIS_FULL_ADDR | GoesWith | Mag_Dist | MACRE_Num | NotFound | StAFD | AccountJoin | GoesWith2 | ACCOUNT2 | GSellFLag | GSELLP | GMOSLD | GDASLD | GYRSLD | ArmsLength | IMPRV16 | TOTLD16 | LU16 | TOTPR16 | MRECNO | GIS_STRT | MPRCIT | MPRSTA | MPRZP1 | MPRZP4 | MLUSE | MOCCUP | MSTORY | MAGE | MCLASS | MSBTOT | MIMPRV | MTOTLD | MTOTOI | MTOTPR | MMCODE | MFAIRV | MSELLP | MTOTA | MMOSLD | MDASLD | MYRSLD | Rec | TaxRate21 | Imp21 | Land21 | Total21 | LandUse21 | Tax21 | TaxRate20 | Imp20 | Land20 | Total20 | LandUse20 | Tax20 | TaxRate19 | Imp19 | Land19 | Total19 | LandUse19 | Tax19 | TaxRate18 | Imp18 | Land18 | Total18 | LandUse18 | Tax18 | Shape__Area | Shape__Length
+ rows: 25013
+  columns: OBJECTID | MAP | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | ZONING | BasicZoning | JURIS | Subdivision | GIS_MLNAM | GIS_FULL_ADDR | GoesWith | Mag_Dist | MACRE_Num | NotFound | StAFD | AccountJoin | GoesWith2 | ACCOUNT2 | GSellFLag | GSELLP | GMOSLD | GDASLD | GYRSLD | ArmsLength | IMPRV16 | TOTLD16 | LU16 | TOTPR16 | MRECNO | GIS_STRT | MPRCIT | MPRSTA | MPRZP1 | MPRZP4 | MLUSE | MOCCUP | MSTORY | MAGE | MCLASS | MSBTOT | MIMPRV | MTOTLD | MTOTOI | MTOTPR | MMCODE | MFAIRV | MSELLP | MTOTA | MMOSLD | MDASLD | MYRSLD | Rec | TaxRate21 | Imp21 | Land21 | Total21 | LandUse21 | Tax21 | TaxRate20 | Imp20 | Land20 | Total20 | LandUse20 | Tax20 | TaxRate19 | Imp19 | Land19 | Total19 | LandUse19 | Tax19 | TaxRate18 | Imp18 | Land18 | Total18 | LandUse18 | Tax18 | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "MAP": "8", "INS": "", "DC": "A", "BLK": "", "LOT": "36", "SUBLOT": "(hidden)", "ACCOUNT": "  8   A       36A", "ZONING": "C", "BasicZoning": "C", "JURIS": "COUNTY", "Subdivision": "(hidden)", "GIS_MLNAM": "COMMONWEALTH OF VIRGINIA", "GIS_FULL_ADDR": "", "GoesWith": "", "Mag_Dist": "Springfield District", "MACRE_Num": 2.265, "NotFound": "", "StAFD": "", "AccountJoin": "8-A-36A", "GoesWith2": "", "ACCOUNT2": "8   A       36A", "GSellFLag": null, "GSELLP": 0, "GMOSLD": 0, "GDASLD": 0, "GYRSLD": 0, "ArmsLength": null, "IMPRV16": 0, "TOTLD16": 22700, "LU16": 0, "TOTPR16": 22700, "MRECNO": 23856, "GIS_STRT": "", "MPRCIT": "", "MPRSTA": "", "MPRZP1": null, "MPRZP4": "", "MLUSE": "72", "MOCCUP": 5, "MSTORY": "", "MAGE": 0, "MCLASS": "", "MSBTOT": 0, "MIMPRV": 0, "MTOTLD": 22700, "MTOTOI": 0, "MTOTPR": 22700, "MMCODE": 0, "MFAIRV": 0, "MSELLP": 0, "MTOTA": 0, "MMOSLD": 0, "MDASLD": 0, "MYRSLD": 0, "Rec": 23856, "TaxRate21": 0.73, "Imp21": 0, "Land21": 22700, "Total21": 22700, "LandUse21": 0, "Tax21": 165.71, "TaxRate20": 0.73, "Imp20": 0, "Land20": 22700, "Total20": 22700, "LandUse20": 0, "Tax20": 165.71, "TaxRate19": 0.73, "Imp19": 0, "Land19": 22700, "Total19": 22700, "LandUse19": 0, "Tax19": 165.71, "TaxRate18": 0.7, "Imp18": 0, "Land18": 22700, "Total18": 22700, "LandUse18": 0, "Tax18": 158.9, "Shape__Area": 24316.59375, "Shape__Length": 627.3480469149441}
+  row: {"OBJECTID": 2, "MAP": "3", "INS": "", "DC": "A", "BLK": "", "LOT": "1", "SUBLOT": "(hidden)", "ACCOUNT": "  3   A        1", "ZONING": "W", "BasicZoning": "W", "JURIS": "COUNTY", "Subdivision": "(hidden)", "GIS_MLNAM": "FIEBELKORN GEORGE & PATRICIA A RESLOCK", "GIS_FULL_ADDR": "1131 PAGE VALLEY RD", "GoesWith": "", "Mag_Dist": "Springfield District", "MACRE_Num": 14.619, "NotFound": "", "StAFD": "", "AccountJoin": "3-A-1", "GoesWith2": "", "ACCOUNT2": "3   A        1", "GSellFLag": null, "GSELLP": 0, "GMOSLD": 0, "GDASLD": 0, "GYRSLD": 0, "ArmsLength": null, "IMPRV16": 160600, "TOTLD16": 132100, "LU16": 0, "TOTPR16": 292700, "MRECNO": 1, "GIS_STRT": "PAGE VALLEY RD", "MPRCIT": "LURAY", "MPRSTA": "VA", "MPRZP1": 22835, "MPRZP4": "", "MLUSE": "21", "MOCCUP": 10, "MSTORY": "", "MAGE": 29, "MCLASS": "B", "MSBTOT": 0, "MIMPRV": 179300, "MTOTLD": 132100, "MTOTOI": 0, "MTOTPR": 311400, "MMCODE": 0, "MFAIRV": 0, "MSELLP": 0, "MTOTA": 2024, "MMOSLD": 0, "MDASLD": 0, "MYRSLD": 0, "Rec": 1, "TaxRate21": 0.73, "Imp21": 179300, "Land21": 132100, "Total21": 311400, "LandUse21": 0, "Tax21": 2273.22, "TaxRate20": 0.73, "Imp20": 160600, "Land20": 132100, "Total20": 292700, "LandUse20": 0, "Tax20": 2136.71, "TaxRate19": 0.73, "Imp19": 160600, "Land19": 132100, "Total19": 292700, "LandUse19": 0, "Tax19": 2136.71, "TaxRate18": 0.7, "Imp18": 160600, "Land18": 132100, "Total18": 292700, "LandUse18": 0, "Tax18": 2048.9, "Shape__Area": 820491.234375, "Shape__Length": 4333.967836000194}
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Roanoke%20County%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Roanoke County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/roanoke_county_va_parcels/FeatureServer | wharcgisdeveloper
-  State House District Open Data | Feature Service | https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/State_House_District_Hosted/FeatureServer | wrayda
-  State Senate Districts Open Data | Feature Service | https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/State_Senate_Districts_Hosted/FeatureServer | wrayda
-  State Senate Districts | Feature Service | https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData/OpenData_Community/FeatureServer/51 | wrayda
-  State House District | Feature Service | https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData/OpenData_Community/FeatureServer/50 | wrayda
-  Roanoke County November 2024 Election Data | Feature Service | https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Roanoke_County_November_2024_Election_Data/FeatureServer | RELOCKWOOD@vintonva.gov_Roanoke_Virginia
-  CountyBoundary_SurroundingCounties | Feature Service | https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/CountyBoundary_SurroundingCounties/FeatureServer | FC.GIS
-  CountyBoundaryStudy | Feature Service | https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/CountyBoundaryStudy/FeatureServer | FC.GIS
-  Parcel Boundaries v2 view | Feature Service | https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Parcel_Boundaries_v2_view/FeatureServer | deane
-  Resurfacing Map for the Town of Vinton | Feature Service | https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Resurfacing_Map_for_the_Town_of_Vinton/FeatureServer | RELOCKWOOD@vintonva.gov_Roanoke_Virginia
-  Elliston Compressor Station Parcels | Feature Service | https://services5.arcgis.com/qntyUycFQYFTkQS6/arcgis/rest/services/Elliston_Compressor_Station_Parcels/FeatureServer | NRGeo2016
-  2023 Fires_WFL1 | Feature Service | https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/2023_Fires_WFL1/FeatureServer | f59c141_sscmsu
-  2021 Fires_WFL1 | Feature Service | https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/2021_Fires_WFL1/FeatureServer | f59c141_sscmsu
-  2021 Fixed_WFL1 | Feature Service | https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/2021_Fixed_WFL1/FeatureServer | f59c141_sscmsu
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Hanover%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Hanover County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/hanover_county_va_parcels/FeatureServer | wharcgisdeveloper
-  FARM LAND AND TIMBER HANOVER 191 AC | Feature Service | https://services6.arcgis.com/41pzogCsyFpAwzec/arcgis/rest/services/FARM_LAND_AND_TIMBER_HANOVER_191_AC/FeatureServer | ethompson_gmlc
-  Hanover_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Hanover_county/FeatureServer | vcao_washlee
-  Contributing Resources_Structures | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Historic_Other_Locations/FeatureServer | CSI_TEAM
-  Contributing_Resources | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Historic_Other_Locations/FeatureServer | CSI_TEAM
-  DOM_CRCH_RG_Commenter_Map | Feature Service | https://services1.arcgis.com/Sh1QwLSVKYk2AYjx/arcgis/rest/services/DOM_CRCH_RG_Commenter_Map/FeatureServer | MSPGIS
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Powhatan%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Powhatan County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/powhatan_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Powhatan_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Powhatan_county/FeatureServer | vcao_washlee
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Goochland%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Goochland County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/goochland_county_va_parcels/FeatureServer | wharcgisdeveloper
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Louisa%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Louisa County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/louisa_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Louisa | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Louisa/FeatureServer | vcao_washlee
-  Fluvanna_Louisa Border Discrepancies 2_WFL1 | Feature Service | https://services6.arcgis.com/r1gSVrLMgENXcPiq/arcgis/rest/services/Fluvanna_Louisa_Border_Discrepancies_2_WFL1/FeatureServer | FluvannaGIS
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Warren%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Warren County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/warren_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Warren_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Warren_county/FeatureServer | vcao_washlee
-  Northern Shenandoah Valley Regional Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/Northern_Shenandoah_Valley_Regional_Map_WFL1/FeatureServer | NSVRC
-  NSV Region BMP Inventory Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSV_Region_BMP_Inventory_Map_WFL1/FeatureServer | NSVRC
-  NSVRC_RegionExplorer_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSVRC_RegionExplorer_WFL1/FeatureServer | NSVRC
-  LandUse | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/LandUse/FeatureServer | NSVRC
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Shenandoah%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Shenandoah County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/shenandoah_county_va_parcels/FeatureServer | wharcgisdeveloper
-  PageCoVA_Subdivisions | Feature Service | https://services1.arcgis.com/vzTTDUcNo7s6eLCJ/arcgis/rest/services/PageCoVA_Subdivisions/FeatureServer | JoshHahn
-  RoadsAGOL_Pub | Feature Service | https://services1.arcgis.com/vzTTDUcNo7s6eLCJ/arcgis/rest/services/RoadsAGOL_Pub/FeatureServer | JoshHahn
-  PageCoParcelsAssessment_Pub | Feature Service | https://services1.arcgis.com/vzTTDUcNo7s6eLCJ/arcgis/rest/services/PageCoParcelsAssessment_Pub/FeatureServer | JoshHahn
-  NERO HPA 1939 SHEN Survey VIEW 2022 | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NERO_HPA_VA_Segregation_WFL_2022_view_2/FeatureServer | ctruskey@nps.gov_nps
-  PageCountyVA_Properties | Feature Service | https://services1.arcgis.com/vzTTDUcNo7s6eLCJ/arcgis/rest/services/PageCountyVA_Properties/FeatureServer | JoshHahn
-  Shenandoah_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Shenandoah_county/FeatureServer | vcao_washlee
-  Northern Shenandoah Valley Regional Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/Northern_Shenandoah_Valley_Regional_Map_WFL1/FeatureServer | NSVRC
-  NSVRC_RegionExplorer_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSVRC_RegionExplorer_WFL1/FeatureServer | NSVRC
-  Colorized Environmental Categories | Feature Service | https://services4.arcgis.com/5WjsI4LEVjrHz5YH/arcgis/rest/services/Colorized_Environmental_Categories/FeatureServer | ebdn0_ahsgis
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Campbell%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Campbell County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/campbell_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Parcels | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer | GIS_Office_CampbellVA
-  Land Use Proposed | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Land_Use_Proposed/FeatureServer | GIS_Office_CampbellVA
-  County2025 | Feature Service | https://services5.arcgis.com/U31wKn0L9VXK6U90/arcgis/rest/services/County2025/FeatureServer | CCUSA1964
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Pittsylvania%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Pittsylvania County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/pittsylvania_county_va_parcels/FeatureServer | wharcgisdeveloper
-  107407 Hancock Timber Base Data | Feature Service | https://services2.arcgis.com/YqPSsZvq2dd1wPP5/arcgis/rest/services/107407_Hancock_Timber_Base_Data/FeatureServer | sleeper_Angler
-  Pittsylvania_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Pittsylvania_county/FeatureServer | vcao_washlee
-  General Location Parcels | Feature Service | https://gis.pittgov.org/server/rest/services/Cadastral/Tax_Parcels/MapServer/0 | barry.guidry
-  Solar Energy Tax Parcels | Feature Service | https://gis.pittgov.org/server/rest/services/Community_Development/Community_Development_Areas/MapServer/8 | barry.guidry
-  Public Utility Companies | Feature Service | https://gis.pittgov.org/server/rest/services/Public_Utilities/Utility_Services/MapServer/0 | barry.guidry
-  Assessed Parcels | Feature Service | https://gis.pittgov.org/server/rest/services/Cadastral/Tax_Parcels/MapServer/5 | barry.guidry
-  CountyBoundaryStudy | Feature Service | https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/CountyBoundaryStudy/FeatureServer | FC.GIS
-  CountyBoundary_SurroundingCounties | Feature Service | https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/CountyBoundary_SurroundingCounties/FeatureServer | FC.GIS
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Prince%20George%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Prince George County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/prince_george_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Eastern Virginia Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/eastern_virginia_parcels/FeatureServer | wharcgisdeveloper
-  NCR Park Management (Jurisdictional) Boundaries | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NCR_Park_Mgmt_Boundaries_Public/FeatureServer | ncrgis
-  PHNST Wayfinding & Amenities - Volunteer Assignments | Feature Service | https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/PHNST_Amenities_Volunteer_Assignments/FeatureServer | jkaneff_NVRC
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Gloucester%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Gloucester County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/gloucester_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Broadband RFP Map | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/Broadband_RFP_Map/FeatureServer | GloucesterCountyVA
-  Broadband RFP Map_WFL1 | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/Broadband_RFP_Map_WFL1/FeatureServer | GloucesterCountyVA
-  CivicRec | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/CivicRec/FeatureServer | rtaylor@gloucesterva.info_GCGIS
-  GloucesterCounty_Dupont_Flood_Layers | Feature Service | https://services1.arcgis.com/QHK2l9cSYhemgg5s/arcgis/rest/services/GloucesterCounty_Dupont_Flood_Layers/FeatureServer | christine_ccrm
-  Gloucester Thanksgiving Day Storm  | Feature Service | https://services1.arcgis.com/QHK2l9cSYhemgg5s/arcgis/rest/services/Gloucester_Thanksgiving_Day_Storm_/FeatureServer | christine_ccrm
-  Who is my Supervisor Map_WFL1 | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/Who_is_my_Supervisor_Map_WFL1/FeatureServer | GloucesterCountyVA
-  SupervisorMapUpdate_WFL1 | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/SupervisorMapUpdate_WFL1/FeatureServer | GloucesterCountyVA
-  Who is my Supervisor_08272021_WFL1 | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/Who_is_my_Supervisor_08272021_WFL1/FeatureServer | rtaylor@gloucesterva.info_GCGIS
-  Who is my Supervisor__WFL1 | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/Who_is_my_Supervisor__WFL1/FeatureServer | rtaylor@gloucesterva.info_GCGIS
-  Morven Landowner Property Changes _ Plantations and Acquisitions | Feature Service | https://services2.arcgis.com/8k2PygHqghVevhzy/arcgis/rest/services/Morven_Landowner_Property_Changes___Plantations_and_Acquisitions/FeatureServer | tst3wgw_uvalibrary
-  CRS OSP Review | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/CRS_OSP_Review/FeatureServer | rtaylor@gloucesterva.info_GCGIS
-  Flood_Risk_Assessment_Map_Hosted | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/Flood_Risk_Assessment_Map_Hosted/FeatureServer | GloucesterCountyVA
-  Gloucester County Magisterial District Map_WFL1 | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/Gloucester_County_Magisterial_District_Map_WFL1/FeatureServer | rtaylor@gloucesterva.info_GCGIS
-  Map Test_WFL1 | Feature Service | https://services3.arcgis.com/iQ7tKG8cZYyv3N7s/arcgis/rest/services/Map_Test_WFL1/FeatureServer | GloucesterCountyVA
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Isle%20of%20Wight%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Isle of Wight County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/isle_of_wight_county_va_parcels/FeatureServer | wharcgisdeveloper
-  School_Owned_Parcels | Feature Service | https://services.arcgis.com/Dc6hhMQCpvLlOmSY/arcgis/rest/services/School_Owned_Parcels/FeatureServer | IOWGIS1
-  Smithfield_Owned_Parcels | Feature Service | https://services.arcgis.com/Dc6hhMQCpvLlOmSY/arcgis/rest/services/Smithfield_Owned_Parcels/FeatureServer | IOWGIS1
-  Windsor_Owned_Parcels | Feature Service | https://services.arcgis.com/Dc6hhMQCpvLlOmSY/arcgis/rest/services/Windsor_Owned_Parcels/FeatureServer | IOWGIS1
-  Isle of Wight County_OpenGov | Feature Service | https://services.arcgis.com/Dc6hhMQCpvLlOmSY/arcgis/rest/services/Isle_of_Wight_County_OpenGov/FeatureServer | IOWGIS1
-  Existing_Land_Use | Feature Service | https://services3.arcgis.com/yFhsPYE8tajG76dg/arcgis/rest/services/Existing_Land_Use/FeatureServer | TOS_GIS
-  Smithfield_Existing_Land_Use | Feature Service | https://services5.arcgis.com/J4zIUTohvwT68R86/arcgis/rest/services/Smithfield_Existing_Land_Use/FeatureServer | Summitde
-
-===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=Culpeper%20Virginia%20parcels%20type%3A%22Feature%20Service%22
-  Culpeper County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/culpeper_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Culpeper | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Culpeper/FeatureServer | vcao_washlee
-  Data Viewer Data  | Feature Service | https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Layers_WFL1/FeatureServer | jkhangura@pecva.org_Piedmont
-  WIP_Tool_Update_September2026_WFL1 | Feature Service | https://services9.arcgis.com/qoIL2Yd5pjdAD2CP/arcgis/rest/services/WIP_Tool_Update_September2026_WFL1/FeatureServer | jotto_RRRC
-  Land Conservation Map_WFL1 | Feature Service | https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Land_Conservation_Map_WFL1/FeatureServer | jkhangura@pecva.org_Piedmont
-  Culpeper County Driveway (view) | Feature Service | https://utility.arcgis.com/usrsvcs/servers/a51599f37f8a44019082098305b4ecda/rest/services/Hosted/Culpeper_County_Driveway_view/FeatureServer | wmerryman@fiberlync.net_FiberLync
+===== https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData/OpenData_Community/FeatureServer
+ status 200 text/html; charset=utf-8 None
+  page: AGOL_OpenData/OpenData_Community (FeatureServer)
+  link: https://arcgis.roanokecountyva.gov/arcgisweb/login/?returnUrl=https://arcgis.roanokecountyva.gov/arcgisweb/rest/services&app=rest | Login
+  link: /arcgisweb/rest/services | Home
+  link: /arcgisweb/rest/services/AGOL_OpenData | AGOL_OpenData
+  link: /arcgisweb/rest/services/AGOL_OpenData/OpenData_Community/FeatureServer | OpenData_Community (FeatureServer)
+  link: https://arcgis.roanokecountyva.gov/arcgisweb/help/en/rest/router.html?f=rest/services/AGOL_OpenData/OpenData_Community/FeatureServer | API Reference
+  link: ?f=pjson | JSON
+  link: https://arcgis.roanokecountyva.gov/arcgisweb/services/AGOL_OpenData/OpenData_Community/MapServer/FeatureServer?wsdl | SOAP
