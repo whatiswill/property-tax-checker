@@ -19763,6 +19763,35 @@
    "source": "Monroe County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Montgomery",
+   "slug": "montgomery-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Blacksburg",
+     "file": "blacksburg.json",
+     "homes": 6816
+    },
+    {
+     "name": "Christiansburg",
+     "file": "christiansburg.json",
+     "homes": 7747
+    },
+    {
+     "name": "Montgomery County",
+     "file": "montgomery-county.json",
+     "homes": 9865
+    }
+   ],
+   "homes": 24452,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Montgomery County Real Estate Assessments"
+  },
+  {
    "name": "Moore",
    "slug": "moore-nc",
    "state": "NC",
