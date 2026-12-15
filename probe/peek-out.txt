@@ -1,31 +1,65 @@
 
-===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer
+ status 200 text/html; charset=utf-8 4371
+  page: Parcels (FeatureServer)
+  link: /d6RVn1EQDwncFtWo/ArcGIS/rest/services | Home
+  link: /d6RVn1EQDwncFtWo/ArcGIS/rest/services/Parcels/FeatureServer | Parcels (FeatureServer)
+  link: http://resources.arcgis.com/en/help/arcgis-rest-api/ | API Reference
+  link: ?f=pjson | JSON
+  link: http://www.arcgis.com/apps/mapviewer/index.html?url=https://services1.arcgis.com/d6RVn1EQDwncFtWo/ArcGIS/rest/services/Parcels/FeatureServer&source=sd | Map Viewer
+  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/layers | All Layers and Tables
+  link: /d6RVn1EQDwncFtWo/ArcGIS/rest/services/Parcels/FeatureServer/12 | Parcels
+  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/info | Info
+  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/sharedTemplates | SharedTemplates
+  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/relationships | Relationships
+  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/query | Query
+  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/convertFormat | ConvertFormat
+  link: /d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/getEstimates | Get Estimates
+  link: ?f=pjson&token= | JSON
 
-===== https://gis.pittgov.org/server/rest/services/Cadastral/Tax_Parcels/MapServer/5
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://gis.pittgov.org/server/rest/services/Cadastral/Tax_Parcels/MapServer
+ status 200 text/html; charset=utf-8 2293
+  page: Sign In
 
-===== https://services1.arcgis.com/vzTTDUcNo7s6eLCJ/arcgis/rest/services/PageCoParcelsAssessment_Pub/FeatureServer/0
- name: PageCoParcels | max rows per page: 1000
-  fields: OBJECTID | MAP | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | ZONING | BasicZoning | JURIS | Subdivision | GIS_MLNAM | GIS_FULL_ADDR | GoesWith | Mag_Dist | MACRE_Num | NotFound | StAFD | AccountJoin | GoesWith2 | ACCOUNT2 | GSellFLag | GSELLP | GMOSLD | GDASLD | GYRSLD | ArmsLength | IMPRV16 | TOTLD16 | LU16 | TOTPR16 | MRECNO | GIS_STRT | MPRCIT | MPRSTA | MPRZP1 | MPRZP4 | MLUSE | MOCCUP | MSTORY | MAGE | MCLASS | MSBTOT | MIMPRV | MTOTLD | MTOTOI | MTOTPR | MMCODE | MFAIRV | MSELLP | MTOTA | MMOSLD | MDASLD | MYRSLD | Rec | TaxRate21 | Imp21 | Land21 | Total21 | LandUse21 | Tax21 | TaxRate20 | Imp20 | Land20 | Total20 | LandUse20 | Tax20 | TaxRate19 | Imp19 | Land19 | Total19 | LandUse19 | Tax19 | TaxRate18 | Imp18 | Land18 | Total18 | LandUse18 | Tax18 | Shape__Area | Shape__Length
- rows: 25013
-  columns: OBJECTID | MAP | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | ZONING | BasicZoning | JURIS | Subdivision | GIS_MLNAM | GIS_FULL_ADDR | GoesWith | Mag_Dist | MACRE_Num | NotFound | StAFD | AccountJoin | GoesWith2 | ACCOUNT2 | GSellFLag | GSELLP | GMOSLD | GDASLD | GYRSLD | ArmsLength | IMPRV16 | TOTLD16 | LU16 | TOTPR16 | MRECNO | GIS_STRT | MPRCIT | MPRSTA | MPRZP1 | MPRZP4 | MLUSE | MOCCUP | MSTORY | MAGE | MCLASS | MSBTOT | MIMPRV | MTOTLD | MTOTOI | MTOTPR | MMCODE | MFAIRV | MSELLP | MTOTA | MMOSLD | MDASLD | MYRSLD | Rec | TaxRate21 | Imp21 | Land21 | Total21 | LandUse21 | Tax21 | TaxRate20 | Imp20 | Land20 | Total20 | LandUse20 | Tax20 | TaxRate19 | Imp19 | Land19 | Total19 | LandUse19 | Tax19 | TaxRate18 | Imp18 | Land18 | Total18 | LandUse18 | Tax18 | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "MAP": "8", "INS": "", "DC": "A", "BLK": "", "LOT": "36", "SUBLOT": "(hidden)", "ACCOUNT": "  8   A       36A", "ZONING": "C", "BasicZoning": "C", "JURIS": "COUNTY", "Subdivision": "(hidden)", "GIS_MLNAM": "COMMONWEALTH OF VIRGINIA", "GIS_FULL_ADDR": "", "GoesWith": "", "Mag_Dist": "Springfield District", "MACRE_Num": 2.265, "NotFound": "", "StAFD": "", "AccountJoin": "8-A-36A", "GoesWith2": "", "ACCOUNT2": "8   A       36A", "GSellFLag": null, "GSELLP": 0, "GMOSLD": 0, "GDASLD": 0, "GYRSLD": 0, "ArmsLength": null, "IMPRV16": 0, "TOTLD16": 22700, "LU16": 0, "TOTPR16": 22700, "MRECNO": 23856, "GIS_STRT": "", "MPRCIT": "", "MPRSTA": "", "MPRZP1": null, "MPRZP4": "", "MLUSE": "72", "MOCCUP": 5, "MSTORY": "", "MAGE": 0, "MCLASS": "", "MSBTOT": 0, "MIMPRV": 0, "MTOTLD": 22700, "MTOTOI": 0, "MTOTPR": 22700, "MMCODE": 0, "MFAIRV": 0, "MSELLP": 0, "MTOTA": 0, "MMOSLD": 0, "MDASLD": 0, "MYRSLD": 0, "Rec": 23856, "TaxRate21": 0.73, "Imp21": 0, "Land21": 22700, "Total21": 22700, "LandUse21": 0, "Tax21": 165.71, "TaxRate20": 0.73, "Imp20": 0, "Land20": 22700, "Total20": 22700, "LandUse20": 0, "Tax20": 165.71, "TaxRate19": 0.73, "Imp19": 0, "Land19": 22700, "Total19": 22700, "LandUse19": 0, "Tax19": 165.71, "TaxRate18": 0.7, "Imp18": 0, "Land18": 22700, "Total18": 22700, "LandUse18": 0, "Tax18": 158.9, "Shape__Area": 24316.59375, "Shape__Length": 627.3480469149441}
-  row: {"OBJECTID": 2, "MAP": "3", "INS": "", "DC": "A", "BLK": "", "LOT": "1", "SUBLOT": "(hidden)", "ACCOUNT": "  3   A        1", "ZONING": "W", "BasicZoning": "W", "JURIS": "COUNTY", "Subdivision": "(hidden)", "GIS_MLNAM": "FIEBELKORN GEORGE & PATRICIA A RESLOCK", "GIS_FULL_ADDR": "1131 PAGE VALLEY RD", "GoesWith": "", "Mag_Dist": "Springfield District", "MACRE_Num": 14.619, "NotFound": "", "StAFD": "", "AccountJoin": "3-A-1", "GoesWith2": "", "ACCOUNT2": "3   A        1", "GSellFLag": null, "GSELLP": 0, "GMOSLD": 0, "GDASLD": 0, "GYRSLD": 0, "ArmsLength": null, "IMPRV16": 160600, "TOTLD16": 132100, "LU16": 0, "TOTPR16": 292700, "MRECNO": 1, "GIS_STRT": "PAGE VALLEY RD", "MPRCIT": "LURAY", "MPRSTA": "VA", "MPRZP1": 22835, "MPRZP4": "", "MLUSE": "21", "MOCCUP": 10, "MSTORY": "", "MAGE": 29, "MCLASS": "B", "MSBTOT": 0, "MIMPRV": 179300, "MTOTLD": 132100, "MTOTOI": 0, "MTOTPR": 311400, "MMCODE": 0, "MFAIRV": 0, "MSELLP": 0, "MTOTA": 2024, "MMOSLD": 0, "MDASLD": 0, "MYRSLD": 0, "Rec": 1, "TaxRate21": 0.73, "Imp21": 179300, "Land21": 132100, "Total21": 311400, "LandUse21": 0, "Tax21": 2273.22, "TaxRate20": 0.73, "Imp20": 160600, "Land20": 132100, "Total20": 292700, "LandUse20": 0, "Tax20": 2136.71, "TaxRate19": 0.73, "Imp19": 160600, "Land19": 132100, "Total19": 292700, "LandUse19": 0, "Tax19": 2136.71, "TaxRate18": 0.7, "Imp18": 160600, "Land18": 132100, "Total18": 292700, "LandUse18": 0, "Tax18": 2048.9, "Shape__Area": 820491.234375, "Shape__Length": 4333.967836000194}
-
-===== https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData/OpenData_Community/FeatureServer
+===== https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData
  status 200 text/html; charset=utf-8 None
-  page: AGOL_OpenData/OpenData_Community (FeatureServer)
+  page: Folder: AGOL_OpenData
   link: https://arcgis.roanokecountyva.gov/arcgisweb/login/?returnUrl=https://arcgis.roanokecountyva.gov/arcgisweb/rest/services&app=rest | Login
   link: /arcgisweb/rest/services | Home
   link: /arcgisweb/rest/services/AGOL_OpenData | AGOL_OpenData
-  link: /arcgisweb/rest/services/AGOL_OpenData/OpenData_Community/FeatureServer | OpenData_Community (FeatureServer)
-  link: https://arcgis.roanokecountyva.gov/arcgisweb/help/en/rest/router.html?f=rest/services/AGOL_OpenData/OpenData_Community/FeatureServer | API Reference
+  link: https://arcgis.roanokecountyva.gov/arcgisweb/help/en/rest/router.html?f=rest/services/AGOL_OpenData | API Reference
   link: ?f=pjson | JSON
-  link: https://arcgis.roanokecountyva.gov/arcgisweb/services/AGOL_OpenData/OpenData_Community/MapServer/FeatureServer?wsdl | SOAP
+  link: https://arcgis.roanokecountyva.gov/arcgisweb/services/AGOL_OpenData?wsdl | SOAP
+  link: /arcgisweb/rest/services/AGOL_OpenData/OpenData_Contours/FeatureServer | AGOL_OpenData/OpenData_Contours
+  link: /arcgisweb/rest/services/AGOL_OpenData/OpenData_Contours/MapServer | AGOL_OpenData/OpenData_Contours
+  link: https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData?f=pjson | REST
+  link: https://arcgis.roanokecountyva.gov/arcgisweb/services?wsdl | SOAP
+  link: https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData?f=sitemap | Sitemap
+  link: https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData?f=geositemap | Geo Sitemap
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&f=json&q=owner%3AGIS_Office_CampbellVA
+  Four Foot Contours | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Four_Foot_Contours/FeatureServer | GIS_Office_CampbellVA
+  County Boundary | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/County_Boundary/FeatureServer | GIS_Office_CampbellVA
+  Parcels | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer | GIS_Office_CampbellVA
+  Land Use Proposed | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Land_Use_Proposed/FeatureServer | GIS_Office_CampbellVA
+  Building Footprints | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Building_Footprints/FeatureServer | GIS_Office_CampbellVA
+  Polling Places | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Polling_Places/FeatureServer | GIS_Office_CampbellVA
+  Road Centerlines | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Road_Centerlines/FeatureServer | GIS_Office_CampbellVA
+  Voting Precinct | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Voting_Precinct/FeatureServer | GIS_Office_CampbellVA
+  Broadband Lookup Tool Local_WFL1 | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Broadband_Lookup_Tool_Local_WFL1/FeatureServer | GIS_Office_CampbellVA
+  Parcel Ownership | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer | GIS_Office_CampbellVA
+  Emergency Service Facilities | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Emergency_Service_Facilities/FeatureServer | GIS_Office_CampbellVA
+  Campbell County_ VA Broadband Map_WFL1 | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Campbell_County__VA_Broadband_Map_WFL1/FeatureServer | GIS_Office_CampbellVA
+               The Addressing Process | StoryMap | https://storymaps.arcgis.com/stories/a257b374b4e4473abc44597b4d738300 | GIS_Office_CampbellVA
+  Land Use Proposed | Service Definition |  | GIS_Office_CampbellVA
+  Parks | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parks/FeatureServer | GIS_Office_CampbellVA
+  County Election Districts | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/County_Election_Districts/FeatureServer | GIS_Office_CampbellVA
+  School Jurisdictions | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/School_Jurisdictions/FeatureServer | GIS_Office_CampbellVA
+  Effective_FEMA_Flood_Zones | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Effective_FEMA_Flood_Zones/FeatureServer | GIS_Office_CampbellVA
+  Zoning Districts | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Zoning_Districts/FeatureServer | GIS_Office_CampbellVA
+  Broadband Lookup Tool | Web Map |  | GIS_Office_CampbellVA
+  911 Addresses | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/911_Addresses/FeatureServer | GIS_Office_CampbellVA
+  Building Footprints | Service Definition |  | GIS_Office_CampbellVA
+  Voting Precinct | Service Definition |  | GIS_Office_CampbellVA
+  Campbell County Complex Map_WFL1 | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Campbell_County_Complex_Map_WFL1/FeatureServer | GIS_Office_CampbellVA
+  Subdivision Records | Feature Service | https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Subdivision_Records/FeatureServer | GIS_Office_CampbellVA
