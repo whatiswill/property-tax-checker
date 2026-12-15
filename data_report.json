@@ -388,6 +388,33 @@
   "with_size": 0.947,
   "year_basis": "Stated in the county's file."
  },
+ "bedford-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.39,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.05
+  },
+  "homes": 31837,
+  "pay_year": 2027,
+  "rows": 31856,
+  "source": "Bedford County Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    31856
+   ]
+  ],
+  "value_year": 2027,
+  "with_sale": 0.393,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
  "bell-tx": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1887,6 +1914,33 @@
   ],
   "with_sale": 0.668,
   "with_size": 1.0
+ },
+ "fauquier-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.52,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.99,
+   "ZIP": 1.0
+  },
+  "homes": 22445,
+  "pay_year": 2026,
+  "rows": 22447,
+  "source": "Fauquier County Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    22447
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.516,
+  "with_size": 0.983,
+  "year_basis": "Stated in the county's file."
  },
  "fayette-oh": {
   "carried_into": 2026,
@@ -5831,5 +5885,32 @@
   ],
   "with_sale": 0.666,
   "with_size": 0.989
+ },
+ "york-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.46,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 22535,
+  "pay_year": 2026,
+  "rows": 22535,
+  "source": "York County Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    22535
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.456,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  }
 }

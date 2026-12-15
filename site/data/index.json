@@ -1299,6 +1299,105 @@
    "source": "Becker County"
   },
   {
+   "name": "Bedford",
+   "slug": "bedford-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "*",
+     "file": ".json",
+     "homes": 2485
+    },
+    {
+     "name": "Bedford",
+     "file": "bedford.json",
+     "homes": 5163
+    },
+    {
+     "name": "Bedford County",
+     "file": "bedford-county.json",
+     "homes": 1
+    },
+    {
+     "name": "Big Island",
+     "file": "big-island.json",
+     "homes": 705
+    },
+    {
+     "name": "Blue Ridge",
+     "file": "blue-ridge.json",
+     "homes": 270
+    },
+    {
+     "name": "Coleman Falls",
+     "file": "coleman-falls.json",
+     "homes": 117
+    },
+    {
+     "name": "Evington",
+     "file": "evington.json",
+     "homes": 184
+    },
+    {
+     "name": "Forest",
+     "file": "forest.json",
+     "homes": 8016
+    },
+    {
+     "name": "Goode",
+     "file": "goode.json",
+     "homes": 995
+    },
+    {
+     "name": "Goodview",
+     "file": "goodview.json",
+     "homes": 1692
+    },
+    {
+     "name": "Huddleston",
+     "file": "huddleston.json",
+     "homes": 2575
+    },
+    {
+     "name": "Lynch Station",
+     "file": "lynch-station.json",
+     "homes": 229
+    },
+    {
+     "name": "Lynchburg",
+     "file": "lynchburg.json",
+     "homes": 2228
+    },
+    {
+     "name": "Moneta",
+     "file": "moneta.json",
+     "homes": 3447
+    },
+    {
+     "name": "Montvale",
+     "file": "montvale.json",
+     "homes": 651
+    },
+    {
+     "name": "Thaxton",
+     "file": "thaxton.json",
+     "homes": 471
+    },
+    {
+     "name": "Vinton",
+     "file": "vinton.json",
+     "homes": 2556
+    }
+   ],
+   "homes": 31837,
+   "with_size": 0.998,
+   "with_sale": 0.393,
+   "value_year": 2027,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Bedford County Real Estate Assessments"
+  },
+  {
    "name": "Bell",
    "slug": "bell-tx",
    "state": "TX",
@@ -9452,6 +9551,130 @@
    "with_sale": 0.668,
    "carried_into": 2026,
    "source": "Fairfield County Auditor"
+  },
+  {
+   "name": "Fauquier",
+   "slug": "fauquier-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Amissville",
+     "file": "amissville.json",
+     "homes": 45
+    },
+    {
+     "name": "Bealeton",
+     "file": "bealeton.json",
+     "homes": 2577
+    },
+    {
+     "name": "Broad Run",
+     "file": "broad-run.json",
+     "homes": 555
+    },
+    {
+     "name": "Catlett",
+     "file": "catlett.json",
+     "homes": 1182
+    },
+    {
+     "name": "Delaplane",
+     "file": "delaplane.json",
+     "homes": 288
+    },
+    {
+     "name": "Fauquier County",
+     "file": "fauquier-county.json",
+     "homes": 1
+    },
+    {
+     "name": "Fredericksburg",
+     "file": "fredericksburg.json",
+     "homes": 19
+    },
+    {
+     "name": "Goldvein",
+     "file": "goldvein.json",
+     "homes": 285
+    },
+    {
+     "name": "Hume",
+     "file": "hume.json",
+     "homes": 200
+    },
+    {
+     "name": "Linden",
+     "file": "linden.json",
+     "homes": 179
+    },
+    {
+     "name": "Markham",
+     "file": "markham.json",
+     "homes": 90
+    },
+    {
+     "name": "Marshall",
+     "file": "marshall.json",
+     "homes": 2193
+    },
+    {
+     "name": "Middleburg",
+     "file": "middleburg.json",
+     "homes": 46
+    },
+    {
+     "name": "Midland",
+     "file": "midland.json",
+     "homes": 1005
+    },
+    {
+     "name": "Nokesville",
+     "file": "nokesville.json",
+     "homes": 325
+    },
+    {
+     "name": "Paris",
+     "file": "paris.json",
+     "homes": 37
+    },
+    {
+     "name": "Remington",
+     "file": "remington.json",
+     "homes": 944
+    },
+    {
+     "name": "Stafford",
+     "file": "stafford.json",
+     "homes": 47
+    },
+    {
+     "name": "Sumerduck",
+     "file": "sumerduck.json",
+     "homes": 593
+    },
+    {
+     "name": "The Plains",
+     "file": "the-plains.json",
+     "homes": 557
+    },
+    {
+     "name": "Upperville",
+     "file": "upperville.json",
+     "homes": 126
+    },
+    {
+     "name": "Warrenton",
+     "file": "warrenton.json",
+     "homes": 10770
+    }
+   ],
+   "homes": 22445,
+   "with_size": 0.983,
+   "with_sale": 0.516,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Fauquier County Real Estate Assessments"
   },
   {
    "name": "Fayette",
@@ -28790,6 +29013,25 @@
    "with_size": 0.989,
    "with_sale": 0.666,
    "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
+  },
+  {
+   "name": "York",
+   "slug": "york-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "York County",
+     "file": "york-county.json",
+     "homes": 22508
+    }
+   ],
+   "homes": 22535,
+   "with_size": 0.999,
+   "with_sale": 0.456,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "York County Real Estate Assessments"
   }
  ],
  "skipped": [
