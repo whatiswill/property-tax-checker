@@ -1,4 +1,7 @@
-https://gis.pittcountync.gov/gis/rest/services/PittOpenData/CadastralPitt/MapServer/0/query?where=HeatedSqFt%3E0&groupByFieldsForStatistics=UseCode&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://gis.pittcountync.gov/gis/rest/services/PittOpenData/CadastralPitt/MapServer/0/query?where=HeatedSqFt%3E0&groupByFieldsForStatistics=TypeUse&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://gis.pittcountync.gov/gis/rest/services/PittOpenData/CadastralPitt/MapServer/0/query?where=HeatedSqFt%3E0&groupByFieldsForStatistics=Municipality&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://gis.pittcountync.gov/gis/rest/services/PittOpenData/CadastralPitt/MapServer/0/query?where=HeatedSqFt%3E0&outFields=NCPIN%2CPhysicalAddress%2CLocationNumber%2CLocationStreet%2CMunicipality%2CUseCode%2CTypeUse%2CYearBuilt%2CHeatedSqFt%2CSalesMonthYear%2CSalesPrice%2CStampSalePrice%2CDocumentDate%2CCurTaxValue%2CNumBldgs%2CVacOrImp&resultRecordCount=3&returnGeometry=false&f=json
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/1
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/4
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/5
+https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/6
+https://services1.arcgis.com/JrtUzVcH8S2wnzVH/arcgis/rest/services/REA_Property_Polygons/FeatureServer/0
+https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/SpotsyParcels/FeatureServer/0
+https://services1.arcgis.com/qKiA6JuCrE2l72iL/arcgis/rest/services/51bda3408e854613a90b6c1e609ae753_public_view_1623159097980/FeatureServer/0

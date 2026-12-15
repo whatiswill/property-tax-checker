@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14",
+ "built": "2026-12-15",
  "fields": [
   "pin",
   "addr",
@@ -218,6 +218,75 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Alachua County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Alamance",
+   "slug": "alamance-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Alamance",
+     "file": "alamance.json",
+     "homes": 977
+    },
+    {
+     "name": "Alamance County",
+     "file": "alamance-county.json",
+     "homes": 7326
+    },
+    {
+     "name": "Burlington",
+     "file": "burlington.json",
+     "homes": 18790
+    },
+    {
+     "name": "Elon",
+     "file": "elon.json",
+     "homes": 2358
+    },
+    {
+     "name": "Gibsonville",
+     "file": "gibsonville.json",
+     "homes": 1428
+    },
+    {
+     "name": "Graham",
+     "file": "graham.json",
+     "homes": 7411
+    },
+    {
+     "name": "Green Level",
+     "file": "green-level.json",
+     "homes": 761
+    },
+    {
+     "name": "Haw River",
+     "file": "haw-river.json",
+     "homes": 719
+    },
+    {
+     "name": "Mebane",
+     "file": "mebane.json",
+     "homes": 5108
+    },
+    {
+     "name": "Ossipee",
+     "file": "ossipee.json",
+     "homes": 830
+    },
+    {
+     "name": "Swepsonville",
+     "file": "swepsonville.json",
+     "homes": 2062
+    }
+   ],
+   "homes": 47774,
+   "with_size": 1.0,
+   "with_sale": 0.478,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Alamance County Assessor's Office"
   },
   {
    "name": "Anoka",
@@ -3155,6 +3224,140 @@
    "source": "Carroll County Auditor"
   },
   {
+   "name": "Carteret",
+   "slug": "carteret-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Atlantic",
+     "file": "atlantic.json",
+     "homes": 369
+    },
+    {
+     "name": "Atlantic Beach",
+     "file": "atlantic-beach.json",
+     "homes": 1894
+    },
+    {
+     "name": "Beaufort",
+     "file": "beaufort.json",
+     "homes": 5321
+    },
+    {
+     "name": "Bogue",
+     "file": "bogue.json",
+     "homes": 290
+    },
+    {
+     "name": "Cape Carteret",
+     "file": "cape-carteret.json",
+     "homes": 1181
+    },
+    {
+     "name": "Cedar Island",
+     "file": "cedar-island.json",
+     "homes": 201
+    },
+    {
+     "name": "Cedar Point",
+     "file": "cedar-point.json",
+     "homes": 897
+    },
+    {
+     "name": "Davis",
+     "file": "davis.json",
+     "homes": 212
+    },
+    {
+     "name": "Emerald Isle",
+     "file": "emerald-isle.json",
+     "homes": 4649
+    },
+    {
+     "name": "Gloucester",
+     "file": "gloucester.json",
+     "homes": 227
+    },
+    {
+     "name": "Harkers Island",
+     "file": "harkers-island.json",
+     "homes": 952
+    },
+    {
+     "name": "Indian Beach",
+     "file": "indian-beach.json",
+     "homes": 167
+    },
+    {
+     "name": "Marshallberg",
+     "file": "marshallberg.json",
+     "homes": 279
+    },
+    {
+     "name": "Morehead City",
+     "file": "morehead-city.json",
+     "homes": 6095
+    },
+    {
+     "name": "Newport",
+     "file": "newport.json",
+     "homes": 6534
+    },
+    {
+     "name": "Peletier",
+     "file": "peletier.json",
+     "homes": 467
+    },
+    {
+     "name": "Pine Knoll Shores",
+     "file": "pine-knoll-shores.json",
+     "homes": 1184
+    },
+    {
+     "name": "Salter Path",
+     "file": "salter-path.json",
+     "homes": 163
+    },
+    {
+     "name": "Sea Level",
+     "file": "sea-level.json",
+     "homes": 146
+    },
+    {
+     "name": "Smyrna",
+     "file": "smyrna.json",
+     "homes": 180
+    },
+    {
+     "name": "Stacy",
+     "file": "stacy.json",
+     "homes": 100
+    },
+    {
+     "name": "Stella",
+     "file": "stella.json",
+     "homes": 534
+    },
+    {
+     "name": "Swansboro",
+     "file": "swansboro.json",
+     "homes": 848
+    },
+    {
+     "name": "Williston",
+     "file": "williston.json",
+     "homes": 146
+    }
+   ],
+   "homes": 33052,
+   "with_size": 1.0,
+   "with_sale": 0.371,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Carteret County Assessor's Office"
+  },
+  {
    "name": "Carver",
    "slug": "carver",
    "state": "MN",
@@ -3353,6 +3556,105 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Charlotte County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Chesterfield",
+   "slug": "chesterfield-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Chesterfield",
+     "file": "chesterfield.json",
+     "homes": 12
+    },
+    {
+     "name": "Chesterfield (23112)",
+     "file": "chesterfield-23112.json",
+     "homes": 20194
+    },
+    {
+     "name": "Chesterfield (23113)",
+     "file": "chesterfield-23113.json",
+     "homes": 8564
+    },
+    {
+     "name": "Chesterfield (23114)",
+     "file": "chesterfield-23114.json",
+     "homes": 7792
+    },
+    {
+     "name": "Chesterfield (23120)",
+     "file": "chesterfield-23120.json",
+     "homes": 6558
+    },
+    {
+     "name": "Chesterfield (23224)",
+     "file": "chesterfield-23224.json",
+     "homes": 778
+    },
+    {
+     "name": "Chesterfield (23225)",
+     "file": "chesterfield-23225.json",
+     "homes": 673
+    },
+    {
+     "name": "Chesterfield (23234)",
+     "file": "chesterfield-23234.json",
+     "homes": 9547
+    },
+    {
+     "name": "Chesterfield (23235)",
+     "file": "chesterfield-23235.json",
+     "homes": 8964
+    },
+    {
+     "name": "Chesterfield (23236)",
+     "file": "chesterfield-23236.json",
+     "homes": 10686
+    },
+    {
+     "name": "Chesterfield (23237)",
+     "file": "chesterfield-23237.json",
+     "homes": 8337
+    },
+    {
+     "name": "Chesterfield (23803)",
+     "file": "chesterfield-23803.json",
+     "homes": 4051
+    },
+    {
+     "name": "Chesterfield (23831)",
+     "file": "chesterfield-23831.json",
+     "homes": 12046
+    },
+    {
+     "name": "Chesterfield (23832)",
+     "file": "chesterfield-23832.json",
+     "homes": 15359
+    },
+    {
+     "name": "Chesterfield (23834)",
+     "file": "chesterfield-23834.json",
+     "homes": 2813
+    },
+    {
+     "name": "Chesterfield (23836)",
+     "file": "chesterfield-23836.json",
+     "homes": 4763
+    },
+    {
+     "name": "Chesterfield (23838)",
+     "file": "chesterfield-23838.json",
+     "homes": 7097
+    }
+   ],
+   "homes": 128260,
+   "with_size": 1.0,
+   "with_sale": 0.561,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Chesterfield County Real Estate Assessments"
   },
   {
    "name": "Citrus",
@@ -8701,6 +9003,185 @@
    "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
   },
   {
+   "name": "Fairfax",
+   "slug": "fairfax-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Alexandria (22302)",
+     "file": "alexandria-22302.json",
+     "homes": 55
+    },
+    {
+     "name": "Alexandria (22303)",
+     "file": "alexandria-22303.json",
+     "homes": 1616
+    },
+    {
+     "name": "Alexandria (22304)",
+     "file": "alexandria-22304.json",
+     "homes": 160
+    },
+    {
+     "name": "Alexandria (22306)",
+     "file": "alexandria-22306.json",
+     "homes": 5456
+    },
+    {
+     "name": "Alexandria (22307)",
+     "file": "alexandria-22307.json",
+     "homes": 2601
+    },
+    {
+     "name": "Alexandria (22308)",
+     "file": "alexandria-22308.json",
+     "homes": 4880
+    },
+    {
+     "name": "Alexandria (22309)",
+     "file": "alexandria-22309.json",
+     "homes": 6862
+    },
+    {
+     "name": "Alexandria (22310)",
+     "file": "alexandria-22310.json",
+     "homes": 8579
+    },
+    {
+     "name": "Alexandria (22311)",
+     "file": "alexandria-22311.json",
+     "homes": 503
+    },
+    {
+     "name": "Alexandria (22312)",
+     "file": "alexandria-22312.json",
+     "homes": 4725
+    },
+    {
+     "name": "Alexandria (22315)",
+     "file": "alexandria-22315.json",
+     "homes": 8720
+    },
+    {
+     "name": "Annandale",
+     "file": "annandale.json",
+     "homes": 13453
+    },
+    {
+     "name": "Arlington",
+     "file": "arlington.json",
+     "homes": 79
+    },
+    {
+     "name": "Burke",
+     "file": "burke.json",
+     "homes": 13090
+    },
+    {
+     "name": "Centreville",
+     "file": "centreville.json",
+     "homes": 19083
+    },
+    {
+     "name": "Chantilly",
+     "file": "chantilly.json",
+     "homes": 5732
+    },
+    {
+     "name": "Clifton",
+     "file": "clifton.json",
+     "homes": 4717
+    },
+    {
+     "name": "Dunn Loring",
+     "file": "dunn-loring.json",
+     "homes": 724
+    },
+    {
+     "name": "Fairfax",
+     "file": "fairfax.json",
+     "homes": 31548
+    },
+    {
+     "name": "Fairfax Station",
+     "file": "fairfax-station.json",
+     "homes": 6113
+    },
+    {
+     "name": "Falls Church",
+     "file": "falls-church.json",
+     "homes": 19662
+    },
+    {
+     "name": "Fort Belvoir",
+     "file": "fort-belvoir.json",
+     "homes": 100
+    },
+    {
+     "name": "Ft Belvoir",
+     "file": "ft-belvoir.json",
+     "homes": 169
+    },
+    {
+     "name": "Great Falls",
+     "file": "great-falls.json",
+     "homes": 5800
+    },
+    {
+     "name": "Herndon",
+     "file": "herndon.json",
+     "homes": 21927
+    },
+    {
+     "name": "Lorton",
+     "file": "lorton.json",
+     "homes": 9149
+    },
+    {
+     "name": "Mclean",
+     "file": "mclean.json",
+     "homes": 14093
+    },
+    {
+     "name": "Merrifield",
+     "file": "merrifield.json",
+     "homes": 30
+    },
+    {
+     "name": "Oak Hill",
+     "file": "oak-hill.json",
+     "homes": 406
+    },
+    {
+     "name": "Oakton",
+     "file": "oakton.json",
+     "homes": 5493
+    },
+    {
+     "name": "Reston",
+     "file": "reston.json",
+     "homes": 14937
+    },
+    {
+     "name": "Springfield",
+     "file": "springfield.json",
+     "homes": 31068
+    },
+    {
+     "name": "Vienna",
+     "file": "vienna.json",
+     "homes": 19866
+    }
+   ],
+   "homes": 281491,
+   "with_size": 1.0,
+   "with_sale": 0.114,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Fairfax County Real Estate Assessments"
+  },
+  {
    "name": "Fairfield",
    "slug": "fairfield-oh",
    "state": "OH",
@@ -13852,6 +14333,50 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Harris County appraisal district"
+  },
+  {
+   "name": "Haywood",
+   "slug": "haywood-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Canton",
+     "file": "canton.json",
+     "homes": 5559
+    },
+    {
+     "name": "Clyde",
+     "file": "clyde.json",
+     "homes": 3289
+    },
+    {
+     "name": "Haywood County",
+     "file": "haywood-county.json",
+     "homes": 10
+    },
+    {
+     "name": "Lake Junaluska",
+     "file": "lake-junaluska.json",
+     "homes": 371
+    },
+    {
+     "name": "Maggie Valley",
+     "file": "maggie-valley.json",
+     "homes": 3498
+    },
+    {
+     "name": "Waynesville",
+     "file": "waynesville.json",
+     "homes": 11191
+    }
+   ],
+   "homes": 23918,
+   "with_size": 1.0,
+   "with_sale": 0.462,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Haywood County Assessor's Office"
   },
   {
    "name": "Henderson",
@@ -19122,6 +19647,80 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Monroe County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Moore",
+   "slug": "moore-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Aberdeen",
+     "file": "aberdeen.json",
+     "homes": 3474
+    },
+    {
+     "name": "Cameron",
+     "file": "cameron.json",
+     "homes": 540
+    },
+    {
+     "name": "Carthage",
+     "file": "carthage.json",
+     "homes": 2174
+    },
+    {
+     "name": "Foxfire",
+     "file": "foxfire.json",
+     "homes": 834
+    },
+    {
+     "name": "Moore County",
+     "file": "moore-county.json",
+     "homes": 9887
+    },
+    {
+     "name": "Pinebluff",
+     "file": "pinebluff.json",
+     "homes": 1215
+    },
+    {
+     "name": "Pinehurst",
+     "file": "pinehurst.json",
+     "homes": 9324
+    },
+    {
+     "name": "Robbins",
+     "file": "robbins.json",
+     "homes": 982
+    },
+    {
+     "name": "Southern Pines",
+     "file": "southern-pines.json",
+     "homes": 6803
+    },
+    {
+     "name": "Taylortown",
+     "file": "taylortown.json",
+     "homes": 466
+    },
+    {
+     "name": "Vass",
+     "file": "vass.json",
+     "homes": 1454
+    },
+    {
+     "name": "Whispering Pines",
+     "file": "whispering-pines.json",
+     "homes": 2704
+    }
+   ],
+   "homes": 39866,
+   "with_size": 1.0,
+   "with_sale": 0.421,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Moore County Assessor's Office"
   },
   {
    "name": "Muskingum",
@@ -25609,6 +26208,245 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Travis County appraisal district"
+  },
+  {
+   "name": "Tuscarawas",
+   "slug": "tuscarawas-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Auburn Township",
+     "file": "auburn-township.json",
+     "homes": 195
+    },
+    {
+     "name": "Baltic",
+     "file": "baltic.json",
+     "homes": 196
+    },
+    {
+     "name": "Barnhill",
+     "file": "barnhill.json",
+     "homes": 94
+    },
+    {
+     "name": "Beach City",
+     "file": "beach-city.json",
+     "homes": 1
+    },
+    {
+     "name": "Bolivar",
+     "file": "bolivar.json",
+     "homes": 335
+    },
+    {
+     "name": "Bucks Township",
+     "file": "bucks-township.json",
+     "homes": 179
+    },
+    {
+     "name": "Clay Township",
+     "file": "clay-township.json",
+     "homes": 156
+    },
+    {
+     "name": "Dennison",
+     "file": "dennison.json",
+     "homes": 874
+    },
+    {
+     "name": "Dover",
+     "file": "dover.json",
+     "homes": 4174
+    },
+    {
+     "name": "Dover Township",
+     "file": "dover-township.json",
+     "homes": 1306
+    },
+    {
+     "name": "Dundee",
+     "file": "dundee.json",
+     "homes": 8
+    },
+    {
+     "name": "Fairfield Township",
+     "file": "fairfield-township.json",
+     "homes": 422
+    },
+    {
+     "name": "Franklin Township",
+     "file": "franklin-township.json",
+     "homes": 568
+    },
+    {
+     "name": "Fresno",
+     "file": "fresno.json",
+     "homes": 1
+    },
+    {
+     "name": "Gnadenhutten",
+     "file": "gnadenhutten.json",
+     "homes": 501
+    },
+    {
+     "name": "Goshen Township",
+     "file": "goshen-township.json",
+     "homes": 1238
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 183
+    },
+    {
+     "name": "Lawrence Township",
+     "file": "lawrence-township.json",
+     "homes": 1392
+    },
+    {
+     "name": "Midvale",
+     "file": "midvale.json",
+     "homes": 219
+    },
+    {
+     "name": "Mill Township",
+     "file": "mill-township.json",
+     "homes": 623
+    },
+    {
+     "name": "Mineral City",
+     "file": "mineral-city.json",
+     "homes": 250
+    },
+    {
+     "name": "New Phila",
+     "file": "new-phila.json",
+     "homes": 11
+    },
+    {
+     "name": "New Philadelphia",
+     "file": "new-philadelphia.json",
+     "homes": 5441
+    },
+    {
+     "name": "Newcomerstown",
+     "file": "newcomerstown.json",
+     "homes": 1235
+    },
+    {
+     "name": "Oxford Township",
+     "file": "oxford-township.json",
+     "homes": 270
+    },
+    {
+     "name": "Parral",
+     "file": "parral.json",
+     "homes": 88
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 57
+    },
+    {
+     "name": "Port Washington",
+     "file": "port-washington.json",
+     "homes": 183
+    },
+    {
+     "name": "Roswell",
+     "file": "roswell.json",
+     "homes": 64
+    },
+    {
+     "name": "Rush Township",
+     "file": "rush-township.json",
+     "homes": 159
+    },
+    {
+     "name": "Salem Township",
+     "file": "salem-township.json",
+     "homes": 224
+    },
+    {
+     "name": "Sandy Township",
+     "file": "sandy-township.json",
+     "homes": 513
+    },
+    {
+     "name": "Stone Creek",
+     "file": "stone-creek.json",
+     "homes": 67
+    },
+    {
+     "name": "Strasburg",
+     "file": "strasburg.json",
+     "homes": 913
+    },
+    {
+     "name": "Sugar Creek Township",
+     "file": "sugar-creek-township.json",
+     "homes": 434
+    },
+    {
+     "name": "Sugarcreek",
+     "file": "sugarcreek.json",
+     "homes": 866
+    },
+    {
+     "name": "Tuscarawas",
+     "file": "tuscarawas.json",
+     "homes": 371
+    },
+    {
+     "name": "Uhrichsville",
+     "file": "uhrichsville.json",
+     "homes": 1602
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 317
+    },
+    {
+     "name": "Warren Township",
+     "file": "warren-township.json",
+     "homes": 408
+    },
+    {
+     "name": "Warwick Township",
+     "file": "warwick-township.json",
+     "homes": 544
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 121
+    },
+    {
+     "name": "Wayne Township",
+     "file": "wayne-township.json",
+     "homes": 447
+    },
+    {
+     "name": "York Township",
+     "file": "york-township.json",
+     "homes": 352
+    },
+    {
+     "name": "Zoar",
+     "file": "zoar.json",
+     "homes": 80
+    }
+   ],
+   "homes": 27699,
+   "with_size": 0.999,
+   "with_sale": 0.54,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Tuscarawas County Auditor"
   },
   {
    "name": "Union",
