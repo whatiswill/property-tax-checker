@@ -138,7 +138,7 @@ function page(p) {
 <p>That is ${oneIn(share)} homes sold since January 2025. If yours looks high too, you can ask for a review yourself, for free.</p>
 <div class="stats">
 <div class="stat"><b>${share}%</b><span>of ${num(p.n)} homes sold since Jan 2025 went for at least $10,000 less than the ${valueWord} on record</span></div>
-<div class="stat"><b>${above}%</b><span>of ${num(p.tested)} homes we sampled (${num(p.over)}) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more</span></div>
+<div class="stat"><b>${above}%</b><span>of ${num(p.tested)} homes we sampled (${num(p.over)} homes) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more</span></div>
 </div>
 <a class="btn" href="${p.check}">Check your address free</a>
 </div></div>
@@ -267,7 +267,7 @@ function gpage(g) {
 <h1>${zip ? `Is your home in ${esc(g.name)} assessed too high?` : `Is your ${esc(g.name)} home assessed too high?`}</h1>
 <p>Type your address and see how your ${valueWord} compares with the 25 nearest similar homes. Free, no sign-up.</p>
 <div class="stats">
-<div class="stat"><b>${above}%</b><span>of ${num(g.tested)} ${zip ? 'homes we sampled in ' + esc(g.name) : esc(g.name) + ' homes we sampled'} (${num(g.over)}) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more</span></div>
+<div class="stat"><b>${above}%</b><span>of ${num(g.tested)} ${zip ? 'homes we sampled in ' + esc(g.name) : esc(g.name) + ' homes we sampled'} (${num(g.over)} homes) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more</span></div>
 ${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes sold since Jan 2025 went for at least $10,000 less than the ${valueWord}</span></div>`
     : `<div class="stat"><b>${g.midPer ? money0(g.midPer) : '–'}</b><span>typical ${valueWord} per square foot, across ${num(g.homes)} houses and condos</span></div>`}
 </div>
@@ -289,6 +289,9 @@ function stateHub(st) {
   const link = x => `<a href="/local/${x.slug}/">${esc(x.name)}</a>`;
   const counties = list.filter(g => g.kind === 'county');
   const towns = list.filter(g => g.kind !== 'county');
+  /* Two places with one name (Columbus in Franklin and in Delaware County) get their county after the name. */
+  const seen = {}; for (const g of towns) seen[g.name] = (seen[g.name] || 0) + 1;
+  const tlink = x => seen[x.name] > 1 ? `<a href="/local/${x.slug}/">${esc(x.name)} <small>(${esc(x.county.name)} County)</small></a>` : link(x);
   return head(`${name} property assessments by place | Fair Assessment Check`,
     `Free check for ${name} homeowners: see how your home's value compares with similar homes nearby. Pick your ${st === 'MA' || st === 'CT' ? 'town' : 'county or city'}.`, `/local/${slug(name)}/`) + `
 <div class="hero"><div class="wrap"><div class="eyebrow">${esc(name)} · public records</div>
@@ -297,7 +300,7 @@ function stateHub(st) {
 <main class="wrap">
 ${sell.length ? `<section><h2>Recent sales below the value</h2><div class="list">${sell.map(link).join('')}</div></section>` : ''}
 ${counties.length ? `<section><h2>Counties</h2><div class="list">${counties.map(link).join('')}</div></section>` : ''}
-${towns.length ? `<section><h2>${st === 'MA' || st === 'CT' ? 'Towns' : 'Cities'}</h2><div class="list">${towns.map(link).join('')}</div></section>` : ''}
+${towns.length ? `<section><h2>${st === 'MA' || st === 'CT' ? 'Towns' : 'Cities'}</h2><div class="list">${towns.map(tlink).join('')}</div></section>` : ''}
 </main>` + FOOT;
 }
 const hubStates = Object.keys(STATE).filter(st => general.some(g => g.st === st) || places.some(p => p.state === STATE[st]));
