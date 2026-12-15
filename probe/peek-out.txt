@@ -1,14 +1,15 @@
 
-===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/12
- name: Parcels | max rows per page: 2000
-  fields: OBJECTID | MAPNO | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | GlobalID | ParcelType | Shape__Area | Shape__Length
- rows: 37742
-  columns: OBJECTID | MAPNO | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | GlobalID | ParcelType | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1372592, "MAPNO": "21", "INS": "B", "DC": "6", "BLK": null, "LOT": "13", "SUBLOT": "(hidden)", "ACCOUNT": " 21B  6     13", "GlobalID": "764a90c1-abd5-4592-a4e2-56d6b713f812", "ParcelType": "101", "Shape__Area": 35784.2578125, "Shape__Length": 758.0702019073547}
-  row: {"OBJECTID": 1372593, "MAPNO": "17", "INS": null, "DC": "A", "BLK": null, "LOT": "60", "SUBLOT": "(hidden)", "ACCOUNT": " 17   A     60", "GlobalID": "028e74ba-8813-478e-bc4b-784c8826863f", "ParcelType": "101", "Shape__Area": 2171077.76171875, "Shape__Length": 7767.235542936679}
+===== https://data.ct.gov/api/views/emyx-j53e/rows.csv?accessType=DOWNLOAD
+ status 200 text/csv; charset=utf-8 None
+  columns: Grand List Year | Fiscal Year End June 30 | Town Code | Service District Code | Municipality/District | Mill Rate | Mill Rate - Real & Personal Property | Mill Rate - Motor Vehicle | Flat Rate Fee / Other Rate
+  row: {"Grand List Year": "2023", "Fiscal Year End June 30": "2025", "Town Code": "(hidden)", "Service District Code": "1", "Municipality/District": "Andover", "Mill Rate": "", "Mill Rate - Real & Personal Property": "31.4600", "Mill Rate - Motor Vehicle": "31.4600", "Flat Rate Fee / Other Rate": ""}
+  row: {"Grand List Year": "2023", "Fiscal Year End June 30": "2025", "Town Code": "(hidden)", "Service District Code": "2", "Municipality/District": "Ansonia", "Mill Rate": "", "Mill Rate - Real & Personal Property": "26.4900", "Mill Rate - Motor Vehicle": "32.4600", "Flat Rate Fee / Other Rate": ""}
+  row: {"Grand List Year": "2023", "Fiscal Year End June 30": "2025", "Town Code": "(hidden)", "Service District Code": "3", "Municipality/District": "Ashford", "Mill Rate": "", "Mill Rate - Real & Personal Property": "34.3640", "Mill Rate - Motor Vehicle": "32.4600", "Flat Rate Fee / Other Rate": ""}
+  more rows: 5665
 
-===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=PropertyTaxInformation.taxratesbyclass.taxratesbyclass_main
+ status 202 text/html; charset=UTF-8 0
+  first bytes: b''
+
+===== https://www.mass.gov/collections/DLS-databank-reports
+ FAILED <HTTPError 403: 'Forbidden'>
