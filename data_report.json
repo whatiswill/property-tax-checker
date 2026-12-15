@@ -3034,6 +3034,33 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "james-city-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.52,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 31433,
+  "pay_year": 2026,
+  "rows": 31434,
+  "source": "James City County Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    31434
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.517,
+  "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
  "jefferson-fl": {
   "filled": {
    "ANUMBER": 1.0,

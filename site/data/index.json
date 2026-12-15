@@ -15723,6 +15723,35 @@
    "source": "Jackson County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "James City",
+   "slug": "james-city-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Lanexa",
+     "file": "lanexa.json",
+     "homes": 743
+    },
+    {
+     "name": "Toano",
+     "file": "toano.json",
+     "homes": 3705
+    },
+    {
+     "name": "Williamsburg",
+     "file": "williamsburg.json",
+     "homes": 26905
+    }
+   ],
+   "homes": 31433,
+   "with_size": 0.997,
+   "with_sale": 0.517,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "James City County Real Estate Assessments"
+  },
+  {
    "name": "Jefferson",
    "slug": "jefferson-tx",
    "state": "TX",
