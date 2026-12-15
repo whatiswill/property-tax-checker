@@ -3402,6 +3402,199 @@ def fetch_montgomery_va(out: Path) -> int:
 STANDALONE["Montgomery VA"] = fetch_montgomery_va
 
 
+JAMES_CITY = "https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/17"
+
+
+def fetch_james_city_va(out: Path) -> int:
+    """James City County's public GIS and real estate layer (one record per parcel): current total assessment,
+    finished size, year built, property class, last sale, site address, post office city and ZIP. No sale
+    qualification code (0.5-2x rule). Owner and mailing fields are never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    want = ["PIN", "ADDR", "Street_Name", "LocCity", "Zip_Code", "PCDesc", "YrBuilt", "FinSize", "Sale1D", "Sale1Amt",
+            "CurTot"]
+    seen, recs = Counter(), []
+    for r in table_rows(JAMES_CITY, want, where="FinSize > 0", geom=True):
+        seen[str(r.get("PIN") or "").strip()] += 1
+        recs.append(r)
+    rows = []
+    for r in recs:
+        pin = str(r.get("PIN") or "").strip()
+        if seen[pin] != 1 or not str(r.get("PCDesc") or "").strip().startswith("Single Family"):
+            continue
+        num, street = dollars(r.get("ADDR")), " ".join(str(r.get("Street_Name") or "").upper().split())
+        size, value = dollars(r.get("FinSize")), dollars(r.get("CurTot"))
+        if not num or not street or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        when = None
+        if isinstance(r.get("Sale1D"), (int, float)) and r["Sale1D"] > 0:
+            when = datetime.fromtimestamp(int(r["Sale1D"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("Sale1Amt"))
+        sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
+        city = " ".join(str(r.get("LocCity") or "").split()).title().replace("Williasmburg", "Williamsburg")
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": str(num), "ST_NAME": street, "CTU_NAME": city,
+                     "ZIP": str(r.get("Zip_Code") or "").strip()[:5], "CO_NAME": "James City", "EMV_TOTAL": value,
+                     "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(r.get("YrBuilt")) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": "single family", "SALE_DATE": when if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    print(f"  James City: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "James City")))
+
+
+STANDALONE["James City VA"] = fetch_james_city_va
+
+
+# ---- Bedford County VA: the county's open-data property service. Master table (/9) holds site address, city, ZIP,
+# property class and the newest reassessment (TotVal1, dated Assmnt1D); Improvements (/7) holds each dwelling's
+# finished size and year; County Parcels (/0) holds the shape and the last sales, keyed RPC = Master PIN. No sale
+# qualification code (0.5-2x rule). Owner, mailing and grantor fields are never requested.
+BEDFORD_VA = "https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer/"
+
+
+def fetch_bedford_va(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime
+    master = {}
+    for r in table_rows(BEDFORD_VA + "9", ["PIN", "PropertyStreet", "PropertyCity", "PropertyZip", "PCDesc", "Assmnt1D",
+                                          "TotVal1"], page=1000):
+        master[str(r.get("PIN") or "").strip()] = r
+    dwell, count = {}, Counter()
+    for r in table_rows(BEDFORD_VA + "7", ["PIN", "ImprType", "UseDesc", "YrBuilt", "FinSize"], page=1000):
+        pin = str(r.get("PIN") or "").strip()
+        if str(r.get("ImprType") or "").strip().upper() != "DWELLING":
+            continue
+        count[pin] += 1
+        dwell[pin] = r
+    rows = []
+    for r in table_rows(BEDFORD_VA + "0", ["RPC", "Sale1D", "Sale1Amt"], page=1000, geom=True):
+        pin = str(r.get("RPC") or "").strip()
+        m, d = master.get(pin), dwell.get(pin)
+        if not m or not d or count[pin] != 1 or not r.get("_pt"):
+            continue
+        use = str(d.get("UseDesc") or "").strip().lower()
+        kind = "single family" if use.startswith("single") else "condo" if ("town" in use or "condo" in use) else None
+        addr = re.match(r"^(\d+)[A-Z]?\s+(.+)$", " ".join(str(m.get("PropertyStreet") or "").upper().split()))
+        size, value = dollars(d.get("FinSize")), dollars(m.get("TotVal1"))
+        if not kind or not addr or size < 300 or value <= 0:
+            continue
+        vy = str(m.get("Assmnt1D") or "")[-4:]
+        when = None
+        try:
+            when = datetime.strptime(str(r.get("Sale1D") or "").strip(), "%m/%d/%Y").strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+        price = dollars(r.get("Sale1Amt"))
+        sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": addr.group(1), "ST_NAME": addr.group(2),
+                     "CTU_NAME": " ".join(re.sub(r"[^A-Za-z .'-]", " ", str(m.get("PropertyCity") or "")).split()).title(),
+                     "ZIP": str(m.get("PropertyZip") or "").strip()[:5], "CO_NAME": "Bedford", "EMV_TOTAL": value,
+                     "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(d.get("YrBuilt")) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": when if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1],
+                     "VALUE_YEAR": int(vy) if vy.isdigit() else 2026})
+    print(f"  Bedford VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale, value years "
+          f"{Counter(r['VALUE_YEAR'] for r in rows).most_common(3)}")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Bedford")))
+
+
+STANDALONE["Bedford VA"] = fetch_bedford_va
+
+
+# ---- Fauquier County VA: the county's tax parcel download layer (Vision appraisal): fair market value (Final_Valu;
+# Total_ASSE is the land-use-deferred taxable value), living area, year built, use, last sale and site address.
+# PSTLCITY/PSTLZIP5 are mailing fields, so the ZIP comes from the parcel's location and the city is the most common
+# mailing city of owner-occupied homes in that ZIP. No sale qualification code (0.5-2x rule). Owner fields never asked.
+FAUQUIER_VA = "https://services.arcgis.com/oAoeYJ1kqmAwcEC2/arcgis/rest/services/Tax_Parcels_DL/FeatureServer/0"
+
+
+def fetch_fauquier_va(out: Path) -> int:
+    from collections import Counter, defaultdict
+    want = ["PARCELID", "SITEADDRES", "PSTLADDRES", "PSTLCITY", "Primary__1", "LASTSALEDA", "LASTSALEPR", "Final_Valu",
+            "Living_Are", "Year_Built"]
+    seen, recs = Counter(), []
+    for r in table_rows(FAUQUIER_VA, want, where="Living_Are <> ' '", oid="FID", geom=True):
+        seen[str(r.get("PARCELID") or "").strip()] += 1
+        recs.append(r)
+    rows, home_city = [], []
+    for r in recs:
+        pin = str(r.get("PARCELID") or "").strip()
+        use = str(r.get("Primary__1") or "").upper()
+        kind = "condo" if ("TOWN" in use or "CONDO" in use) else "single family" if use.startswith("SFD") else None
+        site = " ".join(str(r.get("SITEADDRES") or "").upper().split())
+        addr = re.match(r"^(\d+)[A-Z]?\s+(.+)$", site)
+        size, value = dollars(r.get("Living_Are")), dollars(r.get("Final_Valu"))
+        if seen[pin] != 1 or not kind or not addr or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        when = str(r.get("LASTSALEDA") or "").strip()[:10] or None
+        price = dollars(r.get("LASTSALEPR"))
+        sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
+        own = site == " ".join(str(r.get("PSTLADDRES") or "").upper().split())
+        home_city.append(" ".join(str(r.get("PSTLCITY") or "").split()).title() if own else "")
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": addr.group(1), "ST_NAME": addr.group(2), "CTU_NAME": "",
+                     "ZIP": "", "CO_NAME": "Fauquier", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(r.get("Year_Built")) or None, "USECLASS1": "Residential", "DWELL_TYPE": kind,
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    by_zip = defaultdict(Counter)
+    for r, z, c in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows]), home_city):
+        r["ZIP"] = z
+        if c:
+            by_zip[z][c] += 1
+    for r in rows:
+        r["CTU_NAME"] = by_zip[r["ZIP"]].most_common(1)[0][0] if by_zip[r["ZIP"]] else "Fauquier County"
+    print(f"  Fauquier VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Fauquier")))
+
+
+STANDALONE["Fauquier VA"] = fetch_fauquier_va
+
+
+# ---- York County VA: the county's land records layer (one row per parcel): 2026 market value (MVAL2026, falling
+# back to currTotalVal), living area, year built, use, last transfer and price, site address and ZIP. No site city
+# (the county is all Yorktown, Seaford, Grafton, Williamsburg or Newport News post offices): homes are grouped
+# under "York County". Sales marked "Qualifying Sale - Arms Length" only. Owner fields are never requested.
+YORK_KINDS = {"SINGLE FAMILY IMPROVED": "single family", "WATERFRONT IMPROVED": "single family",
+              "LAKEFRONT IMPROVED": "single family", "MODULAR": "single family", "TOWNHOUSE IMPROVED": "condo",
+              "CONDO IMPROVED": "condo"}
+YORK_VA = "https://maps.yorkcounty.gov/arcgis/rest/services/AGOservices/Landrecords_Service/FeatureServer/7"
+
+
+def fetch_york_va(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime, timezone
+    want = ["GPIN", "ADDRESS", "propertyZipCode", "useDescription", "livingArea", "yearBuilt", "MVAL2026",
+            "currTotalVal", "consideration", "transferDate", "validityCodeDesc"]
+    seen, recs = Counter(), []
+    for r in table_rows(YORK_VA, want, where="livingArea > 0", geom=True):
+        seen[str(r.get("GPIN") or "").strip()] += 1
+        recs.append(r)
+    rows = []
+    for r in recs:
+        pin = str(r.get("GPIN") or "").strip()
+        use = str(r.get("useDescription") or "").upper()
+        kind = YORK_KINDS.get(use.strip())
+        addr = re.match(r"^(\d+)\s+(?:[A-Z]\s+)?(.+)$", " ".join(str(r.get("ADDRESS") or "").upper().split()))
+        size = dollars(r.get("livingArea"))
+        value = dollars(r.get("MVAL2026")) or dollars(r.get("currTotalVal"))
+        if seen[pin] != 1 or not kind or not addr or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        when = None
+        if isinstance(r.get("transferDate"), (int, float)) and r["transferDate"] > 0:
+            when = datetime.fromtimestamp(int(r["transferDate"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("consideration"))
+        sold = price >= 10000 and when and str(r.get("validityCodeDesc") or "").startswith("Qualifying")
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": addr.group(1), "ST_NAME": addr.group(2), "CTU_NAME": "York County",
+                     "ZIP": str(r.get("propertyZipCode") or "").strip()[:5], "CO_NAME": "York", "EMV_TOTAL": value,
+                     "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(r.get("yearBuilt")) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": when if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    print(f"  York VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["York VA"] = fetch_york_va
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are

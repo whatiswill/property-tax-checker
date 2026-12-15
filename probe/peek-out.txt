@@ -1,6 +1,14 @@
 
-===== https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer/0/query?where=SFLA%3E0&outFields=PARCEL_ID,SALE_DATE,SALE_PRICE,NSALE_PRIC,TOTAL_VALU,NTOTAL_VAL&resultRecordCount=5&returnGeometry=false&f=json
- status 200 application/json; charset=utf-8 1844
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102747,"latestWkid":2284},"fields":[{"name":"PARCEL_ID","type":"esriFieldTypeString","alias":"PARCEL_ID","sqlType":"sqlTypeOther","length":11,"domain":null,"defaultValue":null},{"name":"SALE_DATE","type":"esriFieldTypeString","alias":"SALE_DATE","sqlType":"sqlTypeOther","length":12,"domain":null,"defaultValue":null},{"name":"SALE_PRICE","type":"esriFieldTypeString","alias":"SALE_PRICE","sqlType":"sqlTypeOther","length":13,"domain":null,"defaultValue":null},{"name":"NSALE_PRIC","type":"esriFieldTypeDouble","alias":"NSALE_PRIC","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"TOTAL_VALU","type":"esriFieldTypeString","alias":"TOTAL_VALU","sqlType":"sqlTypeOther","length":15,"domain":null,"defaultValue":null},{"name":"NTOTAL_VAL","type":"esriFieldTypeDouble","alias":"NTOTAL_VAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"PARCEL_ID":"000710","SALE_DATE":"26-MAR-02","SALE_PRICE":"$300,000.00","NSALE_PRIC":300000,"TOTAL_VALU":"$569,100.00","NTOTAL_VAL":569100}},{"attributes":{"PARCEL_ID":"012834","SALE_DATE":"17-DEC-25","SALE_PRICE":"$0.00","NSALE_PRIC":0,"TOTAL_VALU":"$567,800.00","NTOTAL_VAL":567800}},{"attributes":{"PARCEL_ID":"031972","SALE_DATE":"11-AUG-10","SALE_PRICE":"$68,000.00","NSALE_PRIC":68000,"TOTAL_VALU":"$116,300.00","NTOTAL_VAL":116300}},{"attributes":{"PARCEL_ID":"100770","SALE_DATE":"14-NOV-16","SALE_PRICE":" ","NSALE_PRIC":0,"TOTAL_VALU":"$141,600.00","NTOTAL_VAL":141600}},{"attributes":{"PARCEL_ID":"031454","SALE_DATE":"01-JAN-93","SALE_PRICE":"$1,000.00","NSALE_PRIC":1000,"TOTAL_VALU":"$87,400.00","NTOTAL_VAL":87400}}]}'
-  parcel-like services: []
-  layers: []
+===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/12
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | MAPNO | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | GlobalID | ParcelType | Shape__Area | Shape__Length
+ rows: 37742
+  columns: OBJECTID | MAPNO | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | GlobalID | ParcelType | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1372592, "MAPNO": "21", "INS": "B", "DC": "6", "BLK": null, "LOT": "13", "SUBLOT": "(hidden)", "ACCOUNT": " 21B  6     13", "GlobalID": "764a90c1-abd5-4592-a4e2-56d6b713f812", "ParcelType": "101", "Shape__Area": 35784.2578125, "Shape__Length": 758.0702019073547}
+  row: {"OBJECTID": 1372593, "MAPNO": "17", "INS": null, "DC": "A", "BLK": null, "LOT": "60", "SUBLOT": "(hidden)", "ACCOUNT": " 17   A     60", "GlobalID": "028e74ba-8813-478e-bc4b-784c8826863f", "ParcelType": "101", "Shape__Area": 2171077.76171875, "Shape__Length": 7767.235542936679}
+
+===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
