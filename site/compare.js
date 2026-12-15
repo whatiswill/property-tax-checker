@@ -25,9 +25,11 @@ function demoCity(){
 }
 /* The comparison. Kept simple so a homeowner can explain it to the county. */
 const miles=(a,b)=>{const dy=(a.lat-b.lat)*69,dx=(a.lon-b.lon)*69*Math.cos(a.lat*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)};
-function compare(you,homes){
+function compare(you,homes,tier){
   const near=(pct,yrs)=>homes.filter(h=>h.pin!==you.pin&&h.type===you.type&&Math.abs(h.sqft-you.sqft)<=you.sqft*pct&&Math.abs(h.year-you.year)<=yrs);
-  let comps=near(.2,15);if(comps.length<8)comps=near(.3,25);if(comps.length<5)return null;let pool=[];
+  /* Tier 1: within 20% in size and 15 years in age; tier 2 (too few of those): 30% and 25 years. compareNear passes
+     the tier the home's own town file chose, so neighbours from the next town only add candidates. */
+  let comps=tier===2?[]:near(.2,15);if(!tier&&comps.length<8||tier===2){comps=near(.3,25);tier=2}else tier=1;if(comps.length<5)return null;let pool=[];
   /* Prefer the closest similar homes: same neighbourhood beats same city. */
   const located=!!(you.lat&&you.lon);let radius=0;
   if(located){
@@ -47,7 +49,36 @@ function compare(you,homes){
   const rate=you.tax>0?you.tax/you.emv:0.0115;
   const verdict=pct>=0.75&&gap>=10000?'over':pct>=0.5&&gap>0?'some':'fine';
   if(!located)comps.sort((a,b)=>Math.abs(a.sqft-you.sqft)+Math.abs(a.year-you.year)*20-(Math.abs(b.sqft-you.sqft)+Math.abs(b.year-you.year)*20));
-  return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,soldNear,rate,verdict};
+  return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,soldNear,rate,verdict,tier};
+}
+/* Nearby homes across town lines. A home near the edge of its town or ZIP file has neighbours in the next file, so
+   the comparison also pulls in the files whose homes come within reach, then applies the same filters. boxes is the
+   county's data/boxes/<county>.json: file -> [min lat, min lon, max lat, max lon, assessor group, place name]. Only
+   files with the same assessor group join: the whole county where the county assesses, but in Massachusetts and
+   Connecticut each town assesses its own homes, so only that town's files (Boston's ZIP files) count together.
+   load(path) returns a file's homes. Homes from another file are copies that carry .town, so lists can name it. */
+const plainPlace=s=>String(s||'').replace(/\s*\(\d{5}\)$/,'');
+const boxMiles=(you,b)=>miles(you,{lat:Math.max(b[0],Math.min(you.lat,b[2])),lon:Math.max(b[1],Math.min(you.lon,b[3]))});
+async function compareNear(you,path,homes,load,boxes){
+  let r=compare(you,homes);
+  const [cs,file]=String(path).split('/'),own=boxes&&boxes[file];
+  if(!own||!(you.lat&&you.lon)||typeof load!=='function')return r;
+  const used=new Set([file]),seen=new Set(homes.map(h=>h.pin||h.addr)),ownPlace=plainPlace(own[5]);
+  let all=homes,reach=r?r.radius:3;const tier=r?r.tier:undefined;
+  for(let pass=0;pass<4&&reach<=15;pass++){
+    const add=Object.keys(boxes).filter(f=>!used.has(f)&&boxes[f][4]===own[4]&&boxMiles(you,boxes[f])<=reach);
+    if(!add.length)break;
+    add.forEach(f=>used.add(f));
+    const more=await Promise.all(add.map(f=>Promise.resolve().then(()=>load(cs+'/'+f)).catch(()=>[])));
+    const extra=[];
+    more.forEach((list,i)=>{const place=plainPlace(boxes[add[i]][5]);
+      for(const h of list||[]){const k=h.pin||h.addr;if(seen.has(k))continue;seen.add(k);extra.push(place&&place!==ownPlace?{...h,town:place}:{...h})}});
+    if(!extra.length)continue;
+    all=all.concat(extra);r=compare(you,all,tier);
+    /* Every home within the old reach is loaded now; look again only if the nearest similar homes reach further. */
+    const next=r?r.radius:reach*2;if(r&&next<=reach)break;reach=next;
+  }
+  return r;
 }
 /* The paid review packet. SELLING stays false until Will says go: while it is false the checker shows no
    buy button and packet.html is an unlinked draft. BUY_URL is the Stripe Payment Link ($39, one time); after
@@ -90,9 +121,18 @@ const MA_OPEN=['norfolk-ma/quincy','essex-ma/haverhill','plymouth-ma/hingham','b
 const MA_CLOSED={'middlesex-ma/cambridge':'November 18, 2026'};
 const maTown=path=>String(path||'').replace(/\.json$/,'');
 const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTown(path)]||'';
-const sellsMA=(r,you,valueYear,path)=>MA_SELLING&&maOpen(path)&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
-const sells=(countySlug,state,r,you,valueYear,path)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path):state==='OH'
-  ?SELL_IN.includes(countySlug)&&valueYear===OH_TAX_YEAR&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
+/* New offers stop once the filing deadline has passed (the day itself still counts: a postmark that day is on time).
+   The free check keeps working, and a packet already bought still opens: packet.html never asks sells().
+   Dates are read on the East Coast clock, where these deadlines are set. Ohio: March 31 for every county's Board of
+   Revision. Massachusetts: the first actual bill's due date, February 1, 2027 in every town on MA_OPEN (each one's own
+   site confirmed it); put a town in MA_LAST_DAY if its date differs. */
+const OH_LAST_DAY='2027-03-31',MA_LAST_DAY_ALL='2027-02-01',MA_LAST_DAY={};
+const eastDay=now=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`}catch{return now.toISOString().slice(0,10)}};
+const before=(last,now)=>eastDay(now||new Date())<=last;
+const maLastDay=path=>MA_LAST_DAY[maTown(path)]||MA_LAST_DAY_ALL;
+const sellsMA=(r,you,valueYear,path,now)=>MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
+const sells=(countySlug,state,r,you,valueYear,path,now)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path,now):state==='OH'
+  ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine');
 /* Ad tracking. Off while ADS.id is empty. Fill in the Google Ads tag id (AW-...) and the label of each conversion
    action from Google Ads > Goals > Conversions. Only these three events go to Google: an address was checked, the
@@ -132,6 +172,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
 })();
 if(typeof module!=='undefined')module.exports=FAC;

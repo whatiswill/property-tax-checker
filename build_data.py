@@ -357,6 +357,44 @@ def write_finder(out: Path, index: dict) -> int:
     return sum(len(b["r"]) for b in buckets.values())
 
 
+def write_boxes(out: Path, index: dict) -> int:
+    """Where each city file's homes lie, so the checker can compare a home with neighbours across a town line.
+
+    Writes out/boxes/<county slug>.json as {"<city file>": [min lat, min lon, max lat, max lon, group, name]}.
+    The box leaves out the 0.5% of homes furthest to each side, so one misplaced map point does not stretch it.
+    group says which files share an assessor: the county, except in Massachusetts and Connecticut, where each
+    town assesses its own homes (Boston's ZIP files share one group). Files with no map points are left out.
+    """
+    boxes_dir = out / "boxes"
+    boxes_dir.mkdir(parents=True, exist_ok=True)
+    for old in boxes_dir.glob("*.json"):
+        old.unlink()
+    lat_i, lon_i = ROW.index("lat"), ROW.index("lon")
+    written = 0
+    for county in index["counties"]:
+        state = county.get("state", "MN")
+        boxes = {}
+        for city in county["cities"]:
+            path = out / county["slug"] / city["file"]
+            if not path.exists():
+                continue
+            pts = [(r[lat_i], r[lon_i]) for r in json.loads(path.read_text())
+                   if len(r) > lon_i and r[lat_i] and r[lon_i]]
+            if not pts:
+                continue
+            lats, lons = sorted(p[0] for p in pts), sorted(p[1] for p in pts)
+            cut = int(len(pts) * 0.005)
+            lo, hi = cut, len(pts) - 1 - cut
+            place = re.sub(r"\s*\(\d{5}\)$", "", city["name"])
+            group = slug(place) if state in ("MA", "CT") else county["slug"]
+            boxes[city["file"]] = [round(lats[lo], 4), round(lons[lo], 4), round(lats[hi], 4), round(lons[hi], 4),
+                                   group, city["name"]]
+        if boxes:
+            (boxes_dir / f"{county['slug']}.json").write_text(json.dumps(boxes, separators=(",", ":")))
+            written += 1
+    return written
+
+
 # Counties whose public data has no tax amounts: a county-wide rate (yearly tax / market value) stands in, so the
 # "about $X a year" line is not far off. Fairfield: 35% x the median Class 1 effective rate on the Treasurer's
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
@@ -556,6 +594,7 @@ def build(raw: Path, out: Path) -> dict:
     index["find_buckets"] = FIND_BUCKETS
     old.write_text(json.dumps(index, indent=1))
     write_finder(out, index)
+    write_boxes(out, index)
     report_path.write_text(json.dumps(report, indent=1, sort_keys=True))
     return index
 

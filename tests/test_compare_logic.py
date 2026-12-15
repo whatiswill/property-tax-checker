@@ -1,0 +1,57 @@
+"""Runs site/compare.js in Node: offer deadlines and the comparison across town files."""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+
+
+def run(js: str):
+    code = f"const FAC=require({json.dumps(str(ROOT / 'site' / 'compare.js'))});(async()=>{{{js}}})().catch(e=>{{console.error(e);process.exit(1)}})"
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+def test_offers_stop_after_the_deadline_day():
+    got = run("""
+      const r={verdict:'over',located:true,sold:[1,2,3],saleMid:100},you={emv:400000,sqft:2000,price:0,sale:''};
+      const at=d=>new Date(d);
+      console.log(JSON.stringify({
+        maLast:FAC.sells('berkshire-ma','MA',r,you,2026,'berkshire-ma/great-barrington.json',at('2027-02-01T23:30:00-05:00')),
+        maAfter:FAC.sells('berkshire-ma','MA',r,you,2026,'berkshire-ma/great-barrington.json',at('2027-02-02T09:00:00-05:00')),
+        ohLast:FAC.sells('franklin-oh','OH',r,you,2026,'franklin-oh/bexley.json',at('2027-03-31T20:00:00-04:00')),
+        ohAfter:FAC.sells('franklin-oh','OH',r,you,2026,'franklin-oh/bexley.json',at('2027-04-01T08:00:00-04:00'))}));
+    """)
+    assert got == {"maLast": True, "maAfter": False, "ohLast": True, "ohAfter": False}
+
+
+def test_comparison_reaches_across_a_town_line_in_the_same_county():
+    got = run("""
+      /* Town A: the subject on its east edge, similar homes far to the west. Town B: similar homes just east of it. */
+      const h=(pin,lon,emv)=>({pin,addr:pin+' MAIN ST',sqft:1500,year:1990,emv,tax:0,type:'single family',sale:'',price:0,lat:45,lon});
+      const you=h('you',-93.000,300000);
+      const a=[you,...Array.from({length:30},(_,i)=>h('a'+i,-93.10-i*0.002,300000))];
+      const b=Array.from({length:30},(_,i)=>h('b'+i,-92.995+i*0.0005,150000));
+      const c=Array.from({length:30},(_,i)=>h('c'+i,-92.995+i*0.0005,150000));
+      const boxes={'a.json':[45,-93.2,45,-93.0,'x-co','A'],'b.json':[45,-92.995,45,-92.98,'x-co','B'],'c.json':[45,-92.995,45,-92.98,'other','C']};
+      const files={'x-co/b.json':b,'x-co/c.json':c},asked=[];
+      const load=p=>{asked.push(p);return files[p]};
+      const alone=FAC.compare(you,a),near=await FAC.compareNear(you,'x-co/a.json',a,load,boxes);
+      console.log(JSON.stringify({alone:alone.radius>4,near:near.radius<1,asked,towns:[...new Set(near.comps.map(x=>x.town||''))],
+        cached:b[0].town===undefined}));
+    """)
+    assert got == {"alone": True, "near": True, "asked": ["x-co/b.json"], "towns": ["B"], "cached": True}
+
+
+def test_comparison_without_boxes_is_unchanged():
+    got = run("""
+      const h=(pin,lon)=>({pin,addr:pin+' MAIN ST',sqft:1500,year:1990,emv:300000,tax:0,type:'single family',sale:'',price:0,lat:45,lon});
+      const homes=Array.from({length:30},(_,i)=>h('a'+i,-93-i*0.001));
+      const r1=FAC.compare(homes[0],homes),r2=await FAC.compareNear(homes[0],'x/a.json',homes,()=>[],null);
+      console.log(JSON.stringify(r1.radius===r2.radius&&r1.comps.length===r2.comps.length));
+    """)
+    assert got is True
