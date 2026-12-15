@@ -1,38 +1,8 @@
 
-===== https://gisweb.charlottesville.org/arcgis/rest/services?f=json
- status 200 application/json;charset=UTF-8 1354
-  first bytes: b'{"currentVersion":10.91,"folders":["Labels","NDS","OpenData","Parks_Operational","Public","Public_Utilities","Raster","Storm_Operational","Traffic_Inventory_Operational","Utilities"],"services":[{"name":"aerials_2013_world_mercator_expanded","type":"MapServer"},{"name":"aerials_2018_world_mercator_expanded","type":"MapServer"},{"name":"aerials_2022_world_mercator_expanded","type":"MapServer"},{"name":"basemap_world_mercator_expanded","type":"MapServer"},{"name":"basemap_world_mercator","type":"MapServer"},{"name":"CityCountyBoundary_1","type":"MapServer"},{"name":"CityGreen","type":"MapServer"},{"name":"composite_locator_WGS","type":"GeocodeServer"},{"name":"CriticalSlopeLotRegulation","type":"ImageServer"},{"name":"NDS_parcel_relate","type":"MapServer"},{"name":"OpenData_1","type":"MapServer"},{"name":"OpenData_2","type":"MapServer"},{"name":"Parcels_ALB_gas_area","type":"MapServer"},{"name":"PLL","type":"MapServer"},{"name":"RCL_Blocks","type":"MapServer"},{"name":"RCL_BOTH_WGS84_W","type":"GeocodeServer"},{"name":"RCL_BOTH_WGS84","type":"GeocodeServer"},{"name":"smoke_alarm_display_1","type":"MapServer"},{"name":"St_Num_Labels","type":"MapServer"},{"name":"structure_street_number_labels","type":"MapServer"},{"name":"UTC_2015","type":"MapServer"},{"name":"UVA_Routes","type":"MapServer"},{"name":"Watersheds_1","type":"MapServer"}]}'
-  parcel-like services: ['NDS_parcel_relate/MapServer', 'OpenData_1/MapServer', 'OpenData_2/MapServer', 'Parcels_ALB_gas_area/MapServer']
-  layers: []
-
-===== https://www.arcgis.com/sharing/rest/search?num=30&f=json&q=owner%3ACharlottesvilleAdmin%20parcel
-  Parcel Owner Points | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/74 | CharlottesvilleAdmin
-  Parcel Boundary Area Details | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/72 | CharlottesvilleAdmin
-  Tree Canopy by Parcel 2025 | Feature Service | https://services2.arcgis.com/ZyVP1uFGBJZ59KCA/arcgis/rest/services/Tree_Canopy_by_Parcel_2025/FeatureServer | CharlottesvilleAdmin
-  Parcel Details 2 | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/77 | CharlottesvilleAdmin
-  Real Estate (Base Data) - Active and Inactive Parcels | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/20 | CharlottesvilleAdmin
-  countyParcels_current | Feature Service | https://services2.arcgis.com/ZyVP1uFGBJZ59KCA/arcgis/rest/services/countyParcels_current/FeatureServer | CharlottesvilleAdmin
-  UVA Owned Property (in the City) | Feature Service | https://gisweb.charlottesville.org/cvgisweb/rest/services/OpenData_1/MapServer/101 | CharlottesvilleAdmin
-  Parcel Boundary Area | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/43 | CharlottesvilleAdmin
-  Current Zoning | Feature Service | https://gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/202 | CharlottesvilleAdmin
-  parcels | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/43 | CharlottesvilleAdmin
-  Real Estate (Base Data) | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/8 | CharlottesvilleAdmin
-  Real Estate (All Assessments) | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/2 | CharlottesvilleAdmin
-  Real Estate (Current Assessments) | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/1 | CharlottesvilleAdmin
-  Real Estate (Sales) | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/3 | CharlottesvilleAdmin
-  City Owned Property | Feature Service | https://gisweb.charlottesville.org/cvgisweb/rest/services/OpenData_1/MapServer/100 | CharlottesvilleAdmin
-  Impervious Area (Table) | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/4 | CharlottesvilleAdmin
-  Real Estate (Residential Details) | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/17 | CharlottesvilleAdmin
-  Real Estate (Commercial Details) | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/34 | CharlottesvilleAdmin
-  Real Estate (Additions) | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/18 | CharlottesvilleAdmin
-  Floodplain Area 500_YR_2017 | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/25 | CharlottesvilleAdmin
-  Address Points | Feature Service | https://gisweb.charlottesville.org/cvgisweb/rest/services/OpenData_1/MapServer/76 | CharlottesvilleAdmin
-  Floodplain Area 100_YR_2017 | Feature Service | https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/26 | CharlottesvilleAdmin
-  Charlottesville Solar Energy | Web Mapping Application | https://charlottesville.maps.arcgis.com/apps/webappviewer/index.html?id=ec433aefddfa4189a645e543ef5cafb4 | CharlottesvilleAdmin
-  Future Land Use Map (Adopted 2021) | Feature Service | https://gisweb.charlottesville.org/cvgisweb/rest/services/OpenData/OpenDataLayers/MapServer/207 | CharlottesvilleAdmin
-  Land Cover Classification 2025 GeoTIFF | Image | None | CharlottesvilleAdmin
-  Charlottesville Layers (dynamic service) | Map Service | http://gisweb.charlottesville.org/ArcGIS/rest/services/Layers/MapServer | CharlottesvilleAdmin
-  Charlottesville Tax Abatement Parcels 2012_2021 | Web Map | None | CharlottesvilleAdmin
-  ProposedSiteAddresses | Feature Service | https://services2.arcgis.com/ZyVP1uFGBJZ59KCA/arcgis/rest/services/ProposedSiteAddresses_7a7f5578fec944018faf70d2d29b2909/FeatureServer | CharlottesvilleAdmin
-  Charlottesville Tax Abatement Parcels 2012_2021_v2 | Web Mapping Application | https://charlottesville.maps.arcgis.com/apps/webappviewer/index.html?id=bc6e4a67d4114ce7aaaf5d737af882f9 | CharlottesvilleAdmin
-  Parcels | Web Map | None | CharlottesvilleAdmin
+===== https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/43
+ name: Parcel Boundary Area | max rows per page: 1000
+  fields: OBJECTID | GPIN | SHAPE
+ rows: 14006
+  columns: OBJECTID | GPIN | SHAPE
+  row: {"OBJECTID": 1, "GPIN": 3, "SHAPE": null}
+  row: {"OBJECTID": 2, "GPIN": 5, "SHAPE": null}
