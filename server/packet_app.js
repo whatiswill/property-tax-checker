@@ -3,7 +3,7 @@
    It must stay one self-contained function, because it is sent as text (packetApp.toString()). */
 export function packetApp(FAC,cfg){
 const $=id=>document.getElementById(id);
-const {money,esc,toHome,demoCity,compare,ownSaleGap}=FAC;
+const {money,esc,toHome,demoCity,compare,compareNear,ownSaleGap}=FAC;
 /* Year the packet is for. The value on the spring notice is as of January 2 and sets the next year's taxes. */
 const YEAR=2027;
 const DISCLAIMER='Fair Assessment Check gives you public county numbers and general self-help information so you can ask for a review yourself. It is not an appraisal, not an opinion of what your home is worth, and not legal advice. We do not file, appear or speak for you, and we are not affiliated with any county, city or government office. Deadlines and rules can change; check your valuation notice and your county. For advice about your situation, talk to a Minnesota attorney or a licensed appraiser.';
@@ -82,7 +82,7 @@ function render(you,r,shown,c,cityName,built){
    <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}Source: ${county} public parcel data as published by the State of Minnesota, updated ${esc(built)}. Similar means the same property type, close in finished size and year built, ${where}. Values are the county's estimated market value${yr.vy?`, ${yr.tag}`:''}.</p>
    ${strip(r)}
    <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody>
-   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
+   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
    </tbody></table></div>
    <ul>
    <li>Median county value per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
@@ -260,7 +260,7 @@ function renderOH(you,r,shown,c,cityName,built){
   $('exhibit').innerHTML=`${sold.length?`<p class="kick">Exhibit 1</p><h2>Recent sales of similar homes near ${esc(title(you.addr))}</h2>
    <p class="small">Source: ${esc(county)} Auditor public parcel data, updated ${esc(built)}. Sales recorded in the last 24 months of homes of the same property type, close in finished size and year built, ${where}.</p>
    <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Sale date</th><th class="n">Sale price</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">Price per sq ft</th><th class="n">Distance</th></tr></thead><tbody>
-   ${sold.map(h=>`<tr><td>${esc(title(h.addr))}</td><td class="n">${esc(h.sale)}</td><td class="n">${money(h.price)}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.price/h.sqft)}</td><td class="n">${dist(h)}</td></tr>`).join('')}
+   ${sold.map(h=>`<tr><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}</td><td class="n">${esc(h.sale)}</td><td class="n">${money(h.price)}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.price/h.sqft)}</td><td class="n">${dist(h)}</td></tr>`).join('')}
    </tbody></table></div>
    <ul>
    ${r.saleMid?`<li>Median sale price per finished sq ft of these ${sold.length} sales: <b>${money(r.saleMid)}</b>.</li>
@@ -274,7 +274,7 @@ function renderOH(you,r,shown,c,cityName,built){
    <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}Source: ${esc(county)} Auditor public parcel data, updated ${esc(built)}. Similar means the same property type, close in finished size and year built, ${where}. Values are the auditor's appraised value for tax year ${Y}.</p>
    ${strip(r)}
    <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">Auditor's value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody>
-   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
+   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
    </tbody></table></div>
    <ul>
    <li>Median auditor's value per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
@@ -366,7 +366,7 @@ function renderMA(you,r,shown,c,cityName,built){
   const hint=document.querySelector('#fill p.small');if(hint)hint.textContent='You choose your opinion of value. We show the assessors\' numbers; we cannot tell you what your home is worth.';
   $('letterC').hidden=true;
   const table=(rows,cols)=>`<div class="scroll"><table><thead><tr><th>Address</th><th class="n">Living area</th><th class="n">Built</th>${cols.map(x=>`<th class="n">${x[0]}</th>`).join('')}<th class="n">Distance</th></tr></thead><tbody>
-   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td>${cols.map(x=>`<td class="n">${x[1](h)}</td>`).join('')}<td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
+   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td>${cols.map(x=>`<td class="n">${x[1](h)}</td>`).join('')}<td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
    </tbody></table></div>`;
 
   $('cover').innerHTML=`${BRAND}<p class="kick">Abatement packet · Massachusetts · fiscal ${FY}</p><h1>${addr}</h1>
@@ -458,22 +458,26 @@ function renderMA(you,r,shown,c,cityName,built){
 }
 async function load(){
   const fail=t=>{$('msg').innerHTML=t};
-  let homes,c,cityName,built,you;const want=cfg.home;
+  let homes,c,cityName,built,you,near;const want=cfg.home;
   document.querySelector('.draft').textContent=cfg.label;
   try{
     if(want){
       const index=await (await fetch('data/index.json')).json();built=index.built;
       c=index.counties.find(x=>x.slug===want.county);const city=c&&c.cities.find(x=>x.file===want.file);
       if(!city)return fail('We could not find the county and city for this packet. Please email hello@fairassessmentcheck.com and we will sort it out.');
-      cityName=city.name;if(c.state==='MA')c={...c,value_year:city.vy||0};homes=(await (await fetch(`data/${c.slug}/${city.file}`)).json()).map(toHome);
+      cityName=city.name;if(c.state==='MA')c={...c,value_year:city.vy||0};
+      /* The same files the checker used: the home's own town file, plus neighbouring files when the nearest similar homes cross a town line. */
+      const files=new Map(),load=p=>{if(!files.has(p))files.set(p,fetch('data/'+p).then(x=>{if(!x.ok)throw new Error(p);return x.json()}).then(rows=>rows.map(toHome)));return files.get(p)};
+      homes=await load(`${c.slug}/${city.file}`);
       you=homes.find(h=>String(h.pin)===String(want.pin));
+      if(you)near=await compareNear(you,`${c.slug}/${city.file}`,homes,load,await fetch(`data/boxes/${c.slug}.json`).then(x=>x.ok?x.json():null).catch(()=>null));
     }else{
       /* The sample: a made-up home on a made-up street. */
       c={name:'Demo',slug:'demo',state:cfg.sampleState==='OH'?'OH':cfg.sampleState==='MA'?'MA':'MN',value_year:2026};cityName='Demo City';built='demo data';homes=demoCity().map(toHome);you=homes.find(h=>h.addr==='14 DEMO PINE CT');
     }
   }catch{return fail('We could not load the county data. Please try again in a minute.')}
   if(!you)return fail('We could not find the home for this packet. Please email hello@fairassessmentcheck.com and we will sort it out.');
-  const r=compare(you,homes);
+  const r=want?near:compare(you,homes);
   if(!r)return fail('There are not enough similar homes nearby to build a fair comparison for this home.');
   /* Homes without map points are not cut to the nearest 25 by the comparison; keep the printed list to 25. */
   const shown=r.comps.slice(0,25);
