@@ -98,10 +98,19 @@ const SELLING=false,PRICE='$39',BUY_URL='https://buy.stripe.com/9B614m4e78We6d12
    this home at least OH_MIN_GAP dollars below the auditor's value. */
 const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
 const salesGap=(you,r)=>r&&r.saleMid>0?you.emv-r.saleMid*you.sqft:0;
+/* A sale far from that home's own value (under 60% or over 167% of it) is often not an open-market sale (family,
+   foreclosure, auction, tear-down, full renovation). Boards tend to throw those out, so the offer leaves them out
+   (Will, December 15, 2026). The packet still lists them, marked, so the owner can check them. */
+const oddSale=h=>h.emv>0&&(h.price<0.6*h.emv||h.price>1.67*h.emv);
+const cleanSales=r=>r?r.sold.filter(h=>!oddSale(h)):[];
+const cleanSalesGap=(you,r)=>{const k=cleanSales(r);return k.length>=OH_MIN_SALES?you.emv-median(k.map(h=>h.price/h.sqft))*you.sqft:0};
 /* The owner's own purchase since OH_OWN_SINCE (about two years before the January 1, 2026 value date) for less than
    the auditor's value is the strongest evidence an Ohio board accepts. Returns how far below the value it was. */
 const OH_OWN_SINCE='2024-01-01';
 const ownSaleGap=you=>you.price>0&&you.sale&&you.sale>=OH_OWN_SINCE?you.emv-you.price:0;
+/* The owner's own purchase since OH_OWN_SINCE was ABOVE the value: the board or assessors will see it, so no offer
+   (Will, December 15, 2026). */
+const paidAbove=you=>ownSaleGap(you)<0;
 /* The Ohio packet is for the tax year 2026 value (complaints January 1 to March 31, 2027). It is sold only where the
    county's data is confirmed to hold that year's values (index.json value_year), or an earlier value that carries into
    it because the county made no county-wide change that year (carried_into). Pass standsFor(county) as valueYear. */
@@ -146,9 +155,9 @@ const maDue=path=>MA_DUE_VERIFIED[String(path||'').replace(/\.json$/,'')]||'';
 const eastDay=now=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`}catch{return now.toISOString().slice(0,10)}};
 const before=(last,now)=>eastDay(now||new Date())<=last;
 const maLastDay=path=>MA_LAST_DAY[maTown(path)]||MA_LAST_DAY_ALL;
-const sellsMA=(r,you,valueYear,path,now)=>MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
+const sellsMA=(r,you,valueYear,path,now)=>MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1&&!paidAbove(you)&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&cleanSalesGap(you,r)>=MA_MIN_GAP);
 const sells=(countySlug,state,r,you,valueYear,path,now)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path,now):state==='OH'
-  ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
+  ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&!paidAbove(you)&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&cleanSalesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine');
 /* Ad tracking. Off while ADS.id is empty. Fill in the Google Ads tag id (AW-...) and the label of each conversion
    action from Google Ads > Goals > Conversions. Only these three events go to Google: an address was checked, the
@@ -188,6 +197,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery,maDue};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,oddSale,cleanSalesGap,paidAbove,ADS,track,loadTag,utmQuery,maDue};
 })();
 if(typeof module!=='undefined')module.exports=FAC;

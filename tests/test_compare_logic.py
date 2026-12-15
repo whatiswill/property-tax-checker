@@ -18,7 +18,7 @@ def run(js: str):
 
 def test_offers_stop_after_the_deadline_day():
     got = run("""
-      const r={verdict:'over',located:true,sold:[1,2,3],saleMid:100},you={emv:400000,sqft:2000,price:0,sale:''};
+      const sale={price:200000,sqft:2000,emv:220000},r={verdict:'over',located:true,sold:[sale,sale,sale],saleMid:100},you={emv:400000,sqft:2000,price:0,sale:''};
       const at=d=>new Date(d);
       console.log(JSON.stringify({
         maLast:FAC.sells('berkshire-ma','MA',r,you,2026,'berkshire-ma/great-barrington.json',at('2027-02-01T23:30:00-05:00')),
@@ -27,6 +27,19 @@ def test_offers_stop_after_the_deadline_day():
         ohAfter:FAC.sells('franklin-oh','OH',r,you,2026,'franklin-oh/bexley.json',at('2027-04-01T08:00:00-04:00'))}));
     """)
     assert got == {"maLast": True, "maAfter": False, "ohLast": True, "ohAfter": False}
+
+
+def test_offer_ignores_odd_sales_and_owners_who_paid_more():
+    got = run("""
+      const near={price:330000,sqft:2000,emv:340000},odd={price:40000,sqft:2000,emv:300000};
+      const r={verdict:'fine',located:true,sold:[near,near,odd],saleMid:165},you={emv:350000,sqft:2000,price:0,sale:''};
+      const r2={...r,sold:[near,near,near,{price:100000,sqft:2000,emv:330000}]};
+      const sell=(rr,yy)=>FAC.sells('franklin-oh','OH',rr,yy,2026,'franklin-oh/bexley.json',new Date('2027-01-15T12:00:00-05:00'));
+      const cheap={price:300000,sqft:2000,emv:310000};const r3={...r,sold:[cheap,cheap,cheap],saleMid:150};
+      console.log(JSON.stringify({odd:sell(r,you),clean:sell(r3,you),paidMore:sell(r3,{...you,price:380000,sale:'2025-05-01'}),
+        ownLower:sell({...r,sold:[]},{...you,price:300000,sale:'2025-05-01'})}));
+    """)
+    assert got == {"odd": False, "clean": True, "paidMore": False, "ownLower": True}
 
 
 def test_comparison_reaches_across_a_town_line_in_the_same_county():
