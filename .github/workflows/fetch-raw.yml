@@ -1,0 +1,26 @@
+name: fetch-raw
+# Downloads public files that cloud sessions can't reach. List URLs in probe/fetch.txt on a claude/* branch, one per
+# line as "name url" (prefix the url with js: to load it in a headless browser and save the page after scripts run).
+# Files land in probe/raw/<name> on the same branch (20 MB cap each). Public data only: never list private files.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [probe/fetch.txt]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - run: python .github/scripts/fetch_raw.py probe/fetch.txt probe/raw > probe/fetch-log.txt 2>&1 || true
+      - run: |
+          git config user.name "fetch-raw"
+          git config user.email "actions@users.noreply.github.com"
+          git add probe/raw probe/fetch-log.txt
+          git commit -m "Raw files" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
