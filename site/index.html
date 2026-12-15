@@ -728,7 +728,7 @@ const ncSteps=(county,slug)=>`
 /* Virginia counties set values as of January 1; some reassess every year, others every two to six years. */
 const vaSteps=(county,vy)=>`
       <li><b>Check your home's record first.</b> Look your home up on ${esc(place(county))}'s real estate assessment website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
-      <li><b>Know which value you are checking.</b> The values shown here are ${esc(place(county))}'s ${vy||2026} values, set as of January 1. Some Virginia counties reassess every year and others every two to six years. If you get a new value notice, the deadline on it is the one that counts.</li>
+      <li><b>Know which value you are checking.</b> The values shown here are ${esc(place(county))}'s ${vy||2026} values. Some Virginia counties and cities reassess every year and others every two to six years. If you get a new value notice, the deadline on it is the one that counts.</li>
       <li><b>Ask the assessment office for a review.</b> It is free. Bring the similar homes and sales above, and file by the date on your notice.</li>
       <li><b>Then appeal to the Board of Equalization</b> by the date on your notice, usually a few weeks after the review deadline. It is free. After that, you can take it to circuit court.</li>`;
 const OH_STEPS={
