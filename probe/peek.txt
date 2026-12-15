@@ -1,6 +1,7 @@
-https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcel_info/FeatureServer/0/query?where=FinSqFt%3E0&outFields=TMP%2CCardNum%2CCardType%2CAssessedValue%2CYearBuilt%2CUseCode%2CHouseStyle%2CFinSqFt&resultRecordCount=3&f=json
-https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/redacted_parcels/FeatureServer/0/query?where=totalvalue%3E0+AND+lastsaleprice%3E0&outFields=parcelid%2Cpin_display%2Cpin_short%2Cgpin%2Chouseno%2Cunit%2Cstreet%2Cpropstreet%2Ccity%2Czip%2Clastsaledate%2Clastsaleprice%2Ctotalvalue%2Ccards%2Cstatus&resultRecordCount=3&returnGeometry=false&f=json
-https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcel_info/FeatureServer/0/query?where=FinSqFt%3E0&groupByFieldsForStatistics=UseCode&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcel_info/FeatureServer/0/query?where=FinSqFt%3E0&groupByFieldsForStatistics=CardType&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://geo.vbgov.com/mapservices/rest/services/Basemaps/Property_Information/MapServer/12
-https://geo.vbgov.com/mapservices/rest/services/Basemaps/Property_Information/MapServer
+https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer
+https://www.arcgis.com/sharing/rest/search?q=owner:LoudounCounty&num=60&f=json
+https://www.arcgis.com/sharing/rest/search?q=Henrico%20parcels%20owner&num=15&f=json
+https://www.arcgis.com/sharing/rest/search?q=Stafford%20County%20real%20estate&num=15&f=json
+https://www.arcgis.com/sharing/rest/search?q=Hanover%20County%20Virginia%20real%20estate&num=15&f=json
+https://www.arcgis.com/sharing/rest/search?q=Montgomery%20County%20VA%20parcels&num=15&f=json
+https://www.arcgis.com/sharing/rest/search?q=Frederick%20County%20VA%20parcels&num=15&f=json
