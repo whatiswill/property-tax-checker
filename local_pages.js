@@ -107,7 +107,7 @@ const head = (title, desc, url) => `<!DOCTYPE html>
 <header><div class="wrap"><a href="/"><img src="/brand/icon.svg" alt="">Fair Assessment Check</a></div></header>`;
 
 const FOOT = `<footer><div class="wrap"><p>These are counts of public county and state records, not an appraisal, not an opinion of what any home is worth, and not legal advice. Fair Assessment Check is independent and not affiliated with any county, town or government office. We never file for anyone. Deadlines and rules can change; check with your county or town.</p>
-<p><a href="/local/">All places</a> · <a href="/">Check an address</a></p></div></footer></body></html>\n`;
+<p><a href="/local/">All places</a> · <a href="/">Check an address</a></p></div></footer><!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body></html>\n`;
 
 function deadline(p) {
   if (p.kind === 'ma') return `<p class="due"><b>Abatement applications are due February 1, 2027.</b> ${esc(p.name)} sends quarterly tax bills, so the application (State Tax Form 128) goes to the town's Board of Assessors by the due date of the first actual bill of fiscal 2027. It is free to apply, and a postmark counts. Keep paying your bill on time while you wait.</p>`;

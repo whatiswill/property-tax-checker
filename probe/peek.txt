@@ -1,7 +1,1 @@
-https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/1
-https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/4
-https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/5
-https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/6
-https://services1.arcgis.com/JrtUzVcH8S2wnzVH/arcgis/rest/services/REA_Property_Polygons/FeatureServer/0
-https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/SpotsyParcels/FeatureServer/0
-https://services1.arcgis.com/qKiA6JuCrE2l72iL/arcgis/rest/services/51bda3408e854613a90b6c1e609ae753_public_view_1623159097980/FeatureServer/0
+https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer/0/query?where=SFLA%3E0&outFields=PARCEL_ID,SALE_DATE,SALE_PRICE,NSALE_PRIC,TOTAL_VALU,NTOTAL_VAL&resultRecordCount=5&returnGeometry=false&f=json

@@ -1767,6 +1767,9 @@ STANDALONE["Madison OH"] = fetch_received_governmax("Madison OH")  # made from t
 STANDALONE["Wayne OH"] = fetch_received_governmax("Wayne OH")  # made from the XML export the auditor shared; owner columns never read
 # Hardin: size and year built come from the county's building table; only homes with a year built on file can be compared.
 STANDALONE["Hardin OH"] = fetch_received_governmax("Hardin OH")  # tables the auditor emailed; owner columns removed before saving
+# Crawford: the county's parcel map file (address, class, value, tax) joined to the dwelling sheet the auditor emailed
+# (living area, year built). Owner columns were never copied. No sale-validity flag, so no sales are counted.
+STANDALONE["Crawford OH"] = fetch_received_governmax("Crawford OH")
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
@@ -3290,6 +3293,113 @@ def fetch_fairfax_va(out: Path) -> int:
 
 
 STANDALONE["Fairfax VA"] = fetch_fairfax_va
+
+
+ALBEMARLE = "https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/"
+
+
+def fetch_albemarle_va(out: Path) -> int:
+    """Albemarle County's public open data: card-level building data (parcel_info: finished area, year built, use)
+    joined by parcel id to the parcel layer (redacted_parcels: total assessed value, last sale, site address, post
+    office city, ZIP). No sale qualification code, so a sale counts only at 0.5-2x the current value. Owner fields are
+    never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    oid = lambda url: get_json(url, {"f": "json"}).get("objectIdField") or "OBJECTID"
+    cards_url, parcels_url = ALBEMARLE + "parcel_info/FeatureServer/0", ALBEMARLE + "redacted_parcels/FeatureServer/0"
+    cards, card, uses = Counter(), {}, Counter()
+    for r in table_rows(cards_url, ["TMP", "CardType", "YearBuilt", "UseCode", "FinSqFt"], oid=oid(cards_url)):
+        k = str(r.get("TMP") or "").strip()
+        cards[k] += 1
+        use = " ".join(str(r.get("UseCode") or "").upper().split())
+        uses[use] += 1
+        card[k] = (use, dollars(r.get("FinSqFt")), dollars(r.get("YearBuilt")))
+    print(f"  Albemarle: card uses {uses.most_common(20)}")
+    rows = []
+    want = ["parcelid", "houseno", "street", "city", "zip", "lastsaledate", "lastsaleprice", "totalvalue", "status"]
+    for r in table_rows(parcels_url, want, oid=oid(parcels_url), geom=True):
+        k = str(r.get("parcelid") or "").strip()
+        if cards[k] != 1 or not r.get("_pt"):
+            continue
+        use, size, built = card[k]
+        if "SINGLE FAMILY" in use:
+            kind = "single family"
+        elif "TOWN" in use or "CONDO" in use or "ROW" in use:
+            kind = "condo"
+        else:
+            continue
+        num, street = dollars(r.get("houseno")), " ".join(str(r.get("street") or "").upper().split())
+        value = dollars(r.get("totalvalue"))
+        if not num or not street or size < 300 or value <= 0:
+            continue
+        when = None
+        if isinstance(r.get("lastsaledate"), (int, float)) and r["lastsaledate"] > 0:
+            when = datetime.fromtimestamp(int(r["lastsaledate"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("lastsaleprice"))
+        sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
+        rows.append({"COUNTY_PIN": k, "ANUMBER": str(num), "ST_NAME": street,
+                     "CTU_NAME": " ".join(str(r.get("city") or "").split()).title(),
+                     "ZIP": str(r.get("zip") or "").strip()[:5], "CO_NAME": "Albemarle", "EMV_TOTAL": value,
+                     "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": built or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": kind, "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    print(f"  Albemarle: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Albemarle")))
+
+
+STANDALONE["Albemarle VA"] = fetch_albemarle_va
+
+
+MONTGOMERY_VA = "https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer/0"
+
+
+def fetch_montgomery_va(out: Path) -> int:
+    """Montgomery County (Blacksburg, Christiansburg) public tax parcel open data: total value, living area, year
+    built, last sale, site address, town, class. No sale qualification code (0.5-2x rule) and no site ZIP (Census ZIP
+    areas). Owner fields are never requested."""
+    from datetime import datetime, timezone
+    want = ["PARCEL_ID", "SITE_ADD1", "TOTAL_VALU", "SALE_DATE", "SALE_PRICE", "YEARBLT", "SFLA", "COMMYRBLT",
+            "JURISDICTI", "EX_CLASSD"]
+    seen, recs = {}, []
+    for r in table_rows(MONTGOMERY_VA, want, where="SFLA > 0", geom=True):
+        k = str(r.get("PARCEL_ID") or "").strip()
+        seen[k] = seen.get(k, 0) + 1
+        recs.append(r)
+    rows = []
+    for r in recs:
+        k = str(r.get("PARCEL_ID") or "").strip()
+        if seen[k] != 1 or not str(r.get("EX_CLASSD") or "").startswith("Single Family") or dollars(r.get("COMMYRBLT")):
+            continue
+        m = re.match(r"^(\d+)\s+(.+)$", " ".join(str(r.get("SITE_ADD1") or "").upper().split()))
+        size, value = dollars(r.get("SFLA")), dollars(r.get("TOTAL_VALU"))
+        if not m or not int(m.group(1)) or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        d, when = r.get("SALE_DATE"), None
+        if isinstance(d, (int, float)) and d > 0:
+            when = datetime.fromtimestamp(int(d) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        elif isinstance(d, str) and re.match(r"\d{4}-\d\d-\d\d", d):
+            when = d[:10]
+        elif isinstance(d, str) and re.match(r"\d{1,2}/\d{1,2}/\d{4}", d):
+            mo, da, yr = d.split()[0].split("/")
+            when = f"{yr}-{int(mo):02d}-{int(da):02d}"
+        elif isinstance(d, str) and re.match(r"\d{1,2}-[A-Za-z]{3}-\d{2}$", d.strip()):
+            when = datetime.strptime(d.strip().title(), "%d-%b-%y").strftime("%Y-%m-%d")
+        price = dollars(r.get("SALE_PRICE"))
+        sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
+        town = str(r.get("JURISDICTI") or "").strip().title()
+        rows.append({"COUNTY_PIN": k, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                     "CTU_NAME": "Montgomery County" if town in ("", "Montgomery") else town, "ZIP": "",
+                     "CO_NAME": "Montgomery", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(r.get("YEARBLT")) or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": "single family", "SALE_DATE": when if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
+    print(f"  Montgomery VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Montgomery VA"] = fetch_montgomery_va
 
 
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
