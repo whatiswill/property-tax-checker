@@ -3292,6 +3292,61 @@ def fetch_fairfax_va(out: Path) -> int:
 STANDALONE["Fairfax VA"] = fetch_fairfax_va
 
 
+ALBEMARLE = "https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/"
+
+
+def fetch_albemarle_va(out: Path) -> int:
+    """Albemarle County's public open data: card-level building data (parcel_info: finished area, year built, use)
+    joined by parcel id to the parcel layer (redacted_parcels: total assessed value, last sale, site address, post
+    office city, ZIP). No sale qualification code, so a sale counts only at 0.5-2x the current value. Owner fields are
+    never requested."""
+    from collections import Counter
+    from datetime import datetime, timezone
+    oid = lambda url: get_json(url, {"f": "json"}).get("objectIdField") or "OBJECTID"
+    cards_url, parcels_url = ALBEMARLE + "parcel_info/FeatureServer/0", ALBEMARLE + "redacted_parcels/FeatureServer/0"
+    cards, card, uses = Counter(), {}, Counter()
+    for r in table_rows(cards_url, ["TMP", "CardType", "YearBuilt", "UseCode", "FinSqFt"], oid=oid(cards_url)):
+        k = str(r.get("TMP") or "").strip()
+        cards[k] += 1
+        use = " ".join(str(r.get("UseCode") or "").upper().split())
+        uses[use] += 1
+        card[k] = (use, dollars(r.get("FinSqFt")), dollars(r.get("YearBuilt")))
+    print(f"  Albemarle: card uses {uses.most_common(20)}")
+    rows = []
+    want = ["parcelid", "houseno", "street", "city", "zip", "lastsaledate", "lastsaleprice", "totalvalue", "status"]
+    for r in table_rows(parcels_url, want, oid=oid(parcels_url), geom=True):
+        k = str(r.get("parcelid") or "").strip()
+        if cards[k] != 1 or not r.get("_pt"):
+            continue
+        use, size, built = card[k]
+        if "SINGLE FAMILY" in use:
+            kind = "single family"
+        elif "TOWN" in use or "CONDO" in use or "ROW" in use:
+            kind = "condo"
+        else:
+            continue
+        num, street = dollars(r.get("houseno")), " ".join(str(r.get("street") or "").upper().split())
+        value = dollars(r.get("totalvalue"))
+        if not num or not street or size < 300 or value <= 0:
+            continue
+        when = None
+        if isinstance(r.get("lastsaledate"), (int, float)) and r["lastsaledate"] > 0:
+            when = datetime.fromtimestamp(int(r["lastsaledate"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("lastsaleprice"))
+        sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
+        rows.append({"COUNTY_PIN": k, "ANUMBER": str(num), "ST_NAME": street,
+                     "CTU_NAME": " ".join(str(r.get("city") or "").split()).title(),
+                     "ZIP": str(r.get("zip") or "").strip()[:5], "CO_NAME": "Albemarle", "EMV_TOTAL": value,
+                     "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": built or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": kind, "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    print(f"  Albemarle: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Albemarle")))
+
+
+STANDALONE["Albemarle VA"] = fetch_albemarle_va
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
