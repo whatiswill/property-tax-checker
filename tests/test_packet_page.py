@@ -103,7 +103,7 @@ def test_connecticut_is_checker_only_and_asks_for_the_new_value_in_revalued_town
     compare = (ROOT / "site" / "compare.js").read_text()
     assert "state!=='CT'&&" in compare  # no Connecticut packet is sold
     for needed in ("February 20, 2027", "Board of Assessment Appeals", "Superior Court", "townRv(m.path)",
-                   "Type the new <b>appraised value</b> from your revaluation notice", "Nothing you type is stored or sent anywhere"):
+                   "Type the new <b>appraised value</b> from your revaluation notice", "The value you type stays in your browser"):
         assert needed in page, needed
     assert "was worth" not in page
 

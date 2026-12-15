@@ -36,6 +36,10 @@ function compare(you,homes,tier){
     comps=comps.filter(h=>h.lat&&h.lon);comps.forEach(h=>h.mi=miles(you,h));comps.sort((a,b)=>a.mi-b.mi);
     pool=comps;
     comps=comps.slice(0,25);if(comps.length<5)return null;radius=comps[comps.length-1].mi;
+  }else{
+    /* No map point: the 25 homes closest in size and age, so the result never rests on hundreds of homes county-wide. */
+    comps.sort((a,b)=>Math.abs(a.sqft-you.sqft)+Math.abs(a.year-you.year)*20-(Math.abs(b.sqft-you.sqft)+Math.abs(b.year-you.year)*20));
+    comps=comps.slice(0,25);
   }
   const p=h=>h.emv/h.sqft,yp=p(you),ps=comps.map(p);
   const pct=ps.filter(x=>x<yp).length/ps.length;
@@ -48,7 +52,6 @@ function compare(you,homes,tier){
   const soldNear=pool.filter(h=>h.price>0&&h.sale&&new Date(h.sale+'T12:00')>=cutoff).slice(0,12);
   const rate=you.tax>0?you.tax/you.emv:0.0115;
   const verdict=pct>=0.75&&gap>=10000?'over':pct>=0.5&&gap>0?'some':'fine';
-  if(!located)comps.sort((a,b)=>Math.abs(a.sqft-you.sqft)+Math.abs(a.year-you.year)*20-(Math.abs(b.sqft-you.sqft)+Math.abs(b.year-you.year)*20));
   return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,soldNear,rate,verdict,tier};
 }
 /* Nearby homes across town lines. A home near the edge of its town or ZIP file has neighbours in the next file, so
