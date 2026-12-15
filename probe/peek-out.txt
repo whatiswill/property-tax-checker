@@ -1,42 +1,18 @@
 
-===== https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer/0
- name: Tax Parcels open data | max rows per page: 2000
-  fields: OBJECTID | PARCEL_ID | TAX_MAP_ID | SITE_ADD1 | SITE_ADD2 | ACRES | LEGAL1 | LEGAL2 | SUBD_NAME | SUBD_LOT | SUBD_BLK | PLATBK_PG | DEEDBOOK | DEEDPAGE | TAXDIST | ZONING | NEIGHBORHD | LAND_VALUE | BLDG_VALUE | TOTAL_VALU | LANDUSE_VA | SALE_DATE | SALE_PRICE | STORIES | YEARBLT | ROOMS | BEDROOMS | FULLBATHS | HALFBATHS | MGFA | SFLA | COMMYRBLT | BUS_NAME | EX_CLASSD | JURISDICTI | NACRES | NLAND_VALU | NBLDG_VALU | NTOTAL_VAL | NLANDUSE | NSALE_PRIC | GlobalID | Shape__Area | Shape__Length
- rows: 45565
-  columns: OBJECTID | PARCEL_ID | TAX_MAP_ID | SITE_ADD1 | SITE_ADD2 | ACRES | LEGAL1 | LEGAL2 | SUBD_NAME | SUBD_LOT | SUBD_BLK | PLATBK_PG | DEEDBOOK | DEEDPAGE | TAXDIST | ZONING | NEIGHBORHD | LAND_VALUE | BLDG_VALUE | TOTAL_VALU | LANDUSE_VA | SALE_DATE | SALE_PRICE | STORIES | YEARBLT | ROOMS | BEDROOMS | FULLBATHS | HALFBATHS | MGFA | SFLA | COMMYRBLT | BUS_NAME | EX_CLASSD | JURISDICTI | NACRES | NLAND_VALU | NBLDG_VALU | NTOTAL_VAL | NLANDUSE | NSALE_PRIC | GlobalID | Shape__Area | Shape__Length
-  row: {"OBJECTID": 7778017, "PARCEL_ID": "070332", "TAX_MAP_ID": "143- A 6A", "SITE_ADD1": " ", "SITE_ADD2": " ", "ACRES": " ", "LEGAL1": "(hidden)", "LEGAL2": "(hidden)", "SUBD_NAME": "(hidden)", "SUBD_LOT": "(hidden)", "SUBD_BLK": "(hidden)", "PLATBK_PG": "0000-0000", "DEEDBOOK": " ", "DEEDPAGE": "000", "TAXDIST": "MR", "ZONING": "A1", "NEIGHBORHD": "MR334000", "LAND_VALUE": "$100.00", "BLDG_VALUE": "$0.00", "TOTAL_VALU": "$100.00", "LANDUSE_VA": "$0.00", "SALE_DATE": " ", "SALE_PRICE": " ", "STORIES": " ", "YEARBLT": " ", "ROOMS": " ", "BEDROOMS": " ", "FULLBATHS": " ", "HALFBATHS": " ", "MGFA": " ", "SFLA": " ", "COMMYRBLT": " ", "BUS_NAME": "(hidden)", "EX_CLASSD": "Exempt/Other", "JURISDICTI": "MONTGOMERY", "NACRES": 0, "NLAND_VALU": 100, "NBLDG_VALU": 0, "NTOTAL_VAL": 100, "NLANDUSE": 0, "NSALE_PRIC": 0, "GlobalID": "360d3e91-073e-4102-8bef-7d48d3d76f40", "Shape__Area": 13187.5, "Shape__Length": 535.2806134739892}
-  row: {"OBJECTID": 7778018, "PARCEL_ID": "150116", "TAX_MAP_ID": "142- A 21", "SITE_ADD1": "BLUE SPRING RD", "SITE_ADD2": "HIWASSEE", "ACRES": "1.651", "LEGAL1": "(hidden)", "LEGAL2": "(hidden)", "SUBD_NAME": "(hidden)", "SUBD_LOT": "(hidden)", "SUBD_BLK": "(hidden)", "PLATBK_PG": "2008010217", "DEEDBOOK": "2008", "DEEDPAGE": "003659", "TAXDIST": "MR", "ZONING": "A1", "NEIGHBORHD": "MR333000", "LAND_VALUE": "$35,400.00", "BLDG_VALUE": "$0.00", "TOTAL_VALU": "$35,400.00", "LANDUSE_VA": "$0.00", "SALE_DATE": "14-APR-08", "SALE_PRICE": " ", "STORIES": " ", "YEARBLT": " ", "ROOMS": " ", "BEDROOMS": " ", "FULLBATHS": " ", "HALFBATHS": " ", "MGFA": " ", "SFLA": " ", "COMMYRBLT": " ", "BUS_NAME": "(hidden)", "EX_CLASSD": "Single Family Sub-Urban", "JURISDICTI": "MONTGOMERY", "NACRES": 1.651, "NLAND_VALU": 35400, "NBLDG_VALU": 0, "NTOTAL_VAL": 35400, "NLANDUSE": 0, "NSALE_PRIC": 0, "GlobalID": "a98016ee-560e-43a0-97fe-52b041d273bc", "Shape__Area": 56993.046875, "Shape__Length": 1224.470121069772}
+===== https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer/0/query?where=SFLA%3E0+AND+SALE_PRICE%3E100000&outFields=PARCEL_ID%2CSITE_ADD1%2CSITE_ADD2%2CTOTAL_VALU%2CNTOTAL_VAL%2CSALE_DATE%2CSALE_PRICE%2CNSALE_PRIC%2CYEARBLT%2CSFLA%2CMGFA%2CCOMMYRBLT%2CBUS_NAME%2CJURISDICTI%2CLANDUSE_VA%2CSTORIES&resultRecordCount=3&orderByFields=SALE_DATE+DESC&returnGeometry=false&f=json
+ status 200 application/json; charset=utf-8 151
+  first bytes: b'{"error":{"code":400,"message":"Cannot perform query. Invalid query parameters.","details":["Unable to perform query. Please check your parameters."]}}'
+  parcel-like services: []
+  layers: []
 
-===== https://www.arcgis.com/sharing/rest/search?q=owner:montvagis&num=40&f=json
-  2021 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2021_Reported_Incidents/FeatureServer | montvagis
-  2019 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/MCSO_2019_Incidents/FeatureServer | montvagis
-  Parcels_Open_Data | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer | montvagis
-  2020 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2020_Reported_Incidents/FeatureServer | montvagis
-  2016 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2016_Reported_Incidents/FeatureServer | montvagis
-  Zoning Open Data | Map Service | https://maps.montva.com/server/rest/services/Land/Zoning_Open_Data/MapServer | montvagis
-  Reported Incidents in the Last 12 Months | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Reported_Incidents_in_the_Last_12_Months/FeatureServer | montvagis
-  2017 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2017_Reported_Incidents/FeatureServer | montvagis
-  Golden Hills Disc Golf Course | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Golden_Hills_Disc_Golf_Course/FeatureServer | montvagis
-  2018 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Sheriffs_Office_Reported_Incidents/FeatureServer | montvagis
-  Parcels Open Data | Map Service | https://maps.montva.com/server/rest/services/OpenData/Parcels_Open_Data/MapServer | montvagis
-  Boundaries Open Data | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Boundaries_Open_Data/FeatureServer | montvagis
-  Voting Precincts and Polls Open Data | Map Service | https://maps.montva.com/server/rest/services/OpenData/Voting_Precincts_and_Polls_Open_Data/MapServer | montvagis
-  Pet Waste Locations MS4 PublicView | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Pet_Waste_Locations_MS4_PublicView/FeatureServer | montvagis
-  County 911 Calls | Web Map |  | montvagis
-  911 Calls in Montgomery County, VA | Dashboard |  | montvagis
-  Voting | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Voting/FeatureServer | montvagis
-  Approved New Districts _ Series 24x36 | PDF | None | montvagis
-  DEM_2018_LiDAR_MontgomeryCoVA | Image Service | https://maps.montva.com/image/rest/services/elevation/DEM_2018_LiDAR/ImageServer | montvagis
-  Bikeway76 | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Bikeway76/FeatureServer | montvagis
-  2024 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2024_Reported_Incidents/FeatureServer | montvagis
-  Supervisor Districts Precincts & Polls | PDF | None | montvagis
-  What's Happening in my Watershed? | StoryMap | https://storymaps.arcgis.com/stories/6d7b38f88169465fb8e83b82adb839a5 | montvagis
-  Countywide Rescue Calls Public View | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Countywide_Rescue_Calls_Public_View/FeatureServer | montvagis
-  Fire Calls by Squad | Dashboard |  | montvagis
-  Countywide Rescue Calls | Dashboard |  | montvagis
-  Countywide Rescue Calls | Web Map |  | montvagis
-  Fire & Rescue Calls Map | Web Map |  | montvagis
-  Rescue Squad Calls Map | Web Map |  | montvagis
-  Fire & Rescue Calls Dashboard | Dashboard |  | montvagis
-  Fire Calls by Squad | Web Map |  | montvagis
-  Hospital Drive Times | Web Map |  | montvagis
+===== https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer/0/query?where=SFLA%3E0&groupByFieldsForStatistics=JURISDICTI&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
+ status 200 application/json; charset=utf-8 778
+  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102747,"latestWkid":2284},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"JURISDICTI","type":"esriFieldTypeString","alias":"JURISDICTI","sqlType":"sqlTypeOther","length":18,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":11838,"JURISDICTI":"MONTGOMERY"}},{"attributes":{"n":10246,"JURISDICTI":"CHRISTIANSBURG"}},{"attributes":{"n":8515,"JURISDICTI":"BLACKSBURG"}}]}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer/0/query?where=SFLA%3E0&groupByFieldsForStatistics=EX_CLASSD&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
+ status 200 application/json; charset=utf-8 1416
+  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102747,"latestWkid":2284},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"EX_CLASSD","type":"esriFieldTypeString","alias":"EX_CLASSD","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":17538,"EX_CLASSD":"Single Family Urban"}},{"attributes":{"n":10700,"EX_CLASSD":"Single Family Sub-Urban"}},{"attributes":{"n":860,"EX_CLASSD":"Agricultural (undeveloped) 20-99 acres"}},{"attributes":{"n":750,"EX_CLASSD":"Commercial & Industrial"}},{"attributes":{"n":364,"EX_CLASSD":"Multi-Family Apt/Townhouses"}},{"attributes":{"n":269,"EX_CLASSD":"Agricultural (undeveloped) over 99 acres"}},{"attributes":{"n":77,"EX_CLASSD":"Exempt/Religious"}},{"attributes":{"n":18,"EX_CLASSD":"Exempt/Educational"}},{"attributes":{"n":8,"EX_CLASSD":"Exempt/Charitable"}},{"attributes":{"n":8,"EX_CLASSD":"Exempt/Local Government"}},{"attributes":{"n":3,"EX_CLASSD":"Common Area"}},{"attributes":{"n":2,"EX_CLASSD":"Exempt/State Government"}},{"attributes":{"n":2,"EX_CLASSD":"Exempt/Other"}}]}\r\n'
+  parcel-like services: []
+  layers: []
