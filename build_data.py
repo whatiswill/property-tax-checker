@@ -235,7 +235,20 @@ def read_jsonl(path: Path) -> list[dict]:
         h = clean_home({std[k]: v for k, v in raw.items() if k in std})
         if h:
             homes.append(h)
-    return homes
+    return drop_copies(homes)
+
+
+def drop_copies(homes: list[dict]) -> list[dict]:
+    """Some county files list one home more than once (a parcel drawn as several shapes, or repeated building
+    lines). Copies would fill the 25 nearest similar homes with the same house, so each parcel, address, size,
+    year and value is kept once, preferring the copy with a sale."""
+    best: dict[tuple, dict] = {}
+    for h in homes:
+        k = (h["pin"], h["addr"], h["sqft"], h["year"], h["emv"])
+        old = best.get(k)
+        if old is None or (not (old["price"] and old["sale"]) and h["price"] and h["sale"]):
+            best[k] = h
+    return list(best.values())
 
 
 def raw_report(path: Path) -> dict:
