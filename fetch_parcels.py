@@ -3347,6 +3347,56 @@ def fetch_albemarle_va(out: Path) -> int:
 STANDALONE["Albemarle VA"] = fetch_albemarle_va
 
 
+MONTGOMERY_VA = "https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer/0"
+
+
+def fetch_montgomery_va(out: Path) -> int:
+    """Montgomery County (Blacksburg, Christiansburg) public tax parcel open data: total value, living area, year
+    built, last sale, site address, town, class. No sale qualification code (0.5-2x rule) and no site ZIP (Census ZIP
+    areas). Owner fields are never requested."""
+    from datetime import datetime, timezone
+    want = ["PARCEL_ID", "SITE_ADD1", "TOTAL_VALU", "SALE_DATE", "SALE_PRICE", "YEARBLT", "SFLA", "COMMYRBLT",
+            "JURISDICTI", "EX_CLASSD"]
+    seen, recs = {}, []
+    for r in table_rows(MONTGOMERY_VA, want, where="SFLA > 0", geom=True):
+        k = str(r.get("PARCEL_ID") or "").strip()
+        seen[k] = seen.get(k, 0) + 1
+        recs.append(r)
+    rows = []
+    for r in recs:
+        k = str(r.get("PARCEL_ID") or "").strip()
+        if seen[k] != 1 or not str(r.get("EX_CLASSD") or "").startswith("Single Family") or dollars(r.get("COMMYRBLT")):
+            continue
+        m = re.match(r"^(\d+)\s+(.+)$", " ".join(str(r.get("SITE_ADD1") or "").upper().split()))
+        size, value = dollars(r.get("SFLA")), dollars(r.get("TOTAL_VALU"))
+        if not m or not int(m.group(1)) or size < 300 or value <= 0 or not r.get("_pt"):
+            continue
+        d, when = r.get("SALE_DATE"), None
+        if isinstance(d, (int, float)) and d > 0:
+            when = datetime.fromtimestamp(int(d) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        elif isinstance(d, str) and re.match(r"\d{4}-\d\d-\d\d", d):
+            when = d[:10]
+        elif isinstance(d, str) and re.match(r"\d{1,2}/\d{1,2}/\d{4}", d):
+            mo, da, yr = d.split()[0].split("/")
+            when = f"{yr}-{int(mo):02d}-{int(da):02d}"
+        price = dollars(r.get("SALE_PRICE"))
+        sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
+        town = str(r.get("JURISDICTI") or "").strip().title()
+        rows.append({"COUNTY_PIN": k, "ANUMBER": str(int(m.group(1))), "ST_NAME": m.group(2),
+                     "CTU_NAME": "Montgomery County" if town in ("", "Montgomery") else town, "ZIP": "",
+                     "CO_NAME": "Montgomery", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(r.get("YEARBLT")) or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": "single family", "SALE_DATE": when if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
+    print(f"  Montgomery VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Montgomery VA"] = fetch_montgomery_va
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
