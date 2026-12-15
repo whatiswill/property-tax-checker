@@ -1,108 +1,87 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=Loudoun%20real%20estate%20assessment&num=10&f=json
-  Data Centers | Feature Service | https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/Data_Centers/FeatureServer | jkaneff_NVRC
-  FOREST_MANAGEMENT_PLANS | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/FOREST_MANAGEMENT_PLANS_2026/FeatureServer | John.Cooke@loudoun.gov_LoudounGIS
-  data_centers_nova_snapshot_apr2026 | Feature Service | https://services4.arcgis.com/qyXbcmIW5f9UB6HS/arcgis/rest/services/data_centers_nova_snapshot_apr2026/FeatureServer | 1067545_JCH_JCHSci
-  Data Viewer Data  | Feature Service | https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Layers_WFL1/FeatureServer | jkhangura@pecva.org_Piedmont
+===== https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/17
+ FAILED <HTTPError 500: 'Internal Server Error'>
 
-===== https://www.arcgis.com/sharing/rest/search?q=Virginia%20Beach%20real%20estate%20assessment&num=10&f=json
-  NCnorth_transects_rates_STlrr | Feature Service | https://services.arcgis.com/ycIuRaoIC4UuCDAS/arcgis/rest/services/NCnorth_transects_rates_STlrr/FeatureServer | eveve_UNC
-  NCnorth_transects_rates_LT | Feature Service | https://services.arcgis.com/ycIuRaoIC4UuCDAS/arcgis/rest/services/NCnorth_transects_rates_LT/FeatureServer | eveve_UNC
-  BOEM MMC Data Layers | Map Service | http://gis.boemre.gov/arcgis/rest/services/BOEM_BSEE/MMC_Layers/MapServer | siteadmin_bpresponse
-  Core BOEM and BSEE Data - Copy | Map Service | http://gis.boemre.gov/arcgis/rest/services/BOEM_BSEE/MMC_Layers/MapServer | rjon112
+===== https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/redacted_parcels/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+  fields: u_id | uniqueid | parcelid | pin_display | gpin | pin_short | owner | houseno | unit | street | propstreet | otherpropstreet | city | zip | lot | propname | lastsaledate | subdivision | owner2 | owneraddress | ownercitystate | ownerzipcode | ownermailingaddress | cards | status | esdistrict | msdistrict | hsdistrict | magisterialdistrict | votingprecinct | censustract | censusblockgroup | historicdistrict | valandmarkregister | ntnlhistoriclandmark | ntnlreghistoricplaces | worldheritagesite | zoningprimary | zoningsecondary | zoningminor | zoningother | proffered | zmasrelatedtoproffers | airportimpactarea | daminundationzone | entrancecorridor | floodhazardoverlay | scenicbywaysoverlay | scenicstreamoverlay | steepslopesmanaged | steepslopespreserved | compplanarea | compplanlanduseprimary | compplanlandusesecondary | compplanlanduseminor | compplanlanduseother | mpo_chartarea | trafficanalysiszone | acsaja | watershed | watersupplyprotectionarea | developmentarea | otherruralland | agforestdistrict | agforestdistrictname | agforrenewaldate | conservationeasement | openspaceuseagreement | osuaexpdate | zoningceo | fbc | lust | biosolids | naturalheritagearea | ms4 | nrextractionoverlay | lastsaleprice | totalvalue | landvalue | landusevalue | improvementsvalue | lotsize | lotsizejan1 | ownercity | ownerstate | legal_dscr | Shape__Area | Shape__Length
+ rows: 51036
+  columns: u_id | uniqueid | parcelid | pin_display | gpin | pin_short | owner | houseno | unit | street | propstreet | otherpropstreet | city | zip | lot | propname | lastsaledate | subdivision | owner2 | owneraddress | ownercitystate | ownerzipcode | ownermailingaddress | cards | status | esdistrict | msdistrict | hsdistrict | magisterialdistrict | votingprecinct | censustract | censusblockgroup | historicdistrict | valandmarkregister | ntnlhistoriclandmark | ntnlreghistoricplaces | worldheritagesite | zoningprimary | zoningsecondary | zoningminor | zoningother | proffered | zmasrelatedtoproffers | airportimpactarea | daminundationzone | entrancecorridor | floodhazardoverlay | scenicbywaysoverlay | scenicstreamoverlay | steepslopesmanaged | steepslopespreserved | compplanarea | compplanlanduseprimary | compplanlandusesecondary | compplanlanduseminor | compplanlanduseother | mpo_chartarea | trafficanalysiszone | acsaja | watershed | watersupplyprotectionarea | developmentarea | otherruralland | agforestdistrict | agforestdistrictname | agforrenewaldate | conservationeasement | openspaceuseagreement | osuaexpdate | zoningceo | fbc | lust | biosolids | naturalheritagearea | ms4 | nrextractionoverlay | lastsaleprice | totalvalue | landvalue | landusevalue | improvementsvalue | lotsize | lotsizejan1 | ownercity | ownerstate | legal_dscr | Shape__Area | Shape__Length
+  row: {"u_id": 1, "uniqueid": null, "parcelid": "01500000002100", "pin_display": "01500-00-00-02100", "gpin": "439084951782", "pin_short": "15-21", "owner": "(hidden)", "houseno": null, "unit": null, "street": null, "propstreet": null, "otherpropstreet": null, "city": null, "zip": null, "lot": "02100", "propname": "(hidden)", "lastsaledate": 1724976000000, "subdivision": "(hidden)", "owner2": "(hidden)", "owneraddress": "(hidden)", "ownercitystate": "(hidden)", "ownerzipcode": "(hidden)", "ownermailingaddress": "(hidden)", "cards": "1", "status": "CURRENT", "esdistrict": "CROZET", "msdistrict": "HENLEY", "hsdistrict": "WESTERN ALBEMARLE", "magisterialdistrict": "White Hall", "votingprecinct": "Free Union", "censustract": "101", "censusblockgroup": "2", "historicdistrict": "", "valandmarkregister": null, "ntnlhistoriclandmark": null, "ntnlreghistoricplaces": null, "worldheritagesite": null, "zoningprimary": "Rural Areas", "zoningsecondary": null, "zoningminor": null, "zoningother": null, "proffered": null, "zmasrelatedtoproffers": null, "airportimpactarea": "No", "daminundationzone": "No", "entrancecorridor": "No", "floodhazardoverlay": "No", "scenicbywaysoverlay": "No", "scenicstreamoverlay": "No", "steepslopesmanaged": "No", "steepslopespreserved": "No", "compplanarea": "Rural Area 1", "compplanlanduseprimary": null, "compplanlandusesecondary": null, "compplanlanduseminor": null, "compplanlanduseother": null, "mpo_chartarea": "No", "trafficanalysiszone": null, "acsaja": "No Service", "watershed": "Moormans River-Wards Creek", "watersupplyprotectionarea": "Yes", "developmentarea": "No", "otherruralland": "No", "agforestdistrict": "No", "agforestdistrictname": "(hidden)", "agforrenewaldate": null, "conservationeasement": "No", "openspaceuseagreement": "No", "osuaexpdate": null, "zoningceo": "001", "fbc": "No", "lust": "No", "biosolids": "No", "naturalheritagearea": "Yes", "ms4": "No", "nrextractionoverlay": "No", "lastsaleprice": 540000, "totalvalue": 612400, "landvalue": 612400, "landusevalue": 48500, "improvementsvalue": 0, "lotsize": 145.82, "lotsizejan1": 145.82, "ownercity": "(hidden)", "ownerstate": "(hidden)", "legal_dscr": "(hidden)", "Shape__Area": 5325224.42578125, "Shape__Length": 11345.54583114719}
+  row: {"u_id": 2, "uniqueid": null, "parcelid": "018000000010A2", "pin_display": "01800-00-00-010A2", "gpin": "470255955759", "pin_short": "18-10A2", "owner": "(hidden)", "houseno": "1364", "unit": null, "street": "ALLEN FARM LN", "propstreet": "1364 ALLEN FARM LN", "otherpropstreet": null, "city": "EARLYSVILLE", "zip": "22936", "lot": "010A2", "propname": "(hidden)", "lastsaledate": 1626998400000, "subdivision": "(hidden)", "owner2": "(hidden)", "owneraddress": "(hidden)", "ownercitystate": "(hidden)", "ownerzipcode": "(hidden)", "ownermailingaddress": "(hidden)", "cards": "1", "status": "CURRENT", "esdistrict": "BROADUS WOOD", "msdistrict": "JOURNEY", "hsdistrict": "ALBEMARLE", "magisterialdistrict": "White Hall", "votingprecinct": "Free Union", "censustract": "101", "censusblockgroup": "1", "historicdistrict": "", "valandmarkregister": null, "ntnlhistoriclandmark": null, "ntnlreghistoricplaces": null, "worldheritagesite": null, "zoningprimary": "Rural Areas", "zoningsecondary": null, "zoningminor": null, "zoningother": null, "proffered": null, "zmasrelatedtoproffers": null, "airportimpactarea": "No", "daminundationzone": "No", "entrancecorridor": "No", "floodhazardoverlay": "No", "scenicbywaysoverlay": "No", "scenicstreamoverlay": "No", "steepslopesmanaged": "No", "steepslopespreserved": "No", "compplanarea": "Rural Area 1", "compplanlanduseprimary": null, "compplanlandusesecondary": null, "compplanlanduseminor": null, "compplanlanduseother": null, "mpo_chartarea": "No", "trafficanalysiszone": null, "acsaja": "No Service", "watershed": "Buck Mountain Creek", "watersupplyprotectionarea": "Yes", "developmentarea": "No", "otherruralland": "No", "agforestdistrict": "No", "agforestdistrictname": "(hidden)", "agforrenewaldate": null, "conservationeasement": "No", "openspaceuseagreement": "No", "osuaexpdate": null, "zoningceo": "003", "fbc": "No", "lust": "No", "biosolids": "No", "naturalheritagearea": "No", "ms4": "No", "nrextractionoverlay": "No", "lastsaleprice": 350000, "totalvalue": 431700, "landvalue": 95400, "landusevalue": 0, "improvementsvalue": 336300, "lotsize": 2.027, "lotsizejan1": 2.027, "ownercity": "(hidden)", "ownerstate": "(hidden)", "legal_dscr": "(hidden)", "Shape__Area": 88787.29296875, "Shape__Length": 1395.79673285466}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Henrico%20real%20estate%20assessment&num=10&f=json
-  City Boundary | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/CityBoundary/FeatureServer | william.simmons@rva.gov_cor
-  City Boundary | Service Definition |  | william.simmons@rva.gov_cor
+===== https://gisweb.pwcva.gov/arcgis/rest/services/GTS/Cadastral/MapServer/5
+ name: Parcel CAMA Public | max rows per page: 2000
+  fields: OBJECTID | GPIN | TaxMapNumber | LotNumber | ParcelType | DataSource | ParcelRecordationStatus | Acreage | StreetNumber | StreetName | StreetType | UnitNumber | City | ZipCode | FullAddressShort | FullAddress | GSIN | SubdivisionName | SubdivisionLandbay | SubdivisionPhase | SubdivisionSection | SubdivisionBlock | DeedInstrument | DeedBook | DeedPage | RecordedDate | LastEditDate | Shape | GlobalID | CAMA_MAPBLOLOT | CAMA_OWNER_CUR | CAMA_ADDRESS2 | CAMA_ADDRESS3 | CAMA_UNIT | CAMA_CITY | CAMA_STATE | CAMA_ZIPCODE | CAMA_BOOK | CAMA_PAGE | CAMA_CONVEYANCE | CAMA_GPIN | CAMA_DeedAcre | CAMA_TaxAcreage1 | CAMA_TaxAcreage2 | CAMA_USECODE | CAMA_USECODE2 | CAMA_SQFTABV | CAMA_SQFTABV2 | CAMA_Account | CAMA_Account2 | UseDescription | Shape.STArea() | Shape.STLength()
+ rows: 160171
+  columns: OBJECTID | GPIN | TaxMapNumber | LotNumber | ParcelType | DataSource | ParcelRecordationStatus | Acreage | StreetNumber | StreetName | StreetType | UnitNumber | City | ZipCode | FullAddressShort | FullAddress | GSIN | SubdivisionName | SubdivisionLandbay | SubdivisionPhase | SubdivisionSection | SubdivisionBlock | DeedInstrument | DeedBook | DeedPage | RecordedDate | LastEditDate | Shape | GlobalID | CAMA_MAPBLOLOT | CAMA_OWNER_CUR | CAMA_ADDRESS2 | CAMA_ADDRESS3 | CAMA_UNIT | CAMA_CITY | CAMA_STATE | CAMA_ZIPCODE | CAMA_BOOK | CAMA_PAGE | CAMA_CONVEYANCE | CAMA_GPIN | CAMA_DeedAcre | CAMA_TaxAcreage1 | CAMA_TaxAcreage2 | CAMA_USECODE | CAMA_USECODE2 | CAMA_SQFTABV | CAMA_SQFTABV2 | CAMA_Account | CAMA_Account2 | UseDescription | Shape.STArea() | Shape.STLength()
+  row: {"OBJECTID": 693, "GPIN": "7202-85-9380", "TaxMapNumber": "170-01-000-0002A", "LotNumber": "0002A", "ParcelType": 1, "DataSource": 3200, "ParcelRecordationStatus": "Active", "Acreage": 3.63, "StreetNumber": 999, "StreetName": "(hidden)", "StreetType": "DR", "UnitNumber": null, "City": "HAYMARKET", "ZipCode": "20169", "FullAddressShort": "999 LOUDOUN DR", "FullAddress": "999 LOUDOUN DR, HAYMARKET, VA 20169", "GSIN": null, "SubdivisionName": "(hidden)", "SubdivisionLandbay": "(hidden)", "SubdivisionPhase": "(hidden)", "SubdivisionSection": "(hidden)", "SubdivisionBlock": "(hidden)", "DeedInstrument": "200606160091450", "DeedBook": null, "DeedPage": null, "RecordedDate": 690681600000, "LastEditDate": 1564617600000, "Shape": null, "GlobalID": "{84F09D82-B0D0-4643-879B-E89DB3D0A455}", "CAMA_MAPBLOLOT": "7202-85-9380", "CAMA_OWNER_CUR": "(hidden)", "CAMA_ADDRESS2": "42020 VILLAGE PLAZA CENTER  # 120-5", "CAMA_ADDRESS3": "", "CAMA_UNIT": "", "CAMA_CITY": "ALDIE", "CAMA_STATE": "VA", "CAMA_ZIPCODE": "20105", "CAMA_BOOK": "", "CAMA_PAGE": "", "CAMA_CONVEYANCE": "200606160091450", "CAMA_GPIN": "7202-85-9380", "CAMA_DeedAcre": 3.63, "CAMA_TaxAcreage1": 3.63, "CAMA_TaxAcreage2": null, "CAMA_USECODE": "971", "CAMA_USECODE2": null, "CAMA_SQFTABV": 0, "CAMA_SQFTABV2": null, "CAMA_Account": "089357", "CAMA_Account2": null, "UseDescription": "Vacant Land", "Shape.STArea()": 131786.00714723975, "Shape.STLength()": 1883.7160162935177}
+  row: {"OBJECTID": 694, "GPIN": "7202-95-0436", "TaxMapNumber": "166-01-000-0001A", "LotNumber": "0001A", "ParcelType": 1, "DataSource": 3200, "ParcelRecordationStatus": "Active", "Acreage": 10.44, "StreetNumber": 1051, "StreetName": "(hidden)", "StreetType": "DR", "UnitNumber": null, "City": "HAYMARKET", "ZipCode": "20169", "FullAddressShort": "1051 LOUDOUN DR", "FullAddress": "1051 LOUDOUN DR, HAYMARKET, VA 20169", "GSIN": null, "SubdivisionName": "(hidden)", "SubdivisionLandbay": "(hidden)", "SubdivisionPhase": "(hidden)", "SubdivisionSection": "(hidden)", "SubdivisionBlock": "(hidden)", "DeedInstrument": "200606160091450", "DeedBook": null, "DeedPage": null, "RecordedDate": 690681600000, "LastEditDate": 1564617600000, "Shape": null, "GlobalID": "{7AA61596-F632-4D4A-9F33-57C4DA5FF867}", "CAMA_MAPBLOLOT": "7202-95-0436", "CAMA_OWNER_CUR": "(hidden)", "CAMA_ADDRESS2": "PO BOX 552", "CAMA_ADDRESS3": "", "CAMA_UNIT": "", "CAMA_CITY": "ALDIE", "CAMA_STATE": "VA", "CAMA_ZIPCODE": "20105", "CAMA_BOOK": "", "CAMA_PAGE": "", "CAMA_CONVEYANCE": "200606160091450", "CAMA_GPIN": "7202-95-0436", "CAMA_DeedAcre": 10.44, "CAMA_TaxAcreage1": 10.44, "CAMA_TaxAcreage2": null, "CAMA_USECODE": "971", "CAMA_USECODE2": null, "CAMA_SQFTABV": 0, "CAMA_SQFTABV2": null, "CAMA_Account": "089356", "CAMA_Account2": null, "UseDescription": "Vacant Land", "Shape.STArea()": 369849.1879172852, "Shape.STLength()": 2654.56275041859}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Arlington%20real%20estate%20assessment%20property&num=10&f=json
-  REA Property Polygons | Feature Service | https://services1.arcgis.com/JrtUzVcH8S2wnzVH/arcgis/rest/services/REA_Property_Polygons/FeatureServer | arlgis
-  Arlington County Real Property Identification App | Web Mapping Application | https://arlgis.maps.arcgis.com/apps/instant/sidebar/index.html?appid=b4d9b8bd2c804c2db784bf9742f8a123 | arlgis
-  Arlington County Real Property Identification Map | Web Map |  | arlgis
-  Data Centers | Feature Service | https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/Data_Centers/FeatureServer | jkaneff_NVRC
-  data_centers_nova_snapshot_apr2026 | Feature Service | https://services4.arcgis.com/qyXbcmIW5f9UB6HS/arcgis/rest/services/data_centers_nova_snapshot_apr2026/FeatureServer | 1067545_JCH_JCHSci
+===== https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Parcels/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+  fields: ParcelID | PIN | CountOfPIN | OwnerName | AsrLocationBldgNo | MailAddress | MailCity | MailState | MailZip | AssessmentDate | LandValue | DwellingValue | TotalValue | LandSqFt | ProvalAsmtNhood | TaxExemptCode | PropertyClassID | PropertyClass | LandUse | Mailable | MaskedOwner | OBJECTID | GlobalID | City | State | Shape__Area | Shape__Length
+ rows: 76983
+  columns: ParcelID | PIN | CountOfPIN | OwnerName | AsrLocationBldgNo | MailAddress | MailCity | MailState | MailZip | AssessmentDate | LandValue | DwellingValue | TotalValue | LandSqFt | ProvalAsmtNhood | TaxExemptCode | PropertyClassID | PropertyClass | LandUse | Mailable | MaskedOwner | OBJECTID | GlobalID | City | State | Shape__Area | Shape__Length
+  row: {"ParcelID": 48281, "PIN": "C0040423014", "CountOfPIN": 1, "OwnerName": "(hidden)", "AsrLocationBldgNo": "6915", "MailAddress": "(hidden)", "MailCity": "(hidden)", "MailState": "(hidden)", "MailZip": "(hidden)", "AssessmentDate": 1782864000000, "LandValue": 101000, "DwellingValue": 204000, "TotalValue": 305000, "LandSqFt": 24124, "ProvalAsmtNhood": "156", "TaxExemptCode": null, "PropertyClassID": "110", "PropertyClass": "R One Story", "LandUse": "Single Family", "Mailable": "(hidden)", "MaskedOwner": "(hidden)", "OBJECTID": 1, "GlobalID": "8062bec8-3a42-453f-98ac-1f6768e82937", "City": "Richmond", "State": "VA", "Shape__Area": 24130.28515625, "Shape__Length": 725.2444803359782}
+  row: {"ParcelID": 63437, "PIN": "C0040428014", "CountOfPIN": 1, "OwnerName": "(hidden)", "AsrLocationBldgNo": "3030", "MailAddress": "(hidden)", "MailCity": "(hidden)", "MailState": "(hidden)", "MailZip": "(hidden)", "AssessmentDate": 1782864000000, "LandValue": 98000, "DwellingValue": 282000, "TotalValue": 380000, "LandSqFt": 16731, "ProvalAsmtNhood": "156", "TaxExemptCode": null, "PropertyClassID": "110", "PropertyClass": "R One Story", "LandUse": "Single Family", "Mailable": "(hidden)", "MaskedOwner": "(hidden)", "OBJECTID": 2, "GlobalID": "dc586806-f218-4dae-9f49-c187c9fa86ab", "City": "Richmond", "State": "VA", "Shape__Area": 16731.39453125, "Shape__Length": 533.0060500106536}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Prince%20William%20real%20estate%20assessment&num=10&f=json
-  Prince William County Build-Out Analysis | Hub Site Application | https://build-out-analysis-beta-PWCGOV.hub.arcgis.com | jmccleary@pwcgov.org
-  County Lands | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/1 | PrinceWilliamCounty
-  Planning Special Planning Areas | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/Planning_Special_Planning_Areas/FeatureServer | jmccleary@pwcgov.org
-  Underdeveloped A1 Parcels | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/Planning/Build_Out_Analysis/MapServer/2 | PrinceWilliamCounty
-  Parcels | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/GTS/Cadastral/MapServer/5 | PrinceWilliamCounty
-  Digital Gateway Property Owner Interest Applications | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/DigitalGateway_Applications_20211221/FeatureServer | jmccleary@pwcgov.org
-  Federal Lands | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/2 | PrinceWilliamCounty
-  State Land | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/5 | PrinceWilliamCounty
-  Soils | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/PublicWorks/Soil/MapServer/0 | PrinceWilliamCounty
-  School Lands | Feature Service | https://gisweb.pwcva.gov/arcgis/rest/services/GTS/CAMA_Parcels/MapServer/6 | PrinceWilliamCounty
-
-===== https://www.arcgis.com/sharing/rest/search?q=Chesapeake%20VA%20parcels%20assessment&num=10&f=json
-  Damage Assessment | Feature Service | https://services1.arcgis.com/OAphVRUvJVpBRovs/arcgis/rest/services/Damage_Assessment/FeatureServer | crisistrack_chesva
-  I_87 Parcel Development Potential Data | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/I_87_Parcel_Development_Potential_Data/FeatureServer | NCDOT.GOV
-  I-87 Parcel Development Potential Map | Web Map | None | NCDOT.GOV
-  I-87 Parcel Development Potential Instant App | Web Mapping Application | https://NCDOT.maps.arcgis.com/apps/instant/interactivelegend/index.html?appid=76a3ff5e549a4bd1b1b439b716adb638 | NCDOT.GOV
-  realprop_lulc_footprint | Feature Service | https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/realprop_lulc_footprint/FeatureServer | baltimore_planningdepart
-  Trawl Areas - Environmental Variables | Feature Service | https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Final_trawl_env_AK/FeatureServer | hab_noaa
-  Seine Areas - Environmental Variables | Feature Service | https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Final_seine_env_AK/FeatureServer | hab_noaa
-  Gunston Hall SDC 2022_WFL1 | Feature Service | https://services5.arcgis.com/fxnFqGOVRzV4g6ac/arcgis/rest/services/Gunston_Hall_SDC_2022_WFL1/FeatureServer | channem@gmu.edu_mygmu
-  WIP_Tool_Update_September2026_WFL1 | Feature Service | https://services9.arcgis.com/qoIL2Yd5pjdAD2CP/arcgis/rest/services/WIP_Tool_Update_September2026_WFL1/FeatureServer | jotto_RRRC
-
-===== https://www.arcgis.com/sharing/rest/search?q=Norfolk%20VA%20real%20estate%20assessment&num=10&f=json
-  A Survey of Property Values in Norfolk, VA | StoryMap | https://storymaps.arcgis.com/stories/4305d0bc3cd0472f83ba54ff1762d2c8 | epebalo@wm.edu_wm_gis
-
-===== https://www.arcgis.com/sharing/rest/search?q=Richmond%20VA%20assessor%20parcels&num=10&f=json
-  8-0-Parcels-2024-Pulse | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/PulseCorridor2024/FeatureServer | kevin.vonck_cor
-  Tax Value Per Acre | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Parcels/FeatureServer | climb-mountains
-  Assessed Property Values and HOLC Layer for Story Map | Web Map | None | lgray_urichmond5
-  Assessed Property Values and HOLC  | Web Map | None | Alexander.Beverly
-  Assessed Value (2018) | Web Map |  | brian.mercer_cor
-  Assessed Value (2021) | Web Map | None | brian.mercer_cor
-  Assessed Value Change (2013 to 2018) | Web Map |  | brian.mercer_cor
-  Assessed Property Values and HOLC 6 | Web Map | None | Alexander.Beverly
-  Vacant Parcels_WFL1 | Feature Service | https://services.arcgis.com/9MNW08Jq46DD7XQg/arcgis/rest/services/Vacant_Parcels_WFL1/FeatureServer | millerkv_VCU
-  MapHarrison_WFL1 | Feature Service | https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/MapHarrison_WFL1/FeatureServer | harrison.baker_urichmond
-
-===== https://www.arcgis.com/sharing/rest/search?q=Hanover%20County%20VA%20parcels&num=10&f=json
-  Hanover County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/hanover_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Hanover County FEMA Flood Zone Changes | Web Map |  | hanovercounty
-  Hanover County Atlas | Web Map | None | jamie_cvg
-  Hanover County Floodplain Parcels | Feature Service | https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/Hanover_County_Parcels/FeatureServer | hanovercounty
-  WegmansParcel | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/WegmansParcel/FeatureServer | CSI_TEAM
-  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
-  Yogaville | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Yogaville/FeatureServer | DPMC_GIS
-  Contributing_Resources | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Historic_Other_Locations/FeatureServer | CSI_TEAM
-  Hanover_M3_VAIR_Initial | Web Map | None | Matt.Franklin@timmons.com_Timmons_Group
-  Floodplain Parcels | Feature Service | https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/Floodplain_Parcels/FeatureServer | hanovercounty
-
-===== https://www.arcgis.com/sharing/rest/search?q=Albemarle%20County%20parcels%20assessment&num=10&f=json
-  County Online | Feature Service | https://services2.arcgis.com/OS21qeuPwRnS7y5V/arcgis/rest/services/County_Online/FeatureServer | jray_ACSA
-  Study Area | Feature Service | https://services2.arcgis.com/8k2PygHqghVevhzy/arcgis/rest/services/Study_Area/FeatureServer | jth4qt_uvalibrary
-  County_ResZoned_Parcels_20181017 | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/County_ResZoned_Parcels_20181017/FeatureServer | agol_transfer_admin
+===== https://www.arcgis.com/sharing/rest/search?q=owner:AGOL_Data_Publisher&num=40&f=json
+  Airport Impact Area | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Airport_Impact_Area/FeatureServer | AGOL_Data_Publisher
+  ACSAJA | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/acsaja/FeatureServer | AGOL_Data_Publisher
+  Zoning Classifications | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Zoning_Classifications/FeatureServer | AGOL_Data_Publisher
+  Floodplain - 100 Year | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Floodplain___100_Year/FeatureServer | AGOL_Data_Publisher
+  School Districts | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/school_districts/FeatureServer | AGOL_Data_Publisher
+  parcel_info | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcel_info/FeatureServer | AGOL_Data_Publisher
+  Form Based Code Character Areas | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Form_Based_Code_Character_Areas/FeatureServer | AGOL_Data_Publisher
+  Agricultural Forestal Districts | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/agricultural_forestal_districts/FeatureServer | AGOL_Data_Publisher
+  Voting Info | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/voting_info/FeatureServer | AGOL_Data_Publisher
+  Buildings | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Buildings/FeatureServer | AGOL_Data_Publisher
+  Contours 2022_4ft | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Contours_2022_4ft/FeatureServer | AGOL_Data_Publisher
+  Comp Plan Future Land Use | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Comp_Plan_Future_Land_Use/FeatureServer | AGOL_Data_Publisher
+  Albemarle County Boundary | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/county_boundary/FeatureServer | AGOL_Data_Publisher
   Parcels | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/redacted_parcels/FeatureServer | AGOL_Data_Publisher
-  Morven Buildings (Compiled) | Feature Service | https://services2.arcgis.com/8k2PygHqghVevhzy/arcgis/rest/services/Morven_Buildings_Compiled/FeatureServer | tst3wgw_uvalibrary
+  Riparian Buffers | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Water_Protection_Ordinance_Buffers/FeatureServer | AGOL_Data_Publisher
+  Steep Slopes | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Steep_Slopes/FeatureServer | AGOL_Data_Publisher
+  Open Space Use Agreements | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/open_space_use_agreements/FeatureServer | AGOL_Data_Publisher
+  Conservation Easements | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/conservation_easements/FeatureServer | AGOL_Data_Publisher
+  Natural Resource Extraction Overlay | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Natural_Resource_Extraction_Overlay/FeatureServer | AGOL_Data_Publisher
+  Entrance Corridor Overlay | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/entrance_corridor_overlay/FeatureServer | AGOL_Data_Publisher
+  Proffers | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Proffers/FeatureServer | AGOL_Data_Publisher
+  Parks Info | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Parks_Info/FeatureServer | AGOL_Data_Publisher
+  Tax Map Grid | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/tax_map_grid/FeatureServer | AGOL_Data_Publisher
+  Comp Plan Development Areas | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/comp_plan_development_areas/FeatureServer | AGOL_Data_Publisher
+  Development Areas | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Development_Areas/FeatureServer | AGOL_Data_Publisher
+  Albemarle Boundary | Feature Service | https://albgis.albemarle.org/server/rest/services/MunicipalBoundary/Albemarle_Boundary/FeatureServer | AGOL_Data_Publisher
+  parcels_webm_map_test | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcels_webm_map_test/FeatureServer | AGOL_Data_Publisher
+  Roads | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/roads/FeatureServer | AGOL_Data_Publisher
+  Geodetic Control | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/geodetic_control/FeatureServer | AGOL_Data_Publisher
+  Magisterial District | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Magisterial_District/FeatureServer | AGOL_Data_Publisher
+  Scottsville Boundary | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Scottsville_Boundary/FeatureServer | AGOL_Data_Publisher
+  Albemarle County Public Schools | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/ACPS/FeatureServer | AGOL_Data_Publisher
+  Rescue First Due | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/rescue_first_due_public/FeatureServer | AGOL_Data_Publisher
+  City of Charlottesville Boundary | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/charlottesville_boundary/FeatureServer | AGOL_Data_Publisher
+  Athletic Fields | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/athletic_fields/FeatureServer | AGOL_Data_Publisher
+  Addresses | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Addresses/FeatureServer | AGOL_Data_Publisher
+  Fire Station Areas | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/fire_station_areas/FeatureServer | AGOL_Data_Publisher
+  Railroads | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/Railroads/FeatureServer | AGOL_Data_Publisher
+  Monumentation | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/monumentation/FeatureServer | AGOL_Data_Publisher
+  Driveways | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/driveways/FeatureServer | AGOL_Data_Publisher
+
+===== https://www.arcgis.com/sharing/rest/search?q=Loudoun%20real%20property%20data&num=10&f=json
+  Loudoun County Property Suitability Analysis | Dashboard |  | LoudounCounty
+  Loudoun Conservation Easements | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Districts/MapServer/6 | LoudounCounty
+  Data Centers | Feature Service | https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/Data_Centers/FeatureServer | jkaneff_NVRC
+  Permanent Conservation Easements of Loudoun County | Web Mapping Application | https://loudoungis.maps.arcgis.com/apps/instant/sidebar/index.html?appid=237ed2a2e89248939d6cd104f6df8c38 | LoudounCounty
+  data_centers_nova_snapshot_apr2026 | Feature Service | https://services4.arcgis.com/qyXbcmIW5f9UB6HS/arcgis/rest/services/data_centers_nova_snapshot_apr2026/FeatureServer | 1067545_JCH_JCHSci
+  Loudoun_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Loudoun_county/FeatureServer | vcao_washlee
+  OpenData_S1 | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/OpenData_S1/FeatureServer | FairfaxCounty
+  Easements_RPA_Aug2021 | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/Easements_RPA_Aug2021/FeatureServer | Doug.Gibson@loudoun.gov_LoudounGIS
+  Easements_RPA_Aug2021_CORRECT2 | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/Easements_RPA_Aug2021_CORRECT2/FeatureServer | Doug.Gibson@loudoun.gov_LoudounGIS
   Data Viewer Data  | Feature Service | https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Layers_WFL1/FeatureServer | jkhangura@pecva.org_Piedmont
-  Land Conservation Map_WFL1 | Feature Service | https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Land_Conservation_Map_WFL1/FeatureServer | jkhangura@pecva.org_Piedmont
-  studioooo_WFL1 | Feature Service | https://services3.arcgis.com/Ue34o2qxc9h430hV/arcgis/rest/services/studioooo_WFL1/FeatureServer | lcreigh2_urochester
-  Albemarle County Parcels (DUPLICATE METADATA TEST) | Feature Service | https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/duplicate_parcels/FeatureServer | AGOL_Data_Publisher
 
-===== https://www.arcgis.com/sharing/rest/search?q=Roanoke%20County%20parcels&num=10&f=json
-  Roanoke County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/roanoke_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Roanoke Valley Broadband Coverage | Web Map | None | wrayda
-  Roanoke Valley PSAP Map | Web Map | None | wrayda
-  Middle and High School Districts Open Data | Feature Service | https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Middle_and_High_School_Districts_Hosted/FeatureServer | wrayda
-  Planning Area Boundaries Open Data | Feature Service | https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Planning_Area_Boundaries_Hosted/FeatureServer | wrayda
-  Zoning | Feature Service | https://arcgis.roanokecountyva.gov/arcgisweb/rest/services/AGOL_OpenData/OpenData_Community/FeatureServer/21 | wrayda
-  NG-9-1-1 PSAP Viewer | Web Map |  | KNIXON@roanokecountyva.gov
-  Heroin_Overdoes_Map_WFL1 | Feature Service | https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Heroin_Overdoes_Map_WFL1/FeatureServer | traceyleet
-  Opioid_Overdoes_Map_WFL1 | Feature Service | https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Opioid_Overdoes_Map_WFL1/FeatureServer | traceyleet
-  Zoning Open Data | Feature Service | https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Zoning_Hosted/FeatureServer | wrayda
-
-===== https://www.arcgis.com/sharing/rest/search?q=James%20City%20County%20parcels&num=10&f=json
-  James City County, VA - Parcels | Feature Service | https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/17 | khazelwood
-  James City County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/james_city_county_va_parcels/FeatureServer | wharcgisdeveloper
-  James City County, VA - Comprehensive Plan 2045 | Feature Service | https://localhost:6443/arcgis/rest/services/JCC/GIS_DATA_PRO/MapServer/38 | khazelwood
-  James City County, VA - GIS and Real Estate Data (1 Record per parcel) | Feature Service | https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/17 | khazelwood
-  James City County, VA - GIS and Real Estate Data with Multiple Improvements (Records are Duplicated) | Feature Service | https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/72 | khazelwood
-  HRA - Asset Viewer Web Map | Web Map |  | dewberry_user
-  James City County, VA - GIS and Real Estate Data Field Descriptions | Document Link | https://property.jamescitycountyva.gov/AGOL/Documents/AGOL_Open_Data/Parcel_Fields.pdf | khazelwood
-  James City County, VA - Geodetic Ground Control Network | Feature Service | https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/21 | khazelwood
-  Final Heirs Property Map | Feature Service | https://services1.arcgis.com/7CPYy0u5Z9IAJ2OG/arcgis/rest/services/Final_Heirs_Property_Map/FeatureServer | memulder@wm.edu_wm_gis
-  Final Project - LA River Story: History of Los Angeles River | Web Map | None | chirolake
+===== https://www.arcgis.com/sharing/rest/search?q=Virginia%20Beach%20real%20estate%20parcels&num=10&f=json
+  Delinquent Real Estate Taxes | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Delinquent_Real_Estate_Taxes_view/FeatureServer | VBCGIS_OrgAcct1
+  Property Sales  | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Property_Sales_/FeatureServer | VBCGIS_OrgAcct1
+  Historic Parcels | Feature Service | https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Historic_Parcels/FeatureServer | nigarrido@vbgov.com
+  Forest Lane data center map_WFL1 | Feature Service | https://services9.arcgis.com/3Uashgo1dIULEkdu/arcgis/rest/services/Forest_Lane_data_center_map_WFL1/FeatureServer | hurley@gwu.edu_gwu
