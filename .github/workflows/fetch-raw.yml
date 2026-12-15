@@ -16,11 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium > probe/install-log.txt 2>&1
+        continue-on-error: true
       - run: python .github/scripts/fetch_raw.py probe/fetch.txt probe/raw > probe/fetch-log.txt 2>&1 || true
       - run: |
           git config user.name "fetch-raw"
           git config user.email "actions@users.noreply.github.com"
-          git add probe/raw probe/fetch-log.txt
+          git add -A probe
           git commit -m "Raw files" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
