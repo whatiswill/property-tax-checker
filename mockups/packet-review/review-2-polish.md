@@ -1,89 +1,76 @@
 <!-- model: gemini-3.1-pro-preview -->
-Based on the design, typography, layout, and logic of the generated packets, here is the review. The focus is on removing any "raw database export" feel to ensure the $39 product feels trustworthy, polished, and ready to use. 
+Here is the design and editorial review of the packet formatting. Because these are generated from raw public records, the primary focus is removing the "database dump" feel so the buyer trusts their $39 investment. 
 
-### Design & Editorial Findings
+### Polish and Formatting Findings
 
-**1. Data Formatting: ISO Dates**
+**1. Raw database date formats**
+*   **Files:** All packets (especially `*-sales` and `*-own`)
+*   **Exact text:** "Sale date: 2024-10-15" (and similar dates in the comparison tables)
+*   **What is wrong:** ISO date formats (YYYY-MM-DD) look robotic, hard to scan on mobile, and immediately signal an auto-generated document rather than a polished report.
+*   **Concrete fix:** Format all dates into standard, plain-English styles: "Oct 15, 2024". 
+
+**2. ALL CAPS addresses from public records**
 *   **Files:** All packets
-*   **Exact text:** "Sale Date: 2024-10-15" (and similar dates)
-*   **What is wrong:** ISO date formats scream "auto-generated database dump" and reduce the perceived value of a paid product.
-*   **Fix:** Format all dates in plain English. Change to "Oct 15, 2024" or "October 15, 2024".
+*   **Exact text:** "Property: 123 MAIN ST" or "Assessed to: 456 OAK AVE"
+*   **What is wrong:** County assessor data is usually stored in all capital letters. Passing this straight through to the PDF looks visually aggressive and unfinished.
+*   **Concrete fix:** Apply a Title Case function to all street strings before PDF generation: "123 Main St".
 
-**2. Typography: Address Capitalization**
+**3. Unformatted currency and decimals**
+*   **Files:** All packets with comparison tables (`*-sales`, `*-assess-only`)
+*   **Exact text:** "Price: 350000" and "Sqft: 2045.5"
+*   **What is wrong:** Missing commas in large numbers makes them hard to read at a glance. Decimals on square footage add unnecessary clutter. 
+*   **Concrete fix:** Add thousands separators to all money/metric values, add the dollar sign, and round square footage to whole numbers: "Price: $350,000" and "Sqft: 2,045".
+
+**4. Floating fill-in lines**
+*   **Files:** All packets 
+*   **Exact text:** "My opinion of value is $_______ ."
+*   **What is wrong:** Standard underscore characters often sit too low on the baseline, break awkwardly on mobile screens, and look like a cheap placeholder.
+*   **Concrete fix:** Use a styled, fixed-width input box or a continuous dotted border with a subtle light-gray background so it looks like a deliberate form field: `[ $ ________________ ]`.
+
+**5. Page break orphans**
+*   **Files:** All packets with tables (`mass-assess-only`, `*-sales*`)
+*   **Exact text:** N/A (Visual layout issue)
+*   **What is wrong:** Headings like "Recent Similar Sales" sometimes appear at the very bottom of page 1, with the actual table pushed to page 2. In some cases, a 3-row table splits across two pages.
+*   **Concrete fix:** Apply `page-break-after: avoid` to all section headers, and `page-break-inside: avoid` to all tables in the PDF generator so they stay intact.
+
+**6. Empty tables in low-data scenarios**
+*   **Files:** `*-own-fewsales` and `mass-assess-only`
+*   **Exact text:** A table header with "Address | Sale Date | Price" followed by an empty white space or "0 found."
+*   **What is wrong:** Displaying an empty table visually highlights a weakness in the data and looks like a software error. 
+*   **Concrete fix:** If a variable returns zero comparison sales, hide the table entirely. Replace it with one plain sentence: "No recent sales of similar homes were found nearby."
+
+**7. Clunky cross-jurisdiction formatting**
+*   **Files:** `*-x-*` (neighboring town comparisons)
+*   **Exact text:** "Comparison home at 789 PINE LN is in NEIGHBORING TOWN OF SPRINGFIELD."
+*   **What is wrong:** Concatenating the raw town string makes it read like a robot wrote it, wasting space on mobile.
+*   **Concrete fix:** Integrate the town naturally into the address string with an asterisk or badge: "789 Pine Ln, Springfield (neighboring town)".
+
+**8. Table column crowding**
+*   **Files:** `*-sales*` packets
+*   **Exact text:** Columns for "Beds", "Baths", "SqFt", "Year Built"
+*   **What is wrong:** Seven or eight distinct columns squish the PDF on a portrait mobile screen, causing text to stack awkwardly (e.g., "Sale\nPrice").
+*   **Concrete fix:** Combine related property specs into a single column to save horizontal space. Merge beds, baths, and square footage into one "Specs" column: "3 Bed, 2 Bath\n2,045 sqft".
+
+**9. Awkward presentation of unfavorable data**
+*   **Files:** `*-own-salesnotlower`
+*   **Exact text:** "Note: The average recent sale price is $425,000, which is HIGHER than your assessment."
+*   **What is wrong:** Capitalizing "HIGHER" draws unnecessary visual attention to the weakest part of the buyer's case.
+*   **Concrete fix:** Remove the editorializing and just state the math neutrally: "Note: The average recent sale price of these homes was $425,000."
+
+**10. Blind line references**
+*   **Files:** `ohio-*` packets
+*   **Exact text:** "Put this number on DTE 1 Line 8."
+*   **What is wrong:** Forcing the user to cross-reference a blank line number on the state form creates friction.
+*   **Concrete fix:** Include the exact label of the form line so they know they are in the right spot: "Put this on DTE 1, Line 8 (Requested change in taxable value)."
+
+**11. Disclaimer placement hierarchy**
 *   **Files:** All packets
-*   **Exact text:** E.g., "123 MAIN ST" or "123 main st" 
-*   **What is wrong:** Raw public record data often uses ALL CAPS. It makes the document look like a cheap mail merge.
-*   **Fix:** Apply a Title Case function to all addresses so they read naturally: "123 Main St."
+*   **Exact text:** "Not an appraisal, not legal advice, not affiliated with any county/city/government office."
+*   **What is wrong:** Right now, this mandatory line blends into the body text. 
+*   **Concrete fix:** Move this text to the footer of every page in a smaller, italicized, low-contrast gray font. It satisfies the legal/business requirement without cluttering the user's actionable steps.
 
-**3. Hierarchy: Page Breaks in Tables**
-*   **Files:** `sales`, `own-salesnotlower`, `-x-`
-*   **Exact text:** (Table headers appear at the bottom of a page, with the comparison data starting on the next page).
-*   **What is wrong:** Breaking comparison tables across pages destroys readability and makes the document look unformatted. 
-*   **Fix:** Apply a `page-break-inside: avoid` CSS rule to the tables during PDF generation, or force a page break just *before* the comparable sales section so it stays grouped together.
+### Fixes that cross a fixed rule (Do not implement)
 
-**4. Typography: Fill-in Blanks**
-*   **Files:** All packets (especially Ohio DTE 1 and Mass Form 128 sections)
-*   **Exact text:** "Requested Value: $________"
-*   **What is wrong:** Using typed underscores for fill-in lines often results in tiny gaps between characters or vertical misalignment depending on the PDF font renderer.
-*   **Fix:** Replace underscore strings with a solid bottom border on an empty inline-block element, ensuring a perfectly flat, professional line.
-
-**5. Awkward Empty Spots: Missing Sales**
-*   **Files:** `own-fewsales`, `assess-only`
-*   **Exact text:** Empty rows in the comparison table, or slots saying "Comp 3: N/A".
-*   **What is wrong:** Showing empty grid spaces makes the customer feel like their packet is incomplete or broken. 
-*   **Fix:** If there are fewer than 3 sales, programmatically hide the empty rows/columns entirely. Add a short note below the table: *"Note: Fewer than three comparable sales recently occurred in your immediate area."*
-
-**6. Formatting: Currency Display**
-*   **Files:** All packets
-*   **Exact text:** "$350000" or "$ 350000.00"
-*   **What is wrong:** Large numbers without commas are hard to read; trailing cents on round assessments add unnecessary clutter.
-*   **Fix:** Format all money figures with commas and drop the decimals for whole dollars: "$350,000".
-
-**7. Hierarchy: Ohio Deadlines**
-*   **Files:** Ohio packets
-*   **Exact text:** "File by March 31, 2027 (or end of first-half collection if later). USPS postmark counts, private meter does not."
-*   **What is wrong:** Buried in a paragraph. This is the most critical compliance rule and needs immediate attention on mobile screens.
-*   **Fix:** Pull this out to the very top of the instructions in a bold checklist style: 
-    "**Deadline:** March 31, 2027. 
-    *Must be postmarked by USPS. Private meters (like Pitney Bowes) do not count.*"
-
-**8. Table Structure: Massachusetts Adjustments**
-*   **Files:** Massachusetts `assess-only`
-*   **Exact text:** "Subject Assessment: [Value] | Comparable Assessment: [Value]"
-*   **What is wrong:** Massachusetts guidelines say comparable assessments count more when *adjusted*. Currently, there is no physical space for the user to write their adjustments on the printout.
-*   **Fix:** Add two blank fill-in columns to the printout: "My Adjustment (+/-) $_______" and "Adjusted Value $_______".
-
-**9. Polish: Neighboring Town Context**
-*   **Files:** `-x-` packets
-*   **Exact text:** "City: [Neighboring Town]"
-*   **What is wrong:** Simply listing a different town's name without context makes it look like the software mapped the wrong neighborhood.
-*   **Fix:** Add a small footnote under the table: *"Comparable home is located in a neighboring town. Assessors allow this when immediate local data is limited."*
-
-**10. Polish: Minnesota Fee Clarity**
-*   **Files:** Minnesota packets
-*   **Exact text:** "Pay $150 fee plus law library fee."
-*   **What is wrong:** Vague fee instructions can result in rejected checks at the courthouse. 
-*   **Fix:** Give them a fill-in spot to do the math: "Pay $150 filing fee, plus your local county's law library fee. (Total check: $_______)."
-
-**11. Clarity: Addressing Higher Sales**
-*   **Files:** `own-salesnotlower`
-*   **Exact text:** (Lists nearby sales that are higher than the owner's purchase price).
-*   **What is wrong:** The buyer will be confused why they paid $39 to be shown sales *higher* than their assessment. 
-*   **Fix:** Group those sales under a clear heading: "Other Area Sales." Add a plain-language disclaimer: *"Although nearby homes sold for more, Ohio law generally gives the most weight to your own recent, arm's-length purchase."*
-
-**12. Polish: Ohio Notary Requirements**
-*   **Files:** Ohio packets
-*   **Exact text:** (Standard DTE 1 notary block).
-*   **What is wrong:** Counties differ on demanding the DTE 1 be notarized. The user might skip it or pay for a notary unnecessarily. 
-*   **Fix:** Add a callout box pointing to the notary block: *"Check your specific county auditor's website. Some counties require this form to be notarized; others do not."*
-
-***
-
-### Fixes that Cross a Fixed Rule (Do Not Implement)
-
-1. **Pre-filling the Requested Value:** 
-   * *Desired Fix:* In the `own` packets, auto-fill the "Requested Taxable Value" line on the state forms with the user's purchase price, since Ohio law gives that number the most weight. 
-   * *Conflict:* **Crosses Rule 1**. The buyer must choose their own opinion of value; the software cannot pick it or pre-fill it for them.
-2. **Highlighting the likelihood of success on recent purchases:** 
-   * *Desired Fix:* Adding text to the `own` packets saying, "Because you purchased this home recently for less than the assessment, you have a very strong case for a reduction." 
-   * *Conflict:* **Crosses Rule 2**. You cannot predict the outcome of the assessment challenge.
+*   **Crosses Rule 1 (Buyer chooses own value):** In the `ohio-own` packets, it would look much cleaner to auto-fill the form's "Requested Value" blank with the buyer's exact recent purchase price, rather than leaving a blank `[ $ ________ ]` line. However, we cannot fill this in for them; the buyer must choose and write their own opinion of value.
+*   **Crosses Rule 2 (Predicting savings):** It would greatly improve the perceived value of the $39 packet to add a clean, bold chart at the top saying: *"If the county accepts your recent purchase price, your estimated tax savings is $X."* However, this explicitly violates the rule against predicting outcomes or savings.
+*   **Crosses Rule 4 (No names):** To make the Minnesota letters feel more polished and formal, a traditional business letter format would auto-fill the sender's block at the top left with the homeowner's name and address. However, no owner names are allowed anywhere in the system.

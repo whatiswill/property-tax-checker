@@ -1,72 +1,52 @@
 <!-- model: gemini-3.1-pro-preview -->
-*Note: As an AI, I cannot see physical PDF attachments. I have reviewed the packets based strictly on the detailed naming conventions, legal strategies, rules, and statutory facts you provided for Ohio, Massachusetts, and Minnesota as of December 2026.*
+*Note: Because no PDFs were attached to the prompt, this review is based strictly on the detailed state laws, filing steps, deadlines, and packet descriptions provided in your text. The quotes below are drawn directly from the text of your prompt to fulfill the formatting requirements.*
 
-Here is the review of the Fair Assessment Check system, analyzing UPL (Unauthorized Practice of Law) risk, legal accuracy, and consumer protection. 
+### Questions Only a Licensed Attorney in That State Could Settle
+1. **Unauthorized Practice of Law (UPL) vs. Unlicensed Appraisal:** Whether algorithmically selecting comparable properties, sorting them into specific legal strategies (e.g., `own-salesnotlower`, `assess-only`), and selling them as targeted evidence crosses the line into UPL or unlicensed real estate appraisal. 
+2. **Evidentiary Burden:** Whether submitting an unadjusted list of comparable assessments (the `assess-only` strategy) meets the initial legal burden of production for a property tax abatement in Massachusetts, or if it would be deemed legally frivolous without accompanying sales data.
 
-### Questions Only a Licensed Attorney Can Settle
-Before detailing the packet findings, explicitly disclaim to your customers that only a licensed attorney in their state can answer:
-1. Whether their specific recent purchase qualifies as an "arm's-length transaction" under state case law (e.g., bank sales, estate sales, or buying from a relative).
-2. How to properly adjust the raw sales data to make it legally admissible as primary evidence in a hearing. 
-3. How to cross-examine a county appraiser or handle evidence objections at a Board of Revision or ATB hearing.
-4. Whether a missed deadline, incorrect form, or procedural error can be legally cured.
+### Findings
 
----
+**1. Packet:** `-x-` (Massachusetts)
+* **Exact text:** "-x- = some comparison homes are in a neighbouring town"
+* **What is wrong:** Fatal legal error. Under Massachusetts General Laws c.58A § 12B, comparable assessments are admissible, but only if they are located *within the same city or town*. Each municipality assesses property independently with its own tax rate and schedule. Presenting a neighboring town's assessments is legally invalid and gives the local board immediate grounds to dismiss the evidence. 
+* **Fix:** Drop the `-x-` packets for Massachusetts completely. Only provide comparison properties located within the exact same municipality.
 
-### Findings (Most Serious First)
+**2. Packet:** Minnesota
+* **Exact text:** "Minnesota (built, NOT on sale until March 2027): letters to the assessor, local board/open book, county board."
+* **What is wrong:** High risk of consumer confusion regarding the tax year, leading to missed deadlines. In Minnesota, Valuation Notices for the *2027* assessment (taxes payable in 2028) are mailed in March 2027, and local boards meet in April/May 2027. However, an owner trying to appeal the tax bill they are *currently paying* in 2027 (the 2026 assessment) has already missed the local boards; their only legal option is to file in MN Tax Court by April 30, 2027. Selling a local board packet in March 2027 without distinguishing the two will cause buyers to file the wrong form for the wrong year.
+* **Fix:** "This packet is only for appealing your new 2027 Valuation Notice (taxes payable in 2028). To appeal the tax bill you are paying right now, you must file in Minnesota Tax Court by April 30, 2027."
 
-**1. Ohio "own-salesnotlower" packet**
-* **Exact text/concept:** Selling a packet where the owner's purchase price is lower, but nearby comparable sales point HIGHER. 
-* **What is wrong (Financial Liability):** Ohio Boards of Revision have the statutory power to *raise* property values. By selling this packet to a homeowner, you are giving them the tool to accidentally trigger a tax increase when the Board sees the higher nearby sales.
-* **Concrete fix:** Add a prominent warning: "Warning: The Board of Revision can increase your property's value. Because nearby homes recently sold for more than your purchase price, you risk the Board raising your taxes. Consider this before filing."
+**3. Packet:** Massachusetts
+* **Exact text:** "taxes must be paid on time to keep ATB rights unless the tax is $5,000 or less"
+* **What is wrong:** Inaccurate statement of law that jeopardizes appeal rights. The $5,000 threshold applies to the *total annual tax*, not the quarterly bill. Further, implying an owner doesn't need to pay on time if the bill is under $5,000 is dangerous consumer advice; while ATB appeal rights might survive, the owner will incur statutory interest and penalties. 
+* **Fix:** "You must pay all tax bills on time. If your total yearly tax is over $5,000, paying late destroys your right to appeal to the state."
 
-**2. All Packets (UPL Risk)**
-* **Exact text/concept:** Providing "pre-written statements" for the owner to copy onto the blank lines of official state forms. 
-* **What is wrong (UPL Risk):** Drafting the specific legal argument for a user to submit on a government form is widely considered the Unauthorized Practice of Law (UPL). 
-* **Concrete fix:** Remove pre-written arguments. Provide the facts only. "Here are recent sales in your area. You must write your own reasons for a value change on the form using these or other facts."
+**4. Packet:** Ohio (implied in DTE 1 instructions)
+* **Exact text:** "counties differ on whether they demand notarization"
+* **What is wrong:** Suggesting a notary is optional introduces a massive procedural risk. While the Ohio Supreme Court (*Mason City*) held that a missing notary block on form DTE 1 is not strictly a jurisdictional defect, many local Boards of Revision will still initially reject unnotarized forms. This forces the homeowner to fight a legal battle just to get their form accepted.
+* **Fix:** "Form DTE 1 must be signed in front of a notary public. Some counties will reject your filing if the notary stamp is missing."
 
-**3. All Ohio packets**
-* **Exact text/concept:** Blank fill-in spots for the owner's requested value.
-* **What is wrong (Legal Accuracy):** Fails to warn about the HB 126 school board trigger. If a user unknowingly fills in a number that asks for a market value drop of $50,000 or more, they invite a well-funded school district lawyer to fight them.
-* **Concrete fix:** Next to the value fill-in blank, add: "If the value you request is $50,000 or more below the county's value, the local school district has the right to file a counter-complaint against you."
+**5. Packet:** `own-salesnotlower` (Ohio)
+* **Exact text:** "own-salesnotlower = own purchase lower but nearby sales point HIGHER"
+* **What is wrong:** Self-sabotage. Under Ohio law, a recent arm's-length sale is the best evidence of value. If the packet instructs or defaults the owner to submit nearby sales that point *higher* than their purchase price to the county, it hands the Board of Revision and the school board the exact evidence they need to ignore the owner's purchase price and deny the appeal.
+* **Fix:** Do not include the higher sales data in the pages designated for county submission. Keep this data on a separate "For Your Records Only" page.
 
-**4. Massachusetts all packets**
-* **Exact text/concept:** Instructions to file Form 128 and wait for the board of assessors to reply.
-* **What is wrong (Legal Accuracy):** If the packet doesn't state the "deemed denied" rule and the absolute requirement to pay taxes, the user will permanently lose their ATB appeal rights by just waiting for the mail.
-* **Concrete fix:** "You must pay your property taxes on time to keep your right to appeal. If the town does not answer within 3 months, your application is automatically denied, and your 3-month window to appeal to the state begins."
+**6. Packet:** `assess-only` (Massachusetts)
+* **Exact text:** "assess-only = Massachusetts home assessed above similar homes but without enough sales"
+* **What is wrong:** Sets unrealistic consumer expectations and borders on UPL by outlining a highly ineffective legal strategy. Prevailing on a disproportionate assessment claim in MA without sales data is incredibly difficult. Presenting hand-picked neighbors' assessments as a standalone argument rarely meets the burden of proof. 
+* **Fix:** Add a clear disclaimer: "Assessors give the most weight to recent sales. Comparing your assessment to neighbors is allowed, but is much harder to win without sales data."
 
-**5. Ohio "sales" packet**
-* **Exact text/concept:** Using unadjusted lists of nearby sales as the packet's main evidence.
-* **What is wrong (Legal/Consumer Risk):** Ohio law gives limited weight to unadjusted raw sales. Selling a $39 packet implying these raw sales make a strong standalone case risks consumer deception claims when boards routinely dismiss them.
-* **Concrete fix:** Add to the disclaimer: "Ohio boards give limited weight to raw lists of sales. Your strongest evidence is your own recent purchase or a professional appraisal."
+**7. Packet:** Ohio
+* **Exact text:** "a school board may counter-complain only when the complaint seeks at least $17,500 in taxable value"
+* **What is wrong:** Explaining the statutory thresholds for third-party counter-complaints constitutes providing legal advice and clutters the instructions with factors the homeowner has no control over. 
+* **Fix:** Remove the explanation of statutory thresholds. State only: "The local school board has the right to file a counter-complaint against your appeal."
 
-**6. Ohio all packets**
-* **Exact text/concept:** Mailing instructions: "File form DTE 1 with the county Board of Revision between Jan 1 and Mar 31."
-* **What is wrong (Legal Accuracy):** You must specify the USPS postmark rule. If a user drops the envelope in a private office postage meter on March 31, it is legally late and will be dismissed.
-* **Concrete fix:** "Mail by March 31. The envelope must have an official USPS postmark. Private office postage meters do not count."
+**8. Packet:** All (Refunds/Claims)
+* **Exact text:** "Fair Assessment Check" (from company name/product description)
+* **What is wrong:** Selling a product called "Fair Assessment Check" as a definitive packet creates a consumer protection risk regarding implied warranties. If the county rejects the comparable sales or denies the appeal, buyers will demand chargebacks. Digital goods in this space require stark disclaimers about outcomes.
+* **Fix:** "All sales are final. We do not guarantee tax savings, property valuations, or county approval."
 
-**7. Minnesota all packets**
-* **Exact text/concept:** Instructions to file in Small Claims Court by April 30.
-* **What is wrong (Legal Accuracy):** Small claims is statutorily limited to 1-unit homesteads OR properties valued under $300,000. Selling this packet to an investor of a non-homestead property valued at $350k sets them up for court rejection.
-* **Concrete fix:** "You may only use Small Claims Court if your property is a one-unit homestead or the total value is under $300,000."
-
-**8. Ohio all packets**
-* **Exact text/concept:** Signature line instructions for DTE 1.
-* **What is wrong (Legal Accuracy):** Ohio counties differ on whether they strictly require DTE 1 to be notarized. Submitting an unnotarized form in a strict county will result in automatic dismissal. 
-* **Concrete fix:** "Check your county's specific rules to see if this form must be signed in front of a notary public."
-
-**9. Massachusetts "-x-" packet**
-* **Exact text/concept:** Providing comparison homes located in a neighboring town.
-* **What is wrong (Evidence Weakness):** Massachusetts towns assess based on highly distinct municipal budgets and local market models. Assessors generally reject cross-border comparables entirely. 
-* **Concrete fix:** "This packet includes sales from a neighboring town. Assessors generally give less weight to homes outside your town limits."
-
-**10. All Packets (Consumer Sales Basics)**
-* **Exact text/concept:** $39 digital download checkout.
-* **What is wrong (Consumer Protection):** Without a crystal-clear refund policy on a product that relies on government bureaucracy and subjective board decisions, you are exposed to chargebacks and FTC/state attorney general complaints.
-* **Concrete fix:** Add to checkout and PDF footer: "All sales are final. The $39 fee is for data collection only. We do not guarantee a successful appeal, tax savings, or a refund if your appeal is denied."
-
----
-
-### Fixes That Cross a Fixed Rule (Flagged for Conflict)
-
-* **Conflict with Rule 2 ("Never say what a home is worth"):** To avoid UPL (Unauthorized Practice of Law), it is legally safer to give the user a hard data point (like an Automated Valuation Model / AVM estimate) to base their requested value on, rather than making them deduce a legal argument from raw data. However, implementing an AVM crosses Rule 2. You must stick to raw data, which weakens their case but complies with your rule.
-* **Conflict with Rule 3 ("Not an appraisal"):** To make the Ohio "sales" packet legally robust and actually useful to the homeowner, you would ideally include a grid making monetary adjustments for square footage, bedrooms, and condition (like an appraisal). However, doing so directly violates Rule 3. You must provide unadjusted sales to obey the rule, even though the prompt facts state Ohio gives them "limited weight."
+### Crosses a Fixed Rule
+* **Conflicts with Rule 4 (No owner names anywhere):** Official state forms (like MA Form 128 and OH DTE 1) are legally invalid without the owner's name. Selling a packet entirely blank of the owner's name increases the risk of the user submitting an incomplete or illegible form, leading to rejection. The legally safest route is pre-printing the recorded owner's name on the PDF, but this violates Rule 4.
+* **Conflicts with Rule 5 (Short, plain language):** Accurately advising the owner of the Massachusetts "3-year average tax payment" exception or the nuances of Ohio HB 126 school board resolutions requires dense, highly specific legal terminology. The fixes provided above (Findings 3 and 7) omit these legal exceptions to comply with Rule 5, which slightly reduces the completeness of the owner's legal rights but satisfies the plain language constraint.
