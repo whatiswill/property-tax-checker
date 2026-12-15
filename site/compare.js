@@ -162,6 +162,10 @@ const sellsMA=(r,you,valueYear,path,now)=>MA_SELLING&&maOpen(path)&&before(maLas
 const sells=(countySlug,state,r,you,valueYear,path,now)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path,now):state==='OH'
   ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&!paidAbove(you)&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&cleanSalesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine');
+/* Whether the packet is on sale at all in this home's county or town today (the home's own numbers aside): decides
+   whether the page's packet band shows the packet and price or only a deadline reminder. */
+const sellsHere=(countySlug,state,valueYear,path,now)=>state==='MA'?MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1
+  :state==='OH'?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR:false;
 /* Ad tracking. Off while ADS.id is empty. Fill in the Google Ads tag id (AW-...) and the label of each conversion
    action from Google Ads > Goals > Conversions. Only these three events go to Google: an address was checked, the
    buy button was shown, a paid packet opened (with the Stripe session id so a reload doesn't count twice). Never
@@ -200,6 +204,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,oddSale,cleanSalesGap,paidAbove,ADS,track,loadTag,utmQuery,maDue};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,sellsHere,salesGap,ownSaleGap,oddSale,cleanSalesGap,paidAbove,ADS,track,loadTag,utmQuery,maDue};
 })();
 if(typeof module!=='undefined')module.exports=FAC;

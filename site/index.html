@@ -604,7 +604,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 <section class="band" id="faq"><div class="wrap narrow">
   <div class="sec-head"><h2>Common questions</h2></div>
   <div class="faq">
-    <details><summary>Where do the numbers come from?</summary><p>Public property records: the official value, size, year built and recorded sales. Free, no account, no estimates of our own.</p></details>
+    <details><summary>Where do the numbers come from?</summary><p>Public property records: the official value, size, year built and recorded sales. The yearly tax figure is our estimate from local tax rates. Free, no account.</p></details>
     <details><summary>What counts as a "similar home"?</summary><p>The 25 nearest homes of the same type and about the same size and age, compared by value per square foot.</p></details>
     <details><summary>If mine is higher, is it a mistake?</summary><p>Not always. A new kitchen, a bigger lot or a view can explain it. It's a reason to ask, not proof.</p></details>
     <details><summary>Could a review raise my value?</summary><p>It can, though it's uncommon. A board can lower, keep or raise a value. Wrong records (size, bedrooms) are the safest fix.</p></details>
@@ -761,12 +761,12 @@ const REMIND={
       teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
   CT:{none:true,tag:'Connecticut homes · appeals due Feb 20',price:false,letters:'Board of Assessment Appeals worksheet and letter',head:'Get a reminder before the Connecticut deadline',note:'One email before February 20. No spam.',
       teaser:'<b>Connecticut appeals to the Board of Assessment Appeals are due February 20, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
-  MA:{tag:'Massachusetts homes · abatements usually due Feb 1',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder before the Massachusetts deadline',note:'One email before February 1. No spam.',
+  MA:{none:true,tag:'Massachusetts homes · abatements usually due Feb 1',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder before the Massachusetts deadline',note:'One email before February 1. No spam.',
       teaser:'<b>Massachusetts abatement applications are due with the first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
   /* Massachusetts towns whose fiscal 2027 window has already closed (semiannual bills, such as Cambridge). */
-  MACLOSED:{tag:'Massachusetts · this town\'s window has closed',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder for next year',note:"One email before next fall's deadline. No spam.",
+  MACLOSED:{none:true,tag:'Massachusetts · this town\'s window has closed',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder for next year',note:"One email before next fall's deadline. No spam.",
       teaser:"<b>This town's deadline for fiscal 2027 has passed.</b> The next chance comes with next fall's actual tax bill. We can send you one reminder.",btn:'Remind me'},
-  OH:{tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get a reminder before the Ohio deadline',note:'One email before March 31. No spam.',
+  OH:{none:true,tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get a reminder before the Ohio deadline',note:'One email before March 31. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
   IL:{none:true,tag:'Illinois homes · appeals open township by township',price:false,letters:'Board of Review appeal worksheet',head:'Get a reminder when your township\'s appeals open',note:"One email before your township's next appeal window. No spam.",
       teaser:'<b>Illinois appeals open township by township.</b> We can send you a reminder before the next window.',btn:'Remind me'},
@@ -778,15 +778,18 @@ const REMIND={
       teaser:'<b>North Carolina appeals open each spring</b>, and many counties send new values in early 2027. We can send you one reminder.',btn:'Remind me'},
   VA:{none:true,tag:'Virginia homes · new values early 2027',price:false,letters:'Board of Equalization appeal worksheet',head:'Get a reminder when the new values arrive',note:'One email when the 2027 notices go out. No spam.',
       teaser:'<b>Many Virginia counties send new values early in the year</b>, with a few weeks to ask for a review; check your county\'s schedule. We can send you one reminder.',btn:'Remind me'},
+  /* Massachusetts towns where the packet is on sale (FAC.maOpen). */
+  MASELL:{tag:'Massachusetts · on sale now',price:true,letters:'Abatement application worksheet and cover letter',head:'Not ready yet? Get one reminder',note:'One email before your bill is due. No spam.',
+      teaser:'<b>Massachusetts abatement applications are due with the first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
   /* Ohio counties where the packet is on sale (FAC.SELL_IN). */
   OHSELL:{tag:'Ohio · on sale now',price:true,letters:'Board of Revision complaint worksheet and owner statement',head:'Not ready yet? Get one reminder',note:'One email before March 31. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'}};
-function setReminder(state){
+function setReminder(state,tag){
   const r=REMIND[state]||REMIND[''];
-  /* No packet is sold or planned in these states: the band is only a reminder sign-up, so it lists no packet and no refund. */
+  /* No packet can be bought for this home's place (not sold in the state, or not in this county or town yet): the band is only a reminder sign-up, so it lists no packet and no refund. */
   const band=$('remind');band.querySelector('h2').textContent=r.none?'Deadline reminder':'Your appeal packet';band.querySelector('.p-list').hidden=!!r.none;band.querySelector('.p-small').hidden=!!r.none;
   $('pSteps').textContent=/^(MA|CT)/.test(state)?'Town steps and deadlines':'County steps and deadlines';
-  $('pTag').textContent=r.tag;$('pPrice').hidden=!r.price;$('pLetters').textContent=r.letters;$('pHead').textContent=r.head;$('pNote').textContent=r.note;
+  $('pTag').textContent=tag||r.tag;$('pPrice').hidden=!r.price;$('pLetters').textContent=r.letters;$('pHead').textContent=r.head;$('pNote').textContent=r.note;
   if(r.teaser){$('teaserTxt').innerHTML=r.teaser;$('teaserBtn').textContent=r.btn}
 }
 /* Minnesota's steps, used for Minnesota homes. Before any address is checked the page shows general steps. */
@@ -1090,7 +1093,7 @@ function render(you,r,m){
   if(oh){r.auditorVerdict=r.auditorVerdict||r.verdict;r.verdict=oh.verdict}
   last=r;lastYou=you;lastHome={...m,addr:you.addr};r.county=m.path.split('/')[0];
   const ma=stateOf(r.county)==='MA',ty=townYear(m.path),vw=ma?'assessed':ctState?'market':'county';
-  const cty=countyOf(r.county),note=ctState?`Values: ${m.city} assessor, via the state, shown as market value (assessments are 70%).${rv?` The similar homes below still show their ${ty||'old'} values, because the file does not hold the new ones yet. Their sale prices are what this result uses.`:ty?` They were set at the October 1, ${ty} revaluation and stay until the next one.`:''} Tax figure: a rough statewide estimate.`:ma?`Values: ${m.city} assessors, via MassGIS. ${ty?`Fiscal ${ty+1}, set January 1, ${ty}.${ty+1<MA_FY?` Your fiscal ${MA_FY} bill may show a newer value, and that is the one an abatement application is about.`:''}`:''} Tax figure: a rough statewide estimate.`:[cty.source?`Values: ${cty.source}${cty.value_year?`, ${cty.value_year} assessment`:', year not stated'}${cty.carried_into&&cty.carried_into!==cty.value_year?`. The county made no county-wide change for ${cty.carried_into}, so this value carries into ${cty.carried_into} unless the auditor changed your home`:cty.value_year?` (taxes payable ${cty.pay_year||cty.value_year+1})`:''}.`:'',cty.size_note||'',NEW_STATES[cty.state]?(cty.state==='IL'?(cty.slug==='lake-il'?'Shown as market value, which is 3 times the assessed value.':'Shown as market value, which is 10 times the assessed value.'):'')+(cty.state==='TX'?' Texas does not make sale prices public, so no sales are shown.':'')+(cty.slug==='lake-il'?' The tax figure is the latest bill in the county\'s file.':' Tax figure: a rough statewide estimate.'):''].map(x=>x.trim()).filter(Boolean).join(' ');
+  const cty=countyOf(r.county),note=ctState?`Values: ${m.city} assessor, via the state, shown as market value (assessments are 70%).${rv?` The similar homes below still show their ${ty||'old'} values, because the file does not hold the new ones yet. Their sale prices are what this result uses.`:ty?` They were set at the October 1, ${ty} revaluation and stay until the next one.`:''} Tax figure: estimated from local tax rates.`:ma?`Values: ${m.city} assessors, via MassGIS. ${ty?`Fiscal ${ty+1}, set January 1, ${ty}.${ty+1<MA_FY?` Your fiscal ${MA_FY} bill may show a newer value, and that is the one an abatement application is about.`:''}`:''} Tax figure: estimated from local tax rates.`:[cty.source?`Values: ${cty.source}${cty.value_year?`, ${cty.value_year} assessment`:', year not stated'}${cty.carried_into&&cty.carried_into!==cty.value_year?`. The county made no county-wide change for ${cty.carried_into}, so this value carries into ${cty.carried_into} unless the auditor changed your home`:cty.value_year?` (taxes payable ${cty.pay_year||cty.value_year+1})`:''}.`:'',cty.size_note||'',NEW_STATES[cty.state]?(cty.state==='IL'?(cty.slug==='lake-il'?'Shown as market value, which is 3 times the assessed value.':'Shown as market value, which is 10 times the assessed value.'):'')+(cty.state==='TX'?' Texas does not make sale prices public, so no sales are shown.':'')+(cty.slug==='lake-il'?' The tax figure is the latest bill in the county\'s file.':' Tax figure: estimated from local tax rates.'):''].map(x=>x.trim()).filter(Boolean).join(' ');
   $('sizenote').hidden=!note;$('sizenote').textContent=note;
   const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
@@ -1103,7 +1106,7 @@ function render(you,r,m){
   const higher=Math.round(r.pct*100);
   $('legend').textContent=innerWidth<720?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${vw} value per sq ft.`:r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by ${vw} value per ${ma?'':'finished '}square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by ${vw} value per ${ma?'':'finished '}square foot.`;
   if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,r0,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
-  $('why').textContent=r.verdict==='fine'?`Higher than ${higher}% of similar homes nearby, so they don't point to a lower value.`
+  $('why').textContent=r.verdict==='fine'?(higher<1?"Valued lower per sq ft than all similar homes nearby, so they don't point to a lower value.":`Higher than ${higher}% of similar homes nearby, so they don't point to a lower value.`)
    :(r.saleMid?`Similar homes that sold in the last two years went for about ${money(r.saleMid)} per sq ft; yours is valued at ${money(r.yp)}. `:'')+(ctState?'Connecticut boards weigh sales near the revaluation date most. ':ma?'In Massachusetts, similar homes\' assessments count as evidence, alongside sales. ':cty.state==='TX'?'A Texas unequal-appraisal protest also compares similar homes\' values, though the board applies its own test. ':'Your assessor or review board decides which evidence it weighs. ')+"A higher number isn't proof of an error.";
   if(!r.located&&!oh)$('why').textContent="We couldn't place this home on the map, so it is compared with the 25 homes closest in size and age in its area, not the nearest ones. "+$('why').textContent;
   /* Mostly homes from the next town (a home near a town line): say so, since lots, zoning and schools can change at the line. */
@@ -1116,7 +1119,7 @@ function render(you,r,m){
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
   const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,st==='MA'?townYear(m.path):FAC.standsFor(countyOf(cs)),m.path);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
-  setReminder(mn?'MN':st==='MA'&&FAC.maClosed(m.path)?'MACLOSED':NEW_STATES[st]||st==='CT'||st==='MA'?st:FAC.SELL_IN.includes(cs)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
+  setReminder(mn?'MN':st==='MA'&&FAC.maClosed(m.path)?'MACLOSED':st==='MA'&&FAC.sellsHere(cs,st,townYear(m.path),m.path)?'MASELL':NEW_STATES[st]||st==='CT'||st==='MA'?st:FAC.sellsHere(cs,st,FAC.standsFor(countyOf(cs)),m.path)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
   /* Note which home was checked, for our private records (no name, no IP). Fire and forget. */
   try{const utm={};new URLSearchParams(FAC.utmQuery().slice(1)).forEach((v,k)=>utm[k]=v);
     fetch('/api/lookup',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({home:[cs,file,you.pin].join('|'),verdict:r.verdict,pct:r.pct,offer:!!offer,utm})}).catch(()=>{})}catch{}
@@ -1213,13 +1216,13 @@ if(OH_NAMES[landCounty]||LAND.get('st')==='oh'){
   const name=OH_NAMES[landCounty];
   $('eyebrow').textContent=name?`For ${name} County, Ohio homeowners`:'For Ohio homeowners';
   $('lede').textContent="Compare your auditor value with recent sales nearby. Free. Complaints are due March 31, 2027.";
-  setReminder(name?'OHSELL':'OH');
+  setReminder('OHSELL',name?'':`Ohio · on sale in ${FAC.SELL_IN.length} counties`);
   if(name)loadIndex().then(()=>{if(!location.hash)setSteps(landCounty)});
 }
 if(LAND.get('st')==='ma'){
   $('eyebrow').textContent='For Massachusetts homeowners';
   $('lede').textContent='Compare your assessed value with similar homes nearby. Free. Abatements are due with your first actual tax bill, usually February 1, 2027.';
-  setReminder('MA');
+  setReminder(FAC.MA_SELLING?'MASELL':'MA',FAC.MA_SELLING?`Massachusetts · on sale in ${FAC.MA_OPEN.length} towns`:'');
 }
 if(LAND.get('st')==='ct'){
   $('eyebrow').textContent='For Connecticut homeowners';
