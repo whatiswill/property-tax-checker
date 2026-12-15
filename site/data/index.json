@@ -3766,6 +3766,25 @@
    "source": "Charlotte County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Charlottesville City",
+   "slug": "charlottesville-city-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Charlottesville",
+     "file": "charlottesville.json",
+     "homes": 10888
+    }
+   ],
+   "homes": 10890,
+   "with_size": 1.0,
+   "with_sale": 0.55,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "City of Charlottesville Real Estate Assessments"
+  },
+  {
    "name": "Chesterfield",
    "slug": "chesterfield-va",
    "state": "VA",
