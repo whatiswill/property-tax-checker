@@ -1,0 +1,31 @@
+name: gemini-packet-review
+# Review of real appeal packets by Gemini. Put PDFs, context.md and request-*.txt in mockups/packet-review/ on a
+# claude/* branch and change run.txt; the reviews are saved as mockups/packet-review/review-*.md on the same branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [mockups/packet-review/run.txt]
+permissions:
+  contents: write
+concurrency: gemini-packet-review-${{ github.ref }}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ask Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python .github/scripts/gemini_packet_review.py mockups/packet-review
+      - name: Save reviews to this branch
+        run: |
+          git config user.name "gemini-review"
+          git config user.email "actions@users.noreply.github.com"
+          git add mockups/packet-review/review-*.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Gemini packet review"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
