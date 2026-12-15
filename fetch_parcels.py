@@ -1767,6 +1767,9 @@ STANDALONE["Madison OH"] = fetch_received_governmax("Madison OH")  # made from t
 STANDALONE["Wayne OH"] = fetch_received_governmax("Wayne OH")  # made from the XML export the auditor shared; owner columns never read
 # Hardin: size and year built come from the county's building table; only homes with a year built on file can be compared.
 STANDALONE["Hardin OH"] = fetch_received_governmax("Hardin OH")  # tables the auditor emailed; owner columns removed before saving
+# Crawford: the county's parcel map file (address, class, value, tax) joined to the dwelling sheet the auditor emailed
+# (living area, year built). Owner columns were never copied. No sale-validity flag, so no sales are counted.
+STANDALONE["Crawford OH"] = fetch_received_governmax("Crawford OH")
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths

@@ -621,7 +621,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
   <p class="f-links"><a href="/local/">Recent sales by place</a><span aria-hidden="true"> · </span><a href="mailto:hello@fairassessmentcheck.com">Contact</a></p>
   <details class="f-more"><summary>Privacy and data</summary>
     <p>Data: public assessor and parcel records published by counties, towns and states, including MassGIS (Massachusetts) and the State of Connecticut. A higher value than similar homes can have good reasons, such as a new kitchen or a bigger lot.</p>
-    <p>We keep a record of which homes are checked here, to improve the tool, but not your name or IP address. A Google Ads tag may set a cookie to count whether an ad led to a visit or a purchase; the address you check and your email are never sent to Google.</p>
+    <p>We keep a record of which homes are checked here, to improve the tool, but not your name or IP address. A Google Ads tag may set a cookie to count whether an ad led to a visit or a purchase; the address you check and your email are never sent to Google. Visits are counted with Cloudflare Web Analytics, which uses no cookies.</p>
   </details>
 </div></footer>
 
@@ -1185,5 +1185,5 @@ if(LAND.get('st')==='ct'){
 loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()});
 }
 </script>
-</body>
+<!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body>
 </html>

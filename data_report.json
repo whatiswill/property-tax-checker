@@ -1272,6 +1272,33 @@
   "with_size": 0.827,
   "year_basis": "Stated in the county's file."
  },
+ "crawford-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 12001,
+  "rows": 12073,
+  "source": "Crawford County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    11947
+   ],
+   [
+    "Res condo",
+    126
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 1.0
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
