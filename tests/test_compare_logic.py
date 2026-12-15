@@ -55,3 +55,16 @@ def test_comparison_without_boxes_is_unchanged():
       console.log(JSON.stringify(r1.radius===r2.radius&&r1.comps.length===r2.comps.length));
     """)
     assert got is True
+
+
+def test_rural_home_looks_next_door_even_when_its_own_file_reaches_far():
+    got = run("""
+      const h=(pin,lat,emv)=>({pin,addr:pin+' RD',sqft:2000,year:1980,emv,tax:0,type:'single family',sale:'',price:0,lat,lon:-79});
+      const you=h('you',37.0,300000);
+      const own=[you,...Array.from({length:25},(_,i)=>h('a'+i,37.0+0.3+i*0.01,300000))];   /* 20+ miles north */
+      const next=Array.from({length:25},(_,i)=>h('b'+i,36.99-i*0.001,200000));               /* just south */
+      const boxes={'a.json':[37.0,-79,37.6,-79,'co','A'],'b.json':[36.96,-79,36.99,-79,'co','B']};
+      const before=FAC.compare(you,own),after=await FAC.compareNear(you,'co/a.json',own,p=>({'co/b.json':next})[p],boxes);
+      console.log(JSON.stringify({before:before.radius>15,after:after.radius<3,n:after.comps.length}));
+    """)
+    assert got == {"before": True, "after": True, "n": 25}

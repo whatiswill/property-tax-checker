@@ -667,7 +667,7 @@ const countyLabel=(countySlug,name)=>{const st=stateOf(countySlug);return st==='
 const maSteps=(town,path)=>{const open=FAC.maOpen(path),closed=FAC.maClosed(path);return `
       <li><b>Check your home's record first.</b> Find your property card on the ${esc(town)} assessors' website and check the living area, bedrooms and baths.</li>
       ${open?`<li><b>Wait for your actual tax bill</b>, mailed in late December. A preliminary bill can't be appealed.</li>
-      <li><b>File a free abatement application by ${MA_DUE}.</b> State Tax Form 128, to the ${esc(town)} assessors, postmarked by your bill's due date. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`
+      <li><b>File a free abatement application by ${FAC.maDue(path)?FAC.maDue(path):'your actual bill\'s due date'}.</b> State Tax Form 128, to the ${esc(town)} assessors, postmarked by that date. ${FAC.maDue(path)?'':`${esc(town)} bills quarterly, so that is usually ${MA_DUE}. If the bill was mailed after December 31, the date is May 1 or 30 days after mailing, whichever is later. Check the due date on your bill.`} <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`
       :closed?`<li><b>This year's deadline has passed.</b> ${esc(town)} took abatement applications for fiscal ${MA_FY} until ${closed}. The next chance comes with next fall's actual tax bill.</li>
       <li><b>Next time, file a free abatement application.</b> It is one form (State Tax Form 128) that goes to the ${esc(town)} board of assessors by the due date of the first actual tax bill. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`
       :`<li><b>Find your actual tax bill.</b> Towns that bill four times a year mail it in late December. Towns that bill twice a year mailed it in the fall. A preliminary bill can't be appealed.</li>
@@ -751,8 +751,8 @@ const REMIND={
       teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
   CT:{tag:'Connecticut homes · appeals due Feb 20',price:false,letters:'Board of Assessment Appeals worksheet and letter',head:'Get a reminder before the Connecticut deadline',note:'One email before February 20. No spam.',
       teaser:'<b>Connecticut appeals to the Board of Assessment Appeals are due February 20, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
-  MA:{tag:'Massachusetts homes · abatements due Feb 1',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder before the Massachusetts deadline',note:'One email before February 1. No spam.',
-      teaser:'<b>Massachusetts abatement applications are due February 1, 2027 where tax bills come four times a year.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
+  MA:{tag:'Massachusetts homes · abatements usually due Feb 1',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder before the Massachusetts deadline',note:'One email before February 1. No spam.',
+      teaser:'<b>Massachusetts abatement applications are due with the first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
   OH:{tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get a reminder before the Ohio deadline',note:'One email before March 31. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
   IL:{tag:'Illinois homes · appeals open township by township',price:false,letters:'Board of Review appeal worksheet',head:'Get a reminder when your township\'s appeals open',note:"One email before your township's next appeal window. No spam.",
@@ -821,6 +821,10 @@ const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st
 const parseQ=v=>{const m=/^\s*(\d+)\s*(.*)$/.exec(v);return m?{num:+m[1],rest:norm(m[2])}:null};
 const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|USA|US|\d{5}(-\d{4})?|\d{4})$/,
   STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA'};
+/* The state a ZIP belongs to, by its first three digits, for the states covered. */
+const zipState=t=>{if(!/^\d{5}(-\d{4})?$/.test(t))return '';const z=+t.slice(0,3);
+  return z>=550&&z<=567?'MN':z>=430&&z<=459?'OH':(z>=10&&z<=27)||z===55?'MA':z>=60&&z<=69?'CT':z>=600&&z<=629?'IL':(z>=750&&z<=799)||z===733||z===885?'TX':z>=320&&z<=349?'FL':z>=270&&z<=289?'NC':z===201||(z>=220&&z<=246)?'VA':''};
+const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia'};
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
@@ -830,7 +834,7 @@ async function findMatches(v){
   let end=all.length;while(end>0&&TAIL.test(all[end-1]))end--;
   if(end===0)end=all.length;/* only "100 Florida" so far: still a street name being typed */
   const toks=all.slice(0,end).concat(all.slice(end).filter(t=>!TAIL.test(t))),
-  typed=all.slice(end).map(t=>STATE_WORD[t]).filter(Boolean).pop();let out=[];
+  tail=all.slice(end),typed=[...new Set(tail.map(t=>STATE_WORD[t]||zipState(t)).filter(Boolean))],zip=(tail.find(t=>/^\d{5}/.test(t))||'').slice(0,5);let out=[];
   /* "12 Elm St Hartford CT": a last word CT can be Connecticut as well as Court. */
   const endCT=toks.length>1&&toks[toks.length-1]==='CT',short=endCT?toks.slice(0,-1):null,conn=[];
   for(const [addr,ki] of b.r){
@@ -841,19 +845,26 @@ async function findMatches(v){
     else if(short&&stateOf(path.split('/')[0])==='CT'&&short.every(t=>hay.some(h=>h.startsWith(t))))conn.push({addr,path,city,county,inStreet:short.every(t=>st.some(h=>h.startsWith(t)))?0:1});
   }
   out.push(...conn);
-  /* A typed state ("109 Liberty St Quincy MA") keeps only that state's homes, when it has any. */
-  if(typed){const inState=out.filter(o=>stateOf(o.path.split('/')[0])===typed);if(inState.length)out=inState}
+  /* A typed state or ZIP ("109 Liberty St Quincy MA 02169") keeps only homes that fit it. If none do, the homes found
+     elsewhere are not passed off as a match: they come back marked, shown as "did you mean", and need a tap. */
+  if(typed.length||zip){
+    const fits=o=>{const st=stateOf(o.path.split('/')[0]),z=(/\((\d{5})\)$/.exec(o.city)||[])[1];return typed.every(t=>t===st)&&!(zip&&z&&z!==zip)};
+    const ok=out.filter(fits);
+    if(ok.length)out=ok;else if(out.length)out.conflict=zip&&!typed.length?'ZIP '+zip:typed.length===1?(STATE_NAME[typed[0]]||typed[0])+(zip?' (ZIP '+zip+')':''):'the state and ZIP you typed';
+  }
   /* A state landing page (?st=ma) lists that state's homes first. */
   const first=o=>landState&&stateOf(o.path.split('/')[0])!==landState?1:0;
   /* Street-name matches first; a typed city name only narrows. */
+  const conflict=out.conflict;
   out.sort((a,b)=>first(a)-first(b)||a.inStreet-b.inStreet||a.addr.localeCompare(b.addr)||a.city.localeCompare(b.city));
+  out.conflict=conflict;
   return out;
 }
 function showSug(html){const s=$('sug');s.innerHTML=html;s.hidden=!html;$('addr').setAttribute('aria-expanded',html?'true':'false')}
 function renderSug(){
   if(!matches.length){showSug('');return}
   const shown=matches.slice(0,8);
-  showSug(shown.map((m,i)=>`<li role="option" id="sug${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(nice(m.addr))}</b><span>${esc(m.city)} · ${esc(countyLabel(m.path.split('/')[0],m.county))}</span></li>`).join('')
+  showSug((matches.conflict?`<li class="info" role="presentation">No home at that address in ${esc(matches.conflict)}. Did you mean one of these?</li>`:'')+shown.map((m,i)=>`<li role="option" id="sug${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(nice(m.addr))}</b><span>${esc(m.city)} · ${esc(countyLabel(m.path.split('/')[0],m.county))}</span></li>`).join('')
    +(matches.length>8?`<li class="info" role="presentation">${matches.length-8} more. Keep typing the street name to narrow it down.</li>`:''));
   $('addr').setAttribute('aria-activedescendant',active>=0?'sug'+active:'');
   if(active>=0)$('sug'+active)?.scrollIntoView({block:'nearest'});
@@ -882,6 +893,7 @@ async function submit(e){
     try{found=await findMatches(v)}finally{busy(false)}
     if(my!==seq)return;matches=found||[];active=-1;
     if(!matches.length){showSug('');notFound();return}
+    if(matches.conflict){renderSug();$('err').textContent=`We did not find that address in ${matches.conflict}. If you meant one of the homes listed, pick it.`;$('addr').focus();return}
     if(matches.length>1){renderSug();$('err').textContent='More than one home matches. Pick yours from the list.';$('addr').focus();return}
     m=matches[0];
   }
@@ -1097,7 +1109,7 @@ function render(you,r,m){
     $('buyWhat').textContent='A printable packet made for this home:';
     $('buyList').innerHTML=(st==='MA'?['Similar homes\' sales and assessments','A worksheet for Form 128',`${m.city} steps and deadline`]:mn?['The similar homes, side by side','Ready-to-sign letters',"Your county's steps"]
       :[ownBuy?'Your purchase and nearby sales':'Recent nearby sales','A worksheet for form DTE 1',`${m.county} County steps and deadline`]).map(x=>`<li>${esc(x)}</li>`).join('');
-    $('buyDue').textContent=mn?'':st==='MA'?`Deadline: ${MA_DUE}.`:'Deadline: March 31, 2027.';
+    $('buyDue').textContent=mn?'':st==='MA'?(FAC.maDue(m.path)?`Deadline: ${FAC.maDue(m.path)}.`:`Deadline: your actual bill's due date, usually ${MA_DUE}.`):'Deadline: March 31, 2027.';
     $('buySample').href='packet.html?sample=1'+(mn?'':st==='MA'?'&state=ma':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -1189,7 +1201,7 @@ if(OH_NAMES[landCounty]||LAND.get('st')==='oh'){
 }
 if(LAND.get('st')==='ma'){
   $('eyebrow').textContent='For Massachusetts homeowners';
-  $('lede').textContent='Compare your assessed value with similar homes nearby. Free. Abatements are due February 1, 2027 in most towns.';
+  $('lede').textContent='Compare your assessed value with similar homes nearby. Free. Abatements are due with your first actual tax bill, usually February 1, 2027.';
   setReminder('MA');
 }
 if(LAND.get('st')==='ct'){
