@@ -1,8 +1,12 @@
 
-===== https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/43
- name: Parcel Boundary Area | max rows per page: 1000
-  fields: OBJECTID | GPIN | SHAPE
- rows: 14006
-  columns: OBJECTID | GPIN | SHAPE
-  row: {"OBJECTID": 1, "GPIN": 3, "SHAPE": null}
-  row: {"OBJECTID": 2, "GPIN": 5, "SHAPE": null}
+===== https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/17/query?where=1%3D1&groupByFieldsForStatistics=UseCode&outStatistics=
+ status 200 text/html;charset=utf-8 530656
+  page: Query: Real Estate (Residential Details) (ID: 17)
+  link: http://gisweb.charlottesville.org/arcgis/rest/login | Login
+  link: https://gisweb.charlottesville.org/arcgis/tokens/ | Get Token
+  link: /arcgis/rest/services | Home
+  link: /arcgis/rest/services/OpenData_2/MapServer | OpenData_2 (MapServer)
+  link: /arcgis/rest/services/OpenData_2/MapServer/17 | Real Estate (Residential Details)
+  link: /arcgis/rest/services/OpenData_2/MapServer/17/query | query
+  link: http://gisweb.charlottesville.org/arcgis/sdk/rest/02ss/02ss00000057000000.htm | Help
+  link: http://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/17/query?f=help | API Reference
