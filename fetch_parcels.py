@@ -3611,6 +3611,114 @@ def fetch_york_va(out: Path) -> int:
 STANDALONE["York VA"] = fetch_york_va
 
 
+# ---- Newport News VA: the city's operational parcel layer (one row per parcel): current land + improvement value,
+# residential floor area and year built, use, last sale, site address and a parcel point. No sale qualification code
+# (0.5-2x rule). Owner and mailing fields are never requested.
+NEWPORT_NEWS_VA = "https://maps.nnva.gov/gis/rest/services/Operational/Parcel/MapServer/0"
+NEWPORT_NEWS_KINDS = {"SINGLE FAMILY DETACHED": "single family", "PRD (DETACHED)": "single family",
+                      "CONDOMINIUM": "condo", "PRD (ATTACHED)": "condo", "SINGLE FAMILY ATTACHED": "condo"}
+
+
+def fetch_newport_news_va(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime, timezone
+    want = ["PARCELID", "SITEADDRESS", "USEDSCRP", "RESFLRAREA", "RESYRBLT", "CNTLNDVAL", "CNTIMPVAL", "LIVUNIT",
+            "LATITUDE", "LONGITUDE", "LASTSALEDATE", "LASTSALEPRICE"]
+    seen, recs = Counter(), []
+    for r in table_rows(NEWPORT_NEWS_VA, want, where="RESFLRAREA > 0"):
+        seen[str(r.get("PARCELID") or "").strip()] += 1
+        recs.append(r)
+    rows = []
+    for r in recs:
+        pin = str(r.get("PARCELID") or "").strip()
+        kind = NEWPORT_NEWS_KINDS.get(str(r.get("USEDSCRP") or "").strip().upper())
+        addr = re.match(r"^(\d+)[A-Z]?\s+(.+)$", " ".join(str(r.get("SITEADDRESS") or "").upper().split()))
+        size = dollars(r.get("RESFLRAREA"))
+        value = dollars(r.get("CNTLNDVAL")) + dollars(r.get("CNTIMPVAL"))
+        lat, lon = r.get("LATITUDE"), r.get("LONGITUDE")
+        if seen[pin] != 1 or not kind or not addr or size < 300 or value <= 0 or not lat or not lon \
+                or (r.get("LIVUNIT") or 1) > 1:
+            continue
+        when = None
+        if isinstance(r.get("LASTSALEDATE"), (int, float)) and r["LASTSALEDATE"] > 0:
+            when = datetime.fromtimestamp(int(r["LASTSALEDATE"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("LASTSALEPRICE"))
+        sold = price >= 10000 and when and 0.5 * value <= price <= 2 * value
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": addr.group(1), "ST_NAME": addr.group(2), "CTU_NAME": "Newport News",
+                     "ZIP": "", "CO_NAME": "Newport News City", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(r.get("RESYRBLT")) or None, "USECLASS1": "Residential", "DWELL_TYPE": kind,
+                     "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
+                     "LON": round(float(lon), 6), "LAT": round(float(lat), 6), "VALUE_YEAR": 2026})
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
+    print(f"  Newport News VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Newport News City VA"] = fetch_newport_news_va
+
+
+# ---- Charlottesville VA: the city's open data tables (OpenData_2): residential details (/17: finished living area,
+# year built, use, street address, unit), current assessments (/1), base data (/8: parcel number -> GPIN) and all
+# recorded sales (/3, latest kept); home locations from the parcel boundary layer (OpenData_1/43, by GPIN). No sale
+# qualification code (0.5-2x rule). No owner fields are requested.
+CHARLOTTESVILLE_VA = "https://gisweb.charlottesville.org/arcgis/rest/services/"
+CHARLOTTESVILLE_KINDS = {"single family": "single family", "single family attached": "condo",
+                         "condominium": "condo"}
+
+
+def fetch_charlottesville_va(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime, timezone
+    t2 = CHARLOTTESVILLE_VA + "OpenData_2/MapServer/"
+    details, seen = {}, Counter()
+    for r in table_rows(t2 + "17", ["ParcelNumber", "SquareFootageFinishedLiving", "YearBuilt", "UseCode",
+                                    "StreetNumber", "StreetName", "Unit"], oid="RecordID_Int"):
+        pin = str(r.get("ParcelNumber") or "").strip()
+        seen[pin] += 1
+        details[pin] = r
+    value = {str(r.get("ParcelNumber") or "").strip(): dollars(r.get("CurrentAssessedValue"))
+             for r in table_rows(t2 + "1", ["ParcelNumber", "CurrentAssessedValue"])}
+    gpin = {str(r.get("ParcelNumber") or "").strip(): r.get("GPIN")
+            for r in table_rows(t2 + "8", ["ParcelNumber", "GPIN"], oid="RecordID_Int")}
+    sale = {}
+    for r in table_rows(t2 + "3", ["ParcelNumber", "SaleAmount", "SaleDate"], where="SaleAmount > 0",
+                        oid="RecordID_Int"):
+        pin, d = str(r.get("ParcelNumber") or "").strip(), r.get("SaleDate")
+        if isinstance(d, (int, float)) and (pin not in sale or d > sale[pin][0]):
+            sale[pin] = (d, dollars(r.get("SaleAmount")))
+    where = {}
+    for r in table_rows(CHARLOTTESVILLE_VA + "OpenData_1/MapServer/43", ["GPIN"], page=1000, geom=True):
+        if r.get("_pt") and r.get("GPIN") is not None:
+            where[r["GPIN"]] = r["_pt"]
+    rows = []
+    for pin, r in details.items():
+        kind = CHARLOTTESVILLE_KINDS.get(str(r.get("UseCode") or "").strip().lower())
+        num, street = str(r.get("StreetNumber") or "").strip(), " ".join(str(r.get("StreetName") or "").upper().split())
+        unit = str(r.get("Unit") or "").strip()
+        size, val, pt = dollars(r.get("SquareFootageFinishedLiving")), value.get(pin, 0), where.get(gpin.get(pin))
+        if seen[pin] != 1 or not kind or not re.fullmatch(r"\d+", num) or not street or size < 300 or val <= 0 \
+                or not pt:
+            continue
+        when, price = None, 0
+        if pin in sale:
+            when = datetime.fromtimestamp(int(sale[pin][0]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+            price = sale[pin][1]
+        sold = price >= 10000 and when and 0.5 * val <= price <= 2 * val
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": num, "ST_NAME": street + (f" UNIT {unit}" if unit else ""),
+                     "CTU_NAME": "Charlottesville", "ZIP": "", "CO_NAME": "Charlottesville City", "EMV_TOTAL": val,
+                     "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(r.get("YearBuilt")) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": when if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": 2026})
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
+    print(f"  Charlottesville VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, rows)
+
+
+STANDALONE["Charlottesville City VA"] = fetch_charlottesville_va
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are

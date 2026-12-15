@@ -215,7 +215,8 @@ for (const c of index.counties) {
   for (const k of Object.keys(fileCache)) if (!k.startsWith(c.slug + '/')) delete fileCache[k];
   const sells = st === 'OH' && FAC.SELL_IN.includes(c.slug);
   const check = sells ? `/?c=${c.slug}` : `/?st=${st.toLowerCase()}`;
-  const town = st === 'MA' || st === 'CT';
+  /* Virginia's independent cities ("Newport News City") are one city, not a county: no county page. */
+  const town = st === 'MA' || st === 'CT' || (st === 'VA' && / City$/.test(c.name) && !/^(James|Charles) City$/.test(c.name));
   const countyPage = town ? '' : `${cslug}-county-${st.toLowerCase()}`;
   if (!town && !sellingSlugs.has(countyPage) && files.length) {
     general.push({ kind: 'county', st, state: stName, name: `${c.name} County`, slug: countyPage, county: c, check, sells, ...summarize(files) });
@@ -242,7 +243,7 @@ for (const c of index.counties) {
   const seen = {};
   for (const g of general) (seen[g.slug] = seen[g.slug] || []).push(g);
   for (const [s, gs] of Object.entries(seen)) if (gs.length > 1 || sellingSlugs.has(s)) for (const g of gs) {
-    if (g.kind === 'county') continue;
+    if (g.kind === 'county' || (g.kind === 'town' && g.st === 'VA')) continue;   // a Virginia independent city keeps the plain name
     const ns = `${slug(g.name)}-${slug(g.county.name)}-county-${g.st.toLowerCase()}`;
     for (const r of cityRows[g.countyPage] || []) if (r.slug === s && r.name === g.name) r.slug = ns;
     g.slug = ns;
