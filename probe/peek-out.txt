@@ -1,143 +1,42 @@
 
-===== https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer
- status 200 text/html;charset=utf-8 7019
-  page: COL/LandRecords (MapServer)
-  link: https://logis.loudoun.gov/gis/rest/login | Login
-  link: https://logis.loudoun.gov/gis/tokens/ | Get Token
-  link: /gis/rest/services | Home
-  link: /gis/rest/services/COL | COL
-  link: /gis/rest/services/COL/LandRecords/MapServer | LandRecords (MapServer)
-  link: https://logis.loudoun.gov/gis/sdk/rest/02ss/02ss00000057000000.htm | Help
-  link: https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer?f=help | API Reference
-  link: ?f=pjson | JSON
-  link: https://logis.loudoun.gov/gis/services/COL/LandRecords/MapServer?wsdl | SOAP
-  link: /gis/rest/services/COL/LandRecords/MapServer?f=jsapi | ArcGIS JavaScript
-  link: https://www.arcgis.com/home/webmap/viewer.html?url=https%3A%2F%2Flogis.loudoun.gov%2Fgis%2Frest%2Fservices%2FCOL%2FLandRecords%2FMapServer&amp;source=sd | ArcGIS Online Map Viewer
-  link: /gis/rest/services/COL/LandRecords/MapServer/kml/mapImage.kmz | ArcGIS Earth
-  link: /gis/rest/services/COL/LandRecords/MapServer?f=lyr&v=9.3 | ArcMap
-  link: /gis/rest/services/COL/LandRecords/MapServer?f=pitemx | ArcGIS Pro
-  link: https://www.arcgis.com/home/webmap/viewer.html?featurecollection=https%3A%2F%2Flogis.loudoun.gov%2Fgis%2Frest%2Fservices%2FCOL%2FLandRecords%2FMapServer%3Ff%3Djson%26option%3Dfootprints&supportsProjec | ArcGIS Online Map Viewer
-  link: /gis/rest/services/COL/LandRecords/MapServer/legend | Legend
-  link: /gis/rest/services/COL/LandRecords/MapServer/layers | All Layers and Tables
-  link: /gis/rest/services/COL/LandRecords/MapServer/legend?dynamicLayers=%5B%5D& | Dynamic Legend
-  link: /gis/rest/services/COL/LandRecords/MapServer/layers?dynamicLayers=%5B%5D& | Dynamic All Layers
-  link: /gis/rest/services/COL/LandRecords/MapServer/0 | Tile Boundaries
-  link: /gis/rest/services/COL/LandRecords/MapServer/1 | ZIP Codes
-  link: /gis/rest/services/COL/LandRecords/MapServer/2 | Address Points
-  link: /gis/rest/services/COL/LandRecords/MapServer/3 | Road Centerline
-  link: /gis/rest/services/COL/LandRecords/MapServer/4 | Parcel Boundaries: Labels
-  link: /gis/rest/services/COL/LandRecords/MapServer/5 | Parcel Boundaries
-  link: /gis/rest/services/COL/LandRecords/MapServer/6 | Subdivisions: Labels
-  link: /gis/rest/services/COL/LandRecords/MapServer/7 | Subdivisions
-  link: /gis/rest/services/COL/LandRecords/MapServer/8 | Master Address List
-  link: /gis/rest/services/COL/LandRecords/MapServer/9 | Parcel XY
-  link: /gis/rest/services/COL/LandRecords/MapServer/info | Info
-  link: /gis/rest/services/COL/LandRecords/MapServer/dynamicLayer | Dynamic Layer
-  link: /gis/rest/services/COL/LandRecords/MapServer/export?bbox=1.161997058099063E7,6991717.0,1.182801341900937E7,7167717.0 | Export Map
-  link: /gis/rest/services/COL/LandRecords/MapServer/identify | Identify
-  link: /gis/rest/services/COL/LandRecords/MapServer/queryLegends | QueryLegends
-  link: /gis/rest/services/COL/LandRecords/MapServer/queryDomains | QueryDomains
-  link: /gis/rest/services/COL/LandRecords/MapServer/find | Find
-  link: /gis/rest/services/COL/LandRecords/MapServer?f=pjson&returnUpdates=true& | Return Updates
-  link: /gis/rest/services/COL/LandRecords/MapServer/queryDataElements | Query Data Elements
+===== https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer/0
+ name: Tax Parcels open data | max rows per page: 2000
+  fields: OBJECTID | PARCEL_ID | TAX_MAP_ID | SITE_ADD1 | SITE_ADD2 | ACRES | LEGAL1 | LEGAL2 | SUBD_NAME | SUBD_LOT | SUBD_BLK | PLATBK_PG | DEEDBOOK | DEEDPAGE | TAXDIST | ZONING | NEIGHBORHD | LAND_VALUE | BLDG_VALUE | TOTAL_VALU | LANDUSE_VA | SALE_DATE | SALE_PRICE | STORIES | YEARBLT | ROOMS | BEDROOMS | FULLBATHS | HALFBATHS | MGFA | SFLA | COMMYRBLT | BUS_NAME | EX_CLASSD | JURISDICTI | NACRES | NLAND_VALU | NBLDG_VALU | NTOTAL_VAL | NLANDUSE | NSALE_PRIC | GlobalID | Shape__Area | Shape__Length
+ rows: 45565
+  columns: OBJECTID | PARCEL_ID | TAX_MAP_ID | SITE_ADD1 | SITE_ADD2 | ACRES | LEGAL1 | LEGAL2 | SUBD_NAME | SUBD_LOT | SUBD_BLK | PLATBK_PG | DEEDBOOK | DEEDPAGE | TAXDIST | ZONING | NEIGHBORHD | LAND_VALUE | BLDG_VALUE | TOTAL_VALU | LANDUSE_VA | SALE_DATE | SALE_PRICE | STORIES | YEARBLT | ROOMS | BEDROOMS | FULLBATHS | HALFBATHS | MGFA | SFLA | COMMYRBLT | BUS_NAME | EX_CLASSD | JURISDICTI | NACRES | NLAND_VALU | NBLDG_VALU | NTOTAL_VAL | NLANDUSE | NSALE_PRIC | GlobalID | Shape__Area | Shape__Length
+  row: {"OBJECTID": 7778017, "PARCEL_ID": "070332", "TAX_MAP_ID": "143- A 6A", "SITE_ADD1": " ", "SITE_ADD2": " ", "ACRES": " ", "LEGAL1": "(hidden)", "LEGAL2": "(hidden)", "SUBD_NAME": "(hidden)", "SUBD_LOT": "(hidden)", "SUBD_BLK": "(hidden)", "PLATBK_PG": "0000-0000", "DEEDBOOK": " ", "DEEDPAGE": "000", "TAXDIST": "MR", "ZONING": "A1", "NEIGHBORHD": "MR334000", "LAND_VALUE": "$100.00", "BLDG_VALUE": "$0.00", "TOTAL_VALU": "$100.00", "LANDUSE_VA": "$0.00", "SALE_DATE": " ", "SALE_PRICE": " ", "STORIES": " ", "YEARBLT": " ", "ROOMS": " ", "BEDROOMS": " ", "FULLBATHS": " ", "HALFBATHS": " ", "MGFA": " ", "SFLA": " ", "COMMYRBLT": " ", "BUS_NAME": "(hidden)", "EX_CLASSD": "Exempt/Other", "JURISDICTI": "MONTGOMERY", "NACRES": 0, "NLAND_VALU": 100, "NBLDG_VALU": 0, "NTOTAL_VAL": 100, "NLANDUSE": 0, "NSALE_PRIC": 0, "GlobalID": "360d3e91-073e-4102-8bef-7d48d3d76f40", "Shape__Area": 13187.5, "Shape__Length": 535.2806134739892}
+  row: {"OBJECTID": 7778018, "PARCEL_ID": "150116", "TAX_MAP_ID": "142- A 21", "SITE_ADD1": "BLUE SPRING RD", "SITE_ADD2": "HIWASSEE", "ACRES": "1.651", "LEGAL1": "(hidden)", "LEGAL2": "(hidden)", "SUBD_NAME": "(hidden)", "SUBD_LOT": "(hidden)", "SUBD_BLK": "(hidden)", "PLATBK_PG": "2008010217", "DEEDBOOK": "2008", "DEEDPAGE": "003659", "TAXDIST": "MR", "ZONING": "A1", "NEIGHBORHD": "MR333000", "LAND_VALUE": "$35,400.00", "BLDG_VALUE": "$0.00", "TOTAL_VALU": "$35,400.00", "LANDUSE_VA": "$0.00", "SALE_DATE": "14-APR-08", "SALE_PRICE": " ", "STORIES": " ", "YEARBLT": " ", "ROOMS": " ", "BEDROOMS": " ", "FULLBATHS": " ", "HALFBATHS": " ", "MGFA": " ", "SFLA": " ", "COMMYRBLT": " ", "BUS_NAME": "(hidden)", "EX_CLASSD": "Single Family Sub-Urban", "JURISDICTI": "MONTGOMERY", "NACRES": 1.651, "NLAND_VALU": 35400, "NBLDG_VALU": 0, "NTOTAL_VAL": 35400, "NLANDUSE": 0, "NSALE_PRIC": 0, "GlobalID": "a98016ee-560e-43a0-97fe-52b041d273bc", "Shape__Area": 56993.046875, "Shape__Length": 1224.470121069772}
 
-===== https://www.arcgis.com/sharing/rest/search?q=owner:LoudounCounty&num=60&f=json
-  Loudoun County GeoHub | Hub Site Application | https://geohub-LoudounGIS.opendata.arcgis.com | LoudounCounty
-  Loudoun Parcels | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5 | LoudounCounty
-  Loudoun Imagery 2021 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2021/ImageServer | LoudounCounty
-  Loudoun Imagery 2020 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2020/ImageServer | LoudounCounty
-  Loudoun Town Boundaries | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/CountyBoundary/MapServer/1 | LoudounCounty
-  Loudoun County Boundary | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/CountyBoundary/MapServer/0 | LoudounCounty
-  Loudoun Imagery 2024 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2024/ImageServer | LoudounCounty
-  Loudoun Imagery 2022 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2022/ImageServer | LoudounCounty
-  Loudoun Imagery 2023 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2023/ImageServer | LoudounCounty
-  Loudoun Street Centerline | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/3 | LoudounCounty
-  Loudoun Election Precincts | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/ElectionDistricts/MapServer/3 | LoudounCounty
-  Loudoun Imagery 2019 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2019/ImageServer | LoudounCounty
-  Loudoun Address Points | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/2 | LoudounCounty
-  Loudoun Imagery 2025 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2025/ImageServer | LoudounCounty
-  Loudoun Imagery 2018 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2018/ImageServer | LoudounCounty
-  Loudoun Zoning | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Zoning/MapServer/3 | LoudounCounty
-  Loudoun Imagery 1998 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1998/ImageServer | LoudounCounty
-  Loudoun Imagery 2004 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_2004/ImageServer | LoudounCounty
-  Loudoun Election Districts 2011 | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/ElectionDistricts/MapServer/4 | LoudounCounty
-  Loudoun Imagery 2017 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2017/ImageServer | LoudounCounty
-  Loudoun Election Districts 2022 | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/ElectionDistricts/MapServer/8 | LoudounCounty
-  Loudoun Imagery 2001 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_2001/ImageServer | LoudounCounty
-  Loudoun Imagery 1991 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1991/ImageServer | LoudounCounty
-  Loudoun Imagery 2015 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2015/ImageServer | LoudounCounty
-  Loudoun Imagery 2014 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2014/ImageServer | LoudounCounty
-  Loudoun Soils | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Environmental/MapServer/1 | LoudounCounty
-  Loudoun Imagery 1995 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1995/ImageServer | LoudounCounty
-  Loudoun Imagery 1999 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1999/ImageServer | LoudounCounty
-  Loudoun Imagery 1988 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_1988/ImageServer | LoudounCounty
-  Loudoun Conservation Easements | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Districts/MapServer/6 | LoudounCounty
-  Loudoun Imagery 2023 Cached | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2023_CACHED/ImageServer | LoudounCounty
-  Loudoun Airport Impact Overlay Districts | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Districts/MapServer/1 | LoudounCounty
-  Loudoun Sidewalks & Trails | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/CountywideSidewalksTrails/MapServer/6 | LoudounCounty
-  Loudoun Imagery 2026 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2026/ImageServer | LoudounCounty
-  Loudoun Imagery 1992 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1992/ImageServer | LoudounCounty
-  Loudoun Imagery 1997 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1997/ImageServer | LoudounCounty
-  Loudoun Imagery 1996 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1996/ImageServer | LoudounCounty
-  Loudoun Imagery 1994 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1994/ImageServer | LoudounCounty
-  Loudoun Imagery 2016 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2016/ImageServer | LoudounCounty
-  Loudoun Policy Areas | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Planning/MapServer/8 | LoudounCounty
-  Loudoun Streams | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL_cache/BaseLayers/MapServer/7 | LoudounCounty
-  Loudoun Place Types | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Planning/MapServer/10 | LoudounCounty
-  Loudoun Imagery 2000 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_2000/ImageServer | LoudounCounty
-  Loudoun Imagery 2003 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_2003/ImageServer | LoudounCounty
-  Loudoun Imagery 1990 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_1990/ImageServer | LoudounCounty
-  Loudoun Imagery 1993 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1993/ImageServer | LoudounCounty
-  Loudoun River and Stream Corridor Resources (RSCR) | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Environmental/MapServer/12 | LoudounCounty
-  Loudoun Cemeteries | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Historic/MapServer/3 | LoudounCounty
-  Loudoun Drainfields | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/EnvironmentalHealth/MapServer/3 | LoudounCounty
-  Loudoun River and Stream Corridor Resources (RSCR) Min Width | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Environmental/MapServer/11 | LoudounCounty
-  Loudoun Buildings | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL_cache/BaseLayers/MapServer/3 | LoudounCounty
-  Loudoun Imagery 2022 Cached | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2022_CACHED/ImageServer | LoudounCounty
-  Loudoun Stormwater Pipes | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Utilities/MapServer/4 | LoudounCounty
-  Loudoun Trees | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/LoudounTree/FeatureServer | LoudounCounty
-  Loudoun Land Use Existing Parcels | Feature Service | https://logis.loudoun.gov/gis/rest/services/Projects/BuildOut_LandUse/MapServer/1 | LoudounCounty
-  Loudoun Wells | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/EnvironmentalHealth/MapServer/5 | LoudounCounty
-  Loudoun Forest | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Environmental/MapServer/10 | LoudounCounty
-  LCSO Current Traffic Incidents | Dashboard |  | LoudounCounty
-  Loudoun Subdivisions | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/7 | LoudounCounty
-  Loudoun Telecom Towers | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Utilities/MapServer/0 | LoudounCounty
-
-===== https://www.arcgis.com/sharing/rest/search?q=Henrico%20parcels%20owner&num=15&f=json
-  Owner_Parcels | Feature Service | https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/Owner_Parcels/FeatureServer | bzizzami_urichmond
-  Nearest_Interstate_Ramp_Intersections_RVA_to_Henrico_ManualFilter_Point | Feature Service | https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Nearest_Interstate_Ramp_Intersections_RVA_to_Henrico_ManualFilter_Point/FeatureServer | Matt.Franklin@timmons.com_Timmons_Group
-  Enterprise Zones | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/EnterpriseZones/FeatureServer | richmondvagis
-  ProposedEZ__4_10_2026 | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/ProposedEZ__4_10_2026/FeatureServer | Jacquelyn.Teemer@rva.gov_cor
-  PFAs Well Sampling Locations | Feature Service | https://services.arcgis.com/LxWK4CxNTBBlLshT/arcgis/rest/services/PFAs_Well_Sampling_Locations/FeatureServer | par76@henrico.gov
-
-===== https://www.arcgis.com/sharing/rest/search?q=Stafford%20County%20real%20estate&num=15&f=json
-  Analysis Parcels view | Feature Service | https://services8.arcgis.com/EqeiqQOUd4tRIoJY/arcgis/rest/services/Analysis_Parcels_view/FeatureServer | ltheobald_NVCT6
-  Stafford forests 3D - with MCE | Web Scene |  | hurley@gwu.edu_gwu
-  Forest Lane data center map_WFL1 | Feature Service | https://services9.arcgis.com/3Uashgo1dIULEkdu/arcgis/rest/services/Forest_Lane_data_center_map_WFL1/FeatureServer | hurley@gwu.edu_gwu
-
-===== https://www.arcgis.com/sharing/rest/search?q=Hanover%20County%20Virginia%20real%20estate&num=15&f=json
-  Hanover_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Hanover_county/FeatureServer | vcao_washlee
-
-===== https://www.arcgis.com/sharing/rest/search?q=Montgomery%20County%20VA%20parcels&num=15&f=json
-  Parcels_Public | Map Service | https://maps.montva.com/server/rest/services/Land/Parcels_Public/MapServer | mansij_MontVA_GIS
-  MyGIS OneView | Web Mapping Application | https://montva-gis.maps.arcgis.com/apps/webappviewer/index.html?id=6f4aee298c77483c83fb9244f0fab60d | andrewscw_MontVA_GIS
-  Tax Exempt Property in Montgomery County, VA | Web Mapping Application | https://montva-gis.maps.arcgis.com/apps/webappviewer/index.html?id=3789501d333046578e5f68538e557b51 | mansij_MontVA_GIS
-  Montgomery County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/montgomery_county_va_parcels/FeatureServer | wharcgisdeveloper
-  TaxExemptParcels_WFL1 | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/TaxExemptParcels_WFL1/FeatureServer | mansij_MontVA_GIS
-  Vanderburgh County IN Online Parcel Research | Web Map | None | SchneiderCorpSurveyDept
+===== https://www.arcgis.com/sharing/rest/search?q=owner:montvagis&num=40&f=json
+  2021 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2021_Reported_Incidents/FeatureServer | montvagis
+  2019 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/MCSO_2019_Incidents/FeatureServer | montvagis
   Parcels_Open_Data | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer | montvagis
-  PricesFork_Village | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/PricesFork_Village/FeatureServer | mansij_MontVA_GIS
-  TaxExemptParcels | Web Map | None | mansij_MontVA_GIS
-  VA Building and Parcels | Feature Service | https://arcgis-central.gis.vt.edu/arcgis/rest/services/facilities/VABuildingandParcel/FeatureServer | justicem_vt_admin
+  2020 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2020_Reported_Incidents/FeatureServer | montvagis
+  2016 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2016_Reported_Incidents/FeatureServer | montvagis
+  Zoning Open Data | Map Service | https://maps.montva.com/server/rest/services/Land/Zoning_Open_Data/MapServer | montvagis
+  Reported Incidents in the Last 12 Months | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Reported_Incidents_in_the_Last_12_Months/FeatureServer | montvagis
+  2017 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2017_Reported_Incidents/FeatureServer | montvagis
+  Golden Hills Disc Golf Course | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Golden_Hills_Disc_Golf_Course/FeatureServer | montvagis
+  2018 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Sheriffs_Office_Reported_Incidents/FeatureServer | montvagis
   Parcels Open Data | Map Service | https://maps.montva.com/server/rest/services/OpenData/Parcels_Open_Data/MapServer | montvagis
-  Parcels | Feature Service | https://services9.arcgis.com/Wl3c8iIqFcIDE29g/arcgis/rest/services/Parcels/FeatureServer | EPRGIS
-  Montgomery County Vacant Parcels | Feature Service | https://services1.arcgis.com/HbzrdBZjOwNHp70P/arcgis/rest/services/Montgomery_County_Vacant_Parcels/FeatureServer | cgmcgove
-  Zero Value Parcels | Feature Service | https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/Zero_Value_Parcels/FeatureServer | joseph.gann
-  Crime Data In Montgomery County_ Virginia_WFL1 | Feature Service | https://services8.arcgis.com/gNrBvIUXaCagAxJ2/arcgis/rest/services/Crime_Data_In_Montgomery_County__Virginia_WFL1/FeatureServer | tdgillespie@radford.edu_ru_geospatial
-
-===== https://www.arcgis.com/sharing/rest/search?q=Frederick%20County%20VA%20parcels&num=15&f=json
-  Frederick County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/frederick_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Northern Shenandoah Valley Regional Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/Northern_Shenandoah_Valley_Regional_Map_WFL1/FeatureServer | NSVRC
-  Study Area Parcels | Shapefile | None | FredCoVAPlanning
-  NSV Region BMP Inventory Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSV_Region_BMP_Inventory_Map_WFL1/FeatureServer | NSVRC
-  NSVRC_RegionExplorer_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSVRC_RegionExplorer_WFL1/FeatureServer | NSVRC
+  Boundaries Open Data | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Boundaries_Open_Data/FeatureServer | montvagis
+  Voting Precincts and Polls Open Data | Map Service | https://maps.montva.com/server/rest/services/OpenData/Voting_Precincts_and_Polls_Open_Data/MapServer | montvagis
+  Pet Waste Locations MS4 PublicView | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Pet_Waste_Locations_MS4_PublicView/FeatureServer | montvagis
+  County 911 Calls | Web Map |  | montvagis
+  911 Calls in Montgomery County, VA | Dashboard |  | montvagis
+  Voting | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Voting/FeatureServer | montvagis
+  Approved New Districts _ Series 24x36 | PDF | None | montvagis
+  DEM_2018_LiDAR_MontgomeryCoVA | Image Service | https://maps.montva.com/image/rest/services/elevation/DEM_2018_LiDAR/ImageServer | montvagis
+  Bikeway76 | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Bikeway76/FeatureServer | montvagis
+  2024 Reported Incidents | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/2024_Reported_Incidents/FeatureServer | montvagis
+  Supervisor Districts Precincts & Polls | PDF | None | montvagis
+  What's Happening in my Watershed? | StoryMap | https://storymaps.arcgis.com/stories/6d7b38f88169465fb8e83b82adb839a5 | montvagis
+  Countywide Rescue Calls Public View | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Countywide_Rescue_Calls_Public_View/FeatureServer | montvagis
+  Fire Calls by Squad | Dashboard |  | montvagis
+  Countywide Rescue Calls | Dashboard |  | montvagis
+  Countywide Rescue Calls | Web Map |  | montvagis
+  Fire & Rescue Calls Map | Web Map |  | montvagis
+  Rescue Squad Calls Map | Web Map |  | montvagis
+  Fire & Rescue Calls Dashboard | Dashboard |  | montvagis
+  Fire Calls by Squad | Web Map |  | montvagis
+  Hospital Drive Times | Web Map |  | montvagis
