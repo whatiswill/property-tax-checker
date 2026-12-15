@@ -1,4 +1,12 @@
-https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/17/query?where=FinSize%3E0&outFields=PIN%2CADDR%2CStreet_Name%2CFull_Address%2CCity%2CZip_Code%2CLocAddr%2CLocCity%2CLocZip%2CPropClas%2CPCDesc%2CYrBuilt%2CFinSize%2CSale1D%2CSale1Amt%2CCurTot%2CPrevTot%2CID_Type&resultRecordCount=3&returnGeometry=false&f=json
-https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/17/query?where=FinSize%3E0&groupByFieldsForStatistics=PCDesc&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/17/query?where=FinSize%3E0&groupByFieldsForStatistics=LocCity&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
-https://property.jamescitycountyva.gov/arcgis/rest/services/JCC/GIS_Data/FeatureServer/17/query?where=FinSize%3E0&groupByFieldsForStatistics=ID_Type&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
+https://www.arcgis.com/sharing/rest/search?q=York%20County%20Virginia%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Fauquier%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Culpeper%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Augusta%20County%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Rockingham%20County%20Virginia%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Bedford%20County%20VA%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Henrico%20County%20real%20estate%20open%20data&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Gloucester%20County%20VA%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Warren%20County%20VA%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Isle%20of%20Wight%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Suffolk%20VA%20parcels&num=8&f=json
+https://www.arcgis.com/sharing/rest/search?q=Hampton%20VA%20parcels%20assessment&num=8&f=json
