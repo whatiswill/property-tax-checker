@@ -16,8 +16,19 @@ import tax_rates
 DATA = Path(__file__).parent / "site" / "data"
 
 
+def previous_rates():
+    """The table as it was on the last commit, so homes filled from an older version of it count as stand-ins too."""
+    import subprocess
+    try:
+        return json.loads(subprocess.run(["git", "show", "HEAD:tax_rates.json"], capture_output=True, text=True,
+                                         check=True, cwd=Path(__file__).parent).stdout)
+    except (subprocess.CalledProcessError, json.JSONDecodeError):
+        return {"county": {}, "town": {}}
+
+
 def main(dry=False):
     rates = tax_rates.load()
+    before = previous_rates()
     index = json.loads((DATA / "index.json").read_text())
     tax_i, emv_i = build_data.ROW.index("tax"), build_data.ROW.index("emv")
     for c in index["counties"]:
@@ -33,7 +44,8 @@ def main(dry=False):
             hit = False
             for r in rows:
                 emv, tax = r[emv_i] or 0, r[tax_i] or 0
-                standin = not tax or (old and abs(tax - round(emv * old)) <= 1)
+                prev = tax_rates.rate_for(before, slug, t["name"])
+                standin = not tax or (old and abs(tax - round(emv * old)) <= 1) or (prev and tax == round(emv * prev))
                 if emv and standin:
                     r[tax_i] = round(emv * new)
                     changed += 1
