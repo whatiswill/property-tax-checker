@@ -15,6 +15,8 @@ import re
 from datetime import date
 from pathlib import Path
 
+import tax_rates
+
 # Field names from the Minnesota parcel data standard used by the metro dataset.
 FIELDS = {
     "pin": "COUNTY_PIN",
@@ -419,6 +421,7 @@ STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL"
 # Connecticut: town mill rates run from about 15 to 45 on a 70% assessment; 2% of market value is the middle.
 # Rough stand-ins until local rates are added: Cook County's typical home pays about 2.1% of its market value a year;
 # Texas about 1.8%; Florida homesteads about 0.9%.
+LOCAL_RATES = tax_rates.load()
 STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089}
 
 
@@ -550,10 +553,15 @@ def build(raw: Path, out: Path) -> dict:
         else:
             homes, years = same_year(path.stem, read_jsonl(path))
         rate = COUNTY_TAX_RATE.get(path.stem) or STATE_TAX_RATE.get(state)
-        if rate:
-            for h in homes:
-                if not h["tax"]:
-                    h["tax"] = round(h["emv"] * rate)
+        billed = [h["tax"] / h["emv"] for h in homes if h["tax"] and h["emv"]]
+        if len(billed) >= len(homes) / 2 and len(billed) < len(homes):  # most homes have a bill: the rest get the median
+            billed.sort()
+            rate = rate or round(billed[len(billed) // 2], 5)
+        for h in homes:  # no bill on file: the town's or county's own rate (tax_rates.json), else the stand-in
+            if not h["tax"]:
+                r = tax_rates.rate_for(LOCAL_RATES, path.stem, h["city"]) or rate
+                if r:
+                    h["tax"] = round(h["emv"] * r)
         q = quality(homes)
         report[path.stem] = {**raw_report(path), **q}
         # A county that is well covered apart from one or two big cities is published without them.
