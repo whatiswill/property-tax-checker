@@ -13,6 +13,7 @@
   },
   "homes": 6147,
   "rows": 6252,
+  "source": "Adams County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -21,6 +22,54 @@
   ],
   "with_sale": 0.429,
   "with_size": 0.999
+ },
+ "aitkin": {
+  "filled": {
+   "ANUMBER": 0.39,
+   "EMV_TOTAL": 1.0,
+   "LAT": 1.0,
+   "POSTCOMM": 0.39,
+   "ST_NAME": 0.39,
+   "ZIP": 0.39
+  },
+  "homes": 14263,
+  "rows": 43015,
+  "useclass_top": [
+   [
+    "Non-Comm Seasonal Residential Recreation",
+    13134
+   ],
+   [
+    "Rural Vacant Land",
+    6699
+   ],
+   [
+    "Residential 1 Unit",
+    4852
+   ],
+   [
+    "Tax Forfeited County Administered/PILT",
+    2715
+   ],
+   [
+    "State Admin Lands in ConCon Area/PILT",
+    2600
+   ],
+   [
+    "Residential 1-3 Units Previously SRR",
+    2147
+   ],
+   [
+    "Non-Homestead Qualifying Single Res Unit",
+    1848
+   ],
+   [
+    "Agricultural",
+    1847
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "alachua-fl": {
   "filled": {
@@ -413,6 +462,26 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "benton": {
+  "filled": {
+   "ANUMBER": 0.75,
+   "CTU_NAME": 0.98,
+   "LAT": 1.0,
+   "POSTCOMM": 0.75,
+   "ST_NAME": 0.75,
+   "ZIP": 0.75
+  },
+  "homes": 0,
+  "rows": 20313,
+  "useclass_top": [
+   [
+    "",
+    20313
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "berkshire-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -473,6 +542,24 @@
   "with_sale": 0.0,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "big-stone": {
+  "filled": {
+   "ANUMBER": 0.45,
+   "CTU_NAME": 0.93,
+   "LAT": 1.0,
+   "ST_NAME": 0.45
+  },
+  "homes": 0,
+  "rows": 7899,
+  "useclass_top": [
+   [
+    "",
+    7899
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "bradford-fl": {
   "filled": {
@@ -744,6 +831,25 @@
   "with_size": 0.996,
   "year_basis": "Stated in the county's file."
  },
+ "carlton": {
+  "filled": {
+   "ANUMBER": 0.46,
+   "LAT": 1.0,
+   "POSTCOMM": 0.46,
+   "ST_NAME": 0.46,
+   "ZIP": 0.46
+  },
+  "homes": 0,
+  "rows": 34068,
+  "useclass_top": [
+   [
+    "",
+    34068
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "carroll-oh": {
   "carried_into": 2026,
   "filled": {
@@ -788,14 +894,14 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 33052,
+  "homes": 33046,
   "pay_year": 2026,
-  "rows": 33053,
+  "rows": 33047,
   "source": "Carteret County Assessor's Office",
   "useclass_top": [
    [
     "Residential",
-    33053
+    33047
    ]
   ],
   "value_year": 2026,
@@ -856,6 +962,55 @@
   "with_sale": 0.898,
   "with_size": 0.965
  },
+ "cass": {
+  "filled": {
+   "ANUMBER": 0.55,
+   "CTU_NAME": 0.92,
+   "EMV_TOTAL": 0.94,
+   "LAT": 1.0,
+   "POSTCOMM": 0.55,
+   "ST_NAME": 0.55,
+   "ZIP": 0.55
+  },
+  "homes": 24651,
+  "rows": 51689,
+  "useclass_top": [
+   [
+    "Non-Comm Seasonal Residential Recreation",
+    16272
+   ],
+   [
+    "Residential 1 Unit",
+    11701
+   ],
+   [
+    "Tax Forfeited County Administered/PILT",
+    5446
+   ],
+   [
+    "Rural Vacant Land",
+    5058
+   ],
+   [
+    "Agricultural",
+    2277
+   ],
+   [
+    "",
+    2263
+   ],
+   [
+    "Federal National Forest",
+    970
+   ],
+   [
+    "Commercial Preferred",
+    866
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "charlotte-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -913,6 +1068,104 @@
   "with_sale": 0.561,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "chippewa": {
+  "filled": {
+   "ANUMBER": 0.52,
+   "CTU_NAME": 0.94,
+   "LAT": 1.0,
+   "POSTCOMM": 0.52,
+   "ST_NAME": 0.52,
+   "ZIP": 0.52
+  },
+  "homes": 0,
+  "rows": 11964,
+  "useclass_top": [
+   [
+    "Residential 1 Unit",
+    4052
+   ],
+   [
+    "Agricultural",
+    1895
+   ],
+   [
+    "Non-Homestead Agricultural Land",
+    1649
+   ],
+   [
+    "",
+    692
+   ],
+   [
+    "Unimproved Residential Land",
+    577
+   ],
+   [
+    "Commercial Preferred",
+    575
+   ],
+   [
+    "Agricultural Actively Farming",
+    553
+   ],
+   [
+    "Municipal - All Other",
+    487
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "chisago": {
+  "filled": {
+   "ANUMBER": 0.78,
+   "CTU_NAME": 0.99,
+   "EMV_TOTAL": 0.99,
+   "LAT": 1.0,
+   "POSTCOMM": 0.78,
+   "ST_NAME": 0.78,
+   "YEAR_BUILT": 0.7,
+   "ZIP": 0.78
+  },
+  "homes": 19860,
+  "rows": 30069,
+  "useclass_top": [
+   [
+    "1a/1b/4bb Residential Single Unit",
+    19753
+   ],
+   [
+    "2a/1b/4bb Agricultural",
+    3501
+   ],
+   [
+    "2b/1b Rural Vacant Land",
+    1121
+   ],
+   [
+    "4b4 Unimproved Residential Land",
+    1104
+   ],
+   [
+    "3a Commercial Land And Building",
+    909
+   ],
+   [
+    "4c12 Seasonal Residential Recreation",
+    797
+   ],
+   [
+    "5e Municipal-Public Service-Other",
+    568
+   ],
+   [
+    "",
+    236
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "citrus-fl": {
   "filled": {
@@ -1059,6 +1312,24 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "clearwater": {
+  "filled": {
+   "ANUMBER": 0.51,
+   "LAT": 1.0,
+   "POSTCOMM": 0.55,
+   "ST_NAME": 0.55
+  },
+  "homes": 0,
+  "rows": 9791,
+  "useclass_top": [
+   [
+    "",
+    9791
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "clermont-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1070,13 +1341,13 @@
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0
   },
-  "homes": 60187,
-  "rows": 60194,
+  "homes": 60185,
+  "rows": 60192,
   "source": "Clermont County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    56090
+    56088
    ],
    [
     "Res condo",
@@ -1237,6 +1508,54 @@
   "with_sale": 0.574,
   "with_size": 0.99
  },
+ "cook": {
+  "filled": {
+   "ANUMBER": 0.49,
+   "CTU_NAME": 0.37,
+   "EMV_TOTAL": 0.95,
+   "LAT": 1.0,
+   "ST_NAME": 0.49,
+   "ZIP": 0.32
+  },
+  "homes": 5002,
+  "rows": 12699,
+  "useclass_top": [
+   [
+    "Non-Comm Seasonal Residential Recreation",
+    2743
+   ],
+   [
+    "Residential 1 Unit",
+    1903
+   ],
+   [
+    "Rural Vacant Land",
+    1451
+   ],
+   [
+    "Federal National Forest",
+    1280
+   ],
+   [
+    "Federal Boundary Waters Canoe Area",
+    729
+   ],
+   [
+    "Unimproved Residential Land",
+    698
+   ],
+   [
+    "Short Term Rental",
+    668
+   ],
+   [
+    "",
+    508
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "cook-il": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1305,7 +1624,8 @@
    "EMV_TOTAL": 0.99,
    "LAT": 1.0,
    "POSTCOMM": 0.59,
-   "ST_NAME": 0.58
+   "ST_NAME": 0.58,
+   "ZIP": 0.59
   },
   "homes": 14055,
   "rows": 75417,
@@ -1353,23 +1673,23 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.44,
+   "SALE_VALUE": 0.45,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 94979,
+  "homes": 94980,
   "pay_year": 2026,
-  "rows": 95086,
+  "rows": 95087,
   "source": "Cumberland County Assessor's Office",
   "useclass_top": [
    [
     "Residential",
-    95086
+    95087
    ]
   ],
   "value_year": 2026,
-  "with_sale": 0.445,
+  "with_sale": 0.446,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -1385,18 +1705,18 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 379631,
+  "homes": 379630,
   "pay_year": 2027,
-  "rows": 382195,
+  "rows": 382320,
   "source": "Cuyahoga County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    352462
+    352461
    ],
    [
     "Res condo",
-    29733
+    29859
    ]
   ],
   "value_year": 2026,
@@ -1606,6 +1926,45 @@
   "with_size": 0.99,
   "year_basis": "Stated in the county's file."
  },
+ "dodge": {
+  "filled": {
+   "ANUMBER": 0.7,
+   "CTU_NAME": 0.99,
+   "LAT": 1.0,
+   "POSTCOMM": 0.71,
+   "ST_NAME": 0.71,
+   "ZIP": 0.72
+  },
+  "homes": 0,
+  "rows": 12364,
+  "useclass_top": [
+   [
+    "",
+    12364
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "douglas": {
+  "filled": {
+   "ANUMBER": 0.66,
+   "CTU_NAME": 0.93,
+   "LAT": 1.0,
+   "POSTCOMM": 0.93,
+   "ST_NAME": 0.82
+  },
+  "homes": 0,
+  "rows": 33643,
+  "useclass_top": [
+   [
+    "",
+    33643
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "dukes-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1755,22 +2114,22 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 27991,
+  "homes": 28078,
   "pay_year": 2026,
-  "rows": 27999,
+  "rows": 28086,
   "source": "Erie County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    25350
+    25429
    ],
    [
     "Res condo",
-    2649
+    2657
    ]
   ],
   "value_year": 2025,
-  "with_sale": 0.42,
+  "with_sale": 0.419,
   "with_size": 0.998,
   "year_basis": "Stated in the county's file."
  },
@@ -1815,23 +2174,23 @@
    "SALE_VALUE": 0.64,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 0.92
+   "ZIP": 0.94
   },
-  "homes": 193780,
-  "rows": 194008,
+  "homes": 173658,
+  "rows": 173884,
   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
   "useclass_top": [
    [
     "Res single family",
-    153149
+    137197
    ],
    [
     "Res condo",
-    40859
+    36687
    ]
   ],
-  "with_sale": 0.642,
-  "with_size": 0.984
+  "with_sale": 0.638,
+  "with_size": 0.983
  },
  "fairfax-va": {
   "filled": {
@@ -1919,6 +2278,49 @@
   "with_sale": 0.551,
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
+ },
+ "fillmore": {
+  "filled": {
+   "LAT": 1.0
+  },
+  "homes": 0,
+  "rows": 20917,
+  "useclass_top": [
+   [
+    "1a/1b/4bb Residential Single Unit",
+    7499
+   ],
+   [
+    "2a/1b/4bb Agricultural",
+    7114
+   ],
+   [
+    "2b/1b Rural Vacant Land",
+    1032
+   ],
+   [
+    "3a Commercial Land And Building",
+    971
+   ],
+   [
+    "",
+    862
+   ],
+   [
+    "4b4 Unimproved Residential Land",
+    415
+   ],
+   [
+    "5e Municipal-Public Service-Other",
+    358
+   ],
+   [
+    "2a Actively Farming",
+    356
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "flagler-fl": {
   "filled": {
@@ -2266,8 +2668,27 @@
     20
    ]
   ],
-  "with_sale": 0.47,
+  "with_sale": 0.469,
   "with_size": 0.999
+ },
+ "grant": {
+  "filled": {
+   "ANUMBER": 0.46,
+   "CTU_NAME": 0.92,
+   "LAT": 1.0,
+   "ST_NAME": 0.46,
+   "ZIP": 0.46
+  },
+  "homes": 0,
+  "rows": 7723,
+  "useclass_top": [
+   [
+    "",
+    7723
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "grayson-tx": {
   "filled": {
@@ -2658,14 +3079,14 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 41591,
+  "homes": 41589,
   "pay_year": 2026,
-  "rows": 41600,
+  "rows": 41598,
   "source": "Henderson County Assessor's Office",
   "useclass_top": [
    [
     "Residential",
-    41600
+    41598
    ]
   ],
   "value_year": 2026,
@@ -2877,6 +3298,7 @@
   "year_basis": "Stated in the county's file."
  },
  "holmes-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -2888,20 +3310,70 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 0.95
   },
-  "homes": 7874,
-  "rows": 7878,
+  "homes": 7872,
+  "pay_year": 2026,
+  "rows": 7876,
+  "source": "Holmes County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    7669
+    7667
    ],
    [
     "Res condo",
     209
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.374,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "houston": {
+  "filled": {
+   "ANUMBER": 0.54,
+   "LAT": 1.0,
+   "POSTCOMM": 0.48,
+   "ST_NAME": 0.54
+  },
+  "homes": 0,
+  "rows": 16748,
+  "useclass_top": [
+   [
+    "201",
+    7006
+   ],
+   [
+    "101",
+    4864
+   ],
+   [
+    "111",
+    887
+   ],
+   [
+    "233",
+    564
+   ],
+   [
+    "113",
+    554
+   ],
+   [
+    "981",
+    476
+   ],
+   [
+    "",
+    466
+   ],
+   [
+    "958",
+    281
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "indian-river-fl": {
   "filled": {
@@ -3007,6 +3479,101 @@
   ],
   "with_sale": 0.755,
   "with_size": 0.881
+ },
+ "itasca": {
+  "filled": {
+   "ANUMBER": 0.32,
+   "CTU_NAME": 0.96,
+   "EMV_TOTAL": 0.96,
+   "LAT": 1.0,
+   "ST_NAME": 0.38
+  },
+  "homes": 8232,
+  "rows": 80693,
+  "useclass_top": [
+   [
+    "201",
+    18706
+   ],
+   [
+    "111",
+    13286
+   ],
+   [
+    "151",
+    10336
+   ],
+   [
+    "670",
+    6736
+   ],
+   [
+    "660",
+    5292
+   ],
+   [
+    "760",
+    4427
+   ],
+   [
+    "204",
+    3775
+   ],
+   [
+    "",
+    2898
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "jackson": {
+  "filled": {
+   "ANUMBER": 0.5,
+   "EMV_TOTAL": 0.97,
+   "LAT": 1.0,
+   "POSTCOMM": 0.5,
+   "ST_NAME": 0.5,
+   "ZIP": 0.5
+  },
+  "homes": 1272,
+  "rows": 11035,
+  "useclass_top": [
+   [
+    "101",
+    4356
+   ],
+   [
+    "201",
+    3617
+   ],
+   [
+    "105",
+    805
+   ],
+   [
+    "233",
+    314
+   ],
+   [
+    "202",
+    203
+   ],
+   [
+    "",
+    202
+   ],
+   [
+    "151",
+    134
+   ],
+   [
+    "965",
+    131
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "jackson-fl": {
   "filled": {
@@ -3178,6 +3745,73 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "koochiching": {
+  "filled": {
+   "ANUMBER": 0.15,
+   "CTU_NAME": 0.99,
+   "LAT": 1.0,
+   "POSTCOMM": 0.15,
+   "ST_NAME": 0.15,
+   "ZIP": 0.15
+  },
+  "homes": 0,
+  "rows": 55291,
+  "useclass_top": [
+   [
+    "765",
+    30235
+   ],
+   [
+    "111",
+    6970
+   ],
+   [
+    "201",
+    5585
+   ],
+   [
+    "662",
+    4507
+   ],
+   [
+    "151",
+    2086
+   ],
+   [
+    "760",
+    1644
+   ],
+   [
+    "101",
+    1186
+   ],
+   [
+    "211",
+    508
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "lac-qui-parle": {
+  "filled": {
+   "ANUMBER": 0.44,
+   "LAT": 1.0,
+   "POSTCOMM": 0.44,
+   "ST_NAME": 0.44,
+   "ZIP": 0.44
+  },
+  "homes": 0,
+  "rows": 8876,
+  "useclass_top": [
+   [
+    "",
+    8876
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "lafayette-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3204,6 +3838,55 @@
   "with_sale": 0.057,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "lake": {
+  "filled": {
+   "ANUMBER": 0.18,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "LAT": 1.0,
+   "POSTCOMM": 0.18,
+   "ST_NAME": 0.18,
+   "ZIP": 0.18
+  },
+  "homes": 7589,
+  "rows": 47147,
+  "useclass_top": [
+   [
+    "Federal National Forest",
+    10770
+   ],
+   [
+    "Federal Boundary Waters Canoe Area",
+    9320
+   ],
+   [
+    "Rural Vacant Land",
+    5078
+   ],
+   [
+    "Non-Comm Seasonal Residential Recreation",
+    4334
+   ],
+   [
+    "State Trust Lands in ConCon Area/PILT",
+    4169
+   ],
+   [
+    "Residential 1 Unit",
+    4034
+   ],
+   [
+    "Tax Forfeited County Administered/PILT",
+    3878
+   ],
+   [
+    "Residential 1-3 Units Previously SRR",
+    681
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "lake-fl": {
   "filled": {
@@ -3262,6 +3945,29 @@
   "with_sale": 0.315,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "lake-of-the-woods": {
+  "filled": {
+   "ANUMBER": 0.44,
+   "EMV_TOTAL": 0.99,
+   "LAT": 1.0,
+   "ST_NAME": 0.44,
+   "ZIP": 0.45
+  },
+  "homes": 0,
+  "rows": 9011,
+  "useclass_top": [
+   [
+    "0",
+    8942
+   ],
+   [
+    "",
+    69
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "lee-fl": {
   "filled": {
@@ -3395,7 +4101,7 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 56433,
+  "homes": 56434,
   "rows": 56530,
   "source": "Licking County Auditor",
   "useclass_top": [
@@ -3456,14 +4162,14 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 106605,
+  "homes": 106603,
   "pay_year": 2026,
-  "rows": 106611,
+  "rows": 106609,
   "source": "Lorain County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    102266
+    102264
    ],
    [
     "Res condo",
@@ -3474,6 +4180,25 @@
   "with_sale": 0.461,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "lyon": {
+  "filled": {
+   "ANUMBER": 0.64,
+   "EMV_TOTAL": 0.99,
+   "LAT": 1.0,
+   "ST_NAME": 0.65,
+   "ZIP": 0.65
+  },
+  "homes": 0,
+  "rows": 16403,
+  "useclass_top": [
+   [
+    "",
+    16403
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "madison-fl": {
   "filled": {
@@ -3592,6 +4317,25 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "marshall": {
+  "filled": {
+   "ANUMBER": 0.27,
+   "CTU_NAME": 0.95,
+   "LAT": 1.0,
+   "ST_NAME": 0.27,
+   "ZIP": 0.27
+  },
+  "homes": 0,
+  "rows": 15484,
+  "useclass_top": [
+   [
+    "",
+    15484
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "martin-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3623,6 +4367,52 @@
   "with_size": 0.99,
   "year_basis": "Stated in the county's file."
  },
+ "mcleod": {
+  "filled": {
+   "ANUMBER": 0.72,
+   "LAT": 1.0,
+   "ST_NAME": 0.72,
+   "ZIP": 0.72
+  },
+  "homes": 0,
+  "rows": 20477,
+  "useclass_top": [
+   [
+    "1a/1b/4bb Residential Single Unit",
+    12167
+   ],
+   [
+    "2a/1b/4bb Agricultural",
+    4080
+   ],
+   [
+    "3a Commercial Land And Building",
+    876
+   ],
+   [
+    "4b4 Unimproved Residential Land",
+    498
+   ],
+   [
+    "5e Municipal-Public Service-Other",
+    446
+   ],
+   [
+    "2a Actively Farming",
+    361
+   ],
+   [
+    "3a Industrial Land And Building",
+    290
+   ],
+   [
+    "2b/1b Rural Vacant Land",
+    158
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "mecklenburg-nc": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3635,14 +4425,14 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 0.92
   },
-  "homes": 338197,
+  "homes": 338216,
   "pay_year": 2026,
-  "rows": 338197,
+  "rows": 338216,
   "source": "Mecklenburg County Assessor's Office",
   "useclass_top": [
    [
     "Res single family",
-    264912
+    264931
    ],
    [
     "Res condo",
@@ -3778,6 +4568,53 @@
   "with_sale": 0.665,
   "with_size": 0.931
  },
+ "mille-lacs": {
+  "filled": {
+   "ANUMBER": 0.63,
+   "LAT": 1.0,
+   "POSTCOMM": 0.96,
+   "ST_NAME": 0.63,
+   "ZIP": 0.63
+  },
+  "homes": 0,
+  "rows": 20951,
+  "useclass_top": [
+   [
+    "Residential\\single Unit",
+    8049
+   ],
+   [
+    "Seasonal Rec Residential",
+    3367
+   ],
+   [
+    "Agriculture",
+    1285
+   ],
+   [
+    "Rural Vacant Land",
+    1104
+   ],
+   [
+    "",
+    893
+   ],
+   [
+    "Agriculture, Rural Vacant Land",
+    871
+   ],
+   [
+    "Residential\\single Unit, Rural Vacant La",
+    666
+   ],
+   [
+    "Comm Land/Bld",
+    540
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "monroe-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3863,6 +4700,123 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "morrison": {
+  "filled": {
+   "ANUMBER": 0.59,
+   "CTU_NAME": 0.99,
+   "EMV_TOTAL": 0.99,
+   "LAT": 1.0,
+   "POSTCOMM": 0.59,
+   "ST_NAME": 0.59,
+   "ZIP": 0.59
+  },
+  "homes": 10095,
+  "rows": 30113,
+  "useclass_top": [
+   [
+    "1A-Residential Homestead",
+    10024
+   ],
+   [
+    "2AREM-Agricultural Homestead - Remainder",
+    4863
+   ],
+   [
+    "4C12-Seasonal Recreational Residential -",
+    3879
+   ],
+   [
+    "2AHGA-Agricultural Homestead - HGA",
+    2530
+   ],
+   [
+    "2B-Rural Vacant Land/Non-Productive - No",
+    1511
+   ],
+   [
+    "4BB1-Residential Non-Homestead Single Un",
+    1269
+   ],
+   [
+    "2ANHGA-Agricultural Non-Homestead - Non ",
+    1222
+   ],
+   [
+    "3A-Commercial/Industrial/Public Utility",
+    1161
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "mower": {
+  "filled": {
+   "ANUMBER": 0.71,
+   "EMV_TOTAL": 1.0,
+   "LAT": 1.0,
+   "POSTCOMM": 0.71,
+   "ST_NAME": 0.71,
+   "ZIP": 0.71
+  },
+  "homes": 13297,
+  "rows": 22956,
+  "useclass_top": [
+   [
+    "Residential",
+    14613
+   ],
+   [
+    "Ag Land",
+    4341
+   ],
+   [
+    "Commercial",
+    1511
+   ],
+   [
+    "Ag Dwelling",
+    1391
+   ],
+   [
+    "Exempt",
+    894
+   ],
+   [
+    "Apartment",
+    136
+   ],
+   [
+    "Industrial",
+    48
+   ],
+   [
+    "",
+    22
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "murray": {
+  "filled": {
+   "ANUMBER": 0.51,
+   "CTU_NAME": 0.68,
+   "LAT": 1.0,
+   "POSTCOMM": 0.32,
+   "ST_NAME": 0.52,
+   "ZIP": 0.52
+  },
+  "homes": 0,
+  "rows": 10214,
+  "useclass_top": [
+   [
+    "",
+    10214
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "muskingum-oh": {
   "carried_into": 2026,
   "filled": {
@@ -3876,22 +4830,22 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 24661,
+  "homes": 24663,
   "pay_year": 2026,
-  "rows": 24760,
+  "rows": 24762,
   "source": "Muskingum County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    24303
+    24304
    ],
    [
     "Res condo",
-    457
+    458
    ]
   ],
   "value_year": 2025,
-  "with_sale": 0.446,
+  "with_sale": 0.445,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -3985,6 +4939,21 @@
   "with_sale": 0.654,
   "with_size": 0.993
  },
+ "norman": {
+  "filled": {
+   "LAT": 1.0
+  },
+  "homes": 0,
+  "rows": 9705,
+  "useclass_top": [
+   [
+    "",
+    9705
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "nueces-tx": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4077,6 +5046,54 @@
   "with_size": 0.998,
   "year_basis": "Stated in the county's file."
  },
+ "olmsted": {
+  "filled": {
+   "ANUMBER": 0.85,
+   "EMV_TOTAL": 0.99,
+   "LAT": 1.0,
+   "POSTCOMM": 0.85,
+   "ST_NAME": 0.85,
+   "ZIP": 0.85
+  },
+  "homes": 49870,
+  "rows": 67064,
+  "useclass_top": [
+   [
+    "1a/4bb(1) RESIDENTIAL SINGLE UNIT",
+    48905
+   ],
+   [
+    "2a AGRICULTURAL",
+    5671
+   ],
+   [
+    "4b(4) UNIMPROVED RESIDENTIAL LAND",
+    2549
+   ],
+   [
+    "3a COMMERCIAL PREFERENTIAL",
+    2406
+   ],
+   [
+    "5e MUNICIPAL-PUBLIC SERVICE-OTHER",
+    1063
+   ],
+   [
+    "1a/4b(1) RESIDENTIAL 1-3 UNITS",
+    1003
+   ],
+   [
+    "4a APARTMENT 4 OR MORE UNITS",
+    696
+   ],
+   [
+    "2b RES RURAL VACANT LAND",
+    686
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "onslow-nc": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4089,14 +5106,14 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 69186,
+  "homes": 69205,
   "pay_year": 2026,
-  "rows": 69213,
+  "rows": 69232,
   "source": "Onslow County Assessor's Office",
   "useclass_top": [
    [
     "Residential",
-    69213
+    69232
    ]
   ],
   "value_year": 2026,
@@ -4167,6 +5184,7 @@
   "year_basis": "Stated in the county's file."
  },
  "ottawa-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -4179,7 +5197,9 @@
    "ZIP": 0.79
   },
   "homes": 19494,
+  "pay_year": 2026,
   "rows": 19500,
+  "source": "Ottawa County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -4190,8 +5210,10 @@
     1721
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.405,
-  "with_size": 0.999
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "otter-tail": {
   "filled": {
@@ -4301,6 +5323,26 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "pennington": {
+  "filled": {
+   "ANUMBER": 0.55,
+   "CTU_NAME": 0.93,
+   "LAT": 1.0,
+   "POSTCOMM": 0.55,
+   "ST_NAME": 0.55,
+   "ZIP": 0.55
+  },
+  "homes": 0,
+  "rows": 10487,
+  "useclass_top": [
+   [
+    "",
+    10487
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "pinellas-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4331,6 +5373,52 @@
   "with_sale": 0.074,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "pipestone": {
+  "filled": {
+   "ANUMBER": 0.57,
+   "EMV_TOTAL": 0.98,
+   "LAT": 1.0,
+   "ST_NAME": 0.57
+  },
+  "homes": 3081,
+  "rows": 8359,
+  "useclass_top": [
+   [
+    "201 - Residential, Single Unit Dwelling",
+    3490
+   ],
+   [
+    "101 - Agriculture",
+    3308
+   ],
+   [
+    "233 - Commercial Land And Building (1st ",
+    487
+   ],
+   [
+    "958 - Municipal Other",
+    148
+   ],
+   [
+    "234 - Industrial Land And Building (1st ",
+    123
+   ],
+   [
+    "200 - Residential Vacant Land",
+    121
+   ],
+   [
+    "204 - 1 To 3 Unit Dwelling",
+    109
+   ],
+   [
+    "952 - State Public Property",
+    65
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "pitt-nc": {
   "filled": {
@@ -4387,6 +5475,25 @@
   "with_sale": 0.597,
   "with_size": 0.987
  },
+ "polk": {
+  "filled": {
+   "ANUMBER": 0.47,
+   "CTU_NAME": 0.99,
+   "LAT": 1.0,
+   "POSTCOMM": 0.48,
+   "ST_NAME": 0.47
+  },
+  "homes": 0,
+  "rows": 28901,
+  "useclass_top": [
+   [
+    "",
+    28901
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "polk-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4417,6 +5524,53 @@
   "with_sale": 0.092,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "pope": {
+  "filled": {
+   "ANUMBER": 0.5,
+   "CTU_NAME": 0.92,
+   "LAT": 1.0,
+   "ST_NAME": 0.5,
+   "ZIP": 0.5
+  },
+  "homes": 0,
+  "rows": 14032,
+  "useclass_top": [
+   [
+    "Residential\\single Unit",
+    3564
+   ],
+   [
+    "Agriculture",
+    2768
+   ],
+   [
+    "Seasonal Rec Residential",
+    1630
+   ],
+   [
+    "",
+    1126
+   ],
+   [
+    "Rural Vacant Land",
+    600
+   ],
+   [
+    "Comm Land/Bld",
+    418
+   ],
+   [
+    "1 To 3 Unit Dwelling",
+    402
+   ],
+   [
+    "Agriculture,rural Vacant Land",
+    373
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "putnam-fl": {
   "filled": {
@@ -4461,14 +5615,14 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 145389,
+  "homes": 145391,
   "pay_year": 2027,
-  "rows": 147389,
-  "source": "Ramsey County, via the State of Minnesota's parcel data",
+  "rows": 147390,
+  "source": "Ramsey County",
   "useclass_top": [
    [
     "1A/1B/4BB RESIDENTIAL SINGLE UNIT",
-    139839
+    139841
    ],
    [
     "1A/1B/4B1 RESIDENTIAL 1-3 UNITS",
@@ -4503,6 +5657,120 @@
   "with_sale": 0.774,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "red-lake": {
+  "filled": {
+   "ANUMBER": 0.46,
+   "CTU_NAME": 0.92,
+   "LAT": 1.0,
+   "ST_NAME": 0.46,
+   "ZIP": 0.46
+  },
+  "homes": 0,
+  "rows": 4200,
+  "useclass_top": [
+   [
+    "",
+    4200
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "renville": {
+  "filled": {
+   "ANUMBER": 0.46,
+   "LAT": 1.0,
+   "ST_NAME": 0.46
+  },
+  "homes": 0,
+  "rows": 16175,
+  "useclass_top": [
+   [
+    "101 - Agriculture",
+    7612
+   ],
+   [
+    "201 - Residential, Single Unit Dwelling",
+    5415
+   ],
+   [
+    "",
+    897
+   ],
+   [
+    "233 - Commercial Land And Building (1st ",
+    695
+   ],
+   [
+    "958 - Municipal Other",
+    314
+   ],
+   [
+    "106 - Other",
+    174
+   ],
+   [
+    "200 - Residential Vacant Land",
+    174
+   ],
+   [
+    "120 - Other",
+    172
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "rice": {
+  "filled": {
+   "ANUMBER": 0.81,
+   "CTU_NAME": 0.99,
+   "EMV_TOTAL": 0.99,
+   "LAT": 1.0,
+   "POSTCOMM": 0.81,
+   "SALE_VALUE": 0.57,
+   "ST_NAME": 0.81,
+   "ZIP": 0.81
+  },
+  "homes": 18872,
+  "rows": 28265,
+  "useclass_top": [
+   [
+    "1A-Residential Homestead",
+    16340
+   ],
+   [
+    "4BB1-Residential Non-Homestead Single Un",
+    2217
+   ],
+   [
+    "2AREM-Agricultural Homestead - Remainder",
+    1797
+   ],
+   [
+    "5E-Exempt Properties",
+    1273
+   ],
+   [
+    "2ANHGA-Agricultural Non-Homestead - Non ",
+    1242
+   ],
+   [
+    "2AHGA-Agricultural Homestead - HGA",
+    1206
+   ],
+   [
+    "3A-Commercial/Industrial/Public Utility",
+    1167
+   ],
+   [
+    "4B4-Residential Nonhomestead - Land Only",
+    1008
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "richland-oh": {
   "filled": {
@@ -4722,7 +5990,9 @@
    "ZIP": 0.88
   },
   "homes": 16847,
+  "pay_year": 2026,
   "rows": 16887,
+  "source": "Seneca County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -4733,8 +6003,10 @@
     406
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.417,
-  "with_size": 0.999
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "shelby-oh": {
   "filled": {
@@ -4749,7 +6021,9 @@
    "ZIP": 0.83
   },
   "homes": 14304,
+  "pay_year": 2026,
   "rows": 14314,
+  "source": "Shelby County Auditor",
   "useclass_top": [
    [
     "Res single family",
@@ -4760,15 +6034,18 @@
     202
    ]
   ],
+  "value_year": 2025,
   "with_sale": 0.514,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "sherburne": {
   "filled": {
    "ANUMBER": 0.8,
    "LAT": 1.0,
    "ST_NAME": 0.8,
-   "YEAR_BUILT": 0.74
+   "YEAR_BUILT": 0.74,
+   "ZIP": 0.8
   },
   "homes": 0,
   "rows": 44761,
@@ -5081,6 +6358,24 @@
   "with_sale": 0.621,
   "with_size": 0.879
  },
+ "stevens": {
+  "filled": {
+   "ANUMBER": 0.52,
+   "LAT": 1.0,
+   "ST_NAME": 0.51,
+   "ZIP": 0.52
+  },
+  "homes": 0,
+  "rows": 8158,
+  "useclass_top": [
+   [
+    "",
+    8158
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "suffolk-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -5289,6 +6584,25 @@
   "with_sale": 0.0,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "traverse": {
+  "filled": {
+   "ANUMBER": 0.34,
+   "CTU_NAME": 0.96,
+   "LAT": 1.0,
+   "ST_NAME": 0.34,
+   "ZIP": 0.34
+  },
+  "homes": 0,
+  "rows": 6248,
+  "useclass_top": [
+   [
+    "",
+    6248
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  },
  "travis-tx": {
   "filled": {
@@ -5589,6 +6903,52 @@
   "with_size": 0.995,
   "year_basis": "Stated in the county's file."
  },
+ "waseca": {
+  "filled": {
+   "ANUMBER": 0.63,
+   "LAT": 1.0,
+   "POSTCOMM": 0.63,
+   "ST_NAME": 0.63
+  },
+  "homes": 0,
+  "rows": 12345,
+  "useclass_top": [
+   [
+    "1a/1b/4bb Residential Single Unit",
+    6278
+   ],
+   [
+    "2a/1b/4bb Agricultural",
+    3289
+   ],
+   [
+    "3a Commercial Land And Building",
+    486
+   ],
+   [
+    "4b4 Unimproved Residential Land",
+    355
+   ],
+   [
+    "2a Actively Farming",
+    337
+   ],
+   [
+    "",
+    293
+   ],
+   [
+    "5e Municipal-Public Service-Other",
+    199
+   ],
+   [
+    "5e State Property",
+    159
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "washington": {
   "filled": {
    "ANUMBER": 0.86,
@@ -5700,6 +7060,52 @@
   "with_sale": 0.578,
   "with_size": 1.0
  },
+ "wilkin": {
+  "filled": {
+   "ANUMBER": 0.36,
+   "EMV_TOTAL": 0.94,
+   "LAT": 1.0,
+   "ST_NAME": 0.37
+  },
+  "homes": 1527,
+  "rows": 8571,
+  "useclass_top": [
+   [
+    "",
+    5094
+   ],
+   [
+    "Res 2",
+    1864
+   ],
+   [
+    "Site",
+    570
+   ],
+   [
+    "Site2",
+    406
+   ],
+   [
+    "Comm 1",
+    200
+   ],
+   [
+    "Nrsite",
+    155
+   ],
+   [
+    "Res 3",
+    88
+   ],
+   [
+    "Comm 2",
+    79
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "williams-oh": {
   "carried_into": 2026,
   "filled": {
@@ -5754,6 +7160,55 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "winona": {
+  "filled": {
+   "ANUMBER": 0.71,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 0.96,
+   "LAT": 1.0,
+   "POSTCOMM": 0.84,
+   "ST_NAME": 0.71,
+   "ZIP": 0.84
+  },
+  "homes": 14252,
+  "rows": 25552,
+  "useclass_top": [
+   [
+    "Residential",
+    14064
+   ],
+   [
+    "Agricultural",
+    5035
+   ],
+   [
+    "Res 1-3 Units",
+    1172
+   ],
+   [
+    "Comm Land & Bldgs",
+    1089
+   ],
+   [
+    "",
+    1031
+   ],
+   [
+    "State Acquired",
+    641
+   ],
+   [
+    "Misc-Not Reported",
+    271
+   ],
+   [
+    "Rural Vacant Land",
+    260
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "wood-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -5805,5 +7260,73 @@
   ],
   "with_sale": 0.666,
   "with_size": 0.989
+ },
+ "wright": {
+  "filled": {
+   "ANUMBER": 0.8,
+   "CTU_NAME": 0.97,
+   "EMV_TOTAL": 0.95,
+   "LAT": 1.0,
+   "POSTCOMM": 0.8,
+   "ST_NAME": 0.8,
+   "ZIP": 0.8
+  },
+  "homes": 54030,
+  "rows": 75988,
+  "useclass_top": [
+   [
+    "1a/1b/4bb Residential Single Unit",
+    52005
+   ],
+   [
+    "2a/1b/4bb Agricultural",
+    6292
+   ],
+   [
+    "4c12 Seasonal Residential Recreation",
+    3237
+   ],
+   [
+    "4b4 Unimproved Residential Land",
+    2908
+   ],
+   [
+    "",
+    2224
+   ],
+   [
+    "3a Commercial Land And Building",
+    2034
+   ],
+   [
+    "5e Municipal-Public Service-Other",
+    1743
+   ],
+   [
+    "5e State Property",
+    761
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
+ "yellow-medicine": {
+  "filled": {
+   "ANUMBER": 0.42,
+   "CTU_NAME": 0.96,
+   "LAT": 1.0,
+   "ST_NAME": 0.42,
+   "ZIP": 0.42
+  },
+  "homes": 0,
+  "rows": 10780,
+  "useclass_top": [
+   [
+    "",
+    10780
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 0.0
  }
 }

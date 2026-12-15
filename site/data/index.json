@@ -3205,7 +3205,7 @@
     {
      "name": "Dellroy",
      "file": "dellroy.json",
-     "homes": 167
+     "homes": 168
     },
     {
      "name": "East Canton",
@@ -3280,7 +3280,7 @@
     {
      "name": "Monroe Township",
      "file": "monroe-township.json",
-     "homes": 723
+     "homes": 722
     },
     {
      "name": "Orange Township",
@@ -3350,7 +3350,7 @@
     {
      "name": "Atlantic Beach",
      "file": "atlantic-beach.json",
-     "homes": 1894
+     "homes": 1892
     },
     {
      "name": "Beaufort",
@@ -3385,7 +3385,7 @@
     {
      "name": "Emerald Isle",
      "file": "emerald-isle.json",
-     "homes": 4649
+     "homes": 4646
     },
     {
      "name": "Gloucester",
@@ -3410,12 +3410,12 @@
     {
      "name": "Morehead City",
      "file": "morehead-city.json",
-     "homes": 6095
+     "homes": 6093
     },
     {
      "name": "Newport",
      "file": "newport.json",
-     "homes": 6534
+     "homes": 6535
     },
     {
      "name": "Peletier",
@@ -3463,7 +3463,7 @@
      "homes": 146
     }
    ],
-   "homes": 33052,
+   "homes": 33046,
    "with_size": 1.0,
    "with_sale": 0.371,
    "value_year": 2026,
@@ -3943,6 +3943,26 @@
   },
   {
    "name": "Clay",
+   "slug": "clay",
+   "state": "MN",
+   "cities": [
+    {
+     "name": "Moorhead",
+     "file": "moorhead.json",
+     "homes": 11453
+    }
+   ],
+   "homes": 19343,
+   "with_size": 0.592,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Clay County, via the State of Minnesota's parcel data",
+   "partial": true
+  },
+  {
+   "name": "Clay",
    "slug": "clay-fl",
    "state": "FL",
    "cities": [
@@ -4016,26 +4036,6 @@
    "source": "Clay County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
-   "name": "Clay",
-   "slug": "clay",
-   "state": "MN",
-   "cities": [
-    {
-     "name": "Moorhead",
-     "file": "moorhead.json",
-     "homes": 11453
-    }
-   ],
-   "homes": 19343,
-   "with_size": 0.592,
-   "with_sale": 0.0,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2027,
-   "source": "Clay County, via the State of Minnesota's parcel data",
-   "partial": true
-  },
-  {
    "name": "Clermont",
    "slug": "clermont-oh",
    "state": "OH",
@@ -4073,7 +4073,7 @@
     {
      "name": "Miami Township",
      "file": "miami-township.json",
-     "homes": 14048
+     "homes": 14047
     },
     {
      "name": "Milford",
@@ -4093,7 +4093,7 @@
     {
      "name": "Pierce Township",
      "file": "pierce-township.json",
-     "homes": 5930
+     "homes": 5929
     },
     {
      "name": "Stonelick Township",
@@ -4126,7 +4126,7 @@
      "homes": 1772
     }
    ],
-   "homes": 60187,
+   "homes": 60185,
    "with_size": 1.0,
    "with_sale": 0.661,
    "source": "Clermont County Auditor"
@@ -6820,7 +6820,7 @@
     {
      "name": "Fayetteville (28303)",
      "file": "fayetteville-28303.json",
-     "homes": 9606
+     "homes": 9607
     },
     {
      "name": "Fayetteville (28304)",
@@ -6913,9 +6913,9 @@
      "homes": 404
     }
    ],
-   "homes": 94979,
+   "homes": 94980,
    "with_size": 1.0,
-   "with_sale": 0.445,
+   "with_sale": 0.446,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -6999,7 +6999,7 @@
     {
      "name": "Cleveland",
      "file": "cleveland.json",
-     "homes": 82013
+     "homes": 82012
     },
     {
      "name": "Cleveland Heights",
@@ -7222,7 +7222,7 @@
      "homes": 141
     }
    ],
-   "homes": 379631,
+   "homes": 379630,
    "with_size": 1.0,
    "with_sale": 0.652,
    "value_year": 2026,
@@ -8829,6 +8829,11 @@
      "homes": 925
     },
     {
+     "name": "Berlin Township",
+     "file": "berlin-township.json",
+     "homes": 14
+    },
+    {
      "name": "Birmingham",
      "file": "birmingham.json",
      "homes": 42
@@ -8844,9 +8849,24 @@
      "homes": 45
     },
     {
+     "name": "Florence Township",
+     "file": "florence-township.json",
+     "homes": 28
+    },
+    {
+     "name": "Groton Township",
+     "file": "groton-township.json",
+     "homes": 2
+    },
+    {
      "name": "Huron",
      "file": "huron.json",
      "homes": 5158
+    },
+    {
+     "name": "Huron Township",
+     "file": "huron-township.json",
+     "homes": 10
     },
     {
      "name": "Kelleys Island",
@@ -8859,9 +8879,19 @@
      "homes": 1
     },
     {
+     "name": "Margaretta Township",
+     "file": "margaretta-township.json",
+     "homes": 12
+    },
+    {
      "name": "Milan",
      "file": "milan.json",
-     "homes": 985
+     "homes": 986
+    },
+    {
+     "name": "Milan Township",
+     "file": "milan-township.json",
+     "homes": 10
     },
     {
      "name": "Monroeville",
@@ -8874,14 +8904,19 @@
      "homes": 112
     },
     {
+     "name": "Oxford Township",
+     "file": "oxford-township.json",
+     "homes": 6
+    },
+    {
      "name": "Sandusky",
      "file": "sandusky.json",
-     "homes": 13728
+     "homes": 13731
     },
     {
      "name": "Vermilion",
      "file": "vermilion.json",
-     "homes": 3687
+     "homes": 3688
     },
     {
      "name": "Vickery",
@@ -8894,9 +8929,9 @@
      "homes": 525
     }
    ],
-   "homes": 27991,
+   "homes": 28078,
    "with_size": 0.998,
-   "with_sale": 0.42,
+   "with_sale": 0.419,
    "value_year": 2025,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -9070,18 +9105,6 @@
      "vy": 2025
     },
     {
-     "name": "Lawrence",
-     "file": "lawrence.json",
-     "homes": 5490,
-     "vy": 2025
-    },
-    {
-     "name": "Lynn",
-     "file": "lynn.json",
-     "homes": 14595,
-     "vy": 2026
-    },
-    {
      "name": "Lynnfield",
      "file": "lynnfield.json",
      "homes": 4006,
@@ -9202,9 +9225,9 @@
      "vy": 2025
     }
    ],
-   "homes": 193780,
-   "with_size": 0.984,
-   "with_sale": 0.642,
+   "homes": 173658,
+   "with_size": 0.983,
+   "with_sale": 0.638,
    "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
   },
   {
@@ -9895,6 +9918,164 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Fort Bend County appraisal district"
+  },
+  {
+   "name": "Franklin",
+   "slug": "franklin-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Bernardston",
+     "file": "bernardston.json",
+     "homes": 722,
+     "vy": 2025
+    },
+    {
+     "name": "Buckland",
+     "file": "buckland.json",
+     "homes": 563,
+     "vy": 2025
+    },
+    {
+     "name": "Charlemont",
+     "file": "charlemont.json",
+     "homes": 389,
+     "vy": 2025
+    },
+    {
+     "name": "Colrain",
+     "file": "colrain.json",
+     "homes": 557,
+     "vy": 2025
+    },
+    {
+     "name": "Conway",
+     "file": "conway.json",
+     "homes": 571,
+     "vy": 2025
+    },
+    {
+     "name": "Deerfield",
+     "file": "deerfield.json",
+     "homes": 1611,
+     "vy": 2025
+    },
+    {
+     "name": "Erving",
+     "file": "erving.json",
+     "homes": 529,
+     "vy": 2025
+    },
+    {
+     "name": "Gill",
+     "file": "gill.json",
+     "homes": 467,
+     "vy": 2025
+    },
+    {
+     "name": "Greenfield",
+     "file": "greenfield.json",
+     "homes": 4253,
+     "vy": 2026
+    },
+    {
+     "name": "Hawley",
+     "file": "hawley.json",
+     "homes": 139,
+     "vy": 2025
+    },
+    {
+     "name": "Heath",
+     "file": "heath.json",
+     "homes": 315,
+     "vy": 2025
+    },
+    {
+     "name": "Leverett",
+     "file": "leverett.json",
+     "homes": 616,
+     "vy": 2025
+    },
+    {
+     "name": "Leyden",
+     "file": "leyden.json",
+     "homes": 251,
+     "vy": 2024
+    },
+    {
+     "name": "Monroe",
+     "file": "monroe.json",
+     "homes": 61,
+     "vy": 2024
+    },
+    {
+     "name": "Montague",
+     "file": "montague.json",
+     "homes": 2144,
+     "vy": 2025
+    },
+    {
+     "name": "New Salem",
+     "file": "new-salem.json",
+     "homes": 414,
+     "vy": 2026
+    },
+    {
+     "name": "Northfield",
+     "file": "northfield.json",
+     "homes": 1060,
+     "vy": 2024
+    },
+    {
+     "name": "Orange",
+     "file": "orange.json",
+     "homes": 2134,
+     "vy": 2026
+    },
+    {
+     "name": "Rowe",
+     "file": "rowe.json",
+     "homes": 191,
+     "vy": 2025
+    },
+    {
+     "name": "Shelburne",
+     "file": "shelburne.json",
+     "homes": 500,
+     "vy": 2025
+    },
+    {
+     "name": "Shutesbury",
+     "file": "shutesbury.json",
+     "homes": 734,
+     "vy": 2025
+    },
+    {
+     "name": "Sunderland",
+     "file": "sunderland.json",
+     "homes": 817,
+     "vy": 2025
+    },
+    {
+     "name": "Wendell",
+     "file": "wendell.json",
+     "homes": 328,
+     "vy": 2026
+    },
+    {
+     "name": "Whately",
+     "file": "whately.json",
+     "homes": 539,
+     "vy": 2025
+    }
+   ],
+   "homes": 20825,
+   "with_size": 0.956,
+   "with_sale": 0.585,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Ashfield"
+   ]
   },
   {
    "name": "Franklin",
@@ -11610,164 +11791,6 @@
    "source": "Franklin County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
-   "name": "Franklin",
-   "slug": "franklin-ma",
-   "state": "MA",
-   "cities": [
-    {
-     "name": "Bernardston",
-     "file": "bernardston.json",
-     "homes": 722,
-     "vy": 2025
-    },
-    {
-     "name": "Buckland",
-     "file": "buckland.json",
-     "homes": 563,
-     "vy": 2025
-    },
-    {
-     "name": "Charlemont",
-     "file": "charlemont.json",
-     "homes": 389,
-     "vy": 2025
-    },
-    {
-     "name": "Colrain",
-     "file": "colrain.json",
-     "homes": 557,
-     "vy": 2025
-    },
-    {
-     "name": "Conway",
-     "file": "conway.json",
-     "homes": 571,
-     "vy": 2025
-    },
-    {
-     "name": "Deerfield",
-     "file": "deerfield.json",
-     "homes": 1611,
-     "vy": 2025
-    },
-    {
-     "name": "Erving",
-     "file": "erving.json",
-     "homes": 529,
-     "vy": 2025
-    },
-    {
-     "name": "Gill",
-     "file": "gill.json",
-     "homes": 467,
-     "vy": 2025
-    },
-    {
-     "name": "Greenfield",
-     "file": "greenfield.json",
-     "homes": 4253,
-     "vy": 2026
-    },
-    {
-     "name": "Hawley",
-     "file": "hawley.json",
-     "homes": 139,
-     "vy": 2025
-    },
-    {
-     "name": "Heath",
-     "file": "heath.json",
-     "homes": 315,
-     "vy": 2025
-    },
-    {
-     "name": "Leverett",
-     "file": "leverett.json",
-     "homes": 616,
-     "vy": 2025
-    },
-    {
-     "name": "Leyden",
-     "file": "leyden.json",
-     "homes": 251,
-     "vy": 2024
-    },
-    {
-     "name": "Monroe",
-     "file": "monroe.json",
-     "homes": 61,
-     "vy": 2024
-    },
-    {
-     "name": "Montague",
-     "file": "montague.json",
-     "homes": 2144,
-     "vy": 2025
-    },
-    {
-     "name": "New Salem",
-     "file": "new-salem.json",
-     "homes": 414,
-     "vy": 2026
-    },
-    {
-     "name": "Northfield",
-     "file": "northfield.json",
-     "homes": 1060,
-     "vy": 2024
-    },
-    {
-     "name": "Orange",
-     "file": "orange.json",
-     "homes": 2134,
-     "vy": 2026
-    },
-    {
-     "name": "Rowe",
-     "file": "rowe.json",
-     "homes": 191,
-     "vy": 2025
-    },
-    {
-     "name": "Shelburne",
-     "file": "shelburne.json",
-     "homes": 500,
-     "vy": 2025
-    },
-    {
-     "name": "Shutesbury",
-     "file": "shutesbury.json",
-     "homes": 734,
-     "vy": 2025
-    },
-    {
-     "name": "Sunderland",
-     "file": "sunderland.json",
-     "homes": 817,
-     "vy": 2025
-    },
-    {
-     "name": "Wendell",
-     "file": "wendell.json",
-     "homes": 328,
-     "vy": 2026
-    },
-    {
-     "name": "Whately",
-     "file": "whately.json",
-     "homes": 539,
-     "vy": 2025
-    }
-   ],
-   "homes": 20825,
-   "with_size": 0.956,
-   "with_sale": 0.585,
-   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
-   "except": [
-    "Ashfield"
-   ]
-  },
-  {
    "name": "Fulton",
    "slug": "fulton-oh",
    "state": "OH",
@@ -12202,7 +12225,7 @@
    ],
    "homes": 15205,
    "with_size": 0.999,
-   "with_sale": 0.47,
+   "with_sale": 0.469,
    "source": "Goodhue County"
   },
   {
@@ -12342,7 +12365,7 @@
     {
      "name": "Beavercreek",
      "file": "beavercreek.json",
-     "homes": 13
+     "homes": 14
     },
     {
      "name": "Bellbrook",
@@ -12589,35 +12612,6 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Gulf County Property Appraiser, via the Florida Department of Revenue's tax roll file"
-  },
-  {
-   "name": "Hamilton",
-   "slug": "hamilton-fl",
-   "state": "FL",
-   "cities": [
-    {
-     "name": "Jasper",
-     "file": "jasper.json",
-     "homes": 771
-    },
-    {
-     "name": "Jennings",
-     "file": "jennings.json",
-     "homes": 478
-    },
-    {
-     "name": "White Springs",
-     "file": "white-springs.json",
-     "homes": 219
-    }
-   ],
-   "homes": 1982,
-   "with_size": 0.741,
-   "with_sale": 0.052,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "Hamilton County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Hamilton",
@@ -13160,6 +13154,35 @@
    "with_sale": 0.666,
    "source": "Hamilton County Auditor",
    "size_note": "Hamilton County's public file can show last year's value until the county posts its 2026 update (expected in December). Check the number against your Value Change Notice."
+  },
+  {
+   "name": "Hamilton",
+   "slug": "hamilton-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Jasper",
+     "file": "jasper.json",
+     "homes": 771
+    },
+    {
+     "name": "Jennings",
+     "file": "jennings.json",
+     "homes": 478
+    },
+    {
+     "name": "White Springs",
+     "file": "white-springs.json",
+     "homes": 219
+    }
+   ],
+   "homes": 1982,
+   "with_size": 0.741,
+   "with_sale": 0.052,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Hamilton County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Hampden",
@@ -14761,7 +14784,7 @@
     {
      "name": "Mills River",
      "file": "mills-river.json",
-     "homes": 2984
+     "homes": 2982
     },
     {
      "name": "Penrose",
@@ -14779,7 +14802,7 @@
      "homes": 1294
     }
    ],
-   "homes": 41591,
+   "homes": 41589,
    "with_size": 1.0,
    "with_sale": 0.531,
    "value_year": 2026,
@@ -15312,6 +15335,181 @@
   },
   {
    "name": "Holmes",
+   "slug": "holmes-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Baltic",
+     "file": "baltic.json",
+     "homes": 241
+    },
+    {
+     "name": "Berlin Township",
+     "file": "berlin-township.json",
+     "homes": 111
+    },
+    {
+     "name": "Big Prairie",
+     "file": "big-prairie.json",
+     "homes": 426
+    },
+    {
+     "name": "Brinkhaven",
+     "file": "brinkhaven.json",
+     "homes": 40
+    },
+    {
+     "name": "Clark Township",
+     "file": "clark-township.json",
+     "homes": 8
+    },
+    {
+     "name": "Coshocton",
+     "file": "coshocton.json",
+     "homes": 3
+    },
+    {
+     "name": "Dundee",
+     "file": "dundee.json",
+     "homes": 457
+    },
+    {
+     "name": "Fredericksburg",
+     "file": "fredericksburg.json",
+     "homes": 326
+    },
+    {
+     "name": "Glenmont",
+     "file": "glenmont.json",
+     "homes": 169
+    },
+    {
+     "name": "Hardy Township",
+     "file": "hardy-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Holmesville",
+     "file": "holmesville.json",
+     "homes": 428
+    },
+    {
+     "name": "Killbuck",
+     "file": "killbuck.json",
+     "homes": 469
+    },
+    {
+     "name": "Killbuck Township",
+     "file": "killbuck-township.json",
+     "homes": 4
+    },
+    {
+     "name": "Knox Township",
+     "file": "knox-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Lakeville",
+     "file": "lakeville.json",
+     "homes": 239
+    },
+    {
+     "name": "Loudonville",
+     "file": "loudonville.json",
+     "homes": 121
+    },
+    {
+     "name": "Mechanic Township",
+     "file": "mechanic-township.json",
+     "homes": 51
+    },
+    {
+     "name": "Millersburg",
+     "file": "millersburg.json",
+     "homes": 3947
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 5
+    },
+    {
+     "name": "Nashville",
+     "file": "nashville.json",
+     "homes": 21
+    },
+    {
+     "name": "Paint Township",
+     "file": "paint-township.json",
+     "homes": 21
+    },
+    {
+     "name": "Prairie Township",
+     "file": "prairie-township.json",
+     "homes": 7
+    },
+    {
+     "name": "Richland Township",
+     "file": "richland-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Ripley Township",
+     "file": "ripley-township.json",
+     "homes": 13
+    },
+    {
+     "name": "Salt Creek Township",
+     "file": "salt-creek-township.json",
+     "homes": 9
+    },
+    {
+     "name": "Shreve",
+     "file": "shreve.json",
+     "homes": 175
+    },
+    {
+     "name": "Sugarcreek",
+     "file": "sugarcreek.json",
+     "homes": 467
+    },
+    {
+     "name": "Walnut Creek",
+     "file": "walnut-creek.json",
+     "homes": 3
+    },
+    {
+     "name": "Walnut Creek Township",
+     "file": "walnut-creek-township.json",
+     "homes": 45
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 6
+    },
+    {
+     "name": "Wilmot",
+     "file": "wilmot.json",
+     "homes": 56
+    },
+    {
+     "name": "Winesburg",
+     "file": "winesburg.json",
+     "homes": 1
+    }
+   ],
+   "homes": 7872,
+   "with_size": 1.0,
+   "with_sale": 0.374,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "carried_into": 2026,
+   "source": "Holmes County Auditor"
+  },
+  {
+   "name": "Holmes",
    "slug": "holmes-fl",
    "state": "FL",
    "cities": [
@@ -15398,181 +15596,6 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Holmes County Property Appraiser, via the Florida Department of Revenue's tax roll file"
-  },
-  {
-   "name": "Holmes",
-   "slug": "holmes-oh",
-   "state": "OH",
-   "cities": [
-    {
-     "name": "Baltic",
-     "file": "baltic.json",
-     "homes": 241
-    },
-    {
-     "name": "Berlin Township",
-     "file": "berlin-township.json",
-     "homes": 111
-    },
-    {
-     "name": "Big Prairie",
-     "file": "big-prairie.json",
-     "homes": 426
-    },
-    {
-     "name": "Brinkhaven",
-     "file": "brinkhaven.json",
-     "homes": 40
-    },
-    {
-     "name": "Clark Township",
-     "file": "clark-township.json",
-     "homes": 8
-    },
-    {
-     "name": "Coshocton",
-     "file": "coshocton.json",
-     "homes": 3
-    },
-    {
-     "name": "Dundee",
-     "file": "dundee.json",
-     "homes": 457
-    },
-    {
-     "name": "Fredericksburg",
-     "file": "fredericksburg.json",
-     "homes": 327
-    },
-    {
-     "name": "Glenmont",
-     "file": "glenmont.json",
-     "homes": 169
-    },
-    {
-     "name": "Hardy Township",
-     "file": "hardy-township.json",
-     "homes": 1
-    },
-    {
-     "name": "Holmesville",
-     "file": "holmesville.json",
-     "homes": 428
-    },
-    {
-     "name": "Killbuck",
-     "file": "killbuck.json",
-     "homes": 468
-    },
-    {
-     "name": "Killbuck Township",
-     "file": "killbuck-township.json",
-     "homes": 5
-    },
-    {
-     "name": "Knox Township",
-     "file": "knox-township.json",
-     "homes": 1
-    },
-    {
-     "name": "Lakeville",
-     "file": "lakeville.json",
-     "homes": 239
-    },
-    {
-     "name": "Loudonville",
-     "file": "loudonville.json",
-     "homes": 121
-    },
-    {
-     "name": "Mechanic Township",
-     "file": "mechanic-township.json",
-     "homes": 51
-    },
-    {
-     "name": "Millersburg",
-     "file": "millersburg.json",
-     "homes": 3947
-    },
-    {
-     "name": "Monroe Township",
-     "file": "monroe-township.json",
-     "homes": 5
-    },
-    {
-     "name": "Nashville",
-     "file": "nashville.json",
-     "homes": 21
-    },
-    {
-     "name": "Paint Township",
-     "file": "paint-township.json",
-     "homes": 21
-    },
-    {
-     "name": "Prairie Township",
-     "file": "prairie-township.json",
-     "homes": 7
-    },
-    {
-     "name": "Richland Township",
-     "file": "richland-township.json",
-     "homes": 1
-    },
-    {
-     "name": "Ripley Township",
-     "file": "ripley-township.json",
-     "homes": 13
-    },
-    {
-     "name": "Salt Creek Township",
-     "file": "salt-creek-township.json",
-     "homes": 10
-    },
-    {
-     "name": "Shreve",
-     "file": "shreve.json",
-     "homes": 175
-    },
-    {
-     "name": "Sugarcreek",
-     "file": "sugarcreek.json",
-     "homes": 467
-    },
-    {
-     "name": "Walnut Creek",
-     "file": "walnut-creek.json",
-     "homes": 3
-    },
-    {
-     "name": "Walnut Creek Township",
-     "file": "walnut-creek-township.json",
-     "homes": 45
-    },
-    {
-     "name": "Washington Township",
-     "file": "washington-township.json",
-     "homes": 6
-    },
-    {
-     "name": "Wilmot",
-     "file": "wilmot.json",
-     "homes": 56
-    },
-    {
-     "name": "Winesburg",
-     "file": "winesburg.json",
-     "homes": 1
-    }
-   ],
-   "homes": 7874,
-   "with_size": 1.0,
-   "with_sale": 0.374,
-   "value_year": 2025,
-   "pay_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "source": "Holmes County Auditor",
-   "carried_into": 2026
   },
   {
    "name": "Indian River",
@@ -17238,7 +17261,7 @@
     {
      "name": "Heath",
      "file": "heath.json",
-     "homes": 3193
+     "homes": 3194
     },
     {
      "name": "Hebron",
@@ -17278,7 +17301,7 @@
     {
      "name": "Mt Perry",
      "file": "mt-perry.json",
-     "homes": 35
+     "homes": 36
     },
     {
      "name": "Mt Vernon",
@@ -17298,7 +17321,7 @@
     {
      "name": "Newark",
      "file": "newark.json",
-     "homes": 21208
+     "homes": 21207
     },
     {
      "name": "Pataskala",
@@ -17336,7 +17359,7 @@
      "homes": 1134
     }
    ],
-   "homes": 56433,
+   "homes": 56434,
    "with_size": 1.0,
    "with_sale": 0.468,
    "source": "Licking County Auditor"
@@ -17549,7 +17572,7 @@
     {
      "name": "Grafton",
      "file": "grafton.json",
-     "homes": 4505
+     "homes": 4504
     },
     {
      "name": "Kipton",
@@ -17624,7 +17647,7 @@
     {
      "name": "Vermilion",
      "file": "vermilion.json",
-     "homes": 2750
+     "homes": 2749
     },
     {
      "name": "Wakeman",
@@ -17637,7 +17660,7 @@
      "homes": 3412
     }
    ],
-   "homes": 106605,
+   "homes": 106603,
    "with_size": 1.0,
    "with_sale": 0.461,
    "value_year": 2025,
@@ -17645,45 +17668,6 @@
    "pay_year": 2026,
    "carried_into": 2026,
    "source": "Lorain County Auditor"
-  },
-  {
-   "name": "Madison",
-   "slug": "madison-fl",
-   "state": "FL",
-   "cities": [
-    {
-     "name": "Greenville",
-     "file": "greenville.json",
-     "homes": 501
-    },
-    {
-     "name": "Lamont",
-     "file": "lamont.json",
-     "homes": 33
-    },
-    {
-     "name": "Lee",
-     "file": "lee.json",
-     "homes": 371
-    },
-    {
-     "name": "Madison",
-     "file": "madison.json",
-     "homes": 2072
-    },
-    {
-     "name": "Pinetta",
-     "file": "pinetta.json",
-     "homes": 269
-    }
-   ],
-   "homes": 3258,
-   "with_size": 0.996,
-   "with_sale": 0.039,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "Madison County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Madison",
@@ -17835,6 +17819,45 @@
    "with_size": 1.0,
    "with_sale": 0.625,
    "source": "Madison County Auditor"
+  },
+  {
+   "name": "Madison",
+   "slug": "madison-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Greenville",
+     "file": "greenville.json",
+     "homes": 501
+    },
+    {
+     "name": "Lamont",
+     "file": "lamont.json",
+     "homes": 33
+    },
+    {
+     "name": "Lee",
+     "file": "lee.json",
+     "homes": 371
+    },
+    {
+     "name": "Madison",
+     "file": "madison.json",
+     "homes": 2072
+    },
+    {
+     "name": "Pinetta",
+     "file": "pinetta.json",
+     "homes": 269
+    }
+   ],
+   "homes": 3258,
+   "with_size": 0.996,
+   "with_sale": 0.039,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Madison County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Manatee",
@@ -18271,7 +18294,7 @@
     {
      "name": "Charlotte",
      "file": "charlotte.json",
-     "homes": 25250
+     "homes": 25253
     },
     {
      "name": "Charlotte (28078)",
@@ -18281,12 +18304,12 @@
     {
      "name": "Charlotte (28104)",
      "file": "charlotte-28104.json",
-     "homes": 71
+     "homes": 61
     },
     {
      "name": "Charlotte (28105)",
      "file": "charlotte-28105.json",
-     "homes": 3859
+     "homes": 4010
     },
     {
      "name": "Charlotte (28134)",
@@ -18311,7 +18334,7 @@
     {
      "name": "Charlotte (28205)",
      "file": "charlotte-28205.json",
-     "homes": 13144
+     "homes": 13065
     },
     {
      "name": "Charlotte (28206)",
@@ -18341,17 +18364,17 @@
     {
      "name": "Charlotte (28211)",
      "file": "charlotte-28211.json",
-     "homes": 8290
+     "homes": 8253
     },
     {
      "name": "Charlotte (28212)",
      "file": "charlotte-28212.json",
-     "homes": 6958
+     "homes": 7118
     },
     {
      "name": "Charlotte (28213)",
      "file": "charlotte-28213.json",
-     "homes": 10607
+     "homes": 10444
     },
     {
      "name": "Charlotte (28214)",
@@ -18361,27 +18384,27 @@
     {
      "name": "Charlotte (28215)",
      "file": "charlotte-28215.json",
-     "homes": 19535
+     "homes": 19716
     },
     {
      "name": "Charlotte (28216)",
      "file": "charlotte-28216.json",
-     "homes": 17546
+     "homes": 17547
     },
     {
      "name": "Charlotte (28217)",
      "file": "charlotte-28217.json",
-     "homes": 6309
+     "homes": 6307
     },
     {
      "name": "Charlotte (28226)",
      "file": "charlotte-28226.json",
-     "homes": 12141
+     "homes": 12140
     },
     {
      "name": "Charlotte (28227)",
      "file": "charlotte-28227.json",
-     "homes": 9052
+     "homes": 9063
     },
     {
      "name": "Charlotte (28262)",
@@ -18391,17 +18414,17 @@
     {
      "name": "Charlotte (28269)",
      "file": "charlotte-28269.json",
-     "homes": 24464
+     "homes": 24465
     },
     {
      "name": "Charlotte (28270)",
      "file": "charlotte-28270.json",
-     "homes": 10549
+     "homes": 10364
     },
     {
      "name": "Charlotte (28273)",
      "file": "charlotte-28273.json",
-     "homes": 11434
+     "homes": 11412
     },
     {
      "name": "Charlotte (28277)",
@@ -18411,27 +18434,27 @@
     {
      "name": "Charlotte (28278)",
      "file": "charlotte-28278.json",
-     "homes": 12940
+     "homes": 12967
     },
     {
      "name": "Cornelius",
      "file": "cornelius.json",
-     "homes": 11886
+     "homes": 11887
     },
     {
      "name": "Davidson",
      "file": "davidson.json",
-     "homes": 5703
+     "homes": 5706
     },
     {
      "name": "Huntersville",
      "file": "huntersville.json",
-     "homes": 22093
+     "homes": 22100
     },
     {
      "name": "Matthews",
      "file": "matthews.json",
-     "homes": 9357
+     "homes": 9327
     },
     {
      "name": "Midland",
@@ -18441,7 +18464,7 @@
     {
      "name": "Mint Hill",
      "file": "mint-hill.json",
-     "homes": 10319
+     "homes": 10321
     },
     {
      "name": "Pineville",
@@ -18454,7 +18477,7 @@
      "homes": 102
     }
    ],
-   "homes": 338197,
+   "homes": 338216,
    "with_size": 1.0,
    "with_sale": 0.647,
    "value_year": 2026,
@@ -20187,6 +20210,11 @@
      "homes": 111
     },
     {
+     "name": "Wayne Township",
+     "file": "wayne-township.json",
+     "homes": 1
+    },
+    {
      "name": "White Cottage",
      "file": "white-cottage.json",
      "homes": 30
@@ -20194,12 +20222,12 @@
     {
      "name": "Zanesville",
      "file": "zanesville.json",
-     "homes": 16827
+     "homes": 16828
     }
    ],
-   "homes": 24661,
+   "homes": 24663,
    "with_size": 1.0,
-   "with_sale": 0.446,
+   "with_sale": 0.445,
    "value_year": 2025,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -20723,12 +20751,12 @@
     {
      "name": "Hubert",
      "file": "hubert.json",
-     "homes": 6959
+     "homes": 6971
     },
     {
      "name": "Jacksonville",
      "file": "jacksonville.json",
-     "homes": 33344
+     "homes": 33348
     },
     {
      "name": "Maple Hill",
@@ -20758,7 +20786,7 @@
     {
      "name": "Richlands",
      "file": "richlands.json",
-     "homes": 7013
+     "homes": 7014
     },
     {
      "name": "Sneads Ferry",
@@ -20778,10 +20806,10 @@
     {
      "name": "Swansboro",
      "file": "swansboro.json",
-     "homes": 2915
+     "homes": 2917
     }
    ],
-   "homes": 69186,
+   "homes": 69205,
    "with_size": 1.0,
    "with_sale": 0.654,
    "value_year": 2026,
@@ -21292,10 +21320,10 @@
    "with_size": 0.999,
    "with_sale": 0.405,
    "value_year": 2025,
-   "pay_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "source": "Ottawa County Auditor",
-   "carried_into": 2026
+   "pay_year": 2026,
+   "carried_into": 2026,
+   "source": "Ottawa County Auditor"
   },
   {
    "name": "Palm Beach",
@@ -22712,7 +22740,7 @@
     {
      "name": "North Oaks",
      "file": "north-oaks.json",
-     "homes": 1965
+     "homes": 1966
     },
     {
      "name": "North Saint Paul",
@@ -22732,12 +22760,12 @@
     {
      "name": "Saint Paul",
      "file": "saint-paul.json",
-     "homes": 71214
+     "homes": 71216
     },
     {
      "name": "Shoreview",
      "file": "shoreview.json",
-     "homes": 9714
+     "homes": 9713
     },
     {
      "name": "Spring Lake Park",
@@ -22760,7 +22788,7 @@
      "homes": 4452
     }
    ],
-   "homes": 145389,
+   "homes": 145391,
    "with_size": 1.0,
    "with_sale": 0.774,
    "value_year": 2026,
@@ -23661,8 +23689,8 @@
    "with_size": 0.999,
    "with_sale": 0.417,
    "value_year": 2025,
-   "pay_year": 2026,
    "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
    "source": "Seneca County Auditor"
   },
   {
@@ -23825,8 +23853,8 @@
    "with_size": 1.0,
    "with_sale": 0.514,
    "value_year": 2025,
-   "pay_year": 2026,
    "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
    "source": "Shelby County Auditor"
   },
   {
@@ -24587,7 +24615,7 @@
     {
      "name": "Cold Spring",
      "file": "cold-spring.json",
-     "homes": 1526
+     "homes": 1525
     },
     {
      "name": "Collegeville Twp",
@@ -24922,7 +24950,7 @@
     {
      "name": "Medford City",
      "file": "medford-city.json",
-     "homes": 398
+     "homes": 399
     },
     {
      "name": "Medford Township",
@@ -24942,7 +24970,7 @@
     {
      "name": "Owatonna City",
      "file": "owatonna-city.json",
-     "homes": 7248
+     "homes": 7249
     },
     {
      "name": "Owatonna Township",
@@ -26804,40 +26832,6 @@
   },
   {
    "name": "Union",
-   "slug": "union-fl",
-   "state": "FL",
-   "cities": [
-    {
-     "name": "Lake Butler",
-     "file": "lake-butler.json",
-     "homes": 1162
-    },
-    {
-     "name": "Lawtey",
-     "file": "lawtey.json",
-     "homes": 9
-    },
-    {
-     "name": "Raiford",
-     "file": "raiford.json",
-     "homes": 123
-    },
-    {
-     "name": "Worthington Springs",
-     "file": "worthington-springs.json",
-     "homes": 6
-    }
-   ],
-   "homes": 1303,
-   "with_size": 0.998,
-   "with_sale": 0.033,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "Union County Property Appraiser, via the Florida Department of Revenue's tax roll file"
-  },
-  {
-   "name": "Union",
    "slug": "union-oh",
    "state": "OH",
    "cities": [
@@ -26949,6 +26943,40 @@
    "year_basis": "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year 2026 values were set.",
    "pay_year": 2027,
    "source": "Union County Auditor"
+  },
+  {
+   "name": "Union",
+   "slug": "union-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Lake Butler",
+     "file": "lake-butler.json",
+     "homes": 1162
+    },
+    {
+     "name": "Lawtey",
+     "file": "lawtey.json",
+     "homes": 9
+    },
+    {
+     "name": "Raiford",
+     "file": "raiford.json",
+     "homes": 123
+    },
+    {
+     "name": "Worthington Springs",
+     "file": "worthington-springs.json",
+     "homes": 6
+    }
+   ],
+   "homes": 1303,
+   "with_size": 0.998,
+   "with_sale": 0.033,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Union County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Volusia",
@@ -27592,70 +27620,6 @@
   },
   {
    "name": "Washington",
-   "slug": "washington-fl",
-   "state": "FL",
-   "cities": [
-    {
-     "name": "Alford",
-     "file": "alford.json",
-     "homes": 12
-    },
-    {
-     "name": "Bonifay",
-     "file": "bonifay.json",
-     "homes": 119
-    },
-    {
-     "name": "Caryville",
-     "file": "caryville.json",
-     "homes": 166
-    },
-    {
-     "name": "Chipley",
-     "file": "chipley.json",
-     "homes": 4199
-    },
-    {
-     "name": "Cottondale",
-     "file": "cottondale.json",
-     "homes": 81
-    },
-    {
-     "name": "Ebro",
-     "file": "ebro.json",
-     "homes": 66
-    },
-    {
-     "name": "Fountain",
-     "file": "fountain.json",
-     "homes": 16
-    },
-    {
-     "name": "Vernon",
-     "file": "vernon.json",
-     "homes": 592
-    },
-    {
-     "name": "Wausau",
-     "file": "wausau.json",
-     "homes": 68
-    },
-    {
-     "name": "Youngstown",
-     "file": "youngstown.json",
-     "homes": 28
-    }
-   ],
-   "homes": 5353,
-   "with_size": 0.999,
-   "with_sale": 0.083,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "Washington County Property Appraiser, via the Florida Department of Revenue's tax roll file"
-  },
-  {
-   "name": "Washington",
    "slug": "washington",
    "state": "MN",
    "cities": [
@@ -27827,6 +27791,70 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2027,
    "source": "Washington County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "Washington",
+   "slug": "washington-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Alford",
+     "file": "alford.json",
+     "homes": 12
+    },
+    {
+     "name": "Bonifay",
+     "file": "bonifay.json",
+     "homes": 119
+    },
+    {
+     "name": "Caryville",
+     "file": "caryville.json",
+     "homes": 166
+    },
+    {
+     "name": "Chipley",
+     "file": "chipley.json",
+     "homes": 4199
+    },
+    {
+     "name": "Cottondale",
+     "file": "cottondale.json",
+     "homes": 81
+    },
+    {
+     "name": "Ebro",
+     "file": "ebro.json",
+     "homes": 66
+    },
+    {
+     "name": "Fountain",
+     "file": "fountain.json",
+     "homes": 16
+    },
+    {
+     "name": "Vernon",
+     "file": "vernon.json",
+     "homes": 592
+    },
+    {
+     "name": "Wausau",
+     "file": "wausau.json",
+     "homes": 68
+    },
+    {
+     "name": "Youngstown",
+     "file": "youngstown.json",
+     "homes": 28
+    }
+   ],
+   "homes": 5353,
+   "with_size": 0.999,
+   "with_sale": 0.083,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Washington County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Wayne",
@@ -28885,6 +28913,90 @@
  ],
  "skipped": [
   {
+   "name": "Aitkin",
+   "slug": "aitkin",
+   "homes": 14263,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Benton",
+   "slug": "benton",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Big Stone",
+   "slug": "big-stone",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Carlton",
+   "slug": "carlton",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Cass",
+   "slug": "cass",
+   "homes": 24651,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Chippewa",
+   "slug": "chippewa",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Chisago",
+   "slug": "chisago",
+   "homes": 19860,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Clearwater",
+   "slug": "clearwater",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Cook",
+   "slug": "cook",
+   "homes": 5002,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Crow Wing",
+   "slug": "crow-wing",
+   "homes": 14055,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Dodge",
+   "slug": "dodge",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
+   "name": "Douglas",
+   "slug": "douglas",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
    "name": "Durham",
    "slug": "durham-nc",
    "homes": 97198,
@@ -28892,277 +29004,239 @@
    "with_sale": 0.422
   },
   {
-   "name": "Crow Wing",
-   "homes": 14055,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Otter Tail",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Sherburne",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Aitkin",
-   "homes": 14263,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Benton",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Big Stone",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Carlton",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Cass",
-   "homes": 24651,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Chippewa",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Chisago",
-   "homes": 19860,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Clearwater",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Cook",
-   "homes": 5002,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Dodge",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Douglas",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
    "name": "Fillmore",
+   "slug": "fillmore",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Grant",
+   "slug": "grant",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Houston",
+   "slug": "houston",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Itasca",
-   "homes": 0,
+   "slug": "itasca",
+   "homes": 8232,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Jackson",
-   "homes": 0,
+   "slug": "jackson",
+   "homes": 1272,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Koochiching",
+   "slug": "koochiching",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Lac Qui Parle",
+   "slug": "lac-qui-parle",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Lake Of The Woods",
+   "slug": "lake-of-the-woods",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Lake",
+   "slug": "lake",
    "homes": 7589,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Lyon",
+   "slug": "lyon",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Marshall",
+   "slug": "marshall",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Mcleod",
+   "slug": "mcleod",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Mille Lacs",
+   "slug": "mille-lacs",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Morrison",
+   "slug": "morrison",
    "homes": 10095,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Mower",
+   "slug": "mower",
    "homes": 13297,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Murray",
+   "slug": "murray",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Norman",
+   "slug": "norman",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Olmsted",
+   "slug": "olmsted",
    "homes": 49870,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
+   "name": "Otter Tail",
+   "slug": "otter-tail",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
    "name": "Pennington",
+   "slug": "pennington",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Pipestone",
-   "homes": 3071,
+   "slug": "pipestone",
+   "homes": 3081,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Polk",
+   "slug": "polk",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Pope",
+   "slug": "pope",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Red Lake",
+   "slug": "red-lake",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Renville",
+   "slug": "renville",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Rice",
+   "slug": "rice",
    "homes": 18872,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
+   "name": "Sherburne",
+   "slug": "sherburne",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
+  {
    "name": "Stevens",
+   "slug": "stevens",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Traverse",
+   "slug": "traverse",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Waseca",
+   "slug": "waseca",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Wilkin",
+   "slug": "wilkin",
    "homes": 1527,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Winona",
+   "slug": "winona",
    "homes": 14252,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Wright",
-   "homes": 53993,
+   "slug": "wright",
+   "homes": 54030,
    "with_size": 0.0,
    "with_sale": 0.0
   },
   {
    "name": "Yellow Medicine",
+   "slug": "yellow-medicine",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
