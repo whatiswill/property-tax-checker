@@ -597,3 +597,12 @@ def test_connecticut_marks_towns_whose_new_values_are_not_in_the_file(tmp_path, 
     towns = {c["name"]: c for c in county["cities"]}
     assert towns["Hartford"]["vy"] == 2021 and towns["Hartford"]["rv"] == 2026
     assert towns["Stamford"]["vy"] == 2022 and "rv" not in towns["Stamford"]
+
+
+def test_drop_copies_keeps_one_per_parcel():
+    import build_data
+    h = {"pin": "1", "addr": "1 MAIN ST", "sqft": 1500, "year": 1990, "emv": 200000, "price": 0, "sale": ""}
+    sold = dict(h, price=210000, sale="2025-05-01")
+    other = dict(h, pin="2")
+    out = build_data.drop_copies([h, sold, dict(h), other])
+    assert len(out) == 2 and any(x["price"] == 210000 for x in out)

@@ -3476,12 +3476,14 @@ def fetch_bedford_va(out: Path) -> int:
             continue
         count[pin] += 1
         dwell[pin] = r
-    rows = []
+    rows, done = [], set()
     for r in table_rows(BEDFORD_VA + "0", ["RPC", "Sale1D", "Sale1Amt"], page=1000, geom=True):
         pin = str(r.get("RPC") or "").strip()
         m, d = master.get(pin), dwell.get(pin)
-        if not m or not d or count[pin] != 1 or not r.get("_pt"):
+        # The parcel map draws some parcels as several shapes: keep one record per parcel.
+        if not m or not d or count[pin] != 1 or not r.get("_pt") or pin in done:
             continue
+        done.add(pin)
         use = str(d.get("UseDesc") or "").strip().lower()
         kind = "single family" if use.startswith("single") else "condo" if ("town" in use or "condo" in use) else None
         addr = re.match(r"^(\d+)[A-Z]?\s+(.+)$", " ".join(str(m.get("PropertyStreet") or "").upper().split()))
