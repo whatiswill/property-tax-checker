@@ -1,4 +1,6 @@
-https://gisshare.norfolk.gov/pubserver/rest/services/OpenData/Property_Information_Group_OpenData/MapServer/1
-https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/layers?f=json
-https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/17
-https://maps.nnva.gov/gis/rest/services/Operational/Parcel/MapServer/0
+https://maps.nnva.gov/gis/rest/services/Operational/Parcel/MapServer/0/query?where=RESFLRAREA%3E0&groupByFieldsForStatistics=USEDSCRP&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://maps.nnva.gov/gis/rest/services/Operational/Parcel/MapServer/0/query?where=RESFLRAREA%3E0&outFields=PARCELID,SITEADDRESS,USEDSCRP,CLASSDSCRP,RESFLRAREA,RESYRBLT,CNTLNDVAL,CNTIMPVAL,PRVLNDVAL,PRVIMPVAL,LIVUNIT,LATITUDE,LONGITUDE,LASTSALEDATE,LASTSALEPRICE&returnGeometry=false&resultRecordCount=4&f=json
+https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/1
+https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/3
+https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/8
+https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/17/query?where=1%3D1&outFields=*&resultRecordCount=2&f=json
