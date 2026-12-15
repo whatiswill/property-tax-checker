@@ -1,14 +1,29 @@
 
-===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcels/FeatureServer/12
- name: Parcels | max rows per page: 2000
-  fields: OBJECTID | MAPNO | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | GlobalID | ParcelType | Shape__Area | Shape__Length
- rows: 37742
-  columns: OBJECTID | MAPNO | INS | DC | BLK | LOT | SUBLOT | ACCOUNT | GlobalID | ParcelType | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1372592, "MAPNO": "21", "INS": "B", "DC": "6", "BLK": null, "LOT": "13", "SUBLOT": "(hidden)", "ACCOUNT": " 21B  6     13", "GlobalID": "764a90c1-abd5-4592-a4e2-56d6b713f812", "ParcelType": "101", "Shape__Area": 35784.2578125, "Shape__Length": 758.0702019073547}
-  row: {"OBJECTID": 1372593, "MAPNO": "17", "INS": null, "DC": "A", "BLK": null, "LOT": "60", "SUBLOT": "(hidden)", "ACCOUNT": " 17   A     60", "GlobalID": "028e74ba-8813-478e-bc4b-784c8826863f", "ParcelType": "101", "Shape__Area": 2171077.76171875, "Shape__Length": 7767.235542936679}
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Chesapeake%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+  Recreation Map 2023 | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/Recreation_Map_2023/FeatureServer | rboyd1@pwcgov.org
+  PWC Shopping Centers_WFL1 | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/PWC_Shopping_Centers_WFL1/FeatureServer | MDascenzo@pwcgov.org_PWCGOV
 
-===== https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Norfolk%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Newport%20News%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Hampton%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Suffolk%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Alexandria%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+  Data Centers | Feature Service | https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/Data_Centers/FeatureServer | jkaneff_NVRC
+  data_centers_nova_snapshot_apr2026 | Feature Service | https://services4.arcgis.com/qyXbcmIW5f9UB6HS/arcgis/rest/services/data_centers_nova_snapshot_apr2026/FeatureServer | 1067545_JCH_JCHSci
+
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Lynchburg%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+  Revitalization Zone | Feature Service | https://mapviewer.lynchburgva.gov/arcgis/rest/services/OpenData/ODPDynamic/MapServer/19 | LynchburgGIS
+
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Roanoke%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+  CountyBoundaryStudy | Feature Service | https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/CountyBoundaryStudy/FeatureServer | FC.GIS
+
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Portsmouth%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Harrisonburg%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+
+===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=Charlottesville%20Virginia%20real%20estate%20assessment%20type%3A%22Feature%20Service%22
+  studioooo_WFL1 | Feature Service | https://services3.arcgis.com/Ue34o2qxc9h430hV/arcgis/rest/services/studioooo_WFL1/FeatureServer | lcreigh2_urochester
