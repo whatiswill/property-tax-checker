@@ -137,8 +137,8 @@ function page(p) {
 <h1>${share}% of recent ${esc(p.name)} home sales came in $10,000+ below the ${valueWord}</h1>
 <p>That is ${oneIn(share)} homes sold since January 2025. If yours looks high too, you can ask for a review yourself, for free.</p>
 <div class="stats">
-<div class="stat"><b>${share}%</b><span>of ${num(p.n)} homes sold since Jan 2025 went for at least $10,000 less than the ${valueWord} on record</span></div>
-<div class="stat"><b>${above}%</b><span>of ${num(p.tested)} homes we sampled (${num(p.over)} homes) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more</span></div>
+<div class="stat"><b>${share}%</b><span>of ${num(p.n)} homes whose last recorded sale was since Jan 2025 sold for at least $10,000 less than the ${valueWord} on record</span></div>
+<div class="stat"><b>${above}%</b><span>of ${num(p.tested)} homes we sampled (${num(p.over)} homes) are valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, and $10,000 or more above the typical one</span></div>
 </div>
 <a class="btn" href="${p.check}">Check your address free</a>
 </div></div>
@@ -146,8 +146,8 @@ function page(p) {
 <section><h2>The deadline</h2>${deadline(p)}</section>
 ${rows ? `<section><h2>By area</h2><p>Areas with at least ${MIN_PLACE_SALES} counted sales, highest share first.</p><table><thead><tr><th>Area</th><th class="n">Sales</th><th class="n">Below</th></tr></thead><tbody>${rows}</tbody></table></section>` : ''}
 <section><h2>How we counted</h2>
-<p>We looked at all ${num(p.homes)} houses and condos in the ${p.kind === 'oh' ? "auditor's" : "state's"} public parcel records for ${esc(p.name)}. A sale counts if it closed on or after January 1, 2025 at a price of at least half the ${valueWord}; lower prices are usually transfers between relatives or other sales that are not on the open market. "Below" means the price was at least $10,000 under the ${valueWord} on record today.</p>
-<p>For the second figure we ran the free check on ${num(p.tested)} homes spread across ${esc(p.name)}: ${num(p.over)} of them came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, by $10,000 or more. It is a sample, not every home.</p>
+<p>We looked at all ${num(p.homes)} houses and condos in the ${p.kind === 'oh' ? "auditor's" : "state's"} public parcel records for ${esc(p.name)}. The records keep each home's last recorded sale. A sale counts if it closed on or after January 1, 2025 at a price of at least half the ${valueWord}; we leave out lower prices because many are not open-market sales. These are not verified open-market sales. "Below" means the price was at least $10,000 under the ${valueWord} on record today.</p>
+<p>For the second figure we ran the free check on ${num(p.tested)} homes spread across ${esc(p.name)}: ${num(p.over)} of them came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, and $10,000 or more above the typical one. It is a sample, not every home.</p>
 <p>A sale below the value does not by itself mean that home is valued too high: homes differ in condition, updates and lot. The free check lines your home up against the 25 nearest similar homes and recent sales, so you can decide whether to ask for a review.</p>
 <p><a href="${p.check}">Check your address</a>. The check is free with no sign-up. An optional $39 do-it-yourself packet is offered when the numbers support asking for a review.</p>
 </section>
@@ -267,15 +267,15 @@ function gpage(g) {
 <h1>${zip ? `Is your home in ${esc(g.name)} assessed too high?` : `Is your ${esc(g.name)} home assessed too high?`}</h1>
 <p>Type your address and see how your ${valueWord} compares with the 25 nearest similar homes. Free, no sign-up.</p>
 <div class="stats">
-<div class="stat"><b>${above}%</b><span>of ${num(g.tested)} ${zip ? 'homes we sampled in ' + esc(g.name) : esc(g.name) + ' homes we sampled'} (${num(g.over)} homes) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more</span></div>
-${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes sold since Jan 2025 went for at least $10,000 less than the ${valueWord}</span></div>`
+<div class="stat"><b>${above}%</b><span>of ${num(g.tested)} ${zip ? 'homes we sampled in ' + esc(g.name) : esc(g.name) + ' homes we sampled'} (${num(g.over)} homes) are valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, and $10,000 or more above the typical one</span></div>
+${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes whose last recorded sale was since Jan 2025 sold for at least $10,000 less than the ${valueWord}</span></div>`
     : `<div class="stat"><b>${g.midPer ? money0(g.midPer) : '–'}</b><span>typical ${valueWord} per square foot, across ${num(g.homes)} houses and condos</span></div>`}
 </div>
 <a class="btn" href="${g.check}">Check your address free</a>
 </div></div>
 <main class="wrap">
 <section><h2>What the records show</h2>
-<p>We looked at ${num(g.homes)} houses and condos in the public parcel records for ${esc(g.name)}. The typical ${valueWord} is ${money0(g.midValue)}${g.midPer ? `, or ${money0(g.midPer)} per square foot` : ''}. We ran the free check on a sample of ${num(g.tested)} of them, spread across ${esc(g.name)}; ${num(g.over)} came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, by $10,000 or more.</p>
+<p>We looked at ${num(g.homes)} houses and condos in the public parcel records for ${esc(g.name)}. The typical ${valueWord} is ${money0(g.midValue)}${g.midPer ? `, or ${money0(g.midPer)} per square foot` : ''}. We ran the free check on a sample of ${num(g.tested)} of them, spread across ${esc(g.name)}; ${num(g.over)} came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, and $10,000 or more above the typical one.</p>
 <p>Homes of the same size and age, a few streets apart, are often valued differently. The free check finds the 25 nearest similar homes and shows where yours stands, so you can decide whether to ask for a review.</p>
 ${up}</section>
 ${table}

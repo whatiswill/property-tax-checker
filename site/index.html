@@ -91,7 +91,7 @@ button:hover{background:var(--brand-d)}
 .addr{font-weight:700;font-size:20px;color:var(--ink);line-height:1.25}.sub{color:var(--mute);font-size:14px;margin-top:2px}
 .badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-weight:600;font-size:16px;margin:16px 0 4px}
 .badge .dot{width:9px;height:9px;border-radius:50%;background:currentColor}
-.badge.over{color:var(--over);background:var(--over-soft)}.badge.some{color:var(--some);background:var(--some-soft)}.badge.fine{color:var(--ok);background:var(--ok-soft)}
+.badge.over{color:var(--over);background:var(--over-soft)}.badge.some{color:var(--some);background:var(--some-soft)}.badge.fine{color:var(--ok);background:var(--ok-soft)}.badge.few{color:#475569;background:#eef1f5}
 .nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;margin-top:16px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .nums>div{background:var(--tint);padding:12px 14px}
 .nums b{display:block;font-size:clamp(19px,5vw,24px);line-height:1.2;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -681,7 +681,7 @@ const ctSteps=(town,rv)=>{const T=town?esc(town):'',the=T||'town';return `
       <li><b>Check your home's record first.</b> Find your property card on the ${the} assessor's website and check the living area, bedrooms and baths.</li>
       ${rv?`<li><b>Look at your revaluation notice.</b> ${T||'Your town'} set new values as of October 1, 2026. If the informal hearings with the revaluation company are still open, that is the quickest way to ask for a second look.</li>`:`<li><b>Know which value you are appealing.</b> Your value was set at ${T?T+"'s":"your town's"} last revaluation and stays until the next one, unless the home changed. An appeal says that value was too high as of that revaluation date.</li>`}
       <li><b>File a free appeal by ${CT_DUE}.</b> A short form from the assessor's office, to the ${the} Board of Assessment Appeals. A few towns extend to March 20.</li>
-      <li><b>Go to your hearing</b> in March or April. Bring recent sales of similar homes. After that, Superior Court within two months.</li>`};
+      <li><b>Go to your hearing</b> in March or April. Bring recent sales of similar homes. If you then go to Superior Court, you have two months from the date the board mails its decision.</li>`};
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
 const ohSteps=(county,site,how,deadline,window)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${site?`<a href="${site}">${county} County Auditor's site</a>`:`${county} County Auditor's website`} and check the size, bedrooms and baths. Errors are the easiest fix.</li>
@@ -698,7 +698,7 @@ const NEW_STATES={IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'
 const lakeIlSteps=()=>`
       <li><b>Check your home's record first.</b> Look your home up with your township assessor and check the size, age and features. A wrong record is the easiest thing to fix, and the township assessor is the first person to talk to.</li>
       <li><b>Watch for your township's 2027 assessments.</b> Lake County publishes them township by township from mid-July. The values here are from the county's latest yearly file, so your new value may differ.</li>
-      <li><b>Appeal to the Board of Review, free.</b> Each township's window closes about 30 days after its assessments are published; in 2026 the last ones closed between late August and early November. The Board takes appeals online. <a href="https://www.lakecountyil.gov/502/States-Attorneys-Office">Board of Review information</a> · <a href="https://www.lakecountyil.gov/527/Filing-Deadlines-and-Decision-Mailed-Dat">filing dates</a>.</li>
+      <li><b>Appeal to the Board of Review, free.</b> Use the filing date listed for your township: each window closes about 30 days after its assessments are published, and in 2026 the last ones closed between late August and early November. The Board takes appeals online. <a href="https://www.lakecountyil.gov/502/States-Attorneys-Office">Board of Review information</a> · <a href="https://www.lakecountyil.gov/527/Filing-Deadlines-and-Decision-Mailed-Dat">filing dates</a>.</li>
       <li><b>Bring the similar homes above.</b> Lake County assesses homes at one third of market value, and the values here are that market value. Similar homes valued lower per square foot, and recent sales, are evidence the Board looks at.</li>`;
 const ilSteps=slug=>slug==='lake-il'?lakeIlSteps():`
       <li><b>Check your home's record first.</b> Look your home up on the <a href="https://www.cookcountyassessoril.gov/">Cook County Assessor's site</a> and check the size, age and features. A wrong record is the easiest thing to fix.</li>
@@ -708,13 +708,13 @@ const ilSteps=slug=>slug==='lake-il'?lakeIlSteps():`
 const txSteps=(county,vy)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County appraisal district's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
       <li><b>Watch for your 2027 notice.</b> Appraisal districts mail new values in April and May. The values here are ${vy||2026} values; the 2027 value on your notice is the one you can protest.</li>
-      <li><b>File a free protest by May 15</b>, or within 30 days of the date your notice was mailed if that is later. Most districts take protests online; the state's form is 50-132. You can name both "value is over market value" and "value is unequal compared with other properties".</li>
+      <li><b>File a free protest by Monday, May 17, 2027</b> (May 15 falls on a Saturday), or within 30 days after your notice was delivered, whichever is later. Check the date on your notice. Most districts take protests online; the state's form is 50-132, which lists the reasons you can give. Pick the ones that fit your facts.</li>
       <li><b>Bring the similar homes above.</b> An unequal-appraisal protest compares your value with similar homes' values, which is the comparison this check makes. Many protests settle at an informal meeting with the district; if not, the Appraisal Review Board holds a hearing.</li>`;
 const flSteps=county=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County Property Appraiser's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
       <li><b>This year's window has closed.</b> 2026 values came on the TRIM notice mailed in August, with 25 days to file. The next chance is the 2027 TRIM notice, mailed in mid-August 2027.</li>
       <li><b>Talk to the property appraiser first.</b> An informal meeting is free and often the quickest fix. Bring the similar homes above.</li>
-      <li><b>Then petition the Value Adjustment Board</b> within 25 days of the TRIM notice, for a small filing fee. If your home has a homestead exemption, its taxable value can rise only 3% a year, so a lower market value may not lower your bill right away.</li>`;
+      <li><b>Petition the Value Adjustment Board</b> within 25 days after the TRIM notice is mailed, even if you are still talking to the appraiser: an informal review does not extend that deadline. The filing fee is up to $50. For a homestead, the assessed value can rise at most 3% a year (or inflation, if lower), so a lower market value may not lower your bill right away.</li>`;
 /* North Carolina counties revaluing as of January 1, 2027 (notices early 2027); the rest keep their last revaluation's values. */
 const NC_REVAL={'mecklenburg-nc':2027,'wake-nc':2027,'henderson-nc':2027,'haywood-nc':2027};
 /* Counties whose January 1, 2026 revaluation state law postponed (S.L. 2026-8 and 2026-47): the new values apply to
@@ -727,13 +727,13 @@ const ncSteps=(county,slug)=>`
       :`<li><b>Values stay put between revaluations.</b> The values shown here are ${esc(county)} County's 2026 values, set at its last revaluation. They stay the same each year until the next one, unless your home changed. If you get a new value notice, the deadline on it is the one that counts.</li>`}
       <li><b>Ask for an informal review first.</b> It is free. Bring the similar homes and sales above.</li>
       ${NC_REVAL[slug]||NC_POSTPONED[slug]?`<li><b>Then appeal to the Board of Equalization and Review</b> by the deadline printed on your notice, usually a few weeks after it arrives. It is free. After that, you can appeal to the North Carolina Property Tax Commission.</li>`
-      :`<li><b>Then appeal to the Board of Equalization and Review.</b> It is free and takes appeals each spring, often until about June. Check ${esc(county)} County's 2027 dates. After that, you can appeal to the North Carolina Property Tax Commission.</li>`}`;
+      :`<li><b>Then appeal to the Board of Equalization and Review.</b> It is free. Each county's board closes on its own date, some as early as spring, so check ${esc(county)} County's 2027 date now and don't wait for an informal review to finish. After the board's decision, you have 30 days from its mailing to appeal to the North Carolina Property Tax Commission.</li>`}`;
 /* Virginia counties set values as of January 1; some reassess every year, others every two to six years. */
 const vaSteps=(county,vy)=>`
       <li><b>Check your home's record first.</b> Look your home up on ${esc(county)} County's real estate assessment website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
       <li><b>Know which value you are checking.</b> The values shown here are ${esc(county)} County's ${vy||2026} values, set as of January 1. Some Virginia counties reassess every year and others every two to six years. If you get a new value notice, the deadline on it is the one that counts.</li>
       <li><b>Ask the assessment office for a review.</b> It is free. Bring the similar homes and sales above, and file by the date on your notice.</li>
-      <li><b>Then appeal to the Board of Equalization</b> by the date on your notice, usually a few weeks after the review deadline. It is free. After that, you can take it to circuit court.</li>`;
+      <li><b>Then appeal to the Board of Equalization</b> by the date on your notice, usually a few weeks after the review deadline. It is free. Circuit court is a separate route with its own time limits.</li>`;
 const OH_STEPS={
   'franklin-oh':ohSteps('Franklin','https://property.franklincountyauditor.com/','https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions','March 31, 2027','online, by mail or in person until March 31, 2027'),
   'cuyahoga-oh':ohSteps('Cuyahoga','https://myplace.cuyahogacounty.gov/','https://www.cuyahogacounty.gov/bor','March 31, 2027','from January 1 to March 31, 2027'),
@@ -766,14 +766,14 @@ const REMIND={
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
   IL:{none:true,tag:'Illinois homes · appeals open township by township',price:false,letters:'Board of Review appeal worksheet',head:'Get a reminder when your township\'s appeals open',note:"One email before your township's next appeal window. No spam.",
       teaser:'<b>Illinois appeals open township by township.</b> We can send you a reminder before the next window.',btn:'Remind me'},
-  TX:{none:true,tag:'Texas homes · protests due May 15',price:false,letters:'Protest worksheet for the appraisal district',head:'Get a reminder when Texas notices go out',note:'One email when 2027 notices go out in April, before the May 15 protest deadline. No spam.',
-      teaser:'<b>Texas protests for 2027 values are due May 15, 2027</b>, or 30 days after your notice if later. We can send you one reminder.',btn:'Remind me'},
+  TX:{none:true,tag:'Texas homes · protests due May 17',price:false,letters:'Protest worksheet for the appraisal district',head:'Get a reminder when Texas notices go out',note:'One email when 2027 notices go out in April, before the May 17 protest deadline. No spam.',
+      teaser:'<b>Texas protests for 2027 values are due Monday, May 17, 2027</b>, or 30 days after your notice is delivered if later. We can send you one reminder.',btn:'Remind me'},
   FL:{none:true,tag:'Florida homes · next window August 2027',price:false,letters:'Value Adjustment Board petition worksheet',head:'Get a reminder before Florida notices go out',note:'One email before the 2027 TRIM notices arrive in August. No spam.',
       teaser:"<b>Florida's next chance to appeal comes with the August 2027 TRIM notice.</b> We can send you one reminder.",btn:'Remind me'},
   NC:{none:true,tag:'North Carolina homes · appeals open spring 2027',price:false,letters:'Board of Equalization and Review appeal worksheet',head:'Get a reminder when the new values arrive',note:'One email before the 2027 appeal window. No spam.',
       teaser:'<b>North Carolina appeals open each spring</b>, and many counties send new values in early 2027. We can send you one reminder.',btn:'Remind me'},
   VA:{none:true,tag:'Virginia homes · new values early 2027',price:false,letters:'Board of Equalization appeal worksheet',head:'Get a reminder when the new values arrive',note:'One email when the 2027 notices go out. No spam.',
-      teaser:'<b>Virginia counties send new values early each year</b>, with a few weeks to ask for a review. We can send you one reminder.',btn:'Remind me'},
+      teaser:'<b>Many Virginia counties send new values early in the year</b>, with a few weeks to ask for a review; check your county\'s schedule. We can send you one reminder.',btn:'Remind me'},
   /* Ohio counties where the packet is on sale (FAC.SELL_IN). */
   OHSELL:{tag:'Ohio · on sale now',price:true,letters:'Board of Revision complaint worksheet and owner statement',head:'Not ready yet? Get one reminder',note:'One email before March 31. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'}};
@@ -789,7 +789,7 @@ function setReminder(state){
 const mnSteps=`
       <li><b>Watch for your 2027 valuation notice in March.</b> It sets taxes paid in 2028.</li>
       <li id="review"><b>Ask your assessor for a free review.</b> Bring the similar homes above.</li>
-      <li><b>Still too high?</b> Local board of appeal (or open book) in April or May, then the county board in June.</li>
+      <li><b>Still too high?</b> If your notice names a Local Board, appeal there first (April or May), then the county board in June. If it names an Open Book meeting instead, you can go straight to the county board.</li>
       <li><b>A separate, older value:</b> the 2026 value, which sets the taxes you pay in 2027, can now only change through Minnesota Tax Court, by April 30, 2027.</li>
     `;
 function setSteps(countySlug,town,path){
@@ -1011,19 +1011,19 @@ let last=null,lastHome=null,lastYou=null;const ro=new ResizeObserver(()=>{if(las
 const FIRST=innerWidth<720?3:5;
 function ohTop(you,r,oh){
   const badge={own:'Take a closer look',sales:'Take a closer look',close:'Close to recent sales',higher:'Sales don\'t point lower',few:'Too few recent sales to tell'}[oh.kind];
-  const head={own:'You bought this home for less than the auditor\'s value',sales:'Recent nearby sales point below the auditor\'s value',close:'Close to what recent nearby sales suggest',
+  const head={own:'Its last recorded sale was below the auditor\'s value',sales:'Recent nearby sales point below the auditor\'s value',close:'Close to what recent nearby sales suggest',
     higher:'Recent nearby sales don\'t point to a lower value',few:'Not enough recent sales nearby to judge'}[oh.kind];
   const g=oh.kind==='own'?oh.own:oh.gap,g100=g===null?0:Math.round(g/100)*100,yearly=Math.max(g||0,0)*r.rate;
   const fig=oh.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${oh.kind==='own'?'your purchase price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>`;
-  const second=oh.kind==='own'?`<div><b>${money(you.price)}</b><span>Your purchase, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:oh.kind==='few'?(r.located?`<div><b>${oh.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
-  return `<div class="badge ${oh.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
+  const second=oh.kind==='own'?`<div><b>${money(you.price)}</b><span>Last recorded sale, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:oh.kind==='few'?(r.located?`<div><b>${oh.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
+  return `<div class="badge ${oh.kind==='few'?'few':oh.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
    <div class="nums"><div><b>${money(you.emv)}</b><span>Auditor's value${yearTag(r.county)}</span></div>${second}</div>`;
 }
 function ohWhy(you,r,oh){
   const rule=' Ohio boards decide on sales or an appraisal, and can raise a value as well as lower it.';
   const sales=`${oh.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(r.saleMid*you.sqft/100)*100);
   const chart='';
-  if(oh.kind==='own')return `You bought it in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. Ohio boards weigh a recent purchase most. A board can also raise a value; no reduction is promised.`;
+  if(oh.kind==='own')return `The records show it sold in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. If you bought it on the open market, your closing papers are the evidence Ohio boards weigh most. A board can also raise a value; no reduction is promised.`;
   if(oh.kind==='sales')return `${sales}, about ${at} for yours.`+rule+' No reduction is promised.';
   if(oh.kind==='close')return `${sales}, about ${at} for yours: close to the auditor's value.`+rule;
   if(oh.kind==='higher')return `${sales}, about ${at} for yours: at or above the auditor's value.`+rule;
@@ -1043,24 +1043,24 @@ function ohSales(you,r){
 function ctAsk(you,m,rv){
   return `<div class="badge some"><span class="dot" aria-hidden="true"></span>New value needed</div>
    <p class="headline">${esc(m.city)} set new values for October 1, ${rv}</p>
-   <div class="ctask"><p>The public file still shows the old value. Type the new <b>appraised value</b> from your revaluation notice (also called market value, the larger of the two numbers) and we'll compare it with recent sales of similar homes nearby.</p>
+   <div class="ctask"><p>The public file still shows the old value. Type the new <b>appraised value</b> from your revaluation notice (sometimes labeled market value; not the assessed value, which is 70% of it) and we'll compare it with recent sales of similar homes nearby.</p>
    <form id="ctForm"><input id="ctNew" inputmode="numeric" autocomplete="off" placeholder="For example 385,000" aria-label="New appraised value from your notice"><button type="submit">Compare</button></form>
-   <small id="ctErr" role="status">Nothing you type is stored or sent anywhere.</small></div>`;
+   <small id="ctErr" role="status">The value you type stays in your browser.</small></div>`;
 }
 function ctTop(you,r,s,rv){
   const badge={own:'Take a closer look',sales:'Take a closer look',close:'Close to recent sales',higher:'Sales don\'t point lower',few:'Too few recent sales to tell'}[s.kind];
-  const head={own:'You bought this home for less than the new value',sales:'Recent nearby sales point below the new value',close:'Close to what recent nearby sales suggest',
+  const head={own:'Its last recorded sale was below the new value',sales:'Recent nearby sales point below the new value',close:'Close to what recent nearby sales suggest',
     higher:'Recent nearby sales don\'t point to a lower value',few:'Not enough recent sales nearby to judge'}[s.kind];
   const g=s.kind==='own'?s.own:s.gap,g100=g===null?0:Math.round(g/100)*100,yearly=Math.max(g||0,0)*r.rate;
   const fig=s.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${s.kind==='own'?'your purchase price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year at a typical Connecticut rate. A rough estimate, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>`;
-  const second=s.kind==='own'?`<div><b>${money(you.price)}</b><span>Your purchase, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:s.kind==='few'?(r.located?`<div><b>${s.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
-  return `<div class="badge ${s.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
+  const second=s.kind==='own'?`<div><b>${money(you.price)}</b><span>Last recorded sale, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:s.kind==='few'?(r.located?`<div><b>${s.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
+  return `<div class="badge ${s.kind==='few'?'few':s.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
    <div class="nums"><div><b>${money(you.emv)}</b><span>New appraised value you typed<small class="vy">As of Oct 1, ${rv} · <button type="button" class="again" id="ctAgain">change it</button></small></span></div>${second}</div>`;
 }
 function ctWhy(you,r,s,m){
   const rule=` The ${m.city} Board of Assessment Appeals decides the home's market value as of October 1, 2026, so sales close to that date count most. Prices have moved since the oldest of these sales.`;
   const sales=`${s.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(r.saleMid*you.sqft/100)*100);
-  if(s.kind==='own')return `Town records show you bought this home in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. A recent open-market purchase is strong evidence.`+rule+' No reduction is promised.';
+  if(s.kind==='own')return `Town records show it sold in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. If you bought it on the open market, that purchase is strong evidence.`+rule+' No reduction is promised.';
   if(s.kind==='sales')return `${sales}. At that rate your home comes to about ${at}, below the new value.`+rule+' Look at the sales yourself before you file. No reduction is promised.';
   if(s.kind==='close')return `${sales}. At that rate your home comes to about ${at}, close to the new value.`+rule+' An appeal on a gap this small is unlikely to change much.';
   if(s.kind==='higher')return `${sales}. At that rate your home comes to about ${at}, at or above the new value.`+rule+' Sales near you don\'t point to a lower value.';
@@ -1100,7 +1100,8 @@ function render(you,r,m){
   $('legend').textContent=innerWidth<720?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${vw} value per sq ft.`:r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by ${vw} value per ${ma?'':'finished '}square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by ${vw} value per ${ma?'':'finished '}square foot.`;
   if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,r0,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
   $('why').textContent=r.verdict==='fine'?`Higher than ${higher}% of similar homes nearby, so they don't point to a lower value.`
-   :(r.saleMid?`Similar homes that sold in the last two years went for about ${money(r.saleMid)} per sq ft; yours is valued at ${money(r.yp)}. `:'')+(ctState?'Connecticut boards weigh sales near the revaluation date most. ':ma?'In Massachusetts, similar homes\' assessments count as evidence, alongside sales. ':cty.state==='TX'?'A Texas unequal-appraisal protest makes this same comparison. ':'This is the comparison a county review looks at. ')+"A higher number isn't proof of an error.";
+   :(r.saleMid?`Similar homes that sold in the last two years went for about ${money(r.saleMid)} per sq ft; yours is valued at ${money(r.yp)}. `:'')+(ctState?'Connecticut boards weigh sales near the revaluation date most. ':ma?'In Massachusetts, similar homes\' assessments count as evidence, alongside sales. ':cty.state==='TX'?'A Texas unequal-appraisal protest also compares similar homes\' values, though the board applies its own test. ':'Your assessor or review board decides which evidence it weighs. ')+"A higher number isn't proof of an error.";
+  if(!r.located&&!oh)$('why').textContent="We couldn't place this home on the map, so it is compared with the 25 homes closest in size and age in its area, not the nearest ones. "+$('why').textContent;
   /* Mostly homes from the next town (a home near a town line): say so, since lots, zoning and schools can change at the line. */
   const away=r.comps.filter(h=>h.town),awayTown=away.length*2>r.comps.length?[...new Set(away.map(h=>h.town))]:[];
   if(awayTown.length)$('why').textContent+=` Most of these homes are in ${awayTown.length===1?awayTown[0]:'nearby towns'}, next to yours. Lot size, zoning and schools can differ across a town line, and value per sq ft doesn't see that.`;
@@ -1120,7 +1121,7 @@ function render(you,r,m){
     $('buyHead').textContent=st==='MA'?'Ask your assessors to take a second look':'Ask your county to take a second look';
     $('buyWhat').textContent='A printable packet made for this home:';
     $('buyList').innerHTML=(st==='MA'?['Similar homes\' sales and assessments','A worksheet for Form 128',`${m.city} steps and deadline`]:mn?['The similar homes, side by side','Ready-to-sign letters',"Your county's steps"]
-      :[ownBuy?'Your purchase and nearby sales':'Recent nearby sales','A worksheet for form DTE 1',`${m.county} County steps and deadline`]).map(x=>`<li>${esc(x)}</li>`).join('');
+      :[ownBuy?'The recorded sale and nearby sales':'Recent nearby sales','A worksheet for form DTE 1',`${m.county} County steps and deadline`]).map(x=>`<li>${esc(x)}</li>`).join('');
     $('buyDue').textContent=mn?'':st==='MA'?(FAC.maDue(m.path)?`Deadline: ${FAC.maDue(m.path)}.`:`Deadline: your actual bill's due date, usually ${MA_DUE}.`):'Deadline: March 31, 2027.';
     $('buySample').href='packet.html?sample=1'+(mn?'':st==='MA'?'&state=ma':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
