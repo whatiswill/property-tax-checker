@@ -1,106 +1,67 @@
 <!-- model: gemini-3.1-pro-preview -->
-Here is a thorough, critical review of Fair Assessment Check, tailored to your audience of mobile homeowners and ordered by severity within each of the five requested sections.
+Here is a critical review of Fair Assessment Check, ordered by severity within each of the five requested sections. 
 
 ### 1. CONSISTENCY
-1. **Packet offered before a search is even made.** 
-   * **Where:** `home-phone` text and `home-phone-1.jpg`.
-   * **What is wrong:** The homepage shows the "MADE FOR YOUR HOME / Your appeal packet / $39 one-time payment" block immediately below the search bar *before* the user has even entered an address. It is impossible to have a packet "made for your home" before knowing what the home is. This breaks the logical flow and feels like a trap.
-   * **Fix:** Hide the entire `#packet` section on the landing page until a valid search successfully returns a home where `offer` is true.
-2. **Sticky banner displayed for closed or non-packet states.** 
-   * **Where:** `ct-bridgeport` and `ma-cambridge` text extracts.
-   * **What is wrong:** The HTML includes `<a class="stickybuy off" id="stickyBuy"...><span>A $39 packet is ready for this home</span>...</a>`. Because this is in the DOM globally, text extracts (and screen readers) are picking up "A $39 packet is ready for this home" on Connecticut pages (where you don't sell a packet at all) and Cambridge pages (where the deadline has passed). Relying purely on CSS (`.off`) to hide this causes accessibility and consistency failures. 
-   * **Fix:** Change the site code to only render the `#stickyBuy` element into the DOM if `const offer = FAC.sells(...)` evaluates to true.
-3. **Contradictory Massachusetts deadlines.** 
-   * **Where:** `ma-cambridge` text.
-   * **What is wrong:** The section header says "MASSACHUSETTS HOMES · ABATEMENTS USUALLY DUE FEB 1". But the text immediately below it in "What to do" says "This year's deadline has passed. Cambridge took abatement applications for fiscal 2027 until November 18, 2026." 
-   * **Fix:** Make the section header dynamic based on the deadline status. In `compare.js`, update the `REMIND` object tag logic for closed MA towns:  
-     *Replacement wording:* `"CAMBRIDGE HOMES · DEADLINE PASSED"` (using the specific town name).
-4. **"Town value" vs. "Market value" terminology mismatch.** 
-   * **Where:** `ct-bridgeport` text and screenshot 1.
-   * **What is wrong:** The main result box calls the number "Your town value" (`$313,629 Your town value... your assessment is 70% of it`). However, the table header below calls it "Market value". This forces the user to guess if they are the same thing. 
-   * **Fix:** Use Connecticut's standard terminology consistently. Change the main result wording to match the table.  
-     *Replacement wording:* `"Your market value on record"` instead of `"Your town value"`.
+
+1. **Advertising a packet where none is sold (Serious):** In states/counties where the $39 packet is *not* offered (e.g., `oh-hamilton`, `ct-bridgeport`), the site hides the "$39" price but still displays the packet header and contents in the reminder box, which creates a false promise. 
+   * **Quote:** `<h2>Your appeal packet</h2> ... <ul class="p-list"> <li>Printable home comparison</li> ...` (visible in the `oh-hamilton` screenshot).
+   * **Fix:** In `index.html`, add an ID to the copy wrapper: `<div class="p-copy" id="pCopy">`. Then, in `compare.js` inside the `setReminder(state)` function, add: `$('pCopy').hidden = !r.price;`. This will hide the bulleted list entirely when no packet is for sale, leaving just the clean email signup box.
+2. **Wrong local government terms:** Massachusetts and Connecticut use towns/cities, and Illinois uses townships, but the packet list and the missing-area button hardcode the word "county". 
+   * **Quote 1 (Packet):** `<li>County steps and deadlines</li>` in `index.html`. 
+   * **Fix 1:** Add an ID: `<li id="pSteps">County steps and deadlines</li>`. In `compare.js` inside `setReminder()`, add: `$('pSteps').textContent = (state === 'MA' || state === 'CT') ? 'Town steps and deadlines' : 'County steps and deadlines';`
+   * **Quote 2 (Button):** `<button type="button" class="linkbtn" id="otherBtn"...>My county isn't listed</button>` and `<h3>Not covered yet? Tell us your county.</h3>` in `index.html`.
+   * **Fix 2:** Change the HTML wording to be state-agnostic: `<button type="button" class="linkbtn" id="otherBtn" aria-expanded="false" aria-controls="other">My area isn't listed</button>` and `<h3>Not covered yet? Tell us where.</h3>`
+3. **Dropdown menu mismatch:** When users click the button to request coverage in CT or MA, the dropdown asks for a county.
+   * **Quote:** `<label class="f">Your county<select id="otherCounty" required><option value="">Choose a county</option></select></label>`
+   * **Fix:** Update the HTML to: `<label class="f">Your area<select id="otherCounty" required><option value="">Choose your area</option></select></label>`
 
 ### 2. CREATIVE AND POLISH
-1. **Massive, intimidating text blocks.** 
-   * **Where:** `oh-cuyahoga-fine` text.
-   * **What is wrong:** The explanation under the chart ("Only 1 similar home near you sold... value per sq ft doesn't see that.") is a dense, 5-sentence wall of small text. For a mobile user, this looks like a terms-and-conditions paragraph, not a helpful calculator result.
-   * **Fix:** Break this into digestible pieces in `compare.js`. 
-     *Replacement wording:*  
-     `"Only 1 similar home near you sold in the last two years, too few to say what sales suggest.`  
-     `<br><br>Ohio boards decide on sales or an appraisal, and can raise a value as well as lower it. An appraisal or your own recent purchase would be the evidence to bring.`  
-     `<br><br>Note: Most of these homes are in Seven Hills, next to yours. Lot size, zoning and schools can differ across a town line, and value per sq ft doesn't see that."`
-2. **Poor visual hierarchy obscures critical context.** 
-   * **Where:** `ct-bridgeport-1.jpg` and `mn-dakota-over-1.jpg`.
-   * **What is wrong:** The "$10,000" or "$12,500" gap is massive and bright red, which will panic a homeowner. The vital context grounding that number—"About $201/year. Estimated tax difference..."—is written in tiny, low-contrast grey text directly underneath. The owner wants it to feel like a calculator, but burying the actual financial impact feels like scare tactics to push the packet.
-   * **Fix:** Increase the font size of the `em` tax difference line to match the size of "above the typical similar home" and change the color to your charcoal `#26282c` so it is easily readable on phones.
-3. **Repetitive "No spam." phrasing.** 
-   * **Where:** `home-phone`, `mn-dakota-over`, and footer forms.
-   * **What is wrong:** Every single email sign-up box says "No spam." Repeating this phrase obsessively across the UI makes the site feel *more* spammy, as if it is protesting too much.
-   * **Fix:** Change the microcopy under the email inputs.  
-     *Replacement wording:* `"One email before the deadline. Unsubscribe anytime."`
-4. **Table column clutter on mobile cards.** 
-   * **Where:** `fl-broward-2.jpg` and `ct-bridgeport-2.jpg`.
-   * **What is wrong:** On phones, the table breaks into vertical cards. The "Last sale" text strings together the date and price, but when a home hasn't sold, "none on record" wraps awkwardly across two or three lines, creating messy vertical gaps.
-   * **Fix:** Shorten the fallback text in `compare.js`.  
-     *Replacement wording:* Change `'none on record'` to `'None'`.
+
+1. **Wordy, confusing math on local pages:** The second statistic on the local sales pages reads like a dense math problem on mobile screens. 
+   * **Quote:** "of 5,860 Cook County homes we sampled (1,176) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more" (from `local-cook-county-phone`).
+   * **Fix:** Simplify the phrasing significantly: "of 5,860 sampled Cook County homes are valued at least $10,000 higher than most similar nearby homes."
+2. **Aggressive upsell text:** The reminder button under the result map pushes the price again, which feels spammy when they just want an email reminder.
+   * **Quote:** `teaserBtn.textContent='Remind me about my $39 packet'` in `compare.js`.
+   * **Fix:** Change the button text to: `Remind me when it's ready`
+3. **Clunky input instructions:** In the Connecticut revaluation UI (`ct-westhartford-rv`), the instructions for the input box are overly verbose.
+   * **Quote:** "Type the new appraised value from your revaluation notice (also called market value, the larger of the two numbers) and we'll compare it with recent sales of similar homes nearby."
+   * **Fix:** "Type the new appraised value from your notice (often called market value) to compare it against recent sales nearby."
+4. **Awkward phrasing in hero:** The landing page subheadline is slightly disjointed.
+   * **Quote:** "Compare your home's assessed value with 25 similar nearby homes."
+   * **Fix:** "Compare your home's assessed value against the 25 nearest similar homes."
 
 ### 3. LEGALITY
-*(Note: I am evaluating this against FTC guidelines and general UPL principles; only a licensed attorney in these specific jurisdictions can definitively settle UPL or state consumer protection compliance).*
 
-1. **Misleading Tax Savings Estimates (Florida Caps).** 
-   * **Where:** `fl-broward` text ("About $344/year. Estimated tax difference, not guaranteed savings.").
-   * **What is wrong:** Showing a direct mathematical tax savings estimate based on the market value gap is highly dangerous in Florida due to the "Save Our Homes" cap. If a homeowner is heavily capped, a $38,300 reduction in the appraiser's market value will result in exactly $0 of tax savings. Displaying "$344/year" could be flagged by regulators as a deceptive practice because it implies a savings that legally cannot happen for many users.
-   * **Fix:** Add a strict, visible disclaimer to the tax estimate string specifically for Florida in `compare.js`.  
-     *Replacement wording:* `"About $344/year. A rough estimate. If your home has a Save Our Homes cap, lowering your market value may not lower your actual tax bill."`
-2. **Inadequate Refund Policy Disclosure.** 
-   * **Where:** In the buy box text (`mn-dakota-over`, etc.): "30-day refund. You file it yourself. Not an appraisal or legal advice."
-   * **What is wrong:** FTC guidelines require clear and conspicuous disclosure of *how* a consumer can exercise a refund guarantee. Just saying "30-day refund" with no link to a policy or instructions on who to contact is non-compliant.
-   * **Fix:** Provide instructions.  
-     *Replacement wording:* `"30-day refund guarantee: email hello@fairassessmentcheck.com. You file it yourself. Not an appraisal or legal advice."`
-3. **Undisclosed Third-Party Data Sharing (Privacy).** 
-   * **Where:** `index.html` (Footer Privacy details) and `compare.js` (`SIGNUP_URL='https://assets.mailerlite.com/...'`).
-   * **What is wrong:** The privacy policy explicitly states data is not sent to Google and mentions Cloudflare, but it completely fails to disclose that user email addresses are transmitted to and stored by a third party (MailerLite). You must disclose who processes PII (email addresses).
-   * **Fix:** Update the footer privacy details.  
-     *Replacement wording:* Add `"We use MailerLite to send reminders; your email is shared securely with them for this purpose only."`
-4. **Predicting Outcomes (Unauthorized Practice of Law).** 
-   * **Where:** `compare.js` (`ohWhy` and `ctWhy` outputs).
-   * **What is wrong:** The site generates text saying "A complaint could backfire" (Ohio) and "An appeal is unlikely to lower it" (CT/MA fine results). Telling a consumer what a legal/administrative body is "unlikely" to do based on their specific facts crosses the line from providing public data into giving tailored legal advice regarding the viability of a case.
-   * **Fix:** Remove outcome predictions and stick to objective facts about the rules.  
-     *Replacement wording:* Change `"A complaint could backfire."` to `"Ohio boards can raise a value as well as lower it."`  
-     Change `"An appeal is unlikely to lower it."` to `"With similar homes valued lower, a board may not see grounds for a reduction."`
+1. **Misleading savings estimates (Florida & Texas):** Florida (Save Our Homes) and Texas have strict homestead caps. A lowered market value may not lower the capped taxable value by a single cent, making the estimated tax difference highly deceptive in those states, even with a light disclaimer. 
+   * **Quote:** `<em>About $344/year. Estimated tax difference, not guaranteed savings.</em>` (from `fl-broward`).
+   * **Fix:** Only a lawyer can determine exact tax liability under caps. In `compare.js` inside `render()`, adjust the ternary logic for `yearly`: `yearly >= 1 ? (cty.state === 'FL' || cty.state === 'TX' ? 'Tax caps may apply. A lower market value may not lower your current tax bill.' : 'About ' + money(yearly) + '/year. Estimated tax difference, not guaranteed savings.') : 'Little or no tax difference'`
+2. **Unauthorized Practice of Law (Directing Evidence):** Telling a homeowner exactly what evidence to bring crosses the line from providing public data into offering specific legal strategy for their hearing.
+   * **Quote:** "An appraisal or your own recent purchase would be the evidence to bring." (in `compare.js`, `ohWhy` and `ctWhy`).
+   * **Fix:** "An appraisal or your own recent purchase are strong types of evidence to consider."
+3. **Incomplete Privacy Disclosure:** The site collects email addresses for MailerLite reminders and records searched homes, but the Privacy section does not mention the email service. 
+   * **Quote:** "We keep a record of which homes are checked here, to improve the tool, but not your name or IP address."
+   * **Fix:** Update the HTML `<details class="f-more">` to add: "If you request a deadline reminder, your email is stored securely with our email provider to send that single message, and is never sold."
 
 ### 4. DETAIL AND ACCURACY
-1. **Dangerous mixing of tax years and deadlines.** 
-   * **Where:** `mn-dakota-over` ("What to do if yours looks high").
-   * **What is wrong:** The list intertwines two entirely different appeal years. Bullet 1 says "Watch for your 2027 valuation notice in March." Bullet 2 says "Ask for a free review...". But Bullet 4 says "Taxes you pay in 2027 can only change through Minnesota Tax Court, by April 30, 2027." To a layman, this reads as: *Get your notice in March, ask for a review, and if you don't like it, you must file in Tax Court by April 30.* This is false; the April 30 Tax Court deadline is for the *prior* year's (2026) assessment. A homeowner following this list will miss local boards and file in the wrong court for the wrong year. 
-   * **Fix:** Separate these visually and contextually in `compare.js` (`mnSteps`).  
-     *Replacement wording:*  
-     `"1. For your 2027 value: Watch for your new notice in March. Ask the county for a free review. Still too high? Appeal to local boards in April or May.`  
-     `2. For your 2026 value (taxes paid in 2027): This can only be appealed to the Minnesota Tax Court, by April 30, 2027."`
-2. **Mischaracterizing evidence in Ohio.** 
-   * **Where:** `oh-franklin-over` text.
-   * **What is wrong:** "Recent sales of similar homes... an appraisal or repair estimates count most." In Ohio, Boards of Revision do not establish a property's value based on a stack of repair estimates alone; an owner must provide an appraisal or a cost-to-cure calculation that translates those repairs into a specific market value reduction. Stating repair estimates "count most" on equal footing with an appraisal is inaccurate and sets the homeowner up to fail.
-   * **Fix:** Soften the claim regarding repairs in `ohSteps`.  
-     *Replacement wording:* `"Recent sales of similar homes (listed above) or a professional appraisal count most. Evidence of severe, unrecorded condition issues can also help."`
-3. **Stale sales data for Connecticut revaluations.** 
-   * **Where:** `ct-bridgeport` list of similar homes.
-   * **What is wrong:** The text accurately notes Bridgeport's revaluation was Oct 1, 2025, and says "Connecticut boards weigh sales near the revaluation date most." However, the displayed sales are from "Sep 2020" and "Feb 2019". In CT property tax appeals, sales that are 5-6 years prior to the revaluation date carry zero evidentiary weight. It is inaccurate to imply these specific sales will help the homeowner at a hearing.
-   * **Fix:** Add a caveat to the Connecticut disclaimer regarding older sales.  
-     *Replacement wording:* `"Connecticut boards weigh sales near the revaluation date most; sales more than two years old carry little weight."`
+
+1. **Massachusetts late-bill deadlines (Statutory error):** MGL c. 59 § 59 states that if the actual tax bill is mailed after December 31, the deadline is May 1 (or 30 days after mailing if mailed after April 1). The tool's wording incorrectly states it is 30 days or May 1, *whichever is later*. 
+   * **Quote:** "If the bill was mailed after December 31, the date is May 1 or 30 days after mailing, whichever is later." (in `compare.js`, `maSteps`).
+   * **Fix:** "If the bill was mailed after December 31, the deadline is May 1 (or 30 days after mailing if mailed after April 1)."
+2. **Connecticut court appeal deadline:** The site states appeals to Superior Court must happen within two months. CGS § 12-117a specifies the clock starts on the date the board's decision is *mailed*. 
+   * **Quote:** "After that, Superior Court within two months." (in `compare.js`, `ctSteps`).
+   * **Fix:** "After that, you have two months from the mailing of the board's decision to appeal to Superior Court."
+3. **Ohio complaint limits:** The text states homeowners get one complaint until the next update. Ohio R.C. 5715.19 actually limits complaints to one per *three-year interim period*, not necessarily the next "county-wide update".
+   * **Quote:** "You usually get one complaint per home until the next county-wide update." (in `compare.js`, `ohSteps`).
+   * **Fix:** "Ohio law generally limits you to one complaint per home in a three-year period."
 
 ### 5. PROFESSIONALISM
-1. **Total lack of Trust Signals.** 
-   * **Where:** Site-wide (Footer, Homepage).
-   * **What is wrong:** You are asking consumers to enter their home address, their email, and their credit card details for a $39 product. Yet, there is no company name, no physical address, no "About Us", and no phone number—only a "hello@" email address. This makes the tool look like a nameless, fly-by-night spam operation.
-   * **Fix:** Add a clear "About" page or expand the footer to include the legal name of the entity operating the site and a physical mailing address or PO Box. 
-2. **Missing year in the "Updated" timestamp.** 
-   * **Where:** Under the search bar on all pages (`22,039,450 homes covered · updated Dec 15`).
-   * **What is wrong:** Property taxes are entirely dependent on the specific year. Saying "updated Dec 15" without a year looks unfinished and leaves the user wondering if the data is from this year, last year, or three years ago.
-   * **Fix:** Update the HTML strings to include the year.  
-     *Replacement wording:* `"updated Dec 15, 2026"`.
-3. **Sloppy invisible placeholder text.** 
-   * **Where:** `ct-westhartford-rv-1.jpg` and `ctAsk` function in `compare.js`.
-   * **What is wrong:** The manual input box relies exclusively on the placeholder `"For example 385,000"` to show users where to type. It lacks a visible, standard `<label>`, making the form look unfinished and breaking basic web accessibility standards (ARIA labels are present but a visible label is standard for professionalism).
-   * **Fix:** Add a clear, bold label above the input box.  
-     *Replacement wording (HTML):* `<label for="ctNew" style="display:block; font-weight:bold; margin-bottom:5px;">New Appraised Value</label><input id="ctNew"...>`
+
+1. **No identifiable operator:** For a site asking homeowners to trust it with their property data and a $39 credit card transaction, the lack of a business name, entity type (LLC/Inc), or physical location in the footer looks like a fly-by-night operation. 
+   * **Quote:** `<footer>...<a href="mailto:hello@fairassessmentcheck.com">Contact</a>...</footer>`
+   * **Fix:** Add an entity identifier to the footer HTML: `<p class="f-main">Operated by Fair Assessment Check LLC.</p>` (or the actual legal entity name).
+2. **Refund policy lacks instructions:** The FTC requires clear terms for guarantees. The site says "30-day refund" but provides zero instruction on how to claim it. 
+   * **Quote:** `30-day refund. You file it yourself. Not an appraisal or legal advice.` (multiple pages).
+   * **Fix:** Change the string in `index.html` (under `#buyDue` and `#pNote`): `30-day money-back guarantee (email us to request). You file it yourself. Not an appraisal or legal advice.` 
+3. **Colloquial advice tone:** The steps use a phrase that feels a bit too informal for a quasi-legal/financial tool.
+   * **Quote:** "A wrong record is the easiest thing to fix." (multiple states in `compare.js`).
+   * **Fix:** "A wrong record is the most common reason for a change."

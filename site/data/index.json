@@ -3766,6 +3766,25 @@
    "source": "Charlotte County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Charlottesville City",
+   "slug": "charlottesville-city-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Charlottesville",
+     "file": "charlottesville.json",
+     "homes": 10888
+    }
+   ],
+   "homes": 10890,
+   "with_size": 1.0,
+   "with_sale": 0.55,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "City of Charlottesville Real Estate Assessments"
+  },
+  {
    "name": "Chesterfield",
    "slug": "chesterfield-va",
    "state": "VA",
@@ -20736,6 +20755,70 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Nassau County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Newport News City",
+   "slug": "newport-news-city-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Newport News",
+     "file": "newport-news.json",
+     "homes": 4
+    },
+    {
+     "name": "Newport News (23601)",
+     "file": "newport-news-23601.json",
+     "homes": 7461
+    },
+    {
+     "name": "Newport News (23602)",
+     "file": "newport-news-23602.json",
+     "homes": 12370
+    },
+    {
+     "name": "Newport News (23603)",
+     "file": "newport-news-23603.json",
+     "homes": 786
+    },
+    {
+     "name": "Newport News (23604)",
+     "file": "newport-news-23604.json",
+     "homes": 6
+    },
+    {
+     "name": "Newport News (23605)",
+     "file": "newport-news-23605.json",
+     "homes": 2889
+    },
+    {
+     "name": "Newport News (23606)",
+     "file": "newport-news-23606.json",
+     "homes": 6432
+    },
+    {
+     "name": "Newport News (23607)",
+     "file": "newport-news-23607.json",
+     "homes": 5710
+    },
+    {
+     "name": "Newport News (23608)",
+     "file": "newport-news-23608.json",
+     "homes": 11405
+    },
+    {
+     "name": "Newport News (23661)",
+     "file": "newport-news-23661.json",
+     "homes": 13
+    }
+   ],
+   "homes": 47231,
+   "with_size": 0.997,
+   "with_sale": 0.483,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "City of Newport News Real Estate Assessments"
   },
   {
    "name": "Norfolk",
