@@ -4181,6 +4181,34 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "lucas-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.61,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 137005,
+  "rows": 139917,
+  "source": "Lucas County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    133527
+   ],
+   [
+    "Res condo",
+    6390
+   ]
+  ],
+  "with_sale": 0.617,
+  "with_size": 1.0
+ },
  "lyon": {
   "filled": {
    "ANUMBER": 0.64,
