@@ -64,19 +64,23 @@ async function compareNear(you,path,homes,load,boxes){
   const [cs,file]=String(path).split('/'),own=boxes&&boxes[file];
   if(!own||!(you.lat&&you.lon)||typeof load!=='function')return r;
   const used=new Set([file]),seen=new Set(homes.map(h=>h.pin||h.addr)),ownPlace=plainPlace(own[5]);
-  let all=homes,reach=r?r.radius:3;const tier=r?r.tier:undefined;
-  for(let pass=0;pass<4&&reach<=15;pass++){
+  /* Start with the files near the home, then widen step by step (at most doubling each time) until the nearest
+     similar homes all sit inside the distance searched. A rural home whose own file reaches 26 miles still looks
+     next door first. */
+  let all=homes,reach=Math.min(r?r.radius:2,2),tier=r?r.tier:undefined;
+  for(let pass=0;pass<12;pass++){
     const add=Object.keys(boxes).filter(f=>!used.has(f)&&boxes[f][4]===own[4]&&boxMiles(you,boxes[f])<=reach);
-    if(!add.length)break;
-    add.forEach(f=>used.add(f));
-    const more=await Promise.all(add.map(f=>Promise.resolve().then(()=>load(cs+'/'+f)).catch(()=>[])));
-    const extra=[];
-    more.forEach((list,i)=>{const place=plainPlace(boxes[add[i]][5]);
-      for(const h of list||[]){const k=h.pin||h.addr;if(seen.has(k))continue;seen.add(k);extra.push(place&&place!==ownPlace?{...h,town:place}:{...h})}});
-    if(!extra.length)continue;
-    all=all.concat(extra);r=compare(you,all,tier);
-    /* Every home within the old reach is loaded now; look again only if the nearest similar homes reach further. */
-    const next=r?r.radius:reach*2;if(r&&next<=reach)break;reach=next;
+    if(add.length){
+      add.forEach(f=>used.add(f));
+      const more=await Promise.all(add.map(f=>Promise.resolve().then(()=>load(cs+'/'+f)).catch(()=>[])));
+      const extra=[];
+      more.forEach((list,i)=>{const place=plainPlace(boxes[add[i]][5]);
+        for(const h of list||[]){const k=h.pin||h.addr;if(seen.has(k))continue;seen.add(k);extra.push(place&&place!==ownPlace?{...h,town:place}:{...h})}});
+      if(extra.length){all=all.concat(extra);r=compare(you,all,tier);if(r&&tier===undefined)tier=r.tier/* the nearest homes set the filters */}
+    }
+    if(r&&r.radius<=reach)break;
+    if(reach>=60)break;
+    reach=Math.min(r?r.radius:reach*2,reach*2);
   }
   return r;
 }
@@ -127,6 +131,13 @@ const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTow
    Revision. Massachusetts: the first actual bill's due date, February 1, 2027 in every town on MA_OPEN (each one's own
    site confirmed it); put a town in MA_LAST_DAY if its date differs. */
 const OH_LAST_DAY='2027-03-31',MA_LAST_DAY_ALL='2027-02-01',MA_LAST_DAY={};
+/* The state guide: the application is due with the first actual bill, usually February 1 in quarterly towns, but if
+   the actual bills go out after December 31 it is May 1 or 30 days after mailing, whichever is later. So the site
+   states a fixed date only for a town whose own site gives its fiscal 2027 third-quarter due date (MA_DUE_VERIFIED);
+   elsewhere it says "usually February 1" and points to the bill. Sales still stop after February 1 everywhere: a
+   town that mailed late only has more time, never less. */
+const MA_DUE_VERIFIED={'berkshire-ma/great-barrington':'February 1, 2027'};
+const maDue=path=>MA_DUE_VERIFIED[String(path||'').replace(/\.json$/,'')]||'';
 const eastDay=now=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`}catch{return now.toISOString().slice(0,10)}};
 const before=(last,now)=>eastDay(now||new Date())<=last;
 const maLastDay=path=>MA_LAST_DAY[maTown(path)]||MA_LAST_DAY_ALL;
@@ -172,6 +183,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery,maDue};
 })();
 if(typeof module!=='undefined')module.exports=FAC;
