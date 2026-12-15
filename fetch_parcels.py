@@ -1741,7 +1741,7 @@ def place_finder(areas):
 
 # ---- Files an auditor emailed in answer to a records request. Only the columns the checker needs were copied
 # into the repository (received/<county>/); the owner columns of the originals were left out.
-def fetch_received_governmax(name: str):
+def fetch_received_governmax(name: str, alt_key: str = ""):
     def run(out: Path) -> int:
         import csv
         county = name[:-3]
@@ -1751,6 +1751,13 @@ def fetch_received_governmax(name: str):
         with open(folder / "dwellings.csv", newline="") as f:
             dwellings = list(csv.DictReader(f))
         points = ohio_points(county)
+        if alt_key:  # the state map may be keyed by the county's second parcel number: use whichever matches more
+            first = sum(1 for p in parcels if pin_key(p["mpropertyNumber"]) in points)
+            second = sum(1 for p in parcels if pin_key(p.get(alt_key) or "") in points)
+            print(f"  {county}: map matches by parcel number {first}, by {alt_key} {second}")
+            if second > first:
+                points = {pin_key(p["mpropertyNumber"]): points[pin_key(p[alt_key])] for p in parcels
+                          if pin_key(p.get(alt_key) or "") in points}
         find = place_finder(census_areas(list(points.values())))
         places = {whole(p["mpropertyNumber"]): find(points.get(pin_key(p["mpropertyNumber"]))) for p in parcels}
         from collections import Counter
@@ -1770,6 +1777,10 @@ STANDALONE["Hardin OH"] = fetch_received_governmax("Hardin OH")  # tables the au
 # Crawford: the county's parcel map file (address, class, value, tax) joined to the dwelling sheet the auditor emailed
 # (living area, year built). Owner columns were never copied. No sale-validity flag, so no sales are counted.
 STANDALONE["Crawford OH"] = fetch_received_governmax("Crawford OH")
+# Lucas (Toledo): made from the auditor's AREIS database download (GENERAL, RESIDENTIAL, CONDOMINIUM, SALES, COLLECTION).
+# Owner, buyer, seller and mailing columns were never copied. Sales counted: warranty deeds only, one parcel, not exempt.
+# The county's second number (assessor number) is kept in mtaxsetCode in case the state map is keyed by it.
+STANDALONE["Lucas OH"] = fetch_received_governmax("Lucas OH", alt_key="mtaxsetCode")
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths
