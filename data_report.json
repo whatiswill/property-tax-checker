@@ -5238,6 +5238,37 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "tuscarawas-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.54,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 27699,
+  "pay_year": 2026,
+  "rows": 27721,
+  "source": "Tuscarawas County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    27333
+   ],
+   [
+    "Res condo",
+    388
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.54,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
  "union-fl": {
   "filled": {
    "ANUMBER": 1.0,
