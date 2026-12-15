@@ -1,84 +1,143 @@
 
-===== https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcel_info/FeatureServer/0/query?where=FinSqFt%3E0&outFields=TMP%2CCardNum%2CCardType%2CAssessedValue%2CYearBuilt%2CUseCode%2CHouseStyle%2CFinSqFt&resultRecordCount=3&f=json
- status 200 application/json; charset=utf-8 2658
-  first bytes: b'{"objectIdFieldName":"ESRI_OID","uniqueIdField":{"name":"ESRI_OID","isSystemMaintained":true},"globalIdFieldName":"","fields":[{"name":"TMP","type":"esriFieldTypeString","alias":"Temporary Parcel Code","sqlType":"sqlTypeOther","length":35,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Temporary parcel or card reference code.\\",\\"fieldValueType\\":\\"uniqueIdentifier\\"}"},{"name":"CardNum","type":"esriFieldTypeInteger","alias":"Card Number","sqlType":"sqlTypeOther","domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Card number associated with the parcel record.\\",\\"fieldValueType\\":\\"countOrAmount\\"}"},{"name":"CardType","type":"esriFieldTypeString","alias":"Card Type","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Type of assessment or record card.\\",\\"fieldValueType\\":\\"typeOrCategory\\"}"},{"name":"AssessedValue","type":"esriFieldTypeDouble","alias":"Assessed Value","sqlType":"sqlTypeOther","domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Assessed property value in currency units.\\",\\"fieldValueType\\":\\"currency\\"}"},{"name":"YearBuilt","type":"esriFieldTypeInteger","alias":"Year Built","sqlType":"sqlTypeOther","domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Year the structure was built.\\",\\"fieldValueType\\":\\"dateAndTime\\"}"},{"name":"UseCode","type":"esriFieldTypeString","alias":"Use Code","sqlType":"sqlTypeOther","length":40,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Property use category or land-use classification.\\",\\"fieldValueType\\":\\"typeOrCategory\\"}"},{"name":"HouseStyle","type":"esriFieldTypeString","alias":"House Style","sqlType":"sqlTypeOther","length":40,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Style or configuration of the house.\\",\\"fieldValueType\\":\\"typeOrCategory\\"}"},{"name":"FinSqFt","type":"esriFieldTypeInteger","alias":"Finished Square Feet","sqlType":"sqlTypeOther","domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Finished living area in square feet.\\",\\"fieldValueType\\":\\"measurement\\"}"}],"exceededTransferLimit":true,"features":[{"attributes":{"TMP":"003000000001C0","CardNum":1,"CardType":"R","AssessedValue":1680900,"YearBuilt":1931,"UseCode":"Dormitory","HouseStyle":"1.25 / 1.75 Story","FinSqFt":13691}},{"attributes":{"TMP":"003000000001C0","CardNum":2,"CardType":"R","AssessedValue":695100,"YearBuilt":1940,"UseCode":"Dormitory","HouseStyle":"1 Story","FinSqFt":5129}},{"attributes":{"TMP":"003000000001C0","CardNum":3,"CardType":"R","AssessedValue":412600,"YearBuilt":1952,"UseCode":"Dormitory","HouseStyle":"1 Story","FinSqFt":3513}}]}'
-  parcel-like services: []
-  layers: []
-
-===== https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/redacted_parcels/FeatureServer/0/query?where=totalvalue%3E0+AND+lastsaleprice%3E0&outFields=parcelid%2Cpin_display%2Cpin_short%2Cgpin%2Chouseno%2Cunit%2Cstreet%2Cpropstreet%2Ccity%2Czip%2Clastsaledate%2Clastsaleprice%2Ctotalvalue%2Ccards%2Cstatus&resultRecordCount=3&returnGeometry=false&f=json
- status 200 application/json; charset=utf-8 5285
-  first bytes: b'{"objectIdFieldName":"u_id","uniqueIdField":{"name":"u_id","isSystemMaintained":true},"globalIdFieldName":"","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102747,"latestWkid":2284},"fields":[{"name":"parcelid","type":"esriFieldTypeString","alias":"Parcel ID","sqlType":"sqlTypeOther","length":14,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"County parcel identification number used to uniquely identify the parcel.\\",\\"fieldValueType\\":\\"uniqueIdentifier\\"}"},{"name":"pin_display","type":"esriFieldTypeString","alias":"Parcel ID Display","sqlType":"sqlTypeOther","length":17,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Formatted parcel identification number shown in a human-readable display format.\\",\\"fieldValueType\\":\\"uniqueIdentifier\\"}"},{"name":"pin_short","type":"esriFieldTypeString","alias":"Short Parcel ID","sqlType":"sqlTypeOther","length":18,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Short-form parcel identification number.\\",\\"fieldValueType\\":\\"uniqueIdentifier\\"}"},{"name":"gpin","type":"esriFieldTypeString","alias":"Geographic Parcel ID","sqlType":"sqlTypeOther","length":12,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Geographic parcel identification number used by the county to reference the parcel.\\",\\"fieldValueType\\":\\"uniqueIdentifier\\"}"},{"name":"houseno","type":"esriFieldTypeString","alias":"House Number","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"House number component of the parcel or mailing address.\\",\\"fieldValueType\\":\\"locationOrPlaceName\\"}"},{"name":"unit","type":"esriFieldTypeString","alias":"Unit Number","sqlType":"sqlTypeOther","length":5,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Unit, suite, or apartment designation for the address.\\",\\"fieldValueType\\":\\"locationOrPlaceName\\"}"},{"name":"street","type":"esriFieldTypeString","alias":"Street Name","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Street name component of the parcel or mailing address.\\",\\"fieldValueType\\":\\"locationOrPlaceName\\"}"},{"name":"propstreet","type":"esriFieldTypeString","alias":"Property Street Address","sqlType":"sqlTypeOther","length":73,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Primary situs or property street address for the parcel.\\",\\"fieldValueType\\":\\"locationOrPlaceName\\"}"},{"name":"city","type":"esriFieldTypeString","alias":"City","sqlType":"sqlTypeOther","length":16,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"City name in the parcel mailing or situs address.\\",\\"fieldValueType\\":\\"locationOrPlaceName\\"}"},{"name":"zip","type":"esriFieldTypeString","alias":"ZIP Code","sqlType":"sqlTypeOther","length":5,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Postal ZIP code for the parcel mailing or situs address.\\",\\"fieldValueType\\":\\"locationOrPlaceName\\"}"},{"name":"lastsaledate","type":"esriFieldTypeDate","alias":"Last Sale Date","sqlType":"sqlTypeOther","length":8,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Date of the parcel\'s most recent recorded sale.\\",\\"fieldValueType\\":\\"dateAndTime\\"}"},{"name":"lastsaleprice","type":"esriFieldTypeDouble","alias":"Last Sale Price","sqlType":"sqlTypeOther","domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Sale price from the parcel\'s most recent recorded sale, in dollars.\\",\\"fieldValueType\\":\\"currency\\"}"},{"name":"totalvalue","type":"esriFieldTypeDouble","alias":"Total Assessed Value","sqlType":"sqlTypeOther","domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Total assessed value of the parcel, in dollars.\\",\\"fieldValueType\\":\\"currency\\"}"},{"name":"cards","type":"esriFieldTypeString","alias":"Property Cards","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Number of property record cards associated with the parcel.\\",\\"fieldValueType\\":\\"countOrAmount\\"}"},{"name":"status","type":"esriFieldTypeString","alias":"Record Status","sqlType":"sqlTypeOther","length":16,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Current parcel record status.\\",\\"fieldValueType\\":\\"typeOrCategory\\"}"}],"exceededTransferLimit":true,"features":[{"attributes":{"parcelid":"01500000002100","pin_display":"01500-00-00-02100","pin_short":"15-21","gpin":"439084951782","houseno":null,"unit":null,"street":null,"propstreet":null,"city":null,"zip":null,"lastsaledate":1724976000000,"lastsaleprice":540000,"totalvalue":612400,"cards":"1","status":"CURRENT"}},{"attributes":{"parcelid":"018000000010A2","pin_display":"01800-00-00-010A2","pin_short":"18-10A2","gpin":"470255955759","houseno":"1364","unit":null,"street":"ALLEN FARM LN","propstreet":"1364 ALLEN FARM LN","city":"EARLYSVILLE","zip":"22936","lastsaledate":1626998400000,"lastsaleprice":350000,"totalvalue":431700,"cards":"1","status":"CURRENT"}},{"attributes":{"parcelid":"01500000002200","pin_display":"01500-00-00-02200","pin_short":"15-22","gpin":"440141951627","houseno":null,"unit":null,"street":null,"propstreet":null,"city":null,"zip":null,"lastsaledate":1441756800000,"lastsaleprice":220000,"totalvalue":301500,"cards":"1","status":"CURRENT"}}]}'
-  parcel-like services: []
-  layers: []
-
-===== https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcel_info/FeatureServer/0/query?where=FinSqFt%3E0&groupByFieldsForStatistics=UseCode&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
- status 200 application/json; charset=utf-8 9140
-  first bytes: b'{"objectIdFieldName":"ESRI_OID","uniqueIdField":{"name":"ESRI_OID","isSystemMaintained":true},"globalIdFieldName":"","fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"UseCode","type":"esriFieldTypeString","alias":"Use Code","sqlType":"sqlTypeOther","length":40,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Property use category or land-use classification.\\",\\"fieldValueType\\":\\"typeOrCategory\\"}"}],"features":[{"attributes":{"n":0,"UseCode":"Lecture Classrm (Elem/2nd Sch)"}},{"attributes":{"n":0,"UseCode":"Fire/Rescue Station"}},{"attributes":{"n":0,"UseCode":"Library (College)"}},{"attributes":{"n":0,"UseCode":"Country Club"}},{"attributes":{"n":0,"UseCode":"Day Care Center"}},{"attributes":{"n":0,"UseCode":"Supermarket"}},{"attributes":{"n":0,"UseCode":"Car Wash, Drive-Thru"}},{"attributes":{"n":0,"UseCode":"Hotel Full Service"}},{"attributes":{"n":0,"UseCode":"Market"}},{"attributes":{"n":0,"UseCode":"Department Store"}},{"attributes":{"n":0,"UseCode":"Storage Garage"}},{"attributes":{"n":0,"UseCode":"Tennis Club, Indoor"}},{"attributes":{"n":0,"UseCode":"Natatorium"}},{"attributes":{"n":0,"UseCode":"Lumber Storage Horizontal"}},{"attributes":{"n":0,"UseCode":"Multipurpose Bldg(Schools)"}},{"attributes":{"n":0,"UseCode":"Technical Trades Bldg (Colleg)"}},{"attributes":{"n":0,"UseCode":"Country Store"}},{"attributes":{"n":0,"UseCode":"Dist. Warehouse"}},{"attributes":{"n":0,"UseCode":"Classroom (College)"}},{"attributes":{"n":0,"UseCode":"Church w/ Sunday School"}},{"attributes":{"n":0,"UseCode":"Campground"}},{"attributes":{"n":0,"UseCode":"Theathers, LIve Stage"}},{"attributes":{"n":0,"UseCode":"Mortuary"}},{"attributes":{"n":0,"UseCode":"Post Office, Branch"}},{"attributes":{"n":0,"UseCode":"Auto Dealership, Complete"}},{"attributes":{"n":0,"UseCode":"Farm Implement Bldg"}},{"attributes":{"n":0,"UseCode":"Material Storage Building"}},{"attributes":{"n":0,"UseCode":"Rectory"}},{"attributes":{"n":0,"UseCode":"Apartment"}},{"attributes":{"n":0,"UseCode":"Home For The Elderly"}},{"attributes":{"n":0,"UseCode":"Shower Building"}},{"attributes":{"n":0,"UseCode":"Multiple Res - Senior Citizen"}},{"attributes":{"n":0,"UseCode":"Motel Rm 2 Sty, Single Row"}},{"attributes":{"n":0,"UseCode":"Laundromat"}},{"attributes":{"n":0,"UseCode":"Hospital"}},{"attributes":{"n":0,"UseCode":"Kennels"}},{"attributes":{"n":0,"UseCode":"Misc. Bldg(s)-Rural"}},{"attributes":{"n":0,"UseCode":"Single Family"}},{"attributes":{"n":0,"UseCode":"Governmental Bldg."}},{"attributes":{"n":0,"UseCode":"Group Care Home"}},{"attributes":{"n":0,"UseCode":"Vocational Schools"}},{"attributes":{"n":0,"UseCode":"Community Center"}},{"attributes":{"n":0,"UseCode":"Auditorium"}},{"attributes":{"n":0,"UseCode":"Equipment (Shop) Bldg"}},{"attributes":{"n":0,"UseCode":"Townhouse"}},{"attributes":{"n":0,"UseCode":"Visitor\'s Center"}},{"attributes":{"n":0,"UseCode":"Business, Rural"}},{"attributes":{"n":0,"UseCode":"Industrial Engineering"}},{"attributes":{"n":0,"UseCode":"Unknown"}},{"attributes":{"n":0,"UseCode":"Misc Farm Buildings"}},{"attributes":{"n":0,"UseCode":"Elementary Sch (Entire)"}},{"attributes":{"n":0,"UseCode":"Dry Cleaners/Laundry"}},{"attributes":{"n":0,"UseCode":"Clubhouse"}},{"attributes":{"n":0,"UseCode":"College (Entire)"}},{"attributes":{"n":0,"UseCode":"Golf Cart Storage Bldg"}},{"attributes":{"n":0,"UseCode":"Commercial Misc Improvements"}},{"attributes":{"n":0,"UseCode":"Hangar, Maint. & Office"}},{"attributes":{"n":0,"UseCode":"Fraternal Building"}},{"attributes":{"n":0,"UseCode":"Classroom  (Elem/2nd Sch)"}},{"attributes":{"n":0,"UseCode":"Duplex"}},{"attributes":{"n":0,"UseCode":"Parking Structure"}},{"attributes":{"n":0,"UseCode":"Car Wash, Self Serve"}},{"attributes":{"n":0,"UseCode":"Doublewide"}},{"attributes":{"n":0,"UseCode":"Fraternity House"}},{"attributes":{"n":0,"UseCode":"Stable"}},{"attributes":{"n":0,"UseCode":"Manual Arts Bldg (Schools)"}},{"attributes":{"n":0,"UseCode":"Labor Dormitory"}},{"attributes":{"n":0,"UseCode":"Service Garage Sheds"}},{"attributes":{"n":0,"UseCode":"Dormitory"}},{"attributes":{"n":0,"UseCode":"Automobile Showroom"}},{"attributes":{"n":0,"UseCode":"Broadcast Facilities"}},{"attributes":{"n":0,"UseCode":"Service Station"}},{"attributes":{"n":0,"UseCode":"Mini-warehouse"}},{"attributes":{"n":0,"UseCode":"TV/Radio Antennae"}},{"attributes":{"n":0,"UseCode":"Bank"}},{"attributes":{"n":0,"UseCode":"Condo-Res-TH"}},{"attributes":{"n":0,"UseCode":"Motel Rm 1 Sty, Double Row"}},{"attributes":{"n":0,"UseCode":"Administration Bldg"}},{"attributes":{"n":0,"UseCode":"3-4 Family"}},{"attributes":{"n":0,"UseCode":"County Park"}},{"attributes":{"n":0,"UseCode":"Drugstore"}},{"attributes":{"n":0,"UseCode":"Warehouse Showroom Store"}},{"attributes":{"n":0,"UseCode":"Material Storage Shed"}},{"attributes":{"n":0,"UseCode":"Condo-Res-Garden"}},{"attributes":{"n":0,"UseCode":"Science Building (College)"}},{"attributes":{"n":0,"UseCode":"Discount Store"}},{"attributes":{"n":0,"UseCode":"Storage Warehouse"}},{"attributes":{"n":0,"UseCode":"Hotel Limited Service"}},{"attributes":{"n":0,"UseCode":"Condo-Office"}},{"attributes":{"n":0,"UseCode":"Multiple Resid. (Low Rise)"}},{"attributes":{"n":0,"UseCode":"Central Bank"}},{"attributes":{"n":0,"UseCode":"Retail Store"}},{"attributes":{"n":0,"UseCode":"Mini-Mart Convenience Store"}},{"attributes":{"n":0,"UseCode":"Dental Ofc/clinic"}},{"attributes":{"n":0,"UseCode":"Motel"}},{"attributes":{"n":0,"UseCode":"Equip Storage Bldg. (Obsol)"}},{"attributes":{"n":0,"UseCode":"Museum"}},{"attributes":{"n":0,"UseCode":"Apartments"}},{"attributes":{"n":0,"UseCode":"Medical Office"}},{"attributes":{"n":0,"UseCode":"High School (Entire)"}},{"attributes":{"n":0,"UseCode":"Warehouse Discount Store"}},{"attributes":{"n":0,"UseCode":"Mobile Home"}},{"attributes":{"n":0,"UseCode":"Industrial Light Manufacturing"}},{"attributes":{"n":0,"UseCode":"Ind. Bldg. Shel'
-  parcel-like services: []
-  layers: []
-
-===== https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcel_info/FeatureServer/0/query?where=FinSqFt%3E0&groupByFieldsForStatistics=CardType&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&orderByFields=n+DESC&f=json
- status 200 application/json; charset=utf-8 579
-  first bytes: b'{"objectIdFieldName":"ESRI_OID","uniqueIdField":{"name":"ESRI_OID","isSystemMaintained":true},"globalIdFieldName":"","fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"CardType","type":"esriFieldTypeString","alias":"Card Type","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null,"description":"{\\"value\\":\\"Type of assessment or record card.\\",\\"fieldValueType\\":\\"typeOrCategory\\"}"}],"features":[{"attributes":{"n":0,"CardType":"R"}},{"attributes":{"n":0,"CardType":"C"}}]}\r\n'
-  parcel-like services: []
-  layers: []
-
-===== https://geo.vbgov.com/mapservices/rest/services/Basemaps/Property_Information/MapServer/12
- name: Parcels | max rows per page: 2000
-  fields: OBJECTID | PAR_GPIN | ST_NUM | ST_NAME | ST_TYPE | ST_DIR | ZIP | PROP_ADDRESS | LAND_USE | SUBDIVISION | TAX_AREA | FEMA_ZONE_BLDG | NOISE_ZONE | AICUZ_ZONE | ZONING | PROP_CLASS | MAP_BOOK | MAP_PAGE | INSTRUMENT | SOIL_TYPE | SOIL_DESC | WATERSHED | CENSUS_TRACT | CENSUS_BLKGRP | CENSUS_BLOCK | VOTING_DISTRICT_NAME | VOTING_PRECINCT | AGRID | GP_COMP | GP_10K | GP_TAX | SP_X | SP_Y | MAPBOOK_LINK | LATITUDE | LONGITUDE | POLICE_PRECINCT | POLICE_PATROL_ZONE | RECORDED_GPIN | LOT_NUMBER | TAX_DISTRICT | TAX_DISTRICT_DESCRIPTION | PLANNING_SUBDIVISION_ID | PLANNING_SUBDIVISION_NAME | FULL_ADDR | PROP_ADDRESS_SEARCH | SHAPE | SHAPE.STArea() | SHAPE.STLength()
- rows: 135465
-  columns: OBJECTID | PAR_GPIN | ST_NUM | ST_NAME | ST_TYPE | ST_DIR | ZIP | PROP_ADDRESS | LAND_USE | SUBDIVISION | TAX_AREA | FEMA_ZONE_BLDG | NOISE_ZONE | AICUZ_ZONE | ZONING | PROP_CLASS | MAP_BOOK | MAP_PAGE | INSTRUMENT | SOIL_TYPE | SOIL_DESC | WATERSHED | CENSUS_TRACT | CENSUS_BLKGRP | CENSUS_BLOCK | VOTING_DISTRICT_NAME | VOTING_PRECINCT | AGRID | GP_COMP | GP_10K | GP_TAX | SP_X | SP_Y | MAPBOOK_LINK | LATITUDE | LONGITUDE | POLICE_PRECINCT | POLICE_PATROL_ZONE | RECORDED_GPIN | LOT_NUMBER | TAX_DISTRICT | TAX_DISTRICT_DESCRIPTION | PLANNING_SUBDIVISION_ID | PLANNING_SUBDIVISION_NAME | FULL_ADDR | PROP_ADDRESS_SEARCH | SHAPE | SHAPE.STArea() | SHAPE.STLength()
-  row: {"OBJECTID": 1, "PAR_GPIN": "14987925480000", "ST_NUM": "2628", "ST_NAME": "(hidden)", "ST_TYPE": "DR", "ST_DIR": null, "ZIP": "23454", "PROP_ADDRESS": "2628 SHOREHAVEN DR", "LAND_USE": "Single Family or Duplex", "SUBDIVISION": "(hidden)", "TAX_AREA": 40825.57754757, "FEMA_ZONE_BLDG": "Multiple Zones", "NOISE_ZONE": "N/A", "AICUZ_ZONE": "N/A", "ZONING": "R40", "PROP_CLASS": "101", "MAP_BOOK": "0", "MAP_PAGE": "0", "INSTRUMENT": "000000000000000", "SOIL_TYPE": "36", "SOIL_DESC": "TETOTUM", "WATERSHED": "Chesapeake Bay", "CENSUS_TRACT": "043002", "CENSUS_BLKGRP": "0430021", "CENSUS_BLOCK": "1025", "VOTING_DISTRICT_NAME": "(hidden)", "VOTING_PRECINCT": "010", "AGRID": "I4", "GP_COMP": "1498-55", "GP_10K": "1498", "GP_TAX": "149868", "SP_X": 12197216.4824222, "SP_Y": 3489611.65565618, "MAPBOOK_LINK": "https://media.vbgov.com/rea/plats/0_0.pdf", "LATITUDE": 36.88138703, "LONGITUDE": -76.05751115, "POLICE_PRECINCT": 2, "POLICE_PATROL_ZONE": "221", "RECORDED_GPIN": 14987925480000.0, "LOT_NUMBER": "1", "TAX_DISTRICT": "D08", "TAX_DISTRICT_DESCRIPTION": "Unknown", "PLANNING_SUBDIVISION_ID": "(hidden)", "PLANNING_SUBDIVISION_NAME": "(hidden)", "FULL_ADDR": "2628 SHOREHAVEN", "PROP_ADDRESS_SEARCH": "2628 SHOREHAVEN DR", "SHAPE": null, "SHAPE.STArea()": 5939.44191809, "SHAPE.STLength()": 616.7049314400086}
-  row: {"OBJECTID": 2, "PAR_GPIN": "14888914720000", "ST_NUM": null, "ST_NAME": "(hidden)", "ST_TYPE": null, "ST_DIR": null, "ZIP": null, "PROP_ADDRESS": null, "LAND_USE": "Single Family or Duplex", "SUBDIVISION": "(hidden)", "TAX_AREA": 43026.03799286, "FEMA_ZONE_BLDG": "Multiple Zones", "NOISE_ZONE": "N/A", "AICUZ_ZONE": "N/A", "ZONING": "R40", "PROP_CLASS": "100", "MAP_BOOK": "207", "MAP_PAGE": "0071", "INSTRUMENT": "000000000000000", "SOIL_TYPE": "34A", "SOIL_DESC": "STATE", "WATERSHED": "Chesapeake Bay", "CENSUS_TRACT": "042000", "CENSUS_BLKGRP": "0420002", "CENSUS_BLOCK": "2001", "VOTING_DISTRICT_NAME": "(hidden)", "VOTING_PRECINCT": "047", "AGRID": "G4", "GP_COMP": "1488-55", "GP_10K": "1488", "GP_TAX": "148888", "SP_X": 12188166.67650995, "SP_Y": 3489412.64247408, "MAPBOOK_LINK": "https://media.vbgov.com/rea/plats/207_0071.pdf", "LATITUDE": 36.88147956, "LONGITUDE": -76.08846007, "POLICE_PRECINCT": 3, "POLICE_PATROL_ZONE": "320", "RECORDED_GPIN": 14888914720000.0, "LOT_NUMBER": "AA2", "TAX_DISTRICT": "D08", "TAX_DISTRICT_DESCRIPTION": "Unknown", "PLANNING_SUBDIVISION_ID": "(hidden)", "PLANNING_SUBDIVISION_NAME": "(hidden)", "FULL_ADDR": "", "PROP_ADDRESS_SEARCH": null, "SHAPE": null, "SHAPE.STArea()": 6259.662834215, "SHAPE.STLength()": 358.5004050810748}
-
-===== https://geo.vbgov.com/mapservices/rest/services/Basemaps/Property_Information/MapServer
- status 200 text/html; charset=utf-8 None
-  page: Basemaps/Property_Information (MapServer)
-  link: https://geo.vbgov.com/mapservices/rest/login | Login
-  link: https://geo.vbgov.com/mapservices/tokens/ | Get Token
-  link: /mapservices/rest/services | Home
-  link: /mapservices/rest/services/Basemaps | Basemaps
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer | Property_Information (MapServer)
-  link: https://geo.vbgov.com/mapservices/help/en/rest/router.html?f=rest/services/Basemaps/Property_Information/MapServer | API Reference
+===== https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer
+ status 200 text/html;charset=utf-8 7019
+  page: COL/LandRecords (MapServer)
+  link: https://logis.loudoun.gov/gis/rest/login | Login
+  link: https://logis.loudoun.gov/gis/tokens/ | Get Token
+  link: /gis/rest/services | Home
+  link: /gis/rest/services/COL | COL
+  link: /gis/rest/services/COL/LandRecords/MapServer | LandRecords (MapServer)
+  link: https://logis.loudoun.gov/gis/sdk/rest/02ss/02ss00000057000000.htm | Help
+  link: https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer?f=help | API Reference
   link: ?f=pjson | JSON
-  link: https://geo.vbgov.com/mapservices/services/Basemaps/Property_Information/MapServer?wsdl | SOAP
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer?f=jsapi | ArcGIS JavaScript
-  link: https://www.arcgis.com/apps/mapviewer/index.html?url=https://geo.vbgov.com/mapservices/rest/services/Basemaps/Property_Information/MapServer&amp;source=sd | ArcGIS Online Map Viewer
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/kml/mapImage.kmz | ArcGIS Earth
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer?f=pitemx | ArcGIS Pro
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/legend | Legend
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/layers | All Layers and Tables
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/legend?dynamicLayers=%5B%5D& | Dynamic Legend
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/layers?dynamicLayers=%5B%5D& | Dynamic All Layers
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/0 | Address Point Labels
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/1 | Primary Address Point Label
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/2 | Non-Primary Address Point Label
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/3 | Address Point
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/4 | Parcel Labels
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/5 | Parcel Address Label
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/6 | Parcel Address &amp; GPIN Label
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/7 | Parcel GPIN Label
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/8 | Parcel Address Label For Imagery
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/9 | Property Easements
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/10 | Property Easement Label
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/12 | Parcels
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/13 | Recorded Parcels
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/11 | Recorded Parcel Line
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/14 | City Property
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/15 | Federal Military Property
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/16 | State Military Property
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/17 | Condos
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/18 | City Boundary
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/19 | Property Source Documents
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/20 | Special Service Districts
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/21 | Planning Subdivisions
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/22 | Plat Mylar Grid
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/info | Info
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/dynamicLayer | Dynamic Layer
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/export?bbox=-8505271.570143064,4367380.871069981,-8425935.098756934,4438953.255830022 | Export Map
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/identify | Identify
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/queryLegends | QueryLegends
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/queryDomains | QueryDomains
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/find | Find
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer?f=pjson&returnUpdates=true& | Return Updates
-  link: /mapservices/rest/services/Basemaps/Property_Information/MapServer/queryDataElements | Query Data Elements
+  link: https://logis.loudoun.gov/gis/services/COL/LandRecords/MapServer?wsdl | SOAP
+  link: /gis/rest/services/COL/LandRecords/MapServer?f=jsapi | ArcGIS JavaScript
+  link: https://www.arcgis.com/home/webmap/viewer.html?url=https%3A%2F%2Flogis.loudoun.gov%2Fgis%2Frest%2Fservices%2FCOL%2FLandRecords%2FMapServer&amp;source=sd | ArcGIS Online Map Viewer
+  link: /gis/rest/services/COL/LandRecords/MapServer/kml/mapImage.kmz | ArcGIS Earth
+  link: /gis/rest/services/COL/LandRecords/MapServer?f=lyr&v=9.3 | ArcMap
+  link: /gis/rest/services/COL/LandRecords/MapServer?f=pitemx | ArcGIS Pro
+  link: https://www.arcgis.com/home/webmap/viewer.html?featurecollection=https%3A%2F%2Flogis.loudoun.gov%2Fgis%2Frest%2Fservices%2FCOL%2FLandRecords%2FMapServer%3Ff%3Djson%26option%3Dfootprints&supportsProjec | ArcGIS Online Map Viewer
+  link: /gis/rest/services/COL/LandRecords/MapServer/legend | Legend
+  link: /gis/rest/services/COL/LandRecords/MapServer/layers | All Layers and Tables
+  link: /gis/rest/services/COL/LandRecords/MapServer/legend?dynamicLayers=%5B%5D& | Dynamic Legend
+  link: /gis/rest/services/COL/LandRecords/MapServer/layers?dynamicLayers=%5B%5D& | Dynamic All Layers
+  link: /gis/rest/services/COL/LandRecords/MapServer/0 | Tile Boundaries
+  link: /gis/rest/services/COL/LandRecords/MapServer/1 | ZIP Codes
+  link: /gis/rest/services/COL/LandRecords/MapServer/2 | Address Points
+  link: /gis/rest/services/COL/LandRecords/MapServer/3 | Road Centerline
+  link: /gis/rest/services/COL/LandRecords/MapServer/4 | Parcel Boundaries: Labels
+  link: /gis/rest/services/COL/LandRecords/MapServer/5 | Parcel Boundaries
+  link: /gis/rest/services/COL/LandRecords/MapServer/6 | Subdivisions: Labels
+  link: /gis/rest/services/COL/LandRecords/MapServer/7 | Subdivisions
+  link: /gis/rest/services/COL/LandRecords/MapServer/8 | Master Address List
+  link: /gis/rest/services/COL/LandRecords/MapServer/9 | Parcel XY
+  link: /gis/rest/services/COL/LandRecords/MapServer/info | Info
+  link: /gis/rest/services/COL/LandRecords/MapServer/dynamicLayer | Dynamic Layer
+  link: /gis/rest/services/COL/LandRecords/MapServer/export?bbox=1.161997058099063E7,6991717.0,1.182801341900937E7,7167717.0 | Export Map
+  link: /gis/rest/services/COL/LandRecords/MapServer/identify | Identify
+  link: /gis/rest/services/COL/LandRecords/MapServer/queryLegends | QueryLegends
+  link: /gis/rest/services/COL/LandRecords/MapServer/queryDomains | QueryDomains
+  link: /gis/rest/services/COL/LandRecords/MapServer/find | Find
+  link: /gis/rest/services/COL/LandRecords/MapServer?f=pjson&returnUpdates=true& | Return Updates
+  link: /gis/rest/services/COL/LandRecords/MapServer/queryDataElements | Query Data Elements
+
+===== https://www.arcgis.com/sharing/rest/search?q=owner:LoudounCounty&num=60&f=json
+  Loudoun County GeoHub | Hub Site Application | https://geohub-LoudounGIS.opendata.arcgis.com | LoudounCounty
+  Loudoun Parcels | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5 | LoudounCounty
+  Loudoun Imagery 2021 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2021/ImageServer | LoudounCounty
+  Loudoun Imagery 2020 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2020/ImageServer | LoudounCounty
+  Loudoun Town Boundaries | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/CountyBoundary/MapServer/1 | LoudounCounty
+  Loudoun County Boundary | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/CountyBoundary/MapServer/0 | LoudounCounty
+  Loudoun Imagery 2024 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2024/ImageServer | LoudounCounty
+  Loudoun Imagery 2022 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2022/ImageServer | LoudounCounty
+  Loudoun Imagery 2023 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2023/ImageServer | LoudounCounty
+  Loudoun Street Centerline | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/3 | LoudounCounty
+  Loudoun Election Precincts | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/ElectionDistricts/MapServer/3 | LoudounCounty
+  Loudoun Imagery 2019 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2019/ImageServer | LoudounCounty
+  Loudoun Address Points | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/2 | LoudounCounty
+  Loudoun Imagery 2025 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2025/ImageServer | LoudounCounty
+  Loudoun Imagery 2018 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2018/ImageServer | LoudounCounty
+  Loudoun Zoning | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Zoning/MapServer/3 | LoudounCounty
+  Loudoun Imagery 1998 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1998/ImageServer | LoudounCounty
+  Loudoun Imagery 2004 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_2004/ImageServer | LoudounCounty
+  Loudoun Election Districts 2011 | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/ElectionDistricts/MapServer/4 | LoudounCounty
+  Loudoun Imagery 2017 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2017/ImageServer | LoudounCounty
+  Loudoun Election Districts 2022 | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/ElectionDistricts/MapServer/8 | LoudounCounty
+  Loudoun Imagery 2001 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_2001/ImageServer | LoudounCounty
+  Loudoun Imagery 1991 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1991/ImageServer | LoudounCounty
+  Loudoun Imagery 2015 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2015/ImageServer | LoudounCounty
+  Loudoun Imagery 2014 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2014/ImageServer | LoudounCounty
+  Loudoun Soils | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Environmental/MapServer/1 | LoudounCounty
+  Loudoun Imagery 1995 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1995/ImageServer | LoudounCounty
+  Loudoun Imagery 1999 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1999/ImageServer | LoudounCounty
+  Loudoun Imagery 1988 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_1988/ImageServer | LoudounCounty
+  Loudoun Conservation Easements | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Districts/MapServer/6 | LoudounCounty
+  Loudoun Imagery 2023 Cached | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2023_CACHED/ImageServer | LoudounCounty
+  Loudoun Airport Impact Overlay Districts | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Districts/MapServer/1 | LoudounCounty
+  Loudoun Sidewalks & Trails | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/CountywideSidewalksTrails/MapServer/6 | LoudounCounty
+  Loudoun Imagery 2026 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2026/ImageServer | LoudounCounty
+  Loudoun Imagery 1992 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1992/ImageServer | LoudounCounty
+  Loudoun Imagery 1997 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1997/ImageServer | LoudounCounty
+  Loudoun Imagery 1996 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1996/ImageServer | LoudounCounty
+  Loudoun Imagery 1994 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1994/ImageServer | LoudounCounty
+  Loudoun Imagery 2016 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2016/ImageServer | LoudounCounty
+  Loudoun Policy Areas | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Planning/MapServer/8 | LoudounCounty
+  Loudoun Streams | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL_cache/BaseLayers/MapServer/7 | LoudounCounty
+  Loudoun Place Types | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Planning/MapServer/10 | LoudounCounty
+  Loudoun Imagery 2000 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_2000/ImageServer | LoudounCounty
+  Loudoun Imagery 2003 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_2003/ImageServer | LoudounCounty
+  Loudoun Imagery 1990 | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_1990/ImageServer | LoudounCounty
+  Loudoun Imagery 1993 (BW) | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/B_W_1993/ImageServer | LoudounCounty
+  Loudoun River and Stream Corridor Resources (RSCR) | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Environmental/MapServer/12 | LoudounCounty
+  Loudoun Cemeteries | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Historic/MapServer/3 | LoudounCounty
+  Loudoun Drainfields | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/EnvironmentalHealth/MapServer/3 | LoudounCounty
+  Loudoun River and Stream Corridor Resources (RSCR) Min Width | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Environmental/MapServer/11 | LoudounCounty
+  Loudoun Buildings | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL_cache/BaseLayers/MapServer/3 | LoudounCounty
+  Loudoun Imagery 2022 Cached | Image Service | https://logis.loudoun.gov/image/rest/services/Aerial/COLOR_2022_CACHED/ImageServer | LoudounCounty
+  Loudoun Stormwater Pipes | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Utilities/MapServer/4 | LoudounCounty
+  Loudoun Trees | Feature Service | https://services1.arcgis.com/MxjRokvPm7bjslyR/arcgis/rest/services/LoudounTree/FeatureServer | LoudounCounty
+  Loudoun Land Use Existing Parcels | Feature Service | https://logis.loudoun.gov/gis/rest/services/Projects/BuildOut_LandUse/MapServer/1 | LoudounCounty
+  Loudoun Wells | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/EnvironmentalHealth/MapServer/5 | LoudounCounty
+  Loudoun Forest | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Environmental/MapServer/10 | LoudounCounty
+  LCSO Current Traffic Incidents | Dashboard |  | LoudounCounty
+  Loudoun Subdivisions | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/7 | LoudounCounty
+  Loudoun Telecom Towers | Feature Service | https://logis.loudoun.gov/gis/rest/services/COL/Utilities/MapServer/0 | LoudounCounty
+
+===== https://www.arcgis.com/sharing/rest/search?q=Henrico%20parcels%20owner&num=15&f=json
+  Owner_Parcels | Feature Service | https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/Owner_Parcels/FeatureServer | bzizzami_urichmond
+  Nearest_Interstate_Ramp_Intersections_RVA_to_Henrico_ManualFilter_Point | Feature Service | https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Nearest_Interstate_Ramp_Intersections_RVA_to_Henrico_ManualFilter_Point/FeatureServer | Matt.Franklin@timmons.com_Timmons_Group
+  Enterprise Zones | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/EnterpriseZones/FeatureServer | richmondvagis
+  ProposedEZ__4_10_2026 | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/ProposedEZ__4_10_2026/FeatureServer | Jacquelyn.Teemer@rva.gov_cor
+  PFAs Well Sampling Locations | Feature Service | https://services.arcgis.com/LxWK4CxNTBBlLshT/arcgis/rest/services/PFAs_Well_Sampling_Locations/FeatureServer | par76@henrico.gov
+
+===== https://www.arcgis.com/sharing/rest/search?q=Stafford%20County%20real%20estate&num=15&f=json
+  Analysis Parcels view | Feature Service | https://services8.arcgis.com/EqeiqQOUd4tRIoJY/arcgis/rest/services/Analysis_Parcels_view/FeatureServer | ltheobald_NVCT6
+  Stafford forests 3D - with MCE | Web Scene |  | hurley@gwu.edu_gwu
+  Forest Lane data center map_WFL1 | Feature Service | https://services9.arcgis.com/3Uashgo1dIULEkdu/arcgis/rest/services/Forest_Lane_data_center_map_WFL1/FeatureServer | hurley@gwu.edu_gwu
+
+===== https://www.arcgis.com/sharing/rest/search?q=Hanover%20County%20Virginia%20real%20estate&num=15&f=json
+  Hanover_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Hanover_county/FeatureServer | vcao_washlee
+
+===== https://www.arcgis.com/sharing/rest/search?q=Montgomery%20County%20VA%20parcels&num=15&f=json
+  Parcels_Public | Map Service | https://maps.montva.com/server/rest/services/Land/Parcels_Public/MapServer | mansij_MontVA_GIS
+  MyGIS OneView | Web Mapping Application | https://montva-gis.maps.arcgis.com/apps/webappviewer/index.html?id=6f4aee298c77483c83fb9244f0fab60d | andrewscw_MontVA_GIS
+  Tax Exempt Property in Montgomery County, VA | Web Mapping Application | https://montva-gis.maps.arcgis.com/apps/webappviewer/index.html?id=3789501d333046578e5f68538e557b51 | mansij_MontVA_GIS
+  Montgomery County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/montgomery_county_va_parcels/FeatureServer | wharcgisdeveloper
+  TaxExemptParcels_WFL1 | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/TaxExemptParcels_WFL1/FeatureServer | mansij_MontVA_GIS
+  Vanderburgh County IN Online Parcel Research | Web Map | None | SchneiderCorpSurveyDept
+  Parcels_Open_Data | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/Parcels_Open_Data/FeatureServer | montvagis
+  PricesFork_Village | Feature Service | https://services5.arcgis.com/IZ8QFYP84iubFqmi/arcgis/rest/services/PricesFork_Village/FeatureServer | mansij_MontVA_GIS
+  TaxExemptParcels | Web Map | None | mansij_MontVA_GIS
+  VA Building and Parcels | Feature Service | https://arcgis-central.gis.vt.edu/arcgis/rest/services/facilities/VABuildingandParcel/FeatureServer | justicem_vt_admin
+  Parcels Open Data | Map Service | https://maps.montva.com/server/rest/services/OpenData/Parcels_Open_Data/MapServer | montvagis
+  Parcels | Feature Service | https://services9.arcgis.com/Wl3c8iIqFcIDE29g/arcgis/rest/services/Parcels/FeatureServer | EPRGIS
+  Montgomery County Vacant Parcels | Feature Service | https://services1.arcgis.com/HbzrdBZjOwNHp70P/arcgis/rest/services/Montgomery_County_Vacant_Parcels/FeatureServer | cgmcgove
+  Zero Value Parcels | Feature Service | https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/Zero_Value_Parcels/FeatureServer | joseph.gann
+  Crime Data In Montgomery County_ Virginia_WFL1 | Feature Service | https://services8.arcgis.com/gNrBvIUXaCagAxJ2/arcgis/rest/services/Crime_Data_In_Montgomery_County__Virginia_WFL1/FeatureServer | tdgillespie@radford.edu_ru_geospatial
+
+===== https://www.arcgis.com/sharing/rest/search?q=Frederick%20County%20VA%20parcels&num=15&f=json
+  Frederick County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/frederick_county_va_parcels/FeatureServer | wharcgisdeveloper
+  Northern Shenandoah Valley Regional Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/Northern_Shenandoah_Valley_Regional_Map_WFL1/FeatureServer | NSVRC
+  Study Area Parcels | Shapefile | None | FredCoVAPlanning
+  NSV Region BMP Inventory Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSV_Region_BMP_Inventory_Map_WFL1/FeatureServer | NSVRC
+  NSVRC_RegionExplorer_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSVRC_RegionExplorer_WFL1/FeatureServer | NSVRC
