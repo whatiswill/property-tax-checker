@@ -1,14 +1,2479 @@
-You are a senior product designer reviewing a redesign of fairassessmentcheck.com, a free website for Minnesota homeowners. You type your address and it compares your county's assessed value per square foot with the 25 nearest similar homes, using public county records. It must feel neat, clean, orderly, professional and trustworthy, and also stylish. Most visitors are on phones. Rules it must keep: self-help only, never says what a home is "worth", not an appraisal or legal advice.
+You are reviewing the public website fairassessmentcheck.com ("Fair Assessment Check"), a free tool that compares a home's official assessed value with the 25 nearest similar homes (by value per square foot) and recent sales, using public records, in 9 US states (MN, OH, MA, CT, IL, TX, FL, NC, VA). In some Ohio counties and some Massachusetts towns it sells a $39 do-it-yourself appeal packet (the packet itself is reviewed separately; review only the website's offer and wording around it). Today is December 15, 2026. Audience: ordinary homeowners, mostly on phones.
 
-Brand: logo is a bold roof chevron over three rounded bars, the middle bar coral. Colors: charcoal frame (#26282c), deep teal for buttons, links and steps (#0e7490), coral only in the logo, and orange/red reserved for results that look too high, green for results that look fine.
+Give a thorough, critical review in five sections, each a numbered list ordered most serious first. For every point: quote the exact text or name the screenshot, say what is wrong, and give a concrete fix (exact replacement wording when it is wording).
 
-The attached screenshots are: 1 phone first screen, 2 phone result for a home valued high, 3 desktop first screen, 4 phone reminder sign-up box, 5 the full phone result page.
+1. CONSISTENCY: contradictions between pages, states, sections, numbers, terms (county vs town, "county value" vs "assessed value"), dates, and what is promised vs what exists (e.g. a packet advertised where none is sold).
+2. CREATIVE AND POLISH: visual hierarchy, clarity on a phone, confusing or duplicated elements, awkward phrasing, typos, repetition. The owner wants it to feel like a calculator, not a government handbook; long copy is "too wordy". Do not propose a full redesign; propose targeted improvements.
+3. LEGALITY (US consumer protection, advertising, unauthorized practice of law, privacy): are any claims misleading, overpromising, or advice-like; is the $39 offer and "30-day refund" wording adequate (FTC and state basics); privacy disclosure for the email sign-up and recording which homes are looked up; anything that reads as legal advice or as acting for the homeowner; anything that implies government affiliation. Say plainly what only a licensed attorney could settle.
+4. DETAIL AND ACCURACY: for each state, check the deadlines, process steps, form names, offices, and evidence rules against your knowledge of the official rules for the 2027 appeal season (MN valuation notices/Tax Court Apr 30; Ohio Board of Revision Jan 1-Mar 31 DTE 1; Massachusetts Form 128 abatement due with first actual bill; Connecticut Board of Assessment Appeals Feb 20; Cook County Assessor then Board of Review; Lake County IL; Texas protest May 15 / 30 days, Form 50-132; Florida TRIM/VAB 25 days; North Carolina Board of Equalization and Review; Virginia Board of Equalization). Flag anything wrong, outdated, missing that a homeowner needs, or stated more confidently than the facts allow. Also flag statistics or comparisons that could mislead (e.g. estimated tax savings where caps such as Florida Save Our Homes apply).
+5. PROFESSIONALISM: trust signals, tone, anything that looks amateur, unfinished, or spammy; contact info; who runs the site.
 
-Please give an honest, specific critique:
-1. Overall first impression in two sentences, and a score out of 10 for looks and for ease of use.
-2. The 5 most important improvements, ranked, each with exactly what to change (sizes, spacing, colors, wording, order).
-3. Does the three-color palette (charcoal, teal, coral, plus orange/red/green for results) work? Anything clashing?
-4. Does the logo read well at the sizes shown?
-5. Anything that looks broken, cramped, unclear or untrustworthy.
-Keep it under 600 words. Plain language, no preamble.
-Review run 2.
+HARD RULES the owner set (do not suggest breaking them; flag any place the site breaks them): self-help only, never file or argue for anyone; never say what a home is "worth"; keep "not an appraisal, not legal advice, not affiliated with any county"; no owner names anywhere; never mention Zillow; brand colors charcoal #26282c, coral #ef4b3f, teal #0e7490 buttons/links, brick red for "Take a closer look".
+
+Screenshots follow the text (phone screenshots are cut into parts -1, -2, -3). Below: (A) the visible text of result pages for one home in each state, (B) the visible text of some local search pages, (C) the site source for the state steps, reminder box, FAQ and footer, and the result wording code.
+
+=== (A) RESULT PAGE TEXT, one home per state ===
+--- mn-dakota-over
+1000 157TH STREET EAST
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1000 157th Street East
+Lakeville · 1,667 sq ft · built 1985
+A LITTLE ON THE HIGH SIDE
+Valued higher per sq ft than 60% of similar homes nearby
+$12,500
+$12,500
+above the typical similar home
+About $131/year. Estimated tax difference, not guaranteed savings.
+$345,000
+Your county value
+2026 value · for 2027 taxes
+$332,500
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $199
+You $207
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+This is the comparison a county review looks at. A higher number isn't proof of an error.
+Values: Dakota County, via the State of Minnesota's parcel data, 2026 assessment (taxes payable 2027).
+Coming March 2027: a $39 appeal packet for this home, with letters ready to sign.
+Remind me about my $39 packet
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+1000 157th Street East (you)
+1,667
+1985
+$345,000
+$207
+Mar 2024 · $451,289
+1004 157th Street East
+1,998
+1983
+$352,000
+$176
+Nov 2021 · $381,899
+under 0.1 mi
+1003 157th Street East
+1,844
+1983
+$352,900
+$191
+Aug 2018 · $298,400
+under 0.1 mi
+9708 Oak Shore Drive
+1,684
+1985
+$364,300
+$216
+Nov 2022 · $375,000
+under 0.1 mi
+Show all 25 similar homes
+MINNESOTA HOMES · COMING MARCH 2027
+Your appeal packet
+$39 one-time payment
+Printable home comparison
+Ready-to-sign assessor and review board letters
+County steps and deadlines
+Get a reminder in March
+Remind me
+One email when it's ready. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Watch for your 2027 valuation notice in March. It sets taxes paid in 2028.
+Ask the county for a free review on Dakota County's review page. Bring the similar homes above.
+Still too high? Local board of appeal (or open book) in April or May, then the county board in June.
+Taxes you pay in 2027 can only change through Minnesota Tax Court, by April 30, 2027.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- mn-hennepin
+1 PENN AVENUE SOUTH
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1 Penn Avenue South
+Minneapolis · 1,496 sq ft · built 1988
+A LITTLE ON THE HIGH SIDE
+Valued higher per sq ft than 56% of similar homes nearby
+$27,400
+$27,400
+above the typical similar home
+About $416/year. Estimated tax difference, not guaranteed savings.
+$436,400
+Your county value
+Year not stated by county
+$409,000
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $273
+You $292
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+This is the comparison a county review looks at. A higher number isn't proof of an error.
+Values: Hennepin County, via the State of Minnesota's parcel data, year not stated.
+Coming March 2027: a $39 appeal packet for this home, with letters ready to sign.
+Remind me about my $39 packet
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+1 Penn Avenue South (you)
+1,496
+1988
+$436,400
+$292
+Jul 2018 · $255,000
+12 Oliver Avenue South
+1,496
+1984
+$528,700
+$353
+May 2000 · $169,000
+under 0.1 mi
+21 Oliver Avenue South
+1,740
+1990
+$606,900
+$349
+Aug 2022 · $600,000
+under 0.1 mi
+108 Cedar Lake Road South
+1,722
+1996
+$526,500
+$306
+May 2022 · $535,000
+0.2 mi
+Show all 25 similar homes
+MINNESOTA HOMES · COMING MARCH 2027
+Your appeal packet
+$39 one-time payment
+Printable home comparison
+Ready-to-sign assessor and review board letters
+County steps and deadlines
+Get a reminder in March
+Remind me
+One email when it's ready. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Watch for your 2027 valuation notice in March. It sets taxes paid in 2028.
+Ask your assessor for a free review. The office is on your Hennepin County notice. Bring the similar homes above.
+Still too high? Local board of appeal (or open book) in April or May, then the county board in June.
+Taxes you pay in 2027 can only change through Minnesota Tax Court, by April 30, 2027.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- oh-franklin-over
+1003 MORNING BIRD CT
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1003 Morning Bird Ct
+Grove City · 2,800 sq ft · built 2025
+TOO FEW RECENT SALES TO TELL
+Not enough recent sales nearby to judge
+$565,200
+Auditor's value
+2026 value · for 2027 taxes
+YOUR HOME AMONG SIMILAR HOMES
+typical $178
+You $202
+Each house is one of the 1284 similar homes, placed by county value per sq ft.
+We could not place this home on the map, so we can't say what nearby sales suggest. Ohio boards decide on sales or an appraisal, and can raise a value as well as lower it. An appraisal or your own recent purchase would be the evidence to bring.
+Values: Franklin County Auditor, 2026 assessment (taxes payable 2027).
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+1003 Morning Bird Ct (you)
+2,800
+2025
+$565,200
+$202
+Aug 2025 · $580,172
+1011 Bumblebee End
+2,800
+2025
+$453,100
+$162
+Dec 2025 · $522,171
+1026 Morning Bird Ct
+2,800
+2025
+$550,800
+$197
+Sep 2025 · $599,999
+1043 Bumblebee End
+2,800
+2025
+$433,400
+$155
+Oct 2025 · $468,178
+Show all 1284 similar homes
+OHIO · ON SALE NOW
+Your appeal packet
+$39 one-time payment
+Printable home comparison
+Board of Revision complaint worksheet and owner statement
+County steps and deadlines
+Not ready yet? Get one reminder
+Remind me
+One email before March 31. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on the Franklin County Auditor's site and check the size, bedrooms and baths. Errors are the easiest fix.
+File a free complaint by March 31, 2027. Form DTE 1, to the Franklin County Board of Revision. How to file.
+Bring sales, not just values. The board decides your value as of January 1, 2026. Recent sales of similar homes (listed above), an appraisal or repair estimates count most.
+Make it count. You usually get one complaint per home until the next county-wide update.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- oh-cuyahoga-fine
+1000 BROADROCK CT
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1000 Broadrock Ct
+Parma · 1,792 sq ft · built 1964
+TOO FEW RECENT SALES TO TELL
+Not enough recent sales nearby to judge
+$216,800
+Auditor's value
+2026 value · for 2027 taxes
+1
+Similar homes nearby sold in two years
+YOUR HOME AMONG SIMILAR HOMES
+typical $147
+You $121
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+Only 1 similar home near you sold in the last two years, too few to say what sales suggest. Ohio boards decide on sales or an appraisal, and can raise a value as well as lower it. An appraisal or your own recent purchase would be the evidence to bring. Most of these homes are in Seven Hills, next to yours. Lot size, zoning and schools can differ across a town line, and value per sq ft doesn't see that.
+Values: Cuyahoga County Auditor, 2026 assessment (taxes payable 2027). Cuyahoga County publishes each home's age rather than the year it was built, so the year shown can be off by one.
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+1000 Broadrock Ct (you)
+1,792
+1964
+$216,800
+$121
+Oct 2025 · $415,000
+1001 Broadrock Ct
+1,821
+1964
+$224,100
+$123
+none on record
+under 0.1 mi
+1050 Broadrock Ct
+1,836
+1964
+$221,200
+$120
+Oct 2008 · $152,000
+under 0.1 mi
+1039 Broadrock Ct
+1,540
+1964
+$214,500
+$139
+Sep 2017 · $132,000
+under 0.1 mi
+Show all 25 similar homes
+OHIO · ON SALE NOW
+Your appeal packet
+$39 one-time payment
+Printable home comparison
+Board of Revision complaint worksheet and owner statement
+County steps and deadlines
+Not ready yet? Get one reminder
+Remind me
+One email before March 31. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on the Cuyahoga County Auditor's site and check the size, bedrooms and baths. Errors are the easiest fix.
+File a free complaint by March 31, 2027. Form DTE 1, to the Cuyahoga County Board of Revision. How to file.
+Bring sales, not just values. The board decides your value as of January 1, 2026. Recent sales of similar homes (listed above), an appraisal or repair estimates count most.
+Make it count. You usually get one complaint per home until the next county-wide update.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- oh-hamilton
+10011 FERNHAVEN CT
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+10011 Fernhaven Ct
+Colerain · 1,332 sq ft · built 1987
+TOO FEW RECENT SALES TO TELL
+Not enough recent sales nearby to judge
+$159,490
+Auditor's value
+Year not stated by county
+0
+Similar homes nearby sold in two years
+YOUR HOME AMONG SIMILAR HOMES
+typical $103
+You $120
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+Only 0 similar homes near you sold in the last two years, too few to say what sales suggest. Ohio boards decide on sales or an appraisal, and can raise a value as well as lower it. An appraisal or your own recent purchase would be the evidence to bring.
+Values: Hamilton County Auditor, year not stated. Hamilton County's public file can show last year's value until the county posts its 2026 update (expected in December). Check the number against your Value Change Notice.
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+10011 Fernhaven Ct (you)
+1,332
+1987
+$159,490
+$120
+Oct 2018 · $100,000
+10005 Fernhaven Ct
+1,580
+1982
+$157,580
+$100
+Nov 2009 · $115,000
+under 0.1 mi
+10017 Fernhaven Ct
+1,506
+1982
+$153,200
+$102
+Mar 2003 · $123,000
+under 0.1 mi
+10012 Loralinda Dr
+1,554
+1981
+$147,900
+$95
+Jan 2021 · $147,900
+under 0.1 mi
+Show all 25 similar homes
+OHIO HOMES · COMPLAINTS DUE MARCH 31
+Your appeal packet
+Printable home comparison
+Board of Revision complaint worksheet and letter
+County steps and deadlines
+Get a reminder before the Ohio deadline
+Remind me
+One email before March 31. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on the Hamilton County Auditor's site and check the size, bedrooms and baths. Errors are the easiest fix.
+File a free complaint by March 31, 2027. Form DTE 1, to the Hamilton County Board of Revision. How to file.
+Bring sales, not just values. The board decides your value as of January 1, 2026. Recent sales of similar homes (listed above), an appraisal or repair estimates count most.
+Make it count. You usually get one complaint per home until the next county-wide update.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- ma-quincy-over
+1 BROOK RD #312
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1 Brook Rd #312
+Quincy · 851 sq ft · built 2015
+TAKE A CLOSER LOOK
+Valued higher per sq ft than 80% of similar homes nearby
+$68,900
+$68,900
+above the typical similar home
+About $751/year. Estimated tax difference, not guaranteed savings.
+$461,800
+Your assessed value
+Fiscal 2027 value · set as of Jan 1, 2026
+$392,900
+If valued like the typical similar home
+Ask your assessors to take a second look
+A printable packet made for this home:
+Similar homes' sales and assessments
+A worksheet for Form 128
+Quincy steps and deadline
+Get my $39 packet
+Deadline: your actual bill's due date, usually February 1, 2027.
+30-day refund. You file it yourself; no reduction promised. Not an appraisal or legal advice. See a sample
+YOUR HOME AMONG SIMILAR HOMES
+typical $462
+You $543
+Each house is one of the 25 nearest similar homes, placed by assessed value per sq ft.
+Similar homes that sold in the last two years went for about $533 per sq ft; yours is valued at $543. In Massachusetts, similar homes' assessments count as evidence, alongside sales. A higher number isn't proof of an error.
+Values: Quincy assessors, via MassGIS. Fiscal 2027, set January 1, 2026. Tax figure: a rough statewide estimate.
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with assessors' values and last recorded sale.
+1 Brook Rd #312 (you)
+851
+2015
+$461,800
+$543
+Sep 2016 · $315,000
+1 Brook Rd #203
+870
+2015
+$468,900
+$539
+Aug 2016 · $295,000
+under 0.1 mi
+1 Brook Rd #212
+851
+2015
+$461,800
+$543
+Aug 2016 · $280,000
+under 0.1 mi
+1 Brook Rd #213
+827
+2015
+$452,700
+$547
+Oct 2018 · $410,000
+under 0.1 mi
+Show all 25 similar homes
+MASSACHUSETTS HOMES · ABATEMENTS USUALLY DUE FEB 1
+Your appeal packet
+Printable home comparison
+Abatement application worksheet and cover letter
+County steps and deadlines
+Get a reminder before the Massachusetts deadline
+Remind me
+One email before February 1. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Find your property card on the Quincy assessors' website and check the living area, bedrooms and baths.
+Wait for your actual tax bill, mailed in late December. A preliminary bill can't be appealed.
+File a free abatement application by your actual bill's due date. State Tax Form 128, to the Quincy assessors, postmarked by that date. Quincy bills quarterly, so that is usually February 1, 2027. If the bill was mailed after December 31, the date is May 1 or 30 days after mailing, whichever is later. Check the due date on your bill. The state's guide.
+Keep paying your bill on time. If the assessors say no, or don't answer in three months, you can appeal to the state Appellate Tax Board.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- ma-cambridge
+1 CRAWFORD ST #1/8
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1 Crawford St #1/8
+Cambridge · 600 sq ft · built 1930
+TAKE A CLOSER LOOK
+Valued higher per sq ft than 96% of similar homes nearby
+$109,300
+$109,300
+above the typical similar home
+About $1,191/year. Estimated tax difference, not guaranteed savings.
+$683,100
+Your assessed value
+Fiscal 2027 value · set as of Jan 1, 2026
+$573,800
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $956
+You $1,139
+Each house is one of the 25 nearest similar homes, placed by assessed value per sq ft.
+In Massachusetts, similar homes' assessments count as evidence, alongside sales. A higher number isn't proof of an error.
+Values: Cambridge assessors, via MassGIS. Fiscal 2027, set January 1, 2026. Tax figure: a rough statewide estimate.
+Massachusetts abatement applications are due with the first actual tax bill: usually February 1, 2027 where bills come four times a year. Check the date on your bill. We can send you one reminder.
+Remind me
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with assessors' values and last recorded sale.
+1 Crawford St #1/8 (you)
+600
+1930
+$683,100
+$1,139
+none on record
+1 Crawford St #1/1
+540
+1930
+$521,600
+$966
+Oct 2003 · $269,000
+under 0.1 mi
+1 Crawford St #1/10
+570
+1930
+$568,700
+$998
+Jul 2024 · $602,500
+under 0.1 mi
+1 Crawford St #1/11
+590
+1930
+$545,100
+$924
+none on record
+under 0.1 mi
+Show all 25 similar homes
+MASSACHUSETTS HOMES · ABATEMENTS USUALLY DUE FEB 1
+Your appeal packet
+Printable home comparison
+Abatement application worksheet and cover letter
+County steps and deadlines
+Get a reminder before the Massachusetts deadline
+Remind me
+One email before February 1. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Find your property card on the Cambridge assessors' website and check the living area, bedrooms and baths.
+This year's deadline has passed. Cambridge took abatement applications for fiscal 2027 until November 18, 2026. The next chance comes with next fall's actual tax bill.
+Next time, file a free abatement application. It is one form (State Tax Form 128) that goes to the Cambridge board of assessors by the due date of the first actual tax bill. The state's guide.
+Keep paying your bill on time. If the assessors say no, or don't answer in three months, you can appeal to the state Appellate Tax Board.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- ma-newton
+1 FRANCES ST HGH
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1 Frances St Hgh
+Newton · 2,183 sq ft · built 1936
+LOOKS IN LINE
+Valued at or below most similar homes nearby
+$288,500
+$288,500
+below the typical similar home
+$990,700
+Your assessed value
+Fiscal 2026 value · set as of Jan 1, 2025
+$1,279,200
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $586
+You $454
+Each house is one of the 25 nearest similar homes, placed by assessed value per sq ft.
+Higher than 4% of similar homes nearby, so an appeal is unlikely to lower it.
+Values: Newton assessors, via MassGIS. Fiscal 2026, set January 1, 2025. Your fiscal 2027 bill may show a newer value, and that is the one an abatement application is about. Tax figure: a rough statewide estimate.
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with assessors' values and last recorded sale.
+1 Frances St Hgh (you)
+2,183
+1936
+$990,700
+$454
+none on record
+11 Frances St Hgh
+1,932
+1925
+$1,243,600
+$644
+Jul 2021 · $1,100,000
+under 0.1 mi
+15 Frances St Hgh
+2,030
+1930
+$1,196,000
+$589
+Jun 2010 · $630,000
+under 0.1 mi
+25 Margaret Rd
+2,492
+1930
+$1,335,400
+$536
+Jan 1999 · $290,000
+0.1 mi
+Show all 25 similar homes
+MASSACHUSETTS HOMES · ABATEMENTS USUALLY DUE FEB 1
+Your appeal packet
+Printable home comparison
+Abatement application worksheet and cover letter
+County steps and deadlines
+Get a reminder before the Massachusetts deadline
+Remind me
+One email before February 1. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Find your property card on the Newton assessors' website and check the living area, bedrooms and baths.
+Find your actual tax bill. Towns that bill four times a year mail it in late December. Towns that bill twice a year mailed it in the fall. A preliminary bill can't be appealed.
+File a free abatement application by that bill's due date. It is one form (State Tax Form 128) that goes to the Newton board of assessors. Where bills come four times a year the date is usually February 1, 2027. Where they come twice a year it was last fall, so this year's window may already be closed. Ask the assessors' office for your date. The state's guide.
+Keep paying your bill on time. If the assessors say no, or don't answer in three months, you can appeal to the state Appellate Tax Board.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- ma-boston
+1 CEFALO RD
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1 Cefalo Rd
+Boston (02132) · 2,924 sq ft · built 2020
+TAKE A CLOSER LOOK
+Valued higher per sq ft than 92% of similar homes nearby
+$224,000
+$224,000
+above the typical similar home
+About $2,778/year. Estimated tax difference, not guaranteed savings.
+$1,612,400
+Your assessed value
+Fiscal 2026 value · set as of Jan 1, 2025
+$1,388,400
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $475
+You $551
+Each house is one of the 25 nearest similar homes, placed by assessed value per sq ft.
+In Massachusetts, similar homes' assessments count as evidence, alongside sales. A higher number isn't proof of an error.
+Values: Boston (02132) assessors, via MassGIS. Fiscal 2026, set January 1, 2025. Your fiscal 2027 bill may show a newer value, and that is the one an abatement application is about. Tax figure: a rough statewide estimate.
+Massachusetts abatement applications are due with the first actual tax bill: usually February 1, 2027 where bills come four times a year. Check the date on your bill. We can send you one reminder.
+Remind me
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with assessors' values and last recorded sale.
+1 Cefalo Rd (you)
+2,924
+2020
+$1,612,400
+$551
+none on record
+5 Cefalo Rd
+2,924
+2020
+$1,553,700
+$531
+none on record
+under 0.1 mi
+2 Church St
+3,058
+2021
+$1,575,300
+$515
+none on record
+under 0.1 mi
+8 Church St
+3,058
+2021
+$1,537,800
+$503
+none on record
+under 0.1 mi
+Show all 25 similar homes
+MASSACHUSETTS HOMES · ABATEMENTS USUALLY DUE FEB 1
+Your appeal packet
+Printable home comparison
+Abatement application worksheet and cover letter
+County steps and deadlines
+Get a reminder before the Massachusetts deadline
+Remind me
+One email before February 1. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Find your property card on the Boston assessors' website and check the living area, bedrooms and baths.
+Find your actual tax bill. Towns that bill four times a year mail it in late December. Towns that bill twice a year mailed it in the fall. A preliminary bill can't be appealed.
+File a free abatement application by that bill's due date. It is one form (State Tax Form 128) that goes to the Boston board of assessors. Where bills come four times a year the date is usually February 1, 2027. Where they come twice a year it was last fall, so this year's window may already be closed. Ask the assessors' office for your date. The state's guide.
+Keep paying your bill on time. If the assessors say no, or don't answer in three months, you can appeal to the state Appellate Tax Board.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- ct-bridgeport
+10 DIVISION ST
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+10 Division St
+Bridgeport · 1,080 sq ft · built 1944
+TAKE A CLOSER LOOK
+Valued higher per sq ft than 76% of similar homes nearby
+$10,000
+$10,000
+above the typical similar home
+About $201/year. Estimated tax difference, not guaranteed savings.
+$313,629
+Your town value
+Set at the Oct 1, 2025 revaluation · your assessment is 70% of it
+$303,629
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $281
+You $290
+Each house is one of the 25 nearest similar homes, placed by town value per sq ft.
+Connecticut boards weigh sales near the revaluation date most. A higher number isn't proof of an error.
+Values: Bridgeport assessor, via the state, shown as market value (assessments are 70%). They were set at the October 1, 2025 revaluation and stay until the next one. Tax figure: a rough statewide estimate.
+Connecticut appeals to the Board of Assessment Appeals are due February 20, 2027. We can send you one reminder before the deadline.
+Remind me
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes. Values are market values (assessments are 70% of them).
+10 Division St (you)
+1,080
+1944
+$313,629
+$290
+Sep 2020 · $200,000
+24 Division St
+1,296
+1945
+$345,071
+$266
+none on record
+under 0.1 mi
+301 Funston Av
+1,080
+1944
+$312,700
+$290
+none on record
+under 0.1 mi
+315 Funston Av
+1,224
+1944
+$322,086
+$263
+Feb 2019 · $180,000
+under 0.1 mi
+Show all 25 similar homes
+CONNECTICUT HOMES · APPEALS DUE FEB 20
+Your appeal packet
+Printable home comparison
+Board of Assessment Appeals worksheet and letter
+County steps and deadlines
+Get a reminder before the Connecticut deadline
+Remind me
+One email before February 20. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Find your property card on the Bridgeport assessor's website and check the living area, bedrooms and baths.
+Know which value you are appealing. Your value was set at Bridgeport's last revaluation and stays until the next one, unless the home changed. An appeal says that value was too high as of that revaluation date.
+File a free appeal by February 20, 2027. A short form from the assessor's office, to the Bridgeport Board of Assessment Appeals. A few towns extend to March 20.
+Go to your hearing in March or April. Bring recent sales of similar homes. After that, Superior Court within two months.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- ct-westhartford-rv
+1 ARLEN WAY
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1 Arlen Way
+West Hartford · 3,448 sq ft · built 1963
+NEW VALUE NEEDED
+West Hartford set new values for October 1, 2026
+The public file still shows the old value. Type the new appraised value from your revaluation notice (also called market value, the larger of the two numbers) and we'll compare it with recent sales of similar homes nearby.
+Compare
+Nothing you type is stored or sent anywhere.
+Print
+Share
+Check another home
+CONNECTICUT HOMES · APPEALS DUE FEB 20
+Your appeal packet
+Printable home comparison
+Board of Assessment Appeals worksheet and letter
+County steps and deadlines
+Get a reminder before the Connecticut deadline
+Remind me
+One email before February 20. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Find your property card on the West Hartford assessor's website and check the living area, bedrooms and baths.
+Look at your revaluation notice. West Hartford set new values as of October 1, 2026. If the informal hearings with the revaluation company are still open, that is the quickest way to ask for a second look.
+File a free appeal by February 20, 2027. A short form from the assessor's office, to the West Hartford Board of Assessment Appeals. A few towns extend to March 20.
+Go to your hearing in March or April. Bring recent sales of similar homes. After that, Superior Court within two months.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- il-cook
+1 RENAISSANCE PL #1200
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1 Renaissance Pl #1200
+Palatine · 1,050 sq ft · built 1988
+TAKE A CLOSER LOOK
+Valued higher per sq ft than all similar homes nearby
+$21,400
+$21,400
+above the typical similar home
+About $449/year. Estimated tax difference, not guaranteed savings.
+$183,830
+Your county value
+2026 value · for 2027 taxes
+$162,430
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $155
+You $175
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+Similar homes that sold in the last two years went for about $145 per sq ft; yours is valued at $175. This is the comparison a county review looks at. A higher number isn't proof of an error.
+Values: Cook County Assessor's Office, 2026 assessment (taxes payable 2027). Shown as market value, which is 10 times the assessed value. Tax figure: a rough statewide estimate.
+Illinois appeals open township by township. We can send you a reminder before the next window.
+Remind me
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+1 Renaissance Pl #1200 (you)
+1,050
+1988
+$183,830
+$175
+Aug 2023 · $130,000
+1 Renaissance Pl #100
+1,100
+1988
+$170,200
+$155
+Jun 2021 · $130,000
+under 0.1 mi
+1 Renaissance Pl #1000
+1,100
+1988
+$178,600
+$162
+none on record
+under 0.1 mi
+1 Renaissance Pl #1001
+1,100
+1988
+$178,600
+$162
+Jun 2023 · $168,000
+under 0.1 mi
+Show all 25 similar homes
+ILLINOIS HOMES · APPEALS OPEN TOWNSHIP BY TOWNSHIP
+Your appeal packet
+Printable home comparison
+Board of Review appeal worksheet
+County steps and deadlines
+Get a reminder when your township's appeals open
+Remind me
+One email before your township's next appeal window. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on the Cook County Assessor's site and check the size, age and features. A wrong record is the easiest thing to fix.
+Appeal to the Assessor, free. Each township has its own window, about 30 days after its reassessment notices are mailed. Dates and the online form.
+Then the Board of Review, also free. It opens each township for appeals after the Assessor finishes there, whether or not you appealed to the Assessor. Board of Review dates.
+Bring the similar homes above. Cook County assesses homes at 10% of market value, and the values here are that market value. Similar homes valued lower per square foot, and recent sales, are the evidence both offices ask for.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- il-lake
+10 N GREENLEAF ST
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+10 N Greenleaf St
+Gurnee · 1,135 sq ft · built 1940
+TAKE A CLOSER LOOK
+Valued higher per sq ft than 84% of similar homes nearby
+$23,600
+$23,600
+above the typical similar home
+About $646/year. Estimated tax difference, not guaranteed savings.
+$263,955
+Your county value
+2025 value · for 2026 taxes
+$240,355
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $212
+You $233
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+This is the comparison a county review looks at. A higher number isn't proof of an error.
+Values: Lake County Assessor's Office, 2025 assessment (taxes payable 2026). Shown as market value, which is 3 times the assessed value. The tax figure is the latest bill in the county's file.
+Illinois appeals open township by township. We can send you a reminder before the next window.
+Remind me
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+10 N Greenleaf St (you)
+1,135
+1940
+$263,955
+$233
+none on record
+4036 Rudd Ct
+1,080
+1952
+$252,331
+$234
+May 2015 · $185,000
+under 0.1 mi
+4112 Rudd Ct
+1,344
+1939
+$238,755
+$178
+Jul 2024 · $275,000
+0.1 mi
+56 S Delany Rd
+1,104
+1949
+$233,763
+$212
+none on record
+0.2 mi
+Show all 25 similar homes
+ILLINOIS HOMES · APPEALS OPEN TOWNSHIP BY TOWNSHIP
+Your appeal packet
+Printable home comparison
+Board of Review appeal worksheet
+County steps and deadlines
+Get a reminder when your township's appeals open
+Remind me
+One email before your township's next appeal window. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up with your township assessor and check the size, age and features. A wrong record is the easiest thing to fix, and the township assessor is the first person to talk to.
+Watch for your township's 2027 assessments. Lake County publishes them township by township from mid-July. The values here are from the county's latest yearly file, so your new value may differ.
+Appeal to the Board of Review, free. Each township's window closes about 30 days after its assessments are published; in 2026 the last ones closed between late August and early November. The Board takes appeals online. Board of Review information · filing dates.
+Bring the similar homes above. Lake County assesses homes at one third of market value, and the values here are that market value. Similar homes valued lower per square foot, and recent sales, are evidence the Board looks at.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- tx-harris
+10 BEACONS LIGHT PL
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+10 Beacons Light Pl
+Tomball · 4,599 sq ft · built 2014
+TAKE A CLOSER LOOK
+Valued higher per sq ft than 76% of similar homes nearby
+$49,400
+$49,400
+above the typical similar home
+About $889/year. Estimated tax difference, not guaranteed savings.
+$1,283,798
+Your county value
+2026 value · for 2026 taxes
+$1,234,398
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $268
+You $279
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+A Texas unequal-appraisal protest makes this same comparison. A higher number isn't proof of an error.
+Values: Harris County appraisal district, 2026 assessment (taxes payable 2026). Texas does not make sale prices public, so no sales are shown. Tax figure: a rough statewide estimate.
+Texas protests for 2027 values are due May 15, 2027, or 30 days after your notice if later. We can send you one reminder.
+Remind me
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with appraisal district values. Texas keeps sale prices private.
+10 Beacons Light Pl (you)
+4,599
+2014
+$1,283,798
+$279
+none on record
+6 Beacons Light Pl
+4,128
+2014
+$1,032,000
+$250
+none on record
+under 0.1 mi
+14 Beacons Light Pl
+4,037
+2015
+$1,119,119
+$277
+none on record
+under 0.1 mi
+2 Beacons Light Pl
+4,866
+2015
+$1,237,441
+$254
+none on record
+under 0.1 mi
+Show all 25 similar homes
+TEXAS HOMES · PROTESTS DUE MAY 15
+Your appeal packet
+Printable home comparison
+Protest worksheet for the appraisal district
+County steps and deadlines
+Get a reminder when Texas notices go out
+Remind me
+One email when 2027 notices go out in April, before the May 15 protest deadline. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on the Harris County appraisal district's website and check the size, age and features. A wrong record is the easiest thing to fix.
+Watch for your 2027 notice. Appraisal districts mail new values in April and May. The values here are 2026 values; the 2027 value on your notice is the one you can protest.
+File a free protest by May 15, or within 30 days of the date your notice was mailed if that is later. Most districts take protests online; the state's form is 50-132. You can name both "value is over market value" and "value is unequal compared with other properties".
+Bring the similar homes above. An unequal-appraisal protest compares your value with similar homes' values, which is the comparison this check makes. Many protests settle at an informal meeting with the district; if not, the Appraisal Review Board holds a hearing.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- fl-broward
+10011 LOQUAT ST
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+10011 Loquat St
+Miramar · 1,546 sq ft · built 1987
+TAKE A CLOSER LOOK
+Valued higher per sq ft than all similar homes nearby
+$38,300
+$38,300
+above the typical similar home
+About $344/year. Estimated tax difference, not guaranteed savings.
+$471,970
+Your county value
+2026 value · for 2026 taxes
+$433,670
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $281
+You $305
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+This is the comparison a county review looks at. A higher number isn't proof of an error.
+Values: Broward County Property Appraiser, via the Florida Department of Revenue's tax roll file, 2026 assessment (taxes payable 2026). Tax figure: a rough statewide estimate.
+Florida's next chance to appeal comes with the August 2027 TRIM notice. We can send you one reminder.
+Remind me
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+10011 Loquat St (you)
+1,546
+1987
+$471,970
+$305
+none on record
+10001 Loquat St
+1,578
+1987
+$386,710
+$245
+none on record
+under 0.1 mi
+3481 Java Plum Ave
+1,583
+1988
+$441,140
+$279
+none on record
+under 0.1 mi
+10021 Loquat St
+1,548
+1987
+$446,120
+$288
+none on record
+under 0.1 mi
+Show all 25 similar homes
+FLORIDA HOMES · NEXT WINDOW AUGUST 2027
+Your appeal packet
+Printable home comparison
+Value Adjustment Board petition worksheet
+County steps and deadlines
+Get a reminder before Florida notices go out
+Remind me
+One email before the 2027 TRIM notices arrive in August. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on the Broward County Property Appraiser's website and check the size, age and features. A wrong record is the easiest thing to fix.
+This year's window has closed. 2026 values came on the TRIM notice mailed in August, with 25 days to file. The next chance is the 2027 TRIM notice, mailed in mid-August 2027.
+Talk to the property appraiser first. An informal meeting is free and often the quickest fix. Bring the similar homes above.
+Then petition the Value Adjustment Board within 25 days of the TRIM notice, for a small filing fee. If your home has a homestead exemption, its taxable value can rise only 3% a year, so a lower market value may not lower your bill right away.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- nc-meck
+100 INTERLAKEN PL
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+100 Interlaken Pl
+Huntersville · 1,514 sq ft · built 1990
+TAKE A CLOSER LOOK
+Valued higher per sq ft than 96% of similar homes nearby
+$34,500
+$34,500
+above the typical similar home
+About $276/year. Estimated tax difference, not guaranteed savings.
+$371,500
+Your county value
+2026 value · for 2026 taxes
+$337,000
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $223
+You $245
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+This is the comparison a county review looks at. A higher number isn't proof of an error.
+Values: Mecklenburg County Assessor's Office, 2026 assessment (taxes payable 2026). Tax figure: a rough statewide estimate.
+North Carolina appeals open each spring, and many counties send new values in early 2027. We can send you one reminder.
+Remind me
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+100 Interlaken Pl (you)
+1,514
+1990
+$371,500
+$245
+Oct 2025 · $420,000
+102 Interlaken Pl
+1,312
+1989
+$302,300
+$230
+none on record
+under 0.1 mi
+200 Southland Rd
+1,652
+1990
+$383,700
+$232
+Jan 2021 · $309,000
+under 0.1 mi
+205 Southland Rd
+1,610
+1989
+$343,100
+$213
+Apr 2016 · $196,000
+under 0.1 mi
+Show all 25 similar homes
+NORTH CAROLINA HOMES · APPEALS OPEN SPRING 2027
+Your appeal packet
+Printable home comparison
+Board of Equalization and Review appeal worksheet
+County steps and deadlines
+Get a reminder when the new values arrive
+Remind me
+One email before the 2027 appeal window. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on the Mecklenburg County tax assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.
+New values are coming. Mecklenburg County revalues every home as of January 1, 2027, and new notices go out in early 2027. The values shown here are the current 2026 values.
+Ask for an informal review first. It is free. Bring the similar homes and sales above.
+Then appeal to the Board of Equalization and Review by the deadline printed on your notice, usually a few weeks after it arrives. It is free. After that, you can appeal to the North Carolina Property Tax Commission.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- nc-cumberland
+1002 KENAN DR
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+1002 Kenan Dr
+Hope Mills · 2,228 sq ft · built 2001
+LOOKS IN LINE
+Valued at or below most similar homes nearby
+$20,800
+$20,800
+below the typical similar home
+$311,800
+Your county value
+2026 value · for 2026 taxes
+$332,600
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $149
+You $140
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+Higher than 16% of similar homes nearby, so an appeal is unlikely to lower it.
+Values: Cumberland County Assessor's Office, 2026 assessment (taxes payable 2026). Tax figure: a rough statewide estimate.
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+1002 Kenan Dr (you)
+2,228
+2001
+$311,800
+$140
+none on record
+1006 Kenan Dr
+2,310
+2001
+$308,200
+$133
+Dec 2020 · $212,000
+under 0.1 mi
+1010 Kenan Dr
+2,214
+2001
+$317,700
+$143
+Jul 2025 · $285,000
+under 0.1 mi
+5509 Walking Trail Way
+2,116
+2001
+$311,300
+$147
+Jun 2023 · $275,000
+under 0.1 mi
+Show all 25 similar homes
+NORTH CAROLINA HOMES · APPEALS OPEN SPRING 2027
+Your appeal packet
+Printable home comparison
+Board of Equalization and Review appeal worksheet
+County steps and deadlines
+Get a reminder when the new values arrive
+Remind me
+One email before the 2027 appeal window. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on the Cumberland County tax assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.
+Values stay put between revaluations. The values shown here are Cumberland County's 2026 values, set at its last revaluation. They stay the same each year until the next one, unless your home changed. If you get a new value notice, the deadline on it is the one that counts.
+Ask for an informal review first. It is free. Bring the similar homes and sales above.
+Then appeal to the Board of Equalization and Review. It is free and takes appeals each spring, often until about June. Check Cumberland County's 2027 dates. After that, you can appeal to the North Carolina Property Tax Commission.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+--- va-fairfax
+100 MEETING HOUSE STATION SQ
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+RESULT
+100 Meeting House Station Sq
+Herndon · 1,848 sq ft · built 2009
+TAKE A CLOSER LOOK
+Valued higher per sq ft than 96% of similar homes nearby
+$22,600
+$22,600
+above the typical similar home
+About $201/year. Estimated tax difference, not guaranteed savings.
+$727,840
+Your county value
+2026 value · for 2026 taxes
+$705,240
+If valued like the typical similar home
+YOUR HOME AMONG SIMILAR HOMES
+typical $382
+You $394
+Each house is one of the 25 nearest similar homes, placed by county value per sq ft.
+Similar homes that sold in the last two years went for about $396 per sq ft; yours is valued at $394. This is the comparison a county review looks at. A higher number isn't proof of an error.
+Values: Fairfax County Real Estate Assessments, 2026 assessment (taxes payable 2026). Tax figure: a rough statewide estimate.
+Virginia counties send new values early each year, with a few weeks to ask for a review. We can send you one reminder.
+Remind me
+Print
+Share
+Check another home
+The similar homes we compared
+Nearest similar homes, with official values and recorded sales.
+100 Meeting House Station Sq (you)
+1,848
+2009
+$727,840
+$394
+none on record
+102 Meeting House Station Sq
+1,920
+2009
+$729,590
+$380
+none on record
+under 0.1 mi
+104 Meeting House Station Sq
+1,848
+2009
+$720,210
+$390
+none on record
+under 0.1 mi
+200 Meeting House Station Sq
+1,848
+2009
+$728,190
+$394
+Jan 2025 · $750,000
+under 0.1 mi
+Show all 25 similar homes
+VIRGINIA HOMES · NEW VALUES EARLY 2027
+Your appeal packet
+Printable home comparison
+Board of Equalization appeal worksheet
+County steps and deadlines
+Get a reminder when the new values arrive
+Remind me
+One email when the 2027 notices go out. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on Fairfax County's real estate assessment website and check the size, age and features. A wrong record is the easiest thing to fix.
+Know which value you are checking. The values shown here are Fairfax County's 2026 values, set as of January 1. Some Virginia counties reassess every year and others every two to six years. If you get a new value notice, the deadline on it is the one that counts.
+Ask the assessment office for a review. It is free. Bring the similar homes and sales above, and file by the date on your notice.
+Then appeal to the Board of Equalization by the date on your notice, usually a few weeks after the review deadline. It is free. After that, you can take it to circuit court.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+
+=== (B) LOCAL PAGES TEXT ===
+--- home-phone
+Fair Assessment Check
+FREE CHECK · PUBLIC RECORDS
+Is your home assessed too high?
+Compare your home's assessed value with 25 similar nearby homes. Free, no sign-up.
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+MADE FOR YOUR HOME
+Your appeal packet
+$39 one-time payment
+Printable home comparison
+Ready-to-sign letters for your county
+County steps and deadlines
+Get a deadline reminder
+Remind me
+One email before your county's deadline. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your address above for your state's exact steps and deadlines.
+Check your home's record first. Look it up on your assessor's website and check the size, bedrooms and baths.
+Ask for a free review. Bring the similar homes from your result.
+Still too high? Appeal to your local review board by the deadline on your notice.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+Fair Assessment Check
+A comparison of public records. Not an appraisal, not legal advice, not affiliated with any county or government office.
+Recent sales by place · Contact
+Privacy and data
+--- oh-landing-phone
+Fair Assessment Check
+FOR FRANKLIN COUNTY, OHIO HOMEOWNERS
+Is your home assessed too high?
+Compare your auditor value with recent sales nearby. Free. Complaints are due March 31, 2027.
+ENTER YOUR ADDRESS
+Check my home
+22,039,450 homes covered · updated Dec 15
+My county isn't listed
+A $39 packet is ready for this home
+See it
+OHIO · ON SALE NOW
+Your appeal packet
+$39 one-time payment
+Printable home comparison
+Board of Revision complaint worksheet and owner statement
+County steps and deadlines
+Not ready yet? Get one reminder
+Remind me
+One email before March 31. No spam.
+30-day refund. You file it yourself. Not an appraisal or legal advice.
+What to do if yours looks high
+Check your home's record first. Look your home up on the Franklin County Auditor's site and check the size, bedrooms and baths. Errors are the easiest fix.
+File a free complaint by March 31, 2027. Form DTE 1, to the Franklin County Board of Revision. How to file.
+Bring sales, not just values. The board decides your value as of January 1, 2026. Recent sales of similar homes (listed above), an appraisal or repair estimates count most.
+Make it count. You usually get one complaint per home until the next county-wide update.
+Common questions
+Where do the numbers come from?
+What counts as a "similar home"?
+If mine is higher, is it a mistake?
+Could a review raise my value?
+Why isn't my county here?
+Fair Assessment Check
+A comparison of public records. Not an appraisal, not legal advice, not affiliated with any county or government office.
+Recent sales by place · Contact
+Privacy and data
+--- local-index-phone
+Fair Assessment Check
+Public records, updated December 15, 2026
+Where recent home sales came in below the value on record
+Share of homes sold since January 2025 for at least $10,000 less than the county value or town assessment. Places where a review can still be requested this season.
+Check your address free
+Ohio counties
+Board of Revision complaints are due March 31, 2027.
+Carroll County
+20%
+Clark County
+16%
+Cuyahoga County
+14%
+Erie County
+5%
+Franklin County
+14%
+Logan County
+13%
+Lorain County
+5%
+Medina County
+6%
+Muskingum County
+7%
+Ottawa County
+4%
+Stark County
+12%
+Summit County
+20%
+Union County
+13%
+Massachusetts towns
+Abatement applications are due with the first actual tax bill, usually February 1, 2027 in these towns. Check the date on your bill.
+Beverly
+14%
+Boxborough
+27%
+Brookline
+27%
+Franklin
+13%
+Great Barrington
+29%
+Greenfield
+28%
+Haverhill
+15%
+Hingham
+17%
+Lunenburg
+12%
+Marblehead
+27%
+Marshfield
+25%
+Mashpee
+21%
+Natick
+10%
+Needham
+24%
+New Bedford
+24%
+North Attleborough
+20%
+Quincy
+17%
+Randolph
+20%
+Saugus
+17%
+Seekonk
+16%
+Shrewsbury
+31%
+Somerset
+20%
+Swampscott
+8%
+Tewksbury
+21%
+Townsend
+12%
+Ware
+19%
+Westminster
+18%
+Every place we cover
+Pick your state to find your county, city or town.
+Ohio
+Massachusetts
+Minnesota
+Connecticut
+Illinois
+Texas
+Florida
+North Carolina
+Virginia
+These are counts of public county and state records, not an appraisal, not an opinion of what any home is worth, and not legal advice. Fair Assessment Check is independent and not affiliated with any county, town or government office. We never file for anyone. Deadlines and rules can change; check with your county or town.
+All places · Check an address
+--- local-ohio-hub-phone
+Fair Assessment Check
+Ohio · public records
+Is your Ohio home assessed too high?
+Pick your place, or check your address right away.
+Check your address free
+Recent sales below the value
+Carroll County
+Clark County
+Cuyahoga County
+Erie County
+Franklin County
+Logan County
+Lorain County
+Medina County
+Muskingum County
+Ottawa County
+Stark County
+Summit County
+Union County
+Counties
+Adams County
+Ashtabula County
+Athens County
+Brown County
+Clermont County
+Clinton County
+Crawford County
+Delaware County
+Fairfield County
+Fayette County
+Fulton County
+Greene County
+Hamilton County
+Hardin County
+Holmes County
+Jackson County
+Knox County
+Licking County
+Lucas County
+Madison County
+Mercer County
+Richland County
+Scioto County
+Seneca County
+Shelby County
+Tuscarawas County
+Wayne County
+Williams County
+Wood County
+Cities
+Akron
+Alliance
+Amherst
+Anderson
+Archbold
+Ashtabula
+Ashtabula Township
+Athens
+Athens Township
+Avon
+Avon Lake
+Baltimore
+Barberton
+Batavia Township
+Bay Village
+Beachwood
+Bedford
+Bedford Heights
+Bellbrook
+Bellefontaine
+Bellville
+Berea
+Bexley
+Blendon Township
+Blue Ash
+Bowling Green
+Brecksville
+Broadview Heights
+Brook Park
+Brooklyn
+Brunswick
+Bryan
+Bucyrus
+Canal Fulton
+Canal Winchester
+Canton
+Celina
+Chagrin Falls
+Cheviot
+Cincinnati
+Cleveland
+Cleveland Heights
+Clinton
+Coldwater
+Colerain
+Columbia Station
+Columbus
+Columbus
+Conneaut
+Copley
+Crestline
+Cuyahoga Falls
+Dalton
+Dayton
+Deer Park
+Delaware
+Delhi Township
+Delta
+Dover
+Doylestown
+Dublin
+Dublin
+Dublin
+East Canton
+East Cleveland
+Elyria
+Enon
+Etna
+Euclid
+Fairborn
+Fairview Park
+Forest Park
+Fostoria
+Franklin Township
+Gahanna
+Galena
+Galion
+Garfield Heights
+Geneva
+Goshen Township
+Grafton
+Grandview Heights
+Granville
+Green Township
+Grove City
+Hamilton Township
+Harrison
+Hartville
+Heath
+Hebron
+Highland Heights
+Hilliard
+Hinckley
+Holland
+Howard Township
+Hudson
+Huron
+Independence
+Indian Hill
+Jackson
+--- local-franklin-sales-phone
+Fair Assessment Check
+Franklin County, Ohio · public records, updated December 15, 2026
+14% of recent Franklin County home sales came in $10,000+ below the county's value
+That is about 1 in 7 homes sold since January 2025. If yours looks high too, you can ask for a review yourself, for free.
+14%
+of 29,953 homes sold since Jan 2025 went for at least $10,000 less than the county's value on record
+21%
+of 549 homes we sampled (114) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more
+Check your address free
+The deadline
+Board of Revision complaints are due March 31, 2027. The board is taking complaints now, until March 31, 2027. Filing is free. The board's filing page. Ohio boards decide mostly on sales and appraisals, so a recent sale of your home, or of similar homes nearby, is the strongest evidence.
+By area
+Areas with at least 60 counted sales, highest share first.
+Area	Sales	Below
+Mifflin Township	120	32%
+Columbus (43222)	104	26%
+Franklin Township	208	26%
+Columbus (43211)	759	25%
+Whitehall	297	24%
+Columbus (43227)	512	24%
+Columbus (43223)	552	24%
+Pleasant Township	137	23%
+Columbus (43207)	1,076	23%
+Columbus (43219)	519	23%
+Columbus (43205)	264	22%
+Columbus (43203)	164	22%
+Columbus (43202)	288	22%
+Clinton Township	128	21%
+Columbus (43201)	438	21%
+How we counted
+We looked at all 341,376 houses and condos in the auditor's public parcel records for Franklin County. A sale counts if it closed on or after January 1, 2025 at a price of at least half the county's value; lower prices are usually transfers between relatives or other sales that are not on the open market. "Below" means the price was at least $10,000 under the county's value on record today.
+For the second figure we ran the free check on 549 homes spread across Franklin County: 114 of them came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, by $10,000 or more. It is a sample, not every home.
+A sale below the value does not by itself mean that home is valued too high: homes differ in condition, updates and lot. The free check lines your home up against the 25 nearest similar homes and recent sales, so you can decide whether to ask for a review.
+Check your address. The check is free with no sign-up. An optional $39 do-it-yourself packet is offered when the numbers support asking for a review.
+These are counts of public county and state records, not an appraisal, not an opinion of what any home is worth, and not legal advice. Fair Assessment Check is independent and not affiliated with any county, town or government office. We never file for anyone. Deadlines and rules can change; check with your county or town.
+All places · Check an address
+--- local-quincy-sales-desktop
+Fair Assessment Check
+Quincy, Massachusetts · public records, updated December 15, 2026
+17% of recent Quincy home sales came in $10,000+ below the assessment
+That is about 1 in 6 homes sold since January 2025. If yours looks high too, you can ask for a review yourself, for free.
+17%
+of 1,193 homes sold since Jan 2025 went for at least $10,000 less than the assessment on record
+19%
+of 512 homes we sampled (97) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more
+Check your address free
+The deadline
+Abatement applications are due with the first actual tax bill: usually February 1, 2027. Quincy sends quarterly tax bills, so the application (State Tax Form 128) goes to the town's Board of Assessors by the due date of the first actual bill of fiscal 2027. If the actual bills were mailed after December 31, the date is May 1 or 30 days after mailing, whichever is later, so check the date on your bill. It is free to apply, and a postmark counts. Keep paying your bill on time while you wait.
+How we counted
+We looked at all 20,480 houses and condos in the state's public parcel records for Quincy. A sale counts if it closed on or after January 1, 2025 at a price of at least half the assessment; lower prices are usually transfers between relatives or other sales that are not on the open market. "Below" means the price was at least $10,000 under the assessment on record today.
+For the second figure we ran the free check on 512 homes spread across Quincy: 97 of them came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, by $10,000 or more. It is a sample, not every home.
+A sale below the value does not by itself mean that home is valued too high: homes differ in condition, updates and lot. The free check lines your home up against the 25 nearest similar homes and recent sales, so you can decide whether to ask for a review.
+Check your address. The check is free with no sign-up. An optional $39 do-it-yourself packet is offered when the numbers support asking for a review.
+These are counts of public county and state records, not an appraisal, not an opinion of what any home is worth, and not legal advice. Fair Assessment Check is independent and not affiliated with any county, town or government office. We never file for anyone. Deadlines and rules can change; check with your county or town.
+All places · Check an address
+--- local-cook-county-phone
+Fair Assessment Check
+Cook County, Illinois · public records, updated December 15, 2026
+Is your Cook County home assessed too high?
+Type your address and see how your value on record compares with the 25 nearest similar homes. Free, no sign-up.
+20%
+of 5,860 Cook County homes we sampled (1,176) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more
+15%
+of 64,400 homes sold since Jan 2025 went for at least $10,000 less than the value on record
+Check your address free
+What the records show
+We looked at 1,071,718 houses and condos in the public parcel records for Cook County. The typical value on record is $300,000, or $214 per square foot. We ran the free check on a sample of 5,860 of them, spread across Cook County; 1,176 came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, by $10,000 or more.
+Homes of the same size and age, a few streets apart, are often valued differently. The free check finds the 25 nearest similar homes and shows where yours stands, so you can decide whether to ask for a review.
+By city
+Typical value per square foot, and the share of sampled homes valued higher than at least 3 of 4 of the nearest similar homes.
+City	Homes	Per sq ft	Above
+Chicago	343,095	$210	21%
+Palatine	24,713	$212	16%
+Schaumburg	24,553	$222	20%
+Arlington Heights	23,865	$256	19%
+Orland Park	23,820	$207	19%
+Oak Lawn	21,719	$187	18%
+Des Plaines	21,275	$235	18%
+Evanston	18,511	$301	23%
+Tinley Park	18,129	$193	16%
+Glenview	17,017	$307	20%
+Hoffman Estates	16,721	$212	13%
+Skokie	16,582	$262	24%
+Mount Prospect	15,360	$252	24%
+Northbrook	14,143	$279	18%
+Streamwood	13,568	$206	12%
+Park Ridge	12,792	$298	22%
+Oak Park	11,763	$301	15%
+Berwyn	10,480	$222	13%
+Lansing	10,092	$145	17%
+Elk Grove Village	9,818	$229	14%
+Calumet City	9,587	$116	16%
+Wilmette	9,383	$393	19%
+Oak Forest	8,923	$204	20%
+Niles	8,892	$266	22%
+Burbank	8,840	$220	13%
+Cicero	8,796	$202	16%
+Lemont	8,157	$250	26%
+Wheeling	8,014	$200	24%
+Morton Grove	8,013	$274	24%
+South Holland	7,813	$144	17%
+Chicago Heights	7,703	$131	23%
+Dolton	7,605	$108	15%
+Evergreen Park	7,509	$199	23%
+Rolling Meadows	7,300	$216	13%
+Elgin	7,207	$191	16%
+Homewood	7,197	$155	22%
+Harvey	6,852	$67	19%
+Westchester	6,838	$251	25%
+Brookfield	6,499	$254	29%
+La Grange	6,250	$331	30%
+Asking for a review
+In Illinois, appeals are taken for about 30 days after a township's new values are published: in Cook County first by the Assessor, then by the Board of Review; elsewhere by the county Board of Review. Dates can change, so check with your county.
+Check your address. The check is free with no sign-up.
+These are counts of public county and state records, not an appraisal, not an opinion of what any home is worth, and not legal advice. Fair Assessment Check is independent and not affiliated with any county, town or government office. We never file for anyone. Deadlines and rules can change; check with your county or town.
+All places · Check an address
+--- local-charlotte-phone
+Fair Assessment Check
+Charlotte, North Carolina · public records, updated December 15, 2026
+Is your Charlotte home assessed too high?
+Type your address and see how your value on record compares with the 25 nearest similar homes. Free, no sign-up.
+17%
+of 1,396 Charlotte homes we sampled (240) are valued higher per square foot than at least 3 of 4 of the nearest similar homes, by $10,000 or more
+7%
+of 20,579 homes sold since Jan 2025 went for at least $10,000 less than the value on record
+Check your address free
+What the records show
+We looked at 274,446 houses and condos in the public parcel records for Charlotte. The typical value on record is $364,100, or $202 per square foot. We ran the free check on a sample of 1,396 of them, spread across Charlotte; 240 came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, by $10,000 or more.
+Homes of the same size and age, a few streets apart, are often valued differently. The free check finds the 25 nearest similar homes and shows where yours stands, so you can decide whether to ask for a review.
+All of Mecklenburg County
+Asking for a review
+In North Carolina, you can ask the county assessor for an informal review, then appeal to the county Board of Equalization and Review, which usually meets in the first months of the year. Dates can change, so check with your county.
+Check your address. The check is free with no sign-up.
+These are counts of public county and state records, not an appraisal, not an opinion of what any home is worth, and not legal advice. Fair Assessment Check is independent and not affiliated with any county, town or government office. We never file for anyone. Deadlines and rules can change; check with your county or town.
+All places · Check an address
+
+=== (C) SOURCE: site/index.html (excerpts, SVG removed) ===
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div class="hero-copy">
+  <span class="eyebrow" id="eyebrow">Free check · public records</span>
+  <h1>Is your home assessed too high?</h1>
+  <p class="lede" id="lede">Compare your home's assessed value with 25 similar nearby homes. Free, no sign-up.</p>
+  
+  
+  </div>
+  <aside class="sample" aria-label="Example result">
+    <p class="kicker">Example result</p>
+    <p class="s-h">Valued higher per sq ft than 84% of similar homes nearby</p>
+    
+    <div class="s-row"><span class="badge over"><span class="dot"></span>Take a closer look</span><span class="s-gap"><b>$53,900</b> above typical</span></div>
+  </aside>
+</div></section>
+
+<main>
+<div class="wrap askwrap">
+  <div class="askcard">
+    <form class="ask" id="ask" autocomplete="off" novalidate>
+      <label class="f" for="addr">Enter your address
+        <span class="combo">
+          <input id="addr" type="text" inputmode="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. 123 Main St" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+          <ul class="sug" id="sug" role="listbox" aria-label="Matching homes" hidden></ul>
+        </span>
+      </label>
+      <button type="submit" id="go">Check my home</button>
+    </form>
+    <div class="err" id="err" role="alert"></div>
+    <div class="askfoot">
+      <div class="mode live" role="status"><span id="mode">Loading homes…</span></div>
+      <button type="button" class="linkbtn" id="otherBtn" aria-expanded="false" aria-controls="other">My county isn't listed</button>
+    </div>
+    <div class="other" id="other" hidden>
+      <h3>Not covered yet? Tell us your county.</h3>
+      <p>We add counties as their public records allow. Leave your email and we'll write once when yours is ready.</p>
+      <form data-signup="other">
+        <label class="f">Your county<select id="otherCounty" required><option value="">Choose a county</option></select></label>
+        <label class="f">Email<input type="email" placeholder="you@example.com" required autocomplete="email" inputmode="email"></label>
+        <button type="submit">Tell me</button>
+      </form>
+      <p class="note" role="status"></p>
+    </div>
+  </div>
+  
+</div>
+
+<a class="stickybuy off" id="stickyBuy" href="#buy" aria-hidden="true" tabindex="-1"><span>A $39 packet is ready for this home</span><b>See it</b></a>
+<section id="result" aria-live="polite"><div class="wrap">
+  <div class="card">
+    <div class="top">
+      <div class="verdict" id="verdict"></div>
+      <div class="buy" id="buy" hidden>
+        <div><h3 id="buyHead">Ask your county for a second look, with your numbers ready</h3>
+        <p id="buyWhat"></p>
+        <ul class="buylist" id="buyList"></ul></div>
+        <div class="buyact"><a class="btn" id="buyBtn" href="#">Get my packet</a>
+        <p class="note"><b id="buyDue"></b>30-day refund. You file it yourself; no reduction promised. Not an appraisal or legal advice. <a id="buySample" href="packet.html?sample=1">See a sample</a></p></div>
+      </div>
+      <div class="stripbox">
+        <h2>Your home among similar homes</h2>
+        <div class="duo" id="duo">
+          <div class="fig"></div>
+          <div class="map" id="map" role="img" aria-label="Map of your home and the similar homes nearby, colored by county value per square foot" hidden></div>
+        </div>
+        <p class="legend" id="legend"></p>
+        <div class="mapbox" id="mapbox" hidden>
+          <p class="mapnote" id="mapnote">Tap a dot on the map to see that home.</p>
+          <ul class="mapkey"><li id="mapYou"><i></i>You</li><li><i style="background:#8a9bb4"></i>Lower per sq ft</li><li><i style="background:#0e7490"></i>Higher</li></ul>
+        </div>
+      </div>
+    </div>
+    <p class="why" id="why"></p>
+    <p class="sizenote" id="sizenote" hidden></p>
+    <div class="teaser" id="teaser" hidden><p id="teaserTxt"><b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.</p><a class="p-btn" href="#remind" id="teaserBtn">Remind me about my $39 packet</a></div>
+    <div class="actions">
+      <button type="button" class="ghost" id="printBtn">Print</button>
+      <button type="button" class="ghost" id="shareBtn"><span id="shareTxt">Share</span></button>
+      <button type="button" class="ghost" id="againBtn">Check another home</button>
+    </div>
+  </div>
+  <div class="tablehead">
+    <h2>The similar homes we compared</h2>
+    <p id="compNote">Nearest similar homes, with official values and recorded sales.</p>
+  </div>
+  <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Address</th><th class="n">Sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody></tbody></table></div>
+  <button type="button" class="ghost more" id="more" hidden></button>
+</div></section>
+
+<section class="band packet-band" id="packet"><div class="wrap">
+  <div class="packet" id="remind">
+    <div class="p-copy">
+      <span class="p-tag" id="pTag">Made for your home</span>
+      <h2>Your appeal packet</h2>
+      <p class="p-price" id="pPrice"><b>$39</b> one-time payment</p>
+      <ul class="p-list">
+        <li>Printable home comparison</li>
+        <li><span id="pLetters">Ready-to-sign letters for your county</span></li>
+        <li>County steps and deadlines</li>
+      </ul>
+    </div>
+    <div class="p-buy">
+      <h3 id="pHead">Get a deadline reminder</h3>
+      <form data-signup="footer"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
+      <p class="note" role="status" id="pNote">One email before your county's deadline. No spam.</p>
+      <p class="p-small">30-day refund. You file it yourself. Not an appraisal or legal advice.</p>
+    </div>
+  </div>
+</div></section>
+
+
+
+<section class="band tint" id="next"><div class="wrap narrow">
+    <h2>What to do if yours looks high</h2>
+    <p class="fine" id="stepsNote">Check your address above for your state's exact steps and deadlines.</p>
+    <ol class="steps" id="steps">
+      <li><b>Check your home's record first.</b> Look it up on your assessor's website and check the size, bedrooms and baths.</li>
+      <li><b>Ask for a free review.</b> Bring the similar homes from your result.</li>
+      <li><b>Still too high?</b> Appeal to your local review board by the deadline on your notice.</li>
+    </ol>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap narrow">
+  <div class="sec-head"><h2>Common questions</h2></div>
+  <div class="faq">
+    <details><summary>Where do the numbers come from?</summary><p>Public property records: the official value, size, year built and recorded sales. Free, no account, no estimates of our own.</p></details>
+    <details><summary>What counts as a "similar home"?</summary><p>The 25 nearest homes of the same type and about the same size and age, compared by value per square foot.</p></details>
+    <details><summary>If mine is higher, is it a mistake?</summary><p>Not always. A new kitchen, a bigger lot or a view can explain it. It's a reason to ask, not proof.</p></details>
+    <details><summary>Could a review raise my value?</summary><p>It can, though it's uncommon. A board can lower, keep or raise a value. Wrong records (size, bedrooms) are the safest fix.</p></details>
+    <details><summary>Why isn't my county here?</summary><p>Some counties don't publish home size or age. Tap "My county isn't listed" and we'll email you when it's added.</p></details>
+  </div>
+</div></section>
+
+
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top">Fair Assessment Check</a>
+  <p class="f-main">A comparison of public records. Not an appraisal, not legal advice, not affiliated with any county or government office.</p>
+  <p class="f-links"><a href="/local/">Recent sales by place</a><span aria-hidden="true"> · </span><a href="mailto:hello@fairassessmentcheck.com">Contact</a></p>
+  <details class="f-more"><summary>Privacy and data</summary>
+    <p>Data: public assessor and parcel records published by counties, towns and states, including MassGIS (Massachusetts) and the State of Connecticut. A higher value than similar homes can have good reasons, such as a new kitchen or a bigger lot.</p>
+    <p>We keep a record of which homes are checked here, to improve the tool, but not your name or IP address. A Google Ads tag may set a cookie to count whether an ad led to a visit or a purchase; the address you check and your email are never sent to Google. Visits are counted with Cloudflare Web Analytics, which uses no cookies.</p>
+  </details>
+</div></footer>
+
+<script src="compare.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const {money,esc,median,FIELDS,toHome,norm,miles,compare}=FAC;
+/* Reminder sign-ups go to MailerLite (the form's action URL). */
+const SIGNUP_URL='https://assets.mailerlite.com/jsonp/2856025/forms/206307922678908755/subscribe';
+/* "100 BELMONT ROAD" reads better as "100 Belmont Road"; compass letters stay capital. */
+const nice=s=>String(s).toLowerCase().replace(/(^|[\s\-\/])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Ne|Nw|Se|Sw|N|S|E|W)\b(?=\s|$)/g,m=>m.toUpperCase()).replace(/\bMc([a-z])/g,(m,a)=>'Mc'+a.toUpperCase());
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const saleDate=d=>{const t=new Date(d+'T12:00');return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',year:'numeric'})};
+const MN=['Aitkin','Anoka','Becker','Beltrami','Benton','Big Stone','Blue Earth','Brown','Carlton','Carver','Cass','Chippewa','Chisago','Clay','Clearwater','Cook','Cottonwood','Crow Wing','Dakota','Dodge','Douglas','Faribault','Fillmore','Freeborn','Goodhue','Grant','Hennepin','Houston','Hubbard','Isanti','Itasca','Jackson','Kanabec','Kandiyohi','Kittson','Koochiching','Lac qui Parle','Lake','Lake of the Woods','Le Sueur','Lincoln','Lyon','Mahnomen','Marshall','Martin','McLeod','Meeker','Mille Lacs','Morrison','Mower','Murray','Nicollet','Nobles','Norman','Olmsted','Otter Tail','Pennington','Pine','Pipestone','Polk','Pope','Ramsey','Red Lake','Redwood','Renville','Rice','Rock','Roseau','Scott','Sherburne','Sibley','St. Louis','Stearns','Steele','Stevens','Swift','Todd','Traverse','Wabasha','Wadena','Waseca','Washington','Watonwan','Wilkin','Winona','Wright','Yellow Medicine'];
+
+let index=null,buckets=1000,ready=null;
+const cityCache=new Map(),bucketCache=new Map();
+const getJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()};
+const loadCityFile=path=>{if(!cityCache.has(path))cityCache.set(path,getJSON('data/'+path).then(rows=>rows.map(toHome)).catch(e=>{cityCache.delete(path);throw e}));return cityCache.get(path)};
+const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,getJSON(`data/find/${b}.json`).catch(()=>({k:[],r:[]})));return bucketCache.get(b)};
+
+/* Which state a county is in (index.json says; older entries are Minnesota). */
+const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))||{}).state||'MN';
+/* The assessment year of a county's values (index.json value_year), shown under every county value. */
+const countyOf=countySlug=>(index&&index.counties.find(c=>c.slug===countySlug))||{};
+/* Massachusetts values are set town by town, by fiscal year: fiscal 2027 is the value as of January 1, 2026. index.json
+   gives each town's assessment year (vy). */
+const townYear=path=>{const [cs,file]=String(path||'').split('/'),t=(countyOf(cs).cities||[]).find(x=>x.file===file);return t&&t.vy||0};
+const MA_FY=2027,MA_DUE='February 1, 2027';
+/* Connecticut: towns revalue every five years. A town marked rv has new October 1, 2026 values on its notices that the
+   state's file does not hold yet, so the owner types the new value in and it is compared with recent sales. */
+const CT_DUE='February 20, 2027',CT_LIST=2026;
+const townRv=path=>{const [cs,file]=String(path||'').split('/'),t=(countyOf(cs).cities||[]).find(x=>x.file===file);return t&&t.rv||0};
+const ctTyped={};
+const yearTag=(countySlug,path)=>{const c=countyOf(countySlug),y=c.value_year,k=c.carried_into,ty=townYear(path);
+  if(c.state==='MA')return `<small class="vy">${ty?`Fiscal ${ty+1} value · set as of Jan 1, ${ty}`:'Year not stated'}</small>`;
+  if(c.state==='CT')return `<small class="vy">${ty?`Set at the Oct 1, ${ty} revaluation · your assessment is 70% of it`:'Year not stated'}</small>`;
+  return `<small class="vy">${k&&k!==y?`Carried into ${k} · no county-wide change`:y?`${y} value · for ${c.pay_year||y+1} taxes`:'Year not stated by county'}</small>`};
+const countyLabel=(countySlug,name)=>{const st=stateOf(countySlug);return st==='CT'?'Connecticut':`${name} County${st==='MN'?'':', '+st}`};
+/* "What to do" for Massachusetts homes: one abatement application to the town's assessors, due with the first actual
+   tax bill (February 1 where bills come quarterly). Checked December 2026 against the state's abatement guide. */
+const maSteps=(town,path)=>{const open=FAC.maOpen(path),closed=FAC.maClosed(path);return `
+      <li><b>Check your home's record first.</b> Find your property card on the ${esc(town)} assessors' website and check the living area, bedrooms and baths.</li>
+      ${open?`<li><b>Wait for your actual tax bill</b>, mailed in late December. A preliminary bill can't be appealed.</li>
+      <li><b>File a free abatement application by ${FAC.maDue(path)?FAC.maDue(path):'your actual bill\'s due date'}.</b> State Tax Form 128, to the ${esc(town)} assessors, postmarked by that date. ${FAC.maDue(path)?'':`${esc(town)} bills quarterly, so that is usually ${MA_DUE}. If the bill was mailed after December 31, the date is May 1 or 30 days after mailing, whichever is later. Check the due date on your bill.`} <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`
+      :closed?`<li><b>This year's deadline has passed.</b> ${esc(town)} took abatement applications for fiscal ${MA_FY} until ${closed}. The next chance comes with next fall's actual tax bill.</li>
+      <li><b>Next time, file a free abatement application.</b> It is one form (State Tax Form 128) that goes to the ${esc(town)} board of assessors by the due date of the first actual tax bill. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`
+      :`<li><b>Find your actual tax bill.</b> Towns that bill four times a year mail it in late December. Towns that bill twice a year mailed it in the fall. A preliminary bill can't be appealed.</li>
+      <li><b>File a free abatement application by that bill's due date.</b> It is one form (State Tax Form 128) that goes to the ${esc(town)} board of assessors. Where bills come four times a year the date is usually ${MA_DUE}. Where they come twice a year it was last fall, so this year's window may already be closed. Ask the assessors' office for your date. <a href="https://www.mass.gov/doc/chapter-6-property-tax-abatements/download">The state's guide</a>.</li>`}
+      <li><b>Keep paying your bill on time.</b> If the assessors say no, or don't answer in three months, you can appeal to the state Appellate Tax Board.</li>`};
+/* "What to do" for Connecticut homes: one appeal to the town's Board of Assessment Appeals, due February 20
+   (Conn. Gen. Stat. 12-111, 12-112), then Superior Court within two months (12-117a). */
+const ctSteps=(town,rv)=>{const T=town?esc(town):'',the=T||'town';return `
+      <li><b>Check your home's record first.</b> Find your property card on the ${the} assessor's website and check the living area, bedrooms and baths.</li>
+      ${rv?`<li><b>Look at your revaluation notice.</b> ${T||'Your town'} set new values as of October 1, 2026. If the informal hearings with the revaluation company are still open, that is the quickest way to ask for a second look.</li>`:`<li><b>Know which value you are appealing.</b> Your value was set at ${T?T+"'s":"your town's"} last revaluation and stays until the next one, unless the home changed. An appeal says that value was too high as of that revaluation date.</li>`}
+      <li><b>File a free appeal by ${CT_DUE}.</b> A short form from the assessor's office, to the ${the} Board of Assessment Appeals. A few towns extend to March 20.</li>
+      <li><b>Go to your hearing</b> in March or April. Bring recent sales of similar homes. After that, Superior Court within two months.</li>`};
+/* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
+const ohSteps=(county,site,how,deadline,window)=>`
+      <li><b>Check your home's record first.</b> Look your home up on the ${site?`<a href="${site}">${county} County Auditor's site</a>`:`${county} County Auditor's website`} and check the size, bedrooms and baths. Errors are the easiest fix.</li>
+      <li><b>File a free complaint by ${deadline}.</b> Form DTE 1, to the ${county} County Board of Revision. ${how?`<a href="${how}">How to file</a>.`:`The Auditor's website has the form.`}</li>
+      <li><b>Bring sales, not just values.</b> The board decides your value as of January 1, 2026. Recent sales of similar homes (listed above), an appraisal or repair estimates count most.</li>
+      <li><b>Make it count.</b> You usually get one complaint per home until the next county-wide update.</li>`;
+/* Illinois (Cook County), Texas and Florida: the free checker only, no packet. Steps checked December 2026 against the
+   Cook County Assessor's and Board of Review's appeal pages, the Texas Comptroller's protest guide and the Florida
+   Department of Revenue's Value Adjustment Board guide. */
+const NEW_STATES={IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia'};
+/* Lake County, Illinois: checked December 2026 against the Lake County Board of Review's 2026 information and
+   filing-deadline pages (each township's window closes about 30 days after its assessments are published, late
+   July to October; online filing, no fee). */
+const lakeIlSteps=()=>`
+      <li><b>Check your home's record first.</b> Look your home up with your township assessor and check the size, age and features. A wrong record is the easiest thing to fix, and the township assessor is the first person to talk to.</li>
+      <li><b>Watch for your township's 2027 assessments.</b> Lake County publishes them township by township from mid-July. The values here are from the county's latest yearly file, so your new value may differ.</li>
+      <li><b>Appeal to the Board of Review, free.</b> Each township's window closes about 30 days after its assessments are published; in 2026 the last ones closed between late August and early November. The Board takes appeals online. <a href="https://www.lakecountyil.gov/502/States-Attorneys-Office">Board of Review information</a> · <a href="https://www.lakecountyil.gov/527/Filing-Deadlines-and-Decision-Mailed-Dat">filing dates</a>.</li>
+      <li><b>Bring the similar homes above.</b> Lake County assesses homes at one third of market value, and the values here are that market value. Similar homes valued lower per square foot, and recent sales, are evidence the Board looks at.</li>`;
+const ilSteps=slug=>slug==='lake-il'?lakeIlSteps():`
+      <li><b>Check your home's record first.</b> Look your home up on the <a href="https://www.cookcountyassessoril.gov/">Cook County Assessor's site</a> and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>Appeal to the Assessor, free.</b> Each township has its own window, about 30 days after its reassessment notices are mailed. <a href="https://www.cookcountyassessoril.gov/appeals">Dates and the online form</a>.</li>
+      <li><b>Then the Board of Review, also free.</b> It opens each township for appeals after the Assessor finishes there, whether or not you appealed to the Assessor. <a href="https://www.cookcountyboardofreview.com/">Board of Review dates</a>.</li>
+      <li><b>Bring the similar homes above.</b> Cook County assesses homes at 10% of market value, and the values here are that market value. Similar homes valued lower per square foot, and recent sales, are the evidence both offices ask for.</li>`;
+const txSteps=(county,vy)=>`
+      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County appraisal district's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>Watch for your 2027 notice.</b> Appraisal districts mail new values in April and May. The values here are ${vy||2026} values; the 2027 value on your notice is the one you can protest.</li>
+      <li><b>File a free protest by May 15</b>, or within 30 days of the date your notice was mailed if that is later. Most districts take protests online; the state's form is 50-132. You can name both "value is over market value" and "value is unequal compared with other properties".</li>
+      <li><b>Bring the similar homes above.</b> An unequal-appraisal protest compares your value with similar homes' values, which is the comparison this check makes. Many protests settle at an informal meeting with the district; if not, the Appraisal Review Board holds a hearing.</li>`;
+const flSteps=county=>`
+      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County Property Appraiser's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>This year's window has closed.</b> 2026 values came on the TRIM notice mailed in August, with 25 days to file. The next chance is the 2027 TRIM notice, mailed in mid-August 2027.</li>
+      <li><b>Talk to the property appraiser first.</b> An informal meeting is free and often the quickest fix. Bring the similar homes above.</li>
+      <li><b>Then petition the Value Adjustment Board</b> within 25 days of the TRIM notice, for a small filing fee. If your home has a homestead exemption, its taxable value can rise only 3% a year, so a lower market value may not lower your bill right away.</li>`;
+/* North Carolina counties revaluing as of January 1, 2027 (notices early 2027); the rest keep their last revaluation's values. */
+const NC_REVAL={'mecklenburg-nc':2027,'wake-nc':2027,'henderson-nc':2027,'haywood-nc':2027};
+const ncSteps=(county,slug)=>`
+      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County tax assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      ${NC_REVAL[slug]?`<li><b>New values are coming.</b> ${esc(county)} County revalues every home as of January 1, ${NC_REVAL[slug]}, and new notices go out in early ${NC_REVAL[slug]}. The values shown here are the current 2026 values.</li>`
+      :`<li><b>Values stay put between revaluations.</b> The values shown here are ${esc(county)} County's 2026 values, set at its last revaluation. They stay the same each year until the next one, unless your home changed. If you get a new value notice, the deadline on it is the one that counts.</li>`}
+      <li><b>Ask for an informal review first.</b> It is free. Bring the similar homes and sales above.</li>
+      ${NC_REVAL[slug]?`<li><b>Then appeal to the Board of Equalization and Review</b> by the deadline printed on your notice, usually a few weeks after it arrives. It is free. After that, you can appeal to the North Carolina Property Tax Commission.</li>`
+      :`<li><b>Then appeal to the Board of Equalization and Review.</b> It is free and takes appeals each spring, often until about June. Check ${esc(county)} County's 2027 dates. After that, you can appeal to the North Carolina Property Tax Commission.</li>`}`;
+/* Virginia counties set values as of January 1; some reassess every year, others every two to six years. */
+const vaSteps=(county,vy)=>`
+      <li><b>Check your home's record first.</b> Look your home up on ${esc(county)} County's real estate assessment website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>Know which value you are checking.</b> The values shown here are ${esc(county)} County's ${vy||2026} values, set as of January 1. Some Virginia counties reassess every year and others every two to six years. If you get a new value notice, the deadline on it is the one that counts.</li>
+      <li><b>Ask the assessment office for a review.</b> It is free. Bring the similar homes and sales above, and file by the date on your notice.</li>
+      <li><b>Then appeal to the Board of Equalization</b> by the date on your notice, usually a few weeks after the review deadline. It is free. After that, you can take it to circuit court.</li>`;
+const OH_STEPS={
+  'franklin-oh':ohSteps('Franklin','https://property.franklincountyauditor.com/','https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions','March 31, 2027','online, by mail or in person until March 31, 2027'),
+  'cuyahoga-oh':ohSteps('Cuyahoga','https://myplace.cuyahogacounty.gov/','https://www.cuyahogacounty.gov/bor','March 31, 2027','from January 1 to March 31, 2027'),
+  'summit-oh':ohSteps('Summit','https://propertyaccess.summitoh.net/search/commonsearch.aspx?mode=realprop','https://fiscaloffice.summitoh.net/index.php/board-of-revision-complaint','March 31, 2027','from January 1 to March 31, 2027'),
+  'stark-oh':ohSteps('Stark','https://realestate.starkcountyohio.gov/','https://starkcountyohio.gov/government/offices/auditor/relief_and_appeals/board_of_revision_property_value_complaint.php','March 31, 2027','from January 1 to March 31, 2027'),
+  'union-oh':ohSteps('Union','https://beacon.schneidercorp.com/Application.aspx?App=UnionCountyOH&PageType=Search','https://www.unioncountyohio.gov/board-of-revision-bor','March 31, 2027','from January 1 to March 31, 2027'),
+  'lorain-oh':ohSteps('Lorain','https://loraincountyauditor.gov/Search','https://loraincountyauditor.gov/board-of-revision','March 31, 2027','from January 1 to March 31, 2027'),
+  'clark-oh':ohSteps('Clark','https://clarkcountyauditor.org/','https://clarkcountyauditor.org/Posts','March 31, 2027','from January 1 to March 31, 2027'),
+  'erie-oh':ohSteps('Erie','https://auditor.eriecounty.oh.gov/Search','https://auditor.eriecounty.oh.gov/board-of-revision','March 31, 2027','from January 1 to March 31, 2027'),
+  'muskingum-oh':ohSteps('Muskingum','https://www.muskingumcountyauditor.org/Search','https://www.muskingumcountyauditor.org/real-estate-board-of-revision','March 31, 2027','from January 1 to March 31, 2027'),
+  'ottawa-oh':ohSteps('Ottawa','https://auditor.co.ottawa.oh.us/Search','https://auditor.co.ottawa.oh.us/board-of-revision','March 31, 2027','from January 1 to March 31, 2027'),
+  'carroll-oh':ohSteps('Carroll','https://www.carrollcountyauditor.us/Search','https://www.carrollcountyauditor.us/board-of-revision-board-of-revision-process-forms','March 31, 2027','from January 1 to March 31, 2027'),
+  'logan-oh':ohSteps('Logan','https://realestate.logancountyohio.gov/','https://www.logancountyohio.gov/board-of-revision.html','March 31, 2027','from January 1 to March 31, 2027'),
+  'medina-oh':ohSteps('Medina','https://www.medinacountyauditor.org/','https://www.medinacountyauditor.org/board-of-revision.htm','March 31, 2027','from January 1 to March 31, 2027'),
+  'hamilton-oh':ohSteps('Hamilton','https://hcauditor.org/','https://hcauditor.org/bor.asp','March 31, 2027','by mail from January 1 to March 31, 2027')};
+/* The reminder box follows the state of the home just checked. Minnesota: values arrive in March.
+   Ohio: March 31 is the deadline, so the email is "packet ready" plus a nudge before the deadline. The Ohio packet is sold only where FAC.sells says so. */
+const REMIND={
+  '':{tag:'Made for your home',price:true,letters:'Ready-to-sign letters for your county',head:'Get a deadline reminder',note:"One email before your county's deadline. No spam."},
+  MN:{tag:'Minnesota homes · coming March 2027',price:true,letters:'Ready-to-sign assessor and review board letters',head:'Get a reminder in March',note:"One email when it's ready. No spam.",
+      teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
+  CT:{tag:'Connecticut homes · appeals due Feb 20',price:false,letters:'Board of Assessment Appeals worksheet and letter',head:'Get a reminder before the Connecticut deadline',note:'One email before February 20. No spam.',
+      teaser:'<b>Connecticut appeals to the Board of Assessment Appeals are due February 20, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
+  MA:{tag:'Massachusetts homes · abatements usually due Feb 1',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder before the Massachusetts deadline',note:'One email before February 1. No spam.',
+      teaser:'<b>Massachusetts abatement applications are due with the first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
+  OH:{tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and letter',head:'Get a reminder before the Ohio deadline',note:'One email before March 31. No spam.',
+      teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
+  IL:{tag:'Illinois homes · appeals open township by township',price:false,letters:'Board of Review appeal worksheet',head:'Get a reminder when your township\'s appeals open',note:"One email before your township's next appeal window. No spam.",
+      teaser:'<b>Illinois appeals open township by township.</b> We can send you a reminder before the next window.',btn:'Remind me'},
+  TX:{tag:'Texas homes · protests due May 15',price:false,letters:'Protest worksheet for the appraisal district',head:'Get a reminder when Texas notices go out',note:'One email when 2027 notices go out in April, before the May 15 protest deadline. No spam.',
+      teaser:'<b>Texas protests for 2027 values are due May 15, 2027</b>, or 30 days after your notice if later. We can send you one reminder.',btn:'Remind me'},
+  FL:{tag:'Florida homes · next window August 2027',price:false,letters:'Value Adjustment Board petition worksheet',head:'Get a reminder before Florida notices go out',note:'One email before the 2027 TRIM notices arrive in August. No spam.',
+      teaser:"<b>Florida's next chance to appeal comes with the August 2027 TRIM notice.</b> We can send you one reminder.",btn:'Remind me'},
+  NC:{tag:'North Carolina homes · appeals open spring 2027',price:false,letters:'Board of Equalization and Review appeal worksheet',head:'Get a reminder when the new values arrive',note:'One email before the 2027 appeal window. No spam.',
+      teaser:'<b>North Carolina appeals open each spring</b>, and many counties send new values in early 2027. We can send you one reminder.',btn:'Remind me'},
+  VA:{tag:'Virginia homes · new values early 2027',price:false,letters:'Board of Equalization appeal worksheet',head:'Get a reminder when the new values arrive',note:'One email when the 2027 notices go out. No spam.',
+      teaser:'<b>Virginia counties send new values early each year</b>, with a few weeks to ask for a review. We can send you one reminder.',btn:'Remind me'},
+  /* Ohio counties where the packet is on sale (FAC.SELL_IN). */
+  OHSELL:{tag:'Ohio · on sale now',price:true,letters:'Board of Revision complaint worksheet and owner statement',head:'Not ready yet? Get one reminder',note:'One email before March 31. No spam.',
+      teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'}};
+function setReminder(state){
+  const r=REMIND[state]||REMIND[''];
+  $('pTag').textContent=r.tag;$('pPrice').hidden=!r.price;$('pLetters').textContent=r.letters;$('pHead').textContent=r.head;$('pNote').textContent=r.note;
+  if(r.teaser){$('teaserTxt').innerHTML=r.teaser;$('teaserBtn').textContent=r.btn}
+}
+/* Minnesota's steps, used for Minnesota homes. Before any address is checked the page shows general steps. */
+const mnSteps=`
+      <li><b>Watch for your 2027 valuation notice in March.</b> It sets taxes paid in 2028.</li>
+      <li id="review"><b>Ask your assessor for a free review.</b> Bring the similar homes above.</li>
+      <li><b>Still too high?</b> Local board of appeal (or open book) in April or May, then the county board in June.</li>
+      <li><b>Taxes you pay in 2027</b> can only change through Minnesota Tax Court, by April 30, 2027.</li>
+    `;
+function setSteps(countySlug,town,path){
+  town=String(town||'').replace(/\s*\(\d{5}\)$/,'');/* "Boston (02128)" -> "Boston" */
+  const st=$('steps');
+  const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
+  const nw=NEW_STATES[state],cn=c?c.name:'';
+  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):state==='VA'?vaSteps(cn,c&&c.value_year):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
+  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn||'this'} County.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+}
+/* County review pages for the "what to do" list; others fall back to the notice's office. */
+const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
+function setReview(countySlug,countyName,town,path){
+  setSteps(countySlug,town,path);if(stateOf(countySlug)!=='MN')return;
+  const r=REVIEW[countySlug];
+  $('review').innerHTML=r?`<b>Ask the county for a free review</b> on ${esc(r[0])}'s <a href="${r[1]}">review page</a>. Bring the similar homes above.`
+   :`<b>Ask your assessor for a free review.</b> The office is on your ${esc(countyName)} County notice. Bring the similar homes above.`;
+}
+let indexP=null;
+function loadIndex(){return indexP||(indexP=loadIndexOnce())}
+function ohTop(you,r,oh){
+  const badge={own:'Take a closer look',sales:'Take a closer look',close:'Close to recent sales',higher:'Sales don\'t point lower',few:'Too few recent sales to tell'}[oh.kind];
+  const head={own:'You bought this home for less than the auditor\'s value',sales:'Recent nearby sales point below the auditor\'s value',close:'Close to what recent nearby sales suggest',
+    higher:'Recent nearby sales don\'t point to a lower value',few:'Not enough recent sales nearby to judge'}[oh.kind];
+  const g=oh.kind==='own'?oh.own:oh.gap,g100=g===null?0:Math.round(g/100)*100,yearly=Math.max(g||0,0)*r.rate;
+  const fig=oh.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${oh.kind==='own'?'your purchase price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>`;
+  const second=oh.kind==='own'?`<div><b>${money(you.price)}</b><span>Your purchase, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:oh.kind==='few'?(r.located?`<div><b>${oh.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
+  return `<div class="badge ${oh.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
+   <div class="nums"><div><b>${money(you.emv)}</b><span>Auditor's value${yearTag(r.county)}</span></div>${second}</div>`;
+}
+function ohWhy(you,r,oh){
+  const rule=' Ohio boards decide on sales or an appraisal, and can raise a value as well as lower it.';
+  const sales=`${oh.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(r.saleMid*you.sqft/100)*100);
+  const chart='';
+  if(oh.kind==='own')return `You bought it in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. Ohio boards weigh a recent purchase most. A board can also raise a value; no reduction is promised.`;
+  if(oh.kind==='sales')return `${sales}, about ${at} for yours.`+rule+' No reduction is promised.';
+  if(oh.kind==='close')return `${sales}, about ${at} for yours: close to the auditor's value.`+rule;
+  if(oh.kind==='higher')return `${sales}, about ${at} for yours: at or above the auditor's value.`+rule+' A complaint could backfire.';
+  return (r.located?`Only ${oh.n} similar ${oh.n===1?'home':'homes'} near you sold in the last two years, too few to say what sales suggest.`:'We could not place this home on the map, so we can\'t say what nearby sales suggest.')+rule+' An appraisal or your own recent purchase would be the evidence to bring.';
+}
+/* Ohio Boards of Revision decide on sales (or an appraisal), not on other homes' auditor values, and they can raise
+   a value as well as lower it. So an Ohio result is judged on sales: the owner's own purchase since 2024, or at least
+   three similar homes nearby sold in the last two years. Thresholds match the Ohio packet's. */
+function ohSales(you,r){
+  const MIN=10000,own=you.price>0&&you.sale&&you.sale>='2024-01-01'?you.emv-you.price:0,n=r.sold.length;
+  const gap=r.located&&n>=3?you.emv-r.saleMid*you.sqft:null;
+  const kind=own>=MIN?'own':gap===null?'few':gap>=MIN?'sales':gap>0?'close':'higher';
+  return {kind,own,n,gap,verdict:kind==='own'||kind==='sales'?'over':kind==='close'?'some':'fine'};
+}
+/* Connecticut town with new October 1, 2026 values: the owner types the appraised (market) value from the notice,
+   and it is judged against recent sales, the same way an Ohio result is. */
+function ctAsk(you,m,rv){
+  return `<div class="badge some"><span class="dot" aria-hidden="true"></span>New value needed</div>
+   <p class="headline">${esc(m.city)} set new values for October 1, ${rv}</p>
+   <div class="ctask"><p>The public file still shows the old value. Type the new <b>appraised value</b> from your revaluation notice (also called market value, the larger of the two numbers) and we'll compare it with recent sales of similar homes nearby.</p>
+   <form id="ctForm"><input id="ctNew" inputmode="numeric" autocomplete="off" placeholder="For example 385,000" aria-label="New appraised value from your notice"><button type="submit">Compare</button></form>
+   <small id="ctErr" role="status">Nothing you type is stored or sent anywhere.</small></div>`;
+}
+function ctTop(you,r,s,rv){
+  const badge={own:'Take a closer look',sales:'Take a closer look',close:'Close to recent sales',higher:'Sales don\'t point lower',few:'Too few recent sales to tell'}[s.kind];
+  const head={own:'You bought this home for less than the new value',sales:'Recent nearby sales point below the new value',close:'Close to what recent nearby sales suggest',
+    higher:'Recent nearby sales don\'t point to a lower value',few:'Not enough recent sales nearby to judge'}[s.kind];
+  const g=s.kind==='own'?s.own:s.gap,g100=g===null?0:Math.round(g/100)*100,yearly=Math.max(g||0,0)*r.rate;
+  const fig=s.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${s.kind==='own'?'your purchase price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year at a typical Connecticut rate. A rough estimate, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>`;
+  const second=s.kind==='own'?`<div><b>${money(you.price)}</b><span>Your purchase, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:s.kind==='few'?(r.located?`<div><b>${s.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
+  return `<div class="badge ${s.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
+   <div class="nums"><div><b>${money(you.emv)}</b><span>New appraised value you typed<small class="vy">As of Oct 1, ${rv} · <button type="button" class="again" id="ctAgain">change it</button></small></span></div>${second}</div>`;
+}
+function ctWhy(you,r,s,m){
+  const rule=` The ${m.city} Board of Assessment Appeals decides the home's market value as of October 1, 2026, so sales close to that date count most. Prices have moved since the oldest of these sales.`;
+  const sales=`${s.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(r.saleMid*you.sqft/100)*100);
+  if(s.kind==='own')return `Town records show you bought this home in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. A recent open-market purchase is strong evidence.`+rule+' No reduction is promised.';
+  if(s.kind==='sales')return `${sales}. At that rate your home comes to about ${at}, below the new value.`+rule+' Look at the sales yourself before you file. No reduction is promised.';
+  if(s.kind==='close')return `${sales}. At that rate your home comes to about ${at}, close to the new value.`+rule+' An appeal on a gap this small is unlikely to change much.';
+  if(s.kind==='higher')return `${sales}. At that rate your home comes to about ${at}, at or above the new value.`+rule+' An appeal is unlikely to lower it.';
+  return (r.located?`Only ${s.n} similar ${s.n===1?'home':'homes'} near you sold in the last two years, too few to say what sales suggest.`:'We could not place this home on the map, so we can\'t say what nearby sales suggest.')+rule+' A recent appraisal or your own recent purchase would be the evidence to bring.';
+}
+function render(you,r,m){
+  const ctState=stateOf(m.path.split('/')[0])==='CT',rv=ctState?townRv(m.path):0,rvKey=m.path+'|'+you.pin;
+  $('result').classList.toggle('rv-ask',!!rv&&!ctTyped[rvKey]);$('result').classList.toggle('rv',!!rv&&!!ctTyped[rvKey]);
+  if(rv&&!ctTyped[rvKey]){
+    last=r;lastYou=you;lastHome={...m,addr:you.addr};r.county=m.path.split('/')[0];
+    $('verdict').className='verdict v-some';$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>`+ctAsk(you,m,rv);
+    $('buy').hidden=true;$('teaser').hidden=true;setReminder('CT');setReview(r.county,m.county,m.city,m.path);$('result').style.display='block';
+    $('ctForm').addEventListener('submit',e=>{e.preventDefault();const n=parseInt($('ctNew').value.replace(/[^0-9]/g,''),10);
+      if(!(n>=20000&&n<=50000000)){$('ctErr').textContent='Please type the appraised value from your notice, in dollars.';$('ctNew').focus();return}
+      ctTyped[rvKey]=n;render(you,r,m)});
+    return;
+  }
+  const base=you,r0=r;
+  if(rv){you={...you,emv:ctTyped[rvKey]};const sn=r.soldNear||[],enough=sn.length>=3;
+    r={...r,yp:you.emv/you.sqft,gap:you.emv-r.typical,sold:sn,saleMid:enough?median(sn.map(h=>h.price/h.sqft)):0,comps:enough?sn:r.comps,radius:enough?sn[sn.length-1].mi:r.radius}}
+  const cts=rv?ohSales(you,r):null;
+  const oh=cts||(stateOf(m.path.split('/')[0])==='OH'?ohSales(you,r):null);
+  if(oh){r.auditorVerdict=r.auditorVerdict||r.verdict;r.verdict=oh.verdict}
+  last=r;lastYou=you;lastHome={...m,addr:you.addr};r.county=m.path.split('/')[0];
+  const ma=stateOf(r.county)==='MA',ty=townYear(m.path),vw=ma?'assessed':ctState?'town':'county';
+  const cty=countyOf(r.county),note=ctState?`Values: ${m.city} assessor, via the state, shown as market value (assessments are 70%).${rv?` The similar homes below still show their ${ty||'old'} values, because the file does not hold the new ones yet. Their sale prices are what this result uses.`:ty?` They were set at the October 1, ${ty} revaluation and stay until the next one.`:''} Tax figure: a rough statewide estimate.`:ma?`Values: ${m.city} assessors, via MassGIS. ${ty?`Fiscal ${ty+1}, set January 1, ${ty}.${ty+1<MA_FY?` Your fiscal ${MA_FY} bill may show a newer value, and that is the one an abatement application is about.`:''}`:''} Tax figure: a rough statewide estimate.`:[cty.source?`Values: ${cty.source}${cty.value_year?`, ${cty.value_year} assessment`:', year not stated'}${cty.carried_into&&cty.carried_into!==cty.value_year?`. The county made no county-wide change for ${cty.carried_into}, so this value carries into ${cty.carried_into} unless the auditor changed your home`:cty.value_year?` (taxes payable ${cty.pay_year||cty.value_year+1})`:''}.`:'',cty.size_note||'',NEW_STATES[cty.state]?(cty.state==='IL'?(cty.slug==='lake-il'?'Shown as market value, which is 3 times the assessed value.':'Shown as market value, which is 10 times the assessed value.'):'')+(cty.state==='TX'?' Texas does not make sale prices public, so no sales are shown.':'')+(cty.slug==='lake-il'?' The tax figure is the latest bill in the county\'s file.':' Tax figure: a rough statewide estimate.'):''].map(x=>x.trim()).filter(Boolean).join(' ');
+  $('sizenote').hidden=!note;$('sizenote').textContent=note;
+  const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
+  const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
+  $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
+   ${cts?ctTop(you,r,cts,rv):oh?ohTop(you,r,oh):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
+   <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`Valued higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
+   <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>
+   <div class="nums"><div><b>${money(you.emv)}</b><span>Your ${vw} value${yearTag(r.county,m.path)}</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
+  if(!oh)countUp($('verdict').querySelector('.bigfig b'),Math.abs(gap100));
+  const higher=Math.round(r.pct*100);
+  $('legend').textContent=innerWidth<720?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${vw} value per sq ft.`:r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by ${vw} value per ${ma?'':'finished '}square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by ${vw} value per ${ma?'':'finished '}square foot.`;
+  if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,r0,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
+  $('why').textContent=r.verdict==='fine'?`Higher than ${higher}% of similar homes nearby, so an appeal is unlikely to lower it.`
+   :(r.saleMid?`Similar homes that sold in the last two years went for about ${money(r.saleMid)} per sq ft; yours is valued at ${money(r.yp)}. `:'')+(ctState?'Connecticut boards weigh sales near the revaluation date most. ':ma?'In Massachusetts, similar homes\' assessments count as evidence, alongside sales. ':cty.state==='TX'?'A Texas unequal-appraisal protest makes this same comparison. ':'This is the comparison a county review looks at. ')+"A higher number isn't proof of an error.";
+  /* Mostly homes from the next town (a home near a town line): say so, since lots, zoning and schools can change at the line. */
+  const away=r.comps.filter(h=>h.town),awayTown=away.length*2>r.comps.length?[...new Set(away.map(h=>h.town))]:[];
+  if(awayTown.length)$('why').textContent+=` Most of these homes are in ${awayTown.length===1?awayTown[0]:'nearby towns'}, next to yours. Lot size, zoning and schools can differ across a town line, and value per sq ft doesn't see that.`;
+  const rows=[you,...r.comps];
+  $('comps').classList.remove('all');$('comps').tHead.rows[0].cells[3].textContent=rv?`${ty||'Old'} value`:ctState?'Market value':ma?'Assessed value':'County value';
+  $('compNote').textContent=ctState?(rv?"Nearest similar homes that sold in the last two years. Their values are old; look at the sale prices.":"Nearest similar homes. Values are market values (assessments are 70% of them)."):ma?"Nearest similar homes, with assessors' values and last recorded sale.":cty.state==='TX'?"Nearest similar homes, with appraisal district values. Texas keeps sale prices private.":"Nearest similar homes, with official values and recorded sales.";
+  $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':h.town?`<small class="town">${esc(h.town)}</small>`:''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
+  const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
+  /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
+  const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,st==='MA'?townYear(m.path):FAC.standsFor(countyOf(cs)),m.path);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
+  setReminder(mn?'MN':NEW_STATES[st]||st==='CT'||st==='MA'?st:FAC.SELL_IN.includes(cs)?'OHSELL':'OH');FAC.track('check');if(offer)FAC.track('offer');
+  /* Note which home was checked, for our private records (no name, no IP). Fire and forget. */
+  try{const utm={};new URLSearchParams(FAC.utmQuery().slice(1)).forEach((v,k)=>utm[k]=v);
+    fetch('/api/lookup',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({home:[cs,file,you.pin].join('|'),verdict:r.verdict,pct:r.pct,offer:!!offer,utm})}).catch(()=>{})}catch{}
+  if(offer){const ownBuy=!mn&&FAC.ownSaleGap(you)>=10000;
+    $('buyBtn').textContent=`Get my ${FAC.PRICE} packet`;
+    $('buyHead').textContent=st==='MA'?'Ask your assessors to take a second look':'Ask your county to take a second look';
+    $('buyWhat').textContent='A printable packet made for this home:';
+    $('buyList').innerHTML=(st==='MA'?['Similar homes\' sales and assessments','A worksheet for Form 128',`${m.city} steps and deadline`]:mn?['The similar homes, side by side','Ready-to-sign letters',"Your county's steps"]
+      :[ownBuy?'Your purchase and nearby sales':'Recent nearby sales','A worksheet for form DTE 1',`${m.county} County steps and deadline`]).map(x=>`<li>${esc(x)}</li>`).join('');
+    $('buyDue').textContent=mn?'':st==='MA'?(FAC.maDue(m.path)?`Deadline: ${FAC.maDue(m.path)}.`:`Deadline: your actual bill's due date, usually ${MA_DUE}.`):'Deadline: March 31, 2027.';
+    $('buySample').href='packet.html?sample=1'+(mn?'':st==='MA'?'&state=ma':'&state=oh');
+    /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
+    const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref+FAC.utmQuery()}
+  setReview(m.path.split('/')[0],m.county,m.city,m.path);
+  $('result').style.display='block';drawStrip(r);drawMap(you,r);stickyFor(!!offer);
+}
+/* Phones: the bottom bar shows while a qualifying result is on screen and the offer block itself is not. */
+let stickyOn=false,buySeen=false,resSeen=false;
+const stickyPaint=()=>{const on=stickyOn&&resSeen&&!buySeen&&innerWidth<720;$('stickyBuy').classList.toggle('off',!on);$('stickyBuy').setAttribute('aria-hidden',on?'false':'true');$('stickyBuy').tabIndex=on?0:-1};
+if('IntersectionObserver' in window){
+  /* "Seen" once 40% of the offer is on screen, or after scrolling past it. */
+  new IntersectionObserver(e=>{const x=e[0];buySeen=x.intersectionRatio>=.4||x.boundingClientRect.bottom<0;stickyPaint()},{threshold:[0,.4]}).observe($('buy'));
+  new IntersectionObserver(e=>{resSeen=e[0].isIntersecting;stickyPaint()}).observe($('result'));
+}
+function stickyFor(on){stickyOn=on&&'IntersectionObserver' in window;stickyPaint()}
+$('stickyBuy').addEventListener('click',e=>{e.preventDefault();$('buy').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
+$('more').addEventListener('click',()=>{const on=$('comps').classList.toggle('all');$('more').textContent=on?'Show fewer':`Show all ${last.comps.length} similar homes`;$('more').setAttribute('aria-expanded',on)});
+--- site/compare.js (selling rules and deadlines)
+    }
+    if(r&&r.radius<=reach)break;
+    if(reach>=60)break;
+    reach=Math.min(r?r.radius:reach*2,reach*2);
+  }
+  return r;
+}
+/* The paid review packet. SELLING stays false until Will says go: while it is false the checker shows no
+   buy button and packet.html is an unlinked draft. BUY_URL is the Stripe Payment Link ($39, one time); after
+   payment Stripe sends the buyer to packet.html?paid=<checkout session id>, and the Cloudflare function in
+   functions/api/packet-code.js confirms the payment with Stripe before it sends the packet. */
+const SELLING=false,PRICE='$39',BUY_URL='https://buy.stripe.com/9B614m4e78We6d12KY5Rm00';
+/* Ohio is switched on county by county, apart from Minnesota's SELLING switch: list a county's slug here
+   (for example 'franklin-oh') to show the buy button on its results. Empty means no Ohio county is on sale. Add a county only after checking its
+   Board of Revision rules (and adding it to OH in server/packet_app.js) and that its data holds tax year 2026 values.
+   Ohio boards decide on sales, not on other homes' auditor values, and they can raise a value. So an Ohio packet is
+   offered only when the owner's own recent purchase was at least OH_MIN_GAP dollars below the auditor's value, or
+   nearby similar homes (map-located) include at least OH_MIN_SALES recent sales AND their median sale rate puts
+   this home at least OH_MIN_GAP dollars below the auditor's value. */
+const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
+const salesGap=(you,r)=>r&&r.saleMid>0?you.emv-r.saleMid*you.sqft:0;
+/* The owner's own purchase since OH_OWN_SINCE (about two years before the January 1, 2026 value date) for less than
+   the auditor's value is the strongest evidence an Ohio board accepts. Returns how far below the value it was. */
+const OH_OWN_SINCE='2024-01-01';
+const ownSaleGap=you=>you.price>0&&you.sale&&you.sale>=OH_OWN_SINCE?you.emv-you.price:0;
+/* The Ohio packet is for the tax year 2026 value (complaints January 1 to March 31, 2027). It is sold only where the
+   county's data is confirmed to hold that year's values (index.json value_year), or an earlier value that carries into
+   it because the county made no county-wide change that year (carried_into). Pass standsFor(county) as valueYear. */
+const OH_TAX_YEAR=2026;
+const standsFor=c=>c?c.carried_into||c.value_year||0:0;
+/* Massachusetts: one switch for the state (MA_SELLING). Will switched it on December 10, 2026. The packet is for
+   the fiscal MA_FY abatement season, so it is offered only in towns whose data already holds fiscal MA_FY values
+   (valueYear = MA_FY - 1, the January 1 assessment date) AND whose application deadline is still ahead. The deadline
+   is the due date of the first actual tax bill: February 1, 2027 where bills come four times a year, but last fall
+   where they come twice a year (Cambridge's was November 18, 2026). MA_OPEN lists the towns ("county-slug/file")
+   whose own site confirms quarterly bills; a town not on it is not sold in. Assessments of comparable homes are
+   usable evidence in Massachusetts, alongside sales, so the offer shows when the home stands well above similar
+   homes' assessments, or when the owner's own purchase or nearby sales point at least MA_MIN_GAP lower. */
+const MA_SELLING=true,MA_FY=2027,MA_MIN_GAP=10000;
+const MA_OPEN=['norfolk-ma/quincy','essex-ma/haverhill','plymouth-ma/hingham','bristol-ma/new-bedford','essex-ma/lynn',
+  'middlesex-ma/natick','plymouth-ma/marshfield','norfolk-ma/needham','barnstable-ma/mashpee','middlesex-ma/tewksbury',
+  'bristol-ma/seekonk','hampshire-ma/ware','franklin-ma/greenfield','middlesex-ma/townsend','worcester-ma/lunenburg',
+  'essex-ma/saugus','essex-ma/swampscott','essex-ma/marblehead','middlesex-ma/boxborough','norfolk-ma/randolph',
+  'norfolk-ma/franklin','bristol-ma/north-attleborough','worcester-ma/westminster','berkshire-ma/great-barrington',
+  'norfolk-ma/brookline','worcester-ma/shrewsbury','essex-ma/beverly','bristol-ma/somerset'];
+const MA_CLOSED={'middlesex-ma/cambridge':'November 18, 2026'};
+const maTown=path=>String(path||'').replace(/\.json$/,'');
+const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTown(path)]||'';
+/* New offers stop once the filing deadline has passed (the day itself still counts: a postmark that day is on time).
+   The free check keeps working, and a packet already bought still opens: packet.html never asks sells().
+   Dates are read on the East Coast clock, where these deadlines are set. Ohio: March 31 for every county's Board of
+   Revision. Massachusetts: the first actual bill's due date, February 1, 2027 in every town on MA_OPEN (each one's own
+   site confirmed it); put a town in MA_LAST_DAY if its date differs. */
+const OH_LAST_DAY='2027-03-31',MA_LAST_DAY_ALL='2027-02-01',MA_LAST_DAY={};
+/* The state guide: the application is due with the first actual bill, usually February 1 in quarterly towns, but if
+   the actual bills go out after December 31 it is May 1 or 30 days after mailing, whichever is later. So the site
+   states a fixed date only for a town whose own site gives its fiscal 2027 third-quarter due date (MA_DUE_VERIFIED);
+   elsewhere it says "usually February 1" and points to the bill. Sales still stop after February 1 everywhere: a
+   town that mailed late only has more time, never less. */
+/* Checked December 15, 2026 on each town's own site: Great Barrington (tax page lists fiscal 2027 Q3 due Feb 1, 2027),
+   Hingham ("Abatement Application Period: January 1st - February 1st, 2027"), Boxborough ("4:00 pm on February 1,
+   2027"), Lynn (assessors' calendar: "Feb. 1, 2027 ... Abatement filing deadline"), Mashpee ("3rd Quarter due:
+   February 1, 2027"). The other on-sale towns had not posted a fiscal 2027 date yet. */
+const MA_DUE_VERIFIED={'berkshire-ma/great-barrington':'February 1, 2027','plymouth-ma/hingham':'February 1, 2027',
+  'middlesex-ma/boxborough':'February 1, 2027','essex-ma/lynn':'February 1, 2027','barnstable-ma/mashpee':'February 1, 2027'};
+const maDue=path=>MA_DUE_VERIFIED[String(path||'').replace(/\.json$/,'')]||'';
+const eastDay=now=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`}catch{return now.toISOString().slice(0,10)}};
+const before=(last,now)=>eastDay(now||new Date())<=last;
+const maLastDay=path=>MA_LAST_DAY[maTown(path)]||MA_LAST_DAY_ALL;
+const sellsMA=(r,you,valueYear,path,now)=>MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=MA_MIN_GAP);
+const sells=(countySlug,state,r,you,valueYear,path,now)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path,now):state==='OH'
+  ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&r.sold.length>=OH_MIN_SALES&&salesGap(you,r)>=OH_MIN_GAP)
+  :SELLING&&r.verdict!=='fine');
+/* Ad tracking. Off while ADS.id is empty. Fill in the Google Ads tag id (AW-...) and the label of each conversion
+   action from Google Ads > Goals > Conversions. Only these three events go to Google: an address was checked, the
+   buy button was shown, a paid packet opened (with the Stripe session id so a reload doesn't count twice). Never
+   the address, the email or the home. */
+const ADS={tag:'GTM-KTDBQF95',id:'',check:'',offer:'',purchase:''};
+let gtagReady=false;
+/* Google's tag, as Google Ads gave it. It loads on every page so Google can tie an ad click to a later purchase;
+   Google counts a purchase when the paid packet page (/packet?paid=...) loads. */
+function loadTag(){
+  if(gtagReady||!ADS.tag||typeof document==='undefined')return;gtagReady=true;
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  /* The footer promises the address and email never go to Google. The tag's settings in Google Ads turn on automatic
+     collection of emails, phone numbers and addresses typed on the page ("enhanced conversions"), so tell the tag no:
+     ad_user_data denied stops that, while ad clicks and the purchase are still counted with Google's cookie. */
+  gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'denied',ad_personalization:'denied'});
+  /* ADS.tag is a Tag Manager container (GTM-...), so it starts the way Google's own container snippet does. */
+  dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ADS.tag;document.head.append(s);
+  if(ADS.id){gtag('js',new Date());gtag('config',ADS.id)}
+}
+function track(kind,extra){
+  if(!ADS.id||!ADS[kind]||typeof document==='undefined')return;
+  loadTag();gtag('event','conversion',Object.assign({send_to:ADS.id+'/'+ADS[kind]},extra||{}));
+}
+/* A packet link with ?paid= waits until the server has confirmed the payment (packet.html calls loadTag then),
+   so an unpaid or mistyped link is never counted as a sale. */
+if(typeof location!=='undefined'&&!/[?&]paid=/.test(location.search))loadTag();
+/* The ad's utm_ codes ride along to Stripe, so each payment shows which campaign and county it came from.
+   Kept for this visit only; Stripe accepts letters, digits, - and _ (150 characters). */
+const UTM=['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+function utmQuery(){
+  if(typeof location==='undefined')return '';
+  let saved={};try{saved=JSON.parse(sessionStorage.getItem('fac_utm')||'{}')}catch{}
+  const q=new URLSearchParams(location.search);
+  if(UTM.some(k=>q.get(k))){saved={};UTM.forEach(k=>{const v=(q.get(k)||'').replace(/[^A-Za-z0-9_-]/g,'_').slice(0,150);if(v)saved[k]=v});try{sessionStorage.setItem('fac_utm',JSON.stringify(saved))}catch{}}
+  return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
+}
+if(typeof location!=='undefined')utmQuery();
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,salesGap,ownSaleGap,ADS,track,loadTag,utmQuery,maDue};
+})();
+if(typeof module!=='undefined')module.exports=FAC;
