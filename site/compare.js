@@ -136,7 +136,12 @@ const OH_LAST_DAY='2027-03-31',MA_LAST_DAY_ALL='2027-02-01',MA_LAST_DAY={};
    states a fixed date only for a town whose own site gives its fiscal 2027 third-quarter due date (MA_DUE_VERIFIED);
    elsewhere it says "usually February 1" and points to the bill. Sales still stop after February 1 everywhere: a
    town that mailed late only has more time, never less. */
-const MA_DUE_VERIFIED={'berkshire-ma/great-barrington':'February 1, 2027'};
+/* Checked December 15, 2026 on each town's own site: Great Barrington (tax page lists fiscal 2027 Q3 due Feb 1, 2027),
+   Hingham ("Abatement Application Period: January 1st - February 1st, 2027"), Boxborough ("4:00 pm on February 1,
+   2027"), Lynn (assessors' calendar: "Feb. 1, 2027 ... Abatement filing deadline"), Mashpee ("3rd Quarter due:
+   February 1, 2027"). The other on-sale towns had not posted a fiscal 2027 date yet. */
+const MA_DUE_VERIFIED={'berkshire-ma/great-barrington':'February 1, 2027','plymouth-ma/hingham':'February 1, 2027',
+  'middlesex-ma/boxborough':'February 1, 2027','essex-ma/lynn':'February 1, 2027','barnstable-ma/mashpee':'February 1, 2027'};
 const maDue=path=>MA_DUE_VERIFIED[String(path||'').replace(/\.json$/,'')]||'';
 const eastDay=now=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`}catch{return now.toISOString().slice(0,10)}};
 const before=(last,now)=>eastDay(now||new Date())<=last;
