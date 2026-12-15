@@ -7,10 +7,14 @@ const {money,esc,toHome,demoCity,compare,compareNear,ownSaleGap}=FAC;
 /* Year the packet is for. The value on the spring notice is as of January 2 and sets the next year's taxes. */
 const YEAR=2027;
 const DISCLAIMER='Fair Assessment Check gives you public county numbers and general self-help information so you can ask for a review yourself. It is not an appraisal, not an opinion of what your home is worth, and not legal advice. We do not file, appear or speak for you, and we are not affiliated with any county, city or government office. Deadlines and rules can change; check your valuation notice and your county. For advice about your situation, talk to a Minnesota attorney or a licensed appraiser.';
+const CONTACT='<p class="small">Questions about this packet, or a refund within 30 days of purchase: hello@fairassessmentcheck.com</p>';
 const EXHIBIT_NOTE='Prepared by the owner from public county records using Fair Assessment Check. This is a comparison of county numbers, not an appraisal and not an opinion of value. Differences can have good reasons, such as condition, updates, lot or view.';
 /* The brand mark (site/brand/logo.svg), drawn inline so it prints. It goes on the cover only: the letters are the owner's own. */
 const BRAND='<p style="display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:700;font-size:15px;color:#26282c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 28" width="34" height="30" aria-hidden="true"><path d="M3.5 12.5 16 3.5l12.5 9" fill="none" stroke="#26282c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 17v7M25 17v7" stroke="#26282c" stroke-width="4.2" stroke-linecap="round"/><path d="M16 17v7" stroke="#ff5a4e" stroke-width="4.2" stroke-linecap="round"/></svg>Fair Assessment Check</p>';
 const title=s=>String(s).toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase());
+const day=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):esc(d||'')};
+/* A sale far from that home's own county value (under 60% or over 167% of it) is often not an open-market sale. */
+const odd=h=>h.emv>0&&(h.price<0.6*h.emv||h.price>1.67*h.emv);
 const dist=h=>h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi';
 /* A fill-in spot: shows what the owner typed, or a blank line to write on after printing. */
 const f=(k,hint)=>`<span data-f="${k}" data-hint="${esc(hint||'')}"></span>`;
@@ -61,8 +65,8 @@ function render(you,r,shown,c,cityName,built){
    ${yr.match?`<p><b>Check the value against your notice.</b> The county value above is the ${yr.say}, from public county data updated ${esc(built)}. If your ${YEAR} valuation notice shows a different number, use the notice's number in your letters.</p>`
    :`<p><b>Copy your ${YEAR} value from your notice.</b> The county value in our data is ${yr.vy?`the ${yr.say}`:`from public county data updated ${esc(built)}, and the county did not say which year it is for`}. Your letters are about the ${YEAR} value, so they leave a space for the figure on your valuation notice. The comparison compares ${yr.vy?yr.vy+' ':''}values with values of the same year.</p>`}
    <h3>What is in this packet</h3>
-   <ol><li>Your steps and dates</li><li>Exhibit 1: the county's values for similar homes near you</li><li>Letter A: asking the assessor for a review</li><li>Letter B: written appeal to your local board or open book meeting</li><li>Letter C: written appeal to the county board</li><li>Checklists: what to check, gather and say</li></ol>
-   <p class="foot">${DISCLAIMER}</p>`;
+   <ul><li>Your steps and dates</li><li>Exhibit 1: the county's values for similar homes near you</li><li>Letter A: asking the assessor for a review</li><li>Letter B: written appeal to your local board or open book meeting</li><li>Letter C: written appeal to the county board</li><li>Checklists: what to check, gather and say</li></ul>
+   ${CONTACT}<p class="foot">${DISCLAIMER}</p>`;
 
   $('steps').innerHTML=`<p class="kick">Part 1</p><h2>Your steps and dates</h2>
    <p>Take the steps in order. You must ask your local board or open book meeting before you can go to the county board. Tax Court is a separate road you can take instead. You do every step yourself.</p>
@@ -71,7 +75,7 @@ function render(you,r,shown,c,cityName,built){
    <li><b>Call or write to your assessor first (March to April).</b> Most questions are settled this way, free. Use Letter A. Ask them to check the facts they hold for your home and offer to let them look inside. If an owner refuses to let the assessor inspect the home, the boards are not allowed to lower its value.</li>
    <li><b>Local board or open book meeting (between April 1 and May 31).</b> Go in person, or send Letter B if you cannot attend. Bring Exhibit 1. If your city or township has handed this step to the county, your notice calls it Open Book and gives the instructions.</li>
    <li><b>County board (in June).</b> Only if you took step 3 and still disagree. Go in person or send Letter C. Follow any appointment rule on your notice. The board must finish by June 30.</li>
-   <li><b>Minnesota Tax Court (by April 30, ${YEAR+1}, for the ${YEAR} value).</b> You can go here instead of steps 3 and 4, or after them. A homestead with one home, or any home valued under $300,000, can use the court's simpler Small Claims Division. You file at the district court in your county, deliver a copy to the county auditor and pay a filing fee. You must keep paying your property taxes on time while the case is open. A Small Claims decision is final. The court's forms and instructions are at mn.gov/tax-court. This packet does not prepare court papers.</li>
+   <li><b>Minnesota Tax Court (by April 30, ${YEAR+1}, for the ${YEAR} value).</b> You can go here instead of steps 3 and 4, or after them. A homestead with one home, or any home valued under $300,000, can use the court's simpler Small Claims Division. You file at the district court in your county, hand-deliver a copy to the county auditor (unless the auditor agrees to another way) and pay a filing fee ($150 in Small Claims in 2026, plus a small law library fee). You must keep paying your property taxes on time while the case is open. A Small Claims decision is final. The court's forms and instructions are at mn.gov/tax-court. This packet does not prepare court papers.</li>
    </ol>
    <p><b>Unhappy with the value behind your ${YEAR} tax bill?</b> That is the ${YEAR-1} value. The county steps for it have closed. Its only remaining road is Tax Court, by April 30, ${YEAR}.</p>
    <p>You can appeal the value or the classification, not the tax amount itself. A lower value does not always lower the bill by the same share, because levies and other values change too.</p>
@@ -82,7 +86,7 @@ function render(you,r,shown,c,cityName,built){
    <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}Source: ${county} public parcel data as published by the State of Minnesota, updated ${esc(built)}. Similar means the same property type, close in finished size and year built, ${where}. Values are the county's estimated market value${yr.vy?`, ${yr.tag}`:''}.</p>
    ${strip(r)}
    <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody>
-   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
+   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?day(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
    </tbody></table></div>
    <ul>
    <li>Median county value per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
@@ -111,7 +115,7 @@ function render(you,r,shown,c,cityName,built){
   $('letterC').innerHTML=appeal(`${county} Board of Appeal and Equalization<br>${county}, Minnesota`,
    `<p>I appealed to my local board or open book meeting<span data-if="meeting"> on ${f('meeting')}</span>. The result was: <span class="blank" style="min-width:16em">&nbsp;</span></p>`);
 
-  $('lists').innerHTML=`<p class="kick">Part 4</p><h2>Checklists</h2>
+  $('lists').innerHTML=`<p class="kick">Part 2</p><h2>Checklists</h2>
    <h3>Check your property record first</h3><p>Ask the assessor's office, or look on the county website, for the record of your home. Many high values come from simple errors.</p>
    <ul class="box"><li>Finished square feet, above ground and in the basement, match your home</li><li>Bedrooms, bathrooms, garage stalls and fireplaces are right</li><li>Year built and any remodel year are right</li><li>Quality and condition ratings look fair</li><li>Homestead is shown if you live there</li></ul>
    <h3>Gather</h3>
@@ -146,7 +150,7 @@ const OH={'franklin-oh':{county:'Franklin County',year:2026,deadline:'March 31, 
   evidence:'The board\'s rules say evidence must be in at least 10 days before your hearing. Documents and photos must be PDF files; CDs, thumb drives, zip files and links to websites are not accepted, so save this packet\'s pages as a PDF (Print, then Save as PDF) rather than sending a link. Black out account, loan and Social Security numbers and dates of birth first. The safest course is to upload everything with your complaint when you file online.',mediation:''},
  'stark-oh':{county:'Stark County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://realestate.starkcountyohio.gov/',filing:'https://starkcountyohio.gov/government/offices/auditor/relief_and_appeals/board_of_revision_property_value_complaint.php',
-  how:'The Stark County board takes complaints from January 1 to March 31, 2027. You can file online through the county\'s Smartfile, or bring or mail a printed form to 110 Central Plaza South, Suite 220, Canton, OH 44702. It must be in the office by 4:30 PM on the deadline or postmarked by then. If you file on paper, check the board\'s page for whether the form must be notarized.',
+  how:'The Stark County board takes complaints from January 1 to March 31, 2027. You can file online through the county\'s Smartfile, or bring or mail a printed form to 110 Central Plaza South, Suite 220, Canton, OH 44702. It must be in the office by 4:30 PM on the deadline or postmarked by then. If you file on paper, the state\'s printed form has a notary block: unless the board tells you otherwise, sign it in front of a notary.',
   evidence:'Send your evidence with your complaint if you can. The board lists recent arm\'s-length sales, a recent appraisal, a Realtor\'s market analysis and comparable sales with adjustments as evidence it looks at. Your hearing notice, sent at least ten days ahead, gives any later cut-off.',mediation:''},
  'union-oh':{county:'Union County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://beacon.schneidercorp.com/Application.aspx?App=UnionCountyOH&PageType=Search',filing:'https://www.unioncountyohio.gov/board-of-revision-bor',
@@ -159,37 +163,37 @@ const OH={'franklin-oh':{county:'Franklin County',year:2026,deadline:'March 31, 
   carry:'Lorain County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
  'clark-oh':{county:'Clark County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://clarkcountyauditor.org/',filing:'https://clarkcountyauditor.org/Posts',
-  how:'The Clark County board takes complaints from January 1 to March 31, 2027. Bring the printed form to the Auditor\'s Office, 31 N. Limestone Street (A.B. Graham Building), Springfield, or mail it; the postmark date counts. Fill in every line: the board can dismiss a form that is incomplete. Check the form\'s own instructions for whether it must be notarized.',
+  how:'The Clark County board takes complaints from January 1 to March 31, 2027. Bring the printed form to the Auditor\'s Office, 31 N. Limestone Street (A.B. Graham Building), Springfield, or mail it; the postmark date counts. Fill in every line: the board can dismiss a form that is incomplete. The state\'s printed form has a notary block: unless the board tells you otherwise, sign it in front of a notary.',
   evidence:'Send your evidence with your complaint. The county says evidence must be specific to your property, and that if you rely on an appraisal the appraiser should be able to testify. You get at least 20 days\' notice of your hearing.',mediation:'',
   carry:'Clark County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
  'erie-oh':{county:'Erie County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://auditor.eriecounty.oh.gov/Search',filing:'https://auditor.eriecounty.oh.gov/board-of-revision',
-  how:'The Erie County board takes complaints after January 1; the form must be in the Auditor\'s office, 247 Columbus Ave., Room 210, Sandusky, OH 44870, by 4:00 PM on March 31, 2027, or carry a U.S. Postal Service postmark by that date. Check the form\'s own instructions for whether it must be notarized.',
+  how:'The Erie County board takes complaints after January 1; the form must be in the Auditor\'s office, 247 Columbus Ave., Room 210, Sandusky, OH 44870, by 4:00 PM on March 31, 2027, or carry a U.S. Postal Service postmark by that date. The state\'s printed form has a notary block: unless the board tells you otherwise, sign it in front of a notary.',
   evidence:'The board must have all your evidence at least 5 business days before your hearing. It does not accept listings, broker or Realtor opinions of value, one-page appraisals or appraisals made for a loan, and it does not count foreclosure, sheriff, auction, bank-owned or family sales. Check each sale in Exhibit 1 against that list before you use it.',mediation:'',
   carry:'Erie County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
  'muskingum-oh':{county:'Muskingum County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://www.muskingumcountyauditor.org/Search',filing:'https://www.muskingumcountyauditor.org/real-estate-board-of-revision',
-  how:'The Muskingum County board takes complaints from January 1 to March 31, 2027. File the form with the County Auditor, 401 Main Street (County Courthouse), Zanesville. Check the form\'s own instructions for whether it must be notarized, and call the office at (740) 455-7109 if you want to file another way.',
+  how:'The Muskingum County board takes complaints from January 1 to March 31, 2027. File the form with the County Auditor, 401 Main Street (County Courthouse), Zanesville. The state\'s printed form has a notary block: unless the board tells you otherwise, sign it in front of a notary. Call the office at (740) 455-7109 if you want to file another way.',
   evidence:'Send your evidence with your complaint if you can. The board says it can consider sales of similar properties, independent appraisals and repair estimates, and that it does not consider how much your taxes rose or the difference between your value and a neighbor\'s. You get at least ten days\' notice of your hearing.',mediation:'',
   carry:'Muskingum County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
  'ottawa-oh':{county:'Ottawa County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://auditor.co.ottawa.oh.us/Search',filing:'https://auditor.co.ottawa.oh.us/board-of-revision',
-  how:'The Ottawa County board takes complaints from January 1 to March 31, 2027. File the form with the County Auditor, 315 Madison Street, Room 202, Port Clinton, OH 43452. Check the form\'s own instructions for whether it must be notarized, and call (419) 734-6740 if you want to file another way.',
+  how:'The Ottawa County board takes complaints from January 1 to March 31, 2027. File the form with the County Auditor, 315 Madison Street, Room 202, Port Clinton, OH 43452. The state\'s printed form has a notary block: unless the board tells you otherwise, sign it in front of a notary. Call (419) 734-6740 if you want to file another way.',
   evidence:'The county asks for evidence that supports the value you put on the form, such as photos or an appraisal, when you file. At the hearing you may present recent appraisals or sales of similar properties.',mediation:'',
   carry:'Ottawa County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
  'carroll-oh':{county:'Carroll County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://www.carrollcountyauditor.us/Search',filing:'https://www.carrollcountyauditor.us/board-of-revision-board-of-revision-process-forms',
-  how:'The Carroll County board takes complaints from January 1 to March 31, 2027. Bring or mail the printed form to the Auditor\'s Office, 119 South Lisbon Street, Suite 203, Carrollton, OH 44615. It must be in the office by 4:00 PM on the deadline or postmarked by then. Check the form\'s own instructions for whether it must be notarized.',
+  how:'The Carroll County board takes complaints from January 1 to March 31, 2027. Bring or mail the printed form to the Auditor\'s Office, 119 South Lisbon Street, Suite 203, Carrollton, OH 44615. It must be in the office by 4:00 PM on the deadline or postmarked by then. The state\'s printed form has a notary block: unless the board tells you otherwise, sign it in front of a notary.',
   evidence:'Send your evidence with your complaint. The board says it weighs a recent open-market sale of the home itself most heavily (within 24 months, with no changes since), then an appraisal as of January 1 of the tax year, and that it also considers recent nearby sales, photos of damage and repair estimates. It does not consider your taxes, hardship, or how your value changed compared with others. You get at least 10 days\' notice of your hearing.',mediation:'',
   carry:'Carroll County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
  'logan-oh':{county:'Logan County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://realestate.logancountyohio.gov/',filing:'https://www.logancountyohio.gov/board-of-revision.html',
-  how:'The Logan County board takes complaints from January 1 to March 31, 2027. File the printed form with the County Auditor in Bellefontaine; call 937-599-7209 for where to send it and whether it must be notarized.',
+  how:'The Logan County board takes complaints from January 1 to March 31, 2027. File the printed form with the County Auditor in Bellefontaine; call 937-599-7209 for where to send it. The state\'s printed form has a notary block: unless the board tells you otherwise, sign it in front of a notary.',
   evidence:'Send your evidence with your complaint if you can. The county says owners may present recent appraisals or sales of similar properties at the hearing.',mediation:'',
   carry:'Logan County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'},
  'medina-oh':{county:'Medina County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://www.medinacountyauditor.org/',filing:'https://www.medinacountyauditor.org/board-of-revision.htm',
-  how:'The Medina County board takes complaints from January 1, and the form must reach the Auditor\'s office no later than March 31, 2027. The board\'s page links the form; call or email the Auditor\'s office for where to send it and whether it must be notarized.',
+  how:'The Medina County board takes complaints from January 1, and the form must reach the Auditor\'s office no later than March 31, 2027. The board\'s page links the form; call or email the Auditor\'s office for where to send it. The state\'s printed form has a notary block: unless the board tells you otherwise, sign it in front of a notary.',
   evidence:'Send your evidence with your complaint if you can. The county says the board uses recent sale values of properties in your area and will consider what is unique about your property, and that it does not deal with the appraised value of a neighbor\'s property.',mediation:'',
   carry:'Medina County did not reset home values for 2026, so the value in this packet is the one the county set earlier and still uses. Confirm it on the auditor\'s site before you file.'}};
 const OH_DISCLAIMER='Fair Assessment Check gives you public county numbers and general self-help information so you can ask for a review yourself. It is not an appraisal, not an opinion of what your home is worth, and not legal advice. We do not file, appear or speak for you, and we are not affiliated with any county, city or government office. Deadlines and rules can change; check the Board of Revision\'s instructions and the form itself. For advice about your situation, talk to an Ohio attorney or a licensed appraiser.';
@@ -210,7 +214,11 @@ function renderOH(you,r,shown,c,cityName,built){
   const sold=r.sold.slice().sort((a,b)=>(b.sale||'').localeCompare(a.sale||''));
   const salesAt=r.saleMid?Math.round(r.saleMid*you.sqft):0;
   const supports=salesAt>0&&salesAt<you.emv,own=ownSaleGap(you)>0;
-  const ownLine=own?`The auditor's records show this property sold on ${esc(you.sale)} for ${money(you.price)}${yr.match?`, which is ${money(you.emv-you.price)} below the auditor's value`:''}.`:'';
+  /* Own purchase lower, but the nearby sales point higher: say so, so the owner leads with the purchase alone. */
+  const salesHigher=own&&salesAt>=you.emv;
+  const oddNote=sold.some(odd)?(()=>{const keep=sold.filter(h=>!odd(h)),m=keep.length>=3?FAC.median(keep.map(h=>h.price/h.sqft)):0;
+    return `<p><b>‡ Check these sales first.</b> Their price is far from that home's own auditor's value, which often means a sale that was not on the open market (between relatives, a foreclosure, an auction, or a home bought to tear down or after a full renovation). Look them up before you use them.${m?` Without them, the median of the other ${keep.length} sales is ${money(m)} per sq ft, or ${money(m*you.sqft)} for your home's size.`:''}</p>`})():'';
+  const ownLine=own?`The auditor's records show this property sold on ${day(you.sale)} for ${money(you.price)}${yr.match?`, which is ${money(you.emv-you.price)} below the auditor's value`:''}.`:'';
   const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years${r.saleMid?`, for a median of ${money(r.saleMid)} per finished square foot`:''} (Exhibit 1).${yr.match?` The auditor's value of my home is ${money(r.yp)} per finished square foot.`:''}`:'';
   const facts=`<p data-if="facts">${f('facts')}</p>`;
   const tick='<span style="display:inline-block;width:.9em;height:.9em;border:1.5px solid #475569;margin-right:.5em;vertical-align:-.1em"></span>';
@@ -228,12 +236,13 @@ function renderOH(you,r,shown,c,cityName,built){
    <div><b>${below} of ${n}</b><span>Similar homes the auditor values lower per sq ft</span></div></div>
    <p><b>What counts in Ohio.</b> The Board of Revision decides what your home would have sold for on January 1, ${Y}. It gives the most weight to a recent arm's-length sale of your own home and to a professional appraisal as of that date. Recent sales of similar homes can support your case. Boards generally do not accept the auditor's values of other homes as evidence, so this packet leads with sales and treats the comparison of auditor's values as background.</p>
    ${own?`<p><b>Your own purchase may be your best evidence.</b> ${ownLine} If that was your purchase in an open-market sale, the board gives it the most weight. You will need the closing statement, purchase contract and deed. A sale between relatives, a foreclosure or an auction usually does not count.</p>`:''}
+   ${salesHigher?`<p><b>Caution: the nearby sales point higher.</b> At their median rate this home's size comes to ${money(salesAt)}, above the auditor's ${data}. Base your complaint on your own purchase. The board looks at sales too, and it can raise a value as well as lower it, so think about why those homes sold for more (size, updates, lot, a later date) before you file.</p>`:''}
    ${!own&&salesAt>=you.emv?`<p><b>Caution: the recent sales in our data do not point to a lower value.</b> At their median rate this home's size comes to ${money(salesAt)}, which is not below the auditor's ${data}. The board can raise a value as well as lower it. Unless you have stronger evidence of your own, such as a recent purchase, an appraisal or serious condition problems, think carefully before you file.</p>`:sold.length<3?`<p><b>Few recent sales were found near this home.</b> Without your own recent purchase, an appraisal or clear evidence of your home's condition, a complaint is hard to prove. Read Part 1 before you decide to file.</p>`:''}
    ${yr.match?`<p><b>Check the value against your records.</b> The value above is the auditor's ${yr.say}, from public data updated ${esc(built)}. If the auditor's website or your tax bill shows a different ${Y} value, use that number.</p>`
    :`<p><b>Copy your tax year ${Y} value from the auditor's site.</b> The value in our data is ${yr.vy?`the ${yr.say}`:`from public data updated ${esc(built)}, and the county did not say which year it is for`}. Your complaint is about the tax year ${Y} value, so the worksheet and statement leave a space for that figure.</p>`}
    <h3>What is in this packet</h3>
-   <ol><li>Your steps and dates</li>${sold.length?'<li>Exhibit 1: recent sales of similar homes near you</li>':''}<li>Background: the auditor's values for similar homes near you</li><li>A worksheet for the Board of Revision complaint form (DTE 1)</li><li>Your written statement for the board</li><li>A letter asking the auditor to correct your home's record, if it is wrong</li><li>Checklists: what to check, gather and say</li></ol>
-   <p class="foot">${OH_DISCLAIMER}</p>`;
+   <ul><li>Your steps and dates</li>${sold.length?'<li>Exhibit 1: recent sales of similar homes near you</li>':''}<li>Background: the auditor's values for similar homes near you</li><li>A worksheet for the Board of Revision complaint form (DTE 1)</li><li>Your written statement for the board</li><li>A letter asking the auditor to correct your home's record, if it is wrong</li><li>Checklists: what to check, gather and say</li></ul>
+   ${CONTACT}<p class="foot">${OH_DISCLAIMER}</p>`;
 
   $('steps').innerHTML=`<p class="kick">Part 1</p><h2>Your steps and dates</h2>
    <p>In Ohio you ask the county Board of Revision to change your home's value by filing a complaint on form DTE 1. There is no filing fee. The owner of the home, or the owner's spouse, can file and speak at the hearing without a lawyer. If the home is owned by a company or a trust, talk to an Ohio attorney before filing, because a complaint filed by the wrong person can be dismissed.</p>
@@ -250,7 +259,7 @@ function renderOH(you,r,shown,c,cityName,built){
    <ul>
    <li>The board can lower the value, leave it or raise it.</li>
    <li>You can generally file only one complaint on a home in each three-year period between county-wide updates, unless something changes, such as a sale, damage or a big improvement. Make this one count.</li>
-   <li>If you ask for a reduction of $50,000 or more in market value ($17,500 in taxable value), your school district is told and may file its own complaint to defend the auditor's value. It then takes part in your hearing.</li>
+   <li>If you ask for a reduction of $50,000 or more in market value ($17,500 in taxable value), your school board may file a counter-complaint to defend the auditor's value, and then takes part in your hearing.</li>
    <li>The complaint is about your home's value, not the tax amount. A lower value does not always lower the bill by the same share.</li>
    <li>Keep paying your property taxes on time while the complaint is open. If the value is lowered, the difference comes back as a refund or credit.</li>
    <li>You sign the form under penalty of perjury. Answer every question yourself and truthfully.</li>
@@ -261,21 +270,22 @@ function renderOH(you,r,shown,c,cityName,built){
   $('exhibit').innerHTML=`${sold.length?`<p class="kick">Exhibit 1</p><h2>Recent sales of similar homes near ${esc(title(you.addr))}</h2>
    <p class="small">Source: ${esc(county)} Auditor public parcel data, updated ${esc(built)}. Sales recorded in the last 24 months of homes of the same property type, close in finished size and year built, ${where}.</p>
    <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Sale date</th><th class="n">Sale price</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">Price per sq ft</th><th class="n">Distance</th></tr></thead><tbody>
-   ${sold.map(h=>`<tr><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}</td><td class="n">${esc(h.sale)}</td><td class="n">${money(h.price)}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.price/h.sqft)}</td><td class="n">${dist(h)}</td></tr>`).join('')}
+   ${sold.map(h=>`<tr><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}</td><td class="n">${day(h.sale)}</td><td class="n">${money(h.price)}${odd(h)?' ‡':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.price/h.sqft)}</td><td class="n">${dist(h)}</td></tr>`).join('')}
    </tbody></table></div>
    <ul>
    ${r.saleMid?`<li>Median sale price per finished sq ft of these ${sold.length} sales: <b>${money(r.saleMid)}</b>.</li>
    <li>The subject, ${you.sqft.toLocaleString()} finished sq ft, is valued by the auditor at ${data}${yr.vy?`, the ${yr.say},`:''} or <b>${money(r.yp)}</b> per sq ft.</li>
    <li>The median sale rate applied to the subject's size: ${money(r.saleMid)} × ${you.sqft.toLocaleString()} = <b>${money(salesAt)}</b>.</li>`:`<li>There are too few sales here for a median. Use them one by one.</li>`}
    </ul>
-   <p><b>Before you rely on a sale, check it.</b> Look each one up on the auditor's site. Cross out any that was not an open-market sale, such as a sale between relatives, a foreclosure or sheriff's sale, or a sale of several parcels together. The board gives more weight to a few close matches you can explain than to a long list. It may give an unadjusted list little weight on its own.</p>
+   ${salesHigher?`<p><b>These sales point higher than the auditor's value.</b> Your own purchase is your evidence. If you include this list, be ready to explain why your home sold for less.</p>`:''}${oddNote}
+   <p>The board values your home as of January 1, ${Y}: sales closest to that date say the most. <b>Before you rely on a sale, check it.</b> Look each one up on the auditor's site. Cross out any that was not an open-market sale, such as a sale between relatives, a foreclosure or sheriff's sale, or a sale of several parcels together. The board gives more weight to a few close matches you can explain than to a long list. It may give an unadjusted list little weight on its own.</p>
    <p class="foot">${OH_SALES_NOTE}</p><hr>`:''}
    <p class="kick">Background</p><h2>Auditor's values of similar homes near ${esc(title(you.addr))}</h2>
    <p><b>Not evidence of value in Ohio.</b> Boards of Revision generally do not accept the auditor's values of other homes as proof of your home's market value. Use this list to decide whether a complaint is worth your time and to spot errors in your home's record. Do not make it your main argument.</p>
    <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}Source: ${esc(county)} Auditor public parcel data, updated ${esc(built)}. Similar means the same property type, close in finished size and year built, ${where}. Values are the auditor's appraised value for tax year ${Y}.</p>
    ${strip(r)}
    <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">Auditor's value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody>
-   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?esc(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
+   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?day(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
    </tbody></table></div>
    <ul>
    <li>Median auditor's value per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
@@ -291,24 +301,24 @@ function renderOH(you,r,shown,c,cityName,built){
    <tr><th>Line 6: parcel and address</th><td>Parcel ${esc(you.pin)} · ${addr}</td></tr>
    <tr><th>Line 7: principal use</th><td>Describe your home in your own words, for example a single-family home you live in.</td></tr>
    <tr><th>Line 8: values</th><td><b>Column A</b>, your opinion of full market value: ${f('ask','Value you choose')}. You choose this number, and the board expects you to prove it.<br><b>Column B</b>, current full market value: ${yr.match?`${emv} in our data, the ${yr.say}. Copy the exact figure from the auditor's site.`:`${emv}, the tax year ${Y} figure from the auditor's site.`}<br><b>Column C</b>, the change you ask for: Column A minus Column B.</td></tr>
-   <tr><th>Line 9: your reasons</th><td>Write the reasons that are true for your home. Lead with your strongest evidence: your own recent purchase, an appraisal, recent sales of similar homes${sold.length?' (Exhibit 1)':''}, or the home's condition. ${ownLine||saleLine?'Facts you may want to use, if they are right: '+ownLine+' '+saleLine:'The recent sales in our data do not by themselves support a lower value, so rely on your own evidence.'}</td></tr>
+   <tr><th>Line 9: your reasons</th><td>Write the reasons that are true for your home. Lead with your strongest evidence: your own recent purchase, an appraisal, recent sales of similar homes${sold.length&&!salesHigher?' (Exhibit 1)':''}, or the home's condition. ${salesHigher?'The nearby sales in Exhibit 1 point higher, so lead with your purchase. ':''}${ownLine||saleLine?'Facts you may want to use, if they are right: '+ownLine+' '+saleLine:'The recent sales in our data do not by themselves support a lower value, so rely on your own evidence.'}</td></tr>
    <tr><th>Lines 10 and 11: sale or listing</th><td>Whether the home was sold, or listed for sale, in the last three years. If it sold, the form asks for the date and price and for the purchase papers.</td></tr>
    <tr><th>Line 12: improvements</th><td>Any improvements finished in the last three years, with date and cost.</td></tr>
    <tr><th>Line 13: appraiser</th><td>Whether you plan to present an appraiser's report or testimony.</td></tr>
    <tr><th>Line 14: earlier complaints</th><td>Only if you already filed a complaint on this home since the last county-wide update. The form lists the reasons that allow a second one.</td></tr>
    </tbody></table>
-   <p class="small">Line 15 is for local governments, not homeowners. Sign and date the form as it asks. You are declaring under penalty of perjury that it is true. ${known?'':'Some counties require a printed form to be notarized; follow the form\'s instructions.'}</p>`;
+   <p class="small">Line 15 is for local governments, not homeowners. Sign and date the form as it asks. You are declaring under penalty of perjury that it is true. ${known?'':'The state\'s printed form has a notary block; unless your board says otherwise, sign it in front of a notary.'}</p>`;
 
   $('letterB').innerHTML=`<p>${today}</p><p>${esc(county)} Board of Revision</p>
    <p><b>Re: Tax year ${Y} value · statement of the owner</b><br>Property: ${addr}<br>Parcel ID: ${esc(you.pin)}</p>
    <p>To the Board,</p>
    <p>I own the property above. I filed a complaint (form DTE 1)<span data-if="meeting"> on ${f('meeting')}</span> about its tax year ${Y} value of ${emv}. My opinion of its market value as of January 1, ${Y} is ${f('ask','Value you choose')}.</p>
    <p>I rely on the evidence marked below, which is enclosed:</p>
-   <p>${tick}My purchase of the property on <span class="blank" style="min-width:7em">&nbsp;</span> for <span class="blank" style="min-width:7em">&nbsp;</span> (closing statement, purchase contract and deed)<br>
+   <p>${tick}My purchase of the property on ${own?day(you.sale):'<span class="blank" style="min-width:7em">&nbsp;</span>'} for ${own?money(you.price):'<span class="blank" style="min-width:7em">&nbsp;</span>'}, an open-market sale between unrelated parties (closing statement, purchase contract and deed)<br>
    ${tick}An appraisal dated <span class="blank" style="min-width:7em">&nbsp;</span> giving the value as of January 1, ${Y}<br>
-   ${sold.length?`${tick}Recent sales of similar homes (Exhibit 1)<br>`:''}${tick}Dated photos and repair estimates showing the property's condition<br>
+   ${sold.length&&!salesHigher?`${tick}Recent sales of similar homes (Exhibit 1)<br>`:''}${tick}Dated photos and repair estimates showing the property's condition<br>
    ${tick}Other: <span class="blank" style="min-width:14em">&nbsp;</span></p>
-   ${saleLine?`<p>${saleLine}</p>`:''}${facts}
+   ${ownLine?`<p>${ownLine}</p>`:''}${saleLine?`<p>${saleLine}</p>`:''}${facts}
    <p>The auditor's staff are welcome to view the property.</p>
    ${sign}
    <hr>
@@ -320,13 +330,13 @@ function renderOH(you,r,shown,c,cityName,built){
    <p>Please correct the record and let me know whether it changes the value. I am glad to let you look inside.</p>
    ${sign}`;
 
-  $('lists').innerHTML=`<p class="kick">Part 4</p><h2>Checklists</h2>
+  $('lists').innerHTML=`<p class="kick">Part 3</p><h2>Checklists</h2>
    <h3>Check your property record first</h3>
    <ul class="box"><li>Finished square feet above ground match your home</li><li>Bedrooms, bathrooms, garage and basement finish are right</li><li>Year built and condition look fair</li><li>Owner-occupancy credit is shown if you live there</li></ul>
    <h3>Gather</h3>
    <ul class="box"><li>Your filed DTE 1 complaint and the board's notices</li><li>If you bought the home recently: closing statement, purchase contract and deed</li><li>Any appraisal, as the full report, ideally giving the value as of January 1, ${Y}</li>${sold.length?'<li>Exhibit 1, with the sales you checked and kept</li>':''}<li>Dated photos of problems a drive-by misses, and written contractor estimates for the repairs</li><li>Your signed statement, with copies of everything for the board</li></ul>
    <h3>What to say in three minutes</h3>
-   <ol><li>“I own ${esc(title(you.addr))}. The auditor's ${Y} value is ${emv}. I believe its market value on January 1, ${Y} was ${f('ask','Value you choose')}.”</li><li>Your strongest evidence first: your purchase, your appraisal${sold.length?', or the recent sales in Exhibit 1 and why those homes are like yours':''}.</li><li>One or two facts about your home's condition, with photos or estimates.</li><li>Answer questions plainly. If you do not know, say so.</li><li>Write down anything the board or the auditor's staff says about value.</li></ol>
+   <ol><li>“I own ${esc(title(you.addr))}. The auditor's ${Y} value is ${emv}. I believe its market value on January 1, ${Y} was ${f('ask','Value you choose')}.”</li><li>Your strongest evidence first: your purchase, your appraisal${sold.length&&!salesHigher?', or the recent sales in Exhibit 1 and why those homes are like yours':''}.</li><li>One or two facts about your home's condition, with photos or estimates.</li><li>Answer questions plainly. If you do not know, say so.</li><li>Write down anything the board or the auditor's staff says about value.</li></ol>
    <h3>When to get more help</h3><p>An Ohio attorney can advise or represent you, and a licensed appraiser can give an opinion of your home's value. An appraisal is often the strongest evidence at the board. Consider one if the difference is large, the home is unusual, the home is owned by a company or trust, or the school district joins your case.</p>
    <p class="foot">${OH_DISCLAIMER}</p>`;
   bind();
@@ -353,7 +363,10 @@ function renderMA(you,r,shown,c,cityName,built){
   const sign=`<p class="sig">Sincerely,</p><p><br>${f('name','Your name')}<br>${f('contact','Phone or email')}</p>`;
   const sold=r.sold.slice().sort((a,b)=>(b.sale||'').localeCompare(a.sale||''));
   const salesAt=r.saleMid?Math.round(r.saleMid*you.sqft):0,supports=salesAt>0&&salesAt<you.emv,own=ownSaleGap(you)>0;
-  const ownLine=own?`The assessors' records show this property sold on ${esc(you.sale)} for ${money(you.price)}${match?`, which is ${money(you.emv-you.price)} below the assessed value`:''}.`:'';
+  const salesHigher=salesAt>=you.emv&&(own||r.gap>0);
+  const oddNote=sold.some(odd)?(()=>{const keep=sold.filter(h=>!odd(h)),m=keep.length>=3?FAC.median(keep.map(h=>h.price/h.sqft)):0;
+    return `<p><b>‡ Check these sales first.</b> Their price is far from that home's own assessed value, which often means a sale that was not on the open market (between relatives, a foreclosure, an auction, or a home bought to tear down or after a full renovation).${m?` Without them, the median of the other ${keep.length} sales is ${money(m)} per sq ft, or ${money(m*you.sqft)} for your home's size.`:''}</p>`})():'';
+  const ownLine=own?`The assessors' records show this property sold on ${day(you.sale)} for ${money(you.price)}${match?`, which is ${money(you.emv-you.price)} below the assessed value`:''}.`:'';
   const compLine=`Per square foot of living area, my home is assessed higher than ${below} of the ${n} similar homes ${r.located?'nearest to it':'in '+esc(town)}, using the assessors' own ${vy?'fiscal '+(vy+1)+' ':''}values (Exhibit ${sold.length?2:1}). The median for those homes is ${money(r.mid)} per square foot, against ${money(r.yp)} for mine.`;
   const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years, for a median of ${money(r.saleMid)} per square foot of living area (Exhibit 1).${match?` My home is assessed at ${money(r.yp)} per square foot.`:''}`:'';
   const facts=`<p data-if="facts">${f('facts')}</p>`;
@@ -377,11 +390,12 @@ function renderMA(you,r,shown,c,cityName,built){
    ${r.saleMid?`<div><b>${money(r.saleMid)}</b><span>Median sale price per sq ft, ${sold.length} similar homes sold in 2 years</span></div>`:`<div><b>${below} of ${n}</b><span>Similar homes assessed lower per sq ft</span></div>`}</div>
    <p><b>What counts in Massachusetts.</b> The assessors must value your home at its fair cash value, meaning what it would have sold for, on January 1, ${AY}. You have to show that the assessed value is too high. Recent sales of similar homes, and a recent open-market sale of your own home, are the strongest evidence. Assessments of comparable homes can be offered too. They count for more when you explain how those homes differ from yours.</p>
    ${own?`<p><b>Your own purchase may be your best evidence.</b> ${ownLine} A sale between relatives, a foreclosure or an auction usually does not count.</p>`:''}
+   ${salesHigher?`<p><b>Note: the recent sales point higher.</b> At their median rate this home's size comes to ${money(salesAt)}, above its assessment. Assessors weigh sales most, so lead with ${own?'your own purchase':'the comparison of assessments in Exhibit 2 and anything the record gets wrong'}, and be ready to explain why those homes sold for more.</p>`:''}
    ${!own&&salesAt>=you.emv&&r.gap<=0?`<p><b>Caution: the numbers in our data do not point to a lower value.</b> Neither the recent sales nor the assessments of similar homes sit below this home's assessed value. Unless you have stronger evidence of your own, such as a recent purchase, an appraisal, a mistake in your record or serious condition problems, an application is unlikely to succeed.</p>`:''}
    ${match?`<p><b>Check the value against your bill.</b> The assessed value above is the ${fyTag}, from the State of Massachusetts' parcel file as updated ${esc(built)}. If your fiscal ${FY} tax bill shows a different assessed value, use the bill's number.</p>`
    :`<p><b>Copy your fiscal ${FY} value from your tax bill.</b> The assessed value in our data is ${vy?`the ${fyTag}`:`from the state's file as updated ${esc(built)}, which does not say the year`}. Your application is about the fiscal ${FY} value, so the worksheet and statement leave a space for the figure on your bill. The comparison of assessments uses ${vy?'fiscal '+(vy+1)+' ':''}values for every home, so like is compared with like.</p>`}
    <p><b>In this packet:</b> your steps and dates · ${sold.length?'Exhibit 1, recent sales of similar homes near you · Exhibit 2':'Exhibit 1'}, the assessors' values for similar homes near you · a worksheet for the abatement application (State Tax Form 128) · your written statement, to attach to the form · checklists.</p>
-   <p class="foot">${MA_DISCLAIMER}</p>`;
+   ${CONTACT}<p class="foot">${MA_DISCLAIMER}</p>`;
 
   $('steps').innerHTML=`<p class="kick">Part 1</p><h2>Your steps and dates</h2>
    <p>There is one application, to the ${esc(town)} board of assessors. You do every step yourself.</p>
@@ -400,13 +414,13 @@ function renderMA(you,r,shown,c,cityName,built){
   const sources=`Source: ${esc(town)} assessors' records as published in the State of Massachusetts' parcel file (MassGIS), updated ${esc(built)}.`;
   $('exhibit').innerHTML=(sold.length?`<p class="kick">Exhibit 1</p><h2>Recent sales of similar homes near ${esc(title(you.addr))}</h2>
    <p class="small">${sources} Similar means the same property type, close in living area and year built, ${where}. Each sale is the last sale in the assessors' records, within the last 24 months. Sales closest to January 1, ${AY} say the most about value on that date. The records do not say whether a sale was on the open market; check any sale you rely on.</p>
-   ${table(sold,[['Sale date',h=>esc(h.sale)],['Sale price',h=>money(h.price)],['Price per sq ft',h=>money(h.price/h.sqft)]])}
-   <ul>${r.saleMid?`<li>Median sale price per sq ft of these ${sold.length} homes: <b>${money(r.saleMid)}</b>.</li><li>That rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${money(r.saleMid)} × ${you.sqft.toLocaleString()} = <b>${money(salesAt)}</b>.</li>`:`<li>Fewer than three sales: too few for a median.</li>`}</ul>
+   ${table(sold,[['Sale date',h=>day(h.sale)],['Sale price',h=>money(h.price)+(odd(h)?' ‡':'')],['Price per sq ft',h=>money(h.price/h.sqft)]])}
+   ${oddNote}<ul>${r.saleMid?`<li>Median sale price per sq ft of these ${sold.length} homes: <b>${money(r.saleMid)}</b>.</li><li>That rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${money(r.saleMid)} × ${you.sqft.toLocaleString()} = <b>${money(salesAt)}</b>.</li>`:`<li>Fewer than three sales: too few for a median.</li>`}</ul>
    <p class="foot">${MA_EXHIBIT}</p><div style="break-after:page"></div>`:'')
    +`<p class="kick">Exhibit ${sold.length?2:1}</p><h2>Assessed values of similar homes near ${esc(title(you.addr))}</h2>
    <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}${sources} Similar means the same property type, close in living area and year built, ${where}. Values are assessed values${vy?`, fiscal ${vy+1} (as of January 1, ${vy})`:''}.</p>
    ${strip(r)}
-   ${table([you,...shown],[['Assessed value',h=>money(h.emv)],['Value per sq ft',h=>money(h.emv/h.sqft)],['Last sale',h=>h.price?esc(h.sale)+' · '+money(h.price):'none on record']])}
+   ${table([you,...shown],[['Assessed value',h=>money(h.emv)],['Value per sq ft',h=>money(h.emv/h.sqft)],['Last sale',h=>h.price?day(h.sale)+' · '+money(h.price):'none on record']])}
    <ul>
    <li>Median assessed value per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
    <li>The subject is assessed higher per sq ft than <b>${below} of ${n}</b> of them.</li>
@@ -415,7 +429,7 @@ function renderMA(you,r,shown,c,cityName,built){
    <p class="foot">${MA_EXHIBIT}</p>`;
 
   $('letterA').className='page';
-  $('letterA').innerHTML=`<p class="kick">Part 3</p><h2>Worksheet for State Tax Form 128</h2>
+  $('letterA').innerHTML=`<p class="kick">Part 2</p><h2>Worksheet for State Tax Form 128</h2>
    <p>The official form is the "Application for Abatement of Real Property Tax". Get it from the ${esc(town)} assessors and fill it in yourself. This worksheet shows where the facts in this packet go. It is not the form and cannot be filed.</p>
    <div class="scroll"><table><thead><tr><th>On the form</th><th>What goes there</th></tr></thead><tbody>
    <tr><td>Fiscal year · city or town</td><td>${FY} · ${esc(town)}</td></tr>
@@ -445,7 +459,7 @@ function renderMA(you,r,shown,c,cityName,built){
    <p>In my opinion the fair cash value of the property on January 1, ${AY} was ${f('ask','Your opinion of value')}. The assessors are welcome to inspect the property.</p>
    ${sign}<p class="small">Enclosed: ${sold.length?'Exhibit 1 (recent sales of similar homes), Exhibit 2':'Exhibit 1'} (assessed values of similar homes)</p>`;
 
-  $('lists').innerHTML=`<p class="kick">Part 4</p><h2>Checklists</h2>
+  $('lists').innerHTML=`<p class="kick">Part 3</p><h2>Checklists</h2>
    <h3>Check your property record card first</h3>
    <ul class="box"><li>Living area matches your home</li><li>Bedrooms, bathrooms, garage and fireplaces are right</li><li>Year built and any remodel year are right</li><li>Grade and condition ratings look fair</li></ul>
    <h3>Gather</h3>
