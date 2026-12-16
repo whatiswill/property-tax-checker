@@ -328,6 +328,7 @@ tr.you td,.stack tr.you{background:var(--teal-soft)}
 .p-list svg{width:20px;height:20px;flex:none;color:var(--teal);margin-top:1px}
 .p-buy{background:var(--tint);border-radius:14px;padding:20px}.p-buy h3{font-size:17px;margin-bottom:12px}
 .p-buy form{display:grid;gap:10px}.p-buy .note{margin:8px 0 0}
+.p-guar{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 .p-small{font-size:12px;color:var(--mute);margin:12px 0 0;line-height:1.5}
 .p-btn{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:10px;background:var(--teal);color:#fff!important;font-weight:600;text-decoration:none}
 .p-btn:hover{background:var(--teal-d)}
@@ -536,7 +537,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
         <p id="buyWhat"></p>
         <ul class="buylist" id="buyList"></ul></div>
         <div class="buyact"><a class="btn" id="buyBtn" href="#">Get my packet</a>
-        <p class="note"><b id="buyDue"></b>30-day refund: email hello@fairassessmentcheck.com. You file it yourself; no reduction promised. Not an appraisal or legal advice. <a id="buySample" href="packet.html?sample=1">See a sample</a></p></div>
+        <p class="note"><b id="buyDue"></b>Money back if your appeal doesn't lower your yearly tax by $39 (<a href="/guarantee">how it works</a>). You file it yourself. Not an appraisal or legal advice. <a id="buySample" href="packet.html?sample=1">See a sample</a></p></div>
       </div>
       <div class="stripbox">
         <h2>Your home among similar homes</h2>
@@ -578,13 +579,14 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
         <li><svg aria-hidden="true"><use href="#tick"/></svg>Printable home comparison</li>
         <li><svg aria-hidden="true"><use href="#tick"/></svg><span id="pLetters">Ready-to-sign letters for your county</span></li>
         <li><svg aria-hidden="true"><use href="#tick"/></svg><span id="pSteps">County steps and deadlines</span></li>
+        <li id="pGuar"><svg aria-hidden="true"><use href="#tick"/></svg><span><a class="p-guar" href="/guarantee">Money back</a> if your tax doesn't drop $39</span></li>
       </ul>
     </div>
     <div class="p-buy">
       <h3 id="pHead">Get a deadline reminder</h3>
       <form data-signup="footer"><input type="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email" inputmode="email"><button type="submit">Remind me</button></form>
       <p class="note" role="status" id="pNote">One email before your county's deadline. No spam.</p>
-      <p class="p-small">We only offer it when your home's records give you a case to make. 30-day refund. You file it yourself. Not an appraisal or legal advice.</p>
+      <p class="p-small">We only offer the packet when your home's records give you a case to make. You file it yourself. Not an appraisal or legal advice.</p>
     </div>
   </div>
 </div></section>
@@ -609,6 +611,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
     <details><summary>If mine is higher, is it a mistake?</summary><p>Not always. A new kitchen, a bigger lot or a view can explain it. It's a reason to ask, not proof.</p></details>
     <details><summary>Could a review raise my value?</summary><p>It can, though it's uncommon. A board can lower, keep or raise a value. Wrong records (size, bedrooms) are the safest fix.</p></details>
     <details><summary>Why didn't I see the packet offer?</summary><p>We only offer it when your home's records give you a case to make, such as recent sales below its value. If they don't, we won't sell you one. The free check is still yours.</p></details>
+    <details><summary>What if my appeal doesn't work?</summary><p>If it doesn't lower your yearly tax by at least $39, send us the decision and we refund the $39. <a href="/guarantee">Terms</a>.</p></details>
     <details><summary>Why isn't my county here?</summary><p>Some counties don't publish home size or age. Tap "My county isn't listed" and we'll email you when it's added.</p></details>
   </div>
 </div></section>
@@ -622,7 +625,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
   <p class="f-links"><a href="/local/">Recent sales by place</a><span aria-hidden="true"> · </span><a href="mailto:hello@fairassessmentcheck.com">Contact</a></p>
   <details class="f-more"><summary>Privacy and data</summary>
     <p>Data: public assessor and parcel records published by counties, towns and states, including MassGIS (Massachusetts) and the State of Connecticut. A higher value than similar homes can have good reasons, such as a new kitchen or a bigger lot.</p>
-    <p>We keep a private record of which homes are checked here, with the result and the rough area the visit came from (city and state), to improve the tool. Never your name or IP address. Reminder emails are sent through MailerLite, which keeps your email and the place you checked; every email has an unsubscribe link. Packet payments go through Stripe; we keep a private record of each purchase (the name, email and billing address you give Stripe, and the home it is for) to deliver the packet and handle refunds. A Google Ads tag may set a cookie to count whether an ad led to a visit or a purchase; the address you check and your email are never sent to Google. Visits are counted with Cloudflare Web Analytics, which uses no cookies. Questions or a request to delete your information: <a href="mailto:hello@fairassessmentcheck.com">hello@fairassessmentcheck.com</a>.</p>
+    <p>We keep a private record of which homes are checked here, with the result and the rough area the visit came from (city and state), to improve the tool. Never your name or IP address. Reminder emails are sent through MailerLite, which keeps your email and the place you checked; every email has an unsubscribe link. Packet payments go through Stripe; we keep a private record of each purchase (the name, email and billing address you give Stripe, and the home it is for) to deliver the packet and handle refunds and guarantee claims. A Google Ads tag may set a cookie to count whether an ad led to a visit or a purchase; the address you check and your email are never sent to Google. Visits are counted with Cloudflare Web Analytics, which uses no cookies. Questions or a request to delete your information: <a href="mailto:hello@fairassessmentcheck.com">hello@fairassessmentcheck.com</a>.</p>
   </details>
 </div></footer>
 
@@ -786,9 +789,9 @@ const REMIND={
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'}};
 function setReminder(state,tag){
   const r=REMIND[state]||REMIND[''];
-  /* No packet can be bought for this home's place (not sold in the state, or not in this county or town yet): the band is only a reminder sign-up, so it lists no packet and no refund. */
+  /* No packet can be bought for this home's place (not sold in the state, or not in this county or town yet): the band is only a reminder sign-up, so it lists no packet and no guarantee. */
   const band=$('remind');band.querySelector('h2').textContent=r.none?'Deadline reminder':'Your appeal packet';band.querySelector('.p-list').hidden=!!r.none;band.querySelector('.p-small').hidden=!!r.none;
-  $('pSteps').textContent=/^(MA|CT)/.test(state)?'Town steps and deadlines':'County steps and deadlines';
+  $('pGuar').hidden=state==='MN';$('pSteps').textContent=/^(MA|CT)/.test(state)?'Town steps and deadlines':'County steps and deadlines';
   $('pTag').textContent=tag||r.tag;$('pPrice').hidden=!r.price;$('pLetters').textContent=r.letters;$('pHead').textContent=r.head;$('pNote').textContent=r.note;
   if(r.teaser){$('teaserTxt').innerHTML=r.teaser;$('teaserBtn').textContent=r.btn}
 }
