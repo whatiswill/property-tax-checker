@@ -1,213 +1,107 @@
 
-===== https://online.co.pierce.wa.us/datamart/improvement.zip
- status 200 application/x-zip-compressed 4027636
- in zip: improvement.txt 40439814
-  columns: 0019121002 | 1 | Residential | 101114 | 0 | 1673 | 0 | 1.0000 | Average | Good | 100 | Single Family Residential |  |  |  | 889 | 1596 | 1596 |  |  | 1732 |  | 768 | 3 | 
-  row: {"0019121002": "0019121003", "1": "1", "Residential": "Residential", "101114": "101114", "0": "0", "1673": "520", "1.0000": "1.0000", "Average": "Extra Poor", "Good": "Low", "100": "100", "Single Family Residential": "Single Family Residential", "": "", "889": "", "1596": "", "1732": "", "768": "", "3": "1"}
-  row: {"0019121002": "0019121006", "1": "1", "Residential": "Residential", "101114": "101114", "0": "0", "1673": "1465", "1.0000": "1.0000", "Average": "Average", "Good": "Good", "100": "100", "Single Family Residential": "Single Family Residential", "": "", "889": "", "1596": "", "1732": "964", "768": "", "3": "1"}
-  row: {"0019121002": "0019121009", "1": "1", "Residential": "Residential", "101114": "101114", "0": "0", "1673": "440", "1.0000": "1.0000", "Average": "Average", "Good": "Average", "100": "100", "Single Family Residential": "Single Family Residential", "": "", "889": "", "1596": "", "1732": "1244", "768": "", "3": "1"}
-  more rows: 363554
+===== https://online.co.pierce.wa.us/datamart/tax_account.zip
+ status 200 application/x-zip-compressed 9155588
+ in zip: tax_account.txt 61309502
+  columns: 0000185005 | REAL | SARP | OP PROP | 0000 | UNKNOWN | 2026 | 005 |  |  |  | 6093245 | 6093245 | 6093245 | 2027 | 005 |  |  |  | 6249452 | 6249452 | 6249452 |  |  |  |  |  | 
+  row: {"0000185005": "0000185324", "REAL": "REAL", "SARP": "SARP", "OP PROP": "OP PROP", "0000": "0000", "UNKNOWN": "(hidden)", "2026": "2026", "005": "324", "": "", "6093245": "843168", "2027": "2027", "6249452": "812719"}
+  row: {"0000185005": "0000190005", "REAL": "REAL", "SARP": "SARP", "OP PROP": "OP PROP", "0000": "", "UNKNOWN": "(hidden)", "2026": "2026", "005": "005", "": "", "6093245": "", "2027": "2027", "6249452": "6264134"}
+  row: {"0000185005": "0000190035", "REAL": "REAL", "SARP": "SARP", "OP PROP": "OP PROP", "0000": "", "UNKNOWN": "(hidden)", "2026": "2026", "005": "035", "": "", "6093245": "", "2027": "2027", "6249452": "69321"}
+  more rows: 354606
 
-===== https://online.co.pierce.wa.us/datamart/improvement_builtas.zip
- status 200 application/x-zip-compressed 4627367
- in zip: improvement_builtas.txt 45952576
-  columns: 0019121002 | 1 | 1 | 1 | 1 Story | 1673 |  | Warm and Cool Air Zone | Frame Siding | Drywall | 1.00 | 9 | 0 | Formed Seam Metal | 3 | 2.50 | 1 |  |  | 1995 | 2007 | 2007 | 19 | 0 | 0 | 
-  row: {"0019121002": "0019121003", "1": "1", "1 Story": "Cabin", "1673": "520", "": "", "Warm and Cool Air Zone": "No Heat", "Frame Siding": "Pine Unfinished Cabin", "Drywall": "Paneling", "1.00": "1.00", "9": "8", "0": "0", "Formed Seam Metal": "Composition Shingle", "3": "0", "2.50": ".00", "1995": "1987", "2007": "1987", "19": "39"}
-  row: {"0019121002": "0019121006", "1": "1", "1 Story": "1 Story", "1673": "1465", "": "", "Warm and Cool Air Zone": "Forced Air", "Frame Siding": "Frame Siding", "Drywall": "Drywall", "1.00": "1.00", "9": "8", "0": "0", "Formed Seam Metal": "Formed Seam Metal", "3": "1", "2.50": "1.25", "1995": "1998", "2007": "2010", "19": "16"}
-  row: {"0019121002": "0019121009", "1": "1", "1 Story": "Cabin", "1673": "440", "": "", "Warm and Cool Air Zone": "No Heat", "Frame Siding": "Pine Finished Cabin", "Drywall": "Paneling", "1.00": ".00", "9": "8", "0": "0", "Formed Seam Metal": "Preformed Metal", "3": "0", "2.50": ".00", "1995": "1980", "2007": "2000", "19": "26"}
-  more rows: 366379
-
-===== https://online.co.pierce.wa.us/datamart/appraisal_account.zip
- status 200 application/x-zip-compressed 6379946
- in zip: appraisal_account.txt 63312187
-  columns: 0019012000 | Residential | DEVILS HEAD | PI1 | 101106 | 0 |  | 1.478100 | 1.4781 | 64386.000000 | 64386.0000 | 200.0000 | 200 | 90 |  | 09/09/2025 | WF Salt |  | POWER NO - COMMENT | SEWER/SEPTIC NO | WATER NO | STREET NO ROAD | 47.16958 | -122.75843
-  row: {"0019012000": "0019014000", "Residential": "Residential", "DEVILS HEAD": "", "PI1": "PI1", "101106": "101114", "0": "0", "": "", "1.478100": "1.778300", "1.4781": "1.7783", "64386.000000": "77464.000000", "64386.0000": "77464.0000", "200.0000": "200.0000", "200": "200", "90": "100", "09/09/2025": "05/06/2026", "WF Salt": "WF Salt", "POWER NO - COMMENT": "POWER NO - COMMENT", "SEWER/SEPTIC NO": "SEWER/SEPTIC NO", "WATER NO": "WATER NO", "STREET NO ROAD": "STREET NO ROAD", "47.16958": "47.15576", "-122.75843": "-122.73846"}
-  row: {"0019012000": "0019021000", "Residential": "Residential", "DEVILS HEAD": "DEVILS HEAD", "PI1": "PI1", "101106": "101106", "0": "0", "": "", "1.478100": "72.660000", "1.4781": "72.6600", "64386.000000": "3165069.600000", "64386.0000": "3165069.6000", "200.0000": "3470.0000", "200": "3470", "90": "590", "09/09/2025": "09/09/2025", "WF Salt": "WF Salt", "POWER NO - COMMENT": "POWER NO - COMMENT", "SEWER/SEPTIC NO": "SEWER/SEPTIC NO", "WATER NO": "WATER NO", "STREET NO ROAD": "STREET NO ROAD", "47.16958": "47.16873", "-122.75843": "-122.76620"}
-  row: {"0019012000": "0019121002", "Residential": "Residential", "DEVILS HEAD": "", "PI1": "PI1", "101106": "101114", "0": "1", "": "", "1.478100": "3.170000", "1.4781": "3.1700", "64386.000000": "138085.200000", "64386.0000": "138085.2000", "200.0000": "275.0000", "200": "275", "90": "490", "09/09/2025": "04/29/2026", "WF Salt": "WF Salt", "POWER NO - COMMENT": "POWER INSTALLED", "SEWER/SEPTIC NO": "SEWER/SEPTIC INSTALLED", "WATER NO": "WATER INSTALLED", "STREET NO ROAD": "STREET UNPAVED", "47.16958": "47.15021", "-122.75843": "-122.73903"}
-  more rows: 343097
-
-===== https://online.co.pierce.wa.us/datamart/sale.zip
- status 200 application/x-zip-compressed 20907965
- in zip: sale.txt 89517705
-  columns: %016403 | 1 | 5555514269 | 06/29/2004 | 5000.00 | Mobile Home Title Transfer | RANCHO VILLA MHC LLC | FREDERICK DORAINE C | 0 | 0 |  | 1 | Mobile Home
-  row: {"%016403": "%108945", "1": "1", "5555514269": "5000038220", "06/29/2004": "05/17/2004", "5000.00": "6000.00", "Mobile Home Title Transfer": "Mobile Home Title Transfer", "RANCHO VILLA MHC LLC": "LANGLEY MARILYN D", "FREDERICK DORAINE C": "GARNER SHARON K", "0": "0", "": "", "Mobile Home": "Mobile Home"}
-  row: {"%016403": "%49505", "1": "1", "5555514269": "5555514356", "06/29/2004": "07/08/2004", "5000.00": "25000.00", "Mobile Home Title Transfer": "Mobile Home Title Transfer", "RANCHO VILLA MHC LLC": "KARWAN MHC LLC", "FREDERICK DORAINE C": "SAUGET MITCHELL L & JIMEEN", "0": "0", "": "", "Mobile Home": "Mobile Home"}
-  row: {"%016403": "0000001", "1": "1", "5555514269": "2505000040", "06/29/2004": "03/01/2001", "5000.00": "424500.00", "Mobile Home Title Transfer": "Unknown", "RANCHO VILLA MHC LLC": "CONVERSION RECORD", "FREDERICK DORAINE C": "CONVERSION RECORD", "0": "1", "": "", "Mobile Home": "Residential"}
-  more rows: 649589
-
-===== https://online.co.pierce.wa.us/cfapps/atr/datamart/metadata/improvement_builtas.pdf
- status 200 application/pdf 35038
+===== https://online.co.pierce.wa.us/cfapps/atr/datamart/metadata/tax_account.pdf
+ status 200 application/pdf 32627
 Field names in bold represent the primary key(s)
 Field Name Type Size Description
 Parcel Number Text 10 Unique 10 digit number assigned to each property.
-Building ID Text 5 Unique identifier for each improvement record on a parcel.  Note, not all 
-improvements are on a separate record and may not always be in sequence.
-Built-As Number Integer Unique number that identifies each Built-As on an improvement.  This is a 
-sequential number assigned by the system starting with the largest Built-As 
-being number 1.
-Built-As ID Integer Number associated with the description of the purpose or style of construction of 
-the building.
-Built-As Description Text 255 Original purpose for and or style of construction of the building.  The Built As is 
-associated with the Marshall and Swift cost and depreciation tables.
-Built-As Square Feet Integer Sum of the square feet for the 'built as' types identified for the building.  Each 
-building may have one or more 'built as' type, though usually only one.  The 
-exceptions are 'built as' # 124 and 126 (Add on only Res & Com) or any type of 
-Storage Tank, where it represents the count of those 'built as' as opposed to the 
-sum of their square feet. 
-HVAC Integer Code associated with the predominant heating source for the built-as structure.
-HVAC Description Text 30 Text description associated with the predominant heating source for the built-as 
-structure i.e. Forced Air, Electric Baseboard, Steam, etc.  
-Exterior Text 25 Predominant type of construction materials used for the exterior siding on 
-Residential Buildings.  
-Interior Text 15 Predominant type of materials used on the interior walls. i.e. Sheetrock or 
-Paneling.  Collected for Residential and Mobile Homes only.
-Stories Decimal 13,2 Number of floors/building levels above grade.  Stories do not include attic or 
-basement areas.
-Story Height Integer Based on property type:
-Commercial - determined by taking an average of the overall ceiling heights of 
-all floors for the Blt As.  
-Residential - determined by the majority of the story height for the first floor 
-(main).  Story height is automatically rounded by the system.  (The system 
-rounds up for .5 and higher and rounds down for anything below .5.)
-Sprinkler Square Feet Integer Total square footage covered by a sprinkler system.  Sprinkler SF does not 
-always equal the built as square footage.
-Roof Cover Text 20 Material used for the roof. I.e. Composition Shingles, Wood Shake, Concrete 
-Tile, etc.
-Improvement Built-As Table
+Account Type Text 5 REAL - Real Property
+STRUC - Structures
+PERS - Personal Property
+MOBIL - Mobile Home
+Property Type Text 5 ASIMP - Administrative Seg Improvement
+LNDIM - Land and Improvements
+MBLHM - Mobile Home
+RRLEA - Railroad Leases
+SAPP - State Assessed Personal Property
+SARP - State Assessed Real Property
+STRUC - Leased Land and/or Structure
+Site Address Text 50 Physical location address of the property. This may be different than the mailing 
+address. If the address contains "XXX", that means we did not have a valid 
+address on file, so the address was estimated using our GIS (Geographic 
+Information System).
+Use Code Text 5 4 digit numeric code associated with the present highest and best use of the 
+property for appraisal purposes.
+Use Description Text 50 Text description of the numeric use code.
+Tax Year - Prior Integer Tax year for which all prior year values apply.
+Tax Code Area - Prior 
+Year
+Text 10 Code which describes both a geographical area and a specific combination of 
+taxing districts. Subject to change annually due to changing levies, bonds, 
+incorporations and annexations. 
+Exemption Type - 
+Prior Year
+Text 40 Type of exemption, if any, applied to the property.
+Current Use Code - 
+Prior Year
+Text 5 AGRI - Agricultural
+CT - Current Use Timber
+FORDG - Forest Designated
+OPBRS - Open Space PBRS
+OPEN - Open Space
+Land Value - Prior Year Integer Total fair market value of land for the account, as determined by the appraisal 
+process.
+Improvement Value - 
+Prior Year
+Integer Total fair market value of improvements (buildings, structures) for the parcel, as 
+determined by the appraisal process.
+Total Market Value - 
+Prior Year
+Integer Total fair market value of land and improvements for the parcel, as  determined 
+by the appraisal process.
+Taxable Value - Prior 
+Year
+Integer Market value of the property, minus any exemptions granted.
+Tax Account Table
 Pierce County Assessor-Treasurer Data Mart
   ---- page break
 Field Name Type Size Description
-Bedrooms Integer Number of bedrooms listed for a residential property. (Collected for informational 
-purposes only.)
-Bathrooms Decimal 7,2 Number of baths listed for a residential property. The number is listed as a 
-decimal, i.e. 2.75 = two full and one three-quarter baths. A tub/sink/toilet 
-combination (plus any additional fixtures) is considered 1.0 bath. A 
-shower/sink/toilet combination (plus any additional fixtures) is 0.75 bath. A 
-sink/toilet combination is .5 bath. 
-Units Integer Number of separate units within the building. For Commercial properties, Units 
-may be combined to generate an income approach for the economic unit on 
-building one.
-Class Code Text 20 Code for one of five basic cost groups by type of framing (supporting beams and 
-columns), walls, floors and roof structures, and fireproofing. Typically 
-Commercial Buildings.
-Class Description Text 50 Text description for one of five basic cost groups by type of framing (supporting 
-beams and columns), walls, floors and roof structures, and fireproofing. Typically 
-Commercial Buildings.
-Year Built Integer Year the building was built, as stated by the building permit or a historical record.
-Year Remodeled Integer Year in which improvements are made to the existing structure that extend the 
-life of the structure.
-Adjusted Year Built Integer If greater than the Year Built, it indicates improvements have been made to the 
-original property over and above normal maintenance which would effectively 
-reduce the age of the building. 
-Physical Age Integer Tax year less the adjusted year built equals the physical age of the built as.
-Built-As Length Integer Length of the mobile/manufactured home.
-Built-As Width Integer Width of the mobile/manufactured home.
-Mobile Home Model Text 50 Model of the mobile/manufactured home.
-  ---- page break
-
-===== https://online.co.pierce.wa.us/cfapps/atr/datamart/metadata/appraisal_account.pdf
- status 200 application/pdf 32895
-Field names in bold represent the primary key(s)
-Field Name Type Size Description
-Parcel Number Text 10 Unique 10 digit number assigned to each property.
-Appraisal Account Type Text 15 How a parcel is classified.  (Com Condo, Com Leasehold, Com Multi Unit, 
-Commercial, Industrial, Mobile Home, Reference, Res Com Condo, Res 
-Leasehold, Residential, Trended invest)
-Business Name Text 50 Displays the main business name on the parcel, or  the space number for a 
-mobile/manufactured home in a park. 
-Value Area ID Text 10 Identifies the Physical Inspection cycle for each parcel.  Ranging from PI1 to 
-PI6. 
-Land Economic Area Text 30 This code, also know as LEA, ties parcels to land valuation models. For 
-Commercial parcels, it identifies the land use (commercial, industrial, multi unit) 
-model by PI year. For Residential parcels, it is a location code identifying the 
-appraisal area, sector and subsector.  For Res Com Condos it relates directly to 
-the account land value.   
-Buildings Integer Represents the number of improvements (buildings) located on a parcel.
-Group Account Number Text 30 Identifies and ties all parcels qualifying for valuation as one economic unit 
-(contiguous assessment) constituting the highest and best use of the property. 
-Also identifies and ties all parcels in a condominium project.
-Land Gross Acres Decimal 15,4 Total acres that make up the economic unit which could include multiple parcels.
-Land Net Acres Decimal 15,4 Size of the individual parcel in acres.
-Land Gross Square Feet Decimal 15,4 Total square feet that make up the economic unit which could include multiple 
-parcels.
-Land Net Square Feet Decimal 15,4 Size of the individual parcel in square feet.
-Land Gross Front Feet Decimal 15,4 For commercial parcels, the front feet of the site facing the arterial.  For 
-residential parcels, the front feet of the lot facing the address side.  If a 
-waterfront parcel, this field may represent the effective waterfront length of either 
-an individual lot, or a combination of lots when under single ownership.  The 
-method will vary based on the valuation approach used.
-Land Width Integer Residential Use Only.  Equal to the Net Effective Waterfront Front Feet of the 
-individual parcel, or if using a Group Account allocation method, then the sum of 
-Net Effective Waterfront Front Feet for the group.
-Land Depth Integer Residential Use Only.  Equal to the Net Effective Depth of the individual 
-waterfront parcel, or if using a Group Account allocation method, then the sum of 
-Net Effective Depths for the waterfront group.  Effective depth is  measured from 
-the top of the bank (where bulkhead begins) to the inland property line.
-Pierce County Assessor-Treasurer Data Mart
-Appraisal Account Table
-  ---- page break
-Field Name Type Size Description
-Submerged Area 
-Square Feet
-Integer Area of a parcel that is submerged.  Not included in the Gross or Net Square 
-Feet.
-Appraisal Date Date Indicates the most recent that date an appraiser physically observed the 
-property and/or made changes to the record.
-Waterfront Type Text 30 Describes the type of waterfront the property adjoins or has legal access to.  
-View Quality Text 30 Assigned to reflect the market appeal of the overall view available from the 
-dwelling or property. 
-Utility Electric Text 30 Identifies if power is installed, available or is not available on the property.
-Utility Sewer Text 30 Identifies if sewer/septic is installed, available or not available or if the property 
-does not support an on site sewage disposal system (no perc).
-Utility Water Text 30 Identifies if water is installed, available or is not available.
-Street Type Text 30 Identifies if the access street is paved or unpaved.  If this field is blank, the 
-parcel could be a reference parcel or a mobile home assessed as personal 
-property.
-Latitude Decimal 10,5 The latitude of the parcel centroid.  Some parcels may not have 
-latitude/longitude coordinates (building-only, mineral rights and reference 
-parcels, as well as others not represented in the GIS system).
-Longitude Decimal 10,5 The longitude of the parcel centroid.
-  ---- page break
-
-===== https://online.co.pierce.wa.us/cfapps/atr/datamart/metadata/sale.pdf
- status 200 application/pdf 46689
-Field names in bold represent the primary key(s)
-Field Name Type Size Description
-ETN Text 11 Recording number issued by the Auditor's Office when a property transaction is 
-recorded.  Excise tax must be paid before the document of conveyance can be 
-recorded or the mobile home title transferred.
-Parcel Count Integer Number of parcels associated with a sale. 
-Parcel Number Text 10 Unique 10 digit number assigned to each property.
-Sale Date Date Date the legal document (deed) was executed. 
-Sale Price Decimal 15,2 Dollar amount recorded on the ETN.
-Deed Type Text 40 Type of document which conveyed an interest in or legal title to the property.  
-Grantor Text 80 Individual(s) or company conveying ownership or interest in the property 
-described on the deed.
-Grantee Text 80 Individual(s) or company purchasing ownership or interest in the property 
-described on the deed.
-Valid/Invalid Text 7 Used to code the validity of a sale for appraisal purposes.  A sale in the open 
-market between two unrelated parties, each of whom is reasonably 
-knowledgeable of market conditions and under no undue pressure to buy or sell 
-would be considered a valid transaction.  However, a sale can be a valid 
-transaction but if the conditions of the sale fit one of the 27 deletion categories 
-identified in the State Ratio RCW, the sale would be coded invalid for Assessor 
-purposes.  (i.e. sale between relatives, estate sale, percent interest, etc.)
-Confirmed/
-Uncomfirmed
-Text 11 Identifies if the property characteristics at the time of the sale and or 
-circumstances of the sale were verified by Assessor-Treasurer staff.
-Exclude Reason Text 30 State required description of why a sales transaction must be excluded from 
-sales studies. Examples include non arms length sales transactions such as 
-"Family different last names", sale transactions with undue pressure such as 
-"Estate sale" and "Forced Sale Trans in Lieu Frcl", and sales where the property 
-characteristics have changed since the sale, "Improved after sale".
-Improved/Vacant Text 8 If any parcel in the sale has any building value it is coded as improved.  Vacant 
-is vacant land with no building value.  
-Appraisal Account Type Text 15 How a parcel is classified.  (Com Condo, Com Leasehold, Com Multi Unit, 
-Commercial, Industrial, Mobile Home, Reference, Res Com Condo, Res 
-Leasehold, Residential, Trended invest)
-Sale Table
-Pierce County Assessor-Treasurer Data Mart
+Tax Year - Current Integer Tax year for which all current year values apply.
+Tax Code Area - Current 
+Year
+Text 10 Code which describes both a geographical area and a specific combination of 
+taxing districts. Subject to change annually due to changing levies, bonds, 
+incorporations and annexations. 
+Exemption Type - 
+Current Year
+Text 40 Type of exemption, if any, applied to the property.
+Current Use Code - 
+Current Year
+Text 5 AGRI - Agricultural
+CT - Current Use Timber
+FORDG - Forest Designated
+OPBRS - Open Space PBRS
+OPEN - Open Space
+Land Value - Current 
+Year
+Integer Total fair market value of land for the parcel, as determined by the appraisal 
+process.
+Improvement Value - 
+Current Year
+Integer Total fair market value of improvements (buildings, structures) for the parcel, as 
+determined by the appraisal process.
+Total Market Value - 
+Current Year
+Integer Total fair market value of land and improvements for the parcel, as  determined 
+by the appraisal process.
+Taxable Value - Current 
+Year
+Integer Market value of the property, minus any exemptions granted.
+Range Text 10 Range
+Township Text 10 Township
+Section Text 20 Section
+Quarter Section Text 20 Quarter
+Subdivision Name Text 50 Subdivision name
+Located On Parcel Text 10 Real property parcel number on which this improvement-only parcel is located.  
+Applies to Personal Property, Mobile Homes and (Leasehold) Structures.
   ---- page break
 
 ===== https://online.co.pierce.wa.us/cfapps/atr/datamart/metadata/improvement.pdf
