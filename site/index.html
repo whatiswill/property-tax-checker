@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Is my home over-assessed? | Fair Assessment Check</title>
-<meta name="description" content="Free check for 20 million homes in Florida, Ohio, Texas, Massachusetts, Connecticut, Minnesota, Illinois, North Carolina and Virginia: compare your assessed value with up to 25 similar homes, using public records.">
+<meta name="description" content="Free check for 20 million homes in Florida, Ohio, Texas, Massachusetts, Connecticut, Minnesota, Illinois, North Carolina, Virginia and Washington: compare your assessed value with up to 25 similar homes, using public records.">
 <link rel="canonical" href="https://fairassessmentcheck.com/">
 <meta name="theme-color" content="#26282c">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta property="og:title" content="Is your home valued too high? | Fair Assessment Check">
-<meta property="og:description" content="Free check for 20 million homes in Florida, Ohio, Texas, Massachusetts, Connecticut, Minnesota, Illinois, North Carolina and Virginia: compare your assessed value with up to 25 similar homes, using public records.">
+<meta property="og:description" content="Free check for 20 million homes in Florida, Ohio, Texas, Massachusetts, Connecticut, Minnesota, Illinois, North Carolina, Virginia and Washington: compare your assessed value with up to 25 similar homes, using public records.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fair Assessment Check","url":"https://fairassessmentcheck.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Free check that compares a home's assessed value with the 25 nearest similar homes, using public records. Not an appraisal and not legal advice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <meta property="og:image" content="https://fairassessmentcheck.com/brand/share.png">
 <meta property="og:type" content="website">
@@ -819,7 +819,7 @@ const ohSteps=(county,site,how,deadline,window)=>`
 /* Illinois (Cook County), Texas and Florida: the free checker only, no packet. Steps checked December 2026 against the
    Cook County Assessor's and Board of Review's appeal pages, the Texas Comptroller's protest guide and the Florida
    Department of Revenue's Value Adjustment Board guide. */
-const NEW_STATES={IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia'};
+const NEW_STATES={IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington'};
 /* Lake County, Illinois: checked December 2026 against the Lake County Board of Review's 2026 information and
    filing-deadline pages (each township's window closes about 30 days after its assessments are published, late
    July to October; online filing, no fee). */
@@ -856,6 +856,14 @@ const ncSteps=(county,slug)=>`
       <li><b>Ask for an informal review first.</b> It is free. Bring the similar homes and sales above.</li>
       ${NC_REVAL[slug]||NC_POSTPONED[slug]?`<li><b>Then appeal to the Board of Equalization and Review</b> by the deadline printed on your notice, usually a few weeks after it arrives. It is free. After that, you can appeal to the North Carolina Property Tax Commission.</li>`
       :`<li><b>Then appeal to the Board of Equalization and Review.</b> It is free. Each county's board closes on its own date, some as early as spring, so check ${esc(county)} County's 2027 date now and don't wait for an informal review to finish. After the board's decision, you have 30 days from its mailing to appeal to the North Carolina Property Tax Commission.</li>`}`;
+/* Washington: values as of January 1 for the next year's taxes; notices go out area by area during the year, and the
+   County Board of Equalization takes appeals until July 1 or 60 days after the notice's mailing date, whichever is later
+   (King County's Board of Appeals and Equalization page, checked December 2026). */
+const waSteps=(county,vy)=>`
+      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County Assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>Know which value you are checking.</b> The values shown here are ${esc(county)} County's ${vy||2026} values, for ${(vy||2026)+1} taxes, set as of January 1, ${vy||2026}. Those notices went out area by area during ${vy||2026}, so the appeal window on yours may have closed; the next values arrive area by area during ${(vy||2026)+1}.</li>
+      <li><b>Ask the Assessor for a quick review.</b> It is free. Bring the similar homes and sales above.</li>
+      <li><b>Then appeal to the County Board of Equalization</b> by July 1 or 60 days after the mailing date on your value notice, whichever is later. It is free. After that, you can appeal to the Washington State Board of Tax Appeals.</li>`;
 /* Virginia counties set values as of January 1; some reassess every year, others every two to six years. */
 const vaSteps=(county,vy)=>`
       <li><b>Check your home's record first.</b> Look your home up on ${esc(place(county))}'s real estate assessment website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
@@ -902,6 +910,8 @@ const REMIND={
       teaser:'<b>North Carolina appeals open each spring</b>, and many counties send new values in early 2027. We can send you one reminder.',btn:'Remind me'},
   VA:{none:true,tag:'Virginia homes · new values early 2027',price:false,letters:'Board of Equalization appeal worksheet',head:'Get a reminder when the new values arrive',note:'One email when the 2027 notices go out. No spam.',
       teaser:'<b>Many Virginia counties send new values early in the year</b>, with a few weeks to ask for a review; check your county\'s schedule. We can send you one reminder.',btn:'Remind me'},
+  WA:{none:true,tag:'Washington homes · new values during 2027',price:false,letters:'Board of Equalization appeal worksheet',head:'Get a reminder when your new value arrives',note:'One email when 2027 value notices go out. No spam.',
+      teaser:'<b>Washington value notices go out area by area during the year</b>, with at least 60 days to appeal. We can send you one reminder.',btn:'Remind me'},
   /* Massachusetts towns where the packet is on sale (FAC.maOpen). */
   MASELL:{tag:'Massachusetts · on sale now',price:true,letters:'Abatement application worksheet and cover letter',head:'Not ready yet? Get one reminder',note:'One email before your bill is due. No spam.',
       teaser:'<b>In Massachusetts, file by the due date on your first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
@@ -928,8 +938,8 @@ function setSteps(countySlug,town,path){
   const st=$('steps');
   const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
   const nw=NEW_STATES[state],cn=c?c.name:'';
-  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):state==='VA'?vaSteps(cn,c&&c.value_year):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
-  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn?place(cn):'this county'}.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):state==='VA'?vaSteps(cn,c&&c.value_year):state==='WA'?waSteps(cn,c&&c.value_year):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
+  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn?place(cn):'this county'}.`:state==='WA'?`Washington's steps, for ${cn||'this'} County.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
@@ -951,7 +961,7 @@ async function loadIndexOnce(){
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
     $('mode').innerHTML=`<b>${homes.toLocaleString('en-US')} homes</b> covered · updated ${esc(when)}`;
     $('otherCounty').insertAdjacentHTML('beforeend','<optgroup label="Minnesota">'+MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join('')
-      +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another Massachusetts town">Another Massachusetts town</option><option value="Another Connecticut town">Another Connecticut town</option><option value="Another Illinois county">Another Illinois county</option><option value="Another Texas county">Another Texas county</option><option value="Another Florida county">Another Florida county</option><option value="Another North Carolina county">Another North Carolina county</option><option value="Another Virginia county">Another Virginia county</option><option value="Another state">Another state</option></optgroup>');
+      +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another Massachusetts town">Another Massachusetts town</option><option value="Another Connecticut town">Another Connecticut town</option><option value="Another Illinois county">Another Illinois county</option><option value="Another Texas county">Another Texas county</option><option value="Another Florida county">Another Florida county</option><option value="Another North Carolina county">Another North Carolina county</option><option value="Another Virginia county">Another Virginia county</option><option value="Another Washington county">Another Washington county</option><option value="Another state">Another state</option></optgroup>');
   }catch{
     $('mode').textContent='County data did not load.';
     $('err').textContent='We could not load the county data. Please check your connection and refresh the page.';
@@ -962,12 +972,12 @@ async function loadIndexOnce(){
 let matches=[],active=-1,seq=0,picked=null;
 const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
 const parseQ=v=>{const m=/^\s*(\d+)\s*(.*)$/.exec(v);return m?{num:+m[1],rest:norm(m[2])}:null};
-const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|USA|US|\d{5}(-\d{4})?|\d{4})$/,
-  STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA'};
+const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|WA|WASH|WASHINGTON|USA|US|\d{5}(-\d{4})?|\d{4})$/,
+  STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA',WA:'WA',WASH:'WA',WASHINGTON:'WA'};
 /* The state a ZIP belongs to, by its first three digits, for the states covered. */
 const zipState=t=>{if(!/^\d{5}(-\d{4})?$/.test(t))return '';const z=+t.slice(0,3);
-  return z>=550&&z<=567?'MN':z>=430&&z<=459?'OH':(z>=10&&z<=27)||z===55?'MA':z>=60&&z<=69?'CT':z>=600&&z<=629?'IL':(z>=750&&z<=799)||z===733||z===885?'TX':z>=320&&z<=349?'FL':z>=270&&z<=289?'NC':z===201||(z>=220&&z<=246)?'VA':''};
-const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia'};
+  return z>=550&&z<=567?'MN':z>=430&&z<=459?'OH':(z>=10&&z<=27)||z===55?'MA':z>=60&&z<=69?'CT':z>=600&&z<=629?'IL':(z>=750&&z<=799)||z===733||z===885?'TX':z>=320&&z<=349?'FL':z>=270&&z<=289?'NC':z===201||(z>=220&&z<=246)?'VA':z>=980&&z<=994?'WA':''};
+const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington'};
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
@@ -1354,8 +1364,8 @@ if(LAND.get('st')==='ct'){
   $('lede').textContent='Compare your home\'s value with similar homes and recent sales nearby. Free. Appeals are due February 20, 2027.';
   setReminder('CT');
 }
-{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`For ${nm} homeowners`}
-loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()});
+{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`For ${nm} homeowners`}
+loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()});
 }
 </script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body>
