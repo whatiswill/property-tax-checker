@@ -3722,7 +3722,8 @@ STANDALONE["Charlottesville City VA"] = fetch_charlottesville_va
 # ---- King County WA (Seattle): the Assessor's free data download extracts (aqua.kingcounty.gov/extranet/assessor):
 # Residential Building (finished living area, year built, site address, ZIP, living units), Real Property Account
 # (appraised land + improvement value, bill year; the "NoName" file without taxpayer names), Parcel (present use)
-# and Real Property Sales (arm's-length single-parcel residential sales). Map points, city and ZIP from the county's
+# Value History (the newest valuation, ahead of the account file), and Real Property Sales (arm's-length
+# single-parcel residential sales). Map points, city and ZIP from the county's
 # Parcel Address layer. Buyer and seller names in the sales file are never read.
 KING_WA = "https://aqua.kingcounty.gov/extranet/assessor/"
 KING_WA_POINTS = "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_4CO_AREA_2876/FeatureServer/0"
@@ -3740,7 +3741,16 @@ def fetch_king_wa(out: Path) -> int:
                      ["Major", "Minor", "BillYr", "ApprLandVal", "ApprImpsVal"]):
         p, y = pin(r), dollars(r["BillYr"])
         if p not in value or y > value[p][0]:
-            value[p] = (y, dollars(r["ApprLandVal"]) + dollars(r["ApprImpsVal"]))
+            value[p] = (y, dollars(r["ApprLandVal"]) + dollars(r["ApprImpsVal"]), "")
+    # The account file still carries the values being billed (tax year 2026). The newer valuation (valued year 2026,
+    # for 2027 taxes, on this year's notices) is in the value history: keep each parcel's newest tax year, latest change.
+    for r in zip_csv(open_zip(KING_WA + "Value%20History.zip"), "EXTR_ValueHistory_V.csv",
+                     ["Major", "Minor", "TaxYr", "OmitYr", "ApprLandVal", "ApprImpsVal", "ChangeDate"]):
+        p, y = pin(r), dollars(r["TaxYr"])
+        if p not in value or dollars(r["OmitYr"]) or y < value[p][0]:
+            continue
+        if y > value[p][0] or r["ChangeDate"] >= value[p][2]:
+            value[p] = (y, dollars(r["ApprLandVal"]) + dollars(r["ApprImpsVal"]), r["ChangeDate"])
     bldg, count = {}, Counter()
     for r in zip_csv(open_zip(KING_WA + "Residential%20Building.zip"), "EXTR_ResBldg.csv",
                      ["Major", "Minor", "NbrLivingUnits", "BuildingNumber", "Fraction", "DirectionPrefix",
