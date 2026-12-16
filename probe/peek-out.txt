@@ -1,12 +1,171 @@
 
-===== https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/17/query?where=1%3D1&groupByFieldsForStatistics=UseCode&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22RecordID_Int%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
- status 200 application/json;charset=UTF-8 2930
-  first bytes: b'{"displayFieldName":"","fieldAliases":{"UseCode":"UseCode","n":"n"},"fields":[{"name":"UseCode","type":"esriFieldTypeString","alias":"UseCode","length":40},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"UseCode":"Bed and Breakfast","n":2}},{"attributes":{"UseCode":"Rectory","n":1}},{"attributes":{"UseCode":"City Club","n":1}},{"attributes":{"UseCode":"Service Repair Garage","n":1}},{"attributes":{"UseCode":"Fire Station (Staffed)","n":4}},{"attributes":{"UseCode":"Apartments 11-20 Units","n":1}},{"attributes":{"UseCode":"Clubhouse","n":1}},{"attributes":{"UseCode":"Industrial Light Manufacturing","n":1}},{"attributes":{"UseCode":"Single Family-1 Conversion","n":972}},{"attributes":{"UseCode":"Vacant Land","n":1240}},{"attributes":{"UseCode":"Fraternal Building","n":1}},{"attributes":{"UseCode":"Triplex","n":9}},{"attributes":{"UseCode":"Common Area","n":47}},{"attributes":{"UseCode":"Fraternity\\\\Sorority House","n":51}},{"attributes":{"UseCode":"Apartments 1-10 units","n":10}},{"attributes":{"UseCode":null,"n":2}},{"attributes":{"UseCode":"Office Building","n":7}},{"attributes":{"UseCode":"Single Family-2 Conversion","n":67}},{"attributes":{"UseCode":"Mixed Retail w/Res Units","n":3}},{"attributes":{"UseCode":"Apartments over 20 units","n":14}},{"attributes":{"UseCode":"Quadplex","n":13}},{"attributes":{"UseCode":"Condo Main","n":34}},{"attributes":{"UseCode":"Medical Office","n":5}},{"attributes":{"UseCode":"Classroom (Primary/Secondary)","n":1}},{"attributes":{"UseCode":"Condominium (Commercial)","n":4}},{"attributes":{"UseCode":"Bank","n":2}},{"attributes":{"UseCode":"Condo Common Area","n":61}},{"attributes":{"UseCode":"Dormitory","n":1}},{"attributes":{"UseCode":"Parking Structure","n":1}},{"attributes":{"UseCode":"Rooming House","n":3}},{"attributes":{"UseCode":"Elementary School (Entire)","n":1}},{"attributes":{"UseCode":"Multipurpose Bldg (College)","n":1}},{"attributes":{"UseCode":"Hospital","n":6}},{"attributes":{"UseCode":"Commercial","n":1}},{"attributes":{"UseCode":"Vacant Commercial (B1-B3)","n":3}},{"attributes":{"UseCode":"Single Family Attached","n":1492}},{"attributes":{"UseCode":"Vacant Industrial","n":1}},{"attributes":{"UseCode":"Retail Store","n":5}},{"attributes":{"UseCode":"Church","n":6}},{"attributes":{"UseCode":"Single Family","n":8410}},{"attributes":{"UseCode":"Market","n":4}},{"attributes":{"UseCode":"Condominium","n":1534}},{"attributes":{"UseCode":"Restaurant","n":1}},{"attributes":{"UseCode":"Duplex","n":980}},{"attributes":{"UseCode":"Parking Lot","n":92}},{"attributes":{"UseCode":"Four-Level Split","n":1}},{"attributes":{"UseCode":"Office","n":7}},{"attributes":{"UseCode":"Hotel","n":10}},{"attributes":{"UseCode":"Single Family-3 Conversion","n":17}},{"attributes":{"UseCode":"Cemetery","n":4}},{"attributes":{"UseCode":"Basement Apartment","n":1}},{"attributes":{"UseCode":"Warehouse Showroom Store","n":1}}]}'
-  parcel-like services: []
-  layers: []
-
-===== https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/8/query?where=1%3D1&groupByFieldsForStatistics=StateCode&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22RecordID_Int%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
- status 200 application/json;charset=UTF-8 923
-  first bytes: b'{"displayFieldName":"","fieldAliases":{"StateCode":"StateCode","n":"n"},"fields":[{"name":"StateCode","type":"esriFieldTypeString","alias":"StateCode","length":61},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"StateCode":"7.5 Exempt Multiple Non-Governmental","n":3}},{"attributes":{"StateCode":"1.0 Residential (Urban)","n":11684}},{"attributes":{"StateCode":"4.0 Commercial & Industrial","n":1278}},{"attributes":{"StateCode":"7.1 Exempt Federal","n":4}},{"attributes":{"StateCode":"7.3 Exempt Local","n":244}},{"attributes":{"StateCode":"3.0 Multi-Family","n":2335}},{"attributes":{"StateCode":"7.2 Exempt State","n":12}},{"attributes":{"StateCode":"7.6 Exempt Educational","n":124}},{"attributes":{"StateCode":"8.0 State Corporation Commission","n":10}},{"attributes":{"StateCode":"7.7 Exempt Religious","n":98}},{"attributes":{"StateCode":"7.8 Ex Benevolent Charitable","n":25}}]}'
-  parcel-like services: []
-  layers: []
+===== https://info.kingcounty.gov/assessor/DataDownload/default.aspx
+ status 200 text/html; charset=utf-8 None
+  page: King County Department of Assessments: Assessments Data Download
+  link: //mpmit2.kingcounty.gov | 
+  link: https://www.kingcounty.gov | Home
+  link: https://www.kingcounty.gov/how-do-i.aspx | How do I...
+  link: https://www.kingcounty.gov/depts/permitting-environmental-review/info | Permits
+  link: https://www.kingcounty.gov/jobs.aspx | Jobs at King County
+  link: https://www.kingcounty.gov/depts/regional-animal-services/license-your-pet/purchase-renew-license | Pet license
+  link: https://www.kingcounty.gov/services/business/licenses.aspx | Business license
+  link: https://www.kingcounty.gov/depts/records-licensing/recorders-office/marriage-licensing.aspx | Marriage license
+  link: https://www.kingcounty.gov/how-do-i/jury-duty.aspx | Jury duty
+  link: https://procurement.kingcounty.gov/procurement_ovr/login.aspx?ReturnUrl=%2fprocurement_ovr%2fdefault.aspx | Register as a vendor
+  link: https://www.kingcounty.gov/depts/finance-business-operations/procurement | View bid &amp; contract opportunities
+  link: https://www.kingcounty.gov/depts/finance-business-operations/business-development-contract-compliance/SCSCertification/program-details.aspx | Become a certified small business contractor or supplier
+  link: https://info.kingcounty.gov/EXEC/contractreporting/Public/SCS/default.aspx | Find certified small business contractors and suppliers
+  link: https://www.kingcounty.gov/tools/wdidw/ | Recycle: What do I do with?
+  link: https://www.kingcounty.gov/depts/sheriff/sex-offender-search.aspx | Sex offenders
+  link: https://info.kingcounty.gov/Assessor/eRealProperty/ | Property values
+  link: https://www.kingcounty.gov/independent/forecasting.aspx | Economic forecast
+  link: https://www.kingcounty.gov/depts/elections/results | Election results
+  link: https://www.kingcounty.gov/depts/finance-business-operations/treasury/property-tax.aspx | Property tax
+  link: https://www.kingcounty.gov/courts/district-court/eFiling.aspx | District Court documents
+  link: https://www.kingcounty.gov/courts/clerk/documents/file.aspx | Superior Court documents
+  link: https://www.kingcounty.gov/courts/Clerk/HowDoI/Divorce.aspx | For divorce
+  link: https://www.kingcounty.gov/tools/trip-planner/ | Plan a bus trip
+  link: https://metro.kingcounty.gov/tops/bike/ | Travel by bike
+  link: https://www.kingcounty.gov/depts/transportation/metro/schedules-maps.aspx | Find a bus schedule
+  link: https://www.kingcounty.gov/depts/transportation/metro/travel-options/parking.aspx | Find a park &amp; ride
+  link: https://metro.kingcounty.gov/tops/van-car/van-car.html | Explore carpooling options
+  link: https://www.kingcounty.gov/depts/transportation/water-taxi.aspx | Take a water taxi
+  link: https://metro.kingcounty.gov/tops/accessible/programs/ | Find senior transportation
+  link: https://www.kingcounty.gov/how-do-i/domestic-violence.aspx | Domestic violence
+  link: https://www.kingcounty.gov/services/police-safety | Emergencies
+  link: //mpmit2.kingcounty.gov/safety/E911/LinksByZip.aspx | Non-Emergencies
+  link: https://www.kingcounty.gov/depts/community-human-services/mental-health-substance-abuse/mental-health/services/crisis-services/commitment-services.aspx | Crisis
+  link: https://www.kingcounty.gov/depts/community-human-services/housing/services/homeless-housing/emergency-housing.aspx | Emergency housing
+  link: https://www.kingcounty.gov/depts/community-human-services/housing/services/homeless-housing.aspx | Homeless
+  link: https://www.kingcounty.gov/depts/assessor/TaxpayerAssistance/TaxRelief.aspx | Property tax relief
+  link: https://www.kingcounty.gov/services/rural.aspx | Rural residents
+  link: https://www.kingcounty.gov/depts/community-human-services/veterans.aspx | Veterans
+  link: https://www.kingcounty.gov/environment/dnrp/park_map.aspx | Parks
+  link: https://www.kingcounty.gov/depts/health/locations.aspx | Public health clinics
+  link: https://www.kingcounty.gov/depts/transportation/roads/road-closures.aspx | Road projects
+  link: https://www.kingcounty.gov/depts/transportation/roads/bicycles.aspx | Bike routes
+  link: https://www.kingcounty.gov/depts/finance-business-operations/treasury/foreclosure.aspx | Foreclosures
+  link: https://www.kingcounty.gov/services/parks-recreation/parks/trails.aspx | Hiking &amp; biking trails
+  link: https://www.kingcounty.gov/tools/inmate-lookup/ | Jail inmate
+  link: https://www.kingcounty.gov/tools/parcel-viewer.aspx | Property
+  link: https://www.kingcounty.gov/depts/health/vital-statistics/birth.aspx | Birth certificate
+  link: https://www.kingcounty.gov/depts/records-licensing/recorders-office/fees | Deed
+  link: https://www.kingcounty.gov/depts/health/vital-statistics/death.aspx | Death certificate
+  link: https://www.kingcounty.gov/services/environment/wastewater/capacity-charge.aspx | Sewage treatment capacity charge
+  link: https://public.govdelivery.com/accounts/WAKING/subscriber/new | Email or text alerts
+  link: https://www.kingcounty.gov/depts/elections/how-to-vote/register-to-vote | To vote
+  link: https://www.kingcounty.gov/depts/risk-management/public-records-program/public-disclosure-index.aspx | Public records
+  link: https://www.kingcounty.gov/depts/sheriff/on-line-reporting/on-line-reporting.aspx | Crime
+  link: https://www.kingcounty.gov/depts/dnrp/solid-waste/programs/litter-dumping/report-dumping.aspx | Illegal dumping
+  link: https://www.kingcounty.gov/depts/civil-rights/file-complaint.aspx | Discrimination complaint
+  link: https://www.kingcounty.gov/depts/health/environmental-health/food-safety/inspection-system/complaints.aspx | Unsafe food handling
+  link: https://www.kingcounty.gov/depts/dnrp/wtd/response.aspx | Septic or sewer problem
+  link: https://www.kingcounty.gov/tools/contact-us | Other problems or complaints
+  link: https://www.kingcounty.gov/services.aspx | Services
+  link: https://www.kingcounty.gov/services/animals-pets.aspx | Animals &amp; pets
+  link: https://www.kingcounty.gov/services/arts-culture.aspx | Arts &amp; culture
+  link: https://www.kingcounty.gov/depts/health/vital-statistics.aspx | Birth &amp; death records
+  link: https://www.kingcounty.gov/services/business.aspx | Business
+  link: https://www.kingcounty.gov/services/codes-laws.aspx | Codes &amp; laws
+  link: https://www.kingcounty.gov/services/courts.aspx | Courts
+  link: https://www.kingcounty.gov/services/emergencies.aspx | Emergencies
+  link: https://www.kingcounty.gov/services/environment.aspx | Environment
+  link: https://www.kingcounty.gov/depts/health.aspx | Health
+  link: https://www.kingcounty.gov/services/home-property.aspx | Home &amp; property
+  link: https://www.kingcounty.gov/services/jails.aspx | Jails
+  link: https://www.kingcounty.gov/services/jobs-training.aspx | Jobs &amp; training
+  link: https://www.kingcounty.gov/services/licenses-permits-records.aspx | Licenses, permits &amp; records
+  link: https://www.kingcounty.gov/services/parks-recreation.aspx | Parks &amp; recreation
+  link: https://www.kingcounty.gov/services/police-safety.aspx | Police &amp; safety
+  link: https://www.kingcounty.gov/services/recycling-garbage.aspx | Recycling &amp; garbage
+  link: https://www.kingcounty.gov/services/social-services.aspx | Social services
+  link: https://www.kingcounty.gov/languages.aspx | Translation
+  link: https://www.kingcounty.gov/services/transportation-roads.aspx | Transportation &amp; roads
+  link: https://www.kingcounty.gov/services/voting-elections.aspx | Voting &amp; elections
+  link: https://www.kingcounty.gov/services/volunteer.aspx | Volunteer
+  link: https://www.kingcounty.gov/about.aspx | About King County
+  link: https://www.kingcounty.gov/CustomerService.aspx | Contact us
+  link: https://www.kingcounty.gov/elected.aspx | Elected officials
+  link: https://www.kingcounty.gov/elected/executive/equity-social-justice.aspx | Equity &amp; social justice
+  link: https://www.kingcounty.gov/depts/records-licensing/archives/research-guides/history-links.aspx | History
+  link: https://www.kingcounty.gov/about/news.aspx | News &amp; events
+  link: https://www.kingcounty.gov/about/region/maps.aspx | Maps
+  link: https://www.kingcounty.gov/depts/executive/performance-strategy-budget/regional-planning/Demographics | Data and statistics
+  link: https://www.kingcounty.gov/audience/employees.aspx | King County Employees
+  link: https://www.kingcounty.gov/depts/executive/performance-strategy-budget/performance-strategy/Strategic-Planning.aspx | Vision &amp; strategic plan
+  link: https://www.kingcounty.gov/depts.aspx | Departments
+  link: https://www.kingcounty.gov/courts/detention.aspx | Adult &amp; Juvenile Detention
+  link: https://www.kingcounty.gov/depts/assessor.aspx | Assessor
+  link: https://www.kingcounty.gov/depts/auditor.aspx | Auditor
+  link: https://www.kingcounty.gov/independent/board-of-appeals/about | Board of Appeals/Equalization
+  link: https://www.kingcounty.gov/depts/community-human-services.aspx | Community &amp; Human Services
+  link: https://www.kingcounty.gov/council.aspx | Council
+  link: https://www.kingcounty.gov/courts/district-court.aspx | District Court
+  link: https://www.kingcounty.gov/depts/elections.aspx | Elections
+  link: https://www.kingcounty.gov/elected/executive.aspx | Executive Office
+  link: https://www.kingcounty.gov/depts/executive-services.aspx | Executive Services
+  link: https://www.kingcounty.gov/independent/hearing-examiner.aspx | Hearing Examiner
+  link: https://www.kingcounty.gov/depts/it.aspx | Information Technology
+  link: https://www.kingcounty.gov/depts/KCTV.aspx | King County TV
+  link: https://www.kingcounty.gov/independent/law-enforcement-oversight | Law Enforcement Oversight
+  link: https://metro.kingcounty.gov | Metro
+  link: https://www.kingcounty.gov/depts/dnrp.aspx | Natural Resources &amp; Parks
+  link: https://www.kingcounty.gov/independent/ombudsman.aspx | Ombudsman
+  link: https://www.kingcounty.gov/depts/permitting-environmental-review/ | Permitting &amp; Environmental Review
+  link: https://www.kingcounty.gov/depts/prosecutor.aspx | Prosecuting Attorney
+  link: https://www.kingcounty.gov/depts/public-defense | Public Defense
+  link: https://www.kingcounty.gov/depts/sheriff.aspx | Sheriff
+  link: https://www.kingcounty.gov/courts/superior-court.aspx | Superior Court
+  link: https://www.kingcounty.gov/courts/clerk.aspx | Superior Court Clerk's Office (DJA)
+  link: https://www.kingcounty.gov/depts/transportation.aspx | Transportation
+  link: https://www.kingcounty.gov/independent/property-tax-advisor.aspx | Tax Advisor
+  link: https://info.kingcounty.gov/assessor/DataDownload/default.aspx | King County Department of Assessments
+  link: https://www.kingcounty.gov/Assessor | Assessments
+  link: https://www.kingcounty.gov/Assessor/OnlineServices.aspx | Online Services
+  link: /assessor/DataDownload/default.aspx?sitemap=1 | SITEMAP
+  link: https://kingcounty.gov/en/dept/assessor | Assessments
+  link: https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-value-and-information/how-property-assessments-work | Real Property Assessments
+  link: https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-taxes/personal-property-taxes | Business Personal Property Assessments
+  link: https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-taxes/property-tax-overview | Property Tax
+  link: https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-value-and-information/look-up-property-information | Online Services
+  link: https://blue.kingcounty.com/Assessor/eRealProperty/default.aspx | eReal Property
+  link: https://info.kingcounty.gov/assessor/esales/eSales.aspx | eSales
+  link: https://info.kingcounty.gov/assessor/eListing/Home.aspx | eListing
+  link: https://info.kingcounty.gov/assessor/eMap/default.aspx | eMap
+  link: https://kingcounty.gov/en/dept/assessor/about-king-county/about-king-county-assessor/news | News Releases
+  link: https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-value-and-information/reports | Reports
+  link: https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-value-and-information/forms | Forms
+  link: https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-taxes/tax-relief | Exemptions
+  link: https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-value-and-information/appealing-a-valuation | Value Disputes
+  link: https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-value-and-information/common-questions | FAQs
+  link: https://kingcounty.gov/en/dept/assessor/about-king-county/about-king-county-assessor/contact | Contacts
+  link: https://www.kingcounty.gov/healthservices/health/personal/coverage.aspx | Healthcare enrollment
+  link: https://www.kingcounty.gov/audience/residents | Residents
+  link: https://www.kingcounty.gov/audience/businesses | Businesses
+  link: https://www.kingcounty.gov/audience/employees/careers | Job seekers
+  link: https://www.kingcounty.gov/audience/volunteers | Volunteers
+  link: https://www.kingcounty.gov/audience/employees | King County employees
+  link: https://www.kingcounty.gov/tools/trip-planner | Trip Planner
+  link: https://www.kingcounty.gov/operations/Finance/Treasury/PropertyTax.aspx | Property tax information & payment
+  link: https://www.kingcounty.gov/tools/inmate-lookup | Jail inmate look up
+  link: https://www.kingcounty.gov/tools/parcel-viewer | Parcel viewer or iMap
+  link: https://www.kingcounty.gov/tools/public-records | Public records
+  link: https://www.kingcounty.gov/languages/spanish | EspaÃ±ol | Spanish
+  link: https://www.kingcounty.gov/languages/chinese | ä¸­æ | Chinese
+  link: https://www.kingcounty.gov/languages/vietnamese | Tiáº¿ng Viá»tz | Vietnamese
+  link: https://www.kingcounty.gov/languages/russian | Pyccknn | Russian
+  link: https://www.kingcounty.gov/languages/somali | af Soomaali | Somali
+  link: https://www.kingcounty.gov/languages | More languages...
+  link: https://blue.kingcounty.gov/about/contact | Contact us
+  link: https://www.kingcounty.gov/elected/executive/customer-service | Customer service
+  link: https://www.kingcounty.gov/about/contact-us/phone-directory.aspx | Phone list
+  link: https://www.kingcounty.gov/tools/staff-directory | Employee directory
+  link: https://www.kingcounty.gov/tools/report-problem | Report a problem
+  link: https://www.kingcounty.gov/tools/subscribe-to-alerts | Subscribe to alerts
+  link: https://www.kingcounty.gov/about/news/social-media | View King County social media
+  link: https://www.facebook.com/KingCountyWA | 
+  link: http://www.twitter.com/kcnews | 
+  link: http://www.flickr.com/photos/kingcounty | 
+  link: https://www.kingcounty.gov/about/website/privacy | Privacy
+  link: https://www.kingcounty.gov/about/website/accessibility | Accessibility
+  link: https://www.kingcounty.gov/about/website/termsofuse | Terms of use
