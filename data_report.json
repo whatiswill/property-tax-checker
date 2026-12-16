@@ -482,6 +482,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "benton-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.71,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.98
+  },
+  "homes": 46758,
+  "pay_year": 2027,
+  "rows": 47918,
+  "source": "Benton County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    47918
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.708,
+  "with_size": 0.996,
+  "year_basis": "Stated in the county's file."
+ },
  "berkshire-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3798,6 +3825,32 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "kitsap-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 79107,
+  "pay_year": 2027,
+  "rows": 79110,
+  "source": "Kitsap County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    79110
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "knox-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -6751,6 +6804,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "thurston-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.52,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 84305,
+  "pay_year": 2027,
+  "rows": 84311,
+  "source": "Thurston County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    84311
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.522,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "traverse": {
   "filled": {
    "ANUMBER": 0.34,
@@ -7225,6 +7305,32 @@
   ],
   "with_sale": 0.578,
   "with_size": 1.0
+ },
+ "whatcom-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 71088,
+  "pay_year": 2027,
+  "rows": 71510,
+  "source": "Whatcom County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    71510
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
  },
  "wilkin": {
   "filled": {
