@@ -3809,6 +3809,94 @@ def fetch_king_wa(out: Path) -> int:
 STANDALONE["King WA"] = fetch_king_wa
 
 
+# ---- Pierce County WA (Tacoma): the Assessor-Treasurer's weekly data mart (online.co.pierce.wa.us/datamart), headerless
+# pipe-delimited text files whose column orders are in the data mart's metadata PDFs. tax_account: site address, use
+# code, prior and current tax year values (current tax year 2027 = valued 2026). improvement: square feet and primary
+# occupancy. improvement_builtas: year built and units. sale: excise sales (grantor/grantee columns never read).
+# Map points, city and ZIP from the same four-county address layer as King County.
+PIERCE_WA = "https://online.co.pierce.wa.us/datamart/"
+
+
+def zip_pipe(z, member: str):
+    """Rows (lists) of a headerless pipe-delimited text file inside a zip."""
+    import io
+    name = next(n for n in z.namelist() if n.lower() == member.lower())
+    with z.open(name) as raw:
+        for line in io.TextIOWrapper(raw, encoding="latin-1", newline=""):
+            yield [c.strip() for c in line.rstrip("\r\n").split("|")]
+
+
+def fetch_pierce_wa(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime
+    acct, uses = {}, Counter()
+    for r in zip_pipe(open_zip(PIERCE_WA + "tax_account.zip"), "tax_account.txt"):
+        if len(r) < 21 or r[1] != "REAL":
+            continue
+        uses[f"{r[4]} {r[5]}"] += 1
+        acct[r[0]] = (r[3], r[4], dollars(r[14]), dollars(r[20]))
+    imp, nimp, occ = {}, Counter(), Counter()
+    for r in zip_pipe(open_zip(PIERCE_WA + "improvement.zip"), "improvement.txt"):
+        if len(r) < 12:
+            continue
+        nimp[r[0]] += 1
+        occ[r[11]] += 1
+        imp[r[0]] = (r[2], dollars(r[5]), r[11])
+    built = {}
+    for r in zip_pipe(open_zip(PIERCE_WA + "improvement_builtas.zip"), "improvement_builtas.txt"):
+        if len(r) >= 20 and r[0] not in built:
+            built[r[0]] = (dollars(r[16]), dollars(r[19]))
+    per_doc, srows, valid = Counter(), [], Counter()
+    for r in zip_pipe(open_zip(PIERCE_WA + "sale.zip"), "sale.txt"):
+        if len(r) < 11:
+            continue
+        valid[(r[8], r[9][:20])] += 1
+        if dollars(r[1]) == 1 and r[8].upper() in ("1", "V", "VALID", "Y") and dollars(r[4]) >= 10000:
+            srows.append(r)
+    sales = {}
+    for r in srows:
+        try:
+            d = datetime.strptime(r[3][:10], "%m/%d/%Y").strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+        if d > sales.get(r[2], ("", 0))[0]:
+            sales[r[2]] = (d, dollars(r[4]))
+    where = {}
+    for r in table_rows(KING_WA_POINTS, ["PIN", "CITY", "ZIP"], where="COUNTY = 'PIERCE'", page=1000, geom=True):
+        if r.get("_pt"):
+            where[str(r.get("PIN") or "").strip()] = r
+    print(f"  Pierce WA: {len(acct)} accounts, {len(imp)} improved, {len(built)} built-as, {len(sales)} sold, "
+          f"{len(where)} points; tax years {Counter(a[2] for a in acct.values()).most_common(3)}")
+    print("  uses:", uses.most_common(25))
+    print("  occupancy:", occ.most_common(25))
+    print("  sale flags:", valid.most_common(15))
+    rows = []
+    for p, (ptype, size, occupancy) in imp.items():
+        a, w, b = acct.get(p), where.get(p), built.get(p)
+        o = occupancy.upper()
+        kind = "condo" if "CONDO" in o or "TOWNHOUSE" in o else "single family" if "SINGLE FAMILY" in o else None
+        if not a or not w or not kind or nimp[p] != 1 or a[3] <= 0 or size < 300 or (b and b[0] > 1):
+            continue
+        addr = " ".join(a[0].upper().split())
+        m = re.match(r"(\d+)\s+(.+)", addr)
+        if not m or "XXX" in addr:
+            continue
+        s = sales.get(p)
+        sold = s and 0.5 * a[3] <= s[1] <= 2 * a[3]
+        rows.append({"COUNTY_PIN": p, "ANUMBER": m.group(1), "ST_NAME": m.group(2),
+                     "CTU_NAME": " ".join(str(w.get("CITY") or "").split()).title(),
+                     "ZIP": str(w.get("ZIP") or "").strip()[:5], "CO_NAME": "Pierce",
+                     "EMV_TOTAL": a[3], "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": (b[1] if b else 0) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": s[0] if sold else None,
+                     "SALE_VALUE": s[1] if sold else None, "LON": w["_pt"][0], "LAT": w["_pt"][1],
+                     "VALUE_YEAR": a[2] - 1})
+    print(f"  Pierce WA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Pierce")))
+
+
+STANDALONE["Pierce WA"] = fetch_pierce_wa
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
