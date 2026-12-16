@@ -1,3 +1,44 @@
 
-===== https://gisdata.kingcounty.gov/arcgis/rest/services/OpenDataPortal/property__parcel_address_area/MapServer/1722
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://gisdata.kingcounty.gov/arcgis/rest/services/OpenDataPortal/property__parcel_address_area/MapServer/1722?f=pjson
+ status 200 text/html; charset=utf-8 73291
+  page: King County GIS Open Data
+
+===== https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_4CO_AREA_2876/FeatureServer/0
+ name: Parcel Address 4 County | max rows per page: 1000
+  fields: OBJECTID | PIN | COMP_ADDR | STREET | UNIT | CITY | ZIP | COUNTY | Shape__Area | Shape__Length
+ rows: 1540074
+  columns: OBJECTID | PIN | COMP_ADDR | STREET | UNIT | CITY | ZIP | COUNTY | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "PIN": "0000200001", "COMP_ADDR": "KENT, WA 98032", "STREET": null, "UNIT": null, "CITY": "KENT", "ZIP": "98032", "COUNTY": "KING", "Shape__Area": 367602.31779298186, "Shape__Length": 4889.930130996247}
+  row: {"OBJECTID": 2, "PIN": "0000200003", "COMP_ADDR": "KENT, WA 98032", "STREET": null, "UNIT": null, "CITY": "KENT", "ZIP": "98032", "COUNTY": "KING", "Shape__Area": 5453.955878689885, "Shape__Length": 330.70386957120996}
+
+===== https://www.arcgis.com/sharing/rest/search?num=30&f=json&q=owner%3AKingCounty%20parcel
+  Parcel | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_AREA_439/FeatureServer | KingCounty
+  Parcel Sales Last 3 Years | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_SALES3YR_AREA_287/FeatureServer | KingCounty
+  Parcels with Address Property and Ownership Information (Public) | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_PUB_AREA_3069/FeatureServer | KingCounty
+  Parcels with Onsite Sewage Designations in King County | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/SEPTIC_ONSITE_PARCEL_AREA_2682/FeatureServer | KingCounty
+  Farmland Preservation Program Parcels | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/FPP_PARCEL_AREA_2862/FeatureServer | KingCounty
+  Public Parcels in King County | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PUBLIC_PARCELS_AREA_2598/FeatureServer | KingCounty
+  Parcel Record Assessor extract table | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_EXTR_213/FeatureServer | KingCounty
+  Land Conservation Initiative parcel acquisitions | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/LCI_PARCEL_ACQUISITION_AREA_2874/FeatureServer | KingCounty
+  Parcel Address 4 County Area | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_4CO_AREA_2876/FeatureServer | KingCounty
+  Addresses in King County | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/ADDRESS_POINT_642/FeatureServer | KingCounty
+  Rights of Way | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/ROW_AREA_436/FeatureServer | KingCounty
+  King County Real Property | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/REALPROP_AREA_1289/FeatureServer | KingCounty
+  Farm and Agricultural Current Use Parcels | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/CUT_AG_AREA_1983/FeatureServer | KingCounty
+  Forest Current Use Parcels | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/CUT_FOREST_AREA_1982/FeatureServer | KingCounty
+  Sensitive Area Notice on Title Parcels | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/SANT_AREA_220/FeatureServer | KingCounty
+  LCI Opportunity Areas | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/LCI_OPPORTUNITY_PARCEL_AREA_2864/FeatureServer | KingCounty
+  King County GIS Open Data | Hub Site Application | https://gis-kingcounty.opendata.arcgis.com | KingCounty
+  Solid Waste Facilities | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/SW_FACILITIES_POINT_550/FeatureServer | KingCounty
+  How to Use This Site | Hub Page |  | KingCounty
+  Find GIS Data | Hub Page |  | KingCounty
+  Parcels for King County with Address | Vector Tile Service | https://vectortileservices.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/Parcels_for_King_County_with_Address/VectorTileServer | KingCounty
+  Use GIS Data | Hub Page |  | KingCounty
+  Septic and Group B Water System Records | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PHSepticDocs_gdb/FeatureServer | KingCounty
+  Zoning for Unincorporated King County | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/ZONING_AREA_450/FeatureServer | KingCounty
+  Download GIS Data | Hub Page |  | KingCounty
+  Forest Production Districts of King County | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/FORPDDST_AREA_205/FeatureServer | KingCounty
+  Development Conditions for Unincorporated King County | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/DEVELOPMENT_CONDITION_AREA_1131/FeatureServer | KingCounty
+  Climate Change Resources | Hub Page |  | KingCounty
+  2010 Census Tracts for King County - Conflated to Parcels | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/TRACTS10_AREA_860/FeatureServer | KingCounty
+  2010 Census Tracts for King County - Conflated to Parcels - Major Waterbodies Erased | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/TRACTS10_SHORE_AREA_887/FeatureServer | KingCounty
