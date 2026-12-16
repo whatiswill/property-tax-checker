@@ -1,193 +1,21 @@
 
-===== https://online.co.pierce.wa.us/datamart/tax_account.zip
- status 200 application/x-zip-compressed 9155588
- in zip: tax_account.txt 61309502
-  columns: 0000185005 | REAL | SARP | OP PROP | 0000 | UNKNOWN | 2026 | 005 |  |  |  | 6093245 | 6093245 | 6093245 | 2027 | 005 |  |  |  | 6249452 | 6249452 | 6249452 |  |  |  |  |  | 
-  row: {"0000185005": "0000185324", "REAL": "REAL", "SARP": "SARP", "OP PROP": "OP PROP", "0000": "0000", "UNKNOWN": "(hidden)", "2026": "2026", "005": "324", "": "", "6093245": "843168", "2027": "2027", "6249452": "812719"}
-  row: {"0000185005": "0000190005", "REAL": "REAL", "SARP": "SARP", "OP PROP": "OP PROP", "0000": "", "UNKNOWN": "(hidden)", "2026": "2026", "005": "005", "": "", "6093245": "", "2027": "2027", "6249452": "6264134"}
-  row: {"0000185005": "0000190035", "REAL": "REAL", "SARP": "SARP", "OP PROP": "OP PROP", "0000": "", "UNKNOWN": "(hidden)", "2026": "2026", "005": "035", "": "", "6093245": "", "2027": "2027", "6249452": "69321"}
-  more rows: 354606
+===== https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_4CO_AREA_2876/FeatureServer/0/query?where=COUNTY%3D%27PIERCE%27&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 18
+  first bytes: b'{"count":326955}\r\n'
+  parcel-like services: []
+  layers: []
 
-===== https://online.co.pierce.wa.us/cfapps/atr/datamart/metadata/tax_account.pdf
- status 200 application/pdf 32627
-Field names in bold represent the primary key(s)
-Field Name Type Size Description
-Parcel Number Text 10 Unique 10 digit number assigned to each property.
-Account Type Text 5 REAL - Real Property
-STRUC - Structures
-PERS - Personal Property
-MOBIL - Mobile Home
-Property Type Text 5 ASIMP - Administrative Seg Improvement
-LNDIM - Land and Improvements
-MBLHM - Mobile Home
-RRLEA - Railroad Leases
-SAPP - State Assessed Personal Property
-SARP - State Assessed Real Property
-STRUC - Leased Land and/or Structure
-Site Address Text 50 Physical location address of the property. This may be different than the mailing 
-address. If the address contains "XXX", that means we did not have a valid 
-address on file, so the address was estimated using our GIS (Geographic 
-Information System).
-Use Code Text 5 4 digit numeric code associated with the present highest and best use of the 
-property for appraisal purposes.
-Use Description Text 50 Text description of the numeric use code.
-Tax Year - Prior Integer Tax year for which all prior year values apply.
-Tax Code Area - Prior 
-Year
-Text 10 Code which describes both a geographical area and a specific combination of 
-taxing districts. Subject to change annually due to changing levies, bonds, 
-incorporations and annexations. 
-Exemption Type - 
-Prior Year
-Text 40 Type of exemption, if any, applied to the property.
-Current Use Code - 
-Prior Year
-Text 5 AGRI - Agricultural
-CT - Current Use Timber
-FORDG - Forest Designated
-OPBRS - Open Space PBRS
-OPEN - Open Space
-Land Value - Prior Year Integer Total fair market value of land for the account, as determined by the appraisal 
-process.
-Improvement Value - 
-Prior Year
-Integer Total fair market value of improvements (buildings, structures) for the parcel, as 
-determined by the appraisal process.
-Total Market Value - 
-Prior Year
-Integer Total fair market value of land and improvements for the parcel, as  determined 
-by the appraisal process.
-Taxable Value - Prior 
-Year
-Integer Market value of the property, minus any exemptions granted.
-Tax Account Table
-Pierce County Assessor-Treasurer Data Mart
-  ---- page break
-Field Name Type Size Description
-Tax Year - Current Integer Tax year for which all current year values apply.
-Tax Code Area - Current 
-Year
-Text 10 Code which describes both a geographical area and a specific combination of 
-taxing districts. Subject to change annually due to changing levies, bonds, 
-incorporations and annexations. 
-Exemption Type - 
-Current Year
-Text 40 Type of exemption, if any, applied to the property.
-Current Use Code - 
-Current Year
-Text 5 AGRI - Agricultural
-CT - Current Use Timber
-FORDG - Forest Designated
-OPBRS - Open Space PBRS
-OPEN - Open Space
-Land Value - Current 
-Year
-Integer Total fair market value of land for the parcel, as determined by the appraisal 
-process.
-Improvement Value - 
-Current Year
-Integer Total fair market value of improvements (buildings, structures) for the parcel, as 
-determined by the appraisal process.
-Total Market Value - 
-Current Year
-Integer Total fair market value of land and improvements for the parcel, as  determined 
-by the appraisal process.
-Taxable Value - Current 
-Year
-Integer Market value of the property, minus any exemptions granted.
-Range Text 10 Range
-Township Text 10 Township
-Section Text 20 Section
-Quarter Section Text 20 Quarter
-Subdivision Name Text 50 Subdivision name
-Located On Parcel Text 10 Real property parcel number on which this improvement-only parcel is located.  
-Applies to Personal Property, Mobile Homes and (Leasehold) Structures.
-  ---- page break
+===== https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_4CO_AREA_2876/FeatureServer/0/query?where=1%3D1&outFields=COUNTY&returnDistinctValues=true&returnGeometry=false&f=json
+ status 200 application/json; charset=utf-8 505
+  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":2926,"latestWkid":2926},"fields":[{"name":"COUNTY","type":"esriFieldTypeString","alias":"COUNTY","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null}],"features":[{"attributes":{"COUNTY":"KING"}},{"attributes":{"COUNTY":"KITSAP"}},{"attributes":{"COUNTY":"PIERCE"}},{"attributes":{"COUNTY":"SNOHOMISH"}}]}'
+  parcel-like services: []
+  layers: []
 
-===== https://online.co.pierce.wa.us/cfapps/atr/datamart/metadata/improvement.pdf
- status 200 application/pdf 35678
-Field names in bold represent the primary key(s)
-Field Name Type Size Description
-Parcel Number Text 10 Unique 10 digit number assigned to each property.
-Building ID Text 5 Unique identifier for each improvement record on a parcel.  Note, not all 
-improvements are on a separate record and may not always be in sequence.
-Property Type Text 15 Links the buildings on the individual records to the proper cost and depreciation 
-tables. Options include Commercial, Duplex, Industrial, Mobile Home, Multiple 
-Unit, Out Building, Residential, Townhouse and Triplex.
-Neighborhood Text 10 Represents boundaries for land subject to similar social, environmental, 
-economic and governmental forces. Neighborhoods are typically located within a 
-geographic area defined by natural, man-made, or political boundaries. 
-Residential Neighborhoods and LEA’s are the same.  Commercial 
-Neighborhoods define the location of the property, while Commmercial LEA’s 
-define the use of the property.
-Neighborhood Extension Text 10 Based on property type:
-Commercial - represents the primary occupancy or use of the property.  
-Residential - not used, therefore they are set to zero.  
-Mobile/Manufactured Homes - based upon the underlying land ownership.  All 
-Mobile/Manufactured homes located on land owned by the Mobile/Manufactured 
-home owner are coded with the Neighborhood Extension 0. Exception - 
-Mobile/Manufactured homes located within a park and owned by the park owner, 
-will carry the same Neighborhood Extension as the park.  Mobile Homes in a 
-park have a neighborhood extension of  PL 1 (P = Park, L = Leased); P2, P3, P4 
-etc.
-Square Feet Integer Sum of the square feet for the 'built as' types identified for the building.  Each 
-building may have one or more 'built as' type (see IMPROVEMENT BUILTAS 
-table), though usually only one.  The exceptions are 'built as' # 124 and 126 
-(Add on only Res & Com) or any type of Storage Tank, where it represents the 
-count of those 'built as' as opposed to the sum of their square feet. 
-Net Square Feet Integer Used primarily to calculate income on commercial properties, where it typically 
-represents the sum of the net rentable area(s).  This number may be 
-representative of one or more buildings.  If part of a Group Account, these 
-buildings may be located on more than one parcel. For Residential it is equal to 
-the built as square feet or zero (0). 
-Improvement Table
-Pierce County Assessor-Treasurer Data Mart
-  ---- page break
-Field Name Type Size Description
-Percent Complete Decimal 15,4 Describes the stage of new construction.  A completed structure is listed at 
-100% complete.  Structures less than 100% complete are listed at the 
-appropriate percent complete based on the appraisers observation.  Depending 
-on the duration of the construction, in some cases the appraiser may move the 
-structure to 100% complete with an adjustment to the building for any unfinished 
-work.
-Condition Text 15 Captures the overall depreciation of a structure.  Condition is a reflection of the 
-maintenance and upkeep of the structure.  
-Quality Text 15 Indication of the quality of the materials used, workmanship, architectural 
-attractiveness, and functional design.
-Primary Occupancy 
-Code
-Integer Numeric code for how an improvement is being occupied.  If there are multiple 
-occupancies, the primary occupancy code is determined by the code with the 
-largest occupancy percentage. 
-Primary Occupancy 
-Description
-Text 255 Text description for the primary occupancy code.
-Mobile Home Serial 
-Number
-Text 30 Serial number Listed on the mobile home title.
-Mobile Home Total 
-Length
-Integer Length in feet taken from the mobile home title and may be updated as a result 
-of an inspection by an appraiser. 
-Mobile Home Make Text 30 Make of the mobile home.
-Attic Finished Square 
-Feet
-Integer Finished living area in the attic.
-Basement Square Feet Integer Total square footage of the basement.
-Basement Finished 
-Square Feet
-Integer Finished square footage of  the basement.
-Carport Square Feet Integer Total square footage of all carports 
-Balcony Square Feet Integer Total square feet of all balcony areas.   A balcony could be a veranda, lanai, or 
-gallery.  These are typically condos with exterior lanai's or church balconies.  
-Porch Square Feet Integer Total number of square feet associated with all porches.
-Attached Garage 
-Square Feet
-Integer Total square footage of the attached or built in garage(s).
-Detached Garage 
-Square Feet
-Integer Total detached garage(s) square footage.
-Fireplaces Integer Total count of single, double or PreFab stoves.
-Basement Garage Door Integer Indicates if the basement garage doors are single or double.  The default  is 
-double if there is both a single and a double door. 
-  ---- page break
+===== https://online.co.pierce.wa.us/datamart/improvement.zip
+ status 200 application/x-zip-compressed 4027636
+ in zip: improvement.txt 40439814
+  columns: 0019121002 | 1 | Residential | 101114 | 0 | 1673 | 0 | 1.0000 | Average | Good | 100 | Single Family Residential |  |  |  | 889 | 1596 | 1596 |  |  | 1732 |  | 768 | 3 | 
+  row: {"0019121002": "0019121003", "1": "1", "Residential": "Residential", "101114": "101114", "0": "0", "1673": "520", "1.0000": "1.0000", "Average": "Extra Poor", "Good": "Low", "100": "100", "Single Family Residential": "Single Family Residential", "": "", "889": "", "1596": "", "1732": "", "768": "", "3": "1"}
+  row: {"0019121002": "0019121006", "1": "1", "Residential": "Residential", "101114": "101114", "0": "0", "1673": "1465", "1.0000": "1.0000", "Average": "Average", "Good": "Good", "100": "100", "Single Family Residential": "Single Family Residential", "": "", "889": "", "1596": "", "1732": "964", "768": "", "3": "1"}
+  row: {"0019121002": "0019121009", "1": "1", "Residential": "Residential", "101114": "101114", "0": "0", "1673": "440", "1.0000": "1.0000", "Average": "Average", "Good": "Average", "100": "100", "Single Family Residential": "Single Family Residential", "": "", "889": "", "1596": "", "1732": "1244", "768": "", "3": "1"}
+  more rows: 363554
