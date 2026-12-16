@@ -1,35 +1,41 @@
 
-===== https://kitsap.gov/assessor/Documents/Parcels.txt
- status 200 text/plain 11116171
-  columns: rp_acct_id | acct_no | jurisdiction | map_no | acres | s_t_r | qtr_sec | land_for_bldg_id | exemption_id | nbrhd | property_class | level_site | high_site | low_site | rolling_site | swampy_site | water_util | sewer_util | gas_util | electric_util | street_type | sidewalk | alley | wf
-  row: {"rp_acct_id": "1015452", "acct_no": "052201-1-008-2004", "jurisdiction": "Kitsap County", "map_no": "X05N", "acres": "2.58", "s_t_r": "05221E", "qtr_sec": "NE", "land_for_bldg_id": "", "exemption_id": "", "nbrhd": "7402401", "property_class": "119", "level_site": "", "high_site": "", "low_site": "", "rolling_site": "", "swampy_site": "", "water_util": "", "sewer_util": "", "gas_util": "", "electric_util": "", "street_type": "", "sidewalk": "", "alley": "", "wf": "N"}
-  row: {"rp_acct_id": "1151356", "acct_no": "162401-3-082-2004", "jurisdiction": "Bremerton", "map_no": "R16S", "acres": "0.23", "s_t_r": "16241E", "qtr_sec": "SW", "land_for_bldg_id": "", "exemption_id": "", "nbrhd": "7100541", "property_class": "111", "level_site": "", "high_site": "", "low_site": "", "rolling_site": "", "swampy_site": "", "water_util": "", "sewer_util": "", "gas_util": "", "electric_util": "", "street_type": "", "sidewalk": "", "alley": "", "wf": "N"}
-  row: {"rp_acct_id": "1103357", "acct_no": "012401-2-020-1000", "jurisdiction": "Kitsap County", "map_no": "Q01N", "acres": "1.57", "s_t_r": "01241W", "qtr_sec": "NW", "land_for_bldg_id": "", "exemption_id": "", "nbrhd": "7401118", "property_class": "119", "level_site": "", "high_site": "", "low_site": "", "rolling_site": "", "swampy_site": "", "water_util": "", "sewer_util": "", "gas_util": "", "electric_util": "", "street_type": "", "sidewalk": "", "alley": "", "wf": "N"}
-  more rows: 125405
+===== https://gis.clark.wa.gov/arcgisfed/rest/services/Assessor/SalesFinderPrototypeSchema/MapServer/1
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://kitsap.gov/assessor/Documents/Dwellings.txt
- status 200 text/plain 13330341
-  columns: id | rp_acct_id | acct_no | ext | improvement_id | bsmt_tot_sf | bsmt_lvg_sf | lower_tot_sf | lower_lvg_sf | above_tot_sf | above_lvg_sf | tot_sf | tot_lvg | heating | air_cond | house_type | roof_material | bedrms | full_baths | half_baths | des_ext_lvg_units | cvt_ext_lvg_units | qual | yr_blt | yr_remo | pct_complete | cond | adj1 | adj2 | adj3
-  row: {"id": "1", "rp_acct_id": "1576024", "acct_no": "4305-000-011-0001", "ext": "R02", "improvement_id": "D  ", "bsmt_tot_sf": "", "bsmt_lvg_sf": "", "lower_tot_sf": "", "lower_lvg_sf": "", "above_tot_sf": "2068", "above_lvg_sf": "2068", "tot_sf": "0", "tot_lvg": "0", "heating": "Heat pump", "air_cond": "", "house_type": "21 Avg Half-story", "roof_material": "Comp sh to 235#", "bedrms": "2", "full_baths": "2", "half_baths": "0", "des_ext_lvg_units": "0", "cvt_ext_lvg_units": "0", "qual": "Avg", "yr_blt": "1983", "yr_remo": "0", "pct_complete": "0", "cond": "AV", "adj1": "", "adj2": "", "adj3": ""}
-  row: {"id": "2", "rp_acct_id": "1575653", "acct_no": "4303-000-165-0007", "ext": "R02", "improvement_id": "D  ", "bsmt_tot_sf": "", "bsmt_lvg_sf": "", "lower_tot_sf": "", "lower_lvg_sf": "", "above_tot_sf": "1112", "above_lvg_sf": "1112", "tot_sf": "0", "tot_lvg": "0", "heating": "Electric baseboard", "air_cond": "", "house_type": "15 Fair Rambler", "roof_material": "Comp sh to 235#", "bedrms": "2", "full_baths": "1", "half_baths": "0", "des_ext_lvg_units": "0", "cvt_ext_lvg_units": "0", "qual": "Fair", "yr_blt": "1971", "yr_remo": "1979", "pct_complete": "0", "cond": "G", "adj1": "Quality", "adj2": "", "adj3": ""}
-  row: {"id": "3", "rp_acct_id": "1575240", "acct_no": "4303-000-124-0007", "ext": "R02", "improvement_id": "D  ", "bsmt_tot_sf": "", "bsmt_lvg_sf": "", "lower_tot_sf": "816", "lower_lvg_sf": "816", "above_tot_sf": "844", "above_lvg_sf": "844", "tot_sf": "0", "tot_lvg": "0", "heating": "Electric baseboard", "air_cond": "", "house_type": "23 Avg Split entry", "roof_material": "Comp sh to 235#", "bedrms": "3", "full_baths": "1", "half_baths": "1", "des_ext_lvg_units": "0", "cvt_ext_lvg_units": "0", "qual": "Avg", "yr_blt": "1979", "yr_remo": "0", "pct_complete": "0", "cond": "AV", "adj1": "", "adj2": "", "adj3": ""}
-  more rows: 90780
+===== https://gis.clark.wa.gov/arcgisfed/rest/services/Assessor
+ FAILED <HTTPError 403: 'Forbidden'>
 
-===== https://kitsap.gov/assessor/Documents/Valuations.txt
- status 200 text/plain 19823999
-  columns: ID | rp_acct_id | acct_no | property_class | tax_yr | land_av | land_mkt_av | impr_av | market_value | taxable_av | tax_code
-  row: {"ID": "1", "rp_acct_id": "1010107", "acct_no": "012201-1-001-1007", "property_class": "880", "tax_yr": "2026", "land_av": "19760", "land_mkt_av": "0", "impr_av": "0", "market_value": "0", "taxable_av": "19760", "tax_code": "8179"}
-  row: {"ID": "2", "rp_acct_id": "1010107", "acct_no": "012201-1-001-1007", "property_class": "880", "tax_yr": "2027", "land_av": "19900", "land_mkt_av": "0", "impr_av": "0", "market_value": "0", "taxable_av": "19900", "tax_code": "8179"}
-  row: {"ID": "3", "rp_acct_id": "1010156", "acct_no": "012201-1-005-2001", "property_class": "111", "tax_yr": "2026", "land_av": "202620", "land_mkt_av": "202620", "impr_av": "225950", "market_value": "428570", "taxable_av": "428570", "tax_code": "8170"}
-  more rows: 250875
+===== https://gismo.spokanecounty.org/arcgis/rest/services
+ FAILED <HTTPError 403: 'Forbidden'>
 
-===== https://kitsap.gov/assessor/Documents/Property_addresses.txt
- status 200 text/plain 8577660
-  columns: ID | rp_acct_id | st_no | prefix | street_name | identifier | suffix | suite_unit | city | state | zip_code | street_addr
-  row: {"ID": "1", "rp_acct_id": "1426329", "st_no": "1947", "prefix": "", "street_name": "(hidden)", "identifier": "WAY", "suffix": "", "suite_unit": "2", "city": "BREMERTON", "state": "WA", "zip_code": "98337", "street_addr": "1947 GREGORY WAY"}
-  row: {"ID": "2", "rp_acct_id": "1477793", "st_no": "3045", "prefix": "", "street_name": "(hidden)", "identifier": "AVE", "suffix": "", "suite_unit": "", "city": "BREMERTON", "state": "WA", "zip_code": "98310", "street_addr": "3045 HALVERSON AVE"}
-  row: {"ID": "3", "rp_acct_id": "2281228", "st_no": "10292", "prefix": "", "street_name": "(hidden)", "identifier": "PL", "suffix": "NE", "suite_unit": "", "city": "POULSBO", "state": "WA", "zip_code": "98370", "street_addr": "10292 HOMEPORT PL NE"}
-  more rows: 111287
-
-===== https://kitsap.gov/assessor/Documents/Sales.txt
- FAILED <HTTPError 404: 'NOT FOUND'>
+===== https://www.arcgis.com/sharing/rest/search?q=owner%3Athurston*%20parcel&num=30&f=json
+  Thurston Parcels | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/Common_Layers/Parcels/FeatureServer/4 | Thurston_GeoData
+  Parcels_Thurston_County | Feature Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County/FeatureServer | Thurston_GeoData
+  Parcels_in_Thurston_County_Mercator | Feature Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County_Mercator/FeatureServer | Thurston_GeoData
+  Nisqually_Subarea_Parcels | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/Nisqually_Subarea_Parcels/FeatureServer | Thurston_GeoData
+  Parcels_in_Thurston_County_Mercator_SSL | Feature Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County_Mercator/FeatureServer | Thurston_GeoData
+  Parcels_Thurston_County | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County/MapServer | Thurston_GeoData
+  Parcels_in_Thurston_County_Mercator | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County_Mercator/MapServer | Thurston_GeoData
+  Thurston Address Points TCOMM | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_AddressPoints_TCOMM/FeatureServer | Thurston_GeoData
+  Assessor’s Property Table Extended | Document Link | https://www.thurstoncountywa.gov/assessor-database-extracts | Thurston_GeoData
+  Assessor’s Property Table | Document Link | https://www.thurstoncountywa.gov/assessor-database-extracts | Thurston_GeoData
+  NisquallyZoning | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/NisquallyZoning/FeatureServer | Thurston_GeoData
+  Thurston Zoning | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_ZoningOS/FeatureServer | Thurston_GeoData
+  Thurston Urban Growth Areas | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_UGA/FeatureServer | Thurston_GeoData
+  Thurston Street Address TCOMM | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_StreetAddress_TCOMM/FeatureServer | Thurston_GeoData
+  Nisqually Subarea Planning -- Find My Parcel | Web Mapping Application | https://thurston.maps.arcgis.com/apps/webappviewer/index.html?id=92d13396859442f1b4659dc998610f9d | Thurston_GeoData
+  Thurston Zoning | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Thurston_Zoning/MapServer | Thurston_GeoData
+  Thurston Zip Codes | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_ZipCodes/FeatureServer | Thurston_GeoData
+  Thurston Wetlands | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_Wetlands/FeatureServer | Thurston_GeoData
+  Thurston Fire Districts TCOMM | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_FireDistricts_TCOMM/FeatureServer | Thurston_GeoData
+  Thurston Wetland Buffers | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_WetlandBuffers/FeatureServer | Thurston_GeoData
+  Thurston School Districts | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_SchoolDistricts/FeatureServer | Thurston_GeoData
+  Thurston Zip Code Points | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_ZipCodePoints/FeatureServer | Thurston_GeoData
+  Thurston Wetlands | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/Thurston_Wetlands/FeatureServer | Thurston_GeoData
+  Comprehensive Plan Update 2019 Layers | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/comp_plan_basic_data/FeatureServer | Thurston_GeoData
+  NisquallySubareaLayers | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/NisquallySubareaLayers/FeatureServer | Thurston_GeoData
+  Thurston_Parcels | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Thurston_Parcels/MapServer/ | Thurston_GeoData
+  Thurston_Parcels | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Thurston_Parcels/MapServer/ | Thurston_GeoData
