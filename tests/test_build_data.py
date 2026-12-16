@@ -223,7 +223,7 @@ def test_goodhue_rows_build_into_homes(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     build_data.build(raw, tmp_path / "out")
     home = json.loads((tmp_path / "out" / "goodhue" / "red-wing.json").read_text())[0]
-    assert home[:9] == ["550000001", "101 MAIN ST", 1556, 1997, 457000, 0, "1.5 story", "2006-08-30", 327500]
+    assert home[:9] == ["550000001", "101 MAIN ST", 1556, 1997, 457000, 5256, "1.5 story", "2006-08-30", 327500]  # 1.15%
     assert home[9:] == [44.5, -92.5]
 
 
@@ -549,7 +549,7 @@ def test_massachusetts_county_is_built_town_by_town(tmp_path, monkeypatch):
     assert {c["name"]: c["vy"] for c in county["cities"]} == {"Quincy": 2026, "Milton": 2025}
     assert county["except"] == ["Holbrook"] and "value_year" not in county
     first = json.loads((tmp_path / "out" / "norfolk-ma" / "quincy.json").read_text())[0]
-    assert first[build_data.ROW.index("tax")] == round(first[build_data.ROW.index("emv")] * 0.0109)
+    assert first[build_data.ROW.index("tax")] == round(first[build_data.ROW.index("emv")] * 0.01178)  # Quincy
 
 
 def test_ct_rows_keep_houses_and_condos_market_value_and_never_owner_columns():
@@ -597,3 +597,20 @@ def test_connecticut_marks_towns_whose_new_values_are_not_in_the_file(tmp_path, 
     towns = {c["name"]: c for c in county["cities"]}
     assert towns["Hartford"]["vy"] == 2021 and towns["Hartford"]["rv"] == 2026
     assert towns["Stamford"]["vy"] == 2022 and "rv" not in towns["Stamford"]
+
+
+def test_drop_copies_keeps_one_per_parcel():
+    import build_data
+    h = {"pin": "1", "addr": "1 MAIN ST", "sqft": 1500, "year": 1990, "emv": 200000, "price": 0, "sale": ""}
+    sold = dict(h, price=210000, sale="2025-05-01")
+    other = dict(h, pin="2")
+    out = build_data.drop_copies([h, sold, dict(h), other])
+    assert len(out) == 2 and any(x["price"] == 210000 for x in out)
+
+
+def test_local_tax_rates_match_towns_with_zip_suffix():
+    import tax_rates
+    rates = {"county": {"wake-nc": 0.005}, "town": {"wake-nc": {"cary": 0.0088}}}
+    assert tax_rates.rate_for(rates, "wake-nc", "Cary (27511)") == 0.0088
+    assert tax_rates.rate_for(rates, "wake-nc", "Wake County") == 0.005
+    assert tax_rates.rate_for(rates, "harris-tx", "Houston") is None

@@ -67,7 +67,8 @@ def purchase_rows(sessions):
             "amount_total": s.get("amount_total"), "currency": s.get("currency"),
             "products": "; ".join(i.get("description") or "" for i in items),
             "quantity": sum(i.get("quantity") or 0 for i in items),
-            "payment_link": s.get("payment_link"), "customer": s.get("customer"),
+            "payment_link": s.get("payment_link"), "payment_intent": s.get("payment_intent"),
+            "customer": s.get("customer"),
             "email": c.get("email"), "name": c.get("name"), "phone": c.get("phone"),
             "billing_line1": a.get("line1"), "billing_city": a.get("city"), "billing_state": a.get("state"),
             "billing_postal_code": a.get("postal_code"), "billing_country": a.get("country"),
@@ -179,6 +180,102 @@ def funnel_rows(lookups, purchases):
                    "session_id": p["session_id"]}
 
 
+# ---- money-back guarantee ledger (Will, Dec 15 2026) ------------------------------------------------------
+# "Keep track of each individual one, so we don't count the money as made until after their deadline."
+# Terms: site/guarantee.html. A buyer whose appeal doesn't lower one year's tax by $39 gets the $39 back if they
+# claim within 60 days of the decision, and no later than the last day below. So a sale is only "earned" once
+# that last day has passed with no claim (or the buyer told us they saved $39 or more). Until then it is "pending".
+# The last day is tied to the filing season the purchase falls in:
+#   Ohio: complaints due Mar 31; boards must decide within 180 days (R.C. 5715.19(C)); last claim day Dec 31.
+#   Massachusetts: applications due with the first actual bill (usually Feb 1); assessors have 3 months, then it
+#     counts as denied; last claim day Jul 31.
+#   Minnesota: not on sale yet; set when sales open (local/county boards decide by about July): Sep 30 for now.
+# Claims are recorded one file per purchase in the private bucket, activity/guarantee/claims/<session_id>.json,
+# {"status": "claim open" | "refunded" | "not covered" | "extended", "at": "YYYY-MM-DD"}, by the customer-records
+# workflow's claim inputs. Stripe refunds are read straight from Stripe when the key allows it.
+GUARANTEE_FILING = {"oh": (3, 31), "ma": (2, 1), "mn": (5, 31)}   # month, day of the filing deadline
+GUARANTEE_LAST = {"oh": (12, 31), "ma": (7, 31), "mn": (9, 30)}   # month, day of the last claim day, same year
+GUARANTEE_FROM = 1797055200  # purchases from Dec 12 2026 Central on; the guarantee went up later, but earlier ones were tests
+
+
+def guarantee_closes(state: str | None, created: int | None) -> str | None:
+    """Last claim day for a purchase: the season whose filing deadline is on or after the purchase date."""
+    from datetime import date, datetime, timezone
+    if state not in GUARANTEE_FILING or not created:
+        return None
+    bought = datetime.fromtimestamp(created, timezone.utc).date()
+    m, d = GUARANTEE_FILING[state]
+    year = bought.year if bought <= date(bought.year, m, d) else bought.year + 1
+    lm, ld = GUARANTEE_LAST[state]
+    return date(year, lm, ld).isoformat()
+
+
+def stripe_refunds(key: str) -> dict | None:
+    """payment_intent -> refunded cents, or None if the read key may not see refunds."""
+    import urllib.error
+    out, after = {}, None
+    while True:
+        q = [("limit", "100")] + ([("starting_after", after)] if after else [])
+        req = urllib.request.Request("https://api.stripe.com/v1/refunds?" + urllib.parse.urlencode(q),
+                                     headers={"Authorization": "Bearer " + key})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                page = json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):
+                return None
+            raise
+        for rf in page["data"]:
+            if rf.get("status") in ("succeeded", "pending") and rf.get("payment_intent"):
+                out[rf["payment_intent"]] = out.get(rf["payment_intent"], 0) + (rf.get("amount") or 0)
+        if not page.get("has_more"):
+            return out
+        after = page["data"][-1]["id"]
+
+
+def guarantee_rows(purchases, refunds: dict | None, claims: dict, answers: dict, today: str | None = None):
+    from datetime import date
+    today = today or date.today().isoformat()
+    for p in purchases:
+        st = state_of_home(p.get("home_county"))
+        closes = guarantee_closes(st, p.get("created"))
+        claim = claims.get(p["session_id"]) or {}
+        saved = (answers.get(p["session_id"]) or {}).get("tax_saved_dollars")
+        refunded = (refunds or {}).get(p.get("payment_intent") or "", 0)
+        if p.get("test") or (p.get("created") or 0) < GUARANTEE_FROM:
+            status = "test"
+        elif refunded or claim.get("status") == "refunded":
+            status = "refunded"
+        elif claim.get("status") in ("claim open", "extended"):
+            status = claim["status"]
+        elif isinstance(saved, (int, float)) and saved >= 39:
+            status = "earned (buyer saved $39+)"
+        elif closes and today > closes:
+            status = "earned"
+        else:
+            status = "pending"
+        yield {"session_id": p["session_id"], "created": p.get("created"), "state": st,
+               "home_county": p.get("home_county"), "amount_total": p.get("amount_total"),
+               "refunded_cents": refunded or (p.get("amount_total") if claim.get("status") == "refunded" else 0),
+               "guarantee_closes": closes, "claim_status": claim.get("status"), "claim_at": claim.get("at"),
+               "status": status}
+
+
+def guarantee_summary(rows) -> None:
+    from collections import Counter
+    real = [r for r in rows if r["status"] != "test"]
+    money = Counter()
+    for r in real:
+        key = "earned" if r["status"].startswith("earned") else r["status"]
+        money[key] += ((r["amount_total"] or 0) - (r["refunded_cents"] or 0) if key != "refunded" else 0) / 100
+    count = Counter("earned" if r["status"].startswith("earned") else r["status"] for r in real)
+    pend = sorted(r["guarantee_closes"] or "?" for r in real if r["status"] == "pending")
+    print("guarantee: " + ", ".join(f"{k} {count[k]} (${money[k]:,.2f})" for k in sorted(count)) if real
+          else "guarantee: no real purchases yet")
+    if pend:
+        print(f"  pending sales clear between {pend[0]} and {pend[-1]} unless claimed")
+
+
 def keep_copy(store, path: Path, name: str) -> None:
     """Latest table, plus a dated copy so a refresh never overwrites an older day."""
     from datetime import date
@@ -241,6 +338,16 @@ def main() -> None:
               f"{sum(1 for r in outs if r['survey_sent_at'])} surveys sent")
         if outs and to_parquet(src, args.work / "outcomes.parquet", "json"):
             keep_copy(store, args.work / "outcomes.parquet", "outcomes")
+        refunds = stripe_refunds(key)
+        if refunds is None:
+            print("refunds: the Stripe read key can't see refunds; counting only refunds recorded as claims")
+        claims = read_folder(store, "activity/guarantee/claims/", args.work / "claims")
+        led = list(guarantee_rows(rows, refunds, claims, answers))
+        src = args.work / "guarantee.jsonl"
+        src.write_text("".join(json.dumps(r) + "\n" for r in led))
+        guarantee_summary(led)
+        if led and to_parquet(src, args.work / "guarantee.parquet", "json"):
+            keep_copy(store, args.work / "guarantee.parquet", "guarantee")
     else:
         print("purchases: skipped (no STRIPE_READ_KEY secret)")
 

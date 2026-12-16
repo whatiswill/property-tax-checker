@@ -86,7 +86,7 @@ def test_packet_quotes_our_value_only_when_the_years_match():
 def test_massachusetts_packet_sells_only_fiscal_2027_towns_and_keeps_to_the_abatement_rules():
     compare = (ROOT / "site" / "compare.js").read_text()
     assert "MA_SELLING=true" in compare  # Will switched Massachusetts on, December 10, 2026
-    assert "MA_SELLING&&maOpen(path)&&valueYear===MA_FY-1&&" in compare  # only confirmed quarterly-bill towns, on fiscal 2027 values
+    assert "MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1&&" in compare  # only confirmed quarterly-bill towns, on fiscal 2027 values
     assert "cambridge" not in compare.split("const MA_OPEN=")[1].split(";")[0]  # its deadline was November 18, 2026
     assert "FAC.standsFor(countyOf(cs)),m.path)" in (ROOT / "site" / "index.html").read_text()
     app = (ROOT / "server" / "packet_app.js").read_text()
@@ -103,7 +103,7 @@ def test_connecticut_is_checker_only_and_asks_for_the_new_value_in_revalued_town
     compare = (ROOT / "site" / "compare.js").read_text()
     assert "state!=='CT'&&" in compare  # no Connecticut packet is sold
     for needed in ("February 20, 2027", "Board of Assessment Appeals", "Superior Court", "townRv(m.path)",
-                   "Type the new <b>appraised value</b> from your revaluation notice", "Nothing you type is stored or sent anywhere"):
+                   "Type the new <b>appraised value</b> from your revaluation notice", "The value you type stays in your browser"):
         assert needed in page, needed
     assert "was worth" not in page
 

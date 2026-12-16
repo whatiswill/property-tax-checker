@@ -10,6 +10,15 @@ on:
         description: "First send one test lookup to the live site (home starts with test|), to prove recording works"
         type: boolean
         default: false
+      claim_session:
+        description: "Money-back guarantee: the purchase's Stripe Checkout Session id (cs_live_...), to record a claim"
+        type: string
+        default: ""
+      claim_status:
+        description: "What happened to that claim"
+        type: choice
+        options: ["claim open", "refunded", "not covered", "extended"]
+        default: "claim open"
 permissions:
   contents: read
 concurrency: customer-records
@@ -34,4 +43,15 @@ jobs:
           curl -s -o /dev/null -w "site answered %{http_code}\n" -X POST https://fairassessmentcheck.com/api/lookup \
             -H 'content-type: application/json' -d '{"home":"test|test.json|PING-'"$GITHUB_RUN_ID"'","verdict":"test"}'
           sleep 5
+      - name: Record a guarantee claim
+        if: ${{ inputs.claim_session != '' }}
+        env:
+          SESSION: ${{ inputs.claim_session }}
+          STATUS: ${{ inputs.claim_status }}
+        run: |
+          [[ "$SESSION" =~ ^cs_(live|test)_[A-Za-z0-9]+$ ]] || { echo "not a Checkout Session id"; exit 1; }
+          printf '{"status": "%s", "at": "%s"}' "$STATUS" "$(date -u +%F)" > claim.json
+          aws --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --region auto s3 cp --only-show-errors \
+            claim.json "s3://$R2_BUCKET/activity/guarantee/claims/$SESSION.json"
+          echo "recorded: $STATUS"
       - run: python archive/customers.py --work "$RUNNER_TEMP/customers" --upload

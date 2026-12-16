@@ -1042,6 +1042,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "charlottesville-city-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.55,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 10890,
+  "pay_year": 2026,
+  "rows": 10890,
+  "source": "City of Charlottesville Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    10890
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.55,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "chesterfield-va": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3602,6 +3629,35 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "jackson-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0
+  },
+  "homes": 7292,
+  "pay_year": 2027,
+  "rows": 7354,
+  "source": "Jackson County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    7346
+   ],
+   [
+    "Res condo",
+    8
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "The Auditor's spreadsheet, sent in December 2026, labels every value tax year 2026."
+ },
  "jefferson-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4180,6 +4236,34 @@
   "with_sale": 0.461,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "lucas-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.61,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 137005,
+  "rows": 139917,
+  "source": "Lucas County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    133527
+   ],
+   [
+    "Res condo",
+    6390
+   ]
+  ],
+  "with_sale": 0.617,
+  "with_size": 1.0
  },
  "lyon": {
   "filled": {
@@ -4906,6 +4990,33 @@
   "value_year": 2026,
   "with_sale": 0.09,
   "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "newport-news-city-va": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.48,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 47231,
+  "pay_year": 2026,
+  "rows": 47235,
+  "source": "City of Newport News Real Estate Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    47235
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.483,
+  "with_size": 0.997,
   "year_basis": "Stated in the county's file."
  },
  "norfolk-ma": {

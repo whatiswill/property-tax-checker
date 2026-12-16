@@ -15,6 +15,8 @@ import re
 from datetime import date
 from pathlib import Path
 
+import tax_rates
+
 # Field names from the Minnesota parcel data standard used by the metro dataset.
 FIELDS = {
     "pin": "COUNTY_PIN",
@@ -113,7 +115,7 @@ def clean_home(r: dict) -> dict | None:
     return {
         "pin": str(r.get("pin") or ""),
         "addr": f"{num} {street}".upper(),
-        "city": str(r.get("city") or r.get("post") or "").strip().title() or zip_area(r.get("zip")),
+        "city": re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), str(r.get("city") or r.get("post") or "").strip().title()) or zip_area(r.get("zip")),
         "sqft": sqft,
         "year": to_int(r.get("year")),
         "emv": emv,
@@ -235,7 +237,20 @@ def read_jsonl(path: Path) -> list[dict]:
         h = clean_home({std[k]: v for k, v in raw.items() if k in std})
         if h:
             homes.append(h)
-    return homes
+    return drop_copies(homes)
+
+
+def drop_copies(homes: list[dict]) -> list[dict]:
+    """Some county files list one home more than once (a parcel drawn as several shapes, or repeated building
+    lines). Copies would fill the 25 nearest similar homes with the same house, so each parcel, address, size,
+    year and value is kept once, preferring the copy with a sale."""
+    best: dict[tuple, dict] = {}
+    for h in homes:
+        k = (h["pin"], h["addr"], h["sqft"], h["year"], h["emv"])
+        old = best.get(k)
+        if old is None or (not (old["price"] and old["sale"]) and h["price"] and h["sale"]):
+            best[k] = h
+    return list(best.values())
 
 
 def raw_report(path: Path) -> dict:
@@ -357,6 +372,44 @@ def write_finder(out: Path, index: dict) -> int:
     return sum(len(b["r"]) for b in buckets.values())
 
 
+def write_boxes(out: Path, index: dict) -> int:
+    """Where each city file's homes lie, so the checker can compare a home with neighbours across a town line.
+
+    Writes out/boxes/<county slug>.json as {"<city file>": [min lat, min lon, max lat, max lon, group, name]}.
+    The box leaves out the 0.5% of homes furthest to each side, so one misplaced map point does not stretch it.
+    group says which files share an assessor: the county, except in Massachusetts and Connecticut, where each
+    town assesses its own homes (Boston's ZIP files share one group). Files with no map points are left out.
+    """
+    boxes_dir = out / "boxes"
+    boxes_dir.mkdir(parents=True, exist_ok=True)
+    for old in boxes_dir.glob("*.json"):
+        old.unlink()
+    lat_i, lon_i = ROW.index("lat"), ROW.index("lon")
+    written = 0
+    for county in index["counties"]:
+        state = county.get("state", "MN")
+        boxes = {}
+        for city in county["cities"]:
+            path = out / county["slug"] / city["file"]
+            if not path.exists():
+                continue
+            pts = [(r[lat_i], r[lon_i]) for r in json.loads(path.read_text())
+                   if len(r) > lon_i and r[lat_i] and r[lon_i]]
+            if not pts:
+                continue
+            lats, lons = sorted(p[0] for p in pts), sorted(p[1] for p in pts)
+            cut = int(len(pts) * 0.005)
+            lo, hi = cut, len(pts) - 1 - cut
+            place = re.sub(r"\s*\(\d{5}\)$", "", city["name"])
+            group = slug(place) if state in ("MA", "CT") else county["slug"]
+            boxes[city["file"]] = [round(lats[lo], 4), round(lons[lo], 4), round(lats[hi], 4), round(lons[hi], 4),
+                                   group, city["name"]]
+        if boxes:
+            (boxes_dir / f"{county['slug']}.json").write_text(json.dumps(boxes, separators=(",", ":")))
+            written += 1
+    return written
+
+
 # Counties whose public data has no tax amounts: a county-wide rate (yearly tax / market value) stands in, so the
 # "about $X a year" line is not far off. Fairfield: 35% x the median Class 1 effective rate on the Treasurer's
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
@@ -368,6 +421,7 @@ STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL"
 # Connecticut: town mill rates run from about 15 to 45 on a 70% assessment; 2% of market value is the middle.
 # Rough stand-ins until local rates are added: Cook County's typical home pays about 2.1% of its market value a year;
 # Texas about 1.8%; Florida homesteads about 0.9%.
+LOCAL_RATES = tax_rates.load()
 STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089}
 
 
@@ -406,6 +460,7 @@ VALUE_YEARS = {
                           "the tax year 2026 values were set."),
     "summit-oh": (2026, "The Fiscal Office's file labels its values tax year 2027, the year it is now working on. They "
                         "were set in the 2026 reappraisal; homes recalculated after September 2026 are left out."),
+    "jackson-oh": (2026, "The Auditor's spreadsheet, sent in December 2026, labels every value tax year 2026."),
     "union-oh": (2026, "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year "
                        "2026 values were set."),
 }
@@ -436,6 +491,8 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "NC":
         return f"{name} County Assessor's Office"
     if state == "VA":
+        if name.endswith(" City") and name not in ("James City", "Charles City"):
+            return f"City of {name[:-5]} Real Estate Assessments"
         return f"{name} County Real Estate Assessments"
     if state == "FL":
         return f"{name} County Property Appraiser, via the Florida Department of Revenue's tax roll file"
@@ -498,10 +555,15 @@ def build(raw: Path, out: Path) -> dict:
         else:
             homes, years = same_year(path.stem, read_jsonl(path))
         rate = COUNTY_TAX_RATE.get(path.stem) or STATE_TAX_RATE.get(state)
-        if rate:
-            for h in homes:
-                if not h["tax"]:
-                    h["tax"] = round(h["emv"] * rate)
+        billed = [h["tax"] / h["emv"] for h in homes if h["tax"] and h["emv"]]
+        if len(billed) >= len(homes) / 2 and len(billed) < len(homes):  # most homes have a bill: the rest get the median
+            billed.sort()
+            rate = rate or round(billed[len(billed) // 2], 5)
+        for h in homes:  # no bill on file: the town's or county's own rate (tax_rates.json), else the stand-in
+            if not h["tax"]:
+                r = tax_rates.rate_for(LOCAL_RATES, path.stem, h["city"]) or rate
+                if r:
+                    h["tax"] = round(h["emv"] * r)
         q = quality(homes)
         report[path.stem] = {**raw_report(path), **q}
         # A county that is well covered apart from one or two big cities is published without them.
@@ -556,6 +618,7 @@ def build(raw: Path, out: Path) -> dict:
     index["find_buckets"] = FIND_BUCKETS
     old.write_text(json.dumps(index, indent=1))
     write_finder(out, index)
+    write_boxes(out, index)
     report_path.write_text(json.dumps(report, indent=1, sort_keys=True))
     return index
 
