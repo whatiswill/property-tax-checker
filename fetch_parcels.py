@@ -4031,6 +4031,46 @@ def fetch_thurston_wa(out: Path) -> int:
 STANDALONE["Thurston WA"] = fetch_thurston_wa
 
 
+# ---- Whatcom County WA (Bellingham): the county's public tax parcel layer (wcgis.whatcomcounty.us WhatcomCo_Property
+# MapServer/1): market value, living area, year built, use code, site address and city. Valued 2026 for 2027 taxes
+# (the layer links each parcel to the 2026 roll). Taxpayer and owner columns are in the layer and are never requested.
+# No site ZIP (placed in Census ZIP areas) and no sales.
+WHATCOM_WA = "https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Property/MapServer/1"
+
+
+def fetch_whatcom_wa(out: Path) -> int:
+    from collections import Counter
+    fields = ["prop_id", "geo_id", "property_type", "situs_num", "situs_street_prefix", "situs_street", "situs_unit",
+              "situs_city", "property_use_cd", "property_use_description", "market", "imprv_type", "yr_blt", "sqft_la"]
+    rows, uses, seen = [], Counter(), set()
+    for r in table_rows(WHATCOM_WA, fields, page=2000, geom=True):
+        use = str(r.get("property_use_cd") or "").strip()
+        desc = str(r.get("property_use_description") or "").upper()
+        uses[f"{use} {desc}"] += 1
+        kind = "single family" if use.startswith("11") else "condo" if "CONDO" in desc else None
+        num, value, size = str(r.get("situs_num") or "").strip(), dollars(r.get("market")), dollars(r.get("sqft_la"))
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("situs_street_prefix", "situs_street")).upper().split())
+        pid = str(r.get("prop_id") or "")
+        if not kind or not r.get("_pt") or not num.isdigit() or not street or value <= 0 or size < 300 or pid in seen:
+            continue
+        seen.add(pid)
+        if r.get("situs_unit"):
+            street += f" UNIT {str(r['situs_unit']).strip()}"
+        rows.append({"COUNTY_PIN": str(r.get("geo_id") or pid), "ANUMBER": num, "ST_NAME": street,
+                     "CTU_NAME": " ".join(str(r.get("situs_city") or "").split()).title(), "ZIP": "",
+                     "CO_NAME": "Whatcom", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(r.get("yr_blt")) or None, "USECLASS1": "Residential", "DWELL_TYPE": kind,
+                     "SALE_DATE": None, "SALE_VALUE": None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2026})
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
+    print("  Whatcom uses:", uses.most_common(20))
+    print(f"  Whatcom WA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Whatcom")))
+
+
+STANDALONE["Whatcom WA"] = fetch_whatcom_wa
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
