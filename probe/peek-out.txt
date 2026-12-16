@@ -1,41 +1,16 @@
 
-===== https://gis.clark.wa.gov/arcgisfed/rest/services/Assessor/SalesFinderPrototypeSchema/MapServer/1
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://map.co.thurston.wa.us/assessors/apte.zip
+ status 200 application/x-zip-compressed 19926869
+ in zip: apte.accdb 195010560
 
-===== https://gis.clark.wa.gov/arcgisfed/rest/services/Assessor
- FAILED <HTTPError 403: 'Forbidden'>
+===== https://map.co.thurston.wa.us/assessors/apt.zip
+ status 200 application/x-zip-compressed 11487420
+ in zip: apt.accdb 87113728
 
-===== https://gismo.spokanecounty.org/arcgis/rest/services
- FAILED <HTTPError 403: 'Forbidden'>
-
-===== https://www.arcgis.com/sharing/rest/search?q=owner%3Athurston*%20parcel&num=30&f=json
-  Thurston Parcels | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/Common_Layers/Parcels/FeatureServer/4 | Thurston_GeoData
-  Parcels_Thurston_County | Feature Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County/FeatureServer | Thurston_GeoData
-  Parcels_in_Thurston_County_Mercator | Feature Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County_Mercator/FeatureServer | Thurston_GeoData
-  Nisqually_Subarea_Parcels | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/Nisqually_Subarea_Parcels/FeatureServer | Thurston_GeoData
-  Parcels_in_Thurston_County_Mercator_SSL | Feature Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County_Mercator/FeatureServer | Thurston_GeoData
-  Parcels_Thurston_County | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County/MapServer | Thurston_GeoData
-  Parcels_in_Thurston_County_Mercator | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Parcels_in_Thurston_County_Mercator/MapServer | Thurston_GeoData
-  Thurston Address Points TCOMM | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_AddressPoints_TCOMM/FeatureServer | Thurston_GeoData
-  Assessor’s Property Table Extended | Document Link | https://www.thurstoncountywa.gov/assessor-database-extracts | Thurston_GeoData
-  Assessor’s Property Table | Document Link | https://www.thurstoncountywa.gov/assessor-database-extracts | Thurston_GeoData
-  NisquallyZoning | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/NisquallyZoning/FeatureServer | Thurston_GeoData
-  Thurston Zoning | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_ZoningOS/FeatureServer | Thurston_GeoData
-  Thurston Urban Growth Areas | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_UGA/FeatureServer | Thurston_GeoData
-  Thurston Street Address TCOMM | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_StreetAddress_TCOMM/FeatureServer | Thurston_GeoData
-  Nisqually Subarea Planning -- Find My Parcel | Web Mapping Application | https://thurston.maps.arcgis.com/apps/webappviewer/index.html?id=92d13396859442f1b4659dc998610f9d | Thurston_GeoData
-  Thurston Zoning | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Thurston_Zoning/MapServer | Thurston_GeoData
-  Thurston Zip Codes | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_ZipCodes/FeatureServer | Thurston_GeoData
-  Thurston Wetlands | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_Wetlands/FeatureServer | Thurston_GeoData
-  Thurston Fire Districts TCOMM | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_FireDistricts_TCOMM/FeatureServer | Thurston_GeoData
-  Thurston Wetland Buffers | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_WetlandBuffers/FeatureServer | Thurston_GeoData
-  Thurston School Districts | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_SchoolDistricts/FeatureServer | Thurston_GeoData
-  Thurston Zip Code Points | Feature Service | https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_ZipCodePoints/FeatureServer | Thurston_GeoData
-  Thurston Wetlands | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/Thurston_Wetlands/FeatureServer | Thurston_GeoData
-  Comprehensive Plan Update 2019 Layers | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/comp_plan_basic_data/FeatureServer | Thurston_GeoData
-  NisquallySubareaLayers | Feature Service | https://services1.arcgis.com/jcAMaQSrhOYmQZ89/arcgis/rest/services/NisquallySubareaLayers/FeatureServer | Thurston_GeoData
-  Thurston_Parcels | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Thurston_Parcels/MapServer/ | Thurston_GeoData
-  Thurston_Parcels | Map Service | https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Thurston_Parcels/MapServer/ | Thurston_GeoData
+===== https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Thurston_Parcels/MapServer/0
+ name: Parcels | max rows per page: 1000
+  fields: OBJECTID | PARCEL_NO | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIP | COUNTRY | SITUS_STRE | SITUS_CITY | SITUS_ZIP | SD_NAME | LEGAL_DESC | TOTAL_ACRES | BLDG_VALUE | LAND_VALUE | TOTAL_VALUE | ANNUAL_TAX | STATUS_IND | PROP_SUBTY | O_NEIGHBOR | PROP_TYPE | INSPCT_CYC | REGION | MULT_PARCL | SALE_DATE | SALE_PRICE | SALE_VRFY | USE_CODE | SIGMA_YEAR | TAXABLE | EXEMPT_TY | LOCAL_IND | TCA | CURR_USE | INCORP | YEAR_BUILT | EFF_YR_BUI | RES_QUAL | RES_COND | REC_VOLPAG | SHAPE | SECTTIE | PARENT | MapSource
+ rows: 131386
+  columns: OBJECTID | PARCEL_NO | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIP | COUNTRY | SITUS_STRE | SITUS_CITY | SITUS_ZIP | SD_NAME | LEGAL_DESC | TOTAL_ACRES | BLDG_VALUE | LAND_VALUE | TOTAL_VALUE | ANNUAL_TAX | STATUS_IND | PROP_SUBTY | O_NEIGHBOR | PROP_TYPE | INSPCT_CYC | REGION | MULT_PARCL | SALE_DATE | SALE_PRICE | SALE_VRFY | USE_CODE | SIGMA_YEAR | TAXABLE | EXEMPT_TY | LOCAL_IND | TCA | CURR_USE | INCORP | YEAR_BUILT | EFF_YR_BUI | RES_QUAL | RES_COND | REC_VOLPAG | SHAPE | SECTTIE | PARENT | MapSource
+  row: {"OBJECTID": 1, "PARCEL_NO": "09010001000", "ADDRESS1": "3334 FRIENDLY GROVE RD NE", "ADDRESS2": null, "CITY": "OLYMPIA", "STATE": "WA", "ZIP": "98506", "COUNTRY": "UNITED STATES", "SITUS_STRE": "3303 LIBBY RD NE", "SITUS_CITY": "OLYMPIA", "SITUS_ZIP": "98506", "SD_NAME": "(hidden)", "LEGAL_DESC": "(hidden)", "TOTAL_ACRES": 3.16, "BLDG_VALUE": 190000.0, "LAND_VALUE": 224200.0, "TOTAL_VALUE": 414200.0, "ANNUAL_TAX": 0.0, "STATUS_IND": "A", "PROP_SUBTY": "(hidden)", "O_NEIGHBOR": "16W1", "PROP_TYPE": "RES", "INSPCT_CYC": "1", "REGION": "03", "MULT_PARCL": "N", "SALE_DATE": "10/22/2002", "SALE_PRICE": 138000.0, "SALE_VRFY": "CC", "USE_CODE": "11", "SIGMA_YEAR": 2027.0, "TAXABLE": "Y", "EXEMPT_TY": null, "LOCAL_IND": "Y", "TCA": "155", "CURR_USE": "N", "INCORP": "N", "YEAR_BUILT": "1994", "EFF_YR_BUI": "1995", "RES_QUAL": "F", "RES_COND": "AV", "REC_VOLPAG": "3471585", "SHAPE": null, "SECTTIE": "S01182W", "PARENT": null, "MapSource": "Parcel Fabric"}
+  row: {"OBJECTID": 2, "PARCEL_NO": "09010001001", "ADDRESS1": "3307 LIBBY RD NE", "ADDRESS2": null, "CITY": "OLYMPIA", "STATE": "WA", "ZIP": "98506-2986", "COUNTRY": null, "SITUS_STRE": "3307 LIBBY RD NE", "SITUS_CITY": "OLYMPIA", "SITUS_ZIP": "98506", "SD_NAME": "(hidden)", "LEGAL_DESC": "(hidden)", "TOTAL_ACRES": 4.0, "BLDG_VALUE": 497900.0, "LAND_VALUE": 281600.0, "TOTAL_VALUE": 779500.0, "ANNUAL_TAX": 0.0, "STATUS_IND": "A", "PROP_SUBTY": "(hidden)", "O_NEIGHBOR": "16W1", "PROP_TYPE": "RES", "INSPCT_CYC": "1", "REGION": "03", "MULT_PARCL": "N", "SALE_DATE": "09/24/2007", "SALE_PRICE": 390000.0, "SALE_VRFY": "AA", "USE_CODE": "11", "SIGMA_YEAR": 2027.0, "TAXABLE": "Y", "EXEMPT_TY": null, "LOCAL_IND": "Y", "TCA": "155", "CURR_USE": "N", "INCORP": "N", "YEAR_BUILT": "1991", "EFF_YR_BUI": "1994", "RES_QUAL": "A", "RES_COND": "GD", "REC_VOLPAG": "3960604", "SHAPE": null, "SECTTIE": "S01182W", "PARENT": null, "MapSource": "Parcel Fabric"}
