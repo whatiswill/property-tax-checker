@@ -3967,6 +3967,70 @@ def fetch_kitsap_wa(out: Path) -> int:
 STANDALONE["Kitsap WA"] = fetch_kitsap_wa
 
 
+# ---- Thurston County WA (Olympia): the Assessor's extended property table (map.co.thurston.wa.us/assessors/apte.zip),
+# an Access database read with mdbtools. Table residence: finished area by floor, year built, number of families.
+# Table apte: site address, building and land value for SIGMA_YEAR (the tax year; valued the year before), last sale.
+# Owner and mailing columns are never read. Map points are the county parcel map's shape centers.
+THURSTON_WA = "https://map.co.thurston.wa.us/assessors/apte.zip"
+THURSTON_WA_PARCELS = "https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Thurston_Parcels/MapServer/0"
+
+
+def mdb_table(path: str, table: str):
+    import csv
+    import io
+    import subprocess
+    out = subprocess.run(["mdb-export", "-D", "%Y-%m-%d", path, table], capture_output=True, check=True).stdout
+    for row in csv.DictReader(io.StringIO(out.decode("latin-1"))):
+        yield {k: (v or "").strip() for k, v in row.items()}
+
+
+def fetch_thurston_wa(out: Path) -> int:
+    import tempfile
+    from collections import Counter
+    z = open_zip(THURSTON_WA)
+    with tempfile.TemporaryDirectory() as d:
+        path = z.extract(next(n for n in z.namelist() if n.lower().endswith(".accdb")), d)
+        res, n = {}, Counter()
+        for r in mdb_table(path, "residence"):
+            n[r["PARCEL_NO"]] += 1
+            res[r["PARCEL_NO"]] = r
+        acct = {r["PARCEL_NO"]: r for r in mdb_table(path, "apte") if r["PARCEL_NO"] in res}
+    where = {}
+    for r in table_rows(THURSTON_WA_PARCELS, ["PARCEL_NO"], page=1000, geom=True):
+        if r.get("_pt"):
+            where[str(r.get("PARCEL_NO") or "").strip()] = r
+    print(f"  Thurston WA: {len(res)} residences, {len(acct)} accounts, {len(where)} points; years "
+          f"{Counter(a['SIGMA_YEAR'] for a in acct.values()).most_common(3)}; uses "
+          f"{Counter(a['CODE2'] for a in acct.values()).most_common(8)}; sale codes "
+          f"{Counter(a['SALE_VRFY'] for a in acct.values()).most_common(10)}")
+    rows = []
+    for p, r in res.items():
+        a, w = acct.get(p), where.get(p)
+        if n[p] != 1 or not a or not w or dollars(r["NUM_FAMILI"]) > 1 or a["PACT_CODE"] != "REAL":
+            continue
+        value = dollars(a["TOTAL_VALU"])
+        size = dollars(r["MAIN_FN_AR"]) + dollars(r["UPPR_FN_AR"]) + dollars(r["FN_BSMT_AR"])
+        m = re.match(r"(\d+)\s+(.+)", " ".join(a["SITUS_STRE"].upper().split()))
+        if value <= 0 or size < 300 or not m:
+            continue
+        d, price = a["SALE_DATE"][:10], dollars(a["SALE_PRICE"])
+        if "/" in d:
+            d = oracle_date(d) or ""
+        sold = bool(re.match(r"\d{4}-\d\d-\d\d$", d)) and a["MULT_PARCL"] != "Y" and 0.5 * value <= price <= 2 * value
+        rows.append({"COUNTY_PIN": p, "ANUMBER": m.group(1), "ST_NAME": m.group(2),
+                     "CTU_NAME": a["SITUS_CITY"].title(), "ZIP": a["SITUS_ZIP"][:5], "CO_NAME": "Thurston",
+                     "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(r["YEAR_BUILT"]) or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": "single family", "SALE_DATE": d if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": w["_pt"][0], "LAT": w["_pt"][1],
+                     "VALUE_YEAR": dollars(a["SIGMA_YEAR"]) - 1})
+    print(f"  Thurston WA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Thurston")))
+
+
+STANDALONE["Thurston WA"] = fetch_thurston_wa
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
