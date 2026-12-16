@@ -195,7 +195,7 @@ tr.extra{display:none}table.all tr.extra{display:table-row}
 .faq summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:600;color:var(--ink);position:relative;min-height:56px;display:flex;align-items:center;border-radius:12px;-webkit-tap-highlight-color:transparent}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
-.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
 .faq details p{margin:0;padding:0 18px 18px;color:var(--body)}
 .faq details p+p,.faq details ul+p{margin-top:-8px}
 .faq details ul{margin:-8px 0 0;padding:0 18px 14px 38px;color:var(--body)}
@@ -435,9 +435,15 @@ input,button{min-height:52px}
  .faq details{border:0;border-top:1px solid #dcd9d3;border-radius:0;background:none}
  .faq summary{padding:18px 40px 18px 0;border-radius:0}
  .faq summary::after{content:"+";border:0;width:auto;height:auto;right:2px;transform:translateY(-50%);font:500 26px/1 var(--mono);color:var(--teal);transition:transform .2s}
- .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+ .faq details[open]>summary::after{transform:translateY(-50%) rotate(45deg)}
  .faq details p{padding:0 0 18px}
  .faq details ul{padding:0 0 14px 20px}
+.faq .faq-more{border:0!important;background:none!important}
+.faq .faq-more>summary{justify-content:center;color:var(--teal);font-weight:700;min-height:48px;padding:14px 0!important}
+.faq .faq-more>summary::after{display:none}
+.faq .faq-more[open]>summary{display:none}
+.faq .faq-more>details{border-top:1px solid #dcd9d3}
+
  #faq{background:var(--paper)}
 }
 .askcard .mode.live b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
@@ -715,19 +721,19 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 <section class="band" id="faq"><div class="wrap narrow">
   <div class="sec-head"><h2>Common questions</h2></div>
   <div class="faq">
-    <details><summary>What's free, and what costs $39?</summary><p>The check is free: it shows how your home's value compares with similar homes nearby, with no account needed. The $39 packet does the appeal homework for you: it finds the sales that support a lower value, puts your numbers on a worksheet for your appeal form, and lists your local steps and deadline.</p></details>
-    <details><summary>Where do the numbers come from?</summary><p>Public records that counties, towns and states publish for about 20 million homes: each home's official value, size, year built and recorded sales. We check for new values every week.</p><p>The yearly tax is our estimate from your local tax rate. Credits, caps and special levies can make your actual bill different.</p></details>
-    <details><summary>What counts as a "similar home"?</summary><p>Up to 25 nearby homes of the same type (houses with houses, condos with condos) that are about the same size and age. We compare value per square foot, which helps account for size differences. We don't see condition, renovations or the view, so a gap is a reason to look closer, not a verdict.</p></details>
-    <details><summary>If mine is higher, is it a mistake?</summary><p>Not necessarily. A bigger lot, a finished basement or a newer kitchen can explain the difference. Start by checking your home's record with your county auditor or assessor for errors in square footage, bedrooms or bathrooms. If something is wrong, ask that office how to correct it; you don't need our packet for that, but keep an eye on the appeal deadline.</p></details>
-    <details><summary>Could an appeal raise my value?</summary><p>It can, depending on local rules. A review board may lower your value, leave it the same or raise it. Check your home's record before you decide to file.</p></details>
-    <details><summary>What's in the $39 packet?</summary><p>A printable packet prepared for your home, with:</p><ul><li>Recent sales and similar homes that support a lower value</li><li>A worksheet with your numbers filled in for your appeal form (DTE 1 in Ohio, Form 128 in Massachusetts)</li><li>Your county's or town's filing steps and deadline</li></ul><p>You complete and file the official form yourself; we never file or argue for you. It's sold in parts of Ohio and Massachusetts. <a href="packet.html?sample=1&amp;state=oh">See a sample</a>.</p></details>
-    <details><summary>Can't I just do this myself?</summary><p>Yes. The records we use are public, and you don't need our packet to appeal. The $39 pays for the slow part: finding the right sales among the records we compile, comparing them with your home, and organizing the numbers and filing steps so you can file in one sitting.</p></details>
-    <details><summary>Why didn't I see the packet offer?</summary><p>Either we don't sell packets in your area yet, or we didn't find enough supporting sales in the public records. We don't offer a packet for every home: if the records don't back a lower value, we won't sell you one. That doesn't mean your value is right, and you can still appeal on your own.</p></details>
-    <details><summary>How does the money-back guarantee work?</summary><p><b>If your appeal saves you less than $39 in one year's property tax, we refund the full $39.</b> Save $20? You still get all $39 back. File on time, then send us the decision letter within 60 days of getting it. <a href="/guarantee">Full terms</a>.</p></details>
-    <details><summary>Can you tell me how much I'll save?</summary><p>No. We estimate your yearly tax and show how your value compares, but we can't predict what a review board will decide or promise a lower bill.</p></details>
-    <details><summary>When is the deadline to appeal?</summary><p><b>Ohio:</b> March 31, 2027, for tax year 2026.<br><b>Massachusetts:</b> the due date of your first actual tax bill; in towns that bill quarterly, usually February 1, 2027.<br>Elsewhere, check your address and follow the steps for your state.</p></details>
-    <details><summary>What happens to my address and email?</summary><p>Checking an address needs no name and no account, and it doesn't notify your county or start an appeal. We keep a private record of which homes are checked, never with your name or IP address. Reminder emails go through MailerLite, with an unsubscribe link in each one. Payments go through Stripe, which handles your card. More under "Privacy and data" at the bottom of this page.</p></details>
-    <details><summary>Why isn't my county or town here?</summary><p>We need reliable records of home size and age to match similar homes, and we don't have them everywhere yet. We keep adding places as records come in. Tap "My county isn't listed" and we'll email you once when yours is added.</p></details>
+    <details><summary>What do I get for $39?</summary><p><b>The appeal homework, done for your home.</b> The check is free. The packet adds:</p><ul><li>The recent sales and similar homes that support a lower value</li><li>A worksheet for your appeal form (DTE 1 in Ohio, Form 128 in Massachusetts) with your numbers filled in</li><li>Your local filing steps and deadline</li></ul><p>Sold in parts of Ohio and Massachusetts. You file it yourself. <a href="packet.html?sample=1&amp;state=oh">See a sample</a>.</p></details>
+    <details><summary>Can't I just do this myself?</summary><p><b>Yes, and you don't need our packet to appeal.</b> The records are public. The $39 pays for the slow part: finding the right sales, checking them against your home, and getting the numbers and steps in order so you can file in one sitting.</p></details>
+    <details><summary>How does the money-back guarantee work?</summary><p><b>If your appeal saves you less than $39 in one year's tax, we refund the full $39.</b> Save $20? You still get all $39 back. File on time and send us the decision letter within 60 days. <a href="/guarantee">Full terms</a>.</p></details>
+    <details><summary>When is the deadline?</summary><p><b>Ohio:</b> March 31, 2027 (tax year 2026).<br><b>Massachusetts:</b> the due date of your first actual tax bill, usually February 1, 2027 in towns that bill quarterly.<br>Elsewhere, check your address for your state's steps.</p></details>
+    <details><summary>Where do the numbers come from?</summary><p><b>Public records for about 20 million homes.</b> Each home's official value, size, year built and recorded sales, from counties, towns and states. We check for new values every week. The yearly tax is our estimate from your local rate; credits and caps can change your bill.</p></details>
+    <details><summary>What counts as a "similar home"?</summary><p><b>Up to 25 nearby homes of the same type, size and age.</b> We compare value per square foot. We can't see condition, renovations or views, so a gap means look closer, not that your value is wrong.</p></details>
+    <details class="faq-more"><summary>More questions</summary>
+    <details><summary>If mine is higher, is it a mistake?</summary><p><b>Not necessarily.</b> A bigger lot or a newer kitchen can explain it. Check your record with your county auditor or assessor for wrong square footage, bedrooms or baths, and ask them to fix any errors.</p></details>
+    <details><summary>Could an appeal raise my value?</summary><p><b>It can, depending on local rules.</b> A board may lower your value, keep it or raise it, and no one can promise how much you'll save. Check your record before you file.</p></details>
+    <details><summary>Why didn't I see the packet offer?</summary><p><b>We only sell it when the records back a lower value.</b> Either packets aren't sold in your area yet, or we didn't find enough supporting sales. You can still appeal on your own.</p></details>
+    <details><summary>What happens to my address and email?</summary><p><b>No name or account needed, and your county isn't told.</b> We keep a private record of which homes are checked, never with your name or IP. Reminders go through MailerLite (unsubscribe anytime); payments through Stripe. Details under "Privacy and data" below.</p></details>
+    <details><summary>Why isn't my county or town here?</summary><p><b>Not every place publishes home size and age yet.</b> We add places as records come in. Tap "My county isn't listed" and we'll email you once when yours is added.</p></details>
+    </details>
   </div>
 </div></section>
 
