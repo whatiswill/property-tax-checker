@@ -115,7 +115,7 @@ def clean_home(r: dict) -> dict | None:
     return {
         "pin": str(r.get("pin") or ""),
         "addr": f"{num} {street}".upper(),
-        "city": str(r.get("city") or r.get("post") or "").strip().title() or zip_area(r.get("zip")),
+        "city": re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), str(r.get("city") or r.get("post") or "").strip().title()) or zip_area(r.get("zip")),
         "sqft": sqft,
         "year": to_int(r.get("year")),
         "emv": emv,

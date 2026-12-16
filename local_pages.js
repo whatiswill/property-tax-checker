@@ -115,11 +115,11 @@ const head = (title, desc, url) => `<!DOCTYPE html>
 <style>${CSS}</style></head><body>
 <header><div class="wrap"><a href="/"><img src="/brand/icon.svg" alt="">Fair Assessment Check</a></div></header>`;
 
-const FOOT = `<footer><div class="wrap"><p>These are counts of public county and state records, not an appraisal, not an opinion of what any home is worth, and not legal advice. Fair Assessment Check is independent and not affiliated with any county, town or government office. We never file for anyone. Deadlines and rules can change; check with your county or town.</p>
+const FOOT = `<footer><div class="wrap"><p>These figures are counts of public county and state records. This is not an appraisal or legal advice. Fair Assessment Check is independent and is not affiliated with any government office. We never file for anyone. Deadlines and rules can change; check with your county or town.</p>
 <p><a href="/local/">All places</a> · <a href="/">Check an address</a></p></div></footer><!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body></html>\n`;
 
 function deadline(p) {
-  if (p.kind === 'ma') return `<p class="due"><b>Abatement applications are due with the first actual tax bill: ${FAC.maDue(`${p.county.slug}/${p.file}`) ? esc(FAC.maDue(`${p.county.slug}/${p.file}`)) + ' in ' + esc(p.name) : 'usually February 1, 2027'}.</b> ${esc(p.name)} sends quarterly tax bills, so the application (State Tax Form 128) goes to the town's Board of Assessors by the due date of the first actual bill of fiscal 2027. If the actual bills were mailed after December 31, the date is May 1 or 30 days after mailing, whichever is later, so check the date on your bill. It is free to apply, and a postmark counts. Keep paying your bill on time while you wait.</p>`;
+  if (p.kind === 'ma') return `<p class="due"><b>File by the due date on your first actual tax bill${FAC.maDue(`${p.county.slug}/${p.file}`) ? ': ' + esc(FAC.maDue(`${p.county.slug}/${p.file}`)) + ' in ' + esc(p.name) : ', usually February 1, 2027'}.</b> ${esc(p.name)} sends quarterly tax bills, so the application (State Tax Form 128) goes to the ${esc(p.name)} Board of Assessors by the due date of the first actual bill of fiscal 2027. If the actual bills were mailed after December 31, the due date is May 1 or 30 days after mailing, whichever is later. Check the date on your bill. It is free to apply, and a postmark counts. Keep paying your bill on time while you wait.</p>`;
   const open = p.county.slug === 'franklin-oh' ? 'The board is taking complaints now, until March 31, 2027.' : 'The board takes complaints from January 1 to March 31, 2027.';
   const link = p.filing ? ` <a href="${esc(p.filing)}" rel="nofollow">The board's filing page</a>.` : '';
   return `<p class="due"><b>Board of Revision complaints are due March 31, 2027.</b> ${open} Filing is free.${link} Ohio boards decide mostly on sales and appraisals, so a recent sale of your home, or of similar homes nearby, is the strongest evidence.</p>`;
@@ -138,7 +138,7 @@ function page(p) {
 <p>That is ${oneIn(share)} homes sold since January 2025. If yours looks high too, you can ask for a review yourself, for free.</p>
 <div class="stats">
 <div class="stat"><b>${share}%</b><span>of ${num(p.n)} homes whose last recorded sale was since Jan 2025 sold for at least $10,000 less than the ${valueWord} on record</span></div>
-<div class="stat"><b>${above}%</b><span>of ${num(p.tested)} homes we sampled (${num(p.over)} homes) are valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, and $10,000 or more above the typical one</span></div>
+<div class="stat"><b>${num(p.over)} of ${num(p.tested)}</b><span>${esc(p.name)} homes we checked were flagged for a closer look</span></div>
 </div>
 <a class="btn" href="${p.check}">Check your address free</a>
 </div></div>
@@ -147,7 +147,7 @@ function page(p) {
 ${rows ? `<section><h2>By area</h2><p>Areas with at least ${MIN_PLACE_SALES} counted sales, highest share first.</p><table><thead><tr><th>Area</th><th class="n">Sales</th><th class="n">Below</th></tr></thead><tbody>${rows}</tbody></table></section>` : ''}
 <section><h2>How we counted</h2>
 <p>We looked at all ${num(p.homes)} houses and condos in the ${p.kind === 'oh' ? "auditor's" : "state's"} public parcel records for ${esc(p.name)}. The records keep each home's last recorded sale. A sale counts if it closed on or after January 1, 2025 at a price of at least half the ${valueWord}; we leave out lower prices because many are not open-market sales. These are not verified open-market sales. "Below" means the price was at least $10,000 under the ${valueWord} on record today.</p>
-<p>For the second figure we ran the free check on ${num(p.tested)} homes spread across ${esc(p.name)}: ${num(p.over)} of them came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, and $10,000 or more above the typical one. It is a sample, not every home.</p>
+<p>For the second figure we ran the free check on ${num(p.tested)} homes spread across ${esc(p.name)}, and ${num(p.over)} were flagged for a closer look. ${FLAG} It is a sample, not every home.</p>
 <p>A sale below the value does not by itself mean that home is valued too high: homes differ in condition, updates and lot. The free check lines your home up against the 25 nearest similar homes and recent sales, so you can decide whether to ask for a review.</p>
 <p><a href="${p.check}">Check your address</a>. The check is free with no sign-up. An optional $39 do-it-yourself packet is offered when the numbers support asking for a review.</p>
 </section>
@@ -164,7 +164,7 @@ function hub() {
 <a class="btn" href="/">Check your address free</a></div></div>
 <main class="wrap">
 <section><h2>Ohio counties</h2><p>Board of Revision complaints are due March 31, 2027.</p><div class="list">${by('Ohio')}</div></section>
-<section><h2>Massachusetts towns</h2><p>Abatement applications are due with the first actual tax bill, usually February 1, 2027 in these towns. Check the date on your bill.</p><div class="list">${by('Massachusetts')}</div></section>
+<section><h2>Massachusetts towns</h2><p>File by the due date on your first actual tax bill, usually February 1, 2027 in these towns. Check the date on your bill.</p><div class="list">${by('Massachusetts')}</div></section>
 <section><h2>Every place we cover</h2><p>Pick your state to find your county, city or town.</p><div class="list">${hubStates.map(st => `<a href="/local/${slug(STATE[st])}/">${esc(STATE[st])}</a>`).join('')}</div></section>
 </main>` + FOOT;
 }
@@ -177,7 +177,7 @@ const CITY_MIN = 1500;               // a city (all its ZIP parts together) need
 const TOWN_MIN = 300;                // Massachusetts and Connecticut towns: each town is its own assessor
 const RULES = {
   OH: 'In Ohio, complaints about the 2026 value go to the county Board of Revision from January 1 to March 31, 2027. Filing is free.',
-  MA: "In Massachusetts, abatement applications go to the town's Board of Assessors by the due date of the first actual tax bill of the fiscal year: usually February 1 in towns that bill four times a year, earlier in towns that bill twice, and later if the bills were mailed late. Check the date on your bill. Filing is free.",
+  MA: "In Massachusetts, abatement applications go to your city or town's Board of Assessors by the due date of the first actual tax bill of the fiscal year: usually February 1 in towns that bill four times a year, earlier in towns that bill twice, and later if the bills were mailed late. Check the date on your bill. Filing is free.",
   CT: "In Connecticut, appeals go to the town's Board of Assessment Appeals. Applications are usually due February 20 (March 20 in some revaluation years).",
   MN: 'In Minnesota, valuation notices arrive in March. You can ask the assessor to take another look, then appeal to the local or county board, which meets from April to June.',
   TX: 'In Texas, the appraisal district mails notices in spring. A protest is due May 15 or 30 days after your notice was mailed, whichever is later. Filing is free.',
@@ -186,7 +186,9 @@ const RULES = {
   NC: "In North Carolina, you can ask the county assessor for an informal review, then appeal to the county Board of Equalization and Review, which usually meets in the first months of the year.",
   VA: "In Virginia, new assessments are mailed early in the year. You can ask the county's assessment office for a review, then appeal to the Board of Equalization by the dates on your notice. Filing is free.",
 };
-const baseName = n => String(n).replace(/\s*\([^)]*\)\s*$/, '').trim();
+const baseName = n => String(n).replace(/\s*\([^)]*\)\s*$/, '').trim().replace(/\bMc([a-z])/g, (m, a) => 'Mc' + a.toUpperCase());
+/* What "flagged for a closer look" means, said once under the counts. */
+const FLAG = 'A home is flagged when its value per square foot is higher than at least three quarters of its 25 nearest similar homes, and its value is $10,000 or more above what the typical one\'s value per square foot would give it.';
 const sellingSlugs = new Set(places.map(p => p.slug));
 const general = [], cityRows = {};      // cityRows[countyPageSlug] = rows for that county's table
 
@@ -257,26 +259,26 @@ function gpage(g) {
   const valueWord = g.st === 'MA' || g.st === 'CT' ? 'assessment' : 'value on record';
   const hasSales = g.n >= MIN_PLACE_SALES, share = pct(g.below, g.n);
   const title = `${where} property assessments: is yours too high?`;
-  const desc = `In a sample of ${num(g.tested)} ${zip ? 'homes in ' + g.name : g.name + ' homes'}, ${num(g.over)} (${above}%) are valued higher per square foot than most similar homes nearby. Compare yours with the 25 nearest similar homes, free, from public records.`;
+  const desc = `In a sample of ${num(g.tested)} ${zip ? 'homes in ' + g.name : g.name + ' homes'}, ${num(g.over)} (${above}%) are valued higher per square foot than most similar homes nearby. Compare yours with up to 25 similar homes, free, from public records.`;
   const rows = g.kind === 'county' ? (cityRows[g.slug] || []).filter(r => r.homes >= 200).slice(0, 40) : [];
-  const table = rows.length ? `<section><h2>By city</h2><p>Typical value per square foot, and the share of sampled homes valued higher than at least 3 of 4 of the nearest similar homes.</p><table><thead><tr><th>City</th><th class="n">Homes</th><th class="n">Per sq ft</th><th class="n">Above</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.slug ? `<a href="/local/${r.slug}/">${esc(r.name)}</a>` : esc(r.name)}</td><td class="n">${num(r.homes)}</td><td class="n">${r.midPer ? money0(r.midPer) : '–'}</td><td class="n">${r.tested >= 10 ? pct(r.over, r.tested) + '%' : '–'}</td></tr>`).join('')}</tbody></table></section>` : '';
+  const table = rows.length ? `<section><h2>By city</h2><p>Median value per square foot, and the share of sampled homes flagged for a closer look.</p><table><thead><tr><th>City</th><th class="n">Homes</th><th class="n">Value per sq ft</th><th class="n">Flagged</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.slug ? `<a href="/local/${r.slug}/">${esc(r.name)}</a>` : esc(r.name)}</td><td class="n">${num(r.homes)}</td><td class="n">${r.midPer ? money0(r.midPer) : '–'}</td><td class="n">${r.tested >= 10 ? pct(r.over, r.tested) + '%' : '–'}</td></tr>`).join('')}</tbody></table></section>` : '';
   const up = g.countyPage && g.kind === 'city' ? `<p><a href="/local/${g.countyPage}/">All of ${esc(g.county.name)} County</a></p>` : '';
   const sellLine = g.sells ? ' An optional $39 do-it-yourself packet is offered when recent sales support asking for a review.' : '';
   return head(title, desc, `/local/${g.slug}/`) + `
 <div class="hero"><div class="wrap">
 <div class="eyebrow">${esc(where)} · public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
 <h1>${zip ? `Is your home in ${esc(g.name)} assessed too high?` : `Is your ${esc(g.name)} home assessed too high?`}</h1>
-<p>Type your address and see how your ${valueWord} compares with the 25 nearest similar homes. Free, no sign-up.</p>
+<p>Type your address and see how your ${valueWord} compares with up to 25 similar homes. Free. No sign-up.</p>
 <div class="stats">
-<div class="stat"><b>${above}%</b><span>of ${num(g.tested)} ${zip ? 'homes we sampled in ' + esc(g.name) : esc(g.name) + ' homes we sampled'} (${num(g.over)} homes) are valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, and $10,000 or more above the typical one</span></div>
+<div class="stat"><b>${num(g.over)} of ${num(g.tested)}</b><span>${zip ? 'homes we checked in ' + esc(g.name) : esc(g.name) + ' homes we checked'} were flagged for a closer look</span></div>
 ${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes whose last recorded sale was since Jan 2025 sold for at least $10,000 less than the ${valueWord}</span></div>`
-    : `<div class="stat"><b>${g.midPer ? money0(g.midPer) : '–'}</b><span>typical ${valueWord} per square foot, across ${num(g.homes)} houses and condos</span></div>`}
+    : `<div class="stat"><b>${g.midPer ? money0(g.midPer) : '–'}</b><span>median ${valueWord} per square foot, across ${num(g.homes)} houses and condos</span></div>`}
 </div>
 <a class="btn" href="${g.check}">Check your address free</a>
 </div></div>
 <main class="wrap">
 <section><h2>What the records show</h2>
-<p>We looked at ${num(g.homes)} houses and condos in the public parcel records for ${esc(g.name)}. The typical ${valueWord} is ${money0(g.midValue)}${g.midPer ? `, or ${money0(g.midPer)} per square foot` : ''}. We ran the free check on a sample of ${num(g.tested)} of them, spread across ${esc(g.name)}; ${num(g.over)} came out valued higher per square foot than at least 3 of 4 of their 25 nearest similar homes, and $10,000 or more above the typical one.</p>
+<p>We looked at ${num(g.homes)} houses and condos in the public parcel records for ${esc(g.name)}. Median ${valueWord}: ${money0(g.midValue)}.${g.midPer ? ` Median value per square foot: ${money0(g.midPer)}.` : ''} We ran the free check on a sample of ${num(g.tested)} of them, spread across ${esc(g.name)}, and ${num(g.over)} were flagged for a closer look. ${FLAG}</p>
 <p>Homes of the same size and age, a few streets apart, are often valued differently. The free check finds the 25 nearest similar homes and shows where yours stands, so you can decide whether to ask for a review.</p>
 ${up}</section>
 ${table}
@@ -287,12 +289,13 @@ ${table}
 function stateHub(st) {
   const list = general.filter(g => g.st === st), name = STATE[st];
   const sell = places.filter(p => p.state === name);
-  const link = x => `<a href="/local/${x.slug}/">${esc(x.name)}</a>`;
+  const label = x => x.kind === 'town' && x.st === 'VA' ? `City of ${x.name}` : x.name;   // a Virginia independent city
+  const link = x => `<a href="/local/${x.slug}/">${esc(label(x))}</a>`;
   const counties = list.filter(g => g.kind === 'county');
   const towns = list.filter(g => g.kind !== 'county');
   /* Two places with one name (Columbus in Franklin and in Delaware County) get their county after the name. */
   const seen = {}; for (const g of towns) seen[g.name] = (seen[g.name] || 0) + 1;
-  const tlink = x => seen[x.name] > 1 ? `<a href="/local/${x.slug}/">${esc(x.name)} <small>(${esc(x.county.name)} County)</small></a>` : link(x);
+  const tlink = x => seen[x.name] > 1 && !(x.kind === 'town' && x.st === 'VA') ? `<a href="/local/${x.slug}/">${esc(x.name)} <small>(${esc(x.county.name)} County)</small></a>` : link(x);
   return head(`${name} property assessments by place | Fair Assessment Check`,
     `Free check for ${name} homeowners: see how your home's value compares with similar homes nearby. Pick your ${st === 'MA' || st === 'CT' ? 'town' : 'county or city'}.`, `/local/${slug(name)}/`) + `
 <div class="hero"><div class="wrap"><div class="eyebrow">${esc(name)} · public records</div>
@@ -301,7 +304,7 @@ function stateHub(st) {
 <main class="wrap">
 ${sell.length ? `<section><h2>Recent sales below the value</h2><div class="list">${sell.map(link).join('')}</div></section>` : ''}
 ${counties.length ? `<section><h2>Counties</h2><div class="list">${counties.map(link).join('')}</div></section>` : ''}
-${towns.length ? `<section><h2>${st === 'MA' || st === 'CT' ? 'Towns' : 'Cities'}</h2><div class="list">${towns.map(tlink).join('')}</div></section>` : ''}
+${towns.length ? `<section><h2>${st === 'MA' || st === 'CT' ? 'Towns' : 'Cities and communities'}</h2><div class="list">${towns.map(tlink).join('')}</div></section>` : ''}
 </main>` + FOOT;
 }
 const hubStates = Object.keys(STATE).filter(st => general.some(g => g.st === st) || places.some(p => p.state === STATE[st]));
