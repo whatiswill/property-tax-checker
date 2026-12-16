@@ -1,0 +1,38 @@
+name: Facebook daily post
+
+# One post a day to the Fair Assessment Check Facebook Page (Will, Dec 15 2026), around 9:17 AM Central, with a
+# backup run 2.5 hours later in case GitHub skips the first. The robot skips a run if the Page posted in the last
+# 18 hours, so no doubles. Posts come from social/facebook-posts.json.
+# Off until: secret FB_PAGE_TOKEN exists AND "posting" is true in that file. To stop at once: set "posting" to false.
+on:
+  schedule:
+    - cron: "17 15 * * *"
+    - cron: "47 17 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check the Page key and show today's post, post nothing"
+        type: boolean
+        default: true
+
+concurrency:
+  group: facebook-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Post today's item
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+        run: python .github/scripts/facebook_daily.py
