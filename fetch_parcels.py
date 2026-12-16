@@ -3839,9 +3839,11 @@ def fetch_pierce_wa(out: Path) -> int:
     for r in zip_pipe(open_zip(PIERCE_WA + "improvement.zip"), "improvement.txt"):
         if len(r) < 12:
             continue
-        nimp[r[0]] += 1
         occ[r[11]] += 1
-        imp[r[0]] = (r[2], dollars(r[5]), r[11])
+        o = r[11].upper()
+        if any(k in o for k in ("SINGLE FAMILY", "CONDO", "TOWNHOUSE", "DUPLEX", "MOBILE", "APT", "APARTMENT")):
+            nimp[r[0]] += 1  # living buildings only: a detached garage or shed doesn't make it a two-house parcel
+            imp[r[0]] = (r[2], dollars(r[5]), r[11])
     built = {}
     for r in zip_pipe(open_zip(PIERCE_WA + "improvement_builtas.zip"), "improvement_builtas.txt"):
         if len(r) >= 20 and r[0] not in built:
@@ -3884,7 +3886,7 @@ def fetch_pierce_wa(out: Path) -> int:
         s = sales.get(p)
         sold = s and 0.5 * a[3] <= s[1] <= 2 * a[3]
         rows.append({"COUNTY_PIN": p, "ANUMBER": m.group(1), "ST_NAME": m.group(2),
-                     "CTU_NAME": " ".join(str(w.get("CITY") or "").split()).title(),
+                     "CTU_NAME": " ".join(str(w.get("CITY") or "").split()).title() or "Pierce County",
                      "ZIP": str(w.get("ZIP") or "").strip()[:5], "CO_NAME": "Pierce",
                      "EMV_TOTAL": a[3], "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": (b[1] if b else 0) or None,
                      "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": s[0] if sold else None,
