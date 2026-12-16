@@ -845,7 +845,7 @@ const ncSteps=(county,slug)=>`
    (King County's Board of Appeals and Equalization page, checked December 2026). */
 const waSteps=(county,vy)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${esc(county)} County Assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
-      <li><b>Know which value you are checking.</b> The values shown here are ${esc(county)} County's ${vy||2026} values, for ${(vy||2026)+1} taxes. New values go out area by area during the year, each set as of January 1.</li>
+      <li><b>Know which value you are checking.</b> The values shown here are ${esc(county)} County's ${vy||2026} values, for ${(vy||2026)+1} taxes, set as of January 1, ${vy||2026}. Those notices went out area by area during ${vy||2026}, so the appeal window on yours may have closed; the next values arrive area by area during ${(vy||2026)+1}.</li>
       <li><b>Ask the Assessor for a quick review.</b> It is free. Bring the similar homes and sales above.</li>
       <li><b>Then appeal to the County Board of Equalization</b> by July 1 or 60 days after the mailing date on your value notice, whichever is later. It is free. After that, you can appeal to the Washington State Board of Tax Appeals.</li>`;
 /* Virginia counties set values as of January 1; some reassess every year, others every two to six years. */
