@@ -341,10 +341,11 @@ input,button{min-height:52px}
 @media(max-width:719px){.nav .wrap{height:60px}.logo svg{width:36px;height:31px}.hero h1{font-size:32px;line-height:1.15}.band{padding:36px 0}.askcard{padding:20px}}
 
 /* Phone look of its own (Dec 9): one dark tool on top, the result printed like a receipt,
-   display type + mono figures, fewer boxes. Wide screens are unchanged. */
+   display type + mono figures, fewer boxes. Since Dec 16 wide screens share this look too (Will: same look,
+   style and format; a layout that suits a wide screen). Wide-screen layout adjustments follow the block. */
 .skyline{display:none}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:719px){
+@media all{
  :root{--disp:"Bricolage Grotesque",Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--paper:#f3f1ed}
  body{background:var(--paper)}
  h1,h2,.addr{font-family:var(--disp);letter-spacing:-.025em}
@@ -437,23 +438,63 @@ input,button{min-height:52px}
 }
 .askcard .mode.live b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:no-preference){.askcard .mode.live::before{animation:live 2.4s ease-out infinite}@keyframes live{0%{box-shadow:0 0 0 0 rgb(74 222 128/.55)}70%,100%{box-shadow:0 0 0 7px rgb(74 222 128/0)}}}
-@media(max-width:719px){.askcard .mode.live{color:#a9acb2;font:500 13px/1.5 var(--mono);letter-spacing:.01em}.askcard .mode.live b{color:#4ade80;font-weight:600}.askcard .mode.live::before{top:6px;margin-top:0}}
+@media all{.askcard .mode.live{color:#a9acb2;font:500 13px/1.5 var(--mono);letter-spacing:.01em}.askcard .mode.live b{color:#4ade80;font-weight:600}.askcard .mode.live::before{top:6px;margin-top:0}}
 /* The $39 offer, easy to see (Will, Dec 13): a solid teal block on phones, and a bar at the bottom of the screen
    until the block itself scrolls into view. Shown only where FAC.sells says the home qualifies. */
 .stickybuy{display:none}
-@media(max-width:719px){
+@media all{
  .buy{background:#0e7490;border:0;color:#d6eef3;margin:0 0 4px;border-radius:0;padding:22px 20px}
  .buy h3{color:#fff;font:800 22px/1.15 var(--disp);letter-spacing:-.02em}
  .buy p,.buylist{color:#e3f4f8}.buylist{padding-left:18px}
  .buy .btn{background:#fff;color:#0b5d74!important;min-height:56px;font-size:18px;font-weight:700;border-radius:12px;box-shadow:0 6px 16px -6px rgb(0 0 0/.35)}
  .buy .btn:hover{background:#f0f9fb}
  .buyact .note{color:#bfe6ef}.buyact .note b{color:#fff}.buyact .note a{color:#fff}
+}
+@media(max-width:719px){
  .stickybuy{position:fixed;z-index:40;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;
   background:#0e7490;color:#fff!important;text-decoration:none;border-radius:14px;padding:12px 14px 12px 18px;box-shadow:0 12px 30px -8px rgb(14 116 144/.6),0 2px 6px rgb(0 0 0/.15);
   font:600 15px/1.3 Inter,system-ui,sans-serif;transition:transform .25s,opacity .25s}
  .stickybuy b{background:#fff;color:#0b5d74;border-radius:10px;padding:9px 14px;font-size:15px;white-space:nowrap}
  .stickybuy.off{transform:translateY(140%);opacity:0;pointer-events:none}
  @media print{.stickybuy{display:none!important}}
+}
+/* Wide screens: the phone's look, laid out for the width (Dec 16) */
+@media(min-width:720px){
+ .hero{padding:56px 0 34px}
+ .hero h1{font-size:60px}
+ .hero .lede{font-size:19px;margin-top:18px}
+ .hero .checks{color:#d4d6da;margin-top:20px}
+ .askwrap{max-width:none;padding:0 max(32px,calc((100% - 1016px)/2))}
+ .askwrap>*{max-width:1016px}
+ form.ask{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ form.ask input{border-radius:14px 0 0 14px;min-height:62px}
+ form.ask #go{border-radius:0 14px 14px 0;min-height:62px;padding:0 30px}
+ .skyline{width:min(100%,620px);margin:26px auto -1px}
+ #result{padding-top:46px}
+ .verdict{padding:30px 30px 26px}
+ .addr{font-size:34px}
+ .stripbox{padding:30px}
+ .why,.teaser{padding:18px 30px}.sizenote{padding:12px 30px}
+ .actions{padding:0 30px 26px!important}
+ .buy{padding:26px 30px}
+ .tablehead h2{font-size:30px}
+ .packet-band{padding:72px 0}
+ .packet h2{font-size:44px}
+ .p-price b{font-size:64px}
+ #next h2,#faq h2{font-size:40px}
+ ol.steps li{padding:20px 0 20px 64px}
+ ol.steps li::before{font-size:24px;top:18px}
+}
+@media(min-width:960px){
+ .verdict{border-bottom:0!important;border-right:2px dashed #d4d4d8!important}
+ .top>.buy{margin:0}
+ .skyline{margin-left:0}
+ .hero .sample{background:#fff;border-radius:2px;transform:rotate(1deg)}
+ .sample .kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8b8f96;padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed #d4d4d8}
+ .sample .s-h{font-family:var(--disp);letter-spacing:-.02em}
+ .s-row{border-top:2px dashed #d4d4d8}
+ .s-gap b{font-family:var(--mono)}
+ .s-row .badge{white-space:nowrap;margin:0;transform:rotate(-2deg)}
 }
 /* Footer, condensed (Will, Dec 13): one line of limits, two links, the rest folded under "Privacy and data". */
 footer{padding:28px 0 max(28px,env(safe-area-inset-bottom));font-size:13px}
@@ -965,7 +1006,7 @@ function drawHouses(r,s,W,H){
 }
 function drawStrip(r){
   const s=$('strip'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
-  if(innerWidth<720&&W>=240)return drawHouses(r,s,W,H);
+  if(W>=240)return drawHouses(r,s,W,H);
   const all=[...r.ps,r.yp],lo=Math.min(...all)*0.97,hi=Math.max(...all)*1.03,x=v=>16+(v-lo)/(hi-lo)*(W-32);
   const y0=H*0.52,small=W<520;
   let g=`<line x1="16" x2="${W-16}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>`;
@@ -1013,7 +1054,7 @@ function drawMap(you,r){
   $('mapYou').querySelector('i').style.background=col;
 }
 /* The gap counts up once on phones, like a till; the final figure is what's in the page for screen readers and print. */
-function countUp(el,to){if(!el||innerWidth>=720||matchMedia('(prefers-reduced-motion: reduce)').matches||to<1000)return;
+function countUp(el,to){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches||to<1000)return;
   el.setAttribute('aria-hidden','true');el.insertAdjacentHTML('afterend',`<i class="vh">${money(to)}</i>`);
   const t0=performance.now(),d=650,step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=money(Math.round(to*e/100)*100);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 let last=null,lastHome=null,lastYou=null;const ro=new ResizeObserver(()=>{if(last){drawStrip(last);drawMap(lastYou,last)}});ro.observe($('strip'));
@@ -1107,7 +1148,7 @@ function render(you,r,m){
    <div class="nums"><div><b>${money(you.emv)}</b><span>Your ${vw} value${yearTag(r.county,m.path)}</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
   if(!oh)countUp($('verdict').querySelector('.bigfig b'),Math.abs(gap100));
   const higher=Math.round(r.pct*100);
-  $('legend').textContent=innerWidth<720?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${vw} value per sq ft.`:r.located?`Each dot is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), by ${vw} value per ${ma?'':'finished '}square foot. Dots are spread up and down only so they don't overlap.`:`Each dot is one of ${r.comps.length} similar homes, by ${vw} value per ${ma?'':'finished '}square foot.`;
+  $('legend').textContent=innerWidth<720||!r.located?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${vw} value per sq ft.`:`Each house is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), placed by ${vw} value per ${ma?'':'finished '}square foot.`;
   if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,r0,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
   $('why').textContent=r.verdict==='fine'?(higher<1?"Valued lower per sq ft than all similar homes nearby, so they don't point to a lower value.":`Higher than ${higher}% of similar homes nearby, so they don't point to a lower value.`)
    :(r.saleMid?`Similar homes that sold in the last two years went for about ${money(r.saleMid)} per sq ft; yours is valued at ${money(r.yp)}. `:'')+(ctState?'Connecticut boards weigh sales near the revaluation date most. ':ma?'In Massachusetts, similar homes\' assessments count as evidence, alongside sales. ':cty.state==='TX'?'A Texas unequal-appraisal protest also compares similar homes\' values, though the board applies its own test. ':'Your assessor or review board decides which evidence it weighs. ')+"A higher number isn't proof of an error.";
