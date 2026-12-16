@@ -1,106 +1,93 @@
 
-===== https://map.co.thurston.wa.us/assessors/apte.zip
- status 200 application/x-zip-compressed 19926869
- in zip: apte.accdb 195010560
- table: Land_Codes
-  columns: CODE | COLUMN_NAM | DESCRIPTIO
-  row: {"CODE": "A", "COLUMN_NAM": "VALUE_METHOD", "DESCRIPTIO": "ACRES"}
-  row: {"CODE": "B", "COLUMN_NAM": "VALUE_METHOD", "DESCRIPTIO": "BUILDABLE-UNITS"}
-  row: {"CODE": "F", "COLUMN_NAM": "VALUE_METHOD", "DESCRIPTIO": "FRONT-FEET"}
-  more rows: 90
- table: residence
-  columns: PARCEL_NO | NUM_FAMILI | BLDG_STYLE | QUALITY | CONDITION | YEAR_BUILT | EFF_YR_BUI | NUM_STORIE | MAIN_FN_AR | UPPR_FN_AR | UNFIN_AREA | BSMT_AREA | FN_BSMT_AR | BSMT_GARAG | FOUNDATION | EXT_WALL_T | MASONRY_TR | ROOF_TYPE | ROOFING | FLOOR | HEAT_TYPE | FUEL_TYPE | CENTRAL_AC | WOOD_STOVE | FIREPLACE | BEDROOMS | FULL_BATHS | QTRBATHS | HALF_BATHS | TOTL_FIXTU | ATT_GAR_SQ | BLTIN_GARA | MISC_ATT_S | MISC_STR_V | CARPORT_SQ | COV_PORCH_ | OPN_PORCH_ | ENC_PORCH_ | SCR_PORCH_ | WOOD_DECK_ | PATIO_SF | COVER_SF | ATT_STORG_ | IN_POOL_TY | IN_POOL_PE | POOL_HEAT | POOL_COVER | SPAS | PHY_PCT_GO | FUN_PCT_GO | ECN_PCT_GO | PCT_COMPLE | PREFAB_FRP | TOTAL_ROOM | ATTIC_AREA | FIN_ATTIC_ | BREEZEWAY_ | BALCONY_SF
-  row: {"PARCEL_NO": "09010001000", "NUM_FAMILI": "1", "BLDG_STYLE": "TS", "QUALITY": "F", "CONDITION": "AV", "YEAR_BUILT": "1994", "EFF_YR_BUI": "1995", "NUM_STORIE": "2", "MAIN_FN_AR": "728", "UPPR_FN_AR": "728", "UNFIN_AREA": "0", "BSMT_AREA": "0", "FN_BSMT_AR": "0", "BSMT_GARAG": "0", "FOUNDATION": "BL", "EXT_WALL_T": "SS", "MASONRY_TR": "", "ROOF_TYPE": "G", "ROOFING": "AS", "FLOOR": "P", "HEAT_TYPE": "FA", "FUEL_TYPE": "E", "CENTRAL_AC": "N", "WOOD_STOVE": "0", "FIREPLACE": "0", "BEDROOMS": "2", "FULL_BATHS": "1", "QTRBATHS": "0", "HALF_BATHS": "0", "TOTL_FIXTU": "6", "ATT_GAR_SQ": "0", "BLTIN_GARA": "0", "MISC_ATT_S": "", "MISC_STR_V": "0", "CARPORT_SQ": "0", "COV_PORCH_": "140", "OPN_PORCH_": "0", "ENC_PORCH_": "0", "SCR_PORCH_": "0", "WOOD_DECK_": "0", "PATIO_SF": "0", "COVER_SF": "0", "ATT_STORG_": "0", "IN_POOL_TY": "", "IN_POOL_PE": "0", "POOL_HEAT": "", "POOL_COVER": "", "SPAS": "0", "PHY_PCT_GO": "0", "FUN_PCT_GO": "105", "ECN_PCT_GO": "0", "PCT_COMPLE": "0", "PREFAB_FRP": "0", "TOTAL_ROOM": "0", "ATTIC_AREA": "0", "FIN_ATTIC_": "0", "BREEZEWAY_": "0", "BALCONY_SF": "0"}
-  row: {"PARCEL_NO": "09010001001", "NUM_FAMILI": "1", "BLDG_STYLE": "RN", "QUALITY": "A", "CONDITION": "GD", "YEAR_BUILT": "1991", "EFF_YR_BUI": "1994", "NUM_STORIE": "1", "MAIN_FN_AR": "2244", "UPPR_FN_AR": "0", "UNFIN_AREA": "0", "BSMT_AREA": "0", "FN_BSMT_AR": "0", "BSMT_GARAG": "0", "FOUNDATION": "CN", "EXT_WALL_T": "PH", "MASONRY_TR": "", "ROOF_TYPE": "G", "ROOFING": "CP", "FLOOR": "P", "HEAT_TYPE": "HP", "FUEL_TYPE": "E", "CENTRAL_AC": "N", "WOOD_STOVE": "1", "FIREPLACE": "0", "BEDROOMS": "3", "FULL_BATHS": "2", "QTRBATHS": "0", "HALF_BATHS": "0", "TOTL_FIXTU": "12", "ATT_GAR_SQ": "0", "BLTIN_GARA": "0", "MISC_ATT_S": "", "MISC_STR_V": "0", "CARPORT_SQ": "0", "COV_PORCH_": "540", "OPN_PORCH_": "0", "ENC_PORCH_": "0", "SCR_PORCH_": "0", "WOOD_DECK_": "60", "PATIO_SF": "324", "COVER_SF": "0", "ATT_STORG_": "0", "IN_POOL_TY": "", "IN_POOL_PE": "0", "POOL_HEAT": "", "POOL_COVER": "", "SPAS": "0", "PHY_PCT_GO": "0", "FUN_PCT_GO": "0", "ECN_PCT_GO": "0", "PCT_COMPLE": "0", "PREFAB_FRP": "0", "TOTAL_ROOM": "0", "ATTIC_AREA": "0", "FIN_ATTIC_": "0", "BREEZEWAY_": "0", "BALCONY_SF": "0"}
-  row: {"PARCEL_NO": "09010002000", "NUM_FAMILI": "1", "BLDG_STYLE": "RN", "QUALITY": "A", "CONDITION": "AV", "YEAR_BUILT": "1962", "EFF_YR_BUI": "1989", "NUM_STORIE": "1", "MAIN_FN_AR": "1438", "UPPR_FN_AR": "0", "UNFIN_AREA": "0", "BSMT_AREA": "0", "FN_BSMT_AR": "0", "BSMT_GARAG": "0", "FOUNDATION": "CN", "EXT_WALL_T": "VN", "MASONRY_TR": "B", "ROOF_TYPE": "G", "ROOFING": "CP", "FLOOR": "P", "HEAT_TYPE": "HP", "FUEL_TYPE": "G", "CENTRAL_AC": "N", "WOOD_STOVE": "0", "FIREPLACE": "1", "BEDROOMS": "3", "FULL_BATHS": "1", "QTRBATHS": "0", "HALF_BATHS": "0", "TOTL_FIXTU": "6", "ATT_GAR_SQ": "720", "BLTIN_GARA": "0", "MISC_ATT_S": "", "MISC_STR_V": "0", "CARPORT_SQ": "0", "COV_PORCH_": "56", "OPN_PORCH_": "200", "ENC_PORCH_": "170", "SCR_PORCH_": "0", "WOOD_DECK_": "0", "PATIO_SF": "0", "COVER_SF": "0", "ATT_STORG_": "0", "IN_POOL_TY": "", "IN_POOL_PE": "0", "POOL_HEAT": "", "POOL_COVER": "", "SPAS": "0", "PHY_PCT_GO": "0", "FUN_PCT_GO": "0", "ECN_PCT_GO": "0", "PCT_COMPLE": "0", "PREFAB_FRP": "0", "TOTAL_ROOM": "0", "ATTIC_AREA": "0", "FIN_ATTIC_": "0", "BREEZEWAY_": "0", "BALCONY_SF": "0"}
-  more rows: 90829
- table: Residential_Codes
-  columns: CODE | COLUMN_NAM | DESCRIPTIO
-  row: {"CODE": "A", "COLUMN_NAM": "ADD_FN_QUAL", "DESCRIPTIO": "AVERAGE"}
-  row: {"CODE": "E", "COLUMN_NAM": "ADD_FN_QUAL", "DESCRIPTIO": "EXCELLENT"}
-  row: {"CODE": "F", "COLUMN_NAM": "ADD_FN_QUAL", "DESCRIPTIO": "FAIR"}
-  more rows: 141
- table: structures
-  columns: PARCEL_NO | STRUCTURE | QUALITY | CONDITION | YEAR_BUILT | EFF_YR_BUI | NUM_STORIE | MAIN_FN_AR | UPPR_FN_AR | CONSTRUCTI | CONS_TYPE | FOUNDATION | EXT_WALL | ROOF_TYPE | ROOF | FLOOR | WOOD_STOVE | POOL_HEAT | TOTAL_FIXT | POOL_COVER | PHY_PCT_GO | FUN_PCT_GO | ECN_PCT_GO | MEASURE_1 | MEASURE_2 | IN_BLDG_NO | EXEMPT_FLA | MSTR_PARCEL_ID | STRUCT_ID
-  row: {"PARCEL_NO": "09010001001", "STRUCTURE": "SHP", "QUALITY": "G", "CONDITION": "AV", "YEAR_BUILT": "1997", "EFF_YR_BUI": "1997", "NUM_STORIE": "0", "MAIN_FN_AR": "0", "UPPR_FN_AR": "0", "CONSTRUCTI": "D", "CONS_TYPE": "F", "FOUNDATION": "CN", "EXT_WALL": "PL", "ROOF_TYPE": "G", "ROOF": "AS", "FLOOR": "S", "WOOD_STOVE": "2", "POOL_HEAT": "", "TOTAL_FIXT": "2", "POOL_COVER": "", "PHY_PCT_GO": "0", "FUN_PCT_GO": "0", "ECN_PCT_GO": "0", "MEASURE_1": "48", "MEASURE_2": "40", "IN_BLDG_NO": "0", "EXEMPT_FLA": "", "MSTR_PARCEL_ID": "", "STRUCT_ID": "3"}
-  row: {"PARCEL_NO": "09010002000", "STRUCTURE": "PBN", "QUALITY": "F", "CONDITION": "FR", "YEAR_BUILT": "1970", "EFF_YR_BUI": "1970", "NUM_STORIE": "0", "MAIN_FN_AR": "0", "UPPR_FN_AR": "0", "CONSTRUCTI": "", "CONS_TYPE": "", "FOUNDATION": "", "EXT_WALL": "ML", "ROOF_TYPE": "G", "ROOF": "MT", "FLOOR": "D", "WOOD_STOVE": "0", "POOL_HEAT": "", "TOTAL_FIXT": "0", "POOL_COVER": "", "PHY_PCT_GO": "0", "FUN_PCT_GO": "0", "ECN_PCT_GO": "0", "MEASURE_1": "18", "MEASURE_2": "30", "IN_BLDG_NO": "0", "EXEMPT_FLA": "", "MSTR_PARCEL_ID": "", "STRUCT_ID": "2"}
-  row: {"PARCEL_NO": "09010002000", "STRUCTURE": "UTB", "QUALITY": "F", "CONDITION": "AV", "YEAR_BUILT": "1970", "EFF_YR_BUI": "1970", "NUM_STORIE": "0", "MAIN_FN_AR": "0", "UPPR_FN_AR": "0", "CONSTRUCTI": "", "CONS_TYPE": "F", "FOUNDATION": "CN", "EXT_WALL": "WD", "ROOF_TYPE": "G", "ROOF": "MT", "FLOOR": "W", "WOOD_STOVE": "0", "POOL_HEAT": "", "TOTAL_FIXT": "0", "POOL_COVER": "", "PHY_PCT_GO": "0", "FUN_PCT_GO": "0", "ECN_PCT_GO": "0", "MEASURE_1": "18", "MEASURE_2": "24", "IN_BLDG_NO": "0", "EXEMPT_FLA": "", "MSTR_PARCEL_ID": "", "STRUCT_ID": "3"}
-  more rows: 69723
- table: com_sqft
-  columns: PARCEL_NO | STRUCT_ID | TOT_SQ_FT
-  row: {"PARCEL_NO": "33870000502", "STRUCT_ID": "1", "TOT_SQ_FT": "6240"}
-  row: {"PARCEL_NO": "59750014800", "STRUCT_ID": "101", "TOT_SQ_FT": "5472"}
-  row: {"PARCEL_NO": "78640000042", "STRUCT_ID": "801", "TOT_SQ_FT": "8050"}
-  more rows: 9241
- table: Commercial_Codes
-  columns: CODE | COLUMN_NAM | DESCRIPTIO
-  row: {"CODE": "010", "COLUMN_NAM": "BLDG_TYPE", "DESCRIPTIO": "SVC-STATION"}
-  row: {"CODE": "015", "COLUMN_NAM": "BLDG_TYPE", "DESCRIPTIO": "FOOD-BOOTH"}
-  row: {"CODE": "020", "COLUMN_NAM": "BLDG_TYPE", "DESCRIPTIO": "CAR-WASH"}
-  more rows: 172
- table: com_uses
-  columns: PARCEL_NO | USE_CODE | BASE_FLOOR | BASE_FL_AR | NUM_FLOORS | STRUCT_ID
-  row: {"PARCEL_NO": "09030003000", "USE_CODE": "403", "BASE_FLOOR": "0", "BASE_FL_AR": "10211", "NUM_FLOORS": "1", "STRUCT_ID": "101"}
-  row: {"PARCEL_NO": "09030003000", "USE_CODE": "400", "BASE_FLOOR": "1", "BASE_FL_AR": "11901", "NUM_FLOORS": "1", "STRUCT_ID": "101"}
-  row: {"PARCEL_NO": "09030003000", "USE_CODE": "401", "BASE_FLOOR": "0", "BASE_FL_AR": "1638", "NUM_FLOORS": "1", "STRUCT_ID": "101"}
-  more rows: 15734
- table: Structure_Codes
-  columns: CODE | COLUMN_NAM | DESCRIPTIO
-  row: {"CODE": "AV", "COLUMN_NAM": "CONDITION", "DESCRIPTIO": "AVERAGE"}
-  row: {"CODE": "EX", "COLUMN_NAM": "CONDITION", "DESCRIPTIO": "EXCELLENT"}
-  row: {"CODE": "FR", "COLUMN_NAM": "CONDITION", "DESCRIPTIO": "FAIR"}
-  more rows: 181
- table: commercial
-  columns: PARCEL_NO | BLDG_TYPE | USE_CATEGO | GRND_FL_AR | NUM_STORIE | AVG_WALL_H | PERIMETER | EXT_WALL_T | FOUNDATION | CONSTRUCTI | LIGHTING | HEATCOOL_T | PCT_HEATED | PCT_SPRNKL | CONDITION | QUALITY | YEAR_BUILT | EFF_YR_BUI | MISC_STRUC | MISC_STR_V | PHY_PCT_GO | FUN_PCT_GO | ECN_PCT_GO | PCT_COMPLE | NUM_OCCUR | STRUCT_ID | LAND_ID
-  row: {"PARCEL_NO": "09030003000", "BLDG_TYPE": "400", "USE_CATEGO": "4", "GRND_FL_AR": "11901", "NUM_STORIE": "3", "AVG_WALL_H": "10", "PERIMETER": "526", "EXT_WALL_T": "HB", "FOUNDATION": "Y", "CONSTRUCTI": "C", "LIGHTING": "A", "HEATCOOL_T": "PA", "PCT_HEATED": "100", "PCT_SPRNKL": "100", "CONDITION": "AV", "QUALITY": "A", "YEAR_BUILT": "2006", "EFF_YR_BUI": "2006", "MISC_STRUC": "", "MISC_STR_V": "0", "PHY_PCT_GO": "0", "FUN_PCT_GO": "0", "ECN_PCT_GO": "0", "PCT_COMPLE": "0", "NUM_OCCUR": "0", "STRUCT_ID": "101", "LAND_ID": "5077902"}
-  row: {"PARCEL_NO": "09030021001", "BLDG_TYPE": "600", "USE_CATEGO": "6", "GRND_FL_AR": "23137", "NUM_STORIE": "2", "AVG_WALL_H": "10", "PERIMETER": "976", "EXT_WALL_T": "FR", "FOUNDATION": "Y", "CONSTRUCTI": "D", "LIGHTING": "G", "HEATCOOL_T": "PA", "PCT_HEATED": "100", "PCT_SPRNKL": "0", "CONDITION": "AV", "QUALITY": "A", "YEAR_BUILT": "1960", "EFF_YR_BUI": "1990", "MISC_STRUC": "", "MISC_STR_V": "0", "PHY_PCT_GO": "0", "FUN_PCT_GO": "0", "ECN_PCT_GO": "0", "PCT_COMPLE": "0", "NUM_OCCUR": "0", "STRUCT_ID": "101", "LAND_ID": "4875942"}
-  row: {"PARCEL_NO": "09030021001", "BLDG_TYPE": "510", "USE_CATEGO": "6", "GRND_FL_AR": "1392", "NUM_STORIE": "1", "AVG_WALL_H": "8", "PERIMETER": "164", "EXT_WALL_T": "FR", "FOUNDATION": "Y", "CONSTRUCTI": "D", "LIGHTING": "A", "HEATCOOL_T": "FA", "PCT_HEATED": "100", "PCT_SPRNKL": "0", "CONDITION": "AV", "QUALITY": "F", "YEAR_BUILT": "1994", "EFF_YR_BUI": "1999", "MISC_STRUC": "", "MISC_STR_V": "0", "PHY_PCT_GO": "0", "FUN_PCT_GO": "0", "ECN_PCT_GO": "0", "PCT_COMPLE": "0", "NUM_OCCUR": "0", "STRUCT_ID": "201", "LAND_ID": "168753"}
-  more rows: 9241
- table: All_Codes
-  columns: TABLE_NAME | COLUMN_NAM | CODE | DESCRIPTIO
-  row: {"TABLE_NAME": "(hidden)", "COLUMN_NAM": "SOIL_CLASS", "CODE": "8", "DESCRIPTIO": "NCF"}
-  row: {"TABLE_NAME": "(hidden)", "COLUMN_NAM": "SOIL_QUALITY", "CODE": "A", "DESCRIPTIO": "RATE-A"}
-  row: {"TABLE_NAME": "(hidden)", "COLUMN_NAM": "SOIL_QUALITY", "CODE": "B", "DESCRIPTIO": "RATE-B"}
-  more rows: 2550
- table: schools
-  columns: PARCEL_NO | SCHOOLDIST | ELEMENTARY | MIDDLE | HIGH
-  row: {"PARCEL_NO": "09010001000", "SCHOOLDIST": "OLYMPIA", "ELEMENTARY": "ROOSEVELT", "MIDDLE": "REEVES", "HIGH": "OLYMPIA"}
-  row: {"PARCEL_NO": "09010001001", "SCHOOLDIST": "OLYMPIA", "ELEMENTARY": "ROOSEVELT", "MIDDLE": "REEVES", "HIGH": "OLYMPIA"}
-  row: {"PARCEL_NO": "09010002000", "SCHOOLDIST": "OLYMPIA", "ELEMENTARY": "ROOSEVELT", "MIDDLE": "REEVES", "HIGH": "OLYMPIA"}
-  more rows: 124356
- table: mobiles
-  columns: PARCEL_NO | MAKE | QUALITY | CONDITION | YEAR_BUILT | WIDTH_TYPE | LENGTH | WIDTH | TIP_OUT | TOT_LIV_AR | SKIRTING_T | FOUNDTION | EXT_WALL | ROOF_TYPE | FLOOR | HEAT_TYPE | FUEL_TYPE | AIR_COND | WOOD_STOVE | NUM_BEDROO | FULL_BATHS | THREE_QTR_ | HALF_BATHS | TOTL_FIXTU | ATT_GAR_SQ | MISC_ATT_S | MISC_STR_V | CARPORT_SQ | COV_PORCH_ | OPN_PORCH_ | ENC_PORCH_ | SCR_PORCH_ | WOOD_DECK_ | PATIO_SF | COVER_SF | BSMT_AREA | FN_BSMT_AR | BSMT_GARAG | ATT_STG_SF | ADDITION_S | PHY_PCT_GOOD | FUN_PCT_GOOD | ECN_PCT_GOOD | MH_PARK_NA | MH_PARK_AD | PAD_NO | NEW_USED_C | FIREPLACE | NUM_BATHS | SPAS | MODEL | SERIAL_NUM | EFF_YR_BUI
-  row: {"PARCEL_NO": "09010005000", "MAKE": "OAKWOOD HOME CORP", "QUALITY": "A", "CONDITION": "AV", "YEAR_BUILT": "1997", "WIDTH_TYPE": "2", "LENGTH": "48", "WIDTH": "28", "TIP_OUT": "", "TOT_LIV_AR": "1344", "SKIRTING_T": "3", "FOUNDTION": "BL", "EXT_WALL": "WD", "ROOF_TYPE": "C", "FLOOR": "P", "HEAT_TYPE": "FA", "FUEL_TYPE": "", "AIR_COND": "", "WOOD_STOVE": "N", "NUM_BEDROO": "0", "FULL_BATHS": "0", "THREE_QTR_": "0", "HALF_BATHS": "0", "TOTL_FIXTU": "0", "ATT_GAR_SQ": "0", "MISC_ATT_S": "0", "MISC_STR_V": "0", "CARPORT_SQ": "0", "COV_PORCH_": "0", "OPN_PORCH_": "0", "ENC_PORCH_": "0", "SCR_PORCH_": "0", "WOOD_DECK_": "100", "PATIO_SF": "0", "COVER_SF": "0", "BSMT_AREA": "0", "FN_BSMT_AR": "0", "BSMT_GARAG": "0", "ATT_STG_SF": "0", "ADDITION_S": "0", "PHY_PCT_GOOD": "0", "FUN_PCT_GOOD": "0", "ECN_PCT_GOOD": "0", "MH_PARK_NA": "", "MH_PARK_AD": "", "PAD_NO": "", "NEW_USED_C": "", "FIREPLACE": "N", "NUM_BATHS": "0", "SPAS": "0", "MODEL": "OAKWOOD", "SERIAL_NUM": "", "EFF_YR_BUI": "1997"}
-  row: {"PARCEL_NO": "09010010000", "MAKE": "OAKWOOD", "QUALITY": "A", "CONDITION": "AV", "YEAR_BUILT": "2005", "WIDTH_TYPE": "2", "LENGTH": "52", "WIDTH": "26", "TIP_OUT": "", "TOT_LIV_AR": "1352", "SKIRTING_T": "4", "FOUNDTION": "BL", "EXT_WALL": "WD", "ROOF_TYPE": "C", "FLOOR": "P", "HEAT_TYPE": "FA", "FUEL_TYPE": "E", "AIR_COND": "", "WOOD_STOVE": "", "NUM_BEDROO": "0", "FULL_BATHS": "0", "THREE_QTR_": "0", "HALF_BATHS": "0", "TOTL_FIXTU": "0", "ATT_GAR_SQ": "0", "MISC_ATT_S": "0", "MISC_STR_V": "0", "CARPORT_SQ": "0", "COV_PORCH_": "0", "OPN_PORCH_": "128", "ENC_PORCH_": "0", "SCR_PORCH_": "0", "WOOD_DECK_": "0", "PATIO_SF": "0", "COVER_SF": "0", "BSMT_AREA": "0", "FN_BSMT_AR": "0", "BSMT_GARAG": "0", "ATT_STG_SF": "0", "ADDITION_S": "0", "PHY_PCT_GOOD": "0", "FUN_PCT_GOOD": "0", "ECN_PCT_GOOD": "0", "MH_PARK_NA": "", "MH_PARK_AD": "", "PAD_NO": "", "NEW_USED_C": "", "FIREPLACE": "0", "NUM_BATHS": "0", "SPAS": "0", "MODEL": "", "SERIAL_NUM": "ALB0291060R", "EFF_YR_BUI": "0"}
-  row: {"PARCEL_NO": "09010021000", "MAKE": "GOLDEN WEST", "QUALITY": "A", "CONDITION": "AV", "YEAR_BUILT": "1999", "WIDTH_TYPE": "2", "LENGTH": "48", "WIDTH": "28", "TIP_OUT": "", "TOT_LIV_AR": "1344", "SKIRTING_T": "5", "FOUNDTION": "BL", "EXT_WALL": "WD", "ROOF_TYPE": "C", "FLOOR": "P", "HEAT_TYPE": "FA", "FUEL_TYPE": "E", "AIR_COND": "", "WOOD_STOVE": "", "NUM_BEDROO": "0", "FULL_BATHS": "0", "THREE_QTR_": "0", "HALF_BATHS": "0", "TOTL_FIXTU": "0", "ATT_GAR_SQ": "0", "MISC_ATT_S": "0", "MISC_STR_V": "0", "CARPORT_SQ": "0", "COV_PORCH_": "0", "OPN_PORCH_": "0", "ENC_PORCH_": "0", "SCR_PORCH_": "0", "WOOD_DECK_": "324", "PATIO_SF": "0", "COVER_SF": "0", "BSMT_AREA": "0", "FN_BSMT_AR": "0", "BSMT_GARAG": "0", "ATT_STG_SF": "0", "ADDITION_S": "0", "PHY_PCT_GOOD": "0", "FUN_PCT_GOOD": "80", "ECN_PCT_GOOD": "0", "MH_PARK_NA": "", "MH_PARK_AD": "", "PAD_NO": "", "NEW_USED_C": "", "FIREPLACE": "0", "NUM_BATHS": "0", "SPAS": "0", "MODEL": "GOLDEN WEST", "SERIAL_NUM": "EE48002F", "EFF_YR_BUI": "0"}
-  more rows: 12585
- table: land
-  columns: PARCEL_NO | UPDATE_DAT | LAND_TYPE | LAND_FLAG | SOIL_CLASS | SOIL_QUALI | FOREST_GRA | WHEAT_YIEL | CALC_CU | PERM_CROP | IRRIGTN_RG | WATER_DSTR | WATER_SHAR | ZONE | FLOOD_PLAI | TOPOGRAPHY | LOT_SHAPE | ENVIRONMEN | LANDSCAPIN | NUM_LOTS | EFF_FRONTA | EFF_DEPTH | SQUARE_FEE | ACRES | LAND_VALUE | UNITS_BLDB | EXEMPT_FLA | LAND_ID
-  row: {"PARCEL_NO": "36430005700", "UPDATE_DAT": "2024-02-23", "LAND_TYPE": "P", "LAND_FLAG": "1100", "SOIL_CLASS": "", "SOIL_QUALI": "", "FOREST_GRA": "0", "WHEAT_YIEL": "0", "CALC_CU": "N", "PERM_CROP": "", "IRRIGTN_RG": "", "WATER_DSTR": "", "WATER_SHAR": "0", "ZONE": "", "FLOOD_PLAI": "", "TOPOGRAPHY": "", "LOT_SHAPE": "", "ENVIRONMEN": "", "LANDSCAPIN": "Y", "NUM_LOTS": "0", "EFF_FRONTA": "0", "EFF_DEPTH": "0", "SQUARE_FEE": "3000", "ACRES": "0.07000000000000001", "LAND_VALUE": "75748", "UNITS_BLDB": "0", "EXEMPT_FLA": "", "LAND_ID": "1"}
-  row: {"PARCEL_NO": "36430005800", "UPDATE_DAT": "2024-02-23", "LAND_TYPE": "P", "LAND_FLAG": "1100", "SOIL_CLASS": "", "SOIL_QUALI": "", "FOREST_GRA": "0", "WHEAT_YIEL": "0", "CALC_CU": "N", "PERM_CROP": "", "IRRIGTN_RG": "", "WATER_DSTR": "", "WATER_SHAR": "0", "ZONE": "", "FLOOD_PLAI": "", "TOPOGRAPHY": "", "LOT_SHAPE": "", "ENVIRONMEN": "", "LANDSCAPIN": "Y", "NUM_LOTS": "0", "EFF_FRONTA": "0", "EFF_DEPTH": "0", "SQUARE_FEE": "3000", "ACRES": "0.07000000000000001", "LAND_VALUE": "75748", "UNITS_BLDB": "0", "EXEMPT_FLA": "", "LAND_ID": "1"}
-  row: {"PARCEL_NO": "36430005900", "UPDATE_DAT": "2024-02-23", "LAND_TYPE": "P", "LAND_FLAG": "1100", "SOIL_CLASS": "", "SOIL_QUALI": "", "FOREST_GRA": "0", "WHEAT_YIEL": "0", "CALC_CU": "N", "PERM_CROP": "", "IRRIGTN_RG": "", "WATER_DSTR": "", "WATER_SHAR": "0", "ZONE": "", "FLOOD_PLAI": "", "TOPOGRAPHY": "", "LOT_SHAPE": "", "ENVIRONMEN": "", "LANDSCAPIN": "Y", "NUM_LOTS": "0", "EFF_FRONTA": "0", "EFF_DEPTH": "0", "SQUARE_FEE": "3000", "ACRES": "0.07000000000000001", "LAND_VALUE": "75748", "UNITS_BLDB": "0", "EXEMPT_FLA": "", "LAND_ID": "1"}
-  more rows: 125988
- table: Amenity_Types
-  columns: CODE | DESCRIPTION
-  row: {"CODE": "AG", "DESCRIPTION": "ATTACHED-GARAGE"}
-  row: {"CODE": "AU", "DESCRIPTION": "APTS/UNITS"}
-  row: {"CODE": "BA", "DESCRIPTION": "BASEMENT"}
-  more rows: 45
- table: Bldg_Types
-  columns: CODE | DESCRIPTION
-  row: {"CODE": "010", "DESCRIPTION": "SVC-STATION"}
-  row: {"CODE": "015", "DESCRIPTION": "FOOD-BOOTH"}
-  row: {"CODE": "020", "DESCRIPTION": "CAR-WASH"}
-  more rows: 88
- table: apte
-  columns: PARCEL_NO | PACT_CODE | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIP | COUNTRY | SITUS_STRE | SITUS_CITY | SITUS_ZIP | SECTTIE | SD_NAME | LEGAL_DESC | TOTAL_ACRE | BLDG_VALUE | LAND_VALUE | TOTAL_VALU | ANNUAL_TAX | STATUS_IND | PROP_SUBTY | O_NEIGHBOR | PROP_TYPE | INSPCT_CYC | REGION | REC_VOLPAG | MULT_PARCL | SALE_DATE | SALE_PRICE | SALE_VRFY | CODE2 | SIGMA_YEAR | TAXABLE | EXEMPT_TY | LOCAL_IND | TCA | CURR_USE | INCORP | YEAR_BUILT | EFF_YR_BUI | RES_QUAL | RES_COND | FireDist
-  row: {"PARCEL_NO": "09010030000", "PACT_CODE": "REAL", "ADDRESS1": "2900 FRIENDLY GROVE RD NE", "ADDRESS2": "", "CITY": "OLYMPIA", "STATE": "WA", "ZIP": "98506", "COUNTRY": "UNITED STATES", "SITUS_STRE": "2900 FRIENDLY GROVE RD NE", "SITUS_CITY": "OLYMPIA", "SITUS_ZIP": "98506", "SECTTIE": "S01182W", "SD_NAME": "(hidden)", "LEGAL_DESC": "(hidden)", "TOTAL_ACRE": "0.58", "BLDG_VALUE": "250300", "LAND_VALUE": "195200", "TOTAL_VALU": "445500", "ANNUAL_TAX": "0", "STATUS_IND": "A", "PROP_SUBTY": "(hidden)", "O_NEIGHBOR": "16W1", "PROP_TYPE": "RES", "INSPCT_CYC": "1", "REGION": "03", "REC_VOLPAG": "", "MULT_PARCL": "", "SALE_DATE": "", "SALE_PRICE": "0", "SALE_VRFY": "", "CODE2": "11", "SIGMA_YEAR": "2027", "TAXABLE": "Y", "EXEMPT_TY": "", "LOCAL_IND": "Y", "TCA": "155", "CURR_USE": "N", "INCORP": "N", "YEAR_BUILT": "1956", "EFF_YR_BUI": "1988", "RES_QUAL": "A", "RES_COND": "AV", "FireDist": "F.D.#08"}
-  row: {"PARCEL_NO": "09010031000", "PACT_CODE": "REAL", "ADDRESS1": "2929 LIBBY RD NE", "ADDRESS2": "", "CITY": "OLYMPIA", "STATE": "WA", "ZIP": "98506", "COUNTRY": "UNITED STATES", "SITUS_STRE": "2929 LIBBY RD NE", "SITUS_CITY": "OLYMPIA", "SITUS_ZIP": "98506", "SECTTIE": "S01182W", "SD_NAME": "(hidden)", "LEGAL_DESC": "(hidden)", "TOTAL_ACRE": "2.4", "BLDG_VALUE": "473200", "LAND_VALUE": "285300", "TOTAL_VALU": "758500", "ANNUAL_TAX": "0", "STATUS_IND": "A", "PROP_SUBTY": "(hidden)", "O_NEIGHBOR": "16W1", "PROP_TYPE": "RES", "INSPCT_CYC": "1", "REGION": "03", "REC_VOLPAG": "3623504", "MULT_PARCL": "Y", "SALE_DATE": "2004-03-05", "SALE_PRICE": "215000", "SALE_VRFY": "AA", "CODE2": "11", "SIGMA_YEAR": "2027", "TAXABLE": "Y", "EXEMPT_TY": "", "LOCAL_IND": "Y", "TCA": "155", "CURR_USE": "N", "INCORP": "N", "YEAR_BUILT": "1935", "EFF_YR_BUI": "2010", "RES_QUAL": "A", "RES_COND": "VG", "FireDist": "F.D.#08"}
-  row: {"PARCEL_NO": "09010031001", "PACT_CODE": "REAL", "ADDRESS1": "2927 LIBBY RD NE", "ADDRESS2": "", "CITY": "OLYMPIA", "STATE": "WA", "ZIP": "98506-2918", "COUNTRY": "", "SITUS_STRE": "2927 LIBBY RD NE", "SITUS_CITY": "OLYMPIA", "SITUS_ZIP": "98506", "SECTTIE": "S01182W", "SD_NAME": "(hidden)", "LEGAL_DESC": "(hidden)", "TOTAL_ACRE": "2", "BLDG_VALUE": "376700", "LAND_VALUE": "266000", "TOTAL_VALU": "642700", "ANNUAL_TAX": "0", "STATUS_IND": "A", "PROP_SUBTY": "(hidden)", "O_NEIGHBOR": "16W1", "PROP_TYPE": "RES", "INSPCT_CYC": "1", "REGION": "03", "REC_VOLPAG": "4115780", "MULT_PARCL": "N", "SALE_DATE": "2009-09-30", "SALE_PRICE": "345800", "SALE_VRFY": "AA", "CODE2": "11", "SIGMA_YEAR": "2027", "TAXABLE": "Y", "EXEMPT_TY": "", "LOCAL_IND": "Y", "TCA": "155", "CURR_USE": "N", "INCORP": "N", "YEAR_BUILT": "1997", "EFF_YR_BUI": "1997", "RES_QUAL": "A", "RES_COND": "AV", "FireDist": "F.D.#08"}
-  more rows: 132140
- table: Mobile_Home_Codes
-  columns: CODE | COLUMN_NAM | DESCRIPTIO
-  row: {"CODE": "1", "COLUMN_NAM": "WIDTH_TYPE", "DESCRIPTIO": "SINGLE"}
-  row: {"CODE": "2", "COLUMN_NAM": "WIDTH_TYPE", "DESCRIPTIO": "DOUBLE"}
-  row: {"CODE": "3", "COLUMN_NAM": "WIDTH_TYPE", "DESCRIPTIO": "TRIPLE"}
-  more rows: 62
+===== https://www.arcgis.com/sharing/rest/search?q=spokane%20parcels%20assessor&num=25&f=json
+  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
+  Previous Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Previous_Parcels/FeatureServer | WAGeoservices
+  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
+  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
+  Parcels_2025selection_CopyFeatures_thurston_county | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Parcels_2025selection_CopyFeatures_thurston_county/FeatureServer | zhu_dav
+  Mason County Parcels 12 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Mason_County_Parcels_12/FeatureServer | zhu_dav
+  Parcels_Project2 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project2/FeatureServer | downsm2_wwu
+  Parcels_2025_Clip | Feature Service | https://services7.arcgis.com/CUt3mLaztcNKSZlo/arcgis/rest/services/Parcels_2025_Clip/FeatureServer | EspadaJM
+  KitsapCounty Parcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/KitsapCounty_Parcels/FeatureServer | zhu_dav
+  Parcel Land Value | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcel_Land_Value/FeatureServer | downsm2_wwu
+  Parcels_Project | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project/FeatureServer | downsm2_wwu
+  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
+  Parcels_Tahuya | Feature Service | https://services.arcgis.com/gfpXnknjcY6QHKhU/arcgis/rest/services/Parcels_Tahuya/FeatureServer | Micco.Emeson_deagis
+  Wa_Parcels_2021_Klicktat_FPA | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat_FPA/FeatureServer | FWSR_Maps
+  Tax Parcels by Address Number | Feature Service | https://services2.arcgis.com/Y6OYJsEUmZxbx5nH/arcgis/rest/services/Tax_Parcels_by_Address_Number/FeatureServer | jessica_trimble@icloud.com
+  Mobile Home Parcels | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/0 | GISspokane
+  ParcelsatRisk_Project1 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/ParcelsatRisk_Project1/FeatureServer | downsm2_wwu
+  Island CountyParcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Island_CountyParcels/FeatureServer | zhu_dav
+  PierceCountyParcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/PierceCountyParcels/FeatureServer | zhu_dav
+  GraysCounty_Layer | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/GraysCounty_Layer/FeatureServer | zhu_dav
+  Parcels | Layer Package |  | DCARDENASA
+  Property Sales 2020 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/15 | GISspokane
+  Property Sales 2025 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/19 | GISspokane
+  Vertical Unit Parcels | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/1 | GISspokane
+  Property Sales 2024 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/18 | GISspokane
+
+===== https://www.arcgis.com/sharing/rest/search?q=clark%20county%20wa%20parcels%20assessor&num=25&f=json
+  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
+  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
+  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
+  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
+  Wa_Parcels_2021_Klicktat_FPA | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat_FPA/FeatureServer | FWSR_Maps
+  Right Of Way | Map Service | https://maps.clarkcountynv.gov/arcgis/rest/services/GISMO/RightOfWay/MapServer | ClarkCountyGIS
+  Camas Taxlots | Feature Service | https://services3.arcgis.com/q5Jezm9AgzqyE7Q6/arcgis/rest/services/Camas_Taxlots/FeatureServer | Chad_PMX
+  CIT_Taxlots_2023_Master_Line | Feature Service | https://services3.arcgis.com/0i8WvfNdfTbWrPkh/arcgis/rest/services/CIT_Taxlots_2023_Master_Line/FeatureServer | caroline_erdmann
+  Parcels | Feature Service | https://services6.arcgis.com/EryudxPhATqan49t/arcgis/rest/services/Parcels/FeatureServer | CityofBattleGround
+  Taxlots | Service Definition |  | CityofBattleGround
+  Taxlots | Feature Service | https://services2.arcgis.com/yhIfgvwxY3mhZjvt/arcgis/rest/services/Taxlots/FeatureServer | Trista.Kobluskie_Otak
+  Clarks_TaxParcels | Feature Service | https://services3.arcgis.com/J1Locv0GPOt6yBRR/arcgis/rest/services/Clarks_TaxParcels/FeatureServer | san5_uwt
+  Right of Way | Feature Service | https://services.arcgis.com/4qIOeADCgonipFEW/arcgis/rest/services/Right_of_Way/FeatureServer | lhirandas_kai
+  Habitat Acquisitions | Shapefile | None | sprattjlarc
+  Fire Run Maps_WFL1 | Feature Service | https://services7.arcgis.com/7Zrsy7Q7u9RXG91B/arcgis/rest/services/Fire_Run_Maps_WFL1/FeatureServer | Amin.Alhassan@loudoun.gov_LoudounPS
+  Clarks_TaxParcels | Service Definition |  | san5_uwt
+  ClearClarks_LawnCover | Feature Service | https://services3.arcgis.com/J1Locv0GPOt6yBRR/arcgis/rest/services/ClearClarks_LawnCover/FeatureServer | san5_uwt
+  ProposedDogParkLocation | Feature Service | https://services4.arcgis.com/Th7wWPu3bDXCdrTf/arcgis/rest/services/ProposedDogParkLocation/FeatureServer | rrh_hmalam
+  WaterEvergreenMillLandfill | Feature Service | https://services4.arcgis.com/m4rXqBKP24i15t5Y/arcgis/rest/services/WaterEvergreenMillLandfill/FeatureServer | ssassak_MMSVA
+  HiddenLaneLandfillWater | Feature Service | https://services2.arcgis.com/OKNnwEOcvx5lXPqr/arcgis/rest/services/HiddenLaneLandfillWater/FeatureServer | lcpsbarrett
+
+===== https://www.arcgis.com/sharing/rest/search?q=whatcom%20parcels&num=20&f=json
+  Whatcom County Tax Parcel Viewer - Classic Map Viewer | Web Map | None | WhatcomGIS
+  Whatcom County Tax Parcel Viewer | Web Experience | https://experience.arcgis.com/experience/8f640880f44043daab038966b66c0686 | WhatcomGIS
+  Tax Parcels | Feature Service | https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Property/MapServer/1 | WhatcomGIS
+  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
+  Previous Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Previous_Parcels/FeatureServer | WAGeoservices
+  TaxParcelMapCache | Map Service | https://wcgis.whatcomcounty.us/arcgis/rest/services/MapCache/Assessor_Tax_Map/MapServer | WhatcomGIS
+  Whatcom County Tax Parcel Viewer - Map Viewer | Web Map |  | WhatcomGIS
+  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
+  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
+  Parcels_2025selection_CopyFeatures_thurston_county | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Parcels_2025selection_CopyFeatures_thurston_county/FeatureServer | zhu_dav
+  Parcels_2025_Clip | Feature Service | https://services7.arcgis.com/CUt3mLaztcNKSZlo/arcgis/rest/services/Parcels_2025_Clip/FeatureServer | EspadaJM
+  Parcels_Project2 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project2/FeatureServer | downsm2_wwu
+  Parcels_Project | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project/FeatureServer | downsm2_wwu
+  Mason County Parcels 12 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Mason_County_Parcels_12/FeatureServer | zhu_dav
+  KitsapCounty Parcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/KitsapCounty_Parcels/FeatureServer | zhu_dav
+  Parcel Land Value | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcel_Land_Value/FeatureServer | downsm2_wwu
+  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
+  City Limits | Feature Service | https://services1.arcgis.com/6jEyBm2OMIBxuM1E/arcgis/rest/services/City_Limits_Public/FeatureServer | WhatcomGIS
+  Lk Whatcom Stormwater Utility Service Area | Feature Service | https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Administrative/MapServer/6 | WhatcomGIS
+  Survey Sections | Feature Service | https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Property/MapServer/7 | WhatcomGIS
+
+===== https://www.arcgis.com/sharing/rest/search?q=benton%20county%20wa%20parcels&num=20&f=json
+  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
+  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
+  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
+  FINAL_OnlyEasternWA_Parcels_withRacialCovenants4943 | Feature Service | https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/FINAL_OnlyEasternWA_Parcels_withRacialCovenants4943/FeatureServer | vonhumboldt
+  Wa_Parcels_2021_Klicktat_FPA | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat_FPA/FeatureServer | FWSR_Maps
+  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
+  Publicly_Owned_Land_Map | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Publicly_Owned_Land_Map/FeatureServer | BC_014
+  ParcelsOwner4Parks | Feature Service | https://services3.arcgis.com/5g4JcCVJwbhPOszb/arcgis/rest/services/ParcelsOwner4Parks/FeatureServer | dwelch_RichlandWA
+  BuildingFootprintsNoValue | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/BuildingFootprintsNoValue/FeatureServer | BC_014
+  RoadApproach_20192020_VIEW2020 | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/RoadApproach_20192020_VIEW2020/FeatureServer | BC_014
+  LeaseHold | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/LeaseHold/FeatureServer | BC_014
+  AnalysisFeature | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/AnalysisFeature/FeatureServer | BC_014
+  DOE NPDES Permit Review Map_WFL1 | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/DOE_NPDES_Permit_Review_Map_WFL1/FeatureServer | BC_014
+  EnterpriseParcels4Drone | Feature Service | https://services3.arcgis.com/5g4JcCVJwbhPOszb/arcgis/rest/services/EnterpriseParcels4Drone/FeatureServer | dwelch_RichlandWA
+  Public Assessors Dashboard Map | Web Map |  | BC_014
+  Property Variance | Web Mapping Application | https://bentonco.maps.arcgis.com/apps/webappviewer/index.html?id=be146c47e7874f2190e087e44ce9e7d8 | BC_014
+  DOE NPDES Permit Review Map | Web Map |  | BC_014
+  Mar_Lic | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Mar_Lic/FeatureServer | BC_014
+  Map_WFL1 | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Map_WFL1/FeatureServer | BC_014
+  CUPpermits5years | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/CUPpermits5years/FeatureServer | BC_014
