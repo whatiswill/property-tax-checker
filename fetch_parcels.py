@@ -4047,7 +4047,7 @@ def fetch_whatcom_wa(out: Path) -> int:
         use = str(r.get("property_use_cd") or "").strip()
         desc = str(r.get("property_use_description") or "").upper()
         uses[f"{use} {desc}"] += 1
-        kind = "single family" if use.startswith("11") else "condo" if "CONDO" in desc else None
+        kind = "single family" if use.startswith("11") else "condo" if use == "1410" else None  # not marine/storage/time-share
         num, value, size = str(r.get("situs_num") or "").strip(), dollars(r.get("market")), dollars(r.get("sqft_la"))
         street = " ".join(" ".join(str(r.get(k) or "") for k in ("situs_street_prefix", "situs_street")).upper().split())
         pid = str(r.get("prop_id") or "")
