@@ -712,6 +712,10 @@ IN_COUNTIES = ("ADAMS ALLEN BARTHOLOMEW BENTON BLACKFORD BOONE BROWN CARROLL CAS
 SLOW_HOSTS = {"IN": 8}   # seconds between downloads (in.gov refuses rapid requests)
 RATIO_FILES["IN"] = [f"https://www.in.gov/dlgf/files/{y + 1}-reports/{y}-ratio-studies/{c}-{y}-RATIO-STUDY.pdf"
                      for y in (2025, 2026) for c in IN_COUNTIES]
+# Big counties post the study in parts (e.g. MARION-2025-RATIO-STUDY-1.pdf, -2.pdf)
+RATIO_FILES["IN"] += [f"https://www.in.gov/dlgf/files/{y + 1}-reports/{y}-ratio-studies/{c}-{y}-RATIO-STUDY-{n}.pdf"
+                      for y in (2025, 2026) for c in ("HAMILTON", "LAKE", "MARION", "ST-JOSEPH", "SAINT-JOSEPH", "ST.-JOSEPH")
+                      for n in (1, 2, 3)]
 
 RATIO_SOCRATA = [("data.ny.gov", "4sut-q3dt")]   # NY ORPTS assessment equity statistics (COD/PRD) by municipality
 
