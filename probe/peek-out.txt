@@ -1,27 +1,3 @@
 
-===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=King%20County%20parcel%20address%20area%20owner%3AKingCountyGIS
-
-===== https://www.arcgis.com/sharing/rest/search?num=20&f=json&q=title%3A%22parcel_address_area%22
-  PARCEL_ADDRESS_PUB_AREA_3069__1627312361966993148 (1) | Feature Service | https://services7.arcgis.com/WYopNj7qbUOrMA4p/arcgis/rest/services/PARCEL_ADDRESS_PUB_AREA_3069__1627312361966993148_(1)/FeatureServer | carson_bridges
-  Parcel Address 4 County Area | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_4CO_AREA_2876/FeatureServer | KingCounty
-  King_Co_Parcel_Address_Area_Damage_Reference | Feature Service | https://services.arcgis.com/aDVuwZJfhoSYo0Ie/arcgis/rest/services/King_Co_Parcel_Address_Area_Damage_Reference/FeatureServer | chris.hill@wsbeng.com_wsbeng
-  PARCEL_ADDRESS_PUB_AREA_3069_2618546341699939984 | Feature Service | https://services7.arcgis.com/WYopNj7qbUOrMA4p/arcgis/rest/services/PARCEL_ADDRESS_PUB_AREA_3069_2618546341699939984/FeatureServer | operations-uncommonbridges
-  PARCEL_ADDRESS_PUB_AREA_TEST | Feature Service | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_PUB_AREA_TEST/FeatureServer | ServiceAPI
-  King County parcel_address_area | Feature Service | https://gisdata.kingcounty.gov/arcgis/rest/services/OpenDataPortal/property__parcel_address_area/MapServer/1722 | Brad.Daugherty_NewEdge
-  Address Points Parcels Storm Fee Areas | Feature Service | https://services2.arcgis.com/yvbiF5oSclyHzhNm/arcgis/rest/services/Address_Points_Parcels_Storm_Fee_Areas/FeatureServer | rivertoncitygis
-  Parcels for King County with Address with Property Information / parcel_address_area | Feature Service | https://gisdata.kingcounty.gov/arcgis/rest/services/OpenDataPortal/property__parcel_address_area/MapServer/1722 | alex.chen@rooseveltseattle.org
-  Sunrise Area Parcel Address Points | Feature Service | https://gis.sunrisefl.gov/gissun/rest/services/LANDBASE/SunriseAreaParcelAddressPoints/FeatureServer | SunriseIT_GIS
-  Berkeley County Water and Sewer Service Area Parcels & Address Feature Layer | Feature Service | https://services.arcgis.com/M2JiPNPcfxhLjlp7/arcgis/rest/services/ParcelsAndAddress/FeatureServer | garrett.desantis
-  Addresses in Smoke Parcel(Area 1) | Feature Service | https://services.arcgis.com/zzmtWFr1mmZFaYJu/arcgis/rest/services/Addresses_in_Smoke_Parcel(Area_1)/FeatureServer | CivicaField
-  PARCEL_ADDRESS_PUB_AREA_3069__4885914927102844145 | Feature Service | https://services3.arcgis.com/q5Jezm9AgzqyE7Q6/arcgis/rest/services/PARCEL_ADDRESS_PUB_AREA_3069__4885914927102844145/FeatureServer | PSO_EPC1
-  Address Points Parcels Storm Fee Area Web Map | Web Map |  | rivertoncitygis
-  EnerGov_Data | Feature Service | https://services3.arcgis.com/eKbgg5Yj4kqyKR88/arcgis/rest/services/EnerGov_Data/FeatureServer | ajv@vniles.com_niles
-  Mariposa County GIS TylerTech FEATURE SERVICE | Feature Service | https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Mariposa_County_GIS_TylerTech_FEATURE_SERVICE/FeatureServer | MariposaCounty
-  East Cooper Mapping Data Layers | Feature Service | https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/gi_network_online_t2/FeatureServer | smithah
-  ADDRESS PARCELS FOR GREENHEART AREA | Feature Service | https://services1.arcgis.com/cRvLdSPAsRupRo7I/arcgis/rest/services/JeffersonCountyAddresse_Clip/FeatureServer | jthand03
-  Caldwell CAD Parcel Map | Feature Service | https://services.arcgis.com/rVxY74DxxIDrDbc0/arcgis/rest/services/Caldwell_CAD_Parcel_Map/FeatureServer | caldwellcad
-  EnerGov | Feature Service | https://services1.arcgis.com/TaXHPwWfIMuzJ7Ov/arcgis/rest/services/EnerGov/FeatureServer | laikevin
-  WareCounty_Base_gdb | Feature Service | https://services9.arcgis.com/XAyIBOsw3fLfDjTY/arcgis/rest/services/WareCounty_Base_gdb/FeatureServer | WareCountyGAGIS
-
-===== https://aqua.kingcounty.gov/extranet/assessor/Condo%20Unit2.zip
- FAILED <HTTPError 404: 'Not Found'>
+===== https://gisdata.kingcounty.gov/arcgis/rest/services/OpenDataPortal/property__parcel_address_area/MapServer/1722
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
