@@ -156,6 +156,34 @@
   "with_size": 0.948,
   "year_basis": "Stated in the county's file."
  },
+ "allen-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.44,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 32091,
+  "rows": 32484,
+  "source": "Allen County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    31300
+   ],
+   [
+    "Res condo",
+    1184
+   ]
+  ],
+  "with_sale": 0.444,
+  "with_size": 1.0
+ },
  "anoka": {
   "filled": {
    "ANUMBER": 0.91,
