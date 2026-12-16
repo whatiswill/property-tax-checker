@@ -462,6 +462,8 @@ VALUE_YEARS = {
                         "were set in the 2026 reappraisal; homes recalculated after September 2026 are left out."),
     "jackson-oh": (2026, "The Auditor's spreadsheet, sent in December 2026, labels every value tax year 2026."),
     "darke-oh": (2025, "The Auditor's export, downloaded in December 2026, names 2025 as its current parcel tax year."),
+    "lucas-oh": (2024, "The Auditor's database has no year column. Lucas County last reset home values in its 2024 "
+                       "reappraisal, and the state schedules no county-wide change there for 2026."),
     "union-oh": (2026, "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year "
                        "2026 values were set."),
 }
@@ -471,7 +473,8 @@ VALUE_YEARS = {
 # The site says "carried into 2026" rather than calling it a 2026 value, and the packet tells the owner to confirm it.
 CARRIED_INTO = {slug: 2026 for slug in (
     "lorain-oh", "erie-oh", "muskingum-oh", "ottawa-oh", "brown-oh", "fayette-oh", "williams-oh",  # reappraised 2024
-    "clark-oh", "logan-oh", "carroll-oh", "fairfield-oh", "medina-oh", "holmes-oh")}  # reappraised or updated 2025
+    "clark-oh", "logan-oh", "carroll-oh", "fairfield-oh", "medina-oh", "holmes-oh",
+    "lucas-oh")}  # Lucas: reappraised 2024; the state's January 2026 schedule change put its next update after 2026  # reappraised or updated 2025
 # Who published the values, as a homeowner would name them.
 SOURCES = {"summit-oh": "Summit County Fiscal Office", "ramsey": "Ramsey County", "goodhue": "Goodhue County", "becker": "Becker County"}
 
