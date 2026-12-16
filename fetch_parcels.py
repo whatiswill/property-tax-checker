@@ -3719,6 +3719,86 @@ def fetch_charlottesville_va(out: Path) -> int:
 STANDALONE["Charlottesville City VA"] = fetch_charlottesville_va
 
 
+# ---- King County WA (Seattle): the Assessor's free data download extracts (aqua.kingcounty.gov/extranet/assessor):
+# Residential Building (finished living area, year built, site address, ZIP, living units), Real Property Account
+# (appraised land + improvement value, bill year; the "NoName" file without taxpayer names), Parcel (present use)
+# and Real Property Sales (arm's-length single-parcel residential sales). Map points, city and ZIP from the county's
+# Parcel Address layer. Buyer and seller names in the sales file are never read.
+KING_WA = "https://aqua.kingcounty.gov/extranet/assessor/"
+KING_WA_POINTS = "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_4CO_AREA_2876/FeatureServer/0"
+KING_WA_USES = {"2": "single family", "6": "single family", "29": "condo"}  # 29 = townhouse plat
+
+
+def fetch_king_wa(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime
+    pin = lambda r: r["Major"].zfill(6) + r["Minor"].zfill(4)
+    use = {pin(r): r["PresentUse"] for r in zip_csv(open_zip(KING_WA + "Parcel.zip"), "EXTR_Parcel.csv",
+                                                     ["Major", "Minor", "PresentUse"])}
+    value, bill = {}, Counter()
+    for r in zip_csv(open_zip(KING_WA + "Real%20Property%20Account.zip"), "EXTR_RPAcct_NoName.csv",
+                     ["Major", "Minor", "BillYr", "ApprLandVal", "ApprImpsVal"]):
+        p, y = pin(r), dollars(r["BillYr"])
+        if p not in value or y > value[p][0]:
+            value[p] = (y, dollars(r["ApprLandVal"]) + dollars(r["ApprImpsVal"]))
+    bldg, count = {}, Counter()
+    for r in zip_csv(open_zip(KING_WA + "Residential%20Building.zip"), "EXTR_ResBldg.csv",
+                     ["Major", "Minor", "NbrLivingUnits", "BuildingNumber", "Fraction", "DirectionPrefix",
+                      "StreetName", "StreetType", "DirectionSuffix", "ZipCode", "SqFtTotLiving", "YrBuilt"]):
+        p = pin(r)
+        count[p] += 1
+        bldg[p] = r
+    sales, per_doc = {}, Counter()
+    srows = []
+    for r in zip_csv(open_zip(KING_WA + "Real%20Property%20Sales.zip"), "EXTR_RPSale.csv",
+                     ["ExciseTaxNbr", "Major", "Minor", "DocumentDate", "SalePrice", "PrincipalUse", "SaleReason",
+                      "SaleInstrument"]):
+        if r["PrincipalUse"].strip() == "6" and r["SaleReason"].strip() == "1" and dollars(r["SalePrice"]) >= 10000:
+            per_doc[r["ExciseTaxNbr"]] += 1
+            srows.append(r)
+    for r in srows:
+        if per_doc[r["ExciseTaxNbr"]] != 1:
+            continue
+        d = r["DocumentDate"].strip()[:10]
+        try:
+            d = datetime.strptime(d, "%m/%d/%Y").strftime("%Y-%m-%d") if "/" in d else d
+        except ValueError:
+            continue
+        p = pin(r)
+        if d > sales.get(p, ("", 0))[0]:
+            sales[p] = (d, dollars(r["SalePrice"]))
+    where = {}
+    for r in table_rows(KING_WA_POINTS, ["PIN", "CITY", "ZIP"], where="COUNTY = 'KING'", page=1000, geom=True):
+        if r.get("_pt"):
+            where[str(r.get("PIN") or "").strip()] = r
+    print(f"  King WA: {len(bldg)} buildings, {len(value)} accounts, {len(sales)} sold parcels, {len(where)} points, "
+          f"bill years {Counter(v[0] for v in value.values()).most_common(3)}")
+    rows = []
+    for p, b in bldg.items():
+        kind, w, v = KING_WA_USES.get(use.get(p, "").strip()), where.get(p), value.get(p)
+        num = b["BuildingNumber"].strip()
+        street = " ".join(" ".join([b["DirectionPrefix"], b["StreetName"], b["StreetType"],
+                                    b["DirectionSuffix"]]).upper().split())
+        size = dollars(b["SqFtTotLiving"])
+        if count[p] != 1 or not kind or not w or not v or v[1] <= 0 or dollars(b["NbrLivingUnits"]) != 1 \
+                or not num.isdigit() or not street or size < 300:
+            continue
+        s = sales.get(p)
+        sold = s and 0.5 * v[1] <= s[1] <= 2 * v[1]
+        rows.append({"COUNTY_PIN": p, "ANUMBER": num, "ST_NAME": street,
+                     "CTU_NAME": " ".join(str(w.get("CITY") or "").split()).title(),
+                     "ZIP": (str(w.get("ZIP") or "").strip() or b["ZipCode"].strip())[:5], "CO_NAME": "King",
+                     "EMV_TOTAL": v[1], "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(b["YrBuilt"]) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": s[0] if sold else None,
+                     "SALE_VALUE": s[1] if sold else None, "LON": w["_pt"][0], "LAT": w["_pt"][1],
+                     "VALUE_YEAR": v[0] - 1})
+    print(f"  King WA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "King")))
+
+
+STANDALONE["King WA"] = fetch_king_wa
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
