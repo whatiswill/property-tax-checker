@@ -3899,6 +3899,74 @@ def fetch_pierce_wa(out: Path) -> int:
 STANDALONE["Pierce WA"] = fetch_pierce_wa
 
 
+# ---- Kitsap County WA (Bremerton): the Assessor's weekly tab-delimited downloads (kitsap.gov/assessor/Documents).
+# Dwellings: living square feet by level, year built. Valuations: market value per tax year (newest = valued the year
+# before). Property_addresses: site address with postal city and ZIP. No sales file is posted. Map points from the
+# four-county address layer.
+KITSAP_WA = "https://kitsap.gov/assessor/Documents/"
+
+
+def tab_rows(url: str):
+    import csv
+    import io
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=900) as r:
+        text = r.read().decode("latin-1")
+    for row in csv.DictReader(io.StringIO(text), delimiter="\t"):
+        yield {k.strip(): (v or "").strip() for k, v in row.items() if k}
+
+
+def fetch_kitsap_wa(out: Path) -> int:
+    from collections import Counter
+    digits = lambda t: re.sub(r"\D", "", t or "")
+    dw, n = {}, Counter()
+    for r in tab_rows(KITSAP_WA + "Dwellings.txt"):
+        n[r["rp_acct_id"]] += 1
+        size = sum(dollars(r[k]) for k in ("above_lvg_sf", "lower_lvg_sf", "bsmt_lvg_sf")) or dollars(r["tot_lvg"])
+        dw[r["rp_acct_id"]] = (r["acct_no"], size, dollars(r["yr_blt"]), r["house_type"])
+    value, classes = {}, Counter()
+    for r in tab_rows(KITSAP_WA + "Valuations.txt"):
+        y = dollars(r["tax_yr"])
+        if r["rp_acct_id"] in dw and y >= value.get(r["rp_acct_id"], (0,))[0]:
+            value[r["rp_acct_id"]] = (y, dollars(r["market_value"]), r["property_class"])
+    addr, na = {}, Counter()
+    for r in tab_rows(KITSAP_WA + "Property_addresses.txt"):
+        na[r["rp_acct_id"]] += 1
+        addr[r["rp_acct_id"]] = r
+    where = {}
+    for r in table_rows(KING_WA_POINTS, ["PIN", "CITY", "ZIP"], where="COUNTY = 'KITSAP'", page=1000, geom=True):
+        if r.get("_pt"):
+            where[digits(str(r.get("PIN") or ""))] = r
+    for v in value.values():
+        classes[v[2]] += 1
+    print(f"  Kitsap WA: {len(dw)} dwellings, {len(value)} valued, {len(addr)} addresses, {len(where)} points; "
+          f"tax years {Counter(v[0] for v in value.values()).most_common(3)}; classes {classes.most_common(12)}")
+    rows, unmatched = [], 0
+    for acct, (no, size, yb, htype) in dw.items():
+        v, a = value.get(acct), addr.get(acct)
+        if n[acct] != 1 or not v or v[1] <= 0 or not a or na[acct] != 1 or size < 300 or not v[2].startswith("11"):
+            continue
+        w = where.get(digits(no))
+        if not w:
+            unmatched += 1
+            continue
+        num = a["st_no"]
+        street = " ".join(" ".join([a["prefix"], a["street_name"], a["identifier"], a["suffix"]]).upper().split())
+        if not num.isdigit() or not street:
+            continue
+        if a["suite_unit"]:
+            street += f" UNIT {a['suite_unit']}"
+        rows.append({"COUNTY_PIN": no, "ANUMBER": num, "ST_NAME": street, "CTU_NAME": a["city"].title(),
+                     "ZIP": a["zip_code"][:5], "CO_NAME": "Kitsap", "EMV_TOTAL": v[1], "TOTAL_TAX": 0,
+                     "FIN_SQ_FT": size, "YEAR_BUILT": yb or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": "condo" if v[2] in ("141", "142", "143") else "single family", "SALE_DATE": None,
+                     "SALE_VALUE": None, "LON": w["_pt"][0], "LAT": w["_pt"][1], "VALUE_YEAR": v[0] - 1})
+    print(f"  Kitsap WA: {len(rows)} homes ({unmatched} without a map point)")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Kitsap")))
+
+
+STANDALONE["Kitsap WA"] = fetch_kitsap_wa
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
