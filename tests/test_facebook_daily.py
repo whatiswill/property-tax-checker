@@ -29,12 +29,14 @@ def test_list_order_and_skips_posted():
 
 
 def test_timed_posts_first_and_only_in_window():
-    posts = [P("Evergreen"), P("Late", not_before="2027-01-02", not_after="2027-01-08"),
-             P("Soon", not_before="2027-01-01", not_after="2027-01-04"), P("Future", not_before="2027-02-01")]
+    posts = [P("Evergreen"), P("Late", not_before="2027-01-02", not_after="2027-01-08", jump=True),
+             P("Soon", not_before="2027-01-01", not_after="2027-01-04", jump=True), P("Future", not_before="2027-02-01"),
+             P("Window", not_after="2027-01-31")]
     assert fb.pick(posts, [], D)["text"].startswith("Soon")
     assert fb.pick(posts, ["Soon"], D)["text"].startswith("Late")
     assert fb.pick(posts, ["Soon", "Late"], D)["text"].startswith("Evergreen")
-    assert fb.pick(posts, ["Soon", "Late", "Evergreen"], D) is None
+    assert fb.pick(posts, ["Soon", "Late", "Evergreen"], D)["text"].startswith("Window")
+    assert fb.pick(posts, ["Soon", "Late", "Evergreen", "Window"], D) is None
 
 
 def test_repeat_goes_round_oldest_first():
@@ -64,3 +66,4 @@ def test_posted_within():
     assert fb.posted_within([{"created_time": "2027-01-02T22:00:00+0000"}], now)
     assert not fb.posted_within([{"created_time": "2027-01-01T15:00:00+0000"}], now)
     assert not fb.posted_within([], now)
+
