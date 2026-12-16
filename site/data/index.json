@@ -16512,6 +16512,346 @@
    "source": "Kaufman County appraisal district"
   },
   {
+   "name": "King",
+   "slug": "king-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Algona",
+     "file": "algona.json",
+     "homes": 1157
+    },
+    {
+     "name": "Auburn",
+     "file": "auburn.json",
+     "homes": 17272
+    },
+    {
+     "name": "Beaux Arts",
+     "file": "beaux-arts.json",
+     "homes": 113
+    },
+    {
+     "name": "Bellevue",
+     "file": "bellevue.json",
+     "homes": 30231
+    },
+    {
+     "name": "Black Diamond",
+     "file": "black-diamond.json",
+     "homes": 3758
+    },
+    {
+     "name": "Bothell",
+     "file": "bothell.json",
+     "homes": 5373
+    },
+    {
+     "name": "Burien",
+     "file": "burien.json",
+     "homes": 13108
+    },
+    {
+     "name": "Carnation",
+     "file": "carnation.json",
+     "homes": 1212
+    },
+    {
+     "name": "Clyde Hill",
+     "file": "clyde-hill.json",
+     "homes": 1092
+    },
+    {
+     "name": "Covington",
+     "file": "covington.json",
+     "homes": 8758
+    },
+    {
+     "name": "Des Moines",
+     "file": "des-moines.json",
+     "homes": 7147
+    },
+    {
+     "name": "Duvall",
+     "file": "duvall.json",
+     "homes": 3558
+    },
+    {
+     "name": "Enumclaw",
+     "file": "enumclaw.json",
+     "homes": 5013
+    },
+    {
+     "name": "Federal Way",
+     "file": "federal-way.json",
+     "homes": 21409
+    },
+    {
+     "name": "Hunts Point",
+     "file": "hunts-point.json",
+     "homes": 165
+    },
+    {
+     "name": "Issaquah",
+     "file": "issaquah.json",
+     "homes": 7596
+    },
+    {
+     "name": "Kenmore",
+     "file": "kenmore.json",
+     "homes": 6479
+    },
+    {
+     "name": "Kent",
+     "file": "kent.json",
+     "homes": 26764
+    },
+    {
+     "name": "King County",
+     "file": "king-county.json",
+     "homes": 25448
+    },
+    {
+     "name": "Kirkland",
+     "file": "kirkland.json",
+     "homes": 21335
+    },
+    {
+     "name": "Lake Forest Park",
+     "file": "lake-forest-park.json",
+     "homes": 4488
+    },
+    {
+     "name": "Maple Valley",
+     "file": "maple-valley.json",
+     "homes": 10709
+    },
+    {
+     "name": "Medina",
+     "file": "medina.json",
+     "homes": 1123
+    },
+    {
+     "name": "Mercer Island",
+     "file": "mercer-island.json",
+     "homes": 6993
+    },
+    {
+     "name": "Milton",
+     "file": "milton.json",
+     "homes": 1458
+    },
+    {
+     "name": "Newcastle",
+     "file": "newcastle.json",
+     "homes": 3565
+    },
+    {
+     "name": "Normandy Park",
+     "file": "normandy-park.json",
+     "homes": 2244
+    },
+    {
+     "name": "North Bend",
+     "file": "north-bend.json",
+     "homes": 4709
+    },
+    {
+     "name": "Pacific",
+     "file": "pacific.json",
+     "homes": 2071
+    },
+    {
+     "name": "Redmond",
+     "file": "redmond.json",
+     "homes": 14785
+    },
+    {
+     "name": "Renton",
+     "file": "renton.json",
+     "homes": 31908
+    },
+    {
+     "name": "Sammamish",
+     "file": "sammamish.json",
+     "homes": 21999
+    },
+    {
+     "name": "Seatac",
+     "file": "seatac.json",
+     "homes": 4901
+    },
+    {
+     "name": "Seattle (98101)",
+     "file": "seattle-98101.json",
+     "homes": 6
+    },
+    {
+     "name": "Seattle (98102)",
+     "file": "seattle-98102.json",
+     "homes": 2217
+    },
+    {
+     "name": "Seattle (98103)",
+     "file": "seattle-98103.json",
+     "homes": 12351
+    },
+    {
+     "name": "Seattle (98105)",
+     "file": "seattle-98105.json",
+     "homes": 6064
+    },
+    {
+     "name": "Seattle (98106)",
+     "file": "seattle-98106.json",
+     "homes": 7116
+    },
+    {
+     "name": "Seattle (98107)",
+     "file": "seattle-98107.json",
+     "homes": 5612
+    },
+    {
+     "name": "Seattle (98108)",
+     "file": "seattle-98108.json",
+     "homes": 6109
+    },
+    {
+     "name": "Seattle (98109)",
+     "file": "seattle-98109.json",
+     "homes": 2407
+    },
+    {
+     "name": "Seattle (98112)",
+     "file": "seattle-98112.json",
+     "homes": 5841
+    },
+    {
+     "name": "Seattle (98115)",
+     "file": "seattle-98115.json",
+     "homes": 14658
+    },
+    {
+     "name": "Seattle (98116)",
+     "file": "seattle-98116.json",
+     "homes": 6971
+    },
+    {
+     "name": "Seattle (98117)",
+     "file": "seattle-98117.json",
+     "homes": 11990
+    },
+    {
+     "name": "Seattle (98118)",
+     "file": "seattle-98118.json",
+     "homes": 11301
+    },
+    {
+     "name": "Seattle (98119)",
+     "file": "seattle-98119.json",
+     "homes": 3805
+    },
+    {
+     "name": "Seattle (98122)",
+     "file": "seattle-98122.json",
+     "homes": 5651
+    },
+    {
+     "name": "Seattle (98125)",
+     "file": "seattle-98125.json",
+     "homes": 9375
+    },
+    {
+     "name": "Seattle (98126)",
+     "file": "seattle-98126.json",
+     "homes": 6375
+    },
+    {
+     "name": "Seattle (98133)",
+     "file": "seattle-98133.json",
+     "homes": 4713
+    },
+    {
+     "name": "Seattle (98134)",
+     "file": "seattle-98134.json",
+     "homes": 12
+    },
+    {
+     "name": "Seattle (98136)",
+     "file": "seattle-98136.json",
+     "homes": 5525
+    },
+    {
+     "name": "Seattle (98144)",
+     "file": "seattle-98144.json",
+     "homes": 7812
+    },
+    {
+     "name": "Seattle (98146)",
+     "file": "seattle-98146.json",
+     "homes": 3576
+    },
+    {
+     "name": "Seattle (98155)",
+     "file": "seattle-98155.json",
+     "homes": 21
+    },
+    {
+     "name": "Seattle (98177)",
+     "file": "seattle-98177.json",
+     "homes": 3227
+    },
+    {
+     "name": "Seattle (98178)",
+     "file": "seattle-98178.json",
+     "homes": 4864
+    },
+    {
+     "name": "Seattle (98199)",
+     "file": "seattle-98199.json",
+     "homes": 6547
+    },
+    {
+     "name": "Shoreline",
+     "file": "shoreline.json",
+     "homes": 15277
+    },
+    {
+     "name": "Skykomish",
+     "file": "skykomish.json",
+     "homes": 168
+    },
+    {
+     "name": "Snoqualmie",
+     "file": "snoqualmie.json",
+     "homes": 5435
+    },
+    {
+     "name": "Tukwila",
+     "file": "tukwila.json",
+     "homes": 3254
+    },
+    {
+     "name": "Woodinville",
+     "file": "woodinville.json",
+     "homes": 5421
+    },
+    {
+     "name": "Yarrow Point",
+     "file": "yarrow-point.json",
+     "homes": 406
+    }
+   ],
+   "homes": 502048,
+   "with_size": 1.0,
+   "with_sale": 0.476,
+   "other_year_dropped": 925,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "King County Assessor"
+  },
+  {
    "name": "Knox",
    "slug": "knox-oh",
    "state": "OH",
