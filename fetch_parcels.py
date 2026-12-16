@@ -4071,55 +4071,6 @@ def fetch_whatcom_wa(out: Path) -> int:
 STANDALONE["Whatcom WA"] = fetch_whatcom_wa
 
 
-# ---- Benton County WA (Kennewick, Richland): two layers the Assessor publishes on ArcGIS Online. DashboardParcelPoints:
-# total market value, living area (the layer's own value-per-square-foot uses it), year built, use code, last sale.
-# Parcels_and_Assess_view: site address with city and ZIP, centroid. Owner columns exist there and are never requested.
-# No sale qualification code: a sale counts only between half and twice the current value.
-BENTON_WA = "https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/"
-
-
-def fetch_benton_wa(out: Path) -> int:
-    from collections import Counter
-    from datetime import datetime, timezone
-    dash, n, uses = {}, Counter(), Counter()
-    for r in table_rows(BENTON_WA + "DashboardParcelPoints/FeatureServer/0",
-                        ["Parcel_ID", "property_use_cd", "TotalArea", "TotalMarketValue", "Year_Built",
-                         "OriginalSalePrice", "Sale_Date", "Property_Type", "primary_situs"], page=1000):
-        p = str(r.get("Parcel_ID") or "").strip()
-        uses[f"{r.get('property_use_cd')} {r.get('Property_Type')}"] += 1
-        n[p] += 1
-        dash[p] = r
-    rows = []
-    for r in table_rows(BENTON_WA + "Parcels_and_Assess_view/FeatureServer/0",
-                        ["Parcel_ID", "CENTROID_X", "CENTROID_Y", "situs_address", "primary_use"], page=2000):
-        p = str(r.get("Parcel_ID") or "").strip()
-        d = dash.get(p)
-        use = str((d or {}).get("property_use_cd") or "").strip()
-        if not d or n[p] != 1 or use not in ("11", "14"):
-            continue
-        lines = [x.strip() for x in str(r.get("situs_address") or "").replace("\r", "").split("\n") if x.strip()]
-        m = re.match(r"(\d+)\s+(.+)", " ".join(lines[0].upper().split())) if lines else None
-        c = re.match(r"(.+?),\s*WA\s*(\d{5})?", lines[1]) if len(lines) > 1 else None
-        value, size = dollars(d.get("TotalMarketValue")), dollars(d.get("TotalArea"))
-        if not m or not c or value <= 0 or size < 300 or not r.get("CENTROID_X"):
-            continue
-        price, when = dollars(d.get("OriginalSalePrice")), d.get("Sale_Date")
-        date = datetime.fromtimestamp(when / 1000, timezone.utc).strftime("%Y-%m-%d") if when else None
-        sold = bool(date) and 0.5 * value <= price <= 2 * value
-        rows.append({"COUNTY_PIN": p, "ANUMBER": m.group(1), "ST_NAME": m.group(2), "CTU_NAME": c.group(1).title(),
-                     "ZIP": c.group(2) or "", "CO_NAME": "Benton", "EMV_TOTAL": value, "TOTAL_TAX": 0,
-                     "FIN_SQ_FT": size, "YEAR_BUILT": dollars(d.get("Year_Built")) or None,
-                     "USECLASS1": "Residential", "DWELL_TYPE": "condo" if use == "14" else "single family",
-                     "SALE_DATE": date if sold else None, "SALE_VALUE": price if sold else None,
-                     "LON": round(float(r["CENTROID_X"]), 6), "LAT": round(float(r["CENTROID_Y"]), 6), "VALUE_YEAR": 2026})
-    print("  Benton uses:", uses.most_common(15))
-    print(f"  Benton WA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
-    return write_rows(out, split_big_cities(tidy_cities(rows, "Benton")))
-
-
-STANDALONE["Benton WA"] = fetch_benton_wa
-
-
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
