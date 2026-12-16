@@ -28722,6 +28722,95 @@
    "source": "Walton County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Waseca",
+   "slug": "waseca",
+   "state": "MN",
+   "cities": [
+    {
+     "name": "Ellendale",
+     "file": "ellendale.json",
+     "homes": 4
+    },
+    {
+     "name": "Elysian",
+     "file": "elysian.json",
+     "homes": 18
+    },
+    {
+     "name": "Hartland",
+     "file": "hartland.json",
+     "homes": 3
+    },
+    {
+     "name": "Janesville",
+     "file": "janesville.json",
+     "homes": 1105
+    },
+    {
+     "name": "Madison Lake",
+     "file": "madison-lake.json",
+     "homes": 7
+    },
+    {
+     "name": "Mapleton",
+     "file": "mapleton.json",
+     "homes": 1
+    },
+    {
+     "name": "Minnesota Lake",
+     "file": "minnesota-lake.json",
+     "homes": 15
+    },
+    {
+     "name": "Morristown",
+     "file": "morristown.json",
+     "homes": 6
+    },
+    {
+     "name": "New Richland",
+     "file": "new-richland.json",
+     "homes": 628
+    },
+    {
+     "name": "Otisco",
+     "file": "otisco.json",
+     "homes": 8
+    },
+    {
+     "name": "Pemberton",
+     "file": "pemberton.json",
+     "homes": 30
+    },
+    {
+     "name": "Waldorf",
+     "file": "waldorf.json",
+     "homes": 119
+    },
+    {
+     "name": "Waseca",
+     "file": "waseca.json",
+     "homes": 3543
+    },
+    {
+     "name": "Waterville",
+     "file": "waterville.json",
+     "homes": 45
+    },
+    {
+     "name": "Wells",
+     "file": "wells.json",
+     "homes": 6
+    }
+   ],
+   "homes": 5539,
+   "with_size": 1.0,
+   "with_sale": 0.744,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Waseca County"
+  },
+  {
    "name": "Washington",
    "slug": "washington",
    "state": "MN",
@@ -30324,13 +30413,6 @@
   {
    "name": "Traverse",
    "slug": "traverse",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Waseca",
-   "slug": "waseca",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
