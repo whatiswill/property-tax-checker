@@ -99,7 +99,7 @@ const SELLING=false,PRICE='$39',BUY_URL='https://buy.stripe.com/9B614m4e78We6d12
    offered only when the owner's own recent purchase was at least OH_MIN_GAP dollars below the auditor's value, or
    nearby similar homes (map-located) include at least OH_MIN_SALES recent sales AND their median sale rate puts
    this home at least OH_MIN_GAP dollars below the auditor's value. */
-const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
+const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh','lucas-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
 const salesGap=(you,r)=>r&&r.saleMid>0?you.emv-r.saleMid*you.sqft:0;
 /* A sale far from that home's own value (under 60% or over 167% of it) is often not an open-market sale (family,
    foreclosure, auction, tear-down, full renovation). Boards tend to throw those out, so the offer leaves them out
