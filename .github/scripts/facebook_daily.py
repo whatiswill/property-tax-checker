@@ -185,7 +185,7 @@ def main(now=None):
         for prob in check_key(token):
             print(f"[key] PROBLEM: {prob}")
     posts = recent_posts(page_id, token)
-    if not dry and posted_within(posts, now):
+    if not dry and os.environ.get("FORCE") != "1" and posted_within(posts, now):
         print("The Page already posted in the last 18 hours; nothing to do.")
         return
     p = pick(data["posts"], [x.get("message", "") for x in posts], now.date())
