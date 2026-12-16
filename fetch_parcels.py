@@ -3906,7 +3906,7 @@ STANDALONE["Pierce WA"] = fetch_pierce_wa
 KITSAP_WA = "https://kitsap.gov/assessor/Documents/"
 
 
-def tab_rows(url: str):
+def kitsap_rows(url: str):
     import csv
     import io
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=900) as r:
@@ -3919,17 +3919,17 @@ def fetch_kitsap_wa(out: Path) -> int:
     from collections import Counter
     digits = lambda t: re.sub(r"\D", "", t or "")
     dw, n = {}, Counter()
-    for r in tab_rows(KITSAP_WA + "Dwellings.txt"):
+    for r in kitsap_rows(KITSAP_WA + "Dwellings.txt"):
         n[r["rp_acct_id"]] += 1
         size = sum(dollars(r[k]) for k in ("above_lvg_sf", "lower_lvg_sf", "bsmt_lvg_sf")) or dollars(r["tot_lvg"])
         dw[r["rp_acct_id"]] = (r["acct_no"], size, dollars(r["yr_blt"]), r["house_type"])
     value, classes = {}, Counter()
-    for r in tab_rows(KITSAP_WA + "Valuations.txt"):
+    for r in kitsap_rows(KITSAP_WA + "Valuations.txt"):
         y = dollars(r["tax_yr"])
         if r["rp_acct_id"] in dw and y >= value.get(r["rp_acct_id"], (0,))[0]:
             value[r["rp_acct_id"]] = (y, dollars(r["market_value"]), r["property_class"])
     addr, na = {}, Counter()
-    for r in tab_rows(KITSAP_WA + "Property_addresses.txt"):
+    for r in kitsap_rows(KITSAP_WA + "Property_addresses.txt"):
         na[r["rp_acct_id"]] += 1
         addr[r["rp_acct_id"]] = r
     where = {}
