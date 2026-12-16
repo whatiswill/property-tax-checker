@@ -476,7 +476,7 @@ CARRIED_INTO = {slug: 2026 for slug in (
     "clark-oh", "logan-oh", "carroll-oh", "fairfield-oh", "medina-oh", "holmes-oh",
     "lucas-oh")}  # Lucas: reappraised 2024; the state's January 2026 schedule change put its next update after 2026  # reappraised or updated 2025
 # Who published the values, as a homeowner would name them.
-SOURCES = {"summit-oh": "Summit County Fiscal Office", "ramsey": "Ramsey County", "goodhue": "Goodhue County", "becker": "Becker County"}
+SOURCES = {"summit-oh": "Summit County Fiscal Office", "ramsey": "Ramsey County", "goodhue": "Goodhue County", "becker": "Becker County", "waseca": "Waseca County"}
 
 
 def source_name(stem: str, name: str, state: str) -> str:
