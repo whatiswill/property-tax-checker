@@ -1,93 +1,19 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=spokane%20parcels%20assessor&num=25&f=json
-  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
-  Previous Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Previous_Parcels/FeatureServer | WAGeoservices
-  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
-  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
-  Parcels_2025selection_CopyFeatures_thurston_county | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Parcels_2025selection_CopyFeatures_thurston_county/FeatureServer | zhu_dav
-  Mason County Parcels 12 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Mason_County_Parcels_12/FeatureServer | zhu_dav
-  Parcels_Project2 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project2/FeatureServer | downsm2_wwu
-  Parcels_2025_Clip | Feature Service | https://services7.arcgis.com/CUt3mLaztcNKSZlo/arcgis/rest/services/Parcels_2025_Clip/FeatureServer | EspadaJM
-  KitsapCounty Parcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/KitsapCounty_Parcels/FeatureServer | zhu_dav
-  Parcel Land Value | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcel_Land_Value/FeatureServer | downsm2_wwu
-  Parcels_Project | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project/FeatureServer | downsm2_wwu
-  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
-  Parcels_Tahuya | Feature Service | https://services.arcgis.com/gfpXnknjcY6QHKhU/arcgis/rest/services/Parcels_Tahuya/FeatureServer | Micco.Emeson_deagis
-  Wa_Parcels_2021_Klicktat_FPA | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat_FPA/FeatureServer | FWSR_Maps
-  Tax Parcels by Address Number | Feature Service | https://services2.arcgis.com/Y6OYJsEUmZxbx5nH/arcgis/rest/services/Tax_Parcels_by_Address_Number/FeatureServer | jessica_trimble@icloud.com
-  Mobile Home Parcels | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/0 | GISspokane
-  ParcelsatRisk_Project1 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/ParcelsatRisk_Project1/FeatureServer | downsm2_wwu
-  Island CountyParcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Island_CountyParcels/FeatureServer | zhu_dav
-  PierceCountyParcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/PierceCountyParcels/FeatureServer | zhu_dav
-  GraysCounty_Layer | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/GraysCounty_Layer/FeatureServer | zhu_dav
-  Parcels | Layer Package |  | DCARDENASA
-  Property Sales 2020 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/15 | GISspokane
-  Property Sales 2025 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/19 | GISspokane
-  Vertical Unit Parcels | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/1 | GISspokane
-  Property Sales 2024 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/18 | GISspokane
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/19
+ name: 2025 | max rows per page: 2000
+  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
+ rows: 10386
+  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
+  row: {"OBJECTID": 101602, "Parcel": "04091.9010", "vacant_land_flag": "N", "excise_nbr": "202500782", "gross_sale_price": 312000.0, "document_date": 1737446400000, "prop_use_code": "11", "Shape": null, "Shape.STArea()": 218625.46320072675, "Shape.STLength()": 2140.002693627279}
+  row: {"OBJECTID": 101603, "Parcel": "04364.0114", "vacant_land_flag": "N", "excise_nbr": "202500145", "gross_sale_price": 120000.0, "document_date": 1735804800000, "prop_use_code": "14", "Shape": null, "Shape.STArea()": 2815.821231236898, "Shape.STLength()": 188.30185860823195}
 
-===== https://www.arcgis.com/sharing/rest/search?q=clark%20county%20wa%20parcels%20assessor&num=25&f=json
-  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
-  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
-  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
-  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
-  Wa_Parcels_2021_Klicktat_FPA | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat_FPA/FeatureServer | FWSR_Maps
-  Right Of Way | Map Service | https://maps.clarkcountynv.gov/arcgis/rest/services/GISMO/RightOfWay/MapServer | ClarkCountyGIS
-  Camas Taxlots | Feature Service | https://services3.arcgis.com/q5Jezm9AgzqyE7Q6/arcgis/rest/services/Camas_Taxlots/FeatureServer | Chad_PMX
-  CIT_Taxlots_2023_Master_Line | Feature Service | https://services3.arcgis.com/0i8WvfNdfTbWrPkh/arcgis/rest/services/CIT_Taxlots_2023_Master_Line/FeatureServer | caroline_erdmann
-  Parcels | Feature Service | https://services6.arcgis.com/EryudxPhATqan49t/arcgis/rest/services/Parcels/FeatureServer | CityofBattleGround
-  Taxlots | Service Definition |  | CityofBattleGround
-  Taxlots | Feature Service | https://services2.arcgis.com/yhIfgvwxY3mhZjvt/arcgis/rest/services/Taxlots/FeatureServer | Trista.Kobluskie_Otak
-  Clarks_TaxParcels | Feature Service | https://services3.arcgis.com/J1Locv0GPOt6yBRR/arcgis/rest/services/Clarks_TaxParcels/FeatureServer | san5_uwt
-  Right of Way | Feature Service | https://services.arcgis.com/4qIOeADCgonipFEW/arcgis/rest/services/Right_of_Way/FeatureServer | lhirandas_kai
-  Habitat Acquisitions | Shapefile | None | sprattjlarc
-  Fire Run Maps_WFL1 | Feature Service | https://services7.arcgis.com/7Zrsy7Q7u9RXG91B/arcgis/rest/services/Fire_Run_Maps_WFL1/FeatureServer | Amin.Alhassan@loudoun.gov_LoudounPS
-  Clarks_TaxParcels | Service Definition |  | san5_uwt
-  ClearClarks_LawnCover | Feature Service | https://services3.arcgis.com/J1Locv0GPOt6yBRR/arcgis/rest/services/ClearClarks_LawnCover/FeatureServer | san5_uwt
-  ProposedDogParkLocation | Feature Service | https://services4.arcgis.com/Th7wWPu3bDXCdrTf/arcgis/rest/services/ProposedDogParkLocation/FeatureServer | rrh_hmalam
-  WaterEvergreenMillLandfill | Feature Service | https://services4.arcgis.com/m4rXqBKP24i15t5Y/arcgis/rest/services/WaterEvergreenMillLandfill/FeatureServer | ssassak_MMSVA
-  HiddenLaneLandfillWater | Feature Service | https://services2.arcgis.com/OKNnwEOcvx5lXPqr/arcgis/rest/services/HiddenLaneLandfillWater/FeatureServer | lcpsbarrett
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer
+ FAILED <HTTPError 403: 'Forbidden'>
 
-===== https://www.arcgis.com/sharing/rest/search?q=whatcom%20parcels&num=20&f=json
-  Whatcom County Tax Parcel Viewer - Classic Map Viewer | Web Map | None | WhatcomGIS
-  Whatcom County Tax Parcel Viewer | Web Experience | https://experience.arcgis.com/experience/8f640880f44043daab038966b66c0686 | WhatcomGIS
-  Tax Parcels | Feature Service | https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Property/MapServer/1 | WhatcomGIS
-  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
-  Previous Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Previous_Parcels/FeatureServer | WAGeoservices
-  TaxParcelMapCache | Map Service | https://wcgis.whatcomcounty.us/arcgis/rest/services/MapCache/Assessor_Tax_Map/MapServer | WhatcomGIS
-  Whatcom County Tax Parcel Viewer - Map Viewer | Web Map |  | WhatcomGIS
-  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
-  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
-  Parcels_2025selection_CopyFeatures_thurston_county | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Parcels_2025selection_CopyFeatures_thurston_county/FeatureServer | zhu_dav
-  Parcels_2025_Clip | Feature Service | https://services7.arcgis.com/CUt3mLaztcNKSZlo/arcgis/rest/services/Parcels_2025_Clip/FeatureServer | EspadaJM
-  Parcels_Project2 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project2/FeatureServer | downsm2_wwu
-  Parcels_Project | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project/FeatureServer | downsm2_wwu
-  Mason County Parcels 12 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Mason_County_Parcels_12/FeatureServer | zhu_dav
-  KitsapCounty Parcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/KitsapCounty_Parcels/FeatureServer | zhu_dav
-  Parcel Land Value | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcel_Land_Value/FeatureServer | downsm2_wwu
-  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
-  City Limits | Feature Service | https://services1.arcgis.com/6jEyBm2OMIBxuM1E/arcgis/rest/services/City_Limits_Public/FeatureServer | WhatcomGIS
-  Lk Whatcom Stormwater Utility Service Area | Feature Service | https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Administrative/MapServer/6 | WhatcomGIS
-  Survey Sections | Feature Service | https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Property/MapServer/7 | WhatcomGIS
-
-===== https://www.arcgis.com/sharing/rest/search?q=benton%20county%20wa%20parcels&num=20&f=json
-  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
-  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
-  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
-  FINAL_OnlyEasternWA_Parcels_withRacialCovenants4943 | Feature Service | https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/FINAL_OnlyEasternWA_Parcels_withRacialCovenants4943/FeatureServer | vonhumboldt
-  Wa_Parcels_2021_Klicktat_FPA | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat_FPA/FeatureServer | FWSR_Maps
-  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
-  Publicly_Owned_Land_Map | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Publicly_Owned_Land_Map/FeatureServer | BC_014
-  ParcelsOwner4Parks | Feature Service | https://services3.arcgis.com/5g4JcCVJwbhPOszb/arcgis/rest/services/ParcelsOwner4Parks/FeatureServer | dwelch_RichlandWA
-  BuildingFootprintsNoValue | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/BuildingFootprintsNoValue/FeatureServer | BC_014
-  RoadApproach_20192020_VIEW2020 | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/RoadApproach_20192020_VIEW2020/FeatureServer | BC_014
-  LeaseHold | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/LeaseHold/FeatureServer | BC_014
-  AnalysisFeature | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/AnalysisFeature/FeatureServer | BC_014
-  DOE NPDES Permit Review Map_WFL1 | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/DOE_NPDES_Permit_Review_Map_WFL1/FeatureServer | BC_014
-  EnterpriseParcels4Drone | Feature Service | https://services3.arcgis.com/5g4JcCVJwbhPOszb/arcgis/rest/services/EnterpriseParcels4Drone/FeatureServer | dwelch_RichlandWA
-  Public Assessors Dashboard Map | Web Map |  | BC_014
-  Property Variance | Web Mapping Application | https://bentonco.maps.arcgis.com/apps/webappviewer/index.html?id=be146c47e7874f2190e087e44ce9e7d8 | BC_014
-  DOE NPDES Permit Review Map | Web Map |  | BC_014
-  Mar_Lic | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Mar_Lic/FeatureServer | BC_014
-  Map_WFL1 | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Map_WFL1/FeatureServer | BC_014
-  CUPpermits5years | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/CUPpermits5years/FeatureServer | BC_014
+===== https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Property/MapServer/1
+ name: Public Tax Parcels | max rows per page: 2000
+  fields: OBJECTID | geo_id | prop_id | TTRRSSXXXYYY | TTRRSS | XXXYYY | AUX | property_type | tax_payer_id | tax_payer_name | tax_payer_line1 | tax_payer_line2 | tax_payer_line3 | tax_payer_city | tax_payer_state | tax_payer_zip | tax_payer_country | title_owner_id | title_owner_name | title_owner_line1 | title_owner_line2 | title_owner_line3 | title_owner_city | title_owner_state | title_owner_zip | title_owner_country | situs_num | situs_street_prefix | situs_street | situs_unit | situs_city | situs_state | situs_building_num | situs_sub_num | zoning | zoning_description | tax_area_number | tax_area_description | subdv_cd | subdv_description | lot | block | property_use_cd | property_use_description | lien_type | exmpt_type_cd | exmpt_subtype_cd | legal_description | legal_description2 | long_legal_description | legal_acreage | market_land_val | market_improvement_val | market | appraised_land_val | appraised_improvement_val | appraised_val_total | senior_value | taxable_val_total | Hyperlink | tax_payer_name_full | tax_payer_add_full | title_owner_name_full | title_owner_add_full | imprv_type | yr_blt | sqft_la | Shape | Shape.STArea() | Shape.STLength()
+ rows: 111233
+  columns: OBJECTID | geo_id | prop_id | TTRRSSXXXYYY | TTRRSS | XXXYYY | AUX | property_type | tax_payer_id | tax_payer_name | tax_payer_line1 | tax_payer_line2 | tax_payer_line3 | tax_payer_city | tax_payer_state | tax_payer_zip | tax_payer_country | title_owner_id | title_owner_name | title_owner_line1 | title_owner_line2 | title_owner_line3 | title_owner_city | title_owner_state | title_owner_zip | title_owner_country | situs_num | situs_street_prefix | situs_street | situs_unit | situs_city | situs_state | situs_building_num | situs_sub_num | zoning | zoning_description | tax_area_number | tax_area_description | subdv_cd | subdv_description | lot | block | property_use_cd | property_use_description | lien_type | exmpt_type_cd | exmpt_subtype_cd | legal_description | legal_description2 | long_legal_description | legal_acreage | market_land_val | market_improvement_val | market | appraised_land_val | appraised_improvement_val | appraised_val_total | senior_value | taxable_val_total | Hyperlink | tax_payer_name_full | tax_payer_add_full | title_owner_name_full | title_owner_add_full | imprv_type | yr_blt | sqft_la | Shape | Shape.STArea() | Shape.STLength()
+  row: {"OBJECTID": 1, "geo_id": "3803344322490000", "prop_id": 81731, "TTRRSSXXXYYY": "380334432249", "TTRRSS": "380334", "XXXYYY": "432249", "AUX": "0000", "property_type": "R    ", "tax_payer_id": "(hidden)", "tax_payer_name": "(hidden)", "tax_payer_line1": "(hidden)", "tax_payer_line2": "(hidden)", "tax_payer_line3": "(hidden)", "tax_payer_city": "(hidden)", "tax_payer_state": "(hidden)", "tax_payer_zip": "(hidden)", "tax_payer_country": "(hidden)", "title_owner_id": "(hidden)", "title_owner_name": "(hidden)", "title_owner_line1": "(hidden)", "title_owner_line2": "(hidden)", "title_owner_line3": "(hidden)", "title_owner_city": "(hidden)", "title_owner_state": "(hidden)", "title_owner_zip": "(hidden)", "title_owner_country": "(hidden)", "situs_num": "4540", "situs_street_prefix": null, "situs_street": "LOST CREEK LN", "situs_unit": null, "situs_city": "BELLINGHAM", "situs_state": "WA", "situs_building_num": null, "situs_sub_num": "(hidden)", "zoning": "R 5A", "zoning_description": "RURAL 1DU/5AC  ", "tax_area_number": "1015", "tax_area_description": "501 R L FSW LWWS", "subdv_cd": "(hidden)", "subdv_description": "(hidden)", "lot": "2", "block": null, "property_use_cd": "1113", "property_use_description": "RES 3 BDRM", "lien_type": "", "exmpt_type_cd": null, "exmpt_subtype_cd": "(hidden)", "legal_description": "(hidden)", "legal_description2": "(hidden)", "long_legal_description": "(hidden)", "legal_acreage": "(hidden)", "market_land_val": 327500.0, "market_improvement_val": 791415.0, "market": 1118915.0, "appraised_land_val": 327500.0, "appraised_improvement_val": 791415.0, "appraised_val_total": 1118915.0, "senior_value": 0.0, "taxable_val_total": 1118915.0, "Hyperlink": "https://property.whatcomcounty.us/propertyaccess/Property.aspx?cid=0&year=2026&prop_id=81731", "tax_payer_name_full": "(hidden)", "tax_payer_add_full": "(hidden)", "title_owner_name_full": "(hidden)", "title_owner_add_full": "(hidden)", "imprv_type": "1 STY", "yr_blt": 2003, "sqft_la": 1950.0, "Shape": null, "Shape.STArea()": 14398.18932657, "Shape.STLength()": 489.1999862564488}
+  row: {"OBJECTID": 2, "geo_id": "4001310551240000", "prop_id": 122082, "TTRRSSXXXYYY": "400131055124", "TTRRSS": "400131", "XXXYYY": "055124", "AUX": "0000", "property_type": "R    ", "tax_payer_id": "(hidden)", "tax_payer_name": "(hidden)", "tax_payer_line1": "(hidden)", "tax_payer_line2": "(hidden)", "tax_payer_line3": "(hidden)", "tax_payer_city": "(hidden)", "tax_payer_state": "(hidden)", "tax_payer_zip": "(hidden)", "tax_payer_country": "(hidden)", "title_owner_id": "(hidden)", "title_owner_name": "(hidden)", "title_owner_line1": "(hidden)", "title_owner_line2": "(hidden)", "title_owner_line3": "(hidden)", "title_owner_city": "(hidden)", "title_owner_state": "(hidden)", "title_owner_zip": "(hidden)", "title_owner_country": "(hidden)", "situs_num": "4844", "situs_street_prefix": null, "situs_street": "LIGHTHOUSE DR", "situs_unit": null, "situs_city": "BLAINE", "situs_state": "WA", "situs_building_num": null, "situs_sub_num": "(hidden)", "zoning": "URM6  ", "zoning_description": "URBAN RES 6DU/A", "tax_area_number": "3035", "tax_area_description": "503 R L F21 BBWS BBBPR", "subdv_cd": "(hidden)", "subdv_description": "(hidden)", "lot": "16", "block": null, "property_use_cd": "1114", "property_use_description": "RES 4 BDRM", "lien_type": "", "exmpt_type_cd": null, "exmpt_subtype_cd": "(hidden)", "legal_description": "(hidden)", "legal_description2": "(hidden)", "long_legal_description": "(hidden)", "legal_acreage": "(hidden)", "market_land_val": 193171.0, "market_improvement_val": 323464.0, "market": 516635.0, "appraised_land_val": 193171.0, "appraised_improvement_val": 323464.0, "appraised_val_total": 516635.0, "senior_value": 0.0, "taxable_val_total": 516635.0, "Hyperlink": "https://property.whatcomcounty.us/propertyaccess/Property.aspx?cid=0&year=2026&prop_id=122082", "tax_payer_name_full": "(hidden)", "tax_payer_add_full": "(hidden)", "title_owner_name_full": "(hidden)", "title_owner_add_full": "(hidden)", "imprv_type": "2 STY", "yr_blt": 2004, "sqft_la": 2096.0, "Shape": null, "Shape.STArea()": 2066.13635552, "Shape.STLength()": 183.45884794501757}
