@@ -1,63 +1,16 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=yakima%20county%20parcels%20assessor&num=15&f=json
-  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
-  Previous Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Previous_Parcels/FeatureServer | WAGeoservices
-  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
-  Mason County Parcels 12 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Mason_County_Parcels_12/FeatureServer | zhu_dav
-  Parcels_2025selection_CopyFeatures_thurston_county | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Parcels_2025selection_CopyFeatures_thurston_county/FeatureServer | zhu_dav
-  FINAL_OnlyEasternWA_Parcels_withRacialCovenants4943 | Feature Service | https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/FINAL_OnlyEasternWA_Parcels_withRacialCovenants4943/FeatureServer | vonhumboldt
-  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
-  Parcels_Project2 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project2/FeatureServer | downsm2_wwu
-  Parcels_2025_Clip | Feature Service | https://services7.arcgis.com/CUt3mLaztcNKSZlo/arcgis/rest/services/Parcels_2025_Clip/FeatureServer | EspadaJM
-  Parcels_Project | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project/FeatureServer | downsm2_wwu
-  KitsapCounty Parcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/KitsapCounty_Parcels/FeatureServer | zhu_dav
-  Parcel Land Value | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcel_Land_Value/FeatureServer | downsm2_wwu
-  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
-  Wa_Parcels_2021_Klicktat_FPA | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat_FPA/FeatureServer | FWSR_Maps
-  Tax Parcels by Address Number | Feature Service | https://services2.arcgis.com/Y6OYJsEUmZxbx5nH/arcgis/rest/services/Tax_Parcels_by_Address_Number/FeatureServer | jessica_trimble@icloud.com
+===== https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Parcels_and_Assess_view/FeatureServer/0
+ name: ParcelsAndAssess | max rows per page: 2000
+  fields: OBJECTID | Parcel_ID | Prop_ID | CENTROID_X | CENTROID_Y | Image | Sketch | Base_Corrected | DocNumber | owner_name | prop_id_1 | geo_id | legal_desc | owner_address | situs_address | tax_code_area | appraised_val | ag_use_val | neighborhood_name | neighborhood_code | legal_acres | land_sqft | year_blt | primary_use | cycle | Shape__Area | Shape__Length
+ rows: 82257
+  columns: OBJECTID | Parcel_ID | Prop_ID | CENTROID_X | CENTROID_Y | Image | Sketch | Base_Corrected | DocNumber | owner_name | prop_id_1 | geo_id | legal_desc | owner_address | situs_address | tax_code_area | appraised_val | ag_use_val | neighborhood_name | neighborhood_code | legal_acres | land_sqft | year_blt | primary_use | cycle | Shape__Area | Shape__Length
+  row: {"OBJECTID": 8387390, "Parcel_ID": "134883010964001", "Prop_ID": 63171, "CENTROID_X": -119.30565495, "CENTROID_Y": 46.13073242, "Image": null, "Sketch": null, "Base_Corrected": "No", "DocNumber": null, "owner_name": "(hidden)", "prop_id_1": 63171, "geo_id": "134883010964001           ", "legal_desc": "(hidden)", "owner_address": "(hidden)", "situs_address": "UNDETERMINED \r\nWA ", "tax_code_area": "1731", "appraised_val": 110170, "ag_use_val": 0, "neighborhood_name": "(hidden)", "neighborhood_code": "53300 001", "legal_acres": "(hidden)", "land_sqft": 219106.8, "year_blt": 0, "primary_use": "18", "cycle": 3, "Shape__Area": 221168.0615234375, "Shape__Length": 1961.9702009050352}
+  row: {"OBJECTID": 8387391, "Parcel_ID": "101841080001002", "Prop_ID": 10335, "CENTROID_X": -119.74908152, "CENTROID_Y": 46.20953527, "Image": "1072/333581.jpg", "Sketch": "1341/602922.jpg", "Base_Corrected": "No", "DocNumber": null, "owner_name": "(hidden)", "prop_id_1": 10335, "geo_id": "101841080001002           ", "legal_desc": "(hidden)", "owner_address": "(hidden)", "situs_address": "2110 HIGHLAND DR \r\nPROSSER, WA 99350-1195", "tax_code_area": "P1", "appraised_val": 266870, "ag_use_val": 0, "neighborhood_name": "(hidden)", "neighborhood_code": "14060 902", "legal_acres": "(hidden)", "land_sqft": 8246, "year_blt": 1997, "primary_use": "11", "cycle": 4, "Shape__Area": 8245.591186523438, "Shape__Length": 370.8700689885315}
 
-===== https://www.arcgis.com/sharing/rest/search?q=owner%3ABC_014%20parcels&num=20&f=json
-  Parcels_and_Assess_view | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Parcels_and_Assess_view/FeatureServer | BC_014
-  Parcel Value Analysis | Web Experience | https://experience.arcgis.com/experience/ebda4707cb9d47b8a865cb97b6aed3a5/ | BC_014
-  LeaseholdParcels | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/LeaseholdParcels/FeatureServer | BC_014
-  PreliminaryParcel | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/PreliminaryParcel/FeatureServer | BC_014
-  ArchivedParcels | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/ArchivedParcels/FeatureServer | BC_014
-  DashboardParcelPoints | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/DashboardParcelPoints/FeatureServer | BC_014
-  Prosser_Parcels | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Prosser_Parcels/FeatureServer | BC_014
-  Parcels_and_Assess | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Parcels_and_Assess/FeatureServer | BC_014
-  Property Search Map | Web Map |  | BC_014
-  LeaseholdParcels | Service Definition |  | BC_014
-  Property Comp Finder | Web Mapping Application | https://BentonCo.maps.arcgis.com/apps/webappviewer/index.html?id=e6db74606a324be0ab11a9872b6d021f | BC_014
-  OwnershipTie | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/OwnershipTie/FeatureServer | BC_014
-  Parcels_and_Assess_ag | Service Definition |  | BC_014
-  Parcels_and_Assess_ag | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Parcels_and_Assess_ag/FeatureServer | BC_014
-  Preserve Parcels | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Preserve_Parcels/FeatureServer | BC_014
-  Parcel Value Map | Web Map |  | BC_014
-  Parcel Preview | Web Experience | https://experience.arcgis.com/experience/ca84562454c84fc4b390fd40965fade5 | BC_014
-  Parcel Preview | Web Map |  | BC_014
-  Diking_1_District | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Diking_1_District/FeatureServer | BC_014
-  BuildingFootprintsNoValue | Feature Service | https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/BuildingFootprintsNoValue/FeatureServer | BC_014
-
-===== https://www.arcgis.com/sharing/rest/search?q=cowlitz%20parcels&num=10&f=json
-  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
-  Previous Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Previous_Parcels/FeatureServer | WAGeoservices
-  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
-  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
-  Parcels_2025selection_CopyFeatures_thurston_county | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Parcels_2025selection_CopyFeatures_thurston_county/FeatureServer | zhu_dav
-  Parcels_Project2 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project2/FeatureServer | downsm2_wwu
-  Mason County Parcels 12 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Mason_County_Parcels_12/FeatureServer | zhu_dav
-  Parcels_2025_Clip | Feature Service | https://services7.arcgis.com/CUt3mLaztcNKSZlo/arcgis/rest/services/Parcels_2025_Clip/FeatureServer | EspadaJM
-  Parcels_Project | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project/FeatureServer | downsm2_wwu
-  Parcel Land Value | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcel_Land_Value/FeatureServer | downsm2_wwu
-
-===== https://www.arcgis.com/sharing/rest/search?q=island%20county%20wa%20assessor%20parcels&num=10&f=json
-  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
-  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
-  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
-  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
-  Wa_Parcels_2021_Klicktat_FPA | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat_FPA/FeatureServer | FWSR_Maps
-  Island County Critical Areas Map | Web Map |  | IslandCountyGISCoordinator
-  2022 Assessor Taxmaps - Waldron | Document Link | https://gis.sanjuancountywa.gov/portal/home/item.html?id=80a92a4596c845a2bdf1fffa7192fadb | sjcgis_SJCGIS
-  2019 Assessor Taxmaps - Waldron | Image Collection | None | sjcgis_SJCGIS
-  Island County Critical Areas Interactive Map | Web Experience | https://experience.arcgis.com/experience/6823b0a2409f49b6b11ffd1ed6a7ee2a | N.Thibault_IslandCountyGIS
-  2023 Assessor Taxmaps - Waldron | Document Link | https://gis.sanjuancountywa.gov/portal/home/item.html?id=56631bf0a58f42c9b4fb30a5d34c69f1 | sjcgis_SJCGIS
+===== https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/DashboardParcelPoints/FeatureServer/0
+ name: DashboardParcelPoints | max rows per page: 1000
+  fields: OBJECTID | Parcel_ID | neighborhood | Reval | property_use_cd | TotalArea | class_cd | OriginalSalePrice | Current_Ratio | TotalMarketValue | ImpVal | LandVal | flood_zone | school_district | zoning | last_appraisal_dt | primary_situs | PercCountTMV | Year_Built | Sale_Date | Property_Type | MV_PPSF | S_PPFS
+ rows: 75395
+  columns: OBJECTID | Parcel_ID | neighborhood | Reval | property_use_cd | TotalArea | class_cd | OriginalSalePrice | Current_Ratio | TotalMarketValue | ImpVal | LandVal | flood_zone | school_district | zoning | last_appraisal_dt | primary_situs | PercCountTMV | Year_Built | Sale_Date | Property_Type | MV_PPSF | S_PPFS
+  row: {"OBJECTID": 1, "Parcel_ID": "101050000000000", "neighborhood": "540100", "Reval": "4", "property_use_cd": "83", "TotalArea": 0, "class_cd": null, "OriginalSalePrice": 660000, "Current_Ratio": 0.4, "TotalMarketValue": 261170, "ImpVal": 0, "LandVal": 0, "flood_zone": null, "school_district": "Prosser", "zoning": null, "last_appraisal_dt": "11/29/2017          ", "primary_situs": "Y", "PercCountTMV": "200k to 300k", "Year_Built": null, "Sale_Date": 1145318400000, "Property_Type": "Resource Production and Extraction & Agriculture", "MV_PPSF": null, "S_PPFS": null}
+  row: {"OBJECTID": 2, "Parcel_ID": "101070000000000", "neighborhood": "550000", "Reval": "5", "property_use_cd": "91", "TotalArea": 0, "class_cd": null, "OriginalSalePrice": null, "Current_Ratio": null, "TotalMarketValue": 919630, "ImpVal": 0, "LandVal": 919630, "flood_zone": null, "school_district": "Richland", "zoning": "RL-40", "last_appraisal_dt": "06/19/2019          ", "primary_situs": "Y", "PercCountTMV": "500k and Over", "Year_Built": null, "Sale_Date": null, "Property_Type": "Undeveloped Land and Water", "MV_PPSF": null, "S_PPFS": null}
