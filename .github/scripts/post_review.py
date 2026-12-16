@@ -158,7 +158,9 @@ def main():
     bad = 0
     for i, p in enumerate(data["posts"], 1):
         text = fb.compose(p, data.get("link"))
-        ok, lines = review(text)
+        when = (f"[This post is scheduled to go out between {p.get('not_before', 'now')} and {p['not_after']}; "
+                "judge its dates and urgency as of then.]\n\n") if p.get("not_after") else ""
+        ok, lines = review(when + text)
         bad += not ok
         first = text.splitlines()[0]
         out.append(f"\n## {i}. {'OK' if ok else 'BLOCKED'}: {first[:90]}\n\n" + "\n".join(f"- {l}" for l in lines) + "\n")
