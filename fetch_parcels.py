@@ -4252,7 +4252,7 @@ def fetch_boulder_co(out: Path) -> int:
     for k, b in bld.items():
         v, a, pt = value.get(k), addr.get(k), where.get(parcel[k])
         cls = b["bldgClassDscr"].upper()
-        kind = "condo" if "CONDO" in cls or "TOWN" in cls else "single family" if "SINGLE" in cls or "RESID" in cls else None
+        kind = "condo" if cls.startswith("CONDOS") else "single family" if cls.startswith("SINGLE FAM") else None
         size = dollars(b["TotalFinishedSF"]) or dollars(b["mainfloorSF"])
         num = a["str_num"].strip() if a else ""
         street = " ".join(" ".join([a["str_pfx"], a["str"], a["str_sfx"]]).upper().split()) if a else ""
