@@ -4360,7 +4360,7 @@ def fetch_douglas_co(out: Path) -> int:
         if len(r) < 27 or r[0] not in loc:
             continue
         types[r[7]] += 1
-        if "RESID" not in r[7].upper() and "CONDO" not in r[7].upper():
+        if not any(w in r[7].upper() for w in ("RESID", "CONDO", "TOWN")):
             continue
         built[r[5]] += 1
         n[r[0]] += 1
@@ -4381,7 +4381,8 @@ def fetch_douglas_co(out: Path) -> int:
     for a, i in imp.items():
         l, v, pt = loc[a], value[a], where.get(a)
         b = i[5].upper()
-        kind = "condo" if "CONDO" in b or "TOWN" in b or "ROW" in b or "CONDO" in i[7].upper() else "single family"
+        kind = "condo" if "CONDO" in b or "TOWN" in b or "ROW" in b or "CONDO" in i[7].upper() or "TOWN" in i[7].upper() \
+            else "single family"
         if "MOBILE" in b or "MOBILE" in i[7].upper():
             continue
         size, num = dollars(i[18]), l[3]
@@ -4463,10 +4464,11 @@ STANDALONE["Adams CO"] = fetch_adams_co
 # Weld County (Greeley, Windsor, Evans): the Assessor's "All Data (CSV)" zip: AcctCurrentInvntry (account type, number
 # of buildings, built-as, residential square feet, year built, site address, tax year), Ownership (land and
 # improvement actual values only; name and mailing columns are never read), Sales (receipt, date, price, deed type;
-# grantor/grantee never read). Map points from the county parcel layer by parcel number. No sale qualification code:
+# grantor/grantee never read). Map points from the county parcel layer (Parcels_open_data latitude/longitude) by
+# parcel number. No sale qualification code:
 # one-account deeds between half and twice the value only.
 WELD_CO = "https://www.weld.gov/Government/Departments/Assessor/Data-Download/All-Data-CSV"
-WELD_CO_PARCELS = ""
+WELD_CO_PARCELS = "https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Parcels_open_data/FeatureServer/0"
 
 
 def fetch_weld_co(out: Path) -> int:
@@ -4487,9 +4489,9 @@ def fetch_weld_co(out: Path) -> int:
                               for r in zip_csv(z, "Sales.csv", ["ACCOUNTNO", "RECPTNO", "SALEP", "SALEDT", "IMPVAC"])
                               if r["ACCOUNTNO"] in inv and r["IMPVAC"] != "Vacant")
     where = {}
-    for r in table_rows(WELD_CO_PARCELS, ["PARCEL"], page=1000, geom=True):
-        if r.get("_pt"):
-            where[str(r.get("PARCEL") or "").strip()] = r["_pt"]
+    for r in table_rows(WELD_CO_PARCELS, ["PARCEL", "latitude", "longitude"]):
+        if r.get("latitude") and r.get("longitude"):
+            where[str(r.get("PARCEL") or "").strip()] = (float(r["longitude"]), float(r["latitude"]))
     print(f"  Weld CO: {len(inv)} residential accounts, {len(where)} points; built as {built.most_common(30)}")
     rows = []
     for a, r in inv.items():
@@ -4535,12 +4537,53 @@ def fetch_elpaso_co(out: Path) -> int:
         city = str(r.get("City") or "").strip()
         city = "El Paso County" if city in ("", "Unincorporated") else city
         rows.append(co_row("El Paso", pin, m.group(1), m.group(2), "", city, str(r.get("ZIP") or ""), "single family",
-                           value, size, dollars(r.get("BldConstYr")), None, r["_pt"], 2025))
+                           value, size, dollars(r.get("BldConstYr")), None, r["_pt"], 2026))
     print(f"  El Paso CO: {len(rows)} homes")
     return write_rows(out, split_big_cities(tidy_cities(rows, "El Paso")))
 
 
 STANDALONE["El Paso CO"] = fetch_elpaso_co
+
+
+# Jefferson County (Lakewood, Arvada, Westminster, Golden): the county's own parcel layer (gisportal.jeffco.us
+# Parcel/FeatureServer/20): structure type and use, gross living area, year built, number of buildings, total actual
+# value (2025 reappraisal), last sale with the Assessor's qualification code (QualifiedSale), site address, city, ZIP.
+# Owner and mailing columns are never requested. (A 2017 copy on ArcGIS Online, Jeffco_Parcels, is stale: not used.)
+JEFFERSON_CO = "https://gisportal.jeffco.us/server2/rest/services/Parcel/FeatureServer/20"
+
+
+def fetch_jefferson_co(out: Path) -> int:
+    from collections import Counter
+    rows, seen, kinds = [], set(), Counter()
+    for r in table_rows(JEFFERSON_CO, ["PIN", "PRPSTRNUM", "PRPSTRDIR", "PRPSTRNAM", "PRPSTRTYP", "PRPSTRSFX", "PRPSTRUNT",
+                                       "PRPCTYNAM", "PRPZIP5", "STTSTRC", "STTTYPUSE", "STTYRBLT", "STTGRSAREA", "STTNBRBLDG",
+                                       "STTNBRUNT", "STTSTRC2", "SLSDT", "SLSAMT", "SLSCD", "TOTACTVAL"],
+                        where="STTGRSAREA > 0", page=2000, geom=True):
+        st = str(r.get("STTSTRC") or "")
+        kinds[st] += 1
+        u = st.upper()
+        kind = "condo" if "CONDO" in u or "TOWN" in u or "ROW" in u else "single family" if "SINGLE" in u else None
+        pin = str(r.get("PIN") or "")
+        value, size = dollars(r.get("TOTACTVAL")), dollars(r.get("STTGRSAREA"))
+        num = str(r.get("PRPSTRNUM") or "").lstrip("0")
+        street = " ".join(str(r.get(k) or "").strip() for k in ("PRPSTRDIR", "PRPSTRNAM", "PRPSTRTYP", "PRPSTRSFX")).upper()
+        street = " ".join(street.split())
+        if not kind or r.get("STTSTRC2") or dollars(r.get("STTNBRBLDG")) > 1 or not r.get("_pt") or value <= 0 \
+                or size < 300 or not num.isdigit() or not street or pin in seen:
+            continue
+        seen.add(pin)
+        d = str(r.get("SLSDT") or "")
+        date = f"{d[4:]}-{d[:2]}-{d[2:4]}" if len(d) == 8 and d.isdigit() else ""
+        sale = (date, dollars(r.get("SLSAMT"))) if date and r.get("SLSCD") == "QualifiedSale" else None
+        rows.append(co_row("Jefferson", pin, num, street, str(r.get("PRPSTRUNT") or "").strip(),
+                           str(r.get("PRPCTYNAM") or "").strip().title() or "Jefferson County", str(r.get("PRPZIP5") or ""),
+                           kind, value, size, dollars(r.get("STTYRBLT")), sale, r["_pt"], 2026))
+    print("  Jefferson structures:", kinds.most_common(15))
+    print(f"  Jefferson CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Jefferson")))
+
+
+STANDALONE["Jefferson CO"] = fetch_jefferson_co
 
 
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
