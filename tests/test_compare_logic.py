@@ -109,3 +109,39 @@ def test_over_waits_when_recent_sales_say_higher():
       console.log(JSON.stringify({verdict:r.verdict,salesSayHigher:r.salesSayHigher}));
     """)
     assert got == {"verdict": "some", "salesSayHigher": True}
+
+
+def test_condition_grade_and_land_location_pick_like_homes():
+    got = run("""
+      /* The subject: an average-condition house on an ordinary lot. Next street over: lakefront lots (land worth 3x)
+         and a few homes in excellent condition with a high grade. Neither group should be picked. */
+      const h=(pin,cond,grade,land,lon,eff)=>({pin,addr:pin+' LAKE RD',sqft:1500,year:1960,emv:250000+land,tax:0,type:'single family',
+        sale:'',price:0,lat:41,lon,land,acres:0.25,cond,grade,eff:eff||0});
+      const you=h('you',4,9,50000,-82.000);
+      const like=Array.from({length:30},(_,i)=>h('n'+i,4+(i%2),9,48000+i*200,-82.001-i*0.0004));
+      const lake=Array.from({length:10},(_,i)=>h('l'+i,4,9,150000,-82.0002-i*0.0001));
+      const fancy=Array.from({length:10},(_,i)=>h('x'+i,7,15,50000,-82.0003-i*0.0001,2020));
+      const r=FAC.compare(you,[you,...like,...lake,...fancy]);
+      /* A file without condition data falls back to size and age only. */
+      const bare=[you,...like,...fancy].map(x=>({...x,cond:0,grade:0}));
+      const b=FAC.compare(bare[0],bare);
+      console.log(JSON.stringify({lake:r.comps.some(c=>c.pin[0]==='l'),fancy:r.comps.some(c=>c.pin[0]==='x'),
+        cond:r.match.cond,grade:r.match.grade,land:r.match.land,bareCond:b.match.cond,bareFancy:b.comps.some(c=>c.pin[0]==='x')}));
+    """)
+    assert got["lake"] is False and got["fancy"] is False
+    assert got["cond"] and got["grade"] and got["land"]
+    assert got["bareCond"] is False and got["bareFancy"] is True
+
+
+def test_condition_is_set_aside_when_it_would_reach_far_away():
+    got = run("""
+      const h=(pin,cond,lon)=>({pin,addr:pin+' OAK ST',sqft:1500,year:1960,emv:300000,tax:0,type:'single family',sale:'',price:0,
+        lat:41,lon,land:0,acres:0,cond,grade:0,eff:0});
+      const you=h('you',6,-82.000);
+      /* 40 nearby homes are all average; the only very-good ones are ~10 miles away. */
+      const near=Array.from({length:40},(_,i)=>h('n'+i,4,-82.001-i*0.0003));
+      const far=Array.from({length:30},(_,i)=>h('f'+i,6,-82.2-i*0.0003));
+      const r=FAC.compare(you,[you,...near,...far]);
+      console.log(JSON.stringify({cond:r.match.cond,far:r.comps.some(c=>c.pin[0]==='f')}));
+    """)
+    assert got == {"cond": False, "far": False}

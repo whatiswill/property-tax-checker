@@ -484,7 +484,51 @@ except OSError:
     FRANKLIN_OH_RATES = {}
 
 
-def franklin_oh_rows(records, to_lonlat) -> list[dict]:
+FRANKLIN_OUT = "https://apps.franklincountyauditor.com/Outside_User_Files/"
+
+
+def franklin_quality() -> dict[str, dict]:
+    """Condition, grade and remodel / effective year from the auditor's newest monthly appraisal export
+    (Dwelling.txt in a tab-delimited zip), keyed by the parcel number's digits. Empty if the export can't be read."""
+    import csv
+    import io
+    try:
+        def links(url):
+            html = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read().decode("utf8", "replace")
+            return [urllib.parse.urljoin(url, h) for h in re.findall(r'href="([^"]+)"', html, re.I)]
+        url = None
+        for year in (date.today().year, date.today().year - 1):
+            try:
+                folders = sorted(u for u in links(f"{FRANKLIN_OUT}{year}/") if "Appraisal" in urllib.parse.unquote(u))
+            except OSError:
+                continue
+            for folder in reversed(folders):
+                url = next((u for u in links(folder) if u.lower().endswith("tab-delimited.zip")), None)
+                if url:
+                    break
+            if url:
+                break
+        if not url:
+            print("  Franklin appraisal export: not found")
+            return {}
+        z = open_zip(url)
+        member = next(n for n in z.namelist() if n.lower().rsplit("/", 1)[-1] in ("dwelling.txt", "dwelling.csv"))
+        with z.open(member) as f:
+            reader = csv.DictReader(io.TextIOWrapper(f, encoding="latin-1", newline=""), delimiter="\t")
+            cols = reader.fieldnames or []
+            pin = next(c for c in cols if c.upper() in ("PARID", "PARCELID", "PARCEL", "PARCEL_ID"))
+            find = {c.upper(): c for c in cols}
+            rows = [{"pin": re.sub(r"\D", "", r.get(pin) or ""), **{k: r.get(find[k]) for k in
+                     ("COND", "CDU", "GRADE", "YRBLT", "YRREMOD", "EFFYR") if k in find}} for r in reader]
+        print(f"  Franklin appraisal export {urllib.parse.unquote(url)}: {len(rows)} dwellings, columns {cols[:60]}")
+        cond = "CDU" if any(r.get("CDU") for r in rows[:2000]) else "COND"
+        return dwelling_quality(rows, "pin", cond=cond, grade="GRADE", built="YRBLT", later=("YRREMOD", "EFFYR"))
+    except Exception as e:  # noqa: BLE001  (the checker still builds without it)
+        print(f"  Franklin appraisal export: FAILED {type(e).__name__}: {e}")
+        return {}
+
+
+def franklin_oh_rows(records, to_lonlat, quality=None) -> list[dict]:
     """Shapefile table rows -> rows in the Minnesota standard's field names that build_data.py reads."""
     out = []
     for r in records:
@@ -507,7 +551,8 @@ def franklin_oh_rows(records, to_lonlat) -> list[dict]:
                     "SALE_DATE": sale.isoformat() if sale and price > 0 else None, "SALE_VALUE": price or None,
                     "HOMESTEAD": "Y" if str(r.get("HOMSTD") or "").upper() == "Y" else "N",
                     "LON": lon, "LAT": lat, "EMV_LAND": int(r.get("LNDVALUEBA") or 0),
-                    "ACRES": 0 if kind == "condo" else round(float(r.get("ACRES") or 0), 4)})
+                    "ACRES": 0 if kind == "condo" else round(float(r.get("ACRES") or 0), 4),
+                    **(quality or {}).get(re.sub(r"\D", "", pid), {})})
     return out
 
 
@@ -537,7 +582,9 @@ def fetch_franklin_oh(out: Path) -> int:
             lon, lat = proj.transform(float(x), float(y))
             return round(lon, 5), round(lat, 5)
 
-        rows = franklin_oh_rows((rec.as_dict() for rec in reader.iterRecords(fields=want)), to_lonlat)
+        quality = franklin_quality()
+        rows = franklin_oh_rows((rec.as_dict() for rec in reader.iterRecords(fields=want)), to_lonlat, quality)
+        print(f"  Franklin homes with a condition: {sum(1 for r in rows if r.get('COND_SCALE'))} of {len(rows)}")
     with out.open("w") as fh:
         for row in rows:
             fh.write(json.dumps(row) + "\n")
@@ -803,11 +850,14 @@ def union_rows(rows):
             city = top
         if not city:
             continue
-        yield oh_row("Union", r.get("ParcelNo"), r.get("Address"), city, r["_zip"],
+        row = oh_row("Union", r.get("ParcelNo"), r.get("Address"), city, r["_zip"],
                      r.get("PARCELCLASS"), r.get("appraisedTotalValue"), r.get("LivingArea"), r.get("yearBuilt"),
                      tax=float(r.get("netTax1H") or 0) + float(r.get("netTax2H") or 0), sale_ms=r.get("saleDate"),
                      price=r.get("salePrice") if r.get("isValidSale") else 0, pt=r.get("_pt"),
                      land=r.get("appraisedLandValue"), acres=r.get("Acreage"))
+        if row:  # Union gives a remodel year but no condition or grade
+            row["EFF_YEAR"] = eff_year(r.get("yearBuilt"), r.get("yearRemodeled"))
+        yield row
 
 
 def fairfield_rows(rows):
@@ -899,7 +949,8 @@ OHIO_LAYERS = {
                      "SALETYPE", "PRICE", "SALESDATE", "CARD_"], "SQ_FT > 0 AND APRBLDG > 0", True)]),
     "Union OH": (union_rows, [("https://www7.co.union.oh.us/unioncountyohio/rest/services/ParcelAllSaleinfoBuildingInfo/MapServer/1",
                  ["ParcelNo", "Address", "city", "ZipCode", "PARCELCLASS", "appraisedTotalValue", "LivingArea", "yearBuilt",
-                  "netTax1H", "netTax2H", "saleDate", "salePrice", "isValidSale", "appraisedLandValue", "Acreage"],
+                  "netTax1H", "netTax2H", "saleDate", "salePrice", "isValidSale", "appraisedLandValue", "Acreage",
+                  "yearRemodeled"],
                  "LivingArea > 0", True)]),
     "Delaware OH": (delaware_rows, [("https://services2.arcgis.com/ziXVKVy3BiopMCCU/arcgis/rest/services/ParcelsProposedValue/FeatureServer/0",
                     ["PARCEL_NO", "FullAddress", "ClassCode", "CurrentValue", "ProposedValue", "FinishedLivingArea"],
@@ -1067,7 +1118,10 @@ def summit_value_year(v: dict) -> int:
 def summit_rows(parcels, dwellings, values, sales, points):
     """Summit's parcel file has more values than headings after the notes columns, so ZIP and city are read
     from where they actually sit (under the USER2 and UDATE1 headings)."""
+    dwellings = list(dwellings)
     bldg = one_building(dwellings, "PARCEL", "SFLA", "YRBLT")
+    # CDU = condition and desirability ('AV', 'GD'); the GRADE column is blank for nearly every home, so it is not used.
+    quality = dwelling_quality(dwellings, "PARCEL", cond="CDU", built="YRBLT")
     worth: dict[str, tuple[tuple[int, int], int]] = {}
     for v in values:
         rank = (dollars(v.get("TAXYR")), dollars(v.get("SEQ")))
@@ -1090,6 +1144,7 @@ def summit_rows(parcels, dwellings, values, sales, points):
         if row:
             row["EMV_LAND"] = w[3]
             row["ACRES"] = 0 if row["DWELL_TYPE"] == "condo" else acres_num(p.get("ACRES"))
+            row.update(quality.get(str(p["PARCEL"]).strip(), {}))
         yield row
 
 
@@ -1099,7 +1154,7 @@ def fetch_summit_oh(out: Path) -> int:
     rows = summit_rows(
         zip_csv(open_zip(SUMMIT_OH + "SC705_PARDAT_7.zip"), "SC705_PARDAT.CSV",
                 ["PARCEL", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "LUC", "USER2", "UDATE1", "ACRES"]),
-        zip_csv(open_zip(SUMMIT_OH + "SC710_DWELL_8.zip"), "SC710_DWELL.CSV", ["PARCEL", "SFLA", "YRBLT"]),
+        zip_csv(open_zip(SUMMIT_OH + "SC710_DWELL_8.zip"), "SC710_DWELL.CSV", ["PARCEL", "SFLA", "YRBLT", "CDU"]),
         zip_csv(open_zip(SUMMIT_OH + "SC704_APRVAL_7.zip"), "SC704_APRVAL.CSV", ["PARCEL", "TAXYR", "SEQ", "APRLAND", "APRBLDG", "COSTDATE"]),
         zip_csv(open_zip(SUMMIT_OH + "SC706_SALES_8.zip"), "SC706_SALES.CSV", ["PARCEL", "SALEDATE", "PRICE"]), points)
     return write_rows(out, rows)
@@ -1121,7 +1176,10 @@ def stark_address(text) -> tuple[str, str, str, str]:
 
 
 def stark_rows(base, buildings, transfers, points):
+    buildings = list(buildings)
     bldg = one_building(buildings, "PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT")
+    quality = dwelling_quality(buildings, "PARCEL_ID", cond="CONDITION", grade="QUAL_GRADE", built="ACT_YR_BUILT",
+                               later=("EFF_YR_BUILT",))
     sold = latest_sale(transfers, "PARCEL_ID", "TRANSFER_DATE", "STATED_VALUE")
     for p in base:
         b = bldg.get(p["PARCEL_ID"])
@@ -1133,6 +1191,7 @@ def stark_rows(base, buildings, transfers, points):
         if row:
             row["EMV_LAND"] = dollars(p.get("APPR_LAND_VAL"))
             row["ACRES"] = 0 if row["DWELL_TYPE"] == "condo" else acres_num(p.get("TOTAL_ACRES"))
+            row.update(quality.get(str(p["PARCEL_ID"]).strip(), {}))
             # The file gives each parcel's effective rate in mills. Tax = 35% of value x rate, less the state's
             # non-business credit (about 8% for most homes).
             try:
@@ -1149,7 +1208,8 @@ def fetch_stark_oh(out: Path) -> int:
     rows = stark_rows(
         zip_csv(z, "SC_EXP_BASE.csv", ["PARCEL_ID", "ROLL_TYPE", "TAX_YEAR", "SITUS_ADDRESS", "USE_CODE", "APPR_TOTAL_VAL",
                                        "EFFECTIVE_RATE", "APPR_LAND_VAL", "TOTAL_ACRES"]),
-        zip_csv(z, "SC_EXP_BLDG_RES.csv", ["PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT"]),
+        zip_csv(z, "SC_EXP_BLDG_RES.csv", ["PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT", "CONDITION",
+                                           "QUAL_GRADE", "EFF_YR_BUILT"]),
         zip_csv(z, "SC_EXP_TRANSFERS.csv", ["PARCEL_ID", "TRANSFER_DATE", "STATED_VALUE"]), points)
     return write_rows(out, rows)
 
@@ -1245,6 +1305,57 @@ def district_place(county: str, text) -> str:
 POINT_SKIP = {"Shelby": 2}
 
 
+# ---- Condition, build quality, effective year (Will, December 17, 2026: match similar homes on these too).
+# Every county writes them its own way, so each is turned into one scale before it reaches the site.
+COND_WORDS = {"EXCELLENT": 7, "EX": 7, "VERY GOOD": 6, "VG": 6, "GOOD": 5, "GD": 5, "G": 5, "AVERAGE": 4, "AV": 4, "A": 4,
+              "NORMAL": 4, "FAIR": 3, "FR": 3, "F": 3, "POOR": 2, "PR": 2, "P": 2, "P-": 2, "VERY POOR": 1, "VP": 1,
+              "UNSOUND": 1, "UN": 1, "V-": 1}
+
+
+def cond_num(value) -> int:
+    """'GOOD', 'GD', 'A  AV' (Governmax: code and label) -> 1 (very poor) .. 7 (excellent); 0 when unknown."""
+    text = " ".join(str(value or "").upper().replace(".", " ").split())
+    m = re.fullmatch(r"([A-Z]{1,2})-[A-Z][A-Z ]+", text)  # 'AV-AVERAGE', 'VP-VERY POOR' (code and label)
+    if m:
+        text = m.group(1)
+    if text in COND_WORDS:
+        return COND_WORDS[text]
+    last = text.split(" ")[-1] if text else ""
+    return COND_WORDS.get(last, 0) if len(text.split(" ")) == 2 else 0
+
+
+GRADE_LETTERS = {"E": 3, "D": 6, "C": 9, "B": 12, "A": 15, "AA": 18, "X": 18, "S": 18}
+
+
+def grade_num(value) -> int:
+    """'C', 'C+', 'B-', 'C+1' (Governmax adds a step number) -> 3 points per letter, +1 / -1 for plus / minus."""
+    m = re.fullmatch(r"\s*(AA|[A-EXS])\s*([+-])?[\d.]*\s*", str(value or "").upper())
+    if not m:
+        return 0
+    return GRADE_LETTERS[m.group(1)] + (1 if m.group(2) == "+" else -1 if m.group(2) == "-" else 0)
+
+
+def eff_year(built, *later) -> int:
+    """The later of the year built and any remodel / effective year the county gives (ignoring blanks and nonsense)."""
+    years = [int(float(y)) for y in (built, *later) if re.fullmatch(r"\s*\d{4}(\.0*)?\s*", str(y or ""))]
+    years = [y for y in years if 1800 < y <= date.today().year + 1]
+    return max(years) if years else 0
+
+
+def dwelling_quality(rows, pin: str, cond=None, grade=None, built=None, later=()) -> dict[str, dict]:
+    """Parcel -> {COND_SCALE, GRADE_SCALE, EFF_YEAR} from a county's dwelling table (first dwelling per parcel;
+    parcels with two houses are left out of the checker anyway). Columns the county does not have are passed as None."""
+    out: dict[str, dict] = {}
+    for r in rows:
+        key = str(r.get(pin) or "").strip()
+        if not key or key in out:
+            continue
+        out[key] = {"COND_SCALE": cond_num(r.get(cond)) if cond else 0,
+                    "GRADE_SCALE": grade_num(r.get(grade)) if grade else 0,
+                    "EFF_YEAR": eff_year(r.get(built), *(r.get(c) for c in later)) if built else 0}
+    return out
+
+
 def acres_num(value) -> float:
     try:
         return round(float(str(value or 0).replace(",", "")), 4)
@@ -1252,12 +1363,18 @@ def acres_num(value) -> float:
         return 0
 
 
+# Condition, grade and remodel / effective year columns of the shared system's dwelling table.
+SHARED_QUALITY = ["Condition", "Grade", "Year Remodeled", "Year Effective"]
+
+
 def shared_rows(county: str, parcels, dwellings, points, locations=(), places=None):
     """locations (the full export's address table) fills in homes whose short-file address has no city;
     places (parcel -> township or village, from the taxing district) names the place where neither file does."""
     places = places or {}
-    bldg = one_building(({k: str(v if v is not None else "") for k, v in d.items()} for d in dwellings),
-                        "Parcel Number U", "Living Area", "Year Built")
+    dwellings = [{k: str(v if v is not None else "") for k, v in d.items()} for d in dwellings]
+    bldg = one_building(dwellings, "Parcel Number U", "Living Area", "Year Built")
+    quality = dwelling_quality(dwellings, "Parcel Number U", cond="Condition", grade="Grade", built="Year Built",
+                               later=("Year Remodeled", "Year Effective"))
     where = {}
     for a in locations:
         num = str(a.get("Number") or "").strip()
@@ -1293,6 +1410,7 @@ def shared_rows(county: str, parcels, dwellings, points, locations=(), places=No
             row["TOTAL_TAX"] = float(p.get("Current Tax") or 0)
             row["EMV_LAND"] = dollars(p.get("Appraised Land 100"))  # 0 where the county's sheet has no such column
             row["ACRES"] = acres_num(p.get("Acres"))
+            row.update(quality.get(pin, {}))
             yield row
     print(f"  {county}: {seen}")
 
@@ -1303,7 +1421,7 @@ def fetch_shared_oh(name: str):
         points = ohio_points(county)
         print(f"  {county} map points: {len(points)}; sample keys {list(points)[:3]}")
         full = open_zip(f"https://{host}/api/Document/PublicRecordsExcel.zip")
-        dwellings = list(zip_xlsx(full, "Parcel Dwelling.xlsx", ["Parcel Number U", "Living Area", "Year Built"]))
+        dwellings = list(zip_xlsx(full, "Parcel Dwelling.xlsx", ["Parcel Number U", "Living Area", "Year Built"] + SHARED_QUALITY))
         locations = list(zip_xlsx(full, "Parcel Location.xlsx", ["Parcel Number U", "Principal", "Number", "PreDirection",
                                                                   "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
@@ -1337,8 +1455,10 @@ def database_tables(url: str):
             path = z.extract(member, d)
         packed.unlink()
         con = sqlite3.connect(path)
-        dwellings = [{"Parcel Number U": a, "Living Area": b, "Year Built": c} for a, b, c in
-                     con.execute("select Parcel_Number_U, Living_Area, Year_Built from Parcel_Dwelling")]
+        have = {r[1] for r in con.execute("pragma table_info(Parcel_Dwelling)")}
+        want = ["Parcel Number U", "Living Area", "Year Built"] + [c for c in SHARED_QUALITY if c.replace(" ", "_") in have]
+        dwellings = [dict(zip(want, row)) for row in
+                     con.execute(f"select {', '.join(c.replace(' ', '_') for c in want)} from Parcel_Dwelling")]
         names = ["Parcel Number U", "Principal", "Number", "PreDirection", "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]
         locations = [dict(zip(names, row)) for row in con.execute(
             "select Parcel_Number_U, Principal, Number, PreDirection, Street, StreetSuffix, PostDirection, City, ZipCode from Parcel_Location")]
@@ -1444,7 +1564,7 @@ def fetch_xml_oh(name: str):
 
         def table(member, want):
             return zip_xml(full, member + ".xml", want) if as_xml else zip_xlsx(full, member + ".xlsx", want)
-        dwellings = latest_year(table("Parcel Dwelling", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"]))
+        dwellings = latest_year(table("Parcel Dwelling", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"] + SHARED_QUALITY))
         locations = latest_year(table("Parcel Location", ["Parcel Number U", "Tax Year", "Principal", "Number", "PreDirection",
                                                           "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         # Only the parcel number, year and taxing district are read from the parcel table; its owner columns never are.
@@ -1487,7 +1607,7 @@ GOVERNMAX = {
 GOVERNMAX_PARCEL = ["mpropertyNumber", "mlocStrDir", "mlocStrNo", "mlocStrName", "mlocStrSuffix", "mlocStrSuffixDir", "mlocCity",
                     "mlocZipCode", "mClassificationId", "MKT_Tot_Total", "SaleDate", "ValidSale", "SaleAmount", "AnnualTax",
                     "mtaxsetCode", "Par_Deleted"]
-GOVERNMAX_DWELLING = ["PropertyNumber", "CardNumber", "FinishedLivingArea", "YearBuilt"]
+GOVERNMAX_DWELLING = ["PropertyNumber", "CardNumber", "FinishedLivingArea", "YearBuilt", "Condition", "Grade", "YearRemodeled"]
 
 
 def sheet_date(value) -> str | None:
@@ -1512,6 +1632,9 @@ def governmax_rows(county, parcels, dwellings, points, places=None):
     places = places or {}
     bldg = one_building(({"pin": whole(d.get("PropertyNumber")), "size": whole(d.get("FinishedLivingArea")),
                           "year": whole(d.get("YearBuilt"))} for d in dwellings), "pin", "size", "year")
+    quality = dwelling_quality(({"pin": whole(d.get("PropertyNumber")), "cond": d.get("Condition"), "grade": d.get("Grade"),
+                                 "year": whole(d.get("YearBuilt")), "remod": whole(d.get("YearRemodeled"))} for d in dwellings),
+                               "pin", cond="cond", grade="grade", built="year", later=("remod",))
     seen = {"parcels": 0, "with a dwelling": 0, "with a place": 0, "kept": 0}
     for p in parcels:
         pin = whole(p.get("mpropertyNumber"))
@@ -1539,6 +1662,7 @@ def governmax_rows(county, parcels, dwellings, points, places=None):
                 row["TOTAL_TAX"] = float(p.get("AnnualTax") or 0)
             except ValueError:
                 pass
+            row.update(quality.get(pin, {}))
             yield row
     print(f"  {county}: {seen}")
 
@@ -1872,7 +1996,10 @@ def fixed_rows(lines, columns: dict[str, tuple[int, int]], want: list[str]):
 
 
 def richland_rows(parcels, dwellings, values, sales, points, county="Richland", find=None):
+    dwellings = list(dwellings)
     bldg = one_building(dwellings, "PARID", "SFLA", "YRBLT")
+    # CDU = condition and desirability; the one-letter COND column is ambiguous (A = average), so it is not read.
+    quality = dwelling_quality(dwellings, "PARID", cond="CDU", grade="GRADE", built="YRBLT", later=("YRREMOD", "EFFYR"))
     worth: dict[str, tuple[int, int]] = {}
     for v in values:
         year = dollars(v.get("TAXYR"))
@@ -1897,6 +2024,7 @@ def richland_rows(parcels, dwellings, values, sales, points, county="Richland", 
                            worth.get(pin, (0, 0))[1], b[0], b[1], sold.get(pin), points.get(pin_key(pin)))
         if row:
             seen["kept"] += 1
+            row.update(quality.get(pin, {}))
             yield row
     print(f"  {county}: {seen}")
 
@@ -1934,7 +2062,7 @@ CLT_ZIPS = {
 
 CLT_WANT = {
     "PARDAT": ["PARID", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "ADRSUF2", "CITYNAME", "ZIP1", "LUC", "TAXYR"],
-    "DWELL": ["PARID", "SFLA", "YRBLT", "TAXYR"],
+    "DWELL": ["PARID", "SFLA", "YRBLT", "TAXYR", "CDU", "GRADE", "YRREMOD", "EFFYR"],
     "APRVAL": ["PARID", "TAXYR", "APRTOT"],
     "SALES": ["PARID", "SALEDT", "PRICE"],
 }

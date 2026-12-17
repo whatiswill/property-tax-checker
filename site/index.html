@@ -1200,6 +1200,13 @@ function ohTop(you,r,oh){
   return `<div class="badge ${oh.kind==='few'?'few':oh.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
    <div class="nums"><div><b>${money(you.emv)}</b><span>Market value (auditor)${yearTag(r.county)}</span></div>${second}</div>`;
 }
+/* Extra matching the county's records allowed (see FAC.compare's usable()). */
+function matchText(r){
+  const m=r.match||{},q=[m.cond&&'condition',m.grade&&'build quality'].filter(Boolean);
+  return (q.length?` Only homes the county rates like yours for ${q.join(' and ')} count.`:'')
+    +(m.land?' Only homes whose land is valued close to yours count, so a lot by the water or by a busy road is compared with lots like it.':'')
+    +(m.eff?' Age counts from the last remodel where the county records one.':'');
+}
 function ohWhy(you,r,oh){
   const rule=' Ohio boards decide on sales or an appraisal, and can raise a value as well as lower it.';
   const sales=`${oh.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(saleAt(you,r)/100)*100);
@@ -1289,6 +1296,7 @@ function render(you,r,m){
    :(r.saleMid?`Similar homes that sold in the last two years went for about ${money(r.saleMid)} per sq ft${bldg(r)?' after taking out their land value':''}; yours is valued at ${money(r.yp)}. `:'')+(ctState?'Connecticut boards weigh sales near the revaluation date most. ':ma?'In Massachusetts, similar homes\' assessments count as evidence, alongside sales. ':cty.state==='TX'?'A Texas unequal-appraisal protest also compares similar homes\' values, though the board applies its own test. ':'Your assessor or review board decides which evidence it weighs. ')+"A higher number isn't proof of an error.";
   /* How the homes were matched, where the county's data allowed more than size and age. */
   if(!oh&&!cts&&(bldg(r)||r.lot))$('why').textContent+=(bldg(r)?` Land is left out: we compare each home's building value (its value minus the ${vw==='assessed'?'assessors\'':'county\'s'} land value) per sq ft, then add your own land value back.`:'')+(r.lot?` Only homes on lots from half to double yours (${r.acres<1?Math.round(r.acres*43560).toLocaleString()+' sq ft':r.acres.toFixed(2)+' acres'}) count.`:'');
+  if(!cts)$('why').textContent+=matchText(r);
   if(!r.located&&!oh)$('why').textContent="We couldn't place this home on the map, so it is compared with the 25 homes closest in size and age in its area, not the nearest ones. "+$('why').textContent;
   /* Mostly homes from the next town (a home near a town line): say so, since lots, zoning and schools can change at the line. */
   const away=r.comps.filter(h=>h.town),awayTown=away.length*2>r.comps.length?[...new Set(away.map(h=>h.town))]:[];
