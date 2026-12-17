@@ -1784,6 +1784,12 @@ STANDALONE["Lucas OH"] = fetch_received_governmax("Lucas OH", alt_key="mtaxsetCo
 # Jackson: two spreadsheets the auditor's office emailed (all parcels with tax year 2026 values; dwellings with size
 # and year built). No owner columns were in them. No sale-validity flag, so no sales are counted; places from Census.
 STANDALONE["Jackson OH"] = fetch_received_governmax("Jackson OH")
+# Darke: made from the full XML export on the auditor's site (the site refuses robots, so it was downloaded by hand).
+# Only six tables were read and owner columns never. Values are the tax year named in the export's County table.
+STANDALONE["Darke OH"] = fetch_received_governmax("Darke OH")
+# Allen (Lima): two spreadsheets the auditor's office emailed (parcels with values, sales and tax; dwellings with size
+# and year built). Owner and mailing columns were left out. Sales counted: marked valid by the county, one parcel only.
+STANDALONE["Allen OH"] = fetch_received_governmax("Allen OH")
 
 
 # ---- Richland: fixed-width files in the auditor's public folder. The county's layout sheet gives column widths

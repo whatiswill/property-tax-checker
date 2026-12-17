@@ -6,7 +6,7 @@ lesson as the Sheppy's Daily Brief poster this is modelled on).
 
 Which item: the robot reads the Page's last 60 posts and skips any item whose first line is already among them, so
 nothing is posted twice and nothing needs writing back to the repo. Items may carry "not_before" / "not_after"
-dates (Central) for time-bound posts; those come first when due. When every item has been posted, items marked
+dates (Central); a time-bound reminder marked "jump": true goes ahead of the list on its dates. When every item has been posted, items marked
 "repeat": true go round again, the one posted longest ago first.
 
 Nothing posts unless: the JSON's "posting" is true (Will's switch, changed by a PR he taps), the repo secret
@@ -70,7 +70,7 @@ def pick(posts, recent_messages, today):
         return (nb is None or today >= nb) and (na is None or today <= na)
 
     fresh = [p for p in posts if due(p) and key(p["text"]) not in seen]
-    timed = sorted((p for p in fresh if p.get("not_after")), key=lambda p: p["not_after"])
+    timed = sorted((p for p in fresh if p.get("jump")), key=lambda p: p.get("not_after") or "9999")
     if timed:
         return timed[0]
     if fresh:
@@ -185,7 +185,7 @@ def main(now=None):
         for prob in check_key(token):
             print(f"[key] PROBLEM: {prob}")
     posts = recent_posts(page_id, token)
-    if not dry and posted_within(posts, now):
+    if not dry and os.environ.get("FORCE") != "1" and posted_within(posts, now):
         print("The Page already posted in the last 18 hours; nothing to do.")
         return
     p = pick(data["posts"], [x.get("message", "") for x in posts], now.date())

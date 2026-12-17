@@ -156,6 +156,34 @@
   "with_size": 0.948,
   "year_basis": "Stated in the county's file."
  },
+ "allen-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.44,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 32091,
+  "rows": 32484,
+  "source": "Allen County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    31300
+   ],
+   [
+    "Res condo",
+    1184
+   ]
+  ],
+  "with_sale": 0.444,
+  "with_size": 1.0
+ },
  "anoka": {
   "filled": {
    "ANUMBER": 0.91,
@@ -1836,6 +1864,37 @@
   "with_sale": 0.0,
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
+ },
+ "darke-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.49,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 16276,
+  "pay_year": 2026,
+  "rows": 16319,
+  "source": "Darke County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    16218
+   ],
+   [
+    "Res condo",
+    101
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.495,
+  "with_size": 1.0,
+  "year_basis": "The Auditor's export, downloaded in December 2026, names 2025 as its current parcel tax year."
  },
  "delaware-oh": {
   "filled": {

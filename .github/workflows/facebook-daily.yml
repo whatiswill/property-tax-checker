@@ -14,6 +14,10 @@ on:
         description: "Check the Page key and show today's post, post nothing"
         type: boolean
         default: true
+      force:
+        description: "Post even if the Page posted in the last 18 hours (one-off)"
+        type: boolean
+        default: false
 
 concurrency:
   group: facebook-daily
@@ -34,5 +38,6 @@ jobs:
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '0' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
         run: python .github/scripts/facebook_daily.py
