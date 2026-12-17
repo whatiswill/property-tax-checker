@@ -102,7 +102,10 @@ ul.box li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:
 </div>
 <script src="compare.js"></script>
 <script>
-{
+/* Google counts a sale only on the address without "www" (its purchase rule starts with fairassessmentcheck.com/packet?paid=).
+   Both addresses serve the site, so a buyer who lands on the www one is moved over before anything loads. */
+if(location.hostname==='www.fairassessmentcheck.com')location.replace('https://fairassessmentcheck.com'+location.pathname+location.search+location.hash);
+else{
 /* This page is only a shell. The packet code comes from /api/packet-code, which sends it for the sample or
    after Stripe confirms the payment; the paid session id is kept in this browser so the buyer can come back. */
 const q=new URLSearchParams(location.search),get=()=>{try{return localStorage.getItem('fac_session')}catch{return null}};
