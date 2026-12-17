@@ -1,16 +1,16 @@
 
-===== https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Parcels_and_Assess_view/FeatureServer/0
- name: ParcelsAndAssess | max rows per page: 2000
-  fields: OBJECTID | Parcel_ID | Prop_ID | CENTROID_X | CENTROID_Y | Image | Sketch | Base_Corrected | DocNumber | owner_name | prop_id_1 | geo_id | legal_desc | owner_address | situs_address | tax_code_area | appraised_val | ag_use_val | neighborhood_name | neighborhood_code | legal_acres | land_sqft | year_blt | primary_use | cycle | Shape__Area | Shape__Length
- rows: 82257
-  columns: OBJECTID | Parcel_ID | Prop_ID | CENTROID_X | CENTROID_Y | Image | Sketch | Base_Corrected | DocNumber | owner_name | prop_id_1 | geo_id | legal_desc | owner_address | situs_address | tax_code_area | appraised_val | ag_use_val | neighborhood_name | neighborhood_code | legal_acres | land_sqft | year_blt | primary_use | cycle | Shape__Area | Shape__Length
-  row: {"OBJECTID": 8387390, "Parcel_ID": "134883010964001", "Prop_ID": 63171, "CENTROID_X": -119.30565495, "CENTROID_Y": 46.13073242, "Image": null, "Sketch": null, "Base_Corrected": "No", "DocNumber": null, "owner_name": "(hidden)", "prop_id_1": 63171, "geo_id": "134883010964001           ", "legal_desc": "(hidden)", "owner_address": "(hidden)", "situs_address": "UNDETERMINED \r\nWA ", "tax_code_area": "1731", "appraised_val": 110170, "ag_use_val": 0, "neighborhood_name": "(hidden)", "neighborhood_code": "53300 001", "legal_acres": "(hidden)", "land_sqft": 219106.8, "year_blt": 0, "primary_use": "18", "cycle": 3, "Shape__Area": 221168.0615234375, "Shape__Length": 1961.9702009050352}
-  row: {"OBJECTID": 8387391, "Parcel_ID": "101841080001002", "Prop_ID": 10335, "CENTROID_X": -119.74908152, "CENTROID_Y": 46.20953527, "Image": "1072/333581.jpg", "Sketch": "1341/602922.jpg", "Base_Corrected": "No", "DocNumber": null, "owner_name": "(hidden)", "prop_id_1": 10335, "geo_id": "101841080001002           ", "legal_desc": "(hidden)", "owner_address": "(hidden)", "situs_address": "2110 HIGHLAND DR \r\nPROSSER, WA 99350-1195", "tax_code_area": "P1", "appraised_val": 266870, "ag_use_val": 0, "neighborhood_name": "(hidden)", "neighborhood_code": "14060 902", "legal_acres": "(hidden)", "land_sqft": 8246, "year_blt": 1997, "primary_use": "11", "cycle": 4, "Shape__Area": 8245.591186523438, "Shape__Length": 370.8700689885315}
-
-===== https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/DashboardParcelPoints/FeatureServer/0
- name: DashboardParcelPoints | max rows per page: 1000
-  fields: OBJECTID | Parcel_ID | neighborhood | Reval | property_use_cd | TotalArea | class_cd | OriginalSalePrice | Current_Ratio | TotalMarketValue | ImpVal | LandVal | flood_zone | school_district | zoning | last_appraisal_dt | primary_situs | PercCountTMV | Year_Built | Sale_Date | Property_Type | MV_PPSF | S_PPFS
- rows: 75395
-  columns: OBJECTID | Parcel_ID | neighborhood | Reval | property_use_cd | TotalArea | class_cd | OriginalSalePrice | Current_Ratio | TotalMarketValue | ImpVal | LandVal | flood_zone | school_district | zoning | last_appraisal_dt | primary_situs | PercCountTMV | Year_Built | Sale_Date | Property_Type | MV_PPSF | S_PPFS
-  row: {"OBJECTID": 1, "Parcel_ID": "101050000000000", "neighborhood": "540100", "Reval": "4", "property_use_cd": "83", "TotalArea": 0, "class_cd": null, "OriginalSalePrice": 660000, "Current_Ratio": 0.4, "TotalMarketValue": 261170, "ImpVal": 0, "LandVal": 0, "flood_zone": null, "school_district": "Prosser", "zoning": null, "last_appraisal_dt": "11/29/2017          ", "primary_situs": "Y", "PercCountTMV": "200k to 300k", "Year_Built": null, "Sale_Date": 1145318400000, "Property_Type": "Resource Production and Extraction & Agriculture", "MV_PPSF": null, "S_PPFS": null}
-  row: {"OBJECTID": 2, "Parcel_ID": "101070000000000", "neighborhood": "550000", "Reval": "5", "property_use_cd": "91", "TotalArea": 0, "class_cd": null, "OriginalSalePrice": null, "Current_Ratio": null, "TotalMarketValue": 919630, "ImpVal": 0, "LandVal": 919630, "flood_zone": null, "school_district": "Richland", "zoning": "RL-40", "last_appraisal_dt": "06/19/2019          ", "primary_situs": "Y", "PercCountTMV": "500k and Over", "Year_Built": null, "Sale_Date": null, "Property_Type": "Undeveloped Land and Water", "MV_PPSF": null, "S_PPFS": null}
+===== https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15%20Appraisal/
+ status 200 text/html; charset=UTF-8 1699
+  page: apps.franklincountyauditor.com - /Outside_User_Files/2026/2026-12-15 Appraisal/
+  link: /Outside_User_Files/2026/ | [To Parent Directory]
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Build.xlsx | Build.xlsx
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Dwelling.xlsx | Dwelling.xlsx
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Excel.zip | Excel.zip
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Improvement.xlsx | Improvement.xlsx
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Land.xlsx | Land.xlsx
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Parcel.xlsx | Parcel.xlsx
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Permit.xlsx | Permit.xlsx
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Sales010.xlsx | Sales010.xlsx
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Sales020-277.xlsx | Sales020-277.xlsx
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Sales410-610.xlsx | Sales410-610.xlsx
+  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Tab-Delimited.zip | Tab-Delimited.zip
