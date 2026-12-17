@@ -222,6 +222,25 @@ def fetch_becker(fh) -> int:
     return len(rows)
 
 
+# ---- Minnesota counties that sent their assessment file in answer to a records request. Only the columns the checker
+# needs were copied into the repository (received/<county>-mn/homes.csv); owner and mailing columns were left out.
+# The state parcel file gives each home's map point; these rows add size, year built, the county's value and last sale.
+RECEIVED_MN = {"Waseca": 2026}  # county -> the assessment year of the values in its file
+
+
+def received_mn(county: str, fh) -> int:
+    import csv
+    n = 0
+    with open(Path(__file__).parent / "received" / (file_stem(county) + "-mn") / "homes.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            fh.write(json.dumps({"PIN": r["PIN"], "ADDR": r["ADDR"] or None, "CTU_NAME": r["CITY"] or None,
+                                 "FIN_SQ_FT": int(r["FIN_SQ_FT"]), "YEAR_BUILT": int(r["YEAR_BUILT"] or 0) or None,
+                                 "EMV_TOTAL": int(r["EMV_TOTAL"]), "VALUE_YEAR": RECEIVED_MN[county],
+                                 "SALE_DATE": r["SALE_DATE"] or None, "SALE_VALUE": int(r["SALE_VALUE"] or 0) or None}) + "\n")
+            n += 1
+    return n
+
+
 STEARNS = "https://gis.stearnscountymn.gov/arcgis/rest/services/DataFi/DataFi_Tables/MapServer/"
 STEARNS_TYPES = {"SINGLE FAMILY", "SINGLE FAMILY AGRICULTURAL", "SEASONAL REC"}
 
@@ -5514,6 +5533,10 @@ def main() -> None:
             (args.out / "extra").mkdir(exist_ok=True)
             with (args.out / "extra" / "becker.jsonl").open("w") as fh:
                 print(f"  Becker County parcel database: {fetch_becker(fh)} houses")
+        if c in RECEIVED_MN:
+            (args.out / "extra").mkdir(exist_ok=True)
+            with (args.out / "extra" / f"{file_stem(c)}.jsonl").open("w") as fh:
+                print(f"  {c} County's own records: {received_mn(c, fh)} houses")
         if c in COUNTY_LAYERS:
             (args.out / "extra").mkdir(exist_ok=True)
             with (args.out / "extra" / f"{file_stem(c)}.jsonl").open("w") as fh:

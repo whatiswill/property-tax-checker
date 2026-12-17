@@ -304,6 +304,11 @@ def usage_summary(lookups, purchases) -> None:
     show("per day (Central)", Counter(day(lk.get("t")) for lk in real))
     show("per state", Counter(state_of_home((lk.get("home") or "").split("|")[0]) or "?" for lk in real))
     show("per verdict", Counter(lk.get("verdict") or "?" for lk in real))
+    show("packet offer shown, per day (Central)", Counter(day(lk.get("t")) for lk in real if lk.get("offer")))
+    show("packet offer shown, per state", Counter(state_of_home((lk.get("home") or "").split("|")[0]) or "?"
+                                                  for lk in real if lk.get("offer")))
+    show("checks per state per day", Counter(f"{day(lk.get('t'))} {state_of_home((lk.get('home') or '').split('|')[0])}"
+                                             for lk in real))
     from urllib.parse import urlparse
     def src(lk):
         s = traffic(lk.get("utm"), lk.get("ref"))[0] or "direct"

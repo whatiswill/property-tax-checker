@@ -311,6 +311,18 @@ def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
                     with z.open(info) as s, open(target, "wb") as d:
                         shutil.copyfileobj(s, d, 1 << 20)
                     out.append((info.filename, target))
+                elif re.search(r"\.(xml|xlsx)$", info.filename, re.I) and info.file_size > 10_000:
+                    # county exports (e.g. Ohio "Parcel Dwelling.xml") hold condition, grade and remodel tables
+                    raw = work / f"{path.stem}-{slug(info.filename)}{Path(info.filename).suffix.lower()}"
+                    with z.open(info) as s, open(raw, "wb") as d:
+                        shutil.copyfileobj(s, d, 1 << 20)
+                    if raw.suffix == ".xml":
+                        target = xml_to_csv(raw, Path(info.filename).stem.replace(" ", "_"))
+                        if target:
+                            out.append((info.filename, target))
+                    else:
+                        out += [(f"{info.filename}#{n}", t) for n, t in sheet_tables(raw, work)]
+                    raw.unlink(missing_ok=True)
     except zipfile.BadZipFile:
         pass
     except NotImplementedError:   # Deflate64 and other methods Python can't read: use the unzip tool
@@ -322,6 +334,52 @@ def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
                 out.append((str(f.relative_to(folder)), f))
     return out
 
+
+
+def xml_to_csv(src: Path, row_tag: str) -> Path | None:
+    """Flat XML table (one element per row, values as attributes or child elements) to CSV. If no element is named
+    row_tag, the most common element that has children is taken as the row."""
+    import csv
+    import xml.etree.ElementTree as ET
+    from collections import Counter
+
+    def rows(tag):
+        for _, el in ET.iterparse(src, events=("end",)):
+            if el.tag.split("}")[-1] == tag:
+                got = dict(el.attrib)
+                for child in el:
+                    if len(child) == 0:
+                        got[child.tag.split("}")[-1]] = (child.text or "").strip()
+                yield got
+                el.clear()
+    try:
+        tags, depth = Counter(), 0
+        for i, (ev, el) in enumerate(ET.iterparse(src, events=("start", "end"))):
+            if ev == "start":
+                depth += 1
+                if depth == 2:          # the root's children are the rows
+                    tags[el.tag.split("}")[-1]] += 1
+            else:
+                depth -= 1
+            if i > 400_000:
+                break
+        tag = row_tag if row_tag in tags else (tags.most_common(1)[0][0] if tags else None)
+        if not tag:
+            return None
+        if tag != row_tag:
+            print(f"    {src.name}: rows are <{tag}>")
+        cols: dict[str, None] = {}
+        for r in rows(tag):
+            cols.update(dict.fromkeys(r))
+        dest = src.with_suffix(".csv")
+        with open(dest, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(cols))
+            w.writeheader()
+            for r in rows(tag):
+                w.writerow(r)
+        return dest
+    except ET.ParseError:
+        return None
 
 def sheet_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
     """Each sheet of a spreadsheet as a CSV, for conversion (the spreadsheet itself is kept whole too)."""
@@ -923,6 +981,45 @@ SOCRATA_ALONE = {(urllib.parse.urlparse(base).netloc, ds) for base, ids in (
     (getattr(fp, "WCAD", ""), ["ij43-xknu", "4kxj-e8c3"])) if base for ds in ids}
 
 
+# ---- condition, quality, remodel and permit files (county assessor exports) ---------------------------------
+CONDITION_STATES = ("OH",)
+CONDITION_HOSTS = {"franklincountyauditor.com": "Franklin"}
+FRANKLIN_OUT = "https://apps.franklincountyauditor.com/Outside_User_Files/"
+
+
+def _links(url: str) -> list[str]:
+    with _real_urlopen(urllib.request.Request(url, headers=fp.UA), timeout=120) as r:
+        html = r.read().decode("utf-8", "replace")
+    return [urllib.parse.urljoin(url, h) for h in re.findall(r'href="([^"]+)"', html, re.I)]
+
+
+def franklin_appraisal_urls() -> list[str]:
+    """Franklin County auditor's newest monthly appraisal export: dwelling (condition, grade, remodel year),
+    building, improvement, land, parcel, permit and sales tables, as one tab-delimited zip."""
+    for year in (date.today().year, date.today().year - 1):
+        try:
+            folders = sorted(u for u in _links(f"{FRANKLIN_OUT}{year}/") if "Appraisal" in urllib.parse.unquote(u))
+        except Exception:  # noqa: BLE001
+            continue
+        if folders:
+            files = _links(folders[-1])
+            tab = [u for u in files if u.lower().endswith("tab-delimited.zip")]
+            return tab or [u for u in files if u.lower().endswith(".xlsx")]
+    return []
+
+
+def condition_files(st: str) -> list[str]:
+    out = []
+    if st == "OH":
+        for fn in (franklin_appraisal_urls,):
+            try:
+                out += fn()
+            except Exception as e:  # noqa: BLE001
+                print(f"  {fn.__name__}: FAILED {type(e).__name__}")
+    return out
+
+
+
 def groups() -> list[str]:
     out = [f"layer {i + 1}/{parts} {st}" for url, (st, parts) in BIG_LAYERS.items() for i in range(parts)]
     out += [MN_LOCAL_PREFIX + name for name in mn_local_jobs(Path("unused"))]
@@ -933,6 +1030,7 @@ def groups() -> list[str]:
     out += [f"sales {i + 1}/{SALES_PARTS}" for i in range(SALES_PARTS)]
     out += [f"ratio {st}" for st in ("NY", *RATIO_FILES)]
     out.append("ratio ranking")
+    out += [f"condition {st}" for st in CONDITION_STATES]
     out += [f"licence terms {i + 1}/{LICENCE_PARTS}" for i in range(LICENCE_PARTS)]
     out.append("extras")
     out += [f"reference {st}" for st in STATE_FIPS]
@@ -1031,7 +1129,7 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
     sm = re.match(r"socrata (\S+) (\S+)$", group)
     pm = re.match(r"permits (\d+)/(\d+)$", group)
     salm = re.match(r"sales (\d+)/(\d+)$", group)
-    salf = re.match(r"(sales|ratio) ([A-Z]{2})$", group)
+    salf = re.match(r"(sales|ratio|condition) ([A-Z]{2})$", group)
     if group == "ratio ranking":
         rows = []
         ny = work / "ny-equity.csv"
@@ -1089,7 +1187,8 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
         dest.unlink(missing_ok=True)
     elif salf:
         kind, st = salf.groups()
-        urls = sales_files(st) if kind == "sales" else RATIO_FILES.get(st, [])
+        urls = (sales_files(st) if kind == "sales" else condition_files(st) if kind == "condition"
+                else RATIO_FILES.get(st, []))
         if kind == "ratio" and st == "NY":
             urls = []
             for host, ds in RATIO_SOCRATA:
@@ -1099,6 +1198,8 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
                 dest.unlink(missing_ok=True)
         for i, url in enumerate(urls):
             name = Path(urllib.parse.urlparse(url).path).name
+            if kind == "condition":   # say whose file it is (county exports have generic names)
+                name = next((c for h, c in CONDITION_HOSTS.items() if h in url), "") + " " + name
             dest = work / f"{i:03d}-{slug(name)[:60]}{Path(name).suffix.lower()}"
             try:
                 for attempt in range(4):   # some state sites refuse connections when hit quickly: pace and retry

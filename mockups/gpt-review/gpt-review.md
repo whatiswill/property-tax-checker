@@ -1,556 +1,607 @@
 <!-- model: gpt-6.3-astra -->
-# Overall assessment
+The FAQ is already in good shape. It sounds like a useful consumer tool rather than a law firm, and the willingness to tell people they can appeal without paying is a real selling point.
 
-The FAQ is already doing several things well: it sounds human, acknowledges that the comparison isn't proof, explains that homeowners can appeal independently, and gives a specific refund promise rather than a vague satisfaction guarantee.
+The biggest opportunity is to make the distinction between the free check and the paid packet much sharper.
 
-The biggest opportunity is to **sell the work the packet does, not the likelihood of winning an appeal.**
+**The free check tells me whether to look closer. The $39 packet helps me do something about it.**
 
-Right now, the copy spends quite a few words establishing the size of the database and relatively few showing what a homeowner actually gets for $39. I'd reverse that emphasis.
+That's the idea I'd build the copy around.
 
-There are also a few claims I'd change before launch, particularly around assessment terminology, the chances of an increase, and what qualifies as a case.
+There are also a few claims I'd change before launch, particularly around the likelihood of an assessment increase, what constitutes a good appeal, and how the guarantee works.
 
-## What I'd change first
+## 1. Overall recommendations
 
-| Priority | Change | Why |
-|---|---|---|
-| High | Distinguish assessed values from comparable sale prices, especially in Ohio | Comparing the wrong figures could materially mislead homeowners. |
-| High | Remove “it's uncommon,” “your best chance” and “a real case” | These suggest knowledge of outcomes or legal merits that you haven't established. |
-| High | Make the refund a guarantee of the purchase price, not the appeal result | It's a strong offer without needing to imply guaranteed savings. |
-| High | Explain exactly what buyers receive and what they still have to do | This makes the packet more compelling and reinforces self-help only. |
-| Medium | Cut most answers to 30–50 words | The current answers feel considerably longer on a phone than they do in a document. |
-| Medium | Remove Minnesota from the main FAQ | It distracts from what's available today. |
-| Medium | Explain what happens to searched addresses | The current privacy answer doesn't actually answer that part of the question. |
+### Keep
 
-## A few accuracy issues to settle before publishing
+- The conversational questions.
+- The specific $39 price.
+- The willingness to explain how the comparison works.
+- The distinction between a high assessment and proof of a mistake.
+- The fact that you don't offer everyone a packet.
+- The straightforward money-back guarantee.
+- The emphasis on homeowners filing for themselves.
 
-### 1. Be particularly careful with Ohio's definition of assessed value
+### Change
 
-This is the most important technical issue in the FAQ.
+- Replace claims about the strength of someone's case with factual statements about what the records show.
+- Remove unsupported claims about appeal outcomes or how common they are.
+- Make the packet contents tangible and scannable.
+- Explain exactly what the homeowner still has to do.
+- Separate current availability from future expansion plans.
+- Use **assessment** rather than the more ambiguous **value** wherever possible.
+- Give the guarantee a question of its own, rather than making it sound like a guarantee of success.
 
-In Ohio, a property's assessed value for taxation is generally 35% of its appraised market value. That means a homeowner might have:
+### On the phone screenshot
 
-- County appraised value: $300,000
-- Assessed value: $105,000
-- A similar home's sale price: $275,000
+The typography, contrast, and spacing look good. It feels calm, professional, and trustworthy. I wouldn't shrink the text.
 
-The comparable sale is below the county's appraised value, but not below the assessed value.
+The problem is paragraph length. On the screenshot, the first answer takes 13 lines, and the packet answer takes 12. That's quite a lot of reading for someone who may just be trying to establish whether this is legitimate.
 
-So wording like “recent sales of similar homes below your assessed value” can be wrong in Ohio, depending on which field your site uses.
+I'd aim for:
 
-I'd establish consistent terminology across the calculator, results, FAQ and packet:
+- **25–45 words** for ordinary answers.
+- **50–75 words** for answers that genuinely need detail.
+- A maximum of three short bullets for the packet.
+- A direct answer in the first sentence.
+- Occasional bold text for prices, deadlines, and important conditions.
 
-- **County appraised value** or **county value** for the relevant Ohio full-value figure.
-- **Assessed value** where that is the appropriate local term.
-- **Sale price** for an actual recorded transaction.
-- **Estimated yearly tax** for your calculation.
-
-For copy shared across states, **“the value your local assessor uses”** or **“your home's official value”** can work, provided the underlying figures are correctly identified and compared on the same basis.
-
-The rewritten answers below avoid making a direct sale-price-to-assessed-value comparison.
-
-### 2. Separate three different things
-
-Homeowners need to understand that these are related but distinct:
-
-1. **The free comparison:** How does my home's official value compare with similar homes?
-2. **The appeal packet:** What records and sales could I use to support an appeal?
-3. **The tax result:** How much would an actual reduction change my tax bill?
-
-A high comparison result doesn't necessarily mean a strong appeal. A successful appeal doesn't necessarily mean $39 in tax savings.
-
-Your guarantee is especially useful because it addresses that third distinction.
-
-### 3. Verify the guarantee mechanics
-
-The promise is excellent because it's specific and easy to understand. But the full terms need to address a practical issue: a decision letter may show a change in valuation without showing the resulting change in tax.
-
-Make sure the terms explain:
-
-- How one year's tax reduction is calculated.
-- Which tax year is used.
-- What happens if the decision doesn't state the tax savings.
-- Whether the homeowner needs to supply anything beyond the decision letter.
-- What happens if there is no written decision or the application is dismissed.
-- How long the refund takes.
-
-Don't put all of this in the FAQ. Just make sure the short version accurately reflects the full policy.
+One other small design point: the open-state × looks a little like a dismiss button. A minus sign or upward chevron would be more conventional for an FAQ accordion.
 
 ---
 
-# Answer-by-answer review
+## 2. Answer-by-answer review
 
-## 1. Where do the numbers come from?
+### 1. Where do the numbers come from?
 
-**What works:** Public records, specific data fields, update frequency and a clear distinction between an estimate and an actual bill.
+**What works:** The public-records explanation builds trust. The scale of the database and weekly checks make the service feel substantial.
 
-**What's unclear or risky:**
+**What I'd change:**
 
-- This answer is doing four jobs: sourcing, database coverage, tax estimation and free access.
-- “Check for new values every week” is good if accurate, but shouldn't imply every property's record is refreshed weekly.
-- The 20 million homes figure is a useful credibility signal, but not essential to understanding the calculation. Keep it only if it's current and supportable.
-- A local tax rate alone may not explain the actual calculation, particularly in Ohio. Make sure the tax estimate uses the correct local basis.
+- This answer is doing four jobs: explaining sources, coverage, updates, and tax estimates.
+- "Official value" is ambiguous. Use the same assessment terminology as the calculator.
+- Checking for updates weekly isn't the same as having records that are never more than a week old. Your current wording is sensible; preserve that distinction.
+- The 20 million figure is useful if it's current and verifiable. Say it once, not throughout the FAQ.
+- Move the free/no-account message somewhere more prominent, ideally next to the address input.
 
-**Tighter direction:**
+**Important technical point:** Ohio distinguishes between the county's appraised market value and assessed taxable value, which is generally 35% of that amount. Make sure the calculator, comparable sales, worksheets, and tax estimates use the correct figures consistently. A sale price should not be compared directly with the 35% taxable assessment.
 
-> We use public property records: official values, home size, year built and recorded sales. We check for updated values every week.
+**Suggested rewrite:**
 
-Move the tax explanation into its own question. Move “free, no account” closer to the address field or the first FAQ.
+> We use public records from counties, towns and states, including home size, year built, assessments and recorded sales. We cover about 20 million homes and check for new assessments every week.
+
+I'd move the tax estimate explanation to its own question.
 
 **Missing question:** *Why is your tax estimate different from my bill?*
 
-That deserves its own answer because even a small discrepancy can make a homeowner distrust the entire calculator.
+---
 
-## 2. What counts as a “similar home”?
+### 2. What counts as a "similar home"?
 
-**What works:** The house-with-house and condo-with-condo examples are excellent. So is the specific limit of 25 homes.
+**What works:** The 25-home limit, property type, size, and age make the comparison understandable without explaining an algorithm.
 
-**What's unclear or risky:**
+**What I'd change:**
 
-- “Closest” should mean geographically closest if that's how the algorithm works.
-- Comparing per square foot helps adjust for size, but doesn't put all homes on an equal footing.
-- “Well above the middle” is slightly vague. If the calculator uses a median, “the middle” is good plain English, but make the actual comparison explicit.
-- A difference in assessment per square foot isn't necessarily a comparable difference in total assessment.
+- "If yours sits well above the middle" is vague. If there's a defined threshold, explain it near the result.
+- "Assessed higher than your neighbors" isn't quite the same thing as having a higher assessment per square foot.
+- Comparing per square foot helps account for differences in size, but it doesn't make differently sized homes perfectly comparable.
+- The final sentence largely repeats what the calculator already shows.
 
-**Tighter direction:**
+**Suggested rewrite:**
 
-> We look for up to 25 nearby homes of the same type, similar size and similar age. Houses are compared with houses, condos with condos. Then we compare official values per square foot.
+> We look for up to 25 nearby homes of the same type, similar in size and age. Houses are compared with houses, condos with condos. We then compare assessments per square foot to help account for differences in size.
 
-**Missing question:** *What if there aren't enough similar homes near me?*
+**Missing question:** *What if there aren't enough similar homes nearby?*
 
-If you have a minimum number of matches or a rule for widening the search area, explain it somewhere. Don't imply that every comparison is equally reliable.
+This matters especially for rural properties, unusual homes, and small condo developments. Explain what happens when there are too few reliable matches, based on what the calculator actually does.
 
-## 3. If mine is higher, is it a mistake?
+---
 
-**What works:** This is one of the strongest answers. It sets realistic expectations and gives homeowners something useful to do immediately.
+### 3. If mine is higher, is it a mistake?
 
-**What's unclear or risky:**
+**What works:** This is one of the strongest answers. It gives people a useful next step without trying to sell them anything.
 
-- “The easiest things to get fixed” is an unsupported claim about how local assessors handle corrections.
-- “If mine is higher” depends on the previous answer being open. Each accordion question should make sense independently.
-- A correction request and a formal appeal aren't necessarily the same process.
+**What I'd change:**
 
-**Tighter direction:**
+- "The easiest things to get fixed" is an unnecessary claim. Some authorities require documentation, inspections, or formal applications.
+- Make the question more self-contained. Someone opening the FAQ without having just seen a result shouldn't have to work out what "mine" refers to.
+- Keep the caution that a comparison isn't proof.
 
-> Not necessarily. A bigger lot, finished basement or updated kitchen can explain the difference. Check your assessor's record for mistakes in square footage, bedrooms and baths. A high result is a reason to look closer, not proof of an error.
+**Suggested rewrite:**
 
-I'd keep that last sentence almost exactly as you have it.
+> Not necessarily. A bigger lot, finished basement or recent renovation can explain the difference. Check your home's public record for errors in size, bedrooms or bathrooms. A high result is a reason to look closer, not proof of a mistake.
 
-**Missing question:** *What if my assessor's record is wrong?*
+**Missing question:** *What if my home's public record is wrong?*
 
-This is a natural next step and an opportunity to provide real value without requiring a purchase.
+That deserves its own answer because it's an actionable next step that may not require buying anything. It also reinforces your credibility.
 
-## 4. Could a review raise my value?
+---
 
-**What works:** Including this question at all builds trust. Many commercial sites would avoid it.
+### 4. Could a review raise my value?
 
-**What's unclear or risky:**
+**This is the answer I'd be most careful with before launch.**
 
-- Remove **“but it's uncommon.”** You would need reliable, relevant evidence for that frequency claim.
-- Review procedures and powers differ between Ohio and Massachusetts. Avoid describing one universal review board process.
-- “Your best chance” implies a prediction about appeal outcomes.
-- An appeal isn't the same thing as using the free calculator. Make that distinction explicit so people aren't afraid to enter an address.
+**What I'd change:**
 
-**Tighter direction:**
+- Remove **"it's uncommon"** unless you have reliable, relevant evidence to support it.
+- Don't imply that review authorities in Ohio and Massachusetts have identical powers or procedures.
+- "If it finds something the record missed" unnecessarily limits the circumstances in which an assessment might change.
+- "Your best chance comes from" sounds like individualized appeal advice.
+- The sales comparison needs the Ohio valuation distinction mentioned earlier.
 
-> Possibly. Depending on local rules, a formal review can lead to a lower, unchanged or higher value. Running our free check doesn't start an appeal or ask your assessor to review your home.
+There's also a more fundamental clarity problem: a homeowner could interpret *review* as using your website.
 
-I'd confirm the precise risk language for each jurisdiction before publishing it as a universal statement. If possible, show a state-specific version.
+You want to distinguish looking up an address from starting an official appeal.
 
-**Missing question:** *Does checking my address notify my assessor?*
+**Suggested rewrite:**
 
-This is a potentially important conversion question. If the answer is no, say so prominently, after verifying how the site operates.
+> Using our free check doesn't start an appeal or change your assessment. A formal review can carry a risk of an increase, depending on local rules. Check those rules before filing.
 
-## 5. What's in the $39 packet?
+I'd verify the precise increase risk at each stage of the Ohio and Massachusetts processes before publishing more specific wording. In particular, distinguish an increase through the appeal itself from a separate reassessment or correction.
 
-**What works:** You have concrete deliverables, named local forms, a defined price and a clear filing boundary.
+**Missing question:** *Will my assessor know I checked my address?*
 
-**What's unclear or risky:**
+If you can truthfully say that you don't notify the assessor, that's a particularly reassuring line to add. Don't imply the search is anonymous unless it actually is.
 
-- This is the most commercially important FAQ, but its main benefit is buried in a long paragraph.
-- “The recent sales and similar homes that support a lower value” could be read as a conclusion about the merits of the appeal.
-- Clarify that the worksheet is a guide to completing the official form, not necessarily a completed official filing.
-- Minnesota interrupts the answer just as you're explaining the product.
-- “You file it yourself” is good. I'd also explicitly say that you don't represent the homeowner.
+---
 
-**Tighter direction:**
+### 5. What's in the $39 packet?
 
-> We find the records and organize the numbers. You file the appeal.
+**This is your biggest commercial opportunity.**
+
+The current answer contains most of the right information, but the product is buried inside a long sentence.
+
+The buyer should immediately understand that they're getting three things:
+
+1. The research.
+2. Help completing the paperwork.
+3. Local filing instructions.
+
+**What I'd change:**
+
+- Use bullets.
+- Emphasize that it's prepared for their home.
+- Make it clear that the worksheet is not a completed, filed government form.
+- Remove Minnesota and geographic availability from this answer.
+- Explicitly distinguish preparation from filing and representation.
+- Don't sell "a printable packet" as the main benefit. Sell the work that went into preparing it.
+
+**Suggested rewrite:**
+
+> For $39, you get a printable packet prepared for your home:
 >
-> Your printable packet includes:
+> - **The comparisons:** recent sales and similar homes that support a lower assessment.
+> - **The worksheet:** your numbers filled in to help you complete the official appeal form.
+> - **The instructions:** where to file, what to include and when it's due.
 >
-> - Recent sales and similar homes selected for your property.
-> - A worksheet with your numbers for the local appeal form.
-> - Local filing steps and your deadline.
+> You file and present your own appeal. We don't represent you.
 
-Then identify the forms and add the self-help boundary.
+Only include "what to include" if the instructions actually cover it.
 
-**Missing question:** *Can I see a sample packet before I buy?*
+**Missing question:** *What do I still have to do after I buy it?*
 
-This would probably be more persuasive than another paragraph of sales copy. Show a clearly labeled example using fictional or appropriately anonymized property details.
+This is probably the most important missing question in the entire FAQ. DIY buyers need to know how much work is left before they're comfortable paying.
 
-## 6. Can't I just do this myself?
+---
 
-**What works:** The immediate “Yes” is exactly right. Keep it.
+### 6. Can't I just do this myself?
 
-**What's unclear or risky:**
+**What works:** Answering "Yes" immediately is exactly right. Don't be defensive about this objection.
 
-- “Anyone can appeal” is too broad. Filing eligibility and frequency rules can apply.
-- “Every record is public” is an unnecessary absolute.
-- “Putting them in the form the board expects” might suggest a completed, officially approved or filing-ready submission.
-- The reference to millions of homes doesn't add much here.
+**What I'd change:**
 
-This is your best opportunity to explain the difference between free public information and a paid product.
+- "Anyone can appeal" is too broad. Eligibility and filing rules vary.
+- "Every record is public" is also unnecessarily absolute.
+- "Putting them in the form the board expects" sounds more like you prepare a finished filing than a worksheet.
+- Repeating the millions-of-homes claim distracts from the actual benefit.
+- The guarantee doesn't need to appear in every sales answer.
 
-**Tighter direction:**
+This is where you can explain the price in one memorable sentence.
 
-> Yes. You don't need our packet to appeal. The records are public. The $39 pays for finding relevant sales, organizing the comparisons and putting your numbers into a worksheet for your local form.
+**Suggested rewrite:**
 
-This sells preparation rather than access.
+> Yes. You can get the public records and file an appeal without us. The $39 pays for the work of finding comparable sales, organizing the numbers and putting your local filing instructions in one place.
 
-**Missing question:** *What do I still have to do after buying?*
+An even punchier opening would be:
 
-Be explicit: the homeowner checks the details, completes the official form, files it and handles any hearing.
+> **The records are public. The $39 is for the research and paperwork.**
 
-## 7. Why didn't I see the packet offer?
+I'd consider using that on the purchase page.
 
-**What works:** Refusing to sell to every visitor is a valuable trust signal.
+**Missing question:** *Where can I get the official appeal form?*
 
-**What's unclear or risky:**
+Provide direct links to the government forms. Counterintuitively, openly linking to the free alternative can make the paid product more credible.
 
-- “A real case” sounds like a legal or professional judgment.
-- “The numbers don't support an appeal” goes further than “our records don't meet our criteria.”
-- Don't let someone conclude that the absence of an offer means they have no grounds to appeal.
-- Make the two possible reasons easy to distinguish: geography and available evidence.
+---
 
-**Tighter direction:**
+### 7. Why didn't I see the packet offer?
 
-> We only offer packets in selected parts of Ohio and Massachusetts, and only when the records we have support a possible reduction. No offer doesn't mean you can't appeal. You may have information we don't.
+**What works:** Selective availability is a strong trust signal. Many competing services would try to monetize every lookup.
 
-That last sentence is particularly useful. Homeowners know things about their properties that public records may not show.
+**What I'd change:**
 
-**Missing question:** *Why is my comparison high but there's no packet?*
+- "A real case" sounds like a legal judgment or prediction of success.
+- "If the numbers don't support an appeal" could discourage someone who has evidence your records don't capture.
+- Recent comparable sales below the appropriate valuation figure can be useful evidence, but aren't automatically sufficient.
+- Explain the two reasons separately: geographic availability and evidence in your records.
 
-If you frequently encounter this situation, explain that the free comparison and the packet use different criteria.
+**Suggested rewrite:**
 
-## 8. What if my appeal doesn't work?
+> We only offer packets in parts of Ohio and Massachusetts, and only when the records we have support a lower assessment. If we don't find enough supporting evidence, we won't sell you a packet. You can still appeal on your own.
 
-**What works:** This is a strong, concrete guarantee. Keep the amount, the one-year period and the 60-day submission window.
+The strongest line here is:
 
-**What's unclear or risky:**
+> **If we don't find enough supporting evidence, we won't sell you a packet.**
 
-- “It's guaranteed” is ambiguous. The appeal result isn't guaranteed; the refund is.
-- “Doesn't work” could mean an appeal was denied, while your guarantee is broader: even a successful reduction of less than $39 qualifies.
-- Spell out “property tax” rather than just “tax.”
-- Make the full terms link descriptive.
+It's a factual selling point that doesn't require customer testimonials or historical outcomes.
 
-**Tighter direction:**
+**Missing question:** *Does no packet offer mean I shouldn't appeal?*
 
-> If your appeal cuts one year's property tax by less than $39 — even if it saves you nothing — we'll refund the full $39. File on time and send us the decision letter within 60 days of receiving it.
+You can answer that within the existing question:
 
-**Missing question:** *What if I win but save less than $39?*
+> You may have information our records don't show.
 
-This is a surprisingly strong selling point. You can answer it directly within the guarantee FAQ:
+That's particularly useful for homeowners with damage, condition issues, or errors in their records.
 
-> Save $20? You still get the full $39 back.
+---
 
-That's a hypothetical illustration of the policy, not an outcome claim.
+### 8. What if my appeal doesn't work?
 
-## 9. When is the deadline to appeal?
+**The guarantee is strong. Make it more precise, not more promotional.**
 
-**What works:** Specific dates are useful. Avoid replacing them with generic advice to contact local authorities when you've already confirmed the applicable rules.
+**What I'd change:**
 
-**What's unclear or risky:**
+- "It's guaranteed" can sound like the appeal itself is guaranteed.
+- "Doesn't work" is ambiguous. An assessment reduction that saves $20 still qualifies for a refund under your stated policy.
+- Name the guarantee in the question.
+- Lead with the refund, not the conditions.
+- Keep the 60-day requirement visible rather than burying it in the full terms.
 
-- Tie the Ohio deadline to tax year 2026.
-- The Massachusetts date needs the quarterly-billing qualification.
-- The due date on the actual Massachusetts bill controls, not the example date.
-- Minnesota isn't necessary here.
-- “Miss it and you usually wait a full year” is imprecise and may oversimplify available procedures.
-- Only promise that the address result displays a deadline where you actually provide a confirmed deadline.
+**Suggested rewrite:**
 
-**Tighter direction:**
+> If your appeal saves you less than $39 in property tax for one year, we'll refund the full $39.
+>
+> File on time and send us your decision letter within 60 days of receiving it. Full guarantee terms.
+
+I'd also consider a concrete example:
+
+> Save $20? You get the full $39 back.
+
+That's a powerful illustration because it explains that even a partially successful appeal can qualify.
+
+**Missing question:** *How do you calculate whether I saved $39?*
+
+This needs a clear answer in the guarantee terms before you start selling. In particular, establish:
+
+- Whether savings are based on the actual bill or calculated from the decision.
+- Which tax year's rates and credits apply.
+- What happens if the decision letter doesn't state the tax savings.
+- What happens if the tax bill arrives after the 60-day submission window.
+- Whether the guarantee applies to dismissed appeals, missed hearings, or other procedural outcomes.
+- How long eligible refunds take.
+
+The distinction between **a reduction in assessment** and **a reduction in tax** is especially important here.
+
+Also, avoid describing the entire appeal as "risk-free." You're refunding the packet price, not necessarily covering every consequence or expense of filing.
+
+---
+
+### 9. When is the deadline to appeal?
+
+**What works:** Giving actual dates is far more useful than telling readers to contact their local government.
+
+**What I'd change:**
+
+- Add the tax year to the Ohio deadline.
+- Qualify the Massachusetts date with quarterly billing.
+- Use separate lines so people can find their state instantly.
+- Remove Minnesota from the current FAQ.
+- Remove "you usually wait a full year." Depending on the jurisdiction and circumstances, missing a deadline may mean losing the opportunity for that particular tax year rather than simply postponing it.
+
+**Suggested rewrite:**
 
 > **Ohio:** March 31, 2027, for tax year 2026.
 >
 > **Massachusetts:** The due date of your first actual tax bill. In towns that bill quarterly, that's usually February 1, 2027.
+>
+> Check your address for the local deadline.
 
-Show the homeowner's applicable date first on the results page rather than making them read both states' rules.
+I'd only promise a local deadline for addresses where you've actually confirmed it.
 
-**Missing question:** *Where do I file?*
+**Missing question:** *Do I still have to pay my tax bill while I appeal?*
 
-A link to the relevant official filing authority or form would be helpful even for people who don't buy.
+This is a significant practical question. Add a locally verified answer where possible. At minimum, warn homeowners not to assume that filing an appeal extends their payment deadline.
 
-## 10. What happens to my address and email?
-
-**What works:** Naming MailerLite and Stripe is more useful than a generic statement about taking privacy seriously.
-
-**What's unclear or risky:**
-
-- The answer doesn't explain whether searched addresses are stored, logged, retained or shared.
-- No account does not mean anonymous.
-- “Every email” might accidentally include transactional emails that don't carry an unsubscribe link.
-- “We never see your card number” should be confirmed against your actual Stripe integration. “Full card number” is more precise.
-- A direct link to the privacy information is better than telling someone to scroll to the bottom.
-
-**Tighter direction:**
-
-> You don't need an account or your name to check an address. If you request a reminder, MailerLite sends it and you can unsubscribe anytime. Stripe handles payments.
-
-Add one verified sentence about address handling.
-
-**Missing question:** *Do you save or share the addresses people check?*
-
-This needs a factual answer from the owner or developer before publication. I wouldn't invent a reassuring privacy claim.
-
-## 11. Why isn't my county here?
-
-**What works:** It gives a concrete explanation and a useful next step.
-
-**What's unclear or risky:**
-
-- Massachusetts readers may think in terms of towns rather than counties.
-- Missing size or age data might be one reason for missing coverage, but isn't necessarily the only reason.
-- “Fair comparison” is fine conversationally, but “make a comparison” is more neutral.
-- “We keep adding places” should be retained only if actively true.
-
-**Tighter direction:**
-
-> We need records that include home size and age. Some areas don't publish both, and we haven't added every area yet. Tap “My county isn't listed” for a one-time email when yours is added.
-
-**Missing question:** *Why can I check my home but not buy a packet?*
-
-You've already got an answer to that in question seven. Keep the distinction between free-check coverage and packet availability clear throughout the site.
+**Operational recommendation:** Generate these dates from the same source as the checker and packet. You don't want three manually maintained deadlines that can fall out of sync.
 
 ---
 
-# How to make the $39 packet more compelling
+### 10. What happens to my address and email?
 
-## 1. Sell the preparation, not the data
+**What works:** Naming Stripe and MailerLite is transparent. The absence of an account requirement is reassuring.
 
-The fact that the records are public shouldn't be treated as an objection you need to overcome. It's the basis of a very straightforward value proposition.
+**What I'd change:**
 
-> **The records are public. The work of finding and organizing them is what you're paying for.**
+The question asks what happens to the address, but the answer doesn't actually say.
 
-Or, more compactly:
+Not asking for a name isn't the same as not retaining an address. An address can itself identify a household.
 
-> **We find the sales. We organize the numbers. You file.**
+You need to establish:
 
-That is probably the strongest positioning available to you today. It is concrete, truthful and doesn't require a single successful appeal to substantiate it.
+- Whether searched addresses are logged or stored.
+- Whether addresses are associated with IP addresses, analytics identifiers, or email addresses.
+- Whether third-party services receive address searches.
+- How long search information is retained.
+- Whether reminder emails are used for marketing.
+- How uploaded appeal decisions are handled for refunds.
 
-## 2. Make the difference between free and paid visible
+Until those facts are confirmed, don't claim that searches are private, anonymous, or never stored.
 
-I'd put something like this near the offer, not just in the FAQ.
+**Suggested rewrite using only the supplied facts:**
 
-| | Free check | $39 packet |
-|---|:---:|:---:|
-| Compare your home with similar homes | ✓ | ✓ |
-| See your estimated yearly tax | ✓ | ✓ |
-| Recent sales selected for your appeal | — | ✓ |
-| Worksheet with your home's numbers | — | ✓ |
-| Local filing instructions | — | ✓ |
-| Money-back guarantee | — | ✓ |
-
-Only include features in the paid column if they're actually included in the packet or accompanying purchase experience. If the deadline is already free, don't present it as something buyers must pay to unlock.
-
-This makes the upgrade understandable in seconds.
-
-## 3. Show a sample instead of asking people to imagine it
-
-A good sample could do more selling than all 11 FAQs combined.
-
-Show three labeled previews:
-
-- **Your comparable sales** — what the homeowner will be comparing.
-- **Your form worksheet** — where the numbers go.
-- **Your filing instructions** — what to do next.
-
-Use a fictional example, clearly marked **“Sample packet — example property.”**
-
-A particularly useful mobile detail would be a zoomable preview of one completed worksheet section. That's the point where the buyer can see the product doing something they would otherwise have to do themselves.
-
-## 4. Give the guarantee its own line near the purchase button
-
-Don't make people hunt through the FAQ for it.
-
-Suggested offer block:
-
-> ### Your property tax appeal packet
+> You don't need a name or account to check an address. If you request a reminder, we use MailerLite to send it. You can unsubscribe anytime.
 >
-> **$39**
+> Stripe handles payments. We never see your full card number. See Privacy and data for details.
+
+I'd change the question to match this answer until you can add the missing address information.
+
+**Missing question:** *Do you save or share the addresses I search?*
+
+This is the most important unresolved privacy question. A short, factual answer would be better than a general reassurance.
+
+---
+
+### 11. Why isn't my county here?
+
+**What works:** You explain the limitation and give the user something to do.
+
+**What I'd change:**
+
+- Include towns as well as counties, particularly for Massachusetts.
+- Avoid suggesting an area's absence necessarily means its government doesn't publish sufficient data. Sometimes you simply haven't added or verified it yet.
+- Make the one-time notification promise prominent.
+
+**Suggested rewrite:**
+
+> We need reliable records for home size and age to make a comparison. Some areas don't publish both, and we haven't added every area yet.
 >
-> Recent sales, a worksheet with your numbers, and local filing instructions — organized for your home.
+> Tap “My county isn't listed” and we'll email you once when your area is added.
+
+Consider changing the actual button label to **“Notify me when my area is added”**. That works across counties, towns, and other jurisdictions.
+
+**Missing question:** *Is the free check available in more places than the $39 packet?*
+
+You could answer this in the packet availability FAQ rather than creating another entry.
+
+---
+
+## 3. Important questions to add
+
+I wouldn't add every missing question above as a separate accordion item. The FAQ is already fairly long.
+
+These are the additions I'd prioritize.
+
+| Question | Priority | Why it matters |
+|---|---|---|
+| Is the check really free? | High | Removes suspicion of a hidden paywall. |
+| Do you file the appeal for me? | High | Establishes the self-help boundary. |
+| What do I still have to do? | High | Reduces uncertainty before purchase. |
+| How do I get my packet? | High | Buyers need to know the format and delivery timing. |
+| Will I have to attend a hearing? | High | A potentially significant commitment for a homeowner. |
+| How do you calculate my $39 refund? | High | Makes the guarantee credible and understandable. |
+| Why is your tax estimate different from my bill? | Medium | Prevents confusion when estimates differ. |
+| What if my home's record is wrong? | Medium | Gives people a useful, free next step. |
+| Do I still pay my taxes while I appeal? | Medium | Helps prevent a costly misunderstanding. |
+| Do you save my address? | High | Resolves a gap in the current privacy answer. |
+| Are you part of the government? | Medium | Clarifies the nature of the service and avoids confusion. |
+
+You can combine some of these.
+
+For example:
+
+**Do you file the appeal for me?**
+
+> No. We prepare the research, worksheet and instructions. You complete the official form, file it yourself and handle any hearing. We don't file or argue appeals for you.
+
+That answers three related concerns in 32 words.
+
+I'd also consider putting a short statement outside the FAQ:
+
+> Independent self-help service. Not a government agency.
+
+Assuming that's accurate, it's a useful trust signal near the footer and payment button.
+
+---
+
+## 4. How to make the $39 packet's value land harder
+
+The key is to sell **work already done**, not the likelihood of winning.
+
+You don't have historical appeal outcomes yet, but you don't need them to make a compelling case for the product.
+
+### A. Make the difference between free and paid obvious
+
+I'd use something like this on the results or purchase page.
+
+| Free check | $39 appeal packet |
+|---|---|
+| Compare your assessment with nearby homes | Get comparable sales supporting a lower assessment |
+| See how your assessment per square foot compares | Get your numbers organized for the official form |
+| See your estimated yearly tax | Get local filing steps and deadline |
+| Decide whether to look closer | Prepare to file your own appeal |
+| **Free. No account.** | **$39. Money-back guarantee.** |
+
+The free version answers a question. The paid version delivers a usable product.
+
+That's a much clearer distinction than "more detailed report."
+
+### B. Sell the three things customers are paying for
+
+I'd give the packet a short headline:
+
+> **The research and paperwork, in one place.**
+
+Then:
+
+> We've pulled together the comparable sales, organized your numbers and included your local filing steps. You review it and file yourself.
+
+Or, slightly more benefit-led:
+
+> **Start with the research already done.**
+
+That's a strong promise if the product does what you've described. No appeal outcomes are needed to substantiate it.
+
+### C. Show a sample packet
+
+This may do more for conversion than any additional FAQ copy.
+
+Let people preview a few pages of a clearly labeled example:
+
+- A comparable-sales page.
+- An appeal-form worksheet.
+- A local filing checklist.
+
+Use a fictional or appropriately redacted example. Label it **“Sample packet — for illustration”** rather than implying it's a past customer's successful appeal.
+
+A button such as **“See a sample packet”** gives the buyer something concrete to judge.
+
+They're not buying a vague promise to help. They're buying something they can see.
+
+### D. Use the homeowner's actual result to explain the product
+
+If your software knows how many relevant sales it found, you can use that information directly.
+
+For example, if accurate for that address:
+
+> **We found 4 recent comparable sales that support a lower assessment.**
 >
-> **Get my $39 packet**
->
-> **Money-back guarantee:** If your appeal saves less than $39 in one year's property tax, we'll refund the full $39.
->
-> File on time and send us the decision within 60 days of receiving it. *See guarantee terms.*
->
-> You file the appeal yourself. We don't represent you.
+> Your $39 packet includes those sales, your appeal worksheet and your local filing instructions.
 
-I'd avoid “risk-free” because the refund doesn't cover the homeowner's time, other expenses or any potential assessment increase.
+That's much stronger than quoting a nationwide database size. It demonstrates research specific to their home.
 
-## 5. Use the screening process as a trust signal
+Just make sure the count is real and the sales meet your actual selection criteria.
 
-This is an advantage over a site that offers everyone a generic downloadable template.
+### E. Bring the guarantee closer to the purchase button
 
-Consider putting this adjacent to the offer:
+I'd use a compact block like this:
 
-> **We don't offer a packet for every home.** We only offer one where we've confirmed the local rules and found records that support a possible reduction.
+---
 
-That's more credible than saying someone has a strong case or a high chance of winning.
+**Get your DIY appeal packet — $39**
 
-## 6. Avoid these claims until you have evidence
+- Comparable sales for your home
+- Worksheet with your numbers filled in
+- Local filing steps and deadline
+
+**Get my packet — $39**
+
+If your appeal saves you less than $39 in one year's property tax, we'll refund the full $39.
+
+File on time and send us your decision letter within 60 days of receiving it. Full terms.
+
+*You file your own appeal. We don't file or represent you.*
+
+---
+
+If it's a one-time purchase with no subscription, explicitly saying **“$39 once. No subscription.”** would also be valuable. Only add that if confirmed.
+
+### F. Avoid claims you don't need
 
 | Avoid | Use instead |
 |---|---|
-| Proven appeal packet | Property-specific appeal packet |
-| Tested process | Local filing steps |
-| Strong case | Records that support a possible reduction |
-| Best comparable sales | Recent sales selected for your home |
-| Maximize your savings | Prepare your appeal |
-| Save hours of research | Skip searching through public records yourself |
-| Ready to file | Worksheet for your local appeal form |
-| Guaranteed savings | Money-back guarantee |
-| Risk-free appeal | Full $39 refund if eligible |
-| Find out what your home is worth | Compare your home's official value |
+| Proven appeal strategy | Research prepared for your home |
+| Maximize your savings | Find sales that support a lower assessment |
+| Know what your home is really worth | Compare your assessment with similar homes |
+| Find out if you're overpaying | See how your assessment compares |
+| We know you have a strong case | We found sales that support a lower assessment |
+| Ready-to-file appeal | Worksheet and local filing instructions |
+| Guaranteed savings | $39 money-back guarantee |
+| Risk-free appeal | Get your $39 back if you qualify |
+| Save hours of research | Start with the research already done |
+| Expert-built appeal | Prepared using public records and local filing rules |
+| We handle everything | You review and file it yourself |
+
+The replacements are generally more compelling because they describe something the buyer actually receives.
 
 ---
 
-# Mobile and layout recommendations
+## 5. Suggested FAQ order
 
-Looking at the screenshot, the typography is readable, the spacing is comfortable, and the design feels calm and credible. I wouldn't make the font smaller to fit more content. I'd make the copy shorter.
+I'd organize the FAQ around the homeowner's journey rather than the underlying data.
 
-The screenshot also shows how quickly a few extra sentences turn into a lot of scrolling.
-
-### What I'd change
-
-- **Aim for 30–50 words per answer.** Allow more for the packet and deadline answers where lists make scanning easier.
-- **Put the direct answer first.** Someone should get the main point from the first two lines.
-- **Use bullets for deliverables.** The packet answer is the clearest candidate.
-- **Bold amounts, dates and important conditions**, not whole sentences.
-- **Keep questions independently understandable.** A homeowner may open only one.
-- **Consider a plus/minus accordion icon rather than a cross.** The current × can look like a close button for the entire section.
-- **Keep answers collapsed by default**, or open only the most relevant one for the page.
-- **Use direct links** such as “Guarantee terms” and “Privacy and data.”
-
-I'd also reorder the FAQ around the homeowner's journey rather than around the underlying data.
-
-### Suggested order
-
-**Understanding your result**
+### About the free check
 
 1. Is the check really free?
 2. Where do the numbers come from?
 3. What counts as a similar home?
 4. Why is your tax estimate different from my bill?
-5. Does a higher value mean there's a mistake?
-6. What if my property record is wrong?
+5. Does a higher assessment mean there's a mistake?
+6. What if my home's record is wrong?
 
-**Preparing an appeal**
+### About appealing
 
-7. What's in the $39 packet?
-8. Can I appeal without buying it?
-9. What do I have to do myself?
-10. How does the money-back guarantee work?
-11. Could an appeal raise my value?
-12. When is the deadline?
+7. Could an appeal raise my assessment?
+8. When is the deadline to appeal?
+
+### About the $39 packet
+
+9. What's in the $39 packet?
+10. Can't I do this myself?
+11. Do you file the appeal for me?
+12. How does the money-back guarantee work?
 13. Why didn't I see a packet offer?
 
-**Coverage and privacy**
+### Coverage and privacy
 
 14. Why isn't my area listed?
-15. What happens to my address and email?
+15. Do I need an account or email address?
 
-If most visitors reach this FAQ from a results page with an active packet offer, I'd move the packet and guarantee questions to the top.
+If this FAQ appears directly underneath a purchase offer, I'd move the packet and guarantee questions to the top instead. People at that point already understand the free comparison.
+
+For the other suggested questions where details haven't been supplied — delivery timing, precise address retention, hearing requirements and refund calculation — I'd confirm the actual product or local policy before adding copy.
 
 ---
 
-# Rewritten answers
+## Rewritten answers
 
-Below is the complete suggested copy, including the original 11 questions and four useful additions. I've kept the language short, avoided outcome claims and removed future availability announcements.
-
-The privacy answer deliberately sticks to the supplied facts. Add a sentence about address storage and sharing once you've confirmed the actual policy.
-
-## Understanding your result
+Below is the version I'd use based on the facts supplied. It retains all 11 original topics, adds four useful questions, and removes future expansion claims.
 
 ### Is the check really free?
 
-Yes. Enter your address to compare your home with similar homes. No account or payment needed.
-
-The $39 appeal packet is optional and available for some homes in Ohio and Massachusetts.
+Yes. Check your address and compare your assessment with similar homes for free. No account needed. The $39 appeal packet is optional.
 
 ### Where do the numbers come from?
 
-We use public property records from counties, towns and states. These include official values, home sizes, years built and recorded sales.
+We use public records from counties, towns and states, including home size, year built, assessments and recorded sales.
 
-We check for updated values every week.
+We cover about 20 million homes and check for new assessments every week.
 
 ### What counts as a similar home?
 
-We look for up to 25 nearby homes of the same type, similar size and similar age. Houses are compared with houses, condos with condos.
+We look for up to 25 nearby homes of the same type, similar in size and age. Houses are compared with houses, condos with condos.
 
-Then we compare official values per square foot.
+We compare assessments per square foot to help account for differences in size.
 
 ### Why is your tax estimate different from my bill?
 
-We estimate your yearly property tax using local tax rates. Your actual bill can differ because of credits, exemptions, caps or special levies.
+We estimate your yearly tax using your local tax rate. Credits, caps and special levies can make your actual bill different. Check your tax bill for the exact amount.
 
-Use your tax bill for the exact amount.
+### Does a higher assessment mean there's a mistake?
 
-### Does a higher value mean there's a mistake?
+Not necessarily. A bigger lot, finished basement or recent renovation can explain the difference.
 
-Not necessarily. A bigger lot, finished basement or updated kitchen can explain the difference.
+A high result is a reason to look closer, not proof of a mistake.
 
-A high result is a reason to look closer, not proof of an error.
+### What if my home's record is wrong?
 
-### What if my property record is wrong?
+Check your home's size, bedrooms and bathrooms on your local assessor's or county auditor's website. If something looks wrong, ask the office how to correct it.
 
-Check your home's details on your local assessor's website, especially the square footage, bedrooms and baths.
+You don't need our packet to do that.
 
-If something's wrong, ask the assessor how to correct it. Check your appeal deadline too — don't assume a correction request extends it.
+### Could an appeal raise my assessment?
 
-## Preparing an appeal
+Using our free check doesn't start an appeal or change your assessment.
 
-### What's in the $39 packet?
-
-A printable appeal packet built for your home, with:
-
-- Recent sales and similar homes selected for your appeal.
-- A worksheet with your numbers for the official appeal form.
-- Local filing instructions and your deadline.
-
-The worksheet covers DTE 1 in Ohio or Form 128 in Massachusetts.
-
-**You file the appeal yourself.**
-
-### Can I appeal without buying the packet?
-
-Yes. You don't need our packet to appeal.
-
-The records are public. The $39 pays for finding relevant sales, organizing the comparisons and putting your numbers into a worksheet for your local form.
-
-### What do I have to do myself?
-
-Check the details, complete the official form and file it on time. If there's a hearing, you handle that too.
-
-We provide the records, worksheet and instructions. We don't file or argue your appeal for you.
-
-### How does the money-back guarantee work?
-
-If your appeal saves you **less than $39 in one year's property tax**, we'll refund the full $39.
-
-That includes appeals that save you nothing.
-
-File on time and send us the decision letter within 60 days of receiving it.
-
-*See full guarantee terms.*
-
-### Could an appeal raise my home's official value?
-
-Possibly. Depending on local rules, a formal review can leave your value unchanged, lower it or raise it.
-
-Running our free check doesn't start an appeal.
+A formal review can carry a risk of an increase, depending on local rules. Check those rules before filing.
 
 ### When is the deadline to appeal?
 
@@ -558,28 +609,54 @@ Running our free check doesn't start an appeal.
 
 **Massachusetts:** The due date of your first actual tax bill. In towns that bill quarterly, that's usually February 1, 2027.
 
-Check the date on your bill or with your local filing office.
+Check your address for your local deadline.
+
+### What's in the $39 packet?
+
+A printable appeal packet prepared for your home, with:
+
+- **The research:** recent sales and similar homes that support a lower assessment.
+- **The worksheet:** your numbers filled in to help you complete the official appeal form.
+- **The instructions:** your local filing steps and deadline.
+
+The worksheet follows Ohio's DTE 1 or Massachusetts' Form 128. You file the appeal yourself.
+
+### Can't I just do this myself?
+
+Yes. You can use public records and file an appeal without us.
+
+The $39 pays for the work of finding comparable sales, organizing your numbers and putting your local filing instructions in one place.
+
+### Do you file the appeal for me?
+
+No. We prepare the research, worksheet and instructions. You complete the official form, file it yourself and handle any hearing.
+
+We don't file or argue appeals for you.
+
+### How does the money-back guarantee work?
+
+**If your appeal saves you less than $39 in property tax for one year, we'll refund the full $39.**
+
+File on time and send us your decision letter within 60 days of receiving it.
+
+Full guarantee terms.
 
 ### Why didn't I see a packet offer?
 
-We only sell packets in selected Ohio counties and Massachusetts towns, and only when the records we have support a possible reduction.
+We only sell packets in parts of Ohio and Massachusetts, and only when our records support a lower assessment.
 
-No offer doesn't mean you can't appeal. You may have information we don't.
-
-## Coverage and privacy
+If we don't find enough supporting evidence, we won't sell you a packet. You may have information our records don't show, and you can still appeal on your own.
 
 ### Why isn't my area listed?
 
-We need property records that include home size and age. Some areas don't publish both, and we haven't added every area yet.
+We need reliable records for home size and age to make a comparison. Some areas don't publish both, and we haven't added every area yet.
 
-Tap **“My county isn't listed”** for a one-time email when yours is added.
+Tap “My county isn't listed” and we'll email you once when your area is added.
 
-### What happens to my address and email?
+### Do I need an account or email address?
 
-We use your address to look up public property records. You don't need an account or your name to run a check.
+No. You can check an address without giving us your name or creating an account.
 
 If you request a reminder, we use MailerLite to send it. You can unsubscribe anytime.
 
-Stripe handles payments.
-
-*See Privacy and data.*
+Stripe handles payments. We never see your full card number. See Privacy and data for details.
