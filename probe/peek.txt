@@ -1,3 +1,5 @@
-https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=(DOR_Code%20IN%20(%271212%27%2C%271230%27))%20AND%20OBJECTID%3E-1&outFields=PARCEL_ID,Market_Val,Heated_Area&orderByFields=OBJECTID&resultRecordCount=500&returnGeometry=false&f=json
-https://gis.arapahoegov.com/arcgis/rest/services/OpenDataService/FeatureServer/0/query?where=(Addr_NUM%3C%3E%270%27)%20AND%20OBJECTID%3E-1&outFields=PARCEL_ID,City&orderByFields=OBJECTID&resultRecordCount=500&returnGeometry=false&f=json
-https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=OBJECTID%3E100000%20AND%20OBJECTID%3C%3D100500&outFields=PARCEL_ID,DOR_Code,Market_Val&returnGeometry=false&f=json
+https://assessor.boco.solutions/ASR_PublicDataFiles/Values.csv
+https://assessor.boco.solutions/ASR_PublicDataFiles/Account_Parcels.csv
+https://storage.googleapis.com/lc-public/asr/assessor-public-value-detail.csv
+https://storage.googleapis.com/lc-public/asr/assessor-public-account.csv
+https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/Parcels_BldgAreas_20250711/FeatureServer/0
