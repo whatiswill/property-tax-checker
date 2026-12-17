@@ -16,6 +16,75 @@
  "counties": [
   {
    "name": "Adams",
+   "slug": "adams-co",
+   "state": "CO",
+   "cities": [
+    {
+     "name": "Adams County",
+     "file": "adams-county.json",
+     "homes": 24213
+    },
+    {
+     "name": "Arvada",
+     "file": "arvada.json",
+     "homes": 845
+    },
+    {
+     "name": "Aurora",
+     "file": "aurora.json",
+     "homes": 11372
+    },
+    {
+     "name": "Bennett",
+     "file": "bennett.json",
+     "homes": 1395
+    },
+    {
+     "name": "Brighton",
+     "file": "brighton.json",
+     "homes": 11590
+    },
+    {
+     "name": "Commerce City",
+     "file": "commerce-city.json",
+     "homes": 19101
+    },
+    {
+     "name": "Federal Heights",
+     "file": "federal-heights.json",
+     "homes": 972
+    },
+    {
+     "name": "Lochbuie",
+     "file": "lochbuie.json",
+     "homes": 202
+    },
+    {
+     "name": "Northglenn",
+     "file": "northglenn.json",
+     "homes": 8673
+    },
+    {
+     "name": "Thornton",
+     "file": "thornton.json",
+     "homes": 33697
+    },
+    {
+     "name": "Westminster",
+     "file": "westminster.json",
+     "homes": 14916
+    }
+   ],
+   "homes": 126976,
+   "with_size": 1.0,
+   "with_sale": 0.586,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Adams County Assessor"
+  },
+  {
+   "name": "Adams",
    "slug": "adams-oh",
    "state": "OH",
    "cities": [
@@ -9016,6 +9085,95 @@
    "source": "Dixie County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Douglas",
+   "slug": "douglas-co",
+   "state": "CO",
+   "cities": [
+    {
+     "name": "Aurora",
+     "file": "aurora.json",
+     "homes": 1901
+    },
+    {
+     "name": "Castle Pines",
+     "file": "castle-pines.json",
+     "homes": 5099
+    },
+    {
+     "name": "Castle Rock",
+     "file": "castle-rock.json",
+     "homes": 29440
+    },
+    {
+     "name": "Elbert",
+     "file": "elbert.json",
+     "homes": 39
+    },
+    {
+     "name": "Englewood",
+     "file": "englewood.json",
+     "homes": 597
+    },
+    {
+     "name": "Franktown",
+     "file": "franktown.json",
+     "homes": 1809
+    },
+    {
+     "name": "Highlands Ranch",
+     "file": "highlands-ranch.json",
+     "homes": 29925
+    },
+    {
+     "name": "Larkspur",
+     "file": "larkspur.json",
+     "homes": 2387
+    },
+    {
+     "name": "Littleton",
+     "file": "littleton.json",
+     "homes": 10366
+    },
+    {
+     "name": "Lone Tree",
+     "file": "lone-tree.json",
+     "homes": 3676
+    },
+    {
+     "name": "Louviers",
+     "file": "louviers.json",
+     "homes": 109
+    },
+    {
+     "name": "Palmer Lake",
+     "file": "palmer-lake.json",
+     "homes": 7
+    },
+    {
+     "name": "Parker",
+     "file": "parker.json",
+     "homes": 36531
+    },
+    {
+     "name": "Sedalia",
+     "file": "sedalia.json",
+     "homes": 1552
+    },
+    {
+     "name": "Woodland Park",
+     "file": "woodland-park.json",
+     "homes": 182
+    }
+   ],
+   "homes": 123620,
+   "with_size": 1.0,
+   "with_sale": 0.676,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Douglas County Assessor"
+  },
+  {
    "name": "Dukes",
    "slug": "dukes-ma",
    "state": "MA",
@@ -9295,6 +9453,340 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Ector County appraisal district"
+  },
+  {
+   "name": "El Paso",
+   "slug": "el-paso-co",
+   "state": "CO",
+   "cities": [
+    {
+     "name": "Calhan",
+     "file": "calhan.json",
+     "homes": 248
+    },
+    {
+     "name": "Colorado Springs (80903)",
+     "file": "colorado-springs-80903.json",
+     "homes": 3488
+    },
+    {
+     "name": "Colorado Springs (80904)",
+     "file": "colorado-springs-80904.json",
+     "homes": 6152
+    },
+    {
+     "name": "Colorado Springs (80905)",
+     "file": "colorado-springs-80905.json",
+     "homes": 4864
+    },
+    {
+     "name": "Colorado Springs (80906)",
+     "file": "colorado-springs-80906.json",
+     "homes": 7568
+    },
+    {
+     "name": "Colorado Springs (80907)",
+     "file": "colorado-springs-80907.json",
+     "homes": 7413
+    },
+    {
+     "name": "Colorado Springs (80908)",
+     "file": "colorado-springs-80908.json",
+     "homes": 2725
+    },
+    {
+     "name": "Colorado Springs (80909)",
+     "file": "colorado-springs-80909.json",
+     "homes": 9479
+    },
+    {
+     "name": "Colorado Springs (80910)",
+     "file": "colorado-springs-80910.json",
+     "homes": 5560
+    },
+    {
+     "name": "Colorado Springs (80915)",
+     "file": "colorado-springs-80915.json",
+     "homes": 2489
+    },
+    {
+     "name": "Colorado Springs (80916)",
+     "file": "colorado-springs-80916.json",
+     "homes": 6764
+    },
+    {
+     "name": "Colorado Springs (80917)",
+     "file": "colorado-springs-80917.json",
+     "homes": 6822
+    },
+    {
+     "name": "Colorado Springs (80918)",
+     "file": "colorado-springs-80918.json",
+     "homes": 11684
+    },
+    {
+     "name": "Colorado Springs (80919)",
+     "file": "colorado-springs-80919.json",
+     "homes": 7894
+    },
+    {
+     "name": "Colorado Springs (80920)",
+     "file": "colorado-springs-80920.json",
+     "homes": 10427
+    },
+    {
+     "name": "Colorado Springs (80921)",
+     "file": "colorado-springs-80921.json",
+     "homes": 4354
+    },
+    {
+     "name": "Colorado Springs (80922)",
+     "file": "colorado-springs-80922.json",
+     "homes": 6852
+    },
+    {
+     "name": "Colorado Springs (80923)",
+     "file": "colorado-springs-80923.json",
+     "homes": 9295
+    },
+    {
+     "name": "Colorado Springs (80924)",
+     "file": "colorado-springs-80924.json",
+     "homes": 5770
+    },
+    {
+     "name": "Colorado Springs (80925)",
+     "file": "colorado-springs-80925.json",
+     "homes": 9
+    },
+    {
+     "name": "Colorado Springs (80927)",
+     "file": "colorado-springs-80927.json",
+     "homes": 3272
+    },
+    {
+     "name": "Colorado Springs (80938)",
+     "file": "colorado-springs-80938.json",
+     "homes": 758
+    },
+    {
+     "name": "Colorado Springs (80939)",
+     "file": "colorado-springs-80939.json",
+     "homes": 278
+    },
+    {
+     "name": "El Paso County (80106)",
+     "file": "el-paso-county-80106.json",
+     "homes": 5176
+    },
+    {
+     "name": "El Paso County (80132)",
+     "file": "el-paso-county-80132.json",
+     "homes": 5689
+    },
+    {
+     "name": "El Paso County (80133)",
+     "file": "el-paso-county-80133.json",
+     "homes": 24
+    },
+    {
+     "name": "El Paso County (80808)",
+     "file": "el-paso-county-80808.json",
+     "homes": 1653
+    },
+    {
+     "name": "El Paso County (80809)",
+     "file": "el-paso-county-80809.json",
+     "homes": 767
+    },
+    {
+     "name": "El Paso County (80817)",
+     "file": "el-paso-county-80817.json",
+     "homes": 530
+    },
+    {
+     "name": "El Paso County (80829)",
+     "file": "el-paso-county-80829.json",
+     "homes": 245
+    },
+    {
+     "name": "El Paso County (80831)",
+     "file": "el-paso-county-80831.json",
+     "homes": 7689
+    },
+    {
+     "name": "El Paso County (80832)",
+     "file": "el-paso-county-80832.json",
+     "homes": 105
+    },
+    {
+     "name": "El Paso County (80833)",
+     "file": "el-paso-county-80833.json",
+     "homes": 161
+    },
+    {
+     "name": "El Paso County (80835)",
+     "file": "el-paso-county-80835.json",
+     "homes": 8
+    },
+    {
+     "name": "El Paso County (80863)",
+     "file": "el-paso-county-80863.json",
+     "homes": 106
+    },
+    {
+     "name": "El Paso County (80864)",
+     "file": "el-paso-county-80864.json",
+     "homes": 568
+    },
+    {
+     "name": "El Paso County (80904)",
+     "file": "el-paso-county-80904.json",
+     "homes": 38
+    },
+    {
+     "name": "El Paso County (80906)",
+     "file": "el-paso-county-80906.json",
+     "homes": 1870
+    },
+    {
+     "name": "El Paso County (80908)",
+     "file": "el-paso-county-80908.json",
+     "homes": 6066
+    },
+    {
+     "name": "El Paso County (80911)",
+     "file": "el-paso-county-80911.json",
+     "homes": 11339
+    },
+    {
+     "name": "El Paso County (80915)",
+     "file": "el-paso-county-80915.json",
+     "homes": 3083
+    },
+    {
+     "name": "El Paso County (80917)",
+     "file": "el-paso-county-80917.json",
+     "homes": 23
+    },
+    {
+     "name": "El Paso County (80918)",
+     "file": "el-paso-county-80918.json",
+     "homes": 380
+    },
+    {
+     "name": "El Paso County (80919)",
+     "file": "el-paso-county-80919.json",
+     "homes": 294
+    },
+    {
+     "name": "El Paso County (80920)",
+     "file": "el-paso-county-80920.json",
+     "homes": 94
+    },
+    {
+     "name": "El Paso County (80921)",
+     "file": "el-paso-county-80921.json",
+     "homes": 3368
+    },
+    {
+     "name": "El Paso County (80922)",
+     "file": "el-paso-county-80922.json",
+     "homes": 2213
+    },
+    {
+     "name": "El Paso County (80923)",
+     "file": "el-paso-county-80923.json",
+     "homes": 66
+    },
+    {
+     "name": "El Paso County (80924)",
+     "file": "el-paso-county-80924.json",
+     "homes": 13
+    },
+    {
+     "name": "El Paso County (80925)",
+     "file": "el-paso-county-80925.json",
+     "homes": 6450
+    },
+    {
+     "name": "El Paso County (80926)",
+     "file": "el-paso-county-80926.json",
+     "homes": 356
+    },
+    {
+     "name": "El Paso County (80927)",
+     "file": "el-paso-county-80927.json",
+     "homes": 61
+    },
+    {
+     "name": "El Paso County (80928)",
+     "file": "el-paso-county-80928.json",
+     "homes": 449
+    },
+    {
+     "name": "El Paso County (80929)",
+     "file": "el-paso-county-80929.json",
+     "homes": 146
+    },
+    {
+     "name": "El Paso County (80930)",
+     "file": "el-paso-county-80930.json",
+     "homes": 213
+    },
+    {
+     "name": "El Paso County (80938)",
+     "file": "el-paso-county-80938.json",
+     "homes": 7
+    },
+    {
+     "name": "El Paso County (80951)",
+     "file": "el-paso-county-80951.json",
+     "homes": 1290
+    },
+    {
+     "name": "El Paso County (81008)",
+     "file": "el-paso-county-81008.json",
+     "homes": 7
+    },
+    {
+     "name": "Fountain",
+     "file": "fountain.json",
+     "homes": 8170
+    },
+    {
+     "name": "Green Mountain Falls",
+     "file": "green-mountain-falls.json",
+     "homes": 457
+    },
+    {
+     "name": "Manitou Springs",
+     "file": "manitou-springs.json",
+     "homes": 1573
+    },
+    {
+     "name": "Monument",
+     "file": "monument.json",
+     "homes": 3703
+    },
+    {
+     "name": "Palmer Lake",
+     "file": "palmer-lake.json",
+     "homes": 955
+    },
+    {
+     "name": "Ramah",
+     "file": "ramah.json",
+     "homes": 62
+    }
+   ],
+   "homes": 199642,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "El Paso County Assessor data, via the Pikes Peak Area Council of Governments"
   },
   {
    "name": "El Paso",

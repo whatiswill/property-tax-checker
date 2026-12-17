@@ -1,4 +1,31 @@
 {
+ "adams-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.59,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 126976,
+  "pay_year": 2027,
+  "rows": 126996,
+  "source": "Adams County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    126996
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.586,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "adams-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -2106,6 +2133,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "douglas-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.68,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 123620,
+  "pay_year": 2027,
+  "rows": 123653,
+  "source": "Douglas County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    123653
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.676,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "dukes-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -2210,6 +2264,32 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 0.989,
+  "year_basis": "Stated in the county's file."
+ },
+ "el-paso-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 199642,
+  "pay_year": 2026,
+  "rows": 199778,
+  "source": "El Paso County Assessor data, via the Pikes Peak Area Council of Governments",
+  "useclass_top": [
+   [
+    "Residential",
+    199778
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "el-paso-tx": {
