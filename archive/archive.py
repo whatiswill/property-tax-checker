@@ -311,6 +311,23 @@ def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
                     with z.open(info) as s, open(target, "wb") as d:
                         shutil.copyfileobj(s, d, 1 << 20)
                     out.append((info.filename, target))
+                elif (re.search(r"(\.dat|/[^./]+|^[^./]+)$", info.filename, re.I) and info.file_size > 10_000
+                      and not info.is_dir()):
+                    # CAMA tables shipped without an extension (e.g. Clark/Ashtabula "DWELL"): keep if delimited text
+                    target = work / f"{path.stem}-{slug(info.filename)}.csv"
+                    with z.open(info) as s, open(target, "wb") as d:
+                        shutil.copyfileobj(s, d, 1 << 20)
+                    head = target.open("rb").read(4096)
+                    if b"\0" not in head and any(c in head for c in (b",", b"\t", b"|")):
+                        out.append((info.filename, target))
+                    else:
+                        target.unlink(missing_ok=True)
+                elif re.search(r"\.(sqlite|sqlite3|db)$", info.filename, re.I) and info.file_size > 10_000:
+                    raw = work / f"{path.stem}-{slug(info.filename)}.sqlite"
+                    with z.open(info) as s, open(raw, "wb") as d:
+                        shutil.copyfileobj(s, d, 1 << 20)
+                    out += [(f"{info.filename}#{n}", t) for n, t in sqlite_tables(raw, work)]
+                    raw.unlink(missing_ok=True)
                 elif re.search(r"\.(xml|xlsx)$", info.filename, re.I) and info.file_size > 10_000:
                     # county exports (e.g. Ohio "Parcel Dwelling.xml") hold condition, grade and remodel tables
                     raw = work / f"{path.stem}-{slug(info.filename)}{Path(info.filename).suffix.lower()}"
@@ -380,6 +397,52 @@ def xml_to_csv(src: Path, row_tag: str) -> Path | None:
         return dest
     except ET.ParseError:
         return None
+
+
+def sniff_kind(path: Path) -> str:
+    """zip / xlsx / csv / sqlite by suffix, or by the first bytes when the download has no useful name."""
+    suf = path.suffix.lower()
+    if suf in (".zip", ".csv", ".xlsx"):
+        return suf[1:]
+    if suf in (".sqlite", ".sqlite3", ".db"):
+        return "sqlite"
+    try:
+        head = path.open("rb").read(16)
+    except OSError:
+        return ""
+    if head.startswith(b"SQLite format 3"):
+        return "sqlite"
+    if head.startswith(b"PK"):
+        import zipfile
+        try:
+            names = zipfile.ZipFile(path).namelist()
+        except zipfile.BadZipFile:
+            return ""
+        return "xlsx" if "[Content_Types].xml" in names and any(n.startswith("xl/") for n in names) else "zip"
+    return ""
+
+
+def sqlite_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
+    """Each table of a SQLite database as a CSV (e.g. Lorain County's public records database)."""
+    import csv
+    import sqlite3
+    out = []
+    try:
+        con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        names = [r[0] for r in con.execute("select name from sqlite_master where type='table'")]
+        for name in names:
+            dest = work / f"{path.stem}-{slug(name)}.csv"
+            cur = con.execute(f'select * from "{name}"')
+            with open(dest, "w", newline="") as f:
+                w = csv.writer(f)
+                w.writerow([d[0] for d in cur.description])
+                for row in iter(lambda: cur.fetchmany(50_000), []):
+                    w.writerows(row)
+            out.append((name, dest))
+        con.close()
+    except sqlite3.DatabaseError as e:
+        print(f"  {path.name}: not readable as SQLite ({type(e).__name__})")
+    return out
 
 def sheet_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
     """Each sheet of a spreadsheet as a CSV, for conversion (the spreadsheet itself is kept whole too)."""
@@ -1105,8 +1168,10 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
                         "sha256": digest, "new": fresh})
         print(f"  file {Path(urllib.parse.urlparse(url).path).name}: {size / 1e6:.1f} MB"
               f"{'' if fresh else ' (already stored)'}")
-        members = zip_tables(path, work) if path.suffix == ".zip" else (
-            [(path.name, path)] if path.suffix == ".csv" else sheet_tables(path, work) if path.suffix == ".xlsx" else [])
+        kind = sniff_kind(path)
+        members = zip_tables(path, work) if kind == "zip" else (
+            [(path.name, path)] if kind == "csv" else sheet_tables(path, work) if kind == "xlsx"
+            else sqlite_tables(path, work) if kind == "sqlite" else [])
         for member, csv in members:
             nj_layout = None
             if source.startswith("NJ "):

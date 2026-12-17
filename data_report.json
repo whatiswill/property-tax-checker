@@ -1842,14 +1842,14 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 379630,
+  "homes": 379631,
   "pay_year": 2027,
-  "rows": 382320,
+  "rows": 382322,
   "source": "Cuyahoga County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    352461
+    352463
    ],
    [
     "Res condo",
@@ -2422,23 +2422,23 @@
    "SALE_VALUE": 0.64,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 0.94
+   "ZIP": 0.92
   },
-  "homes": 173658,
-  "rows": 173884,
+  "homes": 193780,
+  "rows": 194008,
   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
   "useclass_top": [
    [
     "Res single family",
-    137197
+    153149
    ],
    [
     "Res condo",
-    36687
+    40859
    ]
   ],
-  "with_sale": 0.638,
-  "with_size": 0.983
+  "with_sale": 0.642,
+  "with_size": 0.984
  },
  "fairfax-va": {
   "filled": {
@@ -2705,14 +2705,14 @@
    "YEAR_BUILT": 0.99,
    "ZIP": 0.99
   },
-  "homes": 345753,
+  "homes": 345764,
   "pay_year": 2027,
-  "rows": 346506,
+  "rows": 346517,
   "source": "Franklin County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    299722
+    299733
    ],
    [
     "Res condo",
@@ -7229,7 +7229,7 @@
    "YEAR_BUILT": 0.99,
    "ZIP": 1.0
   },
-  "homes": 21612,
+  "homes": 21384,
   "pay_year": 2027,
   "rows": 21640,
   "source": "Union County Auditor",
@@ -7244,7 +7244,7 @@
    ]
   ],
   "value_year": 2026,
-  "with_sale": 0.607,
+  "with_sale": 0.611,
   "with_size": 0.994,
   "year_basis": "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year 2026 values were set."
  },
