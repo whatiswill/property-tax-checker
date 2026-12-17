@@ -1,16 +1,18 @@
 
-===== https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15%20Appraisal/
- status 200 text/html; charset=UTF-8 1699
-  page: apps.franklincountyauditor.com - /Outside_User_Files/2026/2026-12-15 Appraisal/
-  link: /Outside_User_Files/2026/ | [To Parent Directory]
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Build.xlsx | Build.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Dwelling.xlsx | Dwelling.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Excel.zip | Excel.zip
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Improvement.xlsx | Improvement.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Land.xlsx | Land.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Parcel.xlsx | Parcel.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Permit.xlsx | Permit.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Sales010.xlsx | Sales010.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Sales020-277.xlsx | Sales020-277.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Sales410-610.xlsx | Sales410-610.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Tab-Delimited.zip | Tab-Delimited.zip
+===== https://services1.arcgis.com/Sb0rgSd67ecLKIvl/arcgis/rest/services/BoCoParcels/FeatureServer/0
+ name: BoCoParcels | max rows per page: 2000
+  fields: OBJECTID_12 | OBJECTID | PARCEL_NO | AREA_SF | Shape_Leng | OBJECTID_1 | ACCOUNTNO | PARCELNO | PROP_TYPE | OWN_ROLE | OWN_NAME | MAIL_CAREO | MAIL_ADDR1 | MAIL_ADDR2 | MAIL_CITY | MAIL_STATE | MAIL_ZIP | AREAID | APRDIST | SITE_LN | STREETNO | STREETDIR | STREETNAME | STREETSUF | UNIT_NO | LEGAL_DESC | SUBDIVCODE | SUBNAME | BLOCK | LOT | SECTION | TOWNSHIP | RANGE | CLASSCODE1 | CLASSCODE2 | LND_ACT_VA | BLD_ACT_VA | TOT_ACT_VA | TOT_ASD_VA | GlobalID | AddressAll
+ rows: 33663
+  columns: OBJECTID_12 | OBJECTID | PARCEL_NO | AREA_SF | Shape_Leng | OBJECTID_1 | ACCOUNTNO | PARCELNO | PROP_TYPE | OWN_ROLE | OWN_NAME | MAIL_CAREO | MAIL_ADDR1 | MAIL_ADDR2 | MAIL_CITY | MAIL_STATE | MAIL_ZIP | AREAID | APRDIST | SITE_LN | STREETNO | STREETDIR | STREETNAME | STREETSUF | UNIT_NO | LEGAL_DESC | SUBDIVCODE | SUBNAME | BLOCK | LOT | SECTION | TOWNSHIP | RANGE | CLASSCODE1 | CLASSCODE2 | LND_ACT_VA | BLD_ACT_VA | TOT_ACT_VA | TOT_ASD_VA | GlobalID | AddressAll
+  row: {"OBJECTID_12": 1, "OBJECTID": 1035, "PARCEL_NO": "120526421015", "AREA_SF": 7833, "Shape_Leng": 357.436061989, "OBJECTID_1": 7474, "ACCOUNTNO": "R0148235", "PARCELNO": "120526421015", "PROP_TYPE": "RES", "OWN_ROLE": "(hidden)", "OWN_NAME": "(hidden)", "MAIL_CAREO": "(hidden)", "MAIL_ADDR1": "(hidden)", "MAIL_ADDR2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "AREAID": "000680", "APRDIST": "205", "SITE_LN": 1, "STREETNO": 671, "STREETDIR": " ", "STREETNAME": "(hidden)", "STREETSUF": "CIR", "UNIT_NO": " ", "LEGAL_DESC": "(hidden)", "SUBDIVCODE": "(hidden)", "SUBNAME": "(hidden)", "BLOCK": "2", "LOT": "15", "SECTION": "26", "TOWNSHIP": "(hidden)", "RANGE": "69", "CLASSCODE1": "1212", "CLASSCODE2": "1112", "LND_ACT_VA": 72500, "BLD_ACT_VA": 353500, "TOT_ACT_VA": 426000, "TOT_ASD_VA": 33910, "GlobalID": "1dfd425e-c0cf-42fd-a08d-4152fe8cb136", "AddressAll": null}
+  row: {"OBJECTID_12": 2, "OBJECTID": 1036, "PARCEL_NO": "120526421016", "AREA_SF": 7890, "Shape_Leng": 358.476409686, "OBJECTID_1": 7475, "ACCOUNTNO": "R0148236", "PARCELNO": "120526421016", "PROP_TYPE": "RES", "OWN_ROLE": "(hidden)", "OWN_NAME": "(hidden)", "MAIL_CAREO": "(hidden)", "MAIL_ADDR1": "(hidden)", "MAIL_ADDR2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "AREAID": "000680", "APRDIST": "205", "SITE_LN": 1, "STREETNO": 677, "STREETDIR": " ", "STREETNAME": "(hidden)", "STREETSUF": "CIR", "UNIT_NO": " ", "LEGAL_DESC": "(hidden)", "SUBDIVCODE": "(hidden)", "SUBNAME": "(hidden)", "BLOCK": "2", "LOT": "16", "SECTION": "26", "TOWNSHIP": "(hidden)", "RANGE": "69", "CLASSCODE1": "1212", "CLASSCODE2": "1112", "LND_ACT_VA": 72500, "BLD_ACT_VA": 288500, "TOT_ACT_VA": 361000, "TOT_ASD_VA": 28736, "GlobalID": "60401f08-c2bd-4c59-933b-53db1cf2813a", "AddressAll": null}
+
+===== https://services1.arcgis.com/tfadxs1lcUTXwr5u/arcgis/rest/services/Boulder_County_Parcels/FeatureServer/0
+ name: Boulder_County_Parcels | max rows per page: 2000
+  fields: FID | OBJECTID | PARCEL_NO | PARCEL_NUM | SHAPEarea | SHAPElen | Shape__Area | Shape__Length | Acreage | Zoning
+ rows: 130399
+  columns: FID | OBJECTID | PARCEL_NO | PARCEL_NUM | SHAPEarea | SHAPElen | Shape__Area | Shape__Length | Acreage | Zoning
+  row: {"FID": 1, "OBJECTID": 256322314, "PARCEL_NO": "119711000004", "PARCEL_NUM": " ", "SHAPEarea": 6638053.173149556, "SHAPElen": 15647.67189445048, "Shape__Area": 1059846.09765625, "Shape__Length": 6256.511842119136, "Acreage": null, "Zoning": null}
+  row: {"FID": 2, "OBJECTID": 256323314, "PARCEL_NO": "120527302005", "PARCEL_NUM": " ", "SHAPEarea": 7298.540183973858, "SHAPElen": 348.5675673194926, "Shape__Area": 1163.52734375, "Shape__Length": 139.1201472641408, "Acreage": null, "Zoning": null}
+
+===== https://www.arcgis.com/sharing/rest/search?q=owner%3Abouldercounty%20parcels&num=25&f=json

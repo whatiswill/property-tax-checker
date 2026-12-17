@@ -29,6 +29,10 @@ try {
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* An address box right on the page: it opens the checker with the address already typed (?a=), so a visitor from
+   search starts the check here instead of tapping through and typing again. */
+const checkForm = href => { const q = new URLSearchParams(href.split('?')[1] || ''); let hid = ''; q.forEach((v, k) => { hid += `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`; });
+  return `<form class="lc" action="/" method="get">${hid}<input name="a" type="text" autocomplete="street-address" enterkeyhint="search" autocapitalize="words" placeholder="e.g. 123 Main St" aria-label="Your street address" required><button type="submit">Check my home</button></form><p class="lcnote">Free · no sign-up · about 20 seconds</p>`; };
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 const num = n => Math.round(n).toLocaleString('en-US');
 const oneIn = p => p >= 45 ? 'about half' : p >= 30 ? `about 1 in ${Math.round(100 / p)}` : p >= 3 ? `about 1 in ${Math.round(100 / p)}` : 'very few';
@@ -99,6 +103,7 @@ h2{font-size:22px;margin:0 0 10px}.hero p{margin:0;max-width:600px}
 .stats{display:grid;gap:12px;margin:26px 0 0}@media(min-width:620px){.stats{grid-template-columns:1fr 1fr}}
 .stat{background:#fff;border-radius:12px;padding:16px 18px;color:var(--body)}.stat b{display:block;font:600 32px/1.1 "IBM Plex Mono",ui-monospace,monospace;color:var(--brick)}.stat span{font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;margin-top:22px}.btn:hover{background:var(--teal-d);color:#fff}
+.lc{display:flex;margin:20px 0 0;max-width:560px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.lc input[name=a]{flex:1;min-width:0;border:0;padding:0 14px;font:500 17px Inter,sans-serif;height:54px;color:var(--ink);outline:0}.lc button{border:0;background:var(--teal);color:#fff;font:700 16px Inter,sans-serif;padding:0 16px;cursor:pointer;white-space:nowrap}.lc button:hover{background:var(--teal-d)}.lcnote{font-size:13px;color:#9ba1a9;margin:8px 0 0!important}
 section{padding:30px 0;border-bottom:1px solid var(--line)}section p{margin:0 0 10px}
 .due{background:var(--tint);border-left:4px solid var(--coral);padding:14px 16px;border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace}
@@ -136,11 +141,11 @@ function page(p) {
 <div class="eyebrow">${esc(where)} · public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
 <h1>${share}% of recent ${esc(p.name)} home sales came in $10,000+ below the ${valueWord}</h1>
 <p>That is ${oneIn(share)} homes sold since January 2025. If yours looks high too, you can ask for a review yourself, for free.</p>
+${checkForm(p.check)}
 <div class="stats">
 <div class="stat"><b>${share}%</b><span>of ${num(p.n)} homes whose last recorded sale was since Jan 2025 sold for at least $10,000 less than the ${valueWord} on record</span></div>
 <div class="stat"><b>${num(p.over)} of ${num(p.tested)}</b><span>${esc(p.name)} homes we checked were flagged for a closer look</span></div>
 </div>
-<a class="btn" href="${p.check}">Check your address free</a>
 </div></div>
 <main class="wrap">
 <section><h2>The deadline</h2>${deadline(p)}</section>
@@ -161,7 +166,7 @@ function hub() {
 <div class="hero"><div class="wrap"><div class="eyebrow">Public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
 <h1>Where recent home sales came in below the value on record</h1>
 <p>Share of homes sold since January 2025 for at least $10,000 less than the county value or town assessment. Places where a review can still be requested this season.</p>
-<a class="btn" href="/">Check your address free</a></div></div>
+${checkForm('/')}</div></div>
 <main class="wrap">
 <section><h2>Ohio counties</h2><p>Board of Revision complaints are due March 31, 2027.</p><div class="list">${by('Ohio')}</div></section>
 <section><h2>Massachusetts towns</h2><p>File by the due date on your first actual tax bill, usually February 1, 2027 in these towns. Check the date on your bill.</p><div class="list">${by('Massachusetts')}</div></section>
@@ -172,7 +177,7 @@ function hub() {
 /* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
    town with enough homes, so people searching for their own place find the free check. These pages never mention the
    packet outside the places where it is on sale, and state each state's appeal window only in general terms. ---------- */
-const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington' };
+const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado' };
 const CITY_MIN = 1500;               // a city (all its ZIP parts together) needs this many homes for its own page
 const TOWN_MIN = 300;                // Massachusetts and Connecticut towns: each town is its own assessor
 const RULES = {
@@ -186,6 +191,7 @@ const RULES = {
   NC: "In North Carolina, you can ask the county assessor for an informal review, then appeal to the county Board of Equalization and Review, which usually meets in the first months of the year.",
   VA: "In Virginia, new assessments are mailed early in the year. You can ask the county's assessment office for a review, then appeal to the Board of Equalization by the dates on your notice. Filing is free.",
   WA: "In Washington, value notices go out area by area during the year. You can ask the county Assessor for a review, then appeal to the County Board of Equalization by July 1 or 60 days after the notice's mailing date, whichever is later. Filing is free.",
+  CO: "In Colorado, every county reappraises in odd years and mails notices of value around May 1. You can appeal to the county Assessor from May 1 to June 8, then to the County Board of Equalization by September 15. Filing is free.",
 };
 const baseName = n => String(n).replace(/\s*\([^)]*\)\s*$/, '').trim().replace(/\bMc([a-z])/g, (m, a) => 'Mc' + a.toUpperCase());
 /* What "flagged for a closer look" means, said once under the counts. */
@@ -269,13 +275,13 @@ function gpage(g) {
 <div class="hero"><div class="wrap">
 <div class="eyebrow">${esc(where)} · public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
 <h1>${zip ? `Is your home in ${esc(g.name)} assessed too high?` : `Is your ${esc(g.name)} home assessed too high?`}</h1>
-<p>Type your address and see how your ${valueWord} compares with up to 25 similar homes. Free. No sign-up.</p>
+<p>Type your address and see how your ${valueWord} compares with up to 25 similar homes.</p>
+${checkForm(g.check)}
 <div class="stats">
 <div class="stat"><b>${num(g.over)} of ${num(g.tested)}</b><span>${zip ? 'homes we checked in ' + esc(g.name) : esc(g.name) + ' homes we checked'} were flagged for a closer look</span></div>
 ${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes whose last recorded sale was since Jan 2025 sold for at least $10,000 less than the ${valueWord}</span></div>`
     : `<div class="stat"><b>${g.midPer ? money0(g.midPer) : '–'}</b><span>median ${valueWord} per square foot, across ${num(g.homes)} houses and condos</span></div>`}
 </div>
-<a class="btn" href="${g.check}">Check your address free</a>
 </div></div>
 <main class="wrap">
 <section><h2>What the records show</h2>
@@ -301,7 +307,7 @@ function stateHub(st) {
     `Free check for ${name} homeowners: see how your home's value compares with similar homes nearby. Pick your ${st === 'MA' || st === 'CT' ? 'town' : 'county or city'}.`, `/local/${slug(name)}/`) + `
 <div class="hero"><div class="wrap"><div class="eyebrow">${esc(name)} · public records</div>
 <h1>Is your ${esc(name)} home assessed too high?</h1><p>Pick your place, or check your address right away.</p>
-<a class="btn" href="/?st=${st.toLowerCase()}">Check your address free</a></div></div>
+${checkForm('/?st=' + st.toLowerCase())}</div></div>
 <main class="wrap">
 ${sell.length ? `<section><h2>Recent sales below the value</h2><div class="list">${sell.map(link).join('')}</div></section>` : ''}
 ${counties.length ? `<section><h2>Counties</h2><div class="list">${counties.map(link).join('')}</div></section>` : ''}

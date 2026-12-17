@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Is my home over-assessed? | Fair Assessment Check</title>
-<meta name="description" content="Free check for 20 million homes in Florida, Ohio, Texas, Massachusetts, Connecticut, Minnesota, Illinois, North Carolina, Virginia and Washington: compare your assessed value with up to 25 similar homes, using public records.">
+<meta name="description" content="Free check for 20 million homes in Florida, Ohio, Texas, Massachusetts, Connecticut, Minnesota, Illinois, North Carolina, Virginia, Washington and Colorado: compare your assessed value with up to 25 similar homes, using public records.">
 <link rel="canonical" href="https://fairassessmentcheck.com/">
 <meta name="theme-color" content="#26282c">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta property="og:title" content="Is your home valued too high? | Fair Assessment Check">
-<meta property="og:description" content="Free check for 20 million homes in Florida, Ohio, Texas, Massachusetts, Connecticut, Minnesota, Illinois, North Carolina, Virginia and Washington: compare your assessed value with up to 25 similar homes, using public records.">
+<meta property="og:description" content="Free check for 20 million homes in Florida, Ohio, Texas, Massachusetts, Connecticut, Minnesota, Illinois, North Carolina, Virginia, Washington and Colorado: compare your assessed value with up to 25 similar homes, using public records.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fair Assessment Check","url":"https://fairassessmentcheck.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Free check that compares a home's assessed value with the 25 nearest similar homes, using public records. Not an appraisal and not legal advice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <meta property="og:image" content="https://fairassessmentcheck.com/brand/share.png">
 <meta property="og:type" content="website">
@@ -167,7 +167,7 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
 .sug li b{color:var(--ink);font-weight:600;font-size:16px}
 .sug li span{font-size:13px;color:var(--mute);font-weight:400}
 .sug li[aria-selected=true],.sug li:hover{background:var(--brand-soft)}
-.sug li.info{cursor:default;min-height:0;font-size:13px;color:var(--mute);background:none}.sug li.info .linkbtn{font-size:13px;padding:6px 0 0;display:block}
+.sug li.info{cursor:default;min-height:0;font-size:13px;color:var(--mute);background:none}.sug li.info .linkbtn{font-size:13px;padding:6px 0 0;display:block}.sug li.wait{display:flex;align-items:center;gap:8px}.sug li.wait::before{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #cbd5e1;border-top-color:var(--teal);animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .askfoot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:flex-start;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .linkbtn{background:none;color:var(--brand);font-weight:500;font-size:14px;min-height:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;border-radius:4px}
 .linkbtn:hover{background:none;color:var(--brand-d)}
@@ -577,6 +577,15 @@ footer .f-main{margin:0 0 8px;line-height:1.5}
 footer .f-links{margin:0 0 8px}footer .f-links a,footer .f-more summary{color:#c9ccd1}
 footer .f-more summary{cursor:pointer;display:inline-block;text-decoration:underline;text-underline-offset:3px}
 footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
+
+/* Search first (option 2): the address box comes right under the headline; the sentence under the headline becomes
+   three short ticks under the button. */
+.hero .lede{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font:600 14px/1.3 Inter,sans-serif;color:#d4d6da}
+.chips span{display:inline-flex;align-items:center;gap:6px}.chips svg{color:#4ade80}
+.hero h1{font-size:clamp(34px,9vw,52px)}
+@media(max-width:719px){.hero{padding-bottom:8px!important}.hero h1{font-size:36px!important}.askcard{padding-top:4px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -615,14 +624,15 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 <div class="wrap askwrap">
   <div class="askcard">
     <form class="ask" id="ask" autocomplete="off" novalidate>
-      <label class="f" for="addr">Enter your address
+      <label class="f" for="addr"><span class="sr">Enter your address</span>
         <span class="combo">
-          <input id="addr" type="text" inputmode="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. 123 Main St" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+          <input id="addr" type="text" inputmode="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Your address, like 123 Main St" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
           <ul class="sug" id="sug" role="listbox" aria-label="Matching homes" hidden></ul>
         </span>
       </label>
       <button type="submit" id="go">Check my home</button>
     </form>
+    <p class="chips" id="chips"><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>Free</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>No sign-up</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>About 20 seconds</span></p>
     <div class="err" id="err" role="alert"></div>
     <div class="askfoot">
       <div class="mode live" role="status"><span id="mode">Loading homes…</span></div>
@@ -819,7 +829,7 @@ const ohSteps=(county,site,how,deadline,window)=>`
 /* Illinois (Cook County), Texas and Florida: the free checker only, no packet. Steps checked December 2026 against the
    Cook County Assessor's and Board of Review's appeal pages, the Texas Comptroller's protest guide and the Florida
    Department of Revenue's Value Adjustment Board guide. */
-const NEW_STATES={IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington'};
+const NEW_STATES={IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington',CO:'Colorado'};
 /* Lake County, Illinois: checked December 2026 against the Lake County Board of Review's 2026 information and
    filing-deadline pages (each township's window closes about 30 days after its assessments are published, late
    July to October; online filing, no fee). */
@@ -864,6 +874,13 @@ const waSteps=(county,vy)=>`
       <li><b>Know which value you are checking.</b> The values shown here are ${esc(county)} County's ${vy||2026} values, for ${(vy||2026)+1} taxes, set as of January 1, ${vy||2026}. Those notices went out area by area during ${vy||2026}, so the appeal window on yours may have closed; the next values arrive area by area during ${(vy||2026)+1}.</li>
       <li><b>Ask the Assessor for a quick review.</b> It is free. Bring the similar homes and sales above.</li>
       <li><b>Then appeal to the County Board of Equalization</b> by July 1 or 60 days after the mailing date on your value notice, whichever is later. It is free. After that, you can appeal to the Washington State Board of Tax Appeals.</li>`;
+/* Colorado: every county reappraises in odd years (values as of June 30 of the year before) and mails notices of
+   value about May 1; appeal to the assessor May 1 to June 8, then the County Board of Equalization by September 15. */
+const coSteps=(county,vy)=>`
+      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county==='Denver'?'Denver Assessor':county+' County Assessor')}'s website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>Know which value you are checking.</b> The values shown here are from the 2025 reappraisal, used for ${vy||2026} taxes. Colorado counties reappraise every odd year, so new values come on notices mailed around May 1, 2027.</li>
+      <li><b>Appeal to the Assessor between May 1 and June 8, 2027.</b> It is free. Bring the similar homes and sales above.</li>
+      <li><b>Then appeal to the County Board of Equalization</b> by September 15 if you disagree with the Assessor's decision. It is free.</li>`;
 /* Virginia counties set values as of January 1; some reassess every year, others every two to six years. */
 const vaSteps=(county,vy)=>`
       <li><b>Check your home's record first.</b> Look your home up on ${esc(place(county))}'s real estate assessment website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
@@ -921,6 +938,8 @@ const REMIND={
       teaser:'<b>Many Virginia counties send new values early in the year</b>, with a few weeks to ask for a review; check your county\'s schedule. We can send you one reminder.',btn:'Remind me'},
   WA:{none:true,tag:'Washington homes · new values during 2027',price:false,letters:'Board of Equalization appeal worksheet',head:'Get a reminder when your new value arrives',note:'One email when 2027 value notices go out. No spam.',
       teaser:'<b>Washington value notices go out area by area during the year</b>, with at least 60 days to appeal. We can send you one reminder.',btn:'Remind me'},
+  CO:{none:true,tag:'Colorado homes · new values May 2027',price:false,letters:'Assessor appeal worksheet',head:'Get a reminder when your new value arrives',note:'One email when 2027 notices of value go out. No spam.',
+      teaser:'<b>Colorado mails new values around May 1, 2027</b>, and the appeal window closes June 8. We can send you one reminder.',btn:'Remind me'},
   /* Massachusetts towns where the packet is on sale (FAC.maOpen). */
   MASELL:{tag:'Massachusetts · on sale now',price:true,letters:'Abatement application worksheet and cover letter',head:'Not ready yet? Get one reminder',note:'One email before your bill is due. No spam.',
       teaser:'<b>In Massachusetts, file by the due date on your first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
@@ -947,8 +966,8 @@ function setSteps(countySlug,town,path){
   const st=$('steps');
   const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
   const nw=NEW_STATES[state],cn=c?c.name:'';
-  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):state==='VA'?vaSteps(cn,c&&c.value_year):state==='WA'?waSteps(cn,c&&c.value_year):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
-  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn?place(cn):'this county'}.`:state==='WA'?`Washington's steps, for ${cn||'this'} County.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):state==='VA'?vaSteps(cn,c&&c.value_year):state==='WA'?waSteps(cn,c&&c.value_year):state==='CO'?coSteps(cn,c&&c.value_year):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
+  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn?place(cn):'this county'}.`:state==='WA'?`Washington's steps, for ${cn||'this'} County.`:state==='CO'?`Colorado's steps, for ${cn==='Denver'?'Denver':(cn||'this')+' County'}.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
@@ -968,9 +987,9 @@ async function loadIndexOnce(){
     /* A live-status line with the number of homes covered, not a list of places (Will, Dec 13). */
     const homes=index.counties.reduce((n,c)=>n+(c.homes||0),0),full=index.counties.filter(c=>(c.state||'MN')==='MN'&&!c.partial&&!c.except).map(c=>c.name);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-    $('mode').innerHTML=`<b>${homes.toLocaleString('en-US')} homes</b> covered · updated ${esc(when)}`;
+    $('mode').innerHTML=`<b>${(homes/1e6).toFixed(1)}M homes</b> covered · updated ${esc(when.replace(/, \d{4}$/,''))}`;
     $('otherCounty').insertAdjacentHTML('beforeend','<optgroup label="Minnesota">'+MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join('')
-      +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another Massachusetts town">Another Massachusetts town</option><option value="Another Connecticut town">Another Connecticut town</option><option value="Another Illinois county">Another Illinois county</option><option value="Another Texas county">Another Texas county</option><option value="Another Florida county">Another Florida county</option><option value="Another North Carolina county">Another North Carolina county</option><option value="Another Virginia county">Another Virginia county</option><option value="Another Washington county">Another Washington county</option><option value="Another state">Another state</option></optgroup>');
+      +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another Massachusetts town">Another Massachusetts town</option><option value="Another Connecticut town">Another Connecticut town</option><option value="Another Illinois county">Another Illinois county</option><option value="Another Texas county">Another Texas county</option><option value="Another Florida county">Another Florida county</option><option value="Another North Carolina county">Another North Carolina county</option><option value="Another Virginia county">Another Virginia county</option><option value="Another Washington county">Another Washington county</option><option value="Another Colorado county">Another Colorado county</option><option value="Another state">Another state</option></optgroup>');
   }catch{
     $('mode').textContent='County data did not load.';
     $('err').textContent='We could not load the county data. Please check your connection and refresh the page.';
@@ -979,14 +998,22 @@ async function loadIndexOnce(){
 
 /* Address search: one box. Type a house number and street; matches come from a small per-number file. */
 let matches=[],active=-1,seq=0,picked=null;
-const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
+const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC','VA','WA','CO'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
 const parseQ=v=>{const m=/^\s*(\d+)\s*(.*)$/.exec(v);return m?{num:+m[1],rest:norm(m[2])}:null};
-const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|WA|WASH|WASHINGTON|USA|US|\d{5}(-\d{4})?|\d{4})$/,
-  STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA',WA:'WA',WASH:'WA',WASHINGTON:'WA'};
+const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|WA|WASH|WASHINGTON|CO|COLO|COLORADO|USA|US|\d{5}(-\d{4})?|\d{4})$/,
+  STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA',WA:'WA',WASH:'WA',WASHINGTON:'WA',CO:'CO',COLO:'CO',COLORADO:'CO'};
 /* The state a ZIP belongs to, by its first three digits, for the states covered. */
 const zipState=t=>{if(!/^\d{5}(-\d{4})?$/.test(t))return '';const z=+t.slice(0,3);
-  return z>=550&&z<=567?'MN':z>=430&&z<=459?'OH':(z>=10&&z<=27)||z===55?'MA':z>=60&&z<=69?'CT':z>=600&&z<=629?'IL':(z>=750&&z<=799)||z===733||z===885?'TX':z>=320&&z<=349?'FL':z>=270&&z<=289?'NC':z===201||(z>=220&&z<=246)?'VA':z>=980&&z<=994?'WA':''};
-const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington'};
+  return z>=550&&z<=567?'MN':z>=430&&z<=459?'OH':(z>=10&&z<=27)||z===55?'MA':z>=60&&z<=69?'CT':z>=600&&z<=629?'IL':(z>=750&&z<=799)||z===733||z===885?'TX':z>=320&&z<=349?'FL':z>=270&&z<=289?'NC':z===201||(z>=220&&z<=246)?'VA':z>=980&&z<=994?'WA':z>=800&&z<=816?'CO':''};
+const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington',CO:'Colorado'};
+/* Named when no home matches, so a visitor from a state we don't cover knows at once (not a list on the main screen:
+   Will, Dec 13). */
+const COVERED='Ohio, Massachusetts, Minnesota, Connecticut, Illinois (Cook County), Texas, Florida, North Carolina, Virginia, Washington and Colorado';
+/* Light, private step counts (landed, started typing, no match) next to the check record, to see where visitors stop.
+   Only the step, the landing state and ad codes go; the server adds the rough area. Never what was typed. */
+const stepDone={};
+function step(s){if(stepDone[s])return;stepDone[s]=1;try{const utm={};new URLSearchParams(FAC.utmQuery().slice(1)).forEach((v,k)=>utm[k]=v);
+  fetch('/api/step',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({s,st:landState,utm,ref:(()=>{try{return new URL(document.referrer).hostname}catch{return ''}})()})}).catch(()=>{})}catch{}}
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
@@ -1035,14 +1062,18 @@ async function onType(){
   picked=null;$('err').textContent='';const v=$('addr').value,my=++seq;
   if(!v.trim()){matches=[];showSug('');return}
   if(!parseQ(v)){matches=[];showSug('<li class="info" role="presentation">Start with your house number, like 123 Main St.</li>');return}
-  const found=await findMatches(v);if(my!==seq)return;
+  /* While only the house number is typed, wait: each number has its own file, so loading on every digit of "134"
+     fetched three files on a phone and the matches came seconds late. */
+  if(/^\s*\d+$/.test(v)){matches=[];showSug('<li class="info" role="presentation">Now add the street name.</li>');return}
+  const q=parseQ(v),cold=!bucketCache.has(q.num%buckets),wait=cold&&setTimeout(()=>{if(my===seq)showSug(`<li class="info wait" role="presentation">Finding homes at ${q.num}…</li>`)},150);
+  const found=await findMatches(v);clearTimeout(wait);if(my!==seq)return;
   matches=found||[];active=-1;
   if(matches.length)renderSug();
-  else showSug(`<li class="info" role="presentation">No match yet. Check the house number and street. <button type="button" class="linkbtn" data-other>Not covered? Tell us your county</button></li>`);
+  else{step('nomatch');showSug(`<li class="info" role="presentation">No match yet. Check the house number and street. We cover homes in ${COVERED}. <button type="button" class="linkbtn" data-other>Not covered? Tell us your county</button></li>`)}
 }
 function busy(on){const b=$('go');b.disabled=on;b.textContent=on?'Checking…':'Check my home'}
 function notFound(){
-  $('err').innerHTML='We couldn\'t find that address in our records. Check the house number and street name. If your county is not covered yet, <button type="button" class="linkbtn" id="errOther">tell us your county</button> and we will let you know when it is added.';
+  $('err').innerHTML='We couldn\'t find that address in our records. Check the house number and street name. We cover homes in '+COVERED+'. If your county is not covered yet, <button type="button" class="linkbtn" id="errOther">tell us your county</button> and we will let you know when it is added.';
 }
 async function submit(e){
   e&&e.preventDefault();$('err').textContent='';
@@ -1295,7 +1326,7 @@ $('more').addEventListener('click',()=>{const on=$('comps').classList.toggle('al
 
 /* Search box events */
 let timer=0;
-$('addr').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(onType,120)});
+$('addr').addEventListener('input',()=>{step('type');clearTimeout(timer);timer=setTimeout(onType,120)});
 $('addr').addEventListener('focus',()=>{if(matches.length&&!picked)renderSug()});
 $('addr').addEventListener('keydown',e=>{
   const open=!$('sug').hidden&&matches.length,n=Math.min(matches.length,8);
@@ -1358,23 +1389,26 @@ async function fromHash(){
 const LAND=new URLSearchParams(location.search),landCounty=(LAND.get('c')||'').toLowerCase(),OH_NAMES={'franklin-oh':'Franklin','cuyahoga-oh':'Cuyahoga','summit-oh':'Summit','stark-oh':'Stark','union-oh':'Union'};
 if(OH_NAMES[landCounty]||LAND.get('st')==='oh'){
   const name=OH_NAMES[landCounty];
-  $('eyebrow').textContent=name?`For ${name} County, Ohio homeowners`:'For Ohio homeowners';
+  $('eyebrow').textContent=(name?`${name} County, Ohio`:'Ohio homes')+' · due March 31';
   $('lede').textContent="Compare your auditor value with recent sales nearby. Free. Complaints are due March 31, 2027.";
   setReminder('OHSELL',name?'':`Ohio · on sale in ${FAC.SELL_IN.length} counties`);
   if(name)loadIndex().then(()=>{if(!location.hash)setSteps(landCounty)});
 }
 if(LAND.get('st')==='ma'){
-  $('eyebrow').textContent='For Massachusetts homeowners';
+  $('eyebrow').textContent='Massachusetts homes · most due Feb 1';
   $('lede').textContent='Compare your assessed value with similar homes nearby. Free. File by the due date on your first actual tax bill, usually February 1, 2027.';
   setReminder(FAC.MA_SELLING?'MASELL':'MA',FAC.MA_SELLING?`Massachusetts · on sale in ${FAC.MA_OPEN.length} towns`:'');
 }
 if(LAND.get('st')==='ct'){
-  $('eyebrow').textContent='For Connecticut homeowners';
+  $('eyebrow').textContent='Connecticut homes · due Feb 20';
   $('lede').textContent='Compare your home\'s value with similar homes and recent sales nearby. Free. Appeals are due February 20, 2027.';
   setReminder('CT');
 }
-{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`For ${nm} homeowners`}
-loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()});
+{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',co:'Colorado',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`${nm} homes`}
+loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA',co:'CO'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()}).then(async()=>{
+  step('land');const a=(LAND.get('a')||'').slice(0,120);if(!a||location.hash)return;
+  $('addr').value=a;step('type');await onType();
+  if(matches.length===1&&!matches.conflict)choose(matches[0]);else if(!matches.length&&parseQ(a))notFound();});
 }
 </script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body>
