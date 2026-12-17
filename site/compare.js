@@ -49,7 +49,8 @@ function pick(you,homes,tier,building,lot){
 }
 function compare(you,homes,tier,how){
   /* how (from compareNear) keeps the basis and lot choice the home's own file made while neighbours join. */
-  let building=how?how.building:hasLand(you)&&homes.filter(hasLand).length>=homes.length/2,lot=how?how.lot:lotKnown(you);
+  /* Each refinement needs the field on most homes in the file, so a few filled-in rows don't narrow the pick to themselves. */
+  let building=how?how.building:hasLand(you)&&homes.filter(hasLand).length>=homes.length/2,lot=how?how.lot:lotKnown(you)&&homes.filter(h=>h.acres>0).length>=homes.length*0.8;
   let got=pick(you,homes,tier,building,lot);
   if(!how&&lot&&got.comps.length<5){lot=false;got=pick(you,homes,tier,building,lot)}
   if(!how&&building&&got.comps.length<5){building=false;got=pick(you,homes,tier,building,lot)}
