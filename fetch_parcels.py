@@ -4295,6 +4295,254 @@ def fetch_boulder_co(out: Path) -> int:
 STANDALONE["Boulder CO"] = fetch_boulder_co
 
 
+def plain_rows(url: str):
+    """Rows (lists) of a headerless text file on the web; tab, pipe or comma separated (whichever the first line uses)."""
+    import csv
+    import io
+    import tempfile
+    tmp = tempfile.TemporaryFile()
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800) as r:
+        while chunk := r.read(1 << 20):
+            tmp.write(chunk)
+    tmp.seek(0)
+    t = io.TextIOWrapper(tmp, encoding="latin-1", newline="")
+    first = t.readline()
+    delim = max(("\t", "|", ","), key=first.count)
+    yield [c.strip() for c in next(csv.reader([first], delimiter=delim))]
+    for row in csv.reader(t, delimiter=delim):
+        yield [c.strip() for c in row]
+
+
+def co_row(county, pin, num, street, unit, city, zipcode, kind, value, size, year, sale, pt, value_year):
+    if unit and unit.upper() not in street:
+        street += f" UNIT {unit.upper()}"
+    sold = bool(sale) and 0.5 * value <= sale[1] <= 2 * value
+    return {"COUNTY_PIN": pin, "ANUMBER": num, "ST_NAME": street, "CTU_NAME": city, "ZIP": (zipcode or "")[:5],
+            "CO_NAME": county, "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": year or None,
+            "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": sale[0] if sold else None,
+            "SALE_VALUE": sale[1] if sold else None, "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": value_year}
+
+
+def one_account_sales(items) -> dict:
+    """Newest sale per account from (account, receipt, date, price) rows, leaving out deeds that cover more than one
+    account (bulk sales) and prices under $10,000."""
+    from collections import defaultdict
+    by_rec = defaultdict(set)
+    items = list(items)
+    for a, rec, d, p in items:
+        if rec:
+            by_rec[rec].add(a)
+    best = {}
+    for a, rec, d, p in items:
+        if p >= 10000 and d and (not rec or len(by_rec[rec]) == 1) and d > best.get(a, ("", 0))[0]:
+            best[a] = (d, p)
+    return best
+
+
+# Douglas County (Castle Rock, Highlands Ranch, Parker): the Assessor's data download text files (apps.douglasco.gov/
+# realware/datadownloads, headerless, columns in the order the download page lists): Property_Location (site address),
+# Property_Values (actual value pieces per account, summed), Property_Improvements (built-as, square feet, year),
+# Property_Sales (date, price, deed type; grantor/grantee columns are never read). Map points from the county's parcel
+# layer (Parcels_A_view, LATITUDE/LONGITUDE by account). No sale qualification code: one-account deeds between half
+# and twice the value only.
+DOUGLAS_CO = "https://apps.douglasco.gov/realware/datadownloads/Property_"
+DOUGLAS_CO_PARCELS = "https://services.arcgis.com/seTexOicoRXDvRsJ/arcgis/rest/services/Parcels_A_view/FeatureServer/0"
+
+
+def fetch_douglas_co(out: Path) -> int:
+    from collections import Counter
+    loc = {}
+    for r in plain_rows(DOUGLAS_CO + "Location.txt"):
+        if len(r) > 9 and r[0].startswith("R"):
+            loc[r[0]] = r
+    imp, n, types, built = {}, Counter(), Counter(), Counter()
+    for r in plain_rows(DOUGLAS_CO + "Improvements.txt"):
+        if len(r) < 27 or r[0] not in loc:
+            continue
+        types[r[7]] += 1
+        if "RESID" not in r[7].upper() and "CONDO" not in r[7].upper():
+            continue
+        built[r[5]] += 1
+        n[r[0]] += 1
+        imp[r[0]] = r
+    value = Counter()
+    for r in plain_rows(DOUGLAS_CO + "Values.txt"):
+        if len(r) > 1 and r[0] in imp:
+            value[r[0]] += dollars(r[1])
+    sales = one_account_sales((r[0], r[8] if len(r) > 8 else "", r[1][:10], dollars(r[2]))
+                              for r in plain_rows(DOUGLAS_CO + "Sales.txt") if len(r) > 3 and r[0] in imp)
+    where = {}
+    for r in table_rows(DOUGLAS_CO_PARCELS, ["ACCOUNT_NO", "LATITUDE", "LONGITUDE"], where="ACCOUNT_NO LIKE 'R%'", page=2000):
+        if r.get("LATITUDE") and r.get("LONGITUDE"):
+            where[str(r["ACCOUNT_NO"]).strip()] = (float(r["LONGITUDE"]), float(r["LATITUDE"]))
+    print(f"  Douglas CO: {len(loc)} R accounts, {len(imp)} with a house, {len(where)} points; "
+          f"types {types.most_common(10)}; built as {built.most_common(25)}")
+    rows = []
+    for a, i in imp.items():
+        l, v, pt = loc[a], value[a], where.get(a)
+        b = i[5].upper()
+        kind = "condo" if "CONDO" in b or "TOWN" in b or "ROW" in b or "CONDO" in i[7].upper() else "single family"
+        if "MOBILE" in b or "MOBILE" in i[7].upper():
+            continue
+        size, num = dollars(i[18]), l[3]
+        street = " ".join(x for x in (l[4], l[5], l[6]) if x).upper()
+        if n[a] != 1 or not pt or v <= 0 or size < 300 or not num.isdigit() or not street:
+            continue
+        rows.append(co_row("Douglas", l[2] or a, num, street, l[7], l[9].title(), l[8], kind, v, size,
+                           dollars(i[26]), sales.get(a), pt, 2026))
+    print(f"  Douglas CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Douglas")))
+
+
+STANDALONE["Douglas CO"] = fetch_douglas_co
+
+
+# Adams County (Thornton, Westminster, Brighton, Commerce City): the county's open data layers (services3.arcgis.com/
+# 4PNQOtAivErR7nbT): Property_Values (account type, actual total value), Property_Improvements (built-as, property
+# type, square feet, year built), Property_Sales (receipt, deed type, date, price; grantor/grantee never requested) and
+# Parcels (site address, city, ZIP, shape). Owner columns are never requested. No sale qualification code: one-account
+# deeds between half and twice the value only.
+ADAMS_CO = "https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/"
+
+
+def fetch_adams_co(out: Path) -> int:
+    from collections import Counter
+    vals = {}
+    for r in table_rows(ADAMS_CO + "Property_Values/FeatureServer/0", ["ACCOUNTNO", "PARCELNB", "ACCTTYPE", "ACTTOTALVAL"],
+                        where="ACCTTYPE = 'Residential'"):
+        vals[r["ACCOUNTNO"]] = (str(r.get("PARCELNB") or ""), dollars(r.get("ACTTOTALVAL")))
+    imp, n, built = {}, Counter(), Counter()
+    for r in table_rows(ADAMS_CO + "Property_Improvements/FeatureServer/0",
+                        ["accountno", "bltasdesc", "proptype", "yrblt", "sf"], where="proptype = 'Residential'"):
+        a = r.get("accountno")
+        if a in vals:
+            built[str(r.get("bltasdesc"))] += 1
+            n[a] += 1
+            imp[a] = r
+    sales = one_account_sales((r.get("accountno"), str(r.get("recptno") or ""), (epoch_date(r.get("saledt")) or ""),
+                               dollars(r.get("salep")))
+                              for r in table_rows(ADAMS_CO + "Property_Sales/FeatureServer/0",
+                                                  ["accountno", "recptno", "saledt", "salep"], where="salep >= 10000")
+                              if r.get("accountno") in imp)
+    parcel = {}
+    for r in table_rows(ADAMS_CO + "Parcels/FeatureServer/0", ["PARCELNB", "STREETNO", "STREETDIR", "STREETNAME",
+                                                             "STREETSUF", "STREETPOSTDIR", "STREETALP", "LOCCITY", "LOCZIP"],
+                        page=1000, geom=True):
+        if r.get("_pt"):
+            parcel[str(r.get("PARCELNB") or "")] = r
+    print(f"  Adams CO: {len(vals)} residential accounts, {len(imp)} with a house, {len(parcel)} parcels; "
+          f"built as {built.most_common(25)}")
+    rows = []
+    for a, i in imp.items():
+        pin, v = vals[a]
+        p = parcel.get(pin)
+        b = str(i.get("bltasdesc") or "").upper()
+        if n[a] != 1 or not p or v <= 0 or "MOBILE" in b or "MANUF" in b:
+            continue
+        kind = "condo" if "CONDO" in b or "TOWN" in b or "ROW" in b else "single family"
+        num = str(p.get("STREETNO") or "").strip()
+        street = " ".join(str(p.get(k) or "").strip() for k in ("STREETDIR", "STREETNAME", "STREETSUF", "STREETPOSTDIR")).upper()
+        street = " ".join(street.split())
+        size = dollars(i.get("sf"))
+        if not num.isdigit() or not street or size < 300:
+            continue
+        city = str(p.get("LOCCITY") or "").strip().title() or "Adams County"
+        rows.append(co_row("Adams", pin, num, street, str(p.get("STREETALP") or "").strip(), city,
+                           str(p.get("LOCZIP") or "").strip(), kind, v, size, dollars(i.get("yrblt")), sales.get(a),
+                           p["_pt"], 2026))
+    missing = [r for r in rows if not r["ZIP"]]
+    for r, z in zip(missing, zips_at([(r["LON"], r["LAT"]) for r in missing])):
+        r["ZIP"] = z
+    print(f"  Adams CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale, {len(missing)} ZIPs from map")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Adams")))
+
+
+STANDALONE["Adams CO"] = fetch_adams_co
+
+
+# Weld County (Greeley, Windsor, Evans): the Assessor's "All Data (CSV)" zip: AcctCurrentInvntry (account type, number
+# of buildings, built-as, residential square feet, year built, site address, tax year), Ownership (land and
+# improvement actual values only; name and mailing columns are never read), Sales (receipt, date, price, deed type;
+# grantor/grantee never read). Map points from the county parcel layer by parcel number. No sale qualification code:
+# one-account deeds between half and twice the value only.
+WELD_CO = "https://www.weld.gov/Government/Departments/Assessor/Data-Download/All-Data-CSV"
+WELD_CO_PARCELS = ""
+
+
+def fetch_weld_co(out: Path) -> int:
+    from collections import Counter
+    z = open_zip(WELD_CO)
+    inv, built = {}, Counter()
+    for r in zip_csv(z, "AcctCurrentInvntry.csv", ["ACCOUNTNO", "PARCELNB", "ACCTTYPE", "BLDGS", "PROPTYPE", "BLTASID",
+                                                   "YRBLT", "RESIDENTIALSF", "STREETNO", "STREETALP", "STREETDIR",
+                                                   "STREETSUF", "STREETNAME", "LOCZIP", "LOCCITY", "TAXYEAR"]):
+        if r["ACCOUNTNO"].startswith("R") and r["ACCTTYPE"] == "Residential":
+            built[(r["PROPTYPE"], r["BLTASID"])] += 1
+            inv[r["ACCOUNTNO"]] = r
+    value = {}
+    for r in zip_csv(z, "Ownership.csv", ["ACCOUNTNO", "LANDACT", "IMPACT"]):
+        if r["ACCOUNTNO"] in inv and r["ACCOUNTNO"] not in value:
+            value[r["ACCOUNTNO"]] = dollars(r["LANDACT"]) + dollars(r["IMPACT"])
+    sales = one_account_sales((r["ACCOUNTNO"], r["RECPTNO"], r["SALEDT"][:10], dollars(r["SALEP"]))
+                              for r in zip_csv(z, "Sales.csv", ["ACCOUNTNO", "RECPTNO", "SALEP", "SALEDT", "IMPVAC"])
+                              if r["ACCOUNTNO"] in inv and r["IMPVAC"] != "Vacant")
+    where = {}
+    for r in table_rows(WELD_CO_PARCELS, ["PARCEL"], page=1000, geom=True):
+        if r.get("_pt"):
+            where[str(r.get("PARCEL") or "").strip()] = r["_pt"]
+    print(f"  Weld CO: {len(inv)} residential accounts, {len(where)} points; built as {built.most_common(30)}")
+    rows = []
+    for a, r in inv.items():
+        b, p = r["BLTASID"].upper(), r["PROPTYPE"].upper()
+        if "MOBILE" in b or "MNFCTRD" in b or "MANUF" in p or dollars(r["BLDGS"]) != 1:
+            continue
+        kind = "condo" if "CONDO" in p or "CONDO" in b or "TOWN" in b or "ROW" in b else "single family"
+        v, size, pt, num = value.get(a, 0), dollars(r["RESIDENTIALSF"]), where.get(r["PARCELNB"]), r["STREETNO"]
+        street = " ".join(x for x in (r["STREETDIR"], r["STREETNAME"], r["STREETSUF"]) if x).upper()
+        if not pt or v <= 0 or size < 300 or not num.isdigit() or not street:
+            continue
+        city = r["LOCCITY"].title()
+        rows.append(co_row("Weld", r["PARCELNB"] or a, num, street, r["STREETALP"], "Weld County" if city in ("Weld", "") else city,
+                           r["LOCZIP"], kind, v, size, dollars(r["YRBLT"]), sales.get(a), pt, dollars(r["TAXYEAR"]) or 2026))
+    missing = [r for r in rows if not r["ZIP"]]
+    for r, zc in zip(missing, zips_at([(r["LON"], r["LAT"]) for r in missing])):
+        r["ZIP"] = zc
+    print(f"  Weld CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale, {len(missing)} ZIPs from map")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Weld")))
+
+
+STANDALONE["Weld CO"] = fetch_weld_co
+
+
+# El Paso County (Colorado Springs): the Pikes Peak Area Council of Governments' 2025 parcel layer (PPACG_Parcels,
+# built from the Assessor's parcel data): land use, building square feet, year built, property value (2025
+# reappraisal), site address, city, ZIP. The Assessor's own files refuse automated downloads. No sales.
+ELPASO_CO = "https://services1.arcgis.com/0plDVQODvYjBRQXP/arcgis/rest/services/PPACG_Parcels/FeatureServer/0"
+
+
+def fetch_elpaso_co(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(ELPASO_CO, ["Parcel_ID", "LU_Dscrptn", "NumHU", "BldSqFt", "BldConstYr", "PropValue", "StAddress",
+                                    "City", "ZIP", "In_County"],
+                        where="LU_Dscrptn IN ('10 Single Family Housing', '12 Single Family w/ADU') AND In_County = 'El Paso County'",
+                        page=2000, geom=True):
+        pin = str(r.get("Parcel_ID") or "")
+        value, size = dollars(r.get("PropValue")), dollars(r.get("BldSqFt"))
+        m = re.match(r"(\d+)\s+(.+)", " ".join(str(r.get("StAddress") or "").upper().split()))
+        if not m or not r.get("_pt") or value <= 0 or size < 300 or pin in seen:
+            continue
+        seen.add(pin)
+        city = str(r.get("City") or "").strip()
+        city = "El Paso County" if city in ("", "Unincorporated") else city
+        rows.append(co_row("El Paso", pin, m.group(1), m.group(2), "", city, str(r.get("ZIP") or ""), "single family",
+                           value, size, dollars(r.get("BldConstYr")), None, r["_pt"], 2025))
+    print(f"  El Paso CO: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "El Paso")))
+
+
+STANDALONE["El Paso CO"] = fetch_elpaso_co
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are

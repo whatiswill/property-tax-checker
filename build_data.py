@@ -497,6 +497,8 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "WA":
         return f"{name} County Assessor"
     if state == "CO":
+        if name == "El Paso":
+            return "El Paso County Assessor data, via the Pikes Peak Area Council of Governments"
         return "City and County of Denver Assessor's Office" if name == "Denver" else f"{name} County Assessor"
     if state == "VA":
         if name.endswith(" City") and name not in ("James City", "Charles City"):
