@@ -1,18 +1,128 @@
 
-===== https://services1.arcgis.com/Sb0rgSd67ecLKIvl/arcgis/rest/services/BoCoParcels/FeatureServer/0
- name: BoCoParcels | max rows per page: 2000
-  fields: OBJECTID_12 | OBJECTID | PARCEL_NO | AREA_SF | Shape_Leng | OBJECTID_1 | ACCOUNTNO | PARCELNO | PROP_TYPE | OWN_ROLE | OWN_NAME | MAIL_CAREO | MAIL_ADDR1 | MAIL_ADDR2 | MAIL_CITY | MAIL_STATE | MAIL_ZIP | AREAID | APRDIST | SITE_LN | STREETNO | STREETDIR | STREETNAME | STREETSUF | UNIT_NO | LEGAL_DESC | SUBDIVCODE | SUBNAME | BLOCK | LOT | SECTION | TOWNSHIP | RANGE | CLASSCODE1 | CLASSCODE2 | LND_ACT_VA | BLD_ACT_VA | TOT_ACT_VA | TOT_ASD_VA | GlobalID | AddressAll
- rows: 33663
-  columns: OBJECTID_12 | OBJECTID | PARCEL_NO | AREA_SF | Shape_Leng | OBJECTID_1 | ACCOUNTNO | PARCELNO | PROP_TYPE | OWN_ROLE | OWN_NAME | MAIL_CAREO | MAIL_ADDR1 | MAIL_ADDR2 | MAIL_CITY | MAIL_STATE | MAIL_ZIP | AREAID | APRDIST | SITE_LN | STREETNO | STREETDIR | STREETNAME | STREETSUF | UNIT_NO | LEGAL_DESC | SUBDIVCODE | SUBNAME | BLOCK | LOT | SECTION | TOWNSHIP | RANGE | CLASSCODE1 | CLASSCODE2 | LND_ACT_VA | BLD_ACT_VA | TOT_ACT_VA | TOT_ASD_VA | GlobalID | AddressAll
-  row: {"OBJECTID_12": 1, "OBJECTID": 1035, "PARCEL_NO": "120526421015", "AREA_SF": 7833, "Shape_Leng": 357.436061989, "OBJECTID_1": 7474, "ACCOUNTNO": "R0148235", "PARCELNO": "120526421015", "PROP_TYPE": "RES", "OWN_ROLE": "(hidden)", "OWN_NAME": "(hidden)", "MAIL_CAREO": "(hidden)", "MAIL_ADDR1": "(hidden)", "MAIL_ADDR2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "AREAID": "000680", "APRDIST": "205", "SITE_LN": 1, "STREETNO": 671, "STREETDIR": " ", "STREETNAME": "(hidden)", "STREETSUF": "CIR", "UNIT_NO": " ", "LEGAL_DESC": "(hidden)", "SUBDIVCODE": "(hidden)", "SUBNAME": "(hidden)", "BLOCK": "2", "LOT": "15", "SECTION": "26", "TOWNSHIP": "(hidden)", "RANGE": "69", "CLASSCODE1": "1212", "CLASSCODE2": "1112", "LND_ACT_VA": 72500, "BLD_ACT_VA": 353500, "TOT_ACT_VA": 426000, "TOT_ASD_VA": 33910, "GlobalID": "1dfd425e-c0cf-42fd-a08d-4152fe8cb136", "AddressAll": null}
-  row: {"OBJECTID_12": 2, "OBJECTID": 1036, "PARCEL_NO": "120526421016", "AREA_SF": 7890, "Shape_Leng": 358.476409686, "OBJECTID_1": 7475, "ACCOUNTNO": "R0148236", "PARCELNO": "120526421016", "PROP_TYPE": "RES", "OWN_ROLE": "(hidden)", "OWN_NAME": "(hidden)", "MAIL_CAREO": "(hidden)", "MAIL_ADDR1": "(hidden)", "MAIL_ADDR2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "AREAID": "000680", "APRDIST": "205", "SITE_LN": 1, "STREETNO": 677, "STREETDIR": " ", "STREETNAME": "(hidden)", "STREETSUF": "CIR", "UNIT_NO": " ", "LEGAL_DESC": "(hidden)", "SUBDIVCODE": "(hidden)", "SUBNAME": "(hidden)", "BLOCK": "2", "LOT": "16", "SECTION": "26", "TOWNSHIP": "(hidden)", "RANGE": "69", "CLASSCODE1": "1212", "CLASSCODE2": "1112", "LND_ACT_VA": 72500, "BLD_ACT_VA": 288500, "TOT_ACT_VA": 361000, "TOT_ASD_VA": 28736, "GlobalID": "60401f08-c2bd-4c59-933b-53db1cf2813a", "AddressAll": null}
+===== https://epc-assets.elpasoco.com/wp-content/uploads/sites/4/Data/EPC-Parcel-Data-20261208.zip
+ FAILED <HTTPError 403: 'Forbidden'>
 
-===== https://services1.arcgis.com/tfadxs1lcUTXwr5u/arcgis/rest/services/Boulder_County_Parcels/FeatureServer/0
- name: Boulder_County_Parcels | max rows per page: 2000
-  fields: FID | OBJECTID | PARCEL_NO | PARCEL_NUM | SHAPEarea | SHAPElen | Shape__Area | Shape__Length | Acreage | Zoning
- rows: 130399
-  columns: FID | OBJECTID | PARCEL_NO | PARCEL_NUM | SHAPEarea | SHAPElen | Shape__Area | Shape__Length | Acreage | Zoning
-  row: {"FID": 1, "OBJECTID": 256322314, "PARCEL_NO": "119711000004", "PARCEL_NUM": " ", "SHAPEarea": 6638053.173149556, "SHAPElen": 15647.67189445048, "Shape__Area": 1059846.09765625, "Shape__Length": 6256.511842119136, "Acreage": null, "Zoning": null}
-  row: {"FID": 2, "OBJECTID": 256323314, "PARCEL_NO": "120527302005", "PARCEL_NUM": " ", "SHAPEarea": 7298.540183973858, "SHAPElen": 348.5675673194926, "Shape__Area": 1163.52734375, "Shape__Length": 139.1201472641408, "Acreage": null, "Zoning": null}
+===== https://apps.douglasco.gov/realware/datadownloads/Property_Location.txt
+ status 200 text/plain 34727402
+  columns: C0193439 | State Assessed | ER083 |  |  |  |  |  | 0 |  |  | 0 | 0 | 0 | 0 |  | N |  | 9999 |  | 
+  row: {"C0193439": "C0214025", "State Assessed": "State Assessed", "ER083": "EL077", "": "", "0": "0", "N": "N", "9999": "9999"}
+  row: {"C0193439": "C0214228", "State Assessed": "State Assessed", "ER083": "TL369", "": "", "0": "0", "N": "N", "9999": "9999"}
+  row: {"C0193439": "C0214252", "State Assessed": "State Assessed", "ER083": "TL393", "": "", "0": "0", "N": "N", "9999": "9999"}
+  more rows: 172825
 
-===== https://www.arcgis.com/sharing/rest/search?q=owner%3Abouldercounty%20parcels&num=25&f=json
+===== https://apps.douglasco.gov/realware/datadownloads/Property_Values.txt
+ status 200 text/plain 29730019
+  columns: C0193439 | 207600.00 | 54000.00 | 8251 | RURAL ELECTRIC COMPANIES - REAL | N | State | I | State Assessed
+  row: {"C0193439": "C0193439", "207600.00": "4451200.00", "54000.00": "1157300.00", "8251": "8451", "RURAL ELECTRIC COMPANIES - REAL": "RURAL ELECTRIC COMPANIES - PERS", "N": "N", "State": "State", "I": "P", "State Assessed": "State Assessed"}
+  row: {"C0193439": "C0214025", "207600.00": "8035100.00", "54000.00": "2089100.00", "8251": "8250", "RURAL ELECTRIC COMPANIES - REAL": "ELECTRIC COMPANIES - REAL", "N": "N", "State": "State", "I": "I", "State Assessed": "State Assessed"}
+  row: {"C0193439": "C0214025", "207600.00": "153378000.00", "54000.00": "39878300.00", "8251": "8450", "RURAL ELECTRIC COMPANIES - REAL": "ELECTRIC COMPANIES - PERS", "N": "N", "State": "State", "I": "P", "State Assessed": "State Assessed"}
+  more rows: 305995
+
+===== https://apps.douglasco.gov/realware/datadownloads/Property_Improvements.txt
+ status 200 text/plain 45364271
+  columns: M0211043 | 1.00 | Mobile Home | 110 | 15 | Double Wide | Average | Mobile Home | 1205 | 100.0000 |  | 0 | 0 | N | 840 | 0 | 0 | Gable | 1205 | Hardboard Sheet | Drywall | 1 | Shingle Comp | Allowance | 2.00 | 2.00 | 1999 | 0 | 52 | 24 | 8 | 1 | 0 | Average | Cool Air in Heat Ducts |  |  |  | 
+  row: {"M0211043": "M0211051", "1.00": "1.00", "Mobile Home": "Mobile Home", "110": "110", "15": "14", "Double Wide": "Single Wide", "Average": "Average", "1205": "896", "100.0000": "100.0000", "": "", "0": "0", "N": "N", "840": "0", "Gable": "Gable", "Hardboard Sheet": "Metal Siding", "Drywall": "Paneling", "1": "1", "Shingle Comp": "Metal Ribbed", "Allowance": "Allowance", "2.00": "1.00", "1999": "1973", "52": "64", "24": "14", "8": "8", "Cool Air in Heat Ducts": "Forced Air"}
+  row: {"M0211043": "M0211078", "1.00": "1.00", "Mobile Home": "Mobile Home", "110": "110", "15": "15", "Double Wide": "Double Wide", "Average": "Average", "1205": "1440", "100.0000": "100.0000", "": "", "0": "0", "N": "N", "840": "0", "Gable": "Gable", "Hardboard Sheet": "Lap Siding", "Drywall": "Paneling", "1": "1", "Shingle Comp": "Shingle Comp", "Allowance": "Allowance", "2.00": "1.00", "1999": "1973", "52": "60", "24": "24", "8": "8", "Cool Air in Heat Ducts": "Forced Air"}
+  row: {"M0211043": "M0211086", "1.00": "1.00", "Mobile Home": "Mobile Home", "110": "110", "15": "14", "Double Wide": "Single Wide", "Average": "Average", "1205": "924", "100.0000": "100.0000", "": "", "0": "0", "N": "N", "840": "200", "Gable": "Gable", "Hardboard Sheet": "Metal Siding", "Drywall": "Paneling", "1": "1", "Shingle Comp": "Metal Ribbed", "Allowance": "Allowance", "2.00": "1.00", "1999": "1973", "52": "66", "24": "14", "8": "8", "Cool Air in Heat Ducts": "Forced Air"}
+  more rows: 151458
+
+===== https://apps.douglasco.gov/realware/datadownloads/Property_Sales.txt
+ status 200 text/plain 98047324
+  columns: M0211043 | 2012-08-10 00:00:00 | 55000.00 | Manufactured Home | RUBY L ANDERSON | BRUCE E MILLER & NANCY J MILLER |  |  | 2013033317
+  row: {"M0211043": "M0211078", "2012-08-10 00:00:00": "2014-07-15 00:00:00", "55000.00": "45000.00", "Manufactured Home": "Manufactured Home", "RUBY L ANDERSON": "ROBERT L MOUNT & VIRGINIA M MOUNT", "BRUCE E MILLER & NANCY J MILLER": "GREGORY CRUM & SHEILA CRUM", "": "", "2013033317": "2014043178"}
+  row: {"M0211043": "M0211086", "2012-08-10 00:00:00": "2012-11-08 00:00:00", "55000.00": "22000.00", "Manufactured Home": "Manufactured Home", "RUBY L ANDERSON": "ROBERT GOETSCHEL & BILLIE GOETSCHEL", "BRUCE E MILLER & NANCY J MILLER": "JUDY SMITH", "": "", "2013033317": "2012085946"}
+  row: {"M0211043": "M0211086", "2012-08-10 00:00:00": "2014-11-10 00:00:00", "55000.00": "30000.00", "Manufactured Home": "Manufactured Home", "RUBY L ANDERSON": "JUDY SMITH", "BRUCE E MILLER & NANCY J MILLER": "CAROLYN LEE COOKE", "": "", "2013033317": "2014068250"}
+  more rows: 685739
+
+===== https://www.arcgis.com/sharing/rest/content/items/0a9ccf1772cc43909fcdd1887c0fee8c?f=json
+ status 200 application/json;charset=utf-8 None
+  item: Parcels | Feature Service | https://services.arcgis.com/seTexOicoRXDvRsJ/arcgis/rest/services/Parcels_A_view/FeatureServer | modified 1797440907000
+  about:   Update Frequency: &nbsp;Daily   Department: &nbsp;Assessors   Layer Purpose:  This layer shows the Tax Parcels in Douglas County   This is the view =&nbsp;   Parcels (ParcelsEnhanced) View.&nbsp;  
+
+===== https://www.arcgis.com/sharing/rest/search?q=El%20Paso%20County%20Colorado%20parcels&num=20&f=json
+  Parcels | Feature Service | https://gisservices.elpasoco.com/arcgis2/rest/services/HubPublic/Parcels/MapServer | BaileyG
+  Housing and Communities Framework | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Housing_and_Communities_Framework/FeatureServer | evanokeefe_elpasoco
+  El Paso County Parcel Data | Feature Service | https://services1.arcgis.com/82YxYqy3f0s2D9c4/arcgis/rest/services/El_Paso_County_Parcel_Data/FeatureServer | deleted_uccs
+  Commercial Development Areas | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Commercial_Development_Areas/FeatureServer | evanokeefe_elpasoco
+  Public Housing Locations | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Public_Housing_Locations/FeatureServer | carlosbarrera_elpasoco
+  HomelessCampJurisdictions | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/HomelessCampJurisdictions/FeatureServer | carlosbarrera_elpasoco
+  HLA Areas of Change | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/HLA_AreasOfChange/FeatureServer | evanokeefe_elpasoco
+  CityLandUse2022 | Feature Service | https://services6.arcgis.com/FyuuHO4sqcgu4Cm1/arcgis/rest/services/CityLandUse2022/FeatureServer | zlikins_migcom
+  Fishers_Canyon | Feature Service | https://services1.arcgis.com/V0JDguEsaeBdf94U/arcgis/rest/services/Fishers_Canyon/FeatureServer | Bootsy.Jones@coloradosprings.gov_coloradosprings
+  Priority Development Areas | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Priority_Development_Areas/FeatureServer | evanokeefe_elpasoco
+  Planning Project Points | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/PlanningProjectPoints2020Pilot/FeatureServer | evanokeefe_elpasoco
+  [19-412] Parcels | Feature Service | https://services5.arcgis.com/74bZbbuf05Ctvbzv/arcgis/rest/services/Parcels_WFL1/FeatureServer | TStevens_hla
+  Planning and Community Development | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Planning_and_Community_Development/FeatureServer | evanokeefe_elpasoco
+  CDOTROW | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/CDOTROW/FeatureServer | carlosbarrera_elpasoco
+  Public Buildings and Parks | Feature Service | https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Public_Buildings_and_Parks/FeatureServer | evanokeefe_elpasoco
+  PPACG Parcels (2025) | Feature Service | https://services1.arcgis.com/0plDVQODvYjBRQXP/arcgis/rest/services/PPACG_Parcels/FeatureServer | PPACG_GIS_Admin
+  Low Density Residential and Underutilized Parcels_WFL1 | Feature Service | https://services7.arcgis.com/d3QSvC6DzUv2YGaf/arcgis/rest/services/Low_Density_Residential_and_Underutilized_Parcels_WFL1/FeatureServer | bliuben23
+  Parcel Boundary | Feature Service | https://services6.arcgis.com/JvLU4FaQtqrjGWfU/arcgis/rest/services/Parcel_Boundary/FeatureServer | MSPlanningDept
+  Low Density Residential and Underutilized Parcels | Web Map |  | bliuben23
+  PPRTA Boundary | Feature Service | https://services1.arcgis.com/0plDVQODvYjBRQXP/arcgis/rest/services/PPRTA_Boundary/FeatureServer | PPACG_GIS_Admin
+
+===== https://www.arcgis.com/sharing/rest/search?q=Jefferson%20County%20Colorado%20parcels&num=20&f=json
+  Subdivision | Feature Service | https://gisportal.jeffco.us/server/rest/services/Subdivision/FeatureServer | Jeffco
+  Parcel Split | Feature Service | https://gisportal.jeffco.us/server2/rest/services/Parcel_Split/FeatureServer | Jeffco
+  Jefferson County Parcel Data (Hosted Feature Layer) | Feature Service | https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Jeffco_Parcels/FeatureServer | Lkwdsoftwareservices
+  Parcel | Feature Service | https://gisportal.jeffco.us/server2/rest/services/Parcel/FeatureServer | Jeffco
+  JCPOS Land Boundaries - Basic | Feature Service | https://services2.arcgis.com/23RzpZFMLfrk9IGV/arcgis/rest/services/LandBoundaries/FeatureServer | JCOS_Admin
+  Jefferson County Open Space Land Boundaries | Feature Service | https://gisportal.jeffco.us/server/rest/services/Open_Space_Land_Boundaries/FeatureServer/0 | jsherry@bouldercounty.gov_bouldercounty
+  JEFFCO Parcel | Feature Service | https://services1.arcgis.com/aZEZgA7GEh819dvL/arcgis/rest/services/Parcel/FeatureServer | jtallant@wheatridge.gov_wheatridge
+  County Boundary of Gilpin County Colorado | Feature Service | https://gis.gilpincounty.org/server/rest/services/Hosted/County_Boundary_of_Gilpin_County_Colorado/FeatureServer | GilpinCountyCDD
+  County Boundary of Gilpin County Colorado | Feature Service | https://gis.gilpincounty.org/server/rest/services/Hosted/County_Boundary_of_Gilpin_County_Colorado/FeatureServer | centralcitycolorado
+  JCPOS Land Boundaries | Feature Service | https://gisportal.jeffco.us/server/rest/services/JCOS_Land_Boundaries/FeatureServer | Jeffco
+  Bike Jeffco Planning Map | Web Map |  | castagne
+  Bow Mar Parcels | Feature Service | https://services5.arcgis.com/PWxUfwV8j8KJdeBj/arcgis/rest/services/Bow_Mar_Parcels/FeatureServer | Miner-co
+  Address | Feature Service | https://gisportal.jeffco.us/server/rest/services/MasterAddress_Public/FeatureServer | Jeffco
+  Properties | Map Service | https://data.cityofgolden.net/server/rest/services/Publishing_ViewOnly/Properties/MapServer | melissacrocker
+  Coal Creek | Web Map | None | mark.patterson
+  Jeffco Foothills area Fire Protection Districts | Web Mapping Application | https://www.arcgis.com/apps/instant/basic/index.html?appid=16238b18ae50424ba22f8224ad5a636e | davehammond
+  Coal Creek Canyon | Web Mapping Application | https://www.arcgis.com/apps/View/index.html?appid=d704277d1d4f417192124750b2d1a98b | mark.patterson
+  Golden_Open_Space_v5 | Project Package |  | schweich
+  JCPOS Land Boundaries Detailed - Time Enabled | Feature Service | https://services2.arcgis.com/23RzpZFMLfrk9IGV/arcgis/rest/services/LandBoundariesDetailed/FeatureServer | JCOS_Admin
+  Wheat Ridge Zoning Districts October 31 2023 | Feature Service | https://services1.arcgis.com/aZEZgA7GEh819dvL/arcgis/rest/services/Wheat_Ridge_Zoning_Districts_October_31_2023/FeatureServer | jtallant@wheatridge.gov_wheatridge
+
+===== https://www.arcgis.com/sharing/rest/search?q=Arapahoe%20County%20parcels&num=20&f=json
+  Parcels | Feature Service | https://ags.auroragov.org/aurora/rest/services/OpenData/MapServer/31 | wkeever
+  Aurora Property Info_ExB | Web Map |  | rwitsell_CoA
+  Parcels - Arapahoe County | Feature Service | https://gis.arapahoegov.com/arcgis/rest/services/OpenDataService/FeatureServer/0 | gis@mhfd
+  Easements | Feature Service | https://ags.auroragov.org/aurora/rest/services/OpenData/MapServer/16 | wkeever
+  Aurora Property Info | Web Experience | https://experience.arcgis.com/experience/8c9ba519d701482a93d5bbac843e4afc | rwitsell_CoA
+  Parcel City and County Data | Feature Service | https://services.arcgis.com/LrtiPsdDQYj3b4gp/arcgis/rest/services/Parcel_City_and_County_Data/FeatureServer | gisscriptpine
+  Parcel_Sales_2023_gdb | Feature Service | https://services2.arcgis.com/OSbOBWdLkmvu5I9F/arcgis/rest/services/Parcel_Sales_2023_gdb/FeatureServer | ArapahoeAdmin
+  Arapahoe County Sanitary Districts | Feature Service | https://services5.arcgis.com/jUQNQLRsFay8U0v4/arcgis/rest/services/Arapahoe_County_Sanitary_Districts/FeatureServer | tucker_lrewater
+  Arapahoe County School Districts | Feature Service | https://services5.arcgis.com/jUQNQLRsFay8U0v4/arcgis/rest/services/Arapahoe_County_School_Districts/FeatureServer | tucker_lrewater
+  Arapahoe County Ownership within Centennial_WFL1 | Feature Service | https://services2.arcgis.com/qzGaVFGfQxn25AYB/arcgis/rest/services/Arapahoe_County_Ownership_within_Centennial_WFL1/FeatureServer | CentennialOpenData
+  Arapahoe County Assessor Assessment Value Change 2023 | Dashboard |  | ArapahoeAdmin
+  Arapahoe County Metro Districts | Feature Service | https://services5.arcgis.com/jUQNQLRsFay8U0v4/arcgis/rest/services/Arapahoe_County_Metro_Districts/FeatureServer | tucker_lrewater
+  Arapahoe County Assessor Assessment Value Change 2021 | Dashboard | None | ArapahoeAdmin
+  Comprehensive Plan - PlaceTypes | Feature Service | https://ags.auroragov.org/aurora/rest/services/OpenData2/MapServer/153 | wkeever
+  Parcels Arapahoe COBRT | Feature Service | https://services8.arcgis.com/osUxz0Iq5jAvotbH/arcgis/rest/services/Parcels_Arapahoe_COBRT/FeatureServer | ryan.keeney
+  Commonground_Parcels_Denver_Arapahoe_Counties | Feature Service | https://services.arcgis.com/pgpW6qJ4VMq85bSI/arcgis/rest/services/Commonground_Parcels_Denver_Arapahoe_Counties/FeatureServer | MatrixGeneral
+  Arapahoe County Ownership within Centennial | Web Map | None | CentennialOpenData
+  Aurora Developer | Web Experience | https://experience.arcgis.com/experience/cf6cc7f425eb43a78780388a5e27bf67 | rwitsell_CoA
+  Arapahoe_County_Addresses_gdb | Feature Service | https://services2.arcgis.com/OSbOBWdLkmvu5I9F/arcgis/rest/services/Arapahoe_County_Addresses_gdb/FeatureServer | ArapahoeAdmin
+  Arapahoe County Parcels | Feature Service | https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Arapahoe_County_Parcels/FeatureServer | jklier_uagis
+
+===== https://www.arcgis.com/sharing/rest/search?q=Adams%20County%20Colorado%20parcels&num=20&f=json
+  Parcels | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Parcels/FeatureServer | AdamsCO_GIS
+  Parcels | Feature Service | https://ags.auroragov.org/aurora/rest/services/OpenData/MapServer/31 | wkeever
+  Aurora Property Info_ExB | Web Map |  | rwitsell_CoA
+  Parcel Linework | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Parcel_Linework/FeatureServer | AdamsCO_GIS
+  Unincorporated Parcels | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Unincorporated_Parcels/FeatureServer | AdamsCO_GIS
+  Parcel GDB with Supplemental Tables | File Geodatabase | None | AdamsCO_GIS
+  Property Sales | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Property_Sales/FeatureServer | AdamsCO_GIS
+  Easements | Feature Service | https://ags.auroragov.org/aurora/rest/services/OpenData/MapServer/16 | wkeever
+  Parcels Shapefile | Shapefile | None | AdamsCO_GIS
+  Property Values | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Property_Values/FeatureServer | AdamsCO_GIS
+  Parcels - Adams County | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Parcels/FeatureServer/0 | gis@mhfd
+  Property Improvements | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Property_Improvements/FeatureServer | AdamsCO_GIS
+  Aurora Property Info | Web Experience | https://experience.arcgis.com/experience/8c9ba519d701482a93d5bbac843e4afc | rwitsell_CoA
+  Comprehensive Plan - PlaceTypes | Feature Service | https://ags.auroragov.org/aurora/rest/services/OpenData2/MapServer/153 | wkeever
+  Subdivisions | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Subdivisions/FeatureServer | AdamsCO_GIS
+  Unincorporated Parcels | Web Map | None | rlarose@adamscountyco.gov_ADCOGOV
+  Tax Authority Parcels Lot by Lot | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Tax_Authority_Parcels_Lot_by_Lot/FeatureServer | AdamsCO_GIS
+  Aurora Developer | Web Experience | https://experience.arcgis.com/experience/cf6cc7f425eb43a78780388a5e27bf67 | rwitsell_CoA
+  Address Points | Feature Service | https://ags.auroragov.org/aurora/rest/services/OpenData/MapServer/9 | wkeever
+  Building Permits Eye On Adams | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Building_Permits_Eye_On_Adams/FeatureServer | AdamsCO_GIS
