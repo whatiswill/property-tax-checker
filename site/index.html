@@ -731,7 +731,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 <section class="band" id="faq"><div class="wrap narrow">
   <div class="sec-head"><h2>Common questions</h2></div>
   <div class="faq">
-    <details><summary>What do I get for $39?</summary><p><b>The appeal homework, done for your home.</b> The check is free. The packet adds:</p><ul><li>The recent sales and similar homes that support a lower value</li><li>A worksheet for your appeal form (DTE 1 in Ohio, Form 128 in Massachusetts) with your numbers filled in</li><li>Your local filing steps and deadline</li></ul><p>Sold in parts of Ohio and Massachusetts. You file it yourself. <a href="packet.html?sample=1&amp;state=oh">See a sample</a>.</p></details>
+    <details><summary>What do I get for $39?</summary><p><b>The appeal homework, done for your home.</b> The check is free. The packet adds:</p><ul><li>The recent sales and similar homes that support a lower value</li><li>Your appeal form with your numbers filled in: in Ohio you answer a few questions and every line of form DTE 1 is filled in from your answers; in Massachusetts, a worksheet for Form 128</li><li>Your local filing steps and deadline</li></ul><p>Sold in parts of Ohio and Massachusetts. You file it yourself. <a href="packet.html?sample=1&amp;state=oh">See a sample</a>.</p></details>
     <details><summary>Can't I just do this myself?</summary><p><b>Yes, and you don't need our packet to appeal.</b> The records are public. The $39 pays for the slow part: finding the right sales, checking them against your home, and getting the numbers and steps in order so you can file in one sitting.</p></details>
     <details><summary>How does the money-back guarantee work?</summary><p><b>If your appeal saves you less than $39 in one year's tax, we refund the full $39.</b> Save $20? You still get all $39 back. File on time and send us the decision letter within 60 days. <a href="/guarantee">Full terms</a>.</p></details>
     <details><summary>When is the deadline?</summary><p><b>Ohio:</b> March 31, 2027 (tax year 2026).<br><b>Massachusetts:</b> the due date of your first actual tax bill, usually February 1, 2027 in towns that bill quarterly.<br>Elsewhere, check your address for your state's steps.</p></details>
@@ -944,7 +944,7 @@ const REMIND={
   MASELL:{tag:'Massachusetts · on sale now',price:true,letters:'Abatement application worksheet and cover letter',head:'Not ready yet? Get one reminder',note:'One email before your bill is due. No spam.',
       teaser:'<b>In Massachusetts, file by the due date on your first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
   /* Ohio counties where the packet is on sale (FAC.SELL_IN). */
-  OHSELL:{tag:'Ohio · on sale now',price:true,letters:'Board of Revision complaint worksheet and owner statement',head:'Not ready yet? Get one reminder',note:'One email before March 31. No spam.',
+  OHSELL:{tag:'Ohio · on sale now',price:true,letters:'Your complaint form answers and statement, filled in from a few questions',head:'Not ready yet? Get one reminder',note:'One email before March 31. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'}};
 function setReminder(state,tag){
   const r=REMIND[state]||REMIND[''];
@@ -1303,7 +1303,7 @@ function render(you,r,m){
     $('buyHead').textContent=st==='MA'?'Ask your assessors to take a second look':'Ask your county to take a second look';
     $('buyWhat').textContent='A printable packet made for this home:';
     $('buyList').innerHTML=(st==='MA'?['Similar homes\' sales and assessments','A worksheet for Form 128',`${m.city} steps and deadline`]:mn?['The similar homes, side by side','Ready-to-sign letters',"Your county's steps"]
-      :[ownBuy?'The recorded sale and nearby sales':'Recent nearby sales','A worksheet for form DTE 1',`${m.county} County steps and deadline`]).map(x=>`<li>${esc(x)}</li>`).join('');
+      :[ownBuy?'The recorded sale and nearby sales':'Recent nearby sales','Your DTE 1 answers, filled in from a few questions',`${m.county} County steps and deadline`]).map(x=>`<li>${esc(x)}</li>`).join('');
     $('buyDue').textContent=mn?'':st==='MA'?(FAC.maDue(m.path)?`Deadline: ${FAC.maDue(m.path)}.`:`Deadline: your actual bill's due date, usually ${MA_DUE}.`):'Deadline: March 31, 2027.';
     $('buySample').href='packet.html?sample=1'+(mn?'':st==='MA'?'&state=ma':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */

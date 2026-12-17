@@ -27,13 +27,25 @@ function years(c,want){
   const box=document.getElementById('curBox');if(box)box.hidden=match;
   return {vy:carried?want:vy,match,tag,say:carried?`value carried into ${want} (the county made no county-wide change that year)`:vy?`${vy} assessment (taxes payable ${vy+1})`:'',ofYear:vy?`${vy} `:''};
 }
-function bind(){
-  const paint=()=>{const v={};document.querySelectorAll('[data-k]').forEach(i=>v[i.dataset.k]=i.value.trim());
+/* Answers are kept in this browser only (localStorage), so a buyer who comes back finds them again. They are never sent. */
+const KEEP='fac_answers_'+(cfg.home?cfg.home.county+'|'+cfg.home.pin:'sample-'+(cfg.sampleState||'MN'));
+const val=i=>i.type==='checkbox'?(i.checked?i.value:''):i.type==='radio'?(i.checked?i.value:null):i.value.trim();
+/* derive(v) may add worked-out answers (sentences, sums) before the packet is painted. */
+function bind(derive){
+  const ins=()=>document.querySelectorAll('[data-k]');
+  try{const saved=JSON.parse(localStorage.getItem(KEEP)||'null');if(saved)ins().forEach(i=>{const x=saved[i.dataset.k];if(x==null)return;
+    if(i.type==='checkbox')i.checked=x===i.value;else if(i.type==='radio')i.checked=x===i.value;else if(!(i.dataset.auto&&!saved[i.dataset.k+'!'])){i.value=x;if(i.dataset.auto)i.dataset.touched='1'}})}catch{}
+  const paint=e=>{if(e&&e.target&&e.target.dataset&&e.target.dataset.auto)e.target.dataset.touched=e.target.value?'1':'';
+    const v={},keep={};ins().forEach(i=>{const x=val(i);if(x===null)return;
+      v[i.dataset.k]=x;keep[i.dataset.k]=x;if(i.dataset.auto&&i.dataset.touched)keep[i.dataset.k+'!']=1});
+    if(derive)derive(v);
     document.querySelectorAll('[data-f]').forEach(s=>{const x=v[s.dataset.f];
       if(x){s.className='';s.textContent=x}else{s.className='blank';s.innerHTML='&nbsp;';s.title=s.dataset.hint}});
     document.querySelectorAll('[data-if]').forEach(e=>e.hidden=!v[e.dataset.if]);
-    document.querySelectorAll('[data-unless]').forEach(e=>e.hidden=!!v[e.dataset.unless])};
-  $('fill').addEventListener('input',paint);paint();
+    document.querySelectorAll('[data-unless]').forEach(e=>e.hidden=!!v[e.dataset.unless]);
+    try{localStorage.setItem(KEEP,JSON.stringify(keep))}catch{}};
+  $('fill').addEventListener('input',paint);$('fill').addEventListener('change',paint);paint();
+  const clear=$('clearAnswers');if(clear)clear.onclick=()=>{try{localStorage.removeItem(KEEP)}catch{};$('fill').reset();ins().forEach(i=>{if(i.dataset.auto)i.dataset.touched=''});paint()};
 }
 function strip(r){
   const W=720,H=150,all=[...r.ps,r.yp],lo=Math.min(...all)*0.97,hi=Math.max(...all)*1.03,x=v=>16+(v-lo)/(hi-lo)*(W-32),y0=70;
@@ -131,7 +143,8 @@ function render(you,r,shown,c,cityName,built){
    filing instructions, FAQ, brochure and Rules of Practice. Recheck each filing season.
    Ohio boards decide market value from sales and appraisals. They generally do not accept other homes' auditor values
    as evidence, so the sales exhibit leads and the auditor comparison is labelled background.
-   The packet explains the public form; it never fills it in or files it. */
+   The packet fills in the public form only with the owner's own answers and the public record; the owner chooses the
+   value, can rewrite every line, signs it and files it. We never file it. */
 const OH={'franklin-oh':{county:'Franklin County',year:2026,deadline:'March 31, 2027',checked:true,
   auditor:'https://property.franklincountyauditor.com/',filing:'https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Filing-Instructions',
   how:'The board prefers its online e-file. It also takes a signed printed form by email, fax, mail or in person. Franklin County does not require the form to be notarized.',
@@ -263,12 +276,93 @@ function renderOH(you,r,shown,c,cityName,built){
   const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years${r.saleMid?`, for a median of ${money(r.saleMid)} per finished square foot`:''} (Exhibit 1).${yr.match?` The auditor's value of my home is ${money(r.yp)} per finished square foot.`:''}`:'';
   const facts=`<p data-if="facts">${f('facts')}</p>`;
   const tick='<span style="display:inline-block;width:.9em;height:.9em;border:1.5px solid #475569;margin-right:.5em;vertical-align:-.1em"></span>';
-  /* The fill-in boxes above the packet were written for Minnesota: relabel or hide the ones Ohio doesn't use. */
-  const box=k=>document.querySelector(`[data-k="${k}"]`),lab=k=>box(k)&&box(k).closest('label');
-  ['office','spoke'].forEach(k=>{if(lab(k))lab(k).hidden=true});
-  if(lab('meeting')){lab('meeting').firstChild.textContent='Date you filed your complaint (form DTE 1)';box('meeting').placeholder='Leave blank if not yet'}
-  if(lab('ask'))lab('ask').firstChild.textContent='Your opinion of your home\'s market value (your choice)';
+  /* The buyer's answers. They fill in the complaint (form DTE 1) and the statement below, and stay on this device.
+     The line we hold: the packet only records what the owner tells it and what the public record shows. It never picks
+     the value asked for, never says what the home is worth, and the owner can rewrite every sentence before signing. */
+  const plain=title(you.addr)+', '+cityName,since=`${Y-3}-01-01`,recBought=you.price>0&&!!you.sale&&you.sale>=since;
+  const notary=/does not require/.test(o.how)?'':/notar/i.test(o.how)?' in front of a notary':'';
+  const online=/online|e-file|smartfile|petition to board/i.test(o.how);
+  const num=x=>{const n=Math.round(+String(x||'').replace(/[^\d.]/g,''));return n>0?n:0};
+  const CONDS=[['roof','The roof needs replacing or major repair'],['found','Foundation or structural problems'],['water','Water in the basement, leaks or mold'],
+    ['systems','The furnace, wiring or plumbing needs replacing'],['dated','The kitchen and bathrooms are original or badly dated'],
+    ['outside','Something outside the home lowers its appeal, such as a busy road or power lines']];
+  const inp=(k,label,more='',hint='')=>`<label${/wide/.test(more)?' class="wide"':''}>${label}<input data-k="${k}" ${more.replace('wide','')}>${hint?`<span class="small">${hint}</span>`:''}</label>`;
+  const yn=(k,label,def)=>`<fieldset class="yn wide"><legend>${label}</legend><label><input type="radio" name="${k}" data-k="${k}" value="yes"${def==='yes'?' checked':''}>Yes</label><label><input type="radio" name="${k}" data-k="${k}" value="no"${def==='no'?' checked':''}>No</label></fieldset>`;
+  $('fill').innerHTML=`<h2>Answer a few questions</h2>
+   <p class="small">Your answers fill in your complaint form and your statement below. They are saved on this device only; we never see them. Answer only what is true. You can come back and change them.</p>
+   <h3>1. You</h3><div class="grid">
+   ${inp('name','Owner name(s), exactly as on the deed','autocomplete="name"')}
+   ${inp('mail','Mailing address',`placeholder="${esc(plain)}"`,'Leave blank if it is this home.')}
+   ${inp('phone','Phone','inputmode="tel" autocomplete="tel"')}${inp('email','Email','inputmode="email" autocomplete="email"')}
+   ${yr.match?'':inp('cur',`Your tax year ${Y} value, from the auditor's site`,'wide inputmode="numeric" placeholder="Copy the total market value exactly"')}
+   ${inp('use','What the home is (form line 7)','wide value="Single-family home"','Change it if it is a condo, duplex or something else.')}</div>
+   <h3>2. When you bought it</h3><div class="grid">
+   ${yn('bought',`Did you buy this home on or after January 1, ${Y-3}?`,recBought?'yes':'')}
+   ${recBought?`<p class="small wide">The auditor's records show a sale on ${day(you.sale)} for ${money(you.price)}. We filled that in; correct it if it is wrong.</p>`:''}
+   <div class="grid wide" data-if="isBought">${inp('boughtOn','Date you bought it',`type="date"${recBought?` value="${esc(you.sale)}"`:''}`)}${inp('boughtFor','Price you paid',`inputmode="numeric"${recBought?` value="${money(you.price)}"`:''}`)}
+   ${yn('arms','Was it an open-market sale between people who were not related, and not a foreclosure, auction or short sale?')}</div></div>
+   <h3>3. Since then</h3><div class="grid">
+   ${yn('listed',`Has the home been listed for sale since January 1, ${Y-3}?`)}
+   <div class="grid wide" data-if="isListed">${inp('listFor','Asking price')}${inp('listOn','Date listed','type="date"')}</div>
+   ${yn('improved',`Did you finish an addition, remodel or other improvement since January 1, ${Y-3}?`)}
+   <div class="grid wide" data-if="isImproved">${inp('impWhat','What you did','wide')}${inp('impOn','When it was finished','type="date"')}${inp('impCost','What it cost','inputmode="numeric"')}</div>
+   ${yn('appraised','Do you have an appraisal of the home by an Ohio-licensed appraiser?')}
+   <div class="grid wide" data-if="isAppraised">${inp('apOn','Date of the appraisal','type="date"')}${inp('apValue','Value it gives','inputmode="numeric"')}
+   ${yn('apTestify','Will you hand in the full report, or will the appraiser come to the hearing?')}</div>
+   ${yn('again','Have you already filed a complaint on this home since the county last updated values?','no')}</div>
+   <h3>4. The home's condition</h3><p class="small">Tick anything that is true today. A drive-by and the auditor's records often miss these.</p>
+   <div class="checks">${CONDS.map(([k,l])=>`<label><input type="checkbox" data-k="c_${k}" value="${esc(l)}">${esc(l)}</label>`).join('')}</div>
+   <div class="grid">${inp('repairs','Total of written repair estimates, if you have them','inputmode="numeric"')}
+   <label class="wide">Anything else about its condition, in your own words (optional)<textarea data-k="condNote" placeholder="e.g. The roof is the original from 1994 and leaks over the back bedroom."></textarea></label>
+   <label class="wide">Anything wrong in the auditor's record of your home? (optional)<textarea data-k="errs" placeholder="e.g. The record says 1,850 finished sq ft; it is 1,620. The basement is not finished."></textarea></label></div>
+   <h3>5. The value you ask for</h3>
+   <div class="refs"><b>What the records and your answers show</b><ul>
+   <li>Auditor's value: ${yr.match?data:f('curTxt','from step 1')}</li>
+   <li data-if="boughtForTxt">Your purchase: ${f('boughtForTxt')}<span data-if="boughtOnTxt">, ${f('boughtOnTxt')}</span></li>
+   <li data-if="apValueTxt">Your appraisal: ${f('apValueTxt')}</li>
+   ${salesAt?`<li>Nearby sales at their median rate, for your home's size: ${money(salesAt)} (Exhibit 1)</li>`:''}</ul>
+   <span class="small">These are figures, not advice. You choose the value you ask for, and the board expects you to back it up with your evidence.</span></div>
+   <div class="grid">${inp('ask',`Your opinion of the home's market value on January 1, ${Y}`,'wide inputmode="numeric" placeholder="Your choice"')}</div>
+   <p class="small" data-if="diff">Change you are asking for: <b>${f('diff')}</b>.</p>
+   <p class="warn" data-if="askHigh">That is not below the auditor's value. A complaint asks the board to change the value, and it can raise it as well as lower it.</p>
+   <p class="warn" data-if="bigAsk">You are asking for a reduction of $50,000 or more. Your school board may then file its own complaint to defend the auditor's value and take part in your hearing.</p>
+   ${sold.length?`<div class="grid">${yn('useSales','Use the recent sales of similar homes (Exhibit 1) as part of your evidence?',supports&&!salesHigher?'yes':'no')}</div>`:''}
+   <h3>6. Your reasons (form line 9)</h3>
+   <label class="wide">Built from your answers. Edit it freely: it must be true and in your own words.<textarea data-k="why" data-auto="1" rows="6"></textarea></label>
+   <div class="grid">${inp('meeting','Date you filed your complaint, once you have','type="date"')}</div>
+   <button type="button" id="print">Print or save as PDF</button> <button type="button" id="clearAnswers" class="ghost">Clear my answers</button>
+   <p class="small" style="margin:10px 0 0">Then check every line, sign it yourself${notary}, and file it. We do not file, appear or speak for you.</p>`;
+  $('print').onclick=()=>window.print();
   $('letterC').hidden=true;
+  const derive=v=>{
+    ['bought','listed','improved','appraised'].forEach(k=>v['is'+k[0].toUpperCase()+k.slice(1)]=v[k]==='yes'?'1':'');
+    const curN=yr.match?you.emv:num(v.cur),askN=num(v.ask);
+    v.curTxt=curN?money(curN):'';v.askTxt=askN?money(askN):'';
+    if(curN&&askN){if(askN<curN){v.diff=money(curN-askN)+' decrease';if(curN-askN>=50000)v.bigAsk='1'}else v.askHigh='1'}
+    v.contact=[v.phone,v.email].filter(Boolean).join(' · ');v.mailTxt=v.mail||plain;
+    v.boughtOnTxt=v.isBought&&v.boughtOn?day(v.boughtOn):'';v.boughtForTxt=v.isBought&&num(v.boughtFor)?money(num(v.boughtFor)):'';
+    v.apValueTxt=v.isAppraised&&num(v.apValue)?money(num(v.apValue)):'';v.apOnTxt=v.isAppraised&&v.apOn?day(v.apOn):'';
+    v.filedTxt=v.meeting?day(v.meeting):'';
+    const conds=CONDS.filter(([k])=>v['c_'+k]).map(([,l])=>l[0].toLowerCase()+l.slice(1)),list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join('; ')+'; and '+a[a.length-1];
+    /* Line 9: the owner's own facts, in plain sentences, in the order boards weigh them. */
+    const why=[];
+    if(v.boughtOnTxt&&v.boughtForTxt)why.push(`I bought the property on ${v.boughtOnTxt} for ${v.boughtForTxt}${v.arms==='yes'?' in an open-market sale between unrelated parties':''}.`);
+    if(v.apValueTxt)why.push(`An appraisal by an Ohio-licensed appraiser${v.apOnTxt?` dated ${v.apOnTxt}`:''} gives its market value as ${v.apValueTxt}.`);
+    if(v.useSales==='yes'&&saleLine)why.push(saleLine);
+    if(conds.length)why.push(`The home has problems the auditor's record may not reflect: ${list(conds)}.`);
+    if(num(v.repairs))why.push(`Written repair estimates total ${money(num(v.repairs))}.`);
+    if(v.condNote)why.push(v.condNote);
+    if(v.errs)why.push(`The auditor's record of the home is wrong: ${v.errs}`);
+    const w=document.querySelector('[data-k="why"]');if(w&&!w.dataset.touched){w.value=why.join(' ');v.why=w.value}
+    /* Lines 10 to 14 of the form, from the yes/no answers. */
+    v.l10=v.bought==='yes'?`Yes. Sold ${v.boughtOnTxt?'on '+v.boughtOnTxt:''}${v.boughtForTxt?' for '+v.boughtForTxt:''}. Attach the closing statement, purchase contract and deed.`:v.bought==='no'?`No sale since January 1, ${Y-3} that you know of. (If someone else sold it in that time, give that sale.)`:'';
+    v.l11=v.listed==='yes'?`Yes${num(v.listFor)?', listed at '+money(num(v.listFor)):''}${v.listOn?' on '+day(v.listOn):''}.`:v.listed==='no'?'No':'';
+    v.l12=v.improved==='yes'?`Yes: ${v.impWhat||'(what)'}${v.impOn?', finished '+day(v.impOn):''}${num(v.impCost)?', cost '+money(num(v.impCost)):''}.`:v.improved==='no'?'No':'';
+    v.l13=v.isAppraised&&v.apTestify==='yes'?'Yes':v.appraised==='no'||v.apTestify==='no'?'No':'';
+    v.l14=v.again==='yes'?'Yes. Read line 14 of the form: a second complaint is allowed only for the reasons it lists. Tick the one that applies.':v.again==='no'?'No':'';
+    v.useTxt=v.use;
+    v.eBought=v.boughtOnTxt&&v.arms==='yes'?'1':'';v.eSales=v.useSales==='yes'&&sold.length?'1':'';v.eCond=conds.length||num(v.repairs)||v.condNote?'1':'';
+  };
 
   $('cover').innerHTML=`${BRAND}<p class="kick">Review packet · Ohio · tax year ${Y} value</p><h1>${addr}</h1>
    <p class="small">${esc(county)}, Ohio · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} finished sq ft · built ${you.year}</p>
@@ -282,7 +376,7 @@ function renderOH(you,r,shown,c,cityName,built){
    ${!own&&salesAt>=you.emv?`<p><b>Caution: the recent sales in our data do not point to a lower value.</b> At their median rate this home's size comes to ${money(salesAt)}, which is not below the auditor's ${data}. The board can raise a value as well as lower it. Unless you have stronger evidence of your own, such as a recent purchase, an appraisal or serious condition problems, think carefully before you file.</p>`:sold.length<3?`<p><b>Few recent sales were found near this home.</b> Without your own recent purchase, an appraisal or clear evidence of your home's condition, a complaint is hard to prove. Read Part 1 before you decide to file.</p>`:''}
    ${yr.match?`<p><b>Check the value against your records.</b> The value above is the auditor's ${yr.say}, from public data updated ${esc(built)}. If the auditor's website or your tax bill shows a different ${Y} value, use that number.</p>`
    :`<p><b>Copy your tax year ${Y} value from the auditor's site.</b> The value in our data is ${yr.vy?`the ${yr.say}`:`from public data updated ${esc(built)}, and the county did not say which year it is for`}. Your complaint is about the tax year ${Y} value, so the worksheet and statement leave a space for that figure.</p>`}
-   <p><b>In this packet:</b> your steps and dates · ${sold.length?'Exhibit 1, recent sales of similar homes near you · ':''}background: the auditor's values for similar homes · a worksheet for the complaint form (DTE 1) · your written statement for the board · a letter to correct your home's record, if it is wrong · checklists.</p>
+   <p><b>In this packet:</b> your steps and dates · ${sold.length?'Exhibit 1, recent sales of similar homes near you · ':''}background: the auditor's values for similar homes · your complaint form (DTE 1), filled in from your answers · your written statement for the board · a letter to correct your home's record, if you say it is wrong · checklists.</p>
    ${CONTACT}<p class="foot">${OH_DISCLAIMER}</p>`;
 
   $('steps').innerHTML=`<p class="kick">Part 1</p><h2>Your steps and dates</h2>
@@ -290,7 +384,7 @@ function renderOH(you,r,shown,c,cityName,built){
    <ol>
    <li><b>Check your home's record first.</b> Look your home up on the <a href="${o.auditor}">${esc(o.county)} Auditor's site</a>. If the size, bedrooms, baths or condition are wrong, send the letter to the auditor in this packet. A wrong record is the easiest thing to fix.${o.carry?' '+o.carry:''}</li>
    <li><b>Decide whether your evidence is strong enough.</b> You have to prove the value; the board does not have to disprove it. The strongest evidence is your own purchase of the home in an open-market sale within about two years of January 1, ${Y}, or an appraisal by an Ohio-licensed appraiser that gives the value as of January 1, ${Y}. Recent sales of similar homes${sold.length?' (Exhibit 1)':''}, dated photos and contractor repair estimates can support your case. A complaint that only says the value or the taxes went up too much, or that neighbors are valued lower, usually fails.</li>
-   <li><b>File form DTE 1 by ${o.deadline}.</b> This is the deadline for complaints about tax year ${Y} values. ${o.how} If you mail it, a U.S. Postal Service postmark on or before the deadline counts; a private postage-meter date does not. Use the worksheet in this packet to prepare your answers. <a href="${o.filing}">The board's filing instructions</a>.</li>
+   <li><b>File form DTE 1 by ${o.deadline}.</b> This is the deadline for complaints about tax year ${Y} values. ${o.how} If you mail it, a U.S. Postal Service postmark on or before the deadline counts; a private postage-meter date does not. Part 2 of this packet holds your answers, filled in from the questions above. <a href="${o.filing}">The board's filing instructions</a>.</li>
    <li><b>Send all your evidence on time.</b> ${o.evidence}${/days? before your hearing/.test(o.evidence)?'':' Many boards\' written rules set a cut-off before the hearing (Summit\'s is 10 days, Franklin\'s 7 business days), and the hearing notice itself may come only 10 days ahead. So send your evidence with your complaint, ask the board for its Rules of Practice, and read your hearing notice the day it arrives.'} Give the board everything you want considered. Evidence you hold back usually cannot be used later in an appeal.</li>
    ${o.mediation?`<li><b>Consider mediation if it is offered.</b> ${o.mediation}</li>`:''}
    <li><b>Go to the hearing.</b> The board sends a notice at least 10 days ahead. Hearings are short, often 10 to 30 minutes, but formal: you speak under oath, present your evidence, and may be asked questions. If you do not attend, the board decides on the papers alone. Use the three-minute outline in the checklists.</li>
@@ -334,42 +428,49 @@ function renderOH(you,r,shown,c,cityName,built){
    </ul>
    <p class="foot">${EXHIBIT_NOTE}</p>`;
 
-  $('letterA').innerHTML=`<p class="kick">Part 2</p><h2>Worksheet for form DTE 1</h2>
-   <p>Get the official form, "Complaint Against the Valuation of Real Property" (DTE 1), from <a href="${o.filing}">the board's filing page</a> and answer it yourself, in your own words. This worksheet collects what the form asks for; it is not the form. Line numbers follow the state's printed form (Rev. 12/22); an online version may order them differently.</p>
+  $('letterA').innerHTML=`<p class="kick">Part 2</p><h2>Your form DTE 1, filled in from your answers</h2>
+   <p>${online?`<b>Filing online?</b> Type these answers into the board's e-file form, line by line. <b>Filing on paper?</b> `:''}Get the official form, "Complaint Against the Valuation of Real Property" (DTE 1), from <a href="${o.filing}">the board's filing page</a> and copy these answers onto it. Line numbers follow the state's printed form (Rev. 12/22); an online version may order them differently. A blank line below means a question you have not answered yet.</p>
    <table class="kv"><tbody>
    <tr><th>Tax year</th><td>${Y}</td></tr>
-   <tr><th>Lines 1 to 5: owner and contact</th><td>Your name as on the deed, your mailing address, phone and email. You are the owner filing for yourself, so the lines for an agent stay blank.</td></tr>
+   <tr><th>County</th><td>${esc(county)}</td></tr>
+   <tr><th>Lines 1 to 5: owner and contact</th><td>${f('name','Owner name(s) as on the deed')}<br>${f('mailTxt','Mailing address')}<br>${f('contact','Phone and email')}<br><span class="small">You are the owner filing for yourself, so the lines for a complainant who is not the owner, and for an agent, stay blank.</span></td></tr>
    <tr><th>Line 6: parcel and address</th><td>Parcel ${esc(you.pin)} · ${addr}</td></tr>
-   <tr><th>Line 7: principal use</th><td>Describe your home in your own words, for example a single-family home you live in.</td></tr>
-   <tr><th>Line 8: values</th><td><b>Column A</b>, your opinion of full market value: ${f('ask','Value you choose')}. You choose this number, and the board expects you to prove it.<br><b>Column B</b>, current full market value (not the 35% taxable value): ${yr.match?`${emv} in our data, the ${yr.say}. Copy the exact figure from the auditor's site.`:`${emv}, the tax year ${Y} figure from the auditor's site.`}<br><b>Column C</b>, the change you ask for: the difference between Column A and Column B, as a decrease.</td></tr>
-   <tr><th>Line 9: your reasons</th><td>Write the reasons that are true for your home. Lead with your strongest evidence: your own recent purchase, an appraisal, recent sales of similar homes${sold.length&&!salesHigher?' (Exhibit 1)':''}, or the home's condition. ${salesHigher?'The nearby sales in Exhibit 1 point higher, so lead with your purchase. ':''}${ownLine||saleLine?'Facts you may want to use, if they are right: '+ownLine+' '+saleLine:'The recent sales in our data do not by themselves support a lower value, so rely on your own evidence.'}</td></tr>
-   <tr><th>Lines 10 and 11: sale or listing</th><td>Whether the home was sold, or listed for sale, in the last three years. If it sold, the form asks for the date and price and for the purchase papers.</td></tr>
-   <tr><th>Line 12: improvements</th><td>Any improvements finished in the last three years, with date and cost.</td></tr>
-   <tr><th>Line 13: appraiser</th><td>Whether you plan to present an appraiser's report or testimony.</td></tr>
-   <tr><th>Line 14: earlier complaints</th><td>Only if you already filed a complaint on this home since the last county-wide update. The form lists the reasons that allow a second one.</td></tr>
+   <tr><th>Line 7: principal use</th><td>${f('useTxt','What the home is')}</td></tr>
+   <tr><th>Line 8: values (Total column)</th><td><b>A</b>, your opinion of full market value: ${f('askTxt','Value you choose')}<br><b>B</b>, current full market value: ${yr.match?`${data}${yr.vy?`, the ${yr.say}`:''}. Check it against the auditor's site.`:f('curTxt',`Tax year ${Y} value from the auditor's site`)}<br><b>C</b>, change: ${f('diff','A minus B, as a decrease')}<br><span class="small">Use full market value, not the 35% taxable value. If the form asks for land and building separately, copy the auditor's split from the auditor's site.</span></td></tr>
+   <tr><th>Line 9: reasons</th><td>${f('why','Your reasons, in your own words')}</td></tr>
+   <tr><th>Line 10: sold in the last 3 years?</th><td>${f('l10','Yes or no')}</td></tr>
+   <tr><th>Line 11: listed for sale in the last 3 years?</th><td>${f('l11','Yes or no')}</td></tr>
+   <tr><th>Line 12: improvements in the last 3 years?</th><td>${f('l12','Yes or no')}</td></tr>
+   <tr><th>Line 13: appraiser's report or testimony?</th><td>${f('l13','Yes or no')}</td></tr>
+   <tr><th>Line 14: earlier complaint this period?</th><td>${f('l14','Yes or no')}</td></tr>
+   <tr><th>Line 15</th><td>Leave blank: it is for local governments, not homeowners.</td></tr>
+   <tr><th>Signature</th><td>Sign and date it yourself${notary}${notary?', not before':''}. You declare under penalty of perjury that every answer is true, so read each line first.</td></tr>
    </tbody></table>
-   <p class="small">Line 15 is for local governments, not homeowners. If your board wants the form notarized, sign it in front of the notary, not before. You are declaring under penalty of perjury that it is true. ${known?'':'The state\'s printed form has a notary block; unless your board says otherwise, sign it in front of a notary.'}</p>`;
+   <p class="small">${known?'':'The state\'s printed form has a notary block; unless your board says otherwise, sign it in front of a notary. '}Attach the papers your answers mention: ${sold.length?'Exhibit 1 if you use the sales, ':''}your statement (next page), and any purchase papers, appraisal, photos and repair estimates.</p>`;
 
   $('letterB').innerHTML=`<p>Date: <span class="blank" style="min-width:9em">&nbsp;</span></p><p>${esc(county)} Board of Revision</p>
    <p><b>Re: Tax year ${Y} value · statement of the owner</b><br>Property: ${addr}<br>Parcel ID: ${esc(you.pin)}</p>
    <p>To the Board,</p>
-   <p>I own the property above. This statement goes with my complaint (form DTE 1)<span data-if="meeting">, filed on ${f('meeting')},</span> about its tax year ${Y} value of ${emv}. My opinion of its market value as of January 1, ${Y} is ${f('ask','Value you choose')}.</p>
-   <p>I rely on the evidence marked below, which is enclosed:</p>
-   <p>${tick}My purchase of the property on ${own?day(you.sale):'<span class="blank" style="min-width:7em">&nbsp;</span>'} for ${own?money(you.price):'<span class="blank" style="min-width:7em">&nbsp;</span>'}, an open-market sale between unrelated parties (closing statement, purchase contract and deed)<br>
-   ${tick}An appraisal dated <span class="blank" style="min-width:7em">&nbsp;</span> giving the value as of January 1, ${Y}<br>
-   ${sold.length&&!salesHigher?`${tick}Recent sales of similar homes (Exhibit 1)<br>`:''}${tick}Dated photos and repair estimates showing the property's condition<br>
-   ${tick}Other: <span class="blank" style="min-width:14em">&nbsp;</span></p>
-   ${ownLine?`<p>${ownLine}</p>`:''}${saleLine?`<p>${saleLine}</p>`:''}${facts}
+   <p>I own the property above. This statement goes with my complaint (form DTE 1)<span data-if="filedTxt">, filed on ${f('filedTxt')},</span> about its tax year ${Y} value of ${yr.match?data:f('curTxt',`Tax year ${Y} value`)}. My opinion of its market value as of January 1, ${Y} is ${f('askTxt','Value you choose')}.</p>
+   <p>${f('why','Your reasons, in your own words')}</p>
+   <p>I rely on the evidence listed below, which is enclosed:</p>
+   <ul>
+   <li data-if="eBought">My purchase of the property on ${f('boughtOnTxt')} for ${f('boughtForTxt')}: closing statement, purchase contract and deed</li>
+   <li data-if="apValueTxt">An appraisal${'<span data-if="apOnTxt"> dated '+f('apOnTxt')+'</span>'} (full report)</li>
+   ${sold.length?`<li data-if="eSales">Recent sales of similar homes (Exhibit 1)</li>`:''}
+   <li data-if="eCond">Dated photos and repair estimates showing the property's condition</li>
+   <li>Other: <span class="blank" style="min-width:14em">&nbsp;</span></li>
+   </ul>
    <p>The auditor's staff are welcome to view the property.</p>
    ${sign}
-   <div style="break-before:page"></div><hr class="noprint">
-   <p class="small help">Send this letter only if you know of a specific error in your home's record.</p><p>Date: <span class="blank" style="min-width:9em">&nbsp;</span></p><p>${esc(county)} Auditor</p>
+   <div style="break-before:page" data-if="errs"></div><hr class="noprint">
+   <div data-if="errs"><p class="small help">Send this letter too: you said the auditor's record of your home is wrong.</p><p>Date: <span class="blank" style="min-width:9em">&nbsp;</span></p><p>${esc(county)} Auditor</p>
    <p><b>Re: Request to correct a property record</b><br>Property: ${addr}<br>Parcel ID: ${esc(you.pin)}</p>
    <p>Dear Auditor,</p>
-   <p>Your record for my home lists ${you.sqft.toLocaleString()} finished square feet, built ${you.year}. I believe these facts in the record are wrong, and what they should say:</p>
-   <p>${f('facts','What is wrong, and what is right')}</p>
+   <p>Your record for my home lists ${you.sqft.toLocaleString()} finished square feet, built ${you.year}. These facts in the record are wrong, and this is what they should say:</p>
+   <p>${f('errs','What is wrong, and what is right')}</p>
    <p>Please correct the record and let me know whether it changes the value. I am happy to arrange an interior inspection.</p>
-   ${sign}`;
+   ${sign}</div>`;
 
   $('lists').innerHTML=`<p class="kick">Part 3</p><h2>Checklists</h2>
    <h3>Check your property record first</h3>
@@ -377,10 +478,10 @@ function renderOH(you,r,shown,c,cityName,built){
    <h3>Gather</h3>
    <ul class="box"><li>Your filed DTE 1 complaint and the board's notices</li><li>If you bought the home recently: closing statement, purchase contract and deed</li><li>Any appraisal, as the full report, ideally giving the value as of January 1, ${Y}</li>${sold.length?'<li>Exhibit 1, with the sales you checked and kept</li>':''}<li>Dated photos of problems a drive-by misses, and written contractor estimates for the repairs</li><li>Your signed statement, with copies of everything for the board</li></ul>
    <h3>What to say in three minutes</h3>
-   <ol><li>“I own ${esc(title(you.addr))}. The auditor's ${Y} value is ${emv}. I believe its market value on January 1, ${Y} was ${f('ask','Value you choose')}.”</li><li>Your strongest evidence first: your purchase, your appraisal${sold.length&&!salesHigher?', or the recent sales in Exhibit 1 and why those homes are like yours':''}.</li><li>One or two facts about your home's condition, with photos or estimates.</li><li>Answer questions plainly. If you do not know, say so.</li><li>Write down anything the board or the auditor's staff says about value.</li></ol>
+   <ol><li>“I own ${esc(title(you.addr))}. The auditor's ${Y} value is ${emv}. I believe its market value on January 1, ${Y} was ${f('askTxt','Value you choose')}.”</li><li>Your strongest evidence first: your purchase, your appraisal${sold.length&&!salesHigher?', or the recent sales in Exhibit 1 and why those homes are like yours':''}.</li><li>One or two facts about your home's condition, with photos or estimates.</li><li>Answer questions plainly. If you do not know, say so.</li><li>Write down anything the board or the auditor's staff says about value.</li></ol>
    <h3>When to get more help</h3><p>An Ohio attorney can advise or represent you, and a licensed appraiser can give an opinion of your home's value. An appraisal is often the strongest evidence at the board. Consider one if the difference is large, the home is unusual, the home is owned by a company or trust, or the school district joins your case.</p>
    <p class="foot">${OH_DISCLAIMER}</p>`;
-  bind();
+  bind(derive);
 }
 /* Massachusetts: one abatement application (State Tax Form 128) to the city or town's board of assessors, due on the
    due date of the first actual tax bill of the fiscal year (February 1 where bills come quarterly). Checked December
