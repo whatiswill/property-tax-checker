@@ -1,111 +1,26 @@
-===== https://apps.franklincountyauditor.com/GIS_Shapefiles/CurrentExtracts/20261215_Parcel_Polygons.zip \.dbf$
- FAILED <HTTPError 404: 'Not Found'>
-===== https://fiscaloffice.summitoh.net/sites/default/files/assets/forms/SC710_DWELL_8.zip 
- table SC710_DWELL.CSV: 76 columns; matched ['CONDOLVL', 'CONDOTYP', 'GRADE', 'CDU']
-  rows read 198204
-  CONDOLVL: 11 values; top [('', 195908), ('1', 1703), ('2', 410), ('3', 130), ('4', 31), ('5', 15), ('6', 3), ('21', 1), ('0', 1), ('7', 1), ('8', 1)]
-  CONDOTYP: 3 values; top [('', 194416), ('2', 2091), ('1', 1697)]
-  GRADE: 58 values; top [('', 195381), ('060', 393), ('090', 375), ('050', 351), ('070', 165), ('085', 153), ('030', 150), ('045', 136), ('065', 126), ('075', 115), ('080', 78), ('040', 77), ('100', 58), ('095', 56), ('140', 55), ('020', 45), ('025', 44), ('150', 43), ('130', 42), ('055', 38), ('120', 30), ('310', 27), ('125', 26), ('035', 21), ('165', 21)]
-  CDU: 9 values; top [('AV', 173411), ('GD', 17762), ('FR', 5729), ('PR', 661), ('VG', 569), ('VP', 36), ('', 19), ('EX', 14), ('UN', 3)]
-===== https://fiscaloffice.summitoh.net/sites/default/files/assets/forms/SC705_PARDAT_7.zip 
- table SC705_PARDAT.CSV: 53 columns; matched ['NBHDP', 'NBHDS']
-  rows read 266295
-  NBHDP: 36 values; top [('30100', 94268), ('30300', 22781), ('30200', 14406), ('30700', 14109), ('30450', 13054), ('30460', 9421), ('30800', 8223), ('11200', 7857), ('30900', 7676), ('10300', 7480), ('30600', 7061), ('30590', 7035), ('10400', 6693), ('30500', 5486), ('11100', 4916), ('10100', 4810), ('30400', 3785), ('10900', 2835), ('21300', 2292), ('30550', 2202), ('21200', 2190), ('20500', 2145), ('11300', 2035), ('20900', 1891), ('M01', 1698)]
-  NBHDS: 312 values; top [('001', 16402), ('005', 8318), ('004', 7706), ('003', 6719), ('002', 6111), ('401', 5713), ('006', 5616), ('018', 5497), ('007', 5405), ('021', 4251), ('009', 4147), ('012', 4062), ('019', 3850), ('008', 3727), ('026', 3694), ('023', 3645), ('015', 3617), ('016', 3564), ('010', 3523), ('028', 3284), ('017', 3272), ('029', 3268), ('031', 3152), ('022', 2924), ('020', 2789)]
-===== https://scwebnet.starkcountyohio.gov/cama_public/cama_data_stark_oh.zip BLDG_RES|SC_EXP_BASE
- table SC_EXP_BASE.csv: 42 columns; matched ['EFFECTIVE_RATE', 'NBHD_ID', 'LAST_REVIEWED']
-  rows read 202817
-  EFFECTIVE_RATE: 231 values; top [('48.623436', 25868), ('52.315039', 16020), ('44.373385', 13501), ('53.812311', 12680), ('55.663765', 12296), ('42.546853', 8476), ('59.317726', 7543), ('45.203115', 6254), ('45.528318', 5642), ('50.213492', 4945), ('57.420836', 4432), ('36.874391', 4246), ('49.951781', 3792), ('45.671999', 3695), ('37.337349', 2873), ('41.653745', 2805), ('49.443264', 2651), ('50.939128', 2589), ('34.350124', 2575), ('40.500175', 2368), ('39.731514', 2319), ('42.839415', 2141), ('46.566929', 2138), ('54.185925', 2125), ('54.904824', 1925)]
-  NBHD_ID: 537 values; top [('CM2', 12299), ('CM1', 6301), ('CM3', 4096), ('RS17201', 3697), ('RS12438', 3636), ('AG3', 3509), ('OGNBHD', 3226), ('RS19101', 2875), ('RS21101', 2815), ('CM4', 2264), ('RS12120', 2214), ('AG2', 2176), ('RS16101', 2173), ('RS13416', 2124), ('RS28704', 2049), ('RS23301', 1905), ('RS26101', 1901), ('RS24101', 1899), ('RS12124', 1868), ('RS32101', 1831), ('RS31101', 1792), ('RS22101', 1701), ('RS12121', 1674), ('RS26302', 1541), ('RS28403', 1508)]
-  LAST_REVIEWED: 2911 values; top [('01/01/2024', 67920), ('03/09/2021', 10220), ('01/01/2026', 6181), ('', 4392), ('03/06/2018', 838), ('03/19/2018', 411), ('02/26/2018', 382), ('02/08/2018', 356), ('04/06/2018', 356), ('01/30/2018', 339), ('03/22/2018', 327), ('03/01/2018', 314), ('02/05/2018', 298), ('01/04/2018', 289), ('01/17/2018', 278), ('03/15/2018', 268), ('11/21/2018', 267), ('03/13/2018', 267), ('04/05/2018', 266), ('04/09/2018', 263), ('03/29/2018', 257), ('03/20/2018', 255), ('03/05/2018', 253), ('03/16/2018', 250), ('02/14/2018', 244)]
- table SC_EXP_BLDG_RES.csv: 23 columns; matched ['QUAL_BSMT_FINISH', 'EFF_YR_BUILT', 'CONDITION', 'QUAL_GRADE']
-  rows read 137812
-  QUAL_BSMT_FINISH: 8 values; top [('0-NONE', 88764), ('22-PART/EQUAL', 31448), ('23-PART/INFERIOR', 8569), ('12-FULL/EQUAL', 7038), ('13-FULL/INFERIOR', 1274), ('-', 683), ('21-PART/SUPERIOR', 23), ('11-FULL/SUPERIOR', 13)]
-  EFF_YR_BUILT: 105 values; top [('1960', 21205), ('1944', 7253), ('1974', 7220), ('2011', 4001), ('1980', 3951), ('1990', 3717), ('2000', 3295), ('1991', 2925), ('2002', 2700), ('1970', 2570), ('1985', 2562), ('2003', 2527), ('2001', 2485), ('1982', 2476), ('1965', 2398), ('1964', 2359), ('1989', 2337), ('1977', 2275), ('1999', 2268), ('1978', 2193), ('1988', 2140), ('1981', 2137), ('1967', 2085), ('1992', 2080), ('1998', 2035)]
-  CONDITION: 7 values; top [('GOOD', 67735), ('AVERAGE', 50167), ('VERY GOOD', 9611), ('EXCELLENT', 5303), ('FAIR', 4648), ('POOR', 339), ('NO CONTRIBUTORY VALU', 9)]
-  QUAL_GRADE: 14 values; top [('C', 62373), ('C+', 27099), ('B-', 15284), ('C-', 11687), ('B', 11344), ('D', 3490), ('B+', 2381), ('A-', 1838), ('A', 1071), ('E', 480), ('A+', 343), ('X-', 243), ('X', 147), ('X+', 32)]
-===== https://auditor.eriecounty.oh.gov/api/Document/PublicRecordsRequest.zip Dwelling
- table ManufacturedHome Dwelling Floor.xml: 1 columns; matched []
-  rows read 1
- table ManufacturedHome Dwelling Sketch.xml: 1 columns; matched []
-  rows read 1
- table ManufacturedHome Dwelling.xml: 1 columns; matched []
-  rows read 1
- table Parcel Dwelling Custom Field.xml: 1 columns; matched []
-  rows read 1
- table Parcel Dwelling Feature.xml: 1 columns; matched []
-  rows read 1
- table Parcel Dwelling Floor.xml: 1 columns; matched []
-  rows read 1
- table Parcel Dwelling Observed.xml: 1 columns; matched []
-  rows read 1
- table Parcel Dwelling Sketch.xml: 1 columns; matched []
-  rows read 1
- table Parcel Dwelling.xml: 1 columns; matched []
-  rows read 1
-===== https://auditor.eriecounty.oh.gov/api/Document/GISExtract.zip Parcel GIS
- table [Content_Types].xml: 2 columns; matched []
-  rows read 1
- table xl/workbook.xml: 1 columns; matched ['{http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbookView']
-  rows read 3
-  {http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbookView: 1 values; top [('', 3)]
- table xl/worksheets/sheet1.xml: 1 columns; matched ['{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetView']
-  rows read 600000
-  {http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetView: 1 values; top [('', 600000)]
- table xl/styles.xml: 2 columns; matched []
-  rows read 12
- table xl/tables/table1.xml: 1 columns; matched []
-  rows read 2
- table xl/sharedStrings.xml: 1 columns; matched []
-  rows read 302066
-===== https://www.arcgis.com/sharing/rest/content/items/fa18fe7492174a2bb8c7957fa78a5605/data 
- table [Content_Types].xml: 2 columns; matched []
-  rows read 1
- table xl/worksheets/sheet1.xml: 1 columns; matched ['{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetView']
-  rows read 600000
-  {http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetView: 1 values; top [('', 600000)]
- table xl/workbook.xml: 1 columns; matched ['{http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbookView']
-  rows read 3
-  {http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbookView: 1 values; top [('', 3)]
- table xl/sharedStrings.xml: 1 columns; matched []
-  rows read 66339
- table xl/styles.xml: 5 columns; matched []
-  rows read 18
- table xl/theme/theme1.xml: 1 columns; matched []
-  rows read 80
- table docProps/core.xml: 4 columns; matched []
-  rows read 1
- table docProps/app.xml: 1 columns; matched []
-  rows read 7
- table GovernmaxDwellingExtract.txt: 39 columns; matched ['Condition', 'Grade', 'YearRemodeled', 'GradeAdjustment']
-  rows read 66566
-  Condition: 8 values; top [('A  AV', 63236), ('G  G', 2392), ('F  F', 734), ('P  P', 100), ('VP VP', 51), ('VG VG', 36), ('', 15), ('EX EX', 2)]
-  Grade: 55 values; top [('C+1', 15422), ('C', 14985), ('C+2', 10168), ('B', 5458), ('B-1', 4808), ('C-1', 2767), ('B+1', 2263), ('C-2', 1779), ('B-2', 1701), ('B+2', 1266), ('D', 786), ('B+.5', 755), ('A-1', 685), ('A', 602), ('D+1', 558), ('D+2', 491), ('B+25', 371), ('A-2', 360), ('B+15', 317), ('A+1', 210), ('A+2', 160), ('A+.5', 140), ('D-2', 125), ('D-1', 77), ('A-.5', 50)]
-  YearRemodeled: 96 values; top [('.00000', 57543), ('2016.00000', 604), ('2017.00000', 540), ('2023.00000', 380), ('2022.00000', 365), ('1981.00000', 363), ('1990.00000', 350), ('2000.00000', 317), ('1993.00000', 285), ('2020.00000', 260), ('2002.00000', 260), ('1980.00000', 257), ('1985.00000', 233), ('2015.00000', 232), ('1995.00000', 210), ('2024.00000', 206), ('1986.00000', 205), ('1994.00000', 191), ('1984.00000', 185), ('2018.00000', 184), ('1989.00000', 175), ('2021.00000', 172), ('1992.00000', 164), ('2019.00000', 159), ('2014.00000', 146)]
-  GradeAdjustment: 48 values; top [('1.05000', 15422), ('1.00000', 14990), ('1.10000', 11869), ('1.20000', 5458), ('1.15000', 4808), ('.95000', 2770), ('.90000', 2270), ('1.30000', 2263), ('1.40000', 1627), ('.80000', 786), ('1.25000', 755), ('1.50000', 685), ('1.60000', 602), ('.85000', 558), ('1.45000', 371), ('1.35000', 317), ('1.80000', 210), ('2.00000', 160), ('1.70000', 140), ('.60000', 129), ('.70000', 77), ('1.55000', 50), ('2.20000', 49), ('1.90000', 40), ('2.10000', 30)]
-===== https://drive.usercontent.google.com/download?id=18fz3fRM2clT3bgKQPGUaaiFTkv7qR1mF&export=download&confirm=t DWELL
- table DWELL.DAT: 135 columns; matched ['YRREMOD', 'GRADE', 'CONDOVW', 'CONDOLVL', 'CONDOTYP', 'EFFYR', 'CDU', 'COND']
-  rows read 49469
-  YRREMOD: 105 values; top [('', 41262), ('2023', 489), ('1979', 357), ('2021', 309), ('1978', 301), ('1989', 273), ('1977', 271), ('1990', 264), ('1969', 260), ('1991', 244), ('1974', 235), ('1980', 234), ('2024', 211), ('1968', 196), ('1970', 188), ('2001', 180), ('1992', 176), ('2022', 161), ('2020', 158), ('1973', 158), ('1988', 152), ('1981', 138), ('2002', 137), ('1967', 136), ('1966', 134)]
-  GRADE: 19 values; top [('C', 14914), ('C-', 10104), ('C+', 6921), ('D+', 6396), ('D', 4286), ('B-', 2333), ('D-', 1714), ('B', 1441), ('B+', 556), ('A-', 206), ('E', 175), ('E+', 152), ('A', 131), ('A+', 66), ('E-', 41), ('S-', 18), ('S', 10), ('S+', 3), ('', 2)]
-  CONDOVW: 1 values; top [('', 49469)]
-  CONDOLVL: 7 values; top [('0', 47925), ('1', 1483), ('2', 57), ('28', 1), ('4', 1), ('21', 1), ('7', 1)]
-  CONDOTYP: 4 values; top [('', 47961), ('2', 1270), ('1', 234), ('5', 4)]
-  EFFYR: 50 values; top [('', 47204), ('1980', 923), ('1990', 647), ('2000', 392), ('2010', 124), ('1995', 38), ('2005', 27), ('1985', 21), ('1970', 11), ('2015', 8), ('1960', 7), ('2020', 4), ('1975', 4), ('1950', 4), ('2004', 4), ('1954', 3), ('1951', 3), ('1946', 3), ('1983', 2), ('1982', 2), ('1988', 2), ('1978', 2), ('1957', 2), ('1986', 2), ('1955', 2)]
-  CDU: 11 values; top [('AV', 22348), ('GD', 13032), ('FR', 8626), ('PR', 2267), ('VG', 1689), ('VP', 679), ('UN', 274), ('V-', 268), ('P-', 255), ('EX', 18), ('', 13)]
-  COND: 6 values; top [('A', 33438), ('G', 7574), ('F', 6325), ('P', 1685), ('V', 427), ('', 20)]
+===== https://apps.franklincountyauditor.com/GIS_Shapefiles/CurrentExtracts/ \d{8}_Parcel_Polygons\.zip
+ newest: https://apps.franklincountyauditor.com/GIS_Shapefiles/CurrentExtracts/20261216_Parcel_Polygons.zip
+ table TAXPARCEL_CONDOUNITSTACK_LGIM.dbf: 115 columns; matched ['NBHDCD', 'AIRCOND', 'COND', 'GRADE', 'WATERSERV']
+  rows read 495766
+  NBHDCD: 2867 values; top [('07503000', 2912), ('03800000', 2043), ('01605000', 1983), ('03703000', 1979), ('X1300000', 1958), ('02102000', 1907), ('01610000', 1879), ('06203000', 1877), ('09812000', 1864), ('03702000', 1801), ('09101000', 1790), ('02104000', 1769), ('09500000', 1733), ('07508000', 1687), ('09402000', 1677), ('06800000', 1662), ('06200000', 1639), ('X1400000', 1633), ('04704000', 1627), ('01201000', 1586), ('01200000', 1572), ('04003000', 1561), ('01600000', 1547), ('04400000', 1525), ('00111000', 1502)]
+  AIRCOND: 1 values; top [('', 495766)]
+  COND: 1 values; top [('', 495766)]
+  GRADE: 1 values; top [('', 495766)]
+  WATERSERV: 1 values; top [('', 495766)]
+ table TAXPARCEL_CONDOUNITSTACK_LGIM.shp.xml: 3 columns; matched []
+  rows read 903
+===== https://auditor.eriecounty.oh.gov/api/Document/PublicRecordsRequest.zip Parcel Dwelling\.xml
+ table Parcel Dwelling.xml: 73 columns; matched ['Graded_Component_Value', 'Grade', 'Grade_Factor', 'Grade_Value', 'Ungraded_Component_Value', 'Year_Remodeled', 'Year_Effective', 'Condition']
+  rows read 30883
+  Graded_Component_Value: 2 values; top [('0', 30882), ('', 1)]
+  Grade: 19 values; top [('C', 10818), ('C-', 5937), ('D+', 4661), ('C+', 4530), ('B-', 1954), ('D', 1425), ('B', 995), ('B+', 319), ('D-', 83), ('A-', 69), ('A', 40), ('A+', 16), ('AA', 10), ('E+', 7), ('E', 7), ('AA-', 6), ('AA+', 4), ('E-', 1), ('', 1)]
+  Grade_Factor: 19 values; top [('100.00', 10818), ('90.00', 5937), ('85.00', 4661), ('110.00', 4530), ('120.00', 1954), ('80.00', 1425), ('130.00', 995), ('140.00', 319), ('70.00', 83), ('150.00', 69), ('160.00', 40), ('170.00', 16), ('210.00', 10), ('60.00', 7), ('50.00', 7), ('180.00', 6), ('240.00', 4), ('40.00', 1), ('', 1)]
+  Grade_Value: 16110 values; top [('0', 10820), ('13451', 25), ('-17001', 25), ('-22207', 21), ('-11749', 18), ('-19921', 18), ('-22587', 15), ('-13514', 12), ('-18207', 12), ('-17293', 12), ('24953', 12), ('50585', 11), ('13413', 11), ('-12880', 11), ('10664', 10), ('-15606', 10), ('41202', 10), ('23555', 10), ('25644', 10), ('-15478', 10), ('-13461', 10), ('-12824', 9), ('42251', 9), ('45187', 9), ('-19792', 9)]
+  Ungraded_Component_Value: 2 values; top [('0', 30882), ('', 1)]
+  Year_Remodeled: 95 values; top [('0', 23839), ('2000', 581), ('2010', 577), ('2005', 453), ('2004', 362), ('2002', 311), ('2003', 310), ('2001', 306), ('2015', 286), ('2006', 263), ('2018', 261), ('2017', 252), ('2020', 222), ('1990', 200), ('2019', 171), ('2021', 149), ('2024', 121), ('2016', 96), ('2022', 95), ('2012', 87), ('2008', 86), ('1995', 86), ('1980', 81), ('2009', 79), ('1986', 76)]
+  Year_Effective: 210 values; top [('1995', 1449), ('1990', 1244), ('2000', 964), ('1920', 870), ('1960', 813), ('1980', 806), ('2005', 790), ('1950', 709), ('1970', 686), ('1930', 678), ('1940', 639), ('1965', 503), ('2010', 502), ('1955', 502), ('1985', 496), ('1975', 492), ('1958', 429), ('1967', 368), ('1978', 358), ('1966', 347), ('1957', 345), ('1993', 340), ('1910', 336), ('1996', 336), ('2007', 332)]
+  Condition: 8 values; top [('AV-AVERAGE', 26568), ('F-FAIR', 2795), ('G-GOOD', 1386), ('P-POOR', 99), ('VP-VERY POOR', 27), ('VG-VERY GOOD', 5), ('EX-EXCELLENT', 2), ('', 1)]
 ===== https://loraincountyauditor.gov/api/Document/Public%20RecordsSqlite.zip 
- table [Content_Types].xml: 2 columns; matched []
-  rows read 1
- table xl/workbook.xml: 1 columns; matched ['{http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbookView']
-  rows read 3
-  {http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbookView: 1 values; top [('', 3)]
- table xl/worksheets/sheet1.xml: 1 columns; matched ['{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetView']
-  rows read 7265
-  {http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheetView: 1 values; top [('', 7265)]
- table xl/styles.xml: 2 columns; matched []
-  rows read 11
- table xl/tables/table1.xml: 1 columns; matched []
-  rows read 2
- table xl/sharedStrings.xml: 1 columns; matched []
-  rows read 1012
+ skipped extract.db 4690726912
+ table File Layout.xlsx: 4 columns; matched []
+  rows read 1451
