@@ -15,6 +15,7 @@ h2{font-size:22px;margin:0 0 10px}.hero p{margin:0;max-width:600px}
 .stats{display:grid;gap:12px;margin:26px 0 0}@media(min-width:620px){.stats{grid-template-columns:1fr 1fr}}
 .stat{background:#fff;border-radius:12px;padding:16px 18px;color:var(--body)}.stat b{display:block;font:600 32px/1.1 "IBM Plex Mono",ui-monospace,monospace;color:var(--brick)}.stat span{font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;margin-top:22px}.btn:hover{background:var(--teal-d);color:#fff}
+.lc{display:flex;margin:20px 0 0;max-width:560px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.lc input[name=a]{flex:1;min-width:0;border:0;padding:0 14px;font:500 17px Inter,sans-serif;height:54px;color:var(--ink);outline:0}.lc button{border:0;background:var(--teal);color:#fff;font:700 16px Inter,sans-serif;padding:0 16px;cursor:pointer;white-space:nowrap}.lc button:hover{background:var(--teal-d)}.lcnote{font-size:13px;color:#9ba1a9;margin:8px 0 0!important}
 section{padding:30px 0;border-bottom:1px solid var(--line)}section p{margin:0 0 10px}
 .due{background:var(--tint);border-left:4px solid var(--coral);padding:14px 16px;border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace}
@@ -24,12 +25,12 @@ footer{font-size:13px;color:var(--mute);padding:26px 0 40px}</style></head><body
 <div class="hero"><div class="wrap">
 <div class="eyebrow">San Elizario, Texas · public records, updated December 17, 2026</div>
 <h1>Is your San Elizario home assessed too high?</h1>
-<p>Type your address and see how your value on record compares with up to 25 similar homes. Free. No sign-up.</p>
+<p>Type your address and see how your value on record compares with up to 25 similar homes.</p>
+<form class="lc" action="/" method="get"><input type="hidden" name="st" value="tx"><input name="a" type="text" autocomplete="street-address" enterkeyhint="search" autocapitalize="words" placeholder="e.g. 123 Main St" aria-label="Your street address" required><button type="submit">Check my home</button></form><p class="lcnote">Free · no sign-up · about 20 seconds</p>
 <div class="stats">
 <div class="stat"><b>4 of 14</b><span>San Elizario homes we checked were flagged for a closer look</span></div>
 <div class="stat"><b>$126</b><span>median value on record per square foot, across 2,425 houses and condos</span></div>
 </div>
-<a class="btn" href="/?st=tx">Check your address free</a>
 </div></div>
 <main class="wrap">
 <section><h2>What the records show</h2>
