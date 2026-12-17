@@ -877,7 +877,7 @@ const waSteps=(county,vy)=>`
 /* Colorado: every county reappraises in odd years (values as of June 30 of the year before) and mails notices of
    value about May 1; appeal to the assessor May 1 to June 8, then the County Board of Equalization by September 15. */
 const coSteps=(county,vy)=>`
-      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county==='Denver'?'Denver Assessor':county+' County Assessor')}'s website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county==='Denver'||county==='Broomfield'?county+' Assessor':county+' County Assessor')}'s website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
       <li><b>Know which value you are checking.</b> The values shown here are from the 2025 reappraisal, used for ${vy||2026} taxes. Colorado counties reappraise every odd year, so new values come on notices mailed around May 1, 2027.</li>
       <li><b>Appeal to the Assessor between May 1 and June 8, 2027.</b> It is free. Bring the similar homes and sales above.</li>
       <li><b>Then appeal to the County Board of Equalization</b> by September 15 if you disagree with the Assessor's decision. It is free.</li>`;
@@ -967,7 +967,7 @@ function setSteps(countySlug,town,path){
   const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
   const nw=NEW_STATES[state],cn=c?c.name:'';
   st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):state==='VA'?vaSteps(cn,c&&c.value_year):state==='WA'?waSteps(cn,c&&c.value_year):state==='CO'?coSteps(cn,c&&c.value_year):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
-  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn?place(cn):'this county'}.`:state==='WA'?`Washington's steps, for ${cn||'this'} County.`:state==='CO'?`Colorado's steps, for ${cn==='Denver'?'Denver':(cn||'this')+' County'}.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn?place(cn):'this county'}.`:state==='WA'?`Washington's steps, for ${cn||'this'} County.`:state==='CO'?`Colorado's steps, for ${cn==='Denver'||cn==='Broomfield'?cn:(cn||'this')+' County'}.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
