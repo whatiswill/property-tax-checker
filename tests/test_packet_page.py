@@ -132,5 +132,10 @@ def test_ohio_form_is_filled_only_from_the_owners_answers():
     assert "sign it yourself" in oh and "We do not file, appear or speak for you" in oh
     assert "$50,000 or more" in oh  # school board counter-complaint warning stays next to the value box
     assert "localStorage.setItem(KEEP" in app
-    for bad in ("fetch(", "sendBeacon", "XMLHttpRequest"):
+    for bad in ("sendBeacon", "XMLHttpRequest", "method:"):
         assert bad not in oh, bad  # nothing the buyer types leaves the device
+    assert oh.count("fetch(") == oh.count("fetch('forms/oh-dte1.pdf')") == 1  # the only request: the blank state form
+    # The official form is filled in the browser; signature, date, notary and line 14 reasons are left to the owner.
+    assert (SITE / "forms" / "oh-dte1.pdf").exists() and (SITE / "vendor" / "pdf-lib.min.js").exists()
+    for never in ("'Date'", "Sworn to and signed", "The property was sold in an arms length transaction"):
+        assert never not in oh, never

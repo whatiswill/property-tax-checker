@@ -361,19 +361,21 @@ function renderOH(you,r,shown,c,cityName,built){
    <h3>7. What you will send with it</h3><p class="small">Tick only what you will actually include. Only these are listed in your statement.</p>
    <div class="checks">${DOCS.map(([k,l])=>box('d_'+k,l)).join('')}${box('inspect','Say in my statement that I can arrange an inspection')}</div>
    <p class="small" data-if="missing"><b>${f('missing')}</b> Unanswered lines print blank.</p>
-   <button type="button" id="print">Print or save as PDF</button>
+   <button type="button" id="dte1">Download my filled-in DTE 1 form</button> <button type="button" id="print" class="ghost">Print or save this packet</button>
+   <p class="small" id="dte1Msg" role="status" style="margin:8px 0 0">The state's own form, with your answers typed in. Line 14's reasons, the date, your signature and any notary part are left for you.</p>
    <p class="small" style="margin:10px 0 0">Then check every line against the official form, sign it yourself and file it. We do not file, appear or speak for you.</p>
    <details class="small" style="margin-top:18px"><summary>After you file</summary><div class="grid">${inp('meeting','Date you filed','type="date"')}</div></details>
    <p style="margin-top:18px"><button type="button" id="clearAnswers" class="ghost">Clear my answers</button></p>`;
   $('print').onclick=()=>window.print();
   $('letterC').hidden=true;
-  let lastAuto='';
+  let lastAuto='',lastV=null;
   const derive=v=>{
+    lastV=v;
     ['sold','listed','improved','appraised'].forEach(k=>v['is'+k[0].toUpperCase()+k.slice(1)]=v[k]==='yes'?'1':'');
     v.notIndividual=v.owner==='other'||v.owner==='help'?'1':'';v.moreParcels=v.parcels&&v.parcels!=='no'?'1':'';v.againWarn=v.again&&v.again!=='no'?'1':'';
     const curN=num(v.cur)||(yr.match?you.emv:0),askN=num(v.ask);
     v.curTxt=curN?money(curN):'';v.askTxt=askN?money(askN):'';
-    if(curN&&askN){if(askN<curN){v.diff='−'+money(curN-askN)+' (decrease)';if(curN-askN>=50000)v.bigAsk='1'}else v.askHigh='1'}
+    if(curN&&askN){if(askN<curN){v.diff='−'+money(curN-askN)+' (decrease)';v.diffForm='-'+money(curN-askN).replace('$','');if(curN-askN>=50000)v.bigAsk='1'}else v.askHigh='1'}
     v.contact=[v.phone,v.email].filter(Boolean).join(' · ');v.addrFull=plain+', OH'+(v.zip?' '+v.zip:'');v.mailTxt=v.mail||v.addrFull;
     v.soldOnTxt=v.isSold&&v.soldOn?day(v.soldOn):'';v.soldForTxt=v.isSold&&num(v.soldFor)?money(num(v.soldFor)):'';
     v.belowPaid=v.soldForTxt&&v.mine==='yes'&&askN&&askN<num(v.soldFor)?'1':'';
@@ -407,6 +409,36 @@ function renderOH(you,r,shown,c,cityName,built){
     v.missing=need.length?`${need.length} ${need.length===1?'answer':'answers'} still needed: ${need.map(x=>x[1]).join(', ')}.`:'';
   };
   $('rebuildWhy').onclick=()=>{const w=document.querySelector('[data-k="why"]');w.dataset.touched='';w.value=lastAuto;w.dataset.base=lastAuto;$('fill').dispatchEvent(new Event('input'))};
+  /* The official form, filled in. The state's fill-in DTE 1 (Rev. 12/22, site/forms/oh-dte1.pdf) is filled in this browser
+     with pdf-lib (site/vendor, MIT licence) from the same answers. Fields stay editable; nothing is signed, dated or
+     notarized for the owner, and line 14's reasons are left for the owner to tick. */
+  const fillDTE1=async()=>{
+    const btn=$('dte1'),say=t=>{$('dte1Msg').textContent=t};btn.disabled=true;say('Filling in your form…');
+    try{
+      if(!window.PDFLib)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/pdf-lib.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+      const {PDFDocument,PDFName}=window.PDFLib,v=lastV||{};
+      const pdf=await PDFDocument.load(await (await fetch('forms/oh-dte1.pdf')).arrayBuffer()),form=pdf.getForm();
+      const T=(n,x,size,multi)=>{try{const t=form.getTextField(n);if(multi)t.enableMultiline();if(size)t.setFontSize(size);t.setText(String(x||''))}catch(e){}};
+      const R=(n,o)=>{try{if(o)form.getRadioGroup(n).select(o)}catch(e){}};
+      T('Tax year',String(Y));T('County',county.replace(/ County$/,''));
+      try{form.getCheckBox('Complaint').acroField.setValue(PDFName.of('Original'))}catch(e){}
+      T('NameRow1',v.name);T('Street address City State ZIP codeRow1',v.mailTxt,8);
+      T('4 Telephone number and email address of contact person',v.contact);
+      T('6 Parcel numbers from tax billRow1',you.pin);T('Address of propertyRow1',v.addrFull,8);T('7. Principal use of property',v.useTxt);
+      T('ParcelRow1',you.pin,8);T('ColumnARow1',v.askTxt.replace('$',''));T('Column B Current Value Full Market ValueRow1',v.curTxt.replace('$',''));T('ColumnCRow1',v.diffForm);
+      const why=v.why||'';T('9 The requested change in value is justified for the following reasons',why.length>620?'My reasons are set out in the attached owner\'s statement.':why,why.length>380?7:8,true);
+      R('10 Was property sold within the last three years',{yes:'Yes',no:'No',unsure:'undefined'}[v.sold]);
+      if(v.sold==='yes'){T('Unknown  If yes show date of sale',v.soldOnTxt,8);T('and sale price',v.soldForTxt?v.soldForTxt.replace('$',''):'',8)}
+      if(v.improved==='yes'){T('12 If any improvements were completed in the last three years show date',v.impOn?day(v.impOn):'',8);T('and total cost',num(v.impCost)?money(num(v.impCost)).replace('$',''):'',8)}
+      R('13 Do you intend to present the testimony or report of a professional appraiser',{yes:'Yes_2',no:'No_2',undecided:'Unknown'}[v.apPlan]);
+      T('Complainant or agent printed',v.name,8);
+      const url=URL.createObjectURL(new Blob([await pdf.save()],{type:'application/pdf'})),a=document.createElement('a');
+      a.href=url;a.download=`DTE1-${String(you.pin).replace(/[^\w-]+/g,'')}-filled.pdf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      say('Done: check your downloads. Open it, check every line, then sign it'+(notarySays==='yes'?' in front of a notary.':'.'));
+    }catch(e){say('We could not fill in the form on this device. Use the answer sheet in Part 2 with the blank form instead, or email hello@fairassessmentcheck.com.')}
+    btn.disabled=false;
+  };
+  $('dte1').onclick=fillDTE1;
 
   $('cover').innerHTML=`${BRAND}<p class="kick">Review packet · Ohio · tax year ${Y} value</p><h1>${addr}</h1>
    <p class="small">${esc(county)}, Ohio · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} finished sq ft · built ${you.year}</p>
@@ -478,20 +510,19 @@ function renderOH(you,r,shown,c,cityName,built){
    <table class="kv"><tbody>
    <tr><th>Tax year</th><td>${Y}</td></tr>
    <tr><th>County</th><td>${esc(county)}</td></tr>
-   <tr><th>Owner's name</th><td>${f('name','Owner name(s) as on the deed')}</td></tr>
-   <tr><th>Owner's mailing address</th><td>${f('mailTxt','Mailing address with ZIP code')}</td></tr>
-   <tr><th>Complainant, if not the owner</th><td>Leave blank: you are filing as the owner.</td></tr>
-   <tr><th>Agent or representative</th><td>Leave blank: you have no agent.</td></tr>
-   <tr><th>Contact phone and email</th><td>${f('contact','Phone and email')}</td></tr>
+   <tr><th>Top: original or counter complaint</th><td>Tick "Original complaint".</td></tr>
+   <tr><th>Line 1: owner of property</th><td>${f('name','Owner name(s) as on the deed')}<br>${f('mailTxt','Mailing address with ZIP code')}<br><span class="small">Notices go only to those named here, so give the address where you get mail.</span></td></tr>
+   <tr><th>Lines 2, 3 and 5</th><td>Leave blank: you are the owner, filing without an agent.</td></tr>
+   <tr><th>Line 4: phone and email</th><td>${f('contact','Phone and email')}<br><span class="small">The auditor may send notices by email as well as regular mail.</span></td></tr>
    <tr><th>Line 6: parcel and address</th><td>Parcel ${esc(you.pin)} · ${f('addrFull')}</td></tr>
    <tr><th>Line 7: principal use</th><td>${f('useTxt','How the property is mainly used')}</td></tr>
-   <tr><th>Line 8: values</th><td><b>A</b>, your opinion of full market value: ${f('askTxt','Value you choose')}<br><b>B</b>, current full market value: ${f('curTxt',`Tax year ${Y} value from the auditor's site`)}<br><b>C</b>, change: ${f('diff','A minus B')}<br><span class="small">Use full market value, not the 35% taxable value. If your county's form asks for separate land and building amounts, follow its instructions or ask the board how to fill them in.</span></td></tr>
+   <tr><th>Line 8: values</th><td><b>A</b>, your opinion of full market value: ${f('askTxt','Value you choose')}<br><b>B</b>, current full market value: ${f('curTxt',`Tax year ${Y} value from the auditor's site`)}<br><b>C</b>, change: ${f('diff','A minus B')}<br><span class="small">One row: parcel ${esc(you.pin)}, then A, B and C. Use full market value, not the 35% taxable value: the form says B equals the taxable value on your tax bill divided by 0.35.</span></td></tr>
    <tr><th>Line 9: reasons</th><td>${f('why','Your reasons, in your own words')}</td></tr>
-   <tr><th>Line 10: sold in the last 3 years?</th><td>${f('l10','Yes or no')}<span data-if="l10docs"><br><span class="small">The form's instructions ask for papers about the sale, usually the closing statement, purchase contract and deed. Check what they list.</span></span></td></tr>
-   <tr><th>Line 11: listed for sale in the last 3 years?</th><td>${f('l11','Yes or no')}</td></tr>
+   <tr><th>Line 10: sold in the last 3 years?</th><td>${f('l10','Yes or no')}<span data-if="l10docs"><br><span class="small">Tick Yes, No or Unknown, and give the date and price. The form asks you to attach the purchase agreement, closing statement or other evidence of the sale, and an explanation if the buyer and seller were related or shared business interests.</span></span></td></tr>
+   <tr><th>Line 11: listed but not sold?</th><td>${f('l11','Yes or no')}<br><span class="small">Nothing to fill in on the form. If the home was listed in the last three years but not sold, attach the listing agreement or other evidence of the listing.</span></td></tr>
    <tr><th>Line 12: improvements in the last 3 years?</th><td>${f('l12','Yes or no')}</td></tr>
    <tr><th>Line 13: appraiser's report or testimony?</th><td>${f('l13','Yes or no')}</td></tr>
-   <tr><th>Line 14: earlier complaint this period?</th><td>${f('l14','Yes or no')}</td></tr>
+   <tr><th>Line 14: earlier complaint this period?</th><td>${f('l14','Yes or no')}<br><span class="small">Only if you filed before since the last county-wide update: tick the reasons that apply (an arm's-length sale, a substantial improvement, a casualty loss, or a 15% occupancy change) and explain on an attached sheet. Otherwise leave it blank.</span></td></tr>
    <tr><th>Line 15</th><td>Not for an owner filing about their own home. Leave blank.</td></tr>
    <tr><th>Signature</th><td>${signHow}</td></tr>
    </tbody></table>
