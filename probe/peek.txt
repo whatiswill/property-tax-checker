@@ -1,8 +1,5 @@
-https://www.weld.gov/Government/Departments/Assessor/Data-Download/All-Data-CSV#weld.zip
-https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Jeffco_Parcels/FeatureServer/0/query?where=TOTACTVAL%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22SLSDT%22%2C%22outStatisticFieldName%22%3A%22m%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
-https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Jeffco_Parcels/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=STTTYPUSE&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
-https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Jeffco_Parcels/FeatureServer/0/query?where=STTGRSAREA%3E0&outFields=PIN,PRPADDRESS,PRPCTYNAM,PRPZIP5,TAXCLS,STTSTRC,STTTYPUSE,STTYRBLT,STTGRSAREA,STTNBRBLDG,STTNBRUNT,SLSDT,SLSAMT,SLSCD,DEDTYP,TOTACTVAL,PYRTOTVAL,ASMDT,X_COORD,Y_COORD&resultRecordCount=5&f=json
-https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Jeffco_Parcels/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=SLSCD&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
-https://services1.arcgis.com/0plDVQODvYjBRQXP/arcgis/rest/services/PPACG_Parcels/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=LU_Dscrptn&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
-https://www.arcgis.com/sharing/rest/content/items?q=PPACG_Parcels&f=json
-https://www.arcgis.com/sharing/rest/search?q=PPACG%20Parcels&num=5&f=json
+https://www.arcgis.com/sharing/rest/search?q=Weld%20County%20parcels&num=20&f=json
+https://gisportal.jeffco.us/server2/rest/services/Parcel/FeatureServer?f=json
+https://gisportal.jeffco.us/server/rest/services/Parcel/MapServer?f=json
+https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Jeffco_Parcels/FeatureServer/0/query?where=STTTYPUSE%3D%272%20Story%27&outFields=PIN,PRPADDRESS,PRPCTYNAM,PRPZIP5,TAXCLS,STTYRBLT,STTGRSAREA,STTNBRBLDG,SLSDT,SLSAMT,SLSCD,TOTACTVAL,PYRTOTVAL,ASMDT,CHGDT002&resultRecordCount=6&returnGeometry=false&f=json
+https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Jeffco_Parcels/FeatureServer?f=json
