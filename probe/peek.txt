@@ -1,5 +1,7 @@
-https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer?f=json
-https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0
-https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Pueblo_Parcels__082725/FeatureServer/0
-https://mcgis.mesacounty.us/arcgis/rest/services/maps/Open_Data/FeatureServer/55
-https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/Parcels/FeatureServer/0
+https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=1%3D1&groupByFieldsForStatistics=DOR_Code&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=1%3D1&groupByFieldsForStatistics=QorU&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=1%3D1&groupByFieldsForStatistics=Bld_Style&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://mcgis.mesacounty.us/arcgis/rest/services/maps/Open_Data/FeatureServer/55/query?where=1%3D1&groupByFieldsForStatistics=PROPTYPE&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://mcgis.mesacounty.us/arcgis/rest/services/maps/Open_Data/FeatureServer/55/query?where=1%3D1&groupByFieldsForStatistics=BLDGUSE&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://mcgis.mesacounty.us/arcgis/rest/services/maps/Open_Data/FeatureServer/55/query?where=1%3D1&groupByFieldsForStatistics=SQUAL&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/Parcels/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=PROPERTYUSE&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
