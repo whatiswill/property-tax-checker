@@ -14,9 +14,9 @@ from collections import defaultdict
 from pathlib import Path
 
 KINDS = {
-    "condition": re.compile(r"(^|_|\b)(cond|condition|cdu|physical|phys_?cond|depr)", re.I),
-    "quality/grade": re.compile(r"(quality|grade|qual_|_qual|^qual|class_?cd|bldg_?class|construction_?class)", re.I),
-    "remodel/renovation": re.compile(r"(remod|renov|rehab|updat|improv_?yr|addition_?yr|yr_?remod)", re.I),
+    "condition": re.compile(r"(^|[^a-z])(cond|condition|cdu|phys_?cond|physical_?cond)", re.I),
+    "quality/grade": re.compile(r"(quality|grade|^qual|[^a-z]qual|bldg_?class|building_?class|construction_?class)", re.I),
+    "remodel/renovation": re.compile(r"(remod|renov|rehab|yr_?remod|year_?remod|addition_?yr|updated_?year)", re.I),
     "effective year": re.compile(r"(eff(ective)?_?(yr|year|age)|effyr|yr_?eff)", re.I),
     "permit": re.compile(r"(permit)", re.I),
 }
@@ -28,14 +28,17 @@ def main() -> None:
     endpoint = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
     bucket = os.environ.get("R2_BUCKET") or "property-archive"
     subprocess.run(["aws", "--endpoint-url", endpoint, "--region", "auto", "s3", "sync", "--only-show-errors",
-                    f"s3://{bucket}/catalogs/", str(work)], check=True)
+                    f"s3://{bucket}/manifests/", str(work)], check=True)
     seen: dict[str, dict] = {}
-    for f in sorted(work.glob("*.json")):          # newest last, so the latest columns win
-        cat = json.loads(f.read_text())
-        for st, v in cat.get("states", {}).items():
-            for s in v.get("sources", []):
-                seen[f"{st}\t{s.get('source')}"] = {"state": st, "columns": s.get("columns") or [],
-                                                    "rows": s.get("rows") or 0}
+    for f in sorted(work.rglob("*.json")):          # dated folders, newest last, so the latest columns win
+        try:
+            m = json.loads(f.read_text())
+        except ValueError:
+            continue
+        st = m.get("state") or "?"
+        for s in m.get("entries", []):
+            seen[f"{st}\t{s.get('source')}"] = {"state": st, "columns": s.get("columns") or [],
+                                                "rows": s.get("rows") or 0}
     by_state: dict[str, list] = defaultdict(list)
     for key, e in seen.items():
         hits = {k: [c for c in e["columns"] if rx.search(str(c))] for k, rx in KINDS.items()}
