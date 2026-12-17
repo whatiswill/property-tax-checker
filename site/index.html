@@ -731,7 +731,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 <section class="band" id="faq"><div class="wrap narrow">
   <div class="sec-head"><h2>Common questions</h2></div>
   <div class="faq">
-    <details><summary>What do I get for $39?</summary><p><b>The appeal homework, done for your home.</b> The check is free. The packet adds:</p><ul><li>The recent sales and similar homes that support a lower value</li><li>Your appeal form with your numbers filled in: in Ohio you answer a few questions and the state's DTE 1 form comes filled in, ready for you to check and sign; in Massachusetts, a worksheet for Form 128</li><li>Your local filing steps and deadline</li></ul><p>Sold in parts of Ohio and Massachusetts. You file it yourself. <a href="packet.html?sample=1&amp;state=oh">See a sample</a>.</p></details>
+    <details><summary>What do I get for $39?</summary><p><b>The appeal homework, done for your home.</b> The check is free. The packet adds:</p><ul><li>The recent sales and similar homes that support a lower value</li><li>Your appeal form with your numbers filled in: in Ohio you answer a few questions and the state's DTE 1 form comes filled in, ready for you to check and sign; in Massachusetts, the same for Form 128</li><li>Your local filing steps and deadline</li></ul><p>Sold in parts of Ohio and Massachusetts. You file it yourself. <a href="packet.html?sample=1&amp;state=oh">See a sample</a>.</p></details>
     <details><summary>Can't I just do this myself?</summary><p><b>Yes, and you don't need our packet to appeal.</b> The records are public. The $39 pays for the slow part: finding the right sales, checking them against your home, and getting the numbers and steps in order so you can file in one sitting.</p></details>
     <details><summary>How does the money-back guarantee work?</summary><p><b>If your appeal saves you less than $39 in one year's tax, we refund the full $39.</b> Save $20? You still get all $39 back. File on time and send us the decision letter within 60 days. <a href="/guarantee">Full terms</a>.</p></details>
     <details><summary>When is the deadline?</summary><p><b>Ohio:</b> March 31, 2027 (tax year 2026).<br><b>Massachusetts:</b> the due date of your first actual tax bill, usually February 1, 2027 in towns that bill quarterly.<br>Elsewhere, check your address for your state's steps.</p></details>
@@ -919,10 +919,10 @@ const REMIND={
       teaser:'<b>Coming March 2027:</b> a $39 appeal packet for this home, with letters ready to sign.',btn:'Remind me about my $39 packet'},
   CT:{none:true,tag:'Connecticut homes · appeals due Feb 20',price:false,letters:'Board of Assessment Appeals worksheet and letter',head:'Get a reminder before the Connecticut deadline',note:'One email before February 20. No spam.',
       teaser:'<b>Connecticut appeals to the Board of Assessment Appeals are due February 20, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
-  MA:{none:true,tag:'Massachusetts homes · abatements usually due Feb 1',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder before the Massachusetts deadline',note:'One email before February 1. No spam.',
+  MA:{none:true,tag:'Massachusetts homes · abatements usually due Feb 1',price:false,letters:'Form 128 and your statement, filled in from a few questions',head:'Get a reminder before the Massachusetts deadline',note:'One email before February 1. No spam.',
       teaser:'<b>In Massachusetts, file by the due date on your first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
   /* Massachusetts towns whose fiscal 2027 window has already closed (semiannual bills, such as Cambridge). */
-  MACLOSED:{none:true,tag:'Massachusetts · this town\'s window has closed',price:false,letters:'Abatement application worksheet and cover letter',head:'Get a reminder for next year',note:"One email before next fall's deadline. No spam.",
+  MACLOSED:{none:true,tag:'Massachusetts · this town\'s window has closed',price:false,letters:'Form 128 and your statement, filled in from a few questions',head:'Get a reminder for next year',note:"One email before next fall's deadline. No spam.",
       teaser:"<b>This town's deadline for fiscal 2027 has passed.</b> The next chance comes with next fall's actual tax bill. We can send you one reminder.",btn:'Remind me'},
   OH:{none:true,tag:'Ohio homes · complaints due March 31',price:false,letters:'Board of Revision complaint worksheet and owner statement',head:'Get a reminder before the Ohio deadline',note:'One email before March 31. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'},
@@ -941,7 +941,7 @@ const REMIND={
   CO:{none:true,tag:'Colorado homes · new values May 2027',price:false,letters:'Assessor appeal worksheet',head:'Get a reminder when your new value arrives',note:'One email when 2027 notices of value go out. No spam.',
       teaser:'<b>Colorado mails new values around May 1, 2027</b>, and the appeal window closes June 8. We can send you one reminder.',btn:'Remind me'},
   /* Massachusetts towns where the packet is on sale (FAC.maOpen). */
-  MASELL:{tag:'Massachusetts · on sale now',price:true,letters:'Abatement application worksheet and cover letter',head:'Not ready yet? Get one reminder',note:'One email before your bill is due. No spam.',
+  MASELL:{tag:'Massachusetts · on sale now',price:true,letters:'Form 128 and your statement, filled in from a few questions',head:'Not ready yet? Get one reminder',note:'One email before your bill is due. No spam.',
       teaser:'<b>In Massachusetts, file by the due date on your first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
   /* Ohio counties where the packet is on sale (FAC.SELL_IN). */
   OHSELL:{tag:'Ohio · on sale now',price:true,letters:'The complaint form (DTE 1) and your statement, filled in from a few questions',head:'Not ready yet? Get one reminder',note:'One email before March 31. No spam.',
@@ -1308,7 +1308,7 @@ function render(you,r,m){
     $('buyBtn').textContent=`Get my ${FAC.PRICE} packet`;
     $('buyHead').textContent=st==='MA'?'Ask your assessors to take a second look':'Ask your county to take a second look';
     $('buyWhat').textContent='A printable packet made for this home:';
-    $('buyList').innerHTML=(st==='MA'?['Similar homes\' sales and assessments','A worksheet for Form 128',`${m.city} steps and deadline`]:mn?['The similar homes, side by side','Ready-to-sign letters',"Your county's steps"]
+    $('buyList').innerHTML=(st==='MA'?['Similar homes\' sales and assessments','Form 128, filled in from your answers',`${m.city} steps and deadline`]:mn?['The similar homes, side by side','Ready-to-sign letters',"Your county's steps"]
       :[ownBuy?'The recorded sale and nearby sales':'Recent nearby sales','The state\'s DTE 1 form, filled in from your answers',`${m.county} County steps and deadline`]).map(x=>`<li>${esc(x)}</li>`).join('');
     $('buyDue').textContent=mn?'':st==='MA'?(FAC.maDue(m.path)?`Deadline: ${FAC.maDue(m.path)}.`:`Deadline: your actual bill's due date, usually ${MA_DUE}.`):'Deadline: March 31, 2027.';
     $('buySample').href='packet.html?sample=1'+(mn?'':st==='MA'?'&state=ma':'&state=oh');
