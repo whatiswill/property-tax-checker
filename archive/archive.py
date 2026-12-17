@@ -311,6 +311,18 @@ def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
                     with z.open(info) as s, open(target, "wb") as d:
                         shutil.copyfileobj(s, d, 1 << 20)
                     out.append((info.filename, target))
+                elif re.search(r"\.(xml|xlsx)$", info.filename, re.I) and info.file_size > 10_000:
+                    # county exports (e.g. Ohio "Parcel Dwelling.xml") hold condition, grade and remodel tables
+                    raw = work / f"{path.stem}-{slug(info.filename)}{Path(info.filename).suffix.lower()}"
+                    with z.open(info) as s, open(raw, "wb") as d:
+                        shutil.copyfileobj(s, d, 1 << 20)
+                    if raw.suffix == ".xml":
+                        target = xml_to_csv(raw, Path(info.filename).stem.replace(" ", "_"))
+                        if target:
+                            out.append((info.filename, target))
+                    else:
+                        out += [(f"{info.filename}#{n}", t) for n, t in sheet_tables(raw, work)]
+                    raw.unlink(missing_ok=True)
     except zipfile.BadZipFile:
         pass
     except NotImplementedError:   # Deflate64 and other methods Python can't read: use the unzip tool
@@ -322,6 +334,46 @@ def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
                 out.append((str(f.relative_to(folder)), f))
     return out
 
+
+
+def xml_to_csv(src: Path, row_tag: str) -> Path | None:
+    """Flat XML table (one element per row, values as attributes or child elements) to CSV. If no element is named
+    row_tag, the most common element that has children is taken as the row."""
+    import csv
+    import xml.etree.ElementTree as ET
+    from collections import Counter
+
+    def rows(tag):
+        for _, el in ET.iterparse(src, events=("end",)):
+            if el.tag.split("}")[-1] == tag:
+                got = dict(el.attrib)
+                for child in el:
+                    if len(child) == 0:
+                        got[child.tag.split("}")[-1]] = (child.text or "").strip()
+                yield got
+                el.clear()
+    try:
+        tags = Counter()
+        for i, (_, el) in enumerate(ET.iterparse(src, events=("end",))):
+            if len(el):
+                tags[el.tag.split("}")[-1]] += 1
+            if i > 200_000:
+                break
+        tag = row_tag if row_tag in tags else (tags.most_common(1)[0][0] if tags else None)
+        if not tag:
+            return None
+        cols: dict[str, None] = {}
+        for r in rows(tag):
+            cols.update(dict.fromkeys(r))
+        dest = src.with_suffix(".csv")
+        with open(dest, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(cols))
+            w.writeheader()
+            for r in rows(tag):
+                w.writerow(r)
+        return dest
+    except ET.ParseError:
+        return None
 
 def sheet_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
     """Each sheet of a spreadsheet as a CSV, for conversion (the spreadsheet itself is kept whole too)."""
