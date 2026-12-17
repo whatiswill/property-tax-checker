@@ -1,6 +1,6 @@
 """Value counts of condition / grade / remodel / neighbourhood-like columns in public county files (one URL per line).
 Prints column names and the most common values only: never owner columns, never whole rows."""
-import collections, csv, io, re, sqlite3, sys, tempfile, urllib.request, zipfile
+import collections, csv, io, re, sqlite3, sys, tempfile, urllib.parse, urllib.request, zipfile
 
 UA = {"User-Agent": "property-tax-checker data robot"}
 WANT = re.compile(r"cond|grade|cdu|remod|eff|nbhd|neigh|qual|yr_?rem|view|water", re.I)
@@ -48,12 +48,18 @@ def table_from(name, data):
         import xml.etree.ElementTree as ET
         rows, header = [], []
         for ev, el in ET.iterparse(io.BytesIO(data)):
-            if len(el) and all(not len(c) for c in el):
+            if el.attrib and not len(el):
+                d = dict(el.attrib)
+            elif len(el) and all(not len(c) for c in el):
                 d = {c.tag: (c.text or "") for c in el}
+            else:
+                continue
+            if True:
                 if not header:
                     header = list(d)
                 rows.append(d)
-                el.clear()
+                if len(el):
+                    el.clear()
                 if len(rows) >= 600000:
                     break
         show(name, header, rows)
@@ -70,12 +76,13 @@ def table_from(name, data):
 
 
 def walk(name, data, only):
-    if zipfile.is_zipfile(io.BytesIO(data)):
+    if zipfile.is_zipfile(io.BytesIO(data)) and not name.lower().endswith(".xlsx"):
         z = zipfile.ZipFile(io.BytesIO(data))
         for info in z.infolist():
             if only and not re.search(only, info.filename, re.I):
                 continue
             if info.is_dir() or info.file_size > 2.5e9:
+                print(" skipped", info.filename, info.file_size)
                 continue
             walk(info.filename, z.read(info), "")
     else:
@@ -92,6 +99,11 @@ for line in open(sys.argv[1]):
     url, _, only = line.partition(" ")
     print("=====", url, only)
     try:
+        if url.endswith("/"):  # a folder listing: take the newest link whose name matches the pattern
+            page = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read().decode("latin-1")
+            links = sorted(re.findall(r'HREF="([^"]*' + only.split("|")[0] + ')"', page, re.I))
+            url, only = urllib.parse.urljoin(url, links[-1]), ""
+            print(" newest:", url)
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800) as r:
             data = r.read()
         walk(url.split("?")[0], data, only)
