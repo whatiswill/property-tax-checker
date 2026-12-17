@@ -311,6 +311,17 @@ def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
                     with z.open(info) as s, open(target, "wb") as d:
                         shutil.copyfileobj(s, d, 1 << 20)
                     out.append((info.filename, target))
+                elif (re.search(r"(\.dat|/[^./]+|^[^./]+)$", info.filename, re.I) and info.file_size > 10_000
+                      and not info.is_dir()):
+                    # CAMA tables shipped without an extension (e.g. Clark/Ashtabula "DWELL"): keep if delimited text
+                    target = work / f"{path.stem}-{slug(info.filename)}.csv"
+                    with z.open(info) as s, open(target, "wb") as d:
+                        shutil.copyfileobj(s, d, 1 << 20)
+                    head = target.open("rb").read(4096)
+                    if b"\0" not in head and any(c in head for c in (b",", b"\t", b"|")):
+                        out.append((info.filename, target))
+                    else:
+                        target.unlink(missing_ok=True)
                 elif re.search(r"\.(sqlite|sqlite3|db)$", info.filename, re.I) and info.file_size > 10_000:
                     raw = work / f"{path.stem}-{slug(info.filename)}.sqlite"
                     with z.open(info) as s, open(raw, "wb") as d:
