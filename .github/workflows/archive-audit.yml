@@ -1,0 +1,23 @@
+name: archive-audit
+# Lists which stored tables carry condition / quality / remodel / permit fields (column names only).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["archive/audit_fields.py"]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python archive/audit_fields.py "$RUNNER_TEMP/audit"
