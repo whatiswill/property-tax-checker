@@ -7370,7 +7370,7 @@
     {
      "name": "Orange",
      "file": "orange.json",
-     "homes": 1476
+     "homes": 1477
     },
     {
      "name": "Parma",
@@ -7453,7 +7453,7 @@
      "homes": 141
     }
    ],
-   "homes": 379630,
+   "homes": 379631,
    "with_size": 1.0,
    "with_sale": 0.652,
    "value_year": 2026,
@@ -10517,164 +10517,6 @@
   },
   {
    "name": "Franklin",
-   "slug": "franklin-ma",
-   "state": "MA",
-   "cities": [
-    {
-     "name": "Bernardston",
-     "file": "bernardston.json",
-     "homes": 722,
-     "vy": 2025
-    },
-    {
-     "name": "Buckland",
-     "file": "buckland.json",
-     "homes": 563,
-     "vy": 2025
-    },
-    {
-     "name": "Charlemont",
-     "file": "charlemont.json",
-     "homes": 389,
-     "vy": 2025
-    },
-    {
-     "name": "Colrain",
-     "file": "colrain.json",
-     "homes": 557,
-     "vy": 2025
-    },
-    {
-     "name": "Conway",
-     "file": "conway.json",
-     "homes": 571,
-     "vy": 2025
-    },
-    {
-     "name": "Deerfield",
-     "file": "deerfield.json",
-     "homes": 1611,
-     "vy": 2025
-    },
-    {
-     "name": "Erving",
-     "file": "erving.json",
-     "homes": 529,
-     "vy": 2025
-    },
-    {
-     "name": "Gill",
-     "file": "gill.json",
-     "homes": 467,
-     "vy": 2025
-    },
-    {
-     "name": "Greenfield",
-     "file": "greenfield.json",
-     "homes": 4253,
-     "vy": 2026
-    },
-    {
-     "name": "Hawley",
-     "file": "hawley.json",
-     "homes": 139,
-     "vy": 2025
-    },
-    {
-     "name": "Heath",
-     "file": "heath.json",
-     "homes": 315,
-     "vy": 2025
-    },
-    {
-     "name": "Leverett",
-     "file": "leverett.json",
-     "homes": 616,
-     "vy": 2025
-    },
-    {
-     "name": "Leyden",
-     "file": "leyden.json",
-     "homes": 251,
-     "vy": 2024
-    },
-    {
-     "name": "Monroe",
-     "file": "monroe.json",
-     "homes": 61,
-     "vy": 2024
-    },
-    {
-     "name": "Montague",
-     "file": "montague.json",
-     "homes": 2144,
-     "vy": 2025
-    },
-    {
-     "name": "New Salem",
-     "file": "new-salem.json",
-     "homes": 414,
-     "vy": 2026
-    },
-    {
-     "name": "Northfield",
-     "file": "northfield.json",
-     "homes": 1060,
-     "vy": 2024
-    },
-    {
-     "name": "Orange",
-     "file": "orange.json",
-     "homes": 2134,
-     "vy": 2026
-    },
-    {
-     "name": "Rowe",
-     "file": "rowe.json",
-     "homes": 191,
-     "vy": 2025
-    },
-    {
-     "name": "Shelburne",
-     "file": "shelburne.json",
-     "homes": 500,
-     "vy": 2025
-    },
-    {
-     "name": "Shutesbury",
-     "file": "shutesbury.json",
-     "homes": 734,
-     "vy": 2025
-    },
-    {
-     "name": "Sunderland",
-     "file": "sunderland.json",
-     "homes": 817,
-     "vy": 2025
-    },
-    {
-     "name": "Wendell",
-     "file": "wendell.json",
-     "homes": 328,
-     "vy": 2026
-    },
-    {
-     "name": "Whately",
-     "file": "whately.json",
-     "homes": 539,
-     "vy": 2025
-    }
-   ],
-   "homes": 20825,
-   "with_size": 0.956,
-   "with_sale": 0.585,
-   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
-   "except": [
-    "Ashfield"
-   ]
-  },
-  {
-   "name": "Franklin",
    "slug": "franklin-oh",
    "state": "OH",
    "cities": [
@@ -11041,6 +10883,164 @@
    "year_basis": "The Auditor's nightly parcel file has no year column. It is the current roll, posted after the tax year 2026 values were set.",
    "pay_year": 2027,
    "source": "Franklin County Auditor"
+  },
+  {
+   "name": "Franklin",
+   "slug": "franklin-ma",
+   "state": "MA",
+   "cities": [
+    {
+     "name": "Bernardston",
+     "file": "bernardston.json",
+     "homes": 722,
+     "vy": 2025
+    },
+    {
+     "name": "Buckland",
+     "file": "buckland.json",
+     "homes": 563,
+     "vy": 2025
+    },
+    {
+     "name": "Charlemont",
+     "file": "charlemont.json",
+     "homes": 389,
+     "vy": 2025
+    },
+    {
+     "name": "Colrain",
+     "file": "colrain.json",
+     "homes": 557,
+     "vy": 2025
+    },
+    {
+     "name": "Conway",
+     "file": "conway.json",
+     "homes": 571,
+     "vy": 2025
+    },
+    {
+     "name": "Deerfield",
+     "file": "deerfield.json",
+     "homes": 1611,
+     "vy": 2025
+    },
+    {
+     "name": "Erving",
+     "file": "erving.json",
+     "homes": 529,
+     "vy": 2025
+    },
+    {
+     "name": "Gill",
+     "file": "gill.json",
+     "homes": 467,
+     "vy": 2025
+    },
+    {
+     "name": "Greenfield",
+     "file": "greenfield.json",
+     "homes": 4253,
+     "vy": 2026
+    },
+    {
+     "name": "Hawley",
+     "file": "hawley.json",
+     "homes": 139,
+     "vy": 2025
+    },
+    {
+     "name": "Heath",
+     "file": "heath.json",
+     "homes": 315,
+     "vy": 2025
+    },
+    {
+     "name": "Leverett",
+     "file": "leverett.json",
+     "homes": 616,
+     "vy": 2025
+    },
+    {
+     "name": "Leyden",
+     "file": "leyden.json",
+     "homes": 251,
+     "vy": 2024
+    },
+    {
+     "name": "Monroe",
+     "file": "monroe.json",
+     "homes": 61,
+     "vy": 2024
+    },
+    {
+     "name": "Montague",
+     "file": "montague.json",
+     "homes": 2144,
+     "vy": 2025
+    },
+    {
+     "name": "New Salem",
+     "file": "new-salem.json",
+     "homes": 414,
+     "vy": 2026
+    },
+    {
+     "name": "Northfield",
+     "file": "northfield.json",
+     "homes": 1060,
+     "vy": 2024
+    },
+    {
+     "name": "Orange",
+     "file": "orange.json",
+     "homes": 2134,
+     "vy": 2026
+    },
+    {
+     "name": "Rowe",
+     "file": "rowe.json",
+     "homes": 191,
+     "vy": 2025
+    },
+    {
+     "name": "Shelburne",
+     "file": "shelburne.json",
+     "homes": 500,
+     "vy": 2025
+    },
+    {
+     "name": "Shutesbury",
+     "file": "shutesbury.json",
+     "homes": 734,
+     "vy": 2025
+    },
+    {
+     "name": "Sunderland",
+     "file": "sunderland.json",
+     "homes": 817,
+     "vy": 2025
+    },
+    {
+     "name": "Wendell",
+     "file": "wendell.json",
+     "homes": 328,
+     "vy": 2026
+    },
+    {
+     "name": "Whately",
+     "file": "whately.json",
+     "homes": 539,
+     "vy": 2025
+    }
+   ],
+   "homes": 20825,
+   "with_size": 0.956,
+   "with_sale": 0.585,
+   "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)",
+   "except": [
+    "Ashfield"
+   ]
   },
   {
    "name": "Franklin",
@@ -18573,7 +18573,7 @@
      "homes": 387
     },
     {
-     "name": "Mcarthur Township",
+     "name": "McArthur Township",
      "file": "mcarthur-township.json",
      "homes": 431
     },
@@ -18690,7 +18690,7 @@
     {
      "name": "Amherst",
      "file": "amherst.json",
-     "homes": 7724
+     "homes": 7723
     },
     {
      "name": "Avon",
@@ -18771,6 +18771,11 @@
      "name": "Sheffield Village",
      "file": "sheffield-village.json",
      "homes": 1241
+    },
+    {
+     "name": "South Amherst",
+     "file": "south-amherst.json",
+     "homes": 1
     },
     {
      "name": "Spencer",
@@ -21418,7 +21423,7 @@
      "homes": 288
     },
     {
-     "name": "Mcconnelsville",
+     "name": "McConnelsville",
      "file": "mcconnelsville.json",
      "homes": 20
     },
@@ -28761,9 +28766,9 @@
      "homes": 2
     }
    ],
-   "homes": 21261,
+   "homes": 21384,
    "with_size": 0.994,
-   "with_sale": 0.609,
+   "with_sale": 0.611,
    "value_year": 2026,
    "year_basis": "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year 2026 values were set.",
    "pay_year": 2027,
