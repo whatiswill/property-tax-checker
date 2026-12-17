@@ -145,3 +145,37 @@ def test_condition_is_set_aside_when_it_would_reach_far_away():
       console.log(JSON.stringify({cond:r.match.cond,far:r.comps.some(c=>c.pin[0]==='f')}));
     """)
     assert got == {"cond": False, "far": False}
+
+
+def test_far_above_its_neighbours_is_hard_to_compare_not_over():
+    got = run("""
+      const h=(pin,sqft,emv,lon)=>({pin,addr:pin+' GULF DR',sqft,year:1960,emv,tax:0,type:'single family',sale:'',price:0,lat:26,lon,land:0,acres:0});
+      const you=h('you',1500,2500000,-81.8);
+      const comps=Array.from({length:20},(_,i)=>h('c'+i,1500,600000+i*5000,-81.801-i*0.0003));
+      const r=FAC.compare(you,[you,...comps]);
+      console.log(JSON.stringify({verdict:r.verdict,unlike:r.unlike,sells:FAC.sells('x-mn','MN',r,you,2026,'x',new Date())}));
+    """)
+    assert got["unlike"] is True and got["verdict"] != "over" and got["sells"] is False
+
+
+def test_without_land_values_over_needs_sales_to_agree():
+    got = run("""
+      const h=(pin,emv,price,lon)=>({pin,addr:pin+' PINE ST',sqft:1500,year:1980,emv,tax:0,type:'single family',sale:price?'2026-05-01':'',price,lat:30,lon,land:0,acres:0});
+      const you=h('you',450000,0,-95);
+      const quiet=Array.from({length:20},(_,i)=>h('c'+i,330000+i*1000,0,-95.001-i*0.0003));
+      const sold=Array.from({length:20},(_,i)=>h('c'+i,330000+i*1000,i<4?340000:0,-95.001-i*0.0003));
+      const a=FAC.compare(you,[you,...quiet]),b=FAC.compare(you,[you,...sold]);
+      console.log(JSON.stringify({noSales:a.verdict,withSales:b.verdict}));
+    """)
+    assert got == {"noSales": "some", "withSales": "over"}
+
+
+def test_condos_do_not_switch_the_lot_match_off_for_houses():
+    got = run("""
+      const h=(pin,type,acres,lon)=>({pin,addr:pin+' BAY ST',sqft:1500,year:1950,emv:500000,tax:0,type,sale:'',price:0,lat:42,lon,land:200000,acres});
+      const you=h('you','single family',0.2,-71);
+      const houses=Array.from({length:30},(_,i)=>h('h'+i,'single family',0.15+(i%4)*0.03,-71.001-i*0.0003));
+      const condos=Array.from({length:40},(_,i)=>h('k'+i,'condo',0,-71.002-i*0.0003));
+      console.log(JSON.stringify({lot:FAC.compare(you,[you,...houses,...condos]).lot}));
+    """)
+    assert got == {"lot": True}

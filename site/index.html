@@ -1200,6 +1200,12 @@ function ohTop(you,r,oh){
   return `<div class="badge ${oh.kind==='few'?'few':oh.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
    <div class="nums"><div><b>${money(you.emv)}</b><span>Market value (auditor)${yearTag(r.county)}</span></div>${second}</div>`;
 }
+/* A home far above its comparison homes (twice their value or land value): no gap is claimed. */
+function unlikeTop(you,r,vw,m){
+  return `<div class="badge few"><span class="dot" aria-hidden="true"></span>Hard to compare</div>
+   <p class="headline">Too different from the similar homes nearby for a fair comparison</p>
+   <div class="nums"><div><b>${money(you.emv)}</b><span>${vw==='assessed'?'Assessed value':'Market value'}${yearTag(r.county,m.path)}</span></div><div><b>${money(median(r.comps.map(h=>h.emv)))}</b><span>Typical value of the homes compared</span></div></div>`;
+}
 /* Extra matching the county's records allowed (see FAC.compare's usable()). */
 function matchText(r){
   const m=r.match||{},q=[m.cond&&'condition',m.grade&&'build quality'].filter(Boolean);
@@ -1284,7 +1290,7 @@ function render(you,r,m){
   const words={over:'Take a closer look',some:'A little on the high side',fine:'Looks in line'};
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
-   ${cts?ctTop(you,r,cts,rv):oh?ohTop(you,r,oh):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
+   ${cts?ctTop(you,r,cts,rv):oh?ohTop(you,r,oh):r.unlike?unlikeTop(you,r,vw,m):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
    <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`${bldg(r)?'Building valued':'Valued'} higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
    <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.'+capNote(r.county):'Little or no tax difference'}</em>`:''}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>${vw==='assessed'?'Assessed value':'Market value'}${yearTag(r.county,m.path)}</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
@@ -1297,6 +1303,7 @@ function render(you,r,m){
   /* How the homes were matched, where the county's data allowed more than size and age. */
   if(!oh&&!cts&&(bldg(r)||r.lot))$('why').textContent+=(bldg(r)?` Land is left out: we compare each home's building value (its value minus the ${vw==='assessed'?'assessors\'':'county\'s'} land value) per sq ft, then add your own land value back.`:'')+(r.lot?` Only homes on lots from half to double yours (${r.acres<1?Math.round(r.acres*43560).toLocaleString()+' sq ft':r.acres.toFixed(2)+' acres'}) count.`:'');
   if(!cts)$('why').textContent+=matchText(r);
+  if(r.unlike&&!oh&&!cts)$('why').textContent=`This home is valued at more than twice the similar homes nearby${r.basis==='building'?', or its land is':''}, which usually means a much bigger or waterfront lot, a prime spot or a far finer house. A per-square-foot comparison says little there. An appraisal, or sales of homes truly like yours, would be the evidence to look at.`;
   if(!r.located&&!oh)$('why').textContent="We couldn't place this home on the map, so it is compared with the 25 homes closest in size and age in its area, not the nearest ones. "+$('why').textContent;
   /* Mostly homes from the next town (a home near a town line): say so, since lots, zoning and schools can change at the line. */
   const away=r.comps.filter(h=>h.town),awayTown=away.length*2>r.comps.length?[...new Set(away.map(h=>h.town))]:[];

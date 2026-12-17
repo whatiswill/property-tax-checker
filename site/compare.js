@@ -63,7 +63,10 @@ function pick(you,homes,tier,f){
 function usable(you,homes){
   const most=(test,share)=>homes.filter(test).length>=homes.length*share;
   const building=hasLand(you)&&most(hasLand,0.5);
-  return {building,lot:lotKnown(you)&&most(h=>h.acres>0,0.8),land:building&&you.type!=='condo',
+  /* Lot sizes are judged among homes of the same type: condos carry no lot, so a town with many condos must not
+     switch the lot match off for its houses. */
+  const kin=homes.filter(h=>h.type===you.type);
+  return {building,lot:lotKnown(you)&&kin.filter(h=>h.acres>0).length>=kin.length*0.8,land:building&&you.type!=='condo',
     cond:you.cond>0&&most(h=>h.cond>0,0.5),grade:you.grade>0&&most(h=>h.grade>0,0.5),eff:you.eff>0&&most(h=>h.eff>0,0.5)};
 }
 const nearest=(you,list)=>list.filter(h=>h.lat&&h.lon).map(h=>miles(you,h)).sort((a,b)=>a-b);
@@ -118,9 +121,15 @@ function compare(you,homes,tier,how){
      two years (open-market-looking sales only) and their rate puts this home at or above its own value, the result
      stays at "some" (Will, December 16, 2026). */
   const fair=sold.filter(h=>!oddSale(h)),salesSayHigher=fair.length>=3&&at(median(fair.map(salePer)))>=you.emv;
-  const verdict=pct>=0.75&&gap>=10000&&!salesSayHigher?'over':pct>=0.5&&gap>0?'some':'fine';
+  /* unlike: a home far above its comparison homes (value over twice theirs, or land over twice theirs): waterfront,
+     estate lots, luxury builds. Per-sq-ft comparisons say little there, so no "over" and no dollar gap is claimed.
+     salesSayLower: where the county gives no land value, "over" also needs at least 3 clean recent sales putting the
+     home $10,000 or more below its value, since land alone can make a home look high (review, December 17, 2026). */
+  const unlike=you.emv>2*median(comps.map(h=>h.emv))||building&&you.land>2*median(comps.map(h=>h.land));
+  const salesSayLower=fair.length>=3&&you.emv-at(median(fair.map(salePer)))>=10000;
+  const verdict=pct>=0.75&&gap>=10000&&!salesSayHigher&&!unlike&&(building||salesSayLower)?'over':pct>=0.5&&gap>0?'some':'fine';
   return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,soldNear,rate,verdict,tier,
-    basis:building?'building':'total',lot,salesSayHigher,match:f,acres:lot?you.acres:0,land:land(you),per,salePer,at};
+    basis:building?'building':'total',lot,salesSayHigher,salesSayLower,unlike,match:f,acres:lot?you.acres:0,land:land(you),per,salePer,at};
 }
 /* Nearby homes across town lines. A home near the edge of its town or ZIP file has neighbours in the next file, so
    the comparison also pulls in the files whose homes come within reach, then applies the same filters. boxes is the
@@ -231,7 +240,7 @@ const maLastDay=path=>MA_LAST_DAY[maTown(path)]||MA_LAST_DAY_ALL;
 const sellsMA=(r,you,valueYear,path,now)=>MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1&&!paidAbove(you)&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&cleanSalesGap(you,r)>=MA_MIN_GAP);
 const sells=(countySlug,state,r,you,valueYear,path,now)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA','WA','CO'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path,now):state==='OH'
   ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&!paidAbove(you)&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&cleanSalesGap(you,r)>=OH_MIN_GAP)
-  :SELLING&&r.verdict!=='fine');
+  :SELLING&&r.verdict!=='fine'&&!r.unlike);
 /* Whether the packet is on sale at all in this home's county or town today (the home's own numbers aside): decides
    whether the page's packet band shows the packet and price or only a deadline reminder. */
 const sellsHere=(countySlug,state,valueYear,path,now)=>state==='MA'?MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1
