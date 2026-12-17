@@ -172,7 +172,7 @@ function hub() {
 /* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
    town with enough homes, so people searching for their own place find the free check. These pages never mention the
    packet outside the places where it is on sale, and state each state's appeal window only in general terms. ---------- */
-const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington' };
+const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado' };
 const CITY_MIN = 1500;               // a city (all its ZIP parts together) needs this many homes for its own page
 const TOWN_MIN = 300;                // Massachusetts and Connecticut towns: each town is its own assessor
 const RULES = {
@@ -186,6 +186,7 @@ const RULES = {
   NC: "In North Carolina, you can ask the county assessor for an informal review, then appeal to the county Board of Equalization and Review, which usually meets in the first months of the year.",
   VA: "In Virginia, new assessments are mailed early in the year. You can ask the county's assessment office for a review, then appeal to the Board of Equalization by the dates on your notice. Filing is free.",
   WA: "In Washington, value notices go out area by area during the year. You can ask the county Assessor for a review, then appeal to the County Board of Equalization by July 1 or 60 days after the notice's mailing date, whichever is later. Filing is free.",
+  CO: "In Colorado, every county reappraises in odd years and mails notices of value around May 1. You can appeal to the county Assessor from May 1 to June 8, then to the County Board of Equalization by September 15. Filing is free.",
 };
 const baseName = n => String(n).replace(/\s*\([^)]*\)\s*$/, '').trim().replace(/\bMc([a-z])/g, (m, a) => 'Mc' + a.toUpperCase());
 /* What "flagged for a closer look" means, said once under the counts. */
