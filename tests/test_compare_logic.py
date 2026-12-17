@@ -81,3 +81,31 @@ def test_rural_home_looks_next_door_even_when_its_own_file_reaches_far():
       console.log(JSON.stringify({before:before.radius>15,after:after.radius<3,n:after.comps.length}));
     """)
     assert got == {"before": True, "after": True, "n": 25}
+
+
+def test_land_is_left_out_and_lots_match_where_known():
+    got = run("""
+      /* The subject: a small house on a valuable lot. Neighbours: bigger houses on the same land value, some on big lots. */
+      const h=(pin,sqft,emv,land,acres,lon)=>({pin,addr:pin+' MAIN ST',sqft,year:1950,emv,tax:0,type:'single family',sale:'',price:0,lat:42,lon,land,acres});
+      const you=h('you',900,520000,300000,0.12,-71.000);
+      const near=Array.from({length:30},(_,i)=>h('n'+i,880+i*8,500000+i*1000,300000,0.11+(i%3)*0.01,-71.001-i*0.0005));
+      const big=Array.from({length:10},(_,i)=>h('b'+i,900,900000,700000,3.2,-71.0002-i*0.0001));
+      const r=FAC.compare(you,[you,...near,...big]);
+      const plain=FAC.compare({...you,land:0,acres:0},[you,...near,...big].map(x=>({...x,land:0,acres:0})));
+      console.log(JSON.stringify({basis:r.basis,lot:r.lot,bigUsed:r.comps.some(c=>c.pin[0]==='b'),typical:Math.round(r.typical),
+        landBack:Math.round(r.typical-r.mid*you.sqft),plainBasis:plain.basis,plainLot:plain.lot}));
+    """)
+    assert got["basis"] == "building" and got["lot"] is True and got["bigUsed"] is False
+    assert got["landBack"] == 300000
+    assert got["plainBasis"] == "total" and got["plainLot"] is False
+
+
+def test_over_waits_when_recent_sales_say_higher():
+    got = run("""
+      const h=(pin,sqft,emv,price,lon)=>({pin,addr:pin+' ELM ST',sqft,year:1990,emv,tax:0,type:'single family',sale:price?'2026-06-01':'',price,lat:40,lon,land:0,acres:0});
+      const you=h('you',1500,400000,0,-83);
+      const comps=Array.from({length:20},(_,i)=>h('c'+i,1500,300000,i<4?420000:0,-83.001-i*0.0003));
+      const r=FAC.compare(you,[you,...comps]);
+      console.log(JSON.stringify({verdict:r.verdict,salesSayHigher:r.salesSayHigher}));
+    """)
+    assert got == {"verdict": "some", "salesSayHigher": True}

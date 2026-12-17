@@ -224,7 +224,7 @@ def test_goodhue_rows_build_into_homes(tmp_path, monkeypatch):
     build_data.build(raw, tmp_path / "out")
     home = json.loads((tmp_path / "out" / "goodhue" / "red-wing.json").read_text())[0]
     assert home[:9] == ["550000001", "101 MAIN ST", 1556, 1997, 457000, 5256, "1.5 story", "2006-08-30", 327500]  # 1.15%
-    assert home[9:] == [44.5, -92.5]
+    assert home[9:11] == [44.5, -92.5]
 
 
 def test_ohio_place_names():
