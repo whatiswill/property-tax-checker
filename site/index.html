@@ -577,6 +577,15 @@ footer .f-main{margin:0 0 8px;line-height:1.5}
 footer .f-links{margin:0 0 8px}footer .f-links a,footer .f-more summary{color:#c9ccd1}
 footer .f-more summary{cursor:pointer;display:inline-block;text-decoration:underline;text-underline-offset:3px}
 footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
+
+/* Search first (option 2): the address box comes right under the headline; the sentence under the headline becomes
+   three short ticks under the button. */
+.hero .lede{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font:600 14px/1.3 Inter,sans-serif;color:#d4d6da}
+.chips span{display:inline-flex;align-items:center;gap:6px}.chips svg{color:#4ade80}
+.hero h1{font-size:clamp(34px,9vw,52px)}
+@media(max-width:719px){.hero{padding-bottom:8px!important}.hero h1{font-size:36px!important}.askcard{padding-top:4px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -615,14 +624,15 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 <div class="wrap askwrap">
   <div class="askcard">
     <form class="ask" id="ask" autocomplete="off" novalidate>
-      <label class="f" for="addr">Enter your address
+      <label class="f" for="addr"><span class="sr">Enter your address</span>
         <span class="combo">
-          <input id="addr" type="text" inputmode="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. 123 Main St" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+          <input id="addr" type="text" inputmode="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Your address, like 123 Main St" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
           <ul class="sug" id="sug" role="listbox" aria-label="Matching homes" hidden></ul>
         </span>
       </label>
       <button type="submit" id="go">Check my home</button>
     </form>
+    <p class="chips" id="chips"><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>Free</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>No sign-up</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>About 20 seconds</span></p>
     <div class="err" id="err" role="alert"></div>
     <div class="askfoot">
       <div class="mode live" role="status"><span id="mode">Loading homes…</span></div>
@@ -968,7 +978,7 @@ async function loadIndexOnce(){
     /* A live-status line with the number of homes covered, not a list of places (Will, Dec 13). */
     const homes=index.counties.reduce((n,c)=>n+(c.homes||0),0),full=index.counties.filter(c=>(c.state||'MN')==='MN'&&!c.partial&&!c.except).map(c=>c.name);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-    $('mode').innerHTML=`<b>${homes.toLocaleString('en-US')} homes</b> covered · updated ${esc(when)}`;
+    $('mode').innerHTML=`<b>${(homes/1e6).toFixed(1)}M homes</b> covered · updated ${esc(when.replace(/, \d{4}$/,''))}`;
     $('otherCounty').insertAdjacentHTML('beforeend','<optgroup label="Minnesota">'+MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join('')
       +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another Massachusetts town">Another Massachusetts town</option><option value="Another Connecticut town">Another Connecticut town</option><option value="Another Illinois county">Another Illinois county</option><option value="Another Texas county">Another Texas county</option><option value="Another Florida county">Another Florida county</option><option value="Another North Carolina county">Another North Carolina county</option><option value="Another Virginia county">Another Virginia county</option><option value="Another Washington county">Another Washington county</option><option value="Another state">Another state</option></optgroup>');
   }catch{
@@ -1370,22 +1380,22 @@ async function fromHash(){
 const LAND=new URLSearchParams(location.search),landCounty=(LAND.get('c')||'').toLowerCase(),OH_NAMES={'franklin-oh':'Franklin','cuyahoga-oh':'Cuyahoga','summit-oh':'Summit','stark-oh':'Stark','union-oh':'Union'};
 if(OH_NAMES[landCounty]||LAND.get('st')==='oh'){
   const name=OH_NAMES[landCounty];
-  $('eyebrow').textContent=name?`For ${name} County, Ohio homeowners`:'For Ohio homeowners';
+  $('eyebrow').textContent=(name?`${name} County, Ohio`:'Ohio homes')+' · due March 31';
   $('lede').textContent="Compare your auditor value with recent sales nearby. Free. Complaints are due March 31, 2027.";
   setReminder('OHSELL',name?'':`Ohio · on sale in ${FAC.SELL_IN.length} counties`);
   if(name)loadIndex().then(()=>{if(!location.hash)setSteps(landCounty)});
 }
 if(LAND.get('st')==='ma'){
-  $('eyebrow').textContent='For Massachusetts homeowners';
+  $('eyebrow').textContent='Massachusetts homes · most due Feb 1';
   $('lede').textContent='Compare your assessed value with similar homes nearby. Free. File by the due date on your first actual tax bill, usually February 1, 2027.';
   setReminder(FAC.MA_SELLING?'MASELL':'MA',FAC.MA_SELLING?`Massachusetts · on sale in ${FAC.MA_OPEN.length} towns`:'');
 }
 if(LAND.get('st')==='ct'){
-  $('eyebrow').textContent='For Connecticut homeowners';
+  $('eyebrow').textContent='Connecticut homes · due Feb 20';
   $('lede').textContent='Compare your home\'s value with similar homes and recent sales nearby. Free. Appeals are due February 20, 2027.';
   setReminder('CT');
 }
-{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`For ${nm} homeowners`}
+{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`${nm} homes`}
 loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()}).then(async()=>{
   step('land');const a=(LAND.get('a')||'').slice(0,120);if(!a||location.hash)return;
   $('addr').value=a;step('type');await onType();
