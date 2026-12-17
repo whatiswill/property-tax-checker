@@ -686,6 +686,18 @@ def oh_kind(luc) -> str | None:
     return "single family" if code in ("510", "511", "512") else "condo" if code == "550" else None
 
 
+def any_date(v) -> str | None:
+    """A sale date given as epoch milliseconds, YYYY-MM-DD... or M/D/YYYY text, as YYYY-MM-DD."""
+    t = str(v or "").strip()
+    if re.fullmatch(r"-?\d{9,}(\.\d+)?", t):
+        return epoch_date(t)
+    m = re.match(r"(\d{4})-(\d\d)-(\d\d)", t) or None
+    if m:
+        return m.group(0)
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", t)
+    return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else None
+
+
 def epoch_date(ms) -> str | None:
     from datetime import datetime, timezone
     try:
@@ -4496,7 +4508,8 @@ def fetch_weld_co(out: Path) -> int:
     rows = []
     for a, r in inv.items():
         b, p = r["BLTASID"].upper(), r["PROPTYPE"].upper()
-        if "MOBILE" in b or "MNFCTRD" in b or "MANUF" in p or dollars(r["BLDGS"]) != 1:
+        if p not in ("RESIDENTIAL", "CONDO", "TOWNHOUSE") or "MOBILE" in b or "MNFCTRD" in b or "GARAGE" in b \
+                or "PERMIT" in b or dollars(r["BLDGS"]) != 1:
             continue
         kind = "condo" if "CONDO" in p or "CONDO" in b or "TOWN" in b or "ROW" in b else "single family"
         v, size, pt, num = value.get(a, 0), dollars(r["RESIDENTIALSF"]), where.get(r["PARCELNB"]), r["STREETNO"]
@@ -4562,7 +4575,8 @@ def fetch_jefferson_co(out: Path) -> int:
         st = str(r.get("STTSTRC") or "")
         kinds[st] += 1
         u = st.upper()
-        kind = "condo" if "CONDO" in u or "TOWN" in u or "ROW" in u else "single family" if "SINGLE" in u else None
+        kind = {"SINGLE FAMILY": "single family", "SINGLE FAMILY ROWHOUSE": "condo", "TOWNHOMES": "condo",
+                "CONDO, RES: ATTACHED": "condo"}.get(u)
         pin = str(r.get("PIN") or "")
         value, size = dollars(r.get("TOTACTVAL")), dollars(r.get("STTGRSAREA"))
         num = str(r.get("PRPSTRNUM") or "").lstrip("0")
@@ -4597,12 +4611,12 @@ ARAPAHOE_CO_SITUS = "https://gis.arapahoegov.com/arcgis/rest/services/OpenDataSe
 def fetch_arapahoe_co(out: Path) -> int:
     situs = {}
     for r in table_rows(ARAPAHOE_CO_SITUS, ["PARCEL_ID", "Addr_NUM", "Pre_Dir", "Street", "St_Type", "Post_Dir", "Unit",
-                                            "City", "Zip"], where="Addr_NUM <> '0'"):
+                                            "City", "Zip"], where="Addr_NUM <> '0'", page=500):
         situs[str(r.get("PARCEL_ID") or "")] = r
     rows, seen = [], set()
     for r in table_rows(ARAPAHOE_CO, ["PARCEL_ID", "DOR_Code", "Bld_Style", "Heated_Area", "Yr_Built", "Market_Val",
                                       "Sale_Date", "Sale_Price", "QorU", "INSIDE_X", "INSIDE_Y"],
-                        where="DOR_Code IN ('1212', '1230')", page=1000):
+                        where="DOR_Code IN ('1212', '1230')", page=500):
         pin = str(r.get("PARCEL_ID") or "")
         s = situs.get(pin)
         value, size = dollars(r.get("Market_Val")), dollars(r.get("Heated_Area"))
@@ -4648,7 +4662,7 @@ def fetch_mesa_co(out: Path) -> int:
                 or dollars(r.get("TOTNOBLDGS")) > 1:
             continue
         seen.add(pin)
-        d = epoch_date(r.get("SDATE"))
+        d = any_date(r.get("SDATE"))
         q = str(r.get("SQUAL") or "")
         sale = (d, dollars(r.get("SPRICE"))) if d and q.startswith("Q") and q != "QV" and dollars(r.get("SCOUNT")) <= 1 else None
         kind = "condo" if r.get("BLDGUSE") == "1230" else "single family"
@@ -4678,7 +4692,7 @@ def fetch_broomfield_co(out: Path) -> int:
                         where="PROPERTYUSE LIKE 'Residential%'", page=2000, geom=True):
         use = str(r.get("PROPERTYUSE") or "")
         uses[use] += 1
-        if "LAND" in use.upper() or "DUPLEX" in use.upper() or "TRIPLEX" in use.upper():
+        if any(w in use.upper() for w in ("LAND", "DUPLEX", "TRIPLEX", "GARAGE", "MOBILE")):
             continue
         pin = str(r.get("ACCOUNTNUMBER") or r.get("PARCELNUMBER") or "")
         value, size = dollars(r.get("FINALACTUALVALUE")), dollars(r.get("LIVINGAREA"))
