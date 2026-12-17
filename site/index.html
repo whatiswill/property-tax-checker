@@ -167,7 +167,7 @@ footer .fine{font-size:13px;color:#7f95ae;border-top:1px solid rgb(255 255 255/.
 .sug li b{color:var(--ink);font-weight:600;font-size:16px}
 .sug li span{font-size:13px;color:var(--mute);font-weight:400}
 .sug li[aria-selected=true],.sug li:hover{background:var(--brand-soft)}
-.sug li.info{cursor:default;min-height:0;font-size:13px;color:var(--mute);background:none}.sug li.info .linkbtn{font-size:13px;padding:6px 0 0;display:block}
+.sug li.info{cursor:default;min-height:0;font-size:13px;color:var(--mute);background:none}.sug li.info .linkbtn{font-size:13px;padding:6px 0 0;display:block}.sug li.wait{display:flex;align-items:center;gap:8px}.sug li.wait::before{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #cbd5e1;border-top-color:var(--teal);animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .askfoot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:flex-start;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .linkbtn{background:none;color:var(--brand);font-weight:500;font-size:14px;min-height:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;border-radius:4px}
 .linkbtn:hover{background:none;color:var(--brand-d)}
@@ -577,6 +577,15 @@ footer .f-main{margin:0 0 8px;line-height:1.5}
 footer .f-links{margin:0 0 8px}footer .f-links a,footer .f-more summary{color:#c9ccd1}
 footer .f-more summary{cursor:pointer;display:inline-block;text-decoration:underline;text-underline-offset:3px}
 footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
+
+/* Search first (option 2): the address box comes right under the headline; the sentence under the headline becomes
+   three short ticks under the button. */
+.hero .lede{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font:600 14px/1.3 Inter,sans-serif;color:#d4d6da}
+.chips span{display:inline-flex;align-items:center;gap:6px}.chips svg{color:#4ade80}
+.hero h1{font-size:clamp(34px,9vw,52px)}
+@media(max-width:719px){.hero{padding-bottom:8px!important}.hero h1{font-size:36px!important}.askcard{padding-top:4px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -615,14 +624,15 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 <div class="wrap askwrap">
   <div class="askcard">
     <form class="ask" id="ask" autocomplete="off" novalidate>
-      <label class="f" for="addr">Enter your address
+      <label class="f" for="addr"><span class="sr">Enter your address</span>
         <span class="combo">
-          <input id="addr" type="text" inputmode="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. 123 Main St" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+          <input id="addr" type="text" inputmode="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Your address, like 123 Main St" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
           <ul class="sug" id="sug" role="listbox" aria-label="Matching homes" hidden></ul>
         </span>
       </label>
       <button type="submit" id="go">Check my home</button>
     </form>
+    <p class="chips" id="chips"><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>Free</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>No sign-up</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>About 20 seconds</span></p>
     <div class="err" id="err" role="alert"></div>
     <div class="askfoot">
       <div class="mode live" role="status"><span id="mode">Loading homes…</span></div>
@@ -977,7 +987,7 @@ async function loadIndexOnce(){
     /* A live-status line with the number of homes covered, not a list of places (Will, Dec 13). */
     const homes=index.counties.reduce((n,c)=>n+(c.homes||0),0),full=index.counties.filter(c=>(c.state||'MN')==='MN'&&!c.partial&&!c.except).map(c=>c.name);
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-    $('mode').innerHTML=`<b>${homes.toLocaleString('en-US')} homes</b> covered · updated ${esc(when)}`;
+    $('mode').innerHTML=`<b>${(homes/1e6).toFixed(1)}M homes</b> covered · updated ${esc(when.replace(/, \d{4}$/,''))}`;
     $('otherCounty').insertAdjacentHTML('beforeend','<optgroup label="Minnesota">'+MN.filter(n=>!full.includes(n)).map(n=>`<option>${esc(n)}</option>`).join('')
       +'</optgroup><optgroup label="Elsewhere"><option value="Another Ohio county">Another Ohio county</option><option value="Another Massachusetts town">Another Massachusetts town</option><option value="Another Connecticut town">Another Connecticut town</option><option value="Another Illinois county">Another Illinois county</option><option value="Another Texas county">Another Texas county</option><option value="Another Florida county">Another Florida county</option><option value="Another North Carolina county">Another North Carolina county</option><option value="Another Virginia county">Another Virginia county</option><option value="Another Washington county">Another Washington county</option><option value="Another Colorado county">Another Colorado county</option><option value="Another state">Another state</option></optgroup>');
   }catch{
@@ -988,7 +998,7 @@ async function loadIndexOnce(){
 
 /* Address search: one box. Type a house number and street; matches come from a small per-number file. */
 let matches=[],active=-1,seq=0,picked=null;
-const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
+const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC','VA','WA','CO'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
 const parseQ=v=>{const m=/^\s*(\d+)\s*(.*)$/.exec(v);return m?{num:+m[1],rest:norm(m[2])}:null};
 const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|WA|WASH|WASHINGTON|CO|COLO|COLORADO|USA|US|\d{5}(-\d{4})?|\d{4})$/,
   STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA',WA:'WA',WASH:'WA',WASHINGTON:'WA',CO:'CO',COLO:'CO',COLORADO:'CO'};
@@ -996,6 +1006,14 @@ const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILL
 const zipState=t=>{if(!/^\d{5}(-\d{4})?$/.test(t))return '';const z=+t.slice(0,3);
   return z>=550&&z<=567?'MN':z>=430&&z<=459?'OH':(z>=10&&z<=27)||z===55?'MA':z>=60&&z<=69?'CT':z>=600&&z<=629?'IL':(z>=750&&z<=799)||z===733||z===885?'TX':z>=320&&z<=349?'FL':z>=270&&z<=289?'NC':z===201||(z>=220&&z<=246)?'VA':z>=980&&z<=994?'WA':z>=800&&z<=816?'CO':''};
 const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington',CO:'Colorado'};
+/* Named when no home matches, so a visitor from a state we don't cover knows at once (not a list on the main screen:
+   Will, Dec 13). */
+const COVERED='Ohio, Massachusetts, Minnesota, Connecticut, Illinois (Cook County), Texas, Florida, North Carolina, Virginia, Washington and Colorado';
+/* Light, private step counts (landed, started typing, no match) next to the check record, to see where visitors stop.
+   Only the step, the landing state and ad codes go; the server adds the rough area. Never what was typed. */
+const stepDone={};
+function step(s){if(stepDone[s])return;stepDone[s]=1;try{const utm={};new URLSearchParams(FAC.utmQuery().slice(1)).forEach((v,k)=>utm[k]=v);
+  fetch('/api/step',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({s,st:landState,utm,ref:(()=>{try{return new URL(document.referrer).hostname}catch{return ''}})()})}).catch(()=>{})}catch{}}
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
@@ -1044,14 +1062,18 @@ async function onType(){
   picked=null;$('err').textContent='';const v=$('addr').value,my=++seq;
   if(!v.trim()){matches=[];showSug('');return}
   if(!parseQ(v)){matches=[];showSug('<li class="info" role="presentation">Start with your house number, like 123 Main St.</li>');return}
-  const found=await findMatches(v);if(my!==seq)return;
+  /* While only the house number is typed, wait: each number has its own file, so loading on every digit of "134"
+     fetched three files on a phone and the matches came seconds late. */
+  if(/^\s*\d+$/.test(v)){matches=[];showSug('<li class="info" role="presentation">Now add the street name.</li>');return}
+  const q=parseQ(v),cold=!bucketCache.has(q.num%buckets),wait=cold&&setTimeout(()=>{if(my===seq)showSug(`<li class="info wait" role="presentation">Finding homes at ${q.num}…</li>`)},150);
+  const found=await findMatches(v);clearTimeout(wait);if(my!==seq)return;
   matches=found||[];active=-1;
   if(matches.length)renderSug();
-  else showSug(`<li class="info" role="presentation">No match yet. Check the house number and street. <button type="button" class="linkbtn" data-other>Not covered? Tell us your county</button></li>`);
+  else{step('nomatch');showSug(`<li class="info" role="presentation">No match yet. Check the house number and street. We cover homes in ${COVERED}. <button type="button" class="linkbtn" data-other>Not covered? Tell us your county</button></li>`)}
 }
 function busy(on){const b=$('go');b.disabled=on;b.textContent=on?'Checking…':'Check my home'}
 function notFound(){
-  $('err').innerHTML='We couldn\'t find that address in our records. Check the house number and street name. If your county is not covered yet, <button type="button" class="linkbtn" id="errOther">tell us your county</button> and we will let you know when it is added.';
+  $('err').innerHTML='We couldn\'t find that address in our records. Check the house number and street name. We cover homes in '+COVERED+'. If your county is not covered yet, <button type="button" class="linkbtn" id="errOther">tell us your county</button> and we will let you know when it is added.';
 }
 async function submit(e){
   e&&e.preventDefault();$('err').textContent='';
@@ -1304,7 +1326,7 @@ $('more').addEventListener('click',()=>{const on=$('comps').classList.toggle('al
 
 /* Search box events */
 let timer=0;
-$('addr').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(onType,120)});
+$('addr').addEventListener('input',()=>{step('type');clearTimeout(timer);timer=setTimeout(onType,120)});
 $('addr').addEventListener('focus',()=>{if(matches.length&&!picked)renderSug()});
 $('addr').addEventListener('keydown',e=>{
   const open=!$('sug').hidden&&matches.length,n=Math.min(matches.length,8);
@@ -1367,23 +1389,26 @@ async function fromHash(){
 const LAND=new URLSearchParams(location.search),landCounty=(LAND.get('c')||'').toLowerCase(),OH_NAMES={'franklin-oh':'Franklin','cuyahoga-oh':'Cuyahoga','summit-oh':'Summit','stark-oh':'Stark','union-oh':'Union'};
 if(OH_NAMES[landCounty]||LAND.get('st')==='oh'){
   const name=OH_NAMES[landCounty];
-  $('eyebrow').textContent=name?`For ${name} County, Ohio homeowners`:'For Ohio homeowners';
+  $('eyebrow').textContent=(name?`${name} County, Ohio`:'Ohio homes')+' · due March 31';
   $('lede').textContent="Compare your auditor value with recent sales nearby. Free. Complaints are due March 31, 2027.";
   setReminder('OHSELL',name?'':`Ohio · on sale in ${FAC.SELL_IN.length} counties`);
   if(name)loadIndex().then(()=>{if(!location.hash)setSteps(landCounty)});
 }
 if(LAND.get('st')==='ma'){
-  $('eyebrow').textContent='For Massachusetts homeowners';
+  $('eyebrow').textContent='Massachusetts homes · most due Feb 1';
   $('lede').textContent='Compare your assessed value with similar homes nearby. Free. File by the due date on your first actual tax bill, usually February 1, 2027.';
   setReminder(FAC.MA_SELLING?'MASELL':'MA',FAC.MA_SELLING?`Massachusetts · on sale in ${FAC.MA_OPEN.length} towns`:'');
 }
 if(LAND.get('st')==='ct'){
-  $('eyebrow').textContent='For Connecticut homeowners';
+  $('eyebrow').textContent='Connecticut homes · due Feb 20';
   $('lede').textContent='Compare your home\'s value with similar homes and recent sales nearby. Free. Appeals are due February 20, 2027.';
   setReminder('CT');
 }
-{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',co:'Colorado',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`For ${nm} homeowners`}
-loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA',co:'CO'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()});
+{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',co:'Colorado',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`${nm} homes`}
+loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA',co:'CO'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()}).then(async()=>{
+  step('land');const a=(LAND.get('a')||'').slice(0,120);if(!a||location.hash)return;
+  $('addr').value=a;step('type');await onType();
+  if(matches.length===1&&!matches.conflict)choose(matches[0]);else if(!matches.length&&parseQ(a))notFound();});
 }
 </script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body>
