@@ -1,16 +1,31 @@
 
-===== https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15%20Appraisal/
- status 200 text/html; charset=UTF-8 1699
-  page: apps.franklincountyauditor.com - /Outside_User_Files/2026/2026-12-15 Appraisal/
-  link: /Outside_User_Files/2026/ | [To Parent Directory]
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Build.xlsx | Build.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Dwelling.xlsx | Dwelling.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Excel.zip | Excel.zip
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Improvement.xlsx | Improvement.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Land.xlsx | Land.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Parcel.xlsx | Parcel.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Permit.xlsx | Permit.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Sales010.xlsx | Sales010.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Sales020-277.xlsx | Sales020-277.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Sales410-610.xlsx | Sales410-610.xlsx
-  link: /Outside_User_Files/2026/2026-12-15%20Appraisal/Tab-Delimited.zip | Tab-Delimited.zip
+===== https://apps.franklincountyauditor.com/GIS_Shapefiles/CurrentExtracts/
+ status 200 text/html; charset=UTF-8 2666
+  page: apps.franklincountyauditor.com - /GIS_Shapefiles/CurrentExtracts/
+  link: /GIS_Shapefiles/ | [To Parent Directory]
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_Addr911.zip | 20261215_Addr911.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_Annexations.zip | 20261215_Annexations.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_AppraisalNbrhd.zip | 20261215_AppraisalNbrhd.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_Condos-Subs.zip | 20261215_Condos-Subs.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_Drops.zip | 20261215_Drops.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_EdgeofPavt.zip | 20261215_EdgeofPavt.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_FileGeoDataBase.zip | 20261215_FileGeoDataBase.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_HistoricDistricts.zip | 20261215_HistoricDistricts.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_HistoricTownships.zip | 20261215_HistoricTownships.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_MunicipalBoundaries.zip | 20261215_MunicipalBoundaries.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_Parcel_Polygons.zip | 20261215_Parcel_Polygons.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_Railroads.zip | 20261215_Railroads.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_ROW.zip | 20261215_ROW.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_SchoolDistricts.zip | 20261215_SchoolDistricts.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_TaxDistricts.zip | 20261215_TaxDistricts.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_Waterbody.zip | 20261215_Waterbody.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_Waterline.zip | 20261215_Waterline.zip
+  link: /GIS_Shapefiles/CurrentExtracts/20261215_Zipcode.zip | 20261215_Zipcode.zip
+
+===== https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15%20Appraisal/Land.xlsx
+ status 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 28381949
+ sheet Sheet1 559068 rows
+  columns: PARCEL ID | MAP ROUTING | LLINE | LANDTYPE | LANDCODE | DEPFACT | INFLUADJCODE1 | INFLUADJFACT1 | INFLUADJCODE2 | INFLUADJFACT2 | INFLUADJCODE3 | INFLUADJFACT3 | FRONACT | INFLUADJFACTNET | FRONEFF | DEPTH | DEPTBLR | BSIZE | BRATE | BINCR | BDECR | OSIZE | ORATE | OINCR | ODECR | PRICE
+  row: {"PARCEL ID": "010-000001-00", "MAP ROUTING": "010-H001-07100", "LLINE": 1, "LANDTYPE": "G - GROSS", "LANDCODE": "SITE VALUE", "DEPFACT": 1, "INFLUADJCODE1": "5 - SIZE & SHAPE", "INFLUADJFACT1": "-50", "INFLUADJCODE2": null, "INFLUADJFACT2": null, "INFLUADJCODE3": null, "INFLUADJFACT3": null, "FRONACT": null, "INFLUADJFACTNET": -50, "FRONEFF": null, "DEPTH": null, "DEPTBLR": null, "BSIZE": null, "BRATE": 215000, "BINCR": null, "BDECR": null, "OSIZE": null, "ORATE": 0, "OINCR": null, "ODECR": null, "PRICE": 0}
+  row: {"PARCEL ID": "010-000001-00", "MAP ROUTING": "010-H001-07100", "LLINE": 2, "LANDTYPE": "G - GROSS", "LANDCODE": "SITE VALUE", "DEPFACT": 1, "INFLUADJCODE1": null, "INFLUADJFACT1": null, "INFLUADJCODE2": null, "INFLUADJFACT2": null, "INFLUADJCODE3": null, "INFLUADJFACT3": null, "FRONACT": null, "INFLUADJFACTNET": null, "FRONEFF": null, "DEPTH": null, "DEPTBLR": null, "BSIZE": null, "BRATE": 215000, "BINCR": null, "BDECR": null, "OSIZE": null, "ORATE": 203700, "OINCR": null, "ODECR": null, "PRICE": 203700}
+  row: {"PARCEL ID": "010-000001-00", "MAP ROUTING": "010-H001-07100", "LLINE": 3, "LANDTYPE": "G - GROSS", "LANDCODE": "SITE VALUE", "DEPFACT": 1, "INFLUADJCODE1": null, "INFLUADJFACT1": null, "INFLUADJCODE2": null, "INFLUADJFACT2": null, "INFLUADJCODE3": null, "INFLUADJFACT3": null, "FRONACT": null, "INFLUADJFACTNET": null, "FRONEFF": null, "DEPTH": null, "DEPTBLR": null, "BSIZE": null, "BRATE": 215000, "BINCR": null, "BDECR": null, "OSIZE": null, "ORATE": 11300, "OINCR": null, "ODECR": null, "PRICE": 11300}
