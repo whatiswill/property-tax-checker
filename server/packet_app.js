@@ -361,19 +361,21 @@ function renderOH(you,r,shown,c,cityName,built){
    <h3>7. What you will send with it</h3><p class="small">Tick only what you will actually include. Only these are listed in your statement.</p>
    <div class="checks">${DOCS.map(([k,l])=>box('d_'+k,l)).join('')}${box('inspect','Say in my statement that I can arrange an inspection')}</div>
    <p class="small" data-if="missing"><b>${f('missing')}</b> Unanswered lines print blank.</p>
-   <button type="button" id="print">Print or save as PDF</button>
+   <button type="button" id="dte1">Download my filled-in DTE 1 form</button> <button type="button" id="print" class="ghost">Print or save this packet</button>
+   <p class="small" id="dte1Msg" role="status" style="margin:8px 0 0">The state's own form, with your answers typed in. Line 14's reasons, the date, your signature and any notary part are left for you.</p>
    <p class="small" style="margin:10px 0 0">Then check every line against the official form, sign it yourself and file it. We do not file, appear or speak for you.</p>
    <details class="small" style="margin-top:18px"><summary>After you file</summary><div class="grid">${inp('meeting','Date you filed','type="date"')}</div></details>
    <p style="margin-top:18px"><button type="button" id="clearAnswers" class="ghost">Clear my answers</button></p>`;
   $('print').onclick=()=>window.print();
   $('letterC').hidden=true;
-  let lastAuto='';
+  let lastAuto='',lastV=null;
   const derive=v=>{
+    lastV=v;
     ['sold','listed','improved','appraised'].forEach(k=>v['is'+k[0].toUpperCase()+k.slice(1)]=v[k]==='yes'?'1':'');
     v.notIndividual=v.owner==='other'||v.owner==='help'?'1':'';v.moreParcels=v.parcels&&v.parcels!=='no'?'1':'';v.againWarn=v.again&&v.again!=='no'?'1':'';
     const curN=num(v.cur)||(yr.match?you.emv:0),askN=num(v.ask);
     v.curTxt=curN?money(curN):'';v.askTxt=askN?money(askN):'';
-    if(curN&&askN){if(askN<curN){v.diff='−'+money(curN-askN)+' (decrease)';if(curN-askN>=50000)v.bigAsk='1'}else v.askHigh='1'}
+    if(curN&&askN){if(askN<curN){v.diff='−'+money(curN-askN)+' (decrease)';v.diffForm='-'+money(curN-askN).replace('$','');if(curN-askN>=50000)v.bigAsk='1'}else v.askHigh='1'}
     v.contact=[v.phone,v.email].filter(Boolean).join(' · ');v.addrFull=plain+', OH'+(v.zip?' '+v.zip:'');v.mailTxt=v.mail||v.addrFull;
     v.soldOnTxt=v.isSold&&v.soldOn?day(v.soldOn):'';v.soldForTxt=v.isSold&&num(v.soldFor)?money(num(v.soldFor)):'';
     v.belowPaid=v.soldForTxt&&v.mine==='yes'&&askN&&askN<num(v.soldFor)?'1':'';
@@ -407,6 +409,36 @@ function renderOH(you,r,shown,c,cityName,built){
     v.missing=need.length?`${need.length} ${need.length===1?'answer':'answers'} still needed: ${need.map(x=>x[1]).join(', ')}.`:'';
   };
   $('rebuildWhy').onclick=()=>{const w=document.querySelector('[data-k="why"]');w.dataset.touched='';w.value=lastAuto;w.dataset.base=lastAuto;$('fill').dispatchEvent(new Event('input'))};
+  /* The official form, filled in. The state's fill-in DTE 1 (Rev. 12/22, site/forms/oh-dte1.pdf) is filled in this browser
+     with pdf-lib (site/vendor, MIT licence) from the same answers. Fields stay editable; nothing is signed, dated or
+     notarized for the owner, and line 14's reasons are left for the owner to tick. */
+  const fillDTE1=async()=>{
+    const btn=$('dte1'),say=t=>{$('dte1Msg').textContent=t};btn.disabled=true;say('Filling in your form…');
+    try{
+      if(!window.PDFLib)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/pdf-lib.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+      const {PDFDocument,PDFName}=window.PDFLib,v=lastV||{};
+      const pdf=await PDFDocument.load(await (await fetch('forms/oh-dte1.pdf')).arrayBuffer()),form=pdf.getForm();
+      const T=(n,x,size,multi)=>{try{const t=form.getTextField(n);if(multi)t.enableMultiline();if(size)t.setFontSize(size);t.setText(String(x||''))}catch(e){}};
+      const R=(n,o)=>{try{if(o)form.getRadioGroup(n).select(o)}catch(e){}};
+      T('Tax year',String(Y));T('County',county.replace(/ County$/,''));
+      try{form.getCheckBox('Complaint').acroField.setValue(PDFName.of('Original'))}catch(e){}
+      T('NameRow1',v.name);T('Street address City State ZIP codeRow1',v.mailTxt,8);
+      T('4 Telephone number and email address of contact person',v.contact);
+      T('6 Parcel numbers from tax billRow1',you.pin);T('Address of propertyRow1',v.addrFull,8);T('7. Principal use of property',v.useTxt);
+      T('ParcelRow1',you.pin,8);T('ColumnARow1',v.askTxt.replace('$',''));T('Column B Current Value Full Market ValueRow1',v.curTxt.replace('$',''));T('ColumnCRow1',v.diffForm);
+      const why=v.why||'';T('9 The requested change in value is justified for the following reasons',why.length>620?'My reasons are set out in the attached owner\'s statement.':why,why.length>380?7:8,true);
+      R('10 Was property sold within the last three years',{yes:'Yes',no:'No',unsure:'undefined'}[v.sold]);
+      if(v.sold==='yes'){T('Unknown  If yes show date of sale',v.soldOnTxt,8);T('and sale price',v.soldForTxt?v.soldForTxt.replace('$',''):'',8)}
+      if(v.improved==='yes'){T('12 If any improvements were completed in the last three years show date',v.impOn?day(v.impOn):'',8);T('and total cost',num(v.impCost)?money(num(v.impCost)).replace('$',''):'',8)}
+      R('13 Do you intend to present the testimony or report of a professional appraiser',{yes:'Yes_2',no:'No_2',undecided:'Unknown'}[v.apPlan]);
+      T('Complainant or agent printed',v.name,8);
+      const url=URL.createObjectURL(new Blob([await pdf.save()],{type:'application/pdf'})),a=document.createElement('a');
+      a.href=url;a.download=`DTE1-${String(you.pin).replace(/[^\w-]+/g,'')}-filled.pdf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      say('Done: check your downloads. Open it, check every line, then sign it'+(notarySays==='yes'?' in front of a notary.':'.'));
+    }catch(e){say('We could not fill in the form on this device. Use the answer sheet in Part 2 with the blank form instead, or email hello@fairassessmentcheck.com.')}
+    btn.disabled=false;
+  };
+  $('dte1').onclick=fillDTE1;
 
   $('cover').innerHTML=`${BRAND}<p class="kick">Review packet · Ohio · tax year ${Y} value</p><h1>${addr}</h1>
    <p class="small">${esc(county)}, Ohio · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} finished sq ft · built ${you.year}</p>
@@ -478,20 +510,19 @@ function renderOH(you,r,shown,c,cityName,built){
    <table class="kv"><tbody>
    <tr><th>Tax year</th><td>${Y}</td></tr>
    <tr><th>County</th><td>${esc(county)}</td></tr>
-   <tr><th>Owner's name</th><td>${f('name','Owner name(s) as on the deed')}</td></tr>
-   <tr><th>Owner's mailing address</th><td>${f('mailTxt','Mailing address with ZIP code')}</td></tr>
-   <tr><th>Complainant, if not the owner</th><td>Leave blank: you are filing as the owner.</td></tr>
-   <tr><th>Agent or representative</th><td>Leave blank: you have no agent.</td></tr>
-   <tr><th>Contact phone and email</th><td>${f('contact','Phone and email')}</td></tr>
+   <tr><th>Top: original or counter complaint</th><td>Tick "Original complaint".</td></tr>
+   <tr><th>Line 1: owner of property</th><td>${f('name','Owner name(s) as on the deed')}<br>${f('mailTxt','Mailing address with ZIP code')}<br><span class="small">Notices go only to those named here, so give the address where you get mail.</span></td></tr>
+   <tr><th>Lines 2, 3 and 5</th><td>Leave blank: you are the owner, filing without an agent.</td></tr>
+   <tr><th>Line 4: phone and email</th><td>${f('contact','Phone and email')}<br><span class="small">The auditor may send notices by email as well as regular mail.</span></td></tr>
    <tr><th>Line 6: parcel and address</th><td>Parcel ${esc(you.pin)} · ${f('addrFull')}</td></tr>
    <tr><th>Line 7: principal use</th><td>${f('useTxt','How the property is mainly used')}</td></tr>
-   <tr><th>Line 8: values</th><td><b>A</b>, your opinion of full market value: ${f('askTxt','Value you choose')}<br><b>B</b>, current full market value: ${f('curTxt',`Tax year ${Y} value from the auditor's site`)}<br><b>C</b>, change: ${f('diff','A minus B')}<br><span class="small">Use full market value, not the 35% taxable value. If your county's form asks for separate land and building amounts, follow its instructions or ask the board how to fill them in.</span></td></tr>
+   <tr><th>Line 8: values</th><td><b>A</b>, your opinion of full market value: ${f('askTxt','Value you choose')}<br><b>B</b>, current full market value: ${f('curTxt',`Tax year ${Y} value from the auditor's site`)}<br><b>C</b>, change: ${f('diff','A minus B')}<br><span class="small">One row: parcel ${esc(you.pin)}, then A, B and C. Use full market value, not the 35% taxable value: the form says B equals the taxable value on your tax bill divided by 0.35.</span></td></tr>
    <tr><th>Line 9: reasons</th><td>${f('why','Your reasons, in your own words')}</td></tr>
-   <tr><th>Line 10: sold in the last 3 years?</th><td>${f('l10','Yes or no')}<span data-if="l10docs"><br><span class="small">The form's instructions ask for papers about the sale, usually the closing statement, purchase contract and deed. Check what they list.</span></span></td></tr>
-   <tr><th>Line 11: listed for sale in the last 3 years?</th><td>${f('l11','Yes or no')}</td></tr>
+   <tr><th>Line 10: sold in the last 3 years?</th><td>${f('l10','Yes or no')}<span data-if="l10docs"><br><span class="small">Tick Yes, No or Unknown, and give the date and price. The form asks you to attach the purchase agreement, closing statement or other evidence of the sale, and an explanation if the buyer and seller were related or shared business interests.</span></span></td></tr>
+   <tr><th>Line 11: listed but not sold?</th><td>${f('l11','Yes or no')}<br><span class="small">Nothing to fill in on the form. If the home was listed in the last three years but not sold, attach the listing agreement or other evidence of the listing.</span></td></tr>
    <tr><th>Line 12: improvements in the last 3 years?</th><td>${f('l12','Yes or no')}</td></tr>
    <tr><th>Line 13: appraiser's report or testimony?</th><td>${f('l13','Yes or no')}</td></tr>
-   <tr><th>Line 14: earlier complaint this period?</th><td>${f('l14','Yes or no')}</td></tr>
+   <tr><th>Line 14: earlier complaint this period?</th><td>${f('l14','Yes or no')}<br><span class="small">Only if you filed before since the last county-wide update: tick the reasons that apply (an arm's-length sale, a substantial improvement, a casualty loss, or a 15% occupancy change) and explain on an attached sheet. Otherwise leave it blank.</span></td></tr>
    <tr><th>Line 15</th><td>Not for an owner filing about their own home. Leave blank.</td></tr>
    <tr><th>Signature</th><td>${signHow}</td></tr>
    </tbody></table>
@@ -531,7 +562,8 @@ function renderOH(you,r,shown,c,cityName,built){
    State Tax Form 128 (Rev. 11/2016). Recheck each filing season.
    The question is fair cash value on January 1 before the fiscal year. Sales are the main evidence; assessments of
    comparable homes may be offered too (G.L. c. 58A, s. 12B), and count for more when differences are explained.
-   The packet explains the public form; it never fills it in or files it. */
+   The packet fills in the public form only with the owner's own answers and the public record; the owner chooses the
+   value and reasons, can rewrite every line, signs it and files it. We never file it. */
 const MA_FY=2027,MA_DUE='February 1, 2027';
 const MA_DISCLAIMER='Fair Assessment Check gives you public assessors\' numbers and general self-help information so you can apply for an abatement yourself. It is not an appraisal, not an opinion of what your home is worth, and not legal advice. We do not file, appear or speak for you, and we are not affiliated with any city, town or government office. Deadlines and rules can change; check your tax bill and your assessors\' office. For advice about your situation, talk to a Massachusetts attorney or a licensed appraiser.';
 const MA_EXHIBIT='Prepared by the owner from public assessors\' records using Fair Assessment Check. This is a comparison of the assessors\' own numbers, not an appraisal and not an opinion of value. Differences can have good reasons, such as condition, updates, lot or view.';
@@ -554,14 +586,133 @@ function renderMA(you,r,shown,c,cityName,built){
   const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years, for a median of ${money(r.saleMid)} per square foot of living area${bas(r)?' after taking out each one\'s assessed land value':''} (Exhibit 1).${match?` My home is assessed at ${money(r.yp)} per square foot.`:''}`:'';
   const facts=`<p data-if="facts">${f('facts')}</p>`;
   const tick='<span style="display:inline-block;width:.9em;height:.9em;border:1.5px solid #475569;margin-right:.5em;vertical-align:-.1em"></span>';
-  /* The fill-in boxes above the packet were written for Minnesota: relabel or hide the ones Massachusetts doesn't use. */
-  const box=k=>document.querySelector(`[data-k="${k}"]`),lab=k=>box(k)&&box(k).closest('label');
-  ['office','spoke','meeting'].forEach(k=>{if(lab(k))lab(k).hidden=true});
-  if(lab('ask'))lab('ask').firstChild.textContent='Your opinion of your home\'s value (your choice)';
-  if(lab('contact'))box('contact').placeholder='How the assessors can reach you';
-  if(lab('facts'))lab('facts').firstChild.textContent='Facts about your home the assessors may not know (optional)';
-  const hint=document.querySelector('#fill p.small');if(hint)hint.textContent='You choose your opinion of value. We show the assessors\' numbers; we cannot tell you what your home is worth.';
+  /* The applicant's answers. They fill in State Tax Form 128 itself (site/forms/ma-128.pdf, Rev. 11/2016, filled in this
+     browser with pdf-lib), a line-by-line answer sheet and the applicant's statement, and stay on this device. Same line
+     as Ohio: only the owner's own answers and the public record; the owner picks the value and the reasons, can rewrite
+     every sentence, signs and files. A skipped question stays blank. */
+  const JAN=`January 1, ${AY}`,since=`${AY-2}-01-01`,recSale=you.price>0&&!!you.sale&&you.sale>=since;
+  const num=x=>{const n=Math.round(+String(x||'').replace(/[^\d.]/g,''));return n>0?n:0};
+  const street=title(you.addr),m0=/^(\d+[A-Z]?(?:-\d+)?)\s+(.*)$/i.exec(street)||[null,'',street];
+  const CONDS=[['roof','Roof','the roof'],['found','Foundation or structure','the foundation or structure'],['water','Basement, water or leaks','water getting into the home'],
+    ['systems','Heating, wiring or plumbing','the heating, wiring or plumbing'],['kitchen','Kitchen','the kitchen'],['baths','Bathrooms','the bathrooms'],
+    ['outside','Surroundings, such as a busy road or power lines','the home\'s surroundings']];
+  const DOCS=[['closing','Closing statement'],['deed','Deed'],['exhibit1','Exhibit 1, the recent sales'],['exhibit2',`Exhibit ${sold.length?2:1}, assessments of similar homes`],
+    ['card','My property record card, marked up'],['appraisal','Appraisal report'],['photos','Dated photos'],['estimates','Written repair estimates']].filter(([k])=>(k!=='exhibit1'||sold.length));
+  const inp=(k,label,more='',hint='')=>`<label${/wide/.test(more)?' class="wide"':''}>${label}<input data-k="${k}" ${more.replace('wide','')}>${hint?`<span class="small">${hint}</span>`:''}</label>`;
+  const pick=(k,label,opts,def,hint)=>`<fieldset class="yn wide"><legend>${label}</legend>${opts.map(([v,t])=>`<label><input type="radio" name="${k}" data-k="${k}" value="${v}"${def===v?' checked':''}>${t}</label>`).join('')}${hint?`<span class="small" style="width:100%">${hint}</span>`:''}</fieldset>`;
+  const YN=[['yes','Yes'],['no','No']],YNS=[['yes','Yes'],['no','No'],['unsure','Not sure']];
+  const box=(k,l,on)=>`<label><input type="checkbox" data-k="${k}" value="1"${on?' checked':''}>${esc(l)}</label>`;
+  $('fill').innerHTML=`<h2>Prepare your abatement application</h2>
+   <p class="small">Your answers fill in the official State Tax Form 128, a line-by-line answer sheet and your statement below. They are saved in this browser only; we never see them. Answer only what is true, and leave a question unanswered rather than guess.</p>
+   <h3>1. You and the property</h3><div class="grid">
+   ${pick('owner','Who are you?',[['me',`The owner on ${JAN}`],['later',`I bought it after ${JAN}`],['other','Someone else: an executor, trustee, tenant or other']])}
+   <p class="warn wide" data-if="notOwner">Form 128 lets some others apply too, such as an executor or a tenant who pays more than half the tax, but this answer sheet is made for owners. Check the form's "Who may file" section, or ask the assessors, before you use it.</p>
+   ${inp('name','Name(s) of the assessed owner, as on your tax bill','wide autocomplete="name"')}
+   ${inp('mailNo','Mailing address: number',`value="${esc(m0[1])}"`)}${inp('mailStreet','Street',`value="${esc(m0[2])}"`)}${inp('mailCity','City or town',`value="${esc(town)}"`)}${inp('mailZip','ZIP code','inputmode="numeric" autocomplete="postal-code"')}
+   ${inp('phone','Phone','inputmode="tel" autocomplete="tel"')}${inp('email','Email (for your statement)','inputmode="email" autocomplete="email"')}</div>
+   <h3>2. From your fiscal ${FY} tax bill</h3><div class="grid">
+   ${inp('taxBill','Tax bill number')}${inp('cur',`Assessed value${match?`, if your bill shows a figure other than ${data}`:''}`,`inputmode="numeric" placeholder="${match?'Leave blank if it shows '+data:'Copy it from your bill'}"`)}
+   ${inp('parcel','Parcel ID (map-block-lot), as on your bill',`value="${esc(you.pin)}"`)}${inp('cls','Class, as on your bill','placeholder="e.g. 101"')}${inp('land','Land area, as on your bill','placeholder="e.g. 0.25 acres"')}
+   ${inp('use','Description of the property','value="Single-family home"')}
+   ${inp('paid','Tax payments made so far, with dates (optional)','wide placeholder="e.g. $1,850 on Aug 1, 2026; $1,850 on Nov 1, 2026"','You do not need to have paid to apply, but pay each bill on time to keep your appeal rights.')}</div>
+   <h3>3. Sales</h3><div class="grid">
+   ${pick('sold',`Has the home sold since January 1, ${AY-2}? Include the sale when you bought it.`,YNS,recSale?'yes':'',recSale?`The state's records show a sale on ${day(you.sale)} for ${money(you.price)}. Check that it is right.`:'')}
+   <div class="grid wide" data-if="isSold">${inp('soldOn','Date of the sale','type="date"'+(recSale?` value="${esc(you.sale)}"`:''))}${inp('soldFor','Sale price','inputmode="numeric"'+(recSale?` value="${money(you.price)}"`:''))}
+   ${pick('mine','Was that the sale when you bought it?',YN,'')}
+   ${pick('kind','Which describes the sale?',[['open','An ordinary sale between unrelated people'],['family','Between relatives or people connected to each other'],['distress','A foreclosure, auction, short sale or bank sale'],['other','Something else, or not sure']])}</div>
+   ${pick('appraised','Do you have an appraisal of the home?',[['yes','Yes'],['no','No'],['ordered','Ordered, not back yet']])}
+   <div class="grid wide" data-if="isAppraised">${inp('apOn','The date the appraisal gives the value for','type="date"')}${inp('apValue','Value it gives','inputmode="numeric"')}</div></div>
+   <h3>4. The home's condition on ${JAN}</h3><p class="small">The assessed value is meant to be what the home would have sold for on ${JAN}. Tick parts of the home that had problems on that date, even if you have fixed them since. Leave out anything that first went wrong later.</p>
+   <div class="checks">${CONDS.map(([k,l])=>box('c_'+k,l)).join('')}</div>
+   <div class="grid"><label class="wide" data-if="anyCond">What was wrong, in your own words<textarea data-k="condNote" placeholder="e.g. The roof leaked over the back bedroom and a roofer said it needed replacing."></textarea></label>
+   ${inp('repairs','Total of written repair estimates, if you have them','inputmode="numeric"','Don\'t add up competing quotes for the same work.')}${inp('repWhat','What the estimates cover','wide')}
+   <label class="wide">Anything wrong on your property record card? (optional)<textarea data-k="errs" placeholder="e.g. The card says 1,850 sq ft of living area; it is 1,620. It lists 2 full baths; there is 1."></textarea></label></div>
+   <h3>5. Reasons and the value you ask for</h3>
+   <div class="checks">${box('r_over','Overvaluation: the assessed value is more than the home would have sold for',true)}${r.gap>0?box('r_disp','Disproportionate assessment: the home is assessed higher than similar homes'):''}</div>
+   <div class="refs"><b>Figures you can review</b><ul>
+   <li>Assessed value: ${f('curTxt')}</li>
+   <li data-if="soldForTxt">The sale: ${f('soldForTxt')}<span data-if="soldOnTxt">, ${f('soldOnTxt')}</span></li>
+   <li data-if="apValueTxt">Your appraisal: ${f('apValueTxt')}</li>
+   ${sold.length?`<li>${sold.length} recorded ${sold.length===1?'sale':'sales'} in Exhibit 1: ${money(Math.min(...sold.map(h=>h.price)))}${sold.length>1?' to '+money(Math.max(...sold.map(h=>h.price))):''}. Not adjusted for differences between homes.</li>`:''}
+   ${r.gap>0?`<li>Per square foot, your home is assessed higher than ${below} of ${n} similar homes (Exhibit ${sold.length?2:1}).</li>`:''}</ul>
+   <span class="small">You choose the value to enter. We do not calculate or recommend a value for your home, and the assessors expect you to back up yours with your evidence.</span></div>
+   <div class="grid">${inp('ask',`Your opinion of the home's value on ${JAN}`,'wide inputmode="numeric" placeholder="Your choice"')}</div>
+   <p class="warn" data-if="askHigh">That is not below the assessed value.</p>
+   <label class="wide">What led you to that value? In your own words (optional, but the assessors may ask)<textarea data-k="askWhy" placeholder="The facts you relied on."></textarea>
+   <span class="small" data-if="belowPaid">You entered less than the ${f('soldForTxt')} you paid. The assessors may ask what changed between your purchase and ${JAN}.</span></label>
+   <div class="grid">${sold.length?pick('useSales','Use the recent sales in Exhibit 1? Check each one first.',YN,supports&&!salesHigher?'yes':''):''}${r.gap>0?pick('useAssess',`Use the assessments of similar homes (Exhibit ${sold.length?2:1})?`,YN,''):''}</div>
+   <h3>6. Your explanation (section C)</h3>
+   <label class="wide">Built from your answers. Edit it freely: it must be true and in your own words. It also goes into your statement.<textarea data-k="why" data-auto="1" rows="8"></textarea></label>
+   <p class="note" data-if="whyStale">Your answers changed after you edited this. <button type="button" class="link" id="rebuildWhy">Rebuild it from my answers</button> or keep your wording.</p>
+   <h3>7. What you will send with it</h3><p class="small">Tick only what you will actually include. Only these are listed in your statement.</p>
+   <div class="checks">${DOCS.map(([k,l])=>box('d_'+k,l)).join('')}${box('inspect','Say in my statement that I can arrange an inspection')}</div>
+   <p class="small" data-if="missing"><b>${f('missing')}</b> Unanswered lines print blank.</p>
+   <button type="button" id="f128">Download my filled-in Form 128</button> <button type="button" id="print" class="ghost">Print or save this packet</button>
+   <p class="small" id="f128Msg" role="status" style="margin:8px 0 0">The state's own form, with your answers typed in. The date and your signature are left for you.</p>
+   <p class="small" style="margin:10px 0 0">Then check every line, sign it yourself and file it with the ${esc(town)} assessors by the due date. We do not file, appear or speak for you.</p>
+   <p style="margin-top:18px"><button type="button" id="clearAnswers" class="ghost">Clear my answers</button></p>`;
+  $('print').onclick=()=>window.print();
   $('letterC').hidden=true;
+  let lastAuto='',lastV=null;
+  const derive=v=>{
+    lastV=v;
+    ['sold','appraised'].forEach(k=>v['is'+k[0].toUpperCase()+k.slice(1)]=v[k]==='yes'?'1':'');
+    v.notOwner=v.owner==='other'?'1':'';
+    const curN=num(v.cur)||(match?you.emv:0),askN=num(v.ask);
+    v.curTxt=curN?money(curN):'';v.askTxt=askN?money(askN):'';if(curN&&askN&&askN>=curN)v.askHigh='1';
+    v.mailTxt=[[v.mailNo,v.mailStreet].filter(Boolean).join(' '),v.mailCity,v.mailZip?'MA '+v.mailZip:''].filter(Boolean).join(', ');
+    v.contact=[v.phone,v.email].filter(Boolean).join(' · ');
+    v.soldOnTxt=v.isSold&&v.soldOn?day(v.soldOn):'';v.soldForTxt=v.isSold&&num(v.soldFor)?money(num(v.soldFor)):'';
+    v.belowPaid=v.soldForTxt&&v.mine==='yes'&&askN&&askN<num(v.soldFor)?'1':'';
+    v.apValueTxt=v.isAppraised&&num(v.apValue)?money(num(v.apValue)):'';v.apOnTxt=v.isAppraised&&v.apOn?day(v.apOn):'';
+    const conds=CONDS.filter(([k])=>v['c_'+k]).map(c=>c[2]),list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+    v.anyCond=conds.length?'1':'';
+    v.reasons=[v.r_over?'Overvaluation':'',v.r_disp?'Disproportionate assessment':''].filter(Boolean).join(' · ');
+    const why=[];
+    if(v.soldOnTxt&&v.soldForTxt)why.push(v.mine==='yes'?`I bought the property ${v.kind==='open'?'from an unrelated seller ':''}for ${v.soldForTxt} on ${v.soldOnTxt}.`:`The property sold for ${v.soldForTxt} on ${v.soldOnTxt}.`);
+    if(v.apValueTxt)why.push(`An appraisal gives its value${v.apOnTxt?` as of ${v.apOnTxt}`:''} as ${v.apValueTxt}.`);
+    if(conds.length)why.push(v.condNote?`On ${JAN}: ${v.condNote}`:`On ${JAN}, ${list(conds)} had problems.`);
+    if(num(v.repairs))why.push(`I have written repair estimates totaling ${money(num(v.repairs))}${v.repWhat?` for ${v.repWhat}`:''}.`);
+    if(v.useSales==='yes'&&sold.length)why.push('I also rely on the recent sales listed in Exhibit 1.');
+    if(v.useAssess==='yes'&&r.gap>0)why.push(`Per square foot, my home is assessed higher than ${below} of the ${n} similar homes in Exhibit ${sold.length?2:1}.`);
+    if(v.errs)why.push(`My property record card is wrong: ${v.errs}`);
+    if(v.askWhy)why.push(v.askWhy);
+    const auto=why.join(' '),w=document.querySelector('[data-k="why"]');
+    if(w){if(!w.dataset.touched){w.value=auto;w.dataset.base=auto}else if(w.dataset.base!==undefined&&w.dataset.base!==auto)v.whyStale='1';v.why=w.value;lastAuto=auto}
+    v.laterTxt=v.owner==='later'?`Tick "Subsequent owner" and give the month and year you took title${v.soldOnTxt&&v.mine==='yes'?` (${v.soldOnTxt})`:''}.`:'';
+    v.docs=DOCS.filter(([k])=>v['d_'+k]||k==='exhibit1'&&v.useSales==='yes'||k==='exhibit2'&&v.useAssess==='yes').map(([,l])=>l).join(' · ');
+    const need=[['owner','who you are'],['name','owner name'],['taxBill','tax bill number'],['reasons','a reason'],['ask','the value you ask for']].filter(([k])=>!v[k]);
+    if(!curN)need.push(['cur','the assessed value']);
+    v.missing=need.length?`${need.length} ${need.length===1?'answer':'answers'} still needed: ${need.map(x=>x[1]).join(', ')}.`:'';
+  };
+  $('rebuildWhy').onclick=()=>{const w=document.querySelector('[data-k="why"]');w.dataset.touched='';w.value=lastAuto;w.dataset.base=lastAuto;$('fill').dispatchEvent(new Event('input'))};
+  /* Section C has seven short lines. Split the explanation at word breaks; if it runs over, the last line points to the statement. */
+  const lines=(t,widths)=>{const out=[];let rest=t.trim();for(let i=0;i<widths.length&&rest;i++){if(rest.length<=widths[i]){out.push(rest);rest='';break}
+    let cut=rest.lastIndexOf(' ',widths[i]);if(cut<20)cut=widths[i];out.push(rest.slice(0,cut));rest=rest.slice(cut).trim()}
+    if(rest){out[widths.length-1]='Continued in my attached statement.'}return out};
+  $('f128').onclick=async()=>{
+    const btn=$('f128'),say=t=>{$('f128Msg').textContent=t};btn.disabled=true;say('Filling in your form…');
+    try{
+      if(!window.PDFLib)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/pdf-lib.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+      const {PDFDocument}=window.PDFLib,v=lastV||{};
+      const pdf=await PDFDocument.load(await (await fetch('forms/ma-128.pdf')).arrayBuffer()),form=pdf.getForm();
+      const T=(n,x,size)=>{try{const t=form.getTextField(n);if(size)t.setFontSize(size);t.setText(String(x||''))}catch(e){}};
+      const C=(...ns)=>ns.forEach(n=>{try{form.getCheckBox(n).check()}catch(e){}});
+      T('Name of City or Town',town);C('REAL PROPERTY TAX','Check Box');T('FISCAL YEAR',String(FY));
+      T('Names of assessed owner',v.name);
+      if(v.owner==='later'&&v.mine==='yes'&&v.soldOn){C('Check Box3');const d=new Date(v.soldOn+'T12:00');T('Month',d.toLocaleDateString('en-US',{month:'long'}),8);T('Year',String(d.getFullYear()),8)}
+      T('No',v.mailNo,8);T('Street',v.mailStreet,8);T('CityTown',v.mailCity,8);T('Zip Code',v.mailZip,7);T('Telephone No',v.phone,8);
+      T('Amounts and dates of tax payments',v.paid,7);T('Tax bill no',v.taxBill);T('Assessed valuation',v.curTxt.replace('$',''));
+      T('Location',title(you.addr));T('Description',v.use);T('Parcel ID no mapblocklot',v.parcel,8);T('Land area',v.land,7);T('Class',v.cls,8);
+      if(v.r_over)C('Overvaluation','Check Box8');if(v.r_disp)C('Disproportionate assessment','Check Box9');
+      T('Applicants opinion of Value',v.askTxt.replace('$',''));
+      lines(v.why||'',[88,100,100,100,100,100,100]).forEach((x,i)=>T('Explanation '+(i+1),x,8));
+      const url=URL.createObjectURL(new Blob([await pdf.save()],{type:'application/pdf'})),a=document.createElement('a');
+      a.href=url;a.download=`Form128-${String(v.parcel||you.pin).replace(/[^\w-]+/g,'')}-filled.pdf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      say('Done: check your downloads. Open it, check every line, then sign and date page 2.');
+    }catch(e){say('We could not fill in the form on this device. Use the answer sheet in Part 2 with the blank form instead, or email hello@fairassessmentcheck.com.')}
+    btn.disabled=false;
+  };
   const table=(rows,cols)=>`<div class="scroll"><table><thead><tr><th>Address</th><th class="n">Living area</th><th class="n">Built</th>${cols.map(x=>`<th class="n">${x[0]}</th>`).join('')}<th class="n">Distance</th></tr></thead><tbody>
    ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td>${cols.map(x=>`<td class="n">${x[1](h)}</td>`).join('')}<td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
    </tbody></table></div>`;
@@ -614,35 +765,33 @@ function renderMA(you,r,shown,c,cityName,built){
    <p class="foot">${MA_EXHIBIT}</p>`;
 
   $('letterA').className='page';
-  $('letterA').innerHTML=`<p class="kick">Part 2</p><h2>Worksheet for State Tax Form 128</h2>
-   <p>The official form is the "Application for Abatement of Real Property Tax". Get it from the ${esc(town)} assessors and fill it in yourself. This worksheet shows where the facts in this packet go. It is not the form and cannot be filed.</p>
-   <div class="scroll"><table><thead><tr><th>On the form</th><th>What goes there</th></tr></thead><tbody>
-   <tr><td>Fiscal year · city or town</td><td>${FY} · ${esc(town)}</td></tr>
-   <tr><td>A. Taxpayer information</td><td>The assessed owner's name as printed on the tax bill, your mailing address and telephone, and the tax payments you have made with their dates</td></tr>
-   <tr><td>B. Tax bill number</td><td>From your fiscal ${FY} actual tax bill</td></tr>
-   <tr><td>B. Assessed valuation</td><td>${emv}${match?' (check it against your bill)':''}</td></tr>
-   <tr><td>B. Location</td><td>${esc(title(you.addr))}</td></tr>
-   <tr><td>B. Parcel identification, land area, class</td><td>Copy these from your tax bill or property record card. The parcel number in the state's file is ${esc(you.pin)}.</td></tr>
-   <tr><td>C. Reason(s) abatement sought</td><td>The form lists overvaluation, incorrect usage classification, disproportionate assessment and other. You choose. Overvaluation means the value is above what the home would have sold for; disproportionate assessment means it is assessed at a higher share of its value than other homes.</td></tr>
-   <tr><td>C. Applicant's opinion of value</td><td>${f('ask','Your opinion of value')} · your own figure. We cannot choose it for you.</td></tr>
-   <tr><td>C. Explanation</td><td>You may write "See attached statement and exhibits" and attach the next page with the exhibits.</td></tr>
-   <tr><td>D. Signature</td><td>You sign under the penalties of perjury, so check every figure first.</td></tr>
-   </tbody></table></div>
+  $('letterA').innerHTML=`<p class="kick">Part 2</p><h2>Your Form 128 answer sheet</h2>
+   <p><b>This page is not the form and cannot be filed in its place.</b> Use the "Download my filled-in Form 128" button above, or copy these answers onto the official "Application for Abatement of Real Property Tax" (State Tax Form 128) from the ${esc(town)} assessors. A blank line below is a question you have not answered yet.</p>
+   <table class="kv"><tbody>
+   <tr><th>Top</th><td>City or town: ${esc(town)} · tick "Real property tax" · fiscal year ${FY}</td></tr>
+   <tr><th>A. Name(s) of assessed owner</th><td>${f('name','As on your tax bill')}<span data-if="laterTxt"><br>${f('laterTxt')}</span></td></tr>
+   <tr><th>A. Mailing address and telephone</th><td>${f('mailTxt','Number, street, city or town, ZIP')}<br>${f('phone','Phone')}</td></tr>
+   <tr><th>A. Tax payments and dates</th><td>${f('paid','Optional')}</td></tr>
+   <tr><th>B. Tax bill no. · assessed valuation</th><td>${f('taxBill','From your bill')} · ${f('curTxt','From your bill')}</td></tr>
+   <tr><th>B. Location · description</th><td>${esc(title(you.addr))} · ${f('use','Description')}</td></tr>
+   <tr><th>B. Parcel ID · land area · class</th><td>${f('parcel','From your bill')} · ${f('land','From your bill')} · ${f('cls','From your bill')}</td></tr>
+   <tr><th>C. Reason(s)</th><td>${f('reasons','Tick at least one')}</td></tr>
+   <tr><th>C. Applicant's opinion of value</th><td>${f('askTxt','Your opinion of value')}</td></tr>
+   <tr><th>C. Explanation</th><td>${f('why','Your explanation, in your own words')}<br><span class="small">The form has seven short lines. Continue on an attachment, such as your statement on the next page.</span></td></tr>
+   <tr><th>D. Signature</th><td>Sign and date page 2 yourself. You sign under the penalties of perjury, so check every figure against your bill first.</td></tr>
+   </tbody></table>
+   <p class="small" data-if="docs">You said you will send: ${f('docs')}.</p>
    <p>Keep a copy of everything you file, and proof of the date: a stamped copy if you hand it in, or a certificate of mailing if you post it.</p>
    <p class="foot">${MA_DISCLAIMER}</p>`;
 
-  $('letterB').innerHTML=`<p>Date: <span class="blank" style="min-width:9em">&nbsp;</span></p><p>Board of Assessors<br>${esc(town)}, Massachusetts</p>
-   <p><b>Re: Application for abatement, fiscal year ${FY} · statement of the applicant</b><br>Property: ${addr}<br>Parcel ID: ${esc(you.pin)}</p>
-   <p>To the Board,</p>
-   <p>I own the property above. This statement is attached to my application for abatement (State Tax Form 128) of its fiscal year ${FY} assessed value of ${emv}.</p>
-   <p class="small help">Before you print: the boxed lines below are suggestions. Tick the ones that are true for you and cross out the rest.</p>
-   ${own?`<p>${tick}${ownLine} It was an open-market sale between unrelated parties.</p>`:''}
-   ${saleLine?`<p>${tick}${saleLine}</p>`:''}
-   ${r.gap>0?`<p>${tick}${compLine}</p>`:''}
-   ${facts}
-   <p>${tick}The property record card for my home is wrong in these ways: <span class="blank" style="min-width:16em">&nbsp;</span></p>
-   <p>In my opinion the fair cash value of the property on January 1, ${AY} was ${f('ask','Your opinion of value')}. The assessors are welcome to inspect the property.</p>
-   ${sign}<p class="small">Enclosed: ${[own?'papers for my purchase (closing statement, deed)':'',sold.length&&!salesHigher?'Exhibit 1 (recent sales of similar homes)':'',r.gap>0?`Exhibit ${sold.length?2:1} (assessed values of similar homes)`:'','<span class="blank" style="min-width:12em">&nbsp;</span>'].filter(Boolean).join(', ')}</p>`;
+  $('letterB').innerHTML=`<p class="kick noprint">Your statement, ready to review and sign</p><p>Date: <span class="blank" style="min-width:9em">&nbsp;</span></p><p>Board of Assessors<br>${esc(town)}, Massachusetts</p>
+   <p><b>Re: Application for abatement, fiscal year ${FY} · statement of the applicant</b><br>Property: ${addr}<br>Parcel ID: ${f('parcel')}</p>
+   <p>Dear Members of the Board,</p>
+   <p>I own the property above. This statement is attached to my application for abatement (State Tax Form 128). Its fiscal year ${FY} assessed value is ${f('curTxt','Assessed value')}. In my opinion its value on January 1, ${AY} was ${f('askTxt','Your opinion of value')}.</p>
+   <p>${f('why','Your explanation, in your own words')}</p>
+   <div data-if="docs"><p>Documents attached: ${f('docs')}.</p></div>
+   <p data-if="inspect">I can arrange an inspection of the property if the assessors would like one.</p>
+   <p class="sig">Sincerely,</p><p>Signature: <span class="blank" style="min-width:16em">&nbsp;</span></p><p>${f('name','Your name')}<br>${f('contact','Phone or email')}</p>`;
 
   $('lists').innerHTML=`<p class="kick">Part 3</p><h2>Checklists</h2>
    <h3>Check your property record card first</h3>
@@ -654,7 +803,7 @@ function renderMA(you,r,shown,c,cityName,built){
    <h3>If the assessors call or visit</h3>
    <ol><li>“My fiscal ${FY} assessed value is ${emv}.”</li>${saleLine?`<li>“Similar homes near mine sold for a median of ${money(r.saleMid)} per square foot${bas(r)?', after taking out their land value':''}. Here is the list.”</li>`:''}${r.gap>0?`<li>“${bas(r)?'Leaving land out, per square foot':'Per square foot'}, my home is assessed higher than ${below} of the ${n} similar homes nearby. Here is the list.”</li>`:''}<li>One or two facts about your home that the record may miss. Write down what they say and any figure they offer.</li></ol>
    <h3>When to get more help</h3><p>Consider a Massachusetts attorney or a licensed appraiser if the difference is large, the home is unusual, or you are going to the Appellate Tax Board. This packet is self-help information, not legal advice and not an appraisal.</p>`;
-  bind();
+  bind(derive);
 }
 async function load(){
   const fail=t=>{$('msg').innerHTML=t};

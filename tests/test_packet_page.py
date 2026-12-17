@@ -91,7 +91,7 @@ def test_massachusetts_packet_sells_only_fiscal_2027_towns_and_keeps_to_the_abat
     assert "FAC.standsFor(countyOf(cs)),m.path)" in (ROOT / "site" / "index.html").read_text()
     app = (ROOT / "server" / "packet_app.js").read_text()
     for needed in ("State Tax Form 128", "February 1, 2027", "cannot extend or waive", "three months", "Appellate Tax Board",
-                   "not an opinion of what your home is worth", "It is not the form and cannot be filed",
+                   "not an opinion of what your home is worth", "This page is not the form and cannot be filed in its place",
                    "We do not file, appear or speak for you", "penalties of perjury"):
         assert needed in app, needed
     assert "c.state==='MA'?renderMA" in app and "sampleState:q.get('state')==='oh'?'OH':q.get('state')==='ma'?'MA':'MN'" in \
@@ -132,5 +132,10 @@ def test_ohio_form_is_filled_only_from_the_owners_answers():
     assert "sign it yourself" in oh and "We do not file, appear or speak for you" in oh
     assert "$50,000 or more" in oh  # school board counter-complaint warning stays next to the value box
     assert "localStorage.setItem(KEEP" in app
-    for bad in ("fetch(", "sendBeacon", "XMLHttpRequest"):
+    for bad in ("sendBeacon", "XMLHttpRequest", "method:"):
         assert bad not in oh, bad  # nothing the buyer types leaves the device
+    assert oh.count("fetch(") == oh.count("fetch('forms/oh-dte1.pdf')") == 1  # the only request: the blank state form
+    # The official form is filled in the browser; signature, date, notary and line 14 reasons are left to the owner.
+    assert (SITE / "forms" / "oh-dte1.pdf").exists() and (SITE / "vendor" / "pdf-lib.min.js").exists()
+    for never in ("'Date'", "Sworn to and signed", "The property was sold in an arms length transaction"):
+        assert never not in oh, never
