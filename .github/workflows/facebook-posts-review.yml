@@ -1,0 +1,32 @@
+name: facebook-posts-review
+# Gemini + GPT read every queued Facebook post when social/facebook-posts.json changes on a claude/* branch.
+# Advice only: the review lands in social/facebook-posts-review.md on the same branch for Claude to act on.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [social/facebook-posts.json]
+permissions:
+  contents: write
+concurrency: facebook-posts-review-${{ github.ref }}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ask Gemini and GPT
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python .github/scripts/post_review.py --all
+      - name: Save review to this branch
+        run: |
+          git config user.name "posts-review"
+          git config user.email "actions@users.noreply.github.com"
+          git add social/facebook-posts-review.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Gemini + GPT review of Facebook posts"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

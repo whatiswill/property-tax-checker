@@ -1,0 +1,31 @@
+name: gpt-review
+# Review from OpenAI's GPT. Put request.txt (and any screenshots) in mockups/gpt-review/ on a claude/* branch;
+# the review is saved to mockups/gpt-review/gpt-review.md on the same branch. Never touches site/.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [mockups/gpt-review/request.txt]
+permissions:
+  contents: write
+concurrency: gpt-review-${{ github.ref }}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ask GPT
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python .github/scripts/gpt_review.py mockups/gpt-review
+      - name: Save review to this branch
+        run: |
+          git config user.name "gpt-review"
+          git config user.email "actions@users.noreply.github.com"
+          git add mockups/gpt-review/gpt-review.md
+          git diff --cached --quiet && exit 0
+          git commit -m "GPT review"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

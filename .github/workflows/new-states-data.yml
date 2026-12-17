@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pyshp pyproj openpyxl pyogrio shapely
+      - run: pip install pyshp pyproj openpyxl pyogrio shapely && (sudo apt-get install -y -q mdbtools >/dev/null || true)
       - run: python fetch_parcels.py --out raw --counties "${{ matrix.counties }}"
       - id: name
         run: echo "n=$(echo '${{ matrix.counties }}' | tr -c 'A-Za-z0-9' '-' | cut -c1-80)" >> "$GITHUB_OUTPUT"

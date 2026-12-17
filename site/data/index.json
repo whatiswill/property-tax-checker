@@ -403,6 +403,122 @@
    "source": "Albemarle County Real Estate Assessments"
   },
   {
+   "name": "Allen",
+   "slug": "allen-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Ada",
+     "file": "ada.json",
+     "homes": 70
+    },
+    {
+     "name": "Alger",
+     "file": "alger.json",
+     "homes": 11
+    },
+    {
+     "name": "Beaverdam",
+     "file": "beaverdam.json",
+     "homes": 106
+    },
+    {
+     "name": "Bluffton",
+     "file": "bluffton.json",
+     "homes": 1578
+    },
+    {
+     "name": "Cairo",
+     "file": "cairo.json",
+     "homes": 189
+    },
+    {
+     "name": "Columbus Grove",
+     "file": "columbus-grove.json",
+     "homes": 377
+    },
+    {
+     "name": "Cridersville",
+     "file": "cridersville.json",
+     "homes": 4
+    },
+    {
+     "name": "Delphos",
+     "file": "delphos.json",
+     "homes": 1945
+    },
+    {
+     "name": "Elida",
+     "file": "elida.json",
+     "homes": 24
+    },
+    {
+     "name": "Fort Jennings",
+     "file": "fort-jennings.json",
+     "homes": 36
+    },
+    {
+     "name": "Gomer",
+     "file": "gomer.json",
+     "homes": 76
+    },
+    {
+     "name": "Harrod",
+     "file": "harrod.json",
+     "homes": 904
+    },
+    {
+     "name": "Lafayette",
+     "file": "lafayette.json",
+     "homes": 155
+    },
+    {
+     "name": "Lima",
+     "file": "lima.json",
+     "homes": 25319
+    },
+    {
+     "name": "Pandora",
+     "file": "pandora.json",
+     "homes": 27
+    },
+    {
+     "name": "Richland Township",
+     "file": "richland-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Spencerville",
+     "file": "spencerville.json",
+     "homes": 1210
+    },
+    {
+     "name": "Sugar Creek Township",
+     "file": "sugar-creek-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Venedocia",
+     "file": "venedocia.json",
+     "homes": 1
+    },
+    {
+     "name": "Wapakoneta",
+     "file": "wapakoneta.json",
+     "homes": 5
+    },
+    {
+     "name": "Waynesfield",
+     "file": "waynesfield.json",
+     "homes": 43
+    }
+   ],
+   "homes": 32091,
+   "with_size": 1.0,
+   "with_sale": 0.444,
+   "source": "Allen County Auditor"
+  },
+  {
    "name": "Anoka",
    "slug": "anoka",
    "state": "MN",
@@ -7991,6 +8107,235 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Dallas County appraisal district"
+  },
+  {
+   "name": "Darke",
+   "slug": "darke-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Adams Township",
+     "file": "adams-township.json",
+     "homes": 613
+    },
+    {
+     "name": "Allen Township",
+     "file": "allen-township.json",
+     "homes": 151
+    },
+    {
+     "name": "Ansonia",
+     "file": "ansonia.json",
+     "homes": 374
+    },
+    {
+     "name": "Arcanum",
+     "file": "arcanum.json",
+     "homes": 824
+    },
+    {
+     "name": "Bradford",
+     "file": "bradford.json",
+     "homes": 276
+    },
+    {
+     "name": "Brown Township",
+     "file": "brown-township.json",
+     "homes": 244
+    },
+    {
+     "name": "Burkettsville",
+     "file": "burkettsville.json",
+     "homes": 23
+    },
+    {
+     "name": "Butler Township",
+     "file": "butler-township.json",
+     "homes": 338
+    },
+    {
+     "name": "Castine",
+     "file": "castine.json",
+     "homes": 43
+    },
+    {
+     "name": "Franklin Township",
+     "file": "franklin-township.json",
+     "homes": 343
+    },
+    {
+     "name": "Gettysburg",
+     "file": "gettysburg.json",
+     "homes": 163
+    },
+    {
+     "name": "Gordon",
+     "file": "gordon.json",
+     "homes": 69
+    },
+    {
+     "name": "Greenville",
+     "file": "greenville.json",
+     "homes": 4211
+    },
+    {
+     "name": "Greenville Township",
+     "file": "greenville-township.json",
+     "homes": 1514
+    },
+    {
+     "name": "Harrison Township",
+     "file": "harrison-township.json",
+     "homes": 322
+    },
+    {
+     "name": "Hollansburg",
+     "file": "hollansburg.json",
+     "homes": 89
+    },
+    {
+     "name": "Jackson Township",
+     "file": "jackson-township.json",
+     "homes": 362
+    },
+    {
+     "name": "Liberty Township",
+     "file": "liberty-township.json",
+     "homes": 220
+    },
+    {
+     "name": "Mississinawa Township",
+     "file": "mississinawa-township.json",
+     "homes": 154
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 385
+    },
+    {
+     "name": "Neave Township",
+     "file": "neave-township.json",
+     "homes": 382
+    },
+    {
+     "name": "New Madison",
+     "file": "new-madison.json",
+     "homes": 316
+    },
+    {
+     "name": "New Paris",
+     "file": "new-paris.json",
+     "homes": 1
+    },
+    {
+     "name": "New Weston",
+     "file": "new-weston.json",
+     "homes": 32
+    },
+    {
+     "name": "North Star",
+     "file": "north-star.json",
+     "homes": 93
+    },
+    {
+     "name": "Osgood",
+     "file": "osgood.json",
+     "homes": 101
+    },
+    {
+     "name": "Palestine",
+     "file": "palestine.json",
+     "homes": 66
+    },
+    {
+     "name": "Patterson Township",
+     "file": "patterson-township.json",
+     "homes": 208
+    },
+    {
+     "name": "Pitsburg",
+     "file": "pitsburg.json",
+     "homes": 146
+    },
+    {
+     "name": "Richland Township",
+     "file": "richland-township.json",
+     "homes": 218
+    },
+    {
+     "name": "Rossburg",
+     "file": "rossburg.json",
+     "homes": 72
+    },
+    {
+     "name": "Twin Township",
+     "file": "twin-township.json",
+     "homes": 518
+    },
+    {
+     "name": "Union City",
+     "file": "union-city.json",
+     "homes": 512
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Van Buren Township",
+     "file": "van-buren-township.json",
+     "homes": 479
+    },
+    {
+     "name": "Versailles",
+     "file": "versailles.json",
+     "homes": 934
+    },
+    {
+     "name": "W Manchester",
+     "file": "w-manchester.json",
+     "homes": 1
+    },
+    {
+     "name": "Wabash Township",
+     "file": "wabash-township.json",
+     "homes": 152
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 369
+    },
+    {
+     "name": "Wayne Lakes",
+     "file": "wayne-lakes.json",
+     "homes": 319
+    },
+    {
+     "name": "Wayne Township",
+     "file": "wayne-township.json",
+     "homes": 485
+    },
+    {
+     "name": "York Township",
+     "file": "york-township.json",
+     "homes": 113
+    },
+    {
+     "name": "Yorkshire",
+     "file": "yorkshire.json",
+     "homes": 35
+    }
+   ],
+   "homes": 16276,
+   "with_size": 1.0,
+   "with_sale": 0.495,
+   "value_year": 2025,
+   "year_basis": "The Auditor's export, downloaded in December 2026, names 2025 as its current parcel tax year.",
+   "pay_year": 2026,
+   "source": "Darke County Auditor"
   },
   {
    "name": "DeSoto",
@@ -16512,6 +16857,430 @@
    "source": "Kaufman County appraisal district"
   },
   {
+   "name": "King",
+   "slug": "king-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Algona",
+     "file": "algona.json",
+     "homes": 1157
+    },
+    {
+     "name": "Auburn",
+     "file": "auburn.json",
+     "homes": 17272
+    },
+    {
+     "name": "Beaux Arts",
+     "file": "beaux-arts.json",
+     "homes": 113
+    },
+    {
+     "name": "Bellevue",
+     "file": "bellevue.json",
+     "homes": 30231
+    },
+    {
+     "name": "Black Diamond",
+     "file": "black-diamond.json",
+     "homes": 3758
+    },
+    {
+     "name": "Bothell",
+     "file": "bothell.json",
+     "homes": 5373
+    },
+    {
+     "name": "Burien",
+     "file": "burien.json",
+     "homes": 13108
+    },
+    {
+     "name": "Carnation",
+     "file": "carnation.json",
+     "homes": 1212
+    },
+    {
+     "name": "Clyde Hill",
+     "file": "clyde-hill.json",
+     "homes": 1092
+    },
+    {
+     "name": "Covington",
+     "file": "covington.json",
+     "homes": 8758
+    },
+    {
+     "name": "Des Moines",
+     "file": "des-moines.json",
+     "homes": 7147
+    },
+    {
+     "name": "Duvall",
+     "file": "duvall.json",
+     "homes": 3558
+    },
+    {
+     "name": "Enumclaw",
+     "file": "enumclaw.json",
+     "homes": 5013
+    },
+    {
+     "name": "Federal Way",
+     "file": "federal-way.json",
+     "homes": 21409
+    },
+    {
+     "name": "Hunts Point",
+     "file": "hunts-point.json",
+     "homes": 165
+    },
+    {
+     "name": "Issaquah",
+     "file": "issaquah.json",
+     "homes": 7596
+    },
+    {
+     "name": "Kenmore",
+     "file": "kenmore.json",
+     "homes": 6479
+    },
+    {
+     "name": "Kent",
+     "file": "kent.json",
+     "homes": 26764
+    },
+    {
+     "name": "King County",
+     "file": "king-county.json",
+     "homes": 25448
+    },
+    {
+     "name": "Kirkland",
+     "file": "kirkland.json",
+     "homes": 21335
+    },
+    {
+     "name": "Lake Forest Park",
+     "file": "lake-forest-park.json",
+     "homes": 4488
+    },
+    {
+     "name": "Maple Valley",
+     "file": "maple-valley.json",
+     "homes": 10709
+    },
+    {
+     "name": "Medina",
+     "file": "medina.json",
+     "homes": 1123
+    },
+    {
+     "name": "Mercer Island",
+     "file": "mercer-island.json",
+     "homes": 6993
+    },
+    {
+     "name": "Milton",
+     "file": "milton.json",
+     "homes": 1458
+    },
+    {
+     "name": "Newcastle",
+     "file": "newcastle.json",
+     "homes": 3565
+    },
+    {
+     "name": "Normandy Park",
+     "file": "normandy-park.json",
+     "homes": 2244
+    },
+    {
+     "name": "North Bend",
+     "file": "north-bend.json",
+     "homes": 4709
+    },
+    {
+     "name": "Pacific",
+     "file": "pacific.json",
+     "homes": 2071
+    },
+    {
+     "name": "Redmond",
+     "file": "redmond.json",
+     "homes": 14785
+    },
+    {
+     "name": "Renton",
+     "file": "renton.json",
+     "homes": 31908
+    },
+    {
+     "name": "Sammamish",
+     "file": "sammamish.json",
+     "homes": 21999
+    },
+    {
+     "name": "Seatac",
+     "file": "seatac.json",
+     "homes": 4901
+    },
+    {
+     "name": "Seattle (98101)",
+     "file": "seattle-98101.json",
+     "homes": 6
+    },
+    {
+     "name": "Seattle (98102)",
+     "file": "seattle-98102.json",
+     "homes": 2217
+    },
+    {
+     "name": "Seattle (98103)",
+     "file": "seattle-98103.json",
+     "homes": 12351
+    },
+    {
+     "name": "Seattle (98105)",
+     "file": "seattle-98105.json",
+     "homes": 6064
+    },
+    {
+     "name": "Seattle (98106)",
+     "file": "seattle-98106.json",
+     "homes": 7116
+    },
+    {
+     "name": "Seattle (98107)",
+     "file": "seattle-98107.json",
+     "homes": 5612
+    },
+    {
+     "name": "Seattle (98108)",
+     "file": "seattle-98108.json",
+     "homes": 6109
+    },
+    {
+     "name": "Seattle (98109)",
+     "file": "seattle-98109.json",
+     "homes": 2407
+    },
+    {
+     "name": "Seattle (98112)",
+     "file": "seattle-98112.json",
+     "homes": 5841
+    },
+    {
+     "name": "Seattle (98115)",
+     "file": "seattle-98115.json",
+     "homes": 14658
+    },
+    {
+     "name": "Seattle (98116)",
+     "file": "seattle-98116.json",
+     "homes": 6971
+    },
+    {
+     "name": "Seattle (98117)",
+     "file": "seattle-98117.json",
+     "homes": 11990
+    },
+    {
+     "name": "Seattle (98118)",
+     "file": "seattle-98118.json",
+     "homes": 11301
+    },
+    {
+     "name": "Seattle (98119)",
+     "file": "seattle-98119.json",
+     "homes": 3805
+    },
+    {
+     "name": "Seattle (98122)",
+     "file": "seattle-98122.json",
+     "homes": 5651
+    },
+    {
+     "name": "Seattle (98125)",
+     "file": "seattle-98125.json",
+     "homes": 9375
+    },
+    {
+     "name": "Seattle (98126)",
+     "file": "seattle-98126.json",
+     "homes": 6375
+    },
+    {
+     "name": "Seattle (98133)",
+     "file": "seattle-98133.json",
+     "homes": 4713
+    },
+    {
+     "name": "Seattle (98134)",
+     "file": "seattle-98134.json",
+     "homes": 12
+    },
+    {
+     "name": "Seattle (98136)",
+     "file": "seattle-98136.json",
+     "homes": 5525
+    },
+    {
+     "name": "Seattle (98144)",
+     "file": "seattle-98144.json",
+     "homes": 7812
+    },
+    {
+     "name": "Seattle (98146)",
+     "file": "seattle-98146.json",
+     "homes": 3576
+    },
+    {
+     "name": "Seattle (98155)",
+     "file": "seattle-98155.json",
+     "homes": 21
+    },
+    {
+     "name": "Seattle (98177)",
+     "file": "seattle-98177.json",
+     "homes": 3227
+    },
+    {
+     "name": "Seattle (98178)",
+     "file": "seattle-98178.json",
+     "homes": 4864
+    },
+    {
+     "name": "Seattle (98199)",
+     "file": "seattle-98199.json",
+     "homes": 6547
+    },
+    {
+     "name": "Shoreline",
+     "file": "shoreline.json",
+     "homes": 15277
+    },
+    {
+     "name": "Skykomish",
+     "file": "skykomish.json",
+     "homes": 168
+    },
+    {
+     "name": "Snoqualmie",
+     "file": "snoqualmie.json",
+     "homes": 5435
+    },
+    {
+     "name": "Tukwila",
+     "file": "tukwila.json",
+     "homes": 3254
+    },
+    {
+     "name": "Woodinville",
+     "file": "woodinville.json",
+     "homes": 5421
+    },
+    {
+     "name": "Yarrow Point",
+     "file": "yarrow-point.json",
+     "homes": 406
+    }
+   ],
+   "homes": 502048,
+   "with_size": 1.0,
+   "with_sale": 0.476,
+   "other_year_dropped": 925,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "King County Assessor"
+  },
+  {
+   "name": "Kitsap",
+   "slug": "kitsap-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Bainbridge Island",
+     "file": "bainbridge-island.json",
+     "homes": 8086
+    },
+    {
+     "name": "Belfair",
+     "file": "belfair.json",
+     "homes": 8
+    },
+    {
+     "name": "Bremerton",
+     "file": "bremerton.json",
+     "homes": 24458
+    },
+    {
+     "name": "Gig Harbor",
+     "file": "gig-harbor.json",
+     "homes": 41
+    },
+    {
+     "name": "Hansville",
+     "file": "hansville.json",
+     "homes": 1425
+    },
+    {
+     "name": "Indianola",
+     "file": "indianola.json",
+     "homes": 700
+    },
+    {
+     "name": "Keyport",
+     "file": "keyport.json",
+     "homes": 133
+    },
+    {
+     "name": "Kingston",
+     "file": "kingston.json",
+     "homes": 3328
+    },
+    {
+     "name": "Olalla",
+     "file": "olalla.json",
+     "homes": 1454
+    },
+    {
+     "name": "Port Orchard",
+     "file": "port-orchard.json",
+     "homes": 20941
+    },
+    {
+     "name": "Poulsbo",
+     "file": "poulsbo.json",
+     "homes": 10474
+    },
+    {
+     "name": "Seabeck",
+     "file": "seabeck.json",
+     "homes": 1644
+    },
+    {
+     "name": "Silverdale",
+     "file": "silverdale.json",
+     "homes": 5451
+    },
+    {
+     "name": "Suquamish",
+     "file": "suquamish.json",
+     "homes": 964
+    }
+   ],
+   "homes": 79107,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Kitsap County Assessor"
+  },
+  {
    "name": "Knox",
    "slug": "knox-oh",
    "state": "OH",
@@ -18133,6 +18902,10 @@
    "homes": 137005,
    "with_size": 1.0,
    "with_sale": 0.617,
+   "value_year": 2024,
+   "year_basis": "The Auditor's database has no year column. Lucas County last reset home values in its 2024 reappraisal, and the state schedules no county-wide change there for 2026.",
+   "pay_year": 2025,
+   "carried_into": 2026,
    "source": "Lucas County Auditor"
   },
   {
@@ -22357,6 +23130,415 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Pasco County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Pierce",
+   "slug": "pierce-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Auburn",
+     "file": "auburn.json",
+     "homes": 2863
+    },
+    {
+     "name": "Bonney Lake",
+     "file": "bonney-lake.json",
+     "homes": 6526
+    },
+    {
+     "name": "Buckley",
+     "file": "buckley.json",
+     "homes": 1900
+    },
+    {
+     "name": "Carbonado",
+     "file": "carbonado.json",
+     "homes": 231
+    },
+    {
+     "name": "Dupont",
+     "file": "dupont.json",
+     "homes": 2988
+    },
+    {
+     "name": "Eatonville",
+     "file": "eatonville.json",
+     "homes": 843
+    },
+    {
+     "name": "Edgewood",
+     "file": "edgewood.json",
+     "homes": 3950
+    },
+    {
+     "name": "Fife",
+     "file": "fife.json",
+     "homes": 1999
+    },
+    {
+     "name": "Fircrest",
+     "file": "fircrest.json",
+     "homes": 2240
+    },
+    {
+     "name": "Gig Harbor",
+     "file": "gig-harbor.json",
+     "homes": 3805
+    },
+    {
+     "name": "Lakewood",
+     "file": "lakewood.json",
+     "homes": 13299
+    },
+    {
+     "name": "Milton",
+     "file": "milton.json",
+     "homes": 1711
+    },
+    {
+     "name": "Orting",
+     "file": "orting.json",
+     "homes": 2756
+    },
+    {
+     "name": "Pierce County",
+     "file": "pierce-county.json",
+     "homes": 1
+    },
+    {
+     "name": "Pierce County (98022)",
+     "file": "pierce-county-98022.json",
+     "homes": 404
+    },
+    {
+     "name": "Pierce County (98303)",
+     "file": "pierce-county-98303.json",
+     "homes": 1043
+    },
+    {
+     "name": "Pierce County (98304)",
+     "file": "pierce-county-98304.json",
+     "homes": 336
+    },
+    {
+     "name": "Pierce County (98321)",
+     "file": "pierce-county-98321.json",
+     "homes": 3268
+    },
+    {
+     "name": "Pierce County (98323)",
+     "file": "pierce-county-98323.json",
+     "homes": 68
+    },
+    {
+     "name": "Pierce County (98327)",
+     "file": "pierce-county-98327.json",
+     "homes": 19
+    },
+    {
+     "name": "Pierce County (98328)",
+     "file": "pierce-county-98328.json",
+     "homes": 2164
+    },
+    {
+     "name": "Pierce County (98329)",
+     "file": "pierce-county-98329.json",
+     "homes": 3449
+    },
+    {
+     "name": "Pierce County (98330)",
+     "file": "pierce-county-98330.json",
+     "homes": 54
+    },
+    {
+     "name": "Pierce County (98332)",
+     "file": "pierce-county-98332.json",
+     "homes": 5054
+    },
+    {
+     "name": "Pierce County (98333)",
+     "file": "pierce-county-98333.json",
+     "homes": 1521
+    },
+    {
+     "name": "Pierce County (98335)",
+     "file": "pierce-county-98335.json",
+     "homes": 7364
+    },
+    {
+     "name": "Pierce County (98338)",
+     "file": "pierce-county-98338.json",
+     "homes": 7723
+    },
+    {
+     "name": "Pierce County (98349)",
+     "file": "pierce-county-98349.json",
+     "homes": 1812
+    },
+    {
+     "name": "Pierce County (98351)",
+     "file": "pierce-county-98351.json",
+     "homes": 545
+    },
+    {
+     "name": "Pierce County (98360)",
+     "file": "pierce-county-98360.json",
+     "homes": 1660
+    },
+    {
+     "name": "Pierce County (98371)",
+     "file": "pierce-county-98371.json",
+     "homes": 1466
+    },
+    {
+     "name": "Pierce County (98372)",
+     "file": "pierce-county-98372.json",
+     "homes": 823
+    },
+    {
+     "name": "Pierce County (98373)",
+     "file": "pierce-county-98373.json",
+     "homes": 5935
+    },
+    {
+     "name": "Pierce County (98374)",
+     "file": "pierce-county-98374.json",
+     "homes": 11690
+    },
+    {
+     "name": "Pierce County (98375)",
+     "file": "pierce-county-98375.json",
+     "homes": 9061
+    },
+    {
+     "name": "Pierce County (98385)",
+     "file": "pierce-county-98385.json",
+     "homes": 6
+    },
+    {
+     "name": "Pierce County (98387)",
+     "file": "pierce-county-98387.json",
+     "homes": 13499
+    },
+    {
+     "name": "Pierce County (98388)",
+     "file": "pierce-county-98388.json",
+     "homes": 16
+    },
+    {
+     "name": "Pierce County (98390)",
+     "file": "pierce-county-98390.json",
+     "homes": 309
+    },
+    {
+     "name": "Pierce County (98391)",
+     "file": "pierce-county-98391.json",
+     "homes": 12767
+    },
+    {
+     "name": "Pierce County (98394)",
+     "file": "pierce-county-98394.json",
+     "homes": 472
+    },
+    {
+     "name": "Pierce County (98396)",
+     "file": "pierce-county-98396.json",
+     "homes": 27
+    },
+    {
+     "name": "Pierce County (98404)",
+     "file": "pierce-county-98404.json",
+     "homes": 415
+    },
+    {
+     "name": "Pierce County (98422)",
+     "file": "pierce-county-98422.json",
+     "homes": 1209
+    },
+    {
+     "name": "Pierce County (98424)",
+     "file": "pierce-county-98424.json",
+     "homes": 275
+    },
+    {
+     "name": "Pierce County (98443)",
+     "file": "pierce-county-98443.json",
+     "homes": 1739
+    },
+    {
+     "name": "Pierce County (98444)",
+     "file": "pierce-county-98444.json",
+     "homes": 4633
+    },
+    {
+     "name": "Pierce County (98445)",
+     "file": "pierce-county-98445.json",
+     "homes": 8487
+    },
+    {
+     "name": "Pierce County (98446)",
+     "file": "pierce-county-98446.json",
+     "homes": 3390
+    },
+    {
+     "name": "Pierce County (98447)",
+     "file": "pierce-county-98447.json",
+     "homes": 5
+    },
+    {
+     "name": "Pierce County (98465)",
+     "file": "pierce-county-98465.json",
+     "homes": 15
+    },
+    {
+     "name": "Pierce County (98466)",
+     "file": "pierce-county-98466.json",
+     "homes": 51
+    },
+    {
+     "name": "Pierce County (98498)",
+     "file": "pierce-county-98498.json",
+     "homes": 829
+    },
+    {
+     "name": "Pierce County (98499)",
+     "file": "pierce-county-98499.json",
+     "homes": 6
+    },
+    {
+     "name": "Pierce County (98558)",
+     "file": "pierce-county-98558.json",
+     "homes": 73
+    },
+    {
+     "name": "Pierce County (98580)",
+     "file": "pierce-county-98580.json",
+     "homes": 2426
+    },
+    {
+     "name": "Puyallup",
+     "file": "puyallup.json",
+     "homes": 10570
+    },
+    {
+     "name": "Roy",
+     "file": "roy.json",
+     "homes": 234
+    },
+    {
+     "name": "Ruston",
+     "file": "ruston.json",
+     "homes": 417
+    },
+    {
+     "name": "South Prairie",
+     "file": "south-prairie.json",
+     "homes": 103
+    },
+    {
+     "name": "Steilacoom",
+     "file": "steilacoom.json",
+     "homes": 2156
+    },
+    {
+     "name": "Sumner",
+     "file": "sumner.json",
+     "homes": 2441
+    },
+    {
+     "name": "Tacoma (98402)",
+     "file": "tacoma-98402.json",
+     "homes": 984
+    },
+    {
+     "name": "Tacoma (98403)",
+     "file": "tacoma-98403.json",
+     "homes": 1876
+    },
+    {
+     "name": "Tacoma (98404)",
+     "file": "tacoma-98404.json",
+     "homes": 8668
+    },
+    {
+     "name": "Tacoma (98405)",
+     "file": "tacoma-98405.json",
+     "homes": 6277
+    },
+    {
+     "name": "Tacoma (98406)",
+     "file": "tacoma-98406.json",
+     "homes": 7186
+    },
+    {
+     "name": "Tacoma (98407)",
+     "file": "tacoma-98407.json",
+     "homes": 7475
+    },
+    {
+     "name": "Tacoma (98408)",
+     "file": "tacoma-98408.json",
+     "homes": 6583
+    },
+    {
+     "name": "Tacoma (98409)",
+     "file": "tacoma-98409.json",
+     "homes": 5302
+    },
+    {
+     "name": "Tacoma (98418)",
+     "file": "tacoma-98418.json",
+     "homes": 3220
+    },
+    {
+     "name": "Tacoma (98422)",
+     "file": "tacoma-98422.json",
+     "homes": 5771
+    },
+    {
+     "name": "Tacoma (98444)",
+     "file": "tacoma-98444.json",
+     "homes": 2109
+    },
+    {
+     "name": "Tacoma (98445)",
+     "file": "tacoma-98445.json",
+     "homes": 544
+    },
+    {
+     "name": "Tacoma (98465)",
+     "file": "tacoma-98465.json",
+     "homes": 1885
+    },
+    {
+     "name": "Tacoma (98466)",
+     "file": "tacoma-98466.json",
+     "homes": 188
+    },
+    {
+     "name": "Tacoma (98467)",
+     "file": "tacoma-98467.json",
+     "homes": 65
+    },
+    {
+     "name": "University Place",
+     "file": "university-place.json",
+     "homes": 8785
+    },
+    {
+     "name": "Wilkeson",
+     "file": "wilkeson.json",
+     "homes": 167
+    }
+   ],
+   "homes": 244226,
+   "with_size": 1.0,
+   "with_sale": 0.507,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Pierce County Assessor"
   },
   {
    "name": "Pinellas",
@@ -26638,6 +27820,105 @@
    "source": "Taylor County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Thurston",
+   "slug": "thurston-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Bucoda",
+     "file": "bucoda.json",
+     "homes": 207
+    },
+    {
+     "name": "Centralia",
+     "file": "centralia.json",
+     "homes": 410
+    },
+    {
+     "name": "Lacey",
+     "file": "lacey.json",
+     "homes": 16278
+    },
+    {
+     "name": "Olympia (98501)",
+     "file": "olympia-98501.json",
+     "homes": 10289
+    },
+    {
+     "name": "Olympia (98502)",
+     "file": "olympia-98502.json",
+     "homes": 10102
+    },
+    {
+     "name": "Olympia (98503)",
+     "file": "olympia-98503.json",
+     "homes": 4092
+    },
+    {
+     "name": "Olympia (98506)",
+     "file": "olympia-98506.json",
+     "homes": 6478
+    },
+    {
+     "name": "Olympia (98507)",
+     "file": "olympia-98507.json",
+     "homes": 9
+    },
+    {
+     "name": "Olympia (98512)",
+     "file": "olympia-98512.json",
+     "homes": 5185
+    },
+    {
+     "name": "Olympia (98513)",
+     "file": "olympia-98513.json",
+     "homes": 6875
+    },
+    {
+     "name": "Olympia (98516)",
+     "file": "olympia-98516.json",
+     "homes": 3683
+    },
+    {
+     "name": "Rainier",
+     "file": "rainier.json",
+     "homes": 1500
+    },
+    {
+     "name": "Rochester",
+     "file": "rochester.json",
+     "homes": 2969
+    },
+    {
+     "name": "Tenino",
+     "file": "tenino.json",
+     "homes": 2408
+    },
+    {
+     "name": "Thurston County",
+     "file": "thurston-county.json",
+     "homes": 1
+    },
+    {
+     "name": "Tumwater",
+     "file": "tumwater.json",
+     "homes": 6449
+    },
+    {
+     "name": "Yelm",
+     "file": "yelm.json",
+     "homes": 7370
+    }
+   ],
+   "homes": 84305,
+   "with_size": 1.0,
+   "with_sale": 0.522,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Thurston County Assessor"
+  },
+  {
    "name": "Travis",
    "slug": "travis-tx",
    "state": "TX",
@@ -28546,6 +29827,95 @@
    "with_size": 1.0,
    "with_sale": 0.578,
    "source": "Wayne County Auditor"
+  },
+  {
+   "name": "Whatcom",
+   "slug": "whatcom-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Acme",
+     "file": "acme.json",
+     "homes": 189
+    },
+    {
+     "name": "Bellingham",
+     "file": "bellingham.json",
+     "homes": 34753
+    },
+    {
+     "name": "Blaine",
+     "file": "blaine.json",
+     "homes": 8438
+    },
+    {
+     "name": "Custer",
+     "file": "custer.json",
+     "homes": 932
+    },
+    {
+     "name": "Deming",
+     "file": "deming.json",
+     "homes": 845
+    },
+    {
+     "name": "Everson",
+     "file": "everson.json",
+     "homes": 2043
+    },
+    {
+     "name": "Ferndale",
+     "file": "ferndale.json",
+     "homes": 7910
+    },
+    {
+     "name": "Glacier",
+     "file": "glacier.json",
+     "homes": 890
+    },
+    {
+     "name": "Lummi Island",
+     "file": "lummi-island.json",
+     "homes": 700
+    },
+    {
+     "name": "Lynden",
+     "file": "lynden.json",
+     "homes": 6661
+    },
+    {
+     "name": "Maple Falls",
+     "file": "maple-falls.json",
+     "homes": 1765
+    },
+    {
+     "name": "Nooksack",
+     "file": "nooksack.json",
+     "homes": 586
+    },
+    {
+     "name": "Point Roberts",
+     "file": "point-roberts.json",
+     "homes": 1915
+    },
+    {
+     "name": "Sedro Woolley",
+     "file": "sedro-woolley.json",
+     "homes": 1019
+    },
+    {
+     "name": "Sumas",
+     "file": "sumas.json",
+     "homes": 743
+    }
+   ],
+   "homes": 69609,
+   "with_size": 0.997,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Whatcom County Assessor"
   },
   {
    "name": "Williams",

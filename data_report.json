@@ -156,6 +156,34 @@
   "with_size": 0.948,
   "year_basis": "Stated in the county's file."
  },
+ "allen-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.44,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 32091,
+  "rows": 32484,
+  "source": "Allen County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    31300
+   ],
+   [
+    "Res condo",
+    1184
+   ]
+  ],
+  "with_sale": 0.444,
+  "with_size": 1.0
+ },
  "anoka": {
   "filled": {
    "ANUMBER": 0.91,
@@ -1836,6 +1864,37 @@
   "with_sale": 0.0,
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
+ },
+ "darke-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.49,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 16276,
+  "pay_year": 2026,
+  "rows": 16319,
+  "source": "Darke County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    16218
+   ],
+   [
+    "Res condo",
+    101
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.495,
+  "with_size": 1.0,
+  "year_basis": "The Auditor's export, downloaded in December 2026, names 2025 as its current parcel tax year."
  },
  "delaware-oh": {
   "filled": {
@@ -3770,6 +3829,60 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "king-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.48,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 502048,
+  "other_year_dropped": 925,
+  "pay_year": 2027,
+  "rows": 502997,
+  "source": "King County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    502997
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.476,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "kitsap-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 79107,
+  "pay_year": 2027,
+  "rows": 79110,
+  "source": "Kitsap County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    79110
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "knox-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -5454,6 +5567,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "pierce-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.51,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 244226,
+  "pay_year": 2027,
+  "rows": 244234,
+  "source": "Pierce County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    244234
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.507,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "pinellas-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -6696,6 +6836,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "thurston-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.52,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 84305,
+  "pay_year": 2027,
+  "rows": 84311,
+  "source": "Thurston County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    84311
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.522,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "traverse": {
   "filled": {
    "ANUMBER": 0.34,
@@ -7170,6 +7337,32 @@
   ],
   "with_sale": 0.578,
   "with_size": 1.0
+ },
+ "whatcom-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 69609,
+  "pay_year": 2027,
+  "rows": 69612,
+  "source": "Whatcom County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    69612
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
  },
  "wilkin": {
   "filled": {

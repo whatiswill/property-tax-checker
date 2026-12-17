@@ -60,6 +60,15 @@ def one(name, fh):
             elif info.filename.lower().endswith((".csv", ".txt", ".tab", ".xlsx")) and info.file_size < 600e6:
                 with z.open(info) as inner:
                     one(info.filename, io.BytesIO(inner.read()) if info.filename.lower().endswith(".xlsx") else inner)
+            elif info.filename.lower().endswith((".accdb", ".mdb")) and info.file_size < 4e9:
+                import subprocess
+                with tempfile.TemporaryDirectory() as d:
+                    path = z.extract(info, d)
+                    tables = subprocess.run(["mdb-tables", "-1", path], capture_output=True, text=True).stdout.split("\n")
+                    for t in [t for t in tables if t.strip()][:30]:
+                        print(" table:", t)
+                        out = subprocess.run(["mdb-export", path, t], capture_output=True).stdout
+                        text(io.BytesIO(out), t)
             elif info.filename.lower().endswith((".sqlite", ".db", ".sqlite3")) and info.file_size < 9e9:
                 import os, sqlite3
                 with tempfile.TemporaryDirectory() as d:
