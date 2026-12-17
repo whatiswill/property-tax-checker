@@ -42,6 +42,8 @@ FIELDS = {
     "lat": "LAT",
     "lon": "LON",
     "vy": "VALUE_YEAR",  # assessment year the value is for (January 1 or 2 of that year), where the source says
+    "land": "EMV_LAND",  # the land part of EMV_TOTAL, where the source splits land from building
+    "acres": "ACRES",  # lot size in acres, where the source gives it
 }
 
 # Houses and townhomes only; apartments, farms and commercial land use other rules.
@@ -100,6 +102,14 @@ def sale_iso(value) -> str:
     return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
 
 
+def acres_of(value) -> float:
+    try:
+        a = float(value or 0)
+    except (TypeError, ValueError):
+        return 0
+    return 0 if not 0 < a < 100_000 else round(a, 4) if a < 1 else round(a, 2)
+
+
 def clean_home(r: dict) -> dict | None:
     """One parcel row (standard field names) -> a home record, or None if it isn't a usable house."""
     use = str(r.get("use") or "")
@@ -126,6 +136,9 @@ def clean_home(r: dict) -> dict | None:
         "lat": round(float(r.get("lat") or 0), 4),
         "lon": round(float(r.get("lon") or 0), 4),
         "vy": to_int(r.get("vy")),
+        # Land value only where it is a real part of the total; lot size to 0.01 acre (0.0001 under one acre).
+        "land": land if 0 < (land := to_int(r.get("land"))) < emv else 0,
+        "acres": acres_of(r.get("acres")),
     }
 
 
@@ -281,7 +294,7 @@ def quality(homes: list[dict]) -> dict:
     }
 
 
-ROW = ["pin", "addr", "sqft", "year", "emv", "tax", "type", "sale", "price", "lat", "lon"]
+ROW = ["pin", "addr", "sqft", "year", "emv", "tax", "type", "sale", "price", "lat", "lon", "land", "acres"]
 
 
 def sized(h: dict) -> bool:

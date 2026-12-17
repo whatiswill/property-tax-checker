@@ -117,3 +117,20 @@ def test_new_states_are_checker_only_with_their_own_steps():
     for key in ("IL:{", "TX:{", "FL:{"):
         assert key in page  # each has its own reminder text
     assert "Zillow" not in page
+
+
+def test_ohio_form_is_filled_only_from_the_owners_answers():
+    """The Ohio packet fills in form DTE 1 from the buyer's answers. The owner picks the value, can rewrite the
+    reasons, signs and files; answers stay in the browser (localStorage) and are never sent anywhere."""
+    app = APP.read_text()
+    oh = app[app.index("function renderOH("):app.index("function renderMA(")]
+    assert "Your DTE 1 answer sheet" in oh and "This page is not the form and cannot be filed in its place" in oh
+    assert "You choose the value to enter. We do not calculate or recommend a value for your home" in oh
+    assert "Needs your answer before you file." in oh  # a skipped or unsure answer is never turned into "No"
+    assert "'again'," in oh and "YNS,'','A complaint means" in oh  # no default answer on line 14
+    assert 'data-k="why" data-auto="1"' in oh and "Edit it freely" in oh
+    assert "sign it yourself" in oh and "We do not file, appear or speak for you" in oh
+    assert "$50,000 or more" in oh  # school board counter-complaint warning stays next to the value box
+    assert "localStorage.setItem(KEEP" in app
+    for bad in ("fetch(", "sendBeacon", "XMLHttpRequest"):
+        assert bad not in oh, bad  # nothing the buyer types leaves the device
