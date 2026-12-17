@@ -833,10 +833,21 @@ IN_COUNTIES = ("ADAMS ALLEN BARTHOLOMEW BENTON BLACKFORD BOONE BROWN CARROLL CAS
 SLOW_HOSTS = {"IN": 8}   # seconds between downloads (in.gov refuses rapid requests)
 RATIO_FILES["IN"] = [f"https://www.in.gov/dlgf/files/{y + 1}-reports/{y}-ratio-studies/{c}-{y}-RATIO-STUDY.pdf"
                      for y in (2025, 2026) for c in IN_COUNTIES]
-# Big counties post the study in parts (e.g. MARION-2025-RATIO-STUDY-1.pdf, -2.pdf)
-RATIO_FILES["IN"] += [f"https://www.in.gov/dlgf/files/{y + 1}-reports/{y}-ratio-studies/{c}-{y}-RATIO-STUDY-{n}.pdf"
-                      for y in (2025, 2026) for c in ("HAMILTON", "LAKE", "MARION", "ST-JOSEPH", "SAINT-JOSEPH", "ST.-JOSEPH")
-                      for n in (1, 2, 3)]
+# Big counties post the study in parts under hashed /dA/ links (e.g. LAKE-2025-RATIO-STUDY2.pdf), so read
+# their DLGF county pages for the links instead of guessing names.
+IN_PAGE_COUNTIES = ("hamilton", "lake", "marion", "st-joseph")
+
+
+def in_ratio_page_files() -> list[str]:
+    out = []
+    for c in IN_PAGE_COUNTIES:
+        try:
+            out += [u for u in _links(f"https://www.in.gov/dlgf/county-specific-information/{c}/")
+                    if "RATIO-STUDY" in u.upper() and u not in out]
+        except Exception as e:  # noqa: BLE001
+            print(f"  {c} county page: {type(e).__name__}")
+    return out
+
 
 RATIO_SOCRATA = [("data.ny.gov", "4sut-q3dt")]   # NY ORPTS assessment equity statistics (COD/PRD) by municipality
 
@@ -1254,6 +1265,8 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
         kind, st = salf.groups()
         urls = (sales_files(st) if kind == "sales" else condition_files(st) if kind == "condition"
                 else RATIO_FILES.get(st, []))
+        if kind == "ratio" and st == "IN":
+            urls = urls + in_ratio_page_files()
         if kind == "ratio" and st == "NY":
             urls = []
             for host, ds in RATIO_SOCRATA:
