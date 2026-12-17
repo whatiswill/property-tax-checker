@@ -11,7 +11,9 @@
   "sale",
   "price",
   "lat",
-  "lon"
+  "lon",
+  "land",
+  "acres"
  ],
  "counties": [
   {
@@ -7438,7 +7440,7 @@
     {
      "name": "Orange",
      "file": "orange.json",
-     "homes": 1476
+     "homes": 1477
     },
     {
      "name": "Parma",
@@ -7521,7 +7523,7 @@
      "homes": 141
     }
    ],
-   "homes": 379630,
+   "homes": 379631,
    "with_size": 1.0,
    "with_sale": 0.652,
    "value_year": 2026,
@@ -9812,6 +9814,18 @@
      "vy": 2025
     },
     {
+     "name": "Lawrence",
+     "file": "lawrence.json",
+     "homes": 5490,
+     "vy": 2025
+    },
+    {
+     "name": "Lynn",
+     "file": "lynn.json",
+     "homes": 14595,
+     "vy": 2026
+    },
+    {
      "name": "Lynnfield",
      "file": "lynnfield.json",
      "homes": 4006,
@@ -9932,9 +9946,9 @@
      "vy": 2025
     }
    ],
-   "homes": 173658,
-   "with_size": 0.983,
-   "with_sale": 0.638,
+   "homes": 193780,
+   "with_size": 0.984,
+   "with_sale": 0.642,
    "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
   },
   {
@@ -18937,7 +18951,7 @@
      "homes": 387
     },
     {
-     "name": "Mcarthur Township",
+     "name": "McArthur Township",
      "file": "mcarthur-township.json",
      "homes": 431
     },
@@ -19054,7 +19068,7 @@
     {
      "name": "Amherst",
      "file": "amherst.json",
-     "homes": 7724
+     "homes": 7723
     },
     {
      "name": "Avon",
@@ -19135,6 +19149,11 @@
      "name": "Sheffield Village",
      "file": "sheffield-village.json",
      "homes": 1241
+    },
+    {
+     "name": "South Amherst",
+     "file": "south-amherst.json",
+     "homes": 1
     },
     {
      "name": "Spencer",
@@ -21782,7 +21801,7 @@
      "homes": 288
     },
     {
-     "name": "Mcconnelsville",
+     "name": "McConnelsville",
      "file": "mcconnelsville.json",
      "homes": 20
     },
@@ -29125,9 +29144,9 @@
      "homes": 2
     }
    ],
-   "homes": 21261,
+   "homes": 21384,
    "with_size": 0.994,
-   "with_sale": 0.609,
+   "with_sale": 0.611,
    "value_year": 2026,
    "year_basis": "The Auditor's parcel layer has no year column. It is the current roll, read after the tax year 2026 values were set.",
    "pay_year": 2027,

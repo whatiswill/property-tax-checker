@@ -16,6 +16,17 @@ const day=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m
 /* A sale far from that home's own county value (under 60% or over 167% of it) is often not an open-market sale. */
 const odd=h=>h.emv>0&&(h.price<0.6*h.emv||h.price>1.67*h.emv);
 const dist=h=>h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi';
+/* The comparison's basis (site/compare.js). On the building basis each home's land value is taken out before dividing
+   by its size, and the subject's own land value is added back; lot-matched results only include lots from half to
+   double the subject's. Older results without these fields read as the plain total value per sq ft. */
+const bas=r=>r.basis==='building';
+const perOf=(r,h)=>r.per?r.per(h):h.emv/h.sqft;
+const saleRate=(r,h)=>r.salePer?r.salePer(h):h.price/h.sqft;
+const atOf=(r,you,x)=>(bas(r)?you.land:0)+Math.round(x)*you.sqft;
+const applied=(r,you,x)=>bas(r)?`${money(you.land)} land value + ${money(x)} × ${you.sqft.toLocaleString()} sq ft = <b>${money(atOf(r,you,x))}</b>`:`${money(x)} × ${you.sqft.toLocaleString()} = <b>${money(atOf(r,you,x))}</b>`;
+const lotText=r=>r.acres<1?Math.round(r.acres*43560).toLocaleString()+' sq ft':r.acres.toFixed(2)+' acres';
+const howNote=(r,you,who)=>(bas(r)?`<li>Land is left out of the rates: each home's ${who} land value is subtracted from its value (or sale price) before dividing by its size, and the subject's own land value, ${money(you.land)}, is added back.</li>`:'')+(r.lot?`<li>Only homes on lots from half to double the subject's lot (${lotText(r)}) are included.</li>`:'');
+const perHead=r=>bas(r)?'Building value per sq ft':'Value per sq ft',saleHead=r=>bas(r)?'Price less land, per sq ft':'Price per sq ft';
 /* A fill-in spot: shows what the owner typed, or a blank line to write on after printing. */
 const f=(k,hint)=>`<span data-f="${k}" data-hint="${esc(hint||'')}"></span>`;
 /* The year of the county values in our data (index.json value_year) next to the year the packet is about. Where they
@@ -66,14 +77,14 @@ function render(you,r,shown,c,cityName,built){
   const head=to=>`<p>Date: <span class="blank" style="min-width:9em">&nbsp;</span></p><p>${to}</p>
     <p><b>Re: ${YEAR} estimated market value</b><br>Property: ${addr}<br>Parcel ID: ${esc(you.pin)}</p>`;
   const sign=`<p class="sig">Sincerely,</p><p><br>${f('name','Your name')}<br>${f('contact','Phone or email')}</p>`;
-  const compLine=`Per finished square foot, my home is valued higher than ${below} of the ${n} similar homes ${r.located?'nearest to it':'in '+esc(cityName)}, using the county's own ${yr.ofYear}values (Exhibit 1). The median for those homes is ${money(r.mid)} per square foot, against ${money(r.yp)} for mine.`;
+  const compLine=`${bas(r)?'Leaving land value out, the building part of my home is valued higher per finished square foot than':'Per finished square foot, my home is valued higher than'} ${below} of the ${n} similar homes ${r.located?'nearest to it':'in '+esc(cityName)}, using the county's own ${yr.ofYear}values (Exhibit 1). The median for those homes is ${money(r.mid)} per square foot, against ${money(r.yp)} for mine.`;
   const facts=`<p data-if="facts">${f('facts')}</p>`;
 
   $('cover').innerHTML=`${BRAND}<p class="kick">Review packet · ${YEAR} valuation</p><h1>${addr}</h1>
    <p class="small">${county} · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} finished sq ft · built ${you.year}</p>
-   <div class="nums"><div><b>${data}</b><span>County value in our data · ${yr.tag}</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
+   <div class="nums"><div><b>${data}</b><span>County value in our data · ${yr.tag}</span></div><div><b>${money(r.yp)}</b><span>${bas(r)?'Building value per sq ft (land left out)':'That value per sq ft'}</span></div>
    <div><b>${money(r.mid)}</b><span>Median per sq ft, ${n} similar homes</span></div><div><b>${below} of ${n}</b><span>Similar homes valued lower per sq ft</span></div></div>
-   <p>At the median rate of the similar homes, ${you.sqft.toLocaleString()} sq ft comes to ${money(Math.round(r.mid)*you.sqft)}. That is ${money(Math.abs(you.emv-Math.round(r.mid)*you.sqft))} ${you.emv>=Math.round(r.mid)*you.sqft?'below':'above'} the county value in our data.</p>
+   <p>At the median rate of the similar homes, ${you.sqft.toLocaleString()} sq ft comes to ${money(atOf(r,you,r.mid))}${bas(r)?' with its own land value added':''}. That is ${money(Math.abs(you.emv-atOf(r,you,r.mid)))} ${you.emv>=atOf(r,you,r.mid)?'below':'above'} the county value in our data.</p>
    ${yr.match?`<p><b>Check the value against your notice.</b> The county value above is the ${yr.say}, from public county data updated ${esc(built)}. If your ${YEAR} valuation notice shows a different number, use the notice's number in your letters.</p>`
    :`<p><b>Copy your ${YEAR} value from your notice.</b> The county value in our data is ${yr.vy?`the ${yr.say}`:`from public county data updated ${esc(built)}, and the county did not say which year it is for`}. Your letters are about the ${YEAR} value, so they leave a space for the figure on your valuation notice. The comparison compares ${yr.vy?yr.vy+' ':''}values with values of the same year.</p>`}
    <p><b>In this packet:</b> your steps and dates · Exhibit 1, the county's values for similar homes near you · Letter A, to the assessor · Letter B, to your local board or open book meeting · Letter C, to the county board · checklists.</p>
@@ -96,14 +107,15 @@ function render(you,r,shown,c,cityName,built){
   $('exhibit').innerHTML=`<p class="kick">Exhibit 1</p><h2>County values of similar homes near ${esc(title(you.addr))}</h2>
    <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}Source: ${county} public parcel data as published by the State of Minnesota, updated ${esc(built)}. Similar means the same property type, close in finished size and year built, ${where}. Values are the county's estimated market value${yr.vy?`, ${yr.tag}`:''}.</p>
    ${strip(r)}
-   <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody>
-   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?day(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
+   <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">County value</th><th class="n">${perHead(r)}</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody>
+   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(perOf(r,h))}</td><td class="n">${h.price?day(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
    </tbody></table></div>
    <ul>
    <li>Median county value per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
    <li>The subject is valued higher per sq ft than <b>${below} of ${n}</b> of them${below===0?' (lower than all of them)':''}.</li>
-   <li>The median rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${money(r.mid)} × ${you.sqft.toLocaleString()} = <b>${money(Math.round(r.mid)*you.sqft)}</b>.</li>
-   ${r.sold.length?`<li>Similar homes above with a recorded sale in the last 24 months: <b>${r.sold.length}</b>${r.saleMid?`, median sale price <b>${money(r.saleMid)}</b> per sq ft`:''}.</li>`:''}
+   <li>The median rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${applied(r,you,r.mid)}.</li>
+   ${howNote(r,you,"county")}
+   ${r.sold.length?`<li>Similar homes above with a recorded sale in the last 24 months: <b>${r.sold.length}</b>${r.saleMid?`, median sale price${bas(r)?' less land value':''} <b>${money(r.saleMid)}</b> per sq ft`:''}.</li>`:''}
    </ul>
    <p class="foot">${EXHIBIT_NOTE}</p>`;
 
@@ -266,14 +278,14 @@ function renderOH(you,r,shown,c,cityName,built){
   const where=r.located?`nearest first, all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}`:`in ${esc(cityName)}`;
   const sign=`<p class="sig">Sincerely,</p><p><br>${f('name','Your name')}<br>${f('contact','Phone or email')}</p>`;
   const sold=r.sold.slice().sort((a,b)=>(b.sale||'').localeCompare(a.sale||''));
-  const salesAt=r.saleMid?Math.round(r.saleMid)*you.sqft:0;
+  const salesAt=r.saleMid?atOf(r,you,r.saleMid):0;
   const supports=salesAt>0&&salesAt<you.emv,own=ownSaleGap(you)>0;
   /* Own purchase lower, but the nearby sales point higher: say so, so the owner leads with the purchase alone. */
-  const salesHigher=own&&(salesAt?salesAt>=you.emv:sold.length>0&&sold.every(h=>h.price/h.sqft>=r.yp));
-  const oddNote=sold.some(odd)?(()=>{const keep=sold.filter(h=>!odd(h)),m=keep.length>=3?FAC.median(keep.map(h=>h.price/h.sqft)):0;
-    return `<p><b>‡ Check these sales first.</b> Their price is far from that home's own auditor's value, which often means a sale that was not on the open market (between relatives, a foreclosure, an auction, or a home bought to tear down or after a full renovation). Look them up before you use them.${m?` Without them, the median of the other ${keep.length} sales is ${money(m)} per sq ft, or ${money(Math.round(m)*you.sqft)} for your home's size.`:''}</p>`})():'';
+  const salesHigher=own&&(salesAt?salesAt>=you.emv:sold.length>0&&sold.every(h=>saleRate(r,h)>=r.yp));
+  const oddNote=sold.some(odd)?(()=>{const keep=sold.filter(h=>!odd(h)),m=keep.length>=3?FAC.median(keep.map(h=>saleRate(r,h))):0;
+    return `<p><b>‡ Check these sales first.</b> Their price is far from that home's own auditor's value, which often means a sale that was not on the open market (between relatives, a foreclosure, an auction, or a home bought to tear down or after a full renovation). Look them up before you use them.${m?` Without them, the median of the other ${keep.length} sales is ${money(m)} per sq ft, or ${money(atOf(r,you,m))} for your home's size.`:''}</p>`})():'';
   const ownLine=own?`The auditor's records show this property sold on ${day(you.sale)} for ${money(you.price)}${yr.match?`, which is ${money(you.emv-you.price)} below the auditor's value`:''}.`:'';
-  const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years${r.saleMid?`, for a median of ${money(r.saleMid)} per finished square foot`:''} (Exhibit 1).${yr.match?` The auditor's value of my home is ${money(r.yp)} per finished square foot.`:''}`:'';
+  const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years${r.saleMid?`, for a median of ${money(r.saleMid)} per finished square foot${bas(r)?' after taking out each one\'s land value':''}`:''} (Exhibit 1).${yr.match?` The auditor's value of my home is ${money(r.yp)} per finished square foot.`:''}`:'';
   const facts=`<p data-if="facts">${f('facts')}</p>`;
   const tick='<span style="display:inline-block;width:.9em;height:.9em;border:1.5px solid #475569;margin-right:.5em;vertical-align:-.1em"></span>';
   /* The buyer's answers. They fill in a line-by-line answer sheet for form DTE 1 and the owner statement, and stay on
@@ -398,7 +410,7 @@ function renderOH(you,r,shown,c,cityName,built){
 
   $('cover').innerHTML=`${BRAND}<p class="kick">Review packet · Ohio · tax year ${Y} value</p><h1>${addr}</h1>
    <p class="small">${esc(county)}, Ohio · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} finished sq ft · built ${you.year}</p>
-   <div class="nums"><div><b>${data}</b><span>Auditor's value in our data · ${yr.tag}</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
+   <div class="nums"><div><b>${data}</b><span>Auditor's value in our data · ${yr.tag}</span></div><div><b>${money(r.yp)}</b><span>${bas(r)?'Building value per sq ft (land left out)':'That value per sq ft'}</span></div>
    ${r.saleMid?`<div><b>${money(r.saleMid)}</b><span>Median sale price per sq ft, ${sold.length} similar homes sold in 2 years</span></div>`:`<div><b>${sold.length}</b><span>Similar ${sold.length===1?'home':'homes'} with a sale in the last 2 years</span></div>`}
    <div><b>${below} of ${n}</b><span>Similar homes the auditor values lower per sq ft</span></div></div>
    <p><b>What counts in Ohio.</b> The Board of Revision decides what your home would have sold for on January 1, ${Y}. It gives the most weight to a recent arm's-length sale of your own home and to a professional appraisal as of that date. Recent sales of similar homes can support your case. Boards generally do not accept the auditor's values of other homes as evidence, so this packet leads with sales and treats the comparison of auditor's values as background.</p>
@@ -436,13 +448,13 @@ function renderOH(you,r,shown,c,cityName,built){
   const rows=[you,...shown];
   $('exhibit').innerHTML=`${sold.length?`<p class="kick">Exhibit 1</p><h2>Recent sales of similar homes near ${esc(title(you.addr))}</h2>
    <p class="small">Source: ${esc(county)} Auditor public parcel data, updated ${esc(built)}. Sales recorded in the last 24 months of homes of the same property type, close in finished size and year built, ${where.replace('nearest first','newest sale first')}.</p>
-   <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Sale date</th><th class="n">Sale price</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">Price per sq ft</th><th class="n">Distance</th></tr></thead><tbody>
-   ${sold.map(h=>`<tr><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}</td><td class="n">${day(h.sale)}</td><td class="n">${money(h.price)}${odd(h)?' ‡':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.price/h.sqft)}</td><td class="n">${dist(h)}</td></tr>`).join('')}
+   <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Sale date</th><th class="n">Sale price</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">${saleHead(r)}</th><th class="n">Distance</th></tr></thead><tbody>
+   ${sold.map(h=>`<tr><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}</td><td class="n">${day(h.sale)}</td><td class="n">${money(h.price)}${odd(h)?' ‡':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(saleRate(r,h))}</td><td class="n">${dist(h)}</td></tr>`).join('')}
    </tbody></table></div>
    <ul>
-   ${r.saleMid?`<li>Median sale price per finished sq ft of these ${sold.length} sales: <b>${money(r.saleMid)}</b>.</li>
+   ${r.saleMid?`<li>Median sale price${bas(r)?' less land value,':''} per finished sq ft of these ${sold.length} sales: <b>${money(r.saleMid)}</b>.</li>
    <li>The subject, ${you.sqft.toLocaleString()} finished sq ft, is valued by the auditor at ${data}${yr.vy?`, the ${yr.say},`:''} or <b>${money(r.yp)}</b> per sq ft.</li>
-   <li>The median sale rate applied to the subject's size: ${money(r.saleMid)} × ${you.sqft.toLocaleString()} = <b>${money(salesAt)}</b>.</li>`:`<li>There are too few sales here for a median. Use them one by one.</li>`}
+   <li>The median sale rate applied to the subject's size: ${applied(r,you,r.saleMid)}.</li>${howNote(r,you,"auditor's")}`:`<li>There are too few sales here for a median. Use them one by one.</li>`}
    </ul>
    ${salesHigher?`<p><b>These sales point higher than the auditor's value.</b> Your own purchase is your evidence. If you include this list, be ready to explain why your home sold for less.</p>`:''}${oddNote}
    <p>The board values your home as of January 1, ${Y}: sales closest to that date say the most. <b>Before you rely on a sale, check it.</b> Look each one up on the auditor's site. Cross out any that was not an open-market sale, such as a sale between relatives, a foreclosure or sheriff's sale, or a sale of several parcels together. The board gives more weight to a few close matches you can explain than to a long list. It may give an unadjusted list little weight on its own.</p>
@@ -451,11 +463,11 @@ function renderOH(you,r,shown,c,cityName,built){
    <p><b>Not evidence of value in Ohio.</b> Boards of Revision generally do not accept the auditor's values of other homes as proof of your home's market value. Use this list to decide whether a complaint is worth your time and to spot errors in your home's record. Do not make it your main argument.</p>
    <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}Source: ${esc(county)} Auditor public parcel data, updated ${esc(built)}. Similar means the same property type, close in finished size and year built, ${where}. Values are the auditor's appraised value for tax year ${Y}.</p>
    ${strip(r)}
-   <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">Auditor's value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody>
-   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price?day(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
+   <div class="scroll"><table><thead><tr><th>Address</th><th class="n">Finished sq ft</th><th class="n">Built</th><th class="n">Auditor's value</th><th class="n">${perHead(r)}</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody>
+   ${rows.map(h=>`<tr class="${h===you?'you':''}"><td>${esc(title(h.addr))}${h.town?', '+esc(h.town):''}${h===you?' (subject)':''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(perOf(r,h))}</td><td class="n">${h.price?day(h.sale)+' · '+money(h.price):'none on record'}</td><td class="n">${h===you?'':dist(h)}</td></tr>`).join('')}
    </tbody></table></div>
    <ul>
-   <li>Median auditor's value per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
+   <li>Median auditor's ${bas(r)?'building value (land left out)':'value'} per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
    <li>The subject is valued higher per sq ft than <b>${below} of ${n}</b> of them${below===0?' (lower than all of them)':''}.</li>
    </ul>
    <p class="foot">${EXHIBIT_NOTE}</p>`;
@@ -533,13 +545,13 @@ function renderMA(you,r,shown,c,cityName,built){
   const where=r.located?`nearest first, all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}`:`in ${esc(town)}`;
   const sign=`<p class="sig">Sincerely,</p><p><br>${f('name','Your name')}<br>${f('contact','Phone or email')}</p>`;
   const sold=r.sold.slice().sort((a,b)=>(b.sale||'').localeCompare(a.sale||''));
-  const salesAt=r.saleMid?Math.round(r.saleMid)*you.sqft:0,supports=salesAt>0&&salesAt<you.emv,own=ownSaleGap(you)>0;
-  const salesHigher=(salesAt?salesAt>=you.emv:sold.length>0&&sold.every(h=>h.price/h.sqft>=r.yp))&&(own||r.gap>0);
-  const oddNote=sold.some(odd)?(()=>{const keep=sold.filter(h=>!odd(h)),m=keep.length>=3?FAC.median(keep.map(h=>h.price/h.sqft)):0;
-    return `<p><b>‡ Check these sales first.</b> Their price is far from that home's own assessed value, which often means a sale that was not on the open market (between relatives, a foreclosure, an auction, or a home bought to tear down or after a full renovation).${m?` Without them, the median of the other ${keep.length} sales is ${money(m)} per sq ft, or ${money(Math.round(m)*you.sqft)} for your home's size.`:''}</p>`})():'';
+  const salesAt=r.saleMid?atOf(r,you,r.saleMid):0,supports=salesAt>0&&salesAt<you.emv,own=ownSaleGap(you)>0;
+  const salesHigher=(salesAt?salesAt>=you.emv:sold.length>0&&sold.every(h=>saleRate(r,h)>=r.yp))&&(own||r.gap>0);
+  const oddNote=sold.some(odd)?(()=>{const keep=sold.filter(h=>!odd(h)),m=keep.length>=3?FAC.median(keep.map(h=>saleRate(r,h))):0;
+    return `<p><b>‡ Check these sales first.</b> Their price is far from that home's own assessed value, which often means a sale that was not on the open market (between relatives, a foreclosure, an auction, or a home bought to tear down or after a full renovation).${m?` Without them, the median of the other ${keep.length} sales is ${money(m)} per sq ft, or ${money(atOf(r,you,m))} for your home's size.`:''}</p>`})():'';
   const ownLine=own?`The assessors' records show this property sold on ${day(you.sale)} for ${money(you.price)}${match?`, which is ${money(you.emv-you.price)} below the assessed value`:''}.`:'';
-  const compLine=`Per square foot of living area, my home is assessed higher than ${below} of the ${n} similar homes ${r.located?'nearest to it':'in '+esc(town)}, using the assessors' own ${vy?'fiscal '+(vy+1)+' ':''}values (Exhibit ${sold.length?2:1}). The median for those homes is ${money(r.mid)} per square foot, against ${money(r.yp)} for mine.`;
-  const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years, for a median of ${money(r.saleMid)} per square foot of living area (Exhibit 1).${match?` My home is assessed at ${money(r.yp)} per square foot.`:''}`:'';
+  const compLine=`${bas(r)?'Leaving land value out, the building part of my home is assessed higher per square foot of living area than':'Per square foot of living area, my home is assessed higher than'} ${below} of the ${n} similar homes ${r.located?'nearest to it':'in '+esc(town)}, using the assessors' own ${vy?'fiscal '+(vy+1)+' ':''}values (Exhibit ${sold.length?2:1}). The median for those homes is ${money(r.mid)} per square foot, against ${money(r.yp)} for mine.`;
+  const saleLine=supports?`${sold.length} similar homes near mine sold in the last two years, for a median of ${money(r.saleMid)} per square foot of living area${bas(r)?' after taking out each one\'s assessed land value':''} (Exhibit 1).${match?` My home is assessed at ${money(r.yp)} per square foot.`:''}`:'';
   const facts=`<p data-if="facts">${f('facts')}</p>`;
   const tick='<span style="display:inline-block;width:.9em;height:.9em;border:1.5px solid #475569;margin-right:.5em;vertical-align:-.1em"></span>';
   /* The fill-in boxes above the packet were written for Minnesota: relabel or hide the ones Massachusetts doesn't use. */
@@ -556,7 +568,7 @@ function renderMA(you,r,shown,c,cityName,built){
 
   $('cover').innerHTML=`${BRAND}<p class="kick">Abatement packet · Massachusetts · fiscal ${FY}</p><h1>${addr}</h1>
    <p class="small">${esc(town)}, Massachusetts · Parcel ${esc(you.pin)} · ${you.sqft.toLocaleString()} sq ft living area · built ${you.year}</p>
-   <div class="nums"><div><b>${data}</b><span>Assessed value in our data · ${fyTag}</span></div><div><b>${money(r.yp)}</b><span>That value per sq ft</span></div>
+   <div class="nums"><div><b>${data}</b><span>Assessed value in our data · ${fyTag}</span></div><div><b>${money(r.yp)}</b><span>${bas(r)?'Building value per sq ft (land left out)':'That value per sq ft'}</span></div>
    <div><b>${money(r.mid)}</b><span>Median assessed value per sq ft, ${n} similar homes</span></div>
    ${r.saleMid?`<div><b>${money(r.saleMid)}</b><span>Median sale price per sq ft, ${sold.length} similar homes sold in 2 years</span></div>`:`<div><b>${below} of ${n}</b><span>Similar homes assessed lower per sq ft</span></div>`}</div>
    <p><b>What counts in Massachusetts.</b> The assessors must value your home at its fair cash value, meaning what it would have sold for, on January 1, ${AY}. You have to show that the assessed value is too high. Recent sales of similar homes, and a recent open-market sale of your own home, are the strongest evidence. Assessments of comparable homes can be offered too. They count for more when you explain how those homes differ from yours.</p>
@@ -586,17 +598,18 @@ function renderMA(you,r,shown,c,cityName,built){
   const sources=`Source: ${esc(town)} assessors' records as published in the State of Massachusetts' parcel file (MassGIS), updated ${esc(built)}.`;
   $('exhibit').innerHTML=(sold.length?`<p class="kick">Exhibit 1</p><h2>Recent sales of similar homes near ${esc(title(you.addr))}</h2>
    <p class="small">${sources} Similar means the same property type, close in living area and year built, ${where.replace('nearest first','newest sale first')}. Each sale is the last sale in the assessors' records, within the last 24 months. Sales closest to January 1, ${AY} say the most about value on that date. The records do not say whether a sale was on the open market; check any sale you rely on.</p>
-   ${table(sold,[['Sale date',h=>day(h.sale)],['Sale price',h=>money(h.price)+(odd(h)?' ‡':'')],['Price per sq ft',h=>money(h.price/h.sqft)]])}
-   ${oddNote}<ul>${r.saleMid?`<li>Median sale price per sq ft of these ${sold.length} homes: <b>${money(r.saleMid)}</b>.</li><li>That rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${money(r.saleMid)} × ${you.sqft.toLocaleString()} = <b>${money(salesAt)}</b>.</li>`:`<li>Each sale is listed on its own; there are too few for a median.</li>`}</ul>
+   ${table(sold,[['Sale date',h=>day(h.sale)],['Sale price',h=>money(h.price)+(odd(h)?' ‡':'')],[saleHead(r),h=>money(saleRate(r,h))]])}
+   ${oddNote}<ul>${r.saleMid?`<li>Median sale price${bas(r)?' less land value,':''} per sq ft of these ${sold.length} homes: <b>${money(r.saleMid)}</b>.</li><li>That rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${applied(r,you,r.saleMid)}.</li>${howNote(r,you,'assessed')}`:`<li>Each sale is listed on its own; there are too few for a median.</li>`}</ul>
    <p class="foot">${MA_EXHIBIT}</p><div style="break-after:page"></div>`:'')
    +`<p class="kick">Exhibit ${sold.length?2:1}</p><h2>Assessed values of similar homes near ${esc(title(you.addr))}</h2>
    <p class="small">${shown.length<n?`The ${shown.length} closest matches of the ${n} similar homes are listed. `:''}${sources} Similar means the same property type, close in living area and year built, ${where}. Values are assessed values${vy?`, fiscal ${vy+1} (as of January 1, ${vy})`:''}.</p>
    ${strip(r)}
-   ${table([you,...shown],[['Assessed value',h=>money(h.emv)],['Value per sq ft',h=>money(h.emv/h.sqft)],['Last sale',h=>h.price?day(h.sale)+' · '+money(h.price):'none on record']])}
+   ${table([you,...shown],[['Assessed value',h=>money(h.emv)+(bas(r)?` (land ${money(h.land)})`:'')],[perHead(r),h=>money(perOf(r,h))],['Last sale',h=>h.price?day(h.sale)+' · '+money(h.price):'none on record']])}
    <ul>
-   <li>Median assessed value per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
+   <li>Median assessed ${bas(r)?'building value (land left out)':'value'} per sq ft of the ${n} similar homes: <b>${money(r.mid)}</b>.</li>
    <li>The subject is assessed higher per sq ft than <b>${below} of ${n}</b> of them${below===0?' (lower than all of them)':''}.</li>
-   <li>The median rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${money(r.mid)} × ${you.sqft.toLocaleString()} = <b>${money(Math.round(r.mid)*you.sqft)}</b>.</li>
+   <li>The median rate applied to the subject's ${you.sqft.toLocaleString()} sq ft: ${applied(r,you,r.mid)}.</li>
+   ${howNote(r,you,'assessed')}
    </ul>
    <p class="foot">${MA_EXHIBIT}</p>`;
 
@@ -639,7 +652,7 @@ function renderMA(you,r,shown,c,cityName,built){
    <h3>Before you file</h3>
    <ul class="box"><li>The form is signed and every figure is checked against your bill</li><li>It will reach the assessors, or be postmarked, by the due date on your bill</li><li>You kept a copy and proof of the filing date</li></ul>
    <h3>If the assessors call or visit</h3>
-   <ol><li>“My fiscal ${FY} assessed value is ${emv}.”</li>${saleLine?`<li>“Similar homes near mine sold for a median of ${money(r.saleMid)} per square foot. Here is the list.”</li>`:''}${r.gap>0?`<li>“Per square foot, my home is assessed higher than ${below} of the ${n} similar homes nearby. Here is the list.”</li>`:''}<li>One or two facts about your home that the record may miss. Write down what they say and any figure they offer.</li></ol>
+   <ol><li>“My fiscal ${FY} assessed value is ${emv}.”</li>${saleLine?`<li>“Similar homes near mine sold for a median of ${money(r.saleMid)} per square foot${bas(r)?', after taking out their land value':''}. Here is the list.”</li>`:''}${r.gap>0?`<li>“${bas(r)?'Leaving land out, per square foot':'Per square foot'}, my home is assessed higher than ${below} of the ${n} similar homes nearby. Here is the list.”</li>`:''}<li>One or two facts about your home that the record may miss. Write down what they say and any figure they offer.</li></ol>
    <h3>When to get more help</h3><p>Consider a Massachusetts attorney or a licensed appraiser if the difference is large, the home is unusual, or you are going to the Appellate Tax Board. This packet is self-help information, not legal advice and not an appraisal.</p>`;
   bind();
 }
