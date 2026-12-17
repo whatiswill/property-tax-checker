@@ -454,7 +454,7 @@ def fetch_goodhue(out: Path) -> int:
 FRANKLIN_OH = "https://apps.franklincountyauditor.com/GIS_Shapefiles/CurrentExtracts/"
 FRANKLIN_OH_CLASSES = {"510": "single family", "511": "single family", "512": "single family", "550": "condo"}
 FRANKLIN_OH_FIELDS = ["PARCELID", "CVTTXDSCRP", "CLASSCD", "SITEADDRES", "ZIPCD", "SALEDATE", "SALEPRICE",
-                      "HOMSTD", "RESFLRAREA", "RESYRBLT", "TOTVALUEBA", "X_COORD", "Y_COORD"]
+                      "HOMSTD", "RESFLRAREA", "RESYRBLT", "TOTVALUEBA", "X_COORD", "Y_COORD", "LNDVALUEBA", "ACRES"]
 
 
 def ohio_place(district: str, zipcode) -> str:
@@ -506,7 +506,8 @@ def franklin_oh_rows(records, to_lonlat) -> list[dict]:
                     "YEAR_BUILT": int(r.get("RESYRBLT") or 0), "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
                     "SALE_DATE": sale.isoformat() if sale and price > 0 else None, "SALE_VALUE": price or None,
                     "HOMESTEAD": "Y" if str(r.get("HOMSTD") or "").upper() == "Y" else "N",
-                    "LON": lon, "LAT": lat})
+                    "LON": lon, "LAT": lat, "EMV_LAND": int(r.get("LNDVALUEBA") or 0),
+                    "ACRES": 0 if kind == "condo" else round(float(r.get("ACRES") or 0), 4)})
     return out
 
 
@@ -695,7 +696,7 @@ def epoch_date(ms) -> str | None:
 
 
 def oh_row(county: str, pin, address, city, zipcode, luc, value, size, year, tax=None, sale_ms=None, price=None, pt=None,
-           value_year=None):
+           value_year=None, land=None, acres=None):
     kind = oh_kind(luc)
     m = re.match(r"\s*(\d+)\s+(\S.*)$", " ".join(str(address or "").split()))
     if not kind or not m or not pin:
@@ -709,7 +710,8 @@ def oh_row(county: str, pin, address, city, zipcode, luc, value, size, year, tax
             "YEAR_BUILT": int(float(year or 0)) if str(year or "").strip() else 0,
             "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
             "SALE_DATE": when if price > 0 else None, "SALE_VALUE": price if when and price > 0 else None,
-            "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": int(float(value_year)) if str(value_year or "").strip() else None}
+            "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": int(float(value_year)) if str(value_year or "").strip() else None,
+            "EMV_LAND": int(float(land or 0)), "ACRES": 0 if kind == "condo" else acres_num(acres)}
 
 
 def city_zip(text) -> tuple[str, str]:
@@ -792,7 +794,8 @@ def union_rows(rows):
         yield oh_row("Union", r.get("ParcelNo"), r.get("Address"), city, r["_zip"],
                      r.get("PARCELCLASS"), r.get("appraisedTotalValue"), r.get("LivingArea"), r.get("yearBuilt"),
                      tax=float(r.get("netTax1H") or 0) + float(r.get("netTax2H") or 0), sale_ms=r.get("saleDate"),
-                     price=r.get("salePrice") if r.get("isValidSale") else 0, pt=r.get("_pt"))
+                     price=r.get("salePrice") if r.get("isValidSale") else 0, pt=r.get("_pt"),
+                     land=r.get("appraisedLandValue"), acres=r.get("Acreage"))
 
 
 def fairfield_rows(rows):
@@ -826,7 +829,11 @@ def cuyahoga_rows(rows):
         yield oh_row("Cuyahoga", r.get("parcel_id"), addr + (f" UNIT {unit}" if unit else ""), r.get("parcel_city"),
                      r.get("parcel_zip"), r.get("tax_luc"), r.get("tax_market_total"), r.get("total_res_liv_area"), year,
                      tax=r.get("net_tax_total"), sale_ms=r.get("last_transfer_date"), price=r.get("last_sales_amount"),
-                     pt=r.get("_pt"), value_year=r.get("cur_tax_year"))
+                     pt=r.get("_pt"), value_year=r.get("cur_tax_year"),
+                     # The layer gives land and total only as taxable (35%) figures; land keeps its share of the market total.
+                     land=round(float(r.get("tax_market_total") or 0) * float(r.get("gross_certified_land") or 0)
+                                / float(r.get("gross_certified_total") or 1)) if r.get("gross_certified_total") else 0,
+                     acres=r.get("parcel_acreage"))
 
 
 def delaware_rows(proposed, parcels):
@@ -872,14 +879,16 @@ OHIO_LAYERS = {
     "Cuyahoga OH": (cuyahoga_rows, [("https://gis.cuyahogacounty.gov/server/rest/services/CCFO/Parcel_Fabric_Taxparcels/FeatureServer/0",
                     ["parcel_id", "parcel_addr", "parcel_predir", "parcel_street", "parcel_suffix", "parcel_unit", "parcel_city",
                      "parcel_zip", "tax_luc", "tax_market_total", "net_tax_total", "total_res_liv_area", "max_age",
-                     "res_bldg_count", "cur_tax_year", "last_transfer_date", "last_sales_amount"],
+                     "res_bldg_count", "cur_tax_year", "last_transfer_date", "last_sales_amount",
+                     "gross_certified_land", "gross_certified_total", "parcel_acreage"],
                     "total_res_liv_area > 0", True)]),
     "Clermont OH": (clermont_rows, [("https://maps.clermontcountyohio.gov/server/rest/services/WMAS/Parcels/MapServer/0",
                     ["PIN", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "DISTRICT", "LAND_USE", "APRTOT", "SQ_FT", "YRBLT",
                      "SALETYPE", "PRICE", "SALESDATE", "CARD_"], "SQ_FT > 0 AND APRBLDG > 0", True)]),
     "Union OH": (union_rows, [("https://www7.co.union.oh.us/unioncountyohio/rest/services/ParcelAllSaleinfoBuildingInfo/MapServer/1",
                  ["ParcelNo", "Address", "city", "ZipCode", "PARCELCLASS", "appraisedTotalValue", "LivingArea", "yearBuilt",
-                  "netTax1H", "netTax2H", "saleDate", "salePrice", "isValidSale"], "LivingArea > 0", True)]),
+                  "netTax1H", "netTax2H", "saleDate", "salePrice", "isValidSale", "appraisedLandValue", "Acreage"],
+                 "LivingArea > 0", True)]),
     "Delaware OH": (delaware_rows, [("https://services2.arcgis.com/ziXVKVy3BiopMCCU/arcgis/rest/services/ParcelsProposedValue/FeatureServer/0",
                     ["PARCEL_NO", "FullAddress", "ClassCode", "CurrentValue", "ProposedValue", "FinishedLivingArea"],
                     "FinishedLivingArea > 0", True),
@@ -1051,7 +1060,8 @@ def summit_rows(parcels, dwellings, values, sales, points):
     for v in values:
         rank = (dollars(v.get("TAXYR")), dollars(v.get("SEQ")))
         if rank >= worth.get(v["PARCEL"], ((0, -1), 0))[0]:
-            worth[v["PARCEL"]] = (rank, dollars(v.get("APRLAND")) + dollars(v.get("APRBLDG")), summit_value_year(v))
+            worth[v["PARCEL"]] = (rank, dollars(v.get("APRLAND")) + dollars(v.get("APRBLDG")), summit_value_year(v),
+                                  dollars(v.get("APRLAND")))
     sold = latest_sale(sales, "PARCEL", "SALEDATE", "PRICE")
     for p in parcels:
         b = bldg.get(p["PARCEL"])
@@ -1061,10 +1071,14 @@ def summit_rows(parcels, dwellings, values, sales, points):
         street = " ".join(x for x in (p.get("ADRDIR"), p.get("ADRSTR"), p.get("ADRSUF")) if x)
         city = p.get("UDATE1", "").strip().upper()
         city = SUMMIT_NAMES.get(city, city) or SUMMIT_ZIPS.get(zipcode, "")
-        yield download_row("Summit", p["PARCEL"], p.get("ADRNO"), street, city,
+        w = worth.get(p["PARCEL"], ((0, 0), 0, 0, 0))
+        row = download_row("Summit", p["PARCEL"], p.get("ADRNO"), street, city,
                            zipcode if re.fullmatch(r"\d{5}", zipcode) else "", p.get("LUC"),
-                           worth.get(p["PARCEL"], ((0, 0), 0, 0))[1], b[0], b[1], sold.get(p["PARCEL"]),
-                           points.get(pin_key(p["PARCEL"])), worth.get(p["PARCEL"], ((0, 0), 0, 0))[2])
+                           w[1], b[0], b[1], sold.get(p["PARCEL"]), points.get(pin_key(p["PARCEL"])), w[2])
+        if row:
+            row["EMV_LAND"] = w[3]
+            row["ACRES"] = 0 if row["DWELL_TYPE"] == "condo" else acres_num(p.get("ACRES"))
+        yield row
 
 
 def fetch_summit_oh(out: Path) -> int:
@@ -1072,7 +1086,7 @@ def fetch_summit_oh(out: Path) -> int:
     print(f"  Summit map points: {len(points)}")
     rows = summit_rows(
         zip_csv(open_zip(SUMMIT_OH + "SC705_PARDAT_7.zip"), "SC705_PARDAT.CSV",
-                ["PARCEL", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "LUC", "USER2", "UDATE1"]),
+                ["PARCEL", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "LUC", "USER2", "UDATE1", "ACRES"]),
         zip_csv(open_zip(SUMMIT_OH + "SC710_DWELL_8.zip"), "SC710_DWELL.CSV", ["PARCEL", "SFLA", "YRBLT"]),
         zip_csv(open_zip(SUMMIT_OH + "SC704_APRVAL_7.zip"), "SC704_APRVAL.CSV", ["PARCEL", "TAXYR", "SEQ", "APRLAND", "APRBLDG", "COSTDATE"]),
         zip_csv(open_zip(SUMMIT_OH + "SC706_SALES_8.zip"), "SC706_SALES.CSV", ["PARCEL", "SALEDATE", "PRICE"]), points)
@@ -1105,6 +1119,8 @@ def stark_rows(base, buildings, transfers, points):
         row = download_row("Stark", p["PARCEL_ID"], num, street, city, zipcode, p.get("USE_CODE"), p.get("APPR_TOTAL_VAL"),
                            b[0], b[1], sold.get(p["PARCEL_ID"]), points.get(pin_key(p["PARCEL_ID"])), p.get("TAX_YEAR"))
         if row:
+            row["EMV_LAND"] = dollars(p.get("APPR_LAND_VAL"))
+            row["ACRES"] = 0 if row["DWELL_TYPE"] == "condo" else acres_num(p.get("TOTAL_ACRES"))
             # The file gives each parcel's effective rate in mills. Tax = 35% of value x rate, less the state's
             # non-business credit (about 8% for most homes).
             try:
@@ -1120,7 +1136,7 @@ def fetch_stark_oh(out: Path) -> int:
     z = open_zip(STARK_OH)
     rows = stark_rows(
         zip_csv(z, "SC_EXP_BASE.csv", ["PARCEL_ID", "ROLL_TYPE", "TAX_YEAR", "SITUS_ADDRESS", "USE_CODE", "APPR_TOTAL_VAL",
-                                       "EFFECTIVE_RATE"]),
+                                       "EFFECTIVE_RATE", "APPR_LAND_VAL", "TOTAL_ACRES"]),
         zip_csv(z, "SC_EXP_BLDG_RES.csv", ["PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT"]),
         zip_csv(z, "SC_EXP_TRANSFERS.csv", ["PARCEL_ID", "TRANSFER_DATE", "STATED_VALUE"]), points)
     return write_rows(out, rows)
@@ -1217,6 +1233,13 @@ def district_place(county: str, text) -> str:
 POINT_SKIP = {"Shelby": 2}
 
 
+def acres_num(value) -> float:
+    try:
+        return round(float(str(value or 0).replace(",", "")), 4)
+    except ValueError:
+        return 0
+
+
 def shared_rows(county: str, parcels, dwellings, points, locations=(), places=None):
     """locations (the full export's address table) fills in homes whose short-file address has no city;
     places (parcel -> township or village, from the taxing district) names the place where neither file does."""
@@ -1256,6 +1279,8 @@ def shared_rows(county: str, parcels, dwellings, points, locations=(), places=No
         if row:
             seen["kept"] += 1
             row["TOTAL_TAX"] = float(p.get("Current Tax") or 0)
+            row["EMV_LAND"] = dollars(p.get("Appraised Land 100"))  # 0 where the county's sheet has no such column
+            row["ACRES"] = acres_num(p.get("Acres"))
             yield row
     print(f"  {county}: {seen}")
 
@@ -1271,6 +1296,7 @@ def fetch_shared_oh(name: str):
                                                                   "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
                            ["Parcel Number", "Parcel Number U", "Tax Year", "Land Use Code", "Appraised Total 100", "Current Tax",
+                            "Appraised Land 100", "Acres",
                             "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
         return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
     return run
@@ -1317,6 +1343,7 @@ def fetch_database_oh(name: str):
         print(f"  {county}: {len(dwellings)} dwelling rows, {len(locations)} address rows; principal sample {[a['Principal'] for a in locations[:3]]}")
         parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
                            ["Parcel Number", "Parcel Number U", "Tax Year", "Land Use Code", "Appraised Total 100", "Current Tax",
+                            "Appraised Land 100", "Acres",
                             "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
         return write_rows(out, shared_rows(county, parcels, dwellings, points, locations))
     return run
@@ -1430,6 +1457,7 @@ def fetch_xml_oh(name: str):
         short = first_zip(short_url)
         sheet = next(n for n in short.namelist() if n.lower().endswith(".xlsx") and "layout" not in n.lower())
         parcels = zip_xlsx(short, sheet, ["Parcel Number", "Parcel Number U", "Tax Year", "Land Use Code", "Appraised Total 100", "Current Tax",
+                            "Appraised Land 100", "Acres",
                                           "Location Address", "Location City State Zip", "Date Conveyed", "Consideration", "Valid Sale"])
         return write_rows(out, shared_rows(county, parcels, dwellings, points, locations, places))
     return run
@@ -1959,7 +1987,17 @@ STANDALONE.update({name: fetch_clt_oh(name) for name in CLT_ZIPS})
 # 2026 to June 2027). Owner names and mailing addresses are in the table and are never read.
 MASSGIS = "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/"
 MA_FIELDS = ["PROP_ID", "LOC_ID", "TOTAL_VAL", "FY", "LS_DATE", "LS_PRICE", "USE_CODE", "SITE_ADDR", "ADDR_NUM", "FULL_STR",
-             "LOCATION", "ZIP", "YEAR_BUILT", "RES_AREA"]
+             "LOCATION", "ZIP", "YEAR_BUILT", "RES_AREA", "LAND_VAL", "LOT_SIZE", "LOT_UNITS"]
+
+
+def ma_acres(size, units) -> float:
+    """LOT_SIZE is in acres where LOT_UNITS is 'A' and in square feet where it is 'S' (a few towns)."""
+    try:
+        a = float(size or 0)
+    except (TypeError, ValueError):
+        return 0
+    u = str(units or "").strip().upper()
+    return a / 43560 if u == "S" or (u != "A" and a >= 1000) else a
 # County -> {the state's town number: town name}, from the state's 2020 towns table.
 MA_TOWNS = {
     "Barnstable": {20: "Barnstable", 36: "Bourne", 41: "Brewster", 55: "Chatham", 75: "Dennis", 86: "Eastham", 96: "Falmouth", 126: "Harwich", 172: "Mashpee", 224: "Orleans", 242: "Provincetown", 261: "Sandwich", 300: "Truro", 318: "Wellfleet", 351: "Yarmouth"},
@@ -2033,7 +2071,9 @@ def ma_rows(county: str, town: str, records, to_lonlat):
                      "FIN_SQ_FT": int(float(r.get("RES_AREA") or 0)), "YEAR_BUILT": int(float(r.get("YEAR_BUILT") or 0)),
                      "USECLASS1": f"Res {kind}", "DWELL_TYPE": kind,
                      "SALE_DATE": when if sold else None, "SALE_VALUE": price if sold else None,
-                     "LON": lon, "LAT": lat, "VALUE_YEAR": fy - 1 if fy else None})
+                     "LON": lon, "LAT": lat, "VALUE_YEAR": fy - 1 if fy else None,
+                     "EMV_LAND": int(float(r.get("LAND_VAL") or 0)),
+                     "ACRES": 0 if kind == "condo" else round(ma_acres(r.get("LOT_SIZE"), r.get("LOT_UNITS")), 4)})
         key = (addr[0], addr[1])
         seen[key] = seen.get(key, 0) + 1
     for row in rows:

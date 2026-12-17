@@ -726,7 +726,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
     <details><summary>How does the money-back guarantee work?</summary><p><b>If your appeal saves you less than $39 in one year's tax, we refund the full $39.</b> Save $20? You still get all $39 back. File on time and send us the decision letter within 60 days. <a href="/guarantee">Full terms</a>.</p></details>
     <details><summary>When is the deadline?</summary><p><b>Ohio:</b> March 31, 2027 (tax year 2026).<br><b>Massachusetts:</b> the due date of your first actual tax bill, usually February 1, 2027 in towns that bill quarterly.<br>Elsewhere, check your address for your state's steps.</p></details>
     <details><summary>Where do the numbers come from?</summary><p><b>Public records for about 20 million homes.</b> Each home's official value, size, year built and recorded sales, from counties, towns and states. We check for new values every week. The yearly tax is our estimate from your local rate; credits and caps can change your bill.</p></details>
-    <details><summary>What counts as a "similar home"?</summary><p><b>Up to 25 nearby homes of the same type, size and age.</b> We compare value per square foot. We can't see condition, renovations or views, so a gap means look closer, not that your value is wrong.</p></details>
+    <details><summary>What counts as a "similar home"?</summary><p><b>Up to 25 nearby homes of the same type, size and age.</b> We compare value per square foot. Where the county splits land from building, we compare the building part and leave land out; where lot sizes are known, only homes on lots from half to double yours count. About half the homes are a bit smaller than yours and half a bit bigger. We can't see condition, renovations or views, so a gap means look closer, not that your value is wrong.</p></details>
     <details class="faq-more"><summary>More questions</summary>
     <details><summary>If mine is higher, is it a mistake?</summary><p><b>Not necessarily.</b> A bigger lot or a newer kitchen can explain it. Check your record with your county auditor or assessor for wrong square footage, bedrooms or baths, and ask them to fix any errors.</p></details>
     <details><summary>Could an appeal raise my value?</summary><p><b>It can, depending on local rules.</b> A board may lower your value, keep it or raise it, and no one can promise how much you'll save. Check your record before you file.</p></details>
@@ -1137,17 +1137,17 @@ function drawMap(you,r){
   for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+W)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+H)/256);ty++){
     if(ty<0||ty>=max)continue;
     tiles+=`<img alt="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="${TILE}${z}/${((tx%max)+max)%max}/${ty}.png" style="left:${Math.round(tx*256-x0)}px;top:${Math.round(ty*256-y0)}px">`}
-  const col=r.verdict==='over'?'var(--over)':r.verdict==='some'?'var(--some)':'var(--ok)',yp=you.emv/you.sqft;
+  const col=r.verdict==='over'?'var(--over)':r.verdict==='some'?'var(--some)':'var(--ok)',per=r.per||(h=>h.emv/h.sqft),yp=per(you);
   let dots='';
-  pts.forEach((h,i)=>{if(h===you)return;const [x,y]=xy[i],hi=h.emv/h.sqft>yp;
-    dots+=`<circle class="c" data-i="${i}" cx="${x-x0}" cy="${y-y0}" r="5.5" fill="${hi?'#0e7490':'#8a9bb4'}" stroke="#fff" stroke-width="2" style="filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))"><title>${esc(nice(h.addr))}: ${money(h.emv/h.sqft)} per sq ft</title></circle>`});
+  pts.forEach((h,i)=>{if(h===you)return;const [x,y]=xy[i],hi=per(h)>yp;
+    dots+=`<circle class="c" data-i="${i}" cx="${x-x0}" cy="${y-y0}" r="5.5" fill="${hi?'#0e7490':'#8a9bb4'}" stroke="#fff" stroke-width="2" style="filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))"><title>${esc(nice(h.addr))}: ${money(per(h))} per sq ft</title></circle>`});
   const [ux,uy]=xy[0];
   dots+=`<circle cx="${ux-x0}" cy="${uy-y0}" r="15" fill="${col}" opacity=".18"/><circle cx="${ux-x0}" cy="${uy-y0}" r="8" fill="${col}" stroke="#fff" stroke-width="3" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))"><title>Your home: ${money(yp)} per sq ft</title></circle>
    <text class="you-tag" x="${ux-x0}" y="${uy-y0-13}" text-anchor="middle" fill="${col}">You</text>`;
   el.innerHTML=tiles+`<svg aria-hidden="true">${dots}</svg><span class="attr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span>`;
   el.querySelector('svg').addEventListener('click',e=>{const c=e.target.closest('circle.c');if(!c)return;
     el.querySelectorAll('circle.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');
-    const h=pts[+c.dataset.i],d=h.emv/h.sqft;
+    const h=pts[+c.dataset.i],d=per(h);
     $('mapnote').innerHTML=`<b>${esc(nice(h.addr))}</b> · ${h.sqft.toLocaleString()} sq ft · ${money(h.emv)} · <b>${money(d)}</b>/sq ft, ${d>yp?money(d-yp)+' more':money(yp-d)+' less'} than yours`});
   $('mapnote').textContent='Tap a dot on the map to see that home.';
   $('mapYou').querySelector('i').style.background=col;
@@ -1171,7 +1171,7 @@ function ohTop(you,r,oh){
 }
 function ohWhy(you,r,oh){
   const rule=' Ohio boards decide on sales or an appraisal, and can raise a value as well as lower it.';
-  const sales=`${oh.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(r.saleMid*you.sqft/100)*100);
+  const sales=`${oh.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(saleAt(you,r)/100)*100);
   const chart='';
   if(oh.kind==='own')return `The records show it sold in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. If you bought it on the open market, your closing papers are the evidence Ohio boards weigh most. A board can also raise a value; no reduction is promised.`;
   if(oh.kind==='sales')return `${sales}, about ${at} for yours.`+rule+' No reduction is promised.';
@@ -1182,9 +1182,13 @@ function ohWhy(you,r,oh){
 /* Ohio Boards of Revision decide on sales (or an appraisal), not on other homes' auditor values, and they can raise
    a value as well as lower it. So an Ohio result is judged on sales: the owner's own purchase since 2024, or at least
    three similar homes nearby sold in the last two years. Thresholds match the Ohio packet's. */
+/* What the typical sale rate comes to for this home, on the comparison's own basis: where land is split out, the
+   rate is sale price less land value per sq ft, and this home's own land value is added back. */
+const saleAt=(you,r)=>r.at?r.at(r.saleMid):r.saleMid*you.sqft;
+const bldg=r=>r.basis==='building';
 function ohSales(you,r){
   const MIN=10000,own=you.price>0&&you.sale&&you.sale>='2024-01-01'?you.emv-you.price:0,n=r.sold.length;
-  const gap=r.located&&n>=3?you.emv-r.saleMid*you.sqft:null;
+  const gap=r.located&&n>=3?you.emv-saleAt(you,r):null;
   const kind=own>=MIN?'own':gap===null?'few':gap>=MIN?'sales':gap>0?'close':'higher';
   return {kind,own,n,gap,verdict:kind==='own'||kind==='sales'?'over':kind==='close'?'some':'fine'};
 }
@@ -1209,7 +1213,7 @@ function ctTop(you,r,s,rv){
 }
 function ctWhy(you,r,s,m){
   const rule=` The ${m.city} Board of Assessment Appeals decides the home's market value as of October 1, 2026, so sales close to that date count most. Prices have moved since the oldest of these sales.`;
-  const sales=`${s.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(r.saleMid*you.sqft/100)*100);
+  const sales=`${s.n} similar homes near you sold in the last two years for a typical ${money(r.saleMid)} per sq ft`,at=money(Math.round(saleAt(you,r)/100)*100);
   if(s.kind==='own')return `Town records show it sold in ${saleDate(you.sale)||you.sale} for ${money(you.price)}. If you bought it on the open market, that purchase is strong evidence.`+rule+' No reduction is promised.';
   if(s.kind==='sales')return `${sales}. At that rate your home comes to about ${at}, below the new value.`+rule+' Look at the sales yourself before you file. No reduction is promised.';
   if(s.kind==='close')return `${sales}. At that rate your home comes to about ${at}, close to the new value.`+rule+' An appeal on a gap this small is unlikely to change much.';
@@ -1243,23 +1247,25 @@ function render(you,r,m){
   const yearly=Math.max(r.gap,0)*r.rate,gap100=Math.round(r.gap/100)*100;/* Shown to the nearest $100: county values are, so the numbers add up. */
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
    ${cts?ctTop(you,r,cts,rv):oh?ohTop(you,r,oh):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
-   <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`Valued higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
+   <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`${bldg(r)?'Building valued':'Valued'} higher per sq ft than ${r.pct===1?'all':Math.round(r.pct*100)+'% of'} similar homes nearby`}</p>
    <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.'+capNote(r.county):'Little or no tax difference'}</em>`:''}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>${vw==='assessed'?'Assessed value':'Market value'}${yearTag(r.county,m.path)}</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
   if(!oh)countUp($('verdict').querySelector('.bigfig b'),Math.abs(gap100));
   const higher=Math.round(r.pct*100);
-  $('legend').textContent=innerWidth<720||!r.located?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${vw} value per sq ft.`:`Each house is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), placed by ${vw} value per ${ma?'':'finished '}square foot.`;
+  $('legend').textContent=innerWidth<720||!r.located?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${bldg(r)?'building':vw} value per sq ft${bldg(r)?' (land left out)':''}.`:`Each house is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), placed by ${bldg(r)?'building':vw} value per ${ma?'':'finished '}square foot${bldg(r)?' (land value left out)':''}.`;
   if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,r0,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
   $('why').textContent=r.verdict==='fine'?(higher<1?"Valued lower per sq ft than all similar homes nearby, so they don't point to a lower value.":`Higher than ${higher}% of similar homes nearby, so they don't point to a lower value.`)
-   :(r.saleMid?`Similar homes that sold in the last two years went for about ${money(r.saleMid)} per sq ft; yours is valued at ${money(r.yp)}. `:'')+(ctState?'Connecticut boards weigh sales near the revaluation date most. ':ma?'In Massachusetts, similar homes\' assessments count as evidence, alongside sales. ':cty.state==='TX'?'A Texas unequal-appraisal protest also compares similar homes\' values, though the board applies its own test. ':'Your assessor or review board decides which evidence it weighs. ')+"A higher number isn't proof of an error.";
+   :(r.saleMid?`Similar homes that sold in the last two years went for about ${money(r.saleMid)} per sq ft${bldg(r)?' after taking out their land value':''}; yours is valued at ${money(r.yp)}. `:'')+(ctState?'Connecticut boards weigh sales near the revaluation date most. ':ma?'In Massachusetts, similar homes\' assessments count as evidence, alongside sales. ':cty.state==='TX'?'A Texas unequal-appraisal protest also compares similar homes\' values, though the board applies its own test. ':'Your assessor or review board decides which evidence it weighs. ')+"A higher number isn't proof of an error.";
+  /* How the homes were matched, where the county's data allowed more than size and age. */
+  if(!oh&&!cts&&(bldg(r)||r.lot))$('why').textContent+=(bldg(r)?` Land is left out: we compare each home's building value (its value minus the ${vw==='assessed'?'assessors\'':'county\'s'} land value) per sq ft, then add your own land value back.`:'')+(r.lot?` Only homes on lots from half to double yours (${r.acres<1?Math.round(r.acres*43560).toLocaleString()+' sq ft':r.acres.toFixed(2)+' acres'}) count.`:'');
   if(!r.located&&!oh)$('why').textContent="We couldn't place this home on the map, so it is compared with the 25 homes closest in size and age in its area, not the nearest ones. "+$('why').textContent;
   /* Mostly homes from the next town (a home near a town line): say so, since lots, zoning and schools can change at the line. */
   const away=r.comps.filter(h=>h.town),awayTown=away.length*2>r.comps.length?[...new Set(away.map(h=>h.town))]:[];
   if(awayTown.length)$('why').textContent+=` Most of these homes are in ${awayTown.length===1?awayTown[0]:'nearby towns'}, next to yours. Lot size, zoning and schools can differ across a town line, and value per sq ft doesn't see that.`;
   const rows=[you,...r.comps];
-  $('comps').classList.remove('all');$('comps').tHead.rows[0].cells[3].textContent=rv?`${ty||'Old'} value`:vw==='assessed'?'Assessed value':'Market value';
+  $('comps').classList.remove('all');$('comps').tHead.rows[0].cells[3].textContent=rv?`${ty||'Old'} value`:vw==='assessed'?'Assessed value':'Market value';$('comps').tHead.rows[0].cells[4].textContent=bldg(r)?'Building value per sq ft':'Value per sq ft';
   $('compNote').textContent=ctState?(rv?"Nearest similar homes that sold in the last two years. Their values are old; look at the sale prices.":"Nearest similar homes. Values are market values (assessments are 70% of them)."):ma?"Nearest similar homes, with assessors' values and last recorded sale.":cty.state==='TX'?"Nearest similar homes, with appraisal district values. Texas keeps sale prices private.":"Nearest similar homes, with official values and recorded sales.";
-  $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':h.town?`<small class="town">${esc(h.town)}</small>`:''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}</td><td class="n">${money(h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'No sale on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
+  $('comps').tBodies[0].innerHTML=rows.map((h,i)=>`<tr class="${h===you?'you':i>FIRST?'extra':''}"><td>${esc(nice(h.addr))}${h===you?' (you)':h.town?`<small class="town">${esc(h.town)}</small>`:''}</td><td class="n">${h.sqft.toLocaleString()}</td><td class="n">${h.year}</td><td class="n">${money(h.emv)}${bldg(r)?`<small class="town">land ${money(h.land)}</small>`:''}</td><td class="n">${money(bldg(r)?r.per(h):h.emv/h.sqft)}</td><td class="n">${h.price&&saleDate(h.sale)?saleDate(h.sale)+' · '+money(h.price):'No sale on record'}</td><td class="n">${h===you||h.mi==null?'':h.mi<0.1?'under 0.1 mi':h.mi.toFixed(1)+' mi'}</td></tr>`).join('');
   const more=$('more');more.hidden=r.comps.length<=FIRST;more.textContent=`Show all ${r.comps.length} similar homes`;more.setAttribute('aria-expanded','false');
   /* The paid packet is offered only when the check found the home above similar homes, and only once selling is on. */
   const [cs,file]=m.path.split('/'),st=stateOf(cs),mn=st==='MN',offer=FAC.sells(cs,st,r,you,st==='MA'?townYear(m.path):FAC.standsFor(countyOf(cs)),m.path);$('buy').hidden=!offer;$('teaser').hidden=(mn&&FAC.SELLING)||offer||r.verdict==='fine';
