@@ -589,6 +589,34 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "boulder-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.44,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 67796,
+  "other_year_dropped": 2,
+  "pay_year": 2027,
+  "rows": 67833,
+  "source": "Boulder County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    67833
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.443,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "bradford-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1947,6 +1975,33 @@
   ],
   "value_year": 2026,
   "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "denver-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.38,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.99
+  },
+  "homes": 132403,
+  "pay_year": 2026,
+  "rows": 132403,
+  "source": "City and County of Denver Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    132403
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.382,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -4137,6 +4192,33 @@
   ],
   "with_sale": 0.0,
   "with_size": 0.0
+ },
+ "larimer-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.55,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 100634,
+  "pay_year": 2027,
+  "rows": 100634,
+  "source": "Larimer County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    100634
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.551,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "lee-fl": {
   "filled": {

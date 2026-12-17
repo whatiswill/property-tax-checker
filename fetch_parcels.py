@@ -4136,6 +4136,205 @@ def fetch_whatcom_wa(out: Path) -> int:
 STANDALONE["Whatcom WA"] = fetch_whatcom_wa
 
 
+# ---- Colorado. Counties reappraise every odd year (values as of June 30 of the even year before); the value on a
+# 2026 tax bill is the 2025 reappraisal. Next notices: May 1, 2027.
+def url_csv(url: str, want: list[str]):
+    """Rows of a plain CSV file on the web, as dicts holding only the wanted columns."""
+    import csv
+    import io
+    import tempfile
+    tmp = tempfile.TemporaryFile()
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=1800) as r:
+        while chunk := r.read(1 << 20):
+            tmp.write(chunk)
+    tmp.seek(0)
+    rd = csv.reader(io.TextIOWrapper(tmp, encoding="utf-8-sig", errors="replace", newline=""))
+    header = [h.strip() for h in next(rd)]
+    keep = [(header.index(w), w) for w in want]
+    for row in rd:
+        yield {w: (row[i].strip() if i < len(row) else "") for i, w in keep}
+
+
+# Larimer County (Fort Collins, Loveland): the Assessor's public data center files (storage.googleapis.com/lc-public/
+# asr): account (site address, city, ZIP, account type), improvement (square feet above ground, year built, occupancy),
+# value detail (actual value pieces per account, summed), sales (price, date; grantor/grantee never read). Map points
+# from the county parcel map by parcel number. No sale qualification code: a sale counts only between half and twice
+# the current value.
+LARIMER_CO = "https://storage.googleapis.com/lc-public/asr/assessor-public-"
+LARIMER_CO_PARCELS = "https://maps1.larimer.org/arcgis/rest/services/MapServices/Parcels/MapServer/3"
+
+
+def fetch_larimer_co(out: Path) -> int:
+    from collections import Counter
+    acct = {r["ACCOUNTNO"]: r for r in url_csv(LARIMER_CO + "account.csv",
+            ["PARCELNO", "ACCOUNTNO", "ACCTTYPE", "SITUSSTREETNO", "SITUSADDRESS", "SITUSUNIT", "SITUSCITY",
+             "SITUSZIPCODE", "TAXYEAR"]) if r["ACCTTYPE"] == "Residential"}
+    imp, n, occ = {}, Counter(), Counter()
+    for r in url_csv(LARIMER_CO + "improvement.csv", ["ACCOUNTNO", "PROPERTYTYPE", "OCCDESCRIPTION", "SF",
+                                                      "CONDOIMPSF", "BLTASYEARBUILT"]):
+        if r["ACCOUNTNO"] not in acct or r["PROPERTYTYPE"] != "Residential":
+            continue
+        occ[r["OCCDESCRIPTION"]] += 1
+        n[r["ACCOUNTNO"]] += 1
+        imp[r["ACCOUNTNO"]] = r
+    value, years = Counter(), Counter()
+    for r in url_csv(LARIMER_CO + "value-detail.csv", ["ACCOUNTNO", "ACTUALVALUE", "TAXYEAR"]):
+        if r["ACCOUNTNO"] in imp:
+            value[r["ACCOUNTNO"]] += dollars(r["ACTUALVALUE"])
+            years[r["TAXYEAR"]] += 1
+    sales = {}
+    for r in url_csv(LARIMER_CO + "sales.csv", ["ACCOUNTNO", "SALEPRICE", "SALEDATE", "DEEDCODE"]):
+        d, price = r["SALEDATE"][:10], dollars(r["SALEPRICE"])
+        if r["ACCOUNTNO"] in imp and price >= 10000 and d > sales.get(r["ACCOUNTNO"], ("", 0))[0]:
+            sales[r["ACCOUNTNO"]] = (d, price)
+    where = {}
+    for r in table_rows(LARIMER_CO_PARCELS, ["PARCELNUM"], oid="OBJECTID_1", page=1000, geom=True):
+        if r.get("_pt"):
+            where[str(r.get("PARCELNUM") or "").strip()] = r["_pt"]
+    print(f"  Larimer CO: {len(acct)} residential accounts, {len(imp)} with a house, {len(where)} points, "
+          f"years {years.most_common(3)}; occupancy {occ.most_common(15)}")
+    rows = []
+    for a, i in imp.items():
+        r, v = acct[a], value[a]
+        pt = where.get(r["PARCELNO"])
+        o = i["OCCDESCRIPTION"].upper()
+        kind = "condo" if "CONDO" in o or "TOWN" in o else "single family" if "SINGLE" in o or "RESIDENTIAL" in o else None
+        size = dollars(i["SF"]) or dollars(i["CONDOIMPSF"])
+        m = re.match(r"(\d+)\s+(.+)", " ".join(r["SITUSADDRESS"].upper().split()))
+        if n[a] != 1 or not kind or not pt or v <= 0 or size < 300 or not m:
+            continue
+        street = m.group(2)
+        if r["SITUSUNIT"] and r["SITUSUNIT"].upper() not in street:
+            street += f" UNIT {r['SITUSUNIT'].upper()}"
+        s = sales.get(a)
+        sold = s and 0.5 * v <= s[1] <= 2 * v
+        rows.append({"COUNTY_PIN": r["PARCELNO"] or a, "ANUMBER": m.group(1), "ST_NAME": street,
+                     "CTU_NAME": r["SITUSCITY"].title(), "ZIP": r["SITUSZIPCODE"][:5], "CO_NAME": "Larimer",
+                     "EMV_TOTAL": v, "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(i["BLTASYEARBUILT"]) or None,
+                     "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": s[0] if sold else None,
+                     "SALE_VALUE": s[1] if sold else None, "LON": pt[0], "LAT": pt[1],
+                     "VALUE_YEAR": dollars(r["TAXYEAR"]) or 2026})
+    print(f"  Larimer CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Larimer")))
+
+
+STANDALONE["Larimer CO"] = fetch_larimer_co
+
+
+# Denver: the city's July 2025 single-family parcel layer on ArcGIS Online (Parcels_BldgAreas_20250711, from the
+# Assessor's parcel data): appraised total value (2025 reappraisal), above-ground area, year built, last sale, site
+# address. Owner columns are in the layer and are never requested. Sales kept only between half and twice the value.
+DENVER_CO = "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/Parcels_BldgAreas_20250711/FeatureServer/0"
+
+
+def fetch_denver_co(out: Path) -> int:
+    from collections import Counter
+    rows, seen, classes = [], set(), Counter()
+    for r in table_rows(DENVER_CO, ["SCHEDNUM", "SITUS_ADDRESS_LINE1", "SITUS_CITY", "SITUS_ZIP", "D_CLASS_CN",
+                                    "APPRAISED_TOTAL_VALUE", "RES_ORIG_YEAR_BUILT", "RES_ABOVE_GRADE_AREA",
+                                    "SALE_YEAR", "SALE_MONTHDAY", "SALE_PRICE", "TOT_UNITS"],
+                        oid="OBJECTID_12_13_14", page=2000, geom=True):
+        classes[str(r.get("D_CLASS_CN"))] += 1
+        pin = str(r.get("SCHEDNUM") or "")
+        value, size = dollars(r.get("APPRAISED_TOTAL_VALUE")), dollars(r.get("RES_ABOVE_GRADE_AREA"))
+        m = re.match(r"(\d+)\s+(.+)", " ".join(str(r.get("SITUS_ADDRESS_LINE1") or "").upper().split()))
+        if not m or not r.get("_pt") or value <= 0 or size < 300 or pin in seen or dollars(r.get("TOT_UNITS")) > 1:
+            continue
+        seen.add(pin)
+        y, md, price = str(r.get("SALE_YEAR") or ""), str(r.get("SALE_MONTHDAY") or "").zfill(4), dollars(r.get("SALE_PRICE"))
+        date = f"{y}-{md[:2]}-{md[2:]}" if len(y) == 4 and md.strip("0") else None
+        sold = bool(date) and 0.5 * value <= price <= 2 * value
+        rows.append({"COUNTY_PIN": pin, "ANUMBER": m.group(1), "ST_NAME": m.group(2),
+                     "CTU_NAME": str(r.get("SITUS_CITY") or "Denver").title(), "ZIP": str(r.get("SITUS_ZIP") or "")[:5],
+                     "CO_NAME": "Denver", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(r.get("RES_ORIG_YEAR_BUILT")) or None, "USECLASS1": "Residential",
+                     "DWELL_TYPE": "single family", "SALE_DATE": date if sold else None,
+                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2025})
+    print("  Denver classes:", classes.most_common(10))
+    print(f"  Denver CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Denver")))
+
+
+STANDALONE["Denver CO"] = fetch_denver_co
+
+
+# Boulder County: the Assessor's public data files (assessor.boco.solutions/ASR_PublicDataFiles): Buildings (finished
+# square feet, year built, design), Values (actual value by tax year), Sales (qualified sales marked Q), Owner_Address
+# (only the site address columns are read; owner and mailing columns never are), Account_Parcels (account to parcel).
+# Map points from a public copy of the county parcel map on ArcGIS Online, by parcel number. No site ZIP: placed in
+# Census ZIP areas.
+BOULDER_CO = "https://assessor.boco.solutions/ASR_PublicDataFiles/"
+BOULDER_CO_PARCELS = "https://services1.arcgis.com/tfadxs1lcUTXwr5u/arcgis/rest/services/Boulder_County_Parcels/FeatureServer/0"
+
+
+def fetch_boulder_co(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime
+    parcel = {r["strap"]: r["Parcelno"] for r in url_csv(BOULDER_CO + "Account_Parcels.csv", ["strap", "Parcelno"])
+              if r["strap"].startswith("R")}
+    bld, n, designs = {}, Counter(), Counter()
+    for r in url_csv(BOULDER_CO + "Buildings.csv", ["strap", "designCodeDscr", "bldgClassDscr", "builtYear",
+                                                     "TotalFinishedSF", "mainfloorSF", "UnitCount", "status_cd"]):
+        if r["strap"] in parcel and r["status_cd"].startswith("A"):
+            n[r["strap"]] += 1
+            bld[r["strap"]] = r
+            designs[r["bldgClassDscr"]] += 1
+    value, years = {}, Counter()
+    for r in url_csv(BOULDER_CO + "Values.csv", ["strap", "tax_yr", "totalActualVal"]):
+        y = dollars(r["tax_yr"])
+        if r["strap"] in bld and y >= value.get(r["strap"], (0, 0))[0]:
+            value[r["strap"]] = (y, dollars(r["totalActualVal"]))
+    for v in value.values():
+        years[v[0]] += 1
+    sales = {}
+    for r in url_csv(BOULDER_CO + "Sales.csv", ["strap", "Tdate", "sales_cd", "price"]):
+        if r["strap"] not in bld or r["sales_cd"].strip() != "Q" or dollars(r["price"]) < 10000:
+            continue
+        try:
+            d = datetime.strptime(r["Tdate"].split()[0], "%m/%d/%Y").strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+        if d > sales.get(r["strap"], ("", 0))[0]:
+            sales[r["strap"]] = (d, dollars(r["price"]))
+    addr = {}
+    for r in url_csv(BOULDER_CO + "Owner_Address.csv", ["strap", "str_num", "str_pfx", "str", "str_sfx", "str_unit",
+                                                         "city"]):
+        if r["strap"] in bld and r["strap"] not in addr:
+            addr[r["strap"]] = r
+    where = {}
+    for r in table_rows(BOULDER_CO_PARCELS, ["PARCEL_NO"], oid="FID", page=2000, geom=True):
+        if r.get("_pt"):
+            where[str(r.get("PARCEL_NO") or "").strip()] = r["_pt"]
+    print(f"  Boulder CO: {len(bld)} buildings, {len(value)} valued, {len(sales)} sold, {len(addr)} addresses, "
+          f"{len(where)} points; years {years.most_common(3)}; classes {designs.most_common(15)}")
+    rows = []
+    for k, b in bld.items():
+        v, a, pt = value.get(k), addr.get(k), where.get(parcel[k])
+        cls = b["bldgClassDscr"].upper()
+        kind = "condo" if cls.startswith("CONDOS") else "single family" if cls.startswith("SINGLE FAM") else None
+        size = dollars(b["TotalFinishedSF"]) or dollars(b["mainfloorSF"])
+        num = a["str_num"].strip() if a else ""
+        street = " ".join(" ".join([a["str_pfx"], a["str"], a["str_sfx"]]).upper().split()) if a else ""
+        if n[k] != 1 or not kind or not v or v[1] <= 0 or not pt or size < 300 or not num.isdigit() or not street:
+            continue
+        if a["str_unit"].strip():
+            street += f" UNIT {a['str_unit'].strip().upper()}"
+        s = sales.get(k)
+        sold = s and 0.5 * v[1] <= s[1] <= 2 * v[1]
+        rows.append({"COUNTY_PIN": parcel[k], "ANUMBER": num, "ST_NAME": street, "CTU_NAME": a["city"].title(),
+                     "ZIP": "", "CO_NAME": "Boulder", "EMV_TOTAL": v[1], "TOTAL_TAX": 0, "FIN_SQ_FT": size,
+                     "YEAR_BUILT": dollars(b["builtYear"]) or None, "USECLASS1": "Residential", "DWELL_TYPE": kind,
+                     "SALE_DATE": s[0] if sold else None, "SALE_VALUE": s[1] if sold else None,
+                     "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": v[0]})
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
+    print(f"  Boulder CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Boulder")))
+
+
+STANDALONE["Boulder CO"] = fetch_boulder_co
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
