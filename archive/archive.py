@@ -353,15 +353,21 @@ def xml_to_csv(src: Path, row_tag: str) -> Path | None:
                 yield got
                 el.clear()
     try:
-        tags = Counter()
-        for i, (_, el) in enumerate(ET.iterparse(src, events=("end",))):
-            if len(el):
-                tags[el.tag.split("}")[-1]] += 1
-            if i > 200_000:
+        tags, depth = Counter(), 0
+        for i, (ev, el) in enumerate(ET.iterparse(src, events=("start", "end"))):
+            if ev == "start":
+                depth += 1
+                if depth == 2:          # the root's children are the rows
+                    tags[el.tag.split("}")[-1]] += 1
+            else:
+                depth -= 1
+            if i > 400_000:
                 break
         tag = row_tag if row_tag in tags else (tags.most_common(1)[0][0] if tags else None)
         if not tag:
             return None
+        if tag != row_tag:
+            print(f"    {src.name}: rows are <{tag}>")
         cols: dict[str, None] = {}
         for r in rows(tag):
             cols.update(dict.fromkeys(r))
