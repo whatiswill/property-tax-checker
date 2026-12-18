@@ -901,7 +901,7 @@ const paSteps=(county)=>county==='Philadelphia'?`
 const azSteps=(county,vy)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${esc(county||'Maricopa')} County Assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
       <li><b>Know which value you are checking.</b> The values shown here are the full cash values for ${vy||2027} taxes, from notices mailed in February 2026. The ${(vy||2027)+1} notices are mailed around February 2027.</li>
-      <li><b>Appeal to the Assessor within 60 days of your notice.</b> For ${vy||2027} values the notices went out February 20, 2026 and appeals were due April 21, 2026. Bring the similar homes and sales above.</li>
+      <li><b>Appeal to the Assessor within 60 days of your notice.</b> ${(county||'Maricopa')==='Maricopa'?`For ${vy||2027} values the notices went out February 20, 2026 and appeals were due April 21, 2026.`:'The deadline is 60 days after the mailing date printed on your notice.'} Bring the similar homes and sales above.</li>
       <li><b>Then the State Board of Equalization</b> if you disagree with the Assessor's decision.</li>`;
 /* Utah (Utah Code 59-2-1004, checked December 2026): values as of January 1; notices by late July; appeal to the County
    Board of Equalization by the later of September 15 or 45 days after the notice. */
@@ -1023,7 +1023,7 @@ const REMIND={
   PA:{none:true,tag:'Pennsylvania homes · next window 2027',price:false,letters:'Assessment appeal worksheet',head:'Get a reminder before the next appeal window',note:'One email before the 2027 appeal window. No spam.',
       teaser:'<b>Pennsylvania appeal windows open in summer</b>; the 2027 ones are expected from July. We can send you one reminder.',btn:'Remind me'},
   AZ:{none:true,tag:'Arizona homes · new values February 2027',price:false,letters:'Assessor appeal worksheet',head:'Get a reminder when your new value arrives',note:'One email when the 2028 notices of value go out. No spam.',
-      teaser:'<b>Maricopa County mails new values around February 2027</b>, with 60 days to appeal. We can send you one reminder.',btn:'Remind me'},
+      teaser:'<b>Arizona counties mail new values around February 2027</b>, with 60 days to appeal. We can send you one reminder.',btn:'Remind me'},
   UT:{none:true,tag:'Utah homes · new values July 2027',price:false,letters:'Board of Equalization appeal worksheet',head:'Get a reminder when your new value arrives',note:'One email when 2027 value notices go out. No spam.',
       teaser:'<b>Utah counties mail new values in July 2027</b>, with until at least September 15 to appeal. We can send you one reminder.',btn:'Remind me'},
   OR:{none:true,tag:'Oregon homes · appeals due Dec 31',price:false,letters:'Board of Property Tax Appeals worksheet',head:'Get a reminder before next year\'s deadline',note:'One email when the 2027-28 tax statements go out. No spam.',
@@ -1108,7 +1108,7 @@ const zipState=t=>{if(!/^\d{5}(-\d{4})?$/.test(t))return '';const z=+t.slice(0,3
 const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington',CO:'Colorado',PA:'Pennsylvania',AZ:'Arizona',UT:'Utah',OR:'Oregon',NV:'Nevada',WI:'Wisconsin',MI:'Michigan',MD:'Maryland',NE:'Nebraska',NY:'New York'};
 /* Named when no home matches, so a visitor from a state we don't cover knows at once (not a list on the main screen:
    Will, Dec 13). */
-const COVERED='Ohio, Massachusetts, Minnesota, Connecticut, Illinois (Cook County), Texas, Florida, North Carolina, Virginia, Washington, Colorado, Pennsylvania (Philadelphia and Allegheny County) Arizona (Maricopa County), Utah, Oregon (Portland area), Nevada (Washoe County) Wisconsin (Madison) Michigan (Detroit), Maryland, Nebraska (Lancaster County) and New York City';
+const COVERED='Ohio, Massachusetts, Minnesota, Connecticut, Illinois (Cook County), Texas, Florida, North Carolina, Virginia, Washington, Colorado, Pennsylvania (Philadelphia and Allegheny County), Arizona (Maricopa and Pima counties), Utah, Oregon (Portland area), Nevada (Washoe County), Wisconsin (Madison), Michigan (Detroit), Maryland, Nebraska (Lancaster County) and New York City';
 /* Light, private step counts (landed, started typing, no match) next to the check record, to see where visitors stop.
    Only the step, the landing state and ad codes go; the server adds the rough area. Never what was typed. */
 const stepDone={};

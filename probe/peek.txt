@@ -1,6 +1,3 @@
-https://www.asr.pima.gov/Downloads/Data/realprop/2027/noticeval/Mas27.ZIP#Mas27.zip
-https://www.asr.pima.gov/Downloads/Data/sales/2026//SALE2026.ZIP#SALE2026.zip
-https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/LandRecords/MapServer/0
-https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/ITSPE_08172026/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=PROPTYPE&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
-https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/ITSPE_08172026/FeatureServer/0/query?where=OBJECTID%3C3&outFields=SSL,NEWTOTAL&returnGeometry=true&outSR=4326&f=json
-https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/25
+https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer?f=json
+https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Location_WebMercator/MapServer/0
+https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/40

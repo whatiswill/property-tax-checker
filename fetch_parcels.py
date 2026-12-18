@@ -5102,6 +5102,75 @@ def fetch_maricopa_az(out: Path) -> int:
 STANDALONE["Maricopa AZ"] = fetch_maricopa_az
 
 
+# Pima County (Tucson): the Assessor's download files (asr.pima.gov/Downloads/Data): Mas27 (residential characteristics
+# for tax year 2027: single-family or condo, living area, year built), Notice27 (the 2027 notice of value: full cash
+# value with its land part, land measure, site address), the 2025 and 2026 sale files (only sales the Assessor marks
+# "Good Sale"; buyer/seller columns never read). Map points, place and ZIP from the county's parcel centroid layer.
+PIMA_AZ = "https://www.asr.pima.gov/Downloads/Data/"
+PIMA_AZ_POINTS = "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/LandRecords/MapServer/0"
+
+
+def fetch_pima_az(out: Path) -> int:
+    from collections import Counter
+    homes, many = {}, set()
+    for r in zip_csv(open_zip(PIMA_AZ + "realprop/2027/noticeval/Mas27.ZIP"), "Mas27.csv",
+                     ["PARCEL", "SFRCONDO", "SQFT", "YEAR"]):
+        pin = r["PARCEL"]
+        if not pin.isalnum() or r["SFRCONDO"] not in ("S", "C"):
+            continue
+        if pin in homes:
+            many.add(pin)
+        homes[pin] = r
+    value = {r["Parcel"]: r for r in zip_csv(open_zip(PIMA_AZ + "realprop/2027/noticeval/Notice27.ZIP"), "Notice27.csv",
+             ["Parcel", "CurrentFcv", "LandFcv", "LandMeas", "LANDUNIT", "StreetNo", "StreetDir", "StreetName"])
+             if r["Parcel"] in homes}
+    sales, why = {}, Counter()
+    for year in (2025, 2026):
+        try:
+            z = open_zip(PIMA_AZ + f"sales/{year}//SALE{year}.ZIP")
+        except Exception as e:  # noqa: BLE001
+            print(f"  Pima sales {year}: {e}")
+            continue
+        for r in zip_csv(z, f"Sale{year}.csv", ["Parcel", "SaleDate", "SalePrice", "ValidationDescription"]):
+            why[r["ValidationDescription"]] += 1
+            d, price = r["SaleDate"], dollars(r["SalePrice"])
+            if r["ValidationDescription"] != "Good Sale" or not re.fullmatch(r"\d{6}", d) or price < 10000:
+                continue
+            when = f"{d[:4]}-{d[4:]}-15"
+            if when > sales.get(r["Parcel"], ("",))[0]:
+                sales[r["Parcel"]] = (when, price)
+    print("  Pima sale reasons:", why.most_common(6))
+    pts = {}
+    for r in table_rows(PIMA_AZ_POINTS, ["PARCEL", "LON", "LAT", "JURIS_OL", "ZIP"]):
+        if r.get("PARCEL") in value and r.get("LON") and r.get("LAT"):
+            pts[r["PARCEL"]] = r
+    rows = []
+    for pin, h in homes.items():
+        v, p = value.get(pin), pts.get(pin)
+        if pin in many or not v or not p:
+            continue
+        num, street = v["StreetNo"], " ".join(w for w in (v["StreetDir"], v["StreetName"]) if w and w != "NULL")
+        total, size = dollars(v["CurrentFcv"]), dollars(h["SQFT"])
+        if not num.isdigit() or not int(num) or not street or total <= 0 or size < 300:
+            continue
+        place = str(p.get("JURIS_OL") or "").strip().title()
+        place = "Pima County" if not place or place.startswith("Unincorporated") else place
+        kind = "condo" if h["SFRCONDO"] == "C" else "single family"
+        meas = float(re.sub(r"[^0-9.]", "", v["LandMeas"]) or 0)
+        acres = 0 if kind == "condo" else meas if v["LANDUNIT"] == "A" else meas / 43560 if v["LANDUNIT"] == "F" else 0
+        land = dollars(v["LandFcv"])
+        rows.append(co_row("Pima", pin, num, " ".join(street.upper().split()), "", place,
+                           str(p.get("ZIP") or "").replace("00000", ""), kind, total, size, dollars(h["YEAR"]),
+                           sales.get(pin), (round(float(p["LON"]), 6), round(float(p["LAT"]), 6)), 2027,
+                           land if 0 < land < total else 0, round(acres, 4)))
+    print(f"  Pima AZ: {len(homes)} homes in Mas27, {len(value)} with values, {len(rows)} kept, "
+          f"{sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Pima AZ"] = fetch_pima_az
+
+
 # Utah: the state's parcel layers with county assessor data (UGRC "LIR" parcels, services1.arcgis.com/99lidPhWCzftIe9K,
 # one per county): total and land market value, building square feet, year built and effective year, acres, site
 # address and city. One house per parcel only. No sales (Utah does not disclose sale prices) and no ZIP (placed in
