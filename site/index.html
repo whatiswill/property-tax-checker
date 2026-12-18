@@ -1140,6 +1140,8 @@ const COVERED='Ohio, Massachusetts, Minnesota, Connecticut, Illinois (Cook Count
 const stepDone={};
 function step(s){if(stepDone[s])return;stepDone[s]=1;try{const utm={};new URLSearchParams(FAC.utmQuery().slice(1)).forEach((v,k)=>utm[k]=v);
   fetch('/api/step',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({s,st:landState,utm,ref:(()=>{try{return new URL(document.referrer).hostname}catch{return ''}})()})}).catch(()=>{})}catch{}}
+/* After an offer: did the visitor tap the buy button or open the sample? (Counts only, as above.) */
+addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('#buyBtn,#buySample');if(a)step(a.id==='buyBtn'?'buy':'sample')},true);
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
