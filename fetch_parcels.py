@@ -5480,6 +5480,262 @@ def fetch_cleveland_ok(out: Path) -> int:
 STANDALONE["Cleveland OK"] = fetch_cleveland_ok
 
 
+def offset_rows(url: str, fields: list[str], where: str, order: str, page: int = 5000, geom: bool = False):
+    """Every row of an ArcGIS layer paged by offset in a stable order (for layers whose object ids repeat)."""
+    shape = {"returnGeometry": "true", "outSR": 4326, "geometryPrecision": 5, "maxAllowableOffset": 0.001} if geom \
+        else {"returnGeometry": "false"}
+    start = 0
+    while True:
+        data = get_json(url + "/query", {"where": where, "outFields": ",".join(fields), "orderByFields": order,
+                                         "resultOffset": start, "resultRecordCount": page, "f": "json", **shape},
+                        tries=6, timeout=300)
+        feats = data.get("features", [])
+        for f in feats:
+            if geom:
+                f["attributes"]["_pt"] = center(f.get("geometry"))
+            yield f["attributes"]
+        if not feats:
+            return
+        start += len(feats)
+
+
+# City of Milwaukee, Wisconsin: the city's parcel map with the Master Property file (MPROP) joined
+# (milwaukeemaps.milwaukee.gov parcels_mprop layer 2, the same data as data.milwaukee.gov's MPROP, CC BY): current
+# assessment (C_A_TOTAL, C_A_LAND; YR_ASSMT 2026), building area, year built, lot area, ZIP. Residential class,
+# one-unit single-family parcels (land use 8810). Sales: the Assessor's arm's-length sales files for 2025 and 2026
+# (data.milwaukee.gov "property-sales-data", CC BY; no owner columns). Owner columns are never requested.
+MILWAUKEE_WI = "https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property/parcels_mprop/MapServer/2"
+MILWAUKEE_SALES = "https://data.milwaukee.gov/api/3/action/package_show?id=property-sales-data"
+
+
+def fetch_milwaukee_wi(out: Path) -> int:
+    from collections import Counter
+    sales = {}
+    try:
+        res = get_json(MILWAUKEE_SALES)["result"]["resources"]
+        for x in res:
+            label = f"{x.get('name')} {x.get('url')}"
+            if re.search(r"202[56]", label) and str(x.get("url", "")).lower().endswith(".csv"):
+                for r in url_csv(x["url"], ["taxkey", "Sale_date", "Sale_price", "Taxkey", "Sale_Date", "Sale_Price"]):
+                    k = re.sub(r"\D", "", str(r.get("taxkey") or r.get("Taxkey") or "")).zfill(10)
+                    d = any_date(r.get("Sale_date") or r.get("Sale_Date"))
+                    p = dollars(r.get("Sale_price") or r.get("Sale_Price"))
+                    if d and p >= 10000 and d > sales.get(k, ("",))[0]:
+                        sales[k] = (d, p)
+        print("  Milwaukee sales:", len(sales))
+    except Exception as e:  # noqa: BLE001
+        print("  Milwaukee sales unavailable:", e)
+    rows, seen, uses, years = [], set(), Counter(), Counter()
+    for r in table_rows(MILWAUKEE_WI, ["TAXKEY", "HOUSE_NR_LO", "HOUSE_NR_SFX", "SDIR", "STREET", "STTYPE", "LAND_USE",
+                                       "NR_UNITS", "YR_BUILT", "BLDG_AREA", "LOT_AREA", "C_A_LAND", "C_A_TOTAL",
+                                       "GEO_ZIP_CODE", "YR_ASSMT"],
+                        where="C_A_CLASS = '1' AND NR_UNITS = 1 AND BLDG_AREA > 0", geom=True):
+        uses[str(r.get("LAND_USE"))] += 1
+        pin = str(r.get("TAXKEY") or "").strip()
+        num = str(r.get("HOUSE_NR_LO") or "").strip()
+        value, size = dollars(r.get("C_A_TOTAL")), dollars(r.get("BLDG_AREA"))
+        if str(r.get("LAND_USE")) != "8810" or not pin or pin in seen or not num.isdigit() or not r.get("_pt") \
+                or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("SDIR", "STREET", "STTYPE")).upper().split())
+        vy = dollars(r.get("YR_ASSMT")) or 2026
+        years[vy] += 1
+        land = dollars(r.get("C_A_LAND"))
+        rows.append(co_row("Milwaukee", pin, num, street, "", "Milwaukee", str(r.get("GEO_ZIP_CODE") or ""),
+                           "single family", value, size, dollars(r.get("YR_BUILT")), sales.get(pin.zfill(10)),
+                           r["_pt"], vy, land if 0 < land < value else 0, round(dollars(r.get("LOT_AREA")) / 43560, 3)))
+    print("  Milwaukee land uses:", uses.most_common(8), "years:", dict(years))
+    print(f"  Milwaukee WI: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Milwaukee WI"] = fetch_milwaukee_wi
+
+
+# York County, South Carolina (Rock Hill, Fort Mill, Clover, York, Tega Cay): the county's open parcel layer:
+# appraised market value (AprTotVal, the 2025 reassessment, values as of December 31, 2024; not the capped or 4%/6%
+# assessed value), land value, finished area, year built, building type, deeded acres, last sale (no qualification
+# code: half to twice the value only). No site city or ZIP: Census place and ZIP area from the parcel's position.
+# Owner, previous owner and mailing columns are never requested.
+YORK_SC = "https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Parcels/FeatureServer/0"
+YORK_SC_KINDS = {"RESIDENTIAL": "single family", "TOWNHOUSE": "townhouse", "RES CONDO": "condo"}
+
+
+def fetch_york_sc(out: Path) -> int:
+    from collections import Counter
+    rows, seen, kinds = [], set(), Counter()
+    for r in table_rows(YORK_SC, ["ParcelID", "PropertyAddress", "AprTotVal", "AprLandVal", "FinishedSQFT", "YearBuilt",
+                                  "deededacres", "SalePrice", "DateSold", "BldgTypeDesc", "BuildingCount"],
+                        where="FinishedSQFT > 0 AND AprTotVal > 0", geom=True):
+        t = " ".join(str(r.get("BldgTypeDesc") or "").upper().split())
+        kinds[t] += 1
+        kind, pin = YORK_SC_KINDS.get(t), str(r.get("ParcelID") or "").strip()
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("PropertyAddress") or "").upper().split()))
+        value, size = dollars(r.get("AprTotVal")), dollars(r.get("FinishedSQFT"))
+        if not kind or not pin or pin in seen or not m or not r.get("_pt") or dollars(r.get("BuildingCount")) > 1 \
+                or size < 300:
+            continue
+        seen.add(pin)
+        d, p = epoch_date(r.get("DateSold")), dollars(r.get("SalePrice"))
+        land = dollars(r.get("AprLandVal"))
+        try:
+            acres = float(r.get("deededacres") or 0)
+        except ValueError:
+            acres = 0
+        rows.append(co_row("York", pin, m.group(1), m.group(2), "", "", "", kind, value, size, dollars(r.get("YearBuilt")),
+                           (d, p) if d and d >= "2024-01-01" and p >= 10000 else None, r["_pt"], 2026,
+                           land if 0 < land < value else 0, acres if kind == "single family" else 0))
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "45")):
+        r["ZIP"], r["CTU_NAME"] = z, c or "York County"
+    print("  York SC kinds:", kinds.most_common(10))
+    print(f"  York SC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["York SC"] = fetch_york_sc
+
+
+# Forsyth County, Georgia (Cumming, south Forsyth): the county's public tax parcel layer: current assessed value at
+# 100% of fair market value (CNTASSDVAL; TAXYEAR reads 2027, the working digest), land value, building area
+# (BLDGAREA, all floors; RESFLRAREA is the first floor), year built, acres, class and use. No sales. No site city or
+# ZIP: Census place and ZIP area from the parcel's position. The layer notes bar selling the map or its information
+# without permission (logged in sources/checker-sources.md; used under Will's Dec 18 rule). Owner and mailing columns
+# are never requested.
+FORSYTH_GA = "https://geo.forsythco.com/gis/rest/services/Public/Tax_Parcel/MapServer/0"
+
+
+def fetch_forsyth_ga(out: Path) -> int:
+    from collections import Counter
+    rows, seen, uses = [], set(), Counter()
+    for r in table_rows(FORSYTH_GA, ["PARCELID", "SITEADDRESS", "CNTASSDVAL", "LNDVALUE", "BLDGAREA", "RESFLRAREA",
+                                     "RESYRBLT", "STATEDAREA", "USEDSCRP", "TAXYEAR"],
+                        where="RESFLRAREA > 0 AND CNTASSDVAL > 0", geom=True):
+        use = " ".join(str(r.get("USEDSCRP") or "").upper().split())
+        uses[use] += 1
+        kind = "condo" if "CONDO" in use else "townhouse" if "TOWN" in use else "single family" if "SINGLE FAMILY" in use else ""
+        pin = " ".join(str(r.get("PARCELID") or "").split())
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("SITEADDRESS") or "").upper().split()))
+        value, size = dollars(r.get("CNTASSDVAL")), dollars(r.get("BLDGAREA")) or dollars(r.get("RESFLRAREA"))
+        if not kind or not pin or pin in seen or not m or not r.get("_pt") or size < 300:
+            continue
+        seen.add(pin)
+        land = dollars(r.get("LNDVALUE"))
+        rows.append(co_row("Forsyth", pin, m.group(1), m.group(2), "", "", "", kind, value, size,
+                           dollars(r.get("RESYRBLT")), None, r["_pt"], 2026, land if 0 < land < value else 0,
+                           float(r.get("STATEDAREA") or 0) if kind == "single family" else 0))
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "13")):
+        r["ZIP"], r["CTU_NAME"] = z, c or "Forsyth County"
+    print("  Forsyth GA uses:", uses.most_common(10))
+    print(f"  Forsyth GA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Forsyth GA"] = fetch_forsyth_ga
+
+
+# Union County, North Carolina (Monroe, Indian Trail, Waxhaw, Weddington): the county's Property_Tax_Live map
+# services, joined on parcel_number: structures (Residential_Costing_Layer 1: living area, year built, effective year,
+# quality, condition, style), appraisal values (Assessed_Value 2, category AV: market total and land) and address with
+# parcel outline (Residential_Costing_Layer 0). Rows repeat in these services, so they are de-duplicated; parcels with
+# more than one living structure and manufactured homes are left out. No sales. No owner columns in these layers.
+UNION_NC = "https://atlas.unioncountync.gov/server/rest/services/Property_Tax_Live/"
+
+
+def fetch_union_nc(out: Path) -> int:
+    from collections import Counter, defaultdict
+    year = 2027
+    structs = defaultdict(dict)
+    for r in offset_rows(UNION_NC + "Residential_Costing_Layer/MapServer/1",
+                         ["parcel_number", "structure_id", "structure_style", "gross_living_area", "year_built",
+                          "effective_year_built", "quality_description", "condition_description"],
+                         f"Tax_year = {year} AND gross_living_area > 0", "parcel_number,structure_id"):
+        structs[str(r.get("parcel_number") or "").strip()][r.get("structure_id")] = r
+    values = {}
+    for r in offset_rows(UNION_NC + "Assessed_Value/MapServer/2", ["parcel_number", "market_total", "market_land"],
+                         f"parcel_year = {year} AND assess_category = 'AV'", "parcel_number"):
+        values[str(r.get("parcel_number") or "").strip()] = r
+    rows, seen, styles = [], set(), Counter()
+    for r in offset_rows(UNION_NC + "Residential_Costing_Layer/MapServer/0", ["parcel_number", "Address", "use_code_group"],
+                         f"parcel_year = {year}", "parcel_number", geom=True):
+        pin = str(r.get("parcel_number") or "").strip()
+        s, v = structs.get(pin, {}), values.get(pin)
+        if pin in seen or len(s) != 1 or not v or not r.get("_pt"):
+            continue
+        b = next(iter(s.values()))
+        style = " ".join(str(b.get("structure_style") or "").upper().split())
+        styles[style] += 1
+        if any(w in style for w in ("MANUFACTURED", "MOBILE", "DUPLEX", "MULTI")):
+            continue
+        kind = "condo" if "CONDO" in style else "townhouse" if "TOWN" in style else "single family"
+        m = re.match(r"(\d+)\s+(.+?)\s+([A-Z][A-Z .'-]*?),\s*NC\s*(\d{5})?", " ".join(str(r.get("Address") or "").upper().split()))
+        value, size = dollars(v.get("market_total")), dollars(b.get("gross_living_area"))
+        if not m or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        land = dollars(v.get("market_land"))
+        row = co_row("Union", pin, m.group(1), m.group(2), "", m.group(3).title(), m.group(4) or "", kind, value, size,
+                     dollars(b.get("year_built")), None, r["_pt"], 2026, land if 0 < land < value else 0)
+        row["COND_SCALE"], row["EFF_YEAR"] = cond_num(b.get("condition_description")), eff_year(b.get("year_built"), b.get("effective_year_built"))
+        rows.append(row)
+    print("  Union NC styles:", styles.most_common(12))
+    print(f"  Union NC: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Union")))
+
+
+STANDALONE["Union NC"] = fetch_union_nc
+
+
+# Berks County, Pennsylvania (Reading, Wyomissing, Sinking Spring): the Assessment Department's residential CAMA
+# table (Berks_Assessment_CAMA_Residential_File 15: total and land value on the county's old base-year assessment,
+# living area, year built, acres, condition, card) joined on parcel id to the public parcel layer (site address with
+# city/state/ZIP, municipality, outline). One-unit residential parcels with a single card. Sales are left out (they do
+# not match base-year values). County data notes bar redistributing the data in its original format; nothing is
+# republished as is (logged in sources/checker-sources.md). Owner and mailing columns are never requested.
+BERKS_CAMA = "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15"
+BERKS_PARCELS = "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_Public/FeatureServer/0"
+
+
+def fetch_berks_pa(out: Path) -> int:
+    from collections import Counter
+    cards, many = {}, set()
+    for r in table_rows(BERKS_CAMA, ["PARID", "CARD", "TOTCARDS", "TOTAL_VALUE", "LAND_VALUE", "SFLA", "YRBLT", "ACRES",
+                                     "PHYCOND", "LUC", "LIVUNITS", "TAXYR"], where="SFLA > 0"):
+        k = str(r.get("PARID") or "").strip()
+        if dollars(r.get("TOTCARDS")) > 1 or (k in cards and cards[k].get("CARD") != r.get("CARD")):
+            many.add(k)
+        cards[k] = r
+    rows, seen, lucs = [], set(), Counter()
+    for r in table_rows(BERKS_PARCELS, ["PROPID", "FULLSITEADDRESS", "SITEADDRESS_CSZ", "MUNICIPALNAME"], geom=True):
+        k = str(r.get("PROPID") or "").strip()
+        c = cards.get(k)
+        if not c or k in many or k in seen or not r.get("_pt"):
+            continue
+        luc = str(c.get("LUC") or "")
+        lucs[luc[:3]] += 1
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("FULLSITEADDRESS") or "").upper().split()))
+        value, size = dollars(c.get("TOTAL_VALUE")), dollars(c.get("SFLA"))
+        if not luc.startswith("1") or dollars(c.get("LIVUNITS")) != 1 or not m or value <= 0 or size < 300:
+            continue
+        seen.add(k)
+        z = re.search(r"(\d{5})\s*$", str(r.get("SITEADDRESS_CSZ") or ""))
+        city = " ".join(str(r.get("MUNICIPALNAME") or "").split()).title()
+        land = dollars(c.get("LAND_VALUE"))
+        row = co_row("Berks", k, m.group(1), m.group(2), "", city, z.group(1) if z else "", "single family", value, size,
+                     dollars(c.get("YRBLT")), None, r["_pt"], 1994,
+                     land if 0 < land < value else 0, float(c.get("ACRES") or 0))
+        row["COND_SCALE"] = cond_num(c.get("PHYCOND"))
+        rows.append(row)
+    print("  Berks LUC groups:", lucs.most_common(12))
+    print(f"  Berks PA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Berks")))
+
+
+STANDALONE["Berks PA"] = fetch_berks_pa
+
+
 # Jackson County, Missouri (Kansas City, Independence, Lee's Summit): the county's parcel layer joined to its Tyler
 # appraisal data (Parcel_Information layer 1): market value (2025 reassessment, tax year 2026), living area, year built,
 # acres, condition (CDU) and grade, address. Single-family residences and condos (LUC 1110, 1112). Sales from the
