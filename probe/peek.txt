@@ -1,5 +1,2 @@
-https://gisservices.oakgov.com/arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1/query?where=CLASSCODE+LIKE+%274%25%27+AND+LIVING_AREA_SQFT%3E0&outFields=KEYPIN%2CPIN%2CSITEADDRESS%2CSITECITY%2CSITEZIP5%2CASSESSEDVALUE%2CTAXABLEVALUE%2CLIVING_AREA_SQFT%2CCLASSCODE%2CSTRUCTURE_DESC%2CCVTTAXDESCRIPTION%2CREVISIONDATE&resultRecordCount=3&returnGeometry=false&f=json
-https://gisservices.oakgov.com/arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1/query?where=LIVING_AREA_SQFT%3E0&groupByFieldsForStatistics=CLASSCODE&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
-https://gis.semcog.org/server/rest/services/Hosted/Buildings_2024/FeatureServer/2/query?where=housing_units%3D1+AND+res_sqft%3E300&outFields=%2A&resultRecordCount=3&returnGeometry=false&f=json
-https://gis.semcog.org/server/rest/services/Hosted/Buildings_2024/FeatureServer/2?f=json
-https://gis.semcog.org/server/rest/services/Hosted/Buildings_2024/FeatureServer/2/query?where=apn+LIKE+%2725%25%27+AND+housing_units%3D1&outFields=%2A&resultRecordCount=3&returnGeometry=false&f=json
+https://www.currituckcountync.gov/wp-content/uploads/aa502nccur-updated-parcel.xlsx
+https://www.currituckcountync.gov/wp-content/uploads/aa502nccur-updated-dwelling.xlsx
