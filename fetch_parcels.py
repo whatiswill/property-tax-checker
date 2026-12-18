@@ -5261,6 +5261,38 @@ def fetch_madison_wi(out: Path) -> int:
 STANDALONE["Dane WI"] = fetch_madison_wi
 
 
+# Detroit, Michigan: the City Assessor's current parcel file (services2.arcgis.com/qvkbeam7Wirps6zC parcel_file_current):
+# assessed value (Michigan assesses at half of true cash value, so doubled here), land value, total floor area, year
+# built, acreage, site address and ZIP, last sale. Residential improved parcels (property class 401). Taxpayer name and
+# address columns are never requested. No sale qualification code: sales between half and twice the value only.
+DETROIT_MI = "https://services2.arcgis.com/qvkbeam7Wirps6zC/ArcGIS/rest/services/parcel_file_current/FeatureServer/0"
+
+
+def fetch_detroit_mi(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(DETROIT_MI, ["parcel_id", "address", "zip_code", "property_class", "amt_assessed_value",
+                                     "amt_land_value", "sale_date", "amt_sale_price", "total_acreage", "year_built",
+                                     "total_floor_area", "num_buildings"],
+                        where="property_class = '401' AND total_floor_area > 0", oid="object_id", page=1000, geom=True):
+        pin = str(r.get("parcel_id") or "").strip()
+        value, size = 2 * dollars(r.get("amt_assessed_value")), dollars(r.get("total_floor_area"))
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("address") or "").upper().split()))
+        if pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        d = any_date(r.get("sale_date"))
+        land = dollars(r.get("amt_land_value"))
+        rows.append(co_row("Wayne", pin, m.group(1), m.group(2), "", "Detroit", str(r.get("zip_code") or ""),
+                           "single family", value, size, dollars(r.get("year_built")),
+                           (d, dollars(r.get("amt_sale_price"))) if d else None, r["_pt"], 2026,
+                           land if land < value else 0, float(r.get("total_acreage") or 0)))
+    print(f"  Detroit MI: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Wayne MI"] = fetch_detroit_mi
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
