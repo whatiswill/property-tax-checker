@@ -5236,9 +5236,11 @@ def fetch_utah(county: str):
         from collections import Counter
         from datetime import datetime, timezone
         rows, seen, types, asof = [], set(), Counter(), Counter()
-        for r in table_rows(UTAH_LIR.format(UTAH_COUNTIES[county]),
-                            ["PARCEL_ID", "PARCEL_ADD", "PARCEL_CITY", "TOTAL_MKT_VALUE", "LAND_MKT_VALUE", "PARCEL_ACRES",
-                             "PROP_CLASS", "PROP_TYPE", "HOUSE_CNT", "BLDG_SQFT", "BUILT_YR", "EFFBUILT_YR", "CURRENT_ASOF"],
+        url = UTAH_LIR.format(UTAH_COUNTIES[county])
+        have = {f["name"] for f in get_json(url, {"f": "json"}).get("fields", [])}  # PROP_TYPE: Salt Lake only
+        for r in table_rows(url, [f for f in ["PARCEL_ID", "PARCEL_ADD", "PARCEL_CITY", "TOTAL_MKT_VALUE", "LAND_MKT_VALUE",
+                                              "PARCEL_ACRES", "PROP_CLASS", "PROP_TYPE", "HOUSE_CNT", "BLDG_SQFT", "BUILT_YR",
+                                              "EFFBUILT_YR", "CURRENT_ASOF"] if f in have],
                             where="PROP_CLASS = 'Residential' AND BLDG_SQFT > 0", page=2000, geom=True):
             ptype = str(r.get("PROP_TYPE") or "").upper()
             types[ptype] += 1
