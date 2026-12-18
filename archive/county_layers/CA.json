@@ -543,16 +543,15 @@
   ]
  },
  "San Diego County (SanGIS)": {
-  "count": 1000000,
-  "count_note": "estimate until first load",
-  "fields": null,
+  "count": 1087936,
+  "fields": 58,
   "in_state": true,
   "url": "https://webmaps.sandiego.gov/arcgis/rest/services/GeocoderMerged/MapServer/1",
   "value_fields": []
  },
  "Los Angeles County (Assessor sales)": {
   "count": 75854,
-  "fields": null,
+  "fields": 24,
   "in_state": true,
   "url": "https://assessor.gis.lacounty.gov/oota/rest/services/PAIS/pais_sales_parcels/MapServer/0",
   "value_fields": [
@@ -562,7 +561,7 @@
  },
  "Napa County (Assessor)": {
   "count": 50938,
-  "fields": null,
+  "fields": 74,
   "in_state": true,
   "url": "https://gis.napa.ca.gov/arcgis/rest/services/External/Parcels_MB_SalesComps_Viewer/MapServer/0",
   "value_fields": [
