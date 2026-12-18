@@ -495,6 +495,7 @@ VALUE_YEARS = {
     "summit-oh": (2026, "The Fiscal Office's file labels its values tax year 2027, the year it is now working on. They "
                         "were set in the 2026 reappraisal; homes recalculated after September 2026 are left out."),
     "jackson-oh": (2026, "The Auditor's spreadsheet, sent in December 2026, labels every value tax year 2026."),
+    "butler-oh": (2026, "The Auditor's data export, read in December 2026, labels every parcel and value tax year 2026, the year of the county's reappraisal."),
     "darke-oh": (2025, "The Auditor's export, downloaded in December 2026, names 2025 as its current parcel tax year."),
     "lucas-oh": (2024, "The Auditor's database has no year column. Lucas County last reset home values in its 2024 "
                        "reappraisal, and the state schedules no county-wide change there for 2026."),
