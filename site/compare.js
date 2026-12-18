@@ -4,10 +4,10 @@ const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length?(s.length%2?s[m]:(s[m-1]+s[m])/2):0};
 /* land: the county's land value (0 where the county doesn't split land from building). acres: lot size (0 where
-   unknown). Older files stop at lon; toHome fills the missing columns with 0. */
-const FIELDS=['pin','addr','sqft','year','emv','tax','type','sale','price','lat','lon','land','acres'];
+   unknown). cond, grade, eff: condition, build quality and effective year (see pick()). Older files stop at lon; toHome fills the missing columns with 0. */
+const FIELDS=['pin','addr','sqft','year','emv','tax','type','sale','price','lat','lon','land','acres','cond','grade','eff'];
 const toHome=r=>Object.fromEntries(FIELDS.map((k,i)=>[k,r[i]===undefined&&i>10?0:r[i]]));
-const norm=s=>String(s).toUpperCase().replace(/[.,#]/g,' ').replace(/\b(STREET)\b/g,'ST').replace(/\b(AVENUE)\b/g,'AVE').replace(/\b(LANE)\b/g,'LN').replace(/\b(COURT)\b/g,'CT').replace(/\b(DRIVE)\b/g,'DR').replace(/\b(ROAD)\b/g,'RD').replace(/\bCIRCLE\b/g,'CIR').replace(/\bTRAIL\b/g,'TRL').replace(/\bPLACE\b/g,'PL').replace(/\bBOULEVARD\b/g,'BLVD').replace(/\bPARKWAY\b/g,'PKWY').replace(/\bTERRACE\b/g,'TER').replace(/\bNORTHEAST\b/g,'NE').replace(/\bNORTHWEST\b/g,'NW').replace(/\bSOUTHEAST\b/g,'SE').replace(/\bSOUTHWEST\b/g,'SW').replace(/\bNORTH\b/g,'N').replace(/\bSOUTH\b/g,'S').replace(/\bEAST\b/g,'E').replace(/\bWEST\b/g,'W').replace(/\bSAINT\b/g,'ST').replace(/\s+/g,' ').trim();
+const norm=s=>String(s).toUpperCase().replace(/[.,#]/g,' ').replace(/\b(STREET)\b/g,'ST').replace(/\b(AVENUE)\b/g,'AVE').replace(/\b(LANE)\b/g,'LN').replace(/\b(COURT)\b/g,'CT').replace(/\b(DRIVE)\b/g,'DR').replace(/\b(ROAD)\b/g,'RD').replace(/\bCIRCLE\b/g,'CIR').replace(/\bTRAIL\b/g,'TRL').replace(/\bPLACE\b/g,'PL').replace(/\bBOULEVARD\b/g,'BLVD').replace(/\bPARKWAY\b/g,'PKWY').replace(/\bTERRACE\b/g,'TER').replace(/\bNORTHEAST\b/g,'NE').replace(/\bNORTHWEST\b/g,'NW').replace(/\bSOUTHEAST\b/g,'SE').replace(/\bSOUTHWEST\b/g,'SW').replace(/\bNORTH\b/g,'N').replace(/\bSOUTH\b/g,'S').replace(/\bEAST\b/g,'E').replace(/\bWEST\b/g,'W').replace(/\bSAINT\b/g,'ST').replace(/\b(\d+)(ST|ND|RD|TH)\b/g,'$1').replace(/\s+/g,' ').trim();
 /* Demo homes: made-up streets and numbers so the preview works without county data. */
 function demoCity(){
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -39,21 +39,51 @@ const miles=(a,b)=>{const dy=(a.lat-b.lat)*69,dx=(a.lon-b.lon)*69*Math.cos(a.lat
 const hasLand=h=>h.land>0&&h.land<h.emv;
 const lotKnown=you=>you.acres>0&&you.type!=='condo';
 const lotFits=(you,h)=>h.acres>=you.acres/2&&h.acres<=you.acres*2;
-function pick(you,homes,tier,building,lot){
-  const fit=h=>h.pin!==you.pin&&h.type===you.type&&(!building||hasLand(h))&&(!lot||lotFits(you,h));
-  const near=(pct,yrs)=>homes.filter(h=>fit(h)&&Math.abs(h.sqft-you.sqft)<=you.sqft*pct&&Math.abs(h.year-you.year)<=yrs);
+/* Location (Will, December 17, 2026: a block from the lake, or from a rough street, moves value even for the same
+   house). The county's land value is its own price for the spot, so where land is split out, only homes whose land is
+   valued within a third of yours (per acre where lot sizes are known) count. cond: the county's condition rating on a
+   1 (very poor) to 7 (excellent) scale; grade: build quality, 3 points per letter (E=3 ... A=15, X=18); eff: the
+   effective year (built, or remodelled/renovated as the county records it). 0 means the county doesn't say. */
+const landRate=(h,perAcre)=>perAcre?h.land/h.acres:h.land;
+const MATCHES=['land','grade','cond','eff','lot','building'];/* given up in this order when too few homes are left */
+function pick(you,homes,tier,f){
+  const perAcre=f.lot&&you.acres>0,lr=f.land?landRate(you,perAcre):0;
+  const fit=h=>h.pin!==you.pin&&h.type===you.type&&(!f.building||hasLand(h))&&(!f.lot||lotFits(you,h))
+    &&(!f.land||(x=>x>=lr/1.5&&x<=lr*1.5)(landRate(h,perAcre)))
+    &&(!f.cond||h.cond>0&&Math.abs(h.cond-you.cond)<=1)&&(!f.grade||h.grade>0&&Math.abs(h.grade-you.grade)<=3);
+  const age=h=>f.eff&&h.eff>0?h.eff:h.year;
+  const near=(pct,yrs)=>homes.filter(h=>fit(h)&&Math.abs(h.sqft-you.sqft)<=you.sqft*pct&&Math.abs(age(h)-age(you))<=yrs);
   /* Tier 1: within 20% in size and 15 years in age; tier 2 (too few of those): 30% and 25 years. compareNear passes
      the tier the home's own town file chose, so neighbours from the next town only add candidates. */
   let comps=tier===2?[]:near(.2,15);if(!tier&&comps.length<8||tier===2){comps=near(.3,25);tier=2}else tier=1;
   return {comps,tier};
 }
+/* Which refinements this home can use: the field on the home and on most homes in its file, so a few filled-in rows
+   don't narrow the pick to themselves. */
+function usable(you,homes){
+  const most=(test,share)=>homes.filter(test).length>=homes.length*share;
+  const building=hasLand(you)&&most(hasLand,0.5);
+  /* Lot sizes are judged among homes of the same type: condos carry no lot, so a town with many condos must not
+     switch the lot match off for its houses. */
+  const kin=homes.filter(h=>h.type===you.type);
+  return {building,lot:lotKnown(you)&&kin.filter(h=>h.acres>0).length>=kin.length*0.8,land:building&&you.type!=='condo',
+    cond:you.cond>0&&most(h=>h.cond>0,0.5),grade:you.grade>0&&most(h=>h.grade>0,0.5),eff:you.eff>0&&most(h=>h.eff>0,0.5)};
+}
+const nearest=(you,list)=>list.filter(h=>h.lat&&h.lon).map(h=>miles(you,h)).sort((a,b)=>a-b);
 function compare(you,homes,tier,how){
-  /* how (from compareNear) keeps the basis and lot choice the home's own file made while neighbours join. */
-  /* Each refinement needs the field on most homes in the file, so a few filled-in rows don't narrow the pick to themselves. */
-  let building=how?how.building:hasLand(you)&&homes.filter(hasLand).length>=homes.length/2,lot=how?how.lot:lotKnown(you)&&homes.filter(h=>h.acres>0).length>=homes.length*0.8;
-  let got=pick(you,homes,tier,building,lot);
-  if(!how&&lot&&got.comps.length<5){lot=false;got=pick(you,homes,tier,building,lot)}
-  if(!how&&building&&got.comps.length<5){building=false;got=pick(you,homes,tier,building,lot)}
+  /* how (from compareNear) keeps the choices the home's own file made while neighbours join. */
+  let f=how?{...how}:usable(you,homes),got=pick(you,homes,tier,f);
+  if(!how){
+    for(const k of MATCHES){if(got.comps.length>=5)break;if(f[k]){f[k]=false;if(k==='building')f.land=false;got=pick(you,homes,tier,f)}}
+    /* Condition and grade must not send the comparison far away: if the 25th matching home is more than twice as far
+       (and over a mile) as it would be without them, they are set aside. */
+    if((f.cond||f.grade)&&you.lat&&you.lon){
+      const loose=pick(you,homes,tier,{...f,cond:false,grade:false}),d0=nearest(you,loose.comps),d1=nearest(you,got.comps);
+      const r0=d0[Math.min(24,d0.length-1)]||0,r1=d1[Math.min(24,d1.length-1)]||0;
+      if(d1.length<5||r1>Math.max(2*r0,1)){f={...f,cond:false,grade:false};got=loose}
+    }
+  }
+  const building=f.building,lot=f.lot;
   let comps=got.comps;tier=got.tier;if(comps.length<5)return null;let pool=[];
   const located=!!(you.lat&&you.lon);let radius=0;
   if(located){
@@ -91,9 +121,15 @@ function compare(you,homes,tier,how){
      two years (open-market-looking sales only) and their rate puts this home at or above its own value, the result
      stays at "some" (Will, December 16, 2026). */
   const fair=sold.filter(h=>!oddSale(h)),salesSayHigher=fair.length>=3&&at(median(fair.map(salePer)))>=you.emv;
-  const verdict=pct>=0.75&&gap>=10000&&!salesSayHigher?'over':pct>=0.5&&gap>0?'some':'fine';
+  /* unlike: a home far above its comparison homes (value over twice theirs, or land over twice theirs): waterfront,
+     estate lots, luxury builds. Per-sq-ft comparisons say little there, so no "over" and no dollar gap is claimed.
+     salesSayLower: where the county gives no land value, "over" also needs at least 3 clean recent sales putting the
+     home $10,000 or more below its value, since land alone can make a home look high (review, December 17, 2026). */
+  const unlike=you.emv>2*median(comps.map(h=>h.emv))||building&&you.land>2*median(comps.map(h=>h.land));
+  const salesSayLower=fair.length>=3&&you.emv-at(median(fair.map(salePer)))>=10000;
+  const verdict=pct>=0.75&&gap>=10000&&!salesSayHigher&&!unlike&&(building||salesSayLower)?'over':pct>=0.5&&gap>0?'some':'fine';
   return {located,radius,comps,ps,yp,pct,mid,typical,gap,sold,saleMid,soldNear,rate,verdict,tier,
-    basis:building?'building':'total',lot,salesSayHigher,acres:lot?you.acres:0,land:land(you),per,salePer,at};
+    basis:building?'building':'total',lot,salesSayHigher,salesSayLower,unlike,match:f,acres:lot?you.acres:0,land:land(you),per,salePer,at};
 }
 /* Nearby homes across town lines. A home near the edge of its town or ZIP file has neighbours in the next file, so
    the comparison also pulls in the files whose homes come within reach, then applies the same filters. boxes is the
@@ -111,7 +147,7 @@ async function compareNear(you,path,homes,load,boxes){
   /* Start with the files near the home, then widen step by step (at most doubling each time) until the nearest
      similar homes all sit inside the distance searched. A rural home whose own file reaches 26 miles still looks
      next door first. */
-  let all=homes,reach=Math.min(r?r.radius:2,2),tier=r?r.tier:undefined,how=r?{building:r.basis==='building',lot:r.lot}:undefined;
+  let all=homes,reach=Math.min(r?r.radius:2,2),tier=r?r.tier:undefined,how=r?r.match:undefined;
   for(let pass=0;pass<12;pass++){
     const add=Object.keys(boxes).filter(f=>!used.has(f)&&boxes[f][4]===own[4]&&boxMiles(you,boxes[f])<=reach);
     if(add.length){
@@ -120,7 +156,7 @@ async function compareNear(you,path,homes,load,boxes){
       const extra=[];
       more.forEach((list,i)=>{const place=plainPlace(boxes[add[i]][5]);
         for(const h of list||[]){const k=h.pin||h.addr;if(seen.has(k))continue;seen.add(k);extra.push(place&&place!==ownPlace?{...h,town:place}:{...h})}});
-      if(extra.length){all=all.concat(extra);r=compare(you,all,tier,how);if(r&&tier===undefined){tier=r.tier;how={building:r.basis==='building',lot:r.lot}}/* the nearest homes set the filters */}
+      if(extra.length){all=all.concat(extra);r=compare(you,all,tier,how);if(r&&tier===undefined){tier=r.tier;how=r.match}/* the nearest homes set the filters */}
     }
     if(r&&r.radius<=reach)break;
     if(reach>=60)break;
@@ -202,9 +238,9 @@ const eastDay=now=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-U
 const before=(last,now)=>eastDay(now||new Date())<=last;
 const maLastDay=path=>MA_LAST_DAY[maTown(path)]||MA_LAST_DAY_ALL;
 const sellsMA=(r,you,valueYear,path,now)=>MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1&&!paidAbove(you)&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&cleanSalesGap(you,r)>=MA_MIN_GAP);
-const sells=(countySlug,state,r,you,valueYear,path,now)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA','WA','CO'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path,now):state==='OH'
+const sells=(countySlug,state,r,you,valueYear,path,now)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA','WA','CO','PA','AZ','UT','OR','NV','WI','MI','MD','NE','NY','DC'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path,now):state==='OH'
   ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&!paidAbove(you)&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&cleanSalesGap(you,r)>=OH_MIN_GAP)
-  :SELLING&&r.verdict!=='fine');
+  :SELLING&&r.verdict!=='fine'&&!r.unlike);
 /* Whether the packet is on sale at all in this home's county or town today (the home's own numbers aside): decides
    whether the page's packet band shows the packet and price or only a deadline reminder. */
 const sellsHere=(countySlug,state,valueYear,path,now)=>state==='MA'?MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1

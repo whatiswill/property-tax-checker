@@ -315,6 +315,24 @@ def usage_summary(lookups, purchases) -> None:
         return urlparse(s).netloc or s if "://" in s else s
     show("per source", Counter(src(lk) for lk in real))
 
+def steps_summary(steps) -> None:
+    """Counts only (public log): first-screen steps (land / type / nomatch) per Central day, state and source."""
+    from collections import Counter
+    from datetime import datetime, timedelta
+    def day(t):
+        try:
+            return (datetime.fromisoformat(str(t).replace("Z", "+00:00")) - timedelta(hours=6)).date().isoformat()
+        except ValueError:
+            return "unknown"
+    print(f"steps: {len(steps)} recorded")
+    for name, key in (("per day (Central)", lambda r: f"{day(r.get('t'))} {r.get('s')}"),
+                      ("per day and landing state", lambda r: f"{day(r.get('t'))} {r.get('s')} {r.get('st') or '-'}"),
+                      ("per day and source", lambda r: f"{day(r.get('t'))} {r.get('s')} "
+                                                        f"{(r.get('utm') or {}).get('utm_source') or r.get('ref') or 'direct'}")):
+        c = Counter(key(r) for r in steps)
+        print(f"  {name}: " + ", ".join(f"{k}={v}" for k, v in sorted(c.items())))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", type=Path, default=Path("customers-work"))
@@ -357,6 +375,16 @@ def main() -> None:
         print("purchases: skipped (no STRIPE_READ_KEY secret)")
 
     if store.live:
+        sfolder = args.work / "steps"
+        subprocess.run(["aws", "--endpoint-url", store.endpoint, "--region", "auto", "s3", "sync", "--only-show-errors",
+                        f"s3://{store.bucket}/activity/steps/", str(sfolder)], check=True)
+        steps = []
+        for f in sfolder.rglob("*.json"):
+            try:
+                steps.append(json.loads(f.read_text()))
+            except ValueError:
+                pass
+        steps_summary(steps)
         folder = args.work / "lookups"
         subprocess.run(["aws", "--endpoint-url", store.endpoint, "--region", "auto", "s3", "sync", "--only-show-errors",
                         f"s3://{store.bucket}/activity/lookups/", str(folder)], check=True)

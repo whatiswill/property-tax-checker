@@ -183,6 +183,60 @@
   "with_size": 0.948,
   "year_basis": "Stated in the county's file."
  },
+ "allegany-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.28,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 22585,
+  "pay_year": 2026,
+  "rows": 22763,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    22763
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.282,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "allegheny-pa": {
+  "base_year": 2012,
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 401904,
+  "pay_year": 2027,
+  "rows": 413667,
+  "source": "Allegheny County Office of Property Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    413667
+   ]
+  ],
+  "value_year": 2012,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "allen-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -210,6 +264,33 @@
   ],
   "with_sale": 0.444,
   "with_size": 1.0
+ },
+ "anne-arundel-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.52,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.99,
+   "ZIP": 1.0
+  },
+  "homes": 183732,
+  "pay_year": 2026,
+  "rows": 183739,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    183739
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.522,
+  "with_size": 0.992,
+  "year_basis": "Stated in the county's file."
  },
  "anoka": {
   "filled": {
@@ -348,6 +429,60 @@
   "value_year": 2026,
   "with_sale": 0.043,
   "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "baltimore-city-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.43,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.96,
+   "ZIP": 1.0
+  },
+  "homes": 149365,
+  "pay_year": 2026,
+  "rows": 150630,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    150630
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.435,
+  "with_size": 0.964,
+  "year_basis": "Stated in the county's file."
+ },
+ "baltimore-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.47,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.97,
+   "ZIP": 1.0
+  },
+  "homes": 244390,
+  "pay_year": 2026,
+  "rows": 244397,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    244397
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.473,
+  "with_size": 0.974,
   "year_basis": "Stated in the county's file."
  },
  "barnstable-ma": {
@@ -794,6 +929,32 @@
   "with_sale": 0.599,
   "with_size": 0.974
  },
+ "bronx-ny": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 61307,
+  "pay_year": 2027,
+  "rows": 61307,
+  "source": "New York City Department of Finance, with City Planning's PLUTO file",
+  "useclass_top": [
+   [
+    "Residential",
+    61307
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "broomfield-co": {
   "filled": {
    "ANUMBER": 1.0,
@@ -911,6 +1072,33 @@
   "with_size": 0.997,
   "year_basis": "Stated in the county's file."
  },
+ "calvert-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.45,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.99,
+   "ZIP": 1.0
+  },
+  "homes": 31112,
+  "pay_year": 2026,
+  "rows": 31265,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    31265
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.451,
+  "with_size": 0.996,
+  "year_basis": "Stated in the county's file."
+ },
  "cameron-tx": {
   "filled": {
    "ANUMBER": 1.0,
@@ -959,6 +1147,60 @@
   ],
   "with_sale": 0.0,
   "with_size": 0.0
+ },
+ "caroline-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.35,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 10171,
+  "pay_year": 2026,
+  "rows": 10180,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    10180
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.352,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
+ "carroll-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.47,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 53123,
+  "pay_year": 2026,
+  "rows": 53123,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    53123
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.474,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
  },
  "carroll-oh": {
   "carried_into": 2026,
@@ -1120,6 +1362,60 @@
   ],
   "with_sale": 0.0,
   "with_size": 0.0
+ },
+ "cecil-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.46,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 31646,
+  "pay_year": 2026,
+  "rows": 31654,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    31654
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.46,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
+ "charles-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.55,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 53528,
+  "pay_year": 2026,
+  "rows": 53531,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    53531
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.553,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "charlotte-fl": {
   "filled": {
@@ -1333,6 +1629,33 @@
   "value_year": 2026,
   "with_sale": 0.092,
   "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "clackamas-or": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.44,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 105890,
+  "pay_year": 2026,
+  "rows": 105890,
+  "source": "Clackamas County Assessment and Taxation, via Metro's RLIS tax lot data",
+  "useclass_top": [
+   [
+    "Residential",
+    105890
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.437,
+  "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
  "clark-oh": {
@@ -1842,18 +2165,18 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 379631,
+  "homes": 379632,
   "pay_year": 2027,
-  "rows": 382322,
+  "rows": 382324,
   "source": "Cuyahoga County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    352463
+    352464
    ],
    [
     "Res condo",
-    29859
+    29860
    ]
   ],
   "value_year": 2026,
@@ -1945,6 +2268,32 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "dane-wi": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 61690,
+  "pay_year": 2026,
+  "rows": 61705,
+  "source": "City of Madison Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    61705
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "darke-oh": {
@@ -2141,6 +2490,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "dorchester-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.36,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 12680,
+  "pay_year": 2026,
+  "rows": 12743,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    12743
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.365,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
  "douglas": {
   "filled": {
    "ANUMBER": 0.66,
@@ -2222,19 +2598,19 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
-   "SALE_VALUE": 0.42,
+   "SALE_VALUE": 0.43,
    "ST_NAME": 1.0,
    "ZIP": 1.0
   },
-  "homes": 97198,
-  "rows": 97200,
+  "homes": 94795,
+  "rows": 94796,
   "useclass_top": [
    [
     "Residential",
-    97200
+    94796
    ]
   ],
-  "with_sale": 0.422,
+  "with_sale": 0.434,
   "with_size": 0.0
  },
  "duval-fl": {
@@ -2705,14 +3081,14 @@
    "YEAR_BUILT": 0.99,
    "ZIP": 0.99
   },
-  "homes": 345764,
+  "homes": 345780,
   "pay_year": 2027,
-  "rows": 346517,
+  "rows": 346533,
   "source": "Franklin County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    299733
+    299749
    ],
    [
     "Res condo",
@@ -2723,6 +3099,33 @@
   "with_sale": 0.722,
   "with_size": 0.987,
   "year_basis": "The Auditor's nightly parcel file has no year column. It is the current roll, posted after the tax year 2026 values were set."
+ },
+ "frederick-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.56,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.97
+  },
+  "homes": 83328,
+  "pay_year": 2026,
+  "rows": 83330,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    83330
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.556,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "fulton-oh": {
   "filled": {
@@ -2807,6 +3210,33 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 0.889,
+  "year_basis": "Stated in the county's file."
+ },
+ "garrett-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.3,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 15151,
+  "pay_year": 2026,
+  "rows": 15225,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    15225
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.298,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "gilchrist-fl": {
@@ -3258,6 +3688,33 @@
   "with_sale": 0.453,
   "with_size": 0.997
  },
+ "harford-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.52,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 81092,
+  "pay_year": 2026,
+  "rows": 81097,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    81097
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.517,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
  "harris-tx": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3622,6 +4079,33 @@
   ],
   "with_sale": 0.0,
   "with_size": 0.0
+ },
+ "howard-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.55,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 95923,
+  "pay_year": 2026,
+  "rows": 95939,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    95939
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.554,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "indian-river-fl": {
   "filled": {
@@ -4018,6 +4502,33 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "kent-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.4,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 7860,
+  "pay_year": 2026,
+  "rows": 7862,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    7862
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.402,
+  "with_size": 0.992,
+  "year_basis": "Stated in the county's file."
+ },
  "king-wa": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4043,6 +4554,32 @@
   ],
   "value_year": 2026,
   "with_sale": 0.476,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "kings-ny": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 187944,
+  "pay_year": 2027,
+  "rows": 187944,
+  "source": "New York City Department of Finance, with City Planning's PLUTO file",
+  "useclass_top": [
+   [
+    "Residential",
+    187944
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -4327,6 +4864,32 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "lancaster-ne": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.97
+  },
+  "homes": 96888,
+  "pay_year": 2027,
+  "rows": 96888,
+  "source": "Lancaster County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    96888
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "larimer-co": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4515,14 +5078,14 @@
    "YEAR_BUILT": 0.96,
    "ZIP": 0.01
   },
-  "homes": 15042,
+  "homes": 15041,
   "pay_year": 2026,
-  "rows": 15061,
+  "rows": 15060,
   "source": "Logan County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    14333
+    14332
    ],
    [
     "Res condo",
@@ -4567,6 +5130,7 @@
   "year_basis": "Stated in the county's file."
  },
  "lucas-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -4579,6 +5143,7 @@
    "ZIP": 1.0
   },
   "homes": 137005,
+  "pay_year": 2025,
   "rows": 139917,
   "source": "Lucas County Auditor",
   "useclass_top": [
@@ -4591,8 +5156,10 @@
     6390
    ]
   ],
+  "value_year": 2024,
   "with_sale": 0.617,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "The Auditor's database has no year column. Lucas County last reset home values in its 2024 reappraisal, and the state schedules no county-wide change there for 2026."
  },
  "lyon": {
   "filled": {
@@ -4696,6 +5263,33 @@
   ],
   "value_year": 2026,
   "with_sale": 0.103,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "maricopa-az": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.42,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 1217937,
+  "pay_year": 2027,
+  "rows": 1217942,
+  "source": "Maricopa County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    1217942
+   ]
+  ],
+  "value_year": 2027,
+  "with_sale": 0.418,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -4870,13 +5464,13 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 61983,
-  "rows": 61987,
+  "homes": 61982,
+  "rows": 61986,
   "source": "Medina County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    59180
+    59179
    ],
    [
     "Res condo",
@@ -5086,6 +5680,33 @@
   "with_size": 0.989,
   "year_basis": "Stated in the county's file."
  },
+ "montgomery-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.51,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 297453,
+  "pay_year": 2026,
+  "rows": 297662,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    297662
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.509,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "montgomery-va": {
   "filled": {
    "ANUMBER": 1.0,
@@ -5237,6 +5858,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "multnomah-or": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.42,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 190031,
+  "pay_year": 2026,
+  "rows": 190033,
+  "source": "Multnomah County Assessment and Taxation, via Metro's RLIS tax lot data",
+  "useclass_top": [
+   [
+    "Residential",
+    190033
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.423,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "murray": {
   "filled": {
    "ANUMBER": 0.51,
@@ -5345,6 +5993,32 @@
   ],
   "value_year": 2026,
   "with_sale": 0.09,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "new-york-ny": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 5562,
+  "pay_year": 2027,
+  "rows": 5562,
+  "source": "New York City Department of Finance, with City Planning's PLUTO file",
+  "useclass_top": [
+   [
+    "Residential",
+    5562
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
@@ -5810,6 +6484,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "philadelphia-pa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.4,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 461689,
+  "pay_year": 2027,
+  "rows": 461984,
+  "source": "Philadelphia Office of Property Assessment",
+  "useclass_top": [
+   [
+    "Residential",
+    461984
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.398,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
  "pierce-wa": {
   "filled": {
    "ANUMBER": 1.0,
@@ -5834,6 +6535,33 @@
   ],
   "value_year": 2026,
   "with_sale": 0.507,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "pima-az": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.05,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 316824,
+  "pay_year": 2027,
+  "rows": 316847,
+  "source": "Pima County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    316847
+   ]
+  ],
+  "value_year": 2027,
+  "with_sale": 0.045,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -6066,6 +6794,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "prince-georges-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.42,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 248040,
+  "pay_year": 2026,
+  "rows": 248089,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    248089
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.415,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "putnam-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -6095,6 +6850,59 @@
   "value_year": 2026,
   "with_sale": 0.065,
   "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "queen-annes-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.48,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 18834,
+  "pay_year": 2026,
+  "rows": 18953,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    18953
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.481,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "queens-ny": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 270137,
+  "pay_year": 2027,
+  "rows": 270137,
+  "source": "New York City Department of Finance, with City Planning's PLUTO file",
+  "useclass_top": [
+   [
+    "Residential",
+    270137
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "ramsey": {
@@ -6293,6 +7101,58 @@
   ],
   "with_sale": 0.839,
   "with_size": 1.0
+ },
+ "richmond-ny": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 107498,
+  "pay_year": 2027,
+  "rows": 107498,
+  "source": "New York City Department of Finance, with City Planning's PLUTO file",
+  "useclass_top": [
+   [
+    "Residential",
+    107498
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "salt-lake-ut": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 321448,
+  "pay_year": 2026,
+  "rows": 321450,
+  "source": "Salt Lake County Assessor, via the Utah Geospatial Resource Center's parcel data",
+  "useclass_top": [
+   [
+    "Residential",
+    321450
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "santa-rosa-fl": {
   "filled": {
@@ -6606,6 +7466,33 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "somerset-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.27,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 7726,
+  "pay_year": 2026,
+  "rows": 7733,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    7733
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.27,
+  "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
  "st.-johns-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -6719,6 +7606,33 @@
   ],
   "value_year": 2026,
   "with_sale": 0.092,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "st.-marys-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.46,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 34160,
+  "pay_year": 2026,
+  "rows": 34166,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    34166
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.465,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -6986,6 +7900,33 @@
   "value_year": 2026,
   "with_sale": 0.056,
   "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
+ "talbot-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.47,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 15071,
+  "pay_year": 2026,
+  "rows": 15071,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    15071
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.474,
+  "with_size": 0.995,
   "year_basis": "Stated in the county's file."
  },
  "tarrant-tx": {
@@ -7530,6 +8471,33 @@
   "with_size": 0.97,
   "year_basis": "Stated in the county's file."
  },
+ "washington-city-dc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.4,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 92202,
+  "pay_year": 2027,
+  "rows": 92206,
+  "source": "DC Office of Tax and Revenue, via DC GIS",
+  "useclass_top": [
+   [
+    "Residential",
+    92206
+   ]
+  ],
+  "value_year": 2027,
+  "with_sale": 0.4,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
  "washington-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -7554,6 +8522,113 @@
   ],
   "value_year": 2026,
   "with_sale": 0.083,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "washington-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.4,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 43342,
+  "pay_year": 2026,
+  "rows": 43345,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    43345
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.402,
+  "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
+ "washington-or": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.61,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 147267,
+  "pay_year": 2026,
+  "rows": 147269,
+  "source": "Washington County Assessment and Taxation, via Metro's RLIS tax lot data",
+  "useclass_top": [
+   [
+    "Residential",
+    147269
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.611,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "washoe-nv": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.99
+  },
+  "homes": 123533,
+  "pay_year": 2027,
+  "rows": 123555,
+  "source": "Washoe County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    123555
+   ]
+  ],
+  "value_year": 2027,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "wayne-mi": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.23,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 187882,
+  "pay_year": 2026,
+  "rows": 194114,
+  "source": "City of Detroit Office of the Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    194114
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.231,
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
@@ -7636,6 +8711,33 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 0.997,
+  "year_basis": "Stated in the county's file."
+ },
+ "wicomico-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.44,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 31792,
+  "pay_year": 2026,
+  "rows": 31847,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    31847
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.442,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "wilkin": {
@@ -7838,6 +8940,33 @@
   ],
   "with_sale": 0.666,
   "with_size": 0.989
+ },
+ "worcester-md": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.45,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 50927,
+  "pay_year": 2026,
+  "rows": 50937,
+  "source": "Maryland State Department of Assessments and Taxation",
+  "useclass_top": [
+   [
+    "Residential",
+    50937
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.445,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "wright": {
   "filled": {

@@ -285,7 +285,13 @@ def to_parquet(src: Path, dest: Path, kind: str) -> dict | None:
     reader = {"json": "read_json('{p}', format='newline_delimited', sample_size=-1, union_by_name=true{x})",
               "csv": "read_csv('{p}', sample_size=-1, ignore_errors=true{x})"}[kind]
     p = str(src).replace("'", "''")
-    for extra in ("", ", all_varchar=true") if kind == "csv" else ("", ", maximum_depth=1"):
+    tilde = ""
+    if kind == "csv":   # some assessors (San Bernardino CA) ship tilde-separated text, which DuckDB doesn't sniff
+        with open(src, "rb") as fh:
+            first = fh.readline(65536)
+        if first.count(b"~") > max(first.count(b","), first.count(b"\t"), first.count(b"|")):
+            tilde = ", delim='~', quote=''"
+    for extra in (tilde, tilde + ", all_varchar=true") if kind == "csv" else ("", ", maximum_depth=1"):
         try:
             con = duckdb.connect()
             con.execute("SET memory_limit='5GB'; SET threads=1")   # one thread: same input gives the same bytes
@@ -318,7 +324,7 @@ def zip_tables(path: Path, work: Path) -> list[tuple[str, Path]]:
                     with z.open(info) as s, open(target, "wb") as d:
                         shutil.copyfileobj(s, d, 1 << 20)
                     head = target.open("rb").read(4096)
-                    if b"\0" not in head and any(c in head for c in (b",", b"\t", b"|")):
+                    if b"\0" not in head and any(c in head for c in (b",", b"\t", b"|", b"~")):
                         out.append((info.filename, target))
                     else:
                         target.unlink(missing_ok=True)
@@ -1053,11 +1059,18 @@ def sales_files(st: str) -> list[str]:
 SOCRATA_ALONE = {(urllib.parse.urlparse(base).netloc, ds) for base, ids in (
     (getattr(fp, "COOK", ""), ["uzyt-m557", "x54s-btds", "3r7i-mrz4", "3723-97qp", "nj4t-kc8j", "wvhk-k5uv"]),
     (getattr(fp, "WCAD", ""), ["ij43-xknu", "4kxj-e8c3"])) if base for ds in ids}
+SOCRATA_ALONE |= {("data.sf.gov", "wv5m-vpq2")}   # San Francisco assessor historical secured rolls (private archive only)
 
 
 # ---- condition, quality, remodel and permit files (county assessor exports) ---------------------------------
-CONDITION_STATES = ("OH",)
-CONDITION_HOSTS = {"franklincountyauditor.com": "Franklin"}
+CONDITION_STATES = ("OH", "CA")
+SB_ARC = "https://arc.sbcounty.gov/wp-content/uploads/sites/70/arcforms/"
+# San Bernardino CA assessor's free files (no fee, login or agreement on arc.sbcounty.gov/property-information):
+# property characteristics (quality class, size, year), annual secured roll, monthly secured roll. Situs addresses
+# are blanked in every row (Gov. Code 7928.205; checked Dec 18 2026), so they join to the parcel layer by number.
+CONDITION_FILES = {"CA": [SB_ARC + "PIMSPropertyCharacteristics_20260617_7928_205.zip",
+                          SB_ARC + "npp.cdrom_.publicuc.sec_.a.zip", SB_ARC + "Secured-Roll.zip"]}
+CONDITION_HOSTS = {"franklincountyauditor.com": "Franklin", "sbcounty.gov": "San Bernardino"}
 FRANKLIN_OUT = "https://apps.franklincountyauditor.com/Outside_User_Files/"
 
 
@@ -1083,7 +1096,7 @@ def franklin_appraisal_urls() -> list[str]:
 
 
 def condition_files(st: str) -> list[str]:
-    out = []
+    out = list(CONDITION_FILES.get(st, []))
     if st == "OH":
         for fn in (franklin_appraisal_urls,):
             try:

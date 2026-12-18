@@ -484,7 +484,59 @@ except OSError:
     FRANKLIN_OH_RATES = {}
 
 
-def franklin_oh_rows(records, to_lonlat) -> list[dict]:
+FRANKLIN_OUT = "https://apps.franklincountyauditor.com/Outside_User_Files/"
+
+
+def franklin_pin(value) -> str:
+    """'010-000001-00', '010-000001' or '01000000100' -> '01000000100' (the parcel file and the appraisal export differ)."""
+    d = re.sub(r"\D", "", str(value or ""))
+    return d + "00" if len(d) == 9 else d
+
+
+def franklin_quality() -> dict[str, dict]:
+    """Condition, grade and remodel / effective year from the auditor's newest monthly appraisal export
+    (Dwelling.txt in a tab-delimited zip), keyed by the parcel number's digits. Empty if the export can't be read."""
+    import csv
+    import io
+    try:
+        def links(url):
+            html = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read().decode("utf8", "replace")
+            return [urllib.parse.urljoin(url, h) for h in re.findall(r'href="([^"]+)"', html, re.I)]
+        url = None
+        for year in (date.today().year, date.today().year - 1):
+            try:
+                folders = sorted(u for u in links(f"{FRANKLIN_OUT}{year}/") if "Appraisal" in urllib.parse.unquote(u))
+            except OSError:
+                continue
+            for folder in reversed(folders):
+                url = next((u for u in links(folder) if u.lower().endswith("tab-delimited.zip")), None)
+                if url:
+                    break
+            if url:
+                break
+        if not url:
+            print("  Franklin appraisal export: not found")
+            return {}
+        z = open_zip(url)
+        member = next(n for n in z.namelist() if n.lower().rsplit("/", 1)[-1] in ("dwelling.txt", "dwelling.csv"))
+        with z.open(member) as f:
+            reader = csv.DictReader(io.TextIOWrapper(f, encoding="latin-1", newline=""), delimiter="\t")
+            cols = reader.fieldnames or []
+            print(f"  Franklin appraisal export {member} columns: {cols[:80]}")
+            pin = next(c for c in cols if re.search(r"par", c, re.I))
+            find = {c.upper(): c for c in cols}
+            rows = [{"pin": franklin_pin(r.get(pin)), **{k: r.get(find[k]) for k in
+                     ("COND", "CDU", "GRADE", "YRBLT", "YRREMOD", "EFFYR") if k in find}} for r in reader]
+        print(f"  Franklin appraisal export pins {[r['pin'] for r in rows[:3]]}")
+        print(f"  Franklin appraisal export {urllib.parse.unquote(url)}: {len(rows)} dwellings, columns {cols[:60]}")
+        cond = "CDU" if any(r.get("CDU") for r in rows[:2000]) else "COND"
+        return dwelling_quality(rows, "pin", cond=cond, grade="GRADE", built="YRBLT", later=("YRREMOD", "EFFYR"))
+    except Exception as e:  # noqa: BLE001  (the checker still builds without it)
+        print(f"  Franklin appraisal export: FAILED {type(e).__name__}: {e}")
+        return {}
+
+
+def franklin_oh_rows(records, to_lonlat, quality=None) -> list[dict]:
     """Shapefile table rows -> rows in the Minnesota standard's field names that build_data.py reads."""
     out = []
     for r in records:
@@ -507,7 +559,8 @@ def franklin_oh_rows(records, to_lonlat) -> list[dict]:
                     "SALE_DATE": sale.isoformat() if sale and price > 0 else None, "SALE_VALUE": price or None,
                     "HOMESTEAD": "Y" if str(r.get("HOMSTD") or "").upper() == "Y" else "N",
                     "LON": lon, "LAT": lat, "EMV_LAND": int(r.get("LNDVALUEBA") or 0),
-                    "ACRES": 0 if kind == "condo" else round(float(r.get("ACRES") or 0), 4)})
+                    "ACRES": 0 if kind == "condo" else round(float(r.get("ACRES") or 0), 4),
+                    **(quality or {}).get(franklin_pin(pid), {})})
     return out
 
 
@@ -537,7 +590,10 @@ def fetch_franklin_oh(out: Path) -> int:
             lon, lat = proj.transform(float(x), float(y))
             return round(lon, 5), round(lat, 5)
 
-        rows = franklin_oh_rows((rec.as_dict() for rec in reader.iterRecords(fields=want)), to_lonlat)
+        quality = franklin_quality()
+        rows = franklin_oh_rows((rec.as_dict() for rec in reader.iterRecords(fields=want)), to_lonlat, quality)
+        print(f"  Franklin homes with a condition: {sum(1 for r in rows if r.get('COND_SCALE'))} of {len(rows)}; "
+              f"parcel pins {[franklin_pin(r['COUNTY_PIN']) for r in rows[:3]]}")
     with out.open("w") as fh:
         for row in rows:
             fh.write(json.dumps(row) + "\n")
@@ -803,11 +859,14 @@ def union_rows(rows):
             city = top
         if not city:
             continue
-        yield oh_row("Union", r.get("ParcelNo"), r.get("Address"), city, r["_zip"],
+        row = oh_row("Union", r.get("ParcelNo"), r.get("Address"), city, r["_zip"],
                      r.get("PARCELCLASS"), r.get("appraisedTotalValue"), r.get("LivingArea"), r.get("yearBuilt"),
                      tax=float(r.get("netTax1H") or 0) + float(r.get("netTax2H") or 0), sale_ms=r.get("saleDate"),
                      price=r.get("salePrice") if r.get("isValidSale") else 0, pt=r.get("_pt"),
                      land=r.get("appraisedLandValue"), acres=r.get("Acreage"))
+        if row:  # Union gives a remodel year but no condition or grade
+            row["EFF_YEAR"] = eff_year(r.get("yearBuilt"), r.get("yearRemodeled"))
+        yield row
 
 
 def fairfield_rows(rows):
@@ -899,7 +958,8 @@ OHIO_LAYERS = {
                      "SALETYPE", "PRICE", "SALESDATE", "CARD_"], "SQ_FT > 0 AND APRBLDG > 0", True)]),
     "Union OH": (union_rows, [("https://www7.co.union.oh.us/unioncountyohio/rest/services/ParcelAllSaleinfoBuildingInfo/MapServer/1",
                  ["ParcelNo", "Address", "city", "ZipCode", "PARCELCLASS", "appraisedTotalValue", "LivingArea", "yearBuilt",
-                  "netTax1H", "netTax2H", "saleDate", "salePrice", "isValidSale", "appraisedLandValue", "Acreage"],
+                  "netTax1H", "netTax2H", "saleDate", "salePrice", "isValidSale", "appraisedLandValue", "Acreage",
+                  "yearRemodeled"],
                  "LivingArea > 0", True)]),
     "Delaware OH": (delaware_rows, [("https://services2.arcgis.com/ziXVKVy3BiopMCCU/arcgis/rest/services/ParcelsProposedValue/FeatureServer/0",
                     ["PARCEL_NO", "FullAddress", "ClassCode", "CurrentValue", "ProposedValue", "FinishedLivingArea"],
@@ -1067,7 +1127,10 @@ def summit_value_year(v: dict) -> int:
 def summit_rows(parcels, dwellings, values, sales, points):
     """Summit's parcel file has more values than headings after the notes columns, so ZIP and city are read
     from where they actually sit (under the USER2 and UDATE1 headings)."""
+    dwellings = list(dwellings)
     bldg = one_building(dwellings, "PARCEL", "SFLA", "YRBLT")
+    # CDU = condition and desirability ('AV', 'GD'); the GRADE column is blank for nearly every home, so it is not used.
+    quality = dwelling_quality(dwellings, "PARCEL", cond="CDU", built="YRBLT")
     worth: dict[str, tuple[tuple[int, int], int]] = {}
     for v in values:
         rank = (dollars(v.get("TAXYR")), dollars(v.get("SEQ")))
@@ -1090,6 +1153,7 @@ def summit_rows(parcels, dwellings, values, sales, points):
         if row:
             row["EMV_LAND"] = w[3]
             row["ACRES"] = 0 if row["DWELL_TYPE"] == "condo" else acres_num(p.get("ACRES"))
+            row.update(quality.get(str(p["PARCEL"]).strip(), {}))
         yield row
 
 
@@ -1099,7 +1163,7 @@ def fetch_summit_oh(out: Path) -> int:
     rows = summit_rows(
         zip_csv(open_zip(SUMMIT_OH + "SC705_PARDAT_7.zip"), "SC705_PARDAT.CSV",
                 ["PARCEL", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "LUC", "USER2", "UDATE1", "ACRES"]),
-        zip_csv(open_zip(SUMMIT_OH + "SC710_DWELL_8.zip"), "SC710_DWELL.CSV", ["PARCEL", "SFLA", "YRBLT"]),
+        zip_csv(open_zip(SUMMIT_OH + "SC710_DWELL_8.zip"), "SC710_DWELL.CSV", ["PARCEL", "SFLA", "YRBLT", "CDU"]),
         zip_csv(open_zip(SUMMIT_OH + "SC704_APRVAL_7.zip"), "SC704_APRVAL.CSV", ["PARCEL", "TAXYR", "SEQ", "APRLAND", "APRBLDG", "COSTDATE"]),
         zip_csv(open_zip(SUMMIT_OH + "SC706_SALES_8.zip"), "SC706_SALES.CSV", ["PARCEL", "SALEDATE", "PRICE"]), points)
     return write_rows(out, rows)
@@ -1121,7 +1185,10 @@ def stark_address(text) -> tuple[str, str, str, str]:
 
 
 def stark_rows(base, buildings, transfers, points):
+    buildings = list(buildings)
     bldg = one_building(buildings, "PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT")
+    quality = dwelling_quality(buildings, "PARCEL_ID", cond="CONDITION", grade="QUAL_GRADE", built="ACT_YR_BUILT",
+                               later=("EFF_YR_BUILT",))
     sold = latest_sale(transfers, "PARCEL_ID", "TRANSFER_DATE", "STATED_VALUE")
     for p in base:
         b = bldg.get(p["PARCEL_ID"])
@@ -1133,6 +1200,7 @@ def stark_rows(base, buildings, transfers, points):
         if row:
             row["EMV_LAND"] = dollars(p.get("APPR_LAND_VAL"))
             row["ACRES"] = 0 if row["DWELL_TYPE"] == "condo" else acres_num(p.get("TOTAL_ACRES"))
+            row.update(quality.get(str(p["PARCEL_ID"]).strip(), {}))
             # The file gives each parcel's effective rate in mills. Tax = 35% of value x rate, less the state's
             # non-business credit (about 8% for most homes).
             try:
@@ -1149,7 +1217,8 @@ def fetch_stark_oh(out: Path) -> int:
     rows = stark_rows(
         zip_csv(z, "SC_EXP_BASE.csv", ["PARCEL_ID", "ROLL_TYPE", "TAX_YEAR", "SITUS_ADDRESS", "USE_CODE", "APPR_TOTAL_VAL",
                                        "EFFECTIVE_RATE", "APPR_LAND_VAL", "TOTAL_ACRES"]),
-        zip_csv(z, "SC_EXP_BLDG_RES.csv", ["PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT"]),
+        zip_csv(z, "SC_EXP_BLDG_RES.csv", ["PARCEL_ID", "LIVING_AREA_SQ_FT", "ACT_YR_BUILT", "CONDITION",
+                                           "QUAL_GRADE", "EFF_YR_BUILT"]),
         zip_csv(z, "SC_EXP_TRANSFERS.csv", ["PARCEL_ID", "TRANSFER_DATE", "STATED_VALUE"]), points)
     return write_rows(out, rows)
 
@@ -1245,6 +1314,67 @@ def district_place(county: str, text) -> str:
 POINT_SKIP = {"Shelby": 2}
 
 
+# ---- Condition, build quality, effective year (Will, December 17, 2026: match similar homes on these too).
+# Every county writes them its own way, so each is turned into one scale before it reaches the site.
+COND_WORDS = {"EXCELLENT": 7, "EX": 7, "VERY GOOD": 6, "VG": 6, "GOOD": 5, "GD": 5, "G": 5, "AVERAGE": 4, "AV": 4, "A": 4,
+              "NORMAL": 4, "FAIR": 3, "FR": 3, "F": 3, "POOR": 2, "PR": 2, "P": 2, "P-": 2, "VERY POOR": 1, "VP": 1,
+              "UNSOUND": 1, "UN": 1, "V-": 1}
+
+
+def cond_num(value) -> int:
+    """'GOOD', 'GD', 'A  AV' (Governmax: code and label) -> 1 (very poor) .. 7 (excellent); 0 when unknown."""
+    text = " ".join(str(value or "").upper().replace(".", " ").split()).split(" - ")[0].strip()  # 'A - AVERAGE' (Franklin)
+    if text in ("V", "Q", "E", "U") and " - " in str(value):  # Franklin's letters: V very good, Q very poor, E excellent, U unsound
+        return {"V": 6, "Q": 1, "E": 7, "U": 1}[text]
+    m = re.fullmatch(r"([A-Z]{1,2})-[A-Z][A-Z ]+", text)  # 'AV-AVERAGE', 'VP-VERY POOR' (code and label)
+    if m:
+        text = m.group(1)
+    m = re.fullmatch(r"\d+-([A-Z][A-Z ]+)", text)  # '3-AVERAGE' (Lorain: number and label)
+    if m:
+        text = m.group(1)
+    if text in COND_WORDS:
+        return COND_WORDS[text]
+    last = text.split(" ")[-1] if text else ""
+    return COND_WORDS.get(last, 0) if len(text.split(" ")) == 2 else 0
+
+
+GRADE_LETTERS = {"E": 3, "D": 6, "C": 9, "B": 12, "A": 15, "AA": 18, "X": 18, "S": 18}
+
+
+def grade_num(value) -> int:
+    """'C', 'C+', 'B-', 'C+1' (Governmax adds a step number) -> 3 points per letter, +1 / -1 for plus / minus."""
+    pct = re.fullmatch(r"\s*(\d{2,3})\s*%\s*", str(value or ""))
+    if pct:  # Carroll gives the grade as its cost factor: 100% = C, 110% = C+, 90% = C-, 80% = D, 50% = E
+        p = int(pct.group(1))
+        return max(1, min(21, round(8 + (p - 90) / 10 if p >= 90 else 6 + (p - 80) / 5 if p >= 80 else 6 - (80 - p) / 10)))
+    m = re.fullmatch(r"\s*(AA|[A-EXS])\s*([+-])?[\d.]*\s*", str(value or "").upper().split(" - ")[0])  # 'C+1 - AVERAGE +'
+
+    if not m:
+        return 0
+    return GRADE_LETTERS[m.group(1)] + (1 if m.group(2) == "+" else -1 if m.group(2) == "-" else 0)
+
+
+def eff_year(built, *later) -> int:
+    """The later of the year built and any remodel / effective year the county gives (ignoring blanks and nonsense)."""
+    years = [int(float(y)) for y in (built, *later) if re.fullmatch(r"\s*\d{4}(\.0*)?\s*", str(y or ""))]
+    years = [y for y in years if 1800 < y <= date.today().year + 1]
+    return max(years) if years else 0
+
+
+def dwelling_quality(rows, pin: str, cond=None, grade=None, built=None, later=()) -> dict[str, dict]:
+    """Parcel -> {COND_SCALE, GRADE_SCALE, EFF_YEAR} from a county's dwelling table (first dwelling per parcel;
+    parcels with two houses are left out of the checker anyway). Columns the county does not have are passed as None."""
+    out: dict[str, dict] = {}
+    for r in rows:
+        key = str(r.get(pin) or "").strip()
+        if not key or key in out:
+            continue
+        out[key] = {"COND_SCALE": cond_num(r.get(cond)) if cond else 0,
+                    "GRADE_SCALE": grade_num(r.get(grade)) if grade else 0,
+                    "EFF_YEAR": eff_year(r.get(built), *(r.get(c) for c in later)) if built else 0}
+    return out
+
+
 def acres_num(value) -> float:
     try:
         return round(float(str(value or 0).replace(",", "")), 4)
@@ -1252,12 +1382,18 @@ def acres_num(value) -> float:
         return 0
 
 
+# Condition, grade and remodel / effective year columns of the shared system's dwelling table.
+SHARED_QUALITY = ["Condition", "Grade", "Year Remodeled", "Year Effective"]
+
+
 def shared_rows(county: str, parcels, dwellings, points, locations=(), places=None):
     """locations (the full export's address table) fills in homes whose short-file address has no city;
     places (parcel -> township or village, from the taxing district) names the place where neither file does."""
     places = places or {}
-    bldg = one_building(({k: str(v if v is not None else "") for k, v in d.items()} for d in dwellings),
-                        "Parcel Number U", "Living Area", "Year Built")
+    dwellings = [{k: str(v if v is not None else "") for k, v in d.items()} for d in dwellings]
+    bldg = one_building(dwellings, "Parcel Number U", "Living Area", "Year Built")
+    quality = dwelling_quality(dwellings, "Parcel Number U", cond="Condition", grade="Grade", built="Year Built",
+                               later=("Year Remodeled", "Year Effective"))
     where = {}
     for a in locations:
         num = str(a.get("Number") or "").strip()
@@ -1293,6 +1429,7 @@ def shared_rows(county: str, parcels, dwellings, points, locations=(), places=No
             row["TOTAL_TAX"] = float(p.get("Current Tax") or 0)
             row["EMV_LAND"] = dollars(p.get("Appraised Land 100"))  # 0 where the county's sheet has no such column
             row["ACRES"] = acres_num(p.get("Acres"))
+            row.update(quality.get(pin, {}))
             yield row
     print(f"  {county}: {seen}")
 
@@ -1303,7 +1440,7 @@ def fetch_shared_oh(name: str):
         points = ohio_points(county)
         print(f"  {county} map points: {len(points)}; sample keys {list(points)[:3]}")
         full = open_zip(f"https://{host}/api/Document/PublicRecordsExcel.zip")
-        dwellings = list(zip_xlsx(full, "Parcel Dwelling.xlsx", ["Parcel Number U", "Living Area", "Year Built"]))
+        dwellings = list(zip_xlsx(full, "Parcel Dwelling.xlsx", ["Parcel Number U", "Living Area", "Year Built"] + SHARED_QUALITY))
         locations = list(zip_xlsx(full, "Parcel Location.xlsx", ["Parcel Number U", "Principal", "Number", "PreDirection",
                                                                   "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         parcels = zip_xlsx(open_zip(f"https://{host}/api/Document/GISExtract.zip"), "Parcel GIS.xlsx",
@@ -1337,8 +1474,10 @@ def database_tables(url: str):
             path = z.extract(member, d)
         packed.unlink()
         con = sqlite3.connect(path)
-        dwellings = [{"Parcel Number U": a, "Living Area": b, "Year Built": c} for a, b, c in
-                     con.execute("select Parcel_Number_U, Living_Area, Year_Built from Parcel_Dwelling")]
+        have = {r[1] for r in con.execute("pragma table_info(Parcel_Dwelling)")}
+        want = ["Parcel Number U", "Living Area", "Year Built"] + [c for c in SHARED_QUALITY if c.replace(" ", "_") in have]
+        dwellings = [dict(zip(want, row)) for row in
+                     con.execute(f"select {', '.join(c.replace(' ', '_') for c in want)} from Parcel_Dwelling")]
         names = ["Parcel Number U", "Principal", "Number", "PreDirection", "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]
         locations = [dict(zip(names, row)) for row in con.execute(
             "select Parcel_Number_U, Principal, Number, PreDirection, Street, StreetSuffix, PostDirection, City, ZipCode from Parcel_Location")]
@@ -1444,7 +1583,7 @@ def fetch_xml_oh(name: str):
 
         def table(member, want):
             return zip_xml(full, member + ".xml", want) if as_xml else zip_xlsx(full, member + ".xlsx", want)
-        dwellings = latest_year(table("Parcel Dwelling", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"]))
+        dwellings = latest_year(table("Parcel Dwelling", ["Parcel Number U", "Tax Year", "Living Area", "Year Built"] + SHARED_QUALITY))
         locations = latest_year(table("Parcel Location", ["Parcel Number U", "Tax Year", "Principal", "Number", "PreDirection",
                                                           "Street", "StreetSuffix", "PostDirection", "City", "ZipCode"]))
         # Only the parcel number, year and taxing district are read from the parcel table; its owner columns never are.
@@ -1487,7 +1626,7 @@ GOVERNMAX = {
 GOVERNMAX_PARCEL = ["mpropertyNumber", "mlocStrDir", "mlocStrNo", "mlocStrName", "mlocStrSuffix", "mlocStrSuffixDir", "mlocCity",
                     "mlocZipCode", "mClassificationId", "MKT_Tot_Total", "SaleDate", "ValidSale", "SaleAmount", "AnnualTax",
                     "mtaxsetCode", "Par_Deleted"]
-GOVERNMAX_DWELLING = ["PropertyNumber", "CardNumber", "FinishedLivingArea", "YearBuilt"]
+GOVERNMAX_DWELLING = ["PropertyNumber", "CardNumber", "FinishedLivingArea", "YearBuilt", "Condition", "Grade", "YearRemodeled"]
 
 
 def sheet_date(value) -> str | None:
@@ -1512,6 +1651,9 @@ def governmax_rows(county, parcels, dwellings, points, places=None):
     places = places or {}
     bldg = one_building(({"pin": whole(d.get("PropertyNumber")), "size": whole(d.get("FinishedLivingArea")),
                           "year": whole(d.get("YearBuilt"))} for d in dwellings), "pin", "size", "year")
+    quality = dwelling_quality(({"pin": whole(d.get("PropertyNumber")), "cond": d.get("Condition"), "grade": d.get("Grade"),
+                                 "year": whole(d.get("YearBuilt")), "remod": whole(d.get("YearRemodeled"))} for d in dwellings),
+                               "pin", cond="cond", grade="grade", built="year", later=("remod",))
     seen = {"parcels": 0, "with a dwelling": 0, "with a place": 0, "kept": 0}
     for p in parcels:
         pin = whole(p.get("mpropertyNumber"))
@@ -1539,6 +1681,7 @@ def governmax_rows(county, parcels, dwellings, points, places=None):
                 row["TOTAL_TAX"] = float(p.get("AnnualTax") or 0)
             except ValueError:
                 pass
+            row.update(quality.get(pin, {}))
             yield row
     print(f"  {county}: {seen}")
 
@@ -1872,7 +2015,10 @@ def fixed_rows(lines, columns: dict[str, tuple[int, int]], want: list[str]):
 
 
 def richland_rows(parcels, dwellings, values, sales, points, county="Richland", find=None):
+    dwellings = list(dwellings)
     bldg = one_building(dwellings, "PARID", "SFLA", "YRBLT")
+    # CDU = condition and desirability; the one-letter COND column is ambiguous (A = average), so it is not read.
+    quality = dwelling_quality(dwellings, "PARID", cond="CDU", grade="GRADE", built="YRBLT", later=("YRREMOD", "EFFYR"))
     worth: dict[str, tuple[int, int]] = {}
     for v in values:
         year = dollars(v.get("TAXYR"))
@@ -1897,6 +2043,7 @@ def richland_rows(parcels, dwellings, values, sales, points, county="Richland", 
                            worth.get(pin, (0, 0))[1], b[0], b[1], sold.get(pin), points.get(pin_key(pin)))
         if row:
             seen["kept"] += 1
+            row.update(quality.get(pin, {}))
             yield row
     print(f"  {county}: {seen}")
 
@@ -1934,7 +2081,7 @@ CLT_ZIPS = {
 
 CLT_WANT = {
     "PARDAT": ["PARID", "ADRNO", "ADRDIR", "ADRSTR", "ADRSUF", "ADRSUF2", "CITYNAME", "ZIP1", "LUC", "TAXYR"],
-    "DWELL": ["PARID", "SFLA", "YRBLT", "TAXYR"],
+    "DWELL": ["PARID", "SFLA", "YRBLT", "TAXYR", "CDU", "GRADE", "YRREMOD", "EFFYR"],
     "APRVAL": ["PARID", "TAXYR", "APRTOT"],
     "SALES": ["PARID", "SALEDT", "PRICE"],
 }
@@ -4799,6 +4946,764 @@ def fetch_broomfield_co(out: Path) -> int:
 
 
 STANDALONE["Broomfield CO"] = fetch_broomfield_co
+
+
+# Philadelphia: the Office of Property Assessment's public property file (opendata-downloads.s3.amazonaws.com, the
+# city's open data download): market value for tax year 2027 (set 2026), land and building pieces, livable area, lot
+# area, year built, quality grade, last sale. The file's point (shape, Pennsylvania South state plane feet) is the map
+# point. Owner and mailing columns are never read. No sale qualification code: sales between half and twice the value.
+PHILADELPHIA_PA = "https://opendata-downloads.s3.amazonaws.com/opa_properties_public.csv"
+
+
+def fetch_philadelphia_pa(out: Path) -> int:
+    from collections import Counter
+    from pyproj import Transformer
+    plane = Transformer.from_crs(2272, 4326, always_xy=True)
+    rows, seen, cats = [], set(), Counter()
+    for r in url_csv(PHILADELPHIA_PA, ["parcel_number", "category_code_description", "house_number", "location", "unit",
+                                       "zip_code", "market_value", "taxable_land", "exempt_land", "total_livable_area",
+                                       "total_area", "year_built", "sale_date", "sale_price", "quality_grade", "shape",
+                                       "assessment_date"]):
+        cats[r["category_code_description"]] += 1
+        if r["category_code_description"] != "SINGLE FAMILY":
+            continue
+        pin, value, size = r["parcel_number"], dollars(r["market_value"]), dollars(r["total_livable_area"])
+        m = re.match(r"(\d+)[A-Z]?(?:-\d+)?\s+(\S.*)$", " ".join(r["location"].upper().split()))
+        p = re.search(r"POINT\(([-\d.]+) ([-\d.]+)\)", r["shape"])
+        if pin in seen or not m or not p or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        lon, lat = plane.transform(float(p.group(1)), float(p.group(2)))
+        unit = r["unit"].strip().lstrip("0") or ""
+        kind = "condo" if unit else "single family"
+        sale = (r["sale_date"][:10], dollars(r["sale_price"])) if r["sale_date"][:4].isdigit() else None
+        row = co_row("Philadelphia", pin, m.group(1), m.group(2), unit, "Philadelphia", r["zip_code"], kind, value, size,
+                     dollars(r["year_built"]), sale, (round(lon, 6), round(lat, 6)), 2026,
+                     dollars(r["taxable_land"]) + dollars(r["exempt_land"]),
+                     dollars(r["total_area"]) / 43560 if kind == "single family" else 0)
+        row["GRADE_SCALE"] = grade_num(r["quality_grade"])
+        rows.append(row)
+    print("  Philadelphia categories:", cats.most_common(8))
+    print(f"  Philadelphia PA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Philadelphia PA"] = fetch_philadelphia_pa
+
+
+# Allegheny County (Pittsburgh): the Office of Property Assessments' file published by the Western Pennsylvania
+# Regional Data Center (data.wprdc.org property assessments): fair market value with its land part, finished living
+# area, lot area, year built, grade, condition. Allegheny still bills on its 2012 base-year values, so recent sale
+# prices are left out: set beside 2012 values they would always look higher. Map points from the WPRDC parcel
+# centroid file by parcel id. The change-notice (mailing) columns are never read.
+ALLEGHENY_PA = "https://data.wprdc.org/dataset/2b3df818-601e-4f06-b150-643557229491/resource/9a1c60bd-f9f7-4aba-aeb7-af8c3aaa44e5/download/assessments.csv"
+ALLEGHENY_PA_POINTS = "https://data.wprdc.org/dataset/2536e5e2-253b-4c58-969d-687828bb94c6/resource/3fab7152-3f11-4788-8372-4c33f86ea813/download/parcel_centroids_2025_march.csv"
+ALLEGHENY_PA_PARCELS = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer/0"
+ALLEGHENY_KINDS = {"SINGLE FAMILY": "single family", "TOWNHOUSE": "condo", "ROWHOUSE": "single family",
+                   "CONDOMINIUM": "condo"}
+
+
+def fetch_allegheny_pa(out: Path) -> int:
+    from collections import Counter
+    import csv
+    import io
+    import tempfile
+    tmp = tempfile.TemporaryFile()
+    with urllib.request.urlopen(urllib.request.Request(ALLEGHENY_PA_POINTS, headers=UA), timeout=1800) as r:
+        while chunk := r.read(1 << 20):
+            tmp.write(chunk)
+    tmp.seek(0)
+    rd = csv.DictReader(io.TextIOWrapper(tmp, encoding="utf-8-sig", errors="replace", newline=""))
+    cols = rd.fieldnames or []
+    print("  Allegheny centroid columns:", cols)
+    pick = lambda *names: next((c for c in cols if c.upper() in names), None)
+    kp, kx, ky = pick("PIN", "PARID", "MAPBLOCKLO"), pick("LONGITUDE", "LONG", "X", "LON", "INTPTLON"), pick("LATITUDE", "Y", "LAT", "INTPTLAT")
+    pts = {}
+    for r in rd:
+        try:
+            pts[r[kp].strip()] = (round(float(r[kx]), 6), round(float(r[ky]), 6))
+        except (ValueError, TypeError, KeyError):
+            continue
+    print(f"  Allegheny points: {len(pts)} (keys {kp}, {kx}, {ky})")
+    if len(pts) < 400000:  # centroid file missing or renamed: the county's parcel map instead
+        for r in table_rows(ALLEGHENY_PA_PARCELS, ["PIN"], page=1000, geom=True):
+            if r.get("_pt") and r.get("PIN"):
+                pts.setdefault(str(r["PIN"]).strip(), r["_pt"])
+        print(f"  Allegheny points with the parcel map: {len(pts)}")
+    rows, seen, uses = [], set(), Counter()
+    for r in url_csv(ALLEGHENY_PA, ["PARID", "PROPERTYHOUSENUM", "PROPERTYADDRESS", "PROPERTYCITY", "PROPERTYUNIT",
+                                    "PROPERTYZIP", "CLASS", "USEDESC", "LOTAREA", "FAIRMARKETLAND", "FAIRMARKETTOTAL",
+                                    "YEARBLT", "GRADE", "CONDITIONDESC", "FINISHEDLIVINGAREA", "CARDNUMBER", "TAXYEAR"]):
+        if r["CLASS"] != "R":
+            continue
+        uses[r["USEDESC"]] += 1
+        kind = ALLEGHENY_KINDS.get(r["USEDESC"].strip().upper())
+        pin, value, size = r["PARID"], dollars(r["FAIRMARKETTOTAL"]), dollars(r["FINISHEDLIVINGAREA"])
+        num, street = r["PROPERTYHOUSENUM"].strip(), " ".join(r["PROPERTYADDRESS"].upper().split())
+        pt = pts.get(pin)
+        if not kind or pin in seen or r["CARDNUMBER"] not in ("", "1") or not pt or value <= 0 or size < 300 \
+                or not num.isdigit() or int(num) == 0 or not street:
+            continue
+        seen.add(pin)
+        unit = re.sub(r"^(UNIT|APT|STE|#)\s*", "", r["PROPERTYUNIT"].strip().upper())
+        row = co_row("Allegheny", pin, num, street, unit, " ".join(r["PROPERTYCITY"].split()).title(), r["PROPERTYZIP"],
+                     kind, value, size, dollars(r["YEARBLT"]), None, pt, 2012, dollars(r["FAIRMARKETLAND"]),
+                     dollars(r["LOTAREA"]) / 43560 if kind == "single family" else 0)
+        row["COND_SCALE"], row["GRADE_SCALE"] = cond_num(r["CONDITIONDESC"]), grade_num(r["GRADE"])
+        rows.append(row)
+    print("  Allegheny uses:", uses.most_common(12))
+    print(f"  Allegheny PA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Allegheny")))
+
+
+STANDALONE["Allegheny PA"] = fetch_allegheny_pa
+
+
+# Maricopa County (Phoenix): the Assessor's parcel layer (gis.mcassessor.maricopa.gov Parcels): full cash value for the
+# current tax year (TAX_YR_CUR, 2027 on the notices mailed February 2026), living space, year built, lot size, site
+# address, last sale, and the parcel's own longitude and latitude. Single-family use codes (01xx) only. Owner, mailing
+# and subdivision columns are never requested. No land value split. No sale qualification code: sales between half and
+# twice the value only.
+MARICOPA_AZ = "https://gis.mcassessor.maricopa.gov/arcgis/rest/services/Parcels/MapServer/0"
+
+
+def fetch_maricopa_az(out: Path) -> int:
+    from collections import Counter
+    rows, seen, years = [], set(), Counter()
+    for r in table_rows(MARICOPA_AZ, ["APN", "PHYSICAL_STREET_NUM", "PHYSICAL_STREET_DIR", "PHYSICAL_STREET_NAME",
+                                      "PHYSICAL_STREET_TYPE", "PHYSICAL_STREET_POSTDIR", "PHYSICAL_SUITE", "PHYSICAL_CITY",
+                                      "PHYSICAL_ZIP", "LONGITUDE", "LATITUDE", "SALE_DATE", "SALE_PRICE", "LAND_SIZE",
+                                      "CONST_YEAR", "LIVING_SPACE", "TAX_YR_CUR", "FCV_CUR", "PUC"],
+                        where="PUC LIKE '01%'", page=1000):
+        pin = str(r.get("APN") or "").strip()
+        value, size = dollars(str(r.get("FCV_CUR") or "").replace(",", "").strip()), dollars(r.get("LIVING_SPACE"))
+        num = str(r.get("PHYSICAL_STREET_NUM") or "").strip()
+        street = " ".join(" ".join(str(r.get(k) or "").strip() for k in ("PHYSICAL_STREET_DIR", "PHYSICAL_STREET_NAME",
+                          "PHYSICAL_STREET_TYPE", "PHYSICAL_STREET_POSTDIR")).upper().split())
+        try:
+            pt = (round(float(r["LONGITUDE"]), 6), round(float(r["LATITUDE"]), 6))
+        except (TypeError, ValueError, KeyError):
+            continue
+        if pin in seen or value <= 0 or size < 300 or not num.isdigit() or not street or not pt[0]:
+            continue
+        seen.add(pin)
+        ty = dollars(r.get("TAX_YR_CUR")) or 2027
+        years[ty] += 1
+        d = any_date(r.get("SALE_DATE"))
+        rows.append(co_row("Maricopa", pin, num, street, str(r.get("PHYSICAL_SUITE") or "").strip(),
+                           " ".join(str(r.get("PHYSICAL_CITY") or "").split()).title(), str(r.get("PHYSICAL_ZIP") or ""),
+                           "single family", value, size, dollars(r.get("CONST_YEAR")),
+                           (d, dollars(r.get("SALE_PRICE"))) if d else None, pt, ty, 0, dollars(r.get("LAND_SIZE")) / 43560))
+    print("  Maricopa tax years:", years.most_common(4))
+    print(f"  Maricopa AZ: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Maricopa")))
+
+
+STANDALONE["Maricopa AZ"] = fetch_maricopa_az
+
+
+# Pima County (Tucson): the Assessor's download files (asr.pima.gov/Downloads/Data): Mas27 (residential characteristics
+# for tax year 2027: single-family or condo, living area, year built), Notice27 (the 2027 notice of value: full cash
+# value with its land part, land measure, site address), the 2025 and 2026 sale files (only sales the Assessor marks
+# "Good Sale"; buyer/seller columns never read). Map points, place and ZIP from the county's parcel centroid layer.
+PIMA_AZ = "https://www.asr.pima.gov/Downloads/Data/"
+PIMA_AZ_POINTS = "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/LandRecords/MapServer/0"
+
+
+def fetch_pima_az(out: Path) -> int:
+    from collections import Counter
+    homes, many = {}, set()
+    for r in zip_csv(open_zip(PIMA_AZ + "realprop/2027/noticeval/Mas27.ZIP"), "Mas27.csv",
+                     ["PARCEL", "SFRCONDO", "SQFT", "YEAR"]):
+        pin = r["PARCEL"]
+        if not pin.isalnum() or r["SFRCONDO"] not in ("S", "C"):
+            continue
+        if pin in homes:
+            many.add(pin)
+        homes[pin] = r
+    value = {r["Parcel"]: r for r in zip_csv(open_zip(PIMA_AZ + "realprop/2027/noticeval/Notice27.ZIP"), "Notice27.csv",
+             ["Parcel", "CurrentFcv", "LandFcv", "LandMeas", "LANDUNIT", "StreetNo", "StreetDir", "StreetName"])
+             if r["Parcel"] in homes}
+    sales, why = {}, Counter()
+    for year in (2025, 2026):
+        try:
+            z = open_zip(PIMA_AZ + f"sales/{year}//SALE{year}.ZIP")
+        except Exception as e:  # noqa: BLE001
+            print(f"  Pima sales {year}: {e}")
+            continue
+        for r in zip_csv(z, f"Sale{year}.csv", ["Parcel", "SaleDate", "SalePrice", "ValidationDescription"]):
+            why[r["ValidationDescription"]] += 1
+            d, price = r["SaleDate"], dollars(r["SalePrice"])
+            if r["ValidationDescription"] != "Good Sale" or not re.fullmatch(r"\d{6}", d) or price < 10000:
+                continue
+            when = f"{d[:4]}-{d[4:]}-15"
+            if when > sales.get(r["Parcel"], ("",))[0]:
+                sales[r["Parcel"]] = (when, price)
+    print("  Pima sale reasons:", why.most_common(6))
+    pts = {}
+    for r in table_rows(PIMA_AZ_POINTS, ["PARCEL", "LON", "LAT", "JURIS_OL", "ZIP"]):
+        if r.get("PARCEL") in value and r.get("LON") and r.get("LAT"):
+            pts[r["PARCEL"]] = r
+    rows = []
+    for pin, h in homes.items():
+        v, p = value.get(pin), pts.get(pin)
+        if pin in many or not v or not p:
+            continue
+        num, street = v["StreetNo"], " ".join(w for w in (v["StreetDir"], v["StreetName"]) if w and w != "NULL")
+        total, size = dollars(v["CurrentFcv"]), dollars(h["SQFT"])
+        if not num.isdigit() or not int(num) or not street or total <= 0 or size < 300:
+            continue
+        place = str(p.get("JURIS_OL") or "").strip().title()
+        place = "Pima County" if not place or place.startswith("Unincorporated") else place
+        kind = "condo" if h["SFRCONDO"] == "C" else "single family"
+        meas = float(re.sub(r"[^0-9.]", "", v["LandMeas"]) or 0)
+        acres = 0 if kind == "condo" else meas if v["LANDUNIT"] == "A" else meas / 43560 if v["LANDUNIT"] == "F" else 0
+        land = dollars(v["LandFcv"])
+        rows.append(co_row("Pima", pin, num, " ".join(street.upper().split()), "", place,
+                           str(p.get("ZIP") or "").replace("00000", ""), kind, total, size, dollars(h["YEAR"]),
+                           sales.get(pin), (round(float(p["LON"]), 6), round(float(p["LAT"]), 6)), 2027,
+                           land if 0 < land < total else 0, round(acres, 4)))
+    print(f"  Pima AZ: {len(homes)} homes in Mas27, {len(value)} with values, {len(rows)} kept, "
+          f"{sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Pima AZ"] = fetch_pima_az
+
+
+# Washington, DC: the Office of Tax and Revenue's records on DC GIS (maps2.dcgis.dc.gov Property_and_Land). Owner
+# Polygons (common ownership layer, 40): proposed value for tax year 2027 (NEWTOTAL, valued January 1, 2026) with its
+# land part, lot area, premise address, and the parcel outline for the map point. Residential CAMA (25): gross
+# building area, year built and remodeled, grade, condition, and the last sale with the Assessor's qualified flag.
+# Joined on SSL (square, suffix, lot). Owner and mailing columns are never requested. Condominiums are left out.
+DC_PARCELS = "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/40"
+DC_CAMA = "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/25"
+DC_GRADES = {"LOW QUALITY": 5, "FAIR QUALITY": 7, "AVERAGE": 9, "ABOVE AVERAGE": 10, "GOOD QUALITY": 12,
+             "VERY GOOD": 13, "EXCELLENT": 15, "SUPERIOR": 16}
+
+
+def fetch_dc(out: Path) -> int:
+    from collections import Counter
+    cama, many, grades = {}, set(), Counter()
+    for r in table_rows(DC_CAMA, ["SSL", "GBA", "AYB", "EYB", "YR_RMDL", "GRADE_D", "CNDTN_D", "NUM_UNITS", "BLDG_NUM",
+                                  "SALEDATE", "PRICE", "QUALIFIED"], page=1000):
+        k = " ".join(str(r.get("SSL") or "").split())
+        if k in cama:
+            many.add(k)
+        cama[k] = r
+        grades[str(r.get("GRADE_D") or "")] += 1
+    print("  DC grades:", grades.most_common(12))
+    rows = []
+    for r in table_rows(DC_PARCELS, ["SSL", "PREMISEADD", "NEWTOTAL", "NEWLAND", "LANDAREA"], page=1000, geom=True):
+        k = " ".join(str(r.get("SSL") or "").split())
+        c = cama.get(k)
+        if not c or k in many or dollars(c.get("NUM_UNITS")) > 1:
+            continue
+        m = re.match(r"(\d+)[A-Z]?(?:-\d+)?\s+(.+?)\s+WASHINGTON\s+DC\s+(\d{5})", " ".join(str(r.get("PREMISEADD") or "").upper().split()))
+        value, size, pt = dollars(r.get("NEWTOTAL")), dollars(c.get("GBA")), r.get("_pt")
+        if not m or not pt or value <= 0 or size < 300:
+            continue
+        sale = None
+        if str(c.get("QUALIFIED") or "").upper() == "Q" and dollars(c.get("PRICE")) >= 10000 and c.get("SALEDATE"):
+            sale = (epoch_date(c["SALEDATE"]), dollars(c["PRICE"]))
+        land = dollars(r.get("NEWLAND"))
+        row = co_row("Washington City", k, m.group(1), m.group(2), "", "Washington", m.group(3), "single family", value,
+                     size, dollars(c.get("AYB")), sale if sale and sale[0] else None, pt, 2027,
+                     land if 0 < land < value else 0, round(dollars(r.get("LANDAREA")) / 43560, 4))
+        row["COND_SCALE"] = cond_num(c.get("CNDTN_D"))
+        row["GRADE_SCALE"] = DC_GRADES.get(str(c.get("GRADE_D") or "").strip().upper(), 0)
+        row["EFF_YEAR"] = eff_year(c.get("AYB"), c.get("YR_RMDL"))
+        rows.append(row)
+    print(f"  Washington DC: {len(cama)} CAMA records, {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Washington City DC"] = fetch_dc
+
+
+# Utah: the state's parcel layers with county assessor data (UGRC "LIR" parcels, services1.arcgis.com/99lidPhWCzftIe9K,
+# one per county): total and land market value, building square feet, year built and effective year, acres, site
+# address and city. One house per parcel only. No sales (Utah does not disclose sale prices) and no ZIP (placed in
+# Census ZIP areas). Values are as of January 1, 2026, for 2026 taxes.
+UTAH_LIR = "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_{}_LIR/FeatureServer/0"
+UTAH_COUNTIES = {"Salt Lake": "SaltLake", "Utah": "Utah", "Davis": "Davis", "Washington": "Washington", "Weber": "Weber",
+                 "Cache": "Cache", "Tooele": "Tooele", "Iron": "Iron", "Wasatch": "Wasatch", "Box Elder": "BoxElder",
+                 "Summit": "Summit"}
+
+
+def fetch_utah(county: str):
+    def fetch(out: Path) -> int:
+        from collections import Counter
+        from datetime import datetime, timezone
+        rows, seen, types, asof = [], set(), Counter(), Counter()
+        url = UTAH_LIR.format(UTAH_COUNTIES[county])
+        have = {f["name"] for f in get_json(url, {"f": "json"}).get("fields", [])}  # PROP_TYPE: Salt Lake only
+        for r in table_rows(url, [f for f in ["PARCEL_ID", "PARCEL_ADD", "PARCEL_CITY", "TOTAL_MKT_VALUE", "LAND_MKT_VALUE",
+                                              "PARCEL_ACRES", "PROP_CLASS", "PROP_TYPE", "HOUSE_CNT", "BLDG_SQFT", "BUILT_YR",
+                                              "EFFBUILT_YR", "CURRENT_ASOF"] if f in have],
+                            where="PROP_CLASS = 'Residential' AND BLDG_SQFT > 0", page=2000, geom=True):
+            ptype = str(r.get("PROP_TYPE") or "").upper()
+            types[ptype] += 1
+            if r.get("CURRENT_ASOF"):
+                asof[datetime.fromtimestamp(int(r["CURRENT_ASOF"]) / 1000, timezone.utc).strftime("%Y-%m")] += 1
+            pin = str(r.get("PARCEL_ID") or "").strip()
+            value, size = dollars(r.get("TOTAL_MKT_VALUE")), dollars(r.get("BLDG_SQFT"))
+            m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("PARCEL_ADD") or "").upper().split()))
+            if pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300 or str(r.get("HOUSE_CNT") or "1") not in ("1", "", "None") \
+                    or any(w in ptype for w in ("DUPLEX", "APART", "MULTI", "MOBILE", "VACANT")):
+                continue
+            seen.add(pin)
+            kind = "condo" if "CONDO" in ptype or "TOWN" in ptype else "single family"
+            row = co_row(county, pin, m.group(1), m.group(2), "", " ".join(str(r.get("PARCEL_CITY") or "").split()).title(),
+                         "", kind, value, size, dollars(r.get("BUILT_YR")), None, r["_pt"], 2026,
+                         dollars(r.get("LAND_MKT_VALUE")), float(r.get("PARCEL_ACRES") or 0) if kind == "single family" else 0)
+            row["EFF_YEAR"] = eff_year(r.get("BUILT_YR"), r.get("EFFBUILT_YR"))
+            rows.append(row)
+        for r, zc in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+            r["ZIP"] = zc
+        print(f"  {county} UT types:", types.most_common(10), "as of:", asof.most_common(3))
+        print(f"  {county} UT: {len(rows)} homes")
+        return write_rows(out, split_big_cities(tidy_cities(rows, county)))
+    return fetch
+
+
+STANDALONE.update({f"{name} UT": fetch_utah(name) for name in UTAH_COUNTIES})
+
+
+# Portland area, Oregon (Multnomah, Washington, Clackamas): Metro's RLIS tax lots layer (services2.arcgis.com/
+# McQ0OlIABe29rJJy Taxlots_with_Right_of_Way_Public, layer 3): real market value (TOTALVAL) with its land part,
+# building square feet, year built, acres, site address, last sale (month only). Single-family lots (LANDUSE SFR).
+# Points from the layer's state plane coordinates (EPSG 2913). No sale qualification code: sales between half and twice
+# the value only. Oregon taxes follow the capped assessed value, not this market value.
+RLIS_OR = "https://services2.arcgis.com/McQ0OlIABe29rJJy/ArcGIS/rest/services/Taxlots_with_Right_of_Way_Public/FeatureServer/3"
+RLIS_COUNTIES = {"Multnomah": "M", "Washington": "W", "Clackamas": "C"}
+
+
+def fetch_rlis_or(county: str):
+    def fetch(out: Path) -> int:
+        from datetime import date as _date
+        from pyproj import Transformer
+        plane = Transformer.from_crs(2913, 4326, always_xy=True)
+        now = _date.today().strftime("%Y%m")
+        rows, seen = [], set()
+        for r in table_rows(RLIS_OR, ["TLID", "SITEADDR", "SITECITY", "SITEZIP", "BLDGSQFT", "A_T_ACRES", "YEARBUILT",
+                                      "SALEDATE", "SALEPRICE", "X_COORD", "Y_COORD", "LANDVAL", "TOTALVAL", "HAS_MANY"],
+                            where=f"COUNTY = '{RLIS_COUNTIES[county]}' AND LANDUSE = 'SFR' AND BLDGSQFT > 0", oid="FID",
+                            page=2000):
+            pin = str(r.get("TLID") or "").strip()
+            value, size = dollars(r.get("TOTALVAL")), dollars(r.get("BLDGSQFT"))
+            m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("SITEADDR") or "").upper().split()))
+            if pin in seen or not m or value <= 0 or size < 300 or not r.get("X_COORD") or dollars(r.get("HAS_MANY")):
+                continue
+            seen.add(pin)
+            lon, lat = plane.transform(float(r["X_COORD"]), float(r["Y_COORD"]))
+            sd = str(r.get("SALEDATE") or "").strip()
+            sale = (f"{sd[:4]}-{sd[4:6]}-01", dollars(r.get("SALEPRICE"))) if re.fullmatch(r"\d{6}", sd) and sd <= now else None
+            rows.append(co_row(county, pin, m.group(1), m.group(2), "", " ".join(str(r.get("SITECITY") or "").split()).title(),
+                               str(r.get("SITEZIP") or ""), "single family", value, size, dollars(r.get("YEARBUILT")), sale,
+                               (round(lon, 6), round(lat, 6)), 2026, dollars(r.get("LANDVAL")), float(r.get("A_T_ACRES") or 0)))
+        print(f"  {county} OR: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+        return write_rows(out, split_big_cities(tidy_cities(rows, county)))
+    return fetch
+
+
+STANDALONE.update({f"{name} OR": fetch_rlis_or(name) for name in RLIS_COUNTIES})
+
+
+# Washoe County, Nevada (Reno, Sparks): the Assessor's GSA/CAMA parcel layer (gisweb.washoecounty.gov Assessor_GSACAMA
+# layer 0): taxable value for the current year with its land part, building square feet, year built, acres, site
+# address. Single-family residences (land use 200). Nevada taxable value is land at market plus building at cost less
+# depreciation, below market, so sale prices are left out. The owner column is never requested.
+WASHOE_NV = "https://gisweb.washoecounty.gov/arcgis/rest/services/Assessor/Assessor_GSACAMA/MapServer/0"
+
+
+def fetch_washoe_nv(out: Path) -> int:
+    from collections import Counter
+    rows, seen, years = [], set(), Counter()
+    for r in table_rows(WASHOE_NV, ["APN", "STREET_NUM", "STREET_DIR", "STREET", "ADDRESS", "CITY", "ZIP", "ACREAGE",
+                                    "BLDG_SF", "BLDG_YEAR", "TOTALTXBLE_CURRENT", "LANDTXBLE_CURRENT", "TAXYEAR_CURRENT"],
+                        where="LAND_USE = '200' AND BLDG_SF > 0", oid="OBJECTID_1", page=2000, geom=True):
+        pin = str(r.get("APN") or "").strip()
+        value, size = dollars(r.get("TOTALTXBLE_CURRENT")), dollars(r.get("BLDG_SF"))
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("ADDRESS") or "").upper().split()))
+        if pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        ty = dollars(r.get("TAXYEAR_CURRENT")) or 2027
+        years[ty] += 1
+        rows.append(co_row("Washoe", pin, m.group(1), m.group(2), "", " ".join(str(r.get("CITY") or "").split()).title(),
+                           str(r.get("ZIP") or ""), "single family", value, size, dollars(r.get("BLDG_YEAR")), None,
+                           r["_pt"], ty, dollars(r.get("LANDTXBLE_CURRENT")), float(r.get("ACREAGE") or 0)))
+    print("  Washoe tax years:", years.most_common(3))
+    print(f"  Washoe NV: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Washoe")))
+
+
+STANDALONE["Washoe NV"] = fetch_washoe_nv
+
+
+# City of Madison, Wisconsin: the City Assessor's tax parcel layer (maps.cityofmadison.com OPEN_DATA2 layer 0):
+# current total, land and improvement values (as of January 1, 2026), total living area, year built, lot size in
+# square feet, net taxes. Single-family homes and condominiums. No ZIP (placed in Census ZIP areas), no sales.
+MADISON_WI = "https://maps.cityofmadison.com/arcgis/rest/services/Public/OPEN_DATA2/FeatureServer/0"
+
+
+def fetch_madison_wi(out: Path) -> int:
+    from collections import Counter
+    rows, seen, uses = [], set(), Counter()
+    for r in table_rows(MADISON_WI, ["Parcel", "Address", "PropertyClass", "PropertyUse", "YearBuilt", "TotalLivingArea",
+                                     "CurrentLand", "CurrentTotal", "NetTaxes", "LotSize"],
+                        where="PropertyClass = 'Residential'", page=2000, geom=True):
+        use = str(r.get("PropertyUse") or "")
+        uses[use] += 1
+        kind = "single family" if use.lower().startswith("single") else "condo" if "condo" in use.lower() else None
+        pin = str(r.get("Parcel") or "").strip()
+        value, size = dollars(r.get("CurrentTotal")), dollars(r.get("TotalLivingArea"))
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("Address") or "").upper().split()))
+        if not kind or pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        street, unit = m.group(2), ""
+        u = re.match(r"(.*?)\s+(?:UNIT|APT|#)\s*(\S+)$", street)
+        if u:
+            street, unit = u.group(1), u.group(2)
+        row = co_row("Dane", pin, m.group(1), street, unit, "Madison", "", kind, value, size, dollars(r.get("YearBuilt")),
+                     None, r["_pt"], 2026, dollars(r.get("CurrentLand")),
+                     dollars(r.get("LotSize")) / 43560 if kind == "single family" else 0)
+        row["TOTAL_TAX"] = float(r.get("NetTaxes") or 0)
+        rows.append(row)
+    for r, zc in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = zc
+    print("  Madison uses:", uses.most_common(10))
+    print(f"  Madison WI: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Dane WI"] = fetch_madison_wi
+
+
+# Detroit, Michigan: the City Assessor's current parcel file (services2.arcgis.com/qvkbeam7Wirps6zC parcel_file_current):
+# assessed value (Michigan assesses at half of true cash value, so doubled here), land value, total floor area, year
+# built, acreage, site address and ZIP, last sale. Residential improved parcels (property class 401). Taxpayer name and
+# address columns are never requested. No sale qualification code: sales between half and twice the value only.
+DETROIT_MI = "https://services2.arcgis.com/qvkbeam7Wirps6zC/ArcGIS/rest/services/parcel_file_current/FeatureServer/0"
+
+
+def fetch_detroit_mi(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(DETROIT_MI, ["parcel_id", "address", "zip_code", "property_class", "amt_assessed_value",
+                                     "amt_land_value", "sale_date", "amt_sale_price", "total_acreage", "year_built",
+                                     "total_floor_area", "num_buildings"],
+                        where="property_class = '401' AND total_floor_area > 0", oid="object_id", page=1000, geom=True):
+        pin = str(r.get("parcel_id") or "").strip()
+        value, size = 2 * dollars(r.get("amt_assessed_value")), dollars(r.get("total_floor_area"))
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("address") or "").upper().split()))
+        if pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        d = any_date(r.get("sale_date"))
+        land = dollars(r.get("amt_land_value"))
+        rows.append(co_row("Wayne", pin, m.group(1), m.group(2), "", "Detroit", str(r.get("zip_code") or ""),
+                           "single family", value, size, dollars(r.get("year_built")),
+                           (d, dollars(r.get("amt_sale_price"))) if d else None, r["_pt"], 2026,
+                           land if land < value else 0, float(r.get("total_acreage") or 0)))
+    print(f"  Detroit MI: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Wayne MI"] = fetch_detroit_mi
+
+
+# Durham County (replaces the database CSV, whose sizes did not come through): the Tax Administration's "Real Property
+# in Durham NC" layer (services2.arcgis.com/G5vR3cOjh6g2Ed8E Parcels_NEW): total value with its land part, heated
+# area, acres, site address, last sale. Year built from the state's NC OneMap parcel layer by PIN. Owner and mailing
+# columns are never requested. No sale qualification code: sales between half and twice the value only.
+DURHAM_NC_LAYER = "https://services2.arcgis.com/G5vR3cOjh6g2Ed8E/ArcGIS/rest/services/Parcels_NEW/FeatureServer/0"
+
+
+def fetch_durham_layer_nc(out: Path) -> int:
+    from collections import Counter
+    try:
+        built = nc1map_points("Durham")
+    except Exception as e:  # noqa: BLE001
+        print("  Durham year built unavailable:", e)
+        built = {}
+    rows, seen, classes = [], set(), Counter()
+    for r in table_rows(DURHAM_NC_LAYER, ["PIN", "LOCATION_ADDR", "PHYADDR_CITY", "PHYADDR_ZIP", "TOTAL_PROP_VALUE",
+                                          "TOTAL_LAND_VALUE_ASSESSED", "HEATED_AREA", "ACREAGE", "LAND_CLASS",
+                                          "PKG_SALE_PRICE", "PKG_SALE_DATE", "TOTAL_UNITS"],
+                        where="HEATED_AREA > 0 AND LAND_CLASS LIKE 'RES%'", page=2000, geom=True):
+        cls = " ".join(str(r.get("LAND_CLASS") or "").upper().split())
+        classes[cls] += 1
+        if re.search(r"VAC|2-FAM|3-FAM|4-FAM|MULTI|DUPLEX|MOBILE|MANUF|COMMON|\bMH\b", cls):
+            continue
+        pin = str(r.get("PIN") or "").strip()
+        value, size = dollars(r.get("TOTAL_PROP_VALUE")), dollars(r.get("HEATED_AREA"))
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("LOCATION_ADDR") or "").upper().split()))
+        if pin in seen or not m or not int(m.group(1)) or not r.get("_pt") or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        d = any_date(r.get("PKG_SALE_DATE"))
+        kind = "condo" if re.search(r"CONDO|TOWN", cls) else "single family"
+        b = built.get(pin)
+        rows.append(co_row("Durham", pin, str(int(m.group(1))), m.group(2), "",
+                           " ".join(str(r.get("PHYADDR_CITY") or "").split()).title(), str(r.get("PHYADDR_ZIP") or ""),
+                           kind, value, size, b[1] if b else 0, (d, dollars(r.get("PKG_SALE_PRICE"))) if d else None,
+                           r["_pt"], 2026, dollars(r.get("TOTAL_LAND_VALUE_ASSESSED")),
+                           float(r.get("ACREAGE") or 0) if kind == "single family" else 0))
+    print("  Durham classes:", classes.most_common(12))
+    print(f"  Durham NC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale, "
+          f"{sum(1 for r in rows if r['YEAR_BUILT'])} with a year built")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Durham")))
+
+
+STANDALONE["Durham NC"] = fetch_durham_layer_nc
+
+
+# Maryland, every county and Baltimore City: the State Department of Assessments and Taxation's real property file
+# ("Maryland Real Property Assessments: Hidden Property Owner Names", opendata.maryland.gov ed4q-f8tm): the full market
+# value set at the home's latest three-year reassessment (land plus improvements), structure area, year built, land
+# area, premise address, last transfer. Only the columns below are requested: no grantor (seller) or owner names.
+# Sales count only when the state marks them as arm's-length transfers of an improved property. Map points from the
+# file's own coordinates, else the state's CAMA Core layer (Maryland state plane meters) by account.
+MD_SOCRATA = "https://opendata.maryland.gov/resource/ed4q-f8tm.csv"
+MD_CAMA_CORE = "https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ComputerAssistedMassAppraisal/MapServer/1"
+MD_JURS = {"ALLE": "Allegany", "ANNE": "Anne Arundel", "BACI": "Baltimore City", "BACO": "Baltimore", "CALV": "Calvert",
+           "CARO": "Caroline", "CARR": "Carroll", "CECI": "Cecil", "CHAR": "Charles", "DORC": "Dorchester",
+           "FRED": "Frederick", "GARR": "Garrett", "HARF": "Harford", "HOWA": "Howard", "KENT": "Kent",
+           "MONT": "Montgomery", "PRIN": "Prince Georges", "QUEE": "Queen Annes", "STMA": "St. Marys",
+           "SOME": "Somerset", "TALB": "Talbot", "WASH": "Washington", "WICO": "Wicomico", "WORC": "Worcester"}
+MD_COLS = {"acct": "account_id_mdp_field_acctid", "lon": "mdp_longitude_mdp_field_digxcord_converted_to_wgs84",
+           "lat": "mdp_latitude_mdp_field_digycord_converted_to_wgs84",
+           "num": "premise_address_number_mdp_field_premsnum_sdat_field_20",
+           "dir": "premise_address_direction_mdp_field_premsdir_sdat_field_22",
+           "name": "premise_address_name_mdp_field_premsnam_sdat_field_23",
+           "type": "premise_address_type_mdp_field_premstyp_sdat_field_24",
+           "city": "premise_address_city_mdp_field_premcity_sdat_field_25",
+           "zip": "premise_address_zip_code_mdp_field_premzip_sdat_field_26",
+           "unit": "premise_address_condominium_unit_no_sdat_field_28",
+           "use": "land_use_code_mdp_field_lu_desclu_sdat_field_50",
+           "conv": "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87",
+           "sdate": "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89",
+           "price": "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90",
+           "land": "current_cycle_data_land_value_mdp_field_names_nfmlndvl_curlndvl_and_sallndvl_sdat_field_164",
+           "impr": "current_cycle_data_improvements_value_mdp_field_names_nfmimpvl_curimpvl_and_salimpvl_sdat_field_165",
+           "assessed": "current_cycle_data_date_assessed_yyyy_mm_mdp_field_lastassd_sdat_field_169",
+           "year": "c_a_m_a_system_data_year_built_yyyy_mdp_field_yearblt_sdat_field_235",
+           "units": "c_a_m_a_system_data_number_of_dwelling_units_mdp_field_bldg_units_sdat_field_239",
+           "sqft": "c_a_m_a_system_data_structure_area_sq_ft_mdp_field_sqftstrc_sdat_field_241",
+           "area": "c_a_m_a_system_data_land_area_mdp_field_landarea_sdat_field_242",
+           "luom": "c_a_m_a_system_data_land_unit_of_measure_mdp_field_luom_sdat_field_243"}
+
+
+def md_records(code: str):
+    import csv
+    import io
+    import urllib.parse
+    sel = ",".join(MD_COLS.values())
+    where = (f"jurisdiction_code_mdp_field_jurscode='{code}' AND {MD_COLS['sqft']} > 0 AND {MD_COLS['use']} in "
+             "('Residential (R)','Residential Condominium (U)','Town House (TH)')")
+    off, step = 0, 50000
+    while True:
+        q = urllib.parse.urlencode({"$select": sel, "$where": where, "$order": MD_COLS["acct"], "$limit": step, "$offset": off})
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(f"{MD_SOCRATA}?{q}", headers=UA), timeout=600) as r:
+                    text = r.read().decode("utf-8", "replace")
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  MD {code} offset {off}: {e}")
+                time.sleep(20 * (attempt + 1))
+        else:
+            raise RuntimeError(f"Maryland {code} stopped at offset {off}")
+        page = list(csv.DictReader(io.StringIO(text)))
+        inv = {v: k for k, v in MD_COLS.items()}
+        for r in page:
+            yield {inv.get(k, k): (v or "").strip() for k, v in r.items()}
+        if len(page) < step:
+            return
+        off += step
+
+
+def fetch_md(code: str):
+    def fetch(out: Path) -> int:
+        from collections import Counter
+        name = {"Prince Georges": "Prince George's", "Queen Annes": "Queen Anne's", "St. Marys": "St. Mary's"}.get(MD_JURS[code], MD_JURS[code])
+        recs = list(md_records(code))
+        need = [r["acct"] for r in recs if not (r["lat"] and r["lon"])]
+        pts = {}
+        if need:
+            from pyproj import Transformer
+            plane = Transformer.from_crs(26985, 4326, always_xy=True)
+            for r in table_rows(MD_CAMA_CORE, ["ACCTID", "DIGXCORD", "DIGYCORD"], where=f"JURSCODE = '{code}'", page=1000):
+                if r.get("DIGXCORD") and r.get("DIGYCORD"):
+                    lon, lat = plane.transform(float(r["DIGXCORD"]), float(r["DIGYCORD"]))
+                    pts[str(r["ACCTID"]).strip()] = (round(lon, 6), round(lat, 6))
+        print(f"  {name} MD: {len(recs)} records, {len(need)} without the file's own point, {len(pts)} state points")
+        rows, seen, cycles = [], set(), Counter()
+        for r in recs:
+            acct = r["acct"]
+            value = dollars(r["land"]) + dollars(r["impr"])
+            size = dollars(r["sqft"])
+            num = r["num"].lstrip("0")
+            street = " ".join(" ".join((r["dir"], r["name"], r["type"])).upper().split())
+            try:
+                pt = (round(float(r["lon"]), 6), round(float(r["lat"]), 6)) if r["lat"] and r["lon"] else pts.get(acct)
+            except ValueError:
+                pt = pts.get(acct)
+            if acct in seen or not pt or value <= 0 or size < 300 or not num.isdigit() or not street \
+                    or dollars(r["units"]) > 1:
+                continue
+            seen.add(acct)
+            cycles[r["assessed"][:4]] += 1
+            kind = "single family" if r["use"].startswith("Residential (R)") else "condo"
+            d = any_date(r["sdate"].replace(".", "-")) if r["conv"].startswith("Private arms-length transfer, Improved") else None
+            area = float(r["area"] or 0)
+            acres = area / 43560 if r["luom"] == "S" else area if r["luom"] == "A" else 0
+            rows.append(co_row(name, acct, num, street, r["unit"].lstrip("0"), " ".join(r["city"].split()).title(),
+                               r["zip"], kind, value, size, dollars(r["year"]), (d, dollars(r["price"])) if d else None, pt,
+                               2026, dollars(r["land"]), acres if kind == "single family" else 0))
+        print(f"  {name} MD: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale; "
+              f"assessed in {cycles.most_common(5)}")
+        return write_rows(out, split_big_cities(tidy_cities(rows, name)))
+    return fetch
+
+
+STANDALONE.update({f"{name} MD": fetch_md(code) for code, name in MD_JURS.items()})
+
+
+# Lancaster County, Nebraska (Lincoln): the County Assessor's parcel layer on the City of Lincoln's map server
+# (gis.lincoln.ne.gov Assessor/ParcelInformation layer 1): current assessed value (Nebraska assesses homes at market
+# value), residential floor area, year built, site address with city and ZIP. Improved residential parcels only. No
+# land value split and no sales in the layer. Owner and mailing columns are never requested.
+LANCASTER_NE = "https://gis.lincoln.ne.gov/public/rest/services/Assessor/ParcelInformation/MapServer/1"
+
+
+def fetch_lancaster_ne(out: Path) -> int:
+    from collections import Counter
+    rows, seen, classes = [], set(), Counter()
+    for r in table_rows(LANCASTER_NE, ["PARCELID", "SITEADDRESS", "CLASSCD", "CLASSDSCRP", "RESFLRAREA", "RESYRBLT",
+                                       "RESSTRTYP", "CNTASSDVAL", "GIS_AREA", "UnitNumber"],
+                        where="RESFLRAREA > 0 AND CNTASSDVAL > 0", page=2000, geom=True):
+        classes[str(r.get("CLASSDSCRP"))] += 1
+        if not str(r.get("CLASSCD") or "").startswith("R"):
+            continue
+        pin = str(r.get("PARCELID") or "").strip()
+        parts = [p.strip() for p in str(r.get("SITEADDRESS") or "").split(",")]
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(parts[0].upper().split())) if parts else None
+        value, size = dollars(r.get("CNTASSDVAL")), dollars(r.get("RESFLRAREA"))
+        if pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        kind = "condo" if re.search(r"CONDO|TOWN", str(r.get("RESSTRTYP") or "").upper()) else "single family"
+        rows.append(co_row("Lancaster", pin, m.group(1), m.group(2), str(r.get("UnitNumber") or "").strip(),
+                           parts[1].title() if len(parts) > 1 else "Lincoln", parts[3] if len(parts) > 3 else "", kind,
+                           value, size, dollars(r.get("RESYRBLT")), None, r["_pt"], 2026, 0,
+                           float(r.get("GIS_AREA") or 0) / 43560 if kind == "single family" else 0))
+    print("  Lancaster classes:", classes.most_common(10))
+    print(f"  Lancaster NE: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Lancaster")))
+
+
+STANDALONE["Lancaster NE"] = fetch_lancaster_ne
+
+
+def csv_query_rows(base: str, select: str, where: str, order: str, step: int = 50000, group: str = ""):
+    """Every row of a Socrata dataset query, as dicts, read in pages."""
+    import csv
+    import io
+    import urllib.parse
+    off = 0
+    while True:
+        args = {"$select": select, "$where": where, "$order": order, "$limit": step, "$offset": off}
+        if group:
+            args["$group"] = group
+        q = urllib.parse.urlencode(args)
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(f"{base}?{q}", headers=UA), timeout=600) as r:
+                    text = r.read().decode("utf-8", "replace")
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  {base} offset {off}: {e}")
+                time.sleep(20 * (attempt + 1))
+        else:
+            raise RuntimeError(f"{base} stopped at offset {off}")
+        page = list(csv.DictReader(io.StringIO(text)))
+        yield from page
+        if len(page) < step:
+            return
+        off += step
+
+
+# New York City: the Department of Finance's property valuation and assessment data (data.cityofnewyork.us 8y4t-faws,
+# fiscal year 2027 roll): market value with its land part, for tax class 1 (one- to three-family homes). Place, site
+# address, building area, lot area and year built from the City Planning PLUTO file (64uk-42ks) by borough-block-lot.
+# Owner columns are never requested. No sales.
+NYC_DOF = "https://data.cityofnewyork.us/resource/8y4t-faws.csv"
+NYC_PLUTO = "https://data.cityofnewyork.us/resource/64uk-42ks.csv"
+NYC_BOROS = {"1": ("New York", "Manhattan"), "2": ("Bronx", "Bronx"), "3": ("Kings", "Brooklyn"),
+             "4": ("Queens", "Queens"), "5": ("Richmond", "Staten Island")}
+
+
+def fetch_nyc(boro: str):
+    def fetch(out: Path) -> int:
+        from collections import Counter
+        county, city = NYC_BOROS[boro]
+        pluto = {}
+        for r in csv_query_rows(NYC_PLUTO, "bbl,address,zipcode,bldgarea,resarea,lotarea,yearbuilt,yearalter1,unitsres,"
+                              "bldgclass,latitude,longitude", f"borocode='{boro}' AND landuse in ('1','2')", "bbl"):
+            try:
+                pluto[str(int(float(r["bbl"])))] = r
+            except ValueError:
+                continue
+        years, classes = Counter(), Counter()
+        best = {}
+        latest = max(r["year"] for r in csv_query_rows(NYC_DOF, "year,count(*)",
+                                                         f"boro='{boro}' AND curtaxclass='1'", "year", group="year"))
+        year_is = f"year='{latest}'"
+        try:  # the year column may be text or a number
+            import urllib.parse
+            urllib.request.urlopen(urllib.request.Request(NYC_DOF + "?" + urllib.parse.urlencode(
+                {"$select": "parid", "$where": year_is, "$limit": 1}), headers=UA), timeout=120).read()
+        except Exception:  # noqa: BLE001
+            year_is = f"year={latest}"
+        for r in csv_query_rows(NYC_DOF, "parid,year,period,curtaxclass,curmkttot,curmktland,bldg_class,units",
+                                f"boro='{boro}' AND curtaxclass='1' AND {year_is}", "parid"):
+            years[r["year"]] += 1
+            k = r["parid"]
+            if (r["year"], r["period"]) > (best.get(k, {}).get("year", ""), best.get(k, {}).get("period", "")):
+                best[k] = r
+        top = max(years, key=lambda y: (y, years[y])) if years else ""
+        rows = []
+        for k, r in best.items():
+            if r["year"] != top:
+                continue
+            cls = r["bldg_class"].strip().upper()
+            classes[cls[:2]] += 1
+            kind = "single family" if cls.startswith("A") else "two-three family" if cls.startswith(("B", "C0")) else None
+            p = pluto.get(k)
+            if not kind or not p:
+                continue
+            value, size = dollars(r["curmkttot"]), dollars(p["bldgarea"])
+            m = re.match(r"(\d+)(-\d+)?\s+(\S.*)$", " ".join(p["address"].upper().split()))
+            try:
+                pt = (round(float(p["longitude"]), 6), round(float(p["latitude"]), 6))
+            except ValueError:
+                continue
+            if not m or value <= 0 or size < 300 or dollars(p["unitsres"]) > 3:
+                continue
+            row = co_row(county, k, m.group(1), m.group(3), "", city, p["zipcode"], kind, value, size,
+                         dollars(p["yearbuilt"]), None, pt, 2026, dollars(r["curmktland"]), dollars(p["lotarea"]) / 43560)
+            row["ADDR_FULL"] = f"{m.group(1)}{m.group(2) or ''} {m.group(3)}"
+            row["EFF_YEAR"] = eff_year(p["yearbuilt"], p["yearalter1"])
+            rows.append(row)
+        print(f"  {city} NY: roll years {years.most_common(3)}, classes {classes.most_common(8)}; {len(rows)} homes")
+        return write_rows(out, split_big_cities(rows, 30000))
+    return fetch
+
+
+STANDALONE.update({f"{county} NY": fetch_nyc(b) for b, (county, _) in NYC_BOROS.items()})
 
 
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
