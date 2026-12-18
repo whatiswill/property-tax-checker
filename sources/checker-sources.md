@@ -34,6 +34,12 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Forsyth GA | geo.forsythco.com Public/Tax_Parcel/0 | Layer notes: "Any sale of this map or information contained on this map is expressly prohibited" without written permission; used under Will's Dec 18 rule |
 | Union NC | atlas.unioncountync.gov Property_Tax_Live (3 layers) | No licence text on the services (per scouting report) |
 | Berks PA | Berks_Assessment_CAMA_Residential_File/15 + Berks_County_Parcels_Public/0 | Copyright County of Berks; county data terms bar redistributing data in original format (not done); used under Will's Dec 18 rule |
+| Gaston NC | gis.gastoncountync.gov DevNet (3 views) | No licence text seen on the services |
+| Erie NY (Buffalo) | data.buffalony.gov 4t8s-9yih | City open data portal (terms to confirm in next check) |
+| Peoria IL | gis.peoriacounty.gov DP/Cadastral/1 | No licence text seen on the service |
+| Linn IA | Linn County AssessorCAMA layers | No licence text seen on the services |
+| Norfolk City VA | data.norfolk.gov qva7-tzrf + ere7-kake | City open data portal (terms to confirm in next check) |
+| Hays TX | hayscad.com 2026 property data export + 2024 lot shapefile | Posted for public download by the appraisal district; owner and sales files not read |
 
 ## Dead or parked
 

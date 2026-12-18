@@ -3894,6 +3894,59 @@ def fetch_newport_news_va(out: Path) -> int:
 STANDALONE["Newport News City VA"] = fetch_newport_news_va
 
 
+# ---- Norfolk VA: the city's open data (data.norfolk.gov): assessment roll qva7-tzrf (fiscal year 2027 values, as of
+# January 1, 2026: total and land value, finished living area, year built, use, acres, site address, last transfer
+# date and price) joined by GPIN to the city's address table ere7-kake for parcel centres. Owner, grantor, grantee and
+# legal columns are never requested. No sale qualification code (0.5-2x rule).
+NORFOLK_VA = "https://data.norfolk.gov/resource/qva7-tzrf.csv"
+NORFOLK_POINTS = "https://data.norfolk.gov/resource/ere7-kake.csv"
+
+
+def fetch_norfolk_va(out: Path) -> int:
+    from collections import Counter
+    pts = {}
+    for r in csv_query_rows(NORFOLK_POINTS, "gpin,parcel_centroid_latitude,parcel_centroid_longitude",
+                            "parcel_centroid_latitude IS NOT NULL", "gpin"):
+        try:
+            pts.setdefault(r["gpin"].strip(), (round(float(r["parcel_centroid_longitude"]), 6),
+                                               round(float(r["parcel_centroid_latitude"]), 6)))
+        except (KeyError, ValueError):
+            pass
+    print(f"  Norfolk parcel points: {len(pts)}")
+    uses, rows, seen = Counter(), [], set()
+    for r in csv_query_rows(NORFOLK_VA, "lrsn,parcel_id,gpin,property_street_number,property_street_direction,"
+                                        "property_street_name,property_street_type,property_street_suffix,unit_number,"
+                                        "property_zip,acreage,property_use,residential_finished_living,"
+                                        "improvement_year_built,current_land_value,current_total_value,transfer_date,"
+                                        "consideration", "residential_finished_living > 0", "lrsn"):
+        use = str(r.get("property_use") or "").strip()
+        uses[use] += 1
+        u = use.upper()
+        kind = "single family" if u.startswith("SINGLE FAMILY - DETACHED") else \
+            "condo" if "CONDO" in u or "TOWN" in u or u.startswith("SINGLE FAMILY") else None
+        pin, num = str(r.get("parcel_id") or "").strip(), str(r.get("property_street_number") or "").strip()
+        pt = pts.get(str(r.get("gpin") or "").strip())
+        if not kind or not pin or pin in seen or not num.isdigit() or not pt:
+            continue
+        seen.add(pin)
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("property_street_direction", "property_street_name",
+                                                                  "property_street_type", "property_street_suffix")).upper().split())
+        value, land = dollars(r.get("current_total_value")), dollars(r.get("current_land_value"))
+        d, p = any_date(str(r.get("transfer_date") or "")[:10]), dollars(r.get("consideration"))
+        row = co_row("Norfolk City", pin, num, street, str(r.get("unit_number") or "").strip(), "Norfolk",
+                     str(r.get("property_zip") or ""), kind, value, dollars(r.get("residential_finished_living")),
+                     dollars(r.get("improvement_year_built")), (d, p) if d and d >= "2000" and p >= 10000 else None, pt,
+                     2026, land if 0 < land < value else 0, float(r.get("acreage") or 0) if kind == "single family" else 0)
+        if value > 0 and row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    print("  Norfolk uses:", uses.most_common(15))
+    print(f"  Norfolk VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Norfolk City VA"] = fetch_norfolk_va
+
+
 # ---- Charlottesville VA: the city's open data tables (OpenData_2): residential details (/17: finished living area,
 # year built, use, street address, unit), current assessments (/1), base data (/8: parcel number -> GPIN) and all
 # recorded sales (/3, latest kept); home locations from the parcel boundary layer (OpenData_1/43, by GPIN). No sale
@@ -7720,6 +7773,104 @@ def fetch_fortbend_tx(out: Path) -> int:
 
 
 STANDALONE["Fort Bend TX"] = fetch_fortbend_tx
+
+
+# Hays County, Texas: the appraisal district's property data export (hayscad.com, 2026 values as of Nov 18, 2026), a zip
+# of zips with one text file each: PROPERTY (market value, land value, living square footage, situs address), IMPROVEMENT
+# (state code A1 = single-family home), SEGMENT (main-area year built) and LAND (acres). The OWNER and SALES files are
+# never read (Texas sale prices are not public anyway). Map points are the centres of the district's 2024 lot shapefile,
+# keyed by property id, so homes built on lots drawn after early 2024 have no point and are left out.
+HAYS_TX = "https://hayscad.com/wp-content/uploads/2026/11/2026-PROPERTY-DATA-EXPORT-FILES-AS-OF-11-18-2026.zip"
+HAYS_LOTS = "https://hayscad.com/wp-content/uploads/2024/04/shapefile-data.zip"
+
+
+def hays_rows(z, part: str, want: list[str]):
+    """Rows (wanted columns only) of the one text file inside the export's nested zip whose name holds `part`."""
+    import csv
+    import io
+    import zipfile
+    inner = zipfile.ZipFile(io.BytesIO(z.read(next(n for n in z.namelist() if f"-{part}-" in n.upper()))))
+    name = next(n for n in inner.namelist() if n.lower().endswith(".txt"))
+    with inner.open(name) as f:
+        text = io.TextIOWrapper(f, encoding="utf-8", errors="replace", newline="")
+        head = text.readline()
+        sep = "\t" if "\t" in head else "|" if "|" in head else ","
+        cols = next(csv.reader([head], delimiter=sep))
+        idx = [cols.index(w) for w in want]
+        for vals in csv.reader(text, delimiter=sep):
+            if len(vals) >= len(cols):
+                yield dict(zip(want, (vals[i] for i in idx)))
+
+
+def lot_centres(url: str, key: str) -> dict:
+    """{key value: (lon, lat)} from the polygon shapefile inside a zip (a nested Lots.zip is opened too)."""
+    import io
+    import zipfile
+    import shapefile
+    from pyproj import CRS, Transformer
+    z = open_zip(url)
+    names = z.namelist()
+    if not any(n.endswith(".shp") for n in names):
+        z = zipfile.ZipFile(io.BytesIO(z.read(next(n for n in names if n.lower().endswith("lots.zip")))))
+        names = z.namelist()
+    stem = next(n for n in names if n.lower().endswith("lots.shp"))[:-4]
+    shp = shapefile.Reader(shp=io.BytesIO(z.read(stem + ".shp")), dbf=io.BytesIO(z.read(stem + ".dbf")))
+    to = Transformer.from_crs(CRS.from_wkt(z.read(stem + ".prj").decode()), 4326, always_xy=True)
+    k = next(i for i, f in enumerate(shp.fields[1:]) if f[0].upper() == key)
+    out = {}
+    for sr in shp.iterShapeRecords():
+        pid = str(sr.record[k]).strip()
+        if not sr.shape.points or pid in ("", "0"):
+            continue
+        b = sr.shape.bbox
+        lon, lat = to.transform((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+        out[pid] = (round(lon, 6), round(lat, 6))
+    return out
+
+
+def fetch_hays_tx(out: Path) -> int:
+    from collections import Counter, defaultdict
+    pts = lot_centres(HAYS_LOTS, "PROP_ID")
+    print(f"  Hays lots with a point: {len(pts)}")
+    z = open_zip(HAYS_TX)
+    codes, imps = defaultdict(set), Counter()
+    for r in hays_rows(z, "IMPROVEMENT", ["PropertyID", "Type", "StateCode"]):
+        if r["StateCode"].upper().startswith("A"):
+            codes[r["PropertyID"]].add(r["StateCode"].upper())
+            imps[r["PropertyID"]] += 1
+    print("  Hays improvement codes:", Counter(c for s in codes.values() for c in s).most_common(10))
+    year = {}
+    for r in hays_rows(z, "SEGMENT", ["PropertyID", "Type", "ActYrBuilt"]):
+        y = int(dollars(r["ActYrBuilt"]))
+        if r["Type"].upper().startswith("MA") and 1700 < y <= 2027 and (r["PropertyID"] not in year or y < year[r["PropertyID"]]):
+            year[r["PropertyID"]] = y
+    acres = defaultdict(float)
+    for r in hays_rows(z, "LAND", ["PropertyID", "Acres", "SquareFeet"]):
+        acres[r["PropertyID"]] += float(r["Acres"] or 0) or float(r["SquareFeet"] or 0) / 43560
+    rows, seen = [], set()
+    for r in hays_rows(z, "PROPERTY", ["PropertyID", "CurrMarketValue", "CurrLandValue", "SquareFootage",
+                                       "SitusPreDirectional", "SitusStreetNumber", "SitusStreetName", "SitusStreetSuffix",
+                                       "SitusCity", "SitusZip"]):
+        pid = r["PropertyID"].strip()
+        kind = codes.get(pid)
+        if pid in seen or not kind or imps[pid] != 1 or kind - {"A1", "A4"} or pid not in pts:
+            continue
+        street = " ".join(" ".join([r["SitusPreDirectional"], r["SitusStreetName"], r["SitusStreetSuffix"]]).split())
+        row = tx_row("Hays", pid, tx_address(r["SitusStreetNumber"], street), r["SitusCity"], r["SitusZip"],
+                     "condo" if "A4" in kind else "single family", r["CurrMarketValue"], r["SquareFootage"],
+                     year.get(pid, 0), pts[pid], 2026)
+        if not row or row["FIN_SQ_FT"] < 300 or not row["CTU_NAME"]:
+            continue
+        seen.add(pid)
+        land = dollars(r["CurrLandValue"])
+        row["EMV_LAND"] = land if 0 < land < row["EMV_TOTAL"] else 0
+        row["ACRES"] = round(acres.get(pid, 0), 4) if "A1" in kind else 0
+        rows.append(row)
+    print(f"  Hays TX: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Hays TX"] = fetch_hays_tx
 
 
 # Built but not published yet: left out of the weekly run until they are ready.

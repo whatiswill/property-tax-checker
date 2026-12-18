@@ -1,2 +1,2 @@
-https://data.norfolk.gov/resource/qva7-tzrf.csv?$select=property_class_description,property_use,count(*)&$group=property_class_description,property_use&$order=count(*)%20DESC&$limit=60
-https://data.norfolk.gov/resource/qva7-tzrf.csv?$select=count(*)&$where=residential_finished_living>0
+https://data.norfolk.gov/api/views/qva7-tzrf.json#x.json
+https://data.buffalony.gov/api/views/4t8s-9yih.json#x.json
