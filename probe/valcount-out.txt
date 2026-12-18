@@ -1,63 +1,7 @@
-===== LIST https://apps.franklincountyauditor.com/Outside_User_Files/2026/
-  https://apps.franklincountyauditor.com/Outside_User_Files/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-05-15 Appraisal/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-06-15 Appraisal/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-07-15 Appraisal/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-07-15 Tax Accounting/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-08-15 Appraisal/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-08-15 Tax Accounting/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-09-15 Appraisal/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-09-15 Tax Accounting/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-10-15 Appraisal/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-10-15 Tax Accounting/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-11-06 Tax Accounting/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-11-15 Appraisal/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-11-15 Tax Accounting/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-11-20 Appraisal/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-11-20 Tax Accounting/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/
-  https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Tax Accounting/
- newest folder: ['https://apps.franklincountyauditor.com/Outside_User_Files/2026/', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Build.xlsx', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Dwelling.xlsx', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Excel.zip', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Improvement.xlsx', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Land.xlsx', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Parcel.xlsx', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Permit.xlsx', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Sales010.xlsx', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Sales020-277.xlsx', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Sales410-610.xlsx', 'https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15 Appraisal/Tab-Delimited.zip']
-    Build.txt 16569807
-    Dwelling.txt 121702222
-    Improvement.txt 46770584
-    Land.txt 75538018
-    Parcel.txt 138697161
-    Permit.txt 53516698
-    Sales010.txt 143422291
-    Sales020-277.txt 116919768
-    Sales410-610.txt 68199274
-===== SQL https://loraincountyauditor.gov/api/Document/Public%20RecordsSqlite.zip select Condition, count(*) from Parcel_Dwelling group by 1 order by 2 desc;select Grade, count(*) from Parcel_Dwelling group
-  select Condition, count(*) from Parcel_Dwelling group by 1 order by 2 desc
-    ('3-AVERAGE', 108447)
-    ('4-GOOD', 2981)
-    ('2-FAIR', 2926)
-    ('1-POOR', 336)
-    ('5-EXCELLENT', 3)
-  select Grade, count(*) from Parcel_Dwelling group by 1 order by 2 desc limit 15
-    ('C', 47367)
-    ('C+1', 33319)
-    ('C+2', 10932)
-    ('B', 6427)
-    ('B-1', 5295)
-    ('B-2', 3717)
-    ('B+1', 3107)
-    ('B+2', 1411)
-    ('C-1', 1159)
-    ('A', 628)
-    ('A-1', 445)
-    ('A+1', 233)
-    ('C-2', 231)
-    ('A-2', 176)
-    ('A+2', 125)
-===== https://www.carrollcountyauditor.us/api/Document/PublicRecords.zip Parcel Dwelling\.xml
- table Parcel Dwelling.xml: 73 columns; matched ['Graded_Component_Value', 'Grade', 'Grade_Factor', 'Grade_Value', 'Ungraded_Component_Value', 'Year_Remodeled', 'Year_Effective', 'Condition']
-  rows read 11813
-  Graded_Component_Value: 2 values; top [('0', 11812), ('', 1)]
-  Grade: 28 values; top [('100%', 4255), ('90%', 2146), ('80%', 1160), ('110%', 1061), ('120%', 605), ('85%', 569), ('105%', 504), ('70%', 362), ('95%', 244), ('130%', 225), ('60%', 196), ('140%', 135), ('50%', 93), ('115%', 84), ('150%', 56), ('160%', 56), ('180%', 34), ('200%', 13), ('40%', 3), ('125%', 2), ('220%', 2), ('75%', 2), ('240%', 1), ('170%', 1), ('260%', 1)]
-  Grade_Factor: 28 values; top [('100.00', 4255), ('90.00', 2146), ('80.00', 1160), ('110.00', 1061), ('120.00', 605), ('85.00', 569), ('105.00', 504), ('70.00', 362), ('95.00', 244), ('130.00', 225), ('60.00', 196), ('140.00', 135), ('50.00', 93), ('115.00', 84), ('150.00', 56), ('160.00', 56), ('180.00', 34), ('200.00', 13), ('40.00', 3), ('125.00', 2), ('220.00', 2), ('75.00', 2), ('240.00', 1), ('170.00', 1), ('260.00', 1)]
-  Grade_Value: 6886 values; top [('0', 4255), ('-16593', 23), ('-20484', 9), ('-19106', 9), ('-31412', 8), ('-16576', 7), ('-16042', 5), ('-23265', 5), ('-12911', 5), ('-22756', 5), ('-39550', 5), ('-16103', 4), ('-15610', 4), ('-18689', 4), ('-21933', 4), ('-16527', 4), ('-46110', 4), ('-32176', 4), ('-16955', 4), ('-16820', 4), ('-40566', 4), ('-39592', 3), ('-15924', 3), ('-16865', 3), ('-21112', 3)]
-  Ungraded_Component_Value: 2 values; top [('0', 11812), ('', 1)]
-  Year_Remodeled: 90 values; top [('0', 6814), ('2017', 1380), ('1993', 235), ('2020', 172), ('1990', 163), ('2016', 148), ('2000', 145), ('2015', 144), ('2010', 144), ('2018', 120), ('2013', 112), ('1994', 109), ('2005', 105), ('1999', 101), ('1998', 96), ('1970', 92), ('1992', 90), ('2012', 84), ('2008', 76), ('2022', 70), ('1982', 67), ('1996', 61), ('2004', 60), ('2011', 59), ('2003', 57)]
-  Year_Effective: 117 values; top [('2020', 938), ('2012', 774), ('2000', 675), ('2005', 649), ('1995', 575), ('1980', 538), ('1990', 483), ('2015', 445), ('1960', 358), ('1975', 355), ('1966', 309), ('2010', 306), ('1945', 291), ('1998', 276), ('2019', 275), ('1992', 255), ('2014', 236), ('1979', 234), ('1986', 230), ('1965', 211), ('2004', 201), ('1940', 192), ('2024', 185), ('1946', 179), ('1950', 163)]
-  Condition: 8 values; top [('AV-AVERAGE', 7778), ('GD-GOOD', 2555), ('FR-FAIR', 1111), ('PR-POOR', 160), ('VP-VERY POOR', 117), ('VG-VERY GOOD', 89), ('EX-EXCELLENT', 2), ('', 1)]
+===== https://apps.franklincountyauditor.com/Outside_User_Files/2026/2026-12-15%20Appraisal/Tab-Delimited.zip ^Dwelling\.txt
+ table Dwelling.txt: 44 columns; matched ['GRADE', 'YRREMOD', 'EFFYR', 'COND']
+  rows read 429778
+  GRADE: 32 values; top [('C - AVERAGE QUALITY', 138554), ('C-1 - AVERAGE -', 67513), ('C+1 - AVERAGE +', 56646), ('C+2 - AVERAGE + +', 45732), ('B - GOOD QUALITY', 20014), ('C-2 - AVERAGE - -', 19202), ('D+2 - BELOW AVERAGE ', 17647), ('B-1 - GOOD -', 12604), ('B+1 - GOOD +', 12542), ('B+2 - GOOD ++', 11560), ('D+1 - BELOW AVERAGE ', 7558), ('A - VERY GOOD QUALIT', 4723), ('A-1 - VERY GOOD -', 4669), ('D - BELOW AVERAGE QU', 4137), ('A+1 - VERY GOOD +', 2721), ('A+2 - VERY GOOD ++', 1401), ('D-1 - BELOW AVERAGE ', 624), ('AA- - OUTSTANDING -', 540), ('AA - OUTSTANDING  QU', 497), ('D-2 - POOR ++', 363), ('AA+ - OUTSTANDING +', 180), ('E+1 - POOR +', 87), ('X- - EXCELLENT -', 71), ('E - POOR QUALITY', 65), ('E+2 - POOR ++', 47)]
+  YRREMOD: 106 values; top [('', 309655), ('2024', 6187), ('2020', 5576), ('2023', 5422), ('2019', 5101), ('2006', 4915), ('2018', 4603), ('2009', 4020), ('2008', 4016), ('2007', 3892), ('2005', 3814), ('2021', 3738), ('2015', 3651), ('2003', 3573), ('2017', 3191), ('2000', 3177), ('2016', 2828), ('2002', 2533), ('2004', 2450), ('1999', 2407), ('1996', 2124), ('2001', 2067), ('1990', 2060), ('1997', 1758), ('1995', 1749)]
+  EFFYR: 106 values; top [('', 309655), ('2024', 6187), ('2020', 5576), ('2023', 5422), ('2019', 5101), ('2006', 4915), ('2018', 4603), ('2009', 4020), ('2008', 4016), ('2007', 3892), ('2005', 3814), ('2021', 3738), ('2015', 3651), ('2003', 3573), ('2017', 3191), ('2000', 3177), ('2016', 2828), ('2002', 2533), ('2004', 2450), ('1999', 2407), ('1996', 2124), ('2001', 2067), ('1990', 2060), ('1997', 1758), ('1995', 1749)]
+  COND: 9 values; top [('A - AVERAGE', 341448), ('G - GOOD', 42483), ('F - FAIR', 39726), ('V - VERY GOOD', 3148), ('P - POOR', 2027), ('E - EXCELLENT', 420), ('Q - VERY POOR', 268), ('U - UNSOUND', 187), ('', 71)]
