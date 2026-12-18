@@ -55,7 +55,14 @@ def text(fh, name):
 
 def one(name, fh):
     low = name.lower()
-    if low.endswith(".xlsx"):
+    if low.endswith(".xlsx") and "layout" in low:
+        import openpyxl
+        for ws in openpyxl.load_workbook(fh, read_only=True).worksheets:
+            print(" sheet", ws.title)
+            for row in ws.iter_rows(values_only=True):
+                if any(c is not None for c in row):
+                    print("  |", " | ".join("" if c is None else str(c) for c in row)[:300])
+    elif low.endswith(".xlsx"):
         xlsx(fh)
     elif low.endswith(".xls"):
         import xlrd
@@ -116,7 +123,7 @@ def one(name, fh):
                 show(names, [list(r.record(i)) for i in range(min(3, len(r)))])
     elif low.endswith(".pdf"):
         from pypdf import PdfReader
-        for page in PdfReader(io.BytesIO(fh.read())).pages[:12]:
+        for page in PdfReader(io.BytesIO(fh.read())).pages[:80]:
             print(page.extract_text())
             print("  ---- page break")
     else:
