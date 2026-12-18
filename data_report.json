@@ -652,6 +652,37 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "belmont-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.2,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.01
+  },
+  "homes": 20104,
+  "pay_year": 2026,
+  "rows": 20831,
+  "source": "Belmont County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    20822
+   ],
+   [
+    "Res condo",
+    9
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.201,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
  "benton": {
   "filled": {
    "ANUMBER": 0.75,
@@ -1044,6 +1075,34 @@
   "with_sale": 0.334,
   "with_size": 0.797,
   "year_basis": "Stated in the county's file."
+ },
+ "butler-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.91,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.12
+  },
+  "homes": 113531,
+  "rows": 117046,
+  "source": "Butler County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    110092
+   ],
+   [
+    "Res condo",
+    6954
+   ]
+  ],
+  "with_sale": 0.905,
+  "with_size": 1.0
  },
  "calhoun-fl": {
   "filled": {
@@ -2049,6 +2108,37 @@
   "value_year": 2026,
   "with_sale": 0.209,
   "with_size": 0.827,
+  "year_basis": "Stated in the county's file."
+ },
+ "coshocton-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.52,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.19
+  },
+  "homes": 9871,
+  "pay_year": 2026,
+  "rows": 9925,
+  "source": "Coshocton County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    9880
+   ],
+   [
+    "Res condo",
+    45
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.522,
+  "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
  "crawford-oh": {
@@ -3182,6 +3272,34 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "gallia-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.79,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 5931,
+  "rows": 5959,
+  "source": "Gallia County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    5953
+   ],
+   [
+    "Res condo",
+    6
+   ]
+  ],
+  "with_sale": 0.786,
+  "with_size": 1.0
+ },
  "galveston-tx": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3236,6 +3354,37 @@
   ],
   "value_year": 2026,
   "with_sale": 0.298,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "geauga-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.35,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 29909,
+  "pay_year": 2026,
+  "rows": 29932,
+  "source": "Geauga County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    28558
+   ],
+   [
+    "Res condo",
+    1374
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.354,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -3482,6 +3631,33 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
+ "guernsey-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.46,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.71,
+   "ZIP": 1.0
+  },
+  "homes": 11068,
+  "pay_year": 2026,
+  "rows": 11274,
+  "source": "Guernsey County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    11274
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.457,
+  "with_size": 0.718,
   "year_basis": "Stated in the county's file."
  },
  "gulf-fl": {
@@ -4917,6 +5093,34 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "lawrence-oh": {
+  "filled": {
+   "ANUMBER": 0.98,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.45,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.08
+  },
+  "homes": 15604,
+  "rows": 16067,
+  "source": "Lawrence County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    16013
+   ],
+   [
+    "Res condo",
+    54
+   ]
+  ],
+  "with_sale": 0.453,
+  "with_size": 1.0
+ },
  "lee-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -5759,6 +5963,33 @@
   "value_year": 2026,
   "with_sale": 0.421,
   "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "morgan-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.27,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.98
+  },
+  "homes": 3333,
+  "pay_year": 2026,
+  "rows": 3387,
+  "source": "Morgan County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    3387
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.273,
+  "with_size": 0.996,
   "year_basis": "Stated in the county's file."
  },
  "morrison": {
@@ -7127,6 +7358,34 @@
   "with_sale": 0.0,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
+ },
+ "ross-oh": {
+  "filled": {
+   "ANUMBER": 0.97,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.42,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 18703,
+  "rows": 19241,
+  "source": "Ross County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    18960
+   ],
+   [
+    "Res condo",
+    281
+   ]
+  ],
+  "with_sale": 0.424,
+  "with_size": 0.999
  },
  "salt-lake-ut": {
   "filled": {
@@ -8551,6 +8810,34 @@
   "with_sale": 0.402,
   "with_size": 0.997,
   "year_basis": "Stated in the county's file."
+ },
+ "washington-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.47,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.94
+  },
+  "homes": 16839,
+  "rows": 16949,
+  "source": "Washington County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    16905
+   ],
+   [
+    "Res condo",
+    44
+   ]
+  ],
+  "with_sale": 0.467,
+  "with_size": 0.999
  },
  "washington-or": {
   "filled": {
