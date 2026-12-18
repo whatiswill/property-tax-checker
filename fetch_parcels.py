@@ -1529,6 +1529,17 @@ SHARED_XML = {
                   "https://www.holmescountyauditor.org/api/Document/PublicRecordsXml.zip"),
     "Knox OH": ("https://auditor.knoxcounty.oh.gov/api/Media?p=Documents/GISExtract.zip",  # addresses the deputy auditor sent
                 "https://auditor.knoxcounty.oh.gov/api/Media?p=Documents/PublicRecords.zip"),
+    # Posted on each auditor's "Property Data Downloads" page (found December 2026).
+    "Geauga OH": ("https://realestate.geauga.oh.gov/api/Document/GISExtract.zip",
+                  "https://realestate.geauga.oh.gov/api/Document/PublicRecordsExtract.zip"),
+    "Belmont OH": ("https://belmontcountyauditor.org/api/Document/GIS.zip",
+                   "https://belmontcountyauditor.org/api/Document/PublicRecordsRequest.zip"),
+    "Guernsey OH": ("https://guernsey-auditor-public.issg.io/api/Document/GIS.zip",
+                    "https://guernsey-auditor-public.issg.io/api/Document/PublicRecordsXML.zip"),
+    "Coshocton OH": ("https://www.coshcoauditor.org/media/Documents/GISExtract.zip",
+                     "https://www.coshcoauditor.org/media/Documents/PublicExtract.zip"),
+    "Morgan OH": ("https://www.morgancountyauditor.org/api/Document/GISExtract.zip",
+                  "https://www.morgancountyauditor.org/api/Document/XMLExtract.zip"),
 }
 
 
@@ -1710,6 +1721,8 @@ STANDALONE.update({name: fetch_governmax_oh(name) for name in GOVERNMAX})
 GOVERNMAX_TEXT = {
     "Adams OH": "https://beaconfiledata.blob.core.windows.net/adamscountyoh/downloads/CAMADatabase.zip?sv=2023-01-03"
                 "&st=2025-01-13T14%3A34%3A29Z&se=2030-01-14T14%3A34%3A00Z&sr=b&sp=r&sig=CQC7ysIEag0Ntf46S4aGDDByMumepjVxxgMzUk0MjEU%3D",
+    # Lawrence: the zip linked from the Auditor's Downloads posts holds the same text tables.
+    "Lawrence OH": "https://share.pivotpoint.us/oh/lawrence/cama/lawrenceoh.zip",
 }
 
 
@@ -1749,7 +1762,10 @@ STANDALONE.update({name: fetch_governmax_text(name) for name in GOVERNMAX_TEXT})
 
 # ---- Mercer posts its whole records system as one zip of text tables (the address came from the auditor's office).
 # Four tables are read. Owner, mailing and legal-description columns are never requested.
-ARC_ZIPS = {"Mercer OH": "https://share.pivotpoint.us/oh/mercer/cama/MercerWebExtract.zip"}
+ARC_ZIPS = {"Mercer OH": "https://share.pivotpoint.us/oh/mercer/cama/MercerWebExtract.zip",
+            # Ross and Washington link the same tables from their Auditors' posts, without the tax bill tables.
+            "Ross OH": "https://share.pivotpoint.us/oh/ross/cama/rossoh.zip",
+            "Washington OH": "https://share.pivotpoint.us/oh/washington/cama/cama_data.zip"}
 
 
 def fetch_arc_oh(name: str):
@@ -1760,7 +1776,10 @@ def fetch_arc_oh(name: str):
         z = open_zip(ARC_ZIPS[name])
 
         def table(member, want):
-            with z.open(next(n for n in z.namelist() if n.lower() == member.lower())) as f:
+            real = next((n for n in z.namelist() if n.lower() == member.lower()), None)
+            if real is None:  # some counties leave the tax bill tables out: no tax year, no tax amounts
+                return
+            with z.open(real) as f:
                 yield from delimited(io.TextIOWrapper(f, encoding="latin-1", newline=""), want)
         year = next(table("TB_ARC_ExtractControl.txt", ["TaxYrRE"]), {}).get("TaxYrRE")
         bills = {b["ParcelNbr"]: b for b in table("TB_ARC_AutoPayExtract.txt",
@@ -1801,6 +1820,9 @@ def fetch_arc_oh(name: str):
         # The state's map layer numbers Mercer parcels by the county's map number, not its parcel number.
         by_map = ohio_points(county)
         points = {pin_key(pin): by_map[pin_key(m)] for pin, m in map_numbers.items() if m and pin_key(m) in by_map}
+        direct = sum(1 for pin in map_numbers if pin_key(pin) in by_map)
+        if direct > len(points):  # other counties' map points carry the parcel number itself
+            points = by_map
         find = place_finder(census_areas(list(points.values())))
         places = {p["mpropertyNumber"]: find(points.get(pin_key(p["mpropertyNumber"]))) for p in parcels if not p["mlocCity"]}
         print(f"  {county}: tax year {year}; {len(by_map)} map points, map numbers {list(map_numbers.values())[1000:1003]}; {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings "
@@ -2076,6 +2098,7 @@ CLT_ZIPS = {
     "Ashtabula OH": ("https://auditor.ashtabulacounty.gov/dnn/cltdat2025.zip", "DWELDAT"),
     "Clark OH": ("https://drive.usercontent.google.com/download?id=18fz3fRM2clT3bgKQPGUaaiFTkv7qR1mF&export=download&confirm=t", "DWELL"),
     "Athens OH": ("https://share.pivotpoint.us/OH/Athens/CAMA/AA407.zip", "DWELL"),
+    "Gallia OH": ("https://share.pivotpoint.us/oh/gallia/cama/cama_data.zip", "DWELL"),  # linked from the Auditor's Downloads posts
     # Butler: the "Complete Data Export" on the Auditor's reports page: a public share whose zip holds the same export.
     "Butler OH": ("https://files.bcohio.gov/s/7TRnwzdGbTnrHie/download", "DWELL"),
 }
