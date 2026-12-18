@@ -1,4 +1,5 @@
-https://data.cityofnewyork.us/resource/8y4t-faws.csv?$select=year,period,count(*)&$where=boro='4'%20AND%20curtaxclass='1'&$group=year,period&$limit=20
-https://data.cityofnewyork.us/resource/64uk-42ks.csv?$select=count(*)&$where=borocode='4'%20AND%20landuse%20in%20('1','2')
-https://data.cityofnewyork.us/resource/64uk-42ks.csv?$select=bbl,address,bldgarea,latitude&$where=borocode='4'%20AND%20landuse='1'&$limit=3
-https://www.hamiltontn.gov/DownloadRecords.aspx
+https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/ITSPE_08172026/FeatureServer?f=json
+https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/ITSPE_08172026/FeatureServer/0
+https://www.asr.pima.gov/Downloads/Data/realprop/2027/noticeval/
+https://www.asr.pima.gov/Downloads/Data/realprop/2027/noticeval/Notice27.ZIP#Notice27.zip
+https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/LandRecords/MapServer?f=json
