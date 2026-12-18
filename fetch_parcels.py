@@ -487,6 +487,12 @@ except OSError:
 FRANKLIN_OUT = "https://apps.franklincountyauditor.com/Outside_User_Files/"
 
 
+def franklin_pin(value) -> str:
+    """'010-000001-00', '010-000001' or '01000000100' -> '01000000100' (the parcel file and the appraisal export differ)."""
+    d = re.sub(r"\D", "", str(value or ""))
+    return d + "00" if len(d) == 9 else d
+
+
 def franklin_quality() -> dict[str, dict]:
     """Condition, grade and remodel / effective year from the auditor's newest monthly appraisal export
     (Dwelling.txt in a tab-delimited zip), keyed by the parcel number's digits. Empty if the export can't be read."""
@@ -519,8 +525,9 @@ def franklin_quality() -> dict[str, dict]:
             print(f"  Franklin appraisal export {member} columns: {cols[:80]}")
             pin = next(c for c in cols if re.search(r"par", c, re.I))
             find = {c.upper(): c for c in cols}
-            rows = [{"pin": re.sub(r"\D", "", r.get(pin) or ""), **{k: r.get(find[k]) for k in
+            rows = [{"pin": franklin_pin(r.get(pin)), **{k: r.get(find[k]) for k in
                      ("COND", "CDU", "GRADE", "YRBLT", "YRREMOD", "EFFYR") if k in find}} for r in reader]
+        print(f"  Franklin appraisal export pins {[r['pin'] for r in rows[:3]]}")
         print(f"  Franklin appraisal export {urllib.parse.unquote(url)}: {len(rows)} dwellings, columns {cols[:60]}")
         cond = "CDU" if any(r.get("CDU") for r in rows[:2000]) else "COND"
         return dwelling_quality(rows, "pin", cond=cond, grade="GRADE", built="YRBLT", later=("YRREMOD", "EFFYR"))
@@ -553,7 +560,7 @@ def franklin_oh_rows(records, to_lonlat, quality=None) -> list[dict]:
                     "HOMESTEAD": "Y" if str(r.get("HOMSTD") or "").upper() == "Y" else "N",
                     "LON": lon, "LAT": lat, "EMV_LAND": int(r.get("LNDVALUEBA") or 0),
                     "ACRES": 0 if kind == "condo" else round(float(r.get("ACRES") or 0), 4),
-                    **(quality or {}).get(re.sub(r"\D", "", pid), {})})
+                    **(quality or {}).get(franklin_pin(pid), {})})
     return out
 
 
@@ -585,7 +592,8 @@ def fetch_franklin_oh(out: Path) -> int:
 
         quality = franklin_quality()
         rows = franklin_oh_rows((rec.as_dict() for rec in reader.iterRecords(fields=want)), to_lonlat, quality)
-        print(f"  Franklin homes with a condition: {sum(1 for r in rows if r.get('COND_SCALE'))} of {len(rows)}")
+        print(f"  Franklin homes with a condition: {sum(1 for r in rows if r.get('COND_SCALE'))} of {len(rows)}; "
+              f"parcel pins {[franklin_pin(r['COUNTY_PIN']) for r in rows[:3]]}")
     with out.open("w") as fh:
         for row in rows:
             fh.write(json.dumps(row) + "\n")
@@ -1315,7 +1323,9 @@ COND_WORDS = {"EXCELLENT": 7, "EX": 7, "VERY GOOD": 6, "VG": 6, "GOOD": 5, "GD":
 
 def cond_num(value) -> int:
     """'GOOD', 'GD', 'A  AV' (Governmax: code and label) -> 1 (very poor) .. 7 (excellent); 0 when unknown."""
-    text = " ".join(str(value or "").upper().replace(".", " ").split())
+    text = " ".join(str(value or "").upper().replace(".", " ").split()).split(" - ")[0].strip()  # 'A - AVERAGE' (Franklin)
+    if text in ("V", "Q", "E", "U") and " - " in str(value):  # Franklin's letters: V very good, Q very poor, E excellent, U unsound
+        return {"V": 6, "Q": 1, "E": 7, "U": 1}[text]
     m = re.fullmatch(r"([A-Z]{1,2})-[A-Z][A-Z ]+", text)  # 'AV-AVERAGE', 'VP-VERY POOR' (code and label)
     if m:
         text = m.group(1)
@@ -1337,7 +1347,8 @@ def grade_num(value) -> int:
     if pct:  # Carroll gives the grade as its cost factor: 100% = C, 110% = C+, 90% = C-, 80% = D, 50% = E
         p = int(pct.group(1))
         return max(1, min(21, round(8 + (p - 90) / 10 if p >= 90 else 6 + (p - 80) / 5 if p >= 80 else 6 - (80 - p) / 10)))
-    m = re.fullmatch(r"\s*(AA|[A-EXS])\s*([+-])?[\d.]*\s*", str(value or "").upper())
+    m = re.fullmatch(r"\s*(AA|[A-EXS])\s*([+-])?[\d.]*\s*", str(value or "").upper().split(" - ")[0])  # 'C+1 - AVERAGE +'
+
     if not m:
         return 0
     return GRADE_LETTERS[m.group(1)] + (1 if m.group(2) == "+" else -1 if m.group(2) == "-" else 0)
