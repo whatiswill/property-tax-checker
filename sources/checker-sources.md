@@ -26,6 +26,14 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Davidson TN | services2.arcgis.com HdTo6HJqh92wn4D8 Parcels_view + building view | No terms on either layer |
 | Jackson MO | services3.arcgis.com 4LOAHoFXfea6Y3Et Parcel_Information 1, SalesVerification 0 | No terms on the layer |
 | Clark WA | gis.clark.wa.gov TaxlotsPublic 0 | Copyright "Clark County WA"; owner names removed by the county |
+| Sumner, Wilson, Tipton, Washington TN | Comptroller CAMA-to-GIS export layers (Sumner county AGO; Wilson via City of Mt. Juliet; Tipton; Washington) | No licence text on the layers seen |
+| Rutherford TN | services5.arcgis.com/A5C0MR9xfkxVRwat Parcel_Data/1 | No licence text on the layer seen |
+| Cleveland OK | ClevelandTaxParcelsJune2026 (county AGO) | No licence text on the layer seen |
+| Milwaukee WI | milwaukeemaps parcels_mprop MapServer/2 (MPROP) + data.milwaukee.gov arm's-length sales | Creative Commons Attribution (data.milwaukee.gov) |
+| York SC | services1.arcgis.com/2AGLxyiJoNiVHKwq Parcels/0 | None stated on the layer (per scouting report) |
+| Forsyth GA | geo.forsythco.com Public/Tax_Parcel/0 | Layer notes: "Any sale of this map or information contained on this map is expressly prohibited" without written permission; used under Will's Dec 18 rule |
+| Union NC | atlas.unioncountync.gov Property_Tax_Live (3 layers) | No licence text on the services (per scouting report) |
+| Berks PA | Berks_Assessment_CAMA_Residential_File/15 + Berks_County_Parcels_Public/0 | Copyright County of Berks; county data terms bar redistributing data in original format (not done); used under Will's Dec 18 rule |
 
 ## Dead or parked
 
@@ -43,3 +51,6 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Pueblo CO | Layer empty | Dec 17, 2026 |
 | Alameda CA, New Jersey statewide, Twin Cities MetroCTUs | No living area (per Duet) | Dec 18, 2026 |
 | California | Left out of the checker (Prop 13 values); database thread holds it | Dec 18, 2026 |
+| Williamson TN | Only copy (City of Brentwood) has no year built and has not changed since April 2025 | Dec 18, 2026 |
+| Hamilton IN | County services marked internal use only; Westfield copy is 2022 | Dec 18, 2026 |
+| Douglas GA | Values labelled 2023, no land split | Dec 18, 2026 |
