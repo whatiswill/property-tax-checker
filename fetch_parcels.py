@@ -516,7 +516,8 @@ def franklin_quality() -> dict[str, dict]:
         with z.open(member) as f:
             reader = csv.DictReader(io.TextIOWrapper(f, encoding="latin-1", newline=""), delimiter="\t")
             cols = reader.fieldnames or []
-            pin = next(c for c in cols if c.upper() in ("PARID", "PARCELID", "PARCEL", "PARCEL_ID"))
+            print(f"  Franklin appraisal export {member} columns: {cols[:80]}")
+            pin = next(c for c in cols if re.search(r"par", c, re.I))
             find = {c.upper(): c for c in cols}
             rows = [{"pin": re.sub(r"\D", "", r.get(pin) or ""), **{k: r.get(find[k]) for k in
                      ("COND", "CDU", "GRADE", "YRBLT", "YRREMOD", "EFFYR") if k in find}} for r in reader]
@@ -1318,6 +1319,9 @@ def cond_num(value) -> int:
     m = re.fullmatch(r"([A-Z]{1,2})-[A-Z][A-Z ]+", text)  # 'AV-AVERAGE', 'VP-VERY POOR' (code and label)
     if m:
         text = m.group(1)
+    m = re.fullmatch(r"\d+-([A-Z][A-Z ]+)", text)  # '3-AVERAGE' (Lorain: number and label)
+    if m:
+        text = m.group(1)
     if text in COND_WORDS:
         return COND_WORDS[text]
     last = text.split(" ")[-1] if text else ""
@@ -1329,6 +1333,10 @@ GRADE_LETTERS = {"E": 3, "D": 6, "C": 9, "B": 12, "A": 15, "AA": 18, "X": 18, "S
 
 def grade_num(value) -> int:
     """'C', 'C+', 'B-', 'C+1' (Governmax adds a step number) -> 3 points per letter, +1 / -1 for plus / minus."""
+    pct = re.fullmatch(r"\s*(\d{2,3})\s*%\s*", str(value or ""))
+    if pct:  # Carroll gives the grade as its cost factor: 100% = C, 110% = C+, 90% = C-, 80% = D, 50% = E
+        p = int(pct.group(1))
+        return max(1, min(21, round(8 + (p - 90) / 10 if p >= 90 else 6 + (p - 80) / 5 if p >= 80 else 6 - (80 - p) / 10)))
     m = re.fullmatch(r"\s*(AA|[A-EXS])\s*([+-])?[\d.]*\s*", str(value or "").upper())
     if not m:
         return 0

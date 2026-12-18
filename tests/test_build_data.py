@@ -619,9 +619,9 @@ def test_local_tax_rates_match_towns_with_zip_suffix():
 
 def test_condition_grade_and_effective_year_read_every_county_style():
     import fetch_parcels as fp
-    assert [fp.cond_num(v) for v in ["GOOD", "GD", "A  AV", "AV-AVERAGE", "VP-VERY POOR", "P-", "EXCELLENT", "", "NO CONTRIBUTORY VALU"]] == \
-        [5, 5, 4, 4, 1, 2, 7, 0, 0]
-    assert [fp.grade_num(v) for v in ["C", "C+", "B-", "C+1", "B+.5", "AA-", "X", "060", ""]] == [9, 10, 11, 10, 13, 17, 18, 0, 0]
+    assert [fp.cond_num(v) for v in ["GOOD", "GD", "A  AV", "AV-AVERAGE", "VP-VERY POOR", "P-", "EXCELLENT", "", "NO CONTRIBUTORY VALU", "3-AVERAGE"]] == \
+        [5, 5, 4, 4, 1, 2, 7, 0, 0, 4]
+    assert [fp.grade_num(v) for v in ["C", "C+", "B-", "C+1", "B+.5", "AA-", "X", "060", "", "100%", "85%"]] == [9, 10, 11, 10, 13, 17, 18, 0, 0, 9, 7]
     assert fp.eff_year("1950", "2016.00000", ".00000", "", "0") == 2016
     assert fp.dwelling_quality([{"p": "1", "c": "FR", "g": "D+", "y": "1920", "r": "1985"}, {"p": "1", "c": "EX"}],
                                "p", cond="c", grade="g", built="y", later=("r",)) == \
