@@ -3485,6 +3485,54 @@ def fetch_duplin_nc(out: Path) -> int:
 STANDALONE["Duplin NC"] = fetch_duplin_nc
 
 
+# ---- Currituck County NC: the county's posted tax parcel files (currituckcountync.gov Tax Parcel Data Files, "Updated"
+# set): parcel file (total and land value, acres, site address, city, ZIP, last sale with the county's qualified flag,
+# Global PIN) and dwelling file (living area, year built, effective year, one row per card). Map points from the state's
+# NC OneMap parcel layer by PIN. Owner, mailing and legal columns are never kept. Parcels with two cards are left out.
+CURRITUCK_NC = "https://www.currituckcountync.gov/wp-content/uploads/aa502nccur-updated-{}.xlsx"
+
+
+def fetch_currituck_nc(out: Path) -> int:
+    from collections import Counter
+    dwell, cards = {}, Counter()
+    for r in xlsx_rows(CURRITUCK_NC.format("dwelling"), ["Parcel ID", "Record Type", "Year Built", "Effective Year Built",
+                                                         "Living Area - Sqft"]):
+        if str(r.get("Record Type") or "").strip().upper() == "RES_BLDG":
+            pid = str(r.get("Parcel ID") or "").strip()
+            cards[pid] += 1
+            dwell[pid] = r
+    pts = nc1map_points("Currituck")
+    rows = []
+    for r in xlsx_rows(CURRITUCK_NC.format("parcel"), ["C_PARID", "TOTAL_LAND", "TOTAL_VALU", "ACREAGE", "STREET_NUM",
+                                                       "STREET_PRE", "STREET_NAM", "STREET_TYP", "STREET_SUFFIX",
+                                                       "SECONDARY_", "CITY", "ZIP_CODE", "SALE_DATE", "SALE_PRICE",
+                                                       "QUALIFIED_", "GLOBAL_PIN"]):
+        pid, gpin = str(r.get("C_PARID") or "").strip(), str(r.get("GLOBAL_PIN") or "").strip()
+        b, num = dwell.get(pid), str(r.get("STREET_NUM") or "").strip()
+        hit = pts.get(gpin) or pts.get(re.sub(r"\D", "", gpin)) or pts.get(pid)
+        if not b or cards[pid] != 1 or not num.isdigit() or not int(num) or not hit:
+            continue
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("STREET_PRE", "STREET_NAM", "STREET_TYP",
+                                                                  "STREET_SUFFIX")).upper().split())
+        value, land = dollars(r.get("TOTAL_VALU")), dollars(r.get("TOTAL_LAND"))
+        d, p = any_date(r.get("SALE_DATE")), dollars(r.get("SALE_PRICE"))
+        ok = str(r.get("QUALIFIED_") or "").strip().upper() == "Y"
+        city = " ".join(str(r.get("CITY") or "").split()).title() or hit[2]
+        row = co_row("Currituck", pid, str(int(num)), street, str(r.get("SECONDARY_") or "").strip(), city,
+                     str(r.get("ZIP_CODE") or "").strip() or hit[3], "single family", value,
+                     dollars(b.get("Living Area - Sqft")), dollars(b.get("Year Built")) or hit[1],
+                     (d, p) if ok and d and p >= 10000 else None, hit[0], 2026, land if 0 < land < value else 0,
+                     float(r.get("ACREAGE") or 0))
+        row["EFF_YEAR"] = eff_year(b.get("Year Built"), b.get("Effective Year Built"))
+        if value > 0 and row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    print(f"  Currituck NC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Currituck")))
+
+
+STANDALONE["Currituck NC"] = fetch_currituck_nc
+
+
 ALAMANCE_PARCELS = "https://apps.alamance-nc.com/arcgis/rest/services/Tax/AlamanceParcels/FeatureServer/0"
 ALAMANCE_HOME_STYLES = ("RANCH", "COLONIAL", "CONTEMPORARY", "CONVENTIONAL", "CAPE", "TOWNHOUSE", "TOWNHOME", "RESIDENTAL",
                         "RESIDENTIAL", "MODULAR", "CONDO", "SPLIT", "BUNGALOW", "COTTAGE", "VICTORIAN", "TUDOR", "LOG",
