@@ -1,2 +1,5 @@
-https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15/query?where=1%3D1&outFields=%2A&resultRecordCount=1&returnGeometry=false&f=json
-https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&resultRecordCount=1&returnGeometry=false&f=json
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15/query?where=1%3D1&outFields=SFLA&resultRecordCount=1&returnGeometry=false&f=json
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15/query?where=1%3D1&outFields=YRBLT&resultRecordCount=1&returnGeometry=false&f=json
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15/query?where=1%3D1&outFields=PHYCOND&resultRecordCount=1&returnGeometry=false&f=json
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15/query?where=1%3D1&outFields=PARID%2CCARD%2CTOTCARDS%2CTOTAL_VALUE%2CLAND_VALUE%2CACRES%2CLUC%2CLIVUNITS%2CTAXYR&resultRecordCount=1&returnGeometry=false&f=json
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15?f=json
