@@ -1,5 +1,6 @@
-https://assessor.boco.solutions/ASR_PublicDataFiles/Values.csv
-https://assessor.boco.solutions/ASR_PublicDataFiles/Account_Parcels.csv
-https://storage.googleapis.com/lc-public/asr/assessor-public-value-detail.csv
-https://storage.googleapis.com/lc-public/asr/assessor-public-account.csv
-https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/Parcels_BldgAreas_20250711/FeatureServer/0
+https://phl.carto.com/api/v2/sql?q=SELECT%20parcel_number,location,unit,zip_code,market_value,taxable_land,exempt_land,taxable_building,exempt_building,total_livable_area,total_area,year_built,sale_price,sale_date,category_code_description,building_code_description,assessment_date,ST_X(the_geom)%20x,ST_Y(the_geom)%20y%20FROM%20opa_properties_public%20LIMIT%203
+https://phl.carto.com/api/v2/sql?q=SELECT%20category_code_description,count(*)%20FROM%20opa_properties_public%20GROUP%20BY%201
+https://opendata-downloads.s3.amazonaws.com/opa_properties_public.csv
+https://data.wprdc.org/dataset/2b3df818-601e-4f06-b150-643557229491/resource/9a1c60bd-f9f7-4aba-aeb7-af8c3aaa44e5/download/assessments.csv
+https://www.arcgis.com/sharing/rest/search?q=Allegheny%20County%20parcel%20centroids&num=10&f=json
+https://gis.mcassessor.maricopa.gov/arcgis/rest/services/Parcels/MapServer/0
