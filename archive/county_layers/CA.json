@@ -549,5 +549,15 @@
   "in_state": true,
   "url": "https://webmaps.sandiego.gov/arcgis/rest/services/GeocoderMerged/MapServer/1",
   "value_fields": []
+ },
+ "Los Angeles County (Assessor sales)": {
+  "count": 75854,
+  "fields": null,
+  "in_state": true,
+  "url": "https://assessor.gis.lacounty.gov/oota/rest/services/PAIS/pais_sales_parcels/MapServer/0",
+  "value_fields": [
+   "SALEPRICE",
+   "SALEDATE"
+  ]
  }
 }
