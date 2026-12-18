@@ -1,2 +1,4 @@
-https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_Public/FeatureServer?f=json
-https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services?f=json
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_V2/FeatureServer/0/query?where=1%3D1&outFields=PROPID%2CFULLSITEADDRESS%2CSITEADDRESS_CSZ%2CMUNICIPALNAME&resultRecordCount=2&returnGeometry=false&f=json
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_V2/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels/FeatureServer/0/query?where=1%3D1&outFields=PROPID%2CFULLSITEADDRESS%2CSITEADDRESS_CSZ%2CMUNICIPALNAME&resultRecordCount=2&returnGeometry=false&f=json
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
