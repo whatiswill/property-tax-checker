@@ -3306,6 +3306,105 @@ def fetch_moore_nc(out: Path) -> int:
 STANDALONE["Moore NC"] = fetch_moore_nc
 
 
+# ---- Harnett County NC: the county's tax parcel layer (Tax/Parcels/MapServer/0): total market and land value, heated
+# area, year built, parcel type, building count, acres, site address, city, ZIP, lon/lat and the last sale with its
+# qualified code (Q counts). Owner and mailing fields are never requested.
+HARNETT_NC = "https://gis.harnett.org/arcgis/rest/services/Tax/Parcels/MapServer/0"
+
+
+def fetch_harnett_nc(out: Path) -> int:
+    from collections import Counter
+    kinds, rows, seen = Counter(), [], set()
+    for r in table_rows(HARNETT_NC, ["PIN", "ParcelType", "HouseNumber", "StreetDirection", "StreetName", "StreetType",
+                                     "StreetSuffix", "UnitNumber", "ParCity", "ParZipCode", "TotalMarketValue",
+                                     "ParcelLandValue", "TotalAcutalAreaHeated", "ActualYearBuilt", "CalculatedLandArea",
+                                     "SalePrice", "DeedDate", "QualifiedCode", "BuildingCount", "MobileHomeIndicator",
+                                     "Longitude", "Latitude"], where="TotalAcutalAreaHeated > 300"):
+        t = str(r.get("ParcelType") or "").strip().upper()
+        kinds[t] += 1
+        kind = "single family" if t == "SINGLE FAMILY" else "condo" if "TOWN" in t or "CONDO" in t else None
+        pin, num = str(r.get("PIN") or "").strip(), str(r.get("HouseNumber") or "").strip()
+        if not kind or not pin or pin in seen or not num.isdigit() or (r.get("BuildingCount") or 1) > 1 or \
+                r.get("MobileHomeIndicator") or not r.get("Longitude") or not r.get("Latitude"):
+            continue
+        seen.add(pin)
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("StreetDirection", "StreetName", "StreetType",
+                                                                  "StreetSuffix")).upper().split())
+        value, land = dollars(r.get("TotalMarketValue")), dollars(r.get("ParcelLandValue"))
+        d, p = any_date(r.get("DeedDate")), dollars(r.get("SalePrice"))
+        ok = str(r.get("QualifiedCode") or "").strip().upper() == "Q"
+        row = co_row("Harnett", pin, num, street, str(r.get("UnitNumber") or "").strip(),
+                     " ".join(str(r.get("ParCity") or "").split()).title(), str(r.get("ParZipCode") or ""), kind, value,
+                     dollars(r.get("TotalAcutalAreaHeated")), dollars(r.get("ActualYearBuilt")),
+                     (d, p) if ok and d and p >= 10000 else None,
+                     (round(float(r["Longitude"]), 6), round(float(r["Latitude"]), 6)), 2026,
+                     land if 0 < land < value else 0, float(r.get("CalculatedLandArea") or 0) if kind == "single family" else 0)
+        if value > 0:
+            rows.append(row)
+    print("  Harnett parcel types:", kinds.most_common(12))
+    print(f"  Harnett NC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Harnett")))
+
+
+STANDALONE["Harnett NC"] = fetch_harnett_nc
+
+
+# ---- Catawba County NC: the county's SearchLayers_Joined service: residential buildings (table 9: living area, year
+# built, remodel year, grade, CDU condition, card), values and last sale (table 8: total, land, sale amount and date),
+# site addresses (table 5: number, street, unit, city, ZIP, acres), parcel outlines (layer 1, by PIN) for map points.
+# The tables have no object id, so they are paged by offset in pinc order. Owner, mailing and legal columns are never
+# requested. No sale qualification code (0.5-2x rule). Parcels with more than one building card are left out.
+CATAWBA_NC = "https://arcgis2.catawbacountync.gov/arcgis/rest/services/Search/SearchLayers_Joined/MapServer"
+
+
+def fetch_catawba_nc(out: Path) -> int:
+    from collections import Counter
+    pts = {}
+    for r in table_rows(f"{CATAWBA_NC}/1", ["PIN"], geom=True):
+        if r.get("PIN") and r.get("_pt"):
+            pts[str(r["PIN"]).strip()] = r["_pt"]
+    print(f"  Catawba parcel points: {len(pts)}")
+    res, cards = {}, Counter()
+    for r in offset_rows(f"{CATAWBA_NC}/9", ["pinc", "year_built", "year_remodeled", "tot_living_area", "card", "grade",
+                                             "cdu"], "tot_living_area > 300", "pinc", page=2000):
+        pinc = str(r.get("pinc") or "").strip()
+        cards[pinc[:12]] += 1
+        res[pinc] = r
+    vals = {}
+    for r in offset_rows(f"{CATAWBA_NC}/8", ["pinc", "class", "land_value", "total_value", "sale_amount", "sale_date"],
+                         "total_value > 0", "pinc", page=2000):
+        vals[str(r.get("pinc") or "").strip()] = r
+    print("  Catawba classes:", Counter(str(v.get("class")) for k, v in vals.items() if k in res).most_common(12))
+    rows, seen = [], set()
+    for r in offset_rows(f"{CATAWBA_NC}/5", ["pinc", "bldg_no", "unit_no", "street_comp", "city", "zip", "calcac"],
+                         "bldg_no IS NOT NULL", "pinc", page=2000):
+        pinc = str(r.get("pinc") or "").strip()
+        b, v = res.get(pinc), vals.get(pinc)
+        num = str(r.get("bldg_no") or "").strip()
+        pt = pts.get(pinc) or pts.get(pinc[:12])
+        if not b or not v or pinc in seen or cards[pinc[:12]] != 1 or not num.isdigit() or not int(num) or not pt:
+            continue
+        seen.add(pinc)
+        value, land = dollars(v.get("total_value")), dollars(v.get("land_value"))
+        d, p = any_date(v.get("sale_date")), dollars(v.get("sale_amount"))
+        unit = str(r.get("unit_no") or "").strip()
+        kind = "condo" if unit else "single family"
+        row = co_row("Catawba", pinc, str(int(num)), " ".join(str(r.get("street_comp") or "").upper().split()), unit,
+                     " ".join(str(r.get("city") or "").split()).title(), str(r.get("zip") or ""), kind, value,
+                     dollars(b.get("tot_living_area")), dollars(b.get("year_built")),
+                     (d, p) if d and p >= 10000 else None, pt, 2026, land if 0 < land < value else 0,
+                     float(r.get("calcac") or 0) if kind == "single family" else 0)
+        row["COND_SCALE"], row["GRADE_SCALE"] = cond_num(b.get("cdu")), grade_num(b.get("grade"))
+        row["EFF_YEAR"] = eff_year(b.get("year_built"), b.get("year_remodeled"))
+        if value > 0:
+            rows.append(row)
+    print(f"  Catawba NC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Catawba")))
+
+
+STANDALONE["Catawba NC"] = fetch_catawba_nc
+
+
 ALAMANCE_PARCELS = "https://apps.alamance-nc.com/arcgis/rest/services/Tax/AlamanceParcels/FeatureServer/0"
 ALAMANCE_HOME_STYLES = ("RANCH", "COLONIAL", "CONTEMPORARY", "CONVENTIONAL", "CAPE", "TOWNHOUSE", "TOWNHOME", "RESIDENTAL",
                         "RESIDENTIAL", "MODULAR", "CONDO", "SPLIT", "BUNGALOW", "COTTAGE", "VICTORIAN", "TUDOR", "LOG",
@@ -3945,6 +4044,126 @@ def fetch_norfolk_va(out: Path) -> int:
 
 
 STANDALONE["Norfolk City VA"] = fetch_norfolk_va
+
+
+# ---- Roanoke County VA (with the Town of Vinton): the county's Parcel_Report layer (one row per building card):
+# market total and land value for all cards, finished area, year built, building type, acres, site address, ZIP city,
+# lat/lon and the last sale with its validity (QUALIFIED counts). Owner and mailing fields are never requested.
+ROANOKE_CO_VA = "https://arcgis.roanokecountyva.gov/public/rest/services/Published_Geodata/RealEstate/MapServer/24"
+ROANOKE_CO_KINDS = {"SINGLE FAMILY RESIDENCE": "single family", "SINGLE FAMILY SMALL": "single family",
+                    "RURAL HOMESITE": "single family", "RURAL HOMESITE / SMALL": "single family",
+                    "PATIO HOME": "single family", "TOWNHOUSE": "condo", "CONDOMINIUM": "condo"}
+
+
+def fetch_roanoke_county_va(out: Path) -> int:
+    from collections import Counter
+    recs, cards = [], Counter()
+    for r in table_rows(ROANOKE_CO_VA, ["ParcelID", "MaxOfCardNumber", "BuildingTypeDescription", "TotalFinSqFt",
+                                        "YearBuilt", "SumAllCardsTotalMarketValue", "SumAllCardsLandOnlyValue",
+                                        "Calc_Acreage", "Address_Number", "Prefix_Directional", "Street_Name",
+                                        "Street_Suffix", "Unit_Number", "Zip_City", "Zip_Code", "LATITUDE", "LONGITUDE",
+                                        "TaxYearForValue", "SalePrice1", "SaleDateYMD1", "SaleValidityDescription1"],
+                        where="TotalFinSqFt > 0"):
+        cards[str(r.get("ParcelID") or "").strip()] += 1
+        recs.append(r)
+    rows = []
+    for r in recs:
+        pin = str(r.get("ParcelID") or "").strip()
+        kind = ROANOKE_CO_KINDS.get(str(r.get("BuildingTypeDescription") or "").strip().upper())
+        num = str(r.get("Address_Number") or "").strip()
+        if not kind or cards[pin] != 1 or (r.get("MaxOfCardNumber") or 1) > 1 or not num.isdigit() or \
+                not r.get("LATITUDE") or not r.get("LONGITUDE"):
+            continue
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("Prefix_Directional", "Street_Name",
+                                                                  "Street_Suffix")).upper().split())
+        value, land = dollars(r.get("SumAllCardsTotalMarketValue")), dollars(r.get("SumAllCardsLandOnlyValue"))
+        d, p = any_date(r.get("SaleDateYMD1")), dollars(r.get("SalePrice1"))
+        ok = str(r.get("SaleValidityDescription1") or "").strip().upper() == "QUALIFIED"
+        row = co_row("Roanoke", pin, num, street, str(r.get("Unit_Number") or "").strip(),
+                     " ".join(str(r.get("Zip_City") or "").split()).title(), str(r.get("Zip_Code") or ""), kind, value,
+                     dollars(r.get("TotalFinSqFt")), dollars(r.get("YearBuilt")),
+                     (d, p) if ok and d and p >= 10000 else None,
+                     (round(float(r["LONGITUDE"]), 6), round(float(r["LATITUDE"]), 6)),
+                     int(r.get("TaxYearForValue") or 2026), land if 0 < land < value else 0,
+                     float(r.get("Calc_Acreage") or 0) if kind == "single family" else 0)
+        if value > 0 and row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    print(f"  Roanoke County VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Roanoke")))
+
+
+STANDALONE["Roanoke VA"] = fetch_roanoke_county_va
+
+
+# ---- Lynchburg VA: the city assessor's parcel layer (Property/MapServer/13): current total and land value, finished
+# size, year built, property class, legal acres, site address and the last sale (no qualification code: 0.5-2x rule).
+# Owner and mailing fields are never requested.
+LYNCHBURG_VA = "https://mapviewer.lynchburgva.gov/arcgis/rest/services/Property/Property/MapServer/13"
+LYNCHBURG_KINDS = {"RESIDENTIAL - DETACHED SNG FAM": "single family", "RESIDENTIAL - ATTACHED SNG FAM": "condo",
+                   "RESIDENTIAL - TOWNHOUSE": "condo", "RESIDENTIAL - CONDOMINIUM": "condo"}
+
+
+def fetch_lynchburg_va(out: Path) -> int:
+    from collections import Counter
+    recs, seen = [], Counter()
+    for r in table_rows(LYNCHBURG_VA, ["Parcel_ID", "LocNum", "LocStrtName", "LocStrtType", "LocUnitNum", "LocZip",
+                                       "Current_Total", "Current_Land", "FinSize", "YrBuilt", "LegalAc", "Sale1Amt",
+                                       "Sale1dt", "PCDesc", "NumDwlg"], where="FinSize > 0", geom=True):
+        seen[str(r.get("Parcel_ID") or "").strip()] += 1
+        recs.append(r)
+    rows = []
+    for r in recs:
+        pin, num = str(r.get("Parcel_ID") or "").strip(), str(r.get("LocNum") or "").strip()
+        kind = LYNCHBURG_KINDS.get(str(r.get("PCDesc") or "").strip().upper())
+        if not kind or seen[pin] != 1 or (r.get("NumDwlg") or 1) > 1 or not num.isdigit() or not r.get("_pt"):
+            continue
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("LocStrtName", "LocStrtType")).upper().split())
+        value, land = dollars(r.get("Current_Total")), dollars(r.get("Current_Land"))
+        d, p = any_date(r.get("Sale1dt")), dollars(r.get("Sale1Amt"))
+        row = co_row("Lynchburg City", pin, num, street, str(r.get("LocUnitNum") or "").strip(), "Lynchburg",
+                     str(r.get("LocZip") or ""), kind, value, dollars(r.get("FinSize")), dollars(r.get("YrBuilt")),
+                     (d, p) if d and p >= 10000 else None, r["_pt"], 2026, land if 0 < land < value else 0,
+                     float(r.get("LegalAc") or 0) if kind == "single family" else 0)
+        if value > 0 and row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    print(f"  Lynchburg VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Lynchburg City VA"] = fetch_lynchburg_va
+
+
+# ---- Winchester VA: the city's parcel layer (Winchester/Parcels/MapServer/0): total and land value, living area
+# (text), year built, condition and grade, acres, site address, last sale (no qualification code: 0.5-2x rule).
+# Owner, grantor and mailing fields are never requested.
+WINCHESTER_VA = "https://gis.winchesterva.gov/arcgis/rest/services/Winchester/Parcels/MapServer/0"
+
+
+def fetch_winchester_va(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(WINCHESTER_VA, ["PID", "MHSE_", "MDIRCT", "MSTRT", "MSTTYP", "MPRZP1", "MTOTPR", "MTOTLD",
+                                        "MTOTA", "MYRBLT", "MACRE", "CONDDESC", "CLASSDESC", "MSELLP", "DATESOLD",
+                                        "OCCDESC"], where="OCCDESC IN ('DWELLING', 'TOWNHOUSE-CONDOMINUM')", geom=True):
+        pin, num = str(r.get("PID") or "").strip(), str(r.get("MHSE_") or "").strip()
+        if not pin or pin in seen or not num.isdigit() or not int(num) or not r.get("_pt"):
+            continue
+        seen.add(pin)
+        kind = "single family" if str(r.get("OCCDESC")).strip().upper() == "DWELLING" else "condo"
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("MDIRCT", "MSTRT", "MSTTYP")).upper().split())
+        value, land = dollars(r.get("MTOTPR")), dollars(r.get("MTOTLD"))
+        d, p = any_date(r.get("DATESOLD")), dollars(r.get("MSELLP"))
+        row = co_row("Winchester City", pin, num, street, "", "Winchester", str(r.get("MPRZP1") or ""), kind, value,
+                     dollars(r.get("MTOTA")), dollars(r.get("MYRBLT")), (d, p) if d and p >= 10000 else None, r["_pt"],
+                     2026, land if 0 < land < value else 0, float(r.get("MACRE") or 0) if kind == "single family" else 0)
+        row["COND_SCALE"] = cond_num(r.get("CONDDESC"))
+        row["GRADE_SCALE"] = grade_num(re.sub(r"(?i)^grade\s*", "", str(r.get("CLASSDESC") or "")))
+        if value > 0 and row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    print(f"  Winchester VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, rows)
+
+
+STANDALONE["Winchester City VA"] = fetch_winchester_va
 
 
 # ---- Charlottesville VA: the city's open data tables (OpenData_2): residential details (/17: finished living area,

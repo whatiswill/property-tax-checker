@@ -40,6 +40,11 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Linn IA | Linn County AssessorCAMA layers | No licence text seen on the services |
 | Norfolk City VA | data.norfolk.gov qva7-tzrf + ere7-kake | City open data portal (terms to confirm in next check) |
 | Hays TX | hayscad.com 2026 property data export + 2024 lot shapefile | Posted for public download by the appraisal district; owner and sales files not read |
+| Roanoke VA (county) | arcgis.roanokecountyva.gov RealEstate/MapServer/24 | No licence text on the layer |
+| Lynchburg City VA | mapviewer.lynchburgva.gov Property/MapServer/13 | Not a legal map or survey; points to the city's data sharing policy (not found online); used under Will's Dec 18 rule |
+| Winchester City VA | gis.winchesterva.gov Winchester/Parcels/0 | No licence text on the layer |
+| Harnett NC | gis.harnett.org Tax/Parcels/0 | No licence text on the layer |
+| Catawba NC | arcgis2.catawbacountync.gov Search/SearchLayers_Joined (tables 5, 8, 9, layer 1) | No licence text on the service |
 
 ## Dead or parked
 
