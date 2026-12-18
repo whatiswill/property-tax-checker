@@ -1121,6 +1121,37 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "champaign-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.42,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.03
+  },
+  "homes": 11760,
+  "pay_year": 2027,
+  "rows": 11770,
+  "source": "Champaign County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    11430
+   ],
+   [
+    "Res condo",
+    340
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.417,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "charlotte-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3456,6 +3487,37 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "highland-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.7,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.0
+  },
+  "homes": 10744,
+  "pay_year": 2027,
+  "rows": 10810,
+  "source": "Highland County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    10809
+   ],
+   [
+    "Res condo",
+    1
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.702,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "highlands-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -3622,6 +3684,37 @@
   ],
   "with_sale": 0.0,
   "with_size": 0.0
+ },
+ "huron-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.57,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.81,
+   "ZIP": 1.0
+  },
+  "homes": 16570,
+  "pay_year": 2026,
+  "rows": 16607,
+  "source": "Huron County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    15914
+   ],
+   [
+    "Res condo",
+    693
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.566,
+  "with_size": 0.811,
+  "year_basis": "Stated in the county's file."
  },
  "indian-river-fl": {
   "filled": {
@@ -4327,6 +4420,14 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "lake-oh": {
+  "filled": {},
+  "homes": 0,
+  "rows": 0,
+  "useclass_top": [],
+  "with_sale": 0.0,
+  "with_size": 0.0
+ },
  "larimer-co": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4979,6 +5080,34 @@
   "with_size": 0.997,
   "year_basis": "Stated in the county's file."
  },
+ "miami-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.56,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.02
+  },
+  "homes": 36143,
+  "rows": 36170,
+  "source": "Miami County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    35857
+   ],
+   [
+    "Res condo",
+    313
+   ]
+  ],
+  "with_sale": 0.562,
+  "with_size": 1.0
+ },
  "middlesex-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -5088,6 +5217,37 @@
   "value_year": 2026,
   "with_sale": 0.076,
   "with_size": 0.989,
+  "year_basis": "Stated in the county's file."
+ },
+ "montgomery-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 0.99,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.09,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.99
+  },
+  "homes": 177364,
+  "pay_year": 2027,
+  "rows": 178800,
+  "source": "Montgomery County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    168941
+   ],
+   [
+    "Res condo",
+    9859
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.094,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "montgomery-va": {
@@ -5813,6 +5973,37 @@
   ],
   "with_sale": 0.0,
   "with_size": 0.0
+ },
+ "pickaway-oh": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.88,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 0.01
+  },
+  "homes": 15607,
+  "pay_year": 2027,
+  "rows": 16173,
+  "source": "Pickaway County Auditor",
+  "useclass_top": [
+   [
+    "Res single family",
+    15533
+   ],
+   [
+    "Res condo",
+    640
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.872,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
  },
  "pierce-wa": {
   "filled": {
