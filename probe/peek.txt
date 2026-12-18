@@ -1,4 +1,7 @@
-https://services2.arcgis.com/G5vR3cOjh6g2Ed8E/ArcGIS/rest/services/Parcels_NEW/FeatureServer/0
-https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Durham%27&outFields=parno,altparno,nparno,structyear&resultRecordCount=3&returnGeometry=false&f=json
-https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Utah_LIR/FeatureServer/0
-https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Weber_LIR/FeatureServer/0
+https://giscat.ne.gov/enterprise/rest/services/StatewideParcelsExternal/MapServer/0
+https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_view/FeatureServer/0
+https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_with_Building_Characteristics_view/FeatureServer/0
+https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/Parcel_Information/FeatureServer/1
+https://services.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14
+https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0
+https://data.milwaukee.gov/api/3/action/datastore_search?resource_id=0a2c7f31-cd15-4151-8222-09dd57d5f16d&limit=2&fields=TAXKEY,HOUSE_NR_LO,SDIR,STREET,STTYPE,GEO_ZIP_CODE,C_A_TOTAL,C_A_LAND,BLDG_AREA,YR_BUILT,LOT_AREA,LAND_USE_GP,LAND_USE,BLDG_TYPE,NR_UNITS,YR_ASSMT,CONVEY_DATE
