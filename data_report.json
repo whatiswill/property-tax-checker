@@ -1,4 +1,31 @@
 {
+ "adams-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.59,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 126977,
+  "pay_year": 2027,
+  "rows": 126997,
+  "source": "Adams County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    126997
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.586,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "adams-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -601,15 +628,15 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 67796,
+  "homes": 67795,
   "other_year_dropped": 2,
   "pay_year": 2027,
-  "rows": 67833,
+  "rows": 67832,
   "source": "Boulder County Assessor",
   "useclass_top": [
    [
     "Residential",
-    67833
+    67832
    ]
   ],
   "value_year": 2026,
@@ -766,6 +793,33 @@
   ],
   "with_sale": 0.599,
   "with_size": 0.974
+ },
+ "broomfield-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.5,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 21106,
+  "pay_year": 2027,
+  "rows": 21107,
+  "source": "City and County of Broomfield Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    21107
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.505,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "broward-fl": {
   "filled": {
@@ -2106,6 +2160,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "douglas-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.68,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 130089,
+  "pay_year": 2027,
+  "rows": 130122,
+  "source": "Douglas County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    130122
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.677,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "dukes-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -2210,6 +2291,32 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 0.989,
+  "year_basis": "Stated in the county's file."
+ },
+ "el-paso-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 199642,
+  "pay_year": 2027,
+  "rows": 199778,
+  "source": "El Paso County Assessor data, via the Pikes Peak Area Council of Governments",
+  "useclass_top": [
+   [
+    "Residential",
+    199778
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "el-paso-tx": {
@@ -3772,6 +3879,33 @@
   "with_size": 1.0,
   "year_basis": "The Auditor's spreadsheet, sent in December 2026, labels every value tax year 2026."
  },
+ "jefferson-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.38,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 192494,
+  "pay_year": 2027,
+  "rows": 192496,
+  "source": "Jefferson County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    192496
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.379,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "jefferson-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4205,14 +4339,14 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 100634,
+  "homes": 100632,
   "pay_year": 2027,
-  "rows": 100634,
+  "rows": 100632,
   "source": "Larimer County Assessor",
   "useclass_top": [
    [
     "Residential",
-    100634
+    100632
    ]
   ],
   "value_year": 2026,
@@ -4780,6 +4914,33 @@
   ],
   "value_year": 2025,
   "with_sale": 0.645,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
+ "mesa-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.04,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 49923,
+  "pay_year": 2027,
+  "rows": 49923,
+  "source": "Mesa County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    49923
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.039,
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
@@ -7423,6 +7584,33 @@
   ],
   "with_sale": 0.578,
   "with_size": 1.0
+ },
+ "weld-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.67,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 90831,
+  "pay_year": 2027,
+  "rows": 90836,
+  "source": "Weld County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    90836
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.666,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "whatcom-wa": {
   "filled": {
