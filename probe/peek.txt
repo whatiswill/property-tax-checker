@@ -1,10 +1,6 @@
-https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property?f=json
-https://data.milwaukee.gov/api/3/action/package_show?id=parcel-outlines
-https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Parcels/FeatureServer/0/query?where=FinishedSQFT%3E0&outFields=ParcelID,TAXMAPID,PropertyAddress,MuniTaxDist,AprTotVal,AprLandVal,FinishedSQFT,YearBuilt,deededacres,SalePrice,DateSold,LandUse,LandUseDesc,BldgTypeDesc,BuildingCount,HOMESTEAD&resultRecordCount=3&returnGeometry=false&outSR=4326&f=json
-https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Parcels/FeatureServer/0/query?where=FinishedSQFT%3E0&groupByFieldsForStatistics=BldgTypeDesc&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22ParcelID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
-https://atlas.unioncountync.gov/server/rest/services/Property_Tax_Live/Residential_Costing_Layer/MapServer/1/query?where=Tax_year%3D2027%20AND%20gross_living_area%3E0&outFields=*&resultRecordCount=2&returnGeometry=false&outSR=4326&f=json
-https://atlas.unioncountync.gov/server/rest/services/Property_Tax_Live/Assessed_Value/MapServer/2/query?where=parcel_year%3D2027&outFields=*&resultRecordCount=4&returnGeometry=false&outSR=4326&f=json
-https://atlas.unioncountync.gov/server/rest/services/Property_Tax_Live/Residential_Costing_Layer/MapServer/0/query?where=1%3D1&outFields=*&resultRecordCount=2&returnGeometry=false&outSR=4326&f=json
-https://geo.forsythco.com/gis/rest/services/Public/Tax_Parcel/MapServer/0/query?where=RESFLRAREA%3E0&outFields=PARCELID,SITEADDRESS,CNTASSDVAL,LNDVALUE,BLDGAREA,RESFLRAREA,RESYRBLT,STATEDAREA,CLASSCD,CLASSDSCRP,USECD,USEDSCRP,FLOORCOUNT,TAXYEAR&resultRecordCount=3&returnGeometry=false&outSR=4326&f=json
-https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15/query?where=SFLA%3E0&outFields=PARID,CARD,TOTCARDS,ADRNO,ADRSTR,ADRSUF,MUNI,TOTAL_VALUE,LAND_VALUE,SFLA,YRBLT,ACRES,PHYCOND,PRICE,SALEDT,CLASS,LUC,LIVUNITS,TAXYR&resultRecordCount=3&returnGeometry=false&outSR=4326&f=json
-https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_Public/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=2&returnGeometry=false&outSR=4326&f=json
+https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property/parcels_mprop/FeatureServer?f=json
+https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property/parcels_mprop/MapServer/2
+https://data.milwaukee.gov/api/3/action/datastore_search?resource_id=0a2c7f31-cd15-4151-8222-09dd57d5f16d&limit=2&fields=TAXKEY,YR_ASSMT,C_A_CLASS,LAND_USE,LAND_USE_GP,BLDG_TYPE,NR_UNITS,HOUSE_NR_LO,SDIR,STREET,STTYPE,GEO_ZIP_CODE,C_A_LAND,C_A_TOTAL,BLDG_AREA,YR_BUILT,LOT_AREA,CONVEY_DATE,CONVEY_TYPE
+https://data.milwaukee.gov/api/3/action/package_show?id=property-sales-data
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_Public/FeatureServer/0
+https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15/query?where=SFLA%3E0&groupByFieldsForStatistics=LUC&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22SFLA%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
