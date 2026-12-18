@@ -133,13 +133,13 @@ function deadline(p) {
 function page(p) {
   const share = pct(p.below, p.n), above = pct(p.over, p.tested), where = p.kind === 'oh' ? `${p.name}, Ohio` : `${p.name}, Massachusetts`;
   const valueWord = p.kind === 'oh' ? "county's value" : 'assessment';
-  const title = `${where}: ${share}% of recent home sales came in below the ${p.kind === 'oh' ? 'county value' : 'assessment'}`;
+  const title = `${where}: ${share}% of recent homes sold for less than the ${p.kind === 'oh' ? 'county value' : 'assessment'}`;
   const desc = `Of ${num(p.n)} homes sold in ${p.name} since January 2025, ${share}% sold for $10,000 or more below the ${valueWord} now on record. Check your own address free.`;
   const rows = p.parts.slice(0, 15).map(x => `<tr><td>${esc(x.name)}</td><td class="n">${num(x.n)}</td><td class="n">${pct(x.below, x.n)}%</td></tr>`).join('');
   return head(title, desc, `/local/${p.slug}/`) + `
 <div class="hero"><div class="wrap">
 <div class="eyebrow">${esc(where)} · public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
-<h1>${share}% of recent ${esc(p.name)} home sales came in $10,000+ below the ${valueWord}</h1>
+<h1>${share}% of recent ${esc(p.name)} homes sold for $10,000+ less than the ${valueWord}</h1>
 <p>That is ${oneIn(share)} homes sold since January 2025. If yours looks high too, you can ask for a review yourself, for free.</p>
 ${checkForm(p.check)}
 <div class="stats">
@@ -164,7 +164,7 @@ function hub() {
   return head('Property assessments by place: recent sales below the value | Fair Assessment Check',
     'For each Ohio county and Massachusetts town covered: the share of homes sold since January 2025 for $10,000 or more below the value on record.', '/local/') + `
 <div class="hero"><div class="wrap"><div class="eyebrow">Public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
-<h1>Where recent home sales came in below the value on record</h1>
+<h1>Where recent homes sold for less than the value on record</h1>
 <p>Share of homes sold since January 2025 for at least $10,000 less than the county value or town assessment. Places where a review can still be requested this season.</p>
 ${checkForm('/')}</div></div>
 <main class="wrap">
