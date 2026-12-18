@@ -5102,6 +5102,165 @@ def fetch_maricopa_az(out: Path) -> int:
 STANDALONE["Maricopa AZ"] = fetch_maricopa_az
 
 
+# Utah: the state's parcel layers with county assessor data (UGRC "LIR" parcels, services1.arcgis.com/99lidPhWCzftIe9K,
+# one per county): total and land market value, building square feet, year built and effective year, acres, site
+# address and city. One house per parcel only. No sales (Utah does not disclose sale prices) and no ZIP (placed in
+# Census ZIP areas). Values are as of January 1, 2026, for 2026 taxes.
+UTAH_LIR = "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_{}_LIR/FeatureServer/0"
+UTAH_COUNTIES = {"Salt Lake": "SaltLake", "Utah": "Utah", "Davis": "Davis", "Washington": "Washington", "Weber": "Weber",
+                 "Cache": "Cache", "Tooele": "Tooele", "Iron": "Iron", "Wasatch": "Wasatch", "Box Elder": "BoxElder",
+                 "Summit": "Summit"}
+
+
+def fetch_utah(county: str):
+    def fetch(out: Path) -> int:
+        from collections import Counter
+        from datetime import datetime, timezone
+        rows, seen, types, asof = [], set(), Counter(), Counter()
+        for r in table_rows(UTAH_LIR.format(UTAH_COUNTIES[county]),
+                            ["PARCEL_ID", "PARCEL_ADD", "PARCEL_CITY", "TOTAL_MKT_VALUE", "LAND_MKT_VALUE", "PARCEL_ACRES",
+                             "PROP_CLASS", "PROP_TYPE", "HOUSE_CNT", "BLDG_SQFT", "BUILT_YR", "EFFBUILT_YR", "CURRENT_ASOF"],
+                            where="PROP_CLASS = 'Residential' AND BLDG_SQFT > 0", page=2000, geom=True):
+            ptype = str(r.get("PROP_TYPE") or "").upper()
+            types[ptype] += 1
+            if r.get("CURRENT_ASOF"):
+                asof[datetime.fromtimestamp(int(r["CURRENT_ASOF"]) / 1000, timezone.utc).strftime("%Y-%m")] += 1
+            pin = str(r.get("PARCEL_ID") or "").strip()
+            value, size = dollars(r.get("TOTAL_MKT_VALUE")), dollars(r.get("BLDG_SQFT"))
+            m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("PARCEL_ADD") or "").upper().split()))
+            if pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300 or str(r.get("HOUSE_CNT") or "1") not in ("1", "", "None") \
+                    or any(w in ptype for w in ("DUPLEX", "APART", "MULTI", "MOBILE", "VACANT")):
+                continue
+            seen.add(pin)
+            kind = "condo" if "CONDO" in ptype or "TOWN" in ptype else "single family"
+            row = co_row(county, pin, m.group(1), m.group(2), "", " ".join(str(r.get("PARCEL_CITY") or "").split()).title(),
+                         "", kind, value, size, dollars(r.get("BUILT_YR")), None, r["_pt"], 2026,
+                         dollars(r.get("LAND_MKT_VALUE")), float(r.get("PARCEL_ACRES") or 0) if kind == "single family" else 0)
+            row["EFF_YEAR"] = eff_year(r.get("BUILT_YR"), r.get("EFFBUILT_YR"))
+            rows.append(row)
+        for r, zc in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+            r["ZIP"] = zc
+        print(f"  {county} UT types:", types.most_common(10), "as of:", asof.most_common(3))
+        print(f"  {county} UT: {len(rows)} homes")
+        return write_rows(out, split_big_cities(tidy_cities(rows, county)))
+    return fetch
+
+
+STANDALONE.update({f"{name} UT": fetch_utah(name) for name in UTAH_COUNTIES})
+
+
+# Portland area, Oregon (Multnomah, Washington, Clackamas): Metro's RLIS tax lots layer (services2.arcgis.com/
+# McQ0OlIABe29rJJy Taxlots_with_Right_of_Way_Public, layer 3): real market value (TOTALVAL) with its land part,
+# building square feet, year built, acres, site address, last sale (month only). Single-family lots (LANDUSE SFR).
+# Points from the layer's state plane coordinates (EPSG 2913). No sale qualification code: sales between half and twice
+# the value only. Oregon taxes follow the capped assessed value, not this market value.
+RLIS_OR = "https://services2.arcgis.com/McQ0OlIABe29rJJy/ArcGIS/rest/services/Taxlots_with_Right_of_Way_Public/FeatureServer/3"
+RLIS_COUNTIES = {"Multnomah": "M", "Washington": "W", "Clackamas": "C"}
+
+
+def fetch_rlis_or(county: str):
+    def fetch(out: Path) -> int:
+        from datetime import date as _date
+        from pyproj import Transformer
+        plane = Transformer.from_crs(2913, 4326, always_xy=True)
+        now = _date.today().strftime("%Y%m")
+        rows, seen = [], set()
+        for r in table_rows(RLIS_OR, ["TLID", "SITEADDR", "SITECITY", "SITEZIP", "BLDGSQFT", "A_T_ACRES", "YEARBUILT",
+                                      "SALEDATE", "SALEPRICE", "X_COORD", "Y_COORD", "LANDVAL", "TOTALVAL", "HAS_MANY"],
+                            where=f"COUNTY = '{RLIS_COUNTIES[county]}' AND LANDUSE = 'SFR' AND BLDGSQFT > 0", oid="FID",
+                            page=2000):
+            pin = str(r.get("TLID") or "").strip()
+            value, size = dollars(r.get("TOTALVAL")), dollars(r.get("BLDGSQFT"))
+            m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("SITEADDR") or "").upper().split()))
+            if pin in seen or not m or value <= 0 or size < 300 or not r.get("X_COORD") or dollars(r.get("HAS_MANY")):
+                continue
+            seen.add(pin)
+            lon, lat = plane.transform(float(r["X_COORD"]), float(r["Y_COORD"]))
+            sd = str(r.get("SALEDATE") or "").strip()
+            sale = (f"{sd[:4]}-{sd[4:6]}-01", dollars(r.get("SALEPRICE"))) if re.fullmatch(r"\d{6}", sd) and sd <= now else None
+            rows.append(co_row(county, pin, m.group(1), m.group(2), "", " ".join(str(r.get("SITECITY") or "").split()).title(),
+                               str(r.get("SITEZIP") or ""), "single family", value, size, dollars(r.get("YEARBUILT")), sale,
+                               (round(lon, 6), round(lat, 6)), 2026, dollars(r.get("LANDVAL")), float(r.get("A_T_ACRES") or 0)))
+        print(f"  {county} OR: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+        return write_rows(out, split_big_cities(tidy_cities(rows, county)))
+    return fetch
+
+
+STANDALONE.update({f"{name} OR": fetch_rlis_or(name) for name in RLIS_COUNTIES})
+
+
+# Washoe County, Nevada (Reno, Sparks): the Assessor's GSA/CAMA parcel layer (gisweb.washoecounty.gov Assessor_GSACAMA
+# layer 0): taxable value for the current year with its land part, building square feet, year built, acres, site
+# address. Single-family residences (land use 200). Nevada taxable value is land at market plus building at cost less
+# depreciation, below market, so sale prices are left out. The owner column is never requested.
+WASHOE_NV = "https://gisweb.washoecounty.gov/arcgis/rest/services/Assessor/Assessor_GSACAMA/MapServer/0"
+
+
+def fetch_washoe_nv(out: Path) -> int:
+    from collections import Counter
+    rows, seen, years = [], set(), Counter()
+    for r in table_rows(WASHOE_NV, ["APN", "STREET_NUM", "STREET_DIR", "STREET", "ADDRESS", "CITY", "ZIP", "ACREAGE",
+                                    "BLDG_SF", "BLDG_YEAR", "TOTALTXBLE_CURRENT", "LANDTXBLE_CURRENT", "TAXYEAR_CURRENT"],
+                        where="LAND_USE = '200' AND BLDG_SF > 0", oid="OBJECTID_1", page=2000, geom=True):
+        pin = str(r.get("APN") or "").strip()
+        value, size = dollars(r.get("TOTALTXBLE_CURRENT")), dollars(r.get("BLDG_SF"))
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("ADDRESS") or "").upper().split()))
+        if pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        ty = dollars(r.get("TAXYEAR_CURRENT")) or 2027
+        years[ty] += 1
+        rows.append(co_row("Washoe", pin, m.group(1), m.group(2), "", " ".join(str(r.get("CITY") or "").split()).title(),
+                           str(r.get("ZIP") or ""), "single family", value, size, dollars(r.get("BLDG_YEAR")), None,
+                           r["_pt"], ty, dollars(r.get("LANDTXBLE_CURRENT")), float(r.get("ACREAGE") or 0)))
+    print("  Washoe tax years:", years.most_common(3))
+    print(f"  Washoe NV: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Washoe")))
+
+
+STANDALONE["Washoe NV"] = fetch_washoe_nv
+
+
+# City of Madison, Wisconsin: the City Assessor's tax parcel layer (maps.cityofmadison.com OPEN_DATA2 layer 0):
+# current total, land and improvement values (as of January 1, 2026), total living area, year built, lot size in
+# square feet, net taxes. Single-family homes and condominiums. No ZIP (placed in Census ZIP areas), no sales.
+MADISON_WI = "https://maps.cityofmadison.com/arcgis/rest/services/Public/OPEN_DATA2/FeatureServer/0"
+
+
+def fetch_madison_wi(out: Path) -> int:
+    from collections import Counter
+    rows, seen, uses = [], set(), Counter()
+    for r in table_rows(MADISON_WI, ["Parcel", "Address", "PropertyClass", "PropertyUse", "YearBuilt", "TotalLivingArea",
+                                     "CurrentLand", "CurrentTotal", "NetTaxes", "LotSize"],
+                        where="PropertyClass = 'Residential'", page=2000, geom=True):
+        use = str(r.get("PropertyUse") or "")
+        uses[use] += 1
+        kind = "single family" if use.lower().startswith("single") else "condo" if "condo" in use.lower() else None
+        pin = str(r.get("Parcel") or "").strip()
+        value, size = dollars(r.get("CurrentTotal")), dollars(r.get("TotalLivingArea"))
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("Address") or "").upper().split()))
+        if not kind or pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        street, unit = m.group(2), ""
+        u = re.match(r"(.*?)\s+(?:UNIT|APT|#)\s*(\S+)$", street)
+        if u:
+            street, unit = u.group(1), u.group(2)
+        row = co_row("Dane", pin, m.group(1), street, unit, "Madison", "", kind, value, size, dollars(r.get("YearBuilt")),
+                     None, r["_pt"], 2026, dollars(r.get("CurrentLand")),
+                     dollars(r.get("LotSize")) / 43560 if kind == "single family" else 0)
+        row["TOTAL_TAX"] = float(r.get("NetTaxes") or 0)
+        rows.append(row)
+    for r, zc in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = zc
+    print("  Madison uses:", uses.most_common(10))
+    print(f"  Madison WI: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Dane WI"] = fetch_madison_wi
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
