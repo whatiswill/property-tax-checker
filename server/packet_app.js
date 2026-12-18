@@ -832,6 +832,18 @@ async function load(){
   const shown=r.comps.slice(0,25);
   if(built&&/^\d{4}-/.test(built))built=new Date(built+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   (c.state==='OH'?renderOH:c.state==='MA'?renderMA:render)(you,r,shown,c,cityName,built);$('msg').hidden=true;$('doc').hidden=false;
+  if(!want)sampleFirst();
+}
+/* The sample opens on the finished packet: made-up answers are typed in for a visitor who has typed none, and the
+   questions a buyer answers move below the pages. */
+function sampleFirst(){
+  const demo={name:'Jordan Sample',phone:'555-0100',email:'jordan@example.com',contact:'555-0100',mail:'14 Demo Pine Ct, Demo City',zip:'00000',mailZip:'00000'};
+  document.querySelectorAll('#fill input[data-k]').forEach(i=>{if((i.type==='text'||!i.getAttribute('type'))&&!i.value&&demo[i.dataset.k])i.value=demo[i.dataset.k]});
+  $('fill').dispatchEvent(new Event('input'));
+  const f=$('fill'),d=$('doc');d.append(f);
+  f.insertAdjacentHTML('afterbegin','<p class="small" style="margin:0 0 10px"><b>Try it.</b> These are the questions a buyer answers. Change one and the pages above update.</p>');
+  d.insertAdjacentHTML('afterbegin','<p class="help noprint" style="max-width:46rem;margin:.5rem auto;padding:0 1rem;font-size:.9rem;color:#5b6478"><b>Sample packet for a made-up home.</b> A real packet uses your home\'s records and your own answers. The questions are at the bottom.</p>');
+  const bar=document.querySelector('.bar p');if(bar)bar.textContent='A sample for a made-up home. Nothing you type here leaves your device.';
 }
 $('print').addEventListener('click',()=>window.print());
 load();
