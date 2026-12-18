@@ -281,7 +281,35 @@ def xlsx_dump(url):
                         print("  |", " | ".join("" if c is None else str(c) for c in row)[:300])
 
 
+def montgomery_sample():
+    """Headerless tables in Montgomery's monthly zip: field counts and a few rows of the non-owner tables."""
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(urllib.request.Request("https://go.mcohio.org/applications/treasurer/search/data/Cama/Cama_Files_20261130.zip", headers=UA), timeout=900) as r:
+            while chunk := r.read(1 << 20):
+                tmp.write(chunk)
+        tmp.seek(0)
+        z = zipfile.ZipFile(tmp)
+        for want in ("pardat", "aprval", "dwell", "sales", "legdat"):
+            name = next(n for n in z.namelist() if n.lower().replace("\\", "/").rsplit("/", 1)[-1] == want + ".csv")
+            with z.open(name) as f:
+                t = io.TextIOWrapper(f, encoding="latin-1", newline="")
+                lines = [t.readline() for _ in range(4000)]
+            print(" table", want, "first line repr:", repr(lines[0][:60]))
+            from collections import Counter
+            for sep in (",", "|", "\t"):
+                print("  sep", repr(sep), Counter(len(next(csv.reader([ln], delimiter=sep))) for ln in lines if ln).most_common(3))
+            sep = max(",|\t", key=lines[0].count)
+            for ln in lines[1000:1003]:
+                row = next(csv.reader([ln], delimiter=sep))
+                if want == "sales":
+                    row = [("(hidden)" if 9 <= i <= 12 or 23 <= i <= 26 else v) for i, v in enumerate(row)]
+                print("  row:", json.dumps(dict(enumerate(row)))[:3000])
+
+
 for url in open(sys.argv[1]).read().split():
+    if url == "montgomery-sample":
+        montgomery_sample()
+        continue
     if url.startswith("xlsxdump:"):
         xlsx_dump(url[9:])
         continue
