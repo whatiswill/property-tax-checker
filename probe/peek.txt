@@ -1,7 +1,6 @@
-https://giscat.ne.gov/enterprise/rest/services/StatewideParcelsExternal/MapServer/0
-https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_view/FeatureServer/0
-https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_with_Building_Characteristics_view/FeatureServer/0
-https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/Parcel_Information/FeatureServer/1
-https://services.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14
-https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0
-https://data.milwaukee.gov/api/3/action/datastore_search?resource_id=0a2c7f31-cd15-4151-8222-09dd57d5f16d&limit=2&fields=TAXKEY,HOUSE_NR_LO,SDIR,STREET,STTYPE,GEO_ZIP_CODE,C_A_TOTAL,C_A_LAND,BLDG_AREA,YR_BUILT,LOT_AREA,LAND_USE_GP,LAND_USE,BLDG_TYPE,NR_UNITS,YR_ASSMT,CONVEY_DATE
+https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0/query?where=BLDGSQFT%3E0&groupByFieldsForStatistics=PropertyUseClass&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0/query?where=PropertyUseClass%20LIKE%20%27%25Resid%25%27&outFields=Prop_id,BLDGSQFT,BLDGTYPE,UNITS,MktTotVal,MktLandVal,BldgYrBlt,BldgCondCd,BldgClass,SitusAddrs,SitusCity,SitusZip1,SaleDate,SaleAmount,PropertyUseClass,Pt1Desc,Pt2Desc,AssrAc&resultRecordCount=3&returnGeometry=false&f=json
+https://giscat.ne.gov/enterprise/rest/services/StatewideParcelsExternal/MapServer/0/query?where=County_ID%3D%27055%27%20AND%20Property_Parcel_Type%3D%2701%27&groupByFieldsForStatistics=Sale_Useability&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://giscat.ne.gov/enterprise/rest/services/StatewideParcelsExternal/MapServer/0/query?where=County_ID%3D%27055%27%20AND%20Property_Parcel_Type%3D%2701%27%20AND%20ImpSF%3E100&outFields=Parcel_ID,Situs_Address,Ph_Rd_Num,Ph_Pre_Dir,Ph_Rd_Name,Ph_Rd_Type,Ph_City,Ph_Zip5,Total_Assessed_Value,Land_Value,ImpSF,BuildingYear,Sales_Date,Sales_Value,Sale_Useability,QualImp,CondImp,CAMAUpdate&resultRecordCount=3&returnGeometry=false&f=json
+https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_view/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=LUDesc&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/SalesVerification/FeatureServer/0
