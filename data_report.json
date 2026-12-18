@@ -4567,6 +4567,7 @@
   "year_basis": "Stated in the county's file."
  },
  "lucas-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -4579,6 +4580,7 @@
    "ZIP": 1.0
   },
   "homes": 137005,
+  "pay_year": 2025,
   "rows": 139917,
   "source": "Lucas County Auditor",
   "useclass_top": [
@@ -4591,8 +4593,10 @@
     6390
    ]
   ],
+  "value_year": 2024,
   "with_sale": 0.617,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "The Auditor's database has no year column. Lucas County last reset home values in its 2024 reappraisal, and the state schedules no county-wide change there for 2026."
  },
  "lyon": {
   "filled": {
