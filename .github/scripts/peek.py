@@ -146,6 +146,9 @@ def one(name, fh):
                 print("  parcel-like services:", [f"{x.get('name')}/{x.get('type')}" for x in d.get("services", [])
                                                  if re.search(r"parcel|tax|assess|open|cama|property", x.get("name", ""), re.I)])
                 print("  layers:", [(x.get("id"), x.get("name")) for x in d.get("layers", []) + d.get("tables", [])])
+                for f in (d.get("features") or [])[:400]:  # query results: one line per row, owner-like keys hidden
+                    a = f.get("attributes") or {}
+                    print("  feat:", json.dumps({k: ("(hidden)" if HIDE.search(k) else v) for k, v in a.items()}, default=str)[:1500])
             except ValueError:
                 pass
             found = sorted(set(re.findall(rb"https?://[^\"'\\ <>]+(?:FeatureServer|MapServer)(?:/\d+)?", body)))
