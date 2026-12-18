@@ -4316,7 +4316,7 @@ def fetch_larimer_co(out: Path) -> int:
     from collections import Counter
     acct = {r["ACCOUNTNO"]: r for r in url_csv(LARIMER_CO + "account.csv",
             ["PARCELNO", "ACCOUNTNO", "ACCTTYPE", "SITUSSTREETNO", "SITUSADDRESS", "SITUSUNIT", "SITUSCITY",
-             "SITUSZIPCODE", "TAXYEAR"]) if r["ACCTTYPE"] == "Residential"}
+             "SITUSZIPCODE", "TAXYEAR", "LANDGROSSACRES"]) if r["ACCTTYPE"] == "Residential"}
     imp, n, occ = {}, Counter(), Counter()
     for r in url_csv(LARIMER_CO + "improvement.csv", ["ACCOUNTNO", "PROPERTYTYPE", "OCCDESCRIPTION", "SF",
                                                       "CONDOIMPSF", "BLTASYEARBUILT"]):
@@ -4325,10 +4325,12 @@ def fetch_larimer_co(out: Path) -> int:
         occ[r["OCCDESCRIPTION"]] += 1
         n[r["ACCOUNTNO"]] += 1
         imp[r["ACCOUNTNO"]] = r
-    value, years = Counter(), Counter()
-    for r in url_csv(LARIMER_CO + "value-detail.csv", ["ACCOUNTNO", "ACTUALVALUE", "TAXYEAR"]):
+    value, years, landv = Counter(), Counter(), Counter()
+    for r in url_csv(LARIMER_CO + "value-detail.csv", ["ACCOUNTNO", "ACTUALVALUE", "TAXYEAR", "VALUETYPE"]):
         if r["ACCOUNTNO"] in imp:
             value[r["ACCOUNTNO"]] += dollars(r["ACTUALVALUE"])
+            if r["VALUETYPE"].upper() == "LAND":
+                landv[r["ACCOUNTNO"]] += dollars(r["ACTUALVALUE"])
             years[r["TAXYEAR"]] += 1
     sales = {}
     for r in url_csv(LARIMER_CO + "sales.csv", ["ACCOUNTNO", "SALEPRICE", "SALEDATE", "DEEDCODE"]):
@@ -4361,7 +4363,8 @@ def fetch_larimer_co(out: Path) -> int:
                      "EMV_TOTAL": v, "TOTAL_TAX": 0, "FIN_SQ_FT": size, "YEAR_BUILT": dollars(i["BLTASYEARBUILT"]) or None,
                      "USECLASS1": "Residential", "DWELL_TYPE": kind, "SALE_DATE": s[0] if sold else None,
                      "SALE_VALUE": s[1] if sold else None, "LON": pt[0], "LAT": pt[1],
-                     "VALUE_YEAR": dollars(r["TAXYEAR"]) or 2026})
+                     "VALUE_YEAR": dollars(r["TAXYEAR"]) or 2026, "EMV_LAND": landv[a],
+                     "ACRES": float(r["LANDGROSSACRES"] or 0) if kind == "single family" else 0})
     print(f"  Larimer CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Larimer")))
 
@@ -4380,7 +4383,8 @@ def fetch_denver_co(out: Path) -> int:
     rows, seen, classes = [], set(), Counter()
     for r in table_rows(DENVER_CO, ["SCHEDNUM", "SITUS_ADDRESS_LINE1", "SITUS_CITY", "SITUS_ZIP", "D_CLASS_CN",
                                     "APPRAISED_TOTAL_VALUE", "RES_ORIG_YEAR_BUILT", "RES_ABOVE_GRADE_AREA",
-                                    "SALE_YEAR", "SALE_MONTHDAY", "SALE_PRICE", "TOT_UNITS"],
+                                    "SALE_YEAR", "SALE_MONTHDAY", "SALE_PRICE", "TOT_UNITS", "APPRAISED_LAND_VALUE",
+                                    "LAND_AREA"],
                         oid="OBJECTID_12_13_14", page=2000, geom=True):
         classes[str(r.get("D_CLASS_CN"))] += 1
         pin = str(r.get("SCHEDNUM") or "")
@@ -4397,7 +4401,8 @@ def fetch_denver_co(out: Path) -> int:
                      "CO_NAME": "Denver", "EMV_TOTAL": value, "TOTAL_TAX": 0, "FIN_SQ_FT": size,
                      "YEAR_BUILT": dollars(r.get("RES_ORIG_YEAR_BUILT")) or None, "USECLASS1": "Residential",
                      "DWELL_TYPE": "single family", "SALE_DATE": date if sold else None,
-                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2025})
+                     "SALE_VALUE": price if sold else None, "LON": r["_pt"][0], "LAT": r["_pt"][1], "VALUE_YEAR": 2025,
+                     "EMV_LAND": dollars(r.get("APPRAISED_LAND_VALUE")), "ACRES": float(r.get("LAND_AREA") or 0) / 43560})
     print("  Denver classes:", classes.most_common(10))
     print(f"  Denver CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Denver")))
@@ -4428,10 +4433,10 @@ def fetch_boulder_co(out: Path) -> int:
             bld[r["strap"]] = r
             designs[r["bldgClassDscr"]] += 1
     value, years = {}, Counter()
-    for r in url_csv(BOULDER_CO + "Values.csv", ["strap", "tax_yr", "totalActualVal"]):
+    for r in url_csv(BOULDER_CO + "Values.csv", ["strap", "tax_yr", "totalActualVal", "LandAcutalVal"]):
         y = dollars(r["tax_yr"])
         if r["strap"] in bld and y >= value.get(r["strap"], (0, 0))[0]:
-            value[r["strap"]] = (y, dollars(r["totalActualVal"]))
+            value[r["strap"]] = (y, dollars(r["totalActualVal"]), dollars(r["LandAcutalVal"]))
     for v in value.values():
         years[v[0]] += 1
     sales = {}
@@ -4473,7 +4478,7 @@ def fetch_boulder_co(out: Path) -> int:
                      "ZIP": "", "CO_NAME": "Boulder", "EMV_TOTAL": v[1], "TOTAL_TAX": 0, "FIN_SQ_FT": size,
                      "YEAR_BUILT": dollars(b["builtYear"]) or None, "USECLASS1": "Residential", "DWELL_TYPE": kind,
                      "SALE_DATE": s[0] if sold else None, "SALE_VALUE": s[1] if sold else None,
-                     "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": v[0]})
+                     "LON": pt[0], "LAT": pt[1], "VALUE_YEAR": v[0], "EMV_LAND": v[2]})
     for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
         r["ZIP"] = z
     print(f"  Boulder CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
@@ -4572,16 +4577,22 @@ def fetch_douglas_co(out: Path) -> int:
         built[r[5]] += 1
         n[r[0]] += 1
         imp[r[0]] = r
-    value = Counter()
+    value, landv = Counter(), Counter()
     for r in plain_rows(DOUGLAS_CO + "Values.txt"):
         if len(r) > 1 and r[0] in imp:
             value[r[0]] += dollars(r[1])
+            # Colorado valuation classes: 11xx = residential land, 12xx = residential improvements.
+            if len(r) > 3 and r[3].startswith("11"):
+                landv[r[0]] += dollars(r[1])
     sales = one_account_sales((r[0], r[8] if len(r) > 8 else "", r[1][:10], dollars(r[2]))
                               for r in plain_rows(DOUGLAS_CO + "Sales.txt") if len(r) > 3 and r[0] in imp)
     where = {}
-    for r in table_rows(DOUGLAS_CO_PARCELS, ["ACCOUNT_NO", "LATITUDE", "LONGITUDE"], where="ACCOUNT_NO LIKE 'R%'", page=2000):
+    lots = {}
+    for r in table_rows(DOUGLAS_CO_PARCELS, ["ACCOUNT_NO", "LATITUDE", "LONGITUDE", "TOTAL_NET_ACRES", "CALC_AREA"],
+                        where="ACCOUNT_NO LIKE 'R%'", page=2000):
         if r.get("LATITUDE") and r.get("LONGITUDE"):
             where[str(r["ACCOUNT_NO"]).strip()] = (float(r["LONGITUDE"]), float(r["LATITUDE"]))
+            lots[str(r["ACCOUNT_NO"]).strip()] = float(r.get("TOTAL_NET_ACRES") or 0) or float(r.get("CALC_AREA") or 0)
     print(f"  Douglas CO: {len(loc)} R accounts, {len(imp)} with a house, {len(where)} points; "
           f"types {types.most_common(10)}; built as {built.most_common(25)}")
     rows = []
@@ -4597,7 +4608,8 @@ def fetch_douglas_co(out: Path) -> int:
         if n[a] != 1 or not pt or v <= 0 or size < 300 or not num.isdigit() or not street:
             continue
         rows.append(co_row("Douglas", l[2] or a, num, street, l[7], l[9].title(), l[8], kind, v, size,
-                           dollars(i[26]), sales.get(a), pt, 2026))
+                           dollars(i[26]), sales.get(a), pt, 2026, landv[a],
+                           lots.get(a, 0) if kind == "single family" else 0))
     print(f"  Douglas CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Douglas")))
 
