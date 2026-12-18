@@ -559,5 +559,15 @@
    "SALEPRICE",
    "SALEDATE"
   ]
+ },
+ "Napa County (Assessor)": {
+  "count": 50938,
+  "fields": null,
+  "in_state": true,
+  "url": "https://gis.napa.ca.gov/arcgis/rest/services/External/Parcels_MB_SalesComps_Viewer/MapServer/0",
+  "value_fields": [
+   "CurrentMarketLandValue",
+   "CurrentStructuralImprValue"
+  ]
  }
 }
