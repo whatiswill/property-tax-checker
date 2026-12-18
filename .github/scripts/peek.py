@@ -299,12 +299,24 @@ def montgomery_sample():
             for sep in (",", "|", "\t"):
                 print("  sep", repr(sep), Counter(len(next(csv.reader([ln], delimiter=sep))) for ln in lines if ln).most_common(3))
             sep = max(",|\t", key=lines[0].count)
-            for ln in lines[1000:1003]:
-                row = next(csv.reader([ln], delimiter=sep))
-                if want == "sales":
-                    row = [("(hidden)" if 9 <= i <= 12 or 23 <= i <= 26 else v) for i, v in enumerate(row)]
-                print("  row:", json.dumps(dict(enumerate(row)))[:3000])
-
+            rows = [next(csv.reader([ln], delimiter=sep)) for ln in lines if ln.strip()]
+            if want == "dwell":
+                pick = [r for r in rows if len(r) > 100 and r[30] != r[48]][:8]
+                for r in pick:
+                    print("  dwell:", json.dumps({i: v for i, v in enumerate(r) if v.strip() and (i < 60 or 90 <= i <= 112)}))
+            elif want == "aprval":
+                for r in [r for r in rows if len(r) > 8 and r[7].strip() not in ("", "0")][:6]:
+                    print("  aprval:", json.dumps(dict(enumerate(r[:12]))))
+                from collections import Counter as C
+                print("  aprval years:", C(r[2] for r in rows if len(r) > 2).most_common(5))
+            elif want == "sales":
+                for r in [r for r in rows if len(r) > 23 and r[13].strip().isdigit() and int(r[13]) > 1000][:8]:
+                    print("  sales:", json.dumps({i: r[i] for i in (0, 12, 13, 14, 15, 17, 19, 21, 22, 23)}))
+            elif want == "pardat":
+                from collections import Counter as C
+                print("  pardat years:", C(r[2] for r in rows if len(r) > 2).most_common(5), "luc", C(r[23] for r in rows if len(r) > 23).most_common(8))
+                for r in rows[1000:1003]:
+                    print("  pardat:", json.dumps({i: r[i] for i in (0, 2, 9, 10, 11, 12, 13, 15, 19, 22, 23)}))
 
 for url in open(sys.argv[1]).read().split():
     if url == "montgomery-sample":
