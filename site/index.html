@@ -589,6 +589,11 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 .chips span{display:inline-flex;align-items:center;gap:6px}.chips svg{color:#4ade80}
 .hero h1{font-size:clamp(34px,9vw,52px)}
 @media(max-width:719px){.hero{padding-bottom:8px!important}.hero h1{font-size:36px!important}.askcard{padding-top:4px}}
+
+/* No-risk wording (Dec 18) */
+.proof{margin:10px 0 0;font-size:15px;line-height:1.45;color:#d4d6da;max-width:34em}.proof b{color:#ff8a80;font-family:var(--mono)}
+.note strong.mbg{display:inline;color:#fff;font-weight:700}
+.p-price span{font-size:15px}.p-price span a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -611,6 +616,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
   <div class="hero-copy">
   <span class="eyebrow" id="eyebrow">Free check · public records</span>
   <h1>Is your home assessed too high?</h1>
+  <p class="proof" id="proof" hidden></p>
   <p class="lede" id="lede">See how your home's assessed value compares with up to 25 similar homes. Free. No sign-up.</p>
   
   
@@ -635,7 +641,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
       </label>
       <button type="submit" id="go">Check my home</button>
     </form>
-    <p class="chips" id="chips"><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>Free</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>No sign-up</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>About 20 seconds</span></p>
+    <p class="chips" id="chips"><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>Free</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>No sign-up or email</span><span><svg width="16" height="16" aria-hidden="true"><use href="#tick"/></svg>No card</span></p>
     <div class="err" id="err" role="alert"></div>
     <div class="askfoot">
       <div class="mode live" role="status"><span id="mode">Loading homes…</span></div>
@@ -666,7 +672,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
         <ul class="buylist" id="buyList"></ul></div>
         <div class="buyact"><a class="btn" id="buyBtn" href="#">Get my packet</a>
         <a class="samplelink" id="buySample" href="packet.html?sample=1">See a sample packet</a>
-        <p class="note"><b id="buyDue"></b>Money back if your appeal doesn't lower your yearly tax by at least $39 (<a href="/guarantee">how it works</a>). You file it yourself. Not an appraisal or legal advice.</p>
+        <p class="note"><b id="buyDue"></b><strong class="mbg">Money-back guarantee:</strong> if your appeal doesn't lower your yearly tax by at least $39, you get the $39 back (<a href="/guarantee">how it works</a>). You file it yourself. Not an appraisal or legal advice.</p>
         <p class="who">Questions? <a href="mailto:hello@fairassessmentcheck.com">Email hello@fairassessmentcheck.com</a>.</p></div>
       </div>
       <div class="stripbox">
@@ -704,7 +710,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
     <div class="p-copy">
       <span class="p-tag" id="pTag">Free reminder</span>
       <h2>Deadline reminder</h2>
-      <p class="p-price" id="pPrice" hidden><b>$39</b> one-time payment</p>
+      <p class="p-price" id="pPrice" hidden><b>$39</b> <span>optional · <a href="/guarantee">money-back guarantee</a></span></p>
       <ul class="p-list" hidden>
         <li><svg aria-hidden="true"><use href="#tick"/></svg>Printable home comparison</li>
         <li><svg aria-hidden="true"><use href="#tick"/></svg><span id="pLetters">Your appeal form, filled in from a few questions</span></li>
@@ -949,10 +955,10 @@ const REMIND={
   CO:{none:true,tag:'Colorado homes · new values May 2027',price:false,letters:'Assessor appeal worksheet',head:'Get a reminder when your new value arrives',note:'One email when 2027 notices of value go out. No spam.',
       teaser:'<b>Colorado mails new values around May 1, 2027</b>, and the appeal window closes June 8. We can send you one reminder.',btn:'Remind me'},
   /* Massachusetts towns where the packet is on sale (FAC.maOpen). */
-  MASELL:{tag:'Massachusetts · on sale now',price:true,letters:'Form 128 and your statement, filled in from a few questions',head:'Not ready yet? Get one reminder',note:'One email before your bill is due. No spam.',
+  MASELL:{tag:'Massachusetts · only if your home has a case',price:true,letters:'Form 128 and your statement, filled in from a few questions',head:'Not ready yet? Get one reminder',note:'One email before your bill is due. No spam.',
       teaser:'<b>In Massachusetts, file by the due date on your first actual tax bill: usually February 1, 2027 where bills come four times a year.</b> Check the date on your bill. We can send you one reminder.',btn:'Remind me'},
   /* Ohio counties where the packet is on sale (FAC.SELL_IN). */
-  OHSELL:{tag:'Ohio · on sale now',price:true,letters:'The complaint form (DTE 1) and your statement, filled in from a few questions',head:'Not ready yet? Get one reminder',note:'One email before March 31. No spam.',
+  OHSELL:{tag:'Ohio · only if your home has a case',price:true,letters:'The complaint form (DTE 1) and your statement, filled in from a few questions',head:'Not ready yet? Get one reminder',note:'One email before March 31. No spam.',
       teaser:'<b>Ohio complaints are due March 31, 2027.</b> We can send you one reminder before the deadline.',btn:'Remind me'}};
 function setReminder(state,tag){
   const r=REMIND[state]||REMIND[''];
@@ -1410,7 +1416,7 @@ if(OH_NAMES[landCounty]||LAND.get('st')==='oh'){
   const name=OH_NAMES[landCounty];
   $('eyebrow').textContent=(name?`${name} County, Ohio`:'Ohio homes')+' · due March 31';
   $('lede').textContent="Compare your auditor value with recent sales nearby. Free. Complaints are due March 31, 2027.";
-  setReminder('OHSELL',name?'':`Ohio · on sale in ${FAC.SELL_IN.length} counties`);
+  setReminder('OHSELL');
   if(name)loadIndex().then(()=>{if(!location.hash)setSteps(landCounty)});
 }
 if(LAND.get('st')==='ma'){
@@ -1424,6 +1430,11 @@ if(LAND.get('st')==='ct'){
   setReminder('CT');
 }
 {const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',co:'Colorado',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`${nm} homes`}
+/* One true local number over the box, so an ad visitor sees why it is worth typing: the share of recent sales that
+   came in $10,000+ under the value on record (same figures as the /local/ pages). */
+{const pg=OH_NAMES[landCounty]?`/local/${landCounty.replace(/-oh$/,'-county-oh')}/`:'';
+ if(pg)fetch('/local/numbers.json').then(r=>r.ok?r.json():[]).then(rows=>{const x=rows.find(r=>r.page===pg);if(!x||x.below_pct<5||x.sales<300)return;
+   const one=Math.round(100/x.below_pct);$('proof').innerHTML=`<b>1 in ${one}</b> ${esc(x.place.replace(/, (OH|Ohio)$/,''))} homes sold since Jan 2025 went for $10,000+ under the county's value.`;$('proof').hidden=false}).catch(()=>{})}
 loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA',co:'CO'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()}).then(async()=>{
   step('land');const a=(LAND.get('a')||'').slice(0,120);if(!a||location.hash)return;
   $('addr').value=a;step('type');await onType();
