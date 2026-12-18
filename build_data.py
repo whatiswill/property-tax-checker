@@ -125,9 +125,13 @@ def clean_home(r: dict) -> dict | None:
     full = re.match(r"\s*(\d+)\s+(\S.*)", str(r.get("full") or ""))
     if full and int(full.group(1)) == num:
         street = " ".join(full.group(2).split())
+    sub = ""
+    hy = re.match(r"\s*(\d+)(-\d+)\s+(\S.*)", str(r.get("full") or ""))  # Queens: "83-28 268 ST"
+    if hy and int(hy.group(1)) == num:
+        sub, street = hy.group(2), " ".join(hy.group(3).split())
     return {
         "pin": str(r.get("pin") or ""),
-        "addr": f"{num} {street}".upper(),
+        "addr": f"{num}{sub} {street}".upper(),
         "city": re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), str(r.get("city") or r.get("post") or "").strip().title()) or zip_area(r.get("zip")),
         "sqft": sqft,
         "year": to_int(r.get("year")),
@@ -382,10 +386,10 @@ def write_finder(out: Path, index: dict) -> int:
             key = f"{county['slug']}/{city['file']}|{city['name']}|{county['name']}"
             for row in json.loads(path.read_text()):
                 addr = row[1]
-                digits = addr.split(" ", 1)[0]
-                digits = "".join(ch for ch in digits if ch.isdigit())
-                if not digits:
+                lead = re.match(r"\d+", addr)  # the first number: "83-28 268 ST" is filed under 83, as the page looks it up
+                if not lead:
                     continue
+                digits = lead.group(0)
                 b = buckets.setdefault(int(digits) % FIND_BUCKETS, {"k": [], "ki": {}, "r": []})
                 if key not in b["ki"]:
                     b["ki"][key] = len(b["k"])
@@ -443,15 +447,16 @@ def write_boxes(out: Path, index: dict) -> int:
 # "about $X a year" line is not far off. Fairfield: 35% x the median Class 1 effective rate on the Treasurer's
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
-COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017}
-STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017,
+                   "allegheny-pa": 0.025}  # Allegheny: county + municipal + school millage on 2012 base-year values
+STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO", "pa": "PA", "az": "AZ", "ut": "UT", "or": "OR", "nv": "NV", "wi": "WI", "mi": "MI", "md": "MD", "ne": "NE", "ny": "NY", "dc": "DC"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 # States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
 # the state's fiscal 2026 average single-family bill ($8,113) over the average value ($742,986).
 # Connecticut: town mill rates run from about 15 to 45 on a 70% assessment; 2% of market value is the middle.
 # Rough stand-ins until local rates are added: Cook County's typical home pays about 2.1% of its market value a year;
 # Texas about 1.8%; Florida homesteads about 0.9%.
 LOCAL_RATES = tax_rates.load()
-STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089, "WA": 0.009, "CO": 0.0055}
+STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089, "WA": 0.009, "CO": 0.0055, "PA": 0.014, "AZ": 0.006, "UT": 0.0055, "OR": 0.01, "NV": 0.01, "WI": 0.018, "MI": 0.02, "MD": 0.011, "NE": 0.017, "NY": 0.008, "DC": 0.0085}  # AZ: billed on the capped limited value; about 0.6% of full cash value
 
 
 def county_name(stem: str) -> tuple[str, str]:
@@ -459,7 +464,7 @@ def county_name(stem: str) -> tuple[str, str]:
     head, _, tail = stem.rpartition("-")
     if head and tail in STATES:
         name = head.replace("-", " ").title()
-        return {"Miami Dade": "Miami-Dade", "Desoto": "DeSoto"}.get(name, name), STATES[tail]
+        return {"Miami Dade": "Miami-Dade", "Desoto": "DeSoto", "Prince Georges": "Prince George's", "Queen Annes": "Queen Anne's", "St. Marys": "St. Mary's"}.get(name, name), STATES[tail]
     return stem.replace("-", " ").title(), "MN"
 
 
@@ -504,6 +509,8 @@ CARRIED_INTO = {slug: 2026 for slug in (
     "lorain-oh", "erie-oh", "muskingum-oh", "ottawa-oh", "brown-oh", "fayette-oh", "williams-oh",  # reappraised 2024
     "clark-oh", "logan-oh", "carroll-oh", "fairfield-oh", "medina-oh", "holmes-oh",
     "lucas-oh")}  # Lucas: reappraised 2024; the state's January 2026 schedule change put its next update after 2026  # reappraised or updated 2025
+# Counties still billing on an old base-year value: slug -> the tax year the values are used for.
+BASE_YEAR = {"allegheny-pa": 2027}
 # Who published the values, as a homeowner would name them.
 SOURCES = {"summit-oh": "Summit County Fiscal Office", "ramsey": "Ramsey County", "goodhue": "Goodhue County", "becker": "Becker County", "waseca": "Waseca County"}
 
@@ -531,6 +538,28 @@ def source_name(stem: str, name: str, state: str) -> str:
         if name == "Broomfield":
             return "City and County of Broomfield Assessor"
         return "City and County of Denver Assessor's Office" if name == "Denver" else f"{name} County Assessor"
+    if state == "DC":
+        return "DC Office of Tax and Revenue, via DC GIS"
+    if state == "NY":
+        return "New York City Department of Finance, with City Planning's PLUTO file"
+    if state == "MD":
+        return "Maryland State Department of Assessments and Taxation"
+    if state == "NE":
+        return f"{name} County Assessor"
+    if state == "MI":
+        return "City of Detroit Office of the Assessor"
+    if state == "WI":
+        return "City of Madison Assessor's Office"
+    if state == "OR":
+        return f"{name} County Assessment and Taxation, via Metro's RLIS tax lot data"
+    if state == "UT":
+        return f"{name} County Assessor, via the Utah Geospatial Resource Center's parcel data"
+    if state == "NV":
+        return f"{name} County Assessor"
+    if state == "AZ":
+        return f"{name} County Assessor's Office"
+    if state == "PA":
+        return "Philadelphia Office of Property Assessment" if name == "Philadelphia" else f"{name} County Office of Property Assessments"
     if state == "VA":
         if name.endswith(" City") and name not in ("James City", "Charles City"):
             return f"City of {name[:-5]} Real Estate Assessments"
@@ -634,7 +663,9 @@ def build(raw: Path, out: Path) -> dict:
         if years.get("value_year"):
             # A year's value sets the next year's taxes in most states; Texas and Florida bill the same year's value
             # in the autumn (due by January 31 and March 31 of the next year).
-            years["pay_year"] = years["value_year"] + (0 if state in ("TX", "FL", "NC", "VA") else 1)
+            years["pay_year"] = years["value_year"] + (0 if state in ("TX", "FL", "NC", "VA", "AZ", "UT", "OR", "NV", "WI", "MI", "MD", "DC") else 1)
+            if path.stem in BASE_YEAR:  # still billed on an old base-year value
+                years["pay_year"], years["base_year"] = BASE_YEAR[path.stem], years["value_year"]
         if path.stem in CARRIED_INTO and years.get("value_year", 0) <= CARRIED_INTO[path.stem]:
             years["carried_into"] = CARRIED_INTO[path.stem]
         years["source"] = source_name(path.stem, name, state)
