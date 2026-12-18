@@ -2251,7 +2251,7 @@ MONTGOMERY_OH = "https://go.mcohio.org/applications/treasurer/search/data/Cama/C
 MONTGOMERY_COLUMNS = {
     "pardat": {"PARID": 0, "TAXYR": 2, "ADRNO": 9, "ADRSUF": 11, "ADRDIR": 13, "ADRSTR": 14, "CITYNAME": 15, "ZIP1": 19, "LUC": 23},
     "aprval": {"PARID": 0, "TAXYR": 2, "APRTOT": 7},
-    "dwell": {"PARID": 0, "TAXYR": 3, "YRBLT": 8, "YRREMOD": 9, "GRADE": 23, "SFLA": 105, "CDU": 97},
+    "dwell": {"PARID": 0, "TAXYR": 3, "YRBLT": 8, "YRREMOD": 9, "GRADE": 23, "SFLA": 79, "CDU": 97},
     "sales": {"PARID": 0, "SALEDT": 12, "PRICE": 13},
 }
 
@@ -2277,7 +2277,11 @@ def fetch_montgomery_oh(out: Path) -> int:
         member = next(n for n in z.namelist() if n.lower().replace("\\", "/").rsplit("/", 1)[-1] == name + ".csv")
         with z.open(member) as f:
             for row in csv.reader(io.TextIOWrapper(f, encoding="latin-1", newline="")):
-                if len(row) > max(cols.values()):
+                if row and row[0].strip().upper() == "PARID":  # a heading line (short names): trust it where it names a column
+                    head = [h.strip().upper() for h in row]
+                    cols = {k: (head.index(k) if k in head else i) for k, i in cols.items()}
+                    print(f"  Montgomery {name}: columns {cols}; headings there {[head[i] for i in cols.values() if i < len(head)]}")
+                elif len(row) > max(cols.values()):
                     yield {k: row[i].strip() for k, i in cols.items()}
     points = ohio_points("Montgomery")
     dwellings = newest_year(d for d in table("dwell") if d["PARID"])
