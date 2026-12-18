@@ -2181,20 +2181,10 @@ def fetch_clt_oh(name: str):
 STANDALONE.update({name: fetch_clt_oh(name) for name in CLT_ZIPS})
 
 
-# ---- Lake County posts the same tables as Richland in one 7z archive, fixed width, with a layout spreadsheet beside
-# it ("AA407 Fixed Width Layout 2022.1.83.xlsx"); these positions (start counted from 0, length) come from that sheet.
-# Only the listed columns are cut out of each line, so owner names are never read.
+# ---- Lake County posts the same tables as Richland in one 7z archive: comma-separated, no heading row, columns in
+# the order of the layout spreadsheet posted beside it ("AA407 Fixed Width Layout 2022.1.83.xlsx"), which is the
+# order Montgomery uses too (CLT_ORDER below). Only the numbered columns are kept, so owner names are never read.
 LAKE_7Z = "https://webapps.lakecountyohio.gov/PRDownload/Lake_RealCurrentData.7z"
-LAKE_COLUMNS = {
-    "PARDAT": {"PARID": (0, 30), "TAXYR": (36, 5), "ADRNO": (69, 10), "ADRSUF": (89, 8), "ADRSUF2": (97, 8), "ADRDIR": (105, 6),
-               "ADRSTR": (111, 50), "CITYNAME": (161, 50), "ZIP1": (291, 5), "LUC": (312, 4)},
-    "DWELL": {"PARID": (0, 30), "TAXYR": (41, 5), "YRBLT": (59, 5), "YRREMOD": (64, 5), "GRADE": (99, 4), "SFLA": (540, 7),
-              "EFFYR": (719, 5), "CDU": (747, 2)},
-    "APRVAL": {"PARID": (0, 30), "TAXYR": (36, 5), "APRTOT": (73, 12)},
-    "SALES": {"PARID": (0, 30), "SALEDT": (509, 9), "PRICE": (518, 11)},
-}
-
-
 def newest_year(rows):
     """A table that repeats parcels once per tax year: keep the latest year only (a heading line is dropped)."""
     rows = [r for r in rows if (r.get("TAXYR") or "").isdigit()]
@@ -2217,7 +2207,7 @@ def fetch_lake_oh(out: Path) -> int:
         def table(name):
             path = next(p for n, p in files.items() if n.rsplit(".", 1)[0] in (name, name.replace("DWELL", "DWELDAT")))
             with open(path, encoding="latin-1", newline="") as f:
-                yield from fixed_rows(f, LAKE_COLUMNS[name], list(LAKE_COLUMNS[name]))
+                yield from ordered_rows(f, name.lower(), "Lake")
         points = ohio_points("Lake")
         dwellings = newest_year(d for d in table("DWELL") if d["PARID"])
         values = [v for v in table("APRVAL") if v["TAXYR"].isdigit()]
@@ -2286,12 +2276,26 @@ STANDALONE["Pickaway OH"] = fetch_pickaway_oh
 # themselves. Only the numbered columns below are kept; the owner table and the owner columns of the sales table
 # are never read.
 MONTGOMERY_OH = "https://go.mcohio.org/applications/treasurer/search/data/Cama/Cama_Files_{}.zip"
-MONTGOMERY_COLUMNS = {
+CLT_ORDER = {
     "pardat": {"PARID": 0, "TAXYR": 2, "ADRNO": 9, "ADRSUF": 11, "ADRDIR": 13, "ADRSTR": 14, "CITYNAME": 15, "ZIP1": 19, "LUC": 23},
     "aprval": {"PARID": 0, "TAXYR": 2, "APRTOT": 7},
-    "dwell": {"PARID": 0, "TAXYR": 3, "YRBLT": 8, "YRREMOD": 9, "GRADE": 23, "SFLA": 79, "CDU": 97},
+    "dwell": {"PARID": 0, "TAXYR": 3, "YRBLT": 8, "YRREMOD": 9, "GRADE": 23, "SFLA": 79, "EFFYR": 93, "CDU": 97},
     "sales": {"PARID": 0, "SALEDT": 12, "PRICE": 13},
 }
+
+
+def ordered_rows(lines, name: str, county: str):
+    """Rows of one comma-separated table with the columns picked by position (CLT_ORDER). Where the file has a heading
+    line, a column it names is taken from where the heading says instead."""
+    import csv
+    cols = CLT_ORDER[name]
+    for row in csv.reader(lines):
+        if row and row[0].strip().upper() == "PARID":
+            head = [h.strip().upper() for h in row]
+            cols = {k: (head.index(k) if k in head else i) for k, i in cols.items()}
+            print(f"  {county} {name}: columns {cols}; headings there {[head[i] for i in cols.values() if i < len(head)]}")
+        elif len(row) > max(cols.values()):
+            yield {k: row[i].strip() for k, i in cols.items()}
 
 
 def month_ends(count: int = 8) -> list[str]:
@@ -2306,21 +2310,13 @@ def month_ends(count: int = 8) -> list[str]:
 
 
 def fetch_montgomery_oh(out: Path) -> int:
-    import csv
     import io
     z = first_zip("|".join(MONTGOMERY_OH.format(d) for d in month_ends()))
 
     def table(name):
-        cols = MONTGOMERY_COLUMNS[name]
         member = next(n for n in z.namelist() if n.lower().replace("\\", "/").rsplit("/", 1)[-1] == name + ".csv")
         with z.open(member) as f:
-            for row in csv.reader(io.TextIOWrapper(f, encoding="latin-1", newline="")):
-                if row and row[0].strip().upper() == "PARID":  # a heading line (short names): trust it where it names a column
-                    head = [h.strip().upper() for h in row]
-                    cols = {k: (head.index(k) if k in head else i) for k, i in cols.items()}
-                    print(f"  Montgomery {name}: columns {cols}; headings there {[head[i] for i in cols.values() if i < len(head)]}")
-                elif len(row) > max(cols.values()):
-                    yield {k: row[i].strip() for k, i in cols.items()}
+            yield from ordered_rows(io.TextIOWrapper(f, encoding="latin-1", newline=""), name, "Montgomery")
     points = ohio_points("Montgomery")
     dwellings = newest_year(d for d in table("dwell") if d["PARID"])
     values = [v for v in table("aprval") if v["TAXYR"].isdigit()]
@@ -2362,7 +2358,8 @@ def fetch_vision_oh(name: str):
         county = name[:-3]
         z = open_zip(VISION_ZIPS[name])
         if not any(n.lower().endswith("parcel.txt") for n in z.namelist()):  # the tables sit in a zip inside the zip
-            inner = next(n for n in z.namelist() if n.lower().endswith(".zip"))
+            inner = sorted((n for n in z.namelist() if n.lower().endswith(".zip")),
+                           key=lambda n: not n.lower().endswith("_oh.zip"))[0]  # MORROW_OH.zip, not the tax bill extract
             tmp = tempfile.TemporaryFile()
             with z.open(inner) as f:
                 while chunk := f.read(1 << 20):
