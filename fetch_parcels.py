@@ -5017,7 +5017,7 @@ def fetch_allegheny_pa(out: Path) -> int:
     cols = rd.fieldnames or []
     print("  Allegheny centroid columns:", cols)
     pick = lambda *names: next((c for c in cols if c.upper() in names), None)
-    kp, kx, ky = pick("PIN", "PARID", "MAPBLOCKLO"), pick("LONGITUDE", "X", "LON", "INTPTLON"), pick("LATITUDE", "Y", "LAT", "INTPTLAT")
+    kp, kx, ky = pick("PIN", "PARID", "MAPBLOCKLO"), pick("LONGITUDE", "LONG", "X", "LON", "INTPTLON"), pick("LATITUDE", "Y", "LAT", "INTPTLAT")
     pts = {}
     for r in rd:
         try:
