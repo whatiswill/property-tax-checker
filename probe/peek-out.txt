@@ -1,92 +1,24 @@
 
-===== https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_Public/FeatureServer?f=json
- status 200 application/json; charset=utf-8 3009
-  first bytes: b'{"currentVersion":12,"serviceItemId":"c31d1c4b973642b3983a01f341e3fca5","isView":true,"isUpdatableView":true,"preserveLayerIds":true,"sourceSchemaChangesAllowed":true,"serviceDescription":"","hasVersionedData":false,"supportsDisconnectedEditing":false,"hasStaticData":true,"hasSharedDomains":false,"maxRecordCount":1000,"maxIdsCount":400000,"supportedQueryFormats":"JSON","supportsVCSProjection":false,"supportedExportFormats":"csv,shapefile,sqlite,geoPackage,filegdb,featureCollection,geojson,kml,excel","supportedConvertFileFormats":"JSON,PBF","supportedConvertContentFormats":"LayerEditCollection","supportedFullTextLocales":["neutral","ar-SA","bg-BG","bn-IN","ca-ES","cs-CZ","da-DK","de-DE","el-GR","en-GB","en-US","es-ES","fr-FR","gu-IN","he-IL","hi-IN","hr-HR","id-ID","is-IS","it-IT","ja-JP","kn-IN","ko-KR","lt-LT","lv-LV","ml-IN","mr-IN","ms-MY","nb-NO","nl-NL","pa-IN","pl-PL","pt-BR","pt-PT","ro-RO","ru-RU","sk-SK","sl-SI","sr-Cyrl-CS","sr-Latn-CS","sv-SE","ta-IN","te-IN","th-TH","tr-TR","uk-UA","ur-PK","vi-VN","zh-CN","zh-HK","zh-MO","zh-SG","zh-TW"],"supportsSharedTemplates":true,"hasSharedTemplates":true,"supportsSharedTemplatesRelationshipId":true,"capabilities":"Query,Extract","description":"","copyrightText":"","spatialReference":{"wkid":102100,"latestWkid":3857},"initialExtent":{"xmin":-8509911.7633272056,"ymin":4884789.2026466951,"xmax":-8407079.5035132933,"ymax":4966626.8430846678,"spatialReference":{"wkid":102100,"latestWkid":3857}},"fullExtent":{"xmin":-8509911.7633272056,"ymin":4884789.2026466951,"xmax":-8407079.5035132933,"ymax":4966626.8430846678,"spatialReference":{"wkid":102100,"latestWkid":3857}},"allowGeometryUpdates":true,"supportsTrueCurve":true,"trueCurveSupportMode":"OGC","supportedCurveTypes":["esriGeometryCircularArc"],"supportedTrueCurvePbfFeatureEncodings":["esriCompressedShapeBuffer","esriDefault"],"allowTrueCurvesUpdates":true,"onlyAllowTrueCurveUpdatesByTrueCurveClients":true,"units":"esriMeters","supportsAppend":true,"supportedAppendCapabilities":"Features","supportsSharedDomains":true,"supportsWebHooks":true,"supportsTemporalLayers":true,"layerOverridesEnabled":true,"supportsRelationshipsResource":true,"syncEnabled":false,"supportsApplyEditsWithGlobalIds":false,"supportsReturnDeleteResults":true,"supportsLayerOverrides":true,"supportsTilesAndBasicQueriesMode":true,"supportsQueryContingentValues":true,"supportedContingentValuesFormats":"JSON, PBF","supportsContingentValuesJson":2,"advancedEditingCapabilities":{"supportsSplit":false,"supportsReturnServiceEditsInSourceSR":false,"supportsAsyncApplyEdits":true,"supportsReturnEditResults":true,"supportsApplyEditsbyUploadID":true,"supportedApplyEditsUploadIDFormats":"JSON,PBF"},"xssPreventionInfo":{"xssPreventionEnabled":true,"xssPreventionRule":"InputOnly","xssInputRule":"rejectInvalid"},"layers":[{"id":0,"name":"Parcels","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon"}],"tables":[]}'
+===== https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_V2/FeatureServer/0/query?where=1%3D1&outFields=PROPID%2CFULLSITEADDRESS%2CSITEADDRESS_CSZ%2CMUNICIPALNAME&resultRecordCount=2&returnGeometry=false&f=json
+ status 200 application/json; charset=utf-8 72
+  first bytes: b'{"error":{"code":400,"message":"Invalid URL","details":["Invalid URL"]}}'
   parcel-like services: []
-  layers: [(0, 'Parcels')]
-
-===== https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services?f=json
- status 200 application/json; charset=utf-8 44129
-  first bytes: b'{"currentVersion":12,"services":[{"name":"ACE_FMRJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ACE_FMRJCP/FeatureServer"},{"name":"ACE_SEADJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ACE_SEADJCP/FeatureServer"},{"name":"ACENEBJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ACENEBJCP/FeatureServer"},{"name":"AdjacentCountiesNEBJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/AdjacentCountiesNEBJCP/FeatureServer"},{"name":"AdjacentCountiesSEADJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/AdjacentCountiesSEADJCP/FeatureServer"},{"name":"ASA_FMRJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ASA_FMRJCP/FeatureServer"},{"name":"ASA_SEADJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ASA_SEADJCP/FeatureServer"},{"name":"ASANEBJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ASANEBJCP/FeatureServer"},{"name":"BARTA_Bus_Stops_FMRJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BARTA_Bus_Stops_FMRJCP/FeatureServer"},{"name":"BARTA_Routes_FMRJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BARTA_Routes_FMRJCP/FeatureServer"},{"name":"BARTA_Routes_SEADJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BARTA_Routes_SEADJCP/FeatureServer"},{"name":"BartaBusStopsNEBJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BartaBusStopsNEBJCP/FeatureServer"},{"name":"BartaBusStopsSEADJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BartaBusStopsSEADJCP/FeatureServer"},{"name":"BartaRoutesNEBJCP","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BartaRoutesNEBJCP/FeatureServer"},{"name":"Berks_100mi_Buffer","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_100mi_Buffer/FeatureServer"},{"name":"Berks_ARP_Table","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_ARP_Table/FeatureServer"},{"name":"Berks_ARP_Totals_Table","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_ARP_Totals_Table/FeatureServer"},{"name":"Berks_CARES_Tables","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_CARES_Tables/FeatureServer"},{"name":"Berks_County_Agricultural_Conservation_Easements_Public","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Agricultural_Conservation_Easements_Public/FeatureServer"},{"name":"Berks_County_Agricultural_Security_Area_Public","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Agricultural_Security_Area_Public/FeatureServer"},{"name":"Berks_County_Centerline_New","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Centerline_New/FeatureServer"},{"name":"Berks_County_Easements_Public","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Easements_Public/FeatureServer"},{"name":"Berks_County_Election_Precincts_Public","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Election_Precincts_Public/FeatureServer"},{"name":"Berks_County_Future_Land_Use_2030_Public","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Future_Land_Use_2030_Public/FeatureServer"},{"name":"Berks_County_Greenway_Corridors","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Greenway_Corridors/FeatureServer"},{"name":"Berks_County_Greenway_Hubs","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Greenway_Hubs/FeatureServer"},{"name":"Berks_County_Greenway_Nodes","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Greenway_Nodes/FeatureServer"},{"name":"Berks_County_Magesterial_Distirct_Justice_Offices","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Magesterial_Distirct_Justice_Offices/FeatureServer"},{"name":"Berks_County_Municipal_Boundary_New","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Municipal_Boundary_New/FeatureServer"},{"name":"Berks_County_Parcels","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Parcels/FeatureServer"},{"name":"Berks_County_Parcels_Public","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Parcels_Public/FeatureServer"},{"name":"Berks_County_Parcels_V2","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Parcels_V2/FeatureServer"},{"name":"Berks_County_Polling_Place_Public","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Polling_Place_Public/FeatureServer"},{"name":"Berks_County_Road_Closures_Public","type":"FeatureServer","url":"https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Road_Closures_Public/FeatureServer"},{"name":"Berks_County_School_Districts_Public","t'
-  parcel-like services: ['Berks_County_Parcels/FeatureServer', 'Berks_County_Parcels_Public/FeatureServer', 'Berks_County_Parcels_V2/FeatureServer', 'ParcelsByUse/FeatureServer', 'Tax_Parcels_FMRJCP/FeatureServer', 'TaxParcelsNEBJCP/FeatureServer', 'TaxParcelsSEADJCP/FeatureServer', 'Underutilized_Parcel_Selection/FeatureServer', 'StudyAreaParcels/FeatureServer', 'Berks_Assessment_CAMA_Master_File/FeatureServer', 'Berks_Assessment_CAMA_Residential_File/FeatureServer', 'Berks_Assessment_CAMA_Commercial_File/FeatureServer']
   layers: []
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ACENEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ACE_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ACE_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ASANEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ASA_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ASA_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/AdjacentCountiesNEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/AdjacentCountiesSEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BARTA_Bus_Stops_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BARTA_Routes_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BARTA_Routes_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BOAAreasRanking/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BOAResidentialTotalLots/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BartaBusStopsNEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BartaBusStopsSEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BartaRoutesNEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BerksCARESTables/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_100mi_Buffer/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_ARP_Table/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_ARP_Totals_Table/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_Assessment_CAMA_Commercial_File/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_Assessment_CAMA_Master_File/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_CARES_Tables/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Agricultural_Conservation_Easements_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Agricultural_Security_Area_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Centerline_New/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Easements_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Election_Precincts_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Future_Land_Use_2030_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Greenway_Corridors/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Greenway_Hubs/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Greenway_Nodes/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Magesterial_Distirct_Justice_Offices/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Municipal_Boundary_New/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Parcels/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Parcels_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Parcels_V2/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Polling_Place_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Road_Closures_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_SSAP_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_School_Districts_Public/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_County_Zoning/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_Existing_Land_Use/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Berks_Polling_Site_Survey/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BicyclePA_Routes_Routes_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BikeRoutesPANEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BridgesNEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/BridgesSEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Bridges_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/CARES_Tables/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/DevelopmentImpactZones/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/DevelopmentImpactZonesNEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Development_Impact_Zones_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Development_Impact_Zones_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/District_Justice_view/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/EMSNEBJCP_view/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/EMS_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/EMS_Station_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ERRCS_Locations/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/EVHQ_Streams_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/EVStationsNEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/EasementsNEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Easements_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Easements_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ElectionResults_dashboard_878c3_a00d9_73a7a_53a1e/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ElectionResults_join_d9974_a925d_3474f_dbc01/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Electric_Vehicle_Stations_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ExistingLandUseNEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ExistingTrails/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/ExistingTrails_view/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Existing_Land_Use_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Existing_Land_Use_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/FLU_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/FMRJCPMask/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Fire_Station_FMRJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Fire_Station_SEADJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/FirestationNEBJCP_view/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/FloodplainNEBJCP/FeatureServer
-  service: https://services3.arcgis.com/dGYe1jDYrTw1wwpc/ArcGIS/rest/services/Floodplain_FMRJCP/FeatureServer
+
+===== https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_V2/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 72
+  first bytes: b'{"error":{"code":400,"message":"Invalid URL","details":["Invalid URL"]}}'
+  parcel-like services: []
+  layers: []
+
+===== https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels/FeatureServer/0/query?where=1%3D1&outFields=PROPID%2CFULLSITEADDRESS%2CSITEADDRESS_CSZ%2CMUNICIPALNAME&resultRecordCount=2&returnGeometry=false&f=json
+ status 200 application/json; charset=utf-8 129
+  first bytes: b'{"error":{"code":400,"message":"Cannot perform query. Invalid query parameters.","details":["\'outFields\' parameter is invalid"]}}'
+  parcel-like services: []
+  layers: []
+
+===== https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 None
+  first bytes: b'{"count":156739}'
+  parcel-like services: []
+  layers: []
