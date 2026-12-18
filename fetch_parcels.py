@@ -5124,11 +5124,11 @@ STANDALONE["Weld CO"] = fetch_weld_co
 ELPASO_CO = "https://services1.arcgis.com/0plDVQODvYjBRQXP/arcgis/rest/services/PPACG_Parcels/FeatureServer/0"
 
 
-def fetch_elpaso_co(out: Path) -> int:
+def fetch_elpaso_co(out: Path, county: str = "El Paso") -> int:
     rows, seen = [], set()
     for r in table_rows(ELPASO_CO, ["Parcel_ID", "LU_Dscrptn", "NumHU", "BldSqFt", "BldConstYr", "PropValue", "StAddress",
                                     "City", "ZIP", "In_County", "Area_acres"],
-                        where="LU_Dscrptn IN ('10 Single Family Housing', '12 Single Family w/ADU') AND In_County = 'El Paso County'",
+                        where="LU_Dscrptn IN ('10 Single Family Housing', '12 Single Family w/ADU') AND In_County = '" + county + " County'",
                         page=2000, geom=True):
         pin = str(r.get("Parcel_ID") or "")
         value, size = dollars(r.get("PropValue")), dollars(r.get("BldSqFt"))
@@ -5137,15 +5137,16 @@ def fetch_elpaso_co(out: Path) -> int:
             continue
         seen.add(pin)
         city = str(r.get("City") or "").strip()
-        city = "El Paso County" if city in ("", "Unincorporated") else city
-        rows.append(co_row("El Paso", pin, m.group(1), m.group(2), "", city, str(r.get("ZIP") or ""), "single family",
+        city = f"{county} County" if city in ("", "Unincorporated") else city
+        rows.append(co_row(county, pin, m.group(1), m.group(2), "", city, str(r.get("ZIP") or ""), "single family",
                            value, size, dollars(r.get("BldConstYr")), None, r["_pt"], 2026, 0,
                            float(r.get("Area_acres") or 0)))
-    print(f"  El Paso CO: {len(rows)} homes")
-    return write_rows(out, split_big_cities(tidy_cities(rows, "El Paso")))
+    print(f"  {county} CO: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, county)))
 
 
 STANDALONE["El Paso CO"] = fetch_elpaso_co
+STANDALONE["Teller CO"] = lambda out: fetch_elpaso_co(out, "Teller")  # Woodland Park, Cripple Creek: same regional layer
 
 
 # Jefferson County (Lakewood, Arvada, Westminster, Golden): the county's own parcel layer (gisportal.jeffco.us
