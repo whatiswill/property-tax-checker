@@ -1,6 +1,8 @@
-https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property/parcels_mprop/FeatureServer?f=json
-https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property/parcels_mprop/MapServer/2
-https://data.milwaukee.gov/api/3/action/datastore_search?resource_id=0a2c7f31-cd15-4151-8222-09dd57d5f16d&limit=2&fields=TAXKEY,YR_ASSMT,C_A_CLASS,LAND_USE,LAND_USE_GP,BLDG_TYPE,NR_UNITS,HOUSE_NR_LO,SDIR,STREET,STTYPE,GEO_ZIP_CODE,C_A_LAND,C_A_TOTAL,BLDG_AREA,YR_BUILT,LOT_AREA,CONVEY_DATE,CONVEY_TYPE
-https://data.milwaukee.gov/api/3/action/package_show?id=property-sales-data
-https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_Public/FeatureServer/0
-https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15/query?where=SFLA%3E0&groupByFieldsForStatistics=LUC&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22SFLA%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://data.buffalony.gov/resource/4t8s-9yih.csv?$limit=3&$where=total_living_area%3E0
+https://data.buffalony.gov/resource/4t8s-9yih.csv?$select=property_class_code%2Ccount%28%2A%29&$group=property_class_code&$order=count%28%2A%29%20desc&$limit=30
+https://gis.peoriacounty.gov/arcgis/rest/services/DP/Cadastral/FeatureServer/1
+https://gis.peoriacounty.gov/arcgis/rest/services/DP/Cadastral/FeatureServer/1/query?where=total_living_area%3E300&outFields=PIN,prop_street,CITY,PZIP,total_assessed_value,land_lot_value,total_living_area,year_built,eff_year_built,Acres,cdu,gradeDesc,NET_SELLING_PRICE,SALES_DATE,PropClass,mkt_house_type&resultRecordCount=3&returnGeometry=false&f=json
+https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/AssessorCAMABuildingResidential/FeatureServer/0
+https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/AssessorCAMABuildingResidential/FeatureServer/0/query?where=LivingArea%3E0&outFields=GPN,SiteAddress,SiteStreetNumber,SiteStreetName,SiteCity,SiteZip,ValueTotal,ValueLand,LivingArea,YearBuilt,Grade,Condition,Class,Occupancy,BuildingIndex,ParcelDwellingCount,AssessmentYear&resultRecordCount=3&returnGeometry=false&f=json
+https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/AssessorCAMABuildingResidential/FeatureServer/0/query?where=LivingArea%3E0&groupByFieldsForStatistics=Occupancy&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22LivingArea%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
+https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/AssessorCAMAComparableSale/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=3&returnGeometry=false&f=json
