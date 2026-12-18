@@ -6497,6 +6497,7 @@ def fetch_clark_wa(out: Path) -> int:
         street = " ".join(" ".join(str(r.get(k) or "") for k in ("SitusStDir", "SitusStName", "SitusStType")).upper().split())
         value, size = dollars(r.get("MktTotVal")), dollars(r.get("BLDGSQFT"))
         if pin in seen or not num or not street or not r.get("_pt") or size < 300:
+            classes[("skip", f"num={bool(num)} street={bool(street)} pt={bool(r.get('_pt'))} size={size >= 300}")] += 1
             continue
         seen.add(pin)
         kind = "condo" if "CONDO" in cls.upper() or "CONDO" in use else "single family"
@@ -6731,9 +6732,9 @@ def fetch_oakland_mi(out: Path) -> int:
             built[(key, str(r.get("zipcode") or "")[:5])].add(int(r["year_built"]))
     print(f"  SEMCOG one-unit buildings with a 10-digit parcel number: {len(built)}")
     rows, seen = [], set()
-    for r in table_rows(OAKLAND_MI, ["KEYPIN", "SITEADDRESS", "SITECITY", "SITEZIP5", "ASSESSEDVALUE", "LIVING_AREA_SQFT",
-                                     "CLASSCODE"], where="CLASSCODE IN ('401', '407') AND LIVING_AREA_SQFT > 0 AND "
-                                                         "ASSESSEDVALUE > 0", geom=True):
+    for r in offset_rows(OAKLAND_MI, ["KEYPIN", "SITEADDRESS", "SITECITY", "SITEZIP5", "ASSESSEDVALUE", "LIVING_AREA_SQFT",
+                                      "CLASSCODE"], "CLASSCODE IN ('401', '407') AND LIVING_AREA_SQFT > 0 AND ASSESSEDVALUE > 0",
+                         "KEYPIN", page=2000, geom=True):
         pin, zipcode = str(r.get("KEYPIN") or "").strip(), str(r.get("SITEZIP5") or "").strip()[:5]
         m = re.match(r"(\d+)\s+(\S.*?)(?:\s+(?:UNIT|APT|#)\s*(\S+))?$", " ".join(str(r.get("SITEADDRESS") or "").upper().split()))
         if not pin or pin in seen or not m or not int(m.group(1)) or not r.get("_pt"):
@@ -8257,7 +8258,7 @@ def hays_rows(z, part: str, want: list[str]):
     import csv
     import io
     import zipfile
-    inner = zipfile.ZipFile(io.BytesIO(z.read(next(n for n in z.namelist() if f"-{part}-" in n.upper()))))
+    inner = zipfile.ZipFile(io.BytesIO(z.read(next(n for n in z.namelist() if f"-FILE-{part}-" in n.upper()))))
     name = next(n for n in inner.namelist() if n.lower().endswith(".txt"))
     with inner.open(name) as f:
         text = io.TextIOWrapper(f, encoding="utf-8", errors="replace", newline="")
@@ -8321,7 +8322,7 @@ def fetch_hays_tx(out: Path) -> int:
                                        "SitusCity", "SitusZip"]):
         pid = r["PropertyID"].strip()
         kind = codes.get(pid)
-        if pid in seen or not kind or imps[pid] != 1 or kind - {"A1", "A4"} or pid not in pts:
+        if pid in seen or not kind or imps[pid] != 1 or kind - {"A", "A1", "A4"} or pid not in pts:
             continue
         street = " ".join(" ".join([r["SitusPreDirectional"], r["SitusStreetName"], r["SitusStreetSuffix"]]).split())
         row = tx_row("Hays", pid, tx_address(r["SitusStreetNumber"], street), r["SitusCity"], r["SitusZip"],
