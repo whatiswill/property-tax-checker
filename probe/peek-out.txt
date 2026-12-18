@@ -4,6 +4,10 @@
   first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","fields":[{"name":"PARID","type":"esriFieldTypeString","alias":"PARID","sqlType":"sqlTypeOther","length":30,"domain":null,"defaultValue":null},{"name":"TAXYR","type":"esriFieldTypeInteger","alias":"TAXYR","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ST_NUM","type":"esriFieldTypeString","alias":"ST_NUM","sqlType":"sqlTypeOther","length":16,"domain":null,"defaultValue":null},{"name":"STREET","type":"esriFieldTypeString","alias":"STREET","sqlType":"sqlTypeOther","length":71,"domain":null,"defaultValue":null},{"name":"ADDRESS","type":"esriFieldTypeString","alias":"ADDRESS","sqlType":"sqlTypeOther","length":88,"domain":null,"defaultValue":null},{"name":"CITYNUM","type":"esriFieldTypeString","alias":"CITYNUM","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"PROPTYPE","type":"esriFieldTypeString","alias":"PROPTYPE","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"PT","type":"esriFieldTypeString","alias":"PT","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"LANDUSE","type":"esriFieldTypeString","alias":"LANDUSE","sqlType":"sqlTypeOther","length":55,"domain":null,"defaultValue":null},{"name":"IMPTYPE","type":"esriFieldTypeString","alias":"IMPTYPE","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"IMP","type":"esriFieldTypeString","alias":"IMP","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"YRBLT","type":"esriFieldTypeSmallInteger","alias":"YRBLT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"EFFYRBLT","type":"esriFieldTypeSmallInteger","alias":"EFFYRBLT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SFLA","type":"esriFieldTypeInteger","alias":"SFLA","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"GRADE","type":"esriFieldTypeString","alias":"GRADE","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"BLDGCOND","type":"esriFieldTypeString","alias":"BLDGCOND","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"LANDVAL","type":"esriFieldTypeDouble","alias":"LANDVAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"APPRAISAL","type":"esriFieldTypeDouble","alias":"APPRAISAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SALEDATE","type":"esriFieldTypeString","alias":"SALEDATE","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"PRICE","type":"esriFieldTypeDouble","alias":"PRICE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"VI","type":"esriFieldTypeString","alias":"VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null},{"name":"AR","type":"esriFieldTypeString","alias":"AR","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"V_SALEDATE","type":"esriFieldTypeString","alias":"V_SALEDATE","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"V_PRICE","type":"esriFieldTypeDouble","alias":"V_PRICE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"V_VI","type":"esriFieldTypeString","alias":"V_VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null},{"name":"V_AR","type":"esriFieldTypeString","alias":"V_AR","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"V_SALELABL","type":"esriFieldTypeString","alias":"V_SALELABL","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"SALELABEL","type":"esriFieldTypeString","alias":"SALELABEL","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"UNITS","type":"esriFieldTypeString","alias":"UNITS","sqlType":"sqlTypeOther","length":12,"domain":null,"defaultValue":null},{"name":"BLDGS","type":"esriFieldTypeSmallInteger","alias":"BLDGS","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"CAMACALCAC","type":"esriFieldTypeDouble","alias":"CAMACALCAC","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ZIP","type":"esriFieldTypeString","alias":"ZIP","sqlType":"sqlTypeOther","length":5,"domain":null,"defaultValue":null},{"name":"COUNTY","type":"esriFieldTypeString","alias":"COUNTY","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"LONGITUDE","type":"esriFieldTypeDouble","alias":"LONGITUDE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"LATITUDE","type":"esriFieldTypeDouble","alias":"LATITUDE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"GISLINK","type":"esriFieldTypeString","alias":"GISLINK","sqlType":"sqlTypeOther","length":15,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"PARID":"001    00100 000","TAXYR":2027,"ST_NUM":"            1078","STREET":"MAGNOLIA SPRINGS RD","ADDRESS":"MAGNOLIA SPRINGS RD 1078","CITYNUM":"584","PROPTYPE":"08","PT":"08 Commercial","LANDUSE":" ","IMPTYPE":"40","IMP":"40 Warehouse","YRBLT":1935,"EFFYRBLT":1935,"SFLA":1558,"GRADE":"0","BLDGCOND":"A","LANDVAL":17000,"APPRAISAL":47600,"SALEDATE":" ","PRICE":0,"VI":" ","AR":" ","V_SALEDATE":" ","V_PRICE":0,"V_VI":" ","V_AR":" ","V_SALELABL":" ","SALELABEL":" ","UNITS":".21","BLDGS":1,"CAMACALCAC":0.213,"ZIP":"42101","COUNTY":"SUMNER","LONGITUDE":-86.56420525,"LATITUDE":36.63247248,"GISLINK":"083001    00100"}},{"attributes":{"PARID":"001    00200 000","TAXYR":2027,"ST_NUM":"            6110","STREET":"31W HWY","ADDRESS":"31W HWY 6110","CITYNUM":"584","PROPTYPE":"08","PT":"08 Commercial","LANDUSE":" ","IMPTYPE":"23","IMP":"23 Serv Sta/Market","YRBLT":2011,"EFFYRBLT":2011,"SFLA":3052,"GRADE":"1","BLDGCOND":"A","LANDVAL":388100,"APPRAISAL":1098500,"SALEDATE":"09/29/1997","PRICE":100000,"VI":"I","AR":"A","V_SALEDATE":"12/28/2012","V_PRICE":29000,"V_VI":'
   parcel-like services: []
   layers: []
+  feat: {"PARID": "001    00100 000", "TAXYR": 2027, "ST_NUM": "            1078", "STREET": "MAGNOLIA SPRINGS RD", "ADDRESS": "MAGNOLIA SPRINGS RD 1078", "CITYNUM": "584", "PROPTYPE": "08", "PT": "08 Commercial", "LANDUSE": " ", "IMPTYPE": "40", "IMP": "40 Warehouse", "YRBLT": 1935, "EFFYRBLT": 1935, "SFLA": 1558, "GRADE": "0", "BLDGCOND": "A", "LANDVAL": 17000, "APPRAISAL": 47600, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_SALELABL": " ", "SALELABEL": " ", "UNITS": ".21", "BLDGS": 1, "CAMACALCAC": 0.213, "ZIP": "42101", "COUNTY": "SUMNER", "LONGITUDE": -86.56420525, "LATITUDE": 36.63247248, "GISLINK": "083001    00100"}
+  feat: {"PARID": "001    00200 000", "TAXYR": 2027, "ST_NUM": "            6110", "STREET": "31W HWY", "ADDRESS": "31W HWY 6110", "CITYNUM": "584", "PROPTYPE": "08", "PT": "08 Commercial", "LANDUSE": " ", "IMPTYPE": "23", "IMP": "23 Serv Sta/Market", "YRBLT": 2011, "EFFYRBLT": 2011, "SFLA": 3052, "GRADE": "1", "BLDGCOND": "A", "LANDVAL": 388100, "APPRAISAL": 1098500, "SALEDATE": "09/29/1997", "PRICE": 100000, "VI": "I", "AR": "A", "V_SALEDATE": "12/28/2012", "V_PRICE": 29000, "V_VI": "V", "V_AR": "K", "V_SALELABL": "2012 $29,000 K", "SALELABEL": "1997 $100,000", "UNITS": "1.1", "BLDGS": 1, "CAMACALCAC": 1.1, "ZIP": "42103", "COUNTY": "SUMNER", "LONGITUDE": -86.56364379, "LATITUDE": 36.63312128, "GISLINK": "083001    00200"}
+  feat: {"PARID": "001    00201 000", "TAXYR": 2027, "ST_NUM": "         104-108", "STREET": "259 HWY", "ADDRESS": "259 HWY 104-108", "CITYNUM": "584", "PROPTYPE": "08", "PT": "08 Commercial", "LANDUSE": " ", "IMPTYPE": "06", "IMP": "06 Apartment", "YRBLT": 2008, "EFFYRBLT": 0, "SFLA": 4160, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 78400, "APPRAISAL": 1742200, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_SALELABL": " ", "SALELABEL": " ", "UNITS": "1.4", "BLDGS": 3, "CAMACALCAC": 1.4, "ZIP": "89121", "COUNTY": "SUMNER", "LONGITUDE": -86.5628322, "LATITUDE": 36.63305679, "GISLINK": "083001    00201"}
+  feat: {"PARID": "001    00202 000", "TAXYR": 2027, "ST_NUM": "         110-114", "STREET": "259 HWY", "ADDRESS": "259 HWY 110-114", "CITYNUM": "584", "PROPTYPE": "08", "PT": "08 Commercial", "LANDUSE": " ", "IMPTYPE": "06", "IMP": "06 Apartment", "YRBLT": 2007, "EFFYRBLT": 0, "SFLA": 4160, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 79500, "APPRAISAL": 1737600, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_SALELABL": " ", "SALELABEL": " ", "UNITS": "1.42", "BLDGS": 3, "CAMACALCAC": 1.42, "ZIP": "89121", "COUNTY": "SUMNER", "LONGITUDE": -86.56178413, "LATITUDE": 36.63291267, "GISLINK": "083001    00202"}
 
 ===== https://services5.arcgis.com/I2fcoygeHRmx0WzS/arcgis/rest/services/Cadastral_Layer/FeatureServer/47/query?where=1%3D1&returnCountOnly=true&f=json
  status 200 application/json; charset=utf-8 None
@@ -16,6 +20,10 @@
   first bytes: b'{"objectIdFieldName":"OID","uniqueIdField":{"name":"OID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","fields":[{"name":"PARID","type":"esriFieldTypeString","alias":"PARID","sqlType":"sqlTypeOther","length":30,"domain":null,"defaultValue":null},{"name":"TAXYR","type":"esriFieldTypeInteger","alias":"TAXYR","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ST_NUM","type":"esriFieldTypeString","alias":"ST_NUM","sqlType":"sqlTypeOther","length":16,"domain":null,"defaultValue":null},{"name":"STREET","type":"esriFieldTypeString","alias":"STREET","sqlType":"sqlTypeOther","length":71,"domain":null,"defaultValue":null},{"name":"ADDRESS","type":"esriFieldTypeString","alias":"ADDRESS","sqlType":"sqlTypeOther","length":88,"domain":null,"defaultValue":null},{"name":"CITYNUM","type":"esriFieldTypeString","alias":"CITYNUM","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"PROPTYPE","type":"esriFieldTypeString","alias":"PROPTYPE","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"PT","type":"esriFieldTypeString","alias":"PT","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"LANDUSE","type":"esriFieldTypeString","alias":"LANDUSE","sqlType":"sqlTypeOther","length":55,"domain":null,"defaultValue":null},{"name":"IMPTYPE","type":"esriFieldTypeString","alias":"IMPTYPE","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"IMP","type":"esriFieldTypeString","alias":"IMP","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"YRBLT","type":"esriFieldTypeSmallInteger","alias":"YRBLT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"EFFYRBLT","type":"esriFieldTypeSmallInteger","alias":"EFFYRBLT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SFLA","type":"esriFieldTypeInteger","alias":"SFLA","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"GRADE","type":"esriFieldTypeString","alias":"GRADE","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"BLDGCOND","type":"esriFieldTypeString","alias":"BLDGCOND","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"LANDVAL","type":"esriFieldTypeDouble","alias":"LANDVAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"APPRAISAL","type":"esriFieldTypeDouble","alias":"APPRAISAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SALEDATE","type":"esriFieldTypeString","alias":"SALEDATE","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"PRICE","type":"esriFieldTypeDouble","alias":"PRICE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"VI","type":"esriFieldTypeString","alias":"VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null},{"name":"AR","type":"esriFieldTypeString","alias":"AR","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"V_SALEDATE","type":"esriFieldTypeString","alias":"V_SALEDATE","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"V_PRICE","type":"esriFieldTypeDouble","alias":"V_PRICE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"V_VI","type":"esriFieldTypeString","alias":"V_VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null},{"name":"V_AR","type":"esriFieldTypeString","alias":"V_AR","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"V_SALELABL","type":"esriFieldTypeString","alias":"V_SALELABL","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"SALELABEL","type":"esriFieldTypeString","alias":"SALELABEL","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"UNITS","type":"esriFieldTypeString","alias":"UNITS","sqlType":"sqlTypeOther","length":12,"domain":null,"defaultValue":null},{"name":"BLDGS","type":"esriFieldTypeSmallInteger","alias":"BLDGS","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"CAMACALCAC","type":"esriFieldTypeDouble","alias":"CAMACALCAC","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ZIP","type":"esriFieldTypeString","alias":"ZIP","sqlType":"sqlTypeOther","length":5,"domain":null,"defaultValue":null},{"name":"COUNTY","type":"esriFieldTypeString","alias":"COUNTY","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"LONGITUDE","type":"esriFieldTypeDouble","alias":"LONGITUDE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"LATITUDE","type":"esriFieldTypeDouble","alias":"LATITUDE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"GISLINK","type":"esriFieldTypeString","alias":"GISLINK","sqlType":"sqlTypeOther","length":15,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"PARID":"003    00401 000","TAXYR":2027,"ST_NUM":"            1686","STREET":"PILLJERK RD","ADDRESS":"PILLJERK RD 1686","CITYNUM":" ","PROPTYPE":"00","PT":"00 Residential","LANDUSE":"91 - UNDEVELOPED AND UNUSED LAND AREA","IMPTYPE":"01","IMP":"01 Single Family","YRBLT":1962,"EFFYRBLT":1984,"SFLA":720,"GRADE":"0","BLDGCOND":"AV","LANDVAL":46000,"APPRAISAL":124400,"SALEDATE":" ","PRICE":0,"VI":" ","AR":" ","V_SALEDATE":"06/09/1992","V_PRICE":15000,"V_VI":"V","V_AR":"M","V_SALELABL":"1992 $15,000 M","SALELABEL":" ","UNITS":"6.4","BLDGS":1,"CAMACALCAC":0,"ZIP":"38019","COUNTY":"TIPTON","LONGITUDE":-89.70473245,"LATITUDE":35.6395264,"GISLINK":"084003    00401"}},{"attributes":{"PARID":"004    00200 000","TAXYR":2027,"ST_NUM":"            1303","STREET":"TURNER FIELD RD","ADDRESS":"TURNER FIELD RD 1303","CITYNUM":" ","PROPTYPE":"11","PT":"11 Agricultural","LANDUSE":"11 - HOUSEHOLD UNITS","IMPTYPE":"01","IMP":"01 Single Family","YRBLT":1910,"EFFYRBLT":1910,"SFLA":728,"GRADE":"0-","BLDGCOND":"AV","LANDVAL":1918900,"APPRAISAL":691400,"SALEDATE":" ","PRICE":0,"VI":" ","AR'
   parcel-like services: []
   layers: []
+  feat: {"PARID": "003    00401 000", "TAXYR": 2027, "ST_NUM": "            1686", "STREET": "PILLJERK RD", "ADDRESS": "PILLJERK RD 1686", "CITYNUM": " ", "PROPTYPE": "00", "PT": "00 Residential", "LANDUSE": "91 - UNDEVELOPED AND UNUSED LAND AREA", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 1962, "EFFYRBLT": 1984, "SFLA": 720, "GRADE": "0", "BLDGCOND": "AV", "LANDVAL": 46000, "APPRAISAL": 124400, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": "06/09/1992", "V_PRICE": 15000, "V_VI": "V", "V_AR": "M", "V_SALELABL": "1992 $15,000 M", "SALELABEL": " ", "UNITS": "6.4", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "38019", "COUNTY": "TIPTON", "LONGITUDE": -89.70473245, "LATITUDE": 35.6395264, "GISLINK": "084003    00401"}
+  feat: {"PARID": "004    00200 000", "TAXYR": 2027, "ST_NUM": "            1303", "STREET": "TURNER FIELD RD", "ADDRESS": "TURNER FIELD RD 1303", "CITYNUM": " ", "PROPTYPE": "11", "PT": "11 Agricultural", "LANDUSE": "11 - HOUSEHOLD UNITS", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 1910, "EFFYRBLT": 1910, "SFLA": 728, "GRADE": "0-", "BLDGCOND": "AV", "LANDVAL": 1918900, "APPRAISAL": 691400, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_SALELABL": " ", "SALELABEL": " ", "UNITS": "233", "BLDGS": 1, "CAMACALCAC": 333.2, "ZIP": "38019", "COUNTY": "TIPTON", "LONGITUDE": -89.6350466, "LATITUDE": 35.64032883, "GISLINK": "084004    00200"}
+  feat: {"PARID": "005    00303 000", "TAXYR": 2027, "ST_NUM": "            1654", "STREET": "TURNING POINT RD", "ADDRESS": "TURNING POINT RD 1654", "CITYNUM": " ", "PROPTYPE": "00", "PT": "00 Residential", "LANDUSE": " ", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 1985, "EFFYRBLT": 1985, "SFLA": 1102, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 33900, "APPRAISAL": 53800, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_SALELABL": " ", "SALELABEL": " ", "UNITS": "3.67", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "48382", "COUNTY": "TIPTON", "LONGITUDE": -89.62739576, "LATITUDE": 35.63422258, "GISLINK": "084005    00303"}
+  feat: {"PARID": "007    00602 000", "TAXYR": 2027, "ST_NUM": " ", "STREET": "HWY 51 N", "ADDRESS": "HWY 51 N", "CITYNUM": " ", "PROPTYPE": "08", "PT": "08 Commercial", "LANDUSE": "54 - RETAIL TRADE - FOOD", "IMPTYPE": "22", "IMP": "22 Sales", "YRBLT": 1998, "EFFYRBLT": 1998, "SFLA": 1726, "GRADE": "0", "BLDGCOND": "A", "LANDVAL": 15500, "APPRAISAL": 83600, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": "01/19/2000", "V_PRICE": 44416, "V_VI": "V", "V_AR": "P", "V_SALELABL": "2000 $44,416 P", "SALELABEL": " ", "UNITS": "1", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "38011", "COUNTY": "TIPTON", "LONGITUDE": -89.61806853, "LATITUDE": 35.6267363, "GISLINK": "084007    00602"}
 
 ===== https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
  status 200 application/json; charset=utf-8 None
@@ -28,6 +36,10 @@
   first bytes: b'{"objectIdFieldName":"FID","uniqueIdField":{"name":"FID","isSystemMaintained":true},"globalIdFieldName":"","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102736,"latestWkid":2274},"fields":[{"name":"PARID","type":"esriFieldTypeString","alias":"PARID","sqlType":"sqlTypeOther","length":30,"domain":null,"defaultValue":null},{"name":"TAXYR","type":"esriFieldTypeInteger","alias":"TAXYR","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ST_NUM","type":"esriFieldTypeString","alias":"ST_NUM","sqlType":"sqlTypeOther","length":16,"domain":null,"defaultValue":null},{"name":"STREET","type":"esriFieldTypeString","alias":"STREET","sqlType":"sqlTypeOther","length":71,"domain":null,"defaultValue":null},{"name":"ADDRESS","type":"esriFieldTypeString","alias":"ADDRESS","sqlType":"sqlTypeOther","length":88,"domain":null,"defaultValue":null},{"name":"CITYNUM","type":"esriFieldTypeString","alias":"CITYNUM","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"PROPTYPE","type":"esriFieldTypeString","alias":"PROPTYPE","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"PT","type":"esriFieldTypeString","alias":"PT","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"LANDUSE","type":"esriFieldTypeString","alias":"LANDUSE","sqlType":"sqlTypeOther","length":55,"domain":null,"defaultValue":null},{"name":"IMPTYPE","type":"esriFieldTypeString","alias":"IMPTYPE","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"IMP","type":"esriFieldTypeString","alias":"IMP","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"YRBLT","type":"esriFieldTypeSmallInteger","alias":"YRBLT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"EFFYRBLT","type":"esriFieldTypeSmallInteger","alias":"EFFYRBLT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SFLA","type":"esriFieldTypeInteger","alias":"SFLA","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"GRADE","type":"esriFieldTypeString","alias":"GRADE","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"BLDGCOND","type":"esriFieldTypeString","alias":"BLDGCOND","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"LANDVAL","type":"esriFieldTypeDouble","alias":"LANDVAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"APPRAISAL","type":"esriFieldTypeDouble","alias":"APPRAISAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SALEDATE","type":"esriFieldTypeString","alias":"SALEDATE","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"PRICE","type":"esriFieldTypeDouble","alias":"PRICE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"VI","type":"esriFieldTypeString","alias":"VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null},{"name":"AR","type":"esriFieldTypeString","alias":"AR","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"V_SALEDATE","type":"esriFieldTypeString","alias":"V_SALEDATE","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"V_PRICE","type":"esriFieldTypeDouble","alias":"V_PRICE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"V_VI","type":"esriFieldTypeString","alias":"V_VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null},{"name":"V_AR","type":"esriFieldTypeString","alias":"V_AR","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"V_SALELABL","type":"esriFieldTypeString","alias":"V_SALELABL","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"SALELABEL","type":"esriFieldTypeString","alias":"SALELABEL","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"UNITS","type":"esriFieldTypeString","alias":"UNITS","sqlType":"sqlTypeOther","length":12,"domain":null,"defaultValue":null},{"name":"BLDGS","type":"esriFieldTypeSmallInteger","alias":"BLDGS","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"CAMACALCAC","type":"esriFieldTypeDouble","alias":"CAMACALCAC","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ZIP","type":"esriFieldTypeString","alias":"ZIP","sqlType":"sqlTypeOther","length":5,"domain":null,"defaultValue":null},{"name":"COUNTY","type":"esriFieldTypeString","alias":"COUNTY","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"GISLINK_1","type":"esriFieldTypeString","alias":"GISLINK_1","sqlType":"sqlTypeOther","length":15,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"PARID":"002    00304 000","TAXYR":2025,"ST_NUM":"             300","STREET":"CRAWFORD HOLLOW RD","ADDRESS":"CRAWFORD HOLLOW RD 300","CITYNUM":" ","PROPTYPE":"00","PT":"00 Residential","LANDUSE":"11 - HOUSEHOLD UNITS","IMPTYPE":"50","IMP":"50 Manufactured","YRBLT":1992,"EFFYRBLT":1992,"SFLA":960,"GRADE":"1","BLDGCOND":"AV","LANDVAL":9300,"APPRAISAL":89500,"SALEDATE":" ","PRICE":0,"VI":" ","AR":" ","V_SALEDATE":" ","V_PRICE":0,"V_VI":" ","V_AR":" ","V_SALELABL":" ","SALELABEL":" ","UNITS":"1.08","BLDGS":1,"CAMACALCAC":0,"ZIP":"37656","COUNTY":"WASHINGTON","GISLINK_1":"090002    00304"}},{"attributes":{"PARID":"002    00301 000","TAXYR":2025,"ST_NUM":"             324","STREET":"CRAWFORD HOLLOW RD","ADDRESS":"CRAWFORD HOLLOW RD 324","CITYNUM":" ","PROPTYPE":"11","PT":"11 Agricultural","LANDUSE":"11 - HOUSEHOLD UNITS","IMPTYPE":"01","IMP":"01 Single Family","YRBLT":1998,"EFFYRBLT":1999,"SFLA":1600,"GRADE":"1+","BLDGCOND":"AV","LANDVAL":130300,"APPRAISAL":299800,"SALEDATE":"05/01/2014","PRICE":262500,"VI":"I","AR":"A","V_SALEDATE":"06/25/1993","V_PRICE":20000,"V_VI":"V","V_AR":"A","V_SALELABL":"1993 $20,000 A","SALELABEL":"2014 $262,500","UNITS":".5","BLDGS":1,"CAMACALCAC":0,"ZIP":"37656","COUNTY":"WASHINGTON","GISLINK_1":"090002   '
   parcel-like services: []
   layers: []
+  feat: {"PARID": "002    00304 000", "TAXYR": 2025, "ST_NUM": "             300", "STREET": "CRAWFORD HOLLOW RD", "ADDRESS": "CRAWFORD HOLLOW RD 300", "CITYNUM": " ", "PROPTYPE": "00", "PT": "00 Residential", "LANDUSE": "11 - HOUSEHOLD UNITS", "IMPTYPE": "50", "IMP": "50 Manufactured", "YRBLT": 1992, "EFFYRBLT": 1992, "SFLA": 960, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 9300, "APPRAISAL": 89500, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_SALELABL": " ", "SALELABEL": " ", "UNITS": "1.08", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "37656", "COUNTY": "WASHINGTON", "GISLINK_1": "090002    00304"}
+  feat: {"PARID": "002    00301 000", "TAXYR": 2025, "ST_NUM": "             324", "STREET": "CRAWFORD HOLLOW RD", "ADDRESS": "CRAWFORD HOLLOW RD 324", "CITYNUM": " ", "PROPTYPE": "11", "PT": "11 Agricultural", "LANDUSE": "11 - HOUSEHOLD UNITS", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 1998, "EFFYRBLT": 1999, "SFLA": 1600, "GRADE": "1+", "BLDGCOND": "AV", "LANDVAL": 130300, "APPRAISAL": 299800, "SALEDATE": "05/01/2014", "PRICE": 262500, "VI": "I", "AR": "A", "V_SALEDATE": "06/25/1993", "V_PRICE": 20000, "V_VI": "V", "V_AR": "A", "V_SALELABL": "1993 $20,000 A", "SALELABEL": "2014 $262,500", "UNITS": ".5", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "37656", "COUNTY": "WASHINGTON", "GISLINK_1": "090002    00301"}
+  feat: {"PARID": "002    00800 000", "TAXYR": 2025, "ST_NUM": "              81", "STREET": "HORTON HWY & 93", "ADDRESS": "HORTON HWY & 93 81", "CITYNUM": " ", "PROPTYPE": "00", "PT": "00 Residential", "LANDUSE": "11 - HOUSEHOLD UNITS", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 1955, "EFFYRBLT": 1991, "SFLA": 2265, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 28900, "APPRAISAL": 487600, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_SALELABL": " ", "SALELABEL": " ", "UNITS": "2.96", "BLDGS": 3, "CAMACALCAC": 0, "ZIP": "37656", "COUNTY": "WASHINGTON", "GISLINK_1": "090002    00800"}
+  feat: {"PARID": "002    00501 000", "TAXYR": 2025, "ST_NUM": "             192", "STREET": "CRAWFORD HOLLOW RD", "ADDRESS": "CRAWFORD HOLLOW RD 192", "CITYNUM": " ", "PROPTYPE": "00", "PT": "00 Residential", "LANDUSE": "11 - HOUSEHOLD UNITS", "IMPTYPE": "51", "IMP": "51 Single Family", "YRBLT": 1984, "EFFYRBLT": 1999, "SFLA": 1040, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 9200, "APPRAISAL": 196500, "SALEDATE": " ", "PRICE": 0, "VI": " ", "AR": " ", "V_SALEDATE": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_SALELABL": " ", "SALELABEL": " ", "UNITS": ".7", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "37656", "COUNTY": "WASHINGTON", "GISLINK_1": "090002    00501"}
 
 ===== https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
  status 200 application/json; charset=utf-8 None
@@ -40,6 +52,10 @@
   first bytes: b'{"objectIdFieldName":"FID","uniqueIdField":{"name":"FID","isSystemMaintained":true},"globalIdFieldName":"","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"PARID","type":"esriFieldTypeString","alias":"PARID","sqlType":"sqlTypeOther","length":30,"domain":null,"defaultValue":null},{"name":"TAXYR","type":"esriFieldTypeInteger","alias":"TAXYR","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ST_NUM","type":"esriFieldTypeString","alias":"ST_NUM","sqlType":"sqlTypeOther","length":16,"domain":null,"defaultValue":null},{"name":"STREET","type":"esriFieldTypeString","alias":"STREET","sqlType":"sqlTypeOther","length":71,"domain":null,"defaultValue":null},{"name":"ADDRESS","type":"esriFieldTypeString","alias":"ADDRESS","sqlType":"sqlTypeOther","length":88,"domain":null,"defaultValue":null},{"name":"CITYNUM","type":"esriFieldTypeString","alias":"CITYNUM","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"PROPTYPE","type":"esriFieldTypeString","alias":"PROPTYPE","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"PT","type":"esriFieldTypeString","alias":"PT","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"LANDUSE","type":"esriFieldTypeString","alias":"LANDUSE","sqlType":"sqlTypeOther","length":55,"domain":null,"defaultValue":null},{"name":"IMPTYPE","type":"esriFieldTypeString","alias":"IMPTYPE","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"IMP","type":"esriFieldTypeString","alias":"IMP","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"YRBLT","type":"esriFieldTypeInteger","alias":"YRBLT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"EFFYRBLT","type":"esriFieldTypeInteger","alias":"EFFYRBLT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SFLA","type":"esriFieldTypeInteger","alias":"SFLA","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"GRADE","type":"esriFieldTypeString","alias":"GRADE","sqlType":"sqlTypeOther","length":3,"domain":null,"defaultValue":null},{"name":"BLDGCOND","type":"esriFieldTypeString","alias":"BLDGCOND","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"LANDVAL","type":"esriFieldTypeDouble","alias":"LANDVAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"APPRAISAL","type":"esriFieldTypeDouble","alias":"APPRAISAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SALEDATE","type":"esriFieldTypeString","alias":"SALEDATE","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"PRICE","type":"esriFieldTypeDouble","alias":"PRICE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"VI","type":"esriFieldTypeString","alias":"VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null},{"name":"AR","type":"esriFieldTypeString","alias":"AR","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"V_SALEDATE","type":"esriFieldTypeString","alias":"V_SALEDATE","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"V_PRICE","type":"esriFieldTypeDouble","alias":"V_PRICE","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"V_VI","type":"esriFieldTypeString","alias":"V_VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null},{"name":"V_AR","type":"esriFieldTypeString","alias":"V_AR","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"V_SALELABL","type":"esriFieldTypeString","alias":"V_SALELABL","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"SALELABEL","type":"esriFieldTypeString","alias":"SALELABEL","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"UNITS","type":"esriFieldTypeString","alias":"UNITS","sqlType":"sqlTypeOther","length":12,"domain":null,"defaultValue":null},{"name":"BLDGS","type":"esriFieldTypeInteger","alias":"BLDGS","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"CAMACALCAC","type":"esriFieldTypeDouble","alias":"CAMACALCAC","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ZIP","type":"esriFieldTypeString","alias":"ZIP","sqlType":"sqlTypeOther","length":5,"domain":null,"defaultValue":null},{"name":"COUNTY","type":"esriFieldTypeString","alias":"COUNTY","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"GISLINK_1","type":"esriFieldTypeString","alias":"GISLINK_1","sqlType":"sqlTypeOther","length":15,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"PARID":"001    00104 000","TAXYR":2027,"ST_NUM":"            8520","STREET":"CAIRO BEND RD","ADDRESS":"CAIRO BEND RD 8520","CITYNUM":" ","PROPTYPE":"00","PT":"00 Residential","LANDUSE":" ","IMPTYPE":"01","IMP":"01 Single Family","YRBLT":2016,"EFFYRBLT":2016,"SFLA":2504,"GRADE":"1","BLDGCOND":"AV","LANDVAL":204800,"APPRAISAL":795300,"SALEDATE":"06/17/1997","PRICE":27820,"VI":"V","AR":"A","V_SALEDATE":"06/17/1997","V_PRICE":27820,"V_VI":"V","V_AR":"A","V_SALELABL":"1997 $27,820 A","SALELABEL":"1997 $27,820","UNITS":"5.7","BLDGS":1,"CAMACALCAC":0,"ZIP":"37087","COUNTY":"WILSON","GISLINK_1":"095001    00104"}},{"attributes":{"PARID":"001    00102 000","TAXYR":2027,"ST_NUM":"            8484","STREET":"CAIRO BEND RD","ADDRESS":"CAIRO BEND RD 8484","CITYNUM":" ","PROPTYPE":"00","PT":"00 Residential","LANDUSE":" ","IMPTYPE":"01","IMP":"01 Single Family","YRBLT":2001,"EFFYRBLT":2001,"SFLA":3225,"GRADE":"1","BLDGCOND":"AV","LANDVAL":206500,"APPRAISAL":814600,"SALEDATE":"06/16/1997","PRICE":24940,"VI":"V","AR":"A","V_SALEDATE":"06/16/1997","V_PRICE":24940,"V_VI":"V","V_AR":"A","V_SALELABL":"1997 $24,940 A","SALELABEL":"1997 $24,940","UNITS":"5.8","BLDGS":1,"CAMACALCAC":0,"ZIP":"37087","COUNTY":"WILSON","GISLINK_1":"095001    00102"}},{"attributes":{"PA'
   parcel-like services: []
   layers: []
+  feat: {"PARID": "001    00104 000", "TAXYR": 2027, "ST_NUM": "            8520", "STREET": "CAIRO BEND RD", "ADDRESS": "CAIRO BEND RD 8520", "CITYNUM": " ", "PROPTYPE": "00", "PT": "00 Residential", "LANDUSE": " ", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 2016, "EFFYRBLT": 2016, "SFLA": 2504, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 204800, "APPRAISAL": 795300, "SALEDATE": "06/17/1997", "PRICE": 27820, "VI": "V", "AR": "A", "V_SALEDATE": "06/17/1997", "V_PRICE": 27820, "V_VI": "V", "V_AR": "A", "V_SALELABL": "1997 $27,820 A", "SALELABEL": "1997 $27,820", "UNITS": "5.7", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "37087", "COUNTY": "WILSON", "GISLINK_1": "095001    00104"}
+  feat: {"PARID": "001    00102 000", "TAXYR": 2027, "ST_NUM": "            8484", "STREET": "CAIRO BEND RD", "ADDRESS": "CAIRO BEND RD 8484", "CITYNUM": " ", "PROPTYPE": "00", "PT": "00 Residential", "LANDUSE": " ", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 2001, "EFFYRBLT": 2001, "SFLA": 3225, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 206500, "APPRAISAL": 814600, "SALEDATE": "06/16/1997", "PRICE": 24940, "VI": "V", "AR": "A", "V_SALEDATE": "06/16/1997", "V_PRICE": 24940, "V_VI": "V", "V_AR": "A", "V_SALELABL": "1997 $24,940 A", "SALELABEL": "1997 $24,940", "UNITS": "5.8", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "37087", "COUNTY": "WILSON", "GISLINK_1": "095001    00102"}
+  feat: {"PARID": "010K A 01801 000", "TAXYR": 2027, "ST_NUM": "             110", "STREET": "LAKE DR", "ADDRESS": "LAKE DR 110", "CITYNUM": " ", "PROPTYPE": "00", "PT": "00 Residential", "LANDUSE": "11 - HOUSEHOLD UNITS", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 2016, "EFFYRBLT": 2016, "SFLA": 2046, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 140000, "APPRAISAL": 632100, "SALEDATE": "10/21/2014", "PRICE": 175000, "VI": "V", "AR": "A", "V_SALEDATE": "10/21/2014", "V_PRICE": 175000, "V_VI": "V", "V_AR": "A", "V_SALELABL": "2014 $175,000 A", "SALELABEL": "2014 $175,000", "UNITS": "1", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "37087", "COUNTY": "WILSON", "GISLINK_1": "095010K A 01801"}
+  feat: {"PARID": "010K A 01400 000", "TAXYR": 2027, "ST_NUM": "             111", "STREET": "LAKE DR", "ADDRESS": "LAKE DR 111", "CITYNUM": " ", "PROPTYPE": "00", "PT": "00 Residential", "LANDUSE": "11 - HOUSEHOLD UNITS", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 1997, "EFFYRBLT": 2013, "SFLA": 2050, "GRADE": "1", "BLDGCOND": "AV", "LANDVAL": 140000, "APPRAISAL": 565400, "SALEDATE": "04/20/2021", "PRICE": 680000, "VI": "I", "AR": "A", "V_SALEDATE": "05/20/1996", "V_PRICE": 24300, "V_VI": "V", "V_AR": "P", "V_SALELABL": "1996 $24,300 P", "SALELABEL": "2021 $680,000", "UNITS": "1", "BLDGS": 1, "CAMACALCAC": 0, "ZIP": "37087", "COUNTY": "WILSON", "GISLINK_1": "095010K A 01400"}
 
 ===== https://services1.arcgis.com/SXlSqsMsFxtSuzjx/arcgis/rest/services/Mt_Juliet_PLM_Tyler/FeatureServer/5/query?where=1%3D1&returnCountOnly=true&f=json
  status 200 application/json; charset=utf-8 None
@@ -48,61 +64,872 @@
   layers: []
 
 ===== https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=PROPTYPE&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
- status 200 application/json; charset=utf-8 1044
-  first bytes: b'{"objectIdFieldName":"OID","uniqueIdField":{"name":"OID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"PROPTYPE","type":"esriFieldTypeString","alias":"PROPTYPE","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":26422,"PROPTYPE":"00"}},{"attributes":{"n":47,"PROPTYPE":"01"}},{"attributes":{"n":160,"PROPTYPE":"02"}},{"attributes":{"n":15,"PROPTYPE":"03"}},{"attributes":{"n":25,"PROPTYPE":"04"}},{"attributes":{"n":299,"PROPTYPE":"05"}},{"attributes":{"n":15,"PROPTYPE":"06"}},{"attributes":{"n":84,"PROPTYPE":"07"}},{"attributes":{"n":1604,"PROPTYPE":"08"}},{"attributes":{"n":33,"PROPTYPE":"09"}},{"attributes":{"n":132,"PROPTYPE":"10"}},{"attributes":{"n":3203,"PROPTYPE":"11"}},{"attributes":{"n":20,"PROPTYPE":"12"}},{"attributes":{"n":12,"PROPTYPE":"13"}},{"attributes":{"n":1,"PROPTYPE":"15"}},{"attributes":{"n":12,"PROPTYPE":"99"}}]}\r\n'
+ status 200 application/json; charset=utf-8 None
+  first bytes: b'{"objectIdFieldName":"OID","uniqueIdField":{"name":"OID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"PROPTYPE","type":"esriFieldTypeString","alias":"PROPTYPE","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":26422,"PROPTYPE":"00"}},{"attributes":{"n":47,"PROPTYPE":"01"}},{"attributes":{"n":160,"PROPTYPE":"02"}},{"attributes":{"n":15,"PROPTYPE":"03"}},{"attributes":{"n":25,"PROPTYPE":"04"}},{"attributes":{"n":299,"PROPTYPE":"05"}},{"attributes":{"n":15,"PROPTYPE":"06"}},{"attributes":{"n":84,"PROPTYPE":"07"}},{"attributes":{"n":1604,"PROPTYPE":"08"}},{"attributes":{"n":33,"PROPTYPE":"09"}},{"attributes":{"n":132,"PROPTYPE":"10"}},{"attributes":{"n":3203,"PROPTYPE":"11"}},{"attributes":{"n":20,"PROPTYPE":"12"}},{"attributes":{"n":12,"PROPTYPE":"13"}},{"attributes":{"n":1,"PROPTYPE":"15"}},{"attributes":{"n":12,"PROPTYPE":"99"}}]}'
   parcel-like services: []
   layers: []
+  feat: {"n": 26422, "PROPTYPE": "00"}
+  feat: {"n": 47, "PROPTYPE": "01"}
+  feat: {"n": 160, "PROPTYPE": "02"}
+  feat: {"n": 15, "PROPTYPE": "03"}
+  feat: {"n": 25, "PROPTYPE": "04"}
+  feat: {"n": 299, "PROPTYPE": "05"}
+  feat: {"n": 15, "PROPTYPE": "06"}
+  feat: {"n": 84, "PROPTYPE": "07"}
+  feat: {"n": 1604, "PROPTYPE": "08"}
+  feat: {"n": 33, "PROPTYPE": "09"}
+  feat: {"n": 132, "PROPTYPE": "10"}
+  feat: {"n": 3203, "PROPTYPE": "11"}
+  feat: {"n": 20, "PROPTYPE": "12"}
+  feat: {"n": 12, "PROPTYPE": "13"}
+  feat: {"n": 1, "PROPTYPE": "15"}
+  feat: {"n": 12, "PROPTYPE": "99"}
 
 ===== https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=TAXYR&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
- status 200 application/json; charset=utf-8 455
-  first bytes: b'{"objectIdFieldName":"OID","uniqueIdField":{"name":"OID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"TAXYR","type":"esriFieldTypeInteger","alias":"TAXYR","sqlType":"sqlTypeOther","domain":null,"defaultValue":null}],"features":[{"attributes":{"n":32083,"TAXYR":2027}},{"attributes":{"n":1,"TAXYR":2028}}]}\r\n'
+ status 200 application/json; charset=utf-8 None
+  first bytes: b'{"objectIdFieldName":"OID","uniqueIdField":{"name":"OID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"TAXYR","type":"esriFieldTypeInteger","alias":"TAXYR","sqlType":"sqlTypeOther","domain":null,"defaultValue":null}],"features":[{"attributes":{"n":32083,"TAXYR":2027}},{"attributes":{"n":1,"TAXYR":2028}}]}'
   parcel-like services: []
   layers: []
+  feat: {"n": 32083, "TAXYR": 2027}
+  feat: {"n": 1, "TAXYR": 2028}
 
 ===== https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=LANDUSE&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22FID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
  status 200 application/json; charset=utf-8 None
   first bytes: b'{"objectIdFieldName":"FID","uniqueIdField":{"name":"FID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102736,"latestWkid":2274},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"LANDUSE","type":"esriFieldTypeString","alias":"LANDUSE","sqlType":"sqlTypeOther","length":55,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":8104,"LANDUSE":" "}},{"attributes":{"n":44749,"LANDUSE":"11 - HOUSEHOLD UNITS"}},{"attributes":{"n":1,"LANDUSE":"11:13 - MULTI"}},{"attributes":{"n":7,"LANDUSE":"11:14 - MULTI"}},{"attributes":{"n":4,"LANDUSE":"11:19 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:19:81 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:21 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:29 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:34:91 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:35 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:42 - MULTI"}},{"attributes":{"n":2,"LANDUSE":"11:47 - MULTI"}},{"attributes":{"n":3,"LANDUSE":"11:51 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:52 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:52:81 - MULTI"}},{"attributes":{"n":3,"LANDUSE":"11:53 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:54 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:56 - MULTI"}},{"attributes":{"n":25,"LANDUSE":"11:61 - MULTI"}},{"attributes":{"n":9,"LANDUSE":"11:61:81 - MULTI"}},{"attributes":{"n":11,"LANDUSE":"11:62 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:62:81 - MULTI"}},{"attributes":{"n":2,"LANDUSE":"11:63 - MULTI"}},{"attributes":{"n":2,"LANDUSE":"11:63:65:81 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:65 - MULTI"}},{"attributes":{"n":12,"LANDUSE":"11:74 - MULTI"}},{"attributes":{"n":60,"LANDUSE":"11:74:81 - MULTI"}},{"attributes":{"n":3,"LANDUSE":"11:74:91 - MULTI"}},{"attributes":{"n":3447,"LANDUSE":"11:81 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:81:83 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:81:85 - MULTI"}},{"attributes":{"n":424,"LANDUSE":"11:81:91 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:81:92 - MULTI"}},{"attributes":{"n":2,"LANDUSE":"11:82 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:83 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"11:85 - MULTI"}},{"attributes":{"n":1270,"LANDUSE":"11:91 - MULTI"}},{"attributes":{"n":5,"LANDUSE":"12 - GROUP QUARTERS"}},{"attributes":{"n":38,"LANDUSE":"13 - RESIDENTIAL HOTELS"}},{"attributes":{"n":1,"LANDUSE":"13:81 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"13:91 - MULTI"}},{"attributes":{"n":75,"LANDUSE":"14 - MOBILE HOME PARKS OR COURTS"}},{"attributes":{"n":13,"LANDUSE":"21 - FOOD AND TEXTILE GOODS"}},{"attributes":{"n":2,"LANDUSE":"21:24 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"21:51 - MULTI"}},{"attributes":{"n":18,"LANDUSE":"24 - LUMBER + WOOD PRODUCTS (EXCEPT FURNTRE)"}},{"attributes":{"n":2,"LANDUSE":"24:51 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"24:61 - MULTI"}},{"attributes":{"n":5,"LANDUSE":"27 - PUBLISHING AND PETROLEUM PRODUCTS"}},{"attributes":{"n":6,"LANDUSE":"28 - CHEMICALS AND ALLIED PRODUCTS"}},{"attributes":{"n":1,"LANDUSE":"29 - PETROLEUM REFINING + PRIMARY METAL IND"}},{"attributes":{"n":1,"LANDUSE":"29:42 - MULTI"}},{"attributes":{"n":2,"LANDUSE":"29:51 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"31 - FABRICATED RUBBER PRODUCTS"}},{"attributes":{"n":1,"LANDUSE":"33 - OTHER PRINTING AND PUBLISHING"}},{"attributes":{"n":1,"LANDUSE":"33:35 - MULTI"}},{"attributes":{"n":21,"LANDUSE":"34 - OTHER FABRICATED METAL PRODUCTS"}},{"attributes":{"n":1,"LANDUSE":"34:42 - MULTI"}},{"attributes":{"n":12,"LANDUSE":"35 - PRECISION INSTRUMENTS AND EQUIPMENT"}},{"attributes":{"n":1,"LANDUSE":"35:47 - MULTI"}},{"attributes":{"n":3,"LANDUSE":"35:51 - MULTI"}},{"attributes":{"n":2,"LANDUSE":"40 - CELL TOWER SITE"}},{"attributes":{"n":18,"LANDUSE":"41 - RAIL TRANSPORTATION"}},{"attributes":{"n":1,"LANDUSE":"41:42:43:84 - MULTI"}},{"attributes":{"n":23,"LANDUSE":"42 - OTHER MOTOR VEHICLE TRANSPORTATION"}},{"attributes":{"n":1,"LANDUSE":"42:62 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"44 - MARINE CRAFT TRANSPORTATION"}},{"attributes":{"n":22,"LANDUSE":"47 - COMMUNICATIONS"}},{"attributes":{"n":1,"LANDUSE":"47:51 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"47:63 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"48 - UTILITIES"}},{"attributes":{"n":119,"LANDUSE":"51 - WHOLESALE TRADE"}},{"attributes":{"n":4,"LANDUSE":"51:81 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"51:91 - MULTI"}},{"attributes":{"n":3,"LANDUSE":"52 - RETAIL TRADE - BLDG AND FARM"}},{"attributes":{"n":1,"LANDUSE":"52:53:64 - MULTI"}},{"attributes":{"n":43,"LANDUSE":"53 - RETAIL TRADE - GENERAL"}},{"attributes":{"n":1,"LANDUSE":"53:54 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"53:64 - MULTI"}},{"attributes":{"n":12,"LANDUSE":"54 - RETAIL TRADE - FOOD"}},{"attributes":{"n":1,"LANDUSE":"54:58 - MULTI"}},{"attributes":{"n":11,"LANDUSE":"55 - RETAIL TRADE - AUTO / MARINE / AIRCRAFT"}},{"attributes":{"n":3,"LANDUSE":"55:64 - MULTI"}},{"attributes":{"n":2,"LANDUSE":"56 - RETAIL TRADE - APPAREL"}},{"attributes":{"n":3,"LANDUSE":"57 - RETAIL TRADE - FURNISHINGS"}},{"attributes":{"n":1,"LANDUSE":"58 - RETAIL TRADE - EATING PLACES"}},{"attributes":{"n":1,"LANDUSE":"59 - RETAIL TRADE"}},{"attributes":{"n":6,"LANDUSE":"61 - FINANCIAL"}},{"attributes":{"n":2,"LANDUSE":"61:81 - MULTI"}},{"attributes":{"n":97,"LANDUSE":"62 - PERSONAL SERVICES"}},{"attributes":{"n":3,"LANDUSE":"62:63:65 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"62:63:81 - MULTI"}},{"attributes":{"n":12,"LANDUSE":"62:65 - MULTI"}},{"attributes":{"n":2,"LANDUSE":"62:65:74 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"62:81 - MULTI"}},{"attributes":{"n":77,"LANDUSE":"63 - BUSINESS SERVICES"}},{"attributes":{"n":2,"LANDUSE":"63:65 - MULTI"}},{"attributes":{"n":1,"LANDUSE":"63:74 - MULTI"}},{"attributes":{"n":7,"LANDUSE":"64 - REPAIR SERV'
   parcel-like services: []
   layers: []
+  feat: {"n": 8104, "LANDUSE": " "}
+  feat: {"n": 44749, "LANDUSE": "11 - HOUSEHOLD UNITS"}
+  feat: {"n": 1, "LANDUSE": "11:13 - MULTI"}
+  feat: {"n": 7, "LANDUSE": "11:14 - MULTI"}
+  feat: {"n": 4, "LANDUSE": "11:19 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:19:81 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:21 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:29 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:34:91 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:35 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:42 - MULTI"}
+  feat: {"n": 2, "LANDUSE": "11:47 - MULTI"}
+  feat: {"n": 3, "LANDUSE": "11:51 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:52 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:52:81 - MULTI"}
+  feat: {"n": 3, "LANDUSE": "11:53 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:54 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:56 - MULTI"}
+  feat: {"n": 25, "LANDUSE": "11:61 - MULTI"}
+  feat: {"n": 9, "LANDUSE": "11:61:81 - MULTI"}
+  feat: {"n": 11, "LANDUSE": "11:62 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:62:81 - MULTI"}
+  feat: {"n": 2, "LANDUSE": "11:63 - MULTI"}
+  feat: {"n": 2, "LANDUSE": "11:63:65:81 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:65 - MULTI"}
+  feat: {"n": 12, "LANDUSE": "11:74 - MULTI"}
+  feat: {"n": 60, "LANDUSE": "11:74:81 - MULTI"}
+  feat: {"n": 3, "LANDUSE": "11:74:91 - MULTI"}
+  feat: {"n": 3447, "LANDUSE": "11:81 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:81:83 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:81:85 - MULTI"}
+  feat: {"n": 424, "LANDUSE": "11:81:91 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:81:92 - MULTI"}
+  feat: {"n": 2, "LANDUSE": "11:82 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:83 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "11:85 - MULTI"}
+  feat: {"n": 1270, "LANDUSE": "11:91 - MULTI"}
+  feat: {"n": 5, "LANDUSE": "12 - GROUP QUARTERS"}
+  feat: {"n": 38, "LANDUSE": "13 - RESIDENTIAL HOTELS"}
+  feat: {"n": 1, "LANDUSE": "13:81 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "13:91 - MULTI"}
+  feat: {"n": 75, "LANDUSE": "14 - MOBILE HOME PARKS OR COURTS"}
+  feat: {"n": 13, "LANDUSE": "21 - FOOD AND TEXTILE GOODS"}
+  feat: {"n": 2, "LANDUSE": "21:24 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "21:51 - MULTI"}
+  feat: {"n": 18, "LANDUSE": "24 - LUMBER + WOOD PRODUCTS (EXCEPT FURNTRE)"}
+  feat: {"n": 2, "LANDUSE": "24:51 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "24:61 - MULTI"}
+  feat: {"n": 5, "LANDUSE": "27 - PUBLISHING AND PETROLEUM PRODUCTS"}
+  feat: {"n": 6, "LANDUSE": "28 - CHEMICALS AND ALLIED PRODUCTS"}
+  feat: {"n": 1, "LANDUSE": "29 - PETROLEUM REFINING + PRIMARY METAL IND"}
+  feat: {"n": 1, "LANDUSE": "29:42 - MULTI"}
+  feat: {"n": 2, "LANDUSE": "29:51 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "31 - FABRICATED RUBBER PRODUCTS"}
+  feat: {"n": 1, "LANDUSE": "33 - OTHER PRINTING AND PUBLISHING"}
+  feat: {"n": 1, "LANDUSE": "33:35 - MULTI"}
+  feat: {"n": 21, "LANDUSE": "34 - OTHER FABRICATED METAL PRODUCTS"}
+  feat: {"n": 1, "LANDUSE": "34:42 - MULTI"}
+  feat: {"n": 12, "LANDUSE": "35 - PRECISION INSTRUMENTS AND EQUIPMENT"}
+  feat: {"n": 1, "LANDUSE": "35:47 - MULTI"}
+  feat: {"n": 3, "LANDUSE": "35:51 - MULTI"}
+  feat: {"n": 2, "LANDUSE": "40 - CELL TOWER SITE"}
+  feat: {"n": 18, "LANDUSE": "41 - RAIL TRANSPORTATION"}
+  feat: {"n": 1, "LANDUSE": "41:42:43:84 - MULTI"}
+  feat: {"n": 23, "LANDUSE": "42 - OTHER MOTOR VEHICLE TRANSPORTATION"}
+  feat: {"n": 1, "LANDUSE": "42:62 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "44 - MARINE CRAFT TRANSPORTATION"}
+  feat: {"n": 22, "LANDUSE": "47 - COMMUNICATIONS"}
+  feat: {"n": 1, "LANDUSE": "47:51 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "47:63 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "48 - UTILITIES"}
+  feat: {"n": 119, "LANDUSE": "51 - WHOLESALE TRADE"}
+  feat: {"n": 4, "LANDUSE": "51:81 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "51:91 - MULTI"}
+  feat: {"n": 3, "LANDUSE": "52 - RETAIL TRADE - BLDG AND FARM"}
+  feat: {"n": 1, "LANDUSE": "52:53:64 - MULTI"}
+  feat: {"n": 43, "LANDUSE": "53 - RETAIL TRADE - GENERAL"}
+  feat: {"n": 1, "LANDUSE": "53:54 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "53:64 - MULTI"}
+  feat: {"n": 12, "LANDUSE": "54 - RETAIL TRADE - FOOD"}
+  feat: {"n": 1, "LANDUSE": "54:58 - MULTI"}
+  feat: {"n": 11, "LANDUSE": "55 - RETAIL TRADE - AUTO / MARINE / AIRCRAFT"}
+  feat: {"n": 3, "LANDUSE": "55:64 - MULTI"}
+  feat: {"n": 2, "LANDUSE": "56 - RETAIL TRADE - APPAREL"}
+  feat: {"n": 3, "LANDUSE": "57 - RETAIL TRADE - FURNISHINGS"}
+  feat: {"n": 1, "LANDUSE": "58 - RETAIL TRADE - EATING PLACES"}
+  feat: {"n": 1, "LANDUSE": "59 - RETAIL TRADE"}
+  feat: {"n": 6, "LANDUSE": "61 - FINANCIAL"}
+  feat: {"n": 2, "LANDUSE": "61:81 - MULTI"}
+  feat: {"n": 97, "LANDUSE": "62 - PERSONAL SERVICES"}
+  feat: {"n": 3, "LANDUSE": "62:63:65 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "62:63:81 - MULTI"}
+  feat: {"n": 12, "LANDUSE": "62:65 - MULTI"}
+  feat: {"n": 2, "LANDUSE": "62:65:74 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "62:81 - MULTI"}
+  feat: {"n": 77, "LANDUSE": "63 - BUSINESS SERVICES"}
+  feat: {"n": 2, "LANDUSE": "63:65 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "63:74 - MULTI"}
+  feat: {"n": 7, "LANDUSE": "64 - REPAIR SERVICES"}
+  feat: {"n": 27, "LANDUSE": "65 - PROFESSIONAL SERVICES"}
+  feat: {"n": 1, "LANDUSE": "65:91 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "71 - SERVICES"}
+  feat: {"n": 16, "LANDUSE": "74 - RECREATIONAL FACILITIES"}
+  feat: {"n": 17, "LANDUSE": "74:81 - MULTI"}
+  feat: {"n": 1, "LANDUSE": "74:81:91 - MULTI"}
+  feat: {"n": 4, "LANDUSE": "74:91 - MULTI"}
+  feat: {"n": 381, "LANDUSE": "81 - AGRICULTURE AND RELATED ACTIVITIES"}
+  feat: {"n": 57, "LANDUSE": "81:91 - MULTI"}
+  feat: {"n": 6, "LANDUSE": "83 - TIMBER AND FORESTRY ACTIVITIES"}
+  feat: {"n": 2, "LANDUSE": "83:91 - MULTI"}
+  feat: {"n": 5, "LANDUSE": "85 - MINING SERVICES"}
+  feat: {"n": 1260, "LANDUSE": "91 - UNDEVELOPED AND UNUSED LAND AREA"}
+  feat: {"n": 1, "LANDUSE": "94 - VACANT FLOOR AREA"}
 
 ===== https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=V_VI&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22FID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
- status 200 application/json; charset=utf-8 661
-  first bytes: b'{"objectIdFieldName":"FID","uniqueIdField":{"name":"FID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102736,"latestWkid":2274},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"V_VI","type":"esriFieldTypeString","alias":"V_VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":37878,"V_VI":" "}},{"attributes":{"n":22760,"V_VI":"V"}}]}\r\n'
+ status 200 application/json; charset=utf-8 None
+  first bytes: b'{"objectIdFieldName":"FID","uniqueIdField":{"name":"FID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102736,"latestWkid":2274},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"V_VI","type":"esriFieldTypeString","alias":"V_VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":37878,"V_VI":" "}},{"attributes":{"n":22760,"V_VI":"V"}}]}'
   parcel-like services: []
   layers: []
+  feat: {"n": 37878, "V_VI": " "}
+  feat: {"n": 22760, "V_VI": "V"}
 
 ===== https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=V_SALELABL&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22FID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
- status 200 application/json; charset=utf-8 106778
+ status 200 application/json; charset=utf-8 None
   first bytes: b'{"objectIdFieldName":"FID","uniqueIdField":{"name":"FID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102736,"latestWkid":2274},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"V_SALELABL","type":"esriFieldTypeString","alias":"V_SALELABL","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"n":2,"V_SALELABL":"1984 $12,000 D"}},{"attributes":{"n":1,"V_SALELABL":"1982 $34,000 L"}},{"attributes":{"n":2,"V_SALELABL":"2020 $46,000 M"}},{"attributes":{"n":3,"V_SALELABL":"2017 $125,000 A"}},{"attributes":{"n":1,"V_SALELABL":"2004 $11,750 E"}},{"attributes":{"n":1,"V_SALELABL":"2002 $19,400 I"}},{"attributes":{"n":1,"V_SALELABL":"2007 $16,250 A"}},{"attributes":{"n":1,"V_SALELABL":"2005 $55,900 A"}},{"attributes":{"n":1,"V_SALELABL":"2012 $14,000 M"}},{"attributes":{"n":1,"V_SALELABL":"1989 $5,200 C"}},{"attributes":{"n":1,"V_SALELABL":"1983 $8,610 D"}},{"attributes":{"n":1,"V_SALELABL":"1991 $11,500 A"}},{"attributes":{"n":2,"V_SALELABL":"2021 $28,000 P"}},{"attributes":{"n":1,"V_SALELABL":"1989 $12,000 M"}},{"attributes":{"n":1,"V_SALELABL":"2013 $24,900 A"}},{"attributes":{"n":2,"V_SALELABL":"1982 $300 D"}},{"attributes":{"n":1,"V_SALELABL":"2004 $57,000 A"}},{"attributes":{"n":1,"V_SALELABL":"2019 $85,000 A"}},{"attributes":{"n":1,"V_SALELABL":"1997 $13,500 A"}},{"attributes":{"n":1,"V_SALELABL":"2024 $100,000 0.691"}},{"attributes":{"n":1,"V_SALELABL":"2008 $14,300 M"}},{"attributes":{"n":2,"V_SALELABL":"1994 $53,000 P"}},{"attributes":{"n":1,"V_SALELABL":"1999 $600,000 L"}},{"attributes":{"n":4,"V_SALELABL":"1989 $1,000 C"}},{"attributes":{"n":1,"V_SALELABL":"2003 $1,467 A"}},{"attributes":{"n":1,"V_SALELABL":"1993 $35,000 H"}},{"attributes":{"n":3,"V_SALELABL":"2001 $75,000 A"}},{"attributes":{"n":6,"V_SALELABL":"1998 $17,000 A"}},{"attributes":{"n":5,"V_SALELABL":"1991 $25,000 A"}},{"attributes":{"n":4,"V_SALELABL":"2000 $9,500 A"}},{"attributes":{"n":1,"V_SALELABL":"2007 $120,000 M"}},{"attributes":{"n":2,"V_SALELABL":"2003 $15,000 B"}},{"attributes":{"n":2,"V_SALELABL":"2023 $556,250 P"}},{"attributes":{"n":1,"V_SALELABL":"1988 $15,700 A"}},{"attributes":{"n":2,"V_SALELABL":"2009 $140,000 A"}},{"attributes":{"n":4,"V_SALELABL":"2021 $54,500 A"}},{"attributes":{"n":1,"V_SALELABL":"2024 $65,000 0.5062"}},{"attributes":{"n":3,"V_SALELABL":"1997 $50,000 P"}},{"attributes":{"n":1,"V_SALELABL":"1994 $84,900 M"}},{"attributes":{"n":1,"V_SALELABL":"2006 $28,900 A"}},{"attributes":{"n":1,"V_SALELABL":"1993 $6,400 B"}},{"attributes":{"n":1,"V_SALELABL":"1984 $8,700 D"}},{"attributes":{"n":2,"V_SALELABL":"1981 $10,000 D"}},{"attributes":{"n":3,"V_SALELABL":"1992 $28,000 A"}},{"attributes":{"n":1,"V_SALELABL":"1999 $98,500 A"}},{"attributes":{"n":1,"V_SALELABL":"2007 $30,000 M"}},{"attributes":{"n":1,"V_SALELABL":"1982 $3,400 A"}},{"attributes":{"n":1,"V_SALELABL":"1989 $4,200 C"}},{"attributes":{"n":8,"V_SALELABL":"1999 $24,000 A"}},{"attributes":{"n":3,"V_SALELABL":"2018 $50,000 N"}},{"attributes":{"n":1,"V_SALELABL":"1983 $1,425 D"}},{"attributes":{"n":4,"V_SALELABL":"1979 $12,000 A"}},{"attributes":{"n":8,"V_SALELABL":"1991 $7,500 A"}},{"attributes":{"n":1,"V_SALELABL":"2016 $72,500 A"}},{"attributes":{"n":1,"V_SALELABL":"2013 $133,968 A"}},{"attributes":{"n":2,"V_SALELABL":"2019 $104,833 P"}},{"attributes":{"n":1,"V_SALELABL":"2021 $98,000 P"}},{"attributes":{"n":1,"V_SALELABL":"2007 $45,096 A"}},{"attributes":{"n":1,"V_SALELABL":"2015 $53,000 A"}},{"attributes":{"n":1,"V_SALELABL":"2003 $20,000 M"}},{"attributes":{"n":1,"V_SALELABL":"2011 $29,600 A"}},{"attributes":{"n":1,"V_SALELABL":"1981 $100,000 A"}},{"attributes":{"n":1,"V_SALELABL":"2012 $23,000 A"}},{"attributes":{"n":2,"V_SALELABL":"1989 $16,000 A"}},{"attributes":{"n":1,"V_SALELABL":"1983 $97,200 D"}},{"attributes":{"n":1,"V_SALELABL":"1994 $225,000 M"}},{"attributes":{"n":2,"V_SALELABL":"2023 $35,000 P"}},{"attributes":{"n":1,"V_SALELABL":"1998 $100,000 A"}},{"attributes":{"n":1,"V_SALELABL":"2007 $16,200 A"}},{"attributes":{"n":3,"V_SALELABL":"2015 $85,000 A"}},{"attributes":{"n":1,"V_SALELABL":"2000 $480,000 M"}},{"attributes":{"n":1,"V_SALELABL":"1993 $14,200 A"}},{"attributes":{"n":2,"V_SALELABL":"1993 $100,000 A"}},{"attributes":{"n":5,"V_SALELABL":"2013 $25,000 A"}},{"attributes":{"n":1,"V_SALELABL":"2018 $102,500 P"}},{"attributes":{"n":16,"V_SALELABL":"1996 $16,500 A"}},{"attributes":{"n":11,"V_SALELABL":"1979 $4,000 A"}},{"attributes":{"n":1,"V_SALELABL":"2016 $250,000 A"}},{"attributes":{"n":2,"V_SALELABL":"1988 $19,500 C"}},{"attributes":{"n":3,"V_SALELABL":"1981 $10,000 L"}},{"attributes":{"n":1,"V_SALELABL":"2008 $24,200 A"}},{"attributes":{"n":1,"V_SALELABL":"2002 $7,500 P"}},{"attributes":{"n":1,"V_SALELABL":"2009 $10,200 A"}},{"attributes":{"n":1,"V_SALELABL":"2017 $10,400 A"}},{"attributes":{"n":1,"V_SALELABL":"2014 $33,350 A"}},{"attributes":{"n":1,"V_SALELABL":"2019 $125,000 A"}},{"attributes":{"n":2,"V_SALELABL":"2023 $72,000 P"}},{"attributes":{"n":1,"V_SALELABL":"2005 $13,000 B"}},{"attributes":{"n":1,"V_SALELABL":"1981 $12,500 A"}},{"attributes":{"n":1,"V_SALELABL":"1998 $57,500 G"}},{"attributes":{"n":1,"V_SALELABL":"2016 $20,000 G"}},{"attributes":{"n":1,"V_SALELABL":"2011 $11,700 B"}},{"attributes":{"n":1,"V_SALELABL":"1987 $3,600 D"}},{"attributes":{"n":1,"V_SALELABL":"1993 $45,000 H"}},{"attributes":{"n":2,"V_SALELABL":"2003 $100,000 A"}},{"attributes":{"n":2,"V_SALELABL":"2023 $38,000 P"}},{"attributes":{"n":4,"V_SALELABL":"2013 $45,000 A"}},{"attributes":{"n":1,"V_SALELABL":"1984 $299,500 A"}},{"attributes":{"n":1,"V_SALELABL":"1979 $13,400 A"}},{"attributes":{"n":1,"V_SALELABL":"1994 $26,500 A"}},{"attributes":{"n":1,"V_SALELABL":"1994 $55,000 A"}},{"attribute'
   parcel-like services: []
   layers: []
+  feat: {"n": 2, "V_SALELABL": "1984 $12,000 D"}
+  feat: {"n": 1, "V_SALELABL": "1982 $34,000 L"}
+  feat: {"n": 2, "V_SALELABL": "2020 $46,000 M"}
+  feat: {"n": 3, "V_SALELABL": "2017 $125,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2004 $11,750 E"}
+  feat: {"n": 1, "V_SALELABL": "2002 $19,400 I"}
+  feat: {"n": 1, "V_SALELABL": "2007 $16,250 A"}
+  feat: {"n": 1, "V_SALELABL": "2005 $55,900 A"}
+  feat: {"n": 1, "V_SALELABL": "2012 $14,000 M"}
+  feat: {"n": 1, "V_SALELABL": "1989 $5,200 C"}
+  feat: {"n": 1, "V_SALELABL": "1983 $8,610 D"}
+  feat: {"n": 1, "V_SALELABL": "1991 $11,500 A"}
+  feat: {"n": 2, "V_SALELABL": "2021 $28,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1989 $12,000 M"}
+  feat: {"n": 1, "V_SALELABL": "2013 $24,900 A"}
+  feat: {"n": 2, "V_SALELABL": "1982 $300 D"}
+  feat: {"n": 1, "V_SALELABL": "2004 $57,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2019 $85,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1997 $13,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2024 $100,000 0.691"}
+  feat: {"n": 1, "V_SALELABL": "2008 $14,300 M"}
+  feat: {"n": 2, "V_SALELABL": "1994 $53,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1999 $600,000 L"}
+  feat: {"n": 4, "V_SALELABL": "1989 $1,000 C"}
+  feat: {"n": 1, "V_SALELABL": "2003 $1,467 A"}
+  feat: {"n": 1, "V_SALELABL": "1993 $35,000 H"}
+  feat: {"n": 3, "V_SALELABL": "2001 $75,000 A"}
+  feat: {"n": 6, "V_SALELABL": "1998 $17,000 A"}
+  feat: {"n": 5, "V_SALELABL": "1991 $25,000 A"}
+  feat: {"n": 4, "V_SALELABL": "2000 $9,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2007 $120,000 M"}
+  feat: {"n": 2, "V_SALELABL": "2003 $15,000 B"}
+  feat: {"n": 2, "V_SALELABL": "2023 $556,250 P"}
+  feat: {"n": 1, "V_SALELABL": "1988 $15,700 A"}
+  feat: {"n": 2, "V_SALELABL": "2009 $140,000 A"}
+  feat: {"n": 4, "V_SALELABL": "2021 $54,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2024 $65,000 0.5062"}
+  feat: {"n": 3, "V_SALELABL": "1997 $50,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1994 $84,900 M"}
+  feat: {"n": 1, "V_SALELABL": "2006 $28,900 A"}
+  feat: {"n": 1, "V_SALELABL": "1993 $6,400 B"}
+  feat: {"n": 1, "V_SALELABL": "1984 $8,700 D"}
+  feat: {"n": 2, "V_SALELABL": "1981 $10,000 D"}
+  feat: {"n": 3, "V_SALELABL": "1992 $28,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1999 $98,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2007 $30,000 M"}
+  feat: {"n": 1, "V_SALELABL": "1982 $3,400 A"}
+  feat: {"n": 1, "V_SALELABL": "1989 $4,200 C"}
+  feat: {"n": 8, "V_SALELABL": "1999 $24,000 A"}
+  feat: {"n": 3, "V_SALELABL": "2018 $50,000 N"}
+  feat: {"n": 1, "V_SALELABL": "1983 $1,425 D"}
+  feat: {"n": 4, "V_SALELABL": "1979 $12,000 A"}
+  feat: {"n": 8, "V_SALELABL": "1991 $7,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2016 $72,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2013 $133,968 A"}
+  feat: {"n": 2, "V_SALELABL": "2019 $104,833 P"}
+  feat: {"n": 1, "V_SALELABL": "2021 $98,000 P"}
+  feat: {"n": 1, "V_SALELABL": "2007 $45,096 A"}
+  feat: {"n": 1, "V_SALELABL": "2015 $53,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2003 $20,000 M"}
+  feat: {"n": 1, "V_SALELABL": "2011 $29,600 A"}
+  feat: {"n": 1, "V_SALELABL": "1981 $100,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2012 $23,000 A"}
+  feat: {"n": 2, "V_SALELABL": "1989 $16,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1983 $97,200 D"}
+  feat: {"n": 1, "V_SALELABL": "1994 $225,000 M"}
+  feat: {"n": 2, "V_SALELABL": "2023 $35,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1998 $100,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2007 $16,200 A"}
+  feat: {"n": 3, "V_SALELABL": "2015 $85,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2000 $480,000 M"}
+  feat: {"n": 1, "V_SALELABL": "1993 $14,200 A"}
+  feat: {"n": 2, "V_SALELABL": "1993 $100,000 A"}
+  feat: {"n": 5, "V_SALELABL": "2013 $25,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2018 $102,500 P"}
+  feat: {"n": 16, "V_SALELABL": "1996 $16,500 A"}
+  feat: {"n": 11, "V_SALELABL": "1979 $4,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2016 $250,000 A"}
+  feat: {"n": 2, "V_SALELABL": "1988 $19,500 C"}
+  feat: {"n": 3, "V_SALELABL": "1981 $10,000 L"}
+  feat: {"n": 1, "V_SALELABL": "2008 $24,200 A"}
+  feat: {"n": 1, "V_SALELABL": "2002 $7,500 P"}
+  feat: {"n": 1, "V_SALELABL": "2009 $10,200 A"}
+  feat: {"n": 1, "V_SALELABL": "2017 $10,400 A"}
+  feat: {"n": 1, "V_SALELABL": "2014 $33,350 A"}
+  feat: {"n": 1, "V_SALELABL": "2019 $125,000 A"}
+  feat: {"n": 2, "V_SALELABL": "2023 $72,000 P"}
+  feat: {"n": 1, "V_SALELABL": "2005 $13,000 B"}
+  feat: {"n": 1, "V_SALELABL": "1981 $12,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1998 $57,500 G"}
+  feat: {"n": 1, "V_SALELABL": "2016 $20,000 G"}
+  feat: {"n": 1, "V_SALELABL": "2011 $11,700 B"}
+  feat: {"n": 1, "V_SALELABL": "1987 $3,600 D"}
+  feat: {"n": 1, "V_SALELABL": "1993 $45,000 H"}
+  feat: {"n": 2, "V_SALELABL": "2003 $100,000 A"}
+  feat: {"n": 2, "V_SALELABL": "2023 $38,000 P"}
+  feat: {"n": 4, "V_SALELABL": "2013 $45,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1984 $299,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1979 $13,400 A"}
+  feat: {"n": 1, "V_SALELABL": "1994 $26,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1994 $55,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1983 $12,400 A"}
+  feat: {"n": 1, "V_SALELABL": "1988 $229,900 M"}
+  feat: {"n": 2, "V_SALELABL": "2022 $700,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2001 $85,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1994 $11,900 A"}
+  feat: {"n": 2, "V_SALELABL": "2007 $44,550 A"}
+  feat: {"n": 1, "V_SALELABL": "2023 $19,500 N"}
+  feat: {"n": 1, "V_SALELABL": "2016 $38,000 M"}
+  feat: {"n": 1, "V_SALELABL": "2015 $10,691 A"}
+  feat: {"n": 1, "V_SALELABL": "2024 $125,000 0.7792"}
+  feat: {"n": 4, "V_SALELABL": "1982 $2,000 L"}
+  feat: {"n": 1, "V_SALELABL": "1998 $175,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2010 $20,000 B"}
+  feat: {"n": 2, "V_SALELABL": "1978 $6,200 A"}
+  feat: {"n": 1, "V_SALELABL": "1994 $8,250 A"}
+  feat: {"n": 1, "V_SALELABL": "1999 $170,000 A"}
+  feat: {"n": 5, "V_SALELABL": "2020 $80,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2024 $20,000 2.245"}
+  feat: {"n": 1, "V_SALELABL": "2017 $86,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1986 $9,250 L"}
+  feat: {"n": 1, "V_SALELABL": "2020 $10,500 N"}
+  feat: {"n": 1, "V_SALELABL": "2001 $627,500 L"}
+  feat: {"n": 1, "V_SALELABL": "2002 $8,000 E"}
+  feat: {"n": 2, "V_SALELABL": "2009 $72,000 P"}
+  feat: {"n": 1, "V_SALELABL": "2023 $36,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1986 $2,500 C"}
+  feat: {"n": 1, "V_SALELABL": "2006 $58,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2000 $1,250,000 I"}
+  feat: {"n": 1, "V_SALELABL": "1988 $4,800 C"}
+  feat: {"n": 1, "V_SALELABL": "1979 $4,200 L"}
+  feat: {"n": 1, "V_SALELABL": "1980 $8,750 A"}
+  feat: {"n": 1, "V_SALELABL": "2005 $43,000 A"}
+  feat: {"n": 12, "V_SALELABL": "2006 $32,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2003 $1,000 M"}
+  feat: {"n": 1, "V_SALELABL": "1994 $4,400 A"}
+  feat: {"n": 1, "V_SALELABL": "1986 $3,500 L"}
+  feat: {"n": 1, "V_SALELABL": "1996 $9,500 B"}
+  feat: {"n": 1, "V_SALELABL": "2003 $10,000 E"}
+  feat: {"n": 1, "V_SALELABL": "1992 $40,000 C"}
+  feat: {"n": 2, "V_SALELABL": "1997 $13,900 A"}
+  feat: {"n": 1, "V_SALELABL": "1988 $15,600 A"}
+  feat: {"n": 1, "V_SALELABL": "1989 $125 C"}
+  feat: {"n": 4, "V_SALELABL": "1993 $25,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2015 $82,000 A"}
+  feat: {"n": 37, "V_SALELABL": "2022 $1,794,500 P"}
+  feat: {"n": 1, "V_SALELABL": "2024 $135,350 1.5427"}
+  feat: {"n": 6, "V_SALELABL": "2022 $65,000 A"}
+  feat: {"n": 2, "V_SALELABL": "2022 $50,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1981 $1,455 A"}
+  feat: {"n": 1, "V_SALELABL": "2008 $9,897 A"}
+  feat: {"n": 1, "V_SALELABL": "2010 $49,900 P"}
+  feat: {"n": 1, "V_SALELABL": "2013 $19,000 A"}
+  feat: {"n": 4, "V_SALELABL": "1980 $8,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2000 $6,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2006 $150,000 P"}
+  feat: {"n": 1, "V_SALELABL": "2004 $446,900 P"}
+  feat: {"n": 1, "V_SALELABL": "2006 $19,600 P"}
+  feat: {"n": 1, "V_SALELABL": "1989 $58,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2019 $8,000 M"}
+  feat: {"n": 11, "V_SALELABL": "2007 $24,000 A"}
+  feat: {"n": 3, "V_SALELABL": "2007 $17,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1987 $200 A"}
+  feat: {"n": 6, "V_SALELABL": "2004 $149,000 P"}
+  feat: {"n": 5, "V_SALELABL": "1999 $8,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2004 $44,500 B"}
+  feat: {"n": 1, "V_SALELABL": "2016 $100 M"}
+  feat: {"n": 1, "V_SALELABL": "2024 $35,000 1.3114"}
+  feat: {"n": 1, "V_SALELABL": "2021 $108,056 A"}
+  feat: {"n": 2, "V_SALELABL": "2016 $108,000 P"}
+  feat: {"n": 2, "V_SALELABL": "1986 $600 D"}
+  feat: {"n": 2, "V_SALELABL": "2011 $39,000 A"}
+  feat: {"n": 2, "V_SALELABL": "2013 $65,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1990 $189,000 M"}
+  feat: {"n": 1, "V_SALELABL": "2002 $22,500 H"}
+  feat: {"n": 1, "V_SALELABL": "1990 $22,250 C"}
+  feat: {"n": 8, "V_SALELABL": "1986 $4,000 A"}
+  feat: {"n": 6, "V_SALELABL": "2023 $25,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2002 $300,000 P"}
+  feat: {"n": 3, "V_SALELABL": "2021 $24,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2005 $20,000 M"}
+  feat: {"n": 2, "V_SALELABL": "1997 $27,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1979 $4,000 B"}
+  feat: {"n": 1, "V_SALELABL": "1995 $69,496 N"}
+  feat: {"n": 1, "V_SALELABL": "2008 $16,000 B"}
+  feat: {"n": 1, "V_SALELABL": "2005 $300,000"}
+  feat: {"n": 1, "V_SALELABL": "2022 $46,000 M"}
+  feat: {"n": 1, "V_SALELABL": "2022 $1,551,180 A"}
+  feat: {"n": 1, "V_SALELABL": "2004 $2,791,200 A"}
+  feat: {"n": 1, "V_SALELABL": "1997 $89,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1980 $3,250 L"}
+  feat: {"n": 1, "V_SALELABL": "2005 $17,500 M"}
+  feat: {"n": 1, "V_SALELABL": "2022 $15,600 N"}
+  feat: {"n": 1, "V_SALELABL": "1998 $8,800 A"}
+  feat: {"n": 1, "V_SALELABL": "1997 $317,000 P"}
+  feat: {"n": 5, "V_SALELABL": "1995 $18,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1993 $12,900 A"}
+  feat: {"n": 1, "V_SALELABL": "2001 $120,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2002 $351,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1996 $46,000 A"}
+  feat: {"n": 3, "V_SALELABL": "1998 $3,000 A"}
+  feat: {"n": 5, "V_SALELABL": "1997 $24,000 A"}
+  feat: {"n": 4, "V_SALELABL": "1997 $22,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2008 $77,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1982 $10,500 L"}
+  feat: {"n": 4, "V_SALELABL": "2003 $22,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2016 $49,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2024 $40,000 1.2725"}
+  feat: {"n": 1, "V_SALELABL": "2022 $40,870 A"}
+  feat: {"n": 1, "V_SALELABL": "2024 $322,500 0.6589"}
+  feat: {"n": 1, "V_SALELABL": "2023 $68,595 A"}
+  feat: {"n": 1, "V_SALELABL": "1998 $25,000 P"}
+  feat: {"n": 3, "V_SALELABL": "1986 $20,000 D"}
+  feat: {"n": 1, "V_SALELABL": "1999 $293,300 A"}
+  feat: {"n": 2, "V_SALELABL": "2011 $12,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2015 $22,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2000 $303,000 E"}
+  feat: {"n": 1, "V_SALELABL": "1985 $38,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1985 $13,500 A"}
+  feat: {"n": 2, "V_SALELABL": "1995 $5,833 A"}
+  feat: {"n": 2, "V_SALELABL": "1997 $35,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1997 $13,200 P"}
+  feat: {"n": 1, "V_SALELABL": "2010 $25,750 A"}
+  feat: {"n": 1, "V_SALELABL": "1990 $8,400 C"}
+  feat: {"n": 2, "V_SALELABL": "2003 $28,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2008 $331,380 A"}
+  feat: {"n": 1, "V_SALELABL": "2005 $300 M"}
+  feat: {"n": 1, "V_SALELABL": "1994 $33,000 M"}
+  feat: {"n": 1, "V_SALELABL": "2013 $10,000 B"}
+  feat: {"n": 1, "V_SALELABL": "2016 $12,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1998 $51,200 A"}
+  feat: {"n": 1, "V_SALELABL": "1988 $3,000 C"}
+  feat: {"n": 2, "V_SALELABL": "2014 $21,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2017 $160,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2010 $66,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2024 $150,000 0.794"}
+  feat: {"n": 1, "V_SALELABL": "2024 $87,000 1.0264"}
+  feat: {"n": 2, "V_SALELABL": "1999 $145,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2016 $87,000 P"}
+  feat: {"n": 1, "V_SALELABL": "2011 $165,000 A"}
+  feat: {"n": 3, "V_SALELABL": "2023 $39,000 P"}
+  feat: {"n": 1, "V_SALELABL": "2023 $99,800 A"}
+  feat: {"n": 1, "V_SALELABL": "1978 $19,360 D"}
+  feat: {"n": 1, "V_SALELABL": "1992 $25,000 B"}
+  feat: {"n": 1, "V_SALELABL": "2019 $13,100 N"}
+  feat: {"n": 1, "V_SALELABL": "2002 $61,200 A"}
+  feat: {"n": 2, "V_SALELABL": "2017 $18,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1990 $100 C"}
+  feat: {"n": 1, "V_SALELABL": "2000 $25,000 P"}
+  feat: {"n": 3, "V_SALELABL": "1983 $9,000 D"}
+  feat: {"n": 1, "V_SALELABL": "1998 $59,500 A"}
+  feat: {"n": 3, "V_SALELABL": "2020 $23,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1979 $27,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1979 $4,365 D"}
+  feat: {"n": 1, "V_SALELABL": "2005 $7,750 A"}
+  feat: {"n": 1, "V_SALELABL": "1995 $14,000 J"}
+  feat: {"n": 2, "V_SALELABL": "2017 $60,000 M"}
+  feat: {"n": 5, "V_SALELABL": "1986 $30,000 A"}
+  feat: {"n": 2, "V_SALELABL": "1999 $11,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1994 $5,600 A"}
+  feat: {"n": 1, "V_SALELABL": "1986 $26,000 L"}
+  feat: {"n": 1, "V_SALELABL": "1996 $29,900 B"}
+  feat: {"n": 2, "V_SALELABL": "2011 $50,000 E"}
+  feat: {"n": 1, "V_SALELABL": "1999 $3,600 B"}
+  feat: {"n": 1, "V_SALELABL": "2023 $41,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2014 $20,600 A"}
+  feat: {"n": 1, "V_SALELABL": "2001 $17,200 A"}
+  feat: {"n": 1, "V_SALELABL": "1991 $35,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1988 $22,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1986 $25,000 L"}
+  feat: {"n": 3, "V_SALELABL": "1982 $4,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1994 $100 A"}
+  feat: {"n": 1, "V_SALELABL": "1990 $6,200 A"}
+  feat: {"n": 4, "V_SALELABL": "2002 $83,750 P"}
+  feat: {"n": 1, "V_SALELABL": "2001 $48,500 P"}
+  feat: {"n": 1, "V_SALELABL": "2004 $250,000 A"}
+  feat: {"n": 4, "V_SALELABL": "1999 $28,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1988 $6,900 A"}
+  feat: {"n": 1, "V_SALELABL": "2018 $750,000 A"}
+  feat: {"n": 7, "V_SALELABL": "2009 $345,000 P"}
+  feat: {"n": 1, "V_SALELABL": "2019 $41,500 A"}
+  feat: {"n": 3, "V_SALELABL": "1979 $8,250 A"}
+  feat: {"n": 1, "V_SALELABL": "1999 $10,500 P"}
+  feat: {"n": 1, "V_SALELABL": "1985 $4,950 A"}
+  feat: {"n": 1, "V_SALELABL": "1998 $12,000 L"}
+  feat: {"n": 1, "V_SALELABL": "2003 $10,000 M"}
+  feat: {"n": 1, "V_SALELABL": "1985 $14,600 A"}
+  feat: {"n": 1, "V_SALELABL": "1979 $5,600 A"}
+  feat: {"n": 1, "V_SALELABL": "1992 $3,500 I"}
+  feat: {"n": 3, "V_SALELABL": "1980 $600 D"}
+  feat: {"n": 1, "V_SALELABL": "2024 $42,000 0.8095"}
+  feat: {"n": 1, "V_SALELABL": "1988 $31,000 C"}
+  feat: {"n": 3, "V_SALELABL": "2007 $75,000 A"}
+  feat: {"n": 6, "V_SALELABL": "1997 $15,900 A"}
+  feat: {"n": 1, "V_SALELABL": "2019 $64,500 A"}
+  feat: {"n": 2, "V_SALELABL": "2010 $40,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1986 $7,900 A"}
+  feat: {"n": 1, "V_SALELABL": "1985 $90,000 D"}
+  feat: {"n": 1, "V_SALELABL": "2004 $1,300 A"}
+  feat: {"n": 2, "V_SALELABL": "2005 $27,900 A"}
+  feat: {"n": 1, "V_SALELABL": "2024 $10,000 2.21"}
+  feat: {"n": 3, "V_SALELABL": "1998 $17,500 A"}
+  feat: {"n": 4, "V_SALELABL": "2001 $50,000 P"}
+  feat: {"n": 3, "V_SALELABL": "1994 $26,000 A"}
+  feat: {"n": 4, "V_SALELABL": "1996 $26,000 A"}
+  feat: {"n": 2, "V_SALELABL": "2008 $63,000 P"}
+  feat: {"n": 1, "V_SALELABL": "2022 $30,000 B"}
+  feat: {"n": 1, "V_SALELABL": "2018 $87,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1993 $56,511 P"}
+  feat: {"n": 1, "V_SALELABL": "1994 $9,700 A"}
+  feat: {"n": 1, "V_SALELABL": "1990 $5,700 C"}
+  feat: {"n": 1, "V_SALELABL": "2002 $116,500 P"}
+  feat: {"n": 1, "V_SALELABL": "1992 $4,950 A"}
+  feat: {"n": 1, "V_SALELABL": "2007 $75,069 A"}
+  feat: {"n": 1, "V_SALELABL": "1999 $68,175 A"}
+  feat: {"n": 1, "V_SALELABL": "1992 $42,696 M"}
+  feat: {"n": 1, "V_SALELABL": "2004 $48,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1997 $44,550 A"}
+  feat: {"n": 1, "V_SALELABL": "2022 $199,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2015 $100,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2007 $29,900 A"}
+  feat: {"n": 2, "V_SALELABL": "2010 $43,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2021 $330,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1993 $48,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1994 $43,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1979 $13,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1985 $9,958 A"}
+  feat: {"n": 1, "V_SALELABL": "1981 $1,500 L"}
+  feat: {"n": 1, "V_SALELABL": "2016 $28,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2008 $108,100 M"}
+  feat: {"n": 2, "V_SALELABL": "2013 $22,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1983 $6,000 L"}
+  feat: {"n": 1, "V_SALELABL": "2003 $424,100 H"}
+  feat: {"n": 2, "V_SALELABL": "1983 $3,000 L"}
+  feat: {"n": 1, "V_SALELABL": "1990 $31,600 C"}
+  feat: {"n": 1, "V_SALELABL": "2012 $469,875 N"}
+  feat: {"n": 1, "V_SALELABL": "2023 $140,000 J"}
+  feat: {"n": 1, "V_SALELABL": "2001 $21,750 A"}
+  feat: {"n": 1, "V_SALELABL": "1998 $10,800 A"}
+  feat: {"n": 2, "V_SALELABL": "1995 $22,000 B"}
+  feat: {"n": 4, "V_SALELABL": "2003 $42,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2008 $70,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1998 $15,500 N"}
+  feat: {"n": 1, "V_SALELABL": "1997 $58,000 R"}
+  feat: {"n": 1, "V_SALELABL": "2024 $40,000 M"}
+  feat: {"n": 1, "V_SALELABL": "2013 $220,000 N"}
+  feat: {"n": 1, "V_SALELABL": "2024 $75,000 1.128"}
+  feat: {"n": 1, "V_SALELABL": "1981 $3,395 A"}
+  feat: {"n": 1, "V_SALELABL": "2003 $7,900 A"}
+  feat: {"n": 1, "V_SALELABL": "2019 $8,000 N"}
+  feat: {"n": 1, "V_SALELABL": "2004 $35,900 E"}
+  feat: {"n": 1, "V_SALELABL": "1994 $22,000 M"}
+  feat: {"n": 1, "V_SALELABL": "1998 $26,000 P"}
+  feat: {"n": 6, "V_SALELABL": "1994 $75,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1977 $14,000 A"}
+  feat: {"n": 3, "V_SALELABL": "2005 $30,000 B"}
+  feat: {"n": 6, "V_SALELABL": "1983 $8,000 A"}
+  feat: {"n": 4, "V_SALELABL": "1992 $3,000 A"}
+  feat: {"n": 9, "V_SALELABL": "1997 $25,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2021 $142,110 A"}
+  feat: {"n": 1, "V_SALELABL": "2011 $108,500 N"}
+  feat: {"n": 1, "V_SALELABL": "2002 $3,500 M"}
+  feat: {"n": 1, "V_SALELABL": "1982 $750 L"}
+  feat: {"n": 1, "V_SALELABL": "1986 $6,300 D"}
+  feat: {"n": 2, "V_SALELABL": "2015 $350,000 A"}
+  feat: {"n": 2, "V_SALELABL": "2021 $65,000 P"}
+  feat: {"n": 8, "V_SALELABL": "2021 $143,640 P"}
+  feat: {"n": 1, "V_SALELABL": "1977 $13,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1995 $53,000 H"}
+  feat: {"n": 4, "V_SALELABL": "1992 $7,800 A"}
+  feat: {"n": 1, "V_SALELABL": "2019 $36,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1993 $9,950 A"}
+  feat: {"n": 1, "V_SALELABL": "1982 $42,000 L"}
+  feat: {"n": 2, "V_SALELABL": "2024 $32,000 P"}
+  feat: {"n": 1, "V_SALELABL": "1998 $35,500 A"}
+  feat: {"n": 2, "V_SALELABL": "1994 $22,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1999 $40,000 B"}
+  feat: {"n": 1, "V_SALELABL": "1994 $31,500 A"}
+  feat: {"n": 1, "V_SALELABL": "2008 $0 M"}
+  feat: {"n": 3, "V_SALELABL": "2003 $13,000 A"}
+  feat: {"n": 2, "V_SALELABL": "2003 $144,685 P"}
+  feat: {"n": 2, "V_SALELABL": "2001 $70,000 A"}
+  feat: {"n": 5, "V_SALELABL": "2005 $70,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2000 $475,000 F"}
+  feat: {"n": 1, "V_SALELABL": "2024 $650,000 N"}
+  feat: {"n": 1, "V_SALELABL": "2004 $15,500 B"}
+  feat: {"n": 2, "V_SALELABL": "2022 $115,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2022 $205,000 A"}
+  feat: {"n": 2, "V_SALELABL": "1998 $19,000 B"}
+  feat: {"n": 1, "V_SALELABL": "1990 $6,100 C"}
+  feat: {"n": 1, "V_SALELABL": "2015 $34,583 A"}
+  feat: {"n": 1, "V_SALELABL": "1984 $75,000 A"}
+  feat: {"n": 1, "V_SALELABL": "1996 $15,000 F"}
+  feat: {"n": 1, "V_SALELABL": "2002 $20,500 A"}
+  feat: {"n": 1, "V_SALELABL": "1979 $15,000 D"}
+  feat: {"n": 7, "V_SALELABL": "1993 $3,000 A"}
+  feat: {"n": 1, "V_SALELABL": "2017 $18,000 N"}
+  feat: {"n": 2, "V_SALELABL": "1979 $9,500 A"}
+  feat: {"n": 2, "V_SALELABL": "1996 $1,500 B"}
+  feat: {"n": 1, "V_SALELABL": "1993 $121,500 A"}
 
 ===== https://services1.arcgis.com/kxHJSF07PF5lbQ3z/arcgis/rest/services/ClevelandTaxParcelsJune2026/FeatureServer/0/query?where=1%3D1&groupByFieldsForStatistics=BuildingTypeDescription&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
  status 200 application/json; charset=utf-8 None
   first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"globalid","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102725,"latestWkid":2268},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"BuildingTypeDescription","type":"esriFieldTypeString","alias":"BuildingTypeDescription","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":17802,"BuildingTypeDescription":null}},{"attributes":{"n":5535,"BuildingTypeDescription":"1\xc2\xbd Story Fin"}},{"attributes":{"n":8,"BuildingTypeDescription":"1\xc2\xbd Story Unfin"}},{"attributes":{"n":9057,"BuildingTypeDescription":"2 Story"}},{"attributes":{"n":51,"BuildingTypeDescription":"2\xc2\xbd Story"}},{"attributes":{"n":10,"BuildingTypeDescription":"3 Story"}},{"attributes":{"n":36,"BuildingTypeDescription":"A Frame"}},{"attributes":{"n":42,"BuildingTypeDescription":"Addon Only Ag"}},{"attributes":{"n":67,"BuildingTypeDescription":"Addon Only Comm"}},{"attributes":{"n":1345,"BuildingTypeDescription":"Addon Only Res"}},{"attributes":{"n":3,"BuildingTypeDescription":"Apartments (Hi-Rise)"}},{"attributes":{"n":6,"BuildingTypeDescription":"Arcade"}},{"attributes":{"n":1,"BuildingTypeDescription":"Arena Shelters"}},{"attributes":{"n":22,"BuildingTypeDescription":"Automotive Center"}},{"attributes":{"n":78,"BuildingTypeDescription":"Bank"}},{"attributes":{"n":1,"BuildingTypeDescription":"Banquet Halls"}},{"attributes":{"n":11,"BuildingTypeDescription":"Bar/Tavern"}},{"attributes":{"n":7,"BuildingTypeDescription":"Barn"}},{"attributes":{"n":7,"BuildingTypeDescription":"Bed And Breakfast Inns"}},{"attributes":{"n":3,"BuildingTypeDescription":"Boat Storage Buildings"}},{"attributes":{"n":2,"BuildingTypeDescription":"Boat Storage Sheds"}},{"attributes":{"n":1,"BuildingTypeDescription":"Bowling Alley"}},{"attributes":{"n":36,"BuildingTypeDescription":"Cabin"}},{"attributes":{"n":15,"BuildingTypeDescription":"Car Wash - Automatic"}},{"attributes":{"n":3,"BuildingTypeDescription":"Car Wash - Drive thru"}},{"attributes":{"n":17,"BuildingTypeDescription":"Car Wash - Self Service"}},{"attributes":{"n":10,"BuildingTypeDescription":"Central Bank"}},{"attributes":{"n":179,"BuildingTypeDescription":"Church"}},{"attributes":{"n":60,"BuildingTypeDescription":"Clubhouse"}},{"attributes":{"n":8,"BuildingTypeDescription":"Community Recreation Center"}},{"attributes":{"n":20,"BuildingTypeDescription":"Community Shopping Center"}},{"attributes":{"n":22,"BuildingTypeDescription":"Complete Auto Dealership"}},{"attributes":{"n":1628,"BuildingTypeDescription":"Condo \\u003c= 3 Stories"}},{"attributes":{"n":140,"BuildingTypeDescription":"Condo \\u003e 3 Stories"}},{"attributes":{"n":11,"BuildingTypeDescription":"Convalescent Hospital Nursing Home"}},{"attributes":{"n":92,"BuildingTypeDescription":"Convenience Store"}},{"attributes":{"n":1,"BuildingTypeDescription":"Convention Center"}},{"attributes":{"n":73055,"BuildingTypeDescription":"Conventional 1 Story"}},{"attributes":{"n":55,"BuildingTypeDescription":"Day Care Center"}},{"attributes":{"n":52,"BuildingTypeDescription":"Dental Office/ Clinic"}},{"attributes":{"n":1,"BuildingTypeDescription":"Department Store"}},{"attributes":{"n":54,"BuildingTypeDescription":"Discount Store"}},{"attributes":{"n":5,"BuildingTypeDescription":"Distribution Warehouse"}},{"attributes":{"n":12,"BuildingTypeDescription":"Dome"}},{"attributes":{"n":3,"BuildingTypeDescription":"Dormitory Residence Halls"}},{"attributes":{"n":1485,"BuildingTypeDescription":"Double Wide"}},{"attributes":{"n":985,"BuildingTypeDescription":"Double Wide Cancel"}},{"attributes":{"n":4,"BuildingTypeDescription":"Drive-up Mini Banks"}},{"attributes":{"n":19,"BuildingTypeDescription":"Drug Store"}},{"attributes":{"n":45,"BuildingTypeDescription":"Duplex 1 1/2 Story"}},{"attributes":{"n":1932,"BuildingTypeDescription":"Duplex One Story"}},{"attributes":{"n":496,"BuildingTypeDescription":"Duplex Two Story"}},{"attributes":{"n":43,"BuildingTypeDescription":"Earth Sheltered"}},{"attributes":{"n":3,"BuildingTypeDescription":"Equipment Building"}},{"attributes":{"n":1,"BuildingTypeDescription":"Equipment Storage"}},{"attributes":{"n":2,"BuildingTypeDescription":"Extended Stay Motels"}},{"attributes":{"n":145,"BuildingTypeDescription":"Fast Food Restaurant"}},{"attributes":{"n":13,"BuildingTypeDescription":"Fellowship Halls"}},{"attributes":{"n":2,"BuildingTypeDescription":"Fire Station - Volunteer"}},{"attributes":{"n":9,"BuildingTypeDescription":"Fire Station Staffed"}},{"attributes":{"n":13,"BuildingTypeDescription":"Fitness Center"}},{"attributes":{"n":15,"BuildingTypeDescription":"Fraternal Building"}},{"attributes":{"n":2,"BuildingTypeDescription":"Fraternity"}},{"attributes":{"n":13,"BuildingTypeDescription":"Golf Course  *CODE"}},{"attributes":{"n":7,"BuildingTypeDescription":"Government Building"}},{"attributes":{"n":3,"BuildingTypeDescription":"Group Care Homes"}},{"attributes":{"n":5,"BuildingTypeDescription":"High School"}},{"attributes":{"n":5,"BuildingTypeDescription":"Hospital"}},{"attributes":{"n":3,"BuildingTypeDescription":"Hotel"}},{"attributes":{"n":21,"BuildingTypeDescription":"Hotels - Limited Service"}},{"attributes":{"n":4,"BuildingTypeDescription":"Industrial Heavy Manufacturing"}},{"attributes":{"n":602,"BuildingTypeDescription":"Industrial Light Manufacturing"}},{"attributes":{"n":2,"BuildingTypeDescription":"Jail"}},{"attributes":{"n":4,"BuildingTypeDescription":"Kennel"}},{"attributes":{"n":2,"BuildingTypeDescription":"Laboratories"}},{"attributes":{"n":2,"BuildingTypeDescription":"Laundromat"}},{"attributes":{"n":2,"BuildingTypeDescription":"Laundry/Dry Cleaning"}},{"attributes":{"n":1,"BuildingTypeDescription":"Lean-tos"}},{"attributes":{"n":3,"Buildi'
   parcel-like services: []
   layers: []
+  feat: {"n": 17802, "BuildingTypeDescription": null}
+  feat: {"n": 5535, "BuildingTypeDescription": "1\u00bd Story Fin"}
+  feat: {"n": 8, "BuildingTypeDescription": "1\u00bd Story Unfin"}
+  feat: {"n": 9057, "BuildingTypeDescription": "2 Story"}
+  feat: {"n": 51, "BuildingTypeDescription": "2\u00bd Story"}
+  feat: {"n": 10, "BuildingTypeDescription": "3 Story"}
+  feat: {"n": 36, "BuildingTypeDescription": "A Frame"}
+  feat: {"n": 42, "BuildingTypeDescription": "Addon Only Ag"}
+  feat: {"n": 67, "BuildingTypeDescription": "Addon Only Comm"}
+  feat: {"n": 1345, "BuildingTypeDescription": "Addon Only Res"}
+  feat: {"n": 3, "BuildingTypeDescription": "Apartments (Hi-Rise)"}
+  feat: {"n": 6, "BuildingTypeDescription": "Arcade"}
+  feat: {"n": 1, "BuildingTypeDescription": "Arena Shelters"}
+  feat: {"n": 22, "BuildingTypeDescription": "Automotive Center"}
+  feat: {"n": 78, "BuildingTypeDescription": "Bank"}
+  feat: {"n": 1, "BuildingTypeDescription": "Banquet Halls"}
+  feat: {"n": 11, "BuildingTypeDescription": "Bar/Tavern"}
+  feat: {"n": 7, "BuildingTypeDescription": "Barn"}
+  feat: {"n": 7, "BuildingTypeDescription": "Bed And Breakfast Inns"}
+  feat: {"n": 3, "BuildingTypeDescription": "Boat Storage Buildings"}
+  feat: {"n": 2, "BuildingTypeDescription": "Boat Storage Sheds"}
+  feat: {"n": 1, "BuildingTypeDescription": "Bowling Alley"}
+  feat: {"n": 36, "BuildingTypeDescription": "Cabin"}
+  feat: {"n": 15, "BuildingTypeDescription": "Car Wash - Automatic"}
+  feat: {"n": 3, "BuildingTypeDescription": "Car Wash - Drive thru"}
+  feat: {"n": 17, "BuildingTypeDescription": "Car Wash - Self Service"}
+  feat: {"n": 10, "BuildingTypeDescription": "Central Bank"}
+  feat: {"n": 179, "BuildingTypeDescription": "Church"}
+  feat: {"n": 60, "BuildingTypeDescription": "Clubhouse"}
+  feat: {"n": 8, "BuildingTypeDescription": "Community Recreation Center"}
+  feat: {"n": 20, "BuildingTypeDescription": "Community Shopping Center"}
+  feat: {"n": 22, "BuildingTypeDescription": "Complete Auto Dealership"}
+  feat: {"n": 1628, "BuildingTypeDescription": "Condo <= 3 Stories"}
+  feat: {"n": 140, "BuildingTypeDescription": "Condo > 3 Stories"}
+  feat: {"n": 11, "BuildingTypeDescription": "Convalescent Hospital Nursing Home"}
+  feat: {"n": 92, "BuildingTypeDescription": "Convenience Store"}
+  feat: {"n": 1, "BuildingTypeDescription": "Convention Center"}
+  feat: {"n": 73055, "BuildingTypeDescription": "Conventional 1 Story"}
+  feat: {"n": 55, "BuildingTypeDescription": "Day Care Center"}
+  feat: {"n": 52, "BuildingTypeDescription": "Dental Office/ Clinic"}
+  feat: {"n": 1, "BuildingTypeDescription": "Department Store"}
+  feat: {"n": 54, "BuildingTypeDescription": "Discount Store"}
+  feat: {"n": 5, "BuildingTypeDescription": "Distribution Warehouse"}
+  feat: {"n": 12, "BuildingTypeDescription": "Dome"}
+  feat: {"n": 3, "BuildingTypeDescription": "Dormitory Residence Halls"}
+  feat: {"n": 1485, "BuildingTypeDescription": "Double Wide"}
+  feat: {"n": 985, "BuildingTypeDescription": "Double Wide Cancel"}
+  feat: {"n": 4, "BuildingTypeDescription": "Drive-up Mini Banks"}
+  feat: {"n": 19, "BuildingTypeDescription": "Drug Store"}
+  feat: {"n": 45, "BuildingTypeDescription": "Duplex 1 1/2 Story"}
+  feat: {"n": 1932, "BuildingTypeDescription": "Duplex One Story"}
+  feat: {"n": 496, "BuildingTypeDescription": "Duplex Two Story"}
+  feat: {"n": 43, "BuildingTypeDescription": "Earth Sheltered"}
+  feat: {"n": 3, "BuildingTypeDescription": "Equipment Building"}
+  feat: {"n": 1, "BuildingTypeDescription": "Equipment Storage"}
+  feat: {"n": 2, "BuildingTypeDescription": "Extended Stay Motels"}
+  feat: {"n": 145, "BuildingTypeDescription": "Fast Food Restaurant"}
+  feat: {"n": 13, "BuildingTypeDescription": "Fellowship Halls"}
+  feat: {"n": 2, "BuildingTypeDescription": "Fire Station - Volunteer"}
+  feat: {"n": 9, "BuildingTypeDescription": "Fire Station Staffed"}
+  feat: {"n": 13, "BuildingTypeDescription": "Fitness Center"}
+  feat: {"n": 15, "BuildingTypeDescription": "Fraternal Building"}
+  feat: {"n": 2, "BuildingTypeDescription": "Fraternity"}
+  feat: {"n": 13, "BuildingTypeDescription": "Golf Course  *CODE"}
+  feat: {"n": 7, "BuildingTypeDescription": "Government Building"}
+  feat: {"n": 3, "BuildingTypeDescription": "Group Care Homes"}
+  feat: {"n": 5, "BuildingTypeDescription": "High School"}
+  feat: {"n": 5, "BuildingTypeDescription": "Hospital"}
+  feat: {"n": 3, "BuildingTypeDescription": "Hotel"}
+  feat: {"n": 21, "BuildingTypeDescription": "Hotels - Limited Service"}
+  feat: {"n": 4, "BuildingTypeDescription": "Industrial Heavy Manufacturing"}
+  feat: {"n": 602, "BuildingTypeDescription": "Industrial Light Manufacturing"}
+  feat: {"n": 2, "BuildingTypeDescription": "Jail"}
+  feat: {"n": 4, "BuildingTypeDescription": "Kennel"}
+  feat: {"n": 2, "BuildingTypeDescription": "Laboratories"}
+  feat: {"n": 2, "BuildingTypeDescription": "Laundromat"}
+  feat: {"n": 2, "BuildingTypeDescription": "Laundry/Dry Cleaning"}
+  feat: {"n": 1, "BuildingTypeDescription": "Lean-tos"}
+  feat: {"n": 3, "BuildingTypeDescription": "Library"}
+  feat: {"n": 31, "BuildingTypeDescription": "Light Commercial Utility"}
+  feat: {"n": 248, "BuildingTypeDescription": "Light Industrial Shell Buildings"}
+  feat: {"n": 2, "BuildingTypeDescription": "Mall Anchor (Department) Store"}
+  feat: {"n": 5, "BuildingTypeDescription": "Market"}
+  feat: {"n": 1, "BuildingTypeDescription": "Material Shelters"}
+  feat: {"n": 133, "BuildingTypeDescription": "Medical Offices"}
+  feat: {"n": 2, "BuildingTypeDescription": "Mega Warehouse"}
+  feat: {"n": 464, "BuildingTypeDescription": "METAL HOUSE"}
+  feat: {"n": 15, "BuildingTypeDescription": "Mini Lube Garage"}
+  feat: {"n": 84, "BuildingTypeDescription": "Mini Warehouse"}
+  feat: {"n": 8, "BuildingTypeDescription": "Mini-Mart Convenience Stores"}
+  feat: {"n": 40, "BuildingTypeDescription": "Mixed Retail w/ Office Units"}
+  feat: {"n": 29, "BuildingTypeDescription": "Mixed Retail w/ Res Units"}
+  feat: {"n": 13, "BuildingTypeDescription": "Mobile Home Parks  *CODE"}
+  feat: {"n": 123, "BuildingTypeDescription": "Modular"}
+  feat: {"n": 9, "BuildingTypeDescription": "Modular Office"}
+  feat: {"n": 10, "BuildingTypeDescription": "Mortuary"}
+  feat: {"n": 5, "BuildingTypeDescription": "Motel"}
+  feat: {"n": 140, "BuildingTypeDescription": "Multiple - Campus"}
+  feat: {"n": 21, "BuildingTypeDescription": "Multiple - Elderly Assisted Living"}
+  feat: {"n": 316, "BuildingTypeDescription": "Multiple - Residential"}
+  feat: {"n": 23, "BuildingTypeDescription": "Multiple - Senior Citizens"}
+  feat: {"n": 5, "BuildingTypeDescription": "Multiple - Student"}
+  feat: {"n": 6, "BuildingTypeDescription": "Multiple Residences - Retirement Complex"}
+  feat: {"n": 264, "BuildingTypeDescription": "Neighborhood Shopping Center"}
+  feat: {"n": 1, "BuildingTypeDescription": "Nursery/Greenhouse"}
+  feat: {"n": 679, "BuildingTypeDescription": "Office Building"}
+  feat: {"n": 1, "BuildingTypeDescription": "Pavilions"}
+  feat: {"n": 7, "BuildingTypeDescription": "Post Office"}
+  feat: {"n": 23, "BuildingTypeDescription": "Prefab Cabin"}
+  feat: {"n": 1, "BuildingTypeDescription": "R V Parks  *CODE"}
+  feat: {"n": 2, "BuildingTypeDescription": "Radio & TV Stations"}
+  feat: {"n": 2, "BuildingTypeDescription": "Regional Shopping Center"}
+  feat: {"n": 122, "BuildingTypeDescription": "Restaurant"}
+  feat: {"n": 4, "BuildingTypeDescription": "Restroom Building/Concessions"}
+  feat: {"n": 497, "BuildingTypeDescription": "Retail Store"}
+  feat: {"n": 3, "BuildingTypeDescription": "Rooming Houses"}
+  feat: {"n": 51, "BuildingTypeDescription": "Row House"}
+  feat: {"n": 1, "BuildingTypeDescription": "Salvage"}
+  feat: {"n": 31, "BuildingTypeDescription": "School - Classroom"}
+  feat: {"n": 6, "BuildingTypeDescription": "School - Commons - Student Activity"}
+  feat: {"n": 35, "BuildingTypeDescription": "School - Elementary/Secondary"}
+  feat: {"n": 3, "BuildingTypeDescription": "School - Gymnasium"}
+  feat: {"n": 4, "BuildingTypeDescription": "Self Service Booth"}
+  feat: {"n": 2, "BuildingTypeDescription": "Senior (Clubhouse) Centers"}
+  feat: {"n": 74, "BuildingTypeDescription": "Service Garage"}
+  feat: {"n": 9, "BuildingTypeDescription": "Service Station"}
+  feat: {"n": 1, "BuildingTypeDescription": "Shed - Tool"}
+  feat: {"n": 1, "BuildingTypeDescription": "Shed - Utility"}
+  feat: {"n": 7, "BuildingTypeDescription": "Showroom"}
+  feat: {"n": 1699, "BuildingTypeDescription": "Single Wide"}
+  feat: {"n": 190, "BuildingTypeDescription": "Single Wide Cancel"}
+  feat: {"n": 251, "BuildingTypeDescription": "Split Level"}
+  feat: {"n": 61, "BuildingTypeDescription": "Storage Living"}
+  feat: {"n": 1, "BuildingTypeDescription": "Storage Warehouse"}
+  feat: {"n": 17, "BuildingTypeDescription": "SuperMarket"}
+  feat: {"n": 1, "BuildingTypeDescription": "Surgical Center - Out patient"}
+  feat: {"n": 2, "BuildingTypeDescription": "Theatre - Motion"}
+  feat: {"n": 1, "BuildingTypeDescription": "Theatre - Stage"}
+  feat: {"n": 2, "BuildingTypeDescription": "Townhome"}
+  feat: {"n": 15, "BuildingTypeDescription": "Townhouse  1 1/2 Story"}
+  feat: {"n": 140, "BuildingTypeDescription": "Townhouse One Story"}
+  feat: {"n": 557, "BuildingTypeDescription": "Townhouse Two Story"}
+  feat: {"n": 9, "BuildingTypeDescription": "Triple Wide"}
+  feat: {"n": 7, "BuildingTypeDescription": "Triple Wide Cancel"}
+  feat: {"n": 7, "BuildingTypeDescription": "Triplex 1 1/2 Story"}
+  feat: {"n": 84, "BuildingTypeDescription": "Triplex One Story"}
+  feat: {"n": 1, "BuildingTypeDescription": "Triplex Split Level"}
+  feat: {"n": 29, "BuildingTypeDescription": "Triplex Two Story"}
+  feat: {"n": 13, "BuildingTypeDescription": "Veterinary Hospital"}
+  feat: {"n": 8, "BuildingTypeDescription": "Veterinary Office"}
+  feat: {"n": 1, "BuildingTypeDescription": "Vocational Schools"}
+  feat: {"n": 9, "BuildingTypeDescription": "Warehouse Discount Store"}
+  feat: {"n": 1, "BuildingTypeDescription": "Warehouse Food Store"}
+  feat: {"n": 15, "BuildingTypeDescription": "Warehouse Showroom Store"}
+  feat: {"n": 1, "BuildingTypeDescription": "Winery (Tasting-Display) Shops"}
 
 ===== https://services1.arcgis.com/kxHJSF07PF5lbQ3z/arcgis/rest/services/ClevelandTaxParcelsJune2026/FeatureServer/0/query?where=TotalFinishedArea%3E0%20AND%20YearBuilt%3E0&outFields=ParcelID,YearID,LandUseCode,AccountType,BuildingTypeDescription,StreetNumber,StreetName,FormattedLocation,LocationCity,LocationZip,TotalValue,TotalLandValue,TotalFinishedArea,YearBuilt,SalePrice,SaleDate,InstrumentType,SoldAsVacant,TotalArea,TotalAreaUOM,point_x,point_y&resultRecordCount=4&returnGeometry=false&f=json
  status 200 application/json; charset=utf-8 5687
   first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"globalid","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102725,"latestWkid":2268},"fields":[{"name":"ParcelID","type":"esriFieldTypeString","alias":"ParcelID","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null},{"name":"YearID","type":"esriFieldTypeInteger","alias":"YearID","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"LandUseCode","type":"esriFieldTypeString","alias":"LandUseCode","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null},{"name":"AccountType","type":"esriFieldTypeString","alias":"AccountType","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null},{"name":"BuildingTypeDescription","type":"esriFieldTypeString","alias":"BuildingTypeDescription","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null},{"name":"StreetNumber","type":"esriFieldTypeInteger","alias":"StreetNumber","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"StreetName","type":"esriFieldTypeString","alias":"StreetName","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null},{"name":"FormattedLocation","type":"esriFieldTypeString","alias":"FormattedLocation","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null},{"name":"LocationCity","type":"esriFieldTypeString","alias":"LocationCity","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null},{"name":"LocationZip","type":"esriFieldTypeInteger","alias":"LocationZip","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"TotalValue","type":"esriFieldTypeInteger","alias":"TotalValue","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"TotalLandValue","type":"esriFieldTypeInteger","alias":"TotalLandValue","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"TotalFinishedArea","type":"esriFieldTypeInteger","alias":"TotalFinishedArea","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"YearBuilt","type":"esriFieldTypeInteger","alias":"YearBuilt","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SalePrice","type":"esriFieldTypeInteger","alias":"SalePrice","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SaleDate","type":"esriFieldTypeDate","alias":"SaleDate","sqlType":"sqlTypeOther","length":8,"domain":null,"defaultValue":null},{"name":"InstrumentType","type":"esriFieldTypeString","alias":"InstrumentType","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null},{"name":"SoldAsVacant","type":"esriFieldTypeInteger","alias":"SoldAsVacant","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"TotalArea","type":"esriFieldTypeDouble","alias":"TotalArea","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"TotalAreaUOM","type":"esriFieldTypeString","alias":"TotalAreaUOM","sqlType":"sqlTypeOther","length":8000,"domain":null,"defaultValue":null},{"name":"point_x","type":"esriFieldTypeDouble","alias":"Point_X","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"point_y","type":"esriFieldTypeDouble","alias":"Point_Y","sqlType":"sqlTypeOther","domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"ParcelID":"NC29INDSE  2   9001","YearID":2026,"LandUseCode":"11UR - Urban Reside","AccountType":"220 - Residential","BuildingTypeDescription":"Conventional 1 Story","StreetNumber":1609,"StreetName":"POST OAK RD","FormattedLocation":"1609 W POST OAK RD","LocationCity":"NORMAN","LocationZip":73072,"TotalValue":323968,"TotalLandValue":104510,"TotalFinishedArea":2166,"YearBuilt":1973,"SalePrice":0,"SaleDate":1318809600000,"InstrumentType":"WDN - Warranty Deed Non Sale","SoldAsVacant":0,"TotalArea":2,"TotalAreaUOM":"AC - Acres","point_x":-97.41783469,"point_y":35.16128859}},{"attributes":{"ParcelID":"NC29INDSE  2   8001","YearID":2026,"LandUseCode":"11UR - Urban Reside","AccountType":"220 - Residential","BuildingTypeDescription":"2 Story","StreetNumber":1515,"StreetName":"POST OAK RD","FormattedLocation":"1515 W POST OAK RD","LocationCity":"NORMAN","LocationZip":73072,"TotalValue":439557,"TotalLandValue":136942,"TotalFinishedArea":3098,"YearBuilt":1973,"SalePrice":329000,"SaleDate":1607644800000,"InstrumentType":"WD - Warranty Dee","SoldAsVacant":0,"TotalArea":2.88,"TotalAreaUOM":"AC - Acres","point_x":-97.41870321,"point_y":35.16122892}},{"attributes":{"ParcelID":"NB40    8 2W  21009","YearID":2026,"LandUseCode":"11RR - Rural Residential Land","AccountType":"220 - Residential","BuildingTypeDescription":"Modular","StreetNumber":1201,"StreetName":"BISHOP DR","FormattedLocation":"1201 BISHOP DR","LocationCity":"NORMAN","LocationZip":73072,"TotalValue":173363,"TotalLandValue":60422,"TotalFinishedArea":2030,"YearBuilt":2007,"SalePrice":null,"SaleDate":1555891200000,"InstrumentType":"QCDF - Quit Claim D","SoldAsVacant":0,"TotalArea":5,"TotalAreaUOM":"AC - Acres","point_x":-97.40938058,"point_y":35.153832169999994}},{"attributes":{"ParcelID":"NB40    8 2W  21002","YearID":2026,"LandUseCode":"11RR - Rural Residential Land","AccountType":"220 - Residential","BuildingTypeDescription":"Conventional 1 Story","StreetNumber":1301,"StreetName":"BISHOP DR","FormattedLocation":"1301 BISHOP DR","LocationCity":"NORMAN","LocationZip":73072,"TotalValue":233902,"TotalLandValue":67135,"TotalFinishedArea":2720,"YearBuilt":1978,"SalePrice":0,"SaleDate":1311292800000,"InstrumentType":"QCDF - Quit Claim D","SoldAsVacant":0,"TotalArea":5,"TotalAreaUOM":"AC - Acres","point_x":-97.4093775,"point_y":35.1547388}}]}'
   parcel-like services: []
   layers: []
+  feat: {"ParcelID": "NC29INDSE  2   9001", "YearID": 2026, "LandUseCode": "11UR - Urban Reside", "AccountType": "220 - Residential", "BuildingTypeDescription": "Conventional 1 Story", "StreetNumber": 1609, "StreetName": "(hidden)", "FormattedLocation": "1609 W POST OAK RD", "LocationCity": "NORMAN", "LocationZip": 73072, "TotalValue": 323968, "TotalLandValue": 104510, "TotalFinishedArea": 2166, "YearBuilt": 1973, "SalePrice": 0, "SaleDate": 1318809600000, "InstrumentType": "WDN - Warranty Deed Non Sale", "SoldAsVacant": 0, "TotalArea": 2, "TotalAreaUOM": "AC - Acres", "point_x": -97.41783469, "point_y": 35.16128859}
+  feat: {"ParcelID": "NC29INDSE  2   8001", "YearID": 2026, "LandUseCode": "11UR - Urban Reside", "AccountType": "220 - Residential", "BuildingTypeDescription": "2 Story", "StreetNumber": 1515, "StreetName": "(hidden)", "FormattedLocation": "1515 W POST OAK RD", "LocationCity": "NORMAN", "LocationZip": 73072, "TotalValue": 439557, "TotalLandValue": 136942, "TotalFinishedArea": 3098, "YearBuilt": 1973, "SalePrice": 329000, "SaleDate": 1607644800000, "InstrumentType": "WD - Warranty Dee", "SoldAsVacant": 0, "TotalArea": 2.88, "TotalAreaUOM": "AC - Acres", "point_x": -97.41870321, "point_y": 35.16122892}
+  feat: {"ParcelID": "NB40    8 2W  21009", "YearID": 2026, "LandUseCode": "11RR - Rural Residential Land", "AccountType": "220 - Residential", "BuildingTypeDescription": "Modular", "StreetNumber": 1201, "StreetName": "(hidden)", "FormattedLocation": "1201 BISHOP DR", "LocationCity": "NORMAN", "LocationZip": 73072, "TotalValue": 173363, "TotalLandValue": 60422, "TotalFinishedArea": 2030, "YearBuilt": 2007, "SalePrice": null, "SaleDate": 1555891200000, "InstrumentType": "QCDF - Quit Claim D", "SoldAsVacant": 0, "TotalArea": 5, "TotalAreaUOM": "AC - Acres", "point_x": -97.40938058, "point_y": 35.153832169999994}
+  feat: {"ParcelID": "NB40    8 2W  21002", "YearID": 2026, "LandUseCode": "11RR - Rural Residential Land", "AccountType": "220 - Residential", "BuildingTypeDescription": "Conventional 1 Story", "StreetNumber": 1301, "StreetName": "(hidden)", "FormattedLocation": "1301 BISHOP DR", "LocationCity": "NORMAN", "LocationZip": 73072, "TotalValue": 233902, "TotalLandValue": 67135, "TotalFinishedArea": 2720, "YearBuilt": 1978, "SalePrice": 0, "SaleDate": 1311292800000, "InstrumentType": "QCDF - Quit Claim D", "SoldAsVacant": 0, "TotalArea": 5, "TotalAreaUOM": "AC - Acres", "point_x": -97.4093775, "point_y": 35.1547388}
 
 ===== https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1/query?where=1%3D1&groupByFieldsForStatistics=BuildingTypeDescription&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
  status 200 application/json; charset=utf-8 None
   first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriMeters"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"BuildingTypeDescription","type":"esriFieldTypeString","alias":"BuildingTypeDescription","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":15058,"BuildingTypeDescription":null}},{"attributes":{"n":2,"BuildingTypeDescription":"Administrati"}},{"attributes":{"n":268,"BuildingTypeDescription":"Apartment w/4-8"}},{"attributes":{"n":194,"BuildingTypeDescription":"Apartment w/9"}},{"attributes":{"n":1,"BuildingTypeDescription":"Arcade"}},{"attributes":{"n":12,"BuildingTypeDescription":"Automotive C"}},{"attributes":{"n":98,"BuildingTypeDescription":"Bank"}},{"attributes":{"n":6,"BuildingTypeDescription":"Bar/Tavern"}},{"attributes":{"n":10,"BuildingTypeDescription":"Barber/Beaut"}},{"attributes":{"n":1,"BuildingTypeDescription":"Barns (Two-S"}},{"attributes":{"n":3,"BuildingTypeDescription":"Bowling Alle"}},{"attributes":{"n":24,"BuildingTypeDescription":"Car Wash - A"}},{"attributes":{"n":5,"BuildingTypeDescription":"Car Wash - D"}},{"attributes":{"n":5,"BuildingTypeDescription":"Car Wash - S"}},{"attributes":{"n":297,"BuildingTypeDescription":"Church"}},{"attributes":{"n":31,"BuildingTypeDescription":"Clubhouse"}},{"attributes":{"n":5,"BuildingTypeDescription":"Cold Storage"}},{"attributes":{"n":185,"BuildingTypeDescription":"Comm Business"}},{"attributes":{"n":5,"BuildingTypeDescription":"Community Re"}},{"attributes":{"n":13,"BuildingTypeDescription":"Community Sh"}},{"attributes":{"n":18,"BuildingTypeDescription":"Complete Aut"}},{"attributes":{"n":91,"BuildingTypeDescription":"Convenience"}},{"attributes":{"n":13,"BuildingTypeDescription":"Convlsnt Hos"}},{"attributes":{"n":1,"BuildingTypeDescription":"Country Club"}},{"attributes":{"n":1,"BuildingTypeDescription":"Creamery"}},{"attributes":{"n":57,"BuildingTypeDescription":"Day Care Cen"}},{"attributes":{"n":34,"BuildingTypeDescription":"Dental Offic"}},{"attributes":{"n":8,"BuildingTypeDescription":"Detached Gar"}},{"attributes":{"n":30,"BuildingTypeDescription":"Discount Sto"}},{"attributes":{"n":22,"BuildingTypeDescription":"Distribution"}},{"attributes":{"n":3,"BuildingTypeDescription":"Dormitory Re"}},{"attributes":{"n":26,"BuildingTypeDescription":"Drug Store"}},{"attributes":{"n":916,"BuildingTypeDescription":"Duplex"}},{"attributes":{"n":4,"BuildingTypeDescription":"Equipment Bu"}},{"attributes":{"n":3,"BuildingTypeDescription":"Equipment St"}},{"attributes":{"n":2,"BuildingTypeDescription":"Farm Impleme"}},{"attributes":{"n":205,"BuildingTypeDescription":"Fast Food Re"}},{"attributes":{"n":21,"BuildingTypeDescription":"Fire Station"}},{"attributes":{"n":3,"BuildingTypeDescription":"Firing Range"}},{"attributes":{"n":4,"BuildingTypeDescription":"Fitness Cent"}},{"attributes":{"n":2,"BuildingTypeDescription":"Fraternal Bu"}},{"attributes":{"n":7,"BuildingTypeDescription":"Government B"}},{"attributes":{"n":12,"BuildingTypeDescription":"Group Care H"}},{"attributes":{"n":2,"BuildingTypeDescription":"Health Club"}},{"attributes":{"n":3,"BuildingTypeDescription":"Home For the"}},{"attributes":{"n":1,"BuildingTypeDescription":"Horse Arena"}},{"attributes":{"n":3,"BuildingTypeDescription":"Hospital"}},{"attributes":{"n":45,"BuildingTypeDescription":"Hotel"}},{"attributes":{"n":1,"BuildingTypeDescription":"Indoor Tenni"}},{"attributes":{"n":7,"BuildingTypeDescription":"Indust Heavy"}},{"attributes":{"n":90,"BuildingTypeDescription":"Indust Lght"}},{"attributes":{"n":72,"BuildingTypeDescription":"Industrial F"}},{"attributes":{"n":3,"BuildingTypeDescription":"Kennel"}},{"attributes":{"n":5,"BuildingTypeDescription":"Laundromat"}},{"attributes":{"n":2,"BuildingTypeDescription":"Laundry/Dry"}},{"attributes":{"n":4,"BuildingTypeDescription":"Library"}},{"attributes":{"n":2,"BuildingTypeDescription":"Light Commer"}},{"attributes":{"n":5,"BuildingTypeDescription":"Light Indust"}},{"attributes":{"n":2,"BuildingTypeDescription":"Mall Anchor"}},{"attributes":{"n":14,"BuildingTypeDescription":"Market"}},{"attributes":{"n":1,"BuildingTypeDescription":"Material Sto"}},{"attributes":{"n":103,"BuildingTypeDescription":"Medical Offi"}},{"attributes":{"n":71,"BuildingTypeDescription":"Mega Warehou"}},{"attributes":{"n":20,"BuildingTypeDescription":"Mini Lube Ga"}},{"attributes":{"n":49,"BuildingTypeDescription":"Mini Warehou"}},{"attributes":{"n":51,"BuildingTypeDescription":"Mini-Mart Co"}},{"attributes":{"n":7,"BuildingTypeDescription":"Mixed Retail W/ Office"}},{"attributes":{"n":4,"BuildingTypeDescription":"Modular Offi"}},{"attributes":{"n":8,"BuildingTypeDescription":"Mortuary"}},{"attributes":{"n":24,"BuildingTypeDescription":"Motel"}},{"attributes":{"n":12,"BuildingTypeDescription":"Multiple - E"}},{"attributes":{"n":1,"BuildingTypeDescription":"Multiple - S"}},{"attributes":{"n":7,"BuildingTypeDescription":"Municipal Se"}},{"attributes":{"n":194,"BuildingTypeDescription":"Neighborhood"}},{"attributes":{"n":350,"BuildingTypeDescription":"Office Build"}},{"attributes":{"n":13,"BuildingTypeDescription":"Office-Apart"}},{"attributes":{"n":2,"BuildingTypeDescription":"Parking Leve"}},{"attributes":{"n":16,"BuildingTypeDescription":"Pavilions"}},{"attributes":{"n":9,"BuildingTypeDescription":"Post Office"}},{"attributes":{"n":4,"BuildingTypeDescription":"Regional Sho"}},{"attributes":{"n":109,"BuildingTypeDescription":"Restaurant"}},{"attributes":{"n":419,"BuildingTypeDescription":"Retail Store"}},{"attributes":{"n":2,"BuildingTypeDescription":"School - Cla"}},{"attributes":{"n":77,"BuildingTypeDescription":"School - Ele"}},{"attributes"'
   parcel-like services: []
   layers: []
+  feat: {"n": 15058, "BuildingTypeDescription": null}
+  feat: {"n": 2, "BuildingTypeDescription": "Administrati"}
+  feat: {"n": 268, "BuildingTypeDescription": "Apartment w/4-8"}
+  feat: {"n": 194, "BuildingTypeDescription": "Apartment w/9"}
+  feat: {"n": 1, "BuildingTypeDescription": "Arcade"}
+  feat: {"n": 12, "BuildingTypeDescription": "Automotive C"}
+  feat: {"n": 98, "BuildingTypeDescription": "Bank"}
+  feat: {"n": 6, "BuildingTypeDescription": "Bar/Tavern"}
+  feat: {"n": 10, "BuildingTypeDescription": "Barber/Beaut"}
+  feat: {"n": 1, "BuildingTypeDescription": "Barns (Two-S"}
+  feat: {"n": 3, "BuildingTypeDescription": "Bowling Alle"}
+  feat: {"n": 24, "BuildingTypeDescription": "Car Wash - A"}
+  feat: {"n": 5, "BuildingTypeDescription": "Car Wash - D"}
+  feat: {"n": 5, "BuildingTypeDescription": "Car Wash - S"}
+  feat: {"n": 297, "BuildingTypeDescription": "Church"}
+  feat: {"n": 31, "BuildingTypeDescription": "Clubhouse"}
+  feat: {"n": 5, "BuildingTypeDescription": "Cold Storage"}
+  feat: {"n": 185, "BuildingTypeDescription": "Comm Business"}
+  feat: {"n": 5, "BuildingTypeDescription": "Community Re"}
+  feat: {"n": 13, "BuildingTypeDescription": "Community Sh"}
+  feat: {"n": 18, "BuildingTypeDescription": "Complete Aut"}
+  feat: {"n": 91, "BuildingTypeDescription": "Convenience"}
+  feat: {"n": 13, "BuildingTypeDescription": "Convlsnt Hos"}
+  feat: {"n": 1, "BuildingTypeDescription": "Country Club"}
+  feat: {"n": 1, "BuildingTypeDescription": "Creamery"}
+  feat: {"n": 57, "BuildingTypeDescription": "Day Care Cen"}
+  feat: {"n": 34, "BuildingTypeDescription": "Dental Offic"}
+  feat: {"n": 8, "BuildingTypeDescription": "Detached Gar"}
+  feat: {"n": 30, "BuildingTypeDescription": "Discount Sto"}
+  feat: {"n": 22, "BuildingTypeDescription": "Distribution"}
+  feat: {"n": 3, "BuildingTypeDescription": "Dormitory Re"}
+  feat: {"n": 26, "BuildingTypeDescription": "Drug Store"}
+  feat: {"n": 916, "BuildingTypeDescription": "Duplex"}
+  feat: {"n": 4, "BuildingTypeDescription": "Equipment Bu"}
+  feat: {"n": 3, "BuildingTypeDescription": "Equipment St"}
+  feat: {"n": 2, "BuildingTypeDescription": "Farm Impleme"}
+  feat: {"n": 205, "BuildingTypeDescription": "Fast Food Re"}
+  feat: {"n": 21, "BuildingTypeDescription": "Fire Station"}
+  feat: {"n": 3, "BuildingTypeDescription": "Firing Range"}
+  feat: {"n": 4, "BuildingTypeDescription": "Fitness Cent"}
+  feat: {"n": 2, "BuildingTypeDescription": "Fraternal Bu"}
+  feat: {"n": 7, "BuildingTypeDescription": "Government B"}
+  feat: {"n": 12, "BuildingTypeDescription": "Group Care H"}
+  feat: {"n": 2, "BuildingTypeDescription": "Health Club"}
+  feat: {"n": 3, "BuildingTypeDescription": "Home For the"}
+  feat: {"n": 1, "BuildingTypeDescription": "Horse Arena"}
+  feat: {"n": 3, "BuildingTypeDescription": "Hospital"}
+  feat: {"n": 45, "BuildingTypeDescription": "Hotel"}
+  feat: {"n": 1, "BuildingTypeDescription": "Indoor Tenni"}
+  feat: {"n": 7, "BuildingTypeDescription": "Indust Heavy"}
+  feat: {"n": 90, "BuildingTypeDescription": "Indust Lght"}
+  feat: {"n": 72, "BuildingTypeDescription": "Industrial F"}
+  feat: {"n": 3, "BuildingTypeDescription": "Kennel"}
+  feat: {"n": 5, "BuildingTypeDescription": "Laundromat"}
+  feat: {"n": 2, "BuildingTypeDescription": "Laundry/Dry"}
+  feat: {"n": 4, "BuildingTypeDescription": "Library"}
+  feat: {"n": 2, "BuildingTypeDescription": "Light Commer"}
+  feat: {"n": 5, "BuildingTypeDescription": "Light Indust"}
+  feat: {"n": 2, "BuildingTypeDescription": "Mall Anchor"}
+  feat: {"n": 14, "BuildingTypeDescription": "Market"}
+  feat: {"n": 1, "BuildingTypeDescription": "Material Sto"}
+  feat: {"n": 103, "BuildingTypeDescription": "Medical Offi"}
+  feat: {"n": 71, "BuildingTypeDescription": "Mega Warehou"}
+  feat: {"n": 20, "BuildingTypeDescription": "Mini Lube Ga"}
+  feat: {"n": 49, "BuildingTypeDescription": "Mini Warehou"}
+  feat: {"n": 51, "BuildingTypeDescription": "Mini-Mart Co"}
+  feat: {"n": 7, "BuildingTypeDescription": "Mixed Retail W/ Office"}
+  feat: {"n": 4, "BuildingTypeDescription": "Modular Offi"}
+  feat: {"n": 8, "BuildingTypeDescription": "Mortuary"}
+  feat: {"n": 24, "BuildingTypeDescription": "Motel"}
+  feat: {"n": 12, "BuildingTypeDescription": "Multiple - E"}
+  feat: {"n": 1, "BuildingTypeDescription": "Multiple - S"}
+  feat: {"n": 7, "BuildingTypeDescription": "Municipal Se"}
+  feat: {"n": 194, "BuildingTypeDescription": "Neighborhood"}
+  feat: {"n": 350, "BuildingTypeDescription": "Office Build"}
+  feat: {"n": 13, "BuildingTypeDescription": "Office-Apart"}
+  feat: {"n": 2, "BuildingTypeDescription": "Parking Leve"}
+  feat: {"n": 16, "BuildingTypeDescription": "Pavilions"}
+  feat: {"n": 9, "BuildingTypeDescription": "Post Office"}
+  feat: {"n": 4, "BuildingTypeDescription": "Regional Sho"}
+  feat: {"n": 109, "BuildingTypeDescription": "Restaurant"}
+  feat: {"n": 419, "BuildingTypeDescription": "Retail Store"}
+  feat: {"n": 2, "BuildingTypeDescription": "School - Cla"}
+  feat: {"n": 77, "BuildingTypeDescription": "School - Ele"}
+  feat: {"n": 2, "BuildingTypeDescription": "School - Gym"}
+  feat: {"n": 3, "BuildingTypeDescription": "Self Service"}
+  feat: {"n": 216, "BuildingTypeDescription": "Service Gara"}
+  feat: {"n": 3, "BuildingTypeDescription": "Service Stat"}
+  feat: {"n": 2, "BuildingTypeDescription": "Shed Office"}
+  feat: {"n": 2, "BuildingTypeDescription": "Showroom"}
+  feat: {"n": 99986, "BuildingTypeDescription": "Single Family"}
+  feat: {"n": 185, "BuildingTypeDescription": "Single Family Ex"}
+  feat: {"n": 2, "BuildingTypeDescription": "Skating Rink"}
+  feat: {"n": 3, "BuildingTypeDescription": "Stable"}
+  feat: {"n": 2, "BuildingTypeDescription": "Storage - Bu"}
+  feat: {"n": 1, "BuildingTypeDescription": "Storage - Ma"}
+  feat: {"n": 12, "BuildingTypeDescription": "Storage Gara"}
+  feat: {"n": 444, "BuildingTypeDescription": "Storage Ware"}
+  feat: {"n": 35, "BuildingTypeDescription": "SuperMarket"}
+  feat: {"n": 3, "BuildingTypeDescription": "Surgical Cen"}
+  feat: {"n": 3, "BuildingTypeDescription": "Theatre - Mo"}
+  feat: {"n": 341, "BuildingTypeDescription": "Townhome"}
+  feat: {"n": 2710, "BuildingTypeDescription": "Townhse - 0 LotLine"}
+  feat: {"n": 4, "BuildingTypeDescription": "Transit Ware"}
+  feat: {"n": 109, "BuildingTypeDescription": "Triplex"}
+  feat: {"n": 4, "BuildingTypeDescription": "Truck Stop R"}
+  feat: {"n": 58, "BuildingTypeDescription": "Used Auto De"}
+  feat: {"n": 8, "BuildingTypeDescription": "Veterinary H"}
+  feat: {"n": 12, "BuildingTypeDescription": "Veterinary O"}
+  feat: {"n": 18, "BuildingTypeDescription": "Warehouse Di"}
+  feat: {"n": 7, "BuildingTypeDescription": "Warehouse Sh"}
 
 ===== https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1/query?where=1%3D1&groupByFieldsForStatistics=NALCode&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&f=json
- status 200 application/json; charset=utf-8 774
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriMeters"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"NALCode","type":"esriFieldTypeString","alias":"NALCode","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":954,"NALCode":null}},{"attributes":{"n":5687,"NALCode":" "}},{"attributes":{"n":37144,"NALCode":"I"}},{"attributes":{"n":79910,"NALCode":"V"}}]}\r\n'
+ status 200 application/json; charset=utf-8 None
+  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriMeters"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"NALCode","type":"esriFieldTypeString","alias":"NALCode","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":954,"NALCode":null}},{"attributes":{"n":5687,"NALCode":" "}},{"attributes":{"n":37144,"NALCode":"I"}},{"attributes":{"n":79910,"NALCode":"V"}}]}'
   parcel-like services: []
   layers: []
+  feat: {"n": 954, "NALCode": null}
+  feat: {"n": 5687, "NALCode": " "}
+  feat: {"n": 37144, "NALCode": "I"}
+  feat: {"n": 79910, "NALCode": "V"}
 
 ===== https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1/query?where=SalePrice%3E0&outFields=ParcelID,SalePrice,SaleDate,NALCode,TotalValue&resultRecordCount=4&returnGeometry=false&f=json
  status 200 application/json; charset=utf-8 1445
   first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"ParcelID","type":"esriFieldTypeString","alias":"ParcelID","sqlType":"sqlTypeOther","length":100,"domain":null,"defaultValue":null},{"name":"SalePrice","type":"esriFieldTypeDouble","alias":"SalePrice","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SaleDate","type":"esriFieldTypeDate","alias":"SaleDate","sqlType":"sqlTypeOther","length":8,"domain":null,"defaultValue":null},{"name":"NALCode","type":"esriFieldTypeString","alias":"NALCode","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null},{"name":"TotalValue","type":"esriFieldTypeDouble","alias":"TotalValue","sqlType":"sqlTypeOther","domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"ParcelID":"101G-F-044.12-000","SalePrice":442900,"SaleDate":1790917200000,"NALCode":"V","TotalValue":385800}},{"attributes":{"ParcelID":"101G-F-044.13-000","SalePrice":163000,"SaleDate":1172556000000,"NALCode":"V","TotalValue":371900}},{"attributes":{"ParcelID":"071L-F-003.00-000","SalePrice":245000,"SaleDate":1553144400000,"NALCode":"V","TotalValue":379700}},{"attributes":{"ParcelID":"101F-E-010.00-000","SalePrice":128000,"SaleDate":1395982800000,"NALCode":"V","TotalValue":314600}}]}'
   parcel-like services: []
   layers: []
+  feat: {"ParcelID": "101G-F-044.12-000", "SalePrice": 442900, "SaleDate": 1790917200000, "NALCode": "V", "TotalValue": 385800}
+  feat: {"ParcelID": "101G-F-044.13-000", "SalePrice": 163000, "SaleDate": 1172556000000, "NALCode": "V", "TotalValue": 371900}
+  feat: {"ParcelID": "071L-F-003.00-000", "SalePrice": 245000, "SaleDate": 1553144400000, "NALCode": "V", "TotalValue": 379700}
+  feat: {"ParcelID": "101F-E-010.00-000", "SalePrice": 128000, "SaleDate": 1395982800000, "NALCode": "V", "TotalValue": 314600}
