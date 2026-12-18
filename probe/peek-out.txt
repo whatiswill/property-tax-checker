@@ -1,72 +1,23 @@
 
-===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=land_use_code_mdp_field_lu_desclu_sdat_field_50,count(*)%20as%20n&$group=land_use_code_mdp_field_lu_desclu_sdat_field_50&$order=n%20DESC&$limit=25
- status 200 text/csv; charset=UTF-8 None
-  columns: land_use_code_mdp_field_lu_desclu_sdat_field_50 | n
-  row: {"land_use_code_mdp_field_lu_desclu_sdat_field_50": "Residential (R)", "n": "1754819"}
-  row: {"land_use_code_mdp_field_lu_desclu_sdat_field_50": "Residential Condominium (U)", "n": "214610"}
-  row: {"land_use_code_mdp_field_lu_desclu_sdat_field_50": "Town House (TH)", "n": "159612"}
-  more rows: 12
+===== https://geodata.md.gov/imap/rest/services/PlanningCadastre/MD_ParcelPoints/MapServer/0
+ FAILED <HTTPError 503: 'Service Unavailable'>
 
-===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=assessment_cycle_year_sdat_field_399,count(*)%20as%20n&$group=assessment_cycle_year_sdat_field_399&$order=n%20DESC&$limit=25
+===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=count(*)%20as%20n&$where=mdp_latitude_mdp_field_digycord_converted_to_wgs84%20IS%20NOT%20NULL
  status 200 text/csv; charset=UTF-8 None
-  columns: assessment_cycle_year_sdat_field_399 | n
-  row: {"assessment_cycle_year_sdat_field_399": "2027", "n": "2435308"}
+  columns: n
+  row: {"n": "2395754"}
   row: {}
   row: {}
   more rows: 0
 
-===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87,count(*)%20as%20n&$group=sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87&$order=n%20DESC&$limit=25
- status 200 text/csv; charset=UTF-8 None
-  columns: sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87 | n
-  row: {"sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)", "n": "1198929"}
-  row: {"sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)", "n": "904719"}
-  row: {"sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, multiple parcel (3)", "n": "139505"}
-  more rows: 2
-
-===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=additional_c_a_m_a_data_dwelling_type_mdp_field_strubldg_sdat_field_265,count(*)%20as%20n&$group=additional_c_a_m_a_data_dwelling_type_mdp_field_strubldg_sdat_field_265&$order=n%20DESC&$limit=25
- status 200 text/csv; charset=UTF-8 None
-  columns: additional_c_a_m_a_data_dwelling_type_mdp_field_strubldg_sdat_field_265 | n
-  row: {"additional_c_a_m_a_data_dwelling_type_mdp_field_strubldg_sdat_field_265": "DWEL Standard Unit (0001)", "n": "1118663"}
-  row: {"additional_c_a_m_a_data_dwelling_type_mdp_field_strubldg_sdat_field_265": "", "n": "340424"}
-  row: {"additional_c_a_m_a_data_dwelling_type_mdp_field_strubldg_sdat_field_265": "DWEL Center Unit (0003)", "n": "282307"}
-  more rows: 22
-
-===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=c_a_m_a_system_data_dwelling_condition_code_sdat_field_233,count(*)%20as%20n&$group=c_a_m_a_system_data_dwelling_condition_code_sdat_field_233&$order=n%20DESC&$limit=25
- status 200 text/csv; charset=UTF-8 None
-  columns: c_a_m_a_system_data_dwelling_condition_code_sdat_field_233 | n
-  row: {"c_a_m_a_system_data_dwelling_condition_code_sdat_field_233": "Blank (0)", "n": "2368575"}
-  row: {"c_a_m_a_system_data_dwelling_condition_code_sdat_field_233": "Below Average (3)", "n": "53429"}
-  row: {"c_a_m_a_system_data_dwelling_condition_code_sdat_field_233": "Average (4)", "n": "5804"}
-  more rows: 5
-
-===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=c_a_m_a_system_data_land_unit_of_measure_mdp_field_luom_sdat_field_243,count(*)%20as%20n&$group=c_a_m_a_system_data_land_unit_of_measure_mdp_field_luom_sdat_field_243&$order=n%20DESC&$limit=25
- status 200 text/csv; charset=UTF-8 None
-  columns: c_a_m_a_system_data_land_unit_of_measure_mdp_field_luom_sdat_field_243 | n
-  row: {"c_a_m_a_system_data_land_unit_of_measure_mdp_field_luom_sdat_field_243": "S", "n": "1612688"}
-  row: {"c_a_m_a_system_data_land_unit_of_measure_mdp_field_luom_sdat_field_243": "A", "n": "471152"}
-  row: {"c_a_m_a_system_data_land_unit_of_measure_mdp_field_luom_sdat_field_243": "", "n": "351468"}
-  more rows: 0
-
-===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=tax_roll_values_tax_year_as_of_july_1_sdat_field_246,count(*)%20as%20n&$group=tax_roll_values_tax_year_as_of_july_1_sdat_field_246&$order=n%20DESC&$limit=25
- status 200 text/csv; charset=UTF-8 None
-  columns: tax_roll_values_tax_year_as_of_july_1_sdat_field_246 | n
-  row: {"tax_roll_values_tax_year_as_of_july_1_sdat_field_246": "0000", "n": "2435308"}
-  row: {}
-  row: {}
-  more rows: 0
-
-===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=c_a_m_a_system_data_dwelling_grade_code_and_description_mdp_field_strugrad_strudesc_sdat_field_230,count(*)%20as%20n&$group=c_a_m_a_system_data_dwelling_grade_code_and_description_mdp_field_strugrad_strudesc_sdat_field_230&$order=n%20DESC&$limit=15
- status 200 text/csv; charset=UTF-8 None
-  columns: c_a_m_a_system_data_dwelling_grade_code_and_description_mdp_field_strugrad_strudesc_sdat_field_230 | n
-  row: {"c_a_m_a_system_data_dwelling_grade_code_and_description_mdp_field_strugrad_strudesc_sdat_field_230": "Below Average (3)", "n": "735650"}
-  row: {"c_a_m_a_system_data_dwelling_grade_code_and_description_mdp_field_strugrad_strudesc_sdat_field_230": "Average (4)", "n": "714862"}
-  row: {"c_a_m_a_system_data_dwelling_grade_code_and_description_mdp_field_strugrad_strudesc_sdat_field_230": "", "n": "531828"}
-  more rows: 8
-
-===== https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=mdp_longitude_mdp_field_digxcord_converted_to_wgs84,mdp_latitude_mdp_field_digycord_converted_to_wgs84,premise_address_number_mdp_field_premsnum_sdat_field_20,premise_address_type_mdp_field_premstyp_sdat_field_24,c_a_m_a_system_data_structure_area_sq_ft_mdp_field_sqftstrc_sdat_field_241,current_cycle_data_land_value_mdp_field_names_nfmlndvl_curlndvl_and_sallndvl_sdat_field_164,current_cycle_data_improvements_value_mdp_field_names_nfmimpvl_curimpvl_and_salimpvl_sdat_field_165,sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89,sales_segment_1_consideration_mdp_field_considr1_sdat_field_90&$where=jurisdiction_code_mdp_field_jurscode='MONT'%20AND%20c_a_m_a_system_data_structure_area_sq_ft_mdp_field_sqftstrc_sdat_field_241>0&$limit=3
- status 200 text/csv; charset=UTF-8 None
-  columns: mdp_longitude_mdp_field_digxcord_converted_to_wgs84 | mdp_latitude_mdp_field_digycord_converted_to_wgs84 | premise_address_number_mdp_field_premsnum_sdat_field_20 | premise_address_type_mdp_field_premstyp_sdat_field_24 | c_a_m_a_system_data_structure_area_sq_ft_mdp_field_sqftstrc_sdat_field_241 | current_cycle_data_land_value_mdp_field_names_nfmlndvl_curlndvl_and_sallndvl_sdat_field_164 | current_cycle_data_improvements_value_mdp_field_names_nfmimpvl_curimpvl_and_salimpvl_sdat_field_165 | sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89 | sales_segment_1_consideration_mdp_field_considr1_sdat_field_90
-  row: {"mdp_longitude_mdp_field_digxcord_converted_to_wgs84": "", "mdp_latitude_mdp_field_digycord_converted_to_wgs84": "", "premise_address_number_mdp_field_premsnum_sdat_field_20": "07540", "premise_address_type_mdp_field_premstyp_sdat_field_24": "DR", "c_a_m_a_system_data_structure_area_sq_ft_mdp_field_sqftstrc_sdat_field_241": "6391", "current_cycle_data_land_value_mdp_field_names_nfmlndvl_curlndvl_and_sallndvl_sdat_field_164": "(hidden)", "current_cycle_data_improvements_value_mdp_field_names_nfmimpvl_curimpvl_and_salimpvl_sdat_field_165": "(hidden)", "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "0000.00.00", "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0"}
-  row: {"mdp_longitude_mdp_field_digxcord_converted_to_wgs84": "", "mdp_latitude_mdp_field_digycord_converted_to_wgs84": "", "premise_address_number_mdp_field_premsnum_sdat_field_20": "06001", "premise_address_type_mdp_field_premstyp_sdat_field_24": "RD", "c_a_m_a_system_data_structure_area_sq_ft_mdp_field_sqftstrc_sdat_field_241": "10928", "current_cycle_data_land_value_mdp_field_names_nfmlndvl_curlndvl_and_sallndvl_sdat_field_164": "(hidden)", "current_cycle_data_improvements_value_mdp_field_names_nfmimpvl_curimpvl_and_salimpvl_sdat_field_165": "(hidden)", "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "0000.00.00", "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0"}
-  row: {"mdp_longitude_mdp_field_digxcord_converted_to_wgs84": "", "mdp_latitude_mdp_field_digycord_converted_to_wgs84": "", "premise_address_number_mdp_field_premsnum_sdat_field_20": "17721", "premise_address_type_mdp_field_premstyp_sdat_field_24": "TER", "c_a_m_a_system_data_structure_area_sq_ft_mdp_field_sqftstrc_sdat_field_241": "3088", "current_cycle_data_land_value_mdp_field_names_nfmlndvl_curlndvl_and_sallndvl_sdat_field_164": "(hidden)", "current_cycle_data_improvements_value_mdp_field_names_nfmimpvl_curimpvl_and_salimpvl_sdat_field_165": "(hidden)", "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2025.05.09", "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0"}
-  more rows: 0
+===== https://www.arcgis.com/sharing/rest/search?q=Maryland%20parcel%20points%20SDAT&num=10&f=json
+  Maryland Property Data - Tax Maps Image Service | Image Service | https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/ImageServer | mdimapdatacatalog
+  Maryland Computer Assisted Mass Appraisal - CAMA Detailed Building Characteristics | Feature Service | https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ComputerAssistedMassAppraisal/MapServer/0 | mdimapdatacatalog
+  Maryland Property Data - Tax Maps | Feature Service | https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/1 | mdimapdatacatalog
+  Maryland Computer Assisted Mass Appraisal - CAMA Core | Feature Service | https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ComputerAssistedMassAppraisal/MapServer/1 | mdimapdatacatalog
+  Maryland Computer Assisted Mass Appraisal - CAMA Building Subarea | Feature Service | https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ComputerAssistedMassAppraisal/MapServer/3 | mdimapdatacatalog
+  Maryland Computer Assisted Mass Appraisal - CAMA Land | Feature Service | https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ComputerAssistedMassAppraisal/MapServer/2 | mdimapdatacatalog
+  MD Computer Assisted Mass Appraisal | Map Service | https://geodata.md.gov/imap/rest/services/PlanningCadastre/MD_ComputerAssistedMassAppraisal/MapServer | UMB_GIS
+  City of Annapolis Parcels | Feature Service | https://services.arcgis.com/7ww0md22RA7aTw3W/arcgis/rest/services/City_of_Annapolis_Parcels/FeatureServer | vswampler
+  OCG_ParcelsPoints | Feature Service | https://services1.arcgis.com/jjVcwHv9AQEq3DH3/arcgis/rest/services/OCG_ParcelsPoints/FeatureServer | TOCGIS
+  Nearest_Property_Points_to_Fence_1000 | Feature Service | https://services6.arcgis.com/ViYttNLX8a3q3DgR/arcgis/rest/services/Nearest_Property_Points_to_Fence_1000/FeatureServer | sarcher_sss1
