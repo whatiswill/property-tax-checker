@@ -1,3 +1,5 @@
-https://geodata.md.gov/imap/rest/services/PlanningCadastre/MD_ParcelPoints/MapServer/0
-https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=count(*)%20as%20n&$where=mdp_latitude_mdp_field_digycord_converted_to_wgs84%20IS%20NOT%20NULL
-https://www.arcgis.com/sharing/rest/search?q=Maryland%20parcel%20points%20SDAT&num=10&f=json
+https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ParcelPoints/MapServer/0
+https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ComputerAssistedMassAppraisal/MapServer/1
+https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=jurisdiction_code_mdp_field_jurscode,count(*)%20as%20n&$where=mdp_latitude_mdp_field_digycord_converted_to_wgs84%20IS%20NOT%20NULL%20AND%20mdp_latitude_mdp_field_digycord_converted_to_wgs84%20!=%20''&$group=jurisdiction_code_mdp_field_jurscode&$limit=30
+https://www.hamiltontn.gov/_downloadsAssessor/AssessorExportCSV.zip
+https://gis.lincoln.ne.gov/public/rest/services/Assessor/ParcelInformation/MapServer/1
