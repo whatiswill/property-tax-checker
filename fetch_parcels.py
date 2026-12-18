@@ -2076,6 +2076,8 @@ CLT_ZIPS = {
     "Ashtabula OH": ("https://auditor.ashtabulacounty.gov/dnn/cltdat2025.zip", "DWELDAT"),
     "Clark OH": ("https://drive.usercontent.google.com/download?id=18fz3fRM2clT3bgKQPGUaaiFTkv7qR1mF&export=download&confirm=t", "DWELL"),
     "Athens OH": ("https://share.pivotpoint.us/OH/Athens/CAMA/AA407.zip", "DWELL"),
+    # Butler: the "Complete Data Export" on the Auditor's reports page: a public share whose zip holds the same export.
+    "Butler OH": ("https://files.bcohio.gov/s/7TRnwzdGbTnrHie/download", "DWELL"),
 }
 
 
@@ -2111,9 +2113,19 @@ def fetch_clt_oh(name: str):
         county = name[:-3]
         url, dwelling_file = CLT_ZIPS[name]
         z = open_zip(url)
+        if not any(n.upper().endswith("PARDAT.DAT") for n in z.namelist()):  # the export sits in a zip inside the zip
+            import tempfile
+            import zipfile
+            inner = next(n for n in z.namelist() if n.lower().endswith(".zip"))
+            tmp = tempfile.TemporaryFile()
+            with z.open(inner) as f:
+                while chunk := f.read(1 << 20):
+                    tmp.write(chunk)
+            tmp.seek(0)
+            z = zipfile.ZipFile(tmp)
 
         def table(member, kind):
-            real = next(n for n in z.namelist() if n.upper() == member + ".DAT")
+            real = next(n for n in z.namelist() if n.upper().rsplit("/", 1)[-1] == member + ".DAT")
             with z.open(real) as f:
                 yield from clt_table(io.TextIOWrapper(f, encoding="latin-1", newline=""), kind)
 
