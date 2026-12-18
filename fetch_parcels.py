@@ -6663,6 +6663,48 @@ def fetch_detroit_mi(out: Path) -> int:
 STANDALONE["Wayne MI"] = fetch_detroit_mi
 
 
+# ---- Oakland County MI: the county's open parcel layer (EnterpriseOpenParcelDataMapService/MapServer/1, "Tax Parcel
+# Plus"): assessed value (Michigan assesses at half of market value, so it is doubled), living area, class (401
+# residential, 407 condominium), site address, city and ZIP. No year built there: it comes from SEMCOG's regional
+# building file (Buildings_2024, one-unit homes), matched on the parcel number with its spaces and dashes taken out
+# and the same ZIP. No land value and no sales. Owner and mailing fields (NAME1, NAME2, POSTALADDRESS) never requested.
+OAKLAND_MI = "https://gisservices.oakgov.com/arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1"
+SEMCOG_BUILDINGS = "https://gis.semcog.org/server/rest/services/Hosted/Buildings_2024/FeatureServer/2"
+
+
+def fetch_oakland_mi(out: Path) -> int:
+    from collections import defaultdict
+    built = defaultdict(set)
+    for r in table_rows(SEMCOG_BUILDINGS, ["apn", "zipcode", "year_built"], oid="objectid",
+                        where="housing_units = 1 AND res_sqft > 300 AND year_built > 1700"):
+        key = re.sub(r"\D", "", str(r.get("apn") or ""))
+        if len(key) == 10:
+            built[(key, str(r.get("zipcode") or "")[:5])].add(int(r["year_built"]))
+    print(f"  SEMCOG one-unit buildings with a 10-digit parcel number: {len(built)}")
+    rows, seen = [], set()
+    for r in table_rows(OAKLAND_MI, ["KEYPIN", "SITEADDRESS", "SITECITY", "SITEZIP5", "ASSESSEDVALUE", "LIVING_AREA_SQFT",
+                                     "CLASSCODE"], where="CLASSCODE IN ('401', '407') AND LIVING_AREA_SQFT > 0 AND "
+                                                         "ASSESSEDVALUE > 0", geom=True):
+        pin, zipcode = str(r.get("KEYPIN") or "").strip(), str(r.get("SITEZIP5") or "").strip()[:5]
+        m = re.match(r"(\d+)\s+(\S.*?)(?:\s+(?:UNIT|APT|#)\s*(\S+))?$", " ".join(str(r.get("SITEADDRESS") or "").upper().split()))
+        if not pin or pin in seen or not m or not int(m.group(1)) or not r.get("_pt"):
+            continue
+        seen.add(pin)
+        kind = "condo" if str(r.get("CLASSCODE")).strip() == "407" else "single family"
+        years = built.get((re.sub(r"\D", "", pin), zipcode), set())
+        row = co_row("Oakland", pin, m.group(1), m.group(2), m.group(3) or "",
+                     " ".join(str(r.get("SITECITY") or "").split()).title(), zipcode, kind,
+                     2 * dollars(r.get("ASSESSEDVALUE")), dollars(r.get("LIVING_AREA_SQFT")),
+                     years.pop() if len(years) == 1 else None, None, r["_pt"], 2026)
+        if row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    print(f"  Oakland MI: {len(rows)} homes, {sum(1 for r in rows if r['YEAR_BUILT'])} with a year built")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Oakland")))
+
+
+STANDALONE["Oakland MI"] = fetch_oakland_mi
+
+
 # Durham County (replaces the database CSV, whose sizes did not come through): the Tax Administration's "Real Property
 # in Durham NC" layer (services2.arcgis.com/G5vR3cOjh6g2Ed8E Parcels_NEW): total value with its land part, heated
 # area, acres, site address, last sale. Year built from the state's NC OneMap parcel layer by PIN. Owner and mailing

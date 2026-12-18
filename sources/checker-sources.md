@@ -49,6 +49,7 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Duplin NC | gis.duplinnc.gov TaxMapping/Parcels/0 | No licence text on the layer |
 | Johnson IA (Iowa City) | gis.johnsoncountyiowa.gov CityAssessor/PublicIowaCityMap (17 houses; 4-6 sales) | Copyright blank on the service; buyer/seller columns never requested |
 | Oswego NY | services3.arcgis.com/0dC3T96jvK0z64NH parcelsActive_view/0 | No licence text on the layer |
+| Oakland MI | gisservices.oakgov.com EnterpriseOpenParcelDataMapService/1 + gis.semcog.org Buildings_2024/2 (year built) | No licence on the layers; the county's open data listing says use means agreeing to its terms of use (not found); used under Will's Dec 18 rule |
 
 ## Dead or parked
 
