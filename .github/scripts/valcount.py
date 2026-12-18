@@ -92,9 +92,55 @@ def walk(name, data, only):
             print(f" {name}: FAILED {e!r}"[:300])
 
 
+def fetch(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=3600) as r:
+        return r.read()
+
+
 for line in open(sys.argv[1]):
     line = line.strip()
     if not line or line.startswith("#"):
+        continue
+    mode, _, rest = line.partition(" ")
+    if mode in ("LIST", "ZIP", "SQL"):
+        print("=====", line[:200])
+        try:
+            if mode == "LIST":  # links on a page (folder listings)
+                page = fetch(rest).decode("latin-1")
+                links = [urllib.parse.urljoin(rest, h) for h in re.findall(r'href="([^"]+)"', page, re.I)]
+                for h in links[-40:]:
+                    print(" ", urllib.parse.unquote(h))
+                folders = sorted(u for u in links if "Appraisal" in urllib.parse.unquote(u))
+                if folders:  # Franklin: the newest appraisal folder, and the members of its tab-delimited zip
+                    inner = [urllib.parse.urljoin(folders[-1], h) for h in
+                             re.findall(r'href="([^"]+)"', fetch(folders[-1]).decode("latin-1"), re.I)]
+                    print(" newest folder:", [urllib.parse.unquote(u) for u in inner[-15:]])
+                    tab = [u for u in inner if u.lower().endswith("tab-delimited.zip")]
+                    if tab:
+                        for i in zipfile.ZipFile(io.BytesIO(fetch(tab[0]))).infolist()[:80]:
+                            print("   ", i.filename, i.file_size)
+            elif mode == "ZIP":  # member names and sizes
+                z = zipfile.ZipFile(io.BytesIO(fetch(rest)))
+                for i in z.infolist()[:80]:
+                    print(" ", i.filename, i.file_size)
+            else:  # SQL <zip url> <query>: a zipped SQLite database
+                url, _, query = rest.partition(" ")
+                with tempfile.TemporaryDirectory() as d:
+                    zp = d + "/x.zip"
+                    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=3600) as r, open(zp, "wb") as f:
+                        while chunk := r.read(1 << 20):
+                            f.write(chunk)
+                    z = zipfile.ZipFile(zp)
+                    path = z.extract(next(n for n in z.namelist() if n.lower().endswith(".db")), d)
+                    con = sqlite3.connect(path)
+                    for q in query.split(";"):
+                        if q.strip():
+                            print(" ", q.strip()[:120])
+                            for row in con.execute(q).fetchmany(40):
+                                print("   ", row)
+        except Exception as e:
+            print(" FAILED", repr(e)[:300])
+        sys.stdout.flush()
         continue
     url, _, only = line.partition(" ")
     print("=====", url, only)

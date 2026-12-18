@@ -1,3 +1,3 @@
-https://apps.franklincountyauditor.com/GIS_Shapefiles/CurrentExtracts/ \d{8}_Parcel_Polygons\.zip
-https://auditor.eriecounty.oh.gov/api/Document/PublicRecordsRequest.zip Parcel Dwelling\.xml
-https://loraincountyauditor.gov/api/Document/Public%20RecordsSqlite.zip
+LIST https://apps.franklincountyauditor.com/Outside_User_Files/2026/
+SQL https://loraincountyauditor.gov/api/Document/Public%20RecordsSqlite.zip select Condition, count(*) from Parcel_Dwelling group by 1 order by 2 desc;select Grade, count(*) from Parcel_Dwelling group by 1 order by 2 desc limit 15
+https://www.carrollcountyauditor.us/api/Document/PublicRecords.zip Parcel Dwelling\.xml
