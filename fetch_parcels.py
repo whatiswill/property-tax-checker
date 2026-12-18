@@ -6132,7 +6132,7 @@ STANDALONE.update({f"{c} NC": fetch_costing_nc(c) for c in COSTING_NC})
 # not match base-year values). County data notes bar redistributing the data in its original format; nothing is
 # republished as is (logged in sources/checker-sources.md). Owner and mailing columns are never requested.
 BERKS_CAMA = "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_Assessment_CAMA_Residential_File/FeatureServer/15"
-BERKS_PARCELS = "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_Public/FeatureServer/0"
+BERKS_PARCELS = "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels/FeatureServer/0"  # the _Public view stopped answering queries Dec 18
 
 
 def fetch_berks_pa(out: Path) -> int:
@@ -6145,7 +6145,7 @@ def fetch_berks_pa(out: Path) -> int:
             many.add(k)
         cards[k] = r
     rows, seen, lucs = [], set(), Counter()
-    for r in table_rows(BERKS_PARCELS, ["PROPID", "FULLSITEADDRESS", "SITEADDRESS_CSZ", "MUNICIPALNAME"], geom=True):
+    for r in table_rows(BERKS_PARCELS, ["PROPID", "FULLSITEADDRESS", "MUNICIPALNAME"], geom=True):
         k = str(r.get("PROPID") or "").strip()
         c = cards.get(k)
         if not c or k in many or k in seen or not r.get("_pt"):
@@ -6157,14 +6157,15 @@ def fetch_berks_pa(out: Path) -> int:
         if not luc.startswith("1") or dollars(c.get("LIVUNITS")) != 1 or not m or value <= 0 or size < 300:
             continue
         seen.add(k)
-        z = re.search(r"(\d{5})\s*$", str(r.get("SITEADDRESS_CSZ") or ""))
         city = " ".join(str(r.get("MUNICIPALNAME") or "").split()).title()
         land = dollars(c.get("LAND_VALUE"))
-        row = co_row("Berks", k, m.group(1), m.group(2), "", city, z.group(1) if z else "", "single family", value, size,
+        row = co_row("Berks", k, m.group(1), m.group(2), "", city, "", "single family", value, size,
                      dollars(c.get("YRBLT")), None, r["_pt"], 1994,
                      land if 0 < land < value else 0, float(c.get("ACRES") or 0))
         row["COND_SCALE"] = cond_num(c.get("PHYCOND"))
         rows.append(row)
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
     print("  Berks LUC groups:", lucs.most_common(12))
     print(f"  Berks PA: {len(rows)} homes")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Berks")))
