@@ -5772,6 +5772,129 @@ def fetch_berks_pa(out: Path) -> int:
 STANDALONE["Berks PA"] = fetch_berks_pa
 
 
+# City of Buffalo, New York (Erie County): the city's 2026 final assessment roll on data.buffalony.gov (Socrata
+# 4t8s-9yih, "Public Domain U.S. Government"): total and land value (full market value since the 2025 citywide
+# reassessment), living area, year built, condition and grade, last deed date and price, latitude/longitude. One-family
+# dwellings (class 210). Owner and mailing columns are never requested.
+BUFFALO_NY = "https://data.buffalony.gov/resource/4t8s-9yih.csv"
+
+
+def fetch_buffalo_ny(out: Path) -> int:
+    rows, seen = [], set()
+    for r in csv_query_rows(BUFFALO_NY, "sbl,house_number,street,zip_code_5_digit,land_value,total_value,total_living_area,"
+                                        "year_built,acres,overall_condition_description,construction_grade,sale_price,"
+                                        "deed_date,deed_type_code,latitude,longitude,roll",
+                            "property_class_code = '210' AND total_living_area > 0", "sbl"):
+        pin, num = str(r.get("sbl") or "").strip(), str(r.get("house_number") or "").strip()
+        value, size = dollars(r.get("total_value")), dollars(r.get("total_living_area"))
+        try:
+            pt = (round(float(r["longitude"]), 6), round(float(r["latitude"]), 6))
+        except (KeyError, TypeError, ValueError):
+            pt = None
+        if not pin or pin in seen or not num.isdigit() or not pt or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        d, p = any_date(r.get("deed_date")), dollars(r.get("sale_price"))
+        sale = (d, p) if d and "2000" <= d < "9999" and p >= 10000 and str(r.get("deed_type_code") or "") == "W" else None
+        land = dollars(r.get("land_value"))
+        row = co_row("Erie", pin, num, " ".join(str(r.get("street") or "").upper().split()), "", "Buffalo",
+                     str(r.get("zip_code_5_digit") or ""), "single family", value, size, dollars(r.get("year_built")),
+                     sale, pt, 2026, land if 0 < land < value else 0, float(r.get("acres") or 0))
+        row["COND_SCALE"], row["GRADE_SCALE"] = cond_num(r.get("overall_condition_description")), grade_num(r.get("construction_grade"))
+        rows.append(row)
+    print(f"  Buffalo NY: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Erie NY"] = fetch_buffalo_ny
+
+
+# Peoria County, Illinois: the county's Cadastral parcel layer (DP/Cadastral/FeatureServer/1) with assessment data:
+# total and land assessed value (Illinois assesses at one third of market value, so values are multiplied by 3),
+# living area, year built, effective year, condition (CDU), grade, acres, last sale (net selling price). Single-family
+# and condo classes. Owner and mailing columns are never requested.
+PEORIA_IL = "https://gis.peoriacounty.gov/arcgis/rest/services/DP/Cadastral/FeatureServer/1"
+
+
+def fetch_peoria_il(out: Path) -> int:
+    from collections import Counter
+    rows, seen, kinds = [], set(), Counter()
+    for r in table_rows(PEORIA_IL, ["PIN", "prop_street", "CITY", "PZIP", "PropClass", "year_built", "eff_year_built",
+                                    "total_living_area", "gradeDesc", "cdu", "land_lot_value", "total_assessed_value",
+                                    "Acres", "NET_SELLING_PRICE", "SALES_DATE"],
+                        where="total_living_area > 300 AND total_assessed_value > 0", page=5000, geom=True):
+        cls = str(r.get("PropClass") or "").strip().upper()
+        kinds[cls] += 1
+        kind = {"SINGLE-FAM": "single family", "CONDO": "condo"}.get(cls)
+        pin = str(r.get("PIN") or "").strip()
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("prop_street") or "").upper().split()))
+        if not kind or not pin or pin in seen or not m or not r.get("_pt"):
+            continue
+        seen.add(pin)
+        value, land = 3 * dollars(r.get("total_assessed_value")), 3 * dollars(r.get("land_lot_value"))
+        d, p = epoch_date(r.get("SALES_DATE")), dollars(r.get("NET_SELLING_PRICE"))
+        row = co_row("Peoria", pin, m.group(1), m.group(2), "", " ".join(str(r.get("CITY") or "").split()).title(),
+                     str(r.get("PZIP") or ""), kind, value, dollars(r.get("total_living_area")), dollars(r.get("year_built")),
+                     (d, p) if d and p >= 10000 else None, r["_pt"], 2026, land if 0 < land < value else 0,
+                     float(r.get("Acres") or 0) if kind == "single family" else 0)
+        row["COND_SCALE"], row["GRADE_SCALE"] = cond_num(r.get("cdu")), grade_num(r.get("gradeDesc"))
+        row["EFF_YEAR"] = eff_year(r.get("year_built"), r.get("eff_year_built"))
+        rows.append(row)
+    print("  Peoria classes:", kinds.most_common(6))
+    print(f"  Peoria IL: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Peoria")))
+
+
+STANDALONE["Peoria IL"] = fetch_peoria_il
+
+
+# Linn County, Iowa (Marion, Hiawatha and the county outside Cedar Rapids, which has its own assessor): the County
+# Assessor's residential building layer (AssessorCAMABuildingResidential: total and land value, living area, year built,
+# grade, condition, occupancy, assessment year) and its comparable-sale layer (normal sales, price and date; no names).
+# One dwelling per parcel. Owner columns are never requested.
+LINN_IA = "https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/AssessorCAMABuildingResidential/FeatureServer/0"
+LINN_IA_SALES = "https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/AssessorCAMAComparableSale/FeatureServer/0"
+LINN_KINDS = {"SINGLE-FAMILY / OWNER OCCUPIED": "single family", "SINGLE-FAMILY / RENTAL UNIT": "single family",
+              "CONDOMINIUM": "condo", "ZERO LOT LINE": "townhouse"}
+
+
+def fetch_linn_ia(out: Path) -> int:
+    from collections import Counter
+    sales = {}
+    try:
+        for r in table_rows(LINN_IA_SALES, ["GPN", "SaleDate", "SalePrice", "SaleNUTC"]):
+            k, d, p = str(r.get("GPN") or "").strip(), epoch_date(r.get("SaleDate")), dollars(r.get("SalePrice"))
+            if str(r.get("SaleNUTC") or "").strip().upper() == "NORMAL" and d and p >= 10000 and d > sales.get(k, ("",))[0]:
+                sales[k] = (d, p)
+    except Exception as e:  # noqa: BLE001
+        print("  Linn sales unavailable:", e)
+    rows, seen, years = [], set(), Counter()
+    for r in table_rows(LINN_IA, ["GPN", "BuildingIndex", "ParcelDwellingCount", "SiteStreetNumber", "SiteAddress",
+                                  "SiteCity", "SiteZip", "Class", "Occupancy", "AssessmentYear", "ValueLand", "ValueTotal",
+                                  "YearBuilt", "LivingArea", "Grade", "Condition"],
+                        where="LivingArea > 0 AND ValueTotal > 0", geom=True):
+        kind, pin = LINN_KINDS.get(str(r.get("Occupancy") or "").strip().upper()), str(r.get("GPN") or "").strip()
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("SiteAddress") or "").upper().split()))
+        if not kind or not pin or pin in seen or not m or not r.get("_pt") or dollars(r.get("ParcelDwellingCount")) > 1 \
+                or str(r.get("Class") or "").upper() != "RESIDENTIAL" or dollars(r.get("LivingArea")) < 300:
+            continue
+        seen.add(pin)
+        value, land = dollars(r.get("ValueTotal")), dollars(r.get("ValueLand"))
+        vy = dollars(r.get("AssessmentYear")) or 2026
+        years[vy] += 1
+        row = co_row("Linn", pin, m.group(1), m.group(2), "", " ".join(str(r.get("SiteCity") or "").split()).title(),
+                     str(r.get("SiteZip") or ""), kind, value, dollars(r.get("LivingArea")), dollars(r.get("YearBuilt")),
+                     sales.get(pin), r["_pt"], vy, land if 0 < land < value else 0)
+        row["COND_SCALE"] = cond_num(r.get("Condition"))
+        rows.append(row)
+    print("  Linn value years:", dict(years), "sales:", len(sales))
+    print(f"  Linn IA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Linn")))
+
+
+STANDALONE["Linn IA"] = fetch_linn_ia
+
+
 # Jackson County, Missouri (Kansas City, Independence, Lee's Summit): the county's parcel layer joined to its Tyler
 # appraisal data (Parcel_Information layer 1): market value (2025 reassessment, tax year 2026), living area, year built,
 # acres, condition (CDU) and grade, address. Single-family residences and condos (LUC 1110, 1112). Sales from the

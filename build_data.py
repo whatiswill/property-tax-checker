@@ -449,14 +449,14 @@ def write_boxes(out: Path, index: dict) -> int:
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
 COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017,
                    "allegheny-pa": 0.025, "montgomery-pa": 0.05, "berks-pa": 0.04}  # Allegheny: county + municipal + school millage on 2012 base-year values
-STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO", "pa": "PA", "az": "AZ", "ut": "UT", "or": "OR", "nv": "NV", "wi": "WI", "mi": "MI", "md": "MD", "ne": "NE", "ny": "NY", "dc": "DC", "tn": "TN", "mo": "MO", "ok": "OK", "sc": "SC", "ga": "GA"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO", "pa": "PA", "az": "AZ", "ut": "UT", "or": "OR", "nv": "NV", "wi": "WI", "mi": "MI", "md": "MD", "ne": "NE", "ny": "NY", "dc": "DC", "tn": "TN", "mo": "MO", "ok": "OK", "sc": "SC", "ga": "GA", "ia": "IA"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 # States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
 # the state's fiscal 2026 average single-family bill ($8,113) over the average value ($742,986).
 # Connecticut: town mill rates run from about 15 to 45 on a 70% assessment; 2% of market value is the middle.
 # Rough stand-ins until local rates are added: Cook County's typical home pays about 2.1% of its market value a year;
 # Texas about 1.8%; Florida homesteads about 0.9%.
 LOCAL_RATES = tax_rates.load()
-STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089, "WA": 0.009, "CO": 0.0055, "PA": 0.014, "AZ": 0.006, "UT": 0.0055, "OR": 0.01, "NV": 0.01, "WI": 0.018, "MI": 0.02, "MD": 0.011, "NE": 0.017, "NY": 0.008, "DC": 0.0085, "TN": 0.0078, "MO": 0.0135, "OK": 0.011, "SC": 0.006, "GA": 0.009}  # AZ: billed on the capped limited value; about 0.6% of full cash value
+STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089, "WA": 0.009, "CO": 0.0055, "PA": 0.014, "AZ": 0.006, "UT": 0.0055, "OR": 0.01, "NV": 0.01, "WI": 0.018, "MI": 0.02, "MD": 0.011, "NE": 0.017, "NY": 0.008, "DC": 0.0085, "TN": 0.0078, "MO": 0.0135, "OK": 0.011, "SC": 0.006, "GA": 0.009, "IA": 0.015}  # AZ: billed on the capped limited value; about 0.6% of full cash value
 
 
 def county_name(stem: str) -> tuple[str, str]:
@@ -551,7 +551,11 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "DC":
         return "DC Office of Tax and Revenue, via DC GIS"
     if state == "NY":
+        if name == "Erie":
+            return "City of Buffalo Department of Assessment and Taxation"
         return "New York City Department of Finance, with City Planning's PLUTO file"
+    if state == "IA":
+        return f"{name} County Assessor"
     if state == "MD":
         return "Maryland State Department of Assessments and Taxation"
     if state == "NE":
