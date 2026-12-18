@@ -5221,6 +5221,241 @@ def fetch_dc(out: Path) -> int:
 STANDALONE["Washington City DC"] = fetch_dc
 
 
+# Nebraska, counties beyond Lancaster: the state's statewide parcel layer (giscat.ne.gov StatewideParcelsExternal,
+# compiled from each County Assessor's records): assessed value (Nebraska assesses homes at actual value) with its land
+# part, improvement square feet, year built, acres, situs address, last sale. Only the counties that send living area.
+# Property type '01' (single family). Owner columns are not in the layer.
+NE_STATE = "https://giscat.ne.gov/enterprise/rest/services/StatewideParcelsExternal/MapServer/0"
+NE_COUNTIES = {"Douglas": "055", "Sarpy": "153", "Dodge": "053", "Lincoln": "111", "Madison": "119", "Adams": "001",
+               "Saunders": "155", "Otoe": "131", "Seward": "159", "York": "185", "Holt": "089", "Burt": "021",
+               "Nemaha": "127", "Thayer": "169", "Harlan": "083", "Johnson": "097", "Chase": "029", "Frontier": "063",
+               "Garfield": "071"}
+
+
+def fetch_ne_state(county: str):
+    def fetch(out: Path) -> int:
+        from collections import Counter
+        rows, seen, use = [], set(), Counter()
+        for r in table_rows(NE_STATE, ["Parcel_ID", "Ph_Rd_Num", "Ph_Pre_Dir", "Ph_Rd_Name", "Ph_Rd_Type", "Ph_Suf_Dir",
+                                       "Ph_City", "Ph_Zip5", "Total_Assessed_Value", "Land_Value", "ImpSF", "BuildingYear",
+                                       "GIS_Acres", "Sales_Date", "Sales_Value", "Sale_Useability", "CondImp", "QualImp"],
+                            where=f"County_ID = '{NE_COUNTIES[county]}' AND Property_Parcel_Type = '01' AND ImpSF > 100 "
+                                  "AND Total_Assessed_Value > 0", page=2000, geom=True):
+            pin, num = str(r.get("Parcel_ID") or "").strip(), str(r.get("Ph_Rd_Num") or "").strip()
+            street = " ".join(" ".join(str(r.get(k) or "") for k in ("Ph_Pre_Dir", "Ph_Rd_Name", "Ph_Rd_Type", "Ph_Suf_Dir")).upper().split())
+            value, size = dollars(r.get("Total_Assessed_Value")), dollars(r.get("ImpSF"))
+            if not pin or pin in seen or not num.isdigit() or not street or not r.get("_pt") or size < 300:
+                continue
+            seen.add(pin)
+            use[str(r.get("Sale_Useability") or "")] += 1
+            d = epoch_date(r.get("Sales_Date"))
+            sale = (d, dollars(r.get("Sales_Value"))) if d and d <= date.today().isoformat() else None
+            land = dollars(r.get("Land_Value"))
+            row = co_row(county, pin, num, street, "", " ".join(str(r.get("Ph_City") or "").split()).title(),
+                         str(r.get("Ph_Zip5") or ""), "single family", value, size, dollars(r.get("BuildingYear")), sale,
+                         r["_pt"], 2025, land if 0 < land < value else 0, round(float(r.get("GIS_Acres") or 0), 4))
+            row["COND_SCALE"] = cond_num(r.get("CondImp"))
+            rows.append(row)
+        print(f"  {county} NE: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale; sale use codes",
+              use.most_common(6))
+        return write_rows(out, split_big_cities(tidy_cities(rows, county)))
+    return fetch
+
+
+STANDALONE.update({f"{c} NE": fetch_ne_state(c) for c in NE_COUNTIES})
+
+
+# Nashville and Davidson County, Tennessee: Metro's parcel layer (Parcels_view: appraised value with land and
+# improvement parts, acres, property address, last sale price and date, latitude and longitude) joined on parcel id to
+# the building layer (Parcels_with_Building_Characteristics_view: finished area, year built). Single-family, zero lot
+# line and condo parcels with one building card. Owner and mailing columns are never requested.
+DAVIDSON_TN = "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_view/FeatureServer/0"
+DAVIDSON_TN_BLDG = "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_with_Building_Characteristics_view/FeatureServer/0"
+DAVIDSON_KINDS = {"SINGLE FAMILY": "single family", "ZERO LOT LINE": "single family", "RESIDENTIAL CONDO": "condo",
+                  "HIGH RISE CONDO": "condo"}
+
+
+def fetch_davidson_tn(out: Path) -> int:
+    from collections import Counter
+    cards, many = {}, set()
+    for r in table_rows(DAVIDSON_TN_BLDG, ["ParcelID", "AssessorCardNumber", "FinishedArea", "YearBuilt"], oid="objectid"):
+        k = str(r.get("ParcelID") or "")
+        if k in cards:
+            many.add(k)
+        cards[k] = r
+    rows, seen, kinds = [], set(), Counter()
+    for r in table_rows(DAVIDSON_TN, ["ParID", "PropHouse", "PropStreet", "PropSuite", "PropCity", "PropZip", "Acres",
+                                      "LUDesc", "LandAppr", "TotlAppr", "SalePrice", "OwnDate", "Lat", "Lon"]):
+        kinds[str(r.get("LUDesc") or "")] += 1
+        kind, k = DAVIDSON_KINDS.get(str(r.get("LUDesc") or "").strip().upper()), str(r.get("ParID") or "")
+        c, num = cards.get(k), str(r.get("PropHouse") or "").strip()
+        if not kind or not c or k in many or k in seen or not num.isdigit() or not r.get("Lat"):
+            continue
+        value, size = dollars(r.get("TotlAppr")), dollars(c.get("FinishedArea"))
+        if value <= 0 or size < 300:
+            continue
+        seen.add(k)
+        d = epoch_date(r.get("OwnDate"))
+        sale = (d, dollars(r.get("SalePrice"))) if d and dollars(r.get("SalePrice")) >= 10000 else None
+        land = dollars(r.get("LandAppr"))
+        rows.append(co_row("Davidson", k, num, " ".join(str(r.get("PropStreet") or "").upper().split()),
+                           str(r.get("PropSuite") or "").strip(), " ".join(str(r.get("PropCity") or "").split()).title(),
+                           str(r.get("PropZip") or ""), kind, value, size, dollars(c.get("YearBuilt")), sale,
+                           (round(float(r["Lon"]), 6), round(float(r["Lat"]), 6)), 2026, land if 0 < land < value else 0,
+                           float(r.get("Acres") or 0) if kind == "single family" else 0))
+    print("  Davidson uses:", kinds.most_common(8))
+    print(f"  Davidson TN: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Davidson")))
+
+
+STANDALONE["Davidson TN"] = fetch_davidson_tn
+
+
+# Jackson County, Missouri (Kansas City, Independence, Lee's Summit): the county's parcel layer joined to its Tyler
+# appraisal data (Parcel_Information layer 1): market value (2025 reassessment, tax year 2026), living area, year built,
+# acres, condition (CDU) and grade, address. Single-family residences and condos (LUC 1110, 1112). Sales from the
+# county's sales verification table (price, date; buyer and seller columns never requested). Owner columns are never
+# requested.
+JACKSON_MO = "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/Parcel_Information/FeatureServer/1"
+JACKSON_MO_SALES = "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/SalesVerification/FeatureServer/0"
+JACKSON_CITIES = ["KANSAS CITY", "INDEPENDENCE", "LEES SUMMIT", "LEE'S SUMMIT", "BLUE SPRINGS", "RAYTOWN", "GRANDVIEW",
+                  "GRAIN VALLEY", "OAK GROVE", "SUGAR CREEK", "BUCKNER", "GREENWOOD", "LAKE LOTAWANA", "LONE JACK",
+                  "LAKE TAPAWINGO", "RIVER BEND", "SIBLEY", "LEVASY", "BLUE SUMMIT", "LAKE WINNEBAGO", "UNINCORPORATED"]
+
+
+def fetch_jackson_mo(out: Path) -> int:
+    from collections import Counter
+    sales = {}
+    try:
+        for r in table_rows(JACKSON_MO_SALES, ["parcel_id", "sale_date", "sale_price"]):
+            d, p = any_date(r.get("sale_date")) or epoch_date(r.get("sale_date")), dollars(r.get("sale_price"))
+            k = str(r.get("parcel_id") or "").strip()
+            if d and p >= 10000 and d > sales.get(k, ("",))[0]:
+                sales[k] = (d, p)
+    except Exception as e:  # noqa: BLE001
+        print("  Jackson sales unavailable:", e)
+    rows, seen, places = [], set(), Counter()
+    cities = sorted(JACKSON_CITIES, key=len, reverse=True)
+    for r in table_rows(JACKSON_MO, ["PARID", "PARCEL_ADDRESS", "LUC", "ACRES_1", "SFLA", "CDU", "GRADE", "YRBLT",
+                                     "EFFYR", "YRREMOD", "MKTVAL", "TAXYR"], where="LUC IN ('1110', '1112')", geom=True):
+        pin = str(r.get("PARID") or "").strip()
+        text = " ".join(str(r.get("PARCEL_ADDRESS") or "").upper().split())
+        m = re.match(r"(\d+)\s+(.+?),\s*MO\s*(\d{5})?", text)
+        value, size = dollars(r.get("MKTVAL")), dollars(r.get("SFLA"))
+        if not pin or pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300:
+            continue
+        rest, city = m.group(2), ""
+        for c in cities:
+            if rest.endswith(" " + c):
+                rest, city = rest[: -len(c) - 1].strip(), c
+                break
+        if not city:
+            continue
+        seen.add(pin)
+        city = "" if city == "UNINCORPORATED" else "Lee's Summit" if city in ("LEES SUMMIT", "LEE'S SUMMIT") else city.title()
+        places[city] += 1
+        kind = "condo" if r.get("LUC") == "1112" else "single family"
+        unit = ""
+        u = re.match(r"(.+?)\s+(\d+[A-Z]?|[A-Z])$", rest) if kind == "condo" else None
+        if u:
+            rest, unit = u.group(1), u.group(2)
+        row = co_row("Jackson", pin, m.group(1), rest, unit, city, m.group(3) or "", kind, value, size,
+                     dollars(r.get("YRBLT")), sales.get(pin), r["_pt"], 2025, 0,
+                     float(r.get("ACRES_1") or 0) if kind == "single family" else 0)
+        row["COND_SCALE"], row["GRADE_SCALE"] = cond_num(r.get("CDU")), grade_num(r.get("GRADE"))
+        row["EFF_YEAR"] = eff_year(r.get("YRBLT"), r.get("EFFYR"), r.get("YRREMOD"))
+        rows.append(row)
+    print("  Jackson places:", places.most_common(10))
+    print(f"  Jackson MO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Jackson")))
+
+
+STANDALONE["Jackson MO"] = fetch_jackson_mo
+
+
+# Montgomery County, Pennsylvania: the county's December 2025 parcel file on PASDA (the state's spatial data
+# clearinghouse, MontgomeryCounty MapServer 14): assessed value on the county's 1996 base year, finished living area,
+# year built, land area, municipality, site address, estimated county, municipal and school taxes. Residential class,
+# one living unit. Sale prices are left out: set beside 1996 base-year values they would always look higher. Owner and
+# mailing columns are never requested.
+MONTGOMERY_PA = "https://services.pasda.psu.edu/server/rest/services/pasda/MontgomeryCounty/MapServer/14"
+
+
+def fetch_montgomery_pa(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(MONTGOMERY_PA, ["PARCEL", "LOC_NO", "LOC_DIR", "LOC_STR", "LOC_SUF", "LOC_UNITNO", "LOC_ZIP1_Z",
+                                        "Muni_Name", "TOTAL_APPR", "SFLA", "YEAR_BUILT", "YR_REM", "LAND_ACRES",
+                                        "LIV_UNITS", "LAND_USE", "EST_CO_TAX", "EST_MUNI_T", "EST_SCH_TA"],
+                        where="CLASS = 'R' AND SFLA > 0 AND TOTAL_APPR > 0", geom=True):
+        pin, num = str(r.get("PARCEL") or "").strip(), dollars(r.get("LOC_NO"))
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("LOC_DIR", "LOC_STR", "LOC_SUF")).upper().split())
+        value, size = dollars(r.get("TOTAL_APPR")), dollars(r.get("SFLA"))
+        if not pin or pin in seen or not num or not street or not r.get("_pt") or size < 300 \
+                or str(r.get("LIV_UNITS") or "1").strip() not in ("1", ""):
+            continue
+        seen.add(pin)
+        unit = str(r.get("LOC_UNITNO") or "").strip()
+        kind = "condo" if unit or str(r.get("LAND_USE") or "").startswith("13") else "single family"
+        row = co_row("Montgomery", pin, str(num), street, unit, " ".join(str(r.get("Muni_Name") or "").split()).title(),
+                     str(r.get("LOC_ZIP1_Z") or ""), kind, value, size, dollars(r.get("YEAR_BUILT")), None, r["_pt"],
+                     1996, 0, float(r.get("LAND_ACRES") or 0) if kind == "single family" else 0)
+        row["TOTAL_TAX"] = sum(dollars(r.get(k)) for k in ("EST_CO_TAX", "EST_MUNI_T", "EST_SCH_TA"))
+        row["EFF_YEAR"] = eff_year(r.get("YEAR_BUILT"), r.get("YR_REM"))
+        rows.append(row)
+    print(f"  Montgomery PA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Montgomery")))
+
+
+STANDALONE["Montgomery PA"] = fetch_montgomery_pa
+
+
+# Clark County, Washington (Vancouver): the county's public tax lot layer (gis.clark.wa.gov ClarkView_Public
+# TaxlotsPublic, refreshed weekly): market value for tax year 2027 (valued 2026) with land and building parts, building
+# square feet, year built and effective year, condition, acres, situs address, last sale. Owner names are removed by
+# the county. Residential and condo parcels with one building.
+CLARK_WA = "https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/TaxlotsPublic/MapServer/0"
+
+
+def fetch_clark_wa(out: Path) -> int:
+    from collections import Counter
+    rows, seen, classes = [], set(), Counter()
+    for r in table_rows(CLARK_WA, ["Prop_id", "BLDGSQFT", "UNITS", "MktTotVal", "MktLandVal", "BldgYrBlt", "BldgEffYrBlt",
+                                   "BldgCond", "BldgCount", "AssrAc", "SitusHsNum", "SitusStDir", "SitusStName",
+                                   "SitusStType", "SitusUnit", "SitusCity", "SitusZip1", "SaleDate", "SaleAmount",
+                                   "PropertyUseClass", "Pt2Desc", "AvYear"],
+                        where="BLDGSQFT > 0 AND MktTotVal > 0", geom=True):
+        cls, use = str(r.get("PropertyUseClass") or ""), str(r.get("Pt2Desc") or "").upper()
+        classes[(cls, use[:30])] += 1
+        if "RESID" not in cls.upper() and "CONDO" not in cls.upper():
+            continue
+        if re.search(r"MOBILE|MANUF|DUPLEX|TRIPLEX|FOURPLEX|MULTI|APART|VACANT", use) or dollars(r.get("BldgCount")) > 1:
+            continue
+        pin, num = str(r.get("Prop_id") or ""), dollars(r.get("SitusHsNum"))
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("SitusStDir", "SitusStName", "SitusStType")).upper().split())
+        value, size = dollars(r.get("MktTotVal")), dollars(r.get("BLDGSQFT"))
+        if pin in seen or not num or not street or not r.get("_pt") or size < 300:
+            continue
+        seen.add(pin)
+        kind = "condo" if "CONDO" in cls.upper() or "CONDO" in use else "single family"
+        d = epoch_date(r.get("SaleDate"))
+        sale = (d, dollars(r.get("SaleAmount"))) if d and dollars(r.get("SaleAmount")) >= 10000 else None
+        land = dollars(r.get("MktLandVal"))
+        city = " ".join(str(r.get("SitusCity") or "").split()).title()
+        row = co_row("Clark", pin, str(num), street, str(r.get("SitusUnit") or "").strip(), city or "Clark County",
+                     str(r.get("SitusZip1") or ""), kind, value, size, dollars(r.get("BldgYrBlt")), sale, r["_pt"],
+                     dollars(r.get("AvYear")) or 2026, land if 0 < land < value else 0,
+                     float(r.get("AssrAc") or 0) if kind == "single family" else 0)
+        row["COND_SCALE"] = cond_num(str(r.get("BldgCond") or "").split(" - ")[0])
+        row["EFF_YEAR"] = eff_year(r.get("BldgYrBlt"), r.get("BldgEffYrBlt"))
+        rows.append(row)
+    print("  Clark classes:", classes.most_common(15))
+    print(f"  Clark WA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Clark")))
+
+
+STANDALONE["Clark WA"] = fetch_clark_wa
+
+
 # Utah: the state's parcel layers with county assessor data (UGRC "LIR" parcels, services1.arcgis.com/99lidPhWCzftIe9K,
 # one per county): total and land market value, building square feet, year built and effective year, acres, site
 # address and city. One house per parcel only. No sales (Utah does not disclose sale prices) and no ZIP (placed in
