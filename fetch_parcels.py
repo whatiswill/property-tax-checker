@@ -2243,6 +2243,44 @@ def fetch_lake_oh(out: Path) -> int:
 STANDALONE["Lake OH"] = fetch_lake_oh
 
 
+# ---- Pickaway County posts the same tables as one Access database on its open-data site ("PickawayOH_CAMA_File",
+# offered "as is"). Four tables are read and only the columns below; the owner table is never opened.
+PICKAWAY_DB = "https://www.arcgis.com/sharing/rest/content/items/9fd541a138fa4fcf83ddb6217ba7edfa/data"
+
+
+def fetch_pickaway_oh(out: Path) -> int:
+    import tempfile
+    z = open_zip(PICKAWAY_DB)
+    with tempfile.TemporaryDirectory() as tmp:
+        db = Path(z.extract(next(n for n in z.namelist() if n.lower().endswith(".mdb")), tmp))
+
+        def table(name, want):
+            return [{w: str(r.get(w) or "").strip() for w in want} for r in mdb_rows(db, name)]
+        dwellings = newest_year(d for d in table("DwellDAT", CLT_WANT["DWELL"]) if d["PARID"])
+        values = [v for v in table("AprvalDAT", CLT_WANT["APRVAL"]) if v["TAXYR"].isdigit()]
+        sales = table("SALESDAT", CLT_WANT["SALES"])
+        parcels = newest_year(table("PARDATDAT", CLT_WANT["PARDAT"]))
+    points = ohio_points("Pickaway")
+    sizes = sorted(dollars(d["SFLA"]) for d in dwellings)
+    print(f"  Pickaway: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings (middle size "
+          f"{sizes[len(sizes) // 2] if sizes else 0}, sample {dwellings[:2]}), {len(values)} values {values[:2]}, "
+          f"{len(sales)} sales {sales[1000:1002]}, {len(parcels)} parcels "
+          f"{[{k: v for k, v in p.items() if k != 'ADRSTR'} for p in parcels[2000:2002]]}")
+    year = max((int(p["TAXYR"]) for p in parcels), default=0)
+    find = None
+    if sum(1 for p in parcels if p.get("CITYNAME")) < len(parcels) / 2:  # the file leaves the city blank: use the map
+        find = place_finder(census_areas(list(points.values())))
+
+    def rows():
+        for row in richland_rows(parcels, dwellings, values, sales, points, "Pickaway", find):
+            row["VALUE_YEAR"] = year or None
+            yield row
+    return write_rows(out, rows())
+
+
+STANDALONE["Pickaway OH"] = fetch_pickaway_oh
+
+
 # ---- Montgomery County (Dayton) posts the same tables each month as one zip of comma-separated files with no
 # heading row; the column order is the one in the "Cama Data Layout" PDF beside it, checked against the rows
 # themselves. Only the numbered columns below are kept; the owner table and the owner columns of the sales table
