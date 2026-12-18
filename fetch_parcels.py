@@ -5480,6 +5480,28 @@ def fetch_cleveland_ok(out: Path) -> int:
 STANDALONE["Cleveland OK"] = fetch_cleveland_ok
 
 
+STREET_TYPES = {"DR", "RD", "ST", "LN", "CT", "AVE", "AV", "WAY", "CIR", "PL", "TRL", "TRCE", "HWY", "BLVD", "PKWY", "LOOP",
+                "RUN", "PATH", "TER", "XING", "PT", "CV", "SQ", "PIKE", "ROW", "WALK", "BND", "CRK", "GLN", "HL", "HOLW",
+                "LNDG", "PASS", "RDG", "TPKE", "VW", "VIS", "CRES", "EXT", "GRN", "MDW", "MDWS", "OVAL", "PLZ", "ALY",
+                "CRST", "CTR", "FRST", "KNL", "LK", "PARK", "SPUR", "STA", "TRAK", "VLY", "WAYE", "ESTS", "HTS", "CSWY"}
+
+
+def split_street_city(text: str):
+    """'718 NORTON DR GASTONIA, NC 28052' -> ('718', 'NORTON DR', 'GASTONIA', '28052'): the city is the words after the
+    last street type (and a highway number), else the last word. None when there is no house number."""
+    m = re.match(r"(\d+)\s+(.+?),\s*[A-Z]{2}\s*(\d{5})?", text)
+    if not m:
+        return None
+    words = m.group(2).split()
+    cut = max((i for i, w in enumerate(words[:-1]) if w in STREET_TYPES), default=-1)
+    if cut >= 0 and cut + 1 < len(words) - 1 and words[cut] == "HWY" and words[cut + 1].isdigit():
+        cut += 1
+    if cut < 0:
+        cut = len(words) - 2
+    street, city = " ".join(words[:cut + 1]), " ".join(words[cut + 1:])
+    return (m.group(1), street, city, m.group(3) or "") if street and city else None
+
+
 def offset_rows(url: str, fields: list[str], where: str, order: str, page: int = 5000, geom: bool = False):
     """Every row of an ArcGIS layer paged by offset in a stable order (for layers whose object ids repeat)."""
     shape = {"returnGeometry": "true", "outSR": 4326, "geometryPrecision": 5, "maxAllowableOffset": 0.001} if geom \
@@ -5636,56 +5658,70 @@ def fetch_forsyth_ga(out: Path) -> int:
 STANDALONE["Forsyth GA"] = fetch_forsyth_ga
 
 
-# Union County, North Carolina (Monroe, Indian Trail, Waxhaw, Weddington): the county's Property_Tax_Live map
-# services, joined on parcel_number: structures (Residential_Costing_Layer 1: living area, year built, effective year,
+# Union County (Monroe, Indian Trail, Waxhaw) and Gaston County (Gastonia, Belmont), North Carolina: the counties'
+# assessment map services (same vendor, same columns), joined on parcel_number: structures (Residential_Costing_Layer 1: living area, year built, effective year,
 # quality, condition, style), appraisal values (Assessed_Value 2, category AV: market total and land) and address with
 # parcel outline (Residential_Costing_Layer 0). Rows repeat in these services, so they are de-duplicated; parcels with
 # more than one living structure and manufactured homes are left out. No sales. No owner columns in these layers.
 UNION_NC = "https://atlas.unioncountync.gov/server/rest/services/Property_Tax_Live/"
+GASTON_NC = "https://gis.gastoncountync.gov/publicgis/rest/services/DevNet/"
+# (structures layer, values layer, address layer, roll year). Gaston's 2027 roll holds two appraisal rows per parcel
+# (one may be an unfinished reappraisal), so Gaston uses its 2026 roll, which has one.
+COSTING_NC = {
+    "Union": (UNION_NC + "Residential_Costing_Layer/MapServer/1", UNION_NC + "Assessed_Value/MapServer/2",
+              UNION_NC + "Residential_Costing_Layer/MapServer/0", 2027),
+    "Gaston": (GASTON_NC + "v_gis_map_explorer_res_cost/MapServer/9", GASTON_NC + "v_gis_assessment_values/MapServer/2",
+               GASTON_NC + "v_gis_parcel_search/MapServer/0", 2026),
+}
 
 
-def fetch_union_nc(out: Path) -> int:
-    from collections import Counter, defaultdict
-    year = 2027
-    structs = defaultdict(dict)
-    for r in offset_rows(UNION_NC + "Residential_Costing_Layer/MapServer/1",
-                         ["parcel_number", "structure_id", "structure_style", "gross_living_area", "year_built",
-                          "effective_year_built", "quality_description", "condition_description"],
-                         f"Tax_year = {year} AND gross_living_area > 0", "parcel_number,structure_id"):
-        structs[str(r.get("parcel_number") or "").strip()][r.get("structure_id")] = r
-    values = {}
-    for r in offset_rows(UNION_NC + "Assessed_Value/MapServer/2", ["parcel_number", "market_total", "market_land"],
-                         f"parcel_year = {year} AND assess_category = 'AV'", "parcel_number"):
-        values[str(r.get("parcel_number") or "").strip()] = r
-    rows, seen, styles = [], set(), Counter()
-    for r in offset_rows(UNION_NC + "Residential_Costing_Layer/MapServer/0", ["parcel_number", "Address", "use_code_group"],
-                         f"parcel_year = {year}", "parcel_number", geom=True):
-        pin = str(r.get("parcel_number") or "").strip()
-        s, v = structs.get(pin, {}), values.get(pin)
-        if pin in seen or len(s) != 1 or not v or not r.get("_pt"):
-            continue
-        b = next(iter(s.values()))
-        style = " ".join(str(b.get("structure_style") or "").upper().split())
-        styles[style] += 1
-        if any(w in style for w in ("MANUFACTURED", "MOBILE", "DUPLEX", "MULTI")):
-            continue
-        kind = "condo" if "CONDO" in style else "townhouse" if "TOWN" in style else "single family"
-        m = re.match(r"(\d+)\s+(.+?)\s+([A-Z][A-Z .'-]*?),\s*NC\s*(\d{5})?", " ".join(str(r.get("Address") or "").upper().split()))
-        value, size = dollars(v.get("market_total")), dollars(b.get("gross_living_area"))
-        if not m or value <= 0 or size < 300:
-            continue
-        seen.add(pin)
-        land = dollars(v.get("market_land"))
-        row = co_row("Union", pin, m.group(1), m.group(2), "", m.group(3).title(), m.group(4) or "", kind, value, size,
-                     dollars(b.get("year_built")), None, r["_pt"], 2026, land if 0 < land < value else 0)
-        row["COND_SCALE"], row["EFF_YEAR"] = cond_num(b.get("condition_description")), eff_year(b.get("year_built"), b.get("effective_year_built"))
-        rows.append(row)
-    print("  Union NC styles:", styles.most_common(12))
-    print(f"  Union NC: {len(rows)} homes")
-    return write_rows(out, split_big_cities(tidy_cities(rows, "Union")))
+def fetch_costing_nc(county: str):
+    s_url, v_url, a_url, year = COSTING_NC[county]
+
+    def run(out: Path) -> int:
+        from collections import Counter, defaultdict
+        structs = defaultdict(dict)
+        for r in offset_rows(s_url, ["parcel_number", "structure_id", "structure_style", "gross_living_area", "year_built",
+                                     "effective_year_built", "quality_description", "condition_description"],
+                             f"Tax_year = {year} AND gross_living_area > 0", "parcel_number,structure_id"):
+            structs[str(r.get("parcel_number") or "").strip()][r.get("structure_id")] = r
+        values, twice = {}, set()
+        for r in offset_rows(v_url, ["parcel_number", "market_total", "market_land"],
+                             f"parcel_year = {year} AND assess_category = 'AV'", "parcel_number"):
+            k = str(r.get("parcel_number") or "").strip()
+            if k in values and dollars(values[k].get("market_total")) != dollars(r.get("market_total")):
+                twice.add(k)
+            values[k] = r
+        rows, seen, styles = [], set(), Counter()
+        for r in offset_rows(a_url, ["parcel_number", "Address"], f"parcel_year = {year}", "parcel_number", geom=True):
+            pin = str(r.get("parcel_number") or "").strip()
+            st, v = structs.get(pin, {}), values.get(pin)
+            if pin in seen or pin in twice or len(st) != 1 or not v or not r.get("_pt"):
+                continue
+            b = next(iter(st.values()))
+            style = " ".join(str(b.get("structure_style") or "").upper().split())
+            styles[style] += 1
+            if any(w in style for w in ("MANUFACTURED", "MOBILE", "DUPLEX", "MULTI")):
+                continue
+            kind = "condo" if "CONDO" in style else "townhouse" if "TOWN" in style else "single family"
+            m = split_street_city(" ".join(str(r.get("Address") or "").upper().split()))
+            value, size = dollars(v.get("market_total")), dollars(b.get("gross_living_area"))
+            if not m or value <= 0 or size < 300:
+                continue
+            seen.add(pin)
+            land = dollars(v.get("market_land"))
+            row = co_row(county, pin, m[0], m[1], "", m[2].title(), m[3], kind, value, size,
+                         dollars(b.get("year_built")), None, r["_pt"], min(year, 2026), land if 0 < land < value else 0)
+            row["COND_SCALE"] = cond_num(b.get("condition_description"))
+            row["EFF_YEAR"] = eff_year(b.get("year_built"), b.get("effective_year_built"))
+            rows.append(row)
+        print(f"  {county} NC styles:", styles.most_common(12), "parcels with two appraisal rows:", len(twice))
+        print(f"  {county} NC: {len(rows)} homes")
+        return write_rows(out, split_big_cities(tidy_cities(rows, county)))
+    return run
 
 
-STANDALONE["Union NC"] = fetch_union_nc
+STANDALONE.update({f"{c} NC": fetch_costing_nc(c) for c in COSTING_NC})
 
 
 # Berks County, Pennsylvania (Reading, Wyomissing, Sinking Spring): the Assessment Department's residential CAMA
