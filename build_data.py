@@ -443,15 +443,16 @@ def write_boxes(out: Path, index: dict) -> int:
 # "about $X a year" line is not far off. Fairfield: 35% x the median Class 1 effective rate on the Treasurer's
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
-COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017}
-STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017,
+                   "allegheny-pa": 0.025}  # Allegheny: county + municipal + school millage on 2012 base-year values
+STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO", "pa": "PA", "az": "AZ"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 # States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
 # the state's fiscal 2026 average single-family bill ($8,113) over the average value ($742,986).
 # Connecticut: town mill rates run from about 15 to 45 on a 70% assessment; 2% of market value is the middle.
 # Rough stand-ins until local rates are added: Cook County's typical home pays about 2.1% of its market value a year;
 # Texas about 1.8%; Florida homesteads about 0.9%.
 LOCAL_RATES = tax_rates.load()
-STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089, "WA": 0.009, "CO": 0.0055}
+STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089, "WA": 0.009, "CO": 0.0055, "PA": 0.014, "AZ": 0.006}  # AZ: billed on the capped limited value; about 0.6% of full cash value
 
 
 def county_name(stem: str) -> tuple[str, str]:
@@ -504,6 +505,8 @@ CARRIED_INTO = {slug: 2026 for slug in (
     "lorain-oh", "erie-oh", "muskingum-oh", "ottawa-oh", "brown-oh", "fayette-oh", "williams-oh",  # reappraised 2024
     "clark-oh", "logan-oh", "carroll-oh", "fairfield-oh", "medina-oh", "holmes-oh",
     "lucas-oh")}  # Lucas: reappraised 2024; the state's January 2026 schedule change put its next update after 2026  # reappraised or updated 2025
+# Counties still billing on an old base-year value: slug -> the tax year the values are used for.
+BASE_YEAR = {"allegheny-pa": 2027}
 # Who published the values, as a homeowner would name them.
 SOURCES = {"summit-oh": "Summit County Fiscal Office", "ramsey": "Ramsey County", "goodhue": "Goodhue County", "becker": "Becker County", "waseca": "Waseca County"}
 
@@ -531,6 +534,10 @@ def source_name(stem: str, name: str, state: str) -> str:
         if name == "Broomfield":
             return "City and County of Broomfield Assessor"
         return "City and County of Denver Assessor's Office" if name == "Denver" else f"{name} County Assessor"
+    if state == "AZ":
+        return f"{name} County Assessor's Office"
+    if state == "PA":
+        return "Philadelphia Office of Property Assessment" if name == "Philadelphia" else f"{name} County Office of Property Assessments"
     if state == "VA":
         if name.endswith(" City") and name not in ("James City", "Charles City"):
             return f"City of {name[:-5]} Real Estate Assessments"
@@ -634,7 +641,9 @@ def build(raw: Path, out: Path) -> dict:
         if years.get("value_year"):
             # A year's value sets the next year's taxes in most states; Texas and Florida bill the same year's value
             # in the autumn (due by January 31 and March 31 of the next year).
-            years["pay_year"] = years["value_year"] + (0 if state in ("TX", "FL", "NC", "VA") else 1)
+            years["pay_year"] = years["value_year"] + (0 if state in ("TX", "FL", "NC", "VA", "AZ") else 1)
+            if path.stem in BASE_YEAR:  # still billed on an old base-year value
+                years["pay_year"], years["base_year"] = BASE_YEAR[path.stem], years["value_year"]
         if path.stem in CARRIED_INTO and years.get("value_year", 0) <= CARRIED_INTO[path.stem]:
             years["carried_into"] = CARRIED_INTO[path.stem]
         years["source"] = source_name(path.stem, name, state)

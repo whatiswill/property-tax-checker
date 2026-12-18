@@ -4948,6 +4948,160 @@ def fetch_broomfield_co(out: Path) -> int:
 STANDALONE["Broomfield CO"] = fetch_broomfield_co
 
 
+# Philadelphia: the Office of Property Assessment's public property file (opendata-downloads.s3.amazonaws.com, the
+# city's open data download): market value for tax year 2027 (set 2026), land and building pieces, livable area, lot
+# area, year built, quality grade, last sale. The file's point (shape, Pennsylvania South state plane feet) is the map
+# point. Owner and mailing columns are never read. No sale qualification code: sales between half and twice the value.
+PHILADELPHIA_PA = "https://opendata-downloads.s3.amazonaws.com/opa_properties_public.csv"
+
+
+def fetch_philadelphia_pa(out: Path) -> int:
+    from collections import Counter
+    from pyproj import Transformer
+    plane = Transformer.from_crs(2272, 4326, always_xy=True)
+    rows, seen, cats = [], set(), Counter()
+    for r in url_csv(PHILADELPHIA_PA, ["parcel_number", "category_code_description", "house_number", "location", "unit",
+                                       "zip_code", "market_value", "taxable_land", "exempt_land", "total_livable_area",
+                                       "total_area", "year_built", "sale_date", "sale_price", "quality_grade", "shape",
+                                       "assessment_date"]):
+        cats[r["category_code_description"]] += 1
+        if r["category_code_description"] != "SINGLE FAMILY":
+            continue
+        pin, value, size = r["parcel_number"], dollars(r["market_value"]), dollars(r["total_livable_area"])
+        m = re.match(r"(\d+)[A-Z]?(?:-\d+)?\s+(\S.*)$", " ".join(r["location"].upper().split()))
+        p = re.search(r"POINT\(([-\d.]+) ([-\d.]+)\)", r["shape"])
+        if pin in seen or not m or not p or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        lon, lat = plane.transform(float(p.group(1)), float(p.group(2)))
+        unit = r["unit"].strip().lstrip("0") or ""
+        kind = "condo" if unit else "single family"
+        sale = (r["sale_date"][:10], dollars(r["sale_price"])) if r["sale_date"][:4].isdigit() else None
+        row = co_row("Philadelphia", pin, m.group(1), m.group(2), unit, "Philadelphia", r["zip_code"], kind, value, size,
+                     dollars(r["year_built"]), sale, (round(lon, 6), round(lat, 6)), 2026,
+                     dollars(r["taxable_land"]) + dollars(r["exempt_land"]),
+                     dollars(r["total_area"]) / 43560 if kind == "single family" else 0)
+        row["GRADE_SCALE"] = grade_num(r["quality_grade"])
+        rows.append(row)
+    print("  Philadelphia categories:", cats.most_common(8))
+    print(f"  Philadelphia PA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Philadelphia PA"] = fetch_philadelphia_pa
+
+
+# Allegheny County (Pittsburgh): the Office of Property Assessments' file published by the Western Pennsylvania
+# Regional Data Center (data.wprdc.org property assessments): fair market value with its land part, finished living
+# area, lot area, year built, grade, condition. Allegheny still bills on its 2012 base-year values, so recent sale
+# prices are left out: set beside 2012 values they would always look higher. Map points from the WPRDC parcel
+# centroid file by parcel id. The change-notice (mailing) columns are never read.
+ALLEGHENY_PA = "https://data.wprdc.org/dataset/2b3df818-601e-4f06-b150-643557229491/resource/9a1c60bd-f9f7-4aba-aeb7-af8c3aaa44e5/download/assessments.csv"
+ALLEGHENY_PA_POINTS = "https://data.wprdc.org/dataset/2536e5e2-253b-4c58-969d-687828bb94c6/resource/3fab7152-3f11-4788-8372-4c33f86ea813/download/parcel_centroids_2025_march.csv"
+ALLEGHENY_PA_PARCELS = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer/0"
+ALLEGHENY_KINDS = {"SINGLE FAMILY": "single family", "TOWNHOUSE": "condo", "ROWHOUSE": "single family",
+                   "CONDOMINIUM": "condo"}
+
+
+def fetch_allegheny_pa(out: Path) -> int:
+    from collections import Counter
+    import csv
+    import io
+    import tempfile
+    tmp = tempfile.TemporaryFile()
+    with urllib.request.urlopen(urllib.request.Request(ALLEGHENY_PA_POINTS, headers=UA), timeout=1800) as r:
+        while chunk := r.read(1 << 20):
+            tmp.write(chunk)
+    tmp.seek(0)
+    rd = csv.DictReader(io.TextIOWrapper(tmp, encoding="utf-8-sig", errors="replace", newline=""))
+    cols = rd.fieldnames or []
+    print("  Allegheny centroid columns:", cols)
+    pick = lambda *names: next((c for c in cols if c.upper() in names), None)
+    kp, kx, ky = pick("PIN", "PARID", "MAPBLOCKLO"), pick("LONGITUDE", "X", "LON", "INTPTLON"), pick("LATITUDE", "Y", "LAT", "INTPTLAT")
+    pts = {}
+    for r in rd:
+        try:
+            pts[r[kp].strip()] = (round(float(r[kx]), 6), round(float(r[ky]), 6))
+        except (ValueError, TypeError, KeyError):
+            continue
+    print(f"  Allegheny points: {len(pts)} (keys {kp}, {kx}, {ky})")
+    if len(pts) < 400000:  # centroid file missing or renamed: the county's parcel map instead
+        for r in table_rows(ALLEGHENY_PA_PARCELS, ["PIN"], page=1000, geom=True):
+            if r.get("_pt") and r.get("PIN"):
+                pts.setdefault(str(r["PIN"]).strip(), r["_pt"])
+        print(f"  Allegheny points with the parcel map: {len(pts)}")
+    rows, seen, uses = [], set(), Counter()
+    for r in url_csv(ALLEGHENY_PA, ["PARID", "PROPERTYHOUSENUM", "PROPERTYADDRESS", "PROPERTYCITY", "PROPERTYUNIT",
+                                    "PROPERTYZIP", "CLASS", "USEDESC", "LOTAREA", "FAIRMARKETLAND", "FAIRMARKETTOTAL",
+                                    "YEARBLT", "GRADE", "CONDITIONDESC", "FINISHEDLIVINGAREA", "CARDNUMBER", "TAXYEAR"]):
+        if r["CLASS"] != "R":
+            continue
+        uses[r["USEDESC"]] += 1
+        kind = ALLEGHENY_KINDS.get(r["USEDESC"].strip().upper())
+        pin, value, size = r["PARID"], dollars(r["FAIRMARKETTOTAL"]), dollars(r["FINISHEDLIVINGAREA"])
+        num, street = r["PROPERTYHOUSENUM"].strip(), " ".join(r["PROPERTYADDRESS"].upper().split())
+        pt = pts.get(pin)
+        if not kind or pin in seen or r["CARDNUMBER"] not in ("", "1") or not pt or value <= 0 or size < 300 \
+                or not num.isdigit() or int(num) == 0 or not street:
+            continue
+        seen.add(pin)
+        unit = re.sub(r"^(UNIT|APT|STE|#)\s*", "", r["PROPERTYUNIT"].strip().upper())
+        row = co_row("Allegheny", pin, num, street, unit, " ".join(r["PROPERTYCITY"].split()).title(), r["PROPERTYZIP"],
+                     kind, value, size, dollars(r["YEARBLT"]), None, pt, 2012, dollars(r["FAIRMARKETLAND"]),
+                     dollars(r["LOTAREA"]) / 43560 if kind == "single family" else 0)
+        row["COND_SCALE"], row["GRADE_SCALE"] = cond_num(r["CONDITIONDESC"]), grade_num(r["GRADE"])
+        rows.append(row)
+    print("  Allegheny uses:", uses.most_common(12))
+    print(f"  Allegheny PA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Allegheny")))
+
+
+STANDALONE["Allegheny PA"] = fetch_allegheny_pa
+
+
+# Maricopa County (Phoenix): the Assessor's parcel layer (gis.mcassessor.maricopa.gov Parcels): full cash value for the
+# current tax year (TAX_YR_CUR, 2027 on the notices mailed February 2026), living space, year built, lot size, site
+# address, last sale, and the parcel's own longitude and latitude. Single-family use codes (01xx) only. Owner, mailing
+# and subdivision columns are never requested. No land value split. No sale qualification code: sales between half and
+# twice the value only.
+MARICOPA_AZ = "https://gis.mcassessor.maricopa.gov/arcgis/rest/services/Parcels/MapServer/0"
+
+
+def fetch_maricopa_az(out: Path) -> int:
+    from collections import Counter
+    rows, seen, years = [], set(), Counter()
+    for r in table_rows(MARICOPA_AZ, ["APN", "PHYSICAL_STREET_NUM", "PHYSICAL_STREET_DIR", "PHYSICAL_STREET_NAME",
+                                      "PHYSICAL_STREET_TYPE", "PHYSICAL_STREET_POSTDIR", "PHYSICAL_SUITE", "PHYSICAL_CITY",
+                                      "PHYSICAL_ZIP", "LONGITUDE", "LATITUDE", "SALE_DATE", "SALE_PRICE", "LAND_SIZE",
+                                      "CONST_YEAR", "LIVING_SPACE", "TAX_YR_CUR", "FCV_CUR", "PUC"],
+                        where="PUC LIKE '01%'", page=1000):
+        pin = str(r.get("APN") or "").strip()
+        value, size = dollars(str(r.get("FCV_CUR") or "").replace(",", "").strip()), dollars(r.get("LIVING_SPACE"))
+        num = str(r.get("PHYSICAL_STREET_NUM") or "").strip()
+        street = " ".join(" ".join(str(r.get(k) or "").strip() for k in ("PHYSICAL_STREET_DIR", "PHYSICAL_STREET_NAME",
+                          "PHYSICAL_STREET_TYPE", "PHYSICAL_STREET_POSTDIR")).upper().split())
+        try:
+            pt = (round(float(r["LONGITUDE"]), 6), round(float(r["LATITUDE"]), 6))
+        except (TypeError, ValueError, KeyError):
+            continue
+        if pin in seen or value <= 0 or size < 300 or not num.isdigit() or not street or not pt[0]:
+            continue
+        seen.add(pin)
+        ty = dollars(r.get("TAX_YR_CUR")) or 2027
+        years[ty] += 1
+        d = any_date(r.get("SALE_DATE"))
+        rows.append(co_row("Maricopa", pin, num, street, str(r.get("PHYSICAL_SUITE") or "").strip(),
+                           " ".join(str(r.get("PHYSICAL_CITY") or "").split()).title(), str(r.get("PHYSICAL_ZIP") or ""),
+                           "single family", value, size, dollars(r.get("CONST_YEAR")),
+                           (d, dollars(r.get("SALE_PRICE"))) if d else None, pt, ty, 0, dollars(r.get("LAND_SIZE")) / 43560))
+    print("  Maricopa tax years:", years.most_common(4))
+    print(f"  Maricopa AZ: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Maricopa")))
+
+
+STANDALONE["Maricopa AZ"] = fetch_maricopa_az
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
