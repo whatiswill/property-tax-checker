@@ -1,4 +1,2 @@
-https://data.wprdc.org/api/3/action/package_search?q=parcel%20centroids&rows=10
-https://www.arcgis.com/sharing/rest/search?q=Allegheny%20parcels&num=20&f=json
-https://www.arcgis.com/sharing/rest/search?q=owner:AlleghenyCounty%20parcel&num=20&f=json
-https://phl.carto.com/api/v2/sql?q=SELECT%20exterior_condition,interior_condition,quality_grade,count(*)%20FROM%20opa_properties_public%20WHERE%20category_code_description='SINGLE%20FAMILY'%20GROUP%20BY%201,2,3%20ORDER%20BY%204%20DESC%20LIMIT%2040
+https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer/0
+https://data.wprdc.org/api/3/action/package_search?q=parcel%20centroids&rows=1&fl=name,num_resources
