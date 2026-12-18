@@ -13,7 +13,10 @@
   "lat",
   "lon",
   "land",
-  "acres"
+  "acres",
+  "cond",
+  "grade",
+  "eff"
  ],
  "counties": [
   {
@@ -7468,7 +7471,7 @@
     {
      "name": "Maple Heights",
      "file": "maple-heights.json",
-     "homes": 9435
+     "homes": 9436
     },
     {
      "name": "Mayfield",
@@ -7611,7 +7614,7 @@
      "homes": 141
     }
    ],
-   "homes": 379631,
+   "homes": 379632,
    "with_size": 1.0,
    "with_sale": 0.652,
    "value_year": 2026,
@@ -11508,7 +11511,7 @@
     {
      "name": "Franklin Township",
      "file": "franklin-township.json",
-     "homes": 2716
+     "homes": 2713
     },
     {
      "name": "Gahanna",
@@ -11636,7 +11639,7 @@
      "homes": 5130
     }
    ],
-   "homes": 345764,
+   "homes": 345780,
    "with_size": 0.987,
    "with_sale": 0.722,
    "value_year": 2026,
@@ -19633,7 +19636,7 @@
     {
      "name": "Bokescreek Township",
      "file": "bokescreek-township.json",
-     "homes": 119
+     "homes": 118
     },
     {
      "name": "De Graff",
@@ -19776,7 +19779,7 @@
      "homes": 82
     }
    ],
-   "homes": 15042,
+   "homes": 15041,
    "with_size": 0.961,
    "with_sale": 0.402,
    "value_year": 2025,
@@ -20944,7 +20947,7 @@
     {
      "name": "Medina",
      "file": "medina.json",
-     "homes": 21848
+     "homes": 21847
     },
     {
      "name": "Meidna",
@@ -21057,7 +21060,7 @@
      "homes": 1
     }
    ],
-   "homes": 61983,
+   "homes": 61982,
    "with_size": 1.0,
    "with_sale": 0.571,
    "carried_into": 2026,

@@ -1842,18 +1842,18 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 379631,
+  "homes": 379632,
   "pay_year": 2027,
-  "rows": 382322,
+  "rows": 382324,
   "source": "Cuyahoga County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    352463
+    352464
    ],
    [
     "Res condo",
-    29859
+    29860
    ]
   ],
   "value_year": 2026,
@@ -2705,14 +2705,14 @@
    "YEAR_BUILT": 0.99,
    "ZIP": 0.99
   },
-  "homes": 345764,
+  "homes": 345780,
   "pay_year": 2027,
-  "rows": 346517,
+  "rows": 346533,
   "source": "Franklin County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    299733
+    299749
    ],
    [
     "Res condo",
@@ -4515,14 +4515,14 @@
    "YEAR_BUILT": 0.96,
    "ZIP": 0.01
   },
-  "homes": 15042,
+  "homes": 15041,
   "pay_year": 2026,
-  "rows": 15061,
+  "rows": 15060,
   "source": "Logan County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    14333
+    14332
    ],
    [
     "Res condo",
@@ -4567,6 +4567,7 @@
   "year_basis": "Stated in the county's file."
  },
  "lucas-oh": {
+  "carried_into": 2026,
   "filled": {
    "ANUMBER": 1.0,
    "CTU_NAME": 1.0,
@@ -4579,6 +4580,7 @@
    "ZIP": 1.0
   },
   "homes": 137005,
+  "pay_year": 2025,
   "rows": 139917,
   "source": "Lucas County Auditor",
   "useclass_top": [
@@ -4591,8 +4593,10 @@
     6390
    ]
   ],
+  "value_year": 2024,
   "with_sale": 0.617,
-  "with_size": 1.0
+  "with_size": 1.0,
+  "year_basis": "The Auditor's database has no year column. Lucas County last reset home values in its 2024 reappraisal, and the state schedules no county-wide change there for 2026."
  },
  "lyon": {
   "filled": {
@@ -4870,13 +4874,13 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 61983,
-  "rows": 61987,
+  "homes": 61982,
+  "rows": 61986,
   "source": "Medina County Auditor",
   "useclass_top": [
    [
     "Res single family",
-    59180
+    59179
    ],
    [
     "Res condo",

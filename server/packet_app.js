@@ -25,7 +25,12 @@ const saleRate=(r,h)=>r.salePer?r.salePer(h):h.price/h.sqft;
 const atOf=(r,you,x)=>(bas(r)?you.land:0)+Math.round(x)*you.sqft;
 const applied=(r,you,x)=>bas(r)?`${money(you.land)} land value + ${money(x)} × ${you.sqft.toLocaleString()} sq ft = <b>${money(atOf(r,you,x))}</b>`:`${money(x)} × ${you.sqft.toLocaleString()} = <b>${money(atOf(r,you,x))}</b>`;
 const lotText=r=>r.acres<1?Math.round(r.acres*43560).toLocaleString()+' sq ft':r.acres.toFixed(2)+' acres';
-const howNote=(r,you,who)=>(bas(r)?`<li>Land is left out of the rates: each home's ${who} land value is subtracted from its value (or sale price) before dividing by its size, and the subject's own land value, ${money(you.land)}, is added back.</li>`:'')+(r.lot?`<li>Only homes on lots from half to double the subject's lot (${lotText(r)}) are included.</li>`:'');
+const howNote=(r,you,who)=>(bas(r)?`<li>Land is left out of the rates: each home's ${who} land value is subtracted from its value (or sale price) before dividing by its size, and the subject's own land value, ${money(you.land)}, is added back.</li>`:'')+(r.lot?`<li>Only homes on lots from half to double the subject's lot (${lotText(r)}) are included.</li>`:'')+matchNote(r);
+/* Extra matching the county's records allowed (FAC.compare's usable()). */
+const matchNote=r=>{const m=r.match||{},q=[m.cond&&'condition (within one step)',m.grade&&'quality grade (within one letter)'].filter(Boolean);
+  return (q.length?`<li>Only homes the county rates like the subject for ${q.join(' and ')} are included.</li>`:'')
+    +(m.land?`<li>Only homes whose land value${r.lot&&r.acres>0?' per acre':''} is between two thirds and one and a half times the subject's are included, so homes in a pricier or cheaper location are left out.</li>`:'')
+    +(m.eff?`<li>Age is counted from the county's remodel or effective year where it records one.</li>`:'');};
 const perHead=r=>bas(r)?'Building value per sq ft':'Value per sq ft',saleHead=r=>bas(r)?'Price less land, per sq ft':'Price per sq ft';
 /* A fill-in spot: shows what the owner typed, or a blank line to write on after printing. */
 const f=(k,hint)=>`<span data-f="${k}" data-hint="${esc(hint||'')}"></span>`;
