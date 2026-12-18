@@ -1723,6 +1723,8 @@ GOVERNMAX_TEXT = {
                 "&st=2025-01-13T14%3A34%3A29Z&se=2030-01-14T14%3A34%3A00Z&sr=b&sp=r&sig=CQC7ysIEag0Ntf46S4aGDDByMumepjVxxgMzUk0MjEU%3D",
     # Lawrence: the zip linked from the Auditor's Downloads posts holds the same text tables.
     "Lawrence OH": "https://share.pivotpoint.us/oh/lawrence/cama/lawrenceoh.zip",
+    # Miami posts each table in its own zip on the county's public file server (addresses separated by a space).
+    "Miami OH": "https://ftp.miamicountyohio.gov/GIS/GovernmaxExtract.zip https://ftp.miamicountyohio.gov/GIS/GovernmaxDwellingExtract.zip",
 }
 
 
@@ -1740,10 +1742,11 @@ def fetch_governmax_text(name: str):
     def run(out: Path) -> int:
         import io
         county = name[:-3]
-        z = open_zip(GOVERNMAX_TEXT[name])
+        zips = [open_zip(url) for url in GOVERNMAX_TEXT[name].split()]
 
         def table(member, want):
-            with z.open(next(n for n in z.namelist() if n.lower() == member.lower())) as f:
+            z, real = next((z, n) for z in zips for n in z.namelist() if n.lower() == member.lower())
+            with z.open(real) as f:
                 return list(delimited(io.TextIOWrapper(f, encoding="latin-1", newline=""), want))
         dwellings = table("GovernmaxDwellingExtract.txt", GOVERNMAX_DWELLING)
         parcels = table("GovernmaxExtract.txt", GOVERNMAX_PARCEL)
@@ -1842,7 +1845,10 @@ STANDALONE.update({name: fetch_arc_oh(name) for name in ARC_ZIPS})
 
 # ---- Counties on the shared vendor system whose auditor gave only the full export (no short file): value, address,
 # dwelling, sale and tax each come from their own table. Owner and mailing columns are never requested.
-FULL_EXPORTS = {"Tuscarawas OH": "https://auditor.co.tuscarawas.oh.us/media/Documents/PublicRecordsExcel.zip"}
+FULL_EXPORTS = {"Tuscarawas OH": "https://auditor.co.tuscarawas.oh.us/media/Documents/PublicRecordsExcel.zip",
+                # Linked from each auditor's downloads page (found December 2026); these two post the full export only.
+                "Champaign OH": "https://share.pivotpoint.us/oh/champaign/cama/champaignoh.zip",
+                "Huron OH": "https://huron-auditor-public.issg.io/api/Document/PublicRecords.zip?e=t0YMq1"}
 
 
 def fetch_full_export_oh(name: str):
@@ -2173,6 +2179,222 @@ def fetch_clt_oh(name: str):
 
 
 STANDALONE.update({name: fetch_clt_oh(name) for name in CLT_ZIPS})
+
+
+# ---- Lake County posts the same tables as Richland in one 7z archive, fixed width, with a layout spreadsheet beside
+# it ("AA407 Fixed Width Layout 2022.1.83.xlsx"); these positions (start counted from 0, length) come from that sheet.
+# Only the listed columns are cut out of each line, so owner names are never read.
+LAKE_7Z = "https://webapps.lakecountyohio.gov/PRDownload/Lake_RealCurrentData.7z"
+LAKE_COLUMNS = {
+    "PARDAT": {"PARID": (0, 30), "TAXYR": (36, 5), "ADRNO": (69, 10), "ADRSUF": (89, 8), "ADRSUF2": (97, 8), "ADRDIR": (105, 6),
+               "ADRSTR": (111, 50), "CITYNAME": (161, 50), "ZIP1": (291, 5), "LUC": (312, 4)},
+    "DWELL": {"PARID": (0, 30), "TAXYR": (41, 5), "YRBLT": (59, 5), "YRREMOD": (64, 5), "GRADE": (99, 4), "SFLA": (540, 7),
+              "EFFYR": (719, 5), "CDU": (747, 2)},
+    "APRVAL": {"PARID": (0, 30), "TAXYR": (36, 5), "APRTOT": (73, 12)},
+    "SALES": {"PARID": (0, 30), "SALEDT": (509, 9), "PRICE": (518, 11)},
+}
+
+
+def newest_year(rows):
+    """A table that repeats parcels once per tax year: keep the latest year only (a heading line is dropped)."""
+    rows = [r for r in rows if (r.get("TAXYR") or "").isdigit()]
+    top = max((int(r["TAXYR"]) for r in rows), default=0)
+    return [r for r in rows if int(r["TAXYR"]) == top]
+
+
+def fetch_lake_oh(out: Path) -> int:
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Path(tmp) / "lake.7z"
+        with urllib.request.urlopen(urllib.request.Request(LAKE_7Z, headers=UA), timeout=1800) as r, open(archive, "wb") as f:
+            while chunk := r.read(1 << 20):
+                f.write(chunk)
+        subprocess.run(["7z", "x", "-y", f"-o{tmp}/x", str(archive)], check=True, stdout=subprocess.DEVNULL)
+        files = {p.name.upper(): p for p in (Path(tmp) / "x").rglob("*") if p.is_file()}
+        print(f"  Lake: files {sorted((n, p.stat().st_size) for n, p in files.items())[:80]}")
+
+        def table(name):
+            path = next(p for n, p in files.items() if n.rsplit(".", 1)[0] in (name, name.replace("DWELL", "DWELDAT")))
+            with open(path, encoding="latin-1", newline="") as f:
+                yield from fixed_rows(f, LAKE_COLUMNS[name], list(LAKE_COLUMNS[name]))
+        points = ohio_points("Lake")
+        dwellings = newest_year(d for d in table("DWELL") if d["PARID"])
+        values = [v for v in table("APRVAL") if v["TAXYR"].isdigit()]
+        sales = list(table("SALES"))
+        parcels = newest_year(table("PARDAT"))
+        sizes = sorted(dollars(d["SFLA"]) for d in dwellings)
+        print(f"  Lake: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings (middle size "
+              f"{sizes[len(sizes) // 2] if sizes else 0}, sample {dwellings[:2]}), {len(values)} values {values[:2]}, "
+              f"{len(sales)} sales {sales[1000:1002]}, {len(parcels)} parcels "
+              f"{[{k: v for k, v in p.items() if k != 'ADRSTR'} for p in parcels[2000:2002]]}")
+        year = max((int(p["TAXYR"]) for p in parcels), default=0)
+        find = None
+        if sum(1 for p in parcels if p.get("CITYNAME")) < len(parcels) / 2:
+            find = place_finder(census_areas(list(points.values())))
+
+        def rows():
+            for row in richland_rows(parcels, dwellings, values, sales, points, "Lake", find):
+                row["VALUE_YEAR"] = year or None
+                yield row
+        return write_rows(out, rows())
+
+
+STANDALONE["Lake OH"] = fetch_lake_oh
+
+
+# ---- Montgomery County (Dayton) posts the same tables each month as one zip of comma-separated files with no
+# heading row; the column order is the one in the "Cama Data Layout" PDF beside it, checked against the rows
+# themselves. Only the numbered columns below are kept; the owner table and the owner columns of the sales table
+# are never read.
+MONTGOMERY_OH = "https://go.mcohio.org/applications/treasurer/search/data/Cama/Cama_Files_{}.zip"
+MONTGOMERY_COLUMNS = {
+    "pardat": {"PARID": 0, "TAXYR": 2, "ADRNO": 9, "ADRSUF": 11, "ADRDIR": 13, "ADRSTR": 14, "CITYNAME": 15, "ZIP1": 19, "LUC": 23},
+    "aprval": {"PARID": 0, "TAXYR": 2, "APRTOT": 7},
+    "dwell": {"PARID": 0, "TAXYR": 3, "YRBLT": 8, "YRREMOD": 9, "GRADE": 23, "SFLA": 105, "CDU": 97},
+    "sales": {"PARID": 0, "SALEDT": 12, "PRICE": 13},
+}
+
+
+def month_ends(count: int = 8) -> list[str]:
+    """The last day of each recent month, newest first: '20261130', '20261031', ..."""
+    from datetime import timedelta
+    day, out = date.today().replace(day=1), []
+    for _ in range(count):
+        day -= timedelta(days=1)
+        out.append(day.strftime("%Y%m%d"))
+        day = day.replace(day=1)
+    return out
+
+
+def fetch_montgomery_oh(out: Path) -> int:
+    import csv
+    import io
+    z = first_zip("|".join(MONTGOMERY_OH.format(d) for d in month_ends()))
+
+    def table(name):
+        cols = MONTGOMERY_COLUMNS[name]
+        member = next(n for n in z.namelist() if n.lower().replace("\\", "/").rsplit("/", 1)[-1] == name + ".csv")
+        with z.open(member) as f:
+            for row in csv.reader(io.TextIOWrapper(f, encoding="latin-1", newline="")):
+                if len(row) > max(cols.values()):
+                    yield {k: row[i].strip() for k, i in cols.items()}
+    points = ohio_points("Montgomery")
+    dwellings = newest_year(d for d in table("dwell") if d["PARID"])
+    values = [v for v in table("aprval") if v["TAXYR"].isdigit()]
+    sales = list(table("sales"))
+    parcels = newest_year(table("pardat"))
+    sizes = sorted(dollars(d["SFLA"]) for d in dwellings)
+    print(f"  Montgomery: {len(points)} map points (sample {list(points)[:3]}), {len(dwellings)} dwellings (middle size "
+          f"{sizes[len(sizes) // 2] if sizes else 0}, sample {dwellings[:2]}), {len(values)} values {values[:2]}, "
+          f"{len(sales)} sales {sales[1000:1002]}, {len(parcels)} parcels "
+          f"{[{k: v for k, v in p.items() if k != 'ADRSTR'} for p in parcels[2000:2002]]}")
+    year = max((int(p["TAXYR"]) for p in parcels), default=0)
+
+    def rows():
+        for row in richland_rows(parcels, dwellings, values, sales, points, "Montgomery"):
+            row["VALUE_YEAR"] = year or None
+            yield row
+    return write_rows(out, rows())
+
+
+STANDALONE["Montgomery OH"] = fetch_montgomery_oh
+
+
+# ---- Highland, Morrow and Hocking post their whole records system ("Vision") as one zip of text tables, linked
+# from each Auditor's downloads page. Four tables are read; owner and mailing columns are never requested.
+VISION_ZIPS = {"Highland OH": "https://share.pivotpoint.us/oh/highland/HIGHLAND_OH.zip",
+               "Morrow OH": "https://share.pivotpoint.us/oh/morrow/cama/morrowoh.zip",
+               "Hocking OH": "https://share.pivotpoint.us/oh/hocking/cama/hockingoh.zip"}
+
+
+def fetch_vision_oh(name: str):
+    def run(out: Path) -> int:
+        import csv
+        import io
+        import tempfile
+        import zipfile
+        from collections import Counter
+        from datetime import datetime
+        csv.field_size_limit(1 << 30)
+        county = name[:-3]
+        z = open_zip(VISION_ZIPS[name])
+        if not any(n.lower().endswith("parcel.txt") for n in z.namelist()):  # the tables sit in a zip inside the zip
+            inner = next(n for n in z.namelist() if n.lower().endswith(".zip"))
+            tmp = tempfile.TemporaryFile()
+            with z.open(inner) as f:
+                while chunk := f.read(1 << 20):
+                    tmp.write(chunk)
+            tmp.seek(0)
+            z = zipfile.ZipFile(tmp)
+
+        def table(member, want):
+            real = next(n for n in z.namelist() if n.lower().rsplit("/", 1)[-1] == member.lower())
+            with z.open(real) as f:
+                yield from delimited(io.TextIOWrapper(f, encoding="latin-1", newline=""), want)
+        this_year = date.today().year
+        worth: dict[str, tuple[int, int, int]] = {}  # parcel -> (year, sequence, appraised total); newest approved row wins
+        for v in table("VALUES.txt", ["ADL_PID", "ADL_FISCAL_YR", "ADL_SEQUENCE_NUMBER", "ADL_TTL_APPRAIS", "ADL_APPROVAL_STATUS"]):
+            year = dollars(v["ADL_FISCAL_YR"])
+            if v["ADL_APPROVAL_STATUS"] != "A" or not 2000 < year <= this_year:
+                continue
+            key = (year, dollars(v["ADL_SEQUENCE_NUMBER"]))
+            if key >= worth.get(v["ADL_PID"], (0, 0, 0))[:2]:
+                worth[v["ADL_PID"]] = (*key, dollars(v["ADL_TTL_APPRAIS"]))
+        years = Counter(w[0] for w in worth.values())
+        year = max(years, key=years.get) if years else 0
+        sales = {}
+        for t in table("SALES.txt", ["SLH_PID", "SLH_SALE_DATE", "SLH_PRICE", "SLH_QUALIFIED", "SLH_IMPROVED"]):
+            if t["SLH_QUALIFIED"] != "Q" or t["SLH_IMPROVED"] != "I" or dollars(t["SLH_PRICE"]) <= 1000:
+                continue
+            try:
+                when = datetime.strptime(t["SLH_SALE_DATE"].split()[0], "%m/%d/%Y").date().isoformat()
+            except (ValueError, IndexError):
+                continue
+            if when > sales.get(t["SLH_PID"], ("",))[0]:
+                sales[t["SLH_PID"]] = (when, dollars(t["SLH_PRICE"]))
+        pins, parcels = {}, []
+        for p in table("Parcel.txt", ["REM_PID", "REM_ACCT_NUM", "REM_PRCL_LOCN_NUM", "REM_PRCL_LOCN_PRE_DIRECTION",
+                                      "REM_PRCL_LOCN_STREET", "REM_PRCL_LOCN_STREET_TYPE", "REM_PRCL_LOCN_STR_SFX",
+                                      "REM_PRCL_LOCN_POST_DIRECTION", "REM_PRCL_LOCN_CITY", "REM_PRCL_LOCN_ZIP",
+                                      "REM_USE_CODE", "REM_PARCEL_STATUS", "REM_PROPERTY_TYPE"]):
+            if p["REM_PARCEL_STATUS"] != "A" or p["REM_PROPERTY_TYPE"] != "R" or not p["REM_ACCT_NUM"]:
+                continue
+            pins[p["REM_PID"]] = p["REM_ACCT_NUM"]
+            w, sale = worth.get(p["REM_PID"]), sales.get(p["REM_PID"])
+            parcels.append({
+                "mpropertyNumber": p["REM_ACCT_NUM"], "mlocStrDir": p["REM_PRCL_LOCN_PRE_DIRECTION"],
+                "mlocStrNo": p["REM_PRCL_LOCN_NUM"], "mlocStrName": p["REM_PRCL_LOCN_STREET"],
+                "mlocStrSuffix": p["REM_PRCL_LOCN_STREET_TYPE"] or p["REM_PRCL_LOCN_STR_SFX"],
+                "mlocStrSuffixDir": p["REM_PRCL_LOCN_POST_DIRECTION"], "mlocCity": p["REM_PRCL_LOCN_CITY"],
+                "mlocZipCode": p["REM_PRCL_LOCN_ZIP"], "mClassificationId": p["REM_USE_CODE"],
+                "MKT_Tot_Total": w[2] if w and w[0] == year else 0,
+                "SaleDate": sale[0] if sale else "", "ValidSale": "Y" if sale else "", "SaleAmount": sale[1] if sale else ""})
+        dwellings = [{"PropertyNumber": pins[d["CONSTR_CNS_PID"]], "FinishedLivingArea": d["CONSTR_CNS_AREA_LIVING"],
+                      "YearBuilt": d["CONSTRDEP_CNS_AYB"], "Condition": d["CNS_EXT_CNDTN_DESC"],
+                      "Grade": re.sub(r"\d+$", "", d["CNS_GRADE"]), "YearRemodeled": d["CONSTRDEP_CNS_YEAR_REMODEL"]}
+                     for d in table("CONSTRUCTION.txt", ["CONSTR_CNS_PID", "CONSTR_CNS_AREA_LIVING", "CONSTRDEP_CNS_AYB",
+                                                         "CONSTR_CNS_MDL_DESC", "CNS_GRADE", "CNS_EXT_CNDTN_DESC",
+                                                         "CONSTRDEP_CNS_YEAR_REMODEL"])
+                     if d["CONSTR_CNS_MDL_DESC"].upper() == "RESIDENTIAL" and d["CONSTR_CNS_PID"] in pins]
+        points = ohio_points(county)
+        find = place_finder(census_areas(list(points.values())))
+        places = {p["mpropertyNumber"]: find(points.get(pin_key(p["mpropertyNumber"]))) for p in parcels if not p["mlocCity"]}
+        print(f"  {county}: value years {dict(years.most_common(4))}, using {year}; {len(points)} map points (sample "
+              f"{list(points)[:3]}), {len(dwellings)} dwellings {dwellings[:2]}, {len(parcels)} parcels "
+              f"{[{k: v for k, v in p.items() if k != 'mlocStrName'} for p in parcels[1000:1002]]}; "
+              f"{sum(1 for p in parcels if p['mlocCity'])} with a city, {len(sales)} with a sale; land use codes "
+              f"{dict(Counter(p['mClassificationId'] for p in parcels).most_common(8))}")
+
+        def rows():
+            for row in governmax_rows(county, parcels, dwellings, points, places):
+                row["VALUE_YEAR"] = year or None
+                yield row
+        return write_rows(out, rows())
+    return run
+
+
+STANDALONE.update({name: fetch_vision_oh(name) for name in VISION_ZIPS})
 
 
 # ---- Massachusetts: the state's free parcel files, one zip per city or town (MassGIS "Property Tax Parcels").
