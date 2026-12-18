@@ -1053,6 +1053,7 @@ def sales_files(st: str) -> list[str]:
 SOCRATA_ALONE = {(urllib.parse.urlparse(base).netloc, ds) for base, ids in (
     (getattr(fp, "COOK", ""), ["uzyt-m557", "x54s-btds", "3r7i-mrz4", "3723-97qp", "nj4t-kc8j", "wvhk-k5uv"]),
     (getattr(fp, "WCAD", ""), ["ij43-xknu", "4kxj-e8c3"])) if base for ds in ids}
+SOCRATA_ALONE |= {("data.sf.gov", "wv5m-vpq2")}   # San Francisco assessor historical secured rolls (private archive only)
 
 
 # ---- condition, quality, remodel and permit files (county assessor exports) ---------------------------------
