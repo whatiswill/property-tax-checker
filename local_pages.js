@@ -200,6 +200,8 @@ const RULES = {
   MD: "In Maryland, each home is reassessed every three years. Appeal within 45 days of a reassessment notice; in the other years, a Petition for Review is due by the first working day after January 1. No fee at the appeals board or Tax Court.",
   NE: "In Nebraska, notices of value changes go out by June 1, and protests go to the County Board of Equalization from June 1 to June 30.",
   NY: "In New York City, Notices of Property Value go out about January 15. Owners of one- to three-family homes can apply to the NYC Tax Commission by March 15.",
+  'erie-ny': "In Buffalo, complaints about a value go to the Board of Assessment Review on form RP-524 when the roll is open for review; for the 2025 values that was December 1 to 31.",
+  'oswego-ny': "In most New York towns, Grievance Day is the fourth Tuesday in May (May 25, 2027): file form RP-524 with the Board of Assessment Review by then. The cities of Oswego and Fulton set their own dates.",
   DC: "In Washington, DC, notices of proposed value go out about March 1. You can ask the Office of Tax and Revenue for a first-level review by April 1, then appeal to the Real Property Tax Appeals Commission.",
   TN: "In Tennessee, notices go out in spring when a value changes. You can ask the Assessor for an informal review, then appeal to the County Board of Equalization in June.",
   MO: "In Missouri, counties set new values in odd years, with notices around June. Appeals go to the County Board of Equalization, usually by mid-July.",
@@ -306,7 +308,7 @@ ${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes whose
 <p>Homes of the same size and age, a few streets apart, are often valued differently. The free check finds the 25 nearest similar homes and shows where yours stands, so you can decide whether to ask for a review.</p>
 ${up}</section>
 ${table}
-<section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
+<section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.county && g.county.slug] || RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
 <p><a href="${g.check}">Check your address</a>. The check is free with no sign-up.${sellLine}</p></section>
 </main>` + FOOT;
 }

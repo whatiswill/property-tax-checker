@@ -448,7 +448,8 @@ def write_boxes(out: Path, index: dict) -> int:
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
 COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017,
-                   "allegheny-pa": 0.025, "montgomery-pa": 0.05, "berks-pa": 0.04}  # Allegheny: county + municipal + school millage on 2012 base-year values
+                   "allegheny-pa": 0.025, "montgomery-pa": 0.05, "berks-pa": 0.04,
+                   "erie-ny": 0.017, "oswego-ny": 0.027}  # Allegheny: county + municipal + school millage on 2012 base-year values
 STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO", "pa": "PA", "az": "AZ", "ut": "UT", "or": "OR", "nv": "NV", "wi": "WI", "mi": "MI", "md": "MD", "ne": "NE", "ny": "NY", "dc": "DC", "tn": "TN", "mo": "MO", "ok": "OK", "sc": "SC", "ga": "GA", "ia": "IA"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 # States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
 # the state's fiscal 2026 average single-family bill ($8,113) over the average value ($742,986).
@@ -553,9 +554,11 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "NY":
         if name == "Erie":
             return "City of Buffalo Department of Assessment and Taxation"
+        if name == "Oswego":
+            return "Oswego County Real Property Tax Services, from the town and city assessors' rolls"
         return "New York City Department of Finance, with City Planning's PLUTO file"
     if state == "IA":
-        return f"{name} County Assessor"
+        return "Iowa City Assessor" if name == "Johnson" else f"{name} County Assessor"
     if state == "MD":
         return "Maryland State Department of Assessments and Taxation"
     if state == "NE":

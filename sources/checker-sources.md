@@ -45,6 +45,10 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Winchester City VA | gis.winchesterva.gov Winchester/Parcels/0 | No licence text on the layer |
 | Harnett NC | gis.harnett.org Tax/Parcels/0 | No licence text on the layer |
 | Catawba NC | arcgis2.catawbacountync.gov Search/SearchLayers_Joined (tables 5, 8, 9, layer 1) | No licence text on the service |
+| Wilson NC | gis.wilson-co.com Tax/Taxparcels/0 | No licence text on the layer |
+| Duplin NC | gis.duplinnc.gov TaxMapping/Parcels/0 | No licence text on the layer |
+| Johnson IA (Iowa City) | gis.johnsoncountyiowa.gov CityAssessor/PublicIowaCityMap (17 houses; 4-6 sales) | Copyright blank on the service; buyer/seller columns never requested |
+| Oswego NY | services3.arcgis.com/0dC3T96jvK0z64NH parcelsActive_view/0 | No licence text on the layer |
 
 ## Dead or parked
 
@@ -65,3 +69,5 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Williamson TN | Only copy (City of Brentwood) has no year built and has not changed since April 2025 | Dec 18, 2026 |
 | Hamilton IN | County services marked internal use only; Westfield copy is 2022 | Dec 18, 2026 |
 | Douglas GA | Values labelled 2023, no land split | Dec 18, 2026 |
+| Putnam NY | Town assessed values only (fractional, no full-market field), no sales: parked | Dec 18, 2026 |
+| Ames IA | One-time export as of Oct 2025 (2025 values): parked | Dec 18, 2026 |

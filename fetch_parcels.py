@@ -3405,6 +3405,86 @@ def fetch_catawba_nc(out: Path) -> int:
 STANDALONE["Catawba NC"] = fetch_catawba_nc
 
 
+# ---- Wilson County NC: the county's tax parcel layer (Tax/Taxparcels/MapServer/0): current market and land value,
+# finished area and year built of the first building, quality grade, deed acres, site address, town (blank outside
+# town limits), last sale. No site ZIP (Census ZIP areas) and no sale qualification code (0.5-2x rule). Parcels with
+# more than one building are left out. Owner and mailing fields are never requested.
+WILSON_NC = "https://gis.wilson-co.com/arcgis/rest/services/Tax/Taxparcels/MapServer/0"
+WILSON_NC_KINDS = {"RESIDENTIAL SINGLE FAMILY": "single family", "MODULAR HOME": "single family", "PATIO HOME": "condo"}
+
+
+def fetch_wilson_nc(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(WILSON_NC, ["PIN", "PhysLcStreetNumber", "PhysLcStrDirection", "PhysLcStreetName",
+                                    "PhysLcStrType", "PhysLcUnitNumber", "CityCodeDesc", "TotalFMVCurrent", "LandFMVCur",
+                                    "FinishedArea1Imp", "YearActuallyBuilt1Imp", "DeedAcres", "QualityGradeCode1Imp",
+                                    "SalesAmount", "SaleDate", "Description1", "MultipleImprovements", "TaxYear"],
+                        where="FinishedArea1Imp > 300 AND TotalFMVCurrent > 0", oid="OBJECTID_1", geom=True):
+        kind = WILSON_NC_KINDS.get(str(r.get("Description1") or "").strip().upper())
+        pin, num = str(r.get("PIN") or "").strip(), str(r.get("PhysLcStreetNumber") or "").strip()
+        if not kind or not pin or pin in seen or not num.isdigit() or not int(num) or not r.get("_pt") or \
+                str(r.get("MultipleImprovements") or "0").strip() not in ("0", ""):
+            continue
+        seen.add(pin)
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("PhysLcStrDirection", "PhysLcStreetName",
+                                                                  "PhysLcStrType")).upper().split())
+        value, land = dollars(r.get("TotalFMVCurrent")), dollars(r.get("LandFMVCur"))
+        d, p = any_date(r.get("SaleDate")), dollars(r.get("SalesAmount"))
+        row = co_row("Wilson", pin, str(int(num)), street, str(r.get("PhysLcUnitNumber") or "").strip(),
+                     " ".join(str(r.get("CityCodeDesc") or "").split()).title(), "", kind, value,
+                     dollars(r.get("FinishedArea1Imp")), dollars(r.get("YearActuallyBuilt1Imp")),
+                     (d, p) if d and "2000" <= d <= "2027" and p >= 10000 else None, r["_pt"], 2026,
+                     land if 0 < land < value else 0, float(r.get("DeedAcres") or 0) if kind == "single family" else 0)
+        row["GRADE_SCALE"] = grade_num(r.get("QualityGradeCode1Imp"))
+        rows.append(row)
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
+    print(f"  Wilson NC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Wilson")))
+
+
+STANDALONE["Wilson NC"] = fetch_wilson_nc
+
+
+# ---- Duplin County NC: the county's tax parcel layer (TaxMapping/Parcels/MapServer/0, every value stored as text):
+# total market and land value, heated area (one card), year built, acres, valuation model (C* = commercial, left
+# out), site street address, last sale (no qualification code: 0.5-2x rule). No site city or ZIP: homes are placed in
+# Census places and ZIP areas. Owner and mailing fields are never requested.
+DUPLIN_NC = "https://gis.duplinnc.gov/server/rest/services/TaxMapping/Parcels/MapServer/0"
+
+
+def fetch_duplin_nc(out: Path) -> int:
+    from collections import Counter
+    models, rows, seen = Counter(), [], set()
+    for r in table_rows(DUPLIN_NC, ["PIN", "FormattedPropertyAddress", "TotalMarketValue", "ParcelLandValue",
+                                    "HeatedAreaCard", "ActualYearBuilt", "TOTAL_ACRES", "SalePrice", "DeedDate",
+                                    "ValuationModel"], where="HeatedAreaCard IS NOT NULL", geom=True):
+        model = str(r.get("ValuationModel") or "").strip().upper()
+        models[model] += 1
+        pin = str(r.get("PIN") or "").strip()
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("FormattedPropertyAddress") or "").upper().split()))
+        if model not in ("1", "2", "3") or not pin or pin in seen or not m or not int(m.group(1)) or not r.get("_pt"):
+            continue
+        seen.add(pin)
+        value, land = dollars(r.get("TotalMarketValue")), dollars(r.get("ParcelLandValue"))
+        d, p = any_date(r.get("DeedDate")), dollars(r.get("SalePrice"))
+        row = co_row("Duplin", pin, str(int(m.group(1))), m.group(2), "", "", "", "single family", value,
+                     dollars(r.get("HeatedAreaCard")), dollars(r.get("ActualYearBuilt")),
+                     (d, p) if d and p >= 10000 else None, r["_pt"], 2026, land if 0 < land < value else 0,
+                     float(r.get("TOTAL_ACRES") or 0))
+        if value > 0 and row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, c, z in zip(rows, places_at(pts, "37"), zips_at(pts)):
+        r["CTU_NAME"], r["ZIP"] = c, z
+    print("  Duplin valuation models:", models.most_common(14))
+    print(f"  Duplin NC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Duplin")))
+
+
+STANDALONE["Duplin NC"] = fetch_duplin_nc
+
+
 ALAMANCE_PARCELS = "https://apps.alamance-nc.com/arcgis/rest/services/Tax/AlamanceParcels/FeatureServer/0"
 ALAMANCE_HOME_STYLES = ("RANCH", "COLONIAL", "CONTEMPORARY", "CONVENTIONAL", "CAPE", "TOWNHOUSE", "TOWNHOME", "RESIDENTAL",
                         "RESIDENTIAL", "MODULAR", "CONDO", "SPLIT", "BUNGALOW", "COTTAGE", "VICTORIAN", "TUDOR", "LOG",
@@ -6081,6 +6161,42 @@ def fetch_buffalo_ny(out: Path) -> int:
 STANDALONE["Erie NY"] = fetch_buffalo_ny
 
 
+# ---- Oswego County NY: the county's active tax parcel layer (parcelsActive_view): full market value, land assessed
+# value, residential living area and year built, acres, municipality, site address, centroid lon/lat and the last
+# sale. One-family classes (210, 215, 240, 241, 250). No sale qualification code (0.5-2x rule). Land is on the town's
+# assessed scale, so it is kept only where assessed and market totals match. Owner and mailing fields never requested.
+OSWEGO_NY = "https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/parcelsActive_view/FeatureServer/0"
+
+
+def fetch_oswego_ny(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(OSWEGO_NY, ["PRINT_KEY", "SWIS", "LOC_NUMBER", "LOC_STREET", "MUNI", "MARKET_VALUE", "TOTAL_AV",
+                                    "LAND_AV", "RES_SFLA", "RES_YR_BUILT", "ACRES", "LAST_SALE_PRICE", "LAST_SALE_DATE",
+                                    "PRP_CLS_CODE", "CENTROID_X", "CENTROID_Y"],
+                        where="RES_SFLA > 0 AND PRP_CLS_CODE IN (210, 215, 240, 241, 250)"):
+        pin = f"{r.get('SWIS') or ''} {r.get('PRINT_KEY') or ''}".strip()
+        num = str(r.get("LOC_NUMBER") or "").strip()
+        if not r.get("PRINT_KEY") or pin in seen or not num.isdigit() or not int(num) or not r.get("CENTROID_X"):
+            continue
+        seen.add(pin)
+        value, total_av, land = dollars(r.get("MARKET_VALUE")), dollars(r.get("TOTAL_AV")), dollars(r.get("LAND_AV"))
+        d, p = any_date(r.get("LAST_SALE_DATE")), dollars(r.get("LAST_SALE_PRICE"))
+        row = co_row("Oswego", pin, str(int(num)), " ".join(str(r.get("LOC_STREET") or "").upper().split()), "",
+                     " ".join(str(r.get("MUNI") or "").split()), "", "single family", value, dollars(r.get("RES_SFLA")),
+                     dollars(r.get("RES_YR_BUILT")), (d, p) if d and p >= 10000 else None,
+                     (round(float(r["CENTROID_X"]), 6), round(float(r["CENTROID_Y"]), 6)), 2026,
+                     land if total_av == value and 0 < land < value else 0, float(r.get("ACRES") or 0))
+        if value > 0 and row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
+    print(f"  Oswego NY: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Oswego")))
+
+
+STANDALONE["Oswego NY"] = fetch_oswego_ny
+
+
 # Peoria County, Illinois: the county's Cadastral parcel layer (DP/Cadastral/FeatureServer/1) with assessment data:
 # total and land assessed value (Illinois assesses at one third of market value, so values are multiplied by 3),
 # living area, year built, effective year, condition (CDU), grade, acres, last sale (net selling price). Single-family
@@ -6165,6 +6281,48 @@ def fetch_linn_ia(out: Path) -> int:
 
 
 STANDALONE["Linn IA"] = fetch_linn_ia
+
+
+# ---- Iowa City IA (Johnson County): the Iowa City Assessor's house layer (CityAssessor/PublicIowaCityMap/MapServer
+# /17): full total and land value, above-ground living area, year built, condition, occupancy type, site address,
+# lat/lon. Sales from the yearly sales layers (/4 2026, /5 2025, /6 2024): NUTC 0 ("Normal") one-parcel sales only.
+# Owner, deed holder, buyer and seller columns are never requested.
+IOWA_CITY_IA = "https://gis.johnsoncountyiowa.gov/arcgis/rest/services/CityAssessor/PublicIowaCityMap/MapServer"
+IOWA_CITY_KINDS = {"SINGLE-FAMILY / OWNER OCCUPIED": "single family", "SINGLE-FAMILY / RENTAL UNIT": "single family",
+                   "ZERO LOT LINE": "condo", "CONDOMINIUM": "condo"}
+
+
+def fetch_iowa_city_ia(out: Path) -> int:
+    sales = {}
+    for layer in (6, 5, 4):
+        for r in offset_rows(f"{IOWA_CITY_IA}/{layer}", ["PPN", "SALEDATE", "SALEAMT", "NUTC", "MULTIPARCEL"],
+                             "NUTC = 0 AND SALEAMT >= 10000", "PPN", page=2000):
+            d = any_date(r.get("SALEDATE"))
+            if d and not r.get("MULTIPARCEL") and d >= sales.get(str(r.get("PPN")).strip(), ("",))[0]:
+                sales[str(r.get("PPN")).strip()] = (d, dollars(r.get("SALEAMT")))
+    print(f"  Iowa City normal sales 2024-2026: {len(sales)}")
+    rows, seen = [], set()
+    for r in offset_rows(f"{IOWA_CITY_IA}/17", ["PPN", "PropertyAddress", "ZipCode", "TotalValue_Full", "LandValue_Full",
+                                                "TLA", "YEARBUILT", "CONDITION", "OCCTYPE", "Lat_DD", "Long_DD"],
+                         "TLA > 0", "PPN", page=2000):
+        kind = IOWA_CITY_KINDS.get(str(r.get("OCCTYPE") or "").strip().upper())
+        pin = str(r.get("PPN") or "").strip()
+        m = re.match(r"(\d+)\s+(\S.*?)(?:\s+UNIT\s+(\S+))?$", " ".join(str(r.get("PropertyAddress") or "").upper().split()))
+        if not kind or not pin or pin in seen or not m or not r.get("Lat_DD") or not r.get("Long_DD"):
+            continue
+        seen.add(pin)
+        value, land = dollars(r.get("TotalValue_Full")), dollars(r.get("LandValue_Full"))
+        row = co_row("Johnson", pin, m.group(1), m.group(2), m.group(3) or "", "Iowa City", str(r.get("ZipCode") or ""),
+                     kind, value, dollars(r.get("TLA")), dollars(r.get("YEARBUILT")), sales.get(pin),
+                     (round(float(r["Long_DD"]), 6), round(float(r["Lat_DD"]), 6)), 2026, land if 0 < land < value else 0)
+        row["COND_SCALE"] = cond_num(r.get("CONDITION"))
+        if value > 0 and row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    print(f"  Iowa City IA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, rows)
+
+
+STANDALONE["Johnson IA"] = fetch_iowa_city_ia
 
 
 # Jackson County, Missouri (Kansas City, Independence, Lee's Summit): the county's parcel layer joined to its Tyler
