@@ -125,9 +125,13 @@ def clean_home(r: dict) -> dict | None:
     full = re.match(r"\s*(\d+)\s+(\S.*)", str(r.get("full") or ""))
     if full and int(full.group(1)) == num:
         street = " ".join(full.group(2).split())
+    sub = ""
+    hy = re.match(r"\s*(\d+)(-\d+)\s+(\S.*)", str(r.get("full") or ""))  # Queens: "83-28 268 ST"
+    if hy and int(hy.group(1)) == num:
+        sub, street = hy.group(2), " ".join(hy.group(3).split())
     return {
         "pin": str(r.get("pin") or ""),
-        "addr": f"{num} {street}".upper(),
+        "addr": f"{num}{sub} {street}".upper(),
         "city": re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), str(r.get("city") or r.get("post") or "").strip().title()) or zip_area(r.get("zip")),
         "sqft": sqft,
         "year": to_int(r.get("year")),
@@ -382,10 +386,10 @@ def write_finder(out: Path, index: dict) -> int:
             key = f"{county['slug']}/{city['file']}|{city['name']}|{county['name']}"
             for row in json.loads(path.read_text()):
                 addr = row[1]
-                digits = addr.split(" ", 1)[0]
-                digits = "".join(ch for ch in digits if ch.isdigit())
-                if not digits:
+                lead = re.match(r"\d+", addr)  # the first number: "83-28 268 ST" is filed under 83, as the page looks it up
+                if not lead:
                     continue
+                digits = lead.group(0)
                 b = buckets.setdefault(int(digits) % FIND_BUCKETS, {"k": [], "ki": {}, "r": []})
                 if key not in b["ki"]:
                     b["ki"][key] = len(b["k"])
@@ -445,14 +449,14 @@ def write_boxes(out: Path, index: dict) -> int:
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
 COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017,
                    "allegheny-pa": 0.025}  # Allegheny: county + municipal + school millage on 2012 base-year values
-STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO", "pa": "PA", "az": "AZ", "ut": "UT", "or": "OR", "nv": "NV", "wi": "WI", "mi": "MI", "md": "MD", "ne": "NE"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
+STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO", "pa": "PA", "az": "AZ", "ut": "UT", "or": "OR", "nv": "NV", "wi": "WI", "mi": "MI", "md": "MD", "ne": "NE", "ny": "NY"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 # States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
 # the state's fiscal 2026 average single-family bill ($8,113) over the average value ($742,986).
 # Connecticut: town mill rates run from about 15 to 45 on a 70% assessment; 2% of market value is the middle.
 # Rough stand-ins until local rates are added: Cook County's typical home pays about 2.1% of its market value a year;
 # Texas about 1.8%; Florida homesteads about 0.9%.
 LOCAL_RATES = tax_rates.load()
-STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089, "WA": 0.009, "CO": 0.0055, "PA": 0.014, "AZ": 0.006, "UT": 0.0055, "OR": 0.01, "NV": 0.01, "WI": 0.018, "MI": 0.02, "MD": 0.011, "NE": 0.017}  # AZ: billed on the capped limited value; about 0.6% of full cash value
+STATE_TAX_RATE = {"MA": 0.0109, "CT": 0.02, "IL": 0.021, "TX": 0.018, "FL": 0.009, "NC": 0.008, "VA": 0.0089, "WA": 0.009, "CO": 0.0055, "PA": 0.014, "AZ": 0.006, "UT": 0.0055, "OR": 0.01, "NV": 0.01, "WI": 0.018, "MI": 0.02, "MD": 0.011, "NE": 0.017, "NY": 0.008}  # AZ: billed on the capped limited value; about 0.6% of full cash value
 
 
 def county_name(stem: str) -> tuple[str, str]:
@@ -534,6 +538,8 @@ def source_name(stem: str, name: str, state: str) -> str:
         if name == "Broomfield":
             return "City and County of Broomfield Assessor"
         return "City and County of Denver Assessor's Office" if name == "Denver" else f"{name} County Assessor"
+    if state == "NY":
+        return "New York City Department of Finance, with City Planning's PLUTO file"
     if state == "MD":
         return "Maryland State Department of Assessments and Taxation"
     if state == "NE":

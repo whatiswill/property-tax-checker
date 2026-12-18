@@ -177,7 +177,7 @@ ${checkForm('/')}</div></div>
 /* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
    town with enough homes, so people searching for their own place find the free check. These pages never mention the
    packet outside the places where it is on sale, and state each state's appeal window only in general terms. ---------- */
-const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado', PA: 'Pennsylvania', AZ: 'Arizona', UT: 'Utah', OR: 'Oregon', NV: 'Nevada', WI: 'Wisconsin', MI: 'Michigan', MD: 'Maryland', NE: 'Nebraska' };
+const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado', PA: 'Pennsylvania', AZ: 'Arizona', UT: 'Utah', OR: 'Oregon', NV: 'Nevada', WI: 'Wisconsin', MI: 'Michigan', MD: 'Maryland', NE: 'Nebraska', NY: 'New York' };
 const CITY_MIN = 1500;               // a city (all its ZIP parts together) needs this many homes for its own page
 const TOWN_MIN = 300;                // Massachusetts and Connecticut towns: each town is its own assessor
 const RULES = {
@@ -199,6 +199,7 @@ const RULES = {
   MI: "In Michigan, assessment notices go out in February. You can ask the assessor for a review, then petition the March Board of Review, then the Michigan Tax Tribunal.",
   MD: "In Maryland, each home is reassessed every three years. Appeal within 45 days of a reassessment notice; in the other years, a Petition for Review is due by the first working day after January 1. No fee at the appeals board or Tax Court.",
   NE: "In Nebraska, notices of value changes go out by June 1, and protests go to the County Board of Equalization from June 1 to June 30.",
+  NY: "In New York City, Notices of Property Value go out about January 15. Owners of one- to three-family homes can apply to the NYC Tax Commission by March 15.",
   AZ: "In Arizona, the county Assessor mails notices of value in February, and you have 60 days from the notice to appeal to the Assessor; after that, the State Board of Equalization.",
   PA: "In Pennsylvania, each county sets its own schedule. Philadelphia mails new values in summer, with a First Level Review due around September 1 and Board of Revision of Taxes appeals due in early October. Allegheny County takes annual appeals in summer (July 1 to September 1 in 2026), free.",
 };

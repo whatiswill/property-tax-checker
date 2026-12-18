@@ -5487,6 +5487,104 @@ def fetch_lancaster_ne(out: Path) -> int:
 STANDALONE["Lancaster NE"] = fetch_lancaster_ne
 
 
+def csv_query_rows(base: str, select: str, where: str, order: str, step: int = 50000, group: str = ""):
+    """Every row of a Socrata dataset query, as dicts, read in pages."""
+    import csv
+    import io
+    import urllib.parse
+    off = 0
+    while True:
+        args = {"$select": select, "$where": where, "$order": order, "$limit": step, "$offset": off}
+        if group:
+            args["$group"] = group
+        q = urllib.parse.urlencode(args)
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(f"{base}?{q}", headers=UA), timeout=600) as r:
+                    text = r.read().decode("utf-8", "replace")
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  {base} offset {off}: {e}")
+                time.sleep(20 * (attempt + 1))
+        else:
+            raise RuntimeError(f"{base} stopped at offset {off}")
+        page = list(csv.DictReader(io.StringIO(text)))
+        yield from page
+        if len(page) < step:
+            return
+        off += step
+
+
+# New York City: the Department of Finance's property valuation and assessment data (data.cityofnewyork.us 8y4t-faws,
+# fiscal year 2027 roll): market value with its land part, for tax class 1 (one- to three-family homes). Place, site
+# address, building area, lot area and year built from the City Planning PLUTO file (64uk-42ks) by borough-block-lot.
+# Owner columns are never requested. No sales.
+NYC_DOF = "https://data.cityofnewyork.us/resource/8y4t-faws.csv"
+NYC_PLUTO = "https://data.cityofnewyork.us/resource/64uk-42ks.csv"
+NYC_BOROS = {"1": ("New York", "Manhattan"), "2": ("Bronx", "Bronx"), "3": ("Kings", "Brooklyn"),
+             "4": ("Queens", "Queens"), "5": ("Richmond", "Staten Island")}
+
+
+def fetch_nyc(boro: str):
+    def fetch(out: Path) -> int:
+        from collections import Counter
+        county, city = NYC_BOROS[boro]
+        pluto = {}
+        for r in csv_query_rows(NYC_PLUTO, "bbl,address,zipcode,bldgarea,resarea,lotarea,yearbuilt,yearalter1,unitsres,"
+                              "bldgclass,latitude,longitude", f"borocode='{boro}' AND landuse in ('1','2')", "bbl"):
+            try:
+                pluto[str(int(float(r["bbl"])))] = r
+            except ValueError:
+                continue
+        years, classes = Counter(), Counter()
+        best = {}
+        latest = max(r["year"] for r in csv_query_rows(NYC_DOF, "year,count(*)",
+                                                         f"boro='{boro}' AND curtaxclass='1'", "year", group="year"))
+        year_is = f"year='{latest}'"
+        try:  # the year column may be text or a number
+            import urllib.parse
+            urllib.request.urlopen(urllib.request.Request(NYC_DOF + "?" + urllib.parse.urlencode(
+                {"$select": "parid", "$where": year_is, "$limit": 1}), headers=UA), timeout=120).read()
+        except Exception:  # noqa: BLE001
+            year_is = f"year={latest}"
+        for r in csv_query_rows(NYC_DOF, "parid,year,period,curtaxclass,curmkttot,curmktland,bldg_class,units",
+                                f"boro='{boro}' AND curtaxclass='1' AND {year_is}", "parid"):
+            years[r["year"]] += 1
+            k = r["parid"]
+            if (r["year"], r["period"]) > (best.get(k, {}).get("year", ""), best.get(k, {}).get("period", "")):
+                best[k] = r
+        top = max(years, key=lambda y: (y, years[y])) if years else ""
+        rows = []
+        for k, r in best.items():
+            if r["year"] != top:
+                continue
+            cls = r["bldg_class"].strip().upper()
+            classes[cls[:2]] += 1
+            kind = "single family" if cls.startswith("A") else "two-three family" if cls.startswith(("B", "C0")) else None
+            p = pluto.get(k)
+            if not kind or not p:
+                continue
+            value, size = dollars(r["curmkttot"]), dollars(p["bldgarea"])
+            m = re.match(r"(\d+)(-\d+)?\s+(\S.*)$", " ".join(p["address"].upper().split()))
+            try:
+                pt = (round(float(p["longitude"]), 6), round(float(p["latitude"]), 6))
+            except ValueError:
+                continue
+            if not m or value <= 0 or size < 300 or dollars(p["unitsres"]) > 3:
+                continue
+            row = co_row(county, k, m.group(1), m.group(3), "", city, p["zipcode"], kind, value, size,
+                         dollars(p["yearbuilt"]), None, pt, 2026, dollars(r["curmktland"]), dollars(p["lotarea"]) / 43560)
+            row["ADDR_FULL"] = f"{m.group(1)}{m.group(2) or ''} {m.group(3)}"
+            row["EFF_YEAR"] = eff_year(p["yearbuilt"], p["yearalter1"])
+            rows.append(row)
+        print(f"  {city} NY: roll years {years.most_common(3)}, classes {classes.most_common(8)}; {len(rows)} homes")
+        return write_rows(out, split_big_cities(rows, 30000))
+    return fetch
+
+
+STANDALONE.update({f"{county} NY": fetch_nyc(b) for b, (county, _) in NYC_BOROS.items()})
+
+
 # ---- Florida: the Department of Revenue's statewide parcel layer (published by the state GIS office), which joins
 # every county property appraiser's parcel map with the state tax roll (NAL file): just value (JV, Florida's market
 # value), living area, year built, the two latest sales and the property address. Owner and fiduciary columns are
