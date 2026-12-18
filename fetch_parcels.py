@@ -5171,6 +5171,56 @@ def fetch_pima_az(out: Path) -> int:
 STANDALONE["Pima AZ"] = fetch_pima_az
 
 
+# Washington, DC: the Office of Tax and Revenue's records on DC GIS (maps2.dcgis.dc.gov Property_and_Land). Owner
+# Polygons (common ownership layer, 40): proposed value for tax year 2027 (NEWTOTAL, valued January 1, 2026) with its
+# land part, lot area, premise address, and the parcel outline for the map point. Residential CAMA (25): gross
+# building area, year built and remodeled, grade, condition, and the last sale with the Assessor's qualified flag.
+# Joined on SSL (square, suffix, lot). Owner and mailing columns are never requested. Condominiums are left out.
+DC_PARCELS = "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/40"
+DC_CAMA = "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/25"
+DC_GRADES = {"LOW QUALITY": 5, "FAIR QUALITY": 7, "AVERAGE": 9, "ABOVE AVERAGE": 10, "GOOD QUALITY": 12,
+             "VERY GOOD": 13, "EXCELLENT": 15, "SUPERIOR": 16}
+
+
+def fetch_dc(out: Path) -> int:
+    from collections import Counter
+    cama, many, grades = {}, set(), Counter()
+    for r in table_rows(DC_CAMA, ["SSL", "GBA", "AYB", "EYB", "YR_RMDL", "GRADE_D", "CNDTN_D", "NUM_UNITS", "BLDG_NUM",
+                                  "SALEDATE", "PRICE", "QUALIFIED"], page=1000):
+        k = " ".join(str(r.get("SSL") or "").split())
+        if k in cama:
+            many.add(k)
+        cama[k] = r
+        grades[str(r.get("GRADE_D") or "")] += 1
+    print("  DC grades:", grades.most_common(12))
+    rows = []
+    for r in table_rows(DC_PARCELS, ["SSL", "PREMISEADD", "NEWTOTAL", "NEWLAND", "LANDAREA"], page=1000, geom=True):
+        k = " ".join(str(r.get("SSL") or "").split())
+        c = cama.get(k)
+        if not c or k in many or dollars(c.get("NUM_UNITS")) > 1:
+            continue
+        m = re.match(r"(\d+)[A-Z]?(?:-\d+)?\s+(.+?)\s+WASHINGTON\s+DC\s+(\d{5})", " ".join(str(r.get("PREMISEADD") or "").upper().split()))
+        value, size, pt = dollars(r.get("NEWTOTAL")), dollars(c.get("GBA")), r.get("_pt")
+        if not m or not pt or value <= 0 or size < 300:
+            continue
+        sale = None
+        if str(c.get("QUALIFIED") or "").upper() == "Q" and dollars(c.get("PRICE")) >= 10000 and c.get("SALEDATE"):
+            sale = (epoch_date(c["SALEDATE"]), dollars(c["PRICE"]))
+        land = dollars(r.get("NEWLAND"))
+        row = co_row("Washington City", k, m.group(1), m.group(2), "", "Washington", m.group(3), "single family", value,
+                     size, dollars(c.get("AYB")), sale if sale and sale[0] else None, pt, 2027,
+                     land if 0 < land < value else 0, round(dollars(r.get("LANDAREA")) / 43560, 4))
+        row["COND_SCALE"] = cond_num(c.get("CNDTN_D"))
+        row["GRADE_SCALE"] = DC_GRADES.get(str(c.get("GRADE_D") or "").strip().upper(), 0)
+        row["EFF_YEAR"] = eff_year(c.get("AYB"), c.get("YR_RMDL"))
+        rows.append(row)
+    print(f"  Washington DC: {len(cama)} CAMA records, {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Washington City DC"] = fetch_dc
+
+
 # Utah: the state's parcel layers with county assessor data (UGRC "LIR" parcels, services1.arcgis.com/99lidPhWCzftIe9K,
 # one per county): total and land market value, building square feet, year built and effective year, acres, site
 # address and city. One house per parcel only. No sales (Utah does not disclose sale prices) and no ZIP (placed in
