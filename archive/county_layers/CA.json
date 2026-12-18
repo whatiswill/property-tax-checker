@@ -541,5 +541,13 @@
    "TRA_Tax",
    "Acres_Tax"
   ]
+ },
+ "San Diego County (SanGIS)": {
+  "count": 1000000,
+  "count_note": "estimate until first load",
+  "fields": null,
+  "in_state": true,
+  "url": "https://webmaps.sandiego.gov/arcgis/rest/services/GeocoderMerged/MapServer/1",
+  "value_fields": []
  }
 }
