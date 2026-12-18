@@ -22,16 +22,35 @@ def xlsx(fh):
             show(header, [next(it, ()) for _ in range(3)])
 
 
+STREET = re.compile(r"\b\d{1,6} +[A-Z0-9][A-Z0-9 .]{1,30}? (ST|AVE|RD|DR|LN|WAY|CT|BLVD|PL|CIR|TRL|HWY)\b")
+
+
 def text(fh, name):
     t = io.TextIOWrapper(fh, encoding="latin-1", newline="")
     first = t.readline()
-    delim = "\t" if first.count("\t") > first.count(",") else "|" if first.count("|") > first.count(",") else ","
+    counts = {d: first.count(d) for d in ("\t", "|", "~", ",")}
+    delim = max(counts, key=counts.get)
+    if counts[delim] == 0:   # fixed width: never print raw lines (names sit inside them); counts only
+        lens, street, n = {}, 0, 0
+        for line in [first, *t]:
+            n += 1
+            lens[len(line.rstrip("\r\n"))] = lens.get(len(line.rstrip("\r\n")), 0) + 1
+            street += bool(STREET.search(line.upper()))
+        print(f"  fixed-width text: {n} lines, commonest lengths {sorted(lens.items(), key=lambda kv: -kv[1])[:3]}, "
+              f"{street} lines ({street / max(n, 1):.0%}) hold a street address pattern")
+        return
     rows = [next(csv.reader([first], delimiter=delim))]
     rd = csv.reader(t, delimiter=delim)
     for _ in range(3):
         rows.append(next(rd, []))
     show(rows[0], rows[1:])
-    print("  more rows:", sum(1 for _ in t))
+    header, filled, n = rows[0], [0] * len(rows[0]), 0
+    for r in [*rows[1:], *rd]:
+        n += 1
+        for i, v in enumerate(r[:len(header)]):
+            filled[i] += bool(v.strip())
+    print(f"  rows: {n}; filled share per column: " + ", ".join(
+        f"{h}={f / max(n, 1):.0%}" for h, f in zip(header, filled)))
 
 
 def one(name, fh):
