@@ -1,22 +1,452 @@
 
-===== https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer?f=json
- status 200 application/json;charset=UTF-8 None
-  first bytes: b'{"currentVersion":11.5,"cimVersion":"3.5.0","serviceDescription":"Provided by the Office of the Chief Technology Officer","mapName":"Property_and_Land","description":"Property and Land Map Service provided by DC GIS.","copyrightText":"DC GIS","supportsDynamicLayers":true,"layers":[{"id":42,"name":"Boundary Stones Location","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPoint","supportsDynamicLegends":true},{"id":8,"name":"District Land Points","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPoint","supportsDynamicLegends":true},{"id":62,"name":"Affordable Housing","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPoint","supportsDynamicLegends":true},{"id":63,"name":"Real Estate Portfolio","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPoint","supportsDynamicLegends":true},{"id":74,"name":"WDCEP Development Point","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPoint","supportsDynamicLegends":true},{"id":10,"name":"Certificate Of Occupancy Points","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":10000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPoint","supportsDynamicLegends":true},{"id":82,"name":"Vacant and Blighted Building Addresses","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPoint","supportsDynamicLegends":true},{"id":1,"name":"Alley Frontage Lines","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":10000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolyline","supportsDynamicLegends":true},{"id":9,"name":"Building Restriction Lines","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":5000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolyline","supportsDynamicLegends":true},{"id":48,"name":"Public Easement Lines","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolyline","supportsDynamicLegends":true},{"id":29,"name":"Highway Plan Lines","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":5000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolyline","supportsDynamicLegends":true},{"id":79,"name":"Alley Street Changes (Dimensions)","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolyline","supportsDynamicLegends":true},{"id":73,"name":"District Land Lines (Dimensions)","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolyline","supportsDynamicLegends":true},{"id":51,"name":"Owner Lines (Dimensions)","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":10000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolyline","supportsDynamicLegends":true},{"id":77,"name":"District Structures","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":7,"name":"Assessment Sub-Neighborhoods","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":6,"name":"Assessment Neighborhoods","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":81,"name":"Vacant and Blighted Building Footprints","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":40,"name":"Owner Polygons (Common Ownership Layer)","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":15000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":75,"name":"Alley and Street Changes","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":78,"name":"Land Boundary Changes","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":11,"name":"Military Bases","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":44,"name":"Condo Approval Lots","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":10000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":49,"name":"District Land (RPTA Ownership)","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":0,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":61,"name":"District Land","parentLayerId":-1,"defaultVisibility":false,"subLayerIds":null,"minScale":24000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true},{"id":50,"name":"Federal Land (RPTA Ownership)","parentLayerId":-1,"defaultVisibi'
-  parcel-like services: []
-  layers: [(42, 'Boundary Stones Location'), (8, 'District Land Points'), (62, 'Affordable Housing'), (63, 'Real Estate Portfolio'), (74, 'WDCEP Development Point'), (10, 'Certificate Of Occupancy Points'), (82, 'Vacant and Blighted Building Addresses'), (1, 'Alley Frontage Lines'), (9, 'Building Restriction Lines'), (48, 'Public Easement Lines'), (29, 'Highway Plan Lines'), (79, 'Alley Street Changes (Dimensions)'), (73, 'District Land Lines (Dimensions)'), (51, 'Owner Lines (Dimensions)'), (77, 'District Structures'), (7, 'Assessment Sub-Neighborhoods'), (6, 'Assessment Neighborhoods'), (81, 'Vacant and Blighted Building Footprints'), (40, 'Owner Polygons (Common Ownership Layer)'), (75, 'Alley and Street Changes'), (78, 'Land Boundary Changes'), (11, 'Military Bases'), (44, 'Condo Approval Lots'), (49, 'District Land (RPTA Ownership)'), (61, 'District Land'), (50, 'Federal Land (RPTA Ownership)'), (2, 'Air Rights Lots (Historical)'), (38, 'Tax Lots (Historical)'), (32, 'Parcel Lots (Historical)'), (34, 'Record Lots (Historical)'), (36, 'Reservations (Historical)'), (3, 'Air Rights Lots'), (39, 'Tax Lots'), (33, 'Parcel Lots'), (35, 'Record Lots'), (37, 'Reservations'), (5, 'Appropriations'), (41, 'Square Boundaries'), (57, 'PROPERTY SALES (CAMA)'), (68, 'RESIDENTIAL UNITS'), (52, 'CONDORELATE'), (54, 'USECODE'), (66, 'ITSPE OWNER POLY DATA DICTIONARY'), (70, 'TAX EXEMPT PROPERTY (RPTA)'), (71, 'WDCEP DEVELOPMENT REPORT'), (55, 'CONDOONETOMANY'), (23, 'COMMERCIAL (CAMA)'), (24, 'CONDOMINIUM (CAMA)'), (25, 'RESIDENTIAL (CAMA)'), (72, 'CONDO REGIME'), (80, 'ITSPE VACANT/BLIGHTED BUILDING'), (65, 'ITSPE MIX TAX TYPE'), (64, 'ITSPE PROPERTY TAX RATE'), (56, 'ITSPE FACTS'), (58, 'ITSPE VACANT PROPERTY'), (53, 'ITSPE'), (69, 'SURVEYOR DOCUMENT SYSTEM'), (12, 'DOB PERMIT LINKS')]
+===== https://www.hamiltontn.gov/_downloadsAssessor/AssessorBuildingExport.zip
+ status 200 application/x-zip-compressed 5236935
+ in zip: AssessorBuildingExport.txt 153241872
+  columns: 113I        D           006         01        Single - Family Residence                                                                                     199500000000000000000000000000000001670000001.0       R_02      HIP/GABLE                                         R_04      SHINGLE ASPH                                      R_33      VINYL                                                                                                         R_21      CENTRL HEAT&                                      000013434500000000017031                                              HUNTER GLEN DR                                                                                                                                                                                                                                                 RS        RESIDENTIAL                                       OOLTEWAH                                          000200000000                                           
+  row: {"113I        D           006         01        Single - Family Residence                                                                                     199500000000000000000000000000000001670000001.0       R_02      HIP/GABLE                                         R_04      SHINGLE ASPH                                      R_33      VINYL                                                                                                         R_21      CENTRL HEAT&                                      000013434500000000017031                                              HUNTER GLEN DR                                                                                                                                                                                                                                                 RS        RESIDENTIAL                                       OOLTEWAH                                          000200000000                                           ": "113I        D           007         01        Single - Family Residence                                                                                     200800000000000000000000000000000001456000001.5       R_02      HIP/GABLE                                         R_04      SHINGLE ASPH                                      R_33      VINYL                                                                                                         R_21      CENTRL HEAT&                                      000013434600000000017029                                              HUNTER GLEN DR                                                                                                                                                                                                                                                 RS        RESIDENTIAL                                       OOLTEWAH                                          000200000001                                           "}
+  row: {"113I        D           006         01        Single - Family Residence                                                                                     199500000000000000000000000000000001670000001.0       R_02      HIP/GABLE                                         R_04      SHINGLE ASPH                                      R_33      VINYL                                                                                                         R_21      CENTRL HEAT&                                      000013434500000000017031                                              HUNTER GLEN DR                                                                                                                                                                                                                                                 RS        RESIDENTIAL                                       OOLTEWAH                                          000200000000                                           ": "113I        D           008         01        Single - Family Residence                                                                                     199500000000000000000000000000000001304000001.0       R_02      HIP/GABLE                                         R_04      SHINGLE ASPH                                      R_11      WOOD FR W SH                                                                                                  R_21      CENTRL HEAT&                                      000013434700000000017025                                              HUNTER GLEN DR                                                                                                                                                                                                                                                 RS        RESIDENTIAL                                       OOLTEWAH                                          000200000000                                           "}
+  row: {"113I        D           006         01        Single - Family Residence                                                                                     199500000000000000000000000000000001670000001.0       R_02      HIP/GABLE                                         R_04      SHINGLE ASPH                                      R_33      VINYL                                                                                                         R_21      CENTRL HEAT&                                      000013434500000000017031                                              HUNTER GLEN DR                                                                                                                                                                                                                                                 RS        RESIDENTIAL                                       OOLTEWAH                                          000200000000                                           ": "113I        D           009         01        Single - Family Residence                                                                                     199500000000000000000000000000000001980000001.0       R_02      HIP/GABLE                                         R_04      SHINGLE ASPH                                      R_33      VINYL                                                                                                         R_21      CENTRL HEAT&                                      000013434800000000017023                                              HUNTER GLEN DR                                                                                                                                                                                                                                                 RS        RESIDENTIAL                                       OOLTEWAH                                          000200000000                                           "}
+  more rows: 152932
 
-===== https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Location_WebMercator/MapServer/0
- name: Address Points | max rows per page: 2000
-  fields: ADDRESS | ADDRESS_NUMBER | ADDRESS_NUMBER_SUFFIX | ADDRESS_TYPE | STREET_NAME | QUADRANT | CITY | STATE | ZIPCODE | COUNTRY | STATUS | STREET_TYPE | SSL | SQUARE | SUFFIX | LOT | SSL_ALIGNMENT | WARD | SMD | ANC | HAS_SSL | HAS_PLACE_NAME | HAS_CONDO | HAS_RESIDENTIAL_UNIT | STREET_VIEW_URL | RESIDENTIAL_TYPE | PLACEMENT | BUILDING | MULTIPLE_LAND_SSL | GRID_DIRECTION | HOUSING_UNIT_COUNT | RESIDENTIAL_UNIT_COUNT | MAR_ID | ROUTEID | BLOCKKEY | SUBBLOCKKEY | NATIONAL_GRID | METADATA_ID | BEFORE_DATE | BEFORE_DATE_SOURCE | BEGIN_DATE | BEGIN_DATE_SOURCE | FIRST_KNOWN_DATE | FIRST_KNOWN_DATE_SOURCE | Y_COORDINATE | X_COORDINATE | LATITUDE | LONGITUDE | CREATED_DATE | LAST_EDITED_DATE | SHAPE | OBJECTID | SE_ANNO_CAD_DATA
- rows: 144458
-  columns: ADDRESS | ADDRESS_NUMBER | ADDRESS_NUMBER_SUFFIX | ADDRESS_TYPE | STREET_NAME | QUADRANT | CITY | STATE | ZIPCODE | COUNTRY | STATUS | STREET_TYPE | SSL | SQUARE | SUFFIX | LOT | SSL_ALIGNMENT | WARD | SMD | ANC | HAS_SSL | HAS_PLACE_NAME | HAS_CONDO | HAS_RESIDENTIAL_UNIT | STREET_VIEW_URL | RESIDENTIAL_TYPE | PLACEMENT | BUILDING | MULTIPLE_LAND_SSL | GRID_DIRECTION | HOUSING_UNIT_COUNT | RESIDENTIAL_UNIT_COUNT | MAR_ID | ROUTEID | BLOCKKEY | SUBBLOCKKEY | NATIONAL_GRID | METADATA_ID | BEFORE_DATE | BEFORE_DATE_SOURCE | BEGIN_DATE | BEGIN_DATE_SOURCE | FIRST_KNOWN_DATE | FIRST_KNOWN_DATE_SOURCE | Y_COORDINATE | X_COORDINATE | LATITUDE | LONGITUDE | CREATED_DATE | LAST_EDITED_DATE | SHAPE | OBJECTID | SE_ANNO_CAD_DATA
-  row: {"ADDRESS": "2347 HUNTER PLACE SE", "ADDRESS_NUMBER": 2347, "ADDRESS_NUMBER_SUFFIX": null, "ADDRESS_TYPE": "ADDRESS", "STREET_NAME": "(hidden)", "QUADRANT": "SE", "CITY": "WASHINGTON", "STATE": "DC", "ZIPCODE": 20020.0, "COUNTRY": "UNITED STATES", "STATUS": "ACTIVE", "STREET_TYPE": "PLACE", "SSL": "5809    0147", "SQUARE": "5809", "SUFFIX": null, "LOT": "0147", "SSL_ALIGNMENT": "ALIGNS WELL", "WARD": "Ward 8", "SMD": "SMD 8B06", "ANC": "ANC 8B", "HAS_SSL": "Y", "HAS_PLACE_NAME": "(hidden)", "HAS_CONDO": "N", "HAS_RESIDENTIAL_UNIT": "N", "STREET_VIEW_URL": "http://maps.google.com/maps?z=16&layer=c&cbll=38.858385,-76.98641365&cbp=11,310.372796736662,,0,2.09", "RESIDENTIAL_TYPE": "RESIDENTIAL", "PLACEMENT": "CENTER OF BUILDING", "BUILDING": "Y", "MULTIPLE_LAND_SSL": null, "GRID_DIRECTION": "EAST", "HOUSING_UNIT_COUNT": 1.0, "RESIDENTIAL_UNIT_COUNT": 0.0, "MAR_ID": 48200.0, "ROUTEID": "13047382", "BLOCKKEY": "04b899be96d11f6c50851212c8d47d0f", "SUBBLOCKKEY": "(hidden)", "NATIONAL_GRID": "18S UJ 27643 02937", "METADATA_ID": 50305207.0, "BEFORE_DATE": null, "BEFORE_DATE_SOURCE": null, "BEGIN_DATE": -799617600000, "BEGIN_DATE_SOURCE": "BUILDING PERMIT", "FIRST_KNOWN_DATE": "(hidden)", "FIRST_KNOWN_DATE_SOURCE": "(hidden)", "Y_COORDINATE": 132285.77, "X_COORDINATE": 401179.22, "LATITUDE": 38.858385, "LONGITUDE": -76.98641365, "CREATED_DATE": 1115870400000, "LAST_EDITED_DATE": 1137620538000, "SHAPE": null, "OBJECTID": 232528381, "SE_ANNO_CAD_DATA": null}
-  row: {"ADDRESS": "4435 BENNING ROAD NE", "ADDRESS_NUMBER": 4435, "ADDRESS_NUMBER_SUFFIX": null, "ADDRESS_TYPE": "ADDRESS", "STREET_NAME": "(hidden)", "QUADRANT": "NE", "CITY": "WASHINGTON", "STATE": "DC", "ZIPCODE": 20002.0, "COUNTRY": "UNITED STATES", "STATUS": "TEMPORARY", "STREET_TYPE": "ROAD", "SSL": "4564    0122", "SQUARE": "4564", "SUFFIX": null, "LOT": "0122", "SSL_ALIGNMENT": null, "WARD": "Ward 7", "SMD": "SMD 7D07", "ANC": "ANC 7D", "HAS_SSL": "N", "HAS_PLACE_NAME": "(hidden)", "HAS_CONDO": "N", "HAS_RESIDENTIAL_UNIT": "N", "STREET_VIEW_URL": null, "RESIDENTIAL_TYPE": "RESIDENTIAL", "PLACEMENT": "CENTER OF PROPERTY", "BUILDING": "N", "MULTIPLE_LAND_SSL": null, "GRID_DIRECTION": "EAST", "HOUSING_UNIT_COUNT": 0.0, "RESIDENTIAL_UNIT_COUNT": 0.0, "MAR_ID": 360020.0, "ROUTEID": "12001502", "BLOCKKEY": "7808e12d5b8028293bcc566fda74854e", "SUBBLOCKKEY": "(hidden)", "NATIONAL_GRID": "18S UJ 28034 06920", "METADATA_ID": 53837846.0, "BEFORE_DATE": null, "BEFORE_DATE_SOURCE": null, "BEGIN_DATE": null, "BEGIN_DATE_SOURCE": null, "FIRST_KNOWN_DATE": "(hidden)", "FIRST_KNOWN_DATE_SOURCE": "(hidden)", "Y_COORDINATE": 136276.6083, "X_COORDINATE": 401483.097300001, "LATITUDE": 38.8943352525, "LONGITUDE": -76.9829039258, "CREATED_DATE": 1793903338000, "LAST_EDITED_DATE": 1794234491000, "SHAPE": null, "OBJECTID": 232839637, "SE_ANNO_CAD_DATA": null}
-
-===== https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/40
- name: Owner Polygons (Common Ownership Layer) | max rows per page: 1000
-  fields: OBJECTID | MAR_ID | RECORDATION_DT | SQUARE | SUFFIX | RES | PAR | LOT | LOT_TYPE | OF_LOT_SEQ | BOOK_NUM | PAGE_NUM | UNDERLIES_CONDO | CONDO_BOOK_NUM | CONDO_PAGE_NUM | EFFECTIVETAXYEAR | QUADRANT | COL | SSL | ARN | ASRNAME | PROPTYPE | TRIGROUP | USECODE | LANDAREA | PRMSWARD | PREMISEADD | NBHD | NBHDNAME | SUBNBHD | UNITNUMBER | OWNERNAME | CAREOFNAME | ADDRESS1 | ADDRESS2 | CITYSTZIP | OLDLAND | OLDIMPR | OLDTOTAL | NEWLAND | NEWIMPR | NEWTOTAL | PHASELAND | PHASEBUILD | PARTPART | VACLNDUSE | LOWNUMBER | STREETNAME | QDRNTNAME | DELCODE | HSTDCODE | CLASSTYPE | TAXRATE | MIXEDUSE | MIX1TXTYPE | MIX1CLASS | MIX1RATE | MIX1LNDPCT | MIX1LNDVAL | MIX1BLDPCT | MIX1BLDVAL | MIX2TXTYPE | MIX2CLASS | MIX2RATE | MIX2LNDPCT | MIX2LNDVAL | MIX2BLDPCT | MIX2BLDVAL | OWNOCCT | COOPUNITS | PCHILDCODE | ABTLOTCODE | SALEPRICE | SALEDATE | INSTNO | ACCEPTCODE | SALETYPE | MORTGAGECO | ASSESSMENT | ANNUALTAX | EXTRACTDAT | CAPCURR | CAPPROP | CY1YEAR | CY1TXSALE | CY1TAX | CY1PEN | CY1INT | CY1FEE | CY1TOTDUE | CY1COLL | CY1BAL | CY1CR | CY2YEAR | CY2TXSALE | CY2TAX | CY2PEN | CY2INT | CY2FEE | CY2TOTDUE | CY2COLL | CY2BAL | CY2CR | PY1YEAR | PY1TXSALE | PY1TAX | PY1PEN | PY1INT | PY1FEE | PY1TOTDUE | PY1COLL | PY1BAL | PY1CR | PY2YEAR | PY2TXSALE | PY2TAX | PY2PEN | PY2INT | PY2FEE | PY2TOTDUE | PY2COLL | PY2BAL | PY2CR | PY3YEAR | PY3TXSALE | PY3TAX | PY3PEN | PY3INT | PY3FEE | PY3TOTDUE | PY3COLL | PY3BAL | PY3CR | PY4YEAR | PY4TXSALE | PY4TAX | PY4PEN | PY4INT | PY4FEE | PY4TOTDUE | PY4COLL | PY4BAL | PY4CR | PY5YEAR | PY5TXSALE | PY5TAX | PY5PEN | PY5INT | PY5FEE | PY5TOTDUE | PY5COLL | PY5BAL | PY5CR | PY6YEAR | PY6TXSALE | PY6TAX | PY6PEN | PY6INT | PY6FEE | PY6TOTDUE | PY6COLL | PY6BAL | PY6CR | PY7YEAR | PY7TXSALE | PY7TAX | PY7PEN | PY7INT | PY7FEE | PY7TOTDUE | PY7COLL | PY7BAL | PY7CR | PY8YEAR | PY8TXSALE | PY8TAX | PY8PEN | PY8INT | PY8FEE | PY8TOTDUE | PY8COLL | PY8BAL | PY8CR | PY9YEAR | PY9TXSALE | PY9TAX | PY9PEN | PY9INT | PY9FEE | PY9TOTDUE | PY9COLL | PY9BAL | PY9CR | PY10YEAR | PY10TXSALE | PY10TAX | PY10PEN | PY10INT | PY10FEE | PY10TOTDUE | PY10COLL | PY10BAL | PY10CR | OWNNAME2 | DEEDS | CONDOLOT | CONDO_REGIME_NUM | CREATEDBYRECORD | RETIREDBYRECORD | STATEDAREA | STATEDAREAUNIT | CALCULATEDAREA | CREATED_DATE | LAST_EDITED_DATE | ISHISTORIC | RECORD | RETIRING_RECORD | SE_ANNO_CAD_DATA | GLOBALID | SHAPE | SHAPE.AREA | SHAPE.LEN
- rows: 137396
-  columns: OBJECTID | MAR_ID | RECORDATION_DT | SQUARE | SUFFIX | RES | PAR | LOT | LOT_TYPE | OF_LOT_SEQ | BOOK_NUM | PAGE_NUM | UNDERLIES_CONDO | CONDO_BOOK_NUM | CONDO_PAGE_NUM | EFFECTIVETAXYEAR | QUADRANT | COL | SSL | ARN | ASRNAME | PROPTYPE | TRIGROUP | USECODE | LANDAREA | PRMSWARD | PREMISEADD | NBHD | NBHDNAME | SUBNBHD | UNITNUMBER | OWNERNAME | CAREOFNAME | ADDRESS1 | ADDRESS2 | CITYSTZIP | OLDLAND | OLDIMPR | OLDTOTAL | NEWLAND | NEWIMPR | NEWTOTAL | PHASELAND | PHASEBUILD | PARTPART | VACLNDUSE | LOWNUMBER | STREETNAME | QDRNTNAME | DELCODE | HSTDCODE | CLASSTYPE | TAXRATE | MIXEDUSE | MIX1TXTYPE | MIX1CLASS | MIX1RATE | MIX1LNDPCT | MIX1LNDVAL | MIX1BLDPCT | MIX1BLDVAL | MIX2TXTYPE | MIX2CLASS | MIX2RATE | MIX2LNDPCT | MIX2LNDVAL | MIX2BLDPCT | MIX2BLDVAL | OWNOCCT | COOPUNITS | PCHILDCODE | ABTLOTCODE | SALEPRICE | SALEDATE | INSTNO | ACCEPTCODE | SALETYPE | MORTGAGECO | ASSESSMENT | ANNUALTAX | EXTRACTDAT | CAPCURR | CAPPROP | CY1YEAR | CY1TXSALE | CY1TAX | CY1PEN | CY1INT | CY1FEE | CY1TOTDUE | CY1COLL | CY1BAL | CY1CR | CY2YEAR | CY2TXSALE | CY2TAX | CY2PEN | CY2INT | CY2FEE | CY2TOTDUE | CY2COLL | CY2BAL | CY2CR | PY1YEAR | PY1TXSALE | PY1TAX | PY1PEN | PY1INT | PY1FEE | PY1TOTDUE | PY1COLL | PY1BAL | PY1CR | PY2YEAR | PY2TXSALE | PY2TAX | PY2PEN | PY2INT | PY2FEE | PY2TOTDUE | PY2COLL | PY2BAL | PY2CR | PY3YEAR | PY3TXSALE | PY3TAX | PY3PEN | PY3INT | PY3FEE | PY3TOTDUE | PY3COLL | PY3BAL | PY3CR | PY4YEAR | PY4TXSALE | PY4TAX | PY4PEN | PY4INT | PY4FEE | PY4TOTDUE | PY4COLL | PY4BAL | PY4CR | PY5YEAR | PY5TXSALE | PY5TAX | PY5PEN | PY5INT | PY5FEE | PY5TOTDUE | PY5COLL | PY5BAL | PY5CR | PY6YEAR | PY6TXSALE | PY6TAX | PY6PEN | PY6INT | PY6FEE | PY6TOTDUE | PY6COLL | PY6BAL | PY6CR | PY7YEAR | PY7TXSALE | PY7TAX | PY7PEN | PY7INT | PY7FEE | PY7TOTDUE | PY7COLL | PY7BAL | PY7CR | PY8YEAR | PY8TXSALE | PY8TAX | PY8PEN | PY8INT | PY8FEE | PY8TOTDUE | PY8COLL | PY8BAL | PY8CR | PY9YEAR | PY9TXSALE | PY9TAX | PY9PEN | PY9INT | PY9FEE | PY9TOTDUE | PY9COLL | PY9BAL | PY9CR | PY10YEAR | PY10TXSALE | PY10TAX | PY10PEN | PY10INT | PY10FEE | PY10TOTDUE | PY10COLL | PY10BAL | PY10CR | OWNNAME2 | DEEDS | CONDOLOT | CONDO_REGIME_NUM | CREATEDBYRECORD | RETIREDBYRECORD | STATEDAREA | STATEDAREAUNIT | CALCULATEDAREA | CREATED_DATE | LAST_EDITED_DATE | ISHISTORIC | RECORD | RETIRING_RECORD | SE_ANNO_CAD_DATA | GLOBALID | SHAPE | SHAPE.AREA | SHAPE.LEN
-  row: {"OBJECTID": 22068504, "MAR_ID": null, "RECORDATION_DT": null, "SQUARE": "PAR", "SUFFIX": "0155", "RES": null, "PAR": "0155", "LOT": "0228", "LOT_TYPE": 6, "OF_LOT_SEQ": 0, "BOOK_NUM": "1486", "PAGE_NUM": "*", "UNDERLIES_CONDO": null, "CONDO_BOOK_NUM": null, "CONDO_PAGE_NUM": null, "EFFECTIVETAXYEAR": null, "QUADRANT": "NE", "COL": "Y", "SSL": "PAR 01550228", "ARN": "318", "ASRNAME": "(hidden)", "PROPTYPE": "Vacant-Zoning Limits", "TRIGROUP": null, "USECODE": "193", "LANDAREA": 209.0, "PRMSWARD": "5", "PREMISEADD": "NE WASHINGTON DC 00000", "NBHD": "056", "NBHDNAME": "(hidden)", "SUBNBHD": "(hidden)", "UNITNUMBER": null, "OWNERNAME": "(hidden)", "CAREOFNAME": "(hidden)", "ADDRESS1": "4712 MIMSEY RD", "ADDRESS2": null, "CITYSTZIP": "UPPR MARLBORO MD 20772-3440", "OLDLAND": 3920.0, "OLDIMPR": 0.0, "OLDTOTAL": 3920.0, "NEWLAND": 3920.0, "NEWIMPR": 0.0, "NEWTOTAL": 3920.0, "PHASELAND": 3920.0, "PHASEBUILD": 0.0, "PARTPART": "N", "VACLNDUSE": null, "LOWNUMBER": "(hidden)", "STREETNAME": "(hidden)", "QDRNTNAME": "(hidden)", "DELCODE": "N", "HSTDCODE": null, "CLASSTYPE": "2", "TAXRATE": 1.65, "MIXEDUSE": null, "MIX1TXTYPE": null, "MIX1CLASS": null, "MIX1RATE": 0.0, "MIX1LNDPCT": 0.0, "MIX1LNDVAL": 0.0, "MIX1BLDPCT": 0.0, "MIX1BLDVAL": 0.0, "MIX2TXTYPE": null, "MIX2CLASS": null, "MIX2RATE": 0.0, "MIX2LNDPCT": 0.0, "MIX2LNDVAL": 0.0, "MIX2BLDPCT": 0.0, "MIX2BLDVAL": 0.0, "OWNOCCT": "(hidden)", "COOPUNITS": 0.0, "PCHILDCODE": null, "ABTLOTCODE": null, "SALEPRICE": 0.0, "SALEDATE": null, "INSTNO": null, "ACCEPTCODE": null, "SALETYPE": null, "MORTGAGECO": null, "ASSESSMENT": 3920.0, "ANNUALTAX": 64.68, "EXTRACTDAT": 1797397200000, "CAPCURR": 3920.0, "CAPPROP": 3920.0, "CY1YEAR": "2026", "CY1TXSALE": null, "CY1TAX": 32.34, "CY1PEN": 3.23, "CY1INT": 4.41, "CY1FEE": 0.0, "CY1TOTDUE": 39.98, "CY1COLL": 0.0, "CY1BAL": 39.98, "CY1CR": 0.0, "CY2YEAR": "2026", "CY2TXSALE": null, "CY2TAX": 32.34, "CY2PEN": 3.23, "CY2INT": 1.96, "CY2FEE": 0.0, "CY2TOTDUE": 37.53, "CY2COLL": 0.0, "CY2BAL": 37.53, "CY2CR": 0.0, "PY1YEAR": "2025", "PY1TXSALE": null, "PY1TAX": 64.68, "PY1PEN": 6.46, "PY1INT": 18.13, "PY1FEE": 0.0, "PY1TOTDUE": 89.27, "PY1COLL": 0, "PY1BAL": 89.27, "PY1CR": 0.0, "PY2YEAR": "2024", "PY2TXSALE": "RS", "PY2TAX": 64.68, "PY2PEN": 6.46, "PY2INT": 29.89, "PY2FEE": 580.0, "PY2TOTDUE": 681.03, "PY2COLL": 0.0, "PY2BAL": 681.03, "PY2CR": 0.0, "PY3YEAR": "2023", "PY3TXSALE": "RS", "PY3TAX": 63.36, "PY3PEN": 6.34, "PY3INT": 40.8, "PY3FEE": 200.0, "PY3TOTDUE": 310.5, "PY3COLL": 
-  row: {"OBJECTID": 22068505, "MAR_ID": null, "RECORDATION_DT": null, "SQUARE": "PAR", "SUFFIX": "0166", "RES": null, "PAR": "0166", "LOT": "0084", "LOT_TYPE": 6, "OF_LOT_SEQ": 0, "BOOK_NUM": "866 & 62", "PAGE_NUM": "* & 50", "UNDERLIES_CONDO": null, "CONDO_BOOK_NUM": null, "CONDO_PAGE_NUM": null, "EFFECTIVETAXYEAR": null, "QUADRANT": "NE", "COL": "Y", "SSL": "PAR 01660084", "ARN": "214", "ASRNAME": "(hidden)", "PROPTYPE": "Residential-Single Family (Det", "TRIGROUP": null, "USECODE": "012", "LANDAREA": 3614.0, "PRMSWARD": "5", "PREMISEADD": "2507 RHODE ISLAND AVE NE WASHINGTON DC 20018", "NBHD": "056", "NBHDNAME": "(hidden)", "SUBNBHD": "(hidden)", "UNITNUMBER": null, "OWNERNAME": "(hidden)", "CAREOFNAME": "(hidden)", "ADDRESS1": "2507 BRENTWOOD RD NE", "ADDRESS2": null, "CITYSTZIP": "WASHINGTON DC 20018-2603", "OLDLAND": 322350.0, "OLDIMPR": 237780.0, "OLDTOTAL": 560130.0, "NEWLAND": 323930.0, "NEWIMPR": 240470.0, "NEWTOTAL": 564400.0, "PHASELAND": 323930.0, "PHASEBUILD": 241140.0, "PARTPART": "N", "VACLNDUSE": null, "LOWNUMBER": "(hidden)", "STREETNAME": "(hidden)", "QDRNTNAME": "(hidden)", "DELCODE": "N", "HSTDCODE": null, "CLASSTYPE": "1B", "TAXRATE": 0.85, "MIXEDUSE": null, "MIX1TXTYPE": null, "MIX1CLASS": null, "MIX1RATE": 0.0, "MIX1LNDPCT": 0.0, "MIX1LNDVAL": 0.0, "MIX1BLDPCT": 0.0, "MIX1BLDVAL": 0.0, "MIX2TXTYPE": null, "MIX2CLASS": null, "MIX2RATE": 0.0, "MIX2LNDPCT": 0.0, "MIX2LNDVAL": 0.0, "MIX2BLDPCT": 0.0, "MIX2BLDVAL": 0.0, "OWNOCCT": "(hidden)", "COOPUNITS": 0.0, "PCHILDCODE": null, "ABTLOTCODE": null, "SALEPRICE": 0.0, "SALEDATE": null, "INSTNO": null, "ACCEPTCODE": null, "SALETYPE": null, "MORTGAGECO": "LER", "ASSESSMENT": 565070.0, "ANNUALTAX": 4803.1, "EXTRACTDAT": 1787889600000, "CAPCURR": 565070.0, "CAPPROP": 564400.0, "CY1YEAR": "2026", "CY1TXSALE": null, "CY1TAX": 2401.55, "CY1PEN": 0.0, "CY1INT": 0.0, "CY1FEE": 0.0, "CY1TOTDUE": 2401.55, "CY1COLL": 2401.55, "CY1BAL": 0.0, "CY1CR": 0.0, "CY2YEAR": "2026", "CY2TXSALE": null, "CY2TAX": 2401.55, "CY2PEN": 0.0, "CY2INT": 0.0, "CY2FEE": 0.0, "CY2TOTDUE": 2401.55, "CY2COLL": 2401.55, "CY2BAL": 0.0, "CY2CR": 0.0, "PY1YEAR": "2025", "PY1TXSALE": null, "PY1TAX": 4761.11, "PY1PEN": 0.0, "PY1INT": 0.0, "PY1FEE": 0.0, "PY1TOTDUE": 4761.11, "PY1COLL": 4761, "PY1BAL": 0.0, "PY1CR": 0.0, "PY2YEAR": "2024", "PY2TXSALE": null, "PY2TAX": 4702.8, "PY2PEN": 0.0, "PY2INT": 0.0, "PY2FEE": 0.0, "PY2TOTDUE": 4702.8, "PY2COLL": 4702.8, "PY2BAL": 0.0, "PY2CR": 0.0, "PY3YEAR": "2023", "PY3TXSALE": null, "PY3TAX": 45
+===== https://www.hamiltontn.gov/_downloadsAssessor/AssessorExtractLayout.pdf
+ status 200 application/pdf 748633
+Hamilton County Government 
+Information Technology 
+David Murphy 
+6125 Preservation Drive  
+Chattanooga, TN 37416 
+Voice  423-209-6250 
+Fax  423-209-6251 
+Email  davidm@hamiltontn.gov 
+March 22, 2019 (last revision date) 
+ 
+Dear Customer; 
+The enclosed is a complete description of the files which the Assessor of Property has made 
+available to you. The information following the file layout, are support tables that describe the 
+fields that contain codes. The files are stored in ZIP archive files. To extract a file from the ZIP 
+archive, double click the file name in Windows Explorer. This will open the archive file as a 
+folder. Copy the file out of the archive folder and paste it somewhere on your machine. Below is 
+a name and brief description of each archive file and what it contains. 
+ 
+AssessorExtract.txt = General Parcel Information – Once extracted, this file will require about 
+300mb of hard drive space. This file contains basic property information, owner information, 
+descriptions, sales information, total land value, building value, appraisal, and assessment.  
+ 
+Also enclosed is a complete description of the comma delimited file or CSV file which the 
+Assessor of Property has made available. The file is stored in a ZIP archive file. To extract a file 
+from the ZIP archive, double click the file name in Windows Explorer. This will open the archive 
+file as a folder. Copy the file out of the archive folder and paste it somewhere on your machine. 
+Below is a name and brief description of the extract and what it contains. One of the best things 
+about this file is that if you double click the .CSV file, and if you have MS Excel on your 
+machine, it will automatically within Excel making it easier to view. 
+ 
+AssessorBuildingExtract.txt = Building/Improvement Information – Once extracted, this file will 
+require about 140mb of hard drive space. This file contains descriptive information about the 
+buildings on the parcels. This information will include district, year built, size/area, story height, 
+number of bathrooms, and various building structural information. Use the Map, Group, and 
+Parcel to link these buildings back to their general parcel information. 
+ 
+There are the tables listed below along with their record layouts. Further below that are some 
+support codes along with what those codes represent. Please let me know if you see any 
+problems with these codes. 
+ 
+If I can be of any further assistance, please don’t hesitate to contact me. 
+ 
+Sincerely, 
+David Murphy 
+Applications Development Manager 
+ 
+ 
+  ---- page break
+New Assessor Master File Export layout - AssessorExtract.txt - total record length = 1999 
+ 
+Field     Starts Ends Length Type  Decimal 
+GISLink     0001 0016 0016 AlphaNumeric 
+OwnerName1    0017 0166 0150 AlphaNumeric 
+OwnerName2    0167 0316 0150 AlphaNumeric 
+OwnerName3    0317 0466 0150 AlphaNumeric 
+PropStNum    0467 0476 0010 AlphaNumeric 
+PropDirPfx    0477 0486 0010 AlphaNumeric 
+PropStName    0487 0521 0035 AlphaNumeric 
+PropSfx     0522 0526 0005 AlphaNumeric 
+PropAddrUnit    0527 0536 0010 AlphaNumeric 
+PropAddress    0537 0596 0060 AlphaNumeric 
+Map     0597 0608 0012 AlphaNumeric 
+Group     0609 0620 0012 AlphaNumeric 
+Parcel     0621 0632 0012 AlphaNumeric 
+TaxMapNumber   0633 0647 0015 AlphaNumeric 
+MailStNum    0648 0652 0005 AlphaNumeric 
+MailStDirPfx    0653 0655 0003 AlphaNumeric 
+MailStName    0656 0695 0040 AlphaNumeric  
+MailTypeSfx    0696 0700 0005 AlphaNumeric 
+MailUnit    0701 0710 0010 AlphaNumeric 
+MailAddrLine2    0711 0750 0040 AlphaNumeric 
+MailCity    0751 0775 0025 AlphaNumeric 
+MailState    0776 0785 0010 AlphaNumeric 
+MailZip     0786 0801 0016 AlphaNumeric 
+LegalDesc1    0802 0836 0035 AlphaNumeric 
+LegalDesc2    0837 0871 0035 AlphaNumeric 
+LegalDesc3    0872 0906 0035 AlphaNumeric 
+LegalDesc4    0907 0941 0035 AlphaNumeric 
+LegalDesc5    0942 0976 0035 AlphaNumeric 
+LegalDesc6    0977 1011 0035 AlphaNumeric 
+LegalDesc7    1012 1046 0035 AlphaNumeric 
+LegalDesc8    1047 1081 0035 AlphaNumeric 
+LotDim1    1082 1111 0030 AlphaNumeric 
+LotDim2    1112 1126 0015 AlphaNumeric 
+CalcAcres    1127 1146 0020 Decimal 4 
+MapAcres    1147 1166 0020 Decimal 4 
+DeedAcres    1167 1186 0020 Decimal 4 
+LUCode     1187 1205 0019 Decimal 0 
+NeighborhoodCode   1206 1217 0012 AlphaNumeric 
+LandValue    1218 1237 0020 Decimal 0 
+  ---- page break
+BuildingValue    1238 1257 0020 Decimal 0 
+AppraisedValue    1258 1277 0020 Decimal 0 
+AssessedValue    1278 1297 0020 Decimal 0 
+District     1298 1301 0004 AlphaNumeric 
+ControlMap    1302 1306 0005 AlphaNumeric 
+Zoning     1307 1310 0004 AlphaNumeric 
+ImpCode    1311 1329 0019 AlphaNumeric 
+PropType    1330 1331 0002 AlphaNumeric 
+ExemptCode    1332 1335 0004 AlphaNumeric 
+Plat1Book    1336 1172 0010 AlphaNumeric 
+Plat1Page    1346 1182 0010 AlphaNumeric 
+Plat1PG     1356 1192 0010 AlphaNumeric 
+Plat1Lot    1366 1202 0010 AlphaNumeric 
+Plat2Book    1376 1206 0010 AlphaNumeric 
+Plat2Page    1386 1210 0010 AlphaNumeric 
+Plat2PG     1396 1214 0010 AlphaNumeric 
+Plat2Lot    1406 1222 0010 AlphaNumeric 
+TaxRlfCode    1416 1416 0001 AlphaNumeric 
+EmptySpace    1417 1454 0038 AlphaNumeric 
+PrintMap    1455 1459 0005 AlphaNumeric 
+EmptySpace    1460 1565 0106 AlphaNumeric 
+Sale1Year    1566 1569 0004 AlphaNumeric 
+Sale1Month    1570 1571 0002 AlphaNumeric 
+Sale1Day    1572 1573 0002 AlphaNumeric 
+Sale1Consideration   1574 1592 0019 AlphaNumeric 
+Sale1Book    1593 1612 0020 AlphaNumeric 
+Sale1Page    1613 1632 0020 AlphaNumeric 
+Sale1Type    1633 1639 0007 AlphaNumeric 
+Sale1Conf    1640 1643 0004 AlphaNumeric 
+ 
+Sale2Year    1644 1647 0004 AlphaNumeric 
+Sale2Month    1648 1649 0002 AlphaNumeric 
+Sale2Day    1650 1651 0002 AlphaNumeric 
+Sale2Consideration   1652 1670 0019 AlphaNumeric 
+Sale2Book    1671 1290 0020 AlphaNumeric 
+Sale2Page    1691 1710 0020 AlphaNumeric 
+Sale2Type    1711 1717 0007 AlphaNumeric 
+Sale2Conf    1718 1721 0004 AlphaNumeric 
+ 
+Sale3Year    1722 1725 0004 AlphaNumeric 
+Sale3Month    1726 1727 0002 AlphaNumeric 
+Sale3Day    1728 1729 0002 AlphaNumeric 
+  ---- page break
+Sale3Consideration   1730 1748 0019 AlphaNumeric 
+Sale3Book    1749 1768 0020 AlphaNumeric 
+Sale3Page    1769 1788 0020 AlphaNumeric 
+Sale3Type    1789 1795 0007 AlphaNumeric 
+Sale3Conf    1796 1799 0004 AlphaNumeric 
+ 
+Sale4Year    1800 1803 0004 AlphaNumeric 
+Sale4Month    1804 1805 0002 AlphaNumeric 
+Sale4Day    1806 1807 0002 AlphaNumeric 
+Sale4Consideration   1808 1826 0019 AlphaNumeric 
+Sale4Book    1827 1846 0020 AlphaNumeric 
+Sale4Page    1847 1866 0020 AlphaNumeric 
+Sale4Type    1867 1873 0007 AlphaNumeric 
+Sale4Conf    1874 1877 0004 AlphaNumeric 
+ 
+EmptySpace    1878 1915 0038 AlphaNumeric 
+ 
+Subdivision    1916 1935 0020 AlphaNumeric 
+SortDist     1936 1938 0003 AlphaNumeric 
+ReferenceNum    1939 1947 0009 AlphaNumeric 
+CurrentUse    1948 1951 0004 AlphaNumeric 
+EmptySpace    1952 1999 0048 AlphaNumeric 
+ 
+  ---- page break
+New Assessor Master File Export layout - AssessorExtract.csv 
+ 
+Field     Type  Decimal 
+GISLink     AlphaNumeric 
+OWNER_NAME_1   AlphaNumeric 
+OWNER_NAME_2   AlphaNumeric 
+OWNER_NAME_3   AlphaNumeric 
+ST_NUM    AplhaNumeric 
+ST_DIR_PFX    AlphaNumeric 
+ST_NAME    AlphaNumeric 
+ST_TYPE_SFX    AlphaNumeric 
+ST_ADDR_UNIT    AlphaNumeric 
+ST_ADDRESS    AlphaNumeric 
+MAP     AlphaNumeric 
+GROUP     AlphaNumeric 
+PARCEL     AlphaNumeric 
+STATE_GRID    AlphaNumeric 
+MAIL_ST_NAME   AlphaNumeric  
+MAIL_UNIT    AlphaNumeric 
+MAIL_LINE_2    AlphaNumeric 
+MAIL_CITY    AlphaNumeric 
+MAIL_STATE    AlphaNumeric 
+MAIL_ZIP    AlphaNumeric 
+LEGAL_DESC    AlphaNumeric 
+CALC_ACRES    Decimal 4 
+LAND_USE_CODE   Decimal 2 
+LAND_USE_CODE_DESC   AlphaNumeric 
+NEIGHBORHOOD_CODE   AlphaNumeric 
+NEIGHBORHOOD_CODE_DESC  AlphaNumeric 
+LAND_VALUE    Decimal 0 
+BUILDING_VALUE   Decimal 0 
+YARDITEMS_VALUE   Decimal 0 
+APPRAISED_VALUE   Decimal 0 
+ASSESSED_VALUE   Decimal 0 
+DISTRICT    AlphaNumeric 
+DISTRICT_DESC    AlphaNumeric 
+ZONING    AlphaNumeric 
+ZONING_DESC    AlphaNumeric 
+PROP_TYPE_CODE   Numeric 0 
+PROP_TYPE_CODE_DESC  AlphaNumeric 
+EXEMPT_ CODE    AlphaNumeric 
+EXEMPT _CODE_DESC   AlphaNumeric 
+  ---- page break
+ 
+PLAT_BOOK_1    AlphaNumeric 
+PLAT _PAGE_1    AlphaNumeric 
+PLAT _PG_1    AlphaNumeric 
+PLAT _LOT_1    AlphaNumeric 
+ 
+SALE_1_DATE    AlphaNumeric  M/d/yyyy 
+SALE _1_CONSIDERATION  Decimal 0 
+SALE _1_BOOK    AlphaNumeric 
+SALE _1_PAGE    AlphaNumeric 
+SALE _1_TYPE    AlphaNumeric 
+SALE _1_CONF    AlphaNumeric 
+ 
+SALE _2_ DATE    AlphaNumeric  M/d/yyyy  
+SALE _2_ CONSIDERATION  Decimal 0 
+SALE _2_ BOOK    AlphaNumeric 
+SALE _2_ PAGE    AlphaNumeric 
+SALE _2_ TYPE    AlphaNumeric 
+SALE _2_ CONF    AlphaNumeric 
+ 
+SALE _3_ DATE    AlphaNumeric  M/d/yyyy 
+SALE _3_ CONSIDERATION  Decimal 0 
+SALE _3_ BOOK    AlphaNumeric 
+SALE _3_ PAGE    AlphaNumeric 
+SALE _3_ TYPE    AlphaNumeric 
+SALE _3_ CONF    AlphaNumeric 
+ 
+SALE _4_ DATE    AlphaNumeric  M/d/yyyy 
+SALE _4_ CONSIDERATION  Decimal 0 
+SALE _4_ BOOK    AlphaNumeric 
+SALE _4_ PAGE    AlphaNumeric 
+SALE _4_ TYPE    AlphaNumeric 
+SALE _4_ CONF    AlphaNumeric 
+ 
+SUBDIVISION_NAME   AlphaNumeric 
+REFERENCE_NUMBER   Numeric 0 
+CURRENT_USE_CODE   AlphaNumeric 
+CURRENT_USE_CODE_DESC  AlphaNumeric
+  ---- page break
+New Assessor Building Export layout - AssessorBuildingExtract.txt - total record length = 1000 
+ 
+Field     Starts Ends Length Type  Decimal 
+Map     0001 0012 0012 AlphaNumeric 
+Group     0013 0024 0012 AlphaNumeric 
+Parcel     0025 0036 0012 AlphaNumeric 
+BuildingType    0037 0046 0010 AlphaNumeric 
+BuildingTypeDescription  0047 0096 0050 AlphaNumeric 
+LandUse    0097 0106 0010 AlphaNumeric 
+LandUseDescription   0107 0156 0050 AlphaNumeric 
+YearBuilt    0157 0160 0004 AlphaNumeric 
+EmptySpace    0161 0180 0020 Decimal 2 
+SizeArea    0181 0200 0020 Decimal 5 
+Storys     0201 0210 0010 AlphaNumeric 
+RoofStructure    0211 0220 0010 AlphaNumeric 
+RoofStructureDescription  0221 0270 0050 AlphaNumeric 
+RoofCover    0271 0280 0010 AlphaNumeric 
+RoofCoverDescription   0281 0330 0050 AlphaNumeric 
+ExteriorWall    0331 0340 0010 AlphaNumeric 
+ExteriorWallDescription   0341 0390 0050 AlphaNumeric 
+ExteriorWall2    0391 0400 0010 AlphaNumeric 
+ExteriorWallDescription2  0401 0450 0050 AlphaNumeric 
+Heat     0451 0460 0010 AlphaNumeric 
+HeatDescription   0461 0510 0050 AlphaNumeric 
+AccountNumber   0511 0520 0010 AlphaNumeric 
+CardNumber    0521 0530 0010 AlphaNumeric 
+StreetNumber    0531 0580 0050 AlphaNumeric 
+StreetName    0581 0835 0255 AlphaNumeric 
+CurrentUse    0836 0845 0010 AlphaNumeric 
+CurrentUseDescription   0846 0895 0050 AlphaNumeric 
+City     0896 0945 0050 AlphaNumeric 
+FullBath    0946 0949 0004 Decimal 0 
+ThreeQuarterBath   0950 0953 0004 Decimal 0 
+HalfBath    0954 0957 0004 Decimal 0 
+EmptySpace    0958 1000 0043 AlphaNumeric 
+  ---- page break
+ 
+PROPERTY TYPE 
+TABLE 
+ 
+CODE    DESCRIPTION 
+ 
+01 County Owned 
+02 City Owned 
+03 State Owned 
+04 Federally Owned 
+05 Religious Usage 
+06 Fraternal Usage 
+07 Office of State Assessed Properties 
+08 Commercial 
+09 Deletes or Combines 
+10 Industrial 
+11 Chattanooga Housing Authority 
+12 Back Tax 
+13 Hospital Authority 
+14 County Schools 
+15 City Schools 
+16 Cemeteries 
+17 Farms 
+18 Forest 
+19 Homestead 
+20 Mineral 
+21 Community Lot 
+22 Residential 
+23 Town of Lookout Mtn 
+24 Signal Mtn 
+25 East Ridge 
+26 Red Bank 
+27 Soddy Daisy 
+28 Collegedale 
+29 Ridgeside 
+30 Lakesite 
+31 Walden 
+32 Rental Property 40%, e.g. Apartment 
+33 Former Greenbelt 
+34 Open Space 
+35 City & County Owned 
+36 Airport Authority 
+37 EPB 
+40 Apartment (117) 
+45 Golf Course 
+50 Mobile Home Pk 
+51 Vacant MH Pad 
+52 Cell Tower 
+97 Leasehold Assessment 
+98 In-Lieu of & Deferred Taxes 
+99 Unworked Parcel 
+ 
+  ---- page break
+SALES TYPE 
+TABLE 
+Code  Definition 
+A Assumption Deed 
+B Combination Sale 
+C Deed In Lieu of Foreclosure 
+D Deed of Correction 
+E Deed –Tenants by Entirety 
+F Decree of Redemption 
+G Divorce 
+H Family Sale 
+I Government Sale 
+J Judgement 
+K Partnership 
+L Refile Deed 
+M Sale Including Personal Property 
+N Substitute Trustee Deed 
+0 Tax Sales 
+P Trustees Sale 
+Q Will 
+S Quitclaim Deed 
+T Tax Order 
+V Charter 
+W Warranty Deed 
+X Master Deed 
+Y Deed Reference 
+ 
+ 
+  ---- page break
+DISTRICT NAMES 
+TABLE 
+ 
+Code  District 
+1 City 
+2 County 
+3 County 
+2C Collegedale 
+2E East Ridge 
+2R Ridgeside 
+3L Lookout Mountain 
+3LS Lakesite 
+3R Red Bank 
+3S Signal Mountain 
+3SD Soddy Daisy 
+3W Walden 
+  ---- page break
+Exempt Codes 
+ 
+C Community Lot 
+E Exempt 
+P Partially Exempt 
+S OSAP State 
+X Leased Land
+  ---- page break
+                                 STANDARD LAND USE CODES 
+                                       TABLE 1.0 
+ 
+        The system may best be described as hierarchical to the extent that 
+        property may always be described in some fashion (e.g. subdivision, 
+        division and category. 
+ 
+        100 RESIDENTIAL 
+ 
+              110 Household Units 
+ 
+                   111  One Family Household Unit 
+                   112  Two Family Household Unit (Duplex) 
+                   113  Multi-Family (4-9 unit Apartment) 
+                   114  Two Family Units (Duplex Owner Occupied) 
+                   115  Triplex 
+116 Condominium, 
+117 Apartment: 10 units or more 
+ 
+              120 Group Quarters 
+                   Rooming and boarding houses, fraternity and sorority house 
+                   and other membership lodgings.  Nursing homes, college 
+                   dormitories, other halls or dormitories, retirement homes, 
+                   religious quarters, orphanages, convents. 
+ 
+              130 (Reserved for future use) 
+ 
+              140 Mobile Homes 
+ 
+                   141 Mobile Homes (Single Trailer) 
+                   142 Mobile Home Park 
+                   143 Mobile Home Park (Privately Owned) 
+ 
+              150 Transient Lodging 
+                   Motels, tourist courts, lodges, hotels and other transient 
+                   lodgings. 
+ 
+        200 MANUFACTURING 
+ 
+              210 Food Manufacturing 
+                   Meat, poultry and small game dressing and packing. 
+                   Creamery butter, cheese natural and processed, Milk, ice 
+                   cream and frozen desserts.  Seafood, fruits, vegetables, 
+                   jams, and jellies canning.  Flour and other grain mill 
+                   products.  Bakery products. 
+ 
+              220 Textile Mill Products Manufacturing 
+                   Woven fabrics, knit goods, dyeing and finishing of 
+                   textile, floor coverings, yarn and threads and other 
+                   textile mill products. 
+ 
+              230 Apparel Manufacturing 
+                   Men and boys clothing, women and girl clothing 
+                   Leather and leather products, fun goods and miscel- 
+                   laneous apparel and accessories. 
+ 
+  ---- page break
