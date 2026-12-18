@@ -1,5 +1,4 @@
-https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ParcelPoints/MapServer/0
-https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ComputerAssistedMassAppraisal/MapServer/1
-https://opendata.maryland.gov/resource/ed4q-f8tm.csv?$select=jurisdiction_code_mdp_field_jurscode,count(*)%20as%20n&$where=mdp_latitude_mdp_field_digycord_converted_to_wgs84%20IS%20NOT%20NULL%20AND%20mdp_latitude_mdp_field_digycord_converted_to_wgs84%20!=%20''&$group=jurisdiction_code_mdp_field_jurscode&$limit=30
-https://www.hamiltontn.gov/_downloadsAssessor/AssessorExportCSV.zip
-https://gis.lincoln.ne.gov/public/rest/services/Assessor/ParcelInformation/MapServer/1
+https://data.cityofnewyork.us/resource/8y4t-faws.csv?$select=year,period,count(*)&$where=boro='4'%20AND%20curtaxclass='1'&$group=year,period&$limit=20
+https://data.cityofnewyork.us/resource/64uk-42ks.csv?$select=count(*)&$where=borocode='4'%20AND%20landuse%20in%20('1','2')
+https://data.cityofnewyork.us/resource/64uk-42ks.csv?$select=bbl,address,bldgarea,latitude&$where=borocode='4'%20AND%20landuse='1'&$limit=3
+https://www.hamiltontn.gov/DownloadRecords.aspx
