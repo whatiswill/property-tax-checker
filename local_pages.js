@@ -177,7 +177,7 @@ ${checkForm('/')}</div></div>
 /* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
    town with enough homes, so people searching for their own place find the free check. These pages never mention the
    packet outside the places where it is on sale, and state each state's appeal window only in general terms. ---------- */
-const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado', PA: 'Pennsylvania', AZ: 'Arizona', UT: 'Utah', OR: 'Oregon', NV: 'Nevada', WI: 'Wisconsin', MI: 'Michigan', MD: 'Maryland', NE: 'Nebraska', NY: 'New York', DC: 'Washington, DC', TN: 'Tennessee', MO: 'Missouri' };
+const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado', PA: 'Pennsylvania', AZ: 'Arizona', UT: 'Utah', OR: 'Oregon', NV: 'Nevada', WI: 'Wisconsin', MI: 'Michigan', MD: 'Maryland', NE: 'Nebraska', NY: 'New York', DC: 'Washington, DC', TN: 'Tennessee', MO: 'Missouri', OK: 'Oklahoma' };
 const CITY_MIN = 1500;               // a city (all its ZIP parts together) needs this many homes for its own page
 const TOWN_MIN = 300;                // Massachusetts and Connecticut towns: each town is its own assessor
 const RULES = {
@@ -203,6 +203,7 @@ const RULES = {
   DC: "In Washington, DC, notices of proposed value go out about March 1. You can ask the Office of Tax and Revenue for a first-level review by April 1, then appeal to the Real Property Tax Appeals Commission.",
   TN: "In Tennessee, notices go out in spring when a value changes. You can ask the Assessor for an informal review, then appeal to the County Board of Equalization in June.",
   MO: "In Missouri, counties set new values in odd years, with notices around June. Appeals go to the County Board of Equalization, usually by mid-July.",
+  OK: "In Oklahoma, values are set as of January 1. A written informal protest to the County Assessor is due 30 days after a notice of increase, or by the first Monday in April if the value did not change; then the County Board of Equalization.",
   AZ: "In Arizona, the county Assessor mails notices of value in February, and you have 60 days from the notice to appeal to the Assessor; after that, the State Board of Equalization.",
   PA: "In Pennsylvania, each county sets its own schedule. Philadelphia mails new values in summer, with a First Level Review due around September 1 and Board of Revision of Taxes appeals due in early October. Allegheny County takes annual appeals in summer (July 1 to September 1 in 2026), free.",
 };

@@ -2965,15 +2965,27 @@ ZCTA_FILE = "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_5
 
 def zips_at(points: list) -> list[str]:
     """The Census ZIP code tabulation area holding each (lon, lat), or "" (for files with no site ZIP)."""
+    return areas_at(ZCTA_FILE, "ZCTA5", points)
+
+
+def places_at(points: list, state_fips: str) -> list[str]:
+    """The Census place (city, town or census-designated place) holding each (lon, lat), or "" outside every place
+    (for files with no site city)."""
+    return areas_at(f"https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_{state_fips}_place_500k.zip", "NAME", points)
+
+
+def areas_at(file_url: str, field: str, points: list) -> list[str]:
+    """The value of `field` (first column whose name starts with it) for the Census shape holding each (lon, lat)."""
     import io
     import shapefile
     if not points:
         return []
-    z = open_zip(ZCTA_FILE)
+    z = open_zip(file_url)
     names = z.namelist()
     shp = shapefile.Reader(shp=io.BytesIO(z.read(next(n for n in names if n.endswith(".shp")))),
                            dbf=io.BytesIO(z.read(next(n for n in names if n.endswith(".dbf")))))
-    key = next(f[0] for f in shp.fields[1:] if f[0].upper().startswith("ZCTA5"))
+    key = next(i for i, f in enumerate(shp.fields[1:]) if f[0].upper() == field) if any(
+        f[0].upper() == field for f in shp.fields[1:]) else next(i for i, f in enumerate(shp.fields[1:]) if f[0].upper().startswith(field))
     x0, x1 = min(p[0] for p in points) - 0.2, max(p[0] for p in points) + 0.2
     y0, y1 = min(p[1] for p in points) - 0.2, max(p[1] for p in points) + 0.2
     grid: dict[tuple, list] = {}
@@ -5309,6 +5321,163 @@ def fetch_davidson_tn(out: Path) -> int:
 
 
 STANDALONE["Davidson TN"] = fetch_davidson_tn
+
+
+# Tennessee counties on the state Comptroller's assessment system publish its CAMA-to-GIS export (CAMAGISDATA, the
+# same columns in every county) as an open ArcGIS layer: appraisal (total) and land value, living area (SFLA), year
+# built and effective year, grade, condition, last sale with its vacant/improved flag and the Comptroller's sale
+# code (A = acceptable, used in ratio studies). ADDRESS is street then number, so the number and street columns are
+# used. No city column: the Census place holding each parcel, else "<County> County". Residential (PROPTYPE 00)
+# parcels with one building of a single-family or condo kind. Owner and mailing columns are never requested.
+TN_EXPORTS = {
+    "Sumner": ("https://services5.arcgis.com/I2fcoygeHRmx0WzS/arcgis/rest/services/Cadastral_Layer/FeatureServer/47", "OBJECTID", True),
+    "Wilson": ("https://services1.arcgis.com/SXlSqsMsFxtSuzjx/arcgis/rest/services/Mt_Juliet_PLM_Tyler/FeatureServer/5", "FID", False),
+    "Tipton": ("https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer/0", "OID", True),
+    "Washington": ("https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0", "FID", False),
+}
+
+
+def tn_sale(date_text, price, vi, code):
+    m = re.fullmatch(r"\s*(\d{2})/(\d{2})/(\d{4})\s*", str(date_text or ""))
+    p = dollars(price)
+    if not m or p < 10000 or str(vi or "").strip() != "I" or str(code or "").strip() != "A":
+        return None
+    return (f"{m.group(3)}-{m.group(1)}-{m.group(2)}", p)
+
+
+def fetch_tn_export(county: str):
+    url, oid, has_points = TN_EXPORTS[county]
+
+    def run(out: Path) -> int:
+        from collections import Counter
+        fields = ["PARID", "TAXYR", "ST_NUM", "STREET", "PROPTYPE", "IMP", "YRBLT", "EFFYRBLT", "SFLA", "GRADE",
+                  "BLDGCOND", "LANDVAL", "APPRAISAL", "SALEDATE", "PRICE", "VI", "AR", "BLDGS", "CAMACALCAC", "ZIP"]
+        if has_points:
+            fields += ["LONGITUDE", "LATITUDE"]
+        rows, seen, kinds, years = [], set(), Counter(), Counter()
+        for r in table_rows(url, fields, where="PROPTYPE = '00' AND SFLA > 0", oid=oid, geom=not has_points):
+            imp = str(r.get("IMP") or "").upper()
+            kinds[imp] += 1
+            kind = "condo" if "CONDO" in imp else "townhouse" if "TOWN" in imp else "single family" if "SINGLE FAM" in imp else ""
+            pin, num = " ".join(str(r.get("PARID") or "").split()), str(r.get("ST_NUM") or "").strip()
+            pt = (r.get("LONGITUDE"), r.get("LATITUDE")) if has_points else r.get("_pt")
+            value, size = dollars(r.get("APPRAISAL")), dollars(r.get("SFLA"))
+            if not kind or not pin or pin in seen or not num.isdigit() or not pt or not pt[0] or dollars(r.get("BLDGS")) > 1 \
+                    or value <= 0 or size < 300:
+                continue
+            seen.add(pin)
+            vy = min(dollars(r.get("TAXYR")) or 2026, 2026)
+            years[vy] += 1
+            land = dollars(r.get("LANDVAL"))
+            row = co_row(county, pin, num, " ".join(str(r.get("STREET") or "").upper().split()), "", "", "", kind,
+                         value, size, dollars(r.get("YRBLT")),
+                         tn_sale(r.get("SALEDATE"), r.get("PRICE"), r.get("VI"), r.get("AR")),
+                         (round(float(pt[0]), 6), round(float(pt[1]), 6)), vy, land if 0 < land < value else 0,
+                         float(r.get("CAMACALCAC") or 0) if kind == "single family" else 0)
+            row["COND_SCALE"] = cond_num(r.get("BLDGCOND"))
+            row["EFF_YEAR"] = eff_year(r.get("YRBLT"), r.get("EFFYRBLT"))
+            rows.append(row)
+        pts = [(r["LON"], r["LAT"]) for r in rows]
+        for r, z, c in zip(rows, zips_at(pts), places_at(pts, "47")):
+            r["ZIP"], r["CTU_NAME"] = z, c or f"{county} County"
+        print(f"  {county} TN kinds:", kinds.most_common(10), "value years:", dict(years))
+        print(f"  {county} TN: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+        return write_rows(out, split_big_cities(rows))
+    return run
+
+
+STANDALONE.update({f"{c} TN": fetch_tn_export(c) for c in TN_EXPORTS})
+
+
+# Rutherford County, Tennessee (Murfreesboro, Smyrna, La Vergne): the county's open parcel layer joined to its
+# appraisal records (Parcel_Data layer 1): total and land value (tax year 2027 roll, values as of 2026), finished area,
+# year built, building type, last sale with the county's code (V = valid). Owner, grantor/grantee and mailing columns
+# are never requested.
+RUTHERFORD_TN = "https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1"
+RUTHERFORD_KINDS = {"SINGLE FAMILY": "single family", "TOWNHOME": "townhouse", "TOWNHSE - 0 LOTLINE": "townhouse",
+                    "CONDOMINIUM": "condo", "CONDO": "condo"}
+
+
+def fetch_rutherford_tn(out: Path) -> int:
+    from collections import Counter
+    rows, seen, kinds = [], set(), Counter()
+    for r in table_rows(RUTHERFORD_TN, ["ParcelID", "FormattedLocation", "LocationCity", "LocationZip", "TotalValue",
+                                        "TotalLandValue", "YearBuilt", "TotalFinishedArea", "BuildingTypeDescription",
+                                        "SalePrice", "SaleDate", "NALCode", "CALCACRES", "AccountType"],
+                        where="TotalFinishedArea > 0 AND TotalValue > 0", geom=True):
+        t = " ".join(str(r.get("BuildingTypeDescription") or "").upper().split())
+        kinds[t] += 1
+        kind = RUTHERFORD_KINDS.get(t) or ("condo" if t.startswith("CONDO") else "")
+        pin = str(r.get("ParcelID") or "").strip()
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("FormattedLocation") or "").upper().split()))
+        value, size = dollars(r.get("TotalValue")), dollars(r.get("TotalFinishedArea"))
+        if not kind or not pin or pin in seen or not m or not r.get("_pt") or size < 300:
+            continue
+        seen.add(pin)
+        d = epoch_date(r.get("SaleDate"))
+        sale = (d, dollars(r.get("SalePrice"))) if d and dollars(r.get("SalePrice")) >= 10000 and \
+            str(r.get("NALCode") or "").strip() == "V" else None
+        land = dollars(r.get("TotalLandValue"))
+        rows.append(co_row("Rutherford", pin, m.group(1), m.group(2), "",
+                           " ".join(str(r.get("LocationCity") or "").split()).title(), str(r.get("LocationZip") or ""),
+                           kind, value, size, dollars(r.get("YearBuilt")), sale, r["_pt"], 2026,
+                           land if 0 < land < value else 0, float(r.get("CALCACRES") or 0) if kind == "single family" else 0))
+    print("  Rutherford kinds:", kinds.most_common(12))
+    print(f"  Rutherford TN: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Rutherford")))
+
+
+STANDALONE["Rutherford TN"] = fetch_rutherford_tn
+
+
+# Cleveland County, Oklahoma (Norman, Moore, south Oklahoma City): the Assessor's June 2026 tax parcel layer joined to
+# its appraisal records: total and land market value (2026), finished area, year built, building type, acres, last
+# sale with deed type (warranty deeds with a price only; "non sale" deeds and vacant-lot sales left out), parcel
+# point (point_x / point_y). Residential accounts; mobile homes and duplexes left out. Owner, grantor/grantee and
+# mailing columns are never requested.
+CLEVELAND_OK = "https://services1.arcgis.com/kxHJSF07PF5lbQ3z/arcgis/rest/services/ClevelandTaxParcelsJune2026/FeatureServer/0"
+CLEVELAND_KINDS = {"CONVENTIONAL 1 STORY": "single family", "2 STORY": "single family", "1½ STORY FIN": "single family",
+                   "1½ STORY UNFIN": "single family", "2½ STORY": "single family", "3 STORY": "single family",
+                   "A FRAME": "single family", "EARTH SHELTERED": "single family", "MODULAR": "single family",
+                   "CONDO <= 3 STORIES": "condo", "CONDO > 3 STORIES": "condo", "TOWNHOUSE ONE STORY": "townhouse",
+                   "TOWNHOUSE TWO STORY": "townhouse", "TOWNHOUSE 1 1/2 STORY": "townhouse"}
+
+
+def fetch_cleveland_ok(out: Path) -> int:
+    from collections import Counter
+    rows, seen, kinds, deeds = [], set(), Counter(), Counter()
+    for r in table_rows(CLEVELAND_OK, ["ParcelID", "YearID", "AccountType", "BuildingTypeDescription", "FormattedLocation",
+                                       "LocationCity", "LocationZip", "TotalValue", "TotalLandValue", "TotalFinishedArea",
+                                       "YearBuilt", "SalePrice", "SaleDate", "InstrumentType", "SoldAsVacant",
+                                       "TotalArea", "TotalAreaUOM", "point_x", "point_y"],
+                        where="TotalFinishedArea > 0 AND TotalValue > 0 AND AccountType LIKE '%Residential%'"):
+        t = " ".join(str(r.get("BuildingTypeDescription") or "").upper().split())
+        kinds[t] += 1
+        kind = CLEVELAND_KINDS.get(t, "")
+        pin = " ".join(str(r.get("ParcelID") or "").split())
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("FormattedLocation") or "").upper().split()))
+        value, size = dollars(r.get("TotalValue")), dollars(r.get("TotalFinishedArea"))
+        if not kind or not pin or pin in seen or not m or not r.get("point_x") or size < 300:
+            continue
+        seen.add(pin)
+        deed = str(r.get("InstrumentType") or "").split(" - ")[0].strip()
+        deeds[deed] += 1
+        d, p = epoch_date(r.get("SaleDate")), dollars(r.get("SalePrice"))
+        sale = (d, p) if d and p >= 10000 and deed.startswith("WD") and deed != "WDN" and not r.get("SoldAsVacant") else None
+        land = dollars(r.get("TotalLandValue"))
+        acres = float(r.get("TotalArea") or 0) if str(r.get("TotalAreaUOM") or "").startswith("AC") else 0
+        rows.append(co_row("Cleveland", pin, m.group(1), m.group(2), "",
+                           " ".join(str(r.get("LocationCity") or "").split()).title(), str(r.get("LocationZip") or ""),
+                           kind, value, size, dollars(r.get("YearBuilt")), sale,
+                           (round(float(r["point_x"]), 6), round(float(r["point_y"]), 6)),
+                           min(dollars(r.get("YearID")) or 2026, 2026), land if 0 < land < value else 0,
+                           acres if kind == "single family" else 0))
+    print("  Cleveland kinds:", kinds.most_common(14), "deeds:", deeds.most_common(8))
+    print(f"  Cleveland OK: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Cleveland")))
+
+
+STANDALONE["Cleveland OK"] = fetch_cleveland_ok
 
 
 # Jackson County, Missouri (Kansas City, Independence, Lee's Summit): the county's parcel layer joined to its Tyler
