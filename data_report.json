@@ -183,6 +183,33 @@
   "with_size": 0.948,
   "year_basis": "Stated in the county's file."
  },
+ "allegheny-pa": {
+  "base_year": 2012,
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 401904,
+  "pay_year": 2027,
+  "rows": 413667,
+  "source": "Allegheny County Office of Property Assessments",
+  "useclass_top": [
+   [
+    "Residential",
+    413667
+   ]
+  ],
+  "value_year": 2012,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "allen-oh": {
   "filled": {
    "ANUMBER": 1.0,
@@ -4703,6 +4730,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "maricopa-az": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.42,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 1217937,
+  "pay_year": 2027,
+  "rows": 1217942,
+  "source": "Maricopa County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    1217942
+   ]
+  ],
+  "value_year": 2027,
+  "with_sale": 0.418,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "marion-fl": {
   "filled": {
    "ANUMBER": 1.0,
@@ -5813,6 +5867,33 @@
   ],
   "with_sale": 0.0,
   "with_size": 0.0
+ },
+ "philadelphia-pa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.4,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 461689,
+  "pay_year": 2027,
+  "rows": 461984,
+  "source": "Philadelphia Office of Property Assessment",
+  "useclass_top": [
+   [
+    "Residential",
+    461984
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.398,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
  },
  "pierce-wa": {
   "filled": {

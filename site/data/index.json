@@ -477,6 +477,626 @@
    "source": "Albemarle County Real Estate Assessments"
   },
   {
+   "name": "Allegheny",
+   "slug": "allegheny-pa",
+   "state": "PA",
+   "cities": [
+    {
+     "name": "Allison Park",
+     "file": "allison-park.json",
+     "homes": 8528
+    },
+    {
+     "name": "Ambridge",
+     "file": "ambridge.json",
+     "homes": 314
+    },
+    {
+     "name": "Baden",
+     "file": "baden.json",
+     "homes": 288
+    },
+    {
+     "name": "Bairdford",
+     "file": "bairdford.json",
+     "homes": 133
+    },
+    {
+     "name": "Bakerstown",
+     "file": "bakerstown.json",
+     "homes": 117
+    },
+    {
+     "name": "Belle Vernon",
+     "file": "belle-vernon.json",
+     "homes": 8
+    },
+    {
+     "name": "Bethel Park",
+     "file": "bethel-park.json",
+     "homes": 10897
+    },
+    {
+     "name": "Brackenridge",
+     "file": "brackenridge.json",
+     "homes": 1115
+    },
+    {
+     "name": "Braddock",
+     "file": "braddock.json",
+     "homes": 1699
+    },
+    {
+     "name": "Bradford Woods",
+     "file": "bradford-woods.json",
+     "homes": 502
+    },
+    {
+     "name": "Bradfordwoods",
+     "file": "bradfordwoods.json",
+     "homes": 7
+    },
+    {
+     "name": "Bridgeville",
+     "file": "bridgeville.json",
+     "homes": 5823
+    },
+    {
+     "name": "Buena Vista",
+     "file": "buena-vista.json",
+     "homes": 342
+    },
+    {
+     "name": "Bunola",
+     "file": "bunola.json",
+     "homes": 75
+    },
+    {
+     "name": "Carnegie",
+     "file": "carnegie.json",
+     "homes": 6369
+    },
+    {
+     "name": "Cecil",
+     "file": "cecil.json",
+     "homes": 19
+    },
+    {
+     "name": "Cheswick",
+     "file": "cheswick.json",
+     "homes": 3106
+    },
+    {
+     "name": "Clairton",
+     "file": "clairton.json",
+     "homes": 5835
+    },
+    {
+     "name": "Clinton",
+     "file": "clinton.json",
+     "homes": 589
+    },
+    {
+     "name": "Coraopolis",
+     "file": "coraopolis.json",
+     "homes": 13890
+    },
+    {
+     "name": "Coulters",
+     "file": "coulters.json",
+     "homes": 63
+    },
+    {
+     "name": "Creighton",
+     "file": "creighton.json",
+     "homes": 346
+    },
+    {
+     "name": "Crescent",
+     "file": "crescent.json",
+     "homes": 973
+    },
+    {
+     "name": "Cuddy",
+     "file": "cuddy.json",
+     "homes": 166
+    },
+    {
+     "name": "Dravosburg",
+     "file": "dravosburg.json",
+     "homes": 515
+    },
+    {
+     "name": "Duquesne",
+     "file": "duquesne.json",
+     "homes": 1341
+    },
+    {
+     "name": "East Mc Keesport",
+     "file": "east-mc-keesport.json",
+     "homes": 763
+    },
+    {
+     "name": "East Pittsburgh",
+     "file": "east-pittsburgh.json",
+     "homes": 890
+    },
+    {
+     "name": "Elizabeth",
+     "file": "elizabeth.json",
+     "homes": 3989
+    },
+    {
+     "name": "Finleyville",
+     "file": "finleyville.json",
+     "homes": 624
+    },
+    {
+     "name": "Freeport",
+     "file": "freeport.json",
+     "homes": 9
+    },
+    {
+     "name": "Gibsonia",
+     "file": "gibsonia.json",
+     "homes": 9892
+    },
+    {
+     "name": "Glassport",
+     "file": "glassport.json",
+     "homes": 1468
+    },
+    {
+     "name": "Glenshaw",
+     "file": "glenshaw.json",
+     "homes": 5594
+    },
+    {
+     "name": "Greenock",
+     "file": "greenock.json",
+     "homes": 145
+    },
+    {
+     "name": "Harwick",
+     "file": "harwick.json",
+     "homes": 374
+    },
+    {
+     "name": "Homestead",
+     "file": "homestead.json",
+     "homes": 6183
+    },
+    {
+     "name": "Imperial",
+     "file": "imperial.json",
+     "homes": 2499
+    },
+    {
+     "name": "Indianola",
+     "file": "indianola.json",
+     "homes": 207
+    },
+    {
+     "name": "Irwin",
+     "file": "irwin.json",
+     "homes": 48
+    },
+    {
+     "name": "Jefferson Hills",
+     "file": "jefferson-hills.json",
+     "homes": 22
+    },
+    {
+     "name": "Leetsdale",
+     "file": "leetsdale.json",
+     "homes": 422
+    },
+    {
+     "name": "Mars",
+     "file": "mars.json",
+     "homes": 1080
+    },
+    {
+     "name": "Mc Donald",
+     "file": "mc-donald.json",
+     "homes": 2830
+    },
+    {
+     "name": "Mc Kees Rocks",
+     "file": "mc-kees-rocks.json",
+     "homes": 7662
+    },
+    {
+     "name": "Mc Keesport",
+     "file": "mc-keesport.json",
+     "homes": 12702
+    },
+    {
+     "name": "McDonald",
+     "file": "mcdonald.json",
+     "homes": 25
+    },
+    {
+     "name": "McKeesport",
+     "file": "mckeesport.json",
+     "homes": 14
+    },
+    {
+     "name": "Monongahela",
+     "file": "monongahela.json",
+     "homes": 567
+    },
+    {
+     "name": "Monroeville",
+     "file": "monroeville.json",
+     "homes": 9531
+    },
+    {
+     "name": "Morgan",
+     "file": "morgan.json",
+     "homes": 143
+    },
+    {
+     "name": "Munhall",
+     "file": "munhall.json",
+     "homes": 26
+    },
+    {
+     "name": "Murrysville",
+     "file": "murrysville.json",
+     "homes": 31
+    },
+    {
+     "name": "Natrona Heights",
+     "file": "natrona-heights.json",
+     "homes": 3977
+    },
+    {
+     "name": "New Kensington",
+     "file": "new-kensington.json",
+     "homes": 1721
+    },
+    {
+     "name": "North Braddock",
+     "file": "north-braddock.json",
+     "homes": 2
+    },
+    {
+     "name": "North Versailles",
+     "file": "north-versailles.json",
+     "homes": 3695
+    },
+    {
+     "name": "Oakdale",
+     "file": "oakdale.json",
+     "homes": 3373
+    },
+    {
+     "name": "Oakmont",
+     "file": "oakmont.json",
+     "homes": 2267
+    },
+    {
+     "name": "Pitcairn",
+     "file": "pitcairn.json",
+     "homes": 834
+    },
+    {
+     "name": "Pittsburgh (15147)",
+     "file": "pittsburgh-15147.json",
+     "homes": 5
+    },
+    {
+     "name": "Pittsburgh (15201)",
+     "file": "pittsburgh-15201.json",
+     "homes": 4981
+    },
+    {
+     "name": "Pittsburgh (15202)",
+     "file": "pittsburgh-15202.json",
+     "homes": 5261
+    },
+    {
+     "name": "Pittsburgh (15203)",
+     "file": "pittsburgh-15203.json",
+     "homes": 3241
+    },
+    {
+     "name": "Pittsburgh (15204)",
+     "file": "pittsburgh-15204.json",
+     "homes": 2803
+    },
+    {
+     "name": "Pittsburgh (15205)",
+     "file": "pittsburgh-15205.json",
+     "homes": 6848
+    },
+    {
+     "name": "Pittsburgh (15206)",
+     "file": "pittsburgh-15206.json",
+     "homes": 6401
+    },
+    {
+     "name": "Pittsburgh (15207)",
+     "file": "pittsburgh-15207.json",
+     "homes": 3712
+    },
+    {
+     "name": "Pittsburgh (15208)",
+     "file": "pittsburgh-15208.json",
+     "homes": 2380
+    },
+    {
+     "name": "Pittsburgh (15209)",
+     "file": "pittsburgh-15209.json",
+     "homes": 4622
+    },
+    {
+     "name": "Pittsburgh (15210)",
+     "file": "pittsburgh-15210.json",
+     "homes": 8171
+    },
+    {
+     "name": "Pittsburgh (15211)",
+     "file": "pittsburgh-15211.json",
+     "homes": 3907
+    },
+    {
+     "name": "Pittsburgh (15212)",
+     "file": "pittsburgh-15212.json",
+     "homes": 8454
+    },
+    {
+     "name": "Pittsburgh (15213)",
+     "file": "pittsburgh-15213.json",
+     "homes": 3173
+    },
+    {
+     "name": "Pittsburgh (15214)",
+     "file": "pittsburgh-15214.json",
+     "homes": 4682
+    },
+    {
+     "name": "Pittsburgh (15215)",
+     "file": "pittsburgh-15215.json",
+     "homes": 4156
+    },
+    {
+     "name": "Pittsburgh (15216)",
+     "file": "pittsburgh-15216.json",
+     "homes": 7770
+    },
+    {
+     "name": "Pittsburgh (15217)",
+     "file": "pittsburgh-15217.json",
+     "homes": 7252
+    },
+    {
+     "name": "Pittsburgh (15218)",
+     "file": "pittsburgh-15218.json",
+     "homes": 4641
+    },
+    {
+     "name": "Pittsburgh (15219)",
+     "file": "pittsburgh-15219.json",
+     "homes": 2064
+    },
+    {
+     "name": "Pittsburgh (15220)",
+     "file": "pittsburgh-15220.json",
+     "homes": 5646
+    },
+    {
+     "name": "Pittsburgh (15221)",
+     "file": "pittsburgh-15221.json",
+     "homes": 8866
+    },
+    {
+     "name": "Pittsburgh (15222)",
+     "file": "pittsburgh-15222.json",
+     "homes": 765
+    },
+    {
+     "name": "Pittsburgh (15223)",
+     "file": "pittsburgh-15223.json",
+     "homes": 2345
+    },
+    {
+     "name": "Pittsburgh (15224)",
+     "file": "pittsburgh-15224.json",
+     "homes": 2654
+    },
+    {
+     "name": "Pittsburgh (15225)",
+     "file": "pittsburgh-15225.json",
+     "homes": 347
+    },
+    {
+     "name": "Pittsburgh (15226)",
+     "file": "pittsburgh-15226.json",
+     "homes": 5382
+    },
+    {
+     "name": "Pittsburgh (15227)",
+     "file": "pittsburgh-15227.json",
+     "homes": 10097
+    },
+    {
+     "name": "Pittsburgh (15228)",
+     "file": "pittsburgh-15228.json",
+     "homes": 5574
+    },
+    {
+     "name": "Pittsburgh (15229)",
+     "file": "pittsburgh-15229.json",
+     "homes": 5071
+    },
+    {
+     "name": "Pittsburgh (15232)",
+     "file": "pittsburgh-15232.json",
+     "homes": 1930
+    },
+    {
+     "name": "Pittsburgh (15233)",
+     "file": "pittsburgh-15233.json",
+     "homes": 737
+    },
+    {
+     "name": "Pittsburgh (15234)",
+     "file": "pittsburgh-15234.json",
+     "homes": 5060
+    },
+    {
+     "name": "Pittsburgh (15235)",
+     "file": "pittsburgh-15235.json",
+     "homes": 14021
+    },
+    {
+     "name": "Pittsburgh (15236)",
+     "file": "pittsburgh-15236.json",
+     "homes": 10888
+    },
+    {
+     "name": "Pittsburgh (15237)",
+     "file": "pittsburgh-15237.json",
+     "homes": 15338
+    },
+    {
+     "name": "Pittsburgh (15238)",
+     "file": "pittsburgh-15238.json",
+     "homes": 4941
+    },
+    {
+     "name": "Pittsburgh (15239)",
+     "file": "pittsburgh-15239.json",
+     "homes": 7237
+    },
+    {
+     "name": "Pittsburgh (15241)",
+     "file": "pittsburgh-15241.json",
+     "homes": 7211
+    },
+    {
+     "name": "Pittsburgh (15243)",
+     "file": "pittsburgh-15243.json",
+     "homes": 4931
+    },
+    {
+     "name": "Presto",
+     "file": "presto.json",
+     "homes": 686
+    },
+    {
+     "name": "Rural Ridge",
+     "file": "rural-ridge.json",
+     "homes": 47
+    },
+    {
+     "name": "Russellton",
+     "file": "russellton.json",
+     "homes": 285
+    },
+    {
+     "name": "Sewickley",
+     "file": "sewickley.json",
+     "homes": 7204
+    },
+    {
+     "name": "South Park",
+     "file": "south-park.json",
+     "homes": 3736
+    },
+    {
+     "name": "Springdale",
+     "file": "springdale.json",
+     "homes": 1485
+    },
+    {
+     "name": "Sturgeon",
+     "file": "sturgeon.json",
+     "homes": 130
+    },
+    {
+     "name": "Sutersville",
+     "file": "sutersville.json",
+     "homes": 21
+    },
+    {
+     "name": "Tarentum",
+     "file": "tarentum.json",
+     "homes": 3260
+    },
+    {
+     "name": "Trafford",
+     "file": "trafford.json",
+     "homes": 22
+    },
+    {
+     "name": "Turtle Creek",
+     "file": "turtle-creek.json",
+     "homes": 1945
+    },
+    {
+     "name": "Valencia",
+     "file": "valencia.json",
+     "homes": 101
+    },
+    {
+     "name": "Verona",
+     "file": "verona.json",
+     "homes": 6329
+    },
+    {
+     "name": "Wall",
+     "file": "wall.json",
+     "homes": 175
+    },
+    {
+     "name": "Warrendale",
+     "file": "warrendale.json",
+     "homes": 160
+    },
+    {
+     "name": "West Elizabeth",
+     "file": "west-elizabeth.json",
+     "homes": 156
+    },
+    {
+     "name": "West Mifflin",
+     "file": "west-mifflin.json",
+     "homes": 7297
+    },
+    {
+     "name": "West Newton",
+     "file": "west-newton.json",
+     "homes": 22
+    },
+    {
+     "name": "Wexford",
+     "file": "wexford.json",
+     "homes": 8068
+    },
+    {
+     "name": "White Oak",
+     "file": "white-oak.json",
+     "homes": 8
+    },
+    {
+     "name": "Wilmerding",
+     "file": "wilmerding.json",
+     "homes": 472
+    }
+   ],
+   "homes": 401904,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2012,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "base_year": 2012,
+   "source": "Allegheny County Office of Property Assessments"
+  },
+  {
    "name": "Allen",
    "slug": "allen-oh",
    "state": "OH",
@@ -20363,6 +20983,705 @@
    "source": "Manatee County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Maricopa",
+   "slug": "maricopa-az",
+   "state": "AZ",
+   "cities": [
+    {
+     "name": "Aguila",
+     "file": "aguila.json",
+     "homes": 182
+    },
+    {
+     "name": "Apache Junction",
+     "file": "apache-junction.json",
+     "homes": 682
+    },
+    {
+     "name": "Arlington",
+     "file": "arlington.json",
+     "homes": 122
+    },
+    {
+     "name": "Avondale",
+     "file": "avondale.json",
+     "homes": 24658
+    },
+    {
+     "name": "Buckeye (85236)",
+     "file": "buckeye-85236.json",
+     "homes": 153
+    },
+    {
+     "name": "Buckeye (85326)",
+     "file": "buckeye-85326.json",
+     "homes": 25869
+    },
+    {
+     "name": "Buckeye (85396)",
+     "file": "buckeye-85396.json",
+     "homes": 18817
+    },
+    {
+     "name": "Carefree",
+     "file": "carefree.json",
+     "homes": 1627
+    },
+    {
+     "name": "Cave Creek",
+     "file": "cave-creek.json",
+     "homes": 12781
+    },
+    {
+     "name": "Chandler (85224)",
+     "file": "chandler-85224.json",
+     "homes": 11553
+    },
+    {
+     "name": "Chandler (85225)",
+     "file": "chandler-85225.json",
+     "homes": 16389
+    },
+    {
+     "name": "Chandler (85226)",
+     "file": "chandler-85226.json",
+     "homes": 11169
+    },
+    {
+     "name": "Chandler (85248)",
+     "file": "chandler-85248.json",
+     "homes": 5894
+    },
+    {
+     "name": "Chandler (85249)",
+     "file": "chandler-85249.json",
+     "homes": 17469
+    },
+    {
+     "name": "Chandler (85286)",
+     "file": "chandler-85286.json",
+     "homes": 13912
+    },
+    {
+     "name": "El Mirage",
+     "file": "el-mirage.json",
+     "homes": 9592
+    },
+    {
+     "name": "Fort McDowell",
+     "file": "fort-mcdowell.json",
+     "homes": 91
+    },
+    {
+     "name": "Fountain Hills",
+     "file": "fountain-hills.json",
+     "homes": 8906
+    },
+    {
+     "name": "Gila Bend",
+     "file": "gila-bend.json",
+     "homes": 315
+    },
+    {
+     "name": "Gilbert (85233)",
+     "file": "gilbert-85233.json",
+     "homes": 11545
+    },
+    {
+     "name": "Gilbert (85234)",
+     "file": "gilbert-85234.json",
+     "homes": 14617
+    },
+    {
+     "name": "Gilbert (85295)",
+     "file": "gilbert-85295.json",
+     "homes": 14761
+    },
+    {
+     "name": "Gilbert (85296)",
+     "file": "gilbert-85296.json",
+     "homes": 15617
+    },
+    {
+     "name": "Gilbert (85297)",
+     "file": "gilbert-85297.json",
+     "homes": 10899
+    },
+    {
+     "name": "Gilbert (85298)",
+     "file": "gilbert-85298.json",
+     "homes": 15500
+    },
+    {
+     "name": "Glendale (85301)",
+     "file": "glendale-85301.json",
+     "homes": 7063
+    },
+    {
+     "name": "Glendale (85302)",
+     "file": "glendale-85302.json",
+     "homes": 9286
+    },
+    {
+     "name": "Glendale (85303)",
+     "file": "glendale-85303.json",
+     "homes": 8494
+    },
+    {
+     "name": "Glendale (85304)",
+     "file": "glendale-85304.json",
+     "homes": 8412
+    },
+    {
+     "name": "Glendale (85305)",
+     "file": "glendale-85305.json",
+     "homes": 4662
+    },
+    {
+     "name": "Glendale (85306)",
+     "file": "glendale-85306.json",
+     "homes": 6827
+    },
+    {
+     "name": "Glendale (85307)",
+     "file": "glendale-85307.json",
+     "homes": 3441
+    },
+    {
+     "name": "Glendale (85308)",
+     "file": "glendale-85308.json",
+     "homes": 20237
+    },
+    {
+     "name": "Glendale (85310)",
+     "file": "glendale-85310.json",
+     "homes": 7064
+    },
+    {
+     "name": "Goodyear",
+     "file": "goodyear.json",
+     "homes": 38743
+    },
+    {
+     "name": "Guadalupe",
+     "file": "guadalupe.json",
+     "homes": 899
+    },
+    {
+     "name": "Laveen",
+     "file": "laveen.json",
+     "homes": 16544
+    },
+    {
+     "name": "Litchfield Park",
+     "file": "litchfield-park.json",
+     "homes": 14372
+    },
+    {
+     "name": "Maricopa",
+     "file": "maricopa.json",
+     "homes": 7
+    },
+    {
+     "name": "Maricopa County",
+     "file": "maricopa-county.json",
+     "homes": 1
+    },
+    {
+     "name": "Mesa (85201)",
+     "file": "mesa-85201.json",
+     "homes": 6364
+    },
+    {
+     "name": "Mesa (85202)",
+     "file": "mesa-85202.json",
+     "homes": 6924
+    },
+    {
+     "name": "Mesa (85203)",
+     "file": "mesa-85203.json",
+     "homes": 7778
+    },
+    {
+     "name": "Mesa (85204)",
+     "file": "mesa-85204.json",
+     "homes": 12089
+    },
+    {
+     "name": "Mesa (85205)",
+     "file": "mesa-85205.json",
+     "homes": 12173
+    },
+    {
+     "name": "Mesa (85206)",
+     "file": "mesa-85206.json",
+     "homes": 9227
+    },
+    {
+     "name": "Mesa (85207)",
+     "file": "mesa-85207.json",
+     "homes": 15699
+    },
+    {
+     "name": "Mesa (85208)",
+     "file": "mesa-85208.json",
+     "homes": 8412
+    },
+    {
+     "name": "Mesa (85209)",
+     "file": "mesa-85209.json",
+     "homes": 12016
+    },
+    {
+     "name": "Mesa (85210)",
+     "file": "mesa-85210.json",
+     "homes": 5656
+    },
+    {
+     "name": "Mesa (85212)",
+     "file": "mesa-85212.json",
+     "homes": 20086
+    },
+    {
+     "name": "Mesa (85213)",
+     "file": "mesa-85213.json",
+     "homes": 8660
+    },
+    {
+     "name": "Mesa (85215)",
+     "file": "mesa-85215.json",
+     "homes": 5577
+    },
+    {
+     "name": "Morristown",
+     "file": "morristown.json",
+     "homes": 510
+    },
+    {
+     "name": "New River",
+     "file": "new-river.json",
+     "homes": 3462
+    },
+    {
+     "name": "Palo Verde",
+     "file": "palo-verde.json",
+     "homes": 52
+    },
+    {
+     "name": "Paradise Valley",
+     "file": "paradise-valley.json",
+     "homes": 6601
+    },
+    {
+     "name": "Peoria (85345)",
+     "file": "peoria-85345.json",
+     "homes": 15345
+    },
+    {
+     "name": "Peoria (85373)",
+     "file": "peoria-85373.json",
+     "homes": 1655
+    },
+    {
+     "name": "Peoria (85381)",
+     "file": "peoria-85381.json",
+     "homes": 7238
+    },
+    {
+     "name": "Peoria (85382)",
+     "file": "peoria-85382.json",
+     "homes": 13396
+    },
+    {
+     "name": "Peoria (85383)",
+     "file": "peoria-85383.json",
+     "homes": 29075
+    },
+    {
+     "name": "Phoenix (85003)",
+     "file": "phoenix-85003.json",
+     "homes": 1397
+    },
+    {
+     "name": "Phoenix (85004)",
+     "file": "phoenix-85004.json",
+     "homes": 428
+    },
+    {
+     "name": "Phoenix (85006)",
+     "file": "phoenix-85006.json",
+     "homes": 4889
+    },
+    {
+     "name": "Phoenix (85007)",
+     "file": "phoenix-85007.json",
+     "homes": 2916
+    },
+    {
+     "name": "Phoenix (85008)",
+     "file": "phoenix-85008.json",
+     "homes": 6739
+    },
+    {
+     "name": "Phoenix (85009)",
+     "file": "phoenix-85009.json",
+     "homes": 7992
+    },
+    {
+     "name": "Phoenix (85012)",
+     "file": "phoenix-85012.json",
+     "homes": 1342
+    },
+    {
+     "name": "Phoenix (85013)",
+     "file": "phoenix-85013.json",
+     "homes": 4157
+    },
+    {
+     "name": "Phoenix (85014)",
+     "file": "phoenix-85014.json",
+     "homes": 3934
+    },
+    {
+     "name": "Phoenix (85015)",
+     "file": "phoenix-85015.json",
+     "homes": 5383
+    },
+    {
+     "name": "Phoenix (85016)",
+     "file": "phoenix-85016.json",
+     "homes": 6736
+    },
+    {
+     "name": "Phoenix (85017)",
+     "file": "phoenix-85017.json",
+     "homes": 5583
+    },
+    {
+     "name": "Phoenix (85018)",
+     "file": "phoenix-85018.json",
+     "homes": 9196
+    },
+    {
+     "name": "Phoenix (85019)",
+     "file": "phoenix-85019.json",
+     "homes": 5581
+    },
+    {
+     "name": "Phoenix (85020)",
+     "file": "phoenix-85020.json",
+     "homes": 7094
+    },
+    {
+     "name": "Phoenix (85021)",
+     "file": "phoenix-85021.json",
+     "homes": 6482
+    },
+    {
+     "name": "Phoenix (85022)",
+     "file": "phoenix-85022.json",
+     "homes": 10542
+    },
+    {
+     "name": "Phoenix (85023)",
+     "file": "phoenix-85023.json",
+     "homes": 8145
+    },
+    {
+     "name": "Phoenix (85024)",
+     "file": "phoenix-85024.json",
+     "homes": 7737
+    },
+    {
+     "name": "Phoenix (85027)",
+     "file": "phoenix-85027.json",
+     "homes": 9283
+    },
+    {
+     "name": "Phoenix (85028)",
+     "file": "phoenix-85028.json",
+     "homes": 7155
+    },
+    {
+     "name": "Phoenix (85029)",
+     "file": "phoenix-85029.json",
+     "homes": 10129
+    },
+    {
+     "name": "Phoenix (85031)",
+     "file": "phoenix-85031.json",
+     "homes": 5827
+    },
+    {
+     "name": "Phoenix (85032)",
+     "file": "phoenix-85032.json",
+     "homes": 16178
+    },
+    {
+     "name": "Phoenix (85033)",
+     "file": "phoenix-85033.json",
+     "homes": 11128
+    },
+    {
+     "name": "Phoenix (85034)",
+     "file": "phoenix-85034.json",
+     "homes": 581
+    },
+    {
+     "name": "Phoenix (85035)",
+     "file": "phoenix-85035.json",
+     "homes": 8862
+    },
+    {
+     "name": "Phoenix (85037)",
+     "file": "phoenix-85037.json",
+     "homes": 13875
+    },
+    {
+     "name": "Phoenix (85040)",
+     "file": "phoenix-85040.json",
+     "homes": 6776
+    },
+    {
+     "name": "Phoenix (85041)",
+     "file": "phoenix-85041.json",
+     "homes": 17623
+    },
+    {
+     "name": "Phoenix (85042)",
+     "file": "phoenix-85042.json",
+     "homes": 11871
+    },
+    {
+     "name": "Phoenix (85043)",
+     "file": "phoenix-85043.json",
+     "homes": 9858
+    },
+    {
+     "name": "Phoenix (85044)",
+     "file": "phoenix-85044.json",
+     "homes": 10763
+    },
+    {
+     "name": "Phoenix (85045)",
+     "file": "phoenix-85045.json",
+     "homes": 2948
+    },
+    {
+     "name": "Phoenix (85048)",
+     "file": "phoenix-85048.json",
+     "homes": 10738
+    },
+    {
+     "name": "Phoenix (85050)",
+     "file": "phoenix-85050.json",
+     "homes": 10181
+    },
+    {
+     "name": "Phoenix (85051)",
+     "file": "phoenix-85051.json",
+     "homes": 9676
+    },
+    {
+     "name": "Phoenix (85053)",
+     "file": "phoenix-85053.json",
+     "homes": 7811
+    },
+    {
+     "name": "Phoenix (85054)",
+     "file": "phoenix-85054.json",
+     "homes": 1778
+    },
+    {
+     "name": "Phoenix (85083)",
+     "file": "phoenix-85083.json",
+     "homes": 7065
+    },
+    {
+     "name": "Phoenix (85085)",
+     "file": "phoenix-85085.json",
+     "homes": 8514
+    },
+    {
+     "name": "Phoenix (85086)",
+     "file": "phoenix-85086.json",
+     "homes": 14871
+    },
+    {
+     "name": "Phoenix (85087)",
+     "file": "phoenix-85087.json",
+     "homes": 174
+    },
+    {
+     "name": "Phoenix (85339)",
+     "file": "phoenix-85339.json",
+     "homes": 804
+    },
+    {
+     "name": "Phoenix (85353)",
+     "file": "phoenix-85353.json",
+     "homes": 170
+    },
+    {
+     "name": "Queen Creek",
+     "file": "queen-creek.json",
+     "homes": 24720
+    },
+    {
+     "name": "Rio Verde",
+     "file": "rio-verde.json",
+     "homes": 2758
+    },
+    {
+     "name": "Scottsdale (85250)",
+     "file": "scottsdale-85250.json",
+     "homes": 3374
+    },
+    {
+     "name": "Scottsdale (85251)",
+     "file": "scottsdale-85251.json",
+     "homes": 5561
+    },
+    {
+     "name": "Scottsdale (85253)",
+     "file": "scottsdale-85253.json",
+     "homes": 5
+    },
+    {
+     "name": "Scottsdale (85254)",
+     "file": "scottsdale-85254.json",
+     "homes": 14933
+    },
+    {
+     "name": "Scottsdale (85255)",
+     "file": "scottsdale-85255.json",
+     "homes": 16498
+    },
+    {
+     "name": "Scottsdale (85257)",
+     "file": "scottsdale-85257.json",
+     "homes": 7377
+    },
+    {
+     "name": "Scottsdale (85258)",
+     "file": "scottsdale-85258.json",
+     "homes": 6365
+    },
+    {
+     "name": "Scottsdale (85259)",
+     "file": "scottsdale-85259.json",
+     "homes": 7674
+    },
+    {
+     "name": "Scottsdale (85260)",
+     "file": "scottsdale-85260.json",
+     "homes": 9124
+    },
+    {
+     "name": "Scottsdale (85262)",
+     "file": "scottsdale-85262.json",
+     "homes": 8421
+    },
+    {
+     "name": "Scottsdale (85263)",
+     "file": "scottsdale-85263.json",
+     "homes": 9
+    },
+    {
+     "name": "Scottsdale (85266)",
+     "file": "scottsdale-85266.json",
+     "homes": 6158
+    },
+    {
+     "name": "Sun City",
+     "file": "sun-city.json",
+     "homes": 18023
+    },
+    {
+     "name": "Sun City West",
+     "file": "sun-city-west.json",
+     "homes": 16183
+    },
+    {
+     "name": "Sun Lakes",
+     "file": "sun-lakes.json",
+     "homes": 7860
+    },
+    {
+     "name": "Surprise (85361)",
+     "file": "surprise-85361.json",
+     "homes": 652
+    },
+    {
+     "name": "Surprise (85374)",
+     "file": "surprise-85374.json",
+     "homes": 16746
+    },
+    {
+     "name": "Surprise (85378)",
+     "file": "surprise-85378.json",
+     "homes": 2448
+    },
+    {
+     "name": "Surprise (85379)",
+     "file": "surprise-85379.json",
+     "homes": 16235
+    },
+    {
+     "name": "Surprise (85387)",
+     "file": "surprise-85387.json",
+     "homes": 17862
+    },
+    {
+     "name": "Surprise (85388)",
+     "file": "surprise-85388.json",
+     "homes": 12601
+    },
+    {
+     "name": "Tempe",
+     "file": "tempe.json",
+     "homes": 30038
+    },
+    {
+     "name": "Tolleson",
+     "file": "tolleson.json",
+     "homes": 13129
+    },
+    {
+     "name": "Tonopah",
+     "file": "tonopah.json",
+     "homes": 1406
+    },
+    {
+     "name": "Waddell",
+     "file": "waddell.json",
+     "homes": 6499
+    },
+    {
+     "name": "Wickenburg",
+     "file": "wickenburg.json",
+     "homes": 2767
+    },
+    {
+     "name": "Wittmann",
+     "file": "wittmann.json",
+     "homes": 2325
+    },
+    {
+     "name": "Youngtown",
+     "file": "youngtown.json",
+     "homes": 2107
+    }
+   ],
+   "homes": 1217937,
+   "with_size": 1.0,
+   "with_sale": 0.418,
+   "value_year": 2027,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Maricopa County Assessor's Office"
+  },
+  {
    "name": "Marion",
    "slug": "marion-fl",
    "state": "FL",
@@ -24339,6 +25658,250 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Pasco County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Philadelphia",
+   "slug": "philadelphia-pa",
+   "state": "PA",
+   "cities": [
+    {
+     "name": "Philadelphia (19102)",
+     "file": "philadelphia-19102.json",
+     "homes": 1781
+    },
+    {
+     "name": "Philadelphia (19103)",
+     "file": "philadelphia-19103.json",
+     "homes": 5504
+    },
+    {
+     "name": "Philadelphia (19104)",
+     "file": "philadelphia-19104.json",
+     "homes": 5561
+    },
+    {
+     "name": "Philadelphia (19106)",
+     "file": "philadelphia-19106.json",
+     "homes": 4947
+    },
+    {
+     "name": "Philadelphia (19107)",
+     "file": "philadelphia-19107.json",
+     "homes": 3134
+    },
+    {
+     "name": "Philadelphia (19111)",
+     "file": "philadelphia-19111.json",
+     "homes": 15870
+    },
+    {
+     "name": "Philadelphia (19114)",
+     "file": "philadelphia-19114.json",
+     "homes": 8856
+    },
+    {
+     "name": "Philadelphia (19115)",
+     "file": "philadelphia-19115.json",
+     "homes": 9599
+    },
+    {
+     "name": "Philadelphia (19116)",
+     "file": "philadelphia-19116.json",
+     "homes": 8520
+    },
+    {
+     "name": "Philadelphia (19118)",
+     "file": "philadelphia-19118.json",
+     "homes": 2453
+    },
+    {
+     "name": "Philadelphia (19119)",
+     "file": "philadelphia-19119.json",
+     "homes": 8742
+    },
+    {
+     "name": "Philadelphia (19120)",
+     "file": "philadelphia-19120.json",
+     "homes": 18561
+    },
+    {
+     "name": "Philadelphia (19121)",
+     "file": "philadelphia-19121.json",
+     "homes": 9109
+    },
+    {
+     "name": "Philadelphia (19122)",
+     "file": "philadelphia-19122.json",
+     "homes": 5663
+    },
+    {
+     "name": "Philadelphia (19123)",
+     "file": "philadelphia-19123.json",
+     "homes": 4946
+    },
+    {
+     "name": "Philadelphia (19124)",
+     "file": "philadelphia-19124.json",
+     "homes": 18786
+    },
+    {
+     "name": "Philadelphia (19125)",
+     "file": "philadelphia-19125.json",
+     "homes": 11189
+    },
+    {
+     "name": "Philadelphia (19126)",
+     "file": "philadelphia-19126.json",
+     "homes": 4370
+    },
+    {
+     "name": "Philadelphia (19127)",
+     "file": "philadelphia-19127.json",
+     "homes": 2502
+    },
+    {
+     "name": "Philadelphia (19128)",
+     "file": "philadelphia-19128.json",
+     "homes": 12004
+    },
+    {
+     "name": "Philadelphia (19129)",
+     "file": "philadelphia-19129.json",
+     "homes": 3636
+    },
+    {
+     "name": "Philadelphia (19130)",
+     "file": "philadelphia-19130.json",
+     "homes": 8644
+    },
+    {
+     "name": "Philadelphia (19131)",
+     "file": "philadelphia-19131.json",
+     "homes": 11788
+    },
+    {
+     "name": "Philadelphia (19132)",
+     "file": "philadelphia-19132.json",
+     "homes": 14248
+    },
+    {
+     "name": "Philadelphia (19133)",
+     "file": "philadelphia-19133.json",
+     "homes": 7637
+    },
+    {
+     "name": "Philadelphia (19134)",
+     "file": "philadelphia-19134.json",
+     "homes": 20265
+    },
+    {
+     "name": "Philadelphia (19135)",
+     "file": "philadelphia-19135.json",
+     "homes": 10091
+    },
+    {
+     "name": "Philadelphia (19136)",
+     "file": "philadelphia-19136.json",
+     "homes": 9622
+    },
+    {
+     "name": "Philadelphia (19137)",
+     "file": "philadelphia-19137.json",
+     "homes": 3186
+    },
+    {
+     "name": "Philadelphia (19138)",
+     "file": "philadelphia-19138.json",
+     "homes": 11243
+    },
+    {
+     "name": "Philadelphia (19139)",
+     "file": "philadelphia-19139.json",
+     "homes": 12027
+    },
+    {
+     "name": "Philadelphia (19140)",
+     "file": "philadelphia-19140.json",
+     "homes": 16581
+    },
+    {
+     "name": "Philadelphia (19141)",
+     "file": "philadelphia-19141.json",
+     "homes": 7868
+    },
+    {
+     "name": "Philadelphia (19142)",
+     "file": "philadelphia-19142.json",
+     "homes": 9375
+    },
+    {
+     "name": "Philadelphia (19143)",
+     "file": "philadelphia-19143.json",
+     "homes": 20609
+    },
+    {
+     "name": "Philadelphia (19144)",
+     "file": "philadelphia-19144.json",
+     "homes": 9664
+    },
+    {
+     "name": "Philadelphia (19145)",
+     "file": "philadelphia-19145.json",
+     "homes": 16350
+    },
+    {
+     "name": "Philadelphia (19146)",
+     "file": "philadelphia-19146.json",
+     "homes": 16578
+    },
+    {
+     "name": "Philadelphia (19147)",
+     "file": "philadelphia-19147.json",
+     "homes": 12820
+    },
+    {
+     "name": "Philadelphia (19148)",
+     "file": "philadelphia-19148.json",
+     "homes": 18592
+    },
+    {
+     "name": "Philadelphia (19149)",
+     "file": "philadelphia-19149.json",
+     "homes": 16562
+    },
+    {
+     "name": "Philadelphia (19150)",
+     "file": "philadelphia-19150.json",
+     "homes": 8114
+    },
+    {
+     "name": "Philadelphia (19151)",
+     "file": "philadelphia-19151.json",
+     "homes": 9583
+    },
+    {
+     "name": "Philadelphia (19152)",
+     "file": "philadelphia-19152.json",
+     "homes": 9061
+    },
+    {
+     "name": "Philadelphia (19153)",
+     "file": "philadelphia-19153.json",
+     "homes": 3527
+    },
+    {
+     "name": "Philadelphia (19154)",
+     "file": "philadelphia-19154.json",
+     "homes": 10777
+    }
+   ],
+   "homes": 461689,
+   "with_size": 0.998,
+   "with_sale": 0.398,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Philadelphia Office of Property Assessment"
   },
   {
    "name": "Pierce",
