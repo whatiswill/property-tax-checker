@@ -44,6 +44,9 @@ FIELDS = {
     "vy": "VALUE_YEAR",  # assessment year the value is for (January 1 or 2 of that year), where the source says
     "land": "EMV_LAND",  # the land part of EMV_TOTAL, where the source splits land from building
     "acres": "ACRES",  # lot size in acres, where the source gives it
+    "cond": "COND_SCALE",  # condition, 1 (very poor) to 7 (excellent): fetch_parcels.cond_num
+    "grade": "GRADE_SCALE",  # build quality, 3 per letter (E=3 ... A=15): fetch_parcels.grade_num
+    "eff": "EFF_YEAR",  # effective year: the later of year built and the county's remodel or effective year
 }
 
 # Houses and townhomes only; apartments, farms and commercial land use other rules.
@@ -139,6 +142,10 @@ def clean_home(r: dict) -> dict | None:
         # Land value only where it is a real part of the total; lot size to 0.01 acre (0.0001 under one acre).
         "land": land if 0 < (land := to_int(r.get("land"))) < emv else 0,
         "acres": acres_of(r.get("acres")),
+        "cond": c if 1 <= (c := to_int(r.get("cond"))) <= 7 else 0,
+        "grade": g if 1 <= (g := to_int(r.get("grade"))) <= 21 else 0,
+        # Only kept where it is later than the year built (a remodel); otherwise the year built already says it.
+        "eff": e if 1800 < (e := to_int(r.get("eff"))) <= date.today().year + 1 and e > to_int(r.get("year")) else 0,
     }
 
 
@@ -294,7 +301,16 @@ def quality(homes: list[dict]) -> dict:
     }
 
 
-ROW = ["pin", "addr", "sqft", "year", "emv", "tax", "type", "sale", "price", "lat", "lon", "land", "acres"]
+ROW = ["pin", "addr", "sqft", "year", "emv", "tax", "type", "sale", "price", "lat", "lon", "land", "acres", "cond", "grade", "eff"]
+
+
+def row_of(h: dict) -> list:
+    """One home as a list in ROW order. Condition, grade and effective year are left off where all are unknown
+    (most places), which keeps those files the size they were; the site reads missing columns as 0."""
+    row = [h.get(k, 0) for k in ROW]
+    while len(row) > ROW.index("cond") and not row[-1]:
+        row.pop()
+    return row
 
 
 def sized(h: dict) -> bool:
@@ -342,7 +358,7 @@ def write_county(homes: list[dict], out: Path) -> list[dict]:
                 by_city[near[0]].append(h)
     for city, rows in sorted(by_city.items()):
         rows.sort(key=lambda h: h["addr"])
-        (out / f"{slug(city)}.json").write_text(json.dumps([[h[k] for k in ROW] for h in rows], separators=(",", ":")))
+        (out / f"{slug(city)}.json").write_text(json.dumps([row_of(h) for h in rows], separators=(",", ":")))
         cities.append({"name": city, "file": f"{slug(city)}.json", "homes": len(rows)})
     return cities
 

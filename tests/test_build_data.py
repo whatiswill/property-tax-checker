@@ -47,7 +47,7 @@ def test_publishes_good_counties_and_skips_thin_ones(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "data_report.json").read_text())["becker"]["rows"] == 600
     assert index["skipped"][0]["name"] == "Becker"
     rows = json.loads((tmp_path / "out" / "clay" / "moorhead.json").read_text())
-    assert len(rows) == 600 and len(rows[0]) == len(build_data.ROW)
+    assert len(rows) == 600 and len(rows[0]) == build_data.ROW.index("cond")  # no condition data: those columns left off
 
 
 def test_partial_run_keeps_other_counties(tmp_path, monkeypatch):
@@ -456,7 +456,8 @@ def test_place_finder_prefers_village_over_township():
 def test_clt_table_reads_header_rows_and_fixed_width():
     import fetch_parcels as fp
     lines = iter(['"PARID","JUR","OWN1","SFLA","YRBLT","TAXYR"\n', '"0100","04","SOMEONE","1,200","1960","2025"\n'])
-    assert list(fp.clt_table(lines, "DWELL")) == [{"PARID": "0100", "SFLA": "1,200", "YRBLT": "1960", "TAXYR": "2025"}]
+    assert list(fp.clt_table(lines, "DWELL")) == [{"PARID": "0100", "SFLA": "1,200", "YRBLT": "1960", "TAXYR": "2025",
+                                                  "CDU": "", "GRADE": "", "YRREMOD": "", "EFFYR": ""}]
     fixed = "010010000100".ljust(59) + " 1960 ".ljust(448) + "   1680  " + "x" * 50
     assert list(fp.clt_table(iter([fixed]), "DWELL")) == [{"PARID": "010010000100", "YRBLT": "1960", "SFLA": "1680"}]
 
@@ -614,3 +615,14 @@ def test_local_tax_rates_match_towns_with_zip_suffix():
     assert tax_rates.rate_for(rates, "wake-nc", "Cary (27511)") == 0.0088
     assert tax_rates.rate_for(rates, "wake-nc", "Wake County") == 0.005
     assert tax_rates.rate_for(rates, "harris-tx", "Houston") is None
+
+
+def test_condition_grade_and_effective_year_read_every_county_style():
+    import fetch_parcels as fp
+    assert [fp.cond_num(v) for v in ["GOOD", "GD", "A  AV", "AV-AVERAGE", "VP-VERY POOR", "P-", "EXCELLENT", "", "NO CONTRIBUTORY VALU", "3-AVERAGE"]] == \
+        [5, 5, 4, 4, 1, 2, 7, 0, 0, 4]
+    assert [fp.grade_num(v) for v in ["C", "C+", "B-", "C+1", "B+.5", "AA-", "X", "060", "", "100%", "85%"]] == [9, 10, 11, 10, 13, 17, 18, 0, 0, 9, 7]
+    assert fp.eff_year("1950", "2016.00000", ".00000", "", "0") == 2016
+    assert fp.dwelling_quality([{"p": "1", "c": "FR", "g": "D+", "y": "1920", "r": "1985"}, {"p": "1", "c": "EX"}],
+                               "p", cond="c", grade="g", built="y", later=("r",)) == \
+        {"1": {"COND_SCALE": 3, "GRADE_SCALE": 7, "EFF_YEAR": 1985}}
