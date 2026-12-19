@@ -20,7 +20,7 @@ Places where the packet sells come first. Counts are dwelling records stored.
 
 | Place | Condition | Grade | Remodel year | Other |
 |---|---|---|---|---|
-| Franklin OH | yes | yes | yes | effective year; 307k building permits |
+| Franklin OH | yes | yes | yes | effective year; 307k building permits; Columbus city permits 693,920 (2010-) |
 | Lorain OH | yes | yes | yes | 114,693 dwellings (county SQLite export) |
 | Medina OH | yes | yes | yes | 66,566 dwellings |
 | Clark OH | yes | yes | yes | 49,469 dwellings; effective year |
@@ -29,7 +29,7 @@ Places where the packet sells come first. Counts are dwelling records stored.
 | Stark OH | yes | yes | no | effective year |
 | Lucas OH | yes | yes | no | county database |
 | Union OH | no | no | yes | |
-| Cuyahoga OH | not published | not published | not published | roadblock: county map layer has no building condition |
+| Cuyahoga OH | not published | not published | not published | roadblock: county map layer has no building condition; Cleveland city permits 204,171 (2015-) stored |
 | Massachusetts towns on sale | not published in bulk | | | roadblock: per-town assessor sites only |
 | Boston MA | yes | | yes | checker only |
 | Minnesota | | | | effective year only (Ramsey, Moorhead, Red Wing) |
