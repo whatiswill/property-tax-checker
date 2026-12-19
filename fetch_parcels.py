@@ -3829,6 +3829,61 @@ def fetch_currituck_nc(out: Path) -> int:
 STANDALONE["Currituck NC"] = fetch_currituck_nc
 
 
+# Craven County, North Carolina (New Bern): the county GIS office's free daily files (gis.cravencountync.gov
+# downloads-zip-files.aspx; the page asks visitors to accept a plain accuracy/liability disclaimer, no fee or login).
+# parcels_with_bldgs_info.csv has one row per structure: total, land and building values, acres, site address,
+# structure type (BDSTYP RES = house), year built, quality, and areas (BTOAR, the structure's total area; BBSAR is
+# its first floor only). Sales_For_Current_Calendar_Year.csv gives this year's deed-stamp sales (straight transfers
+# only). Owner, mailing, buyer and seller columns are never read. Points, city and ZIP from NC OneMap (parno = PID).
+CRAVEN_NC = "https://gis.cravencountync.gov/Downloads/CSV_files/{}.csv"
+
+
+def fetch_craven_nc(out: Path) -> int:
+    from collections import Counter
+    pts = nc1map_points("Craven")
+    flat = {re.sub(r"\s+", "", k): v for k, v in pts.items()}
+    sales = {}
+    try:
+        for r in url_csv(CRAVEN_NC.format("Sales_For_Current_Calendar_Year"), ["Parcel_Id", "Sale_Date", "Sale_Price",
+                                                                               "Sale_Type"]):
+            d, p = any_date(r.get("Sale_Date")), dollars(r.get("Sale_Price"))
+            if d and p >= 10000 and "STRAIGHT" in str(r.get("Sale_Type") or "").upper():
+                sales[re.sub(r"\s+", "", r["Parcel_Id"])] = (d, p)
+    except Exception as e:  # sales are a bonus; homes still build without them
+        print("  Craven sales failed:", repr(e)[:200])
+    parcels, homes, types = {}, Counter(), Counter()
+    for r in url_csv(CRAVEN_NC.format("parcels_with_bldgs_info"),
+                     ["PID", "PASTNU", "PASTDR", "PASTNA", "PASTAB", "PACREA", "PACUSE", "PAEXMP", "totlnd", "totval",
+                      "BTYPE", "BDSTYP", "BYRBL", "BTOAR", "BBSAR", "BDQLCD", "BPCON"]):
+        pid = re.sub(r"\s+", "", r["PID"])
+        if r["BTYPE"].strip().upper() == "U":
+            types[r["BDSTYP"].strip().upper()] += 1
+        if r["BTYPE"].strip().upper() == "U" and r["BDSTYP"].strip().upper() not in ("GAR", "STG", "SHD", "CPT", "BRN", "POL", "DCK", "PAT", "UTL", ""):
+            homes[pid] += 1
+            if r["BDSTYP"].strip().upper() == "RES":
+                parcels[pid] = r
+    print("  Craven structure types:", types.most_common(20))
+    rows = []
+    for pid, r in parcels.items():
+        hit = pts.get(r["PID"].strip()) or flat.get(pid) or pts.get(re.sub(r"\D", "", pid))
+        num = r["PASTNU"].strip()
+        if homes[pid] != 1 or not num.isdigit() or not int(num) or not hit or r["PAEXMP"].strip():
+            continue
+        street = " ".join(" ".join(r[k] for k in ("PASTDR", "PASTNA", "PASTAB")).upper().split())
+        value, land = dollars(r["totval"]), dollars(r["totlnd"])
+        row = co_row("Craven", pid, str(int(num)), street, "", hit[2] or "Craven County", hit[3], "single family", value,
+                     dollars(r["BTOAR"]), dollars(r["BYRBL"]) or hit[1], sales.get(pid), hit[0], 2026,
+                     land if 0 < land < value else 0, float(r["PACREA"] or 0))
+        row["GRADE_SCALE"] = grade_num(r["BDQLCD"])
+        if value > 0 and row["FIN_SQ_FT"] >= 300:
+            rows.append(row)
+    print(f"  Craven NC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Craven")))
+
+
+STANDALONE["Craven NC"] = fetch_craven_nc
+
+
 ALAMANCE_PARCELS = "https://apps.alamance-nc.com/arcgis/rest/services/Tax/AlamanceParcels/FeatureServer/0"
 ALAMANCE_HOME_STYLES = ("RANCH", "COLONIAL", "CONTEMPORARY", "CONVENTIONAL", "CAPE", "TOWNHOUSE", "TOWNHOME", "RESIDENTAL",
                         "RESIDENTIAL", "MODULAR", "CONDO", "SPLIT", "BUNGALOW", "COTTAGE", "VICTORIAN", "TUDOR", "LOG",
@@ -6435,7 +6490,7 @@ def fetch_berks_pa(out: Path) -> int:
     from collections import Counter
     cards, many = {}, set()
     for r in table_rows(BERKS_CAMA, ["PARID", "CARD", "TOTCARDS", "TOTAL_VALUE", "LAND_VALUE", "SFLA", "YRBLT", "ACRES",
-                                     "PHYCOND", "LUC", "LIVUNITS", "TAXYR"], where="SFLA > 0"):
+                                     "PHYCOND", "LUC", "LIVUNITS", "TAXYR"], where="SFLA > 0", oid="auto"):  # this layer's id field is "auto"
         k = str(r.get("PARID") or "").strip()
         if dollars(r.get("TOTCARDS")) > 1 or (k in cards and cards[k].get("CARD") != r.get("CARD")):
             many.add(k)
@@ -6792,7 +6847,7 @@ def fetch_clark_wa(out: Path) -> int:
             continue
         pin, num = str(r.get("Prop_id") or ""), dollars(r.get("SitusHsNum"))
         street = " ".join(" ".join(str(r.get(k) or "") for k in ("SitusStDir", "SitusStName", "SitusStType")).upper().split())
-        value, size = dollars(r.get("MktTotVal")), dollars(r.get("BLDGSQFT"))
+        value, size = dollars(r.get("MktTotVal")), dollars(r.get("BLDGSQFT") or r.get("BldgSqft"))  # the server answers as BldgSqft
         if pin in seen or not num or not street or not r.get("_pt") or size < 300:
             classes[("skip", f"num={bool(num)} street={bool(street)} pt={bool(r.get('_pt'))} size={size >= 300}")] += 1
             continue
@@ -6822,9 +6877,10 @@ STANDALONE["Clark WA"] = fetch_clark_wa
 # address and city. One house per parcel only. No sales (Utah does not disclose sale prices) and no ZIP (placed in
 # Census ZIP areas). Values are as of January 1, 2026, for 2026 taxes.
 UTAH_LIR = "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_{}_LIR/FeatureServer/0"
-UTAH_COUNTIES = {"Salt Lake": "SaltLake", "Utah": "Utah", "Davis": "Davis", "Washington": "Washington", "Weber": "Weber",
-                 "Cache": "Cache", "Tooele": "Tooele", "Iron": "Iron", "Wasatch": "Wasatch", "Box Elder": "BoxElder",
-                 "Summit": "Summit"}
+UTAH_COUNTIES = {"Salt Lake": "SaltLake", "Utah": "Utah", "Davis": "Davis", "Washington": "Washington",
+                 "Cache": "Cache", "Tooele": "Tooele", "Iron": "Iron", "Wasatch": "Wasatch", "Box Elder": "BoxElder"}
+# Left out: Weber (its BLDG_SQFT is one row per outbuilding, mostly sheds and garages of 80-300 sq ft, not the house)
+# and Summit (no building square feet at all), checked Dec 19 2026.
 
 
 def fetch_utah(county: str):
