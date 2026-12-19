@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "fields": [
   "pin",
   "addr",
@@ -21626,6 +21626,230 @@
    "source": "Hillsborough County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Hocking",
+   "slug": "hocking-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "43138",
+     "file": "43138.json",
+     "homes": 1
+    },
+    {
+     "name": "Amanda",
+     "file": "amanda.json",
+     "homes": 38
+    },
+    {
+     "name": "Benton Township",
+     "file": "benton-township.json",
+     "homes": 113
+    },
+    {
+     "name": "Bremen",
+     "file": "bremen.json",
+     "homes": 34
+    },
+    {
+     "name": "Buchtel",
+     "file": "buchtel.json",
+     "homes": 4
+    },
+    {
+     "name": "Carbon Hill",
+     "file": "carbon-hill.json",
+     "homes": 20
+    },
+    {
+     "name": "Creola",
+     "file": "creola.json",
+     "homes": 3
+    },
+    {
+     "name": "Falls Township",
+     "file": "falls-township.json",
+     "homes": 348
+    },
+    {
+     "name": "Glouster",
+     "file": "glouster.json",
+     "homes": 3
+    },
+    {
+     "name": "Good Hope Township",
+     "file": "good-hope-township.json",
+     "homes": 147
+    },
+    {
+     "name": "Green Township",
+     "file": "green-township.json",
+     "homes": 300
+    },
+    {
+     "name": "Haydenville",
+     "file": "haydenville.json",
+     "homes": 22
+    },
+    {
+     "name": "Hide A Way Hills",
+     "file": "hide-a-way-hills.json",
+     "homes": 1
+    },
+    {
+     "name": "Hide-A-Way Hills",
+     "file": "hide-a-way-hills.json",
+     "homes": 1
+    },
+    {
+     "name": "Lancaster",
+     "file": "lancaster.json",
+     "homes": 3
+    },
+    {
+     "name": "Laurel Township",
+     "file": "laurel-township.json",
+     "homes": 120
+    },
+    {
+     "name": "Laurelville",
+     "file": "laurelville.json",
+     "homes": 450
+    },
+    {
+     "name": "Logan",
+     "file": "logan.json",
+     "homes": 3725
+    },
+    {
+     "name": "Logan,",
+     "file": "logan.json",
+     "homes": 14
+    },
+    {
+     "name": "Marion Township",
+     "file": "marion-township.json",
+     "homes": 477
+    },
+    {
+     "name": "Murray City",
+     "file": "murray-city.json",
+     "homes": 142
+    },
+    {
+     "name": "Nelsonville",
+     "file": "nelsonville.json",
+     "homes": 96
+    },
+    {
+     "name": "New Plymouth",
+     "file": "new-plymouth.json",
+     "homes": 51
+    },
+    {
+     "name": "New Straitsville",
+     "file": "new-straitsville.json",
+     "homes": 16
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 209
+    },
+    {
+     "name": "Rockbridge",
+     "file": "rockbridge.json",
+     "homes": 435
+    },
+    {
+     "name": "S Bloomimgville",
+     "file": "s-bloomimgville.json",
+     "homes": 1
+    },
+    {
+     "name": "S Bloomingville",
+     "file": "s-bloomingville.json",
+     "homes": 25
+    },
+    {
+     "name": "S Boomingville",
+     "file": "s-boomingville.json",
+     "homes": 1
+    },
+    {
+     "name": "S. Bloomingville",
+     "file": "s-bloomingville.json",
+     "homes": 1
+    },
+    {
+     "name": "Salt Creek Township",
+     "file": "salt-creek-township.json",
+     "homes": 125
+    },
+    {
+     "name": "So Bloomibgville",
+     "file": "so-bloomibgville.json",
+     "homes": 1
+    },
+    {
+     "name": "So Bloomingville",
+     "file": "so-bloomingville.json",
+     "homes": 8
+    },
+    {
+     "name": "So. Bloomingville",
+     "file": "so-bloomingville.json",
+     "homes": 8
+    },
+    {
+     "name": "So. Bloomingville,",
+     "file": "so-bloomingville.json",
+     "homes": 1
+    },
+    {
+     "name": "South Blommingvill",
+     "file": "south-blommingvill.json",
+     "homes": 1
+    },
+    {
+     "name": "South Bloomingvill",
+     "file": "south-bloomingvill.json",
+     "homes": 44
+    },
+    {
+     "name": "Starr Township",
+     "file": "starr-township.json",
+     "homes": 154
+    },
+    {
+     "name": "Sugar Grove",
+     "file": "sugar-grove.json",
+     "homes": 176
+    },
+    {
+     "name": "Union Furnace",
+     "file": "union-furnace.json",
+     "homes": 15
+    },
+    {
+     "name": "Ward Township",
+     "file": "ward-township.json",
+     "homes": 134
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 165
+    }
+   ],
+   "homes": 7642,
+   "with_size": 0.999,
+   "with_sale": 0.031,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Hocking County Auditor"
+  },
+  {
    "name": "Holmes",
    "slug": "holmes-oh",
    "state": "OH",
@@ -23967,6 +24191,150 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Lafayette County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Lake",
+   "slug": "lake-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "4391",
+     "file": "4391.json",
+     "homes": 1
+    },
+    {
+     "name": "Concord",
+     "file": "concord.json",
+     "homes": 4549
+    },
+    {
+     "name": "Eastlake",
+     "file": "eastlake.json",
+     "homes": 3064
+    },
+    {
+     "name": "Fairport Harbor",
+     "file": "fairport-harbor.json",
+     "homes": 496
+    },
+    {
+     "name": "Grand River",
+     "file": "grand-river.json",
+     "homes": 168
+    },
+    {
+     "name": "Grovetown",
+     "file": "grovetown.json",
+     "homes": 1
+    },
+    {
+     "name": "Kirtland",
+     "file": "kirtland.json",
+     "homes": 1161
+    },
+    {
+     "name": "Kirtland Hills",
+     "file": "kirtland-hills.json",
+     "homes": 150
+    },
+    {
+     "name": "Lakeline",
+     "file": "lakeline.json",
+     "homes": 50
+    },
+    {
+     "name": "Leroy",
+     "file": "leroy.json",
+     "homes": 1018
+    },
+    {
+     "name": "Madison",
+     "file": "madison.json",
+     "homes": 4217
+    },
+    {
+     "name": "Mentor",
+     "file": "mentor.json",
+     "homes": 10880
+    },
+    {
+     "name": "Mentor-On-The-Lake",
+     "file": "mentor-on-the-lake.json",
+     "homes": 2608
+    },
+    {
+     "name": "North Olmsted",
+     "file": "north-olmsted.json",
+     "homes": 1
+    },
+    {
+     "name": "North Perry",
+     "file": "north-perry.json",
+     "homes": 233
+    },
+    {
+     "name": "Painesville",
+     "file": "painesville.json",
+     "homes": 6410
+    },
+    {
+     "name": "Painesville Township",
+     "file": "painesville-township.json",
+     "homes": 1
+    },
+    {
+     "name": "Painesville Twp",
+     "file": "painesville-twp.json",
+     "homes": 19
+    },
+    {
+     "name": "Perry",
+     "file": "perry.json",
+     "homes": 1979
+    },
+    {
+     "name": "Timberlake",
+     "file": "timberlake.json",
+     "homes": 144
+    },
+    {
+     "name": "Waite Hill",
+     "file": "waite-hill.json",
+     "homes": 120
+    },
+    {
+     "name": "Wickliffe",
+     "file": "wickliffe.json",
+     "homes": 1800
+    },
+    {
+     "name": "Willoughby",
+     "file": "willoughby.json",
+     "homes": 4488
+    },
+    {
+     "name": "Willoughby Hills",
+     "file": "willoughby-hills.json",
+     "homes": 1103
+    },
+    {
+     "name": "Willowick",
+     "file": "willowick.json",
+     "homes": 2428
+    },
+    {
+     "name": "ZIP 44094",
+     "file": "zip-44094.json",
+     "homes": 1
+    }
+   ],
+   "homes": 85231,
+   "with_size": 1.0,
+   "with_sale": 0.884,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Lake County Auditor"
   },
   {
    "name": "Lake",
@@ -57081,6 +57449,13 @@
   }
  ],
  "skipped": [
+  {
+   "name": "Morrow",
+   "slug": "morrow-oh",
+   "homes": 0,
+   "with_size": 0.0,
+   "with_sale": 0.0
+  },
   {
    "name": "Durham",
    "slug": "durham-nc",
