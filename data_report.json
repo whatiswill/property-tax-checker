@@ -2413,6 +2413,31 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "craven-nc": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0
+  },
+  "homes": 30269,
+  "pay_year": 2026,
+  "rows": 30354,
+  "source": "Craven County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    30354
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
  "crawford-oh": {
   "filled": {
    "ANUMBER": 1.0,
