@@ -1064,6 +1064,9 @@ SOCRATA_ALONE |= {("data.sf.gov", "wv5m-vpq2")}   # San Francisco assessor histo
 
 # ---- condition, quality, remodel and permit files (county assessor exports) ---------------------------------
 CONDITION_STATES = ("OH", "CA")
+# City building permit layers published on ArcGIS Online (item id, layer); the service URL is read from the item.
+PERMIT_ITEMS = [("Columbus OH", "f7a785b863454d96a0fe3f5aa5368e7d", 0),   # Building & Zoning Services, 2010-, nightly
+                ("Cleveland OH", "c08ddeaf2d1e41679a03103ff4e9fe17", 0)]  # Building & Housing, issued since 2015, weekly
 SB_ARC = "https://arc.sbcounty.gov/wp-content/uploads/sites/70/arcforms/"
 # San Bernardino CA assessor's free files (no fee, login or agreement on arc.sbcounty.gov/property-information):
 # property characteristics (quality class, size, year), annual secured roll, monthly secured roll. Situs addresses
@@ -1120,6 +1123,7 @@ def groups() -> list[str]:
     out += [f"condition {st}" for st in CONDITION_STATES]
     out += [f"licence terms {i + 1}/{LICENCE_PARTS}" for i in range(LICENCE_PARTS)]
     out.append("extras")
+    out.append("permits arcgis")
     out += [f"reference {st}" for st in STATE_FIPS]
     out += [f"flood {st}" for st in STATE_FIPS]
     for st, layers in county_layers().items():   # county-by-county states (archive/county_layers/<ST>.json)
@@ -1370,6 +1374,18 @@ def archive_group(group: str, work: Path, store: Store) -> dict:
                 table(f"{county} {st} parcels", info["url"], dest, "json", dump_layer(info["url"], dest))
             except Exception as e:  # noqa: BLE001
                 print(f"  {county} {st}: FAILED {type(e).__name__} {str(e)[:150]}")
+            dest.unlink(missing_ok=True)
+    elif group == "permits arcgis":
+        for label, item, lyr in PERMIT_ITEMS:
+            dest = work / f"{slug(label)}.jsonl.gz"
+            try:
+                with _real_urlopen(urllib.request.Request(
+                        f"https://www.arcgis.com/sharing/rest/content/items/{item}?f=json", headers=fp.UA), timeout=120) as r:
+                    url = json.load(r)["url"].rstrip("/")
+                url = url if re.search(r"/\d+$", url) else f"{url}/{lyr}"
+                table(f"{label} permits", url, dest, "json", dump_layer(url, dest))
+            except Exception as e:  # noqa: BLE001
+                print(f"  {label}: FAILED {type(e).__name__} {str(e)[:150]}")
             dest.unlink(missing_ok=True)
     elif group == "extras":
         extras_group(work, store, entries, table)
