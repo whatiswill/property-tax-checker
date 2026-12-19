@@ -3791,6 +3791,376 @@
    "source": "Belmont County Auditor"
   },
   {
+   "name": "Berks",
+   "slug": "berks-pa",
+   "state": "PA",
+   "cities": [
+    {
+     "name": "Albany",
+     "file": "albany.json",
+     "homes": 424
+    },
+    {
+     "name": "Alsace",
+     "file": "alsace.json",
+     "homes": 1198
+    },
+    {
+     "name": "Amity",
+     "file": "amity.json",
+     "homes": 3803
+    },
+    {
+     "name": "Bally",
+     "file": "bally.json",
+     "homes": 381
+    },
+    {
+     "name": "Bechtelsville",
+     "file": "bechtelsville.json",
+     "homes": 255
+    },
+    {
+     "name": "Bern",
+     "file": "bern.json",
+     "homes": 1902
+    },
+    {
+     "name": "Bernville",
+     "file": "bernville.json",
+     "homes": 255
+    },
+    {
+     "name": "Bethel",
+     "file": "bethel.json",
+     "homes": 1007
+    },
+    {
+     "name": "Birdsboro",
+     "file": "birdsboro.json",
+     "homes": 1556
+    },
+    {
+     "name": "Boyertown",
+     "file": "boyertown.json",
+     "homes": 1069
+    },
+    {
+     "name": "Brecknock",
+     "file": "brecknock.json",
+     "homes": 1472
+    },
+    {
+     "name": "Caernarvon",
+     "file": "caernarvon.json",
+     "homes": 1182
+    },
+    {
+     "name": "Centerport",
+     "file": "centerport.json",
+     "homes": 97
+    },
+    {
+     "name": "Centre",
+     "file": "centre.json",
+     "homes": 1274
+    },
+    {
+     "name": "Colebrookdale",
+     "file": "colebrookdale.json",
+     "homes": 1739
+    },
+    {
+     "name": "Cumru",
+     "file": "cumru.json",
+     "homes": 4625
+    },
+    {
+     "name": "District",
+     "file": "district.json",
+     "homes": 381
+    },
+    {
+     "name": "Douglass",
+     "file": "douglass.json",
+     "homes": 1020
+    },
+    {
+     "name": "Earl",
+     "file": "earl.json",
+     "homes": 977
+    },
+    {
+     "name": "Exeter",
+     "file": "exeter.json",
+     "homes": 7802
+    },
+    {
+     "name": "Fleetwood",
+     "file": "fleetwood.json",
+     "homes": 1365
+    },
+    {
+     "name": "Greenwich",
+     "file": "greenwich.json",
+     "homes": 717
+    },
+    {
+     "name": "Hamburg",
+     "file": "hamburg.json",
+     "homes": 1328
+    },
+    {
+     "name": "Heidelberg",
+     "file": "heidelberg.json",
+     "homes": 496
+    },
+    {
+     "name": "Hereford",
+     "file": "hereford.json",
+     "homes": 596
+    },
+    {
+     "name": "Jefferson",
+     "file": "jefferson.json",
+     "homes": 664
+    },
+    {
+     "name": "Kenhorst",
+     "file": "kenhorst.json",
+     "homes": 1155
+    },
+    {
+     "name": "Kutztown",
+     "file": "kutztown.json",
+     "homes": 1143
+    },
+    {
+     "name": "Laureldale",
+     "file": "laureldale.json",
+     "homes": 1452
+    },
+    {
+     "name": "Leesport",
+     "file": "leesport.json",
+     "homes": 644
+    },
+    {
+     "name": "Lenhartsville",
+     "file": "lenhartsville.json",
+     "homes": 53
+    },
+    {
+     "name": "Longswamp",
+     "file": "longswamp.json",
+     "homes": 1375
+    },
+    {
+     "name": "Lower Alsace",
+     "file": "lower-alsace.json",
+     "homes": 1615
+    },
+    {
+     "name": "Lower Heidelberg",
+     "file": "lower-heidelberg.json",
+     "homes": 2021
+    },
+    {
+     "name": "Lyons",
+     "file": "lyons.json",
+     "homes": 142
+    },
+    {
+     "name": "Maidencreek",
+     "file": "maidencreek.json",
+     "homes": 2877
+    },
+    {
+     "name": "Marion",
+     "file": "marion.json",
+     "homes": 574
+    },
+    {
+     "name": "Maxatawny",
+     "file": "maxatawny.json",
+     "homes": 927
+    },
+    {
+     "name": "Mohnton",
+     "file": "mohnton.json",
+     "homes": 906
+    },
+    {
+     "name": "Mount Penn",
+     "file": "mount-penn.json",
+     "homes": 1063
+    },
+    {
+     "name": "Muhlenberg",
+     "file": "muhlenberg.json",
+     "homes": 6713
+    },
+    {
+     "name": "North Heidelberg",
+     "file": "north-heidelberg.json",
+     "homes": 368
+    },
+    {
+     "name": "Oley",
+     "file": "oley.json",
+     "homes": 1163
+    },
+    {
+     "name": "Ontelaunee",
+     "file": "ontelaunee.json",
+     "homes": 925
+    },
+    {
+     "name": "Penn",
+     "file": "penn.json",
+     "homes": 710
+    },
+    {
+     "name": "Perry",
+     "file": "perry.json",
+     "homes": 744
+    },
+    {
+     "name": "Pike",
+     "file": "pike.json",
+     "homes": 469
+    },
+    {
+     "name": "Reading",
+     "file": "reading.json",
+     "homes": 17263
+    },
+    {
+     "name": "Richmond",
+     "file": "richmond.json",
+     "homes": 939
+    },
+    {
+     "name": "Robeson",
+     "file": "robeson.json",
+     "homes": 2352
+    },
+    {
+     "name": "Robesonia",
+     "file": "robesonia.json",
+     "homes": 727
+    },
+    {
+     "name": "Rockland",
+     "file": "rockland.json",
+     "homes": 1172
+    },
+    {
+     "name": "Ruscombmanor",
+     "file": "ruscombmanor.json",
+     "homes": 1305
+    },
+    {
+     "name": "Shillington",
+     "file": "shillington.json",
+     "homes": 1832
+    },
+    {
+     "name": "Shoemakersville",
+     "file": "shoemakersville.json",
+     "homes": 446
+    },
+    {
+     "name": "Sinking Spring",
+     "file": "sinking-spring.json",
+     "homes": 1140
+    },
+    {
+     "name": "South Heidelberg",
+     "file": "south-heidelberg.json",
+     "homes": 2351
+    },
+    {
+     "name": "Spring",
+     "file": "spring.json",
+     "homes": 8734
+    },
+    {
+     "name": "St. Lawrence",
+     "file": "st-lawrence.json",
+     "homes": 614
+    },
+    {
+     "name": "Tilden",
+     "file": "tilden.json",
+     "homes": 855
+    },
+    {
+     "name": "Topton",
+     "file": "topton.json",
+     "homes": 619
+    },
+    {
+     "name": "Tulphocken",
+     "file": "tulphocken.json",
+     "homes": 809
+    },
+    {
+     "name": "Union",
+     "file": "union.json",
+     "homes": 1275
+    },
+    {
+     "name": "Upper Bern",
+     "file": "upper-bern.json",
+     "homes": 433
+    },
+    {
+     "name": "Upper Tulphocken",
+     "file": "upper-tulphocken.json",
+     "homes": 477
+    },
+    {
+     "name": "Washington",
+     "file": "washington.json",
+     "homes": 1229
+    },
+    {
+     "name": "Wernersville",
+     "file": "wernersville.json",
+     "homes": 795
+    },
+    {
+     "name": "West Reading",
+     "file": "west-reading.json",
+     "homes": 1202
+    },
+    {
+     "name": "Windsor",
+     "file": "windsor.json",
+     "homes": 813
+    },
+    {
+     "name": "Womelsdorf",
+     "file": "womelsdorf.json",
+     "homes": 829
+    },
+    {
+     "name": "Wyomissing",
+     "file": "wyomissing.json",
+     "homes": 3073
+    }
+   ],
+   "homes": 116452,
+   "with_size": 0.995,
+   "with_sale": 0.0,
+   "value_year": 1994,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "base_year": 1994,
+   "source": "Berks County Assessment Office"
+  },
+  {
    "name": "Berkshire",
    "slug": "berkshire-ma",
    "state": "MA",
@@ -8028,6 +8398,120 @@
   },
   {
    "name": "Clark",
+   "slug": "clark-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Amboy",
+     "file": "amboy.json",
+     "homes": 907
+    },
+    {
+     "name": "Battle Ground",
+     "file": "battle-ground.json",
+     "homes": 12441
+    },
+    {
+     "name": "Brush Prairie",
+     "file": "brush-prairie.json",
+     "homes": 3214
+    },
+    {
+     "name": "Camas",
+     "file": "camas.json",
+     "homes": 12178
+    },
+    {
+     "name": "La Center",
+     "file": "la-center.json",
+     "homes": 3473
+    },
+    {
+     "name": "Ridgefield",
+     "file": "ridgefield.json",
+     "homes": 10391
+    },
+    {
+     "name": "Vancouver (98660)",
+     "file": "vancouver-98660.json",
+     "homes": 3331
+    },
+    {
+     "name": "Vancouver (98661)",
+     "file": "vancouver-98661.json",
+     "homes": 10850
+    },
+    {
+     "name": "Vancouver (98662)",
+     "file": "vancouver-98662.json",
+     "homes": 11221
+    },
+    {
+     "name": "Vancouver (98663)",
+     "file": "vancouver-98663.json",
+     "homes": 4822
+    },
+    {
+     "name": "Vancouver (98664)",
+     "file": "vancouver-98664.json",
+     "homes": 7062
+    },
+    {
+     "name": "Vancouver (98665)",
+     "file": "vancouver-98665.json",
+     "homes": 7986
+    },
+    {
+     "name": "Vancouver (98682)",
+     "file": "vancouver-98682.json",
+     "homes": 19955
+    },
+    {
+     "name": "Vancouver (98683)",
+     "file": "vancouver-98683.json",
+     "homes": 9003
+    },
+    {
+     "name": "Vancouver (98684)",
+     "file": "vancouver-98684.json",
+     "homes": 8553
+    },
+    {
+     "name": "Vancouver (98685)",
+     "file": "vancouver-98685.json",
+     "homes": 10189
+    },
+    {
+     "name": "Vancouver (98686)",
+     "file": "vancouver-98686.json",
+     "homes": 7937
+    },
+    {
+     "name": "Washougal",
+     "file": "washougal.json",
+     "homes": 7245
+    },
+    {
+     "name": "Woodland",
+     "file": "woodland.json",
+     "homes": 886
+    },
+    {
+     "name": "Yacolt",
+     "file": "yacolt.json",
+     "homes": 2101
+    }
+   ],
+   "homes": 153745,
+   "with_size": 1.0,
+   "with_sale": 0.45,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Clark County Assessor"
+  },
+  {
+   "name": "Clark",
    "slug": "clark-oh",
    "state": "OH",
    "cities": [
@@ -11165,6 +11649,25 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Coshocton County Auditor"
+  },
+  {
+   "name": "Craven",
+   "slug": "craven-nc",
+   "state": "NC",
+   "cities": [
+    {
+     "name": "Craven County",
+     "file": "craven-county.json",
+     "homes": 30246
+    }
+   ],
+   "homes": 30269,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Craven County Assessor's Office"
   },
   {
    "name": "Crawford",
@@ -61174,105 +61677,6 @@
    "source": "Wayne County Auditor"
   },
   {
-   "name": "Weber",
-   "slug": "weber-ut",
-   "state": "UT",
-   "cities": [
-    {
-     "name": "Farr West",
-     "file": "farr-west.json",
-     "homes": 253
-    },
-    {
-     "name": "Harrisville",
-     "file": "harrisville.json",
-     "homes": 110
-    },
-    {
-     "name": "Hooper",
-     "file": "hooper.json",
-     "homes": 372
-    },
-    {
-     "name": "Huntsville",
-     "file": "huntsville.json",
-     "homes": 39
-    },
-    {
-     "name": "Marriott-Slaterville",
-     "file": "marriott-slaterville.json",
-     "homes": 124
-    },
-    {
-     "name": "North Ogden",
-     "file": "north-ogden.json",
-     "homes": 317
-    },
-    {
-     "name": "Ogden",
-     "file": "ogden.json",
-     "homes": 2949
-    },
-    {
-     "name": "Ogden Valley City",
-     "file": "ogden-valley-city.json",
-     "homes": 59
-    },
-    {
-     "name": "Plain City",
-     "file": "plain-city.json",
-     "homes": 458
-    },
-    {
-     "name": "Pleasant View",
-     "file": "pleasant-view.json",
-     "homes": 314
-    },
-    {
-     "name": "Riverdale",
-     "file": "riverdale.json",
-     "homes": 117
-    },
-    {
-     "name": "Roy",
-     "file": "roy.json",
-     "homes": 582
-    },
-    {
-     "name": "South Ogden",
-     "file": "south-ogden.json",
-     "homes": 334
-    },
-    {
-     "name": "Uintah",
-     "file": "uintah.json",
-     "homes": 111
-    },
-    {
-     "name": "Washington Terrace",
-     "file": "washington-terrace.json",
-     "homes": 221
-    },
-    {
-     "name": "Weber County",
-     "file": "weber-county.json",
-     "homes": 95
-    },
-    {
-     "name": "West Haven",
-     "file": "west-haven.json",
-     "homes": 620
-    }
-   ],
-   "homes": 7075,
-   "with_size": 1.0,
-   "with_sale": 0.0,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "Weber County Assessor, via the Utah Geospatial Resource Center's parcel data"
-  },
-  {
    "name": "Weld",
    "slug": "weld-co",
    "state": "CO",
@@ -63320,13 +63724,6 @@
   {
    "name": "Yellow Medicine",
    "slug": "yellow-medicine",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Clark",
-   "slug": "clark-wa",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0

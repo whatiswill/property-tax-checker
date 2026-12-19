@@ -33,7 +33,7 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | York SC | services1.arcgis.com/2AGLxyiJoNiVHKwq Parcels/0 | None stated on the layer (per scouting report) |
 | Forsyth GA | geo.forsythco.com Public/Tax_Parcel/0 | Layer notes: "Any sale of this map or information contained on this map is expressly prohibited" without written permission; used under Will's Dec 18 rule |
 | Union NC | atlas.unioncountync.gov Property_Tax_Live (3 layers) | No licence text on the services (per scouting report) |
-| Berks PA | Berks_Assessment_CAMA_Residential_File/15 + Berks_County_Parcels_Public/0 | Copyright County of Berks; county data terms bar redistributing data in original format (not done); used under Will's Dec 18 rule |
+| Berks PA | Berks_Assessment_CAMA_Residential_File/15 + Berks_County_Parcels/0 (the _Public view stopped answering Dec 18) | Copyright County of Berks; county data terms bar redistributing data in original format (not done); used under Will's Dec 18 rule |
 | Gaston NC | gis.gastoncountync.gov DevNet (3 views) | No licence text seen on the services |
 | Erie NY (Buffalo) | data.buffalony.gov 4t8s-9yih | City open data portal (terms to confirm in next check) |
 | Peoria IL | gis.peoriacounty.gov DP/Cadastral/1 | No licence text seen on the service |
@@ -52,11 +52,14 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Oakland MI | gisservices.oakgov.com EnterpriseOpenParcelDataMapService/1 + gis.semcog.org Buildings_2024/2 (year built) | No licence on the layers; the county's open data listing says use means agreeing to its terms of use (not found); used under Will's Dec 18 rule |
 | Teller CO | PPACG_Parcels (same layer as El Paso), In_County = Teller County | Credits El Paso, Teller and Park counties and two data vendors; no reuse terms stated |
 | Currituck NC | currituckcountync.gov Tax Parcel Data Files (updated parcel + dwelling xlsx) + NC OneMap points | Posted for free download; page links the county general disclaimer |
+| Craven NC | gis.cravencountync.gov Downloads/CSV_files parcels_with_bldgs_info.csv + Sales_For_Current_Calendar_Year.csv, NC OneMap points | Page: clicking a link means you "acknowledge that you have read, understand and agree" to its disclaimer (accuracy and liability only); free, no login |
 
 ## Dead or parked
 
 | Place | Why | Checked |
 |---|---|---|
+| Weber UT | UGRC LIR layer BLDG_SQFT is one row per outbuilding (sheds, garages, 80-300 sq ft), not the house; 7,075 homes taken back off the site | Dec 19, 2026 |
+| Summit UT | UGRC LIR layer has no building square feet | Dec 19, 2026 |
 | Durham NC | Parcels_NEW has heated area but no year built; NC OneMap structyear empty for Durham | Dec 18, 2026 |
 | Arapahoe CO | CAMA layer times out from GitHub Actions (twice), window reads ran 80+ min | Dec 17, 2026 |
 | Hamilton TN | Main CSV has no sq ft; AssessorBuildingExport.txt is fixed-width with no header (layout not decoded) | Dec 18, 2026 |
