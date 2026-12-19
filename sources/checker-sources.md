@@ -52,6 +52,7 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Oakland MI | gisservices.oakgov.com EnterpriseOpenParcelDataMapService/1 + gis.semcog.org Buildings_2024/2 (year built) | No licence on the layers; the county's open data listing says use means agreeing to its terms of use (not found); used under Will's Dec 18 rule |
 | Teller CO | PPACG_Parcels (same layer as El Paso), In_County = Teller County | Credits El Paso, Teller and Park counties and two data vendors; no reuse terms stated |
 | Currituck NC | currituckcountync.gov Tax Parcel Data Files (updated parcel + dwelling xlsx) + NC OneMap points | Posted for free download; page links the county general disclaimer |
+| Craven NC | gis.cravencountync.gov Downloads/CSV_files parcels_with_bldgs_info.csv + Sales_For_Current_Calendar_Year.csv, NC OneMap points | Page: clicking a link means you "acknowledge that you have read, understand and agree" to its disclaimer (accuracy and liability only); free, no login |
 
 ## Dead or parked
 
