@@ -2399,7 +2399,7 @@ def fetch_vision_oh(name: str):
                                       "REM_PRCL_LOCN_POST_DIRECTION", "REM_PRCL_LOCN_CITY", "REM_PRCL_LOCN_ZIP",
                                       "REM_USE_CODE", "REM_PARCEL_STATUS", "REM_PROPERTY_TYPE"]):
             seen[(p["REM_PARCEL_STATUS"], p["REM_PROPERTY_TYPE"], p["REM_USE_CODE"][:1], bool(p["REM_ACCT_NUM"]))] += 1
-            if p["REM_PARCEL_STATUS"] != "A" or p["REM_PROPERTY_TYPE"] != "R" or not p["REM_ACCT_NUM"]:
+            if p["REM_PARCEL_STATUS"] != "A" or p["REM_PROPERTY_TYPE"] not in ("R", "") or not p["REM_ACCT_NUM"]:
                 continue
             pins[p["REM_PID"]] = p["REM_ACCT_NUM"]
             w, sale = worth.get(p["REM_PID"]), sales.get(p["REM_PID"])
