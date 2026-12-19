@@ -3852,6 +3852,9 @@ def fetch_craven_nc(out: Path) -> int:
     try:
         for r in url_csv(CRAVEN_NC.format("Sales_For_Current_Calendar_Year"), ["Parcel_Id", "Sale_Date", "Sale_Price",
                                                                                "Sale_Type"]):
+            if len(sales) < 1 and not getattr(fetch_craven_nc, "shown", 0):
+                fetch_craven_nc.shown = 1
+                print("  Craven sale sample:", {k: r.get(k) for k in ("Parcel_Id", "Sale_Date", "Sale_Price", "Sale_Type")})
             d, p = any_date(r.get("Sale_Date")), dollars(r.get("Sale_Price"))
             if d and p >= 10000 and "STRAIGHT" in str(r.get("Sale_Type") or "").upper():
                 sales[re.sub(r"\s+", "", r["Parcel_Id"])] = (d, p)
@@ -3864,7 +3867,7 @@ def fetch_craven_nc(out: Path) -> int:
         pid = re.sub(r"\s+", "", r["PID"])
         if r["BTYPE"].strip().upper() == "U":
             types[r["BDSTYP"].strip().upper()] += 1
-        if r["BTYPE"].strip().upper() == "U" and r["BDSTYP"].strip().upper() not in ("GAR", "STG", "SHD", "CPT", "BRN", "POL", "DCK", "PAT", "UTL", ""):
+        if r["BTYPE"].strip().upper() == "U" and re.match(r"(RES|MF|MH|DUP|CON|TH|APT)", r["BDSTYP"].strip().upper()):  # dwellings only
             homes[pid] += 1
             if r["BDSTYP"].strip().upper() == "RES":
                 parcels[pid] = r
@@ -3883,7 +3886,7 @@ def fetch_craven_nc(out: Path) -> int:
         row["GRADE_SCALE"] = grade_num(r["BDQLCD"])
         if value > 0 and row["FIN_SQ_FT"] >= 300:
             rows.append(row)
-    print(f"  Craven NC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    print(f"  Craven NC: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale ({len(sales)} sales read)")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Craven")))
 
 
