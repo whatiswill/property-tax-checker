@@ -1,57 +1,66 @@
 
-===== https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Weber_LIR/FeatureServer/0/query?where=PROP_CLASS%3D%27Residential%27+AND+HOUSE_CNT%3D%272%27&outFields=OBJECTID%2CPARCEL_ID%2CPARCEL_ADD%2CTOTAL_MKT_VALUE%2CBLDG_SQFT%2CFLOORS_CNT%2CBUILT_YR%2CPRIMARY_RES&orderByFields=PARCEL_ID&resultRecordCount=12&returnGeometry=false&f=json
- status 200 application/json; charset=utf-8 3458
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"OBJECTID","type":"esriFieldTypeOID","alias":"OBJECTID","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"PARCEL_ID","type":"esriFieldTypeString","alias":"Parcel ID","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null},{"name":"PARCEL_ADD","type":"esriFieldTypeString","alias":"Parcel Address","sqlType":"sqlTypeOther","length":100,"domain":null,"defaultValue":null},{"name":"TOTAL_MKT_VALUE","type":"esriFieldTypeDouble","alias":"Total Market Value","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"BLDG_SQFT","type":"esriFieldTypeDouble","alias":"Square Footage","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"FLOORS_CNT","type":"esriFieldTypeDouble","alias":"Number of Floors","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"BUILT_YR","type":"esriFieldTypeSmallInteger","alias":"Year Built","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"PRIMARY_RES","type":"esriFieldTypeString","alias":"Primary Residence","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"OBJECTID":58006,"PARCEL_ID":"010010040","PARCEL_ADD":"2727 MADISON AVE","TOTAL_MKT_VALUE":290167,"BLDG_SQFT":216,"FLOORS_CNT":1,"BUILT_YR":1920,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":58012,"PARCEL_ID":"010010040","PARCEL_ADD":"2727 MADISON AVE","TOTAL_MKT_VALUE":290167,"BLDG_SQFT":300,"FLOORS_CNT":1,"BUILT_YR":1908,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":41708,"PARCEL_ID":"010020006","PARCEL_ADD":null,"TOTAL_MKT_VALUE":6949,"BLDG_SQFT":165,"FLOORS_CNT":1,"BUILT_YR":1980,"PRIMARY_RES":"N"}},{"attributes":{"OBJECTID":41709,"PARCEL_ID":"010020006","PARCEL_ADD":null,"TOTAL_MKT_VALUE":6949,"BLDG_SQFT":80,"FLOORS_CNT":1,"BUILT_YR":1980,"PRIMARY_RES":"N"}},{"attributes":{"OBJECTID":30115,"PARCEL_ID":"010020013","PARCEL_ADD":"548 28TH ST FRNT","TOTAL_MKT_VALUE":315208,"BLDG_SQFT":360,"FLOORS_CNT":1,"BUILT_YR":1977,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":30116,"PARCEL_ID":"010020013","PARCEL_ADD":"548 28TH ST FRNT","TOTAL_MKT_VALUE":315208,"BLDG_SQFT":260,"FLOORS_CNT":1,"BUILT_YR":1980,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":96912,"PARCEL_ID":"010020035","PARCEL_ADD":"2742 ADAMS AVE","TOTAL_MKT_VALUE":289145,"BLDG_SQFT":950,"FLOORS_CNT":1,"BUILT_YR":2021,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":96928,"PARCEL_ID":"010020035","PARCEL_ADD":"2742 ADAMS AVE","TOTAL_MKT_VALUE":289145,"BLDG_SQFT":80,"FLOORS_CNT":1,"BUILT_YR":2015,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":52977,"PARCEL_ID":"010020039","PARCEL_ADD":"521 27TH ST","TOTAL_MKT_VALUE":461087,"BLDG_SQFT":100,"FLOORS_CNT":1,"BUILT_YR":2000,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":52978,"PARCEL_ID":"010020039","PARCEL_ADD":"521 27TH ST","TOTAL_MKT_VALUE":461087,"BLDG_SQFT":80,"FLOORS_CNT":1,"BUILT_YR":1990,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":147599,"PARCEL_ID":"010020063","PARCEL_ADD":null,"TOTAL_MKT_VALUE":330249,"BLDG_SQFT":160,"FLOORS_CNT":1,"BUILT_YR":1999,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":147616,"PARCEL_ID":"010020063","PARCEL_ADD":null,"TOTAL_MKT_VALUE":330249,"BLDG_SQFT":141,"FLOORS_CNT":1,"BUILT_YR":1970,"PRIMARY_RES":"Y"}}]}'
-  parcel-like services: []
-  layers: []
-  feat: {"OBJECTID": 58006, "PARCEL_ID": "010010040", "PARCEL_ADD": "2727 MADISON AVE", "TOTAL_MKT_VALUE": 290167, "BLDG_SQFT": 216, "FLOORS_CNT": 1, "BUILT_YR": 1920, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 58012, "PARCEL_ID": "010010040", "PARCEL_ADD": "2727 MADISON AVE", "TOTAL_MKT_VALUE": 290167, "BLDG_SQFT": 300, "FLOORS_CNT": 1, "BUILT_YR": 1908, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 41708, "PARCEL_ID": "010020006", "PARCEL_ADD": null, "TOTAL_MKT_VALUE": 6949, "BLDG_SQFT": 165, "FLOORS_CNT": 1, "BUILT_YR": 1980, "PRIMARY_RES": "N"}
-  feat: {"OBJECTID": 41709, "PARCEL_ID": "010020006", "PARCEL_ADD": null, "TOTAL_MKT_VALUE": 6949, "BLDG_SQFT": 80, "FLOORS_CNT": 1, "BUILT_YR": 1980, "PRIMARY_RES": "N"}
-  feat: {"OBJECTID": 30115, "PARCEL_ID": "010020013", "PARCEL_ADD": "548 28TH ST FRNT", "TOTAL_MKT_VALUE": 315208, "BLDG_SQFT": 360, "FLOORS_CNT": 1, "BUILT_YR": 1977, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 30116, "PARCEL_ID": "010020013", "PARCEL_ADD": "548 28TH ST FRNT", "TOTAL_MKT_VALUE": 315208, "BLDG_SQFT": 260, "FLOORS_CNT": 1, "BUILT_YR": 1980, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 96912, "PARCEL_ID": "010020035", "PARCEL_ADD": "2742 ADAMS AVE", "TOTAL_MKT_VALUE": 289145, "BLDG_SQFT": 950, "FLOORS_CNT": 1, "BUILT_YR": 2021, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 96928, "PARCEL_ID": "010020035", "PARCEL_ADD": "2742 ADAMS AVE", "TOTAL_MKT_VALUE": 289145, "BLDG_SQFT": 80, "FLOORS_CNT": 1, "BUILT_YR": 2015, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 52977, "PARCEL_ID": "010020039", "PARCEL_ADD": "521 27TH ST", "TOTAL_MKT_VALUE": 461087, "BLDG_SQFT": 100, "FLOORS_CNT": 1, "BUILT_YR": 2000, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 52978, "PARCEL_ID": "010020039", "PARCEL_ADD": "521 27TH ST", "TOTAL_MKT_VALUE": 461087, "BLDG_SQFT": 80, "FLOORS_CNT": 1, "BUILT_YR": 1990, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 147599, "PARCEL_ID": "010020063", "PARCEL_ADD": null, "TOTAL_MKT_VALUE": 330249, "BLDG_SQFT": 160, "FLOORS_CNT": 1, "BUILT_YR": 1999, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 147616, "PARCEL_ID": "010020063", "PARCEL_ADD": null, "TOTAL_MKT_VALUE": 330249, "BLDG_SQFT": 141, "FLOORS_CNT": 1, "BUILT_YR": 1970, "PRIMARY_RES": "Y"}
-
-===== https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Weber_LIR/FeatureServer/0/query?where=PROP_CLASS%3D%27Residential%27+AND+HOUSE_CNT%3D%271%27&outFields=OBJECTID%2CPARCEL_ID%2CPARCEL_ADD%2CTOTAL_MKT_VALUE%2CBLDG_SQFT%2CFLOORS_CNT%2CBUILT_YR%2CPRIMARY_RES&orderByFields=PARCEL_ID&resultRecordOffset=5000&resultRecordCount=15&returnGeometry=false&f=json
- status 200 application/json; charset=utf-8 4066
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"OBJECTID","type":"esriFieldTypeOID","alias":"OBJECTID","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"PARCEL_ID","type":"esriFieldTypeString","alias":"Parcel ID","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null},{"name":"PARCEL_ADD","type":"esriFieldTypeString","alias":"Parcel Address","sqlType":"sqlTypeOther","length":100,"domain":null,"defaultValue":null},{"name":"TOTAL_MKT_VALUE","type":"esriFieldTypeDouble","alias":"Total Market Value","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"BLDG_SQFT","type":"esriFieldTypeDouble","alias":"Square Footage","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"FLOORS_CNT","type":"esriFieldTypeDouble","alias":"Number of Floors","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"BUILT_YR","type":"esriFieldTypeSmallInteger","alias":"Year Built","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"PRIMARY_RES","type":"esriFieldTypeString","alias":"Primary Residence","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"OBJECTID":53564,"PARCEL_ID":"010010004","PARCEL_ADD":"638 28TH ST","TOTAL_MKT_VALUE":315325,"BLDG_SQFT":80,"FLOORS_CNT":1,"BUILT_YR":1990,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":4930,"PARCEL_ID":"010010006","PARCEL_ADD":"628 28TH ST","TOTAL_MKT_VALUE":295233,"BLDG_SQFT":80,"FLOORS_CNT":1,"BUILT_YR":2008,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":86265,"PARCEL_ID":"010010007","PARCEL_ADD":"622 28TH ST","TOTAL_MKT_VALUE":342493,"BLDG_SQFT":1248,"FLOORS_CNT":1,"BUILT_YR":2001,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":95007,"PARCEL_ID":"010010008","PARCEL_ADD":"620 28TH ST","TOTAL_MKT_VALUE":257056,"BLDG_SQFT":96,"FLOORS_CNT":1,"BUILT_YR":1978,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":39795,"PARCEL_ID":"010010015","PARCEL_ADD":"2766 JEFFERSON AVE","TOTAL_MKT_VALUE":267119,"BLDG_SQFT":null,"FLOORS_CNT":null,"BUILT_YR":null,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":116882,"PARCEL_ID":"010010018","PARCEL_ADD":"2762 JEFFERSON AVE # C","TOTAL_MKT_VALUE":29034,"BLDG_SQFT":450,"FLOORS_CNT":1,"BUILT_YR":1965,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":56612,"PARCEL_ID":"010010020","PARCEL_ADD":"2762 JEFFERSON AVE","TOTAL_MKT_VALUE":257081,"BLDG_SQFT":80,"FLOORS_CNT":1,"BUILT_YR":1980,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":90298,"PARCEL_ID":"010010037","PARCEL_ADD":"675 27TH ST","TOTAL_MKT_VALUE":361597,"BLDG_SQFT":484,"FLOORS_CNT":1,"BUILT_YR":1902,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":7897,"PARCEL_ID":"010010039","PARCEL_ADD":"2719 MADISON AVE","TOTAL_MKT_VALUE":420983,"BLDG_SQFT":120,"FLOORS_CNT":1,"BUILT_YR":1990,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":43364,"PARCEL_ID":"010010042","PARCEL_ADD":"678 E 2735 S","TOTAL_MKT_VALUE":231900,"BLDG_SQFT":36,"FLOORS_CNT":1,"BUILT_YR":1980,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":5890,"PARCEL_ID":"010010044","PARCEL_ADD":"671 E 2735 S APT 2","TOTAL_MKT_VALUE":264980,"BLDG_SQFT":180,"FLOORS_CNT":1,"BUILT_YR":1900,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":80781,"PARCEL_ID":"010010045","PARCEL_ADD":"661 E 2735 S","TOTAL_MKT_VALUE":296057,"BLDG_SQFT":280,"FLOORS_CNT":1,"BUILT_YR":1908,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":32463,"PARCEL_ID":"010010061","PARCEL_ADD":"2768 JEFFERSON AVE APT 1","TOTAL_MKT_VALUE":280178,"BLDG_SQFT":null,"FLOORS_CNT":null,"BUILT_YR":null,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":87012,"PARCEL_ID":"010020003","PARCEL_ADD":"576 28TH ST","TOTAL_MKT_VALUE":284147,"BLDG_SQFT":null,"FLOORS_CNT":null,"BUILT_YR":null,"PRIMARY_RES":"Y"}},{"attributes":{"OBJECTID":96243,"PARCEL_ID":"010020004","PARCEL_ADD":"2767 JEFFERSON AVE","TOTAL_MKT_VALUE":231857,"BLDG_SQFT":null,"FLOORS_CNT":null,"BUILT_YR":null,"PRIMARY_RES":"Y"}}]}'
-  parcel-like services: []
-  layers: []
-  feat: {"OBJECTID": 53564, "PARCEL_ID": "010010004", "PARCEL_ADD": "638 28TH ST", "TOTAL_MKT_VALUE": 315325, "BLDG_SQFT": 80, "FLOORS_CNT": 1, "BUILT_YR": 1990, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 4930, "PARCEL_ID": "010010006", "PARCEL_ADD": "628 28TH ST", "TOTAL_MKT_VALUE": 295233, "BLDG_SQFT": 80, "FLOORS_CNT": 1, "BUILT_YR": 2008, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 86265, "PARCEL_ID": "010010007", "PARCEL_ADD": "622 28TH ST", "TOTAL_MKT_VALUE": 342493, "BLDG_SQFT": 1248, "FLOORS_CNT": 1, "BUILT_YR": 2001, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 95007, "PARCEL_ID": "010010008", "PARCEL_ADD": "620 28TH ST", "TOTAL_MKT_VALUE": 257056, "BLDG_SQFT": 96, "FLOORS_CNT": 1, "BUILT_YR": 1978, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 39795, "PARCEL_ID": "010010015", "PARCEL_ADD": "2766 JEFFERSON AVE", "TOTAL_MKT_VALUE": 267119, "BLDG_SQFT": null, "FLOORS_CNT": null, "BUILT_YR": null, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 116882, "PARCEL_ID": "010010018", "PARCEL_ADD": "2762 JEFFERSON AVE # C", "TOTAL_MKT_VALUE": 29034, "BLDG_SQFT": 450, "FLOORS_CNT": 1, "BUILT_YR": 1965, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 56612, "PARCEL_ID": "010010020", "PARCEL_ADD": "2762 JEFFERSON AVE", "TOTAL_MKT_VALUE": 257081, "BLDG_SQFT": 80, "FLOORS_CNT": 1, "BUILT_YR": 1980, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 90298, "PARCEL_ID": "010010037", "PARCEL_ADD": "675 27TH ST", "TOTAL_MKT_VALUE": 361597, "BLDG_SQFT": 484, "FLOORS_CNT": 1, "BUILT_YR": 1902, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 7897, "PARCEL_ID": "010010039", "PARCEL_ADD": "2719 MADISON AVE", "TOTAL_MKT_VALUE": 420983, "BLDG_SQFT": 120, "FLOORS_CNT": 1, "BUILT_YR": 1990, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 43364, "PARCEL_ID": "010010042", "PARCEL_ADD": "678 E 2735 S", "TOTAL_MKT_VALUE": 231900, "BLDG_SQFT": 36, "FLOORS_CNT": 1, "BUILT_YR": 1980, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 5890, "PARCEL_ID": "010010044", "PARCEL_ADD": "671 E 2735 S APT 2", "TOTAL_MKT_VALUE": 264980, "BLDG_SQFT": 180, "FLOORS_CNT": 1, "BUILT_YR": 1900, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 80781, "PARCEL_ID": "010010045", "PARCEL_ADD": "661 E 2735 S", "TOTAL_MKT_VALUE": 296057, "BLDG_SQFT": 280, "FLOORS_CNT": 1, "BUILT_YR": 1908, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 32463, "PARCEL_ID": "010010061", "PARCEL_ADD": "2768 JEFFERSON AVE APT 1", "TOTAL_MKT_VALUE": 280178, "BLDG_SQFT": null, "FLOORS_CNT": null, "BUILT_YR": null, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 87012, "PARCEL_ID": "010020003", "PARCEL_ADD": "576 28TH ST", "TOTAL_MKT_VALUE": 284147, "BLDG_SQFT": null, "FLOORS_CNT": null, "BUILT_YR": null, "PRIMARY_RES": "Y"}
-  feat: {"OBJECTID": 96243, "PARCEL_ID": "010020004", "PARCEL_ADD": "2767 JEFFERSON AVE", "TOTAL_MKT_VALUE": 231857, "BLDG_SQFT": null, "FLOORS_CNT": null, "BUILT_YR": null, "PRIMARY_RES": "Y"}
-
-===== https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Weber_LIR/FeatureServer/0/query?where=PROP_CLASS%3D%27Residential%27+AND+HOUSE_CNT%3D%271%27+AND+BLDG_SQFT+%3C+300&returnCountOnly=true&f=json
- status 200 application/json; charset=utf-8 17
-  first bytes: b'{"count":22381}\r\n'
-  parcel-like services: []
-  layers: []
-
-===== https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Weber_LIR/FeatureServer/0/query?where=PROP_CLASS%3D%27Residential%27+AND+HOUSE_CNT%3D%271%27+AND+BLDG_SQFT+%3E%3D+300&returnCountOnly=true&f=json
- status 200 application/json; charset=utf-8 16
-  first bytes: b'{"count":7807}\r\n'
-  parcel-like services: []
-  layers: []
-
-===== https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_Weber_LIR/FeatureServer/0/query?where=PROP_CLASS%3D%27Residential%27+AND+HOUSE_CNT%3D%271%27&returnCountOnly=true&returnDistinctValues=true&outFields=PARCEL_ID&returnGeometry=false&f=json
- status 200 application/json; charset=utf-8 None
-  first bytes: b'{"count":66751}'
-  parcel-like services: []
-  layers: []
+===== https://gis.cravencountync.gov/downloads-zip-files.aspx
+ status 200 text/html; charset=utf-8 None
+  page: 
+  link: https://www.cravencountync.gov | 
+  link: https://gis.cravencountync.gov/default.aspx | 
+  link: https://gis.cravencountync.gov/maps/default.aspx | 
+  link: https://gis.cravencountync.gov/downloads-zip-files.aspx | 
+  link: http://gis.cravencountync.gov/Public_Inquiry_Start_Screen.html | 
+  link: http://72.15.246.187/CravenNC/ | 
+  link: https://us5.courthousecomputersystems.com/CravenNCNW/application.asp | 
+  link: https://us5.courthousecomputersystems.com/CravenNC2 | 
+  link: https://gis.cravencountync.gov/Atlas.aspx | 
+  link: https://gis.cravencountync.gov/apps/mMaps | 
+  link: downloads-help.aspx | help
+  link: Downloads/Shape_files/county_shape.zip | Cadastral (property boundaries) & Data
+  link: Downloads/Shape_files/county_shape_file_description.txt | Info
+  link: Downloads/CSV_files/parcels.csv | Property Data only (CSV format)
+  link: Downloads/DBF_files/county_dbf_file_description.txt | Info
+  link: Downloads/Shape_files/condos_shape.zip | Condo (point locations) & Data
+  link: Downloads/Shape_files/condos_shape_file_description.txt | Info
+  link: Downloads/CSV_files/condos.csv | Condo Data only (CSV format)
+  link: Downloads/DBF_files/condos_dbf_file_description.txt | Info
+  link: Downloads/Shape_files/leaseholds_shape.zip | Leaseholds (point locations) & Data
+  link: Downloads/Shape_files/leaseholds_shape_file_description.txt | Info
+  link: Downloads/CSV_files/leaseholds.csv | Leaseholds Data only (CSV format)
+  link: Downloads/DBF_files/leaseholds_dbf_file_description.txt | Info
+  link: Downloads/Shape_files/roads.zip | E911 Road Centerlines
+  link: Downloads/Shape_files/structures.zip | E911 Structures
+  link: Downloads/Shape_files/soils.zip | Soils
+  link: Downloads/Shape_files/city_limits.zip | City Limits
+  link: Downloads/Shape_files/ems_districts.zip | EMS Districts
+  link: Downloads/Shape_files/fire_districts.zip | Fire Response Districts
+  link: Downloads/Shape_files/fire_stations.zip | Fire Stations
+  link: Downloads/Shape_files/hydrants.zip | Hydrants
+  link: Downloads/CSV_files/hydrants.csv | Hydrants Table
+  link: Downloads/Shape_files/rescue_stations.zip | Rescue Stations
+  link: Downloads/Shape_files/schools.zip | Schools
+  link: Downloads/Shape_files/school_attendance_districts.zip | School Attendance Districts
+  link: Downloads/Shape_files/Craven_County_Commissioner_Districts_shape.zip | Craven County Commissioner Districts
+  link: maps/commissioner_districts_shape_file_description.txt | Info
+  link: Downloads/Shape_files/Craven_County_Board_of_Education_Districts_shape.zip | Craven County Board of Education Districts
+  link: Downloads/Shape_files/Coastal_Carolina_Regional_Airport_Landuse_Zoning_shape.zip | Coastal_Carolina_Regional_Airport_Landuse_Zoning
+  link: Downloads/Shape_files/Air_Installation_Compatible_Use_Zones_shape.zip | Air Installation Compatible Use Zones (AICUZ)
+  link: Downloads/Shape_files/cherry_point_noise_zones_shape.zip | Cherry Point Noise Zones (LDN)
+  link: Downloads/Shape_files/cherry_point_accident_potential_zones_shape.zip | Cherry Point Accident Potential Zones
+  link: Downloads/Shape_files/Voluntary_Agricultural_Districts.zip | Voluntary Agricultural Districts
+  link: Downloads/Shape_files/foreclosure_parcels_shape.zip | County Tax Foreclosure (properties & data)
+  link: Downloads/fileDescriptions/foreclosure_parcels_shape_file_description.txt | Info
+  link: Downloads/CSV_files/foreclosure_parcels.csv | County Tax Foreclosure (CSV format)
+  link: Downloads/fileDescriptions/foreclosure_parcels_xls_file_description.txt | Info
+  link: Downloads/Shape_files/county_billing.zip | Cadastral (property boundaries) & Data as of Jan 1, 2026
+  link: Downloads/fileDescriptions/county_shape_file_description.txt | Info
+  link: Downloads/CSV_files/county_billing.csv | Property Data only (CSV format) as of Jan 1, 2026
+  link: Downloads/fileDescriptions/county_dbf_file_description.txt | Info
+  link: Downloads/Shape_files/parcels_with_bldgs_info_shape.zip | Cadastral (property boundaries) & Building Data
+  link: Downloads/fileDescriptions/parcels_with_bldgs_info_shape_file_description.txt | Info
+  link: Downloads/CSV_files/parcels_with_bldgs_info.csv | Cadastral (Property) & Building Data only (CSV format)
+  link: Downloads/fileDescriptions/parcels_with_bldgs_info_dbf_file_description.txt | Info
+  link: Downloads/CSV_files/delinquent_tax.csv | Delinquent Real Estate Property Taxes Due (CSV format)
+  link: Downloads/fileDescriptions/delinquent_taxes_xls_file_description.txt | Info
+  link: Downloads/CSV_files/TaxRoll_Current_Billing_Year.csv | Tax Roll Current Year (CSV format)
+  link: Downloads/fileDescriptions/TaxRoll_Current_Billing_Year_xls_file_description.txt | Info
+  link: Downloads/Shape_files/land_cover_shape.zip | Land Cover
+  link: Downloads/CSV_files/Sales_For_Current_Calendar_Year.csv | Sales For Current Calendar Year (CSV format)
+  link: Downloads/CSV_files/Sales_For_Current_Calendar_Year_csv_file_description.txt | Info
