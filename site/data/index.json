@@ -30727,6 +30727,160 @@
    "source": "Morgan County Auditor"
   },
   {
+   "name": "Morrow",
+   "slug": "morrow-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Ashley",
+     "file": "ashley.json",
+     "homes": 1
+    },
+    {
+     "name": "Bellville",
+     "file": "bellville.json",
+     "homes": 1
+    },
+    {
+     "name": "Bennington Township",
+     "file": "bennington-township.json",
+     "homes": 772
+    },
+    {
+     "name": "Canaan Township",
+     "file": "canaan-township.json",
+     "homes": 265
+    },
+    {
+     "name": "Cardington",
+     "file": "cardington.json",
+     "homes": 557
+    },
+    {
+     "name": "Cardington Township",
+     "file": "cardington-township.json",
+     "homes": 323
+    },
+    {
+     "name": "Chester Township",
+     "file": "chester-township.json",
+     "homes": 381
+    },
+    {
+     "name": "Chesterville",
+     "file": "chesterville.json",
+     "homes": 71
+    },
+    {
+     "name": "Congress Township",
+     "file": "congress-township.json",
+     "homes": 1002
+    },
+    {
+     "name": "Edison",
+     "file": "edison.json",
+     "homes": 159
+    },
+    {
+     "name": "Franklin Township",
+     "file": "franklin-township.json",
+     "homes": 367
+    },
+    {
+     "name": "Fredericktown",
+     "file": "fredericktown.json",
+     "homes": 1
+    },
+    {
+     "name": "Fulton",
+     "file": "fulton.json",
+     "homes": 92
+    },
+    {
+     "name": "Galion",
+     "file": "galion.json",
+     "homes": 1
+    },
+    {
+     "name": "Gilead Township",
+     "file": "gilead-township.json",
+     "homes": 632
+    },
+    {
+     "name": "Harmony Township",
+     "file": "harmony-township.json",
+     "homes": 622
+    },
+    {
+     "name": "Lincoln Township",
+     "file": "lincoln-township.json",
+     "homes": 436
+    },
+    {
+     "name": "Mansfield",
+     "file": "mansfield.json",
+     "homes": 1
+    },
+    {
+     "name": "Marengo",
+     "file": "marengo.json",
+     "homes": 80
+    },
+    {
+     "name": "Mount Gilead",
+     "file": "mount-gilead.json",
+     "homes": 956
+    },
+    {
+     "name": "North Bloomfield Township",
+     "file": "north-bloomfield-township.json",
+     "homes": 591
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 392
+    },
+    {
+     "name": "Peru Township",
+     "file": "peru-township.json",
+     "homes": 432
+    },
+    {
+     "name": "South Bloomfield Township",
+     "file": "south-bloomfield-township.json",
+     "homes": 430
+    },
+    {
+     "name": "Sparta",
+     "file": "sparta.json",
+     "homes": 55
+    },
+    {
+     "name": "Troy Township",
+     "file": "troy-township.json",
+     "homes": 263
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 374
+    },
+    {
+     "name": "Westfield Township",
+     "file": "westfield-township.json",
+     "homes": 345
+    }
+   ],
+   "homes": 9605,
+   "with_size": 1.0,
+   "with_sale": 0.671,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Morrow County Auditor"
+  },
+  {
    "name": "Multnomah",
    "slug": "multnomah-or",
    "state": "OR",
@@ -57449,13 +57603,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Morrow",
-   "slug": "morrow-oh",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Durham",
    "slug": "durham-nc",
