@@ -9516,14 +9516,6 @@
   "with_size": 1.0,
   "year_basis": "The Fiscal Office's file labels its values tax year 2027, the year it is now working on. They were set in the 2026 reappraisal; homes recalculated after September 2026 are left out."
  },
- "summit-ut": {
-  "filled": {},
-  "homes": 0,
-  "rows": 0,
-  "useclass_top": [],
-  "with_sale": 0.0,
-  "with_size": 0.0
- },
  "sumner-tn": {
   "filled": {
    "ANUMBER": 1.0,
@@ -10632,32 +10624,6 @@
   ],
   "with_sale": 0.578,
   "with_size": 1.0
- },
- "weber-ut": {
-  "filled": {
-   "ANUMBER": 1.0,
-   "CTU_NAME": 1.0,
-   "EMV_TOTAL": 1.0,
-   "FIN_SQ_FT": 1.0,
-   "LAT": 1.0,
-   "ST_NAME": 1.0,
-   "YEAR_BUILT": 1.0,
-   "ZIP": 1.0
-  },
-  "homes": 7075,
-  "pay_year": 2026,
-  "rows": 7084,
-  "source": "Weber County Assessor, via the Utah Geospatial Resource Center's parcel data",
-  "useclass_top": [
-   [
-    "Residential",
-    7084
-   ]
-  ],
-  "value_year": 2026,
-  "with_sale": 0.0,
-  "with_size": 1.0,
-  "year_basis": "Stated in the county's file."
  },
  "weld-co": {
   "filled": {

@@ -6435,7 +6435,7 @@ def fetch_berks_pa(out: Path) -> int:
     from collections import Counter
     cards, many = {}, set()
     for r in table_rows(BERKS_CAMA, ["PARID", "CARD", "TOTCARDS", "TOTAL_VALUE", "LAND_VALUE", "SFLA", "YRBLT", "ACRES",
-                                     "PHYCOND", "LUC", "LIVUNITS", "TAXYR"], where="SFLA > 0"):
+                                     "PHYCOND", "LUC", "LIVUNITS", "TAXYR"], where="SFLA > 0", oid="auto"):  # this layer's id field is "auto"
         k = str(r.get("PARID") or "").strip()
         if dollars(r.get("TOTCARDS")) > 1 or (k in cards and cards[k].get("CARD") != r.get("CARD")):
             many.add(k)
@@ -6792,7 +6792,7 @@ def fetch_clark_wa(out: Path) -> int:
             continue
         pin, num = str(r.get("Prop_id") or ""), dollars(r.get("SitusHsNum"))
         street = " ".join(" ".join(str(r.get(k) or "") for k in ("SitusStDir", "SitusStName", "SitusStType")).upper().split())
-        value, size = dollars(r.get("MktTotVal")), dollars(r.get("BLDGSQFT"))
+        value, size = dollars(r.get("MktTotVal")), dollars(r.get("BLDGSQFT") or r.get("BldgSqft"))  # the server answers as BldgSqft
         if pin in seen or not num or not street or not r.get("_pt") or size < 300:
             classes[("skip", f"num={bool(num)} street={bool(street)} pt={bool(r.get('_pt'))} size={size >= 300}")] += 1
             continue
@@ -6822,9 +6822,10 @@ STANDALONE["Clark WA"] = fetch_clark_wa
 # address and city. One house per parcel only. No sales (Utah does not disclose sale prices) and no ZIP (placed in
 # Census ZIP areas). Values are as of January 1, 2026, for 2026 taxes.
 UTAH_LIR = "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_{}_LIR/FeatureServer/0"
-UTAH_COUNTIES = {"Salt Lake": "SaltLake", "Utah": "Utah", "Davis": "Davis", "Washington": "Washington", "Weber": "Weber",
-                 "Cache": "Cache", "Tooele": "Tooele", "Iron": "Iron", "Wasatch": "Wasatch", "Box Elder": "BoxElder",
-                 "Summit": "Summit"}
+UTAH_COUNTIES = {"Salt Lake": "SaltLake", "Utah": "Utah", "Davis": "Davis", "Washington": "Washington",
+                 "Cache": "Cache", "Tooele": "Tooele", "Iron": "Iron", "Wasatch": "Wasatch", "Box Elder": "BoxElder"}
+# Left out: Weber (its BLDG_SQFT is one row per outbuilding, mostly sheds and garages of 80-300 sq ft, not the house)
+# and Summit (no building square feet at all), checked Dec 19 2026.
 
 
 def fetch_utah(county: str):
