@@ -2195,175 +2195,6 @@
    "source": "Baker County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
-   "name": "Baltimore City",
-   "slug": "baltimore-city-md",
-   "state": "MD",
-   "cities": [
-    {
-     "name": "Baltimore",
-     "file": "baltimore.json",
-     "homes": 51
-    },
-    {
-     "name": "Baltimore (21201)",
-     "file": "baltimore-21201.json",
-     "homes": 1153
-    },
-    {
-     "name": "Baltimore (21202)",
-     "file": "baltimore-21202.json",
-     "homes": 2037
-    },
-    {
-     "name": "Baltimore (21205)",
-     "file": "baltimore-21205.json",
-     "homes": 1271
-    },
-    {
-     "name": "Baltimore (21206)",
-     "file": "baltimore-21206.json",
-     "homes": 10659
-    },
-    {
-     "name": "Baltimore (21207)",
-     "file": "baltimore-21207.json",
-     "homes": 2834
-    },
-    {
-     "name": "Baltimore (21208)",
-     "file": "baltimore-21208.json",
-     "homes": 226
-    },
-    {
-     "name": "Baltimore (21209)",
-     "file": "baltimore-21209.json",
-     "homes": 2082
-    },
-    {
-     "name": "Baltimore (21210)",
-     "file": "baltimore-21210.json",
-     "homes": 2111
-    },
-    {
-     "name": "Baltimore (21211)",
-     "file": "baltimore-21211.json",
-     "homes": 6304
-    },
-    {
-     "name": "Baltimore (21212)",
-     "file": "baltimore-21212.json",
-     "homes": 6474
-    },
-    {
-     "name": "Baltimore (21213)",
-     "file": "baltimore-21213.json",
-     "homes": 7319
-    },
-    {
-     "name": "Baltimore (21214)",
-     "file": "baltimore-21214.json",
-     "homes": 6706
-    },
-    {
-     "name": "Baltimore (21215)",
-     "file": "baltimore-21215.json",
-     "homes": 9761
-    },
-    {
-     "name": "Baltimore (21216)",
-     "file": "baltimore-21216.json",
-     "homes": 6939
-    },
-    {
-     "name": "Baltimore (21217)",
-     "file": "baltimore-21217.json",
-     "homes": 4570
-    },
-    {
-     "name": "Baltimore (21218)",
-     "file": "baltimore-21218.json",
-     "homes": 9541
-    },
-    {
-     "name": "Baltimore (21222)",
-     "file": "baltimore-21222.json",
-     "homes": 655
-    },
-    {
-     "name": "Baltimore (21223)",
-     "file": "baltimore-21223.json",
-     "homes": 3176
-    },
-    {
-     "name": "Baltimore (21224)",
-     "file": "baltimore-21224.json",
-     "homes": 16657
-    },
-    {
-     "name": "Baltimore (21225)",
-     "file": "baltimore-21225.json",
-     "homes": 3240
-    },
-    {
-     "name": "Baltimore (21226)",
-     "file": "baltimore-21226.json",
-     "homes": 899
-    },
-    {
-     "name": "Baltimore (21227)",
-     "file": "baltimore-21227.json",
-     "homes": 99
-    },
-    {
-     "name": "Baltimore (21228)",
-     "file": "baltimore-21228.json",
-     "homes": 103
-    },
-    {
-     "name": "Baltimore (21229)",
-     "file": "baltimore-21229.json",
-     "homes": 11854
-    },
-    {
-     "name": "Baltimore (21230)",
-     "file": "baltimore-21230.json",
-     "homes": 13793
-    },
-    {
-     "name": "Baltimore (21231)",
-     "file": "baltimore-21231.json",
-     "homes": 4518
-    },
-    {
-     "name": "Baltimore (21234)",
-     "file": "baltimore-21234.json",
-     "homes": 2302
-    },
-    {
-     "name": "Baltimore (21236)",
-     "file": "baltimore-21236.json",
-     "homes": 59
-    },
-    {
-     "name": "Baltimore (21237)",
-     "file": "baltimore-21237.json",
-     "homes": 19
-    },
-    {
-     "name": "Baltimore (21239)",
-     "file": "baltimore-21239.json",
-     "homes": 6570
-    }
-   ],
-   "homes": 149365,
-   "with_size": 0.964,
-   "with_sale": 0.435,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "Maryland State Department of Assessments and Taxation"
-  },
-  {
    "name": "Baltimore",
    "slug": "baltimore-md",
    "state": "MD",
@@ -2982,6 +2813,175 @@
    "homes": 244390,
    "with_size": 0.974,
    "with_sale": 0.473,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Maryland State Department of Assessments and Taxation"
+  },
+  {
+   "name": "Baltimore City",
+   "slug": "baltimore-city-md",
+   "state": "MD",
+   "cities": [
+    {
+     "name": "Baltimore",
+     "file": "baltimore.json",
+     "homes": 51
+    },
+    {
+     "name": "Baltimore (21201)",
+     "file": "baltimore-21201.json",
+     "homes": 1153
+    },
+    {
+     "name": "Baltimore (21202)",
+     "file": "baltimore-21202.json",
+     "homes": 2037
+    },
+    {
+     "name": "Baltimore (21205)",
+     "file": "baltimore-21205.json",
+     "homes": 1271
+    },
+    {
+     "name": "Baltimore (21206)",
+     "file": "baltimore-21206.json",
+     "homes": 10659
+    },
+    {
+     "name": "Baltimore (21207)",
+     "file": "baltimore-21207.json",
+     "homes": 2834
+    },
+    {
+     "name": "Baltimore (21208)",
+     "file": "baltimore-21208.json",
+     "homes": 226
+    },
+    {
+     "name": "Baltimore (21209)",
+     "file": "baltimore-21209.json",
+     "homes": 2082
+    },
+    {
+     "name": "Baltimore (21210)",
+     "file": "baltimore-21210.json",
+     "homes": 2111
+    },
+    {
+     "name": "Baltimore (21211)",
+     "file": "baltimore-21211.json",
+     "homes": 6304
+    },
+    {
+     "name": "Baltimore (21212)",
+     "file": "baltimore-21212.json",
+     "homes": 6474
+    },
+    {
+     "name": "Baltimore (21213)",
+     "file": "baltimore-21213.json",
+     "homes": 7319
+    },
+    {
+     "name": "Baltimore (21214)",
+     "file": "baltimore-21214.json",
+     "homes": 6706
+    },
+    {
+     "name": "Baltimore (21215)",
+     "file": "baltimore-21215.json",
+     "homes": 9761
+    },
+    {
+     "name": "Baltimore (21216)",
+     "file": "baltimore-21216.json",
+     "homes": 6939
+    },
+    {
+     "name": "Baltimore (21217)",
+     "file": "baltimore-21217.json",
+     "homes": 4570
+    },
+    {
+     "name": "Baltimore (21218)",
+     "file": "baltimore-21218.json",
+     "homes": 9541
+    },
+    {
+     "name": "Baltimore (21222)",
+     "file": "baltimore-21222.json",
+     "homes": 655
+    },
+    {
+     "name": "Baltimore (21223)",
+     "file": "baltimore-21223.json",
+     "homes": 3176
+    },
+    {
+     "name": "Baltimore (21224)",
+     "file": "baltimore-21224.json",
+     "homes": 16657
+    },
+    {
+     "name": "Baltimore (21225)",
+     "file": "baltimore-21225.json",
+     "homes": 3240
+    },
+    {
+     "name": "Baltimore (21226)",
+     "file": "baltimore-21226.json",
+     "homes": 899
+    },
+    {
+     "name": "Baltimore (21227)",
+     "file": "baltimore-21227.json",
+     "homes": 99
+    },
+    {
+     "name": "Baltimore (21228)",
+     "file": "baltimore-21228.json",
+     "homes": 103
+    },
+    {
+     "name": "Baltimore (21229)",
+     "file": "baltimore-21229.json",
+     "homes": 11854
+    },
+    {
+     "name": "Baltimore (21230)",
+     "file": "baltimore-21230.json",
+     "homes": 13793
+    },
+    {
+     "name": "Baltimore (21231)",
+     "file": "baltimore-21231.json",
+     "homes": 4518
+    },
+    {
+     "name": "Baltimore (21234)",
+     "file": "baltimore-21234.json",
+     "homes": 2302
+    },
+    {
+     "name": "Baltimore (21236)",
+     "file": "baltimore-21236.json",
+     "homes": 59
+    },
+    {
+     "name": "Baltimore (21237)",
+     "file": "baltimore-21237.json",
+     "homes": 19
+    },
+    {
+     "name": "Baltimore (21239)",
+     "file": "baltimore-21239.json",
+     "homes": 6570
+    }
+   ],
+   "homes": 149365,
+   "with_size": 0.964,
+   "with_sale": 0.435,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -3789,6 +3789,376 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Belmont County Auditor"
+  },
+  {
+   "name": "Berks",
+   "slug": "berks-pa",
+   "state": "PA",
+   "cities": [
+    {
+     "name": "Albany",
+     "file": "albany.json",
+     "homes": 424
+    },
+    {
+     "name": "Alsace",
+     "file": "alsace.json",
+     "homes": 1198
+    },
+    {
+     "name": "Amity",
+     "file": "amity.json",
+     "homes": 3803
+    },
+    {
+     "name": "Bally",
+     "file": "bally.json",
+     "homes": 381
+    },
+    {
+     "name": "Bechtelsville",
+     "file": "bechtelsville.json",
+     "homes": 255
+    },
+    {
+     "name": "Bern",
+     "file": "bern.json",
+     "homes": 1902
+    },
+    {
+     "name": "Bernville",
+     "file": "bernville.json",
+     "homes": 255
+    },
+    {
+     "name": "Bethel",
+     "file": "bethel.json",
+     "homes": 1007
+    },
+    {
+     "name": "Birdsboro",
+     "file": "birdsboro.json",
+     "homes": 1556
+    },
+    {
+     "name": "Boyertown",
+     "file": "boyertown.json",
+     "homes": 1069
+    },
+    {
+     "name": "Brecknock",
+     "file": "brecknock.json",
+     "homes": 1472
+    },
+    {
+     "name": "Caernarvon",
+     "file": "caernarvon.json",
+     "homes": 1182
+    },
+    {
+     "name": "Centerport",
+     "file": "centerport.json",
+     "homes": 97
+    },
+    {
+     "name": "Centre",
+     "file": "centre.json",
+     "homes": 1274
+    },
+    {
+     "name": "Colebrookdale",
+     "file": "colebrookdale.json",
+     "homes": 1739
+    },
+    {
+     "name": "Cumru",
+     "file": "cumru.json",
+     "homes": 4625
+    },
+    {
+     "name": "District",
+     "file": "district.json",
+     "homes": 381
+    },
+    {
+     "name": "Douglass",
+     "file": "douglass.json",
+     "homes": 1020
+    },
+    {
+     "name": "Earl",
+     "file": "earl.json",
+     "homes": 977
+    },
+    {
+     "name": "Exeter",
+     "file": "exeter.json",
+     "homes": 7802
+    },
+    {
+     "name": "Fleetwood",
+     "file": "fleetwood.json",
+     "homes": 1365
+    },
+    {
+     "name": "Greenwich",
+     "file": "greenwich.json",
+     "homes": 717
+    },
+    {
+     "name": "Hamburg",
+     "file": "hamburg.json",
+     "homes": 1328
+    },
+    {
+     "name": "Heidelberg",
+     "file": "heidelberg.json",
+     "homes": 496
+    },
+    {
+     "name": "Hereford",
+     "file": "hereford.json",
+     "homes": 596
+    },
+    {
+     "name": "Jefferson",
+     "file": "jefferson.json",
+     "homes": 664
+    },
+    {
+     "name": "Kenhorst",
+     "file": "kenhorst.json",
+     "homes": 1155
+    },
+    {
+     "name": "Kutztown",
+     "file": "kutztown.json",
+     "homes": 1143
+    },
+    {
+     "name": "Laureldale",
+     "file": "laureldale.json",
+     "homes": 1452
+    },
+    {
+     "name": "Leesport",
+     "file": "leesport.json",
+     "homes": 644
+    },
+    {
+     "name": "Lenhartsville",
+     "file": "lenhartsville.json",
+     "homes": 53
+    },
+    {
+     "name": "Longswamp",
+     "file": "longswamp.json",
+     "homes": 1375
+    },
+    {
+     "name": "Lower Alsace",
+     "file": "lower-alsace.json",
+     "homes": 1615
+    },
+    {
+     "name": "Lower Heidelberg",
+     "file": "lower-heidelberg.json",
+     "homes": 2021
+    },
+    {
+     "name": "Lyons",
+     "file": "lyons.json",
+     "homes": 142
+    },
+    {
+     "name": "Maidencreek",
+     "file": "maidencreek.json",
+     "homes": 2877
+    },
+    {
+     "name": "Marion",
+     "file": "marion.json",
+     "homes": 574
+    },
+    {
+     "name": "Maxatawny",
+     "file": "maxatawny.json",
+     "homes": 927
+    },
+    {
+     "name": "Mohnton",
+     "file": "mohnton.json",
+     "homes": 906
+    },
+    {
+     "name": "Mount Penn",
+     "file": "mount-penn.json",
+     "homes": 1063
+    },
+    {
+     "name": "Muhlenberg",
+     "file": "muhlenberg.json",
+     "homes": 6713
+    },
+    {
+     "name": "North Heidelberg",
+     "file": "north-heidelberg.json",
+     "homes": 368
+    },
+    {
+     "name": "Oley",
+     "file": "oley.json",
+     "homes": 1163
+    },
+    {
+     "name": "Ontelaunee",
+     "file": "ontelaunee.json",
+     "homes": 925
+    },
+    {
+     "name": "Penn",
+     "file": "penn.json",
+     "homes": 710
+    },
+    {
+     "name": "Perry",
+     "file": "perry.json",
+     "homes": 744
+    },
+    {
+     "name": "Pike",
+     "file": "pike.json",
+     "homes": 469
+    },
+    {
+     "name": "Reading",
+     "file": "reading.json",
+     "homes": 17263
+    },
+    {
+     "name": "Richmond",
+     "file": "richmond.json",
+     "homes": 939
+    },
+    {
+     "name": "Robeson",
+     "file": "robeson.json",
+     "homes": 2352
+    },
+    {
+     "name": "Robesonia",
+     "file": "robesonia.json",
+     "homes": 727
+    },
+    {
+     "name": "Rockland",
+     "file": "rockland.json",
+     "homes": 1172
+    },
+    {
+     "name": "Ruscombmanor",
+     "file": "ruscombmanor.json",
+     "homes": 1305
+    },
+    {
+     "name": "Shillington",
+     "file": "shillington.json",
+     "homes": 1832
+    },
+    {
+     "name": "Shoemakersville",
+     "file": "shoemakersville.json",
+     "homes": 446
+    },
+    {
+     "name": "Sinking Spring",
+     "file": "sinking-spring.json",
+     "homes": 1140
+    },
+    {
+     "name": "South Heidelberg",
+     "file": "south-heidelberg.json",
+     "homes": 2351
+    },
+    {
+     "name": "Spring",
+     "file": "spring.json",
+     "homes": 8734
+    },
+    {
+     "name": "St. Lawrence",
+     "file": "st-lawrence.json",
+     "homes": 614
+    },
+    {
+     "name": "Tilden",
+     "file": "tilden.json",
+     "homes": 855
+    },
+    {
+     "name": "Topton",
+     "file": "topton.json",
+     "homes": 619
+    },
+    {
+     "name": "Tulphocken",
+     "file": "tulphocken.json",
+     "homes": 809
+    },
+    {
+     "name": "Union",
+     "file": "union.json",
+     "homes": 1275
+    },
+    {
+     "name": "Upper Bern",
+     "file": "upper-bern.json",
+     "homes": 433
+    },
+    {
+     "name": "Upper Tulphocken",
+     "file": "upper-tulphocken.json",
+     "homes": 477
+    },
+    {
+     "name": "Washington",
+     "file": "washington.json",
+     "homes": 1229
+    },
+    {
+     "name": "Wernersville",
+     "file": "wernersville.json",
+     "homes": 795
+    },
+    {
+     "name": "West Reading",
+     "file": "west-reading.json",
+     "homes": 1202
+    },
+    {
+     "name": "Windsor",
+     "file": "windsor.json",
+     "homes": 813
+    },
+    {
+     "name": "Womelsdorf",
+     "file": "womelsdorf.json",
+     "homes": 829
+    },
+    {
+     "name": "Wyomissing",
+     "file": "wyomissing.json",
+     "homes": 3073
+    }
+   ],
+   "homes": 116452,
+   "with_size": 0.995,
+   "with_sale": 0.0,
+   "value_year": 1994,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "base_year": 1994,
+   "source": "Berks County Assessment Office"
   },
   {
    "name": "Berkshire",
@@ -8025,6 +8395,120 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Clackamas County Assessment and Taxation, via Metro's RLIS tax lot data"
+  },
+  {
+   "name": "Clark",
+   "slug": "clark-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Amboy",
+     "file": "amboy.json",
+     "homes": 907
+    },
+    {
+     "name": "Battle Ground",
+     "file": "battle-ground.json",
+     "homes": 12441
+    },
+    {
+     "name": "Brush Prairie",
+     "file": "brush-prairie.json",
+     "homes": 3214
+    },
+    {
+     "name": "Camas",
+     "file": "camas.json",
+     "homes": 12178
+    },
+    {
+     "name": "La Center",
+     "file": "la-center.json",
+     "homes": 3473
+    },
+    {
+     "name": "Ridgefield",
+     "file": "ridgefield.json",
+     "homes": 10391
+    },
+    {
+     "name": "Vancouver (98660)",
+     "file": "vancouver-98660.json",
+     "homes": 3331
+    },
+    {
+     "name": "Vancouver (98661)",
+     "file": "vancouver-98661.json",
+     "homes": 10850
+    },
+    {
+     "name": "Vancouver (98662)",
+     "file": "vancouver-98662.json",
+     "homes": 11221
+    },
+    {
+     "name": "Vancouver (98663)",
+     "file": "vancouver-98663.json",
+     "homes": 4822
+    },
+    {
+     "name": "Vancouver (98664)",
+     "file": "vancouver-98664.json",
+     "homes": 7062
+    },
+    {
+     "name": "Vancouver (98665)",
+     "file": "vancouver-98665.json",
+     "homes": 7986
+    },
+    {
+     "name": "Vancouver (98682)",
+     "file": "vancouver-98682.json",
+     "homes": 19955
+    },
+    {
+     "name": "Vancouver (98683)",
+     "file": "vancouver-98683.json",
+     "homes": 9003
+    },
+    {
+     "name": "Vancouver (98684)",
+     "file": "vancouver-98684.json",
+     "homes": 8553
+    },
+    {
+     "name": "Vancouver (98685)",
+     "file": "vancouver-98685.json",
+     "homes": 10189
+    },
+    {
+     "name": "Vancouver (98686)",
+     "file": "vancouver-98686.json",
+     "homes": 7937
+    },
+    {
+     "name": "Washougal",
+     "file": "washougal.json",
+     "homes": 7245
+    },
+    {
+     "name": "Woodland",
+     "file": "woodland.json",
+     "homes": 886
+    },
+    {
+     "name": "Yacolt",
+     "file": "yacolt.json",
+     "homes": 2101
+    }
+   ],
+   "homes": 153745,
+   "with_size": 1.0,
+   "with_sale": 0.45,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Clark County Assessor"
   },
   {
    "name": "Clark",
@@ -13025,6 +13509,30 @@
    "source": "Davis County Assessor, via the Utah Geospatial Resource Center's parcel data"
   },
   {
+   "name": "DeSoto",
+   "slug": "desoto-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Arcadia",
+     "file": "arcadia.json",
+     "homes": 5443
+    },
+    {
+     "name": "Lake Suzy",
+     "file": "lake-suzy.json",
+     "homes": 1066
+    }
+   ],
+   "homes": 6540,
+   "with_size": 0.995,
+   "with_sale": 0.058,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "DeSoto County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
    "name": "Delaware",
    "slug": "delaware-oh",
    "state": "OH",
@@ -13578,30 +14086,6 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "City and County of Denver Assessor's Office"
-  },
-  {
-   "name": "DeSoto",
-   "slug": "desoto-fl",
-   "state": "FL",
-   "cities": [
-    {
-     "name": "Arcadia",
-     "file": "arcadia.json",
-     "homes": 5443
-    },
-    {
-     "name": "Lake Suzy",
-     "file": "lake-suzy.json",
-     "homes": 1066
-    }
-   ],
-   "homes": 6540,
-   "with_size": 0.995,
-   "with_sale": 0.058,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "DeSoto County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Dixie",
@@ -30926,6 +31410,152 @@
    "source": "Mesa County Assessor"
   },
   {
+   "name": "Miami",
+   "slug": "miami-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Bethel Township",
+     "file": "bethel-township.json",
+     "homes": 1669
+    },
+    {
+     "name": "Bradford",
+     "file": "bradford.json",
+     "homes": 403
+    },
+    {
+     "name": "Brown Township",
+     "file": "brown-township.json",
+     "homes": 335
+    },
+    {
+     "name": "Casstown",
+     "file": "casstown.json",
+     "homes": 101
+    },
+    {
+     "name": "Concord Township",
+     "file": "concord-township.json",
+     "homes": 1941
+    },
+    {
+     "name": "Covington",
+     "file": "covington.json",
+     "homes": 818
+    },
+    {
+     "name": "Elizabeth Township",
+     "file": "elizabeth-township.json",
+     "homes": 545
+    },
+    {
+     "name": "Fletcher",
+     "file": "fletcher.json",
+     "homes": 193
+    },
+    {
+     "name": "Huber Heights",
+     "file": "huber-heights.json",
+     "homes": 1578
+    },
+    {
+     "name": "Laura",
+     "file": "laura.json",
+     "homes": 158
+    },
+    {
+     "name": "Lostcreek Township",
+     "file": "lostcreek-township.json",
+     "homes": 447
+    },
+    {
+     "name": "Ludlow Falls",
+     "file": "ludlow-falls.json",
+     "homes": 80
+    },
+    {
+     "name": "Monroe Township",
+     "file": "monroe-township.json",
+     "homes": 2107
+    },
+    {
+     "name": "New Carlisle",
+     "file": "new-carlisle.json",
+     "homes": 4
+    },
+    {
+     "name": "Newberry Township",
+     "file": "newberry-township.json",
+     "homes": 843
+    },
+    {
+     "name": "Newton Township",
+     "file": "newton-township.json",
+     "homes": 647
+    },
+    {
+     "name": "Piqua",
+     "file": "piqua.json",
+     "homes": 6707
+    },
+    {
+     "name": "Pleasant Hill",
+     "file": "pleasant-hill.json",
+     "homes": 458
+    },
+    {
+     "name": "Potsdam",
+     "file": "potsdam.json",
+     "homes": 93
+    },
+    {
+     "name": "Springcreek Township",
+     "file": "springcreek-township.json",
+     "homes": 735
+    },
+    {
+     "name": "Staunton Township",
+     "file": "staunton-township.json",
+     "homes": 707
+    },
+    {
+     "name": "Tipp City",
+     "file": "tipp-city.json",
+     "homes": 3685
+    },
+    {
+     "name": "Troy",
+     "file": "troy.json",
+     "homes": 8361
+    },
+    {
+     "name": "Union",
+     "file": "union.json",
+     "homes": 9
+    },
+    {
+     "name": "Union Township",
+     "file": "union-township.json",
+     "homes": 1475
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 560
+    },
+    {
+     "name": "West Milton",
+     "file": "west-milton.json",
+     "homes": 1482
+    }
+   ],
+   "homes": 36143,
+   "with_size": 1.0,
+   "with_sale": 0.562,
+   "source": "Miami County Auditor"
+  },
+  {
    "name": "Miami-Dade",
    "slug": "miami-dade-fl",
    "state": "FL",
@@ -31503,152 +32133,6 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Miami-Dade County Property Appraiser, via the Florida Department of Revenue's tax roll file"
-  },
-  {
-   "name": "Miami",
-   "slug": "miami-oh",
-   "state": "OH",
-   "cities": [
-    {
-     "name": "Bethel Township",
-     "file": "bethel-township.json",
-     "homes": 1669
-    },
-    {
-     "name": "Bradford",
-     "file": "bradford.json",
-     "homes": 403
-    },
-    {
-     "name": "Brown Township",
-     "file": "brown-township.json",
-     "homes": 335
-    },
-    {
-     "name": "Casstown",
-     "file": "casstown.json",
-     "homes": 101
-    },
-    {
-     "name": "Concord Township",
-     "file": "concord-township.json",
-     "homes": 1941
-    },
-    {
-     "name": "Covington",
-     "file": "covington.json",
-     "homes": 818
-    },
-    {
-     "name": "Elizabeth Township",
-     "file": "elizabeth-township.json",
-     "homes": 545
-    },
-    {
-     "name": "Fletcher",
-     "file": "fletcher.json",
-     "homes": 193
-    },
-    {
-     "name": "Huber Heights",
-     "file": "huber-heights.json",
-     "homes": 1578
-    },
-    {
-     "name": "Laura",
-     "file": "laura.json",
-     "homes": 158
-    },
-    {
-     "name": "Lostcreek Township",
-     "file": "lostcreek-township.json",
-     "homes": 447
-    },
-    {
-     "name": "Ludlow Falls",
-     "file": "ludlow-falls.json",
-     "homes": 80
-    },
-    {
-     "name": "Monroe Township",
-     "file": "monroe-township.json",
-     "homes": 2107
-    },
-    {
-     "name": "New Carlisle",
-     "file": "new-carlisle.json",
-     "homes": 4
-    },
-    {
-     "name": "Newberry Township",
-     "file": "newberry-township.json",
-     "homes": 843
-    },
-    {
-     "name": "Newton Township",
-     "file": "newton-township.json",
-     "homes": 647
-    },
-    {
-     "name": "Piqua",
-     "file": "piqua.json",
-     "homes": 6707
-    },
-    {
-     "name": "Pleasant Hill",
-     "file": "pleasant-hill.json",
-     "homes": 458
-    },
-    {
-     "name": "Potsdam",
-     "file": "potsdam.json",
-     "homes": 93
-    },
-    {
-     "name": "Springcreek Township",
-     "file": "springcreek-township.json",
-     "homes": 735
-    },
-    {
-     "name": "Staunton Township",
-     "file": "staunton-township.json",
-     "homes": 707
-    },
-    {
-     "name": "Tipp City",
-     "file": "tipp-city.json",
-     "homes": 3685
-    },
-    {
-     "name": "Troy",
-     "file": "troy.json",
-     "homes": 8361
-    },
-    {
-     "name": "Union",
-     "file": "union.json",
-     "homes": 9
-    },
-    {
-     "name": "Union Township",
-     "file": "union-township.json",
-     "homes": 1475
-    },
-    {
-     "name": "Washington Township",
-     "file": "washington-township.json",
-     "homes": 560
-    },
-    {
-     "name": "West Milton",
-     "file": "west-milton.json",
-     "homes": 1482
-    }
-   ],
-   "homes": 36143,
-   "with_size": 1.0,
-   "with_sale": 0.562,
-   "source": "Miami County Auditor"
   },
   {
    "name": "Middlesex",
@@ -34293,95 +34777,6 @@
    "source": "City of Newport News Real Estate Assessments"
   },
   {
-   "name": "Norfolk City",
-   "slug": "norfolk-city-va",
-   "state": "VA",
-   "cities": [
-    {
-     "name": "Norfolk",
-     "file": "norfolk.json",
-     "homes": 3
-    },
-    {
-     "name": "Norfolk (23501)",
-     "file": "norfolk-23501.json",
-     "homes": 11
-    },
-    {
-     "name": "Norfolk (23502)",
-     "file": "norfolk-23502.json",
-     "homes": 5499
-    },
-    {
-     "name": "Norfolk (23503)",
-     "file": "norfolk-23503.json",
-     "homes": 8114
-    },
-    {
-     "name": "Norfolk (23504)",
-     "file": "norfolk-23504.json",
-     "homes": 4070
-    },
-    {
-     "name": "Norfolk (23505)",
-     "file": "norfolk-23505.json",
-     "homes": 5504
-    },
-    {
-     "name": "Norfolk (23507)",
-     "file": "norfolk-23507.json",
-     "homes": 1668
-    },
-    {
-     "name": "Norfolk (23508)",
-     "file": "norfolk-23508.json",
-     "homes": 4446
-    },
-    {
-     "name": "Norfolk (23509)",
-     "file": "norfolk-23509.json",
-     "homes": 4235
-    },
-    {
-     "name": "Norfolk (23510)",
-     "file": "norfolk-23510.json",
-     "homes": 1195
-    },
-    {
-     "name": "Norfolk (23513)",
-     "file": "norfolk-23513.json",
-     "homes": 8061
-    },
-    {
-     "name": "Norfolk (23517)",
-     "file": "norfolk-23517.json",
-     "homes": 1067
-    },
-    {
-     "name": "Norfolk (23518)",
-     "file": "norfolk-23518.json",
-     "homes": 8980
-    },
-    {
-     "name": "Norfolk (23519)",
-     "file": "norfolk-23519.json",
-     "homes": 17
-    },
-    {
-     "name": "Norfolk (23523)",
-     "file": "norfolk-23523.json",
-     "homes": 1489
-    }
-   ],
-   "homes": 54365,
-   "with_size": 1.0,
-   "with_sale": 0.535,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "City of Norfolk Real Estate Assessments"
-  },
-  {
    "name": "Norfolk",
    "slug": "norfolk-ma",
    "state": "MA",
@@ -34556,6 +34951,95 @@
    "except": [
     "Holbrook"
    ]
+  },
+  {
+   "name": "Norfolk City",
+   "slug": "norfolk-city-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Norfolk",
+     "file": "norfolk.json",
+     "homes": 3
+    },
+    {
+     "name": "Norfolk (23501)",
+     "file": "norfolk-23501.json",
+     "homes": 11
+    },
+    {
+     "name": "Norfolk (23502)",
+     "file": "norfolk-23502.json",
+     "homes": 5499
+    },
+    {
+     "name": "Norfolk (23503)",
+     "file": "norfolk-23503.json",
+     "homes": 8114
+    },
+    {
+     "name": "Norfolk (23504)",
+     "file": "norfolk-23504.json",
+     "homes": 4070
+    },
+    {
+     "name": "Norfolk (23505)",
+     "file": "norfolk-23505.json",
+     "homes": 5504
+    },
+    {
+     "name": "Norfolk (23507)",
+     "file": "norfolk-23507.json",
+     "homes": 1668
+    },
+    {
+     "name": "Norfolk (23508)",
+     "file": "norfolk-23508.json",
+     "homes": 4446
+    },
+    {
+     "name": "Norfolk (23509)",
+     "file": "norfolk-23509.json",
+     "homes": 4235
+    },
+    {
+     "name": "Norfolk (23510)",
+     "file": "norfolk-23510.json",
+     "homes": 1195
+    },
+    {
+     "name": "Norfolk (23513)",
+     "file": "norfolk-23513.json",
+     "homes": 8061
+    },
+    {
+     "name": "Norfolk (23517)",
+     "file": "norfolk-23517.json",
+     "homes": 1067
+    },
+    {
+     "name": "Norfolk (23518)",
+     "file": "norfolk-23518.json",
+     "homes": 8980
+    },
+    {
+     "name": "Norfolk (23519)",
+     "file": "norfolk-23519.json",
+     "homes": 17
+    },
+    {
+     "name": "Norfolk (23523)",
+     "file": "norfolk-23523.json",
+     "homes": 1489
+    }
+   ],
+   "homes": 54365,
+   "with_size": 1.0,
+   "with_sale": 0.535,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "City of Norfolk Real Estate Assessments"
   },
   {
    "name": "Nueces",
@@ -59715,140 +60199,6 @@
    "source": "Washington County, via the State of Minnesota's parcel data"
   },
   {
-   "name": "Washington City",
-   "slug": "washington-city-dc",
-   "state": "DC",
-   "cities": [
-    {
-     "name": "Washington",
-     "file": "washington.json",
-     "homes": 24
-    },
-    {
-     "name": "Washington (20001)",
-     "file": "washington-20001.json",
-     "homes": 3621
-    },
-    {
-     "name": "Washington (20002)",
-     "file": "washington-20002.json",
-     "homes": 9841
-    },
-    {
-     "name": "Washington (20003)",
-     "file": "washington-20003.json",
-     "homes": 4733
-    },
-    {
-     "name": "Washington (20005)",
-     "file": "washington-20005.json",
-     "homes": 48
-    },
-    {
-     "name": "Washington (20007)",
-     "file": "washington-20007.json",
-     "homes": 5626
-    },
-    {
-     "name": "Washington (20008)",
-     "file": "washington-20008.json",
-     "homes": 3177
-    },
-    {
-     "name": "Washington (20009)",
-     "file": "washington-20009.json",
-     "homes": 1698
-    },
-    {
-     "name": "Washington (20010)",
-     "file": "washington-20010.json",
-     "homes": 3039
-    },
-    {
-     "name": "Washington (20011)",
-     "file": "washington-20011.json",
-     "homes": 13568
-    },
-    {
-     "name": "Washington (20012)",
-     "file": "washington-20012.json",
-     "homes": 3764
-    },
-    {
-     "name": "Washington (20015)",
-     "file": "washington-20015.json",
-     "homes": 4749
-    },
-    {
-     "name": "Washington (20016)",
-     "file": "washington-20016.json",
-     "homes": 6473
-    },
-    {
-     "name": "Washington (20017)",
-     "file": "washington-20017.json",
-     "homes": 4831
-    },
-    {
-     "name": "Washington (20018)",
-     "file": "washington-20018.json",
-     "homes": 4574
-    },
-    {
-     "name": "Washington (20019)",
-     "file": "washington-20019.json",
-     "homes": 10829
-    },
-    {
-     "name": "Washington (20020)",
-     "file": "washington-20020.json",
-     "homes": 7238
-    },
-    {
-     "name": "Washington (20024)",
-     "file": "washington-20024.json",
-     "homes": 391
-    },
-    {
-     "name": "Washington (20032)",
-     "file": "washington-20032.json",
-     "homes": 3461
-    },
-    {
-     "name": "Washington (20036)",
-     "file": "washington-20036.json",
-     "homes": 49
-    },
-    {
-     "name": "Washington (20037)",
-     "file": "washington-20037.json",
-     "homes": 227
-    },
-    {
-     "name": "Washington (20052)",
-     "file": "washington-20052.json",
-     "homes": 16
-    },
-    {
-     "name": "Washington (20200)",
-     "file": "washington-20200.json",
-     "homes": 6
-    },
-    {
-     "name": "Washington (98109)",
-     "file": "washington-98109.json",
-     "homes": 1
-    }
-   ],
-   "homes": 92202,
-   "with_size": 0.998,
-   "with_sale": 0.4,
-   "value_year": 2027,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2027,
-   "source": "DC Office of Tax and Revenue, via DC GIS"
-  },
-  {
    "name": "Washington",
    "slug": "washington-fl",
    "state": "FL",
@@ -60599,6 +60949,140 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Washington County Assessor, via the Utah Geospatial Resource Center's parcel data"
+  },
+  {
+   "name": "Washington City",
+   "slug": "washington-city-dc",
+   "state": "DC",
+   "cities": [
+    {
+     "name": "Washington",
+     "file": "washington.json",
+     "homes": 24
+    },
+    {
+     "name": "Washington (20001)",
+     "file": "washington-20001.json",
+     "homes": 3621
+    },
+    {
+     "name": "Washington (20002)",
+     "file": "washington-20002.json",
+     "homes": 9841
+    },
+    {
+     "name": "Washington (20003)",
+     "file": "washington-20003.json",
+     "homes": 4733
+    },
+    {
+     "name": "Washington (20005)",
+     "file": "washington-20005.json",
+     "homes": 48
+    },
+    {
+     "name": "Washington (20007)",
+     "file": "washington-20007.json",
+     "homes": 5626
+    },
+    {
+     "name": "Washington (20008)",
+     "file": "washington-20008.json",
+     "homes": 3177
+    },
+    {
+     "name": "Washington (20009)",
+     "file": "washington-20009.json",
+     "homes": 1698
+    },
+    {
+     "name": "Washington (20010)",
+     "file": "washington-20010.json",
+     "homes": 3039
+    },
+    {
+     "name": "Washington (20011)",
+     "file": "washington-20011.json",
+     "homes": 13568
+    },
+    {
+     "name": "Washington (20012)",
+     "file": "washington-20012.json",
+     "homes": 3764
+    },
+    {
+     "name": "Washington (20015)",
+     "file": "washington-20015.json",
+     "homes": 4749
+    },
+    {
+     "name": "Washington (20016)",
+     "file": "washington-20016.json",
+     "homes": 6473
+    },
+    {
+     "name": "Washington (20017)",
+     "file": "washington-20017.json",
+     "homes": 4831
+    },
+    {
+     "name": "Washington (20018)",
+     "file": "washington-20018.json",
+     "homes": 4574
+    },
+    {
+     "name": "Washington (20019)",
+     "file": "washington-20019.json",
+     "homes": 10829
+    },
+    {
+     "name": "Washington (20020)",
+     "file": "washington-20020.json",
+     "homes": 7238
+    },
+    {
+     "name": "Washington (20024)",
+     "file": "washington-20024.json",
+     "homes": 391
+    },
+    {
+     "name": "Washington (20032)",
+     "file": "washington-20032.json",
+     "homes": 3461
+    },
+    {
+     "name": "Washington (20036)",
+     "file": "washington-20036.json",
+     "homes": 49
+    },
+    {
+     "name": "Washington (20037)",
+     "file": "washington-20037.json",
+     "homes": 227
+    },
+    {
+     "name": "Washington (20052)",
+     "file": "washington-20052.json",
+     "homes": 16
+    },
+    {
+     "name": "Washington (20200)",
+     "file": "washington-20200.json",
+     "homes": 6
+    },
+    {
+     "name": "Washington (98109)",
+     "file": "washington-98109.json",
+     "homes": 1
+    }
+   ],
+   "homes": 92202,
+   "with_size": 0.998,
+   "with_sale": 0.4,
+   "value_year": 2027,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "DC Office of Tax and Revenue, via DC GIS"
   },
   {
    "name": "Washoe",
@@ -63074,13 +63558,6 @@
   {
    "name": "Yellow Medicine",
    "slug": "yellow-medicine",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Clark",
-   "slug": "clark-wa",
    "homes": 0,
    "with_size": 0.0,
    "with_sale": 0.0
