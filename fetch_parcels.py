@@ -2393,11 +2393,13 @@ def fetch_vision_oh(name: str):
             if when > sales.get(t["SLH_PID"], ("",))[0]:
                 sales[t["SLH_PID"]] = (when, dollars(t["SLH_PRICE"]))
         pins, parcels = {}, []
+        seen = Counter()  # which status and type codes this county uses, printed when nothing passes
         for p in table("Parcel.txt", ["REM_PID", "REM_ACCT_NUM", "REM_PRCL_LOCN_NUM", "REM_PRCL_LOCN_PRE_DIRECTION",
                                       "REM_PRCL_LOCN_STREET", "REM_PRCL_LOCN_STREET_TYPE", "REM_PRCL_LOCN_STR_SFX",
                                       "REM_PRCL_LOCN_POST_DIRECTION", "REM_PRCL_LOCN_CITY", "REM_PRCL_LOCN_ZIP",
                                       "REM_USE_CODE", "REM_PARCEL_STATUS", "REM_PROPERTY_TYPE"]):
-            if p["REM_PARCEL_STATUS"] != "A" or p["REM_PROPERTY_TYPE"] != "R" or not p["REM_ACCT_NUM"]:
+            seen[(p["REM_PARCEL_STATUS"], p["REM_PROPERTY_TYPE"], p["REM_USE_CODE"][:1], bool(p["REM_ACCT_NUM"]))] += 1
+            if p["REM_PARCEL_STATUS"] != "A" or p["REM_PROPERTY_TYPE"] not in ("R", "") or not p["REM_ACCT_NUM"]:
                 continue
             pins[p["REM_PID"]] = p["REM_ACCT_NUM"]
             w, sale = worth.get(p["REM_PID"]), sales.get(p["REM_PID"])
@@ -2409,6 +2411,10 @@ def fetch_vision_oh(name: str):
                 "mlocZipCode": p["REM_PRCL_LOCN_ZIP"], "mClassificationId": p["REM_USE_CODE"],
                 "MKT_Tot_Total": w[2] if w and w[0] == year else 0,
                 "SaleDate": sale[0] if sale else "", "ValidSale": "Y" if sale else "", "SaleAmount": sale[1] if sale else ""})
+        if not parcels:
+            models = Counter(d["CONSTR_CNS_MDL_DESC"] for d in table("CONSTRUCTION.txt", ["CONSTR_CNS_MDL_DESC"]))
+            print(f"  {county}: no parcel passed; (status, type, use, has number) counts {seen.most_common(15)}; "
+                  f"building models {models.most_common(8)}")
         dwellings = [{"PropertyNumber": pins[d["CONSTR_CNS_PID"]], "FinishedLivingArea": d["CONSTR_CNS_AREA_LIVING"],
                       "YearBuilt": d["CONSTRDEP_CNS_AYB"], "Condition": d["CNS_EXT_CNDTN_DESC"],
                       "Grade": re.sub(r"\d+$", "", d["CNS_GRADE"]), "YearRemodeled": d["CONSTRDEP_CNS_YEAR_REMODEL"]}

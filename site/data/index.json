@@ -16881,6 +16881,375 @@
   },
   {
    "name": "Franklin",
+   "slug": "franklin-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Bexley",
+     "file": "bexley.json",
+     "homes": 3957
+    },
+    {
+     "name": "Blendon Township",
+     "file": "blendon-township.json",
+     "homes": 3426
+    },
+    {
+     "name": "Brown Township",
+     "file": "brown-township.json",
+     "homes": 826
+    },
+    {
+     "name": "Clinton Township",
+     "file": "clinton-township.json",
+     "homes": 1398
+    },
+    {
+     "name": "Columbus",
+     "file": "columbus.json",
+     "homes": 1460
+    },
+    {
+     "name": "Columbus (43004)",
+     "file": "columbus-43004.json",
+     "homes": 4118
+    },
+    {
+     "name": "Columbus (43016)",
+     "file": "columbus-43016.json",
+     "homes": 4742
+    },
+    {
+     "name": "Columbus (43017)",
+     "file": "columbus-43017.json",
+     "homes": 2244
+    },
+    {
+     "name": "Columbus (43026)",
+     "file": "columbus-43026.json",
+     "homes": 7059
+    },
+    {
+     "name": "Columbus (43054)",
+     "file": "columbus-43054.json",
+     "homes": 3057
+    },
+    {
+     "name": "Columbus (43065)",
+     "file": "columbus-43065.json",
+     "homes": 2526
+    },
+    {
+     "name": "Columbus (43068)",
+     "file": "columbus-43068.json",
+     "homes": 2185
+    },
+    {
+     "name": "Columbus (43081)",
+     "file": "columbus-43081.json",
+     "homes": 6864
+    },
+    {
+     "name": "Columbus (43085)",
+     "file": "columbus-43085.json",
+     "homes": 2884
+    },
+    {
+     "name": "Columbus (43110)",
+     "file": "columbus-43110.json",
+     "homes": 5656
+    },
+    {
+     "name": "Columbus (43119)",
+     "file": "columbus-43119.json",
+     "homes": 4816
+    },
+    {
+     "name": "Columbus (43123)",
+     "file": "columbus-43123.json",
+     "homes": 4831
+    },
+    {
+     "name": "Columbus (43125)",
+     "file": "columbus-43125.json",
+     "homes": 932
+    },
+    {
+     "name": "Columbus (43201)",
+     "file": "columbus-43201.json",
+     "homes": 4022
+    },
+    {
+     "name": "Columbus (43202)",
+     "file": "columbus-43202.json",
+     "homes": 3553
+    },
+    {
+     "name": "Columbus (43203)",
+     "file": "columbus-43203.json",
+     "homes": 1755
+    },
+    {
+     "name": "Columbus (43204)",
+     "file": "columbus-43204.json",
+     "homes": 10763
+    },
+    {
+     "name": "Columbus (43205)",
+     "file": "columbus-43205.json",
+     "homes": 2831
+    },
+    {
+     "name": "Columbus (43206)",
+     "file": "columbus-43206.json",
+     "homes": 7215
+    },
+    {
+     "name": "Columbus (43207)",
+     "file": "columbus-43207.json",
+     "homes": 11956
+    },
+    {
+     "name": "Columbus (43209)",
+     "file": "columbus-43209.json",
+     "homes": 3704
+    },
+    {
+     "name": "Columbus (43211)",
+     "file": "columbus-43211.json",
+     "homes": 7069
+    },
+    {
+     "name": "Columbus (43212)",
+     "file": "columbus-43212.json",
+     "homes": 893
+    },
+    {
+     "name": "Columbus (43213)",
+     "file": "columbus-43213.json",
+     "homes": 3792
+    },
+    {
+     "name": "Columbus (43214)",
+     "file": "columbus-43214.json",
+     "homes": 8360
+    },
+    {
+     "name": "Columbus (43215)",
+     "file": "columbus-43215.json",
+     "homes": 2924
+    },
+    {
+     "name": "Columbus (43219)",
+     "file": "columbus-43219.json",
+     "homes": 7002
+    },
+    {
+     "name": "Columbus (43220)",
+     "file": "columbus-43220.json",
+     "homes": 3291
+    },
+    {
+     "name": "Columbus (43221)",
+     "file": "columbus-43221.json",
+     "homes": 3681
+    },
+    {
+     "name": "Columbus (43222)",
+     "file": "columbus-43222.json",
+     "homes": 959
+    },
+    {
+     "name": "Columbus (43223)",
+     "file": "columbus-43223.json",
+     "homes": 5372
+    },
+    {
+     "name": "Columbus (43224)",
+     "file": "columbus-43224.json",
+     "homes": 9328
+    },
+    {
+     "name": "Columbus (43227)",
+     "file": "columbus-43227.json",
+     "homes": 6610
+    },
+    {
+     "name": "Columbus (43228)",
+     "file": "columbus-43228.json",
+     "homes": 7741
+    },
+    {
+     "name": "Columbus (43229)",
+     "file": "columbus-43229.json",
+     "homes": 9690
+    },
+    {
+     "name": "Columbus (43230)",
+     "file": "columbus-43230.json",
+     "homes": 5671
+    },
+    {
+     "name": "Columbus (43231)",
+     "file": "columbus-43231.json",
+     "homes": 3915
+    },
+    {
+     "name": "Columbus (43232)",
+     "file": "columbus-43232.json",
+     "homes": 6691
+    },
+    {
+     "name": "Columbus (43235)",
+     "file": "columbus-43235.json",
+     "homes": 9491
+    },
+    {
+     "name": "Dublin",
+     "file": "dublin.json",
+     "homes": 11802
+    },
+    {
+     "name": "Franklin Township",
+     "file": "franklin-township.json",
+     "homes": 2713
+    },
+    {
+     "name": "Gahanna",
+     "file": "gahanna.json",
+     "homes": 10979
+    },
+    {
+     "name": "Grandview Heights",
+     "file": "grandview-heights.json",
+     "homes": 2332
+    },
+    {
+     "name": "Grove City",
+     "file": "grove-city.json",
+     "homes": 14078
+    },
+    {
+     "name": "Hamilton Township",
+     "file": "hamilton-township.json",
+     "homes": 2975
+    },
+    {
+     "name": "Hilliard",
+     "file": "hilliard.json",
+     "homes": 10621
+    },
+    {
+     "name": "Jackson Township",
+     "file": "jackson-township.json",
+     "homes": 1827
+    },
+    {
+     "name": "Jefferson Township",
+     "file": "jefferson-township.json",
+     "homes": 5457
+    },
+    {
+     "name": "Madison Township",
+     "file": "madison-township.json",
+     "homes": 9250
+    },
+    {
+     "name": "Marble Cliff",
+     "file": "marble-cliff.json",
+     "homes": 188
+    },
+    {
+     "name": "Mifflin Township",
+     "file": "mifflin-township.json",
+     "homes": 1032
+    },
+    {
+     "name": "Norwich Township",
+     "file": "norwich-township.json",
+     "homes": 2006
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 1619
+    },
+    {
+     "name": "Plain Township",
+     "file": "plain-township.json",
+     "homes": 4054
+    },
+    {
+     "name": "Pleasant Township",
+     "file": "pleasant-township.json",
+     "homes": 2198
+    },
+    {
+     "name": "Prairie Township",
+     "file": "prairie-township.json",
+     "homes": 5736
+    },
+    {
+     "name": "Reynoldsburg",
+     "file": "reynoldsburg.json",
+     "homes": 7996
+    },
+    {
+     "name": "Reynoldsburg City",
+     "file": "reynoldsburg-city.json",
+     "homes": 1
+    },
+    {
+     "name": "Sharon Township",
+     "file": "sharon-township.json",
+     "homes": 1050
+    },
+    {
+     "name": "Truro Township",
+     "file": "truro-township.json",
+     "homes": 459
+    },
+    {
+     "name": "Upper Arlington",
+     "file": "upper-arlington.json",
+     "homes": 12452
+    },
+    {
+     "name": "Valleyview",
+     "file": "valleyview.json",
+     "homes": 258
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 230
+    },
+    {
+     "name": "Westerville",
+     "file": "westerville.json",
+     "homes": 9443
+    },
+    {
+     "name": "Whitehall",
+     "file": "whitehall.json",
+     "homes": 4229
+    },
+    {
+     "name": "Worthington",
+     "file": "worthington.json",
+     "homes": 5130
+    }
+   ],
+   "homes": 345816,
+   "with_size": 0.987,
+   "with_sale": 0.722,
+   "value_year": 2026,
+   "year_basis": "The Auditor's nightly parcel file has no year column. It is the current roll, posted after the tax year 2026 values were set.",
+   "pay_year": 2027,
+   "source": "Franklin County Auditor"
+  },
+  {
+   "name": "Franklin",
    "slug": "franklin-fl",
    "state": "FL",
    "cities": [
@@ -18380,375 +18749,6 @@
    "except": [
     "Ashfield"
    ]
-  },
-  {
-   "name": "Franklin",
-   "slug": "franklin-oh",
-   "state": "OH",
-   "cities": [
-    {
-     "name": "Bexley",
-     "file": "bexley.json",
-     "homes": 3957
-    },
-    {
-     "name": "Blendon Township",
-     "file": "blendon-township.json",
-     "homes": 3426
-    },
-    {
-     "name": "Brown Township",
-     "file": "brown-township.json",
-     "homes": 826
-    },
-    {
-     "name": "Clinton Township",
-     "file": "clinton-township.json",
-     "homes": 1398
-    },
-    {
-     "name": "Columbus",
-     "file": "columbus.json",
-     "homes": 1460
-    },
-    {
-     "name": "Columbus (43004)",
-     "file": "columbus-43004.json",
-     "homes": 4118
-    },
-    {
-     "name": "Columbus (43016)",
-     "file": "columbus-43016.json",
-     "homes": 4742
-    },
-    {
-     "name": "Columbus (43017)",
-     "file": "columbus-43017.json",
-     "homes": 2244
-    },
-    {
-     "name": "Columbus (43026)",
-     "file": "columbus-43026.json",
-     "homes": 7059
-    },
-    {
-     "name": "Columbus (43054)",
-     "file": "columbus-43054.json",
-     "homes": 3057
-    },
-    {
-     "name": "Columbus (43065)",
-     "file": "columbus-43065.json",
-     "homes": 2526
-    },
-    {
-     "name": "Columbus (43068)",
-     "file": "columbus-43068.json",
-     "homes": 2185
-    },
-    {
-     "name": "Columbus (43081)",
-     "file": "columbus-43081.json",
-     "homes": 6864
-    },
-    {
-     "name": "Columbus (43085)",
-     "file": "columbus-43085.json",
-     "homes": 2884
-    },
-    {
-     "name": "Columbus (43110)",
-     "file": "columbus-43110.json",
-     "homes": 5656
-    },
-    {
-     "name": "Columbus (43119)",
-     "file": "columbus-43119.json",
-     "homes": 4816
-    },
-    {
-     "name": "Columbus (43123)",
-     "file": "columbus-43123.json",
-     "homes": 4831
-    },
-    {
-     "name": "Columbus (43125)",
-     "file": "columbus-43125.json",
-     "homes": 932
-    },
-    {
-     "name": "Columbus (43201)",
-     "file": "columbus-43201.json",
-     "homes": 4022
-    },
-    {
-     "name": "Columbus (43202)",
-     "file": "columbus-43202.json",
-     "homes": 3553
-    },
-    {
-     "name": "Columbus (43203)",
-     "file": "columbus-43203.json",
-     "homes": 1755
-    },
-    {
-     "name": "Columbus (43204)",
-     "file": "columbus-43204.json",
-     "homes": 10763
-    },
-    {
-     "name": "Columbus (43205)",
-     "file": "columbus-43205.json",
-     "homes": 2831
-    },
-    {
-     "name": "Columbus (43206)",
-     "file": "columbus-43206.json",
-     "homes": 7215
-    },
-    {
-     "name": "Columbus (43207)",
-     "file": "columbus-43207.json",
-     "homes": 11956
-    },
-    {
-     "name": "Columbus (43209)",
-     "file": "columbus-43209.json",
-     "homes": 3704
-    },
-    {
-     "name": "Columbus (43211)",
-     "file": "columbus-43211.json",
-     "homes": 7069
-    },
-    {
-     "name": "Columbus (43212)",
-     "file": "columbus-43212.json",
-     "homes": 893
-    },
-    {
-     "name": "Columbus (43213)",
-     "file": "columbus-43213.json",
-     "homes": 3792
-    },
-    {
-     "name": "Columbus (43214)",
-     "file": "columbus-43214.json",
-     "homes": 8360
-    },
-    {
-     "name": "Columbus (43215)",
-     "file": "columbus-43215.json",
-     "homes": 2924
-    },
-    {
-     "name": "Columbus (43219)",
-     "file": "columbus-43219.json",
-     "homes": 7002
-    },
-    {
-     "name": "Columbus (43220)",
-     "file": "columbus-43220.json",
-     "homes": 3291
-    },
-    {
-     "name": "Columbus (43221)",
-     "file": "columbus-43221.json",
-     "homes": 3681
-    },
-    {
-     "name": "Columbus (43222)",
-     "file": "columbus-43222.json",
-     "homes": 959
-    },
-    {
-     "name": "Columbus (43223)",
-     "file": "columbus-43223.json",
-     "homes": 5372
-    },
-    {
-     "name": "Columbus (43224)",
-     "file": "columbus-43224.json",
-     "homes": 9328
-    },
-    {
-     "name": "Columbus (43227)",
-     "file": "columbus-43227.json",
-     "homes": 6610
-    },
-    {
-     "name": "Columbus (43228)",
-     "file": "columbus-43228.json",
-     "homes": 7741
-    },
-    {
-     "name": "Columbus (43229)",
-     "file": "columbus-43229.json",
-     "homes": 9690
-    },
-    {
-     "name": "Columbus (43230)",
-     "file": "columbus-43230.json",
-     "homes": 5671
-    },
-    {
-     "name": "Columbus (43231)",
-     "file": "columbus-43231.json",
-     "homes": 3915
-    },
-    {
-     "name": "Columbus (43232)",
-     "file": "columbus-43232.json",
-     "homes": 6691
-    },
-    {
-     "name": "Columbus (43235)",
-     "file": "columbus-43235.json",
-     "homes": 9491
-    },
-    {
-     "name": "Dublin",
-     "file": "dublin.json",
-     "homes": 11802
-    },
-    {
-     "name": "Franklin Township",
-     "file": "franklin-township.json",
-     "homes": 2713
-    },
-    {
-     "name": "Gahanna",
-     "file": "gahanna.json",
-     "homes": 10979
-    },
-    {
-     "name": "Grandview Heights",
-     "file": "grandview-heights.json",
-     "homes": 2332
-    },
-    {
-     "name": "Grove City",
-     "file": "grove-city.json",
-     "homes": 14078
-    },
-    {
-     "name": "Hamilton Township",
-     "file": "hamilton-township.json",
-     "homes": 2975
-    },
-    {
-     "name": "Hilliard",
-     "file": "hilliard.json",
-     "homes": 10621
-    },
-    {
-     "name": "Jackson Township",
-     "file": "jackson-township.json",
-     "homes": 1827
-    },
-    {
-     "name": "Jefferson Township",
-     "file": "jefferson-township.json",
-     "homes": 5457
-    },
-    {
-     "name": "Madison Township",
-     "file": "madison-township.json",
-     "homes": 9250
-    },
-    {
-     "name": "Marble Cliff",
-     "file": "marble-cliff.json",
-     "homes": 188
-    },
-    {
-     "name": "Mifflin Township",
-     "file": "mifflin-township.json",
-     "homes": 1032
-    },
-    {
-     "name": "Norwich Township",
-     "file": "norwich-township.json",
-     "homes": 2006
-    },
-    {
-     "name": "Perry Township",
-     "file": "perry-township.json",
-     "homes": 1619
-    },
-    {
-     "name": "Plain Township",
-     "file": "plain-township.json",
-     "homes": 4054
-    },
-    {
-     "name": "Pleasant Township",
-     "file": "pleasant-township.json",
-     "homes": 2198
-    },
-    {
-     "name": "Prairie Township",
-     "file": "prairie-township.json",
-     "homes": 5736
-    },
-    {
-     "name": "Reynoldsburg",
-     "file": "reynoldsburg.json",
-     "homes": 7996
-    },
-    {
-     "name": "Reynoldsburg City",
-     "file": "reynoldsburg-city.json",
-     "homes": 1
-    },
-    {
-     "name": "Sharon Township",
-     "file": "sharon-township.json",
-     "homes": 1050
-    },
-    {
-     "name": "Truro Township",
-     "file": "truro-township.json",
-     "homes": 459
-    },
-    {
-     "name": "Upper Arlington",
-     "file": "upper-arlington.json",
-     "homes": 12452
-    },
-    {
-     "name": "Valleyview",
-     "file": "valleyview.json",
-     "homes": 258
-    },
-    {
-     "name": "Washington Township",
-     "file": "washington-township.json",
-     "homes": 230
-    },
-    {
-     "name": "Westerville",
-     "file": "westerville.json",
-     "homes": 9443
-    },
-    {
-     "name": "Whitehall",
-     "file": "whitehall.json",
-     "homes": 4229
-    },
-    {
-     "name": "Worthington",
-     "file": "worthington.json",
-     "homes": 5130
-    }
-   ],
-   "homes": 345780,
-   "with_size": 0.987,
-   "with_sale": 0.722,
-   "value_year": 2026,
-   "year_basis": "The Auditor's nightly parcel file has no year column. It is the current roll, posted after the tax year 2026 values were set.",
-   "pay_year": 2027,
-   "source": "Franklin County Auditor"
   },
   {
    "name": "Frederick",
@@ -34247,6 +34247,160 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Morgan County Auditor"
+  },
+  {
+   "name": "Morrow",
+   "slug": "morrow-oh",
+   "state": "OH",
+   "cities": [
+    {
+     "name": "Ashley",
+     "file": "ashley.json",
+     "homes": 1
+    },
+    {
+     "name": "Bellville",
+     "file": "bellville.json",
+     "homes": 1
+    },
+    {
+     "name": "Bennington Township",
+     "file": "bennington-township.json",
+     "homes": 772
+    },
+    {
+     "name": "Canaan Township",
+     "file": "canaan-township.json",
+     "homes": 265
+    },
+    {
+     "name": "Cardington",
+     "file": "cardington.json",
+     "homes": 557
+    },
+    {
+     "name": "Cardington Township",
+     "file": "cardington-township.json",
+     "homes": 323
+    },
+    {
+     "name": "Chester Township",
+     "file": "chester-township.json",
+     "homes": 381
+    },
+    {
+     "name": "Chesterville",
+     "file": "chesterville.json",
+     "homes": 71
+    },
+    {
+     "name": "Congress Township",
+     "file": "congress-township.json",
+     "homes": 1002
+    },
+    {
+     "name": "Edison",
+     "file": "edison.json",
+     "homes": 159
+    },
+    {
+     "name": "Franklin Township",
+     "file": "franklin-township.json",
+     "homes": 367
+    },
+    {
+     "name": "Fredericktown",
+     "file": "fredericktown.json",
+     "homes": 1
+    },
+    {
+     "name": "Fulton",
+     "file": "fulton.json",
+     "homes": 92
+    },
+    {
+     "name": "Galion",
+     "file": "galion.json",
+     "homes": 1
+    },
+    {
+     "name": "Gilead Township",
+     "file": "gilead-township.json",
+     "homes": 632
+    },
+    {
+     "name": "Harmony Township",
+     "file": "harmony-township.json",
+     "homes": 622
+    },
+    {
+     "name": "Lincoln Township",
+     "file": "lincoln-township.json",
+     "homes": 436
+    },
+    {
+     "name": "Mansfield",
+     "file": "mansfield.json",
+     "homes": 1
+    },
+    {
+     "name": "Marengo",
+     "file": "marengo.json",
+     "homes": 80
+    },
+    {
+     "name": "Mount Gilead",
+     "file": "mount-gilead.json",
+     "homes": 956
+    },
+    {
+     "name": "North Bloomfield Township",
+     "file": "north-bloomfield-township.json",
+     "homes": 591
+    },
+    {
+     "name": "Perry Township",
+     "file": "perry-township.json",
+     "homes": 392
+    },
+    {
+     "name": "Peru Township",
+     "file": "peru-township.json",
+     "homes": 432
+    },
+    {
+     "name": "South Bloomfield Township",
+     "file": "south-bloomfield-township.json",
+     "homes": 430
+    },
+    {
+     "name": "Sparta",
+     "file": "sparta.json",
+     "homes": 55
+    },
+    {
+     "name": "Troy Township",
+     "file": "troy-township.json",
+     "homes": 263
+    },
+    {
+     "name": "Washington Township",
+     "file": "washington-township.json",
+     "homes": 374
+    },
+    {
+     "name": "Westfield Township",
+     "file": "westfield-township.json",
+     "homes": 345
+    }
+   ],
+   "homes": 9605,
+   "with_size": 1.0,
+   "with_sale": 0.671,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Morrow County Auditor"
   },
   {
    "name": "Multnomah",
@@ -63252,13 +63406,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Morrow",
-   "slug": "morrow-oh",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Durham",
    "slug": "durham-nc",
