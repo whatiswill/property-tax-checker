@@ -1,0 +1,76 @@
+# Checker sources: terms and dead leads
+
+Kept so sources are not checked twice. One line per source. "Terms" quotes or summarizes what the source itself says
+about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public data may be used even where a page says
+"no commercial use"; nothing paid, and no working around a login or a human check.
+
+## Built (checker only)
+
+| Place | Source | Terms seen |
+|---|---|---|
+| Philadelphia PA | opendata-downloads.s3.amazonaws.com opa_properties_public.csv (OpenDataPhilly) | City open data portal file; terms not re-read |
+| Allegheny PA | WPRDC assessments.csv + parcel centroids | WPRDC open data portal; terms not re-read |
+| Montgomery PA | PASDA MontgomeryCounty MapServer 14 | Copyright "Montgomery County, Pennsylvania"; no reuse terms on the layer |
+| Maricopa AZ | gis.mcassessor.maricopa.gov Parcels MapServer 0 | No terms on the layer |
+| Pima AZ | asr.pima.gov Downloads (Mas27, Notice27, SALE files) | Zip carries a disclaimer.txt ("as is", accuracy); no use limits |
+| Maryland (24) | opendata.maryland.gov ed4q-f8tm (owner names hidden) + MD_ComputerAssistedMassAppraisal | Maryland open data portal; terms not re-read; grantor columns never requested |
+| New York City | data.cityofnewyork.us 8y4t-faws (DOF), 64uk-42ks (PLUTO) | NYC Open Data portal; terms not re-read |
+| Washington DC | maps2.dcgis.dc.gov Property_and_Land 40 and 25 | DC GIS public map service; terms not re-read |
+| Utah (11) | UGRC Parcels_<County>_LIR | Layer disclaimer link (utah.gov/disclaimer.html) |
+| Portland OR (3) | Metro RLIS Taxlots FeatureServer 3 | Metro RLIS public layer; terms not re-read |
+| Washoe NV | gisweb.washoecounty.gov Assessor_GSACAMA 0 | No terms on the layer; owner column never requested |
+| Madison WI | maps.cityofmadison.com OPEN_DATA2 0 | City open data |
+| Detroit MI | City of Detroit parcel_file_current | City open data |
+| Lancaster NE | gis.lincoln.ne.gov ParcelInformation 1 | No terms on the layer |
+| Nebraska (19) | giscat.ne.gov StatewideParcelsExternal 0 | Copyright "Nebraska County Assessors"; description: compiled "for official, internal use by the State of Nebraska" |
+| Davidson TN | services2.arcgis.com HdTo6HJqh92wn4D8 Parcels_view + building view | No terms on either layer |
+| Jackson MO | services3.arcgis.com 4LOAHoFXfea6Y3Et Parcel_Information 1, SalesVerification 0 | No terms on the layer |
+| Clark WA | gis.clark.wa.gov TaxlotsPublic 0 | Copyright "Clark County WA"; owner names removed by the county |
+| Sumner, Wilson, Tipton, Washington TN | Comptroller CAMA-to-GIS export layers (Sumner county AGO; Wilson via City of Mt. Juliet; Tipton; Washington) | No licence text on the layers seen |
+| Rutherford TN | services5.arcgis.com/A5C0MR9xfkxVRwat Parcel_Data/1 | No licence text on the layer seen |
+| Cleveland OK | ClevelandTaxParcelsJune2026 (county AGO) | No licence text on the layer seen |
+| Milwaukee WI | milwaukeemaps parcels_mprop MapServer/2 (MPROP) + data.milwaukee.gov arm's-length sales | Creative Commons Attribution (data.milwaukee.gov) |
+| York SC | services1.arcgis.com/2AGLxyiJoNiVHKwq Parcels/0 | None stated on the layer (per scouting report) |
+| Forsyth GA | geo.forsythco.com Public/Tax_Parcel/0 | Layer notes: "Any sale of this map or information contained on this map is expressly prohibited" without written permission; used under Will's Dec 18 rule |
+| Union NC | atlas.unioncountync.gov Property_Tax_Live (3 layers) | No licence text on the services (per scouting report) |
+| Berks PA | Berks_Assessment_CAMA_Residential_File/15 + Berks_County_Parcels_Public/0 | Copyright County of Berks; county data terms bar redistributing data in original format (not done); used under Will's Dec 18 rule |
+| Gaston NC | gis.gastoncountync.gov DevNet (3 views) | No licence text seen on the services |
+| Erie NY (Buffalo) | data.buffalony.gov 4t8s-9yih | City open data portal (terms to confirm in next check) |
+| Peoria IL | gis.peoriacounty.gov DP/Cadastral/1 | No licence text seen on the service |
+| Linn IA | Linn County AssessorCAMA layers | No licence text seen on the services |
+| Norfolk City VA | data.norfolk.gov qva7-tzrf + ere7-kake | City open data portal (terms to confirm in next check) |
+| Hays TX | hayscad.com 2026 property data export + 2024 lot shapefile | Posted for public download by the appraisal district; owner and sales files not read |
+| Roanoke VA (county) | arcgis.roanokecountyva.gov RealEstate/MapServer/24 | No licence text on the layer |
+| Lynchburg City VA | mapviewer.lynchburgva.gov Property/MapServer/13 | Not a legal map or survey; points to the city's data sharing policy (not found online); used under Will's Dec 18 rule |
+| Winchester City VA | gis.winchesterva.gov Winchester/Parcels/0 | No licence text on the layer |
+| Harnett NC | gis.harnett.org Tax/Parcels/0 | No licence text on the layer |
+| Catawba NC | arcgis2.catawbacountync.gov Search/SearchLayers_Joined (tables 5, 8, 9, layer 1) | No licence text on the service |
+| Wilson NC | gis.wilson-co.com Tax/Taxparcels/0 | No licence text on the layer |
+| Duplin NC | gis.duplinnc.gov TaxMapping/Parcels/0 | No licence text on the layer |
+| Johnson IA (Iowa City) | gis.johnsoncountyiowa.gov CityAssessor/PublicIowaCityMap (17 houses; 4-6 sales) | Copyright blank on the service; buyer/seller columns never requested |
+| Oswego NY | services3.arcgis.com/0dC3T96jvK0z64NH parcelsActive_view/0 | No licence text on the layer |
+| Oakland MI | gisservices.oakgov.com EnterpriseOpenParcelDataMapService/1 + gis.semcog.org Buildings_2024/2 (year built) | No licence on the layers; the county's open data listing says use means agreeing to its terms of use (not found); used under Will's Dec 18 rule |
+| Teller CO | PPACG_Parcels (same layer as El Paso), In_County = Teller County | Credits El Paso, Teller and Park counties and two data vendors; no reuse terms stated |
+| Currituck NC | currituckcountync.gov Tax Parcel Data Files (updated parcel + dwelling xlsx) + NC OneMap points | Posted for free download; page links the county general disclaimer |
+
+## Dead or parked
+
+| Place | Why | Checked |
+|---|---|---|
+| Durham NC | Parcels_NEW has heated area but no year built; NC OneMap structyear empty for Durham | Dec 18, 2026 |
+| Arapahoe CO | CAMA layer times out from GitHub Actions (twice), window reads ran 80+ min | Dec 17, 2026 |
+| Hamilton TN | Main CSV has no sq ft; AssessorBuildingExport.txt is fixed-width with no header (layout not decoded) | Dec 18, 2026 |
+| Oakland MI | Layer 0 checked had no size; batch 4 says layer 1 "Tax Parcel Plus" has LIVING_AREA_SQFT (not yet built; no year, land or sales) | Dec 18, 2026 |
+| NYS statewide parcels | gisservices.its.ny.gov closes the connection from Actions | Dec 18, 2026 |
+| Scott IA | www3 host 403 from Actions | Dec 18, 2026 |
+| MD_ParcelPoints | geodata.md.gov 503; mdgeodata copy has no fields | Dec 18, 2026 |
+| Benton WA | Values and sales stop in 2021 | Dec 16, 2026 |
+| Snohomish WA | Roll has values and situs only, no size | Dec 16, 2026 |
+| Pueblo CO | Layer empty | Dec 17, 2026 |
+| Alameda CA, New Jersey statewide, Twin Cities MetroCTUs | No living area (per Duet) | Dec 18, 2026 |
+| California | Left out of the checker (Prop 13 values); database thread holds it | Dec 18, 2026 |
+| Williamson TN | Only copy (City of Brentwood) has no year built and has not changed since April 2025 | Dec 18, 2026 |
+| Hamilton IN | County services marked internal use only; Westfield copy is 2022 | Dec 18, 2026 |
+| Douglas GA | Values labelled 2023, no land split | Dec 18, 2026 |
+| Putnam NY | Town assessed values only (fractional, no full-market field), no sales: parked | Dec 18, 2026 |
+| Ames IA | One-time export as of Oct 2025 (2025 values): parked | Dec 18, 2026 |

@@ -133,13 +133,13 @@ function deadline(p) {
 function page(p) {
   const share = pct(p.below, p.n), above = pct(p.over, p.tested), where = p.kind === 'oh' ? `${p.name}, Ohio` : `${p.name}, Massachusetts`;
   const valueWord = p.kind === 'oh' ? "county's value" : 'assessment';
-  const title = `${where}: ${share}% of recent home sales came in below the ${p.kind === 'oh' ? 'county value' : 'assessment'}`;
+  const title = `${where}: ${share}% of recent homes sold for less than the ${p.kind === 'oh' ? 'county value' : 'assessment'}`;
   const desc = `Of ${num(p.n)} homes sold in ${p.name} since January 2025, ${share}% sold for $10,000 or more below the ${valueWord} now on record. Check your own address free.`;
   const rows = p.parts.slice(0, 15).map(x => `<tr><td>${esc(x.name)}</td><td class="n">${num(x.n)}</td><td class="n">${pct(x.below, x.n)}%</td></tr>`).join('');
   return head(title, desc, `/local/${p.slug}/`) + `
 <div class="hero"><div class="wrap">
 <div class="eyebrow">${esc(where)} · public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
-<h1>${share}% of recent ${esc(p.name)} home sales came in $10,000+ below the ${valueWord}</h1>
+<h1>${share}% of recent ${esc(p.name)} homes sold for $10,000+ less than the ${valueWord}</h1>
 <p>That is ${oneIn(share)} homes sold since January 2025. If yours looks high too, you can ask for a review yourself, for free.</p>
 ${checkForm(p.check)}
 <div class="stats">
@@ -164,7 +164,7 @@ function hub() {
   return head('Property assessments by place: recent sales below the value | Fair Assessment Check',
     'For each Ohio county and Massachusetts town covered: the share of homes sold since January 2025 for $10,000 or more below the value on record.', '/local/') + `
 <div class="hero"><div class="wrap"><div class="eyebrow">Public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
-<h1>Where recent home sales came in below the value on record</h1>
+<h1>Where recent homes sold for less than the value on record</h1>
 <p>Share of homes sold since January 2025 for at least $10,000 less than the county value or town assessment. Places where a review can still be requested this season.</p>
 ${checkForm('/')}</div></div>
 <main class="wrap">
@@ -177,7 +177,7 @@ ${checkForm('/')}</div></div>
 /* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
    town with enough homes, so people searching for their own place find the free check. These pages never mention the
    packet outside the places where it is on sale, and state each state's appeal window only in general terms. ---------- */
-const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado' };
+const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado', PA: 'Pennsylvania', AZ: 'Arizona', UT: 'Utah', OR: 'Oregon', NV: 'Nevada', WI: 'Wisconsin', MI: 'Michigan', MD: 'Maryland', NE: 'Nebraska', NY: 'New York', DC: 'Washington, DC', TN: 'Tennessee', MO: 'Missouri', OK: 'Oklahoma', SC: 'South Carolina', GA: 'Georgia', IA: 'Iowa' };
 const CITY_MIN = 1500;               // a city (all its ZIP parts together) needs this many homes for its own page
 const TOWN_MIN = 300;                // Massachusetts and Connecticut towns: each town is its own assessor
 const RULES = {
@@ -192,6 +192,25 @@ const RULES = {
   VA: "In Virginia, new assessments are mailed early in the year. You can ask the county's assessment office for a review, then appeal to the Board of Equalization by the dates on your notice. Filing is free.",
   WA: "In Washington, value notices go out area by area during the year. You can ask the county Assessor for a review, then appeal to the County Board of Equalization by July 1 or 60 days after the notice's mailing date, whichever is later. Filing is free.",
   CO: "In Colorado, every county reappraises in odd years and mails notices of value around May 1. You can appeal to the county Assessor from May 1 to June 8, then to the County Board of Equalization by September 15. Filing is free.",
+  UT: "In Utah, counties mail value notices in July. You can appeal to the County Board of Equalization by September 15 or 45 days after your notice, whichever is later.",
+  OR: "In Oregon, tax statements go out in October. You can petition the County Board of Property Tax Appeals by December 31. Taxes follow a capped assessed value, so a lower market value may not lower the bill.",
+  NV: "In Nevada, assessment notices go out in December. You can appeal to the County Board of Equalization by January 15.",
+  WI: "In Wisconsin, assessment notices go out in spring. You can talk to the assessor during Open Book, then file an objection with the Board of Review, usually in May.",
+  MI: "In Michigan, assessment notices go out in February. You can ask the assessor for a review, then petition the March Board of Review, then the Michigan Tax Tribunal.",
+  MD: "In Maryland, each home is reassessed every three years. Appeal within 45 days of a reassessment notice; in the other years, a Petition for Review is due by the first working day after January 1. No fee at the appeals board or Tax Court.",
+  NE: "In Nebraska, notices of value changes go out by June 1, and protests go to the County Board of Equalization from June 1 to June 30.",
+  NY: "In New York City, Notices of Property Value go out about January 15. Owners of one- to three-family homes can apply to the NYC Tax Commission by March 15.",
+  'erie-ny': "In Buffalo, complaints about a value go to the Board of Assessment Review on form RP-524 when the roll is open for review; for the 2025 values that was December 1 to 31.",
+  'oswego-ny': "In most New York towns, Grievance Day is the fourth Tuesday in May (May 25, 2027): file form RP-524 with the Board of Assessment Review by then. The cities of Oswego and Fulton set their own dates.",
+  DC: "In Washington, DC, notices of proposed value go out about March 1. You can ask the Office of Tax and Revenue for a first-level review by April 1, then appeal to the Real Property Tax Appeals Commission.",
+  TN: "In Tennessee, notices go out in spring when a value changes. You can ask the Assessor for an informal review, then appeal to the County Board of Equalization in June.",
+  MO: "In Missouri, counties set new values in odd years, with notices around June. Appeals go to the County Board of Equalization, usually by mid-July.",
+  SC: "In South Carolina, counties reassess every five years. In other years you can send the County Assessor a written objection at any time; filed before January 16 it counts for that tax year.",
+  IA: "In Iowa, values are set as of January 1. Protests go to the county Board of Review from April 2 to April 30.",
+  GA: "In Georgia, counties mail assessment notices each spring. Appeals go to the county Board of Assessors within 45 days of the notice.",
+  OK: "In Oklahoma, values are set as of January 1. A written informal protest to the County Assessor is due 30 days after a notice of increase, or by the first Monday in April if the value did not change; then the County Board of Equalization.",
+  AZ: "In Arizona, the county Assessor mails notices of value in February, and you have 60 days from the notice to appeal to the Assessor; after that, the State Board of Equalization.",
+  PA: "In Pennsylvania, each county sets its own schedule. Philadelphia mails new values in summer, with a First Level Review due around September 1 and Board of Revision of Taxes appeals due in early October. Allegheny County takes annual appeals in summer (July 1 to September 1 in 2026), free.",
 };
 const baseName = n => String(n).replace(/\s*\([^)]*\)\s*$/, '').trim().replace(/\bMc([a-z])/g, (m, a) => 'Mc' + a.toUpperCase());
 /* What "flagged for a closer look" means, said once under the counts. */
@@ -225,7 +244,7 @@ for (const c of index.counties) {
   const sells = st === 'OH' && FAC.SELL_IN.includes(c.slug);
   const check = sells ? `/?c=${c.slug}` : `/?st=${st.toLowerCase()}`;
   /* Virginia's independent cities ("Newport News City") are one city, not a county: no county page. */
-  const town = st === 'MA' || st === 'CT' || (st === 'VA' && / City$/.test(c.name) && !/^(James|Charles) City$/.test(c.name));
+  const town = st === 'MA' || st === 'CT' || ((st === 'VA' || st === 'MD' || st === 'MO' || st === 'DC') && / City$/.test(c.name) && !/^(James|Charles) City$/.test(c.name));
   const countyPage = town ? '' : `${cslug}-county-${st.toLowerCase()}`;
   if (!town && !sellingSlugs.has(countyPage) && files.length) {
     general.push({ kind: 'county', st, state: stName, name: `${c.name} County`, slug: countyPage, county: c, check, sells, ...summarize(files) });
@@ -289,14 +308,14 @@ ${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes whose
 <p>Homes of the same size and age, a few streets apart, are often valued differently. The free check finds the 25 nearest similar homes and shows where yours stands, so you can decide whether to ask for a review.</p>
 ${up}</section>
 ${table}
-<section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
+<section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.county && g.county.slug] || RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
 <p><a href="${g.check}">Check your address</a>. The check is free with no sign-up.${sellLine}</p></section>
 </main>` + FOOT;
 }
 function stateHub(st) {
   const list = general.filter(g => g.st === st), name = STATE[st];
   const sell = places.filter(p => p.state === name);
-  const label = x => x.kind === 'town' && x.st === 'VA' ? `City of ${x.name}` : x.name;   // a Virginia independent city
+  const label = x => x.kind === 'town' && ['VA', 'MD', 'MO', 'DC'].includes(x.st) ? `City of ${x.name}` : x.name;   // a Virginia independent city
   const link = x => `<a href="/local/${x.slug}/">${esc(label(x))}</a>`;
   const counties = list.filter(g => g.kind === 'county');
   const towns = list.filter(g => g.kind !== 'county');
