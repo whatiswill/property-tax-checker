@@ -1,66 +1,24 @@
 
-===== https://gis.cravencountync.gov/downloads-zip-files.aspx
- status 200 text/html; charset=utf-8 None
-  page: 
-  link: https://www.cravencountync.gov | 
-  link: https://gis.cravencountync.gov/default.aspx | 
-  link: https://gis.cravencountync.gov/maps/default.aspx | 
-  link: https://gis.cravencountync.gov/downloads-zip-files.aspx | 
-  link: http://gis.cravencountync.gov/Public_Inquiry_Start_Screen.html | 
-  link: http://72.15.246.187/CravenNC/ | 
-  link: https://us5.courthousecomputersystems.com/CravenNCNW/application.asp | 
-  link: https://us5.courthousecomputersystems.com/CravenNC2 | 
-  link: https://gis.cravencountync.gov/Atlas.aspx | 
-  link: https://gis.cravencountync.gov/apps/mMaps | 
-  link: downloads-help.aspx | help
-  link: Downloads/Shape_files/county_shape.zip | Cadastral (property boundaries) & Data
-  link: Downloads/Shape_files/county_shape_file_description.txt | Info
-  link: Downloads/CSV_files/parcels.csv | Property Data only (CSV format)
-  link: Downloads/DBF_files/county_dbf_file_description.txt | Info
-  link: Downloads/Shape_files/condos_shape.zip | Condo (point locations) & Data
-  link: Downloads/Shape_files/condos_shape_file_description.txt | Info
-  link: Downloads/CSV_files/condos.csv | Condo Data only (CSV format)
-  link: Downloads/DBF_files/condos_dbf_file_description.txt | Info
-  link: Downloads/Shape_files/leaseholds_shape.zip | Leaseholds (point locations) & Data
-  link: Downloads/Shape_files/leaseholds_shape_file_description.txt | Info
-  link: Downloads/CSV_files/leaseholds.csv | Leaseholds Data only (CSV format)
-  link: Downloads/DBF_files/leaseholds_dbf_file_description.txt | Info
-  link: Downloads/Shape_files/roads.zip | E911 Road Centerlines
-  link: Downloads/Shape_files/structures.zip | E911 Structures
-  link: Downloads/Shape_files/soils.zip | Soils
-  link: Downloads/Shape_files/city_limits.zip | City Limits
-  link: Downloads/Shape_files/ems_districts.zip | EMS Districts
-  link: Downloads/Shape_files/fire_districts.zip | Fire Response Districts
-  link: Downloads/Shape_files/fire_stations.zip | Fire Stations
-  link: Downloads/Shape_files/hydrants.zip | Hydrants
-  link: Downloads/CSV_files/hydrants.csv | Hydrants Table
-  link: Downloads/Shape_files/rescue_stations.zip | Rescue Stations
-  link: Downloads/Shape_files/schools.zip | Schools
-  link: Downloads/Shape_files/school_attendance_districts.zip | School Attendance Districts
-  link: Downloads/Shape_files/Craven_County_Commissioner_Districts_shape.zip | Craven County Commissioner Districts
-  link: maps/commissioner_districts_shape_file_description.txt | Info
-  link: Downloads/Shape_files/Craven_County_Board_of_Education_Districts_shape.zip | Craven County Board of Education Districts
-  link: Downloads/Shape_files/Coastal_Carolina_Regional_Airport_Landuse_Zoning_shape.zip | Coastal_Carolina_Regional_Airport_Landuse_Zoning
-  link: Downloads/Shape_files/Air_Installation_Compatible_Use_Zones_shape.zip | Air Installation Compatible Use Zones (AICUZ)
-  link: Downloads/Shape_files/cherry_point_noise_zones_shape.zip | Cherry Point Noise Zones (LDN)
-  link: Downloads/Shape_files/cherry_point_accident_potential_zones_shape.zip | Cherry Point Accident Potential Zones
-  link: Downloads/Shape_files/Voluntary_Agricultural_Districts.zip | Voluntary Agricultural Districts
-  link: Downloads/Shape_files/foreclosure_parcels_shape.zip | County Tax Foreclosure (properties & data)
-  link: Downloads/fileDescriptions/foreclosure_parcels_shape_file_description.txt | Info
-  link: Downloads/CSV_files/foreclosure_parcels.csv | County Tax Foreclosure (CSV format)
-  link: Downloads/fileDescriptions/foreclosure_parcels_xls_file_description.txt | Info
-  link: Downloads/Shape_files/county_billing.zip | Cadastral (property boundaries) & Data as of Jan 1, 2026
-  link: Downloads/fileDescriptions/county_shape_file_description.txt | Info
-  link: Downloads/CSV_files/county_billing.csv | Property Data only (CSV format) as of Jan 1, 2026
-  link: Downloads/fileDescriptions/county_dbf_file_description.txt | Info
-  link: Downloads/Shape_files/parcels_with_bldgs_info_shape.zip | Cadastral (property boundaries) & Building Data
-  link: Downloads/fileDescriptions/parcels_with_bldgs_info_shape_file_description.txt | Info
-  link: Downloads/CSV_files/parcels_with_bldgs_info.csv | Cadastral (Property) & Building Data only (CSV format)
-  link: Downloads/fileDescriptions/parcels_with_bldgs_info_dbf_file_description.txt | Info
-  link: Downloads/CSV_files/delinquent_tax.csv | Delinquent Real Estate Property Taxes Due (CSV format)
-  link: Downloads/fileDescriptions/delinquent_taxes_xls_file_description.txt | Info
-  link: Downloads/CSV_files/TaxRoll_Current_Billing_Year.csv | Tax Roll Current Year (CSV format)
-  link: Downloads/fileDescriptions/TaxRoll_Current_Billing_Year_xls_file_description.txt | Info
-  link: Downloads/Shape_files/land_cover_shape.zip | Land Cover
-  link: Downloads/CSV_files/Sales_For_Current_Calendar_Year.csv | Sales For Current Calendar Year (CSV format)
-  link: Downloads/CSV_files/Sales_For_Current_Calendar_Year_csv_file_description.txt | Info
+===== https://gis.cravencountync.gov/Downloads/fileDescriptions/parcels_with_bldgs_info_dbf_file_description.txt
+ status 200 text/plain None
+  fixed-width text: 90 lines, commonest lengths [(44, 5), (36, 5), (0, 4)], 0 lines (0%) hold a street address pattern
+
+===== https://gis.cravencountync.gov/Downloads/CSV_files/Sales_For_Current_Calendar_Year_csv_file_description.txt
+ status 200 text/plain None
+  fixed-width text: 27 lines, commonest lengths [(0, 5), (28, 3), (56, 2)], 0 lines (0%) hold a street address pattern
+
+===== https://gis.cravencountync.gov/Downloads/CSV_files/parcels_with_bldgs_info.csv
+ status 200 application/octet-stream 46160952
+  columns: ï»¿PREFN | PID | PVRSN | PPRIO | PANAME | TMADDR | CITYNM | TAXSTE | ZIP | PASTNU | PASTDR | PASTNA | PASTAB | PALOTD | PACRED | PACRES | PACREA | PAZONE | PSDIV | PABOOK | PAPAGE | PAPCAB | PSLNO | PASSNO | PRECMN | PRECDY | PRECYR | PAESTN | PLUSC | PANCOD | PACUSE | PAECON | PAEXMP | totlnd | totbld | totval | PTWP | PACITY | PAFIRE | PASPEC | PADRAN | PASANI | PL_LND | LEGDES | PB_BLD | PB_UCB | PB_MSB | PB_MSI | PABLK | PALOT | PVSAM | FULLADD | BREF | BVRSN | BSEQ | BCARD | BLNUM | BSNUM | BTYPE | BSKETA | BDDETR | BDMETH | BDSTYP | BDSUCL | BDQLCD | BYRBL | BNURM | BNUBR | BBATH | BDGARA | BDBASE | BSTOR | BDFOCD | BDRFCD | BDRMCD | BDWACD | BDFLCD | BDIFCD | BDICCD | BDIWCD | BDELCD | BDPLCD | BDHTCD | BBSAR | BTOAR | BSTRA | BNSTA | BAPVA | BDFCCD | BPCON | BFCON | BECON | BTWP | BPRIO | BQNTY | BNEIX | BYREF | BYRRM
+  row: {"\u00ef\u00bb\u00bfPREFN": "709", "PID": "1-011   -005", "PVRSN": "127", "PPRIO": "1-011   -005", "PANAME": "(hidden)", "TMADDR": "(hidden)", "CITYNM": "ERNUL", "TAXSTE": "NC", "ZIP": "28527", "PASTNU": "1600", "PASTDR": "", "PASTNA": "CORE POINT", "PASTAB": "RD", "PALOTD": " ", "PACRED": "0.000000000000000", "PACRES": "0.000000000000000", "PACREA": "3.050000000000000", "PAZONE": "", "PSDIV": "0", "PABOOK": "3538", "PAPAGE": "1111", "PAPCAB": "", "PSLNO": "0", "PASSNO": "", "PRECMN": "6", "PRECDY": "11", "PRECYR": "2018", "PAESTN": "", "PLUSC": "0.0000000", "PANCOD": "1047", "PACUSE": "RS", "PAECON": "AV", "PAEXMP": "", "totlnd": "27300.000000000000000", "totbld": "255840.000000000000000", "totval": "283140.000000000000000", "PTWP": "1", "PACITY": "", "PAFIRE": "C", "PASPEC": "", "PADRAN": "", "PASANI": "01", "PL_LND": "2", "LEGDES": "HILLS NECK", "PB_BLD": "2", "PB_UCB": "2", "PB_MSB": "0", "PB_MSI": "0", "PABLK": "", "PALOT": "", "PVSAM": "0", "FULLADD": "1600 CORE POINT RD", "BREF": "709", "BVRSN": "127", "BSEQ": "1", "BCARD": "1", "BLNUM": "1", "BSNUM": "1", "BTYPE": "U", "BSKETA": "Y", "BDDETR": "Y", "BDMETH": "UC", "BDSTYP": "RES", "BDSUCL": "01", "BDQLCD": "C", "BYRBL": "2000", "BNURM": "6", "BNUBR": "2", "BBATH": "3.0000000", "BDGARA": "Y", "BDBASE": "", "BSTOR": "1.0000000", "BDFOCD": "04", "BDRFCD": "02", "BDRMCD": "04", "BDWACD": "27", "BDFLCD": "14", "BDIFCD": "07", "BDICCD": "", "BDIWCD": "", "BDELCD": "03", "BDPLCD": "03", "BDHTCD": "008", "BBSAR": "2619", "BTOAR": "2946", "BSTRA": "0", "BNSTA": "0", "BAPVA": "239460.000000000000000", "BDFCCD": "", "BPCON": "0.7900000", "BFCON": "1.0000000", "BECON": "1.0000000", "BTWP": "1", "BPRIO": "1-011   -005", "BQNTY": "0", "BNEIX": "1.0000000", "BYREF": "2000", "BYRRM": "0"}
+  row: {"\u00ef\u00bb\u00bfPREFN": "709", "PID": "1-011   -005", "PVRSN": "127", "PPRIO": "1-011   -005", "PANAME": "(hidden)", "TMADDR": "(hidden)", "CITYNM": "ERNUL", "TAXSTE": "NC", "ZIP": "28527", "PASTNU": "1600", "PASTDR": "", "PASTNA": "CORE POINT", "PASTAB": "RD", "PALOTD": " ", "PACRED": "0.000000000000000", "PACRES": "0.000000000000000", "PACREA": "3.050000000000000", "PAZONE": "", "PSDIV": "0", "PABOOK": "3538", "PAPAGE": "1111", "PAPCAB": "", "PSLNO": "0", "PASSNO": "", "PRECMN": "6", "PRECDY": "11", "PRECYR": "2018", "PAESTN": "", "PLUSC": "0.0000000", "PANCOD": "1047", "PACUSE": "RS", "PAECON": "AV", "PAEXMP": "", "totlnd": "27300.000000000000000", "totbld": "255840.000000000000000", "totval": "283140.000000000000000", "PTWP": "1", "PACITY": "", "PAFIRE": "C", "PASPEC": "", "PADRAN": "", "PASANI": "01", "PL_LND": "2", "LEGDES": "HILLS NECK", "PB_BLD": "2", "PB_UCB": "2", "PB_MSB": "0", "PB_MSI": "0", "PABLK": "", "PALOT": "", "PVSAM": "0", "FULLADD": "1600 CORE POINT RD", "BREF": "709", "BVRSN": "127", "BSEQ": "1", "BCARD": "0", "BLNUM": "0", "BSNUM": "0", "BTYPE": "U", "BSKETA": "", "BDDETR": "Y", "BDMETH": "QD", "BDSTYP": "GAR", "BDSUCL": "", "BDQLCD": "AV", "BYRBL": "1999", "BNURM": "0", "BNUBR": "0", "BBATH": "0.0000000", "BDGARA": "", "BDBASE": "", "BSTOR": "0.0000000", "BDFOCD": "", "BDRFCD": "", "BDRMCD": "", "BDWACD": "", "BDFLCD": "", "BDIFCD": "", "BDICCD": "", "BDIWCD": "", "BDELCD": "", "BDPLCD": "", "BDHTCD": "", "BBSAR": "1334", "BTOAR": "1334", "BSTRA": "0", "BNSTA": "0", "BAPVA": "16380.000000000000000", "BDFCCD": "", "BPCON": "0.3400000", "BFCON": "1.0000000", "BECON": "0.8000000", "BTWP": "1", "BPRIO": "1-011   -005", "BQNTY": "1334", "BNEIX": "1.0000000", "BYREF": "1999", "BYRRM": "0"}
+  row: {"\u00ef\u00bb\u00bfPREFN": "34677", "PID": "1-011   -007", "PVRSN": "127", "PPRIO": "1-011   -007", "PANAME": "(hidden)", "TMADDR": "(hidden)", "CITYNM": "ERNUL", "TAXSTE": "NC", "ZIP": "28527", "PASTNU": "", "PASTDR": "", "PASTNA": "", "PASTAB": "", "PALOTD": " ", "PACRED": "0.000000000000000", "PACRES": "0.000000000000000", "PACREA": "8.710000000000001", "PAZONE": "", "PSDIV": "0", "PABOOK": "2962", "PAPAGE": "0510", "PAPCAB": "", "PSLNO": "0", "PASSNO": "", "PRECMN": "12", "PRECDY": "6", "PRECYR": "2010", "PAESTN": "", "PLUSC": "0.0000000", "PANCOD": "1046", "PACUSE": "RS", "PAECON": "AV", "PAEXMP": "", "totlnd": "26130.000000000000000", "totbld": "5470.000000000000000", "totval": "31600.000000000000000", "PTWP": "1", "PACITY": "", "PAFIRE": "C", "PASPEC": "", "PADRAN": "", "PASANI": "", "PL_LND": "1", "LEGDES": "HILL NECK", "PB_BLD": "2", "PB_UCB": "0", "PB_MSB": "0", "PB_MSI": "0", "PABLK": "", "PALOT": "", "PVSAM": "0", "FULLADD": "", "BREF": "34677", "BVRSN": "127", "BSEQ": "2", "BCARD": "0", "BLNUM": "0", "BSNUM": "0", "BTYPE": "U", "BSKETA": "", "BDDETR": "Y", "BDMETH": "QD", "BDSTYP": "STG", "BDSUCL": "", "BDQLCD": "AV", "BYRBL": "2010", "BNURM": "0", "BNUBR": "0", "BBATH": "0.0000000", "BDGARA": "", "BDBASE": "", "BSTOR": "0.0000000", "BDFOCD": "", "BDRFCD": "", "BDRMCD": "", "BDWACD": "", "BDFLCD": "", "BDIFCD": "", "BDICCD": "", "BDIWCD": "", "BDELCD": "", "BDPLCD": "", "BDHTCD": "", "BBSAR": "192", "BTOAR": "192", "BSTRA": "0", "BNSTA": "0", "BAPVA": "4720.000000000000000", "BDFCCD": "", "BPCON": "0.7400000", "BFCON": "1.0000000", "BECON": "1.0000000", "BTWP": "1", "BPRIO": "1-011   -007", "BQNTY": "192", "BNEIX": "1.0000000", "BYREF": "2010", "BYRRM": "0"}
+  rows: 84483; filled share per column: ï»¿PREFN=100%, PID=100%, PVRSN=100%, PPRIO=100%, PANAME=100%, TMADDR=100%, CITYNM=100%, TAXSTE=100%, ZIP=100%, PASTNU=97%, PASTDR=9%, PASTNA=99%, PASTAB=98%, PALOTD=0%, PACRED=100%, PACRES=100%, PACREA=100%, PAZONE=0%, PSDIV=100%, PABOOK=100%, PAPAGE=100%, PAPCAB=46%, PSLNO=100%, PASSNO=33%, PRECMN=100%, PRECDY=100%, PRECYR=100%, PAESTN=6%, PLUSC=100%, PANCOD=100%, PACUSE=100%, PAECON=100%, PAEXMP=3%, totlnd=100%, totbld=100%, totval=100%, PTWP=100%, PACITY=48%, PAFIRE=52%, PASPEC=1%, PADRAN=3%, PASANI=84%, PL_LND=100%, LEGDES=100%, PB_BLD=100%, PB_UCB=100%, PB_MSB=100%, PB_MSI=100%, PABLK=1%, PALOT=1%, PVSAM=100%, FULLADD=99%, BREF=100%, BVRSN=100%, BSEQ=100%, BCARD=100%, BLNUM=100%, BSNUM=100%, BTYPE=100%, BSKETA=53%, BDDETR=100%, BDMETH=100%, BDSTYP=100%, BDSUCL=54%, BDQLCD=100%, BYRBL=100%, BNURM=99%, BNUBR=95%, BBATH=100%, BDGARA=20%, BDBASE=0%, BSTOR=100%, BDFOCD=47%, BDRFCD=52%, BDRMCD=52%, BDWACD=52%, BDFLCD=52%, BDIFCD=47%, BDICCD=6%, BDIWCD=6%, BDELCD=47%, BDPLCD=47%, BDHTCD=53%, BBSAR=100%, BTOAR=100%, BSTRA=100%, BNSTA=100%, BAPVA=100%, BDFCCD=6%, BPCON=97%, BFCON=100%, BECON=100%, BTWP=100%, BPRIO=100%, BQNTY=100%, BNEIX=100%, BYREF=100%, BYRRM=100%
+
+===== https://gis.cravencountync.gov/Downloads/CSV_files/condos.csv
+ status 200 application/octet-stream 203153
+  columns: ï»¿PPRIO | PANAME | TMADDR | CITYNM | TAXSTE | ZIP | PASTNU | PASTDR | PASTNA | PASTAB | PALOTD | LEGDES | PABOOK | PAPAGE | MAPCABINET | PAESTN | PAEXMP | PACREA | PRECDY | PRECMN | PRECYR | totval | totlnd | totbld | PACITY | PAFIRE | PASPEC | PADRAN | PLUSC | LUDESC | FULLADD | SubGroup | PREFN | PABLK | PALOT
+  row: {"\u00ef\u00bb\u00bfPPRIO": "2-028-1 -104", "PANAME": "(hidden)", "TMADDR": "(hidden)", "CITYNM": "RALEIGH", "TAXSTE": "NC", "ZIP": "27606", "PASTNU": "2107", "PASTDR": "", "PASTNA": "HARBOURSIDE", "PASTAB": "DR", "PALOTD": " ", "LEGDES": "UNIT 104 A & B OSPREY AT HARBOURVIEW VILLAS", "PABOOK": "3878", "PAPAGE": "0905", "MAPCABINET": "", "PAESTN": "", "PAEXMP": "", "PACREA": "0.000000000000000", "PRECDY": "29", "PRECMN": "4", "PRECYR": "2026", "totval": "165800", "totlnd": "50000", "totbld": "115800", "PACITY": "", "PAFIRE": "TRI-COMMUNITY", "PASPEC": "", "PADRAN": "", "PLUSC": "412.0000000", "LUDESC": "COMMERCIAL - CONDOMINIUM DEVELOPMENT", "FULLADD": "2107 HARBOURSIDE DR", "SubGroup": "(hidden)", "PREFN": "47934", "PABLK": "", "PALOT": ""}
+  row: {"\u00ef\u00bb\u00bfPPRIO": "2-028-1 -102", "PANAME": "(hidden)", "TMADDR": "(hidden)", "CITYNM": "HAMPTON", "TAXSTE": "MN", "ZIP": "55031", "PASTNU": "2103", "PASTDR": "", "PASTNA": "HARBOURSIDE", "PASTAB": "DR", "PALOTD": " ", "LEGDES": "UNIT 102 A & B OSPREY AT HARBOURVIEW VILLAS", "PABOOK": "3246", "PAPAGE": "0151", "MAPCABINET": "", "PAESTN": "", "PAEXMP": "", "PACREA": "0.000000000000000", "PRECDY": "26", "PRECMN": "11", "PRECYR": "2013", "totval": "190920", "totlnd": "50000", "totbld": "140920", "PACITY": "", "PAFIRE": "TRI-COMMUNITY", "PASPEC": "", "PADRAN": "", "PLUSC": "412.0000000", "LUDESC": "COMMERCIAL - CONDOMINIUM DEVELOPMENT", "FULLADD": "2103 HARBOURSIDE DR", "SubGroup": "(hidden)", "PREFN": "47932", "PABLK": "", "PALOT": ""}
+  row: {"\u00ef\u00bb\u00bfPPRIO": "2-028-1 -103", "PANAME": "(hidden)", "TMADDR": "(hidden)", "CITYNM": "NEW BERN", "TAXSTE": "NC", "ZIP": "28560", "PASTNU": "2105", "PASTDR": "", "PASTNA": "HARBOURSIDE", "PASTAB": "DR", "PALOTD": " ", "LEGDES": "UNIT 103 A & B OSPREY AT HARBOURVIEW VILLAS", "PABOOK": "3758", "PAPAGE": "1406", "MAPCABINET": "", "PAESTN": "", "PAEXMP": "", "PACREA": "0.000000000000000", "PRECDY": "24", "PRECMN": "3", "PRECYR": "2023", "totval": "213450", "totlnd": "50000", "totbld": "163450", "PACITY": "", "PAFIRE": "TRI-COMMUNITY", "PASPEC": "", "PADRAN": "", "PLUSC": "412.0000000", "LUDESC": "COMMERCIAL - CONDOMINIUM DEVELOPMENT", "FULLADD": "2105 HARBOURSIDE DR", "SubGroup": "(hidden)", "PREFN": "47933", "PABLK": "", "PALOT": ""}
+  rows: 722; filled share per column: ï»¿PPRIO=100%, PANAME=100%, TMADDR=100%, CITYNM=100%, TAXSTE=100%, ZIP=100%, PASTNU=71%, PASTDR=5%, PASTNA=72%, PASTAB=71%, PALOTD=8%, LEGDES=100%, PABOOK=100%, PAPAGE=100%, MAPCABINET=16%, PAESTN=1%, PAEXMP=2%, PACREA=100%, PRECDY=100%, PRECMN=100%, PRECYR=100%, totval=100%, totlnd=100%, totbld=100%, PACITY=73%, PAFIRE=27%, PASPEC=35%, PADRAN=0%, PLUSC=100%, LUDESC=100%, FULLADD=72%, SubGroup=32%, PREFN=100%, PABLK=0%, PALOT=0%
