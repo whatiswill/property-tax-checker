@@ -27,6 +27,12 @@ STREET = re.compile(r"\b\d{1,6} +[A-Z0-9][A-Z0-9 .]{1,30}? (ST|AVE|RD|DR|LN|WAY|
 
 def text(fh, name):
     t = io.TextIOWrapper(fh, encoding="latin-1", newline="")
+    if re.search(r"(description|layout|readme)[^/]*\.txt$", str(name), re.I):   # field descriptions: no records, print them
+        for i, line in enumerate(t):
+            if i >= 200:
+                break
+            print("  |", line.rstrip()[:200])
+        return
     first = t.readline()
     counts = {d: first.count(d) for d in ("\t", "|", "~", ",")}
     delim = max(counts, key=counts.get)
