@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19",
+ "built": "2026-12-20",
  "fields": [
   "pin",
   "addr",
@@ -20639,35 +20639,6 @@
   },
   {
    "name": "Hamilton",
-   "slug": "hamilton-fl",
-   "state": "FL",
-   "cities": [
-    {
-     "name": "Jasper",
-     "file": "jasper.json",
-     "homes": 771
-    },
-    {
-     "name": "Jennings",
-     "file": "jennings.json",
-     "homes": 478
-    },
-    {
-     "name": "White Springs",
-     "file": "white-springs.json",
-     "homes": 219
-    }
-   ],
-   "homes": 1982,
-   "with_size": 0.741,
-   "with_sale": 0.052,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "Hamilton County Property Appraiser, via the Florida Department of Revenue's tax roll file"
-  },
-  {
-   "name": "Hamilton",
    "slug": "hamilton-oh",
    "state": "OH",
    "cities": [
@@ -21139,7 +21110,7 @@
     {
      "name": "Reading",
      "file": "reading.json",
-     "homes": 3073
+     "homes": 3056
     },
     {
      "name": "Sharonville",
@@ -21202,11 +21173,40 @@
      "homes": 2717
     }
    ],
-   "homes": 232886,
+   "homes": 232869,
    "with_size": 1.0,
    "with_sale": 0.666,
    "source": "Hamilton County Auditor",
    "size_note": "Hamilton County's public file can show last year's value until the county posts its 2026 update (expected in December). Check the number against your Value Change Notice."
+  },
+  {
+   "name": "Hamilton",
+   "slug": "hamilton-fl",
+   "state": "FL",
+   "cities": [
+    {
+     "name": "Jasper",
+     "file": "jasper.json",
+     "homes": 771
+    },
+    {
+     "name": "Jennings",
+     "file": "jennings.json",
+     "homes": 478
+    },
+    {
+     "name": "White Springs",
+     "file": "white-springs.json",
+     "homes": 219
+    }
+   ],
+   "homes": 1982,
+   "with_size": 0.741,
+   "with_sale": 0.052,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Hamilton County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
    "name": "Hampden",
