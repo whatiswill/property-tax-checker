@@ -751,6 +751,9 @@ def any_date(v) -> str | None:
     m = re.match(r"(\d{4})-(\d\d)-(\d\d)", t) or None
     if m:
         return m.group(0)
+    m = re.fullmatch(r"((?:19|20)\d\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])", t)  # YYYYMMDD (Craven NC sales)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
     m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", t)
     return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else None
 
