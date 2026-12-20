@@ -1,10 +1,11 @@
 /* Cloudflare Pages Function: POST /api/step
    Counts where visitors stop before a check: "land" (page opened), "type" (started typing an address), "nomatch"
-   (no home matched what they typed). Checks themselves are kept by /api/lookup. Stored in the private R2 bucket
+   (no home matched what they typed), and after an offer: "buy" (tapped the buy button, on the way to Stripe) and
+   "sample" (opened the sample packet). Checks themselves are kept by /api/lookup. Stored in the private R2 bucket
    (ARCHIVE binding) under activity/steps/<date>/. What is kept: the step, the landing state (?st / ?c), the ad
    campaign codes, the site the visitor came from (its name only) and the visitor's rough area as Cloudflare sees it. Never the IP
    address, never what was typed. Without the binding it does nothing. */
-const STEPS = new Set(['land', 'type', 'nomatch']);
+const STEPS = new Set(['land', 'type', 'nomatch', 'buy', 'sample']);
 
 export async function onRequestPost({ request, env }) {
   const done = new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
