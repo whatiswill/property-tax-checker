@@ -176,7 +176,11 @@ const SELLING=false,PRICE='$39',BUY_URL='https://buy.stripe.com/9B614m4e78We6d12
    offered only when the owner's own recent purchase was at least OH_MIN_GAP dollars below the auditor's value, or
    nearby similar homes (map-located) include at least OH_MIN_SALES recent sales AND their median sale rate puts
    this home at least OH_MIN_GAP dollars below the auditor's value. */
-const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh','lucas-oh','butler-oh','montgomery-oh','champaign-oh','morrow-oh','hocking-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
+const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh','lucas-oh','butler-oh','montgomery-oh','champaign-oh','morrow-oh','hocking-oh','lake-oh','fairfield-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
+/* Boards that say comparable sales without a formal appraisal generally do not show value: there the packet is offered
+   only on the owner's own recent purchase, never on nearby sales (Will, December 20, 2026). Since that purchase is the
+   whole case there, a price far from the home's value (oddSale: likely not an open-market sale) does not count. */
+const OWN_ONLY=['lake-oh','fairfield-oh'];
 /* A rate on the comparison's own basis (building or total) turned into a figure for this home. */
 const atRate=(you,r,x)=>r.at?r.at(x):x*you.sqft,salePerOf=r=>r.salePer||(h=>h.price/h.sqft);
 const salesGap=(you,r)=>r&&r.saleMid>0?you.emv-atRate(you,r,r.saleMid):0;
@@ -239,7 +243,7 @@ const before=(last,now)=>eastDay(now||new Date())<=last;
 const maLastDay=path=>MA_LAST_DAY[maTown(path)]||MA_LAST_DAY_ALL;
 const sellsMA=(r,you,valueYear,path,now)=>MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1&&!paidAbove(you)&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&cleanSalesGap(you,r)>=MA_MIN_GAP);
 const sells=(countySlug,state,r,you,valueYear,path,now)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA','WA','CO','PA','AZ','UT','OR','NV','WI','MI','MD','NE','NY','DC','TN','MO','OK','SC','GA','IA'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path,now):state==='OH'
-  ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&!paidAbove(you)&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&cleanSalesGap(you,r)>=OH_MIN_GAP)
+  ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&!paidAbove(you)&&(OWN_ONLY.includes(countySlug)?ownSaleGap(you)>=OH_MIN_GAP&&!oddSale(you):ownSaleGap(you)>=OH_MIN_GAP||r.located&&cleanSalesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine'&&!r.unlike);
 /* Whether the packet is on sale at all in this home's county or town today (the home's own numbers aside): decides
    whether the page's packet band shows the packet and price or only a deadline reminder. */
@@ -283,6 +287,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,sellsHere,salesGap,ownSaleGap,oddSale,cleanSalesGap,paidAbove,ADS,track,loadTag,utmQuery,maDue};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OWN_ONLY,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,sellsHere,salesGap,ownSaleGap,oddSale,cleanSalesGap,paidAbove,ADS,track,loadTag,utmQuery,maDue};
 })();
 if(typeof module!=='undefined')module.exports=FAC;
