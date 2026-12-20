@@ -212,7 +212,14 @@ const MA_OPEN=['norfolk-ma/quincy','essex-ma/haverhill','plymouth-ma/hingham','b
   'bristol-ma/seekonk','hampshire-ma/ware','franklin-ma/greenfield','middlesex-ma/townsend','worcester-ma/lunenburg',
   'essex-ma/saugus','essex-ma/swampscott','essex-ma/marblehead','middlesex-ma/boxborough','norfolk-ma/randolph',
   'norfolk-ma/franklin','bristol-ma/north-attleborough','worcester-ma/westminster','berkshire-ma/great-barrington',
-  'norfolk-ma/brookline','worcester-ma/shrewsbury','essex-ma/beverly','bristol-ma/somerset'];
+  'norfolk-ma/brookline','worcester-ma/shrewsbury','essex-ma/beverly','bristol-ma/somerset',
+  /* Added December 20, 2026: each town's own site says bills come four times a year (third quarter due February 1). */
+  'nantucket-ma/nantucket','plymouth-ma/wareham','middlesex-ma/wakefield','bristol-ma/rehoboth','plymouth-ma/lakeville',
+  'bristol-ma/acushnet','worcester-ma/charlton','dukes-ma/edgartown','worcester-ma/clinton','middlesex-ma/pepperell',
+  'barnstable-ma/orleans','worcester-ma/harvard','worcester-ma/southborough','plymouth-ma/mattapoisett','worcester-ma/douglas',
+  'norfolk-ma/cohasset','middlesex-ma/ayer','plymouth-ma/west-bridgewater','franklin-ma/orange','essex-ma/manchester-by-the-sea',
+  'worcester-ma/boylston','norfolk-ma/dover','worcester-ma/hopedale','essex-ma/essex','middlesex-ma/ashby',
+  'dukes-ma/west-tisbury'];
 const MA_CLOSED={'middlesex-ma/cambridge':'November 18, 2026'};
 const maTown=path=>String(path||'').replace(/\.json$/,'');
 const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTown(path)]||'';
@@ -230,9 +237,10 @@ const OH_LAST_DAY='2027-03-31',MA_LAST_DAY_ALL='2027-02-01',MA_LAST_DAY={};
 /* Checked December 15, 2026 on each town's own site: Great Barrington (tax page lists fiscal 2027 Q3 due Feb 1, 2027),
    Hingham ("Abatement Application Period: January 1st - February 1st, 2027"), Boxborough ("4:00 pm on February 1,
    2027"), Lynn (assessors' calendar: "Feb. 1, 2027 ... Abatement filing deadline"), Mashpee ("3rd Quarter due:
-   February 1, 2027"). The other on-sale towns had not posted a fiscal 2027 date yet. */
+   February 1, 2027"). Checked December 20: West Bridgewater (collector's dates: "3rd Quarter: February 1, 2027"). The other on-sale towns had not posted a fiscal 2027 date yet. */
 const MA_DUE_VERIFIED={'berkshire-ma/great-barrington':'February 1, 2027','plymouth-ma/hingham':'February 1, 2027',
-  'middlesex-ma/boxborough':'February 1, 2027','essex-ma/lynn':'February 1, 2027','barnstable-ma/mashpee':'February 1, 2027'};
+  'middlesex-ma/boxborough':'February 1, 2027','essex-ma/lynn':'February 1, 2027','barnstable-ma/mashpee':'February 1, 2027',
+  'plymouth-ma/west-bridgewater':'February 1, 2027'};
 const maDue=path=>MA_DUE_VERIFIED[String(path||'').replace(/\.json$/,'')]||'';
 const eastDay=now=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`}catch{return now.toISOString().slice(0,10)}};
 const before=(last,now)=>eastDay(now||new Date())<=last;
