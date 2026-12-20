@@ -1,14 +1,20 @@
 <!-- model: gemini-3.1-pro-preview -->
-It appears you forgot to attach or paste the text of the actual PDF packets (such as `own`, `sales`, `own-salesnotlower`, `assess-only`, etc.). 
+It appears that the PDFs you are referring to were not attached or pasted into this prompt. As an AI text model, I cannot see or access external files unless their contents are provided in the chat. 
 
-Because I cannot see the documents, I cannot run the consistency check yet. 
+Please paste the text of the packets (or upload the files if your platform allows), and I will immediately perform the review. 
 
-**Please reply and paste the text of the packets or upload the files.** Once you provide them, I will review them strictly against your instructions and generate the requested numbered list of findings. 
+Based on your instructions, my context window is fully primed to look for the following once you provide the text:
 
-When you provide the text, I will specifically be checking for:
-1. **Rule Violations:** Any mention of owner names, specific predictions of savings, declarations of what the home is "worth," or missing legal/affiliation disclaimers. 
-2. **Factual Errors:** Ohio deadlines/forms (Mar 31 / DTE 1), Massachusetts deadlines/forms (Feb 1 / Form 128), and Minnesota procedures.
-3. **Internal/Cross-Packet Contradictions:** Discrepancies in dates (Tax Year 2026 vs. Fiscal Year 2027), exhibit numbers, checklist items, or boilerplate language that inexplicably changes between the packets. 
-4. **Tone:** Any overly complex "government handbook" language that can be cut for mobile reading.
+**1. Fixed Rule Checks (Will flag if violated):**
+*   **Rule 1:** Any wording that accidentally chooses the home's value for the buyer or implies you are filing/arguing for them.
+*   **Rule 2:** Use of the word "worth" or any predictions of success/tax savings.
+*   **Rule 3:** The exact presence of the disclaimer (not an appraisal, not legal advice, not government-affiliated).
+*   **Rule 4:** Any placeholder or accidental inclusion of an owner's actual name.
+*   **Rule 5:** overly complex jargon or lengthy explanations that need cutting.
 
-I am ready as soon as you provide the packets!
+**2. Consistency and Factual Checks (Will quote exact text and suggest plain-language fixes):**
+*   **Dates & Terminology:** Ensuring Ohio packets correctly reference filing in **2027** for Tax Year **2026**; Massachusetts packets reference Fiscal Year **2027** and the **Feb 1** deadline; and Minnesota packets correctly reference the payable year and April 30 district court deadline. 
+*   **Evidence Weighting:** Ensuring Ohio packets correctly prioritize own recent sales/appraisals over unadjusted sales lists or neighbor's assessments, while Massachusetts packets accurately reflect that comparable assessments *are* admissible.
+*   **Internal Logic:** Checking that the exhibits, worksheets, checklists, and letters within a specific file (e.g., "own-salesnotlower" vs. "assess-only") match the scenario perfectly and don't contradict each other in numbering or numbers.
+
+**Please provide the text of the packets, and I will generate the numbered list of findings exactly as requested!**
