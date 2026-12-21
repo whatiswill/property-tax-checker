@@ -714,6 +714,16 @@ a.bar:hover{color:#fff}
  .bars.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px}
 }
 @media print{.numbers{display:none!important}}
+/* Result extras: rank meter and the multi-year line */
+.meter{margin-top:14px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.m-head{margin:0 0 12px;font-size:14px;color:var(--mute)}.m-head b{font:600 15px/1.2 var(--mono,inherit);color:var(--ink);letter-spacing:-.01em}
+.m-track{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#16a34a 0%,#a3c94a 38%,#f0b429 62%,#b91c1c 100%)}
+.m-track i{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 2px 8px rgba(20,24,32,.28);transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.m-ends{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.bigfig .span{display:block;font-style:normal;font-size:13px;line-height:1.45;color:var(--mute);margin-top:10px;padding-top:10px;border-top:1px dashed rgba(20,24,32,.16)}
+.bigfig .span b{display:inline!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;line-height:inherit!important;color:var(--ink)!important;letter-spacing:0!important}
+@media(prefers-reduced-motion:reduce){.m-track i{transition:none}}
+@media print{.meter{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -802,6 +812,7 @@ a.bar:hover{color:#fff}
           <div class="map" id="map" role="img" aria-label="Map of your home and the similar homes nearby, colored by value per square foot" hidden></div>
         </div>
         <p class="legend" id="legend"></p>
+        <div class="meter" id="meter" hidden><p class="m-head"><b id="mNum"></b> <span id="mTxt"></span></p><div class="m-track" aria-hidden="true"><i id="mDot"></i></div><div class="m-ends" aria-hidden="true"><span>Lowest</span><span>Middle</span><span>Highest</span></div></div>
         <div class="mapbox" id="mapbox" hidden>
           <p class="mapnote" id="mapnote"></p>
           <ul class="mapkey"><li id="mapYou"><i></i>Your home</li><li><i style="background:#8a9bb4"></i>Lower value per sq ft</li><li><i style="background:#0e7490"></i>Higher value per sq ft</li></ul>
@@ -946,6 +957,14 @@ const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,
 const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))||{}).state||'MN';
 /* The assessment year of a county's values (index.json value_year), shown under every county value. */
 const countyOf=countySlug=>(index&&index.counties.find(c=>c.slug===countySlug))||{};
+/* Ohio: the year of each county's next county-wide change (reappraisal or three-year update) after tax year 2026.
+   Source: Ohio Department of Taxation, "Year of Sexennial Reappraisal and Triennial Update 2026 - 2031", revised 02/04/2026
+   (after the January 15, 2026 realignment). Update when the state revises the schedule. */
+const OH_NEXT={};Object.entries({"2027": "allen coshocton guernsey sandusky vinton belmont brown crawford cuyahoga erie fayette highland huron jefferson lake lorain morgan muskingum ottawa portage stark warren williams", "2028": "adams columbiana hancock hocking holmes lawrence lucas meigs monroe paulding scioto tuscarawas washington carroll champaign clark fairfield logan marion medina miami ross union wyandot", "2029": "ashland ashtabula athens butler clermont fulton greene knox madison montgomery noble summit wayne auglaize darke defiance gallia hardin harrison henry licking perry pickaway preble putnam richland seneca shelby trumbull van-wert wood", "2030": "clinton delaware franklin geauga hamilton jackson mahoning mercer morrow pike"}).forEach(([y,l])=>l.split(' ').forEach(n=>OH_NEXT[n+'-oh']=+y));
+/* What the yearly tax difference adds up to until then. Only where the value shown is the tax year 2026 one and at least two years are left. */
+function spanLine(cs,yearly){const c=countyOf(cs),nx=OH_NEXT[cs],n=nx-2026;
+  if(!nx||n<2||yearly<1||FAC.standsFor(c)!==2026)return '';
+  return `<i class="span"><b>About ${money(Math.round(yearly*n/10)*10)} over ${n} tax years</b> (2026 to ${nx-1}). ${esc(c.name||'The county')}${/county/i.test(c.name||'')||!c.name?'':' County'} next revalues every home in ${nx}; values usually stand until then.</i>`}
 /* Massachusetts values are set town by town, by fiscal year: fiscal 2027 is the value as of January 1, 2026. index.json
    gives each town's assessment year (vy). */
 const townYear=path=>{const [cs,file]=String(path||'').split('/'),t=(countyOf(cs).cities||[]).find(x=>x.file===file);return t&&t.vy||0};
@@ -1594,7 +1613,7 @@ function ohTop(you,r,oh){
   const head={own:'Its last recorded sale was below the auditor\'s value',sales:'Recent nearby sales point below the auditor\'s value',close:'Close to what recent nearby sales suggest',
     higher:'Recent nearby sales don\'t point to a lower value',few:'Not enough recent sales nearby to judge'}[oh.kind];
   const g=oh.kind==='own'?oh.own:oh.gap,g100=g===null?0:Math.round(g/100)*100,yearly=Math.max(g||0,0)*r.rate;
-  const fig=oh.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${oh.kind==='own'?'the last recorded sale price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>`;
+  const fig=oh.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${oh.kind==='own'?'the last recorded sale price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>${spanLine(r.county,yearly)}`:''}</div>`;
   const second=oh.kind==='own'?`<div><b>${money(you.price)}</b><span>Last recorded sale, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:oh.kind==='few'?(r.located?`<div><b>${oh.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
   return `<div class="badge ${oh.kind==='few'?'few':oh.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
    <div class="nums"><div><b>${money(you.emv)}</b><span>Market value (auditor)${yearTag(r.county)}</span></div>${second}</div>`;
@@ -1691,10 +1710,13 @@ function render(you,r,m){
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
    ${cts?ctTop(you,r,cts,rv):oh?ohTop(you,r,oh):r.unlike?unlikeTop(you,r,vw,m):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
    <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`${bldg(r)?'The house itself (not the land) is valued':'Valued'} higher per sq ft than ${r.pct===1?(bldg(r)?'every similar home':'all similar homes'):Math.round(r.pct*100)+'% of similar homes'} ${r.located?'nearby':'in its area'}`}</p>
-   <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.'+capNote(r.county):'Little or no tax difference'}</em>`:''}</div>
+   <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.'+capNote(r.county):'Little or no tax difference'}</em>${spanLine(r.county,yearly)}`:''}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>${vw==='assessed'?'Assessed value':'Market value'}${yearTag(r.county,m.path)}</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
   if(!oh)countUp($('verdict').querySelector('.bigfig b'),Math.abs(gap100));
   const higher=Math.round(r.pct*100);
+  {const n=r.ps?r.ps.length:0,k=Math.round(r.pct*n),show=n>=5&&!r.unlike;$('meter').hidden=!show;
+   if(show){$('mNum').textContent=k===n?`Higher than all ${n}`:k===0?`Lower than all ${n}`:`Higher than ${k} of ${n}`;$('mTxt').textContent=`similar homes, by ${bldg(r)?'building ':''}value per sq ft`;
+    const dot=$('mDot');dot.style.left='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{dot.style.left=Math.min(97,Math.max(3,r.pct*100))+'%'}))}}
   $('legend').textContent=innerWidth<720||!r.located?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${bldg(r)?'building':vw} value per sq ft${bldg(r)?' (land left out)':''}.`:`Each house is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), placed by ${bldg(r)?'building':vw} value per ${ma?'':'finished '}square foot${bldg(r)?' (land value left out)':''}.`;
   if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,r0,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
   $('why').textContent=r.verdict==='fine'?(higher<1?"Valued lower per sq ft than all similar homes nearby, so they don't point to a lower value.":`Higher than ${higher}% of similar homes nearby, so they don't point to a lower value.`)
