@@ -176,7 +176,11 @@ const SELLING=false,PRICE='$39',BUY_URL='https://buy.stripe.com/9B614m4e78We6d12
    offered only when the owner's own recent purchase was at least OH_MIN_GAP dollars below the auditor's value, or
    nearby similar homes (map-located) include at least OH_MIN_SALES recent sales AND their median sale rate puts
    this home at least OH_MIN_GAP dollars below the auditor's value. */
-const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh','lucas-oh','butler-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
+const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh','lucas-oh','butler-oh','montgomery-oh','champaign-oh','morrow-oh','hocking-oh','lake-oh','fairfield-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
+/* Boards that say comparable sales without a formal appraisal generally do not show value: there the packet is offered
+   only on the owner's own recent purchase, never on nearby sales (Will, December 20, 2026). Since that purchase is the
+   whole case there, a price far from the home's value (oddSale: likely not an open-market sale) does not count. */
+const OWN_ONLY=['lake-oh','fairfield-oh'];
 /* A rate on the comparison's own basis (building or total) turned into a figure for this home. */
 const atRate=(you,r,x)=>r.at?r.at(x):x*you.sqft,salePerOf=r=>r.salePer||(h=>h.price/h.sqft);
 const salesGap=(you,r)=>r&&r.saleMid>0?you.emv-atRate(you,r,r.saleMid):0;
@@ -212,7 +216,14 @@ const MA_OPEN=['norfolk-ma/quincy','essex-ma/haverhill','plymouth-ma/hingham','b
   'bristol-ma/seekonk','hampshire-ma/ware','franklin-ma/greenfield','middlesex-ma/townsend','worcester-ma/lunenburg',
   'essex-ma/saugus','essex-ma/swampscott','essex-ma/marblehead','middlesex-ma/boxborough','norfolk-ma/randolph',
   'norfolk-ma/franklin','bristol-ma/north-attleborough','worcester-ma/westminster','berkshire-ma/great-barrington',
-  'norfolk-ma/brookline','worcester-ma/shrewsbury','essex-ma/beverly','bristol-ma/somerset'];
+  'norfolk-ma/brookline','worcester-ma/shrewsbury','essex-ma/beverly','bristol-ma/somerset',
+  /* Added December 20, 2026: each town's own site says bills come four times a year (third quarter due February 1). */
+  'nantucket-ma/nantucket','plymouth-ma/wareham','middlesex-ma/wakefield','bristol-ma/rehoboth','plymouth-ma/lakeville',
+  'bristol-ma/acushnet','worcester-ma/charlton','dukes-ma/edgartown','worcester-ma/clinton','middlesex-ma/pepperell',
+  'barnstable-ma/orleans','worcester-ma/harvard','worcester-ma/southborough','plymouth-ma/mattapoisett','worcester-ma/douglas',
+  'norfolk-ma/cohasset','middlesex-ma/ayer','plymouth-ma/west-bridgewater','franklin-ma/orange','essex-ma/manchester-by-the-sea',
+  'worcester-ma/boylston','norfolk-ma/dover','worcester-ma/hopedale','essex-ma/essex','middlesex-ma/ashby',
+  'dukes-ma/west-tisbury'];
 const MA_CLOSED={'middlesex-ma/cambridge':'November 18, 2026'};
 const maTown=path=>String(path||'').replace(/\.json$/,'');
 const maOpen=path=>MA_OPEN.includes(maTown(path)),maClosed=path=>MA_CLOSED[maTown(path)]||'';
@@ -230,16 +241,17 @@ const OH_LAST_DAY='2027-03-31',MA_LAST_DAY_ALL='2027-02-01',MA_LAST_DAY={};
 /* Checked December 15, 2026 on each town's own site: Great Barrington (tax page lists fiscal 2027 Q3 due Feb 1, 2027),
    Hingham ("Abatement Application Period: January 1st - February 1st, 2027"), Boxborough ("4:00 pm on February 1,
    2027"), Lynn (assessors' calendar: "Feb. 1, 2027 ... Abatement filing deadline"), Mashpee ("3rd Quarter due:
-   February 1, 2027"). The other on-sale towns had not posted a fiscal 2027 date yet. */
+   February 1, 2027"). Checked December 20: West Bridgewater (collector's dates: "3rd Quarter: February 1, 2027"). The other on-sale towns had not posted a fiscal 2027 date yet. */
 const MA_DUE_VERIFIED={'berkshire-ma/great-barrington':'February 1, 2027','plymouth-ma/hingham':'February 1, 2027',
-  'middlesex-ma/boxborough':'February 1, 2027','essex-ma/lynn':'February 1, 2027','barnstable-ma/mashpee':'February 1, 2027'};
+  'middlesex-ma/boxborough':'February 1, 2027','essex-ma/lynn':'February 1, 2027','barnstable-ma/mashpee':'February 1, 2027',
+  'plymouth-ma/west-bridgewater':'February 1, 2027'};
 const maDue=path=>MA_DUE_VERIFIED[String(path||'').replace(/\.json$/,'')]||'';
 const eastDay=now=>{try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`}catch{return now.toISOString().slice(0,10)}};
 const before=(last,now)=>eastDay(now||new Date())<=last;
 const maLastDay=path=>MA_LAST_DAY[maTown(path)]||MA_LAST_DAY_ALL;
 const sellsMA=(r,you,valueYear,path,now)=>MA_SELLING&&maOpen(path)&&before(maLastDay(path),now)&&valueYear===MA_FY-1&&!paidAbove(you)&&(r.verdict==='over'||ownSaleGap(you)>=MA_MIN_GAP||r.located&&cleanSalesGap(you,r)>=MA_MIN_GAP);
 const sells=(countySlug,state,r,you,valueYear,path,now)=>!!r&&state!=='CT'&&!['IL','TX','FL','NC','VA','WA','CO','PA','AZ','UT','OR','NV','WI','MI','MD','NE','NY','DC','TN','MO','OK','SC','GA','IA'].includes(state)&&(state==='MA'?sellsMA(r,you,valueYear,path,now):state==='OH'
-  ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&!paidAbove(you)&&(ownSaleGap(you)>=OH_MIN_GAP||r.located&&cleanSalesGap(you,r)>=OH_MIN_GAP)
+  ?SELL_IN.includes(countySlug)&&before(OH_LAST_DAY,now)&&valueYear===OH_TAX_YEAR&&!paidAbove(you)&&(OWN_ONLY.includes(countySlug)?ownSaleGap(you)>=OH_MIN_GAP&&!oddSale(you):ownSaleGap(you)>=OH_MIN_GAP||r.located&&cleanSalesGap(you,r)>=OH_MIN_GAP)
   :SELLING&&r.verdict!=='fine'&&!r.unlike);
 /* Whether the packet is on sale at all in this home's county or town today (the home's own numbers aside): decides
    whether the page's packet band shows the packet and price or only a deadline reminder. */
@@ -283,6 +295,6 @@ function utmQuery(){
   return Object.entries(saved).map(([k,v])=>'&'+k+'='+v).join('');
 }
 if(typeof location!=='undefined')utmQuery();
-return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,sellsHere,salesGap,ownSaleGap,oddSale,cleanSalesGap,paidAbove,ADS,track,loadTag,utmQuery,maDue};
+return {money,esc,median,FIELDS,toHome,norm,demoCity,miles,compare,compareNear,SELLING,PRICE,BUY_URL,SELL_IN,OWN_ONLY,OH_TAX_YEAR,MA_SELLING,MA_FY,MA_OPEN,maOpen,maClosed,standsFor,sells,sellsHere,salesGap,ownSaleGap,oddSale,cleanSalesGap,paidAbove,ADS,track,loadTag,utmQuery,maDue};
 })();
 if(typeof module!=='undefined')module.exports=FAC;
