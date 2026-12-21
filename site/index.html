@@ -594,6 +594,85 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 .proof{margin:10px 0 0;font-size:15px;line-height:1.45;color:#d4d6da;max-width:34em}.proof b{color:#ff8a80;font-family:var(--mono)}
 .note strong.mbg{display:inline;color:#fff;font-weight:700}
 .p-price span{font-size:15px}.p-price span a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Rounded, polished look (Will, Dec 21): soft cards, round corners, glow and depth instead of the paper receipt.
+   Same colors, logo and type. Everything here only restyles; no layout or wording changes. */
+:root{--paper:#f3f5f8;--line:#e5e8ee;--soft:0 1px 2px rgb(20 24 31/.05),0 14px 34px -14px rgb(20 24 31/.18);--ring:0 0 0 1px rgb(20 24 31/.05)}
+body{background:var(--paper)}
+input,select,button{border-radius:14px}
+/* Dark top: one surface with a teal glow, the bar floating over it */
+.nav{position:relative;z-index:2;background:none}
+.hero{margin-top:-60px;padding-top:74px!important;background:radial-gradient(70% 100% at 88% 0%,rgb(14 116 144/.42),transparent 100%),radial-gradient(50% 90% at 0% 0%,rgb(239 75 63/.10),transparent 100%),#1f2125}
+.askwrap{background:#1f2125;border-bottom:0;border-radius:0 0 28px 28px;box-shadow:0 24px 40px -28px rgb(20 24 31/.55)}
+.nav nav a{padding:7px 12px;border-radius:999px;transition:background .15s}.nav nav a:hover{background:rgb(255 255 255/.08)}
+.nav nav{gap:6px}
+.hero .eyebrow{display:inline-flex;background:rgb(127 211 230/.1);border:1px solid rgb(127 211 230/.22);border-radius:999px;padding:6px 12px;letter-spacing:.1em}
+form.ask{border-radius:18px;box-shadow:0 0 0 1px rgb(255 255 255/.08),0 22px 44px -18px rgb(14 116 144/.75)}
+form.ask input{border-radius:18px 18px 0 0}
+form.ask #go{border-radius:0 0 18px 18px;background:linear-gradient(135deg,#17a6c9 0,#0e7490 55%,#0b5d74 100%);transition:filter .15s,transform .1s}
+form.ask #go:hover{filter:brightness(1.08)}form.ask #go:active{transform:translateY(1px)}
+.sug{border-radius:16px;padding:8px}.sug li{border-radius:12px}
+.chips{gap:8px}
+.chips span{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1);border-radius:999px;padding:5px 12px 5px 9px;font-size:13px}
+.proof{background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.09);border-radius:14px;padding:10px 14px}
+.other{border-radius:18px}
+/* Example card */
+.hero .sample{border-radius:22px!important;transform:none!important;box-shadow:0 0 0 1px rgb(255 255 255/.06),0 30px 60px -24px rgb(0 0 0/.6)}
+.sample .kicker,.s-row{border-style:solid!important;border-width:1px 0 0!important;border-color:var(--line)!important}
+.sample .kicker{border-width:0 0 1px!important}
+/* Result card */
+#result .card{border-radius:24px;overflow:hidden;box-shadow:var(--ring),var(--soft);margin-block:0}
+#result .card::before,#result .card::after{display:none}
+@media(prefers-reduced-motion:no-preference){#result .card{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}}
+.verdict{border-bottom:1px solid var(--line)!important}
+.kicker{border-bottom:0;padding-bottom:0;margin-bottom:10px;color:var(--teal)}
+.badge{border:0;border-radius:999px;transform:none;padding:6px 12px 6px 10px;margin:12px 0 2px;letter-spacing:.03em}
+.badge .dot{display:block;width:8px;height:8px;flex:none}.s-row .badge{transform:none!important}
+.badge.over{background:var(--over-soft)!important}.badge.some{background:var(--some-soft)!important}.badge.fine{background:var(--ok-soft)!important}.badge.few{background:#eef1f5!important}
+.nums>div{border-bottom:1px solid var(--line)}
+.bigfig{border:0!important;border-radius:18px;padding:14px 16px!important;margin-top:14px;background:var(--ok-soft)!important}
+.bigfig.hi{background:var(--over-soft)!important}.v-some .bigfig.hi{background:var(--some-soft)!important}
+.why,.teaser{border-top:1px solid var(--line)}.sizenote{border-top:1px solid var(--line)}
+.actions .ghost,.more{border-radius:999px;border-color:var(--line);box-shadow:0 1px 2px rgb(20 24 31/.05)}
+.actions{padding-top:4px!important}
+.buy,.top>.buy{margin:12px;border-radius:20px;background:linear-gradient(135deg,#1288a8 0,#0e7490 45%,#0b5d74 100%);box-shadow:0 18px 34px -20px rgb(14 116 144/.9)}
+.buy .btn{border-radius:14px}
+.stickybuy{border-radius:18px!important}.stickybuy b{border-radius:12px!important}
+.scroll{border:0;border-radius:20px;box-shadow:var(--ring),var(--soft);background:#fff}
+th{background:#f7f9fb}
+.ctask input,.ctask button{border-radius:14px!important}
+/* Packet and reminder: a floating teal card */
+.packet-band{background:none;padding:26px 0 6px}
+.packet{background:linear-gradient(135deg,#1288a8 0,#0e7490 45%,#0b5d74 100%);border-radius:26px;padding:24px 20px;box-shadow:0 26px 50px -28px rgb(14 116 144/.95)}
+.p-tag{display:inline-block;background:rgb(255 255 255/.12);border-radius:999px;padding:6px 12px;letter-spacing:.1em}
+.p-buy{background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.14);border-radius:20px;backdrop-filter:blur(6px)}
+.p-buy button{border-radius:14px}
+/* Steps and questions: soft white cards */
+#next,#faq,.tint{background:none}
+ol.steps{background:#fff;border-radius:22px;padding:4px 18px;box-shadow:var(--ring),var(--soft)}
+ol.steps li{border-top:1px solid var(--line);padding:14px 0 14px 50px}ol.steps li:first-child{border-top:0}
+ol.steps li::before{top:12px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--teal-soft);font-size:13px;letter-spacing:0}
+.faq{gap:8px;border-bottom:0}
+.faq details{background:#fff;border:0;border-radius:16px;box-shadow:var(--ring),0 1px 2px rgb(20 24 31/.04);transition:box-shadow .2s}
+.faq details[open]{box-shadow:var(--ring),var(--soft)}
+.faq summary{padding:13px 46px 13px 18px;border-radius:16px}
+.faq summary::after{right:16px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--teal-soft);font-size:18px}
+.faq details p{padding:0 18px 16px}.faq details ul{padding:0 18px 14px 38px}
+.faq .faq-more{box-shadow:none!important;display:grid;gap:8px}
+.faq .faq-more>details{border-top:0}
+.faq .faq-more>summary{justify-self:center;padding:10px 22px!important;min-height:0;background:#fff;border-radius:999px;box-shadow:var(--ring),0 1px 2px rgb(20 24 31/.05)}
+footer{border-radius:28px 28px 0 0;margin-top:28px}
+@media(min-width:720px){
+ .hero{margin-top:-64px;padding-top:92px!important}
+ form.ask input{border-radius:18px 0 0 18px}form.ask #go{border-radius:0 18px 18px 0}
+ .askwrap{border-radius:0 0 36px 36px;padding-bottom:6px}
+ .packet{padding:34px 36px}
+ .packet-band{padding:36px 0 8px}
+ ol.steps{padding:6px 26px}ol.steps li{padding:16px 0 16px 56px}ol.steps li::before{top:14px}
+ .buy,.top>.buy{margin:16px}
+}
+@media(min-width:960px){.verdict{border-right:1px solid var(--line)!important;border-bottom:0!important}}
+@media print{.hero,.nav{margin:0}#result .card,.scroll{box-shadow:none;border-radius:0}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
