@@ -594,6 +594,175 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 .proof{margin:10px 0 0;font-size:15px;line-height:1.45;color:#d4d6da;max-width:34em}.proof b{color:#ff8a80;font-family:var(--mono)}
 .note strong.mbg{display:inline;color:#fff;font-weight:700}
 .p-price span{font-size:15px}.p-price span a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Rounded, polished look (Will, Dec 21): soft cards, round corners, glow and depth instead of the paper receipt.
+   Same colors, logo and type. Everything here only restyles; no layout or wording changes. */
+:root{--paper:#f3f5f8;--line:#e5e8ee;--soft:0 1px 2px rgb(20 24 31/.05),0 14px 34px -14px rgb(20 24 31/.18);--ring:0 0 0 1px rgb(20 24 31/.05)}
+body{background:var(--paper)}
+input,select,button{border-radius:14px}
+/* Dark top: one surface with a teal glow, the bar floating over it */
+.nav{position:relative;z-index:2;background:none}
+.hero{margin-top:-60px;padding-top:74px!important;background:radial-gradient(70% 100% at 88% 0%,rgb(14 116 144/.42),transparent 100%),radial-gradient(50% 90% at 0% 0%,rgb(239 75 63/.10),transparent 100%),#1f2125}
+.askwrap{background:#1f2125;border-bottom:0;border-radius:0 0 28px 28px;box-shadow:0 24px 40px -28px rgb(20 24 31/.55)}
+.nav nav a{padding:7px 12px;border-radius:999px;transition:background .15s}.nav nav a:hover{background:rgb(255 255 255/.08)}
+.nav nav{gap:6px}
+.hero .eyebrow{display:inline-flex;background:rgb(127 211 230/.1);border:1px solid rgb(127 211 230/.22);border-radius:999px;padding:6px 12px;letter-spacing:.1em}
+form.ask{border-radius:18px;box-shadow:0 0 0 1px rgb(255 255 255/.08),0 22px 44px -18px rgb(14 116 144/.75)}
+form.ask input{border-radius:18px 18px 0 0}
+form.ask #go{border-radius:0 0 18px 18px;background:linear-gradient(135deg,#17a6c9 0,#0e7490 55%,#0b5d74 100%);transition:filter .15s,transform .1s}
+form.ask #go:hover{filter:brightness(1.08)}form.ask #go:active{transform:translateY(1px)}
+.sug{border-radius:16px;padding:8px}.sug li{border-radius:12px}
+.chips{gap:8px}
+.chips span{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1);border-radius:999px;padding:5px 12px 5px 9px;font-size:13px}
+.proof{background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.09);border-radius:14px;padding:10px 14px}
+.other{border-radius:18px}
+/* Example card */
+.hero .sample{border-radius:22px!important;transform:none!important;box-shadow:0 0 0 1px rgb(255 255 255/.06),0 30px 60px -24px rgb(0 0 0/.6)}
+.sample .kicker,.s-row{border-style:solid!important;border-width:1px 0 0!important;border-color:var(--line)!important}
+.sample .kicker{border-width:0 0 1px!important}
+/* Result card */
+#result .card{border-radius:24px;overflow:hidden;box-shadow:var(--ring),var(--soft);margin-block:0}
+#result .card::before,#result .card::after{display:none}
+@media(prefers-reduced-motion:no-preference){#result .card{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}}
+.verdict{border-bottom:1px solid var(--line)!important}
+.kicker{border-bottom:0;padding-bottom:0;margin-bottom:10px;color:var(--teal)}
+.badge{border:0;border-radius:999px;transform:none;padding:6px 12px 6px 10px;margin:12px 0 2px;letter-spacing:.03em}
+.badge .dot{display:block;width:8px;height:8px;flex:none}.s-row .badge{transform:none!important}
+.badge.over{background:var(--over-soft)!important}.badge.some{background:var(--some-soft)!important}.badge.fine{background:var(--ok-soft)!important}.badge.few{background:#eef1f5!important}
+.nums>div{border-bottom:1px solid var(--line)}
+.bigfig{border:0!important;border-radius:18px;padding:14px 16px!important;margin-top:14px;background:var(--ok-soft)!important}
+.bigfig.hi{background:var(--over-soft)!important}.v-some .bigfig.hi{background:var(--some-soft)!important}
+.why,.teaser{border-top:1px solid var(--line)}.sizenote{border-top:1px solid var(--line)}
+.actions .ghost,.more{border-radius:999px;border-color:var(--line);box-shadow:0 1px 2px rgb(20 24 31/.05)}
+.actions{padding-top:4px!important}
+.buy,.top>.buy{margin:12px;border-radius:20px;background:linear-gradient(135deg,#1288a8 0,#0e7490 45%,#0b5d74 100%);box-shadow:0 18px 34px -20px rgb(14 116 144/.9)}
+.buy .btn{border-radius:14px}
+.stickybuy{border-radius:18px!important}.stickybuy b{border-radius:12px!important}
+.scroll{border:0;border-radius:20px;box-shadow:var(--ring),var(--soft);background:#fff}
+th{background:#f7f9fb}
+.ctask input,.ctask button{border-radius:14px!important}
+/* Packet and reminder: a floating teal card */
+.packet-band{background:none;padding:26px 0 6px}
+.packet{background:linear-gradient(135deg,#1288a8 0,#0e7490 45%,#0b5d74 100%);border-radius:26px;padding:24px 20px;box-shadow:0 26px 50px -28px rgb(14 116 144/.95)}
+.p-tag{display:inline-block;background:rgb(255 255 255/.12);border-radius:999px;padding:6px 12px;letter-spacing:.1em}
+.p-buy{background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.14);border-radius:20px;backdrop-filter:blur(6px)}
+.p-buy button{border-radius:14px}
+/* Steps and questions: soft white cards */
+#next,#faq,.tint{background:none}
+ol.steps{background:#fff;border-radius:22px;padding:4px 18px;box-shadow:var(--ring),var(--soft)}
+ol.steps li{border-top:1px solid var(--line);padding:14px 0 14px 50px}ol.steps li:first-child{border-top:0}
+ol.steps li::before{top:12px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--teal-soft);font-size:13px;letter-spacing:0}
+.faq{gap:8px;border-bottom:0}
+.faq details{background:#fff;border:0;border-radius:16px;box-shadow:var(--ring),0 1px 2px rgb(20 24 31/.04);transition:box-shadow .2s}
+.faq details[open]{box-shadow:var(--ring),var(--soft)}
+.faq summary{padding:13px 46px 13px 18px;border-radius:16px}
+.faq summary::after{right:16px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--teal-soft);font-size:18px}
+.faq details p{padding:0 18px 16px}.faq details ul{padding:0 18px 14px 38px}
+.faq .faq-more{box-shadow:none!important;display:grid;gap:8px}
+.faq .faq-more>details{border-top:0}
+.faq .faq-more>summary{justify-self:center;padding:10px 22px!important;min-height:0;background:#fff;border-radius:999px;box-shadow:var(--ring),0 1px 2px rgb(20 24 31/.05)}
+footer{border-radius:28px 28px 0 0;margin-top:28px}
+@media(min-width:720px){
+ .hero{margin-top:-64px;padding-top:92px!important}
+ form.ask input{border-radius:18px 0 0 18px}form.ask #go{border-radius:0 18px 18px 0}
+ .askwrap{border-radius:0 0 36px 36px;padding-bottom:6px}
+ .packet{padding:34px 36px}
+ .packet-band{padding:36px 0 8px}
+ ol.steps{padding:6px 26px}ol.steps li{padding:16px 0 16px 56px}ol.steps li::before{top:14px}
+ .buy,.top>.buy{margin:16px}
+}
+@media(min-width:960px){.verdict{border-right:1px solid var(--line)!important;border-bottom:0!important}}
+@media print{.hero,.nav{margin:0}#result .card,.scroll{box-shadow:none;border-radius:0}}
+
+/* The numbers behind the check: a dark dashboard of real figures from the site's own data (Will, Dec 21) */
+.numbers{padding:26px 0 0}
+.dash{background:radial-gradient(60% 80% at 100% 0%,rgb(14 116 144/.38),transparent 100%),#1f2125;color:#c9ccd1;border-radius:26px;padding:22px 18px;box-shadow:0 26px 50px -28px rgb(20 24 31/.8)}
+.dash h2{color:#fff;font-size:24px;font-weight:800;line-height:1.1}
+.dash-tag{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#4ade80;margin-bottom:10px}
+.dash-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgb(74 222 128/.25)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.tile,.panel{background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.09);border-radius:18px}
+.tile{padding:14px}
+.tile b{display:block;font:600 26px/1.1 var(--mono);letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.tile span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:#a9acb2}
+.dash-grid{display:grid;gap:10px;margin-top:10px}
+.panel{padding:16px}.panel.wide{margin-top:10px}
+.panel h3{color:#fff;font:700 16px/1.25 var(--disp);letter-spacing:-.01em}
+.panel-big{margin:10px 0 12px;font-size:14px;line-height:1.4;color:#d4d6da}.panel-big b{font:600 30px/1 var(--mono);letter-spacing:-.04em;color:#ff8a80;margin-right:6px}
+.panel-note{margin:12px 0 0;font-size:12px;line-height:1.45;color:#8b8f96}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:13px;color:#d4d6da;text-decoration:none}
+a.bar:hover{color:#fff}
+.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar i{display:block;height:10px;border-radius:999px;background:rgb(255 255 255/.08);overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);border-radius:999px;background:linear-gradient(90deg,#0e7490,#22c1e4)}
+.bar em{font:600 13px/1 var(--mono);font-style:normal;color:#fff;text-align:right}
+.bars h4{margin:6px 0 0;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7fd3e6}
+@media(prefers-reduced-motion:no-preference){.bar i::before{animation:barin .9s cubic-bezier(.2,.8,.2,1) both}@keyframes barin{from{width:0}}}
+.cal{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.cal li{display:grid;grid-template-columns:3.9em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px;line-height:1.35;color:#d4d6da}
+.cal time{font:600 12px/1.2 var(--mono);color:#7fd3e6;text-transform:uppercase;letter-spacing:.06em}
+.cal em{font:600 11px/1 var(--mono);font-style:normal;color:#fff;background:rgb(255 255 255/.08);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.cal li.soon em{background:rgb(239 75 63/.22);color:#ffb4ad}
+@media(min-width:720px){
+ .numbers{padding:36px 0 0}
+ .dash{padding:34px 36px}.dash h2{font-size:30px}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+ .tile{padding:18px}.tile b{font-size:32px}
+ .dash-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+ .panel{padding:20px}.panel.wide{margin-top:12px}
+ .bars.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px}
+}
+@media print{.numbers{display:none!important}}
+/* Wide screens: one page width for every block, a soft backdrop in the margins, no empty card space */
+body{background:radial-gradient(900px 520px at 8% 34%,rgb(14 116 144/.07),transparent 70%),radial-gradient(900px 560px at 94% 62%,rgb(239 75 63/.05),transparent 70%),radial-gradient(circle at 1px 1px,rgb(20 24 31/.055) 1px,transparent 1.5px) 0 0/26px 26px,var(--paper)}
+.dash-grid>.panel{display:flex;flex-direction:column}.dash-grid>.panel .cal{flex:1;align-content:space-between}
+@media(min-width:1000px){
+ #next>.wrap.narrow,#faq>.wrap.narrow{max-width:1080px}
+ ol.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:none;box-shadow:none;padding:0}
+ ol.steps li,ol.steps li:first-child{background:#fff;border:0;border-radius:20px;box-shadow:var(--ring),var(--soft);padding:20px 22px 20px 72px}
+ ol.steps li::before{left:22px;top:20px}
+ .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:start}
+ .faq>.faq-more{grid-column:1/-1}
+}
+@media(min-width:1400px){
+ .wrap:not(.askwrap),#next>.wrap.narrow,#faq>.wrap.narrow{max-width:1280px}.askwrap{padding:0 max(32px,calc((100% - 1216px)/2))}.askwrap>*{max-width:1216px}
+ .dash{padding:40px 44px}.panel{padding:24px}
+}
+/* From Will's phone video (Dec 21): no white flash when the page bounces at the top, less dead space over the row of houses,
+   and the numbers no longer sit as a second dark slab right under the dark top: dark stat tiles, white cards below. */
+html{background:#1f2125}body{min-height:100vh}
+@media(max-width:719px){.skyline{max-width:400px;margin-top:4px!important}}
+.dash{background:none;box-shadow:none;padding:0;border-radius:0;color:var(--mute)}
+.dash h2{color:var(--ink)}.dash-tag{color:#15803d}.dash-tag::before{background:#22c55e;box-shadow:0 0 0 3px rgb(34 197 94/.2)}
+.tile{background:radial-gradient(120% 140% at 100% 0%,rgb(14 116 144/.55),transparent 70%),#1f2125;border:0;box-shadow:0 14px 28px -18px rgb(20 24 31/.7)}
+.panel{background:#fff;border:0;box-shadow:var(--ring),var(--soft)}
+.panel h3{color:var(--ink)}.panel-big{color:var(--ink)}.panel-big b{color:#dc4a3f}.panel-note{color:var(--mute)}
+.bar{color:var(--ink)}a.bar:hover{color:var(--teal)}.bar i{background:#e9edf2}.bar em{color:var(--ink)}.bars h4{color:var(--teal)}
+.cal li{color:var(--ink)}.cal li b,.cal b{color:var(--ink)!important}.cal time{color:var(--teal)}.cal em{color:var(--ink);background:#eef1f5}.cal li.soon em{background:var(--over-soft);color:var(--over)}
+@media(min-width:720px){.dash{padding:0}}@media(min-width:1400px){.dash{padding:0}}
+/* Unfolded phones and small tablets (560 to 719px wide): use the width instead of stretching the phone layout */
+@media(min-width:560px) and (max-width:719px){
+ form.ask{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:0!important;align-items:stretch}
+ form.ask input{border-radius:16px 0 0 16px!important}form.ask #go{border-radius:0 16px 16px 0!important;width:auto!important;padding:0 26px!important;margin:0!important}
+ .hero h1{font-size:38px!important}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile b{font-size:24px}
+ .bars.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+ ol.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:none;box-shadow:none;padding:0}
+ ol.steps li,ol.steps li:first-child{background:#fff;border:0;border-radius:20px;box-shadow:var(--ring),var(--soft);padding:18px 18px 18px 64px}
+ ol.steps li::before{left:18px;top:18px}
+ .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:start}.faq>.faq-more{grid-column:1/-1}
+}
+/* Result extras: rank meter and the multi-year line */
+.meter{margin-top:14px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.m-head{margin:0 0 12px;font-size:14px;color:var(--mute)}.m-head b{font:600 15px/1.2 var(--mono,inherit);color:var(--ink);letter-spacing:-.01em}
+.m-track{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#16a34a 0%,#a3c94a 38%,#f0b429 62%,#b91c1c 100%)}
+.m-track i{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:5px solid var(--ink);box-shadow:0 2px 8px rgba(20,24,32,.28);transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.m-ends{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.bigfig .span{display:block;font-style:normal;font-size:13px;line-height:1.45;color:var(--mute);margin-top:10px;padding-top:10px;border-top:1px dashed rgba(20,24,32,.16)}
+.bigfig .span b{display:inline!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;line-height:inherit!important;color:var(--ink)!important;letter-spacing:0!important}
+@media(prefers-reduced-motion:reduce){.m-track i{transition:none}}
+@media print{.meter{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -609,7 +778,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 32 28" width="42" height="36" aria-hidden="true"><use href="#mark"/></svg>Fair Assessment Check</a>
-  <nav aria-label="Page"><a href="#packet">Appeal packet</a><a href="#next">What to do</a><a href="#faq">Questions</a></nav>
+  <nav aria-label="Page"><a href="#numbers">Numbers</a><a href="#packet">Appeal packet</a><a href="#next">What to do</a><a href="#faq">Questions</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
@@ -682,6 +851,7 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
           <div class="map" id="map" role="img" aria-label="Map of your home and the similar homes nearby, colored by value per square foot" hidden></div>
         </div>
         <p class="legend" id="legend"></p>
+        <div class="meter" id="meter" hidden><p class="m-head"><b id="mNum"></b> <span id="mTxt"></span></p><div class="m-track" aria-hidden="true"><i id="mDot"></i></div><div class="m-ends" aria-hidden="true"><span>Lowest</span><span>Middle</span><span>Highest</span></div></div>
         <div class="mapbox" id="mapbox" hidden>
           <p class="mapnote" id="mapnote"></p>
           <ul class="mapkey"><li id="mapYou"><i></i>Your home</li><li><i style="background:#8a9bb4"></i>Lower value per sq ft</li><li><i style="background:#0e7490"></i>Higher value per sq ft</li></ul>
@@ -703,6 +873,35 @@ footer .f-more p{margin:8px 0 0;font-size:12.5px;color:#a9acb2;line-height:1.5}
   </div>
   <div class="scroll"><table class="stack" id="comps"><thead><tr><th>Address</th><th class="n">Sq ft</th><th class="n">Year built</th><th class="n">Value</th><th class="n">Value per sq ft</th><th class="n">Last sale</th><th class="n">Distance</th></tr></thead><tbody></tbody></table></div>
   <button type="button" class="ghost more" id="more" hidden></button>
+</div></section>
+
+<section class="band numbers" id="numbers"><div class="wrap">
+  <div class="dash">
+    <div class="dash-head"><span class="dash-tag">Live from public records</span><h2>The numbers behind the check</h2></div>
+    <div class="tiles" id="tiles">
+      <div class="tile"><b id="tHomes">&nbsp;</b><span>homes on record</span></div>
+      <div class="tile"><b id="tStates">&nbsp;</b><span>states covered</span></div>
+      <div class="tile"><b id="tSales">&nbsp;</b><span>homes with a recorded sale to compare</span></div>
+      <div class="tile"><b id="tFresh">&nbsp;</b><span>last refresh; checked for new values every week</span></div>
+    </div>
+    <div class="dash-grid">
+      <div class="panel" id="salesPanel" hidden>
+        <h3>Recent sales under the value on record</h3>
+        <p class="panel-big"><b id="sOne"></b> <span id="sLine"></span></p>
+        <div class="bars" id="bars"></div>
+        <p class="panel-note">Share of homes sold since January 2025 that went for $10,000 or more under the value on record. A sale under the value does not by itself mean a home is valued too high.</p>
+      </div>
+      <div class="panel">
+        <h3>Coming up in 2027</h3>
+        <ol class="cal" id="cal"></ol>
+        <p class="panel-note">Dates are each state's usual schedule. Your own notice or bill has the date that counts.</p>
+      </div>
+    </div>
+    <div class="panel wide">
+      <h3>Homes on record, by state</h3>
+      <div class="bars two" id="stateBars"></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="band packet-band" id="packet"><div class="wrap">
@@ -797,6 +996,14 @@ const loadBucket=n=>{const b=n%buckets;if(!bucketCache.has(b))bucketCache.set(b,
 const stateOf=countySlug=>((index&&index.counties.find(c=>c.slug===countySlug))||{}).state||'MN';
 /* The assessment year of a county's values (index.json value_year), shown under every county value. */
 const countyOf=countySlug=>(index&&index.counties.find(c=>c.slug===countySlug))||{};
+/* Ohio: the year of each county's next county-wide change (reappraisal or three-year update) after tax year 2026.
+   Source: Ohio Department of Taxation, "Year of Sexennial Reappraisal and Triennial Update 2026 - 2031", revised 02/04/2026
+   (after the January 15, 2026 realignment). Update when the state revises the schedule. */
+const OH_NEXT={};Object.entries({"2027": "allen coshocton guernsey sandusky vinton belmont brown crawford cuyahoga erie fayette highland huron jefferson lake lorain morgan muskingum ottawa portage stark warren williams", "2028": "adams columbiana hancock hocking holmes lawrence lucas meigs monroe paulding scioto tuscarawas washington carroll champaign clark fairfield logan marion medina miami ross union wyandot", "2029": "ashland ashtabula athens butler clermont fulton greene knox madison montgomery noble summit wayne auglaize darke defiance gallia hardin harrison henry licking perry pickaway preble putnam richland seneca shelby trumbull van-wert wood", "2030": "clinton delaware franklin geauga hamilton jackson mahoning mercer morrow pike"}).forEach(([y,l])=>l.split(' ').forEach(n=>OH_NEXT[n+'-oh']=+y));
+/* What the yearly tax difference adds up to until then. Only where the value shown is the tax year 2026 one and at least two years are left. */
+function spanLine(cs,yearly){const c=countyOf(cs),nx=OH_NEXT[cs],n=nx-2026;
+  if(!nx||n<2||yearly<1||FAC.standsFor(c)!==2026)return '';
+  return `<i class="span"><b>About ${money(Math.round(yearly*n/10)*10)} over ${n} tax years</b> (2026 to ${nx-1}). ${esc(c.name||'The county')}${/county/i.test(c.name||'')||!c.name?'':' County'} next revalues every home in ${nx}; values usually stand until then.</i>`}
 /* Massachusetts values are set town by town, by fiscal year: fiscal 2027 is the value as of January 1, 2026. index.json
    gives each town's assessment year (vy). */
 const townYear=path=>{const [cs,file]=String(path||'').split('/'),t=(countyOf(cs).cities||[]).find(x=>x.file===file);return t&&t.vy||0};
@@ -1201,6 +1408,25 @@ function setReview(countySlug,countyName,town,path){
   $('review').innerHTML=r?`<b>Ask the county for a free review</b> on ${esc(r[0])}'s <a href="${r[1]}">review page</a>. Bring the similar homes above.`
    :`<b>Ask your assessor for a free review.</b> The office is on your ${esc(countyName)} County notice. Bring the similar homes above.`;
 }
+/* The numbers section: every figure comes from the site's own files (data/index.json and local/numbers.json). */
+const STATE_FULL={FL:'Florida',TX:'Texas',OH:'Ohio',MD:'Maryland',MA:'Massachusetts',AZ:'Arizona',NC:'North Carolina',IL:'Illinois',PA:'Pennsylvania',WA:'Washington',MN:'Minnesota',CO:'Colorado',CT:'Connecticut',VA:'Virginia',UT:'Utah',NY:'New York',MI:'Michigan',TN:'Tennessee',OR:'Oregon',NE:'Nebraska',MO:'Missouri',WI:'Wisconsin',NV:'Nevada',DC:'Washington, DC',SC:'South Carolina',OK:'Oklahoma',GA:'Georgia',IA:'Iowa'};
+function fillNumbers(){
+  const big=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':String(n),by={};let homes=0,sold=0;
+  for(const c of index.counties){const st=c.state||'MN';by[st]=(by[st]||0)+(c.homes||0);homes+=c.homes||0;sold+=(c.homes||0)*(c.with_sale||0)}
+  $('tHomes').textContent=big(homes);$('tStates').textContent=Object.keys(by).length;$('tSales').textContent=big(sold);
+  $('tFresh').textContent=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,10),max=top[0][1];
+  $('stateBars').innerHTML=top.map(([st,n])=>`<div class="bar"><span>${esc(STATE_FULL[st]||st)}</span><i style="--w:${Math.round(100*n/max)}%"></i><em>${big(n)}</em></div>`).join('');
+  /* What is coming, soonest first; past dates drop off by themselves. */
+  const now=new Date(),cal=[['2027-02-01','Massachusetts','abatement applications usually due'],['2027-02-20','Connecticut','appeals to the Board of Assessment Appeals due'],['2027-03-01','Minnesota','2027 valuation notices arrive during March',1],['2027-03-31','Ohio','Board of Revision complaints due'],['2027-04-01','Texas','2027 appraisal notices go out during April',1],['2027-05-01','Colorado','new notices of value mailed'],['2027-05-17','Texas','protest deadline'],['2027-08-01','Florida','TRIM notices arrive during August',1]]
+    .map(([d,st,what,month])=>({t:new Date(d+'T12:00'),st,what,month})).filter(x=>x.t>now).slice(0,innerWidth<720?6:8);
+  $('cal').innerHTML=cal.map(x=>{const days=Math.ceil((x.t-now)/864e5);
+    return `<li class="${days<=45?'soon':''}"><time>${x.t.toLocaleDateString('en-US',x.month?{month:'short'}:{month:'short',day:'numeric'})}</time><span><b style="color:#fff">${x.st}:</b> ${x.what}</span><em>${days} days</em></li>`}).join('');
+  fetch('/local/numbers.json').then(r=>r.ok?r.json():[]).then(rows=>{rows=rows.filter(r=>r.sales>=300);if(rows.length<6)return;
+    const b=rows.reduce((n,r)=>n+r.below,0),t=rows.reduce((n,r)=>n+r.sales,0),grp=(re,label)=>{const g=rows.filter(r=>re.test(r.place)).sort((x,y)=>y.below_pct-x.below_pct).slice(0,4);
+      return g.length?`<h4>${label}</h4>`+g.map(r=>`<a class="bar" href="${esc(r.page)}"><span>${esc(r.place.replace(/, (Ohio|Massachusetts)$/,''))}</span><i style="--w:${Math.min(100,Math.round(r.below_pct*2.5))}%"></i><em>${r.below_pct}%</em></a>`).join(''):''};
+    $('sOne').textContent='1 in '+Math.round(t/b);$('sLine').textContent=`recent sales went for $10,000+ under the value on record (${b.toLocaleString()} of ${t.toLocaleString()} sales in ${rows.length} Ohio counties and Massachusetts towns).`;
+    $('bars').innerHTML=grp(/Ohio$/,'Ohio counties')+grp(/Massachusetts$/,'Massachusetts towns');$('salesPanel').hidden=false}).catch(()=>{})}
 let indexP=null;
 function loadIndex(){return indexP||(indexP=loadIndexOnce())}
 async function loadIndexOnce(){
@@ -1210,6 +1436,7 @@ async function loadIndexOnce(){
     /* Massachusetts is listed as one line: people there know their city or town, not their county. */
     /* A live-status line with the number of homes covered, not a list of places (Will, Dec 13). */
     const homes=index.counties.reduce((n,c)=>n+(c.homes||0),0),full=index.counties.filter(c=>(c.state||'MN')==='MN'&&!c.partial&&!c.except).map(c=>c.name);
+    try{fillNumbers()}catch(e){$('numbers').hidden=true}
     const when=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
     const nSt=new Set(index.counties.map(c=>c.state||'MN')).size;
     $('mode').innerHTML=`<b>${(homes/1e6).toFixed(1)}M homes</b> in ${nSt} states · updated ${esc(when.replace(/, \d{4}$/,''))}`;$('faqHomes').textContent=(homes/1e6).toFixed(1)+' million';
@@ -1425,7 +1652,7 @@ function ohTop(you,r,oh){
   const head={own:'Its last recorded sale was below the auditor\'s value',sales:'Recent nearby sales point below the auditor\'s value',close:'Close to what recent nearby sales suggest',
     higher:'Recent nearby sales don\'t point to a lower value',few:'Not enough recent sales nearby to judge'}[oh.kind];
   const g=oh.kind==='own'?oh.own:oh.gap,g100=g===null?0:Math.round(g/100)*100,yearly=Math.max(g||0,0)*r.rate;
-  const fig=oh.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${oh.kind==='own'?'the last recorded sale price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>`:''}</div>`;
+  const fig=oh.kind==='few'?'':`<div class="bigfig ${g>0?'hi':'lo'}"><b>${money(Math.abs(g100))}</b><span>${g>0?'above':'below'} ${oh.kind==='own'?'the last recorded sale price':'what recent nearby sales suggest'}</span>${g>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.':'Little or no tax difference'}</em>${spanLine(r.county,yearly)}`:''}</div>`;
   const second=oh.kind==='own'?`<div><b>${money(you.price)}</b><span>Last recorded sale, ${esc(saleDate(you.sale)||you.sale)}</span></div>`:oh.kind==='few'?(r.located?`<div><b>${oh.n}</b><span>Similar homes nearby sold in two years</span></div>`:''):`<div><b>${money(you.emv-g100)}</b><span>At recent nearby sale prices</span></div>`;
   return `<div class="badge ${oh.kind==='few'?'few':oh.verdict}"><span class="dot" aria-hidden="true"></span>${badge}</div><p class="headline">${head}</p>${fig}
    <div class="nums"><div><b>${money(you.emv)}</b><span>Market value (auditor)${yearTag(r.county)}</span></div>${second}</div>`;
@@ -1522,10 +1749,13 @@ function render(you,r,m){
   $('verdict').className='verdict v-'+r.verdict;$('verdict').innerHTML=`<p class="kicker">Result</p><div class="addr">${esc(nice(you.addr))}</div><div class="sub">${esc(m.city)} · ${you.sqft.toLocaleString()} sq ft · built ${you.year}</div>
    ${cts?ctTop(you,r,cts,rv):oh?ohTop(you,r,oh):r.unlike?unlikeTop(you,r,vw,m):`<div class="badge ${r.verdict}"><span class="dot" aria-hidden="true"></span>${words[r.verdict]}</div>
    <p class="headline">${r.verdict==='fine'?'Valued at or below most similar homes nearby':`${bldg(r)?'The house itself (not the land) is valued':'Valued'} higher per sq ft than ${r.pct===1?(bldg(r)?'every similar home':'all similar homes'):Math.round(r.pct*100)+'% of similar homes'} ${r.located?'nearby':'in its area'}`}</p>
-   <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.'+capNote(r.county):'Little or no tax difference'}</em>`:''}</div>
+   <div class="bigfig ${r.gap>0?'hi':'lo'}"><b>${money(Math.abs(gap100))}</b><span>${r.gap>0?'above':'below'} the typical similar home</span>${r.gap>0?`<em>${yearly>=1?'About '+money(yearly)+'/year. Estimated tax difference, not guaranteed savings.'+capNote(r.county):'Little or no tax difference'}</em>${spanLine(r.county,yearly)}`:''}</div>
    <div class="nums"><div><b>${money(you.emv)}</b><span>${vw==='assessed'?'Assessed value':'Market value'}${yearTag(r.county,m.path)}</span></div><div><b>${money(you.emv-gap100)}</b><span>If valued like the typical similar home</span></div></div>`}`;
   if(!oh)countUp($('verdict').querySelector('.bigfig b'),Math.abs(gap100));
   const higher=Math.round(r.pct*100);
+  {const n=r.ps?r.ps.length:0,k=Math.round(r.pct*n),show=n>=5&&!r.unlike;$('meter').hidden=!show;
+   if(show){$('mNum').textContent=k===n?`Higher than all ${n}`:k===0?`Lower than all ${n}`:`Higher than ${k} of ${n}`;$('mTxt').textContent=`similar homes, by ${bldg(r)?'building ':''}value per sq ft`;
+    const dot=$('mDot');dot.style.left='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{dot.style.left=Math.min(97,Math.max(3,r.pct*100))+'%'}))}}
   $('legend').textContent=innerWidth<720||!r.located?`Each house is one of the ${r.comps.length} ${r.located?'nearest ':''}similar homes, placed by ${bldg(r)?'building':vw} value per sq ft${bldg(r)?' (land left out)':''}.`:`Each house is one of the ${r.comps.length} nearest similar homes (all within ${r.radius<0.15?'a few blocks':r.radius.toFixed(1)+' miles'}), placed by ${bldg(r)?'building':vw} value per ${ma?'':'finished '}square foot${bldg(r)?' (land value left out)':''}.`;
   if(cts){$('why').textContent=ctWhy(you,r,cts,m);$('ctAgain').addEventListener('click',()=>{delete ctTyped[rvKey];render(base,r0,m)})}else if(oh)$('why').textContent=ohWhy(you,r,oh);else
   $('why').textContent=r.verdict==='fine'?(higher<1?"Valued lower per sq ft than all similar homes nearby, so they don't point to a lower value.":`Higher than ${higher}% of similar homes nearby, so they don't point to a lower value.`)
