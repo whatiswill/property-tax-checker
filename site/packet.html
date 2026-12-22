@@ -77,6 +77,15 @@ ul.box li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:
  h2,h3,.kick,p>b:first-child{break-after:avoid}p{orphans:3;widows:3}.foot,.fig,.sig,.nums{break-inside:avoid}.foot{break-before:avoid}
  tr.you td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* On screen, match the site's look (Dec 21). Printed pages are unchanged. */
+@media screen{
+ :root{--navy:#1f2125;--brand:#0e7490;--tint:#f3f5f8}
+ .bar{background:radial-gradient(70% 160% at 100% 0%,rgb(14 116 144/.45),transparent 70%),#1f2125;border-radius:0 0 26px 26px;padding:20px 20px 24px}
+ .fill{border:0;border-radius:22px;padding:24px;box-shadow:0 0 0 1px rgb(20 24 31/.05),0 14px 30px -20px rgb(20 24 31/.28)}
+ .page{border:0;border-radius:14px;box-shadow:0 0 0 1px rgb(20 24 31/.06),0 14px 30px -20px rgb(20 24 31/.28)}
+ input,textarea,button{border-radius:12px}button:not(.link):not(.ghost){background:linear-gradient(135deg,#1397b8,#0e7490)}
+ .refs,.note{border-radius:14px}
+}
 </style>
 </head>
 <body>
