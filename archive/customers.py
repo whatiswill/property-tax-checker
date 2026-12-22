@@ -314,6 +314,20 @@ def usage_summary(lookups, purchases) -> None:
         s = traffic(lk.get("utm"), lk.get("ref"))[0] or "direct"
         return urlparse(s).netloc or s if "://" in s else s
     show("per source", Counter(src(lk) for lk in real))
+    # Distinct homes that saw the packet offer from a start date on (Central), each home once, test-purchase homes
+    # left out, with the tagged link (utm source / campaign) or referring site of the first time each saw it.
+    since = os.environ.get("OFFER_SINCE", "2026-12-22")
+    first = {}
+    for lk in sorted(real, key=lambda x: str(x.get("t"))):
+        h = lk.get("home")
+        if lk.get("offer") and h not in test_homes and day(lk.get("t")) >= since and h not in first:
+            first[h] = lk
+    def tag(lk):
+        u = lk.get("utm") or {}
+        return "/".join(x for x in (u.get("utm_source"), u.get("utm_campaign")) if x) or src(lk)
+    print(f"  distinct homes shown the offer since {since}: {len(first)}")
+    show(f"  ... by tagged link or source", Counter(tag(lk) for lk in first.values()))
+    show("checks by tagged link (utm source/campaign) or source", Counter(tag(lk) for lk in real))
 
 def steps_summary(steps) -> None:
     """Counts only (public log): first-screen steps (land / type / nomatch) per Central day, state and source."""
