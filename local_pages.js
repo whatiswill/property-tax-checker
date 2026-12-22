@@ -236,11 +236,14 @@ const FLAG = 'A home is flagged when its value per square foot is higher than at
 const sellingSlugs = new Set(places.map(p => p.slug));
 const general = [], cityRows = {};      // cityRows[countyPageSlug] = rows for that county's table
 
+/* Per state, for the home page's "what's at stake" card: the flagged homes' gaps and estimated yearly tax differences. */
+const stateAgg = {};
 /* Samples a few homes per file and runs the same comparison the checker shows; returns per-file results. */
 async function sampleFile(c, f) {
   const homes = f.homes, want = Math.min(100, Math.max(10, Math.ceil(homes.length / 200))), step = Math.max(1, Math.floor(homes.length / want));
   let tested = 0, over = 0;
-  for (let i = 0; i < homes.length; i += step) { const r = await check(c, f, homes[i]); if (!r) continue; tested++; if (r.verdict === 'over') over++; }
+  const agg = stateAgg[c.state] || (stateAgg[c.state] = { tested: 0, gaps: [], yearly: [] });
+  for (let i = 0; i < homes.length; i += step) { const r = await check(c, f, homes[i]); if (!r) continue; tested++; agg.tested++; if (r.verdict === 'over') { over++; agg.gaps.push(r.gap); agg.yearly.push(Math.max(r.gap, 0) * r.rate); } }
   return { tested, over };
 }
 function summarize(files) {
@@ -370,6 +373,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), hub());
 const urls = ['/', '/local/', ...hubStates.map(st => `/local/${slug(STATE[st])}/`), ...places.map(p => `/local/${p.slug}/`), ...general.map(g => `/local/${g.slug}/`)];
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /packet\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'states.json'), JSON.stringify(Object.entries(stateAgg).map(([state, a]) => ({ state, tested: a.tested, flagged: a.gaps.length, gap_mid: Math.round(FAC.median(a.gaps) || 0), yearly_mid: Math.round(FAC.median(a.yearly) || 0) })).sort((x, y) => y.flagged - x.flagged)));
 fs.writeFileSync(path.join(OUT, 'numbers.json'), JSON.stringify(places.map(p => ({ place: `${p.name}, ${p.state}`, page: `/local/${p.slug}/`, homes: p.homes, sales: p.n, below: p.below, below_pct: pct(p.below, p.n), stands_above_pct: pct(p.over, p.tested), stands_above_count: p.over, stands_above_sampled: p.tested })), null, 1) + '\n');
 console.log(`${places.length} sales pages, ${general.length} place pages, ${hubStates.length} state pages written to ${path.relative(ROOT, OUT)}/`);
 })().catch(e => { console.error(e); process.exit(1); });
