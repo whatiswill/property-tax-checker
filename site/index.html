@@ -754,6 +754,21 @@ html{background:#1f2125}body{min-height:100vh}
  .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:start}.faq>.faq-more{grid-column:1/-1}
 }
 #stakePanel .bar{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em}#stakePanel .panel-big b{font-size:26px}
+/* Offer box: the sample packet as a clear second button, and the "email me this result" box under the offer */
+.buyact .samplelink{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:14px;border:1.5px solid rgb(255 255 255/.55);background:rgb(255 255 255/.08);color:#fff!important;text-decoration:none;font-weight:700;justify-self:stretch}
+.buyact .samplelink:hover{background:rgb(255 255 255/.16)}
+.save{grid-column:1/-1;margin:0 12px 12px;padding:16px 18px;border-radius:20px;background:#fff;box-shadow:var(--ring),var(--soft);display:grid;gap:10px}
+.save>label b{display:block;font:700 16px/1.25 var(--disp);color:var(--ink)}.save>label span{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.save-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.save-row input{min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:500 16px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;min-width:0}
+.save-row input:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgb(14 116 144/.18)}
+.save-row button{min-height:48px;border:0;border-radius:14px;padding:0 18px;background:var(--ink);color:#fff;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.save-row button:disabled{opacity:.6}
+.save-opt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}.save-opt input{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+.save-note{margin:0;font-size:12.5px;color:var(--mute)}
+@media(max-width:419px){.save-row{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:720px){.save{margin:0 16px 16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:22px}.save-opt,.save-note{grid-column:2}.save>label{grid-row:1/span 3}}
+@media print{.save{display:none!important}}
 /* Result extras: rank meter and the multi-year line */
 .meter{margin-top:14px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line)}
 .m-head{margin:0 0 12px;font-size:14px;color:var(--mute)}.m-head b{font:600 15px/1.2 var(--mono,inherit);color:var(--ink);letter-spacing:-.01em}
@@ -841,10 +856,16 @@ html{background:#1f2125}body{min-height:100vh}
         <p id="buyWhat"></p>
         <ul class="buylist" id="buyList"></ul></div>
         <div class="buyact"><a class="btn" id="buyBtn" href="#">Get my packet</a>
-        <a class="samplelink" id="buySample" href="packet.html?sample=1">See a sample packet</a>
+        <a class="samplelink" id="buySample" href="packet.html?sample=1">See a sample packet first</a>
         <p class="note"><b id="buyDue"></b><strong class="mbg">Money-back guarantee:</strong> if your appeal doesn't lower your yearly tax by at least $39, you get the $39 back (<a href="/guarantee">how it works</a>). You file it yourself. Not an appraisal or legal advice.</p>
         <p class="who">Questions? <a href="mailto:hello@fairassessmentcheck.com">Email hello@fairassessmentcheck.com</a>.</p></div>
       </div>
+      <form class="save" id="saveBox" novalidate hidden>
+        <label for="saveEmail"><b>Email me this result and my filing deadline</b><span>Not ready today? Get a link back to this result, your deadline and where to file.</span></label>
+        <div class="save-row"><input id="saveEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" id="saveGo">Send my result</button></div>
+        <label class="save-opt"><input type="checkbox" id="saveRemind"> Also email me one reminder before my deadline</label>
+        <p class="save-note" id="saveNote" role="status">One email, sent once. Unsubscribe with one tap.</p>
+      </form>
       <div class="stripbox">
         <h2>Your home among similar homes</h2>
         <div class="duo" id="duo">
@@ -983,6 +1004,10 @@ const $=id=>document.getElementById(id);
 const {money,esc,median,FIELDS,toHome,norm,miles,compare}=FAC;
 /* Reminder sign-ups go to MailerLite (the form's action URL). */
 const SIGNUP_URL='https://assets.mailerlite.com/jsonp/2856025/forms/206307922678908755/subscribe';
+/* "Email me this result": posts to its own MailerLite form, whose automation sends the email (fields: city, result_link,
+   deadline, filing_link). EMPTY = not connected yet: the box then shows only on preview sites and sends nothing,
+   so the live site never promises an email that would not arrive. */
+const RESULT_FORM_URL='',PREVIEW_HOST=/\.pages\.dev$|^localhost$/.test(location.hostname);
 /* "100 BELMONT ROAD" reads better as "100 Belmont Road"; compass letters stay capital. */
 const nice=s=>String(s).toLowerCase().replace(/(^|[\s\-\/])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Ne|Nw|Se|Sw|N|S|E|W)\b(?=\s|$)/g,m=>m.toUpperCase()).replace(/\bMc([a-z])/g,(m,a)=>'Mc'+a.toUpperCase());
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -1804,6 +1829,7 @@ function render(you,r,m){
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref+FAC.utmQuery()}
+  $('saveBox').hidden=!(offer&&(RESULT_FORM_URL||PREVIEW_HOST));if(offer){$('saveNote').textContent='One email, sent once. Unsubscribe with one tap.';$('saveBox').dataset.due=$('buyDue').textContent.replace(/^Deadline: /,'').replace(/\.$/,'')}
   setReview(m.path.split('/')[0],m.county,m.city,m.path);
   $('result').style.display='block';drawStrip(r);drawMap(you,r);stickyFor(!!offer);
 }
@@ -1872,6 +1898,20 @@ for(const form of document.querySelectorAll('form[data-signup]')){
   });
 }
 
+/* Email me this result: one email with the link back, the deadline and where to file; a reminder only if the box is ticked. */
+$('saveBox').addEventListener('submit',async e=>{e.preventDefault();
+  const input=$('saveEmail'),note=$('saveNote'),btn=$('saveGo'),email=input.value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){note.textContent='Please enter a valid email address.';input.focus();return}
+  if(!lastHome)return;
+  const cs=lastHome.path.split('/')[0],where=`${lastHome.city} (${countyLabel(cs,lastHome.county)})`,how=[...document.querySelectorAll('#steps a')].find(a=>/how to file|filing page/i.test(a.textContent));
+  const post=(url,extra)=>{const body=new FormData();body.append('fields[email]',email);body.append('fields[city]',where);for(const k in extra||{})if(extra[k])body.append(`fields[${k}]`,extra[k]);body.append('ml-submit','1');body.append('anticsrf','true');return fetch(url,{method:'POST',body,mode:'no-cors'})};
+  if(!RESULT_FORM_URL){note.textContent='Preview only: this box is not connected to email yet, so nothing was sent.';return}
+  btn.disabled=true;const label=btn.textContent;btn.textContent='Sending…';
+  try{await post(RESULT_FORM_URL,{result_link:location.origin+'/'+location.hash,deadline:$('saveBox').dataset.due||'',filing_link:how?how.href:''});
+    if($('saveRemind').checked)await post(SIGNUP_URL);
+    step('save');note.textContent='Sent. Check your inbox in a minute'+($('saveRemind').checked?', and we will remind you once before your deadline.':'.');input.value=''}
+  catch{note.textContent='That did not go through. Please try again in a minute.'}
+  finally{btn.disabled=false;btn.textContent=label}});
 /* A shared link (#home=county/city/address) opens straight to that result. */
 async function fromHash(){
   const m=/^#home=([a-z0-9.-]+)\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(location.hash);if(!m||!index)return;
