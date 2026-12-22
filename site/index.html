@@ -753,6 +753,7 @@ html{background:#1f2125}body{min-height:100vh}
  ol.steps li::before{left:18px;top:18px}
  .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:start}.faq>.faq-more{grid-column:1/-1}
 }
+#stakePanel .bar{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em}#stakePanel .panel-big b{font-size:26px}
 /* Result extras: rank meter and the multi-year line */
 .meter{margin-top:14px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line)}
 .m-head{margin:0 0 12px;font-size:14px;color:var(--mute)}.m-head b{font:600 15px/1.2 var(--mono,inherit);color:var(--ink);letter-spacing:-.01em}
@@ -897,9 +898,11 @@ html{background:#1f2125}body{min-height:100vh}
         <p class="panel-note">Dates are each state's usual schedule. Your own notice or bill has the date that counts.</p>
       </div>
     </div>
-    <div class="panel wide">
-      <h3>Homes on record, by state</h3>
+    <div class="panel wide" id="stakePanel" hidden>
+      <h3>What's at stake when a home is flagged</h3>
+      <p class="panel-big"><b id="stakeBig"></b><span id="stakeLine"></span></p>
       <div class="bars two" id="stateBars"></div>
+      <p class="panel-note" id="stakeNote"></p>
     </div>
   </div>
 </div></section>
@@ -1415,8 +1418,18 @@ function fillNumbers(){
   for(const c of index.counties){const st=c.state||'MN';by[st]=(by[st]||0)+(c.homes||0);homes+=c.homes||0;sold+=(c.homes||0)*(c.with_sale||0)}
   $('tHomes').textContent=big(homes);$('tStates').textContent=Object.keys(by).length;$('tSales').textContent=big(sold);
   $('tFresh').textContent=new Date(index.built+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
-  const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,10),max=top[0][1];
-  $('stateBars').innerHTML=top.map(([st,n])=>`<div class="bar"><span>${esc(STATE_FULL[st]||st)}</span><i style="--w:${Math.round(100*n/max)}%"></i><em>${big(n)}</em></div>`).join('');
+  /* What's at stake: for homes our check flags, the typical estimated yearly tax difference, by state (local/states.json, written
+     by local_pages.js from the same sample the local pages use). States where a cap can keep a lower value from lowering the bill
+     are left out, and so are states with too few flagged homes in the sample to say anything. */
+  fetch('/local/states.json').then(r=>r.ok?r.json():[]).then(rows=>{
+    const CAPPED=['FL','TX','AZ','OR','NV','DC','NY','MI','OK','SC','GA'];
+    rows=rows.filter(r=>r.flagged>=40&&r.yearly_mid>0&&!CAPPED.includes(r.state)).sort((a,b)=>b.yearly_mid-a.yearly_mid).slice(0,12);if(rows.length<4)return;
+    const max=rows[0].yearly_mid,lo=rows[rows.length-1].yearly_mid,r10=n=>Math.round(n/10)*10,n=rows.reduce((a,r)=>a+r.flagged,0),t=rows.reduce((a,r)=>a+r.tested,0);
+    $('stakeBig').textContent=`${money(r10(lo))} to ${money(r10(max))}`;
+    $('stakeLine').textContent=' a year is the typical estimated tax difference for a flagged home, depending on the state.';
+    $('stateBars').innerHTML=rows.map(r=>`<div class="bar"><span>${esc(STATE_FULL[r.state]||r.state)}</span><i style="--w:${Math.round(100*r.yearly_mid/max)}%"></i><em>${money(r10(r.yearly_mid))}</em></div>`).join('');
+    $('stakeNote').textContent=`Middle figure for the ${n.toLocaleString()} homes flagged for a closer look in a sample of ${t.toLocaleString()}: each is valued higher per sq ft than three quarters of its similar homes, by $10,000 or more. Estimated from local tax rates. A flag is a reason to look, not proof a value is too high, and no reduction is promised.`;
+    $('stakePanel').hidden=false}).catch(()=>{});
   /* What is coming, soonest first; past dates drop off by themselves. */
   const now=new Date(),cal=[['2027-02-01','Massachusetts','abatement applications usually due'],['2027-02-20','Connecticut','appeals to the Board of Assessment Appeals due'],['2027-03-01','Minnesota','2027 valuation notices arrive during March',1],['2027-03-31','Ohio','Board of Revision complaints due'],['2027-04-01','Texas','2027 appraisal notices go out during April',1],['2027-05-01','Colorado','new notices of value mailed'],['2027-05-17','Texas','protest deadline'],['2027-08-01','Florida','TRIM notices arrive during August',1]]
     .map(([d,st,what,month])=>({t:new Date(d+'T12:00'),st,what,month})).filter(x=>x.t>now).slice(0,innerWidth<720?6:8);
