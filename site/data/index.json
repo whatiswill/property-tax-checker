@@ -55311,11 +55311,6 @@
    "state": "NY",
    "cities": [
     {
-     "name": "Clarkstown",
-     "file": "clarkstown.json",
-     "homes": 20225
-    },
-    {
      "name": "Haverstraw",
      "file": "haverstraw.json",
      "homes": 6356
@@ -55326,18 +55321,13 @@
      "homes": 11707
     },
     {
-     "name": "Ramapo",
-     "file": "ramapo.json",
-     "homes": 15989
-    },
-    {
      "name": "Stony Point",
      "file": "stony-point.json",
      "homes": 4199
     }
    ],
-   "homes": 58651,
-   "with_size": 0.997,
+   "homes": 22370,
+   "with_size": 0.995,
    "with_sale": 0.0,
    "value_year": 2025,
    "year_basis": "Stated in the county's file.",
@@ -57232,6 +57222,155 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Smith County appraisal district"
+  },
+  {
+   "name": "Snohomish",
+   "slug": "snohomish-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Arlington",
+     "file": "arlington.json",
+     "homes": 11806
+    },
+    {
+     "name": "Bothel",
+     "file": "bothel.json",
+     "homes": 17
+    },
+    {
+     "name": "Bothell",
+     "file": "bothell.json",
+     "homes": 25719
+    },
+    {
+     "name": "Brier",
+     "file": "brier.json",
+     "homes": 2376
+    },
+    {
+     "name": "Darrington",
+     "file": "darrington.json",
+     "homes": 622
+    },
+    {
+     "name": "Edmonds",
+     "file": "edmonds.json",
+     "homes": 19538
+    },
+    {
+     "name": "Everett",
+     "file": "everett.json",
+     "homes": 38803
+    },
+    {
+     "name": "Gold Bar",
+     "file": "gold-bar.json",
+     "homes": 1316
+    },
+    {
+     "name": "Granite Falls",
+     "file": "granite-falls.json",
+     "homes": 2993
+    },
+    {
+     "name": "Hat Island",
+     "file": "hat-island.json",
+     "homes": 264
+    },
+    {
+     "name": "Index",
+     "file": "index.json",
+     "homes": 197
+    },
+    {
+     "name": "Lake Stevens",
+     "file": "lake-stevens.json",
+     "homes": 16570
+    },
+    {
+     "name": "Lynnwood",
+     "file": "lynnwood.json",
+     "homes": 25318
+    },
+    {
+     "name": "Marysville",
+     "file": "marysville.json",
+     "homes": 23107
+    },
+    {
+     "name": "Mill Creek",
+     "file": "mill-creek.json",
+     "homes": 5677
+    },
+    {
+     "name": "Monroe",
+     "file": "monroe.json",
+     "homes": 8126
+    },
+    {
+     "name": "Mountlake Terrace",
+     "file": "mountlake-terrace.json",
+     "homes": 6327
+    },
+    {
+     "name": "Mukilteo",
+     "file": "mukilteo.json",
+     "homes": 6378
+    },
+    {
+     "name": "Silvana",
+     "file": "silvana.json",
+     "homes": 11
+    },
+    {
+     "name": "Snohomish",
+     "file": "snohomish.json",
+     "homes": 20182
+    },
+    {
+     "name": "Stanwood",
+     "file": "stanwood.json",
+     "homes": 7463
+    },
+    {
+     "name": "Stanwoood",
+     "file": "stanwoood.json",
+     "homes": 8
+    },
+    {
+     "name": "Startup",
+     "file": "startup.json",
+     "homes": 22
+    },
+    {
+     "name": "Sultan",
+     "file": "sultan.json",
+     "homes": 2911
+    },
+    {
+     "name": "Tulalip",
+     "file": "tulalip.json",
+     "homes": 196
+    },
+    {
+     "name": "Woodinville",
+     "file": "woodinville.json",
+     "homes": 1094
+    },
+    {
+     "name": "Woodway",
+     "file": "woodway.json",
+     "homes": 441
+    }
+   ],
+   "homes": 227482,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Snohomish County Assessor"
   },
   {
    "name": "Somerset",
@@ -64498,11 +64637,6 @@
      "homes": 459
     },
     {
-     "name": "Eastchester",
-     "file": "eastchester.json",
-     "homes": 8
-    },
-    {
      "name": "Mamaroneck",
      "file": "mamaroneck.json",
      "homes": 5951
@@ -64511,16 +64645,6 @@
      "name": "Mount Kisco",
      "file": "mount-kisco.json",
      "homes": 975
-    },
-    {
-     "name": "Mount Pleasant",
-     "file": "mount-pleasant.json",
-     "homes": 266
-    },
-    {
-     "name": "New Castle",
-     "file": "new-castle.json",
-     "homes": 4994
     },
     {
      "name": "New Rochelle",
@@ -64553,23 +64677,13 @@
      "homes": 5328
     },
     {
-     "name": "Somers",
-     "file": "somers.json",
-     "homes": 4118
-    },
-    {
-     "name": "White Plains",
-     "file": "white-plains.json",
-     "homes": 1456
-    },
-    {
      "name": "Yonkers",
      "file": "yonkers.json",
      "homes": 17643
     }
    ],
-   "homes": 60959,
-   "with_size": 0.997,
+   "homes": 49995,
+   "with_size": 0.998,
    "with_sale": 0.0,
    "value_year": 2025,
    "year_basis": "Stated in the county's file.",

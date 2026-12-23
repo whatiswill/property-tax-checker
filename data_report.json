@@ -9262,19 +9262,19 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 58651,
+  "homes": 22370,
   "pay_year": 2026,
-  "rows": 60363,
+  "rows": 22372,
   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office",
   "useclass_top": [
    [
     "Residential",
-    60363
+    22372
    ]
   ],
   "value_year": 2025,
   "with_sale": 0.0,
-  "with_size": 0.997,
+  "with_size": 0.995,
   "year_basis": "Stated in the county's file."
  },
  "ross-oh": {
@@ -9775,6 +9775,32 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "snohomish-wa": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 227482,
+  "pay_year": 2026,
+  "rows": 227498,
+  "source": "Snohomish County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    227498
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "somerset-md": {
@@ -11507,22 +11533,22 @@
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
    "ST_NAME": 1.0,
-   "YEAR_BUILT": 0.99,
+   "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 60959,
+  "homes": 49995,
   "pay_year": 2026,
-  "rows": 73872,
+  "rows": 49996,
   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office",
   "useclass_top": [
    [
     "Residential",
-    73872
+    49996
    ]
   ],
   "value_year": 2025,
   "with_sale": 0.0,
-  "with_size": 0.997,
+  "with_size": 0.998,
   "year_basis": "Stated in the county's file."
  },
  "whatcom-wa": {
