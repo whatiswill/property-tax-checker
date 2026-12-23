@@ -1,62 +1,404 @@
 
-===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer?f=json
- status 200 application/json; charset=UTF-8 None
-  first bytes: b'{"documentInfo":{"Category":"","Keywords":"Winona County,Public Access,GIS","Version":"3.8.0","Comments":"","AntialiasingMode":"Fast","Title":"Map","Author":"","TextAntialiasingMode":"Force","Subject":""},"maxImageWidth":4096,"maxRecordCount":2000,"description":"","datesInUnknownTimezone":false,"supportsQueryDomains":true,"units":"esriFeet","maxSelectionCount":2000,"supportedImageFormatTypes":"PNG32,PNG24,PNG,JPG,DIB,TIFF,EMF,PS,PDF,GIF,SVG,SVGZ,BMP","supportsClipping":true,"exportTilesAllowed":false,"maxImageHeight":4096,"tables":[],"hasVersionedData":false,"supportsDatumTransformation":true,"cimVersion":"3.7.0","supportsQueryDataElements":true,"layers":[{"subLayerIds":null,"maxScale":0,"name":"CountyAddresses","defaultVisibility":true,"id":0,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPoint"},{"subLayerIds":null,"maxScale":0,"name":"Winona_City_Zoning","defaultVisibility":false,"id":1,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"ParkingLots","defaultVisibility":false,"id":2,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Tree_Inventory","defaultVisibility":false,"id":3,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPoint"},{"subLayerIds":null,"maxScale":0,"name":"Bedrock_Geology_Polygons","defaultVisibility":false,"id":4,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Bldg_Setback","defaultVisibility":false,"id":5,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Shoreland","defaultVisibility":false,"id":6,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Archaeological_Site_Probability_High","defaultVisibility":false,"id":7,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Wetlands","defaultVisibility":false,"id":8,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"MRB","defaultVisibility":false,"id":9,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Zoning_County_Municipalities","defaultVisibility":false,"id":10,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Wilson_Zoning","defaultVisibility":false,"id":11,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"RuralHeritage_Zoning","defaultVisibility":false,"id":12,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Winona_Bluffs_100ft_Setback","defaultVisibility":false,"id":13,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Floodplain","defaultVisibility":false,"id":14,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Roads","defaultVisibility":false,"id":15,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolyline"},{"subLayerIds":null,"maxScale":0,"name":"Railroads","defaultVisibility":false,"id":16,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolyline"},{"subLayerIds":null,"maxScale":0,"name":"Sections","defaultVisibility":false,"id":17,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Block","defaultVisibility":false,"id":18,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Lots","defaultVisibility":false,"id":19,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Quarter_Quarter","defaultVisibility":false,"id":20,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Municipalities","defaultVisibility":false,"id":21,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Winona_Boundary","defaultVisibility":false,"id":22,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"School_Districts","defaultVisibility":false,"id":23,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Parcels","defaultVisibility":true,"id":24,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"su'
-  parcel-like services: []
-  layers: [(0, 'CountyAddresses'), (1, 'Winona_City_Zoning'), (2, 'ParkingLots'), (3, 'Tree_Inventory'), (4, 'Bedrock_Geology_Polygons'), (5, 'Bldg_Setback'), (6, 'Shoreland'), (7, 'Archaeological_Site_Probability_High'), (8, 'Wetlands'), (9, 'MRB'), (10, 'Zoning_County_Municipalities'), (11, 'Wilson_Zoning'), (12, 'RuralHeritage_Zoning'), (13, 'Winona_Bluffs_100ft_Setback'), (14, 'Floodplain'), (15, 'Roads'), (16, 'Railroads'), (17, 'Sections'), (18, 'Block'), (19, 'Lots'), (20, 'Quarter_Quarter'), (21, 'Municipalities'), (22, 'Winona_Boundary'), (23, 'School_Districts'), (24, 'Parcels'), (25, 'City_Town_Halls'), (26, 'Streams')]
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/7
+ name: Archaeological_Site_Probability_High | max rows per page: 2000
+  fields: OBJECTID | Total_Valu | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 3
+  columns: OBJECTID | Total_Valu | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "Total_Valu": 3, "Shape": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 5048697.860948461, "Shape_Area": 341982727.35159373}
+  row: {"OBJECTID": 2, "Total_Valu": 4, "Shape": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 1553.2016124297854, "Shape_Area": 37294.31964155933}
 
-===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/0
- name: CountyAddresses | max rows per page: 2000
-  fields: OBJECTID | PREADDRNUM | ADDRNUM | ADDRNUMSUF | ST_PRE_DIR | ST_PRE_TYP | ST_PRE_SEP | ST_NAME | ST_POS_TYP | ST_POS_DIR | ST_POS_MOD | FULL_ST_ADD | POSTCOMM | COUNTY | STATE | COUNTRY | ZIP | ZIP4 | BUILDING | FLOOR | UNIT | ROOM | SEAT | LANDMARK | LOC_DESC | LST_PREDIR | LST_NAME | LST_POSTYP | LST_POSDIR | LONGITUDE | LATITUDE | USNG_CODE | ELEVATION | PLACEMENT | ESN | MSAG | PSAP | RCL_GEO | SOURCE | EDITED_DT | EFF_DATE | EXP_DATE | ADDDATAURI | ADD_ID_LOC | SUB_TYPE1 | SUB_ID1 | SUB_TYPE2 | SUB_ID2 | PIN | MUNI_CODE | CO_CODE | RESIDENCE | MAILABLE | STATUS | AAUTHORITY | EDIT_ORD | COMMENTS | MUNI_NAME | PLACE_TYPE_JOIN | ST_ADD_COMBINED | GlobalID | ALT_ST_NAME | ALT_FULL_ST_ADD | ALT_ST_ | PSAPADDRESS | Shape | ST_ADD_COMBINE_REORDER | PIN_LOCATOR | PIN_ADJUST
- rows: 20031
-  columns: OBJECTID | PREADDRNUM | ADDRNUM | ADDRNUMSUF | ST_PRE_DIR | ST_PRE_TYP | ST_PRE_SEP | ST_NAME | ST_POS_TYP | ST_POS_DIR | ST_POS_MOD | FULL_ST_ADD | POSTCOMM | COUNTY | STATE | COUNTRY | ZIP | ZIP4 | BUILDING | FLOOR | UNIT | ROOM | SEAT | LANDMARK | LOC_DESC | LST_PREDIR | LST_NAME | LST_POSTYP | LST_POSDIR | LONGITUDE | LATITUDE | USNG_CODE | ELEVATION | PLACEMENT | ESN | MSAG | PSAP | RCL_GEO | SOURCE | EDITED_DT | EFF_DATE | EXP_DATE | ADDDATAURI | ADD_ID_LOC | SUB_TYPE1 | SUB_ID1 | SUB_TYPE2 | SUB_ID2 | PIN | MUNI_CODE | CO_CODE | RESIDENCE | MAILABLE | STATUS | AAUTHORITY | EDIT_ORD | COMMENTS | MUNI_NAME | PLACE_TYPE_JOIN | ST_ADD_COMBINED | GlobalID | ALT_ST_NAME | ALT_FULL_ST_ADD | ALT_ST_ | PSAPADDRESS | Shape | ST_ADD_COMBINE_REORDER | PIN_LOCATOR | PIN_ADJUST
-  row: {"OBJECTID": 1, "PREADDRNUM": null, "ADDRNUM": "139", "ADDRNUMSUF": null, "ST_PRE_DIR": null, "ST_PRE_TYP": null, "ST_PRE_SEP": null, "ST_NAME": "(hidden)", "ST_POS_TYP": "DR", "ST_POS_DIR": null, "ST_POS_MOD": null, "FULL_ST_ADD": "CINDY DR", "POSTCOMM": "MINNESOTA CITY", "COUNTY": "WINONA", "STATE": "MN", "COUNTRY": "US", "ZIP": "55959", "ZIP4": null, "BUILDING": null, "FLOOR": null, "UNIT": null, "ROOM": null, "SEAT": null, "LANDMARK": null, "LOC_DESC": null, "LST_PREDIR": null, "LST_NAME": "(hidden)", "LST_POSTYP": null, "LST_POSDIR": null, "LONGITUDE": -91.73628773, "LATITUDE": 44.08337626, "USNG_CODE": "XJ 010810", "ELEVATION": 666, "PLACEMENT": "GEOCODED TO CENTERLINE", "ESN": "3385", "MSAG": "MINNESOTA CITY", "PSAP": "0406", "RCL_GEO": "YES", "SOURCE": "WINONA COUNTY", "EDITED_DT": 1486944000000, "EFF_DATE": null, "EXP_DATE": null, "ADDDATAURI": null, "ADD_ID_LOC": "WINO-40000", "SUB_TYPE1": "(hidden)", "SUB_ID1": "(hidden)", "SUB_TYPE2": "(hidden)", "SUB_ID2": "(hidden)", "PIN": "120020050", "MUNI_CODE": "00665449", "CO_CODE": "27169", "RESIDENCE": "YES", "MAILABLE": "(hidden)", "STATUS": "ACTIVE", "AAUTHORITY": "GOODVIEW", "EDIT_ORD": "WINONA COUNTY", "COMMENTS": null, "MUNI_NAME": "(hidden)", "PLACE_TYPE_JOIN": "RESIDENCE", "ST_ADD_COMBINED": "139 CINDY DR MINNESOTA CITY, MN 55959", "GlobalID": "{8C000BAE-05E1-4E36-AEF5-517B09F43382}", "ALT_ST_NAME": "(hidden)", "ALT_FULL_ST_ADD": null, "ALT_ST_": " ", "PSAPADDRESS": "WINX", "Shape": null, "ST_ADD_COMBINE_REORDER": "139 CINDY DR MINNESOTA CITY, MN 55959", "PIN_LOCATOR": 120020050, "PIN_ADJUST": "120020050"}
-  row: {"OBJECTID": 2, "PREADDRNUM": null, "ADDRNUM": "104", "ADDRNUMSUF": null, "ST_PRE_DIR": null, "ST_PRE_TYP": null, "ST_PRE_SEP": null, "ST_NAME": "(hidden)", "ST_POS_TYP": "LN", "ST_POS_DIR": null, "ST_POS_MOD": null, "FULL_ST_ADD": "MISTY LN", "POSTCOMM": "MINNESOTA CITY", "COUNTY": "WINONA", "STATE": "MN", "COUNTRY": "US", "ZIP": "55959", "ZIP4": null, "BUILDING": null, "FLOOR": null, "UNIT": null, "ROOM": null, "SEAT": null, "LANDMARK": null, "LOC_DESC": null, "LST_PREDIR": null, "LST_NAME": "(hidden)", "LST_POSTYP": null, "LST_POSDIR": null, "LONGITUDE": -91.73360805, "LATITUDE": 44.08243976, "USNG_CODE": "XJ 010810", "ELEVATION": 687, "PLACEMENT": "GEOCODED TO CENTERLINE", "ESN": "3385", "MSAG": "MINNESOTA CITY", "PSAP": "0406", "RCL_GEO": "YES", "SOURCE": "WINONA COUNTY", "EDITED_DT": 1486944000000, "EFF_DATE": null, "EXP_DATE": null, "ADDDATAURI": null, "ADD_ID_LOC": "WINO-40001", "SUB_TYPE1": "(hidden)", "SUB_ID1": "(hidden)", "SUB_TYPE2": "(hidden)", "SUB_ID2": "(hidden)", "PIN": "120010090", "MUNI_CODE": "00665449", "CO_CODE": "27169", "RESIDENCE": "YES", "MAILABLE": "(hidden)", "STATUS": "ACTIVE", "AAUTHORITY": "GOODVIEW", "EDIT_ORD": "WINONA COUNTY", "COMMENTS": null, "MUNI_NAME": "(hidden)", "PLACE_TYPE_JOIN": "RESIDENCE", "ST_ADD_COMBINED": "104 MISTY LN MINNESOTA CITY, MN 55959", "GlobalID": "{CD53AA77-0E1C-4967-BE0D-9DD38B7AD459}", "ALT_ST_NAME": "(hidden)", "ALT_FULL_ST_ADD": null, "ALT_ST_": " ", "PSAPADDRESS": "WINX", "Shape": null, "ST_ADD_COMBINE_REORDER": "104 MISTY LN MINNESOTA CITY, MN 55959", "PIN_LOCATOR": 120010090, "PIN_ADJUST": "120010090"}
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/8
+ name: Wetlands | max rows per page: 2000
+  fields: OBJECTID | ATTRIBUTE | WETLAND_TYPE | ACRES | HGM_CODE | HGM_DESC | SPCC_DESC | COW_CLASS1 | CIRC39_CLASS | HGM_LL_DESC | Shape | Shape_Length | Shape_Area
+ rows: 8455
+  columns: OBJECTID | ATTRIBUTE | WETLAND_TYPE | ACRES | HGM_CODE | HGM_DESC | SPCC_DESC | COW_CLASS1 | CIRC39_CLASS | HGM_LL_DESC | Shape | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "ATTRIBUTE": "PUBFh", "WETLAND_TYPE": "Freshwater Pond", "ACRES": 0.05705468, "HGM_CODE": "TEPDOU", "HGM_DESC": "Terrene Pond Outflow", "SPCC_DESC": "Shallow Open Water Community", "COW_CLASS1": "UB", "CIRC39_CLASS": 4, "HGM_LL_DESC": "Terrene Pond", "Shape": null, "Shape_Length": 192.9413688882406, "Shape_Area": 2485.54326240068}
+  row: {"OBJECTID": 2, "ATTRIBUTE": "PEM1B", "WETLAND_TYPE": "Freshwater Emergent Wetland", "ACRES": 2.28635807, "HGM_CODE": "TESLOU", "HGM_DESC": "Terrene Slope Outflow", "SPCC_DESC": "Wet Meadow", "COW_CLASS1": "EM", "CIRC39_CLASS": 2, "HGM_LL_DESC": "Terrene Slope", "Shape": null, "Shape_Length": 344.06120914206247, "Shape_Area": 5620.01644989872}
 
-===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/1
- name: Winona_City_Zoning | max rows per page: 2000
-  fields: OBJECTID | AREA | PERIMETER | ZONING_ | ZONING_ID | ZONE_CODE | ZONE_ | PRINCIPAL_ | HEIGHT_ST_ | HEIGHT_FT_ | YARDS_FT__ | YARDS_FT_1 | YARDS_FT_2 | FRONTAGE_F | LOT_AREA_F | CLUSTER_DE | ACRES | PERFEET | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
- rows: 189
-  columns: OBJECTID | AREA | PERIMETER | ZONING_ | ZONING_ID | ZONE_CODE | ZONE_ | PRINCIPAL_ | HEIGHT_ST_ | HEIGHT_FT_ | YARDS_FT__ | YARDS_FT_1 | YARDS_FT_2 | FRONTAGE_F | LOT_AREA_F | CLUSTER_DE | ACRES | PERFEET | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
-  row: {"OBJECTID": 788, "AREA": null, "PERIMETER": null, "ZONING_": null, "ZONING_ID": null, "ZONE_CODE": "B-3", "ZONE_": 13, "PRINCIPAL_": "General Business District", "HEIGHT_ST_": null, "HEIGHT_FT_": null, "YARDS_FT__": null, "YARDS_FT_1": null, "YARDS_FT_2": null, "FRONTAGE_F": null, "LOT_AREA_F": null, "CLUSTER_DE": null, "ACRES": 4.135, "PERFEET": null, "Shape": null, "created_user": "WINONA4", "created_date": 1498593212000, "last_edited_user": "WINONA4", "last_edited_date": 1569354056000, "Shape_Length": 1715.282570643321, "Shape_Area": 174711.61746540948}
-  row: {"OBJECTID": 789, "AREA": null, "PERIMETER": null, "ZONING_": null, "ZONING_ID": null, "ZONE_CODE": "B-2", "ZONE_": 12, "PRINCIPAL_": "Community Business District", "HEIGHT_ST_": null, "HEIGHT_FT_": null, "YARDS_FT__": null, "YARDS_FT_1": null, "YARDS_FT_2": null, "FRONTAGE_F": null, "LOT_AREA_F": null, "CLUSTER_DE": null, "ACRES": 3.174, "PERFEET": null, "Shape": null, "created_user": "WINONA4", "created_date": 1498593212000, "last_edited_user": "WINONA4", "last_edited_date": 1498593212000, "Shape_Length": 1585.72449529043, "Shape_Area": 138362.13559961316}
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/9
+ name: MRB | max rows per page: 2000
+  fields: OBJECTID | Id | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 1
+  columns: OBJECTID | Id | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "Id": 0, "Shape": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 445084.0495248635, "Shape_Area": 1155536447.453119}
 
-===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/2
- name: ParkingLots | max rows per page: 2000
-  fields: OBJECTID | STALLS | LOT_NUMBER | name | hr_limit_A | hr_limit_B | address | Shape | Shape_Length | Shape_Area
- rows: 29
-  columns: OBJECTID | STALLS | LOT_NUMBER | name | hr_limit_A | hr_limit_B | address | Shape | Shape_Length | Shape_Area
-  row: {"OBJECTID": 1, "STALLS": 20, "LOT_NUMBER": 15, "name": "(hidden)", "hr_limit_A": 0, "hr_limit_B": 0, "address": "131 W Broadway Street", "Shape": null, "Shape_Length": 299.7956231977469, "Shape_Area": 5391.240397665803}
-  row: {"OBJECTID": 2, "STALLS": 41, "LOT_NUMBER": 12, "name": "(hidden)", "hr_limit_A": 12, "hr_limit_B": 2, "address": "110 Johnson Street", "Shape": null, "Shape_Length": 439.34461807811397, "Shape_Area": 10397.242146036262}
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/10
+ name: Zoning_County_Municipalities | max rows per page: 2000
+  fields: OBJECTID | ZONING | ZONING_ID | ZONE | PIN | NAME | COMMENTS | ACRES | TOWN_CITY | Shape | Shape_Length | Shape_Area
+ rows: 290
+  columns: OBJECTID | ZONING | ZONING_ID | ZONE | PIN | NAME | COMMENTS | ACRES | TOWN_CITY | Shape | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "ZONING": "Multi-Family Residential", "ZONING_ID": "R-3", "ZONE": null, "PIN": null, "NAME": "(hidden)", "COMMENTS": null, "ACRES": 3.21188036, "TOWN_CITY": "(hidden)", "Shape": null, "Shape_Length": 1964.763829931043, "Shape_Area": 139908.94506421025}
+  row: {"OBJECTID": 2, "ZONING": "Urban Residential", "ZONING_ID": "R-2", "ZONE": null, "PIN": null, "NAME": "(hidden)", "COMMENTS": null, "ACRES": 59.60971216, "TOWN_CITY": "(hidden)", "Shape": null, "Shape_Length": 11916.241600582463, "Shape_Area": 2596588.703338667}
 
-===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/3
- name: Tree_Inventory | max rows per page: 2000
-  fields: OBJECTID | Tree_ID | Address | Date | Species | DBH | Health | EAB_Treate | Clearance_ | Notes | WaterBag | PruneDate | Field | PlantDate | EditBy | GlobalID | Shape
- rows: 11895
-  columns: OBJECTID | Tree_ID | Address | Date | Species | DBH | Health | EAB_Treate | Clearance_ | Notes | WaterBag | PruneDate | Field | PlantDate | EditBy | GlobalID | Shape
-  row: {"OBJECTID": 1, "Tree_ID": "TMIDTOWN3", "Address": "midtown lot on e 4th", "Date": 1601510400000, "Species": "Ash - Green", "DBH": 25, "Health": "Good", "EAB_Treate": "Yes", "Clearance_": " ", "Notes": "5, treated 2022", "WaterBag": " ", "PruneDate": -2209161600000, "Field": 5, "PlantDate": -2209161600000, "EditBy": " ", "GlobalID": "9011f91f-9615-4f14-ad79-7ee9aa142074", "Shape": null}
-  row: {"OBJECTID": 2, "Tree_ID": "TMIDTOWN1", "Address": "midtown lot on e 4th", "Date": 1601510400000, "Species": "Oak - Chinkapin", "DBH": 2, "Health": "Good", "EAB_Treate": "No", "Clearance_": " ", "Notes": " ", "WaterBag": " ", "PruneDate": -2209161600000, "Field": 0, "PlantDate": -2209161600000, "EditBy": " ", "GlobalID": "bf2daa15-cd60-4f55-9614-dec6cd1b16b8", "Shape": null}
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/11
+ name: Wilson_Zoning | max rows per page: 2000
+  fields: OBJECTID_1 | OBJECTID | ZONING | ZONING_ID | ZONE | PIN | NAME | COMMENTS | ACRES | TOWN_CITY | Shape_STAr | Shape_STLe | Shape | Shape_Length | Shape_Area
+ rows: 73
+  columns: OBJECTID_1 | OBJECTID | ZONING | ZONING_ID | ZONE | PIN | NAME | COMMENTS | ACRES | TOWN_CITY | Shape_STAr | Shape_STLe | Shape | Shape_Length | Shape_Area
+  row: {"OBJECTID_1": 1, "OBJECTID": 34, "ZONING": "Rural Residential", "ZONING_ID": "RR", "ZONE": " ", "PIN": " ", "NAME": "(hidden)", "COMMENTS": " ", "ACRES": 7.81579225, "TOWN_CITY": "(hidden)", "Shape_STAr": 388105.115069, "Shape_STLe": 2656.47078411, "Shape": null, "Shape_Length": 2656.4707841118334, "Shape_Area": 388105.1150757789}
+  row: {"OBJECTID_1": 2, "OBJECTID": 36, "ZONING": "Urban Residential", "ZONING_ID": "UR", "ZONE": " ", "PIN": " ", "NAME": "(hidden)", "COMMENTS": "Re-zoned 7/03", "ACRES": 116.90045326, "TOWN_CITY": "(hidden)", "Shape_STAr": 5091164.47716, "Shape_STLe": 11511.49128, "Shape": null, "Shape_Length": 11511.491280025122, "Shape_Area": 5091164.477170414}
 
-===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/4
- name: Bedrock_Geology_Polygons | max rows per page: 2000
-  fields: OBJECTID | ID | MAP_LABEL | SHAPE_LENG | DESCRIPTN | MAJOR_LITH | LITHO_MODI | MINOR_LITH | AGE | MATRX_COMP | ERA | Shape | Shape_Length | Shape_Area
- rows: 470
-  columns: OBJECTID | ID | MAP_LABEL | SHAPE_LENG | DESCRIPTN | MAJOR_LITH | LITHO_MODI | MINOR_LITH | AGE | MATRX_COMP | ERA | Shape | Shape_Length | Shape_Area
-  row: {"OBJECTID": 1, "ID": 0, "MAP_LABEL": "Opg", "SHAPE_LENG": 269.91965659, "DESCRIPTN": "Platteville and Glenwood Formations", "MAJOR_LITH": "Limestone", "LITHO_MODI": " ", "MINOR_LITH": "Shale", "AGE": "Upper Ordovician", "MATRX_COMP": "Carbonate and fine clastic", "ERA": "Paleozoic", "Shape": null, "Shape_Length": 885.9022905323939, "Shape_Area": 27533.62122924672}
-  row: {"OBJECTID": 2, "ID": 0, "MAP_LABEL": "Os", "SHAPE_LENG": 341.88288506, "DESCRIPTN": "St. Peter Sandstone", "MAJOR_LITH": "Sandstone", "LITHO_MODI": "Fine to medium grained", "MINOR_LITH": " ", "AGE": "Middle to Upper Ordovician", "MATRX_COMP": "Coarse clastic", "ERA": "Paleozoic", "Shape": null, "Shape_Length": 1122.083463550058, "Shape_Area": 71252.2777949336}
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/12
+ name: RuralHeritage_Zoning | max rows per page: 2000
+  fields: OBJECTID_1 | OBJECTID | ZONING | ZONING_ID | ZONE | PIN | NAME | COMMENTS | ACRES | TOWN_CITY | Shape_STAr | Shape_STLe | Shape | Shape_Length | Shape_Area
+ rows: 311
+  columns: OBJECTID_1 | OBJECTID | ZONING | ZONING_ID | ZONE | PIN | NAME | COMMENTS | ACRES | TOWN_CITY | Shape_STAr | Shape_STLe | Shape | Shape_Length | Shape_Area
+  row: {"OBJECTID_1": 1, "OBJECTID": 89, "ZONING": "Rural Heritage", "ZONING_ID": "RH", "ZONE": " ", "PIN": "040001280", "NAME": "(hidden)", "COMMENTS": " ", "ACRES": 79.17385454, "TOWN_CITY": "(hidden)", "Shape_STAr": 3448799.29356, "Shape_STLe": 7865.50610423, "Shape": null, "Shape_Length": 7865.506104236054, "Shape_Area": 3448799.293552138}
+  row: {"OBJECTID_1": 2, "OBJECTID": 90, "ZONING": "Rural Heritage", "ZONING_ID": "RH", "ZONE": " ", "PIN": "100002150", "NAME": "(hidden)", "COMMENTS": " ", "ACRES": 8.96734603, "TOWN_CITY": "(hidden)", "Shape_STAr": 390616.039507, "Shape_STLe": 2895.67549576, "Shape": null, "Shape_Length": 2895.675495753536, "Shape_Area": 390616.03950363724}
 
-===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/5
- name: Bldg_Setback | max rows per page: 2000
-  fields: OBJECTID | ID | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
- rows: 8
-  columns: OBJECTID | ID | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
-  row: {"OBJECTID": 1, "ID": 0, "Shape": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 2087.239969757678, "Shape_Area": 122401.0477663487}
-  row: {"OBJECTID": 2, "ID": 0, "Shape": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 3232.7885356214842, "Shape_Area": 196884.54177060883}
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/13
+ name: Winona_Bluffs_100ft_Setback | max rows per page: 2000
+  fields: OBJECTID | ID | GRIDCODE | BUFF_DIST | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 2158
+  columns: OBJECTID | ID | GRIDCODE | BUFF_DIST | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "ID": 157, "GRIDCODE": 1, "BUFF_DIST": null, "Shape": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 2144.675551474875, "Shape_Area": 75753.08981752442}
+  row: {"OBJECTID": 2, "ID": 158, "GRIDCODE": 1, "BUFF_DIST": null, "Shape": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 1530.2990086831574, "Shape_Area": 55403.6462241435}
 
-===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/6
- name: Shoreland | max rows per page: 2000
-  fields: OBJECTID | BUFF_AREA | BUFF_ID | BUFF_DIST | NEWBUFF_DI | SHORELAND | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
- rows: 23
-  columns: OBJECTID | BUFF_AREA | BUFF_ID | BUFF_DIST | NEWBUFF_DI | SHORELAND | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
-  row: {"OBJECTID": 1, "BUFF_AREA": 20.63365, "BUFF_ID": 0, "BUFF_DIST": 302.5, "NEWBUFF_DI": null, "SHORELAND": "0", "Shape": null, "GlobalID": "{4DC2BC2E-BC7D-435E-81B6-F3DE0C82E706}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 4167.602806452998, "Shape_Area": 898802.125846303}
-  row: {"OBJECTID": 2, "BUFF_AREA": 7.33721, "BUFF_ID": 0, "BUFF_DIST": 302.5, "NEWBUFF_DI": null, "SHORELAND": "0", "Shape": null, "GlobalID": "{D413A7BB-35FD-4E15-A6AE-378C4314DDAD}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 2007.2249672538333, "Shape_Area": 319609.0184456183}
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/14
+ name: Floodplain | max rows per page: 2000
+  fields: OBJECTID | FEMA_ | FEMA_ID | FIPS | COMMUNITY | FIRM_PANEL | QUAD | ZONE_ | FLOODWAY | COBRA | SFHA | SYMBOL | PANEL_TYP | ST_FIPS | CO_FIPS | STATE | PCOMM | PANEL | LAT | LONG_ | QUAD_UNIT | PANEL_DATE | UPDATE_ | Acres | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 750
+  columns: OBJECTID | FEMA_ | FEMA_ID | FIPS | COMMUNITY | FIRM_PANEL | QUAD | ZONE_ | FLOODWAY | COBRA | SFHA | SYMBOL | PANEL_TYP | ST_FIPS | CO_FIPS | STATE | PCOMM | PANEL | LAT | LONG_ | QUAD_UNIT | PANEL_DATE | UPDATE_ | Acres | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "FEMA_": 2, "FEMA_ID": 1, "FIPS": "27169", "COMMUNITY": "0525", "FIRM_PANEL": "2705250025C", "QUAD": "44091-B7", "ZONE_": "AE", "FLOODWAY": " ", "COBRA": "COBRA_OUT", "SFHA": "IN", "SYMBOL": 4, "PANEL_TYP": "CBPP", "ST_FIPS": "27", "CO_FIPS": "169", "STATE": "27", "PCOMM": "0525", "PANEL": "0025C", "LAT": "44", "LONG_": "091", "QUAD_UNIT": "B7", "PANEL_DATE": "2705250025C   Jan. 18, 1984", "UPDATE_": "", "Acres": 276.6259174, "Shape": null, "GlobalID": "{570CEF7C-A543-4FE6-A748-18E3CA286F7B}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 22863.852221681278, "Shape_Area": 12049824.962053481}
+  row: {"OBJECTID": 2, "FEMA_": 3, "FEMA_ID": 2, "FIPS": "27169", "COMMUNITY": "0525", "FIRM_PANEL": "27157C0405D", "QUAD": "44091-B7", "ZONE_": "AE", "FLOODWAY": " ", "COBRA": "COBRA_OUT", "SFHA": "IN", "SYMBOL": 4, "PANEL_TYP": "CBPP", "ST_FIPS": "27", "CO_FIPS": "169", "STATE": "27", "PCOMM": "0525", "PANEL": "0025C", "LAT": "44", "LONG_": "091", "QUAD_UNIT": "B7", "PANEL_DATE": "27157C0405D   June 20, 2000", "UPDATE_": "3/8/2011", "Acres": 30.81192967, "Shape": null, "GlobalID": "{0BE69F76-ACF9-4965-A1FC-E28393B81B64}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 5599.914869327942, "Shape_Area": 1342167.6566416821}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/15
+ name: Roads | max rows per page: 2000
+  fields: OBJECTID | CENTERLINEID | FROMLEFT | FROMRIGHT | TOLEFT | TORIGHT | PRE_DIR | ST_PRE_DIR | ST_PRE_SEP | FULLNAME | SUFX | POST_DIR | ST_POS_MOD | FEDROUTE | FEDRTETYPE | AFEDRTE | AFEDRTETYPE | STROUTE | STRTETYPE | ASTRTE | ASTRTETYPE | CTYROUTE | ROADLEVEL | INWATER | OWNEDBY | MAINTBY | MUNILEFT | MUNIRIGHT | POSTCOMM_L | POSTCOMM_R | COUNTY_L | COUNTY_R | STATELEFT | STATERIGHT | COUNTRY_L | COUNTRY_R | ZIPLEFT | ZIPRIGHT | POSTAL_CITY | LST_PREDIR | LST_NAME | LST_POSTTYP | LST_POSDIR | PARITY_L | PARITY_R | MTFCC | ONEWAYDIR | POSTED_SPEED | SPEED_IMP | ESNLEFT | ESNRIGHT | MSAGLEFT | MSAGRIGHT | PSAPLEFT | PSAPRIGHT | SOURCE | EDITED_DT | EFF_DATE | EXP_DATE | ROUTE_ID | ROUTE_SYS | ROUTE_DIR | DIR_RTE_ID | NAME2 | NAME3 | NAME4 | T_ADR_FR_L | T_ADR_FR_R | T_ADR_TO_L | T_ADR_TO_R | CITYID_L | CITYID_R | ROADCLASS | ROAD_SURFACE | EMERG_ACC | LOC_STATE | ELEV_FROM | ELEV_TO | ROUTE_NAME | ROUTE_NUM | PRIME_SEC | ROAD_TYPE | ROAD_CONDITION | BLDG_SETBACK | MTCE_CONTACT | MTCE_WEB | MTCE_PHONE | Legend | COMMENTS | STATUS | EDITED_BY | TRAFFIC_DIR | created_date | last_edited_user | last_edited_date | GlobalID | ST_PRE_MOD | ST_PRE_TYP | A1_MSAG_YN | A2_MSAG_YN | A3_MSAG_YN | EXCEPTION | CO_CODE_L | CO_CODE_R | SHAPE | MILEAGE | FULLNAMECOMBINED | SHAPE_Length
+ rows: 5530
+  columns: OBJECTID | CENTERLINEID | FROMLEFT | FROMRIGHT | TOLEFT | TORIGHT | PRE_DIR | ST_PRE_DIR | ST_PRE_SEP | FULLNAME | SUFX | POST_DIR | ST_POS_MOD | FEDROUTE | FEDRTETYPE | AFEDRTE | AFEDRTETYPE | STROUTE | STRTETYPE | ASTRTE | ASTRTETYPE | CTYROUTE | ROADLEVEL | INWATER | OWNEDBY | MAINTBY | MUNILEFT | MUNIRIGHT | POSTCOMM_L | POSTCOMM_R | COUNTY_L | COUNTY_R | STATELEFT | STATERIGHT | COUNTRY_L | COUNTRY_R | ZIPLEFT | ZIPRIGHT | POSTAL_CITY | LST_PREDIR | LST_NAME | LST_POSTTYP | LST_POSDIR | PARITY_L | PARITY_R | MTFCC | ONEWAYDIR | POSTED_SPEED | SPEED_IMP | ESNLEFT | ESNRIGHT | MSAGLEFT | MSAGRIGHT | PSAPLEFT | PSAPRIGHT | SOURCE | EDITED_DT | EFF_DATE | EXP_DATE | ROUTE_ID | ROUTE_SYS | ROUTE_DIR | DIR_RTE_ID | NAME2 | NAME3 | NAME4 | T_ADR_FR_L | T_ADR_FR_R | T_ADR_TO_L | T_ADR_TO_R | CITYID_L | CITYID_R | ROADCLASS | ROAD_SURFACE | EMERG_ACC | LOC_STATE | ELEV_FROM | ELEV_TO | ROUTE_NAME | ROUTE_NUM | PRIME_SEC | ROAD_TYPE | ROAD_CONDITION | BLDG_SETBACK | MTCE_CONTACT | MTCE_WEB | MTCE_PHONE | Legend | COMMENTS | STATUS | EDITED_BY | TRAFFIC_DIR | created_date | last_edited_user | last_edited_date | GlobalID | ST_PRE_MOD | ST_PRE_TYP | A1_MSAG_YN | A2_MSAG_YN | A3_MSAG_YN | EXCEPTION | CO_CODE_L | CO_CODE_R | SHAPE | MILEAGE | FULLNAMECOMBINED | SHAPE_Length
+  row: {"OBJECTID": 1, "CENTERLINEID": null, "FROMLEFT": 0, "FROMRIGHT": 0, "TOLEFT": 0, "TORIGHT": 0, "PRE_DIR": null, "ST_PRE_DIR": null, "ST_PRE_SEP": null, "FULLNAME": "(hidden)", "SUFX": 7, "POST_DIR": null, "ST_POS_MOD": null, "FEDROUTE": null, "FEDRTETYPE": null, "AFEDRTE": null, "AFEDRTETYPE": null, "STROUTE": null, "STRTETYPE": null, "ASTRTE": null, "ASTRTETYPE": null, "CTYROUTE": null, "ROADLEVEL": null, "INWATER": null, "OWNEDBY": "(hidden)", "MAINTBY": 11, "MUNILEFT": 32, "MUNIRIGHT": 32, "POSTCOMM_L": 14, "POSTCOMM_R": 14, "COUNTY_L": 1, "COUNTY_R": 1, "STATELEFT": 1, "STATERIGHT": 1, "COUNTRY_L": 1, "COUNTRY_R": 1, "ZIPLEFT": 14, "ZIPRIGHT": 14, "POSTAL_CITY": 11, "LST_PREDIR": null, "LST_NAME": "(hidden)", "LST_POSTTYP": null, "LST_POSDIR": null, "PARITY_L": null, "PARITY_R": null, "MTFCC": 3, "ONEWAYDIR": 3, "POSTED_SPEED": 30, "SPEED_IMP": null, "ESNLEFT": "3399", "ESNRIGHT": "3399", "MSAGLEFT": "Winona", "MSAGRIGHT": "Winona", "PSAPLEFT": "0406", "PSAPRIGHT": "0406", "SOURCE": "WINONA COUNTY", "EDITED_DT": 1490054400000, "EFF_DATE": null, "EXP_DATE": null, "ROUTE_ID": null, "ROUTE_SYS": "10", "ROUTE_DIR": null, "DIR_RTE_ID": null, "NAME2": "(hidden)", "NAME3": "(hidden)", "NAME4": "(hidden)", "T_ADR_FR_L": null, "T_ADR_FR_R": null, "T_ADR_TO_L": null, "T_ADR_TO_R": null, "CITYID_L": "02397348", "CITYID_R": "02397348", "ROADCLASS": 6, "ROAD_SURFACE": 1, "EMERG_ACC": null, "LOC_STATE": null, "ELEV_FROM": "(hidden)", "ELEV_TO": "(hidden)", "ROUTE_NAME": "(hidden)", "ROUTE_NUM": null, "PRIME_SEC": null, "ROAD_TYPE": 2, "ROAD_CONDITION": null, "BLDG_SETBACK": 0, "MTCE_CONTACT": "(hidden)", "MTCE_WEB": "https://www.cityofwinona.com/city-services/public-works/street-department/", "MTCE_PHONE": "507-457-8276", "Legend": 1, "COMMENTS": null, "STATUS": "ACTIVE", "EDITED_BY": "WINONA COUNTY", "TRAFFIC_DIR": 1, "created_date": null, "last_edited_user": null, "last_edited_date": null, "GlobalID": "{DBBA202C-F19E-4C2D-AE1C-B5197251B74C}", "ST_PRE_MOD": null, "ST_PRE_TYP": null, "A1_MSAG_YN": null, "A2_MSAG_YN": null, "A3_MSAG_YN": null, "EXCEPTION": null, "CO_CODE_L": 169, "CO_CODE_R": 169, "SHAPE": null, "MILEAGE": 0.05877023, "FULLNAMECOMBINED": "(hidden)", "SHAPE_Length": 329.1841869352294}
+  row: {"OBJECTID": 2, "CENTERLINEID": null, "FROMLEFT": 0, "FROMRIGHT": 0, "TOLEFT": 0, "TORIGHT": 0, "PRE_DIR": null, "ST_PRE_DIR": null, "ST_PRE_SEP": null, "FULLNAME": "(hidden)", "SUFX": null, "POST_DIR": null, "ST_POS_MOD": null, "FEDROUTE": null, "FEDRTETYPE": null, "AFEDRTE": null, "AFEDRTETYPE": null, "STROUTE": null, "STRTETYPE": null, "ASTRTE": null, "ASTRTETYPE": null, "CTYROUTE": null, "ROADLEVEL": null, "INWATER": null, "OWNEDBY": "(hidden)", "MAINTBY": 7, "MUNILEFT": 28, "MUNIRIGHT": 28, "POSTCOMM_L": 10, "POSTCOMM_R": 10, "COUNTY_L": 1, "COUNTY_R": 1, "STATELEFT": 1, "STATERIGHT": 1, "COUNTRY_L": 1, "COUNTRY_R": 1, "ZIPLEFT": 10, "ZIPRIGHT": 10, "POSTAL_CITY": 7, "LST_PREDIR": null, "LST_NAME": "(hidden)", "LST_POSTTYP": null, "LST_POSDIR": null, "PARITY_L": null, "PARITY_R": null, "MTFCC": 3, "ONEWAYDIR": 3, "POSTED_SPEED": 55, "SPEED_IMP": null, "ESNLEFT": "3368", "ESNRIGHT": "3368", "MSAGLEFT": "Rollingstone", "MSAGRIGHT": "Rollingstone", "PSAPLEFT": "0406", "PSAPRIGHT": "0406", "SOURCE": "WINONA COUNTY", "EDITED_DT": 1490054400000, "EFF_DATE": null, "EXP_DATE": null, "ROUTE_ID": null, "ROUTE_SYS": "10", "ROUTE_DIR": null, "DIR_RTE_ID": null, "NAME2": "(hidden)", "NAME3": "(hidden)", "NAME4": "(hidden)", "T_ADR_FR_L": null, "T_ADR_FR_R": null, "T_ADR_TO_L": null, "T_ADR_TO_R": null, "CITYID_L": "02396421", "CITYID_R": "02396421", "ROADCLASS": 6, "ROAD_SURFACE": 1, "EMERG_ACC": null, "LOC_STATE": null, "ELEV_FROM": "(hidden)", "ELEV_TO": "(hidden)", "ROUTE_NAME": "(hidden)", "ROUTE_NUM": null, "PRIME_SEC": null, "ROAD_TYPE": 2, "ROAD_CONDITION": null, "BLDG_SETBACK": 0, "MTCE_CONTACT": "(hidden)", "MTCE_WEB": null, "MTCE_PHONE": null, "Legend": 1, "COMMENTS": null, "STATUS": "ACTIVE", "EDITED_BY": "WINONA COUNTY", "TRAFFIC_DIR": 1, "created_date": null, "last_edited_user": null, "last_edited_date": null, "GlobalID": "{7CDC7028-524F-49F4-A376-1ACAD78989C5}", "ST_PRE_MOD": null, "ST_PRE_TYP": null, "A1_MSAG_YN": null, "A2_MSAG_YN": null, "A3_MSAG_YN": null, "EXCEPTION": null, "CO_CODE_L": 169, "CO_CODE_R": 169, "SHAPE": null, "MILEAGE": 0.15637928, "FULLNAMECOMBINED": "(hidden)", "SHAPE_Length": 825.6825860393276}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/16
+ name: Railroads | max rows per page: 2000
+  fields: OBJECTID | RAILROAD_S | MAIN_RR_OP | RR_DIVISIO | RR_SUBDIVI | RR_SECTION | FULLNAME | COMMENTS | MTFCC | Shape | Shape_Length
+ rows: 97
+  columns: OBJECTID | RAILROAD_S | MAIN_RR_OP | RR_DIVISIO | RR_SUBDIVI | RR_SECTION | FULLNAME | COMMENTS | MTFCC | Shape | Shape_Length
+  row: {"OBJECTID": 1, "RAILROAD_S": 234, "MAIN_RR_OP": "UP", "RR_DIVISIO": "Twin Cities_UP", "RR_SUBDIVI": "(hidden)", "RR_SECTION": "234", "FULLNAME": "(hidden)", "COMMENTS": null, "MTFCC": "R1011", "Shape": null, "Shape_Length": 2252.312659209245}
+  row: {"OBJECTID": 2, "RAILROAD_S": 234, "MAIN_RR_OP": "UP", "RR_DIVISIO": "Twin Cities_UP", "RR_SUBDIVI": "(hidden)", "RR_SECTION": "234", "FULLNAME": "(hidden)", "COMMENTS": null, "MTFCC": "R1011", "Shape": null, "Shape_Length": 2571.9095802506477}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/17
+ name: Sections | max rows per page: 2000
+  fields: OBJECTID_12 | OBJECTID | SEC_ID | AREA | LEN | FID_1 | OBJECTID_1 | AREA_ | PERIMETER | NUMBER_ | COUNTY_FIP | FIPS | SHAPE_LENG | COUNTY | TOWNSHIP | SECTION_NU | TOWN_SEC | ICOMAPATTR | DISTANCE | Shape | GlobalID | Shape_Length | Shape_Area
+ rows: 676
+  columns: OBJECTID_12 | OBJECTID | SEC_ID | AREA | LEN | FID_1 | OBJECTID_1 | AREA_ | PERIMETER | NUMBER_ | COUNTY_FIP | FIPS | SHAPE_LENG | COUNTY | TOWNSHIP | SECTION_NU | TOWN_SEC | ICOMAPATTR | DISTANCE | Shape | GlobalID | Shape_Length | Shape_Area
+  row: {"OBJECTID_12": 1, "OBJECTID": 528, "SEC_ID": "16", "AREA": null, "LEN": null, "FID_1": 0, "OBJECTID_1": 0, "AREA_": null, "PERIMETER": 186946.01068, "NUMBER_": 85, "COUNTY_FIP": "169", "FIPS": "27169", "SHAPE_LENG": 21081.61446, "COUNTY": "169", "TOWNSHIP": "(hidden)", "SECTION_NU": "16", "TOWN_SEC": "(hidden)", "ICOMAPATTR": " ", "DISTANCE": 0, "Shape": null, "GlobalID": "{C6074F12-892A-437D-BB89-54072E97C3AE}", "Shape_Length": 21080.743823466837, "Shape_Area": 27773395.6722746}
+  row: {"OBJECTID_12": 2, "OBJECTID": 529, "SEC_ID": "15", "AREA": null, "LEN": null, "FID_1": 1, "OBJECTID_1": 0, "AREA_": null, "PERIMETER": 186946.01068, "NUMBER_": 85, "COUNTY_FIP": "169", "FIPS": "27169", "SHAPE_LENG": 21128.97488, "COUNTY": "169", "TOWNSHIP": "(hidden)", "SECTION_NU": "15", "TOWN_SEC": "(hidden)", "ICOMAPATTR": " ", "DISTANCE": 0, "Shape": null, "GlobalID": "{32D44B86-35C1-4502-A618-3592B6EFC619}", "Shape_Length": 21082.755877336233, "Shape_Area": 27908988.962944273}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/18
+ name: Block | max rows per page: 2000
+  fields: OBJECTID | BLOCK_NUM | Create_Date | Comment_1 | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 2443
+  columns: OBJECTID | BLOCK_NUM | Create_Date | Comment_1 | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 12200, "BLOCK_NUM": "1", "Create_Date": 1576454400000, "Comment_1": "BRENNER PLAT", "Shape": null, "created_user": "WINONA3", "created_date": 1576514912000, "last_edited_user": "WINONA3", "last_edited_date": 1576514932000, "Shape_Length": 1215.791950091571, "Shape_Area": 92376.49741719953}
+  row: {"OBJECTID": 12572, "BLOCK_NUM": "2", "Create_Date": 1394496000000, "Comment_1": null, "Shape": null, "created_user": "SA", "created_date": 1559762622000, "last_edited_user": "SA", "last_edited_date": 1559762622000, "Shape_Length": 1200.0008298756006, "Shape_Area": 89997.50806041824}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/19
+ name: Lots | max rows per page: 2000
+  fields: OBJECTID | LOT_NUM | Create_Date | Comment_1 | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 17659
+  columns: OBJECTID | LOT_NUM | Create_Date | Comment_1 | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 33694, "LOT_NUM": "22", "Create_Date": "11/13/19", "Comment_1": "SARATOGA ", "Shape": null, "created_user": "WINONA3", "created_date": 1573656295000, "last_edited_user": "WINONA3", "last_edited_date": 1573656356000, "Shape_Length": 660.011809985445, "Shape_Area": 19124.996437962145}
+  row: {"OBJECTID": 34013, "LOT_NUM": "9", "Create_Date": "2006/09/09 9:00:00 AM", "Comment_1": null, "Shape": null, "created_user": "SA", "created_date": 1559762049000, "last_edited_user": "SA", "last_edited_date": 1559762049000, "Shape_Length": 946.4770827204924, "Shape_Area": 39251.00671117238}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/20
+ name: Quarter_Quarter | max rows per page: 2000
+  fields: OBJECTID_12 | OBJECTID | QQ_ID | AREA | LEN | FID_1 | OBJECTID_2 | OBJECTID_1 | AREA_ | PERIMETER | NUMBER_ | COUNTY_FIP | FIPS | COUNTY | TOWNSHIP | SECTION_NU | TOWN_SEC | QUARTER | QRT_QRT | COMPLETE | STATUS | NAME | YEAR_CLOSE | E_W_OFFIC | N_S_OFFIC | FID_1_1 | SHAPE_LENG | GLO_STATUS | ICOMAPATTR | ACRES | QQ_NAME | DISTANCE | Shape | GlobalID | Shape_Length | Shape_Area
+ rows: 10219
+  columns: OBJECTID_12 | OBJECTID | QQ_ID | AREA | LEN | FID_1 | OBJECTID_2 | OBJECTID_1 | AREA_ | PERIMETER | NUMBER_ | COUNTY_FIP | FIPS | COUNTY | TOWNSHIP | SECTION_NU | TOWN_SEC | QUARTER | QRT_QRT | COMPLETE | STATUS | NAME | YEAR_CLOSE | E_W_OFFIC | N_S_OFFIC | FID_1_1 | SHAPE_LENG | GLO_STATUS | ICOMAPATTR | ACRES | QQ_NAME | DISTANCE | Shape | GlobalID | Shape_Length | Shape_Area
+  row: {"OBJECTID_12": 1, "OBJECTID": 1781, "QQ_ID": "NW SW", "AREA": null, "LEN": null, "FID_1": 351, "OBJECTID_2": 0, "OBJECTID_1": 16359, "AREA_": null, "PERIMETER": 186946.01068, "NUMBER_": 85, "COUNTY_FIP": "169", "FIPS": "27169", "COUNTY": "169", "TOWNSHIP": "(hidden)", "SECTION_NU": "32", "TOWN_SEC": "(hidden)", "QUARTER": "SW", "QRT_QRT": "NW", "COMPLETE": "WL-32-NW-SW", "STATUS": "OPEN", "NAME": "(hidden)", "YEAR_CLOSE": "N/A", "E_W_OFFIC": " ", "N_S_OFFIC": " ", "FID_1_1": 7525, "SHAPE_LENG": 5222.01437, "GLO_STATUS": "Visual Correction", "ICOMAPATTR": " ", "ACRES": 40.23396301, "QQ_NAME": "(hidden)", "DISTANCE": 0, "Shape": null, "GlobalID": "{7B97B056-4EDC-44B5-BD1C-ADD0A298CC4B}", "Shape_Length": 5262.147022810657, "Shape_Area": 1730579.9985501457}
+  row: {"OBJECTID_12": 2, "OBJECTID": 1780, "QQ_ID": "NE SE", "AREA": null, "LEN": null, "FID_1": 356, "OBJECTID_2": 0, "OBJECTID_1": 16351, "AREA_": null, "PERIMETER": 186946.01068, "NUMBER_": 85, "COUNTY_FIP": "169", "FIPS": "27169", "COUNTY": "169", "TOWNSHIP": "(hidden)", "SECTION_NU": "31", "TOWN_SEC": "(hidden)", "QUARTER": "SE", "QRT_QRT": "NE", "COMPLETE": "WL-31-NE-SE", "STATUS": "OPEN", "NAME": "(hidden)", "YEAR_CLOSE": "N/A", "E_W_OFFIC": " ", "N_S_OFFIC": " ", "FID_1_1": 7530, "SHAPE_LENG": 5294.49229, "GLO_STATUS": "Visual Correction", "ICOMAPATTR": " ", "ACRES": 39.22707366, "QQ_NAME": "(hidden)", "DISTANCE": 0, "Shape": null, "GlobalID": "{7F546873-ECE5-4B7B-A293-44B31599BC35}", "Shape_Length": 5265.260176793615, "Shape_Area": 1732674.064829184}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/21
+ name: Municipalities | max rows per page: 2000
+  fields: OBJECTID | NUMBER_ | NAME | COUNTY_FIP | FIPS | ACRES | Type | Pop_1990 | Pop_2000 | Pop_2010 | Pop_90_00 | Pop_00_10 | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 32
+  columns: OBJECTID | NUMBER_ | NAME | COUNTY_FIP | FIPS | ACRES | Type | Pop_1990 | Pop_2000 | Pop_2010 | Pop_90_00 | Pop_00_10 | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "NUMBER_": 85, "NAME": "(hidden)", "COUNTY_FIP": "169", "FIPS": "27169", "ACRES": 22744.7, "Type": "Township", "Pop_1990": 424, "Pop_2000": 301, "Pop_2010": 357, "Pop_90_00": -40.86378737, "Pop_00_10": 15.69, "Shape": null, "GlobalID": "{1C76E635-ACAC-494B-B47E-2F0A1D164D1B}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 125904.11092878622, "Shape_Area": 990759313.0164447}
+  row: {"OBJECTID": 2, "NUMBER_": 85, "NAME": "(hidden)", "COUNTY_FIP": "169", "FIPS": "27169", "ACRES": 22927.87, "Type": "Township", "Pop_1990": 389, "Pop_2000": 360, "Pop_2010": 355, "Pop_90_00": -8.05555555, "Pop_00_10": -1.41, "Shape": null, "GlobalID": "{F88313F5-0719-4AFA-8A71-CEF69FBEFAF1}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 126399.93811437477, "Shape_Area": 998738108.1853238}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/22
+ name: Winona_Boundary | max rows per page: 2000
+  fields: OBJECTID_1 | OBJECTID | AREA_ | PERIMETER | NEW_COUNTY | NEW_COUN_1 | NUMBER_ | NAME | COUNTY_FIP | FIPS | SHAPE_LENG | ICOMAPATTR | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 1
+ FAILED URLError(TimeoutError('timed out'))
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/23
+ name: School_Districts | max rows per page: 2000
+  fields: OBJECTID | UNI_TYP | UNI_MAJ | UNI_NAM | ELEM | MIDD | HIGH | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 10
+  columns: OBJECTID | UNI_TYP | UNI_MAJ | UNI_NAM | ELEM | MIDD | HIGH | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "UNI_TYP": 1, "UNI_MAJ": 227, "UNI_NAM": "Chatfield", "ELEM": "CHATFIELD", "MIDD": " ", "HIGH": "CHATFIELD", "Shape": null, "GlobalID": "{06C3853A-DFE3-4BBE-AA5A-82C922AAED72}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 20856.848424300744, "Shape_Area": 12032098.486837704}
+  row: {"OBJECTID": 2, "UNI_TYP": 1, "UNI_MAJ": 239, "UNI_NAM": "Rushford-Peterson", "ELEM": "RUSHFORD-PETERSON", "MIDD": "RUSHFORD-PETERSON", "HIGH": "RUSHFORD-PETERSON", "Shape": null, "GlobalID": "{292ACEBA-8DF1-4028-8143-8AE9A6FC9D23}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 279759.85589265777, "Shape_Area": 1021842865.9011151}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/24
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | PARCEL_NUM | DOCUMENTNUM | SOURCE | COMMENTS | Need_Verify | Ver_Source | Comment_1 | Comment_2 | Create_Date | LU_Obs_Code | LU_Obs_Desc | LU_Rec_Code | LU_Rec_Desc | Acres | Town_City | House_Number | Street_Name | StreetType | Street_Direction | Shape | created_user | created_date | last_edited_user | last_edited_date | Zoning_Desc | Zoning_ID | MAT_ID | Longitude | Latitude | Rural_Heritage | Shape_Length | Shape_Area
+ rows: 25566
+  columns: OBJECTID | PARCEL_NUM | DOCUMENTNUM | SOURCE | COMMENTS | Need_Verify | Ver_Source | Comment_1 | Comment_2 | Create_Date | LU_Obs_Code | LU_Obs_Desc | LU_Rec_Code | LU_Rec_Desc | Acres | Town_City | House_Number | Street_Name | StreetType | Street_Direction | Shape | created_user | created_date | last_edited_user | last_edited_date | Zoning_Desc | Zoning_ID | MAT_ID | Longitude | Latitude | Rural_Heritage | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "PARCEL_NUM": "100001420", "DOCUMENTNUM": "4", "SOURCE": "AS400", "COMMENTS": " ", "Need_Verify": 0, "Ver_Source": 0, "Comment_1": " ", "Comment_2": " ", "Create_Date": 1157760000000, "LU_Obs_Code": "101", "LU_Obs_Desc": "AGRICULTURAL", "LU_Rec_Code": "000009", "LU_Rec_Desc": "AG LAND ONLY, 34.5 +", "Acres": 38.16, "Town_City": "(hidden)", "House_Number": 0, "Street_Name": "(hidden)", "StreetType": " ", "Street_Direction": " ", "Shape": null, "created_user": null, "created_date": null, "last_edited_user": "WINONA2", "last_edited_date": 1796074880000, "Zoning_Desc": "Agriculture/Resource Conservation", "Zoning_ID": "A/RC", "MAT_ID": 1, "Longitude": -91.51845232, "Latitude": 43.91716316, "Rural_Heritage": null, "Shape_Length": 6050.485072877578, "Shape_Area": 1662235.4651658041}
+  row: {"OBJECTID": 2, "PARCEL_NUM": "100001430", "DOCUMENTNUM": "336764", "SOURCE": "DEED", "COMMENTS": "SEE DL", "Need_Verify": 0, "Ver_Source": 0, "Comment_1": " ", "Comment_2": " ", "Create_Date": 1157760000000, "LU_Obs_Code": "101", "LU_Obs_Desc": "AGRICULTURAL", "LU_Rec_Code": "000009", "LU_Rec_Desc": "AG LAND ONLY, 34.5 +", "Acres": 37.89, "Town_City": "(hidden)", "House_Number": 0, "Street_Name": "(hidden)", "StreetType": " ", "Street_Direction": " ", "Shape": null, "created_user": null, "created_date": null, "last_edited_user": "WINONA2", "last_edited_date": 1796074880000, "Zoning_Desc": "Agriculture/Resource Conservation", "Zoning_ID": "A/RC", "MAT_ID": 2, "Longitude": -91.51364495, "Latitude": 43.91793229, "Rural_Heritage": null, "Shape_Length": 5490.1906945707415, "Shape_Area": 1650691.226405951}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/25
+ name: City_Town_Halls | max rows per page: 2000
+  fields: OBJECTID_1 | OBJECTID | ID | NAME | ADDRESS | TYPE | CITY | POLLING_SI | Shape | PIN | RuleID | Override | RuleID_1 | Override_1 | RuleID_2 | Override_2 | RuleID_3 | Override_3
+ rows: 32
+  columns: OBJECTID_1 | OBJECTID | ID | NAME | ADDRESS | TYPE | CITY | POLLING_SI | Shape | PIN | RuleID | Override | RuleID_1 | Override_1 | RuleID_2 | Override_2 | RuleID_3 | Override_3
+  row: {"OBJECTID_1": 1, "OBJECTID": 1, "ID": 0, "NAME": "(hidden)", "ADDRESS": "12754 Town Hall Rd", "TYPE": "Town Hall", "CITY": "Altura", "POLLING_SI": "Yes", "Shape": null, "PIN": "170003650", "RuleID": 2, "Override": null, "RuleID_1": 2, "Override_1": null, "RuleID_2": 2, "Override_2": null, "RuleID_3": 2, "Override_3": null}
+  row: {"OBJECTID_1": 2, "OBJECTID": 3, "ID": 0, "NAME": "(hidden)", "ADDRESS": "12835 County Road 6", "TYPE": "Town Hall", "CITY": "Chatfield", "POLLING_SI": "Yes", "Shape": null, "PIN": "140001430", "RuleID": 2, "Override": null, "RuleID_1": 2, "Override_1": null, "RuleID_2": 2, "Override_2": null, "RuleID_3": 2, "Override_3": null}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/26
+ name: Streams | max rows per page: 2000
+  fields: OBJECTID | LENGTH | STRM_BAS_ | STRM_BAS_I | STRM_TYPE | STRM_LONG | STRM_NAME | DITCH_ABBR | DITCH_NAME | RCH_CODE | RCH_NAME | RCH_DATE | KITTLE_NO | KITTNAME | TROUT_FLAG | XTROUT_FLA | STRM_SRC | XSTRM_SRC | PROD_SRC | PROD_PER | STRM_BRK | PWI_FLAG | SHR_CLASS | Comments_1 | SHR_STRM_WDTH | Shape | Shape_Length
+ rows: 4279
+  columns: OBJECTID | LENGTH | STRM_BAS_ | STRM_BAS_I | STRM_TYPE | STRM_LONG | STRM_NAME | DITCH_ABBR | DITCH_NAME | RCH_CODE | RCH_NAME | RCH_DATE | KITTLE_NO | KITTNAME | TROUT_FLAG | XTROUT_FLA | STRM_SRC | XSTRM_SRC | PROD_SRC | PROD_PER | STRM_BRK | PWI_FLAG | SHR_CLASS | Comments_1 | SHR_STRM_WDTH | Shape | Shape_Length
+  row: {"OBJECTID": 1, "LENGTH": 2640.78859157, "STRM_BAS_": 0, "STRM_BAS_I": 0, "STRM_TYPE": 0, "STRM_LONG": "Stream (Perennial)", "STRM_NAME": "(hidden)", "DITCH_ABBR": " ", "DITCH_NAME": "(hidden)", "RCH_CODE": " ", "RCH_NAME": "(hidden)", "RCH_DATE": " ", "KITTLE_NO": " ", "KITTNAME": "(hidden)", "TROUT_FLAG": 2, "XTROUT_FLA": "Designated trout stream tributary", "STRM_SRC": 0, "XSTRM_SRC": "Digitized on screen from 2006 High Resolution Imagery (6inch).  Winona County", "PROD_SRC": 0, "PROD_PER": 0, "STRM_BRK": 0, "PWI_FLAG": 0, "SHR_CLASS": "Forested", "Comments_1": "Protected on DNR Maps", "SHR_STRM_WDTH": null, "Shape": null, "Shape_Length": 2640.788591577219}
+  row: {"OBJECTID": 2, "LENGTH": 3822.65308686, "STRM_BAS_": 0, "STRM_BAS_I": 0, "STRM_TYPE": 0, "STRM_LONG": "Stream (Perennial)", "STRM_NAME": "(hidden)", "DITCH_ABBR": " ", "DITCH_NAME": "(hidden)", "RCH_CODE": " ", "RCH_NAME": "(hidden)", "RCH_DATE": " ", "KITTLE_NO": " ", "KITTNAME": "(hidden)", "TROUT_FLAG": 2, "XTROUT_FLA": "Designated trout stream tributary", "STRM_SRC": 0, "XSTRM_SRC": "Digitized on screen from 2006 High Resolution Imagery (6inch).  Winona County", "PROD_SRC": 0, "PROD_PER": 0, "STRM_BRK": 0, "PWI_FLAG": 0, "SHR_CLASS": "Forested", "Comments_1": "Protected on DNR Maps", "SHR_STRM_WDTH": null, "Shape": null, "Shape_Length": 3822.653086863644}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/27
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/28
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/29
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/30
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://www.arcgis.com/sharing/rest/search?q=CAMAGISDATA&num=40&f=json
+  CAMAGISDATA | Feature Service | https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer | tiptongis00
+  Cadastral Layer | Feature Service | https://services5.arcgis.com/I2fcoygeHRmx0WzS/arcgis/rest/services/Cadastral_Layer/FeatureServer | johnhurt
+
+===== https://www.arcgis.com/sharing/rest/search?q=title:CAMA%20AND%20type:%22Feature%20Service%22%20AND%20tennessee&num=40&f=json
+  Parcels_CAMA_A | Feature Service | https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer | monroeco
+  Map_3D_2D_WFL1 | Feature Service | https://services8.arcgis.com/qJpn8feEWHB40aWm/arcgis/rest/services/Map_3D_2D_WFL1/FeatureServer | kheischmi42_tntech
+  Washington County Parcels view | Feature Service | https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer | robbie.g.mcguire_washcotn
+
+===== https://www.arcgis.com/sharing/rest/search?q=SFLA%20YRBLT%20APPRAISAL&num=40&f=json
+  Washington DC and Fairfax County Appraised Values_WFL1 | Feature Service | https://services1.arcgis.com/7CPYy0u5Z9IAJ2OG/arcgis/rest/services/Washington_DC_and_Fairfax_County_Appraised_Values_WFL1/FeatureServer | sljoyner@wm.edu_wm_gis
+  LCRR_Parcels | Feature Service | https://services6.arcgis.com/wl0q8tN2gn8MMx1p/arcgis/rest/services/LCRR_Parcels/FeatureServer | joel.carranza_CityofBradenton
+  2026 Residential Parcels | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/XB_All_Residential/FeatureServer | FairfaxCounty
+  Mt_Juliet_PLM_Tyler | Feature Service | https://services1.arcgis.com/SXlSqsMsFxtSuzjx/arcgis/rest/services/Mt_Juliet_PLM_Tyler/FeatureServer | realy_mtjuliet
+  Layers_WFL1 | Feature Service | https://services9.arcgis.com/5SWQTB2G8AH9RQYE/arcgis/rest/services/Layers_WFL1/FeatureServer | magnumpc25
+  Parcels_EditorView | Feature Service | https://services3.arcgis.com/u2GVj9XBeyjTKkMn/arcgis/rest/services/Parcels_EditorView/FeatureServer | lbussell_MCMCOMDEV
+  Parcels | Feature Service | https://services3.arcgis.com/u2GVj9XBeyjTKkMn/arcgis/rest/services/Parcels/FeatureServer | lbussell_MCMCOMDEV
+  Cadastral Layer | Feature Service | https://services5.arcgis.com/I2fcoygeHRmx0WzS/arcgis/rest/services/Cadastral_Layer/FeatureServer | johnhurt
+  WhiteHouseTN_EnergovAGOL | Feature Service | https://services3.arcgis.com/pFngyvIqq2CUcLpI/arcgis/rest/services/WhiteHouseTN_EnergovAGOL/FeatureServer | WhiteHouse_TN
+  PalmettoOnline_gdb | Feature Service | https://services7.arcgis.com/plsaUQQYkydN3Z7e/arcgis/rest/services/PalmettoOnline_gdb/FeatureServer | applied2014
+  Layers | Feature Service | https://services9.arcgis.com/5SWQTB2G8AH9RQYE/arcgis/rest/services/Layers/FeatureServer | magnumpc25
+  Community Development Map April_2025_WFL1 | Feature Service | https://services5.arcgis.com/nnPdUHKQP39nTRCn/arcgis/rest/services/Community_Development_Map_April_2025_WFL1/FeatureServer | RpetersBRTN
+  ObionTN_Parcels | Feature Service | https://services2.arcgis.com/DbbLhLFEB4kIrNAR/arcgis/rest/services/Parcels/FeatureServer | melynda.tidwell
+  WaverlyTN_gdb | Feature Service | https://services.arcgis.com/XaWc1MuAt1v6Ook0/arcgis/rest/services/WaverlyTN_gdb/FeatureServer | wilsonm@apsu.edu
+  Oak Ridge Proposed Response Boundary 2026_WFL1 | Feature Service | https://services.arcgis.com/mCrnQjYfhbCSUBUE/arcgis/rest/services/Oak_Ridge_Proposed_Response_Boundary_2026_WFL1/FeatureServer | sburnett_OakRidgeTN
+  Norris Water | Feature Service | https://services8.arcgis.com/FyfDioaRpWMzMHLt/arcgis/rest/services/Norris_Water/FeatureServer | bwells
+  Parcel_Update_2022 | Feature Service | https://services3.arcgis.com/u2GVj9XBeyjTKkMn/arcgis/rest/services/Parcel_Update_2022/FeatureServer | lbussell_MCMCOMDEV
+  Springfield Development Tracker_WFL1 | Feature Service | https://services6.arcgis.com/OvhYC4wRuXsRGdB3/arcgis/rest/services/Springfield_Development_Tracker_WFL1/FeatureServer | Caleb.GroomSpringfield
+  Mines Draft 2_WFL1 | Feature Service | https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Mines_Draft_2_WFL1/FeatureServer | elipschu_myUTK
+  TDOT _ Parcel Statewide Sites Updated West Knox_WFL1 | Feature Service | https://services.arcgis.com/7ZWi1K9jN4pVNWq3/arcgis/rest/services/TDOT___Parcel_Statewide_Sites_Updated_West_Knox_WFL1/FeatureServer | johnny.mcglone@stvinc.com_stvinc
+  Downtown Historic District_WFL1 | Feature Service | https://services3.arcgis.com/cGstqxjW5FbWWVSk/arcgis/rest/services/Downtown_Historic_District_WFL1/FeatureServer | Pcaskie58
+  LEPC Wildland Fire | Feature Service | https://services7.arcgis.com/PfdSnwostbAQH8Jf/arcgis/rest/services/LEPC_Wildland_Fire/FeatureServer | blounttnAGOL
+  White Bluff UGB | Feature Service | https://services5.arcgis.com/o0K7afBI69raYtru/arcgis/rest/services/White_Bluff_UGB/FeatureServer | DCO_Admin
+  CFWR ROW _County Data_ | Feature Service | https://services5.arcgis.com/5gJx3Y6fqFQGF6ci/arcgis/rest/services/CFWR_ROW__County_Data_/FeatureServer | ramsinc_maps
+  ZONINGARCGISMAP083126_WFL1 | Feature Service | https://services8.arcgis.com/qSbT66zM7qttH0fv/arcgis/rest/services/ZONINGARCGISMAP083126_WFL1/FeatureServer | bfultz
+  Tennessee Coal Mining Bonds Map_WFL1 | Feature Service | https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Tennessee_Coal_Mining_Bonds_Map_WFL1/FeatureServer | elipschu_myUTK
+  Tornado Incident Web Map | Feature Service | https://services8.arcgis.com/xMDlahVcw6bSUp5O/arcgis/rest/services/Tornado_Incident_Web_Map/FeatureServer | jzambrano_hvilletn
+  PortlandTN_WFL1 | Feature Service | https://services9.arcgis.com/NJ6w02jClScR3ZJk/arcgis/rest/services/PortlandTN_WFL1/FeatureServer | OctavioPOSM
+
+===== https://www.arcgis.com/sharing/rest/search?q=Knox%20County%20parcels%20appraisal&num=40&f=json
+  Groundbreakers Data | Feature Service | https://services1.arcgis.com/QWaOgwdmpqI9HUzf/arcgis/rest/services/DevelopmentProjects/FeatureServer | nick.schoenborn
+  stratmap19_land_parcels_48 - copy | Map Service | https://feature.tnris.org/arcgis/rest/services/Parcels/stratmap19_land_parcels_48/MapServer | melja9r
+  land_parcels_150 | Feature Service | https://services3.arcgis.com/q3hKOUuTwd49gI43/arcgis/rest/services/land_parcels_150/FeatureServer | xatlas
+  RV_Tract | Feature Service | https://services3.arcgis.com/e1dmz2tM6aXHbFne/arcgis/rest/services/RV_Tract/FeatureServer | PuristGIS
+  HCC_Results_Culture_Top20ac_2022_06_22v2 | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/HCC_Results_Culture_Top20ac_2022_06_22v2/FeatureServer | jonathanogren
+  Cluster_Llano | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Cluster_Llano/FeatureServer | jonathanogren
+  Cluster_Pedernales | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Cluster_Pedernales/FeatureServer | jonathanogren
+  Composite_2022_06_17 | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Composite_2022_06_17/FeatureServer | jonathanogren
+  Cluster_Blanco_Sink | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Cluster_Blanco_Sink/FeatureServer | jonathanogren
+  Cluster_SE_Austin_Hornsby | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Cluster_SE_Austin_Hornsby/FeatureServer | jonathanogren
+  Cluster_Lampasas | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Cluster_Lampasas/FeatureServer | jonathanogren
+  HCC_Results_Ecology_Top20ac_2022_06_22 | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/HCC_Results_Ecology_Top20ac_2022_06_22/FeatureServer | jonathanogren
+  Cluster_San_Saba | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Cluster_San_Saba/FeatureServer | jonathanogren
+  Cluster_Onion_Creek | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Cluster_Onion_Creek/FeatureServer | jonathanogren
+  HCC_Results_Water_Top20ac_2022_06_22 | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/HCC_Results_Water_Top20ac_2022_06_22/FeatureServer | jonathanogren
+  Irreplaceable_2022_06_17 | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Irreplaceable_2022_06_17/FeatureServer | jonathanogren
+  Cluster_Balcones | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Cluster_Balcones/FeatureServer | jonathanogren
+  Cluster_Colorado_Bend | Feature Service | https://services5.arcgis.com/IhpxXpZSktiy5PJn/arcgis/rest/services/Cluster_Colorado_Bend/FeatureServer | jonathanogren
+  StratMap 2019 | Service Definition |  | RVIAustin
+  HighHope_boundary | Feature Service | https://services7.arcgis.com/K4NLeTeHjEG4FMD5/arcgis/rest/services/HighHope_boundary/FeatureServer | yggdrasilGIS
+  TDOT _ Parcel Statewide Sites Updated West Knox_WFL1 | Feature Service | https://services.arcgis.com/7ZWi1K9jN4pVNWq3/arcgis/rest/services/TDOT___Parcel_Statewide_Sites_Updated_West_Knox_WFL1/FeatureServer | johnny.mcglone@stvinc.com_stvinc
+  Welcome to the Rockport Revaluation | StoryMap | https://storymaps.arcgis.com/stories/27540c8f5a1f43d488b14d4cc5260329 | caitlin.anderson_UMS
+  Web map for May 2026 trip_WFL1 | Feature Service | https://services7.arcgis.com/wI2OpgROmXYHVNiB/arcgis/rest/services/Web_map_for_May_2026_trip_WFL1/FeatureServer | spage16
+
+===== https://www.arcgis.com/sharing/rest/search?q=Shelby%20County%20assessor%20parcels&num=40&f=json
+  Certified Parcels | Feature Service | https://services1.arcgis.com/sRmcNvrTVX9Y0AgX/arcgis/rest/services/Certified_Parcels/FeatureServer | ColliervilleGIS
+  Site & Structure Address Points | Feature Service | https://services6.arcgis.com/FStub7HlCSCdqoXK/arcgis/rest/services/OpenDataAddress/FeatureServer | shelbycounty911
+  Municipal_Boundaries | Feature Service | https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/Munipal_Boundaries/FeatureServer | Torey.Sanders1@memphistn.gov_MEMEGIS
+  FEMA Flood Zones | Web Map |  | ColliervilleGIS
+  TN Property Viewer | Web Mapping Application | https://tnmap.tn.gov/assessment/ | tnmap_oir
+  Binghampton2024 | Feature Service | https://services6.arcgis.com/N7vv3uzCWdGcvvFv/arcgis/rest/services/Binghampton2024/FeatureServer | KennyHaltMemphisCRA
+  State Owned Lands Public Map | Web Map |  | kwilliams_sts
+  LH_Parcel_FP | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer | BG26028@tn.gov_TDEC
+  FLU_2025Update_Final_WEB | Feature Service | https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/FLU_2025Update_Final_WEB/FeatureServer | Isaac.Bacon@memphistn.gov_MEMEGIS
+  State-Owned Lands | Web Experience | https://experience.arcgis.com/experience/3acb19c61dae4ce38096bf755daeba00 | kwilliams_sts
+  Fairgrounds_TDZ_Parcels | Feature Service | https://services7.arcgis.com/3EUdJEPlNgTfOO6w/arcgis/rest/services/Fairgrounds_TDZ_Parcels/FeatureServer | jjackson_awpm
+  Parcels (Shelby County Assessor of Property) | Feature Service | https://scgis.shelbycountytn.gov/serverhigh/rest/services/Parcel/CERTParcel/MapServer/0 | c.yoders@millingtontn.gov
+  point_supermarkets | Feature Service | https://services5.arcgis.com/7WnvFCmbm2cqCYVe/arcgis/rest/services/point_supermarkets/FeatureServer | nwrdroup
+  FLU_PublicDraft4_August5 | Feature Service | https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/FLU_PublicDraft4_August5/FeatureServer | Isaac.Bacon@memphistn.gov_MEMEGIS
+  Haston Point Gulf | Feature Service | https://services9.arcgis.com/ezefw4WiOWroiiQ0/arcgis/rest/services/Haston_Point_Gulf/FeatureServer | kim@tenngreen.org
+  DPD_MPO_Municipalities JL | Feature Service | https://services7.arcgis.com/YQoQOxGbfm5KFwwS/arcgis/rest/services/DPD_MPO_Municipalities_JL/FeatureServer | gis.one_neelschaffer
+  Fairgrounds_TDZ_QPUF | Feature Service | https://services7.arcgis.com/3EUdJEPlNgTfOO6w/arcgis/rest/services/Fairgrounds_TDZ_QPUF/FeatureServer | jjackson_awpm
+  Municipal5 | Feature Service | https://services7.arcgis.com/YQoQOxGbfm5KFwwS/arcgis/rest/services/Municipal5/FeatureServer | ellen.soll_neel_schaffer
+  Parcel Data_WFL1 | Feature Service | https://services1.arcgis.com/EX9Lx0EdFAxE7zvX/arcgis/rest/services/Parcel_Data_WFL1/FeatureServer | Jafrin_Mouli
+  WebMapsParks_WFL1 | Feature Service | https://services2.arcgis.com/CEvSPRymmfV5YMLt/arcgis/rest/services/WebMapsParks_WFL1/FeatureServer | Lakeland_GIS
+  Parcels - TN - Shelby County | Feature Service | https://scgis.shelbycountytn.gov/serverhigh/rest/services/Parcel/CERTParcel/MapServer/0 | GDITAdmin
+  Pidgeon Industrial Park_Parcel Owners_WFL1 | Feature Service | https://services.arcgis.com/x8GJy8kLzioFhtxG/arcgis/rest/services/Pidgeon_Industrial_Park_Parcel_Owners_WFL1/FeatureServer | dword_2
+  MunicipalBoundary1 | Feature Service | https://services7.arcgis.com/YQoQOxGbfm5KFwwS/arcgis/rest/services/MunicipalBoundary1/FeatureServer | ellen.soll_neel_schaffer
+  AllAnchorParcels2023 | Feature Service | https://services5.arcgis.com/sn9W9R6WNyjF8aWW/arcgis/rest/services/AllAnchorParcels2023/FeatureServer | REGISWEB.Support
+  FLU2025_Draft2_WEB | Feature Service | https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/FLU2025_Draft2_WEB/FeatureServer | Isaac.Bacon@memphistn.gov_MEMEGIS
+  FLU_2025Update_Final_WEB | Service Definition |  | Isaac.Bacon@memphistn.gov_MEMEGIS
+  Shelby County Boundary | Feature Service | https://services6.arcgis.com/FStub7HlCSCdqoXK/arcgis/rest/services/County/FeatureServer | shelbycounty911
+  Study Area Map Municipalities JL | Feature Service | https://services7.arcgis.com/YQoQOxGbfm5KFwwS/arcgis/rest/services/Study_Area_Map_Municipalities/FeatureServer | gis.one_neelschaffer
+  Municipal3 | Feature Service | https://services7.arcgis.com/YQoQOxGbfm5KFwwS/arcgis/rest/services/Municipal3/FeatureServer | ellen.soll_neel_schaffer
+  point_supermarkets | Service Definition |  | nwrdroup
+  all_landmarks_districts_2025_WEB | Feature Service | https://services2.arcgis.com/saWmpKJIUAjyyNVc/arcgis/rest/services/all_landmarks_districts_2025_WEB/FeatureServer | Isaac.Bacon@memphistn.gov_MEMEGIS
+  Municipal2 | Feature Service | https://services7.arcgis.com/YQoQOxGbfm5KFwwS/arcgis/rest/services/Municipal2/FeatureServer | ellen.soll_neel_schaffer
+  Study Area Map Municipalities JL | Service Definition |  | gis.one_neelschaffer
+  DPD_MPO_Municipalities JL | Service Definition |  | gis.one_neelschaffer
+  CumminsParcels | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/CumminsParcels/FeatureServer | andrew.mcdonagh
+  Open Permits | Feature Service | https://services5.arcgis.com/LnfZzt7NtPrHmp5p/arcgis/rest/services/Open_Permits/FeatureServer | cbond007
+  Memphis Anchor Parcels | Feature Service | https://services6.arcgis.com/vbnscUAx3hvAAQok/arcgis/rest/services/Memphis_Anchor_Parcels/FeatureServer | SMyers_Miller@thda.org_THDA
+  Dearborn Data | Feature Service | https://services1.arcgis.com/AeX7yhXqx2UBQyL7/arcgis/rest/services/Dearborn_Data/FeatureServer | mminzner_OKI
+  ExistingLandUseInventory_Features | Feature Service | https://services1.arcgis.com/sRmcNvrTVX9Y0AgX/arcgis/rest/services/LandUseInventory_Features/FeatureServer | ColliervilleGIS
+  Phase Map - Hyper-Reach | Feature Service | https://services5.arcgis.com/LnfZzt7NtPrHmp5p/arcgis/rest/services/Phase_Map/FeatureServer | cbond007
+
+===== https://www.arcgis.com/sharing/rest/search?q=Guilford%20County%20parcels%20heated&num=40&f=json
+  Land Parcels25 | Feature Service | https://services1.arcgis.com/WNjnNBUGE2GvnLVk/arcgis/rest/services/Land_Parcels25/FeatureServer | ArchdalePlanning
+  Official Archdale Zoning Map_WFL1 | Feature Service | https://services1.arcgis.com/WNjnNBUGE2GvnLVk/arcgis/rest/services/Official_Archdale_Zoning_Map_WFL1/FeatureServer | ArchdalePlanning
+  GuilfordRealPropertyAppeals2026 | Feature Service | https://services5.arcgis.com/RR1v7NWFfwk98pUn/arcgis/rest/services/service_af1b00ac1d664d03846d7cab924d5c36/FeatureServer | misley_guilfordgis
+  City Buildings and Address Locations_WFL1 | Feature Service | https://services1.arcgis.com/WNjnNBUGE2GvnLVk/arcgis/rest/services/City_Buildings_and_Address_Locations_WFL1/FeatureServer | ArchdalePlanning
+  NC A_T Digital Twin_WFL1 | Feature Service | https://services5.arcgis.com/TovAR3dduBpEhBC0/arcgis/rest/services/NC_A_T_Digital_Twin_WFL1/FeatureServer | wcharris_ncat8
+
+===== https://www.arcgis.com/sharing/rest/search?q=Forsyth%20County%20NC%20parcels&num=40&f=json
+  Forsyth County NC Covenants | Feature Service | https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Forsyth_County_NC_Covenants/FeatureServer | mapprejudice_UMN
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV
+  Forsyth County Area Plans_WFL1 | Feature Service | https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/Forsyth_County_Area_Plans_WFL1/FeatureServer | emilyj@CITYOFWS.ORG_CoWS
+  Western NC Counties that Drain to Designated Critical Habitat | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/Western_NC_Counties_that_Drain_to_Designated_Critical_Habitat_01_20_2026/FeatureServer | Atlas.NCDOT.GOV
+  AreaPlanLandDisturbance | Feature Service | https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/AreaPlanLandDisturbance/FeatureServer | emilyj@CITYOFWS.ORG_CoWS
+  Division 9 BoundaryDOT | Feature Service | https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/Division_9_BoundaryDOT/FeatureServer | natejah@CITYOFWS.ORG_CoWS
+  U2579_fgdb | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/U2579_fgdb/FeatureServer | Photogrammetry.NCDOT.GOV
+  Parcels | Feature Service | https://arcgis2.cityofws.org/arcgissmwa02/rest/services/OICv2/Property2/MapServer/3 | cows_admin
+  R2247 CPM (1997) | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R2247_fgdb/FeatureServer | Photogrammetry.NCDOT.GOV
+  WSFCS and Forsyth County Owned Parcels | Web Map |  | moorewa
+  Parcel Annotation | Feature Service | https://arcgis2.cityofws.org/arcgissmwa02/rest/services/OICv2/Property2/MapServer/0 | cows_admin
+  Tax Parcel Viewer Map 2.0 | Web Map |  | moorewa
+  SSEP_NRCSmap_AGOL | Feature Service | https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/SSEP_NRCSmap_AGOL/FeatureServer | FTKaren
+  Reported Tornado Tracks by North Carolina County_ 2016–2025_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Reported_Tornado_Tracks_by_North_Carolina_County__2016–2025_WFL1/FeatureServer | qweik_NCSU
+  Parcels for Mailing Labels in Temp Viewer | Feature Service | https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/Parcels_for_Mailing_Labels_in_Temp_Viewer/FeatureServer | emilyj@CITYOFWS.ORG_CoWS
+  Tax Parcel Viewer Hosted Backup - map | Web Map | None | moorewa
+  Planning Inspections Viewer WebMap -2.0 | Web Map |  | tuttlebd
+  Tax Parcel Viewer Map 3.0 | Web Map |  | callowat
+  Delinquent Parcels and City Owned Parcels | Web Mapping Application | https://mapf.maps.arcgis.com/apps/webappviewer/index.html?id=7f39b10774564ea2bb689e60f903e5cf | tuttlebd
+  VAD Viewer | Web Map |  | tuttlebd
+  NC Campus Voting Access _ kgmccorm_WFL1 | Feature Service | https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/NC_Campus_Voting_Access___kgmccorm_WFL1/FeatureServer | kgmccorm_NCSU
+  Planning Inspections Viewer | Web Map | None | Lewisville_admin
+  Lewisville Planning Application | Web Mapping Application | https://LewisvilleNC.maps.arcgis.com/apps/webappviewer/index.html?id=7fd1c368d1db4a81a9bafe330f60f4a4 | Lewisville_admin
+  NCDOT Passenger Rail Network_WFL1 | Feature Service | https://services1.arcgis.com/ERdCHt0sNM6dENSD/arcgis/rest/services/NCDOT_Passenger_Rail_Network_WFL1/FeatureServer | tk274227_umontana
+  Northeast Suburban Area Plan Survey Housing Points | Feature Service | https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/Northeast_Suburban_Area_Plan_Survey_Housing_Points/FeatureServer | carlye@CITYOFWS.ORG_CoWS
+  Temporary PDS Data Viewer | Feature Service | https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/Temporary_PDS_Data_Viewer/FeatureServer | emilyj@CITYOFWS.ORG_CoWS
+  NE_Suburban_AP_Background_Layers | Feature Service | https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/NE_Suburban_AP_Background_Layers/FeatureServer | carlye@CITYOFWS.ORG_CoWS
+  2026HPBP_Plan2 | Feature Service | https://services1.arcgis.com/NP9XRUGtccDdwVYa/arcgis/rest/services/2026HPBP_Plan2/FeatureServer | gwen.ford@highpointnc.gov_HighPoint
+  CR2C2 P1_1_2 Maps _temp__WFL1 | Feature Service | https://services.arcgis.com/vQ8kO5zdqETeirEL/arcgis/rest/services/CR2C2_P1_1_2_Maps__temp__WFL1/FeatureServer | xzh263@uky.edu_UKY_EDU
+  Elk Land Use 2016 _2__WFL1 | Feature Service | https://services7.arcgis.com/ApyMmQVe17KvkmzP/arcgis/rest/services/Elk_Land_Use_2016__2__WFL1/FeatureServer | ztstewart1_wcuedu
+  Approved Developments Viewer_WFL1 | Feature Service | https://services2.arcgis.com/Im95SkJOu2S4B5ES/arcgis/rest/services/Approved_Developments_Viewer_WFL1/FeatureServer | VillageOfClemmonsOnline
+  CBFNC Church Map with Sections_WFL1 | Feature Service | https://services8.arcgis.com/Pqlh7EblF1iP9Uqh/arcgis/rest/services/CBFNC_Church_Map_with_Sections_WFL1/FeatureServer | bruce.myers
+  Elk Land Use 2025_WFL1 | Feature Service | https://services7.arcgis.com/ApyMmQVe17KvkmzP/arcgis/rest/services/Elk_Land_Use_2025_WFL1/FeatureServer | tjrees1_WCUEDU
+  Elk Land Use 2016_WFL1 | Feature Service | https://services7.arcgis.com/ApyMmQVe17KvkmzP/arcgis/rest/services/Elk_Land_Use_2016_WFL1/FeatureServer | tjrees1_WCUEDU
+  Elk Use Land Range_WFL1 | Feature Service | https://services7.arcgis.com/ApyMmQVe17KvkmzP/arcgis/rest/services/Elk_Use_Land_Range_WFL1/FeatureServer | tjrees1_WCUEDU
+  Land Use 2025_WFL1 | Feature Service | https://services7.arcgis.com/ApyMmQVe17KvkmzP/arcgis/rest/services/Land_Use_2025_WFL1/FeatureServer | tjrees1_WCUEDU
+
+===== https://www.arcgis.com/sharing/rest/search?q=Kent%20County%20Michigan%20parcels&num=40&f=json
+  North Kent Study Area - Parcel Status from February 2020 Consent Decree | Feature Service | https://services1.arcgis.com/FNjlrOFR0aGJ71Tg/arcgis/rest/services/Parcel_Status_from_February_2020_Consent_Decree/FeatureServer | EgleAdmin
+  North Kent Study Area - Municipal Water Hookups since the 2020 Consent Decree | Feature Service | https://services1.arcgis.com/FNjlrOFR0aGJ71Tg/arcgis/rest/services/Municipal_Water_Hookups_since_the_2020_Consent_Decree/FeatureServer | EgleAdmin
+  North Kent Study Area - Contextual Data | Feature Service | https://services1.arcgis.com/FNjlrOFR0aGJ71Tg/arcgis/rest/services/North_Kent_Study_Area_Contextual_Data/FeatureServer | EgleAdmin
+  North Kent Study Area - Residential Well Sample | Feature Service | https://services1.arcgis.com/FNjlrOFR0aGJ71Tg/arcgis/rest/services/Residential_Well_Sample/FeatureServer | EgleAdmin
+  North Kent Study Area - Parcel Status from February 2020 Consent Decree | Service Definition |  | EgleAdmin
+  North Kent Study Area - Municipal Water Hookups since the 2020 Consent Decree | Service Definition |  | EgleAdmin
+  North Kent Study Area - Residential Well Sample | Service Definition |  | EgleAdmin
+  Kent County, Michigan - Parcel Viewer | Web Mapping Application | https://gis.kentcountymi.gov/public/publicviewerjs/ | jrlowe_99
+  County Boundary | Map Service | https://gis.miottawa.org/arcgis/rest/services/HostedServices/CountyBoundary/MapServer | ShanePavlak
+  County Boundary | Feature Service | https://gis.miottawa.org/arcgis/rest/services/HostedServices/CountyBoundary/FeatureServer | ShanePavlak
+  School Address Verification | Web Mapping Application | https://ottawacountymi.maps.arcgis.com/apps/instant/lookup/index.html?appid=55ab1a7f5f65409da7499c119496c83f | ShanePavlak
+  ContaminationPointsLab6CART | Feature Service | https://services.arcgis.com/uHAHKfH1Z5ye1Oe0/arcgis/rest/services/ContaminationPointsLab6CART/FeatureServer | gfallwell01@gmail.com_msugis
+  Michigan_WFL1 | Feature Service | https://services2.arcgis.com/DBcRJmfPI2l07jMS/arcgis/rest/services/Michigan_WFL1/FeatureServer | aba8_CalvinGIS
+  Floodwalls | Feature Service | https://services2.arcgis.com/L81TiOwAPO1ZvU9b/arcgis/rest/services/Floodwalls/FeatureServer | mdeemer@grand_rapids.mi.us_grandrapids
+  WMCC Master1_WFL1 | Feature Service | https://services1.arcgis.com/ZXPUOG4dA7682sDQ/arcgis/rest/services/WMCC_Master1_WFL1/FeatureServer | ewhite_GEI
+
+===== https://www.arcgis.com/sharing/rest/search?q=Johnson%20County%20Kansas%20parcels&num=40&f=json
+  merriam_parcels_012425_stripped | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/merriam_parcels_012425_stripped/FeatureServer | cityofmerriam
+  STR_parcel_1000ft_buffer_031626_clip | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_parcel_1000ft_buffer_031626_clip/FeatureServer | cityofmerriam
+  STR_buffer_parcels_052626_a | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_buffer_parcels_052626_a/FeatureServer | cityofmerriam
+  str_buffer_parcels_073126 | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/str_buffer_parcels_073126/FeatureServer | cityofmerriam
+  City of Lenexa Atlas | Web Map |  | jamie_cvg
+  str_buffer_clip_073126 | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/str_buffer_clip_073126/FeatureServer | cityofmerriam
+  STR_buffer_parcels_110425a | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_buffer_parcels_110425a/FeatureServer | cityofmerriam
+  STR_buffer_parcels_031626 | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_buffer_parcels_031626/FeatureServer | cityofmerriam
+  STR_buffer_clip_052626 | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_buffer_clip_052626/FeatureServer | cityofmerriam
+  GCY _Surveys_GIS | Feature Service | https://services3.arcgis.com/Gx0QO7DVtuJmpPXx/arcgis/rest/services/GCY__Surveys_GIS/FeatureServer | gcysurvey
+  Wyandotte Test_WFL1 | Feature Service | https://services3.arcgis.com/NybqoDIlkNhsZunt/arcgis/rest/services/Wyandotte_Test_WFL1/FeatureServer | essgis
+
+===== https://www.arcgis.com/sharing/rest/search?q=Sedgwick%20County%20parcels&num=40&f=json
+  Sedgwick County Permit Status Parcels 2024 | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Permit_Status_2024/FeatureServer | Admin_MaizeKs
+  Sedgwick County Land Records | Feature Service | https://services7.arcgis.com/McLat6HlPl45bNBv/arcgis/rest/services/Sedgwick_County_Land_Records/FeatureServer | SedgwickCounty-GIS
+  Sedgwick County Assessor Map | Web Map |  | oit_gis_COOIT
+  Sedgwick County Owned Parcels | Web Map |  | jbpwichita1
+  Wichita and Sedgwick County Owned Parcels | Web Mapping Application | https://www.arcgis.com/apps/instant/basic/index.html?appid=5db947769b4245598439b9e910300e53 | jbpwichita1
+  Valley_Center_Parcels_view | Feature Service | https://services8.arcgis.com/BFIOL6OOmMVZVXop/arcgis/rest/services/Valley_Center_Parcels_view/FeatureServer | ValleyCenterGIS
+  PermitStatus2024-2025 | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/PermitStatus2024view/FeatureServer | Admin_MaizeKs
+  Permit_Status_2025_Count | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Permit_Status_2025_Count/FeatureServer | Admin_MaizeKs
+  Op_Lot_VTPK_SP | Vector Tile Service | https://gismaps.sedgwickcounty.org/arcgis/rest/services/Hosted/Op_Lot_VTPK_SP/VectorTileServer | SedgwickCounty-GIS
+  Harvey County GIS-Copy | Web Map |  | HarveyGIS
+  Sedgwick County Township Section Range | Feature Service | https://services7.arcgis.com/McLat6HlPl45bNBv/arcgis/rest/services/Op_TwpSecRange_Dynamic_SP_view/FeatureServer | SedgwickCounty-GIS
+  Maize_Parcels_04222025_shp | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Maize_Parcels_04222025_shp/FeatureServer | Admin_MaizeKs
+  lots | Feature Service | https://services5.arcgis.com/dyHW1hcbq5PZqr6w/arcgis/rest/services/lots/FeatureServer | g476q567@wichita.edu_wichitastate
+  Harvey County Emergency Mgmt | Web Map |  | HarveyGIS
+  Maize_Parcels_04222025_View | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Maize_Parcels_04222025_View/FeatureServer | Admin_MaizeKs
+  Mapping City Owned Parcels | Web Mapping Application | https://www.arcgis.com/apps/instant/basic/index.html?appid=0ffd89873e894a708d3be03783c135f7 | jbpwichita1
+  Maize_Parcels_04222025_shp view | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Maize_Parcels_04222025_shp_view/FeatureServer | Admin_MaizeKs
+  Sedgwick_WFL1 | Feature Service | https://services3.arcgis.com/NybqoDIlkNhsZunt/arcgis/rest/services/Sedgwick_WFL1/FeatureServer | essgis
+  Harvey County GIS Parcel Lookup | Web Mapping Application | https://hvco.maps.arcgis.com/apps/webappviewer/index.html?id=3f586d50bb9f420cb6aba3065e6a00a4 | HarveyGIS
+  Sedgwick County Streamed Parcels | Feature Service | https://services7.arcgis.com/McLat6HlPl45bNBv/ArcGIS/rest/services/Sedgwick_County_Land_Records/FeatureServer/4 | ValleyCenterGIS
+  Parcels_Update10012024 | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Parcels_Update10012024/FeatureServer | Admin_MaizeKs
+  Parcels | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Maize_Parcels/FeatureServer | Admin_MaizeKs
+  Sedgwick County Zip Codes | Feature Service | https://services7.arcgis.com/McLat6HlPl45bNBv/arcgis/rest/services/Sedgwick_County_Zip_Codes/FeatureServer | SedgwickCounty-GIS
+  Sedgwick_County_Parcels_2021 | Feature Service | https://services9.arcgis.com/TuMyQVg8YRPEnbjv/arcgis/rest/services/Sedgwick_County_Parcels_2021/FeatureServer | Goddard@KS
+  Sedgwick County Greenspace_WFL1 | Feature Service | https://services5.arcgis.com/dyHW1hcbq5PZqr6w/arcgis/rest/services/Sedgwick_County_Greenspace_WFL1/FeatureServer | d866v289@wichita.edu_wichitastate
+  Mapping City Owned Parcels | Web Map |  | jbpwichita1
+  Parcels Update 12_01 | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Parcels_Update_12_01/FeatureServer | Admin_MaizeKs
+  Sedgwick County Greenspace | Web Map | None | d866v289@wichita.edu_wichitastate
+  Harvesting Hope: Community Gardens in Urban Sustainability | StoryMap | https://storymaps.arcgis.com/stories/5f38472d374c41b799c2aac6dfb40a31 | bakraus_ucirvine
+  Greenspace Analysis Map_WFL1 | Feature Service | https://services5.arcgis.com/dyHW1hcbq5PZqr6w/arcgis/rest/services/Greenspace_Analysis_Map_WFL1/FeatureServer | d866v289@wichita.edu_wichitastate
+  Zoning Map __ Public_WFL1 | Feature Service | https://services6.arcgis.com/xAh4NsLbP9wYczQ6/arcgis/rest/services/Zoning_Map____Public_WFL1/FeatureServer | cerwin@haysville_ks4
+  Parcels - KS - Sedgwick County | Feature Service | https://services9.arcgis.com/TuMyQVg8YRPEnbjv/arcgis/rest/services/Sedgwick_County_Parcels_2021/FeatureServer/0 | GDITAdmin
+  Parcels - CO - Sedgwick County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/29 | GDITAdmin
+  City of Haysville Land Use Plan Map_WFL1 | Feature Service | https://services6.arcgis.com/xAh4NsLbP9wYczQ6/arcgis/rest/services/City_of_Haysville_Land_Use_Plan_Map_WFL1/FeatureServer | cerwin@haysville_ks4
+  Roadside Greenspace Analysis | StoryMap | https://storymaps.arcgis.com/stories/59b61abf06b1463bb2eff1fe9e3a99df | d866v289@wichita.edu_wichitastate
+  Highway Analysis_WFL1 | Feature Service | https://services5.arcgis.com/dyHW1hcbq5PZqr6w/arcgis/rest/services/Highway_Analysis_WFL1/FeatureServer | d866v289@wichita.edu_wichitastate
+  Map_WFL1 | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Map_WFL1/FeatureServer | Admin_MaizeKs
+  Zoning_data_view | Feature Service | https://services8.arcgis.com/BFIOL6OOmMVZVXop/arcgis/rest/services/Zoning_data_view/FeatureServer | ValleyCenterGIS
+  New Development_Public Works Base Map_WFL1 | Feature Service | https://services6.arcgis.com/xAh4NsLbP9wYczQ6/arcgis/rest/services/New_Development_Public_Works_Base_Map_WFL1/FeatureServer | cerwin@haysville_ks4
+  Bel Aire Zoning view | Feature Service | https://services7.arcgis.com/irlzzfZJ4my5Nj53/arcgis/rest/services/Bel_Aire_Zoning_view/FeatureServer | Sam.Garrison_PEC1
