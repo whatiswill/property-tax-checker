@@ -1,220 +1,115 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=Johnson%20County%20Kansas%20parcels%20appraised%20type%3A%22Feature%20Service%22&num=12&f=json
-  merriam_parcels_012425_stripped | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/merriam_parcels_012425_stripped/FeatureServer | cityofmerriam
-  STR_parcel_1000ft_buffer_031626_clip | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_parcel_1000ft_buffer_031626_clip/FeatureServer | cityofmerriam
-  STR_buffer_parcels_052626_a | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_buffer_parcels_052626_a/FeatureServer | cityofmerriam
-  str_buffer_parcels_073126 | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/str_buffer_parcels_073126/FeatureServer | cityofmerriam
-  str_buffer_clip_073126 | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/str_buffer_clip_073126/FeatureServer | cityofmerriam
-  STR_buffer_parcels_110425a | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_buffer_parcels_110425a/FeatureServer | cityofmerriam
-  STR_buffer_parcels_031626 | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_buffer_parcels_031626/FeatureServer | cityofmerriam
-  STR_buffer_clip_052626 | Feature Service | https://services8.arcgis.com/x0gS7hstEoFA7X7l/arcgis/rest/services/STR_buffer_clip_052626/FeatureServer | cityofmerriam
-  GCY _Surveys_GIS | Feature Service | https://services3.arcgis.com/Gx0QO7DVtuJmpPXx/arcgis/rest/services/GCY__Surveys_GIS/FeatureServer | gcysurvey
+===== https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0
+ name: Parcels_2026 | max rows per page: 2000
+  fields: OBJECTID | FIPS_NR | COUNTY_NM | PARCEL_ID_NR | ORIG_PARCEL_ID | SITUS_ADDRESS | SUB_ADDRESS | SITUS_CITY_NM | SITUS_ZIP_NR | LANDUSE_CD | ORIG_LANDUSE_CD | VALUE_LAND | VALUE_BLDG | DATA_LINK | GlobalID | Shape__Area | Shape__Length
+ rows: 3321859
+  columns: OBJECTID | FIPS_NR | COUNTY_NM | PARCEL_ID_NR | ORIG_PARCEL_ID | SITUS_ADDRESS | SUB_ADDRESS | SITUS_CITY_NM | SITUS_ZIP_NR | LANDUSE_CD | ORIG_LANDUSE_CD | VALUE_LAND | VALUE_BLDG | DATA_LINK | GlobalID | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "FIPS_NR": "001", "COUNTY_NM": "1", "PARCEL_ID_NR": "001-2038010000001", "ORIG_PARCEL_ID": "2038010000001", "SITUS_ADDRESS": null, "SUB_ADDRESS": "(hidden)", "SITUS_CITY_NM": null, "SITUS_ZIP_NR": null, "LANDUSE_CD": 83, "ORIG_LANDUSE_CD": null, "VALUE_LAND": 111100, "VALUE_BLDG": 0, "DATA_LINK": "https://adamswa-taxsifter.publicaccessnow.com/Assessor.aspx?keyId=593482&parcelNumber=2038010000001&typeID=1", "GlobalID": "471fc9cb-3c8d-4196-8a0d-e78153a07c28", "Shape__Area": 19214466.551513672, "Shape__Length": 17884.750169628278}
+  row: {"OBJECTID": 2, "FIPS_NR": "001", "COUNTY_NM": "1", "PARCEL_ID_NR": "001-2038020000001", "ORIG_PARCEL_ID": "2038020000001", "SITUS_ADDRESS": null, "SUB_ADDRESS": "(hidden)", "SITUS_CITY_NM": null, "SITUS_ZIP_NR": null, "LANDUSE_CD": 83, "ORIG_LANDUSE_CD": null, "VALUE_LAND": 118700, "VALUE_BLDG": 0, "DATA_LINK": "https://adamswa-taxsifter.publicaccessnow.com/Assessor.aspx?keyId=593483&parcelNumber=2038020000001&typeID=1", "GlobalID": "46403410-c19d-4739-ac36-59847b67aff8", "Shape__Area": 20041643.795288086, "Shape__Length": 18168.586687286694}
 
-===== https://www.arcgis.com/sharing/rest/search?q=St.%20Louis%20County%20parcels%20assessor%20type%3A%22Feature%20Service%22&num=12&f=json
-  MetroEastStoryMapFinal | Feature Service | https://services6.arcgis.com/27cTpg5KhGu0zyjv/arcgis/rest/services/MetroEastStoryMapFinal/FeatureServer | USACE_MVS_PS
-  Spanish Lake Study Area Boundary | Feature Service | https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/Study_Area_WFL1/FeatureServer | MKohler2_stlcogis
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer
+ FAILED <HTTPError 403: 'Forbidden'>
 
-===== https://www.arcgis.com/sharing/rest/search?q=Snohomish%20County%20parcels%20assessor%20type%3A%22Feature%20Service%22&num=12&f=json
-  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
-  Previous Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Previous_Parcels/FeatureServer | WAGeoservices
-  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
-  Mason County Parcels 12 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Mason_County_Parcels_12/FeatureServer | zhu_dav
-  Parcels_2025selection_CopyFeatures_thurston_county | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Parcels_2025selection_CopyFeatures_thurston_county/FeatureServer | zhu_dav
-  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
-  Parcels_Project2 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project2/FeatureServer | downsm2_wwu
-  Parcels_Project | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project/FeatureServer | downsm2_wwu
-  Parcels_2025_Clip | Feature Service | https://services7.arcgis.com/CUt3mLaztcNKSZlo/arcgis/rest/services/Parcels_2025_Clip/FeatureServer | EspadaJM
-  KitsapCounty Parcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/KitsapCounty_Parcels/FeatureServer | zhu_dav
-  Parcel Land Value | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcel_Land_Value/FeatureServer | downsm2_wwu
-  Wa_Parcels_2021_Klicktat | Feature Service | https://services3.arcgis.com/3sK2ovRfO1xeFHTX/arcgis/rest/services/Wa_Parcels_2021_Klicktat/FeatureServer | FWSR_Maps
+===== https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Parcels/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?q=Spokane%20County%20parcels%20assessor%20type%3A%22Feature%20Service%22&num=12&f=json
-  Current Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer | WAGeoservices
-  Previous Parcels | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Previous_Parcels/FeatureServer | WAGeoservices
-  Parcels _ Grays Harbor County | Feature Service | https://services3.arcgis.com/CxYgmwdx507LY5lO/arcgis/rest/services/Parcels___Grays_Harbor_County/FeatureServer | 10KYIGIS
-  Mason County Parcels 12 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Mason_County_Parcels_12/FeatureServer | zhu_dav
-  Parcels_2025selection_CopyFeatures_thurston_county | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/Parcels_2025selection_CopyFeatures_thurston_county/FeatureServer | zhu_dav
-  Mobile Home Parcels | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/0 | GISspokane
-  2026 State Surplus - Inventory parcels | Feature Service | https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/2026_Property_Inventory_Parcels_Enriched_v3/FeatureServer | JordanLCommerceGIS
-  Parcels_Project2 | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project2/FeatureServer | downsm2_wwu
-  Parcels_Project | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcels_Project/FeatureServer | downsm2_wwu
-  Parcel Land Value | Feature Service | https://services.arcgis.com/qboYD3ru0louQq4F/arcgis/rest/services/Parcel_Land_Value/FeatureServer | downsm2_wwu
-  Parcels_2025_Clip | Feature Service | https://services7.arcgis.com/CUt3mLaztcNKSZlo/arcgis/rest/services/Parcels_2025_Clip/FeatureServer | EspadaJM
-  KitsapCounty Parcels | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/KitsapCounty_Parcels/FeatureServer | zhu_dav
+===== https://pdsmaps.bernco.gov/server/rest/services/BernCoWebMaps/ParcelSearch/MapServer/18
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?q=Ada%20County%20parcels%20assessor%20type%3A%22Feature%20Service%22&num=12&f=json
-  Ada County Parcel Boundaries | Feature Service | https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Parcels/FeatureServer | AdaCountyGIS
-  Ada County Subdivision Boundaries | Feature Service | https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Subdivisions/FeatureServer | AdaCountyGIS
-  WASD_Parcels | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/WASD_Parcels/FeatureServer | Horner.Marci
-  Ada County Zoning Districts | Feature Service | https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Zoning/FeatureServer | AdaCountyGIS
-  Parcels | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/Parcels/FeatureServer | Horner.Marci
-  Hidden Springs Parcels | Feature Service | https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/Hidden_Springs_Parcels/FeatureServer | JZGhost_boise
-  NACFR Parcels | Feature Service | https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/NACFR_Parcels/FeatureServer | JZGhost_boise
-  AdaParcels4_4_22 | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/AdaParcels4_4_22/FeatureServer | Horner.Marci
-  Parcels_7_22_Merge | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/Parcels_7_22_Merge/FeatureServer | Horner.Marci
-  City Parcels | Feature Service | https://services2.arcgis.com/nJNGTYLxhu0Jzq0W/arcgis/rest/services/City_Parcels/FeatureServer | StarIdaho
-  FLUM | Feature Service | https://services2.arcgis.com/zGDMrUABi5rG1bng/arcgis/rest/services/FLUM/FeatureServer | Sam_Feist
-  Ada County Parcel Points | Feature Service | https://services6.arcgis.com/BIy8CuUgc0ViV5oN/arcgis/rest/services/Ada_County_Parcel_Points/FeatureServer | GCPublicWorks
+===== https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Tax_Parcels_2025/FeatureServer/0
+ name: TaxParcels2025 | max rows per page: 2000
+  fields: OBJECTID | ParcelID | StatedArea | StatedAreaUnit | CalculatedArea | HISTORYTYPE | FRONTAGE | DEPTH | DIMENSIONS | TAX_DISTRICT | LEGAL_LOT_NUMBER | LEGAL_BUILDING_NUMBER | LEGAL_UNIT_NUMBER | COMAREA | LEGAL_UPDATE_DATE | CENTROID_X | CENTROID_Y | ZONING | LANDUSE | HIST_DIST | OVERLAY_DIST | ZONING_CONDITIONS | NOTES | TAXYR | STATUS | PROPERTY_CLASS | LANDUSECODE | COMPUTED_ASSESSED | ASSESSED_VALUE | COMPUTED_APPRAISED | APPRAISED_VALUE | LAND_VALUE | BLDG_VALUE | Shape__Area | Shape__Length
+ rows: 246602
+  columns: OBJECTID | ParcelID | StatedArea | StatedAreaUnit | CalculatedArea | HISTORYTYPE | FRONTAGE | DEPTH | DIMENSIONS | TAX_DISTRICT | LEGAL_LOT_NUMBER | LEGAL_BUILDING_NUMBER | LEGAL_UNIT_NUMBER | COMAREA | LEGAL_UPDATE_DATE | CENTROID_X | CENTROID_Y | ZONING | LANDUSE | HIST_DIST | OVERLAY_DIST | ZONING_CONDITIONS | NOTES | TAXYR | STATUS | PROPERTY_CLASS | LANDUSECODE | COMPUTED_ASSESSED | ASSESSED_VALUE | COMPUTED_APPRAISED | APPRAISED_VALUE | LAND_VALUE | BLDG_VALUE | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "ParcelID": "12 228 01 007", "StatedArea": null, "StatedAreaUnit": null, "CalculatedArea": null, "HISTORYTYPE": null, "FRONTAGE": null, "DEPTH": null, "DIMENSIONS": null, "TAX_DISTRICT": "04", "LEGAL_LOT_NUMBER": "(hidden)", "LEGAL_BUILDING_NUMBER": "(hidden)", "LEGAL_UNIT_NUMBER": "(hidden)", "COMAREA": null, "LEGAL_UPDATE_DATE": "(hidden)", "CENTROID_X": null, "CENTROID_Y": null, "ZONING": "R-100", "LANDUSE": "SUB", "HIST_DIST": null, "OVERLAY_DIST": null, "ZONING_CONDITIONS": null, "NOTES": null, "TAXYR": "2025", "STATUS": "7", "PROPERTY_CLASS": "R3", "LANDUSECODE": "101", "COMPUTED_ASSESSED": 150160, "ASSESSED_VALUE": 150160, "COMPUTED_APPRAISED": 375400, "APPRAISED_VALUE": 375400, "LAND_VALUE": 33200, "BLDG_VALUE": 342200, "Shape__Area": 151800.46020507812, "Shape__Length": 1859.3334272656773}
+  row: {"OBJECTID": 2, "ParcelID": "12 228 01 021", "StatedArea": 11831, "StatedAreaUnit": "Square Foot", "CalculatedArea": null, "HISTORYTYPE": null, "FRONTAGE": 65, "DEPTH": null, "DIMENSIONS": "65 x 199 x 74 x 164", "TAX_DISTRICT": "04", "LEGAL_LOT_NUMBER": "(hidden)", "LEGAL_BUILDING_NUMBER": "(hidden)", "LEGAL_UNIT_NUMBER": "(hidden)", "COMAREA": null, "LEGAL_UPDATE_DATE": "(hidden)", "CENTROID_X": null, "CENTROID_Y": null, "ZONING": "R-100", "LANDUSE": "SUB", "HIST_DIST": null, "OVERLAY_DIST": null, "ZONING_CONDITIONS": null, "NOTES": null, "TAXYR": "2025", "STATUS": "7", "PROPERTY_CLASS": "R3", "LANDUSECODE": "101", "COMPUTED_ASSESSED": 138120, "ASSESSED_VALUE": 138120, "COMPUTED_APPRAISED": 345300, "APPRAISED_VALUE": 345300, "LAND_VALUE": 55248, "BLDG_VALUE": 290052, "Shape__Area": 11830.509765625, "Shape__Length": 503.2762721855544}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Bernalillo%20County%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Bernalillo County Boundary | Feature Service | https://services1.arcgis.com/IAQQkLXctKHrf8Av/arcgis/rest/services/Bernalillo_County_Boundary/FeatureServer | hally_bert_Wilderness
-  Bernalillo County Sunport  | Feature Service | https://services.arcgis.com/rUGOHAbI5LWls6ix/arcgis/rest/services/Bernalillo_County_Sunport_/FeatureServer | tech_98six
-  67681 Bernalillo County CWPP Update Cultural CVAR Map_WFL1 | Feature Service | https://services1.arcgis.com/ypdMhhEhrtBXLtQv/arcgis/rest/services/67681_Bernalillo_County_CWPP_Update_Cultural_CVAR_Map_WFL1/FeatureServer | arussell@swca.com_SWCAGIS
-  67681 Bernalillo County CWPP Update Socioeconomic CVAR Map_WFL1 | Feature Service | https://services1.arcgis.com/ypdMhhEhrtBXLtQv/arcgis/rest/services/67681_Bernalillo_County_CWPP_Update_Socioeconomic_CVAR_Map_WFL1/FeatureServer | arussell@swca.com_SWCAGIS
-  67681 Bernalillo County CWPP Update CVAR Natural Map_WFL1 | Feature Service | https://services1.arcgis.com/ypdMhhEhrtBXLtQv/arcgis/rest/services/67681_Bernalillo_County_CWPP_Update_CVAR_Natural_Map_WFL1/FeatureServer | arussell@swca.com_SWCAGIS
-  MV_Parcels | Feature Service | https://services6.arcgis.com/NiLPE6S5bwjCDk9X/arcgis/rest/services/MV_Parcels/FeatureServer | SitesswgisMV_PLAN
-  Bernalillo_County_Permits_MV | Feature Service | https://services6.arcgis.com/NiLPE6S5bwjCDk9X/arcgis/rest/services/Bernalillo_County_Permits/FeatureServer | rmullin_NRS
-  Bernalillo County Parcels | Feature Service | https://pdsmaps.bernco.gov/server/rest/services/BernCoWebMaps/ParcelSearch/MapServer/18 | tech_98six
-  County_Assessor_Parcels_MV | Feature Service | https://services6.arcgis.com/NiLPE6S5bwjCDk9X/arcgis/rest/services/Assessor_Parcels/FeatureServer | rmullin_NRS
-  CountyBoundary | Feature Service | https://services6.arcgis.com/NiLPE6S5bwjCDk9X/arcgis/rest/services/CountyBoundary/FeatureServer | tgaulden_GIS
-  SUP_RioBravo | Feature Service | https://services6.arcgis.com/NiLPE6S5bwjCDk9X/arcgis/rest/services/SUP_RioBravo/FeatureServer | SitesswgisMV_PLAN
-  2ndSt_Corridor_NEW | Feature Service | https://services6.arcgis.com/NiLPE6S5bwjCDk9X/arcgis/rest/services/2ndSt_Corridor_NEW/FeatureServer | SitesswgisMV_PLAN
+===== https://gisportal.horrycounty.org/server/rest/services/OpenData/Parcels/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | PARCELTYPE | PIN | MAPSUBBLOCK | TMS | CONDOLABEL | LOT | EffectiveDate | LRSN | ParentPIN | WorkflowID | FacilityID | GlobalID | Shape__Area | Shape__Length
+ rows: 303004
+  columns: OBJECTID | PARCELTYPE | PIN | MAPSUBBLOCK | TMS | CONDOLABEL | LOT | EffectiveDate | LRSN | ParentPIN | WorkflowID | FacilityID | GlobalID | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "PARCELTYPE": 5, "PIN": 39308040324, "MAPSUBBLOCK": "(hidden)", "TMS": "1668037030", "CONDOLABEL": null, "LOT": " ", "EffectiveDate": null, "LRSN": 832607, "ParentPIN": null, "WorkflowID": null, "FacilityID": "2", "GlobalID": "{AC301419-A914-4F6C-BBF1-920B8FC83E81}", "Shape__Area": 2597.2143623948527, "Shape__Length": 205.77710849267413}
+  row: {"OBJECTID": 2, "PARCELTYPE": 5, "PIN": 39308040330, "MAPSUBBLOCK": "(hidden)", "TMS": "1668037036", "CONDOLABEL": null, "LOT": " ", "EffectiveDate": null, "LRSN": 832612, "ParentPIN": null, "WorkflowID": null, "FacilityID": "4", "GlobalID": "{C8DCF470-1E90-44B3-9467-BCD888213804}", "Shape__Area": 1840.3111062516718, "Shape__Length": 176.09969246999472}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Knox%20County%20Tennessee%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Tennessee Property Boundaries Public Use | Feature Service | https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer | tnmap_oir
-  Groundbreakers Data | Feature Service | https://services1.arcgis.com/QWaOgwdmpqI9HUzf/arcgis/rest/services/DevelopmentProjects/FeatureServer | nick.schoenborn
-  Knox County Farmland 2_WFL1 | Feature Service | https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Knox_County_Farmland_2_WFL1/FeatureServer | driver8_myUTK
-  Knox County Farmland_WFL1 | Feature Service | https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Knox_County_Farmland_WFL1/FeatureServer | driver8_myUTK
-  LH_Parcel_FP | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer | BG26028@tn.gov_TDEC
-  Haston Point Gulf | Feature Service | https://services9.arcgis.com/ezefw4WiOWroiiQ0/arcgis/rest/services/Haston_Point_Gulf/FeatureServer | kim@tenngreen.org
-  CumminsParcels | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/CumminsParcels/FeatureServer | andrew.mcdonagh
-  Columbia survey_WFL1 | Feature Service | https://services7.arcgis.com/JTAZ3WwabnbqJhaC/arcgis/rest/services/Columbia_survey_WFL1/FeatureServer | zada.law@mtsu.edu
+===== https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataPVA/MapServer
+ status 200 text/html; charset=utf-8 None
+  page: LojicSolutions/OpenDataPVA (MapServer)
+  link: https://gis.lojic.org/maps/login/?returnUrl=https://gis.lojic.org/maps/rest/services&app=rest | Login
+  link: /maps/rest/services | Home
+  link: /maps/rest/services/LojicSolutions | LojicSolutions
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer | OpenDataPVA (MapServer)
+  link: https://gis.lojic.org/maps/help/en/rest/router.html?f=rest/services/LojicSolutions/OpenDataPVA/MapServer | API Reference
+  link: ?f=pjson | JSON
+  link: https://gis.lojic.org/maps/services/LojicSolutions/OpenDataPVA/MapServer?wsdl | SOAP
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer?f=jsapi | ArcGIS JavaScript
+  link: https://www.arcgis.com/apps/mapviewer/index.html?url=https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataPVA/MapServer&amp;source=sd | ArcGIS Online Map Viewer
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/kml/mapImage.kmz | ArcGIS Earth
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer?f=pitemx | ArcGIS Pro
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/legend | Legend
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/layers | All Layers and Tables
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/legend?dynamicLayers=%5B%5D& | Dynamic Legend
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/layers?dynamicLayers=%5B%5D& | Dynamic All Layers
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/1 | Jefferson County KY Parcels
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/0 | Jefferson County KY Right of Ways
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/info | Info
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/dynamicLayer | Dynamic Layer
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/export?bbox=1104895.0859535749,175580.32398253435,1356067.0277964252,332671.42601746565 | Export Map
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/identify | Identify
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/queryLegends | QueryLegends
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/queryDomains | QueryDomains
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/find | Find
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer?f=pjson&returnUpdates=true& | Return Updates
+  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/queryDataElements | Query Data Elements
 
-===== https://www.arcgis.com/sharing/rest/search?q=Hamilton%20County%20Tennessee%20parcels%20assessor%20type%3A%22Feature%20Service%22&num=12&f=json
-  LH_Parcel_FP | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer | BG26028@tn.gov_TDEC
-  Haston Point Gulf | Feature Service | https://services9.arcgis.com/ezefw4WiOWroiiQ0/arcgis/rest/services/Haston_Point_Gulf/FeatureServer | kim@tenngreen.org
-  CumminsParcels | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/CumminsParcels/FeatureServer | andrew.mcdonagh
+===== https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/1
+ name: Jefferson County KY Parcels | max rows per page: 2000
+  fields: OBJECTID | PARCELID | PARCEL_TYPE | LRSN | SHAPE | GLOBALID | SHAPE.AREA | SHAPE.LEN | PIN
+ rows: 293488
+  columns: OBJECTID | PARCELID | PARCEL_TYPE | LRSN | SHAPE | GLOBALID | SHAPE.AREA | SHAPE.LEN | PIN
+  row: {"OBJECTID": 1, "PARCELID": "000100050000", "PARCEL_TYPE": 0, "LRSN": 1, "SHAPE": null, "GLOBALID": "{3BC2967E-39A3-4911-B839-2D9DACBD3392}", "SHAPE.AREA": 3433592.75877031, "SHAPE.LEN": 9372.96353910376, "PIN": null}
+  row: {"OBJECTID": 2, "PARCELID": "0001SROW0000", "PARCEL_TYPE": 16, "LRSN": 710001, "SHAPE": null, "GLOBALID": "{D6F20CFD-A861-4BED-8832-CB68CD9305FF}", "SHAPE.AREA": 109282.696753906, "SHAPE.LEN": 5795.23068116845, "PIN": null}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Gwinnett%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Peachtree Corners Parcels 2026 | Feature Service | https://services3.arcgis.com/jEYjQXUX2JTVoctH/arcgis/rest/services/PTC_Parcels_2022/FeatureServer | ltaylor_PeachtreeCorners
-  Gwinnett_Asset_Storm_History_Buffered_52 | Feature Service | https://services3.arcgis.com/4yO0dlprLsoUfCWS/arcgis/rest/services/Gwinnett_Asset_Storm_History_Buffered_52/FeatureServer | Tay819
-  Gwinnett_Asset_JoinStep2 | Feature Service | https://services3.arcgis.com/4yO0dlprLsoUfCWS/arcgis/rest/services/Gwinnett_Asset_JoinStep2/FeatureServer | Tay819
-  Study Area Parcels | Feature Service | https://services5.arcgis.com/xDXd8szLKjZUzCui/arcgis/rest/services/Study_Area_Parcels/FeatureServer | dlintott
-  CommunityResources_Parcels | Feature Service | https://services5.arcgis.com/xDXd8szLKjZUzCui/arcgis/rest/services/CommunityResources_Parcels/FeatureServer | dlintott
-  GwinnetyCounty_Zoning_Project | Feature Service | https://services8.arcgis.com/cbDaIA5xFnHBUlC1/arcgis/rest/services/GwinnetyCounty_Zoning_Project/FeatureServer | Urban_Don
-  CensusSurveyParcels2 | Feature Service | https://services3.arcgis.com/jEYjQXUX2JTVoctH/arcgis/rest/services/CensusSurveyParcels2/FeatureServer | ltaylor_PeachtreeCorners
-  RiverfieldBdry | Feature Service | https://services3.arcgis.com/jEYjQXUX2JTVoctH/arcgis/rest/services/RiverfieldBdry/FeatureServer | ltaylor_PeachtreeCorners
-  AmberfieldBdry | Feature Service | https://services3.arcgis.com/jEYjQXUX2JTVoctH/arcgis/rest/services/AmberfieldBdry/FeatureServer | ltaylor_PeachtreeCorners
-  Chattahoochee_River_Buffer_Parcel_B2020 | Feature Service | https://services3.arcgis.com/jEYjQXUX2JTVoctH/arcgis/rest/services/Chattahoochee_River_Buffer_Parcel_B2020/FeatureServer | ltaylor_PeachtreeCorners
-  DC_Race_profile_feature | Feature Service | https://services1.arcgis.com/7Csm4eKNP8xsiEc1/arcgis/rest/services/DC_Race_profile_feature/FeatureServer | kfellows1_GSU
-  DC_Language_profile_feature | Feature Service | https://services1.arcgis.com/7Csm4eKNP8xsiEc1/arcgis/rest/services/DC_Language_profile_feature/FeatureServer | kfellows1_GSU
+===== https://gis.nccde.org/agsserver/rest/services/BaseMaps/Base_Layers/MapServer/0
+ name: Parcels | max rows per page: 1000
+  fields: ESRI_OID | NEW_OID | shape | PRCLID | PRCLKEY | HANSENKEY | PRCLKY | PARCELNO | LOT | PLANMEDIA | AREA | ATLASPAGE | LOTSZ | LOTDPTH | LOTFRONTAG | BLOCK | TRACT | EXPDATE | MAPNO | TOWNSHIP | ADDRESS | STNO | STNAME | POSTDIR | SUFFIX | PROPCITY | PROPSTATE | PROPZIP | PREDIR | CNTCTLAST | OWNADDR | OWNADDR2 | OWNCITY | OWNSTATE | OWNZIP | OWNCOUNTRY | SUBDIV | PROPCLASS | SHORTPRCL | TAXAREA | INCORP | PRIMADDR | ADDRKY | last_edited_date | created_date
+ rows: 203893
+  columns: ESRI_OID | NEW_OID | shape | PRCLID | PRCLKEY | HANSENKEY | PRCLKY | PARCELNO | LOT | PLANMEDIA | AREA | ATLASPAGE | LOTSZ | LOTDPTH | LOTFRONTAG | BLOCK | TRACT | EXPDATE | MAPNO | TOWNSHIP | ADDRESS | STNO | STNAME | POSTDIR | SUFFIX | PROPCITY | PROPSTATE | PROPZIP | PREDIR | CNTCTLAST | OWNADDR | OWNADDR2 | OWNCITY | OWNSTATE | OWNZIP | OWNCOUNTRY | SUBDIV | PROPCLASS | SHORTPRCL | TAXAREA | INCORP | PRIMADDR | ADDRKY | last_edited_date | created_date
+  row: {"ESRI_OID": 1069, "NEW_OID": 1, "shape": null, "PRCLID": "0600100001", "PRCLKEY": 1000, "HANSENKEY": 1000, "PRCLKY": 1000, "PARCELNO": "0600100001", "LOT": null, "PLANMEDIA": "000000", "AREA": "10003800", "ATLASPAGE": null, "LOTSZ": 4.15, "LOTDPTH": 0.0, "LOTFRONTAG": 0.0, "BLOCK": null, "TRACT": "117", "EXPDATE": null, "MAPNO": null, "TOWNSHIP": "(hidden)", "ADDRESS": "1405     SMITH BRIDGE RD  ", "STNO": "1405", "STNAME": "(hidden)", "POSTDIR": " ", "SUFFIX": "RD", "PROPCITY": "WILMINGTON", "PROPSTATE": "DE", "PROPZIP": "19803-    ", "PREDIR": " ", "CNTCTLAST": "SMITH BRIDGE FARM LLC", "OWNADDR": "(hidden)", "OWNADDR2": "(hidden)", "OWNCITY": "(hidden)", "OWNSTATE": "(hidden)", "OWNZIP": "(hidden)", "OWNCOUNTRY": "(hidden)", "SUBDIV": "(hidden)", "PROPCLASS": "RESIDENTIAL", "SHORTPRCL": "0600100001", "TAXAREA": "06", "INCORP": "BRANDYWINE HUNDRED", "PRIMADDR": "(hidden)", "ADDRKY": 216300, "last_edited_date": 1683669217000, "created_date": 1683624424000}
+  row: {"ESRI_OID": 1070, "NEW_OID": 2, "shape": null, "PRCLID": "0600100002", "PRCLKEY": 1001, "HANSENKEY": 1001, "PRCLKY": 1001, "PARCELNO": "0600100002", "LOT": null, "PLANMEDIA": "009424", "AREA": "10003800", "ATLASPAGE": null, "LOTSZ": 33.42, "LOTDPTH": 0.0, "LOTFRONTAG": 0.0, "BLOCK": null, "TRACT": "117", "EXPDATE": null, "MAPNO": null, "TOWNSHIP": "(hidden)", "ADDRESS": "1     RIDGE RD  ", "STNO": "1", "STNAME": "(hidden)", "POSTDIR": " ", "SUFFIX": "RD", "PROPCITY": "WILMINGTON", "PROPSTATE": "DE", "PROPZIP": "19803-    ", "PREDIR": " ", "CNTCTLAST": "VASSALLO FRANK J IV TRUSTEE", "OWNADDR": "(hidden)", "OWNADDR2": "(hidden)", "OWNCITY": "(hidden)", "OWNSTATE": "(hidden)", "OWNZIP": "(hidden)", "OWNCOUNTRY": "(hidden)", "SUBDIV": "(hidden)", "PROPCLASS": "RESIDENTIAL", "SHORTPRCL": "0600100002", "TAXAREA": "06", "INCORP": "BRANDYWINE HUNDRED", "PRIMADDR": "(hidden)", "ADDRKY": 7070, "last_edited_date": 1683669217000, "created_date": 1683624424000}
 
-===== https://www.arcgis.com/sharing/rest/search?q=DeKalb%20County%20Georgia%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  DeKalb County Property Information | Feature Service | https://dcgis.dekalbcountyga.gov/mapping/rest/services/TaxParcels/FeatureServer | DeKalbGISAdmin
-  Tax Parcels 2022 | Feature Service | https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Tax_Parcels_2022/FeatureServer | DeKalbGISAdmin
-  Tax Parcels 2025 | Feature Service | https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Tax_Parcels_2025/FeatureServer | DeKalbGISAdmin
-  Tax Parcels 2024 | Feature Service | https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Tax_Parcels_2024/FeatureServer | DeKalbGISAdmin
-  Tucker-Northlake CID Parcels | Feature Service | https://services7.arcgis.com/Nyy2jc5etPxstAcD/arcgis/rest/services/Northlake_CID_Parcels/FeatureServer | TuckerNorthlakeCID
-  Commissioner Districts | Feature Service | https://dcgis.dekalbcountyga.gov/mapping/rest/services/CommissionerDistricts/FeatureServer | DeKalbGISAdmin
-  Tax Parcels_6 | Feature Service | https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Tax_Parcels_2025/FeatureServer | amore_DeKalbGIS
-  Site_Address_Points | Feature Service | https://dcgis.dekalbcountyga.gov/hosted/rest/services/Site_Address_Points/FeatureServer | gbdemisse
-  Parcels | Feature Service | https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Parcels/FeatureServer | gbdemisse
-  Address Points | Feature Service | https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Address_Points/FeatureServer | DeKalbGISAdmin
-  LandPro 2012 | Feature Service | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/LandPro_2012/FeatureServer | ryanbarrett
-  Housing Development Tracts | Feature Service | https://services3.arcgis.com/3TzhpgpIaE4cOUGc/arcgis/rest/services/Tracts_Master/FeatureServer | davidyoke
+===== https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/FeatureServer/0
+ name: State Parcels | max rows per page: 2000
+  fields: OBJECTID | PIN | ACRES | COUNTY | UPDATED | Shape__Area | Shape__Length
+ rows: 455812
+  columns: OBJECTID | PIN | ACRES | COUNTY | UPDATED | Shape__Area | Shape__Length
+  row: {"OBJECTID": 23390977, "PIN": "0600400002", "ACRES": 55.09082906, "COUNTY": "New Castle", "UPDATED": 1797292800000, "Shape__Area": 378574.063921075, "Shape__Length": 2505.5013244514}
+  row: {"OBJECTID": 23390978, "PIN": "0600400003", "ACRES": 2.44324378, "COUNTY": "New Castle", "UPDATED": 1797292800000, "Shape__Area": 16788.223481505, "Shape__Length": 539.542991420932}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Greenville%20County%20SC%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Greer_All_Parcels_Current | Feature Service | https://services1.arcgis.com/bskBH6JV42oEWJvZ/arcgis/rest/services/Greer_All_Parcels_1/FeatureServer | DLarkCOG
-  Greenville Parcels | Feature Service | https://services9.arcgis.com/pH6fw9gU2oojPvt8/arcgis/rest/services/Greenville_Parcels/FeatureServer | WGI_Geospatial
-  Parcels - SC - Greenville County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/22 | GDITAdmin
-  kx_greenville_county_sc_tax_parcel_SHP | Feature Service | https://services.arcgis.com/zTM0LZtJeE1HzO09/arcgis/rest/services/kx_greenville_county_sc_tax_parcel_SHP/FeatureServer | FungiFaery
+===== https://services.arcgis.com/KYvXadMcgf0K1EzK/arcgis/rest/services/Tax_Parcels_2026/FeatureServer/0
+ name: Tax Parcel | max rows per page: 2000
+  fields: ID | ID1 | ASSESSMENT_NUM | PRONO | OWNER | OWNER_ADDRESS | OWNER_CITY_STATE_ZIP | PHYSICAL_ADDRESS | SUBDIVISION | LOT | BLOCK | WARD_SECTION | LEGAL_DESCRIPTION | FLOOD_ZONE | STATUS | SUM_FAIR_MARKET_VALUE | SUM_ASSESSED_VALUE | SUM_HOMESTEAD_EXEMPTION | SUM_TOTAL_ASSESSMENT | SUM_LAND_VALUE | SUM_IMPROVEMENT_VALUE | SUM_LOT_VALUE | SALE_YEAR | Shape__Area | Shape__Length
+ rows: 205820
+  columns: ID | ID1 | ASSESSMENT_NUM | PRONO | OWNER | OWNER_ADDRESS | OWNER_CITY_STATE_ZIP | PHYSICAL_ADDRESS | SUBDIVISION | LOT | BLOCK | WARD_SECTION | LEGAL_DESCRIPTION | FLOOD_ZONE | STATUS | SUM_FAIR_MARKET_VALUE | SUM_ASSESSED_VALUE | SUM_HOMESTEAD_EXEMPTION | SUM_TOTAL_ASSESSMENT | SUM_LAND_VALUE | SUM_IMPROVEMENT_VALUE | SUM_LOT_VALUE | SALE_YEAR | Shape__Area | Shape__Length
+  row: {"ID": 1, "ID1": 16, "ASSESSMENT_NUM": "000-0000-0", "PRONO": null, "OWNER": "(hidden)", "OWNER_ADDRESS": "(hidden)", "OWNER_CITY_STATE_ZIP": "(hidden)", "PHYSICAL_ADDRESS": null, "SUBDIVISION": "(hidden)", "LOT": null, "BLOCK": null, "WARD_SECTION": null, "LEGAL_DESCRIPTION": "(hidden)", "FLOOD_ZONE": "AE / X", "STATUS": null, "SUM_FAIR_MARKET_VALUE": 0, "SUM_ASSESSED_VALUE": 0, "SUM_HOMESTEAD_EXEMPTION": 0, "SUM_TOTAL_ASSESSMENT": 0, "SUM_LAND_VALUE": 0, "SUM_IMPROVEMENT_VALUE": null, "SUM_LOT_VALUE": 0, "SALE_YEAR": 0, "Shape__Area": 151557.07006835938, "Shape__Length": 4016.056541128609}
+  row: {"ID": 2, "ID1": 17, "ASSESSMENT_NUM": "000-0000-0", "PRONO": null, "OWNER": "(hidden)", "OWNER_ADDRESS": "(hidden)", "OWNER_CITY_STATE_ZIP": "(hidden)", "PHYSICAL_ADDRESS": null, "SUBDIVISION": "(hidden)", "LOT": null, "BLOCK": null, "WARD_SECTION": null, "LEGAL_DESCRIPTION": "(hidden)", "FLOOD_ZONE": "AE / X", "STATUS": null, "SUM_FAIR_MARKET_VALUE": 0, "SUM_ASSESSED_VALUE": 0, "SUM_HOMESTEAD_EXEMPTION": 0, "SUM_TOTAL_ASSESSMENT": 0, "SUM_LAND_VALUE": 0, "SUM_IMPROVEMENT_VALUE": null, "SUM_LOT_VALUE": 0, "SALE_YEAR": 0, "Shape__Area": 1300673.2517089844, "Shape__Length": 5944.592694971937}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Richland%20County%20SC%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  University of South Carolina System Parcels  | Feature Service | https://services1.arcgis.com/pRKvFlmLlelBHFfD/arcgis/rest/services/USC_System_Parcels/FeatureServer | kevinbhaynes
-  ColumbiaSC_Parcels_Address | Feature Service | https://services5.arcgis.com/74bZbbuf05Ctvbzv/arcgis/rest/services/ColumbiaSC_Parcels_Address/FeatureServer | sshrestha_hla
-  Parcels - SC - Richland County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/39 | GDITAdmin
-  Parcels - SC - Richland County -Latest | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/39 | mcadirci
+===== https://jccgis.jccal.org/server/rest/services/Basemap/Parcels/MapServer/0
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | Unique_ID | PID | TAX_TOWNSH | ISP_SECTION | SEC | QSECTION | BLOCK | PARCEL | PARCELID | APP_PID | DISTRICT | ESN_NUM | ADDR_PSPR | Bldg_Number | Street_Name | Street_Type | Street_Dir | APARTMENT | ADDRAPT_PS | OWNERNAME | PROP_MAIL | CITYMAIL | ZIP_MAIL | STATE_Mail | Legal_Desc | Property_City | Property_State | NEIGHBOR_N | SUBDIV_NAME | ADDR_APR | ZIP | TotalMHValue | PrevParcelLand | PrevParcelImp | PrevParcelTotal | Gas | ACRES_APR | GIS_ACRES | Remarks | Name2 | Plat_Book | Plat_Book2 | Plat_Page | Plat_Page2 | NbhdCd | Ownership | MaintDate | CITY | NbhName | PriMunCode | PriAcreage | LegalRemarks | ParcelNo | Division | RecordYear | MapNumber | FIREDEPTNAME | Cls | BLDG_IND | TAX_CODE | OBY_IND | AssdValue | Territory | FireFee_District | Shape | Shape.STArea() | Shape.STLength()
+ rows: 410164
+  columns: OBJECTID | Unique_ID | PID | TAX_TOWNSH | ISP_SECTION | SEC | QSECTION | BLOCK | PARCEL | PARCELID | APP_PID | DISTRICT | ESN_NUM | ADDR_PSPR | Bldg_Number | Street_Name | Street_Type | Street_Dir | APARTMENT | ADDRAPT_PS | OWNERNAME | PROP_MAIL | CITYMAIL | ZIP_MAIL | STATE_Mail | Legal_Desc | Property_City | Property_State | NEIGHBOR_N | SUBDIV_NAME | ADDR_APR | ZIP | TotalMHValue | PrevParcelLand | PrevParcelImp | PrevParcelTotal | Gas | ACRES_APR | GIS_ACRES | Remarks | Name2 | Plat_Book | Plat_Book2 | Plat_Page | Plat_Page2 | NbhdCd | Ownership | MaintDate | CITY | NbhName | PriMunCode | PriAcreage | LegalRemarks | ParcelNo | Division | RecordYear | MapNumber | FIREDEPTNAME | Cls | BLDG_IND | TAX_CODE | OBY_IND | AssdValue | Territory | FireFee_District | Shape | Shape.STArea() | Shape.STLength()
+  row: {"OBJECTID": 1, "Unique_ID": null, "PID": null, "TAX_TOWNSH": "(hidden)", "ISP_SECTION": null, "SEC": null, "QSECTION": null, "BLOCK": null, "PARCEL": null, "PARCELID": null, "APP_PID": null, "DISTRICT": null, "ESN_NUM": null, "ADDR_PSPR": null, "Bldg_Number": null, "Street_Name": "(hidden)", "Street_Type": null, "Street_Dir": null, "APARTMENT": null, "ADDRAPT_PS": null, "OWNERNAME": "(hidden)", "PROP_MAIL": "(hidden)", "CITYMAIL": "(hidden)", "ZIP_MAIL": "(hidden)", "STATE_Mail": "(hidden)", "Legal_Desc": "(hidden)", "Property_City": null, "Property_State": null, "NEIGHBOR_N": null, "SUBDIV_NAME": "(hidden)", "ADDR_APR": null, "ZIP": null, "TotalMHValue": null, "PrevParcelLand": null, "PrevParcelImp": null, "PrevParcelTotal": null, "Gas": null, "ACRES_APR": null, "GIS_ACRES": 0.02, "Remarks": null, "Name2": "(hidden)", "Plat_Book": null, "Plat_Book2": null, "Plat_Page": null, "Plat_Page2": null, "NbhdCd": null, "Ownership": "(hidden)", "MaintDate": null, "CITY": null, "NbhName": "(hidden)", "PriMunCode": null, "PriAcreage": null, "LegalRemarks": "(hidden)", "ParcelNo": null, "Division": null, "RecordYear": null, "MapNumber": null, "FIREDEPTNAME": "(hidden)", "Cls": null, "BLDG_IND": null, "TAX_CODE": null, "OBY_IND": null, "AssdValue": null, "Territory": null, "FireFee_District": null, "Shape": null, "Shape.STArea()": 973.8164885870854, "Shape.STLength()": 846.5898687505493}
+  row: {"OBJECTID": 2, "Unique_ID": null, "PID": null, "TAX_TOWNSH": "(hidden)", "ISP_SECTION": null, "SEC": null, "QSECTION": null, "BLOCK": null, "PARCEL": null, "PARCELID": null, "APP_PID": null, "DISTRICT": null, "ESN_NUM": null, "ADDR_PSPR": null, "Bldg_Number": null, "Street_Name": "(hidden)", "Street_Type": null, "Street_Dir": null, "APARTMENT": null, "ADDRAPT_PS": null, "OWNERNAME": "(hidden)", "PROP_MAIL": "(hidden)", "CITYMAIL": "(hidden)", "ZIP_MAIL": "(hidden)", "STATE_Mail": "(hidden)", "Legal_Desc": "(hidden)", "Property_City": null, "Property_State": null, "NEIGHBOR_N": null, "SUBDIV_NAME": "(hidden)", "ADDR_APR": null, "ZIP": null, "TotalMHValue": null, "PrevParcelLand": null, "PrevParcelImp": null, "PrevParcelTotal": null, "Gas": null, "ACRES_APR": null, "GIS_ACRES": 0.48, "Remarks": null, "Name2": "(hidden)", "Plat_Book": null, "Plat_Book2": null, "Plat_Page": null, "Plat_Page2": null, "NbhdCd": null, "Ownership": "(hidden)", "MaintDate": null, "CITY": null, "NbhName": "(hidden)", "PriMunCode": null, "PriAcreage": null, "LegalRemarks": "(hidden)", "ParcelNo": null, "Division": null, "RecordYear": null, "MapNumber": null, "FIREDEPTNAME": "(hidden)", "Cls": null, "BLDG_IND": null, "TAX_CODE": null, "OBY_IND": null, "AssdValue": null, "Territory": null, "FireFee_District": null, "Shape": null, "Shape.STArea()": 20912.423720587994, "Shape.STLength()": 580.515071953371}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Horry%20County%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  HORRY COUNTY PARCELS | Feature Service | https://gisportal.horrycounty.org/server/rest/services/OpenData/Parcels/FeatureServer | stwECU1122
-  Horry County SC Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/HorryCountySCParcels/FeatureServer | Photogrammetry.NCDOT.GOV
-  Horry County Owned Properties | Feature Service | https://services1.arcgis.com/If0JkGr8ABreBTuS/arcgis/rest/services/Horry_County_Owned_Properties/FeatureServer | MapManager
-  ReZoning3162023 | Feature Service | https://services1.arcgis.com/If0JkGr8ABreBTuS/arcgis/rest/services/ReZoning3162023/FeatureServer | MapManager
-  RealEstate2022 | Feature Service | https://services1.arcgis.com/If0JkGr8ABreBTuS/arcgis/rest/services/RealEstate2022/FeatureServer | MapManager
-  EagleTrace | Feature Service | https://services1.arcgis.com/If0JkGr8ABreBTuS/arcgis/rest/services/EagleTrace/FeatureServer | MapManager
-  PARCELS_IPS | Feature Service | https://terra.cityofmyrtlebeach.com/server/rest/services/PARCELS_IPS/FeatureServer | bnies@cityofmyrtlebeach.com_comb
-  R-5876 Alt1 CGIA and SC Parcels ROW Area Analysis 2021-10-21 | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R_5876_Alt1_CGIA_and_SC_Parcels_ROW_Area_Analysis_2021_10_21/FeatureServer | Photogrammetry.NCDOT.GOV
-  R-5876 Alt7 CGIA and SC Parcels ROW Area Analysis 2021-10-21 | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R_5876_Alt7_CGIA_and_SC_Parcels_ROW_Area_Analysis_2021_10_21/FeatureServer | Photogrammetry.NCDOT.GOV
-  R-5876 Alt4A CGIA and SC Parcels ROW Area Analysis 2021-10-22 | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R_5876_Alt4A_CGIA_and_SC_Parcels_ROW_Area_Analysis_2021_10_22/FeatureServer | Photogrammetry.NCDOT.GOV
-  R-5876 Alt1A CGIA and SC Parcels ROW Area Analysis 2021-10-22 | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R_5876_Alt1A_CGIA_and_SC_Parcels_ROW_Area_Analysis_2021_10_22/FeatureServer | Photogrammetry.NCDOT.GOV
-  R-5876 Alt4 CGIA and SC Parcels ROW Area Analysis 2021-10-21 | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R_5876_Alt4_CGIA_and_SC_Parcels_ROW_Area_Analysis_2021_10_21/FeatureServer | Photogrammetry.NCDOT.GOV
-
-===== https://www.arcgis.com/sharing/rest/search?q=Louisville%20LOJIC%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Louisville Metro KY - Short Term Rental Conditional Use Permits | Feature Service | https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_Metro_KY_-_Short_Term_Rental_Conditional_Use_Permits_-_Public_View/FeatureServer | LouisvilleMetro
-  Jefferson County KY Parcels | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/1 | LOJICData
-  Louisville KY Sanitary Junk Pickup Route Areas | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataSociety/MapServer/13 | LOJICData
-  Louisville Metro KY Public Works Mowing Areas | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataTransportation/MapServer/5 | LOJICData
-  Louisville KY Metro Government Properties (Polygons) | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataDevelopment/MapServer/18 | LOJICData
-  Louisville KY Metro Government Properties (Points) | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataDevelopment/MapServer/17 | LOJICData
-  Louisville KY Metro Planning Applications | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataDevelopment/MapServer/26 | LOJICData
-  Jefferson County KY Urban Heat Management Study | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataEnvironment/MapServer/3 | LOJICData
-  Louisville KY Sanitary Recycling Pickup Route Areas | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataSociety/MapServer/14 | LOJICData
-  Louisville KY Sanitary Garbage Pickup Route Areas | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataSociety/MapServer/12 | LOJICData
-  Louisville Metro KY - ABC License Endorsements | Feature Service | https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/abc_license_endorsements/FeatureServer | LouisvilleMetro
-  Jefferson County KY Historic Preservation Districts | Feature Service | https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataDevelopment/MapServer/4 | LOJICData
-
-===== https://www.arcgis.com/sharing/rest/search?q=Lexington%20Fayette%20parcels%20PVA%20type%3A%22Feature%20Service%22&num=12&f=json
-  Address Point | Feature Service | https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/Address_Point/FeatureServer | gis_lfucg
-  Address | Feature Service | https://services3.arcgis.com/bDdEKINv5g9mZcdt/arcgis/rest/services/Address/FeatureServer | Will.Blitch
-
-===== https://www.arcgis.com/sharing/rest/search?q=New%20Castle%20County%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Parcels | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Parcels_owners/FeatureServer | mjlittle_Chesco
-  New Castle County Parcels | Feature Service | https://gis.nccde.org/agsserver/rest/services/BaseMaps/Base_Layers/MapServer/0 | jkroon@de
-  Parcels Research | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Parcels_owners/FeatureServer | achan_udel
-  NCC_Parcels | Feature Service | https://gis.nccde.org/entserver/rest/services/Foundation/Base_Layers/MapServer/0 | CGrossRVE
-  New Castle County Source - Parcels | Feature Service | https://gis.nccde.org/agsserver/rest/services/BaseMaps/Base_Layers/MapServer/0 | WSD_John.Inkster
-  New Castle County - Parcels with Links | Feature Service | https://gis.nccde.org/agsserver/rest/services/BaseMaps/Base_Layers/MapServer/0 | Sharon.Ungerer_DNREC
-  LowerNCC_Chosen_Parcels | Feature Service | https://services9.arcgis.com/GRgvTueruZONVtYC/arcgis/rest/services/LowerNCC_Chosen_Parcels/FeatureServer | wmichaelward6
-  DWL Data Dashboard_WFL1 | Feature Service | https://services6.arcgis.com/m2mMLn0aIFxw4vEp/arcgis/rest/services/DWL_Data_Dashboard_WFL1/FeatureServer | hsmall3
-  DE_StateParcels - State Parcels - New Castle FM2 | Feature Service | https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/FeatureServer | WSD_John.Inkster
-  New Castle County DE Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/new_castle_county_de_parcels/FeatureServer | wharcgisdeveloper
-  txp_wcmun | Feature Service | https://services.arcgis.com/XKEHpOulfycN9cGC/arcgis/rest/services/txp_wcmun/FeatureServer | aeh2_wcgis
-  CityOfNewark_Parcel_Only_AGOL_FS | Feature Service | https://services.arcgis.com/nQgBxn6WXyRCKVUz/arcgis/rest/services/CityOfNewark_Parcel_Only_AGOL_FS/FeatureServer | jhodny@Newark.de.us_CityOfNewarkDE
-
-===== https://www.arcgis.com/sharing/rest/search?q=Jefferson%20Parish%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Jefferson Parish Parcel Flood Depth | Feature Service | https://services9.arcgis.com/SDQDNhpG8jikA0D1/arcgis/rest/services/Jefferson_Parish_Parcel_Flood_Depth/FeatureServer | rbinmo14046
-  East Jefferson Levee District Property | Feature Service | https://services8.arcgis.com/2Qg8U2KZT8mou4Gd/arcgis/rest/services/East_Jefferson_Levee_District_Property/FeatureServer | gis_user17
-  Parcel View | Feature Service | https://services3.arcgis.com/3OuwdDUqRzQS6PA4/arcgis/rest/services/MGO_Parcels_View/FeatureServer | gretna_es2
-  CPSO Driving Course Final Five Parcels | Feature Service | https://services6.arcgis.com/1fGAZVgZnPx4zcNH/arcgis/rest/services/CPSO_Driving_Course_Final_Five_Parcels/FeatureServer | brooks.andrews_CSRS_GIS
-  RECON NOTES | Feature Service | https://services.arcgis.com/FqQ2BQIKVGpUWqAa/arcgis/rest/services/RECON_NOTES/FeatureServer | ALewis1_westwood
-  CPSO Driving Course Final Five Parcels | Feature Service | https://services.arcgis.com/FqQ2BQIKVGpUWqAa/arcgis/rest/services/CPSO_Driving_Course_Final_Five_Parcels/FeatureServer | BRAndrews_westwood
-  Jefferson Parish Site Parcels | Feature Service | https://services9.arcgis.com/cgb6W3Qqyxf54QST/arcgis/rest/services/Jefferson_Parish_Site_Parcels/FeatureServer | josh_lld
-  Jefferson Parish Tax Parcels | Feature Service | https://services6.arcgis.com/1fGAZVgZnPx4zcNH/arcgis/rest/services/Jefferson_Parish_Tax_Parcels/FeatureServer | christian.ordoyne_CSRS_GIS
-  Parcels - LA - Jefferson Parish | Feature Service | https://eweb.jeffparish.net/arcgis/rest/services/SCP/MPN/MapServer/3 | GDITAdmin
-  Jefferson Parish Tax Parcels | Feature Service | https://services.arcgis.com/FqQ2BQIKVGpUWqAa/arcgis/rest/services/Jefferson_Parish_Tax_Parcels/FeatureServer | CFOrdoyne_westwood
-  JP | Feature Service | https://services3.arcgis.com/suFCop0mwR6zemkf/arcgis/rest/services/JP/FeatureServer | gajanarcgis1
-  JP | Feature Service | https://services6.arcgis.com/CnJnN4OQxpcLqU4t/arcgis/rest/services/JP/FeatureServer | gajanaik2
-
-===== https://www.arcgis.com/sharing/rest/search?q=East%20Baton%20Rouge%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Open Space Parcels | Feature Service | https://gis.stgeorgela.gov/server/rest/services/ComprehensivePlan/OpenSpaceParcels/FeatureServer | gis_ddg
-  Tax Parcel | Feature Service | https://maps.brla.gov/gis/rest/services/Cadastral/Tax_Parcel/MapServer/0 | EBRGIS
-  Adjudicated Parcel | Feature Service | https://maps.brla.gov/gis/rest/services/Cadastral/Adjudicated_Parcel/MapServer/0 | EBRGIS
-  Tax Parcels | Feature Service | https://services.arcgis.com/KYvXadMcgf0K1EzK/arcgis/rest/services/Tax_Parcels_2026/FeatureServer | jpriola_ebrgis
-  Adjudicated Parcels Parish Point | Feature Service | https://services7.arcgis.com/LkyyUQZmbqAB9kWL/arcgis/rest/services/Adjudicated_Parcels_Parish_Point/FeatureServer | woodrow@muhammadsunivers.onmicrosoft.com
-  GeoPlat | Feature Service | https://services5.arcgis.com/wATr0UsvWt8807Pv/arcgis/rest/services/GeoPlat/FeatureServer | KCowen_IBTS
-  East Baton Rouge Parish Parcel | Feature Service | https://services6.arcgis.com/1fGAZVgZnPx4zcNH/arcgis/rest/services/East_Baton_Rouge_Parish_Parcel/FeatureServer | christian.ordoyne_CSRS_GIS
-  The City of St George Hazard Mitigation Plan Feature Layer | Feature Service | https://services.arcgis.com/Ie0K5n4UyLAfvdiX/arcgis/rest/services/The_City_of_St_George_Hazard_Mitigation_Plan_Map/FeatureServer | mohammad.rahiminejat_ds
-  Parcels - LA - East Baton Rouge Parish | Feature Service | https://maps.brla.gov/gis/rest/services/Cadastral/Tax_Parcel/MapServer/0 | GDITAdmin
-  Baton Rouge LA Service Testing Data | Feature Service | https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/BatonRougeTestingData/FeatureServer | mridland_cb
-  Livingston Gravity District 2_WFL1 | Feature Service | https://services5.arcgis.com/wXb6RDDXxuMVSklI/arcgis/rest/services/Livingston_Gravity_District_2_WFL1/FeatureServer | watsonadm2019
-
-===== https://www.arcgis.com/sharing/rest/search?q=Jefferson%20County%20Alabama%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Parcels | Feature Service | https://jccgis.jccal.org/server/rest/services/Basemap/Parcels/MapServer/0 | jdougturner
-  ClayOnlineNonEditLayers | Feature Service | https://services6.arcgis.com/96VdfDvIYbsatrdL/arcgis/rest/services/ClayOnlineNonEditLayers/FeatureServer | danmellott
-  Sabal_1000ft_parcels2026_WFL1 | Feature Service | https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/Sabal_1000ft_parcels2026_WFL1/FeatureServer | FTKaren
-  GoGov Parcel and Basemap_WFL1 | Feature Service | https://services1.arcgis.com/mzsa9a8wVBjop58w/arcgis/rest/services/GoGov_Parcel_and_Basemap_WFL1/FeatureServer | VHGIS6
-  Mine Waste_WFL1 | Feature Service | https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/Mine_Waste_WFL1/FeatureServer | Davis_lnkinder
-
-===== https://www.arcgis.com/sharing/rest/search?q=Pulaski%20County%20Arkansas%20parcels%20type%3A%22Feature%20Service%22&num=12&f=json
-  Path_Intersecting_Parcels | Feature Service | https://services.arcgis.com/PwY9ZuZRDiI5nXUB/arcgis/rest/services/Path_Intersecting_Parcels/FeatureServer | matthew.delong
-  CityLimits_202508 | Feature Service | https://services1.arcgis.com/wyoDVuo3QgawYe6R/arcgis/rest/services/CityLimits_202508/FeatureServer | PAgisAdmin
-  Parcel Centroid- County Assessor Mapping Program (point) | Feature Service | https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/0 | andrew.feltmann
-  CityLimits_2 | Feature Service | https://services1.arcgis.com/wyoDVuo3QgawYe6R/arcgis/rest/services/CityLimits_2/FeatureServer | jdholley_pagis
-  BAM PROPERTIES PULASKI COUNTY | Feature Service | https://services7.arcgis.com/f4diowh62ikfhgaw/arcgis/rest/services/BAM_PROPERTIES_PULASKI_COUNTY/FeatureServer | Jennifer_BAMBL
-  Parcel Polygon- County Assessor Mapping Program (polygon) Not A Legal Boundary | Feature Service | https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6 | andrew.feltmann
-  Parcel Ownership iWorQ (From Assessor) | Feature Service | https://services5.arcgis.com/RVMSajYQji1bjmZ4/arcgis/rest/services/Parcel_Ownership/FeatureServer | hopegis
-  Refined_Candidates | Feature Service | https://services.arcgis.com/PwY9ZuZRDiI5nXUB/arcgis/rest/services/Refined_Candidates/FeatureServer | shelbyjohnson
-  Property Owners Parcels | Feature Service | https://services5.arcgis.com/RVMSajYQji1bjmZ4/arcgis/rest/services/Property_Owners_Parcels/FeatureServer | hopegis
-  National Park Service - Park Unit Boundaries - copy | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Park_Boundaries/FeatureServer | mtroutman_ClimateWest
-  National Park Service - Park Unit Boundaries - copy - copy | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Park_Boundaries/FeatureServer | NGL_SocialStudies
-  Point Reyes National Seashore | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Park_Boundaries/FeatureServer | ccherava
+===== https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/22
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
