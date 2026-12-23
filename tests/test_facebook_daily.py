@@ -67,3 +67,12 @@ def test_posted_within():
     assert not fb.posted_within([{"created_time": "2027-01-01T15:00:00+0000"}], now)
     assert not fb.posted_within([], now)
 
+
+
+def test_every_post_has_its_own_picture():
+    data = fb.load()
+    imgs = [p.get("image", "") for p in data["posts"]]
+    assert all(i.startswith("https://fairassessmentcheck.com/social/fb/") for i in imgs)
+    assert len(set(imgs)) == len(imgs)
+    for i in imgs:
+        assert (ROOT / "site" / i.split(".com/", 1)[1]).exists()
