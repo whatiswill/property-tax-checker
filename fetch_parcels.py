@@ -6098,6 +6098,7 @@ TN_EXPORTS = {
     "Wilson": ("https://services1.arcgis.com/SXlSqsMsFxtSuzjx/arcgis/rest/services/Mt_Juliet_PLM_Tyler/FeatureServer/5", "FID", False),
     "Tipton": ("https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer/0", "OID", True),
     "Washington": ("https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0", "FID", False),
+    "Monroe": ("https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer/0", "FID", False),
 }
 
 
@@ -6535,6 +6536,107 @@ def fetch_berks_pa(out: Path) -> int:
 
 
 STANDALONE["Berks PA"] = fetch_berks_pa
+
+
+# York County, Pennsylvania: the York County Planning Commission's open parcel layer (arcweb1.ycpc.org OPEN_DATA/
+# Parcels/MapServer/0) carries the assessment roll: appraised total and land value (APRTOTAL, APRLAND, on the 2006
+# countywide reassessment base, market value as of July 1, 2004), residential living area, year built, style,
+# grade and CDU condition, acres, site address. No city or ZIP: Census place and ZIP area of each parcel. Sales are
+# left out, as for the other base-year counties. Owner, mailing and previous-owner columns are never requested.
+YORK_PA = "https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/MapServer/0"
+
+
+def fetch_york_pa(out: Path) -> int:
+    from collections import Counter
+    rows, seen, kinds = [], set(), Counter()
+    for r in table_rows(YORK_PA, ["PIDN", "SITE_ST_NO", "SITE_ST_DIR", "SITE_ST_NAME", "SITE_ST_SUF", "CLASS", "LUC",
+                                  "ACRES", "STYLE", "RES_LIVING_AREA", "YRBLT", "APRLAND", "APRTOTAL", "GRADE", "CDU",
+                                  "COMM_STRUC"], where="RES_LIVING_AREA > 0 AND APRTOTAL > 0", geom=True):
+        cls, luc, style = str(r.get("CLASS") or "").strip().upper(), str(r.get("LUC") or "").strip(), \
+            str(r.get("STYLE") or "").strip().upper()
+        kinds[(cls, luc[:3], style[:14])] += 1
+        pin, num = str(r.get("PIDN") or "").strip(), str(r.get("SITE_ST_NO") or "").strip()
+        if not cls.startswith("R") or re.search(r"MOBILE|MANUF|DUPLEX|MULTI|APART|TRIPLEX", style) or \
+                str(r.get("COMM_STRUC") or "").strip() or not pin or pin in seen or not num.isdigit() or not int(num) \
+                or not r.get("_pt"):
+            continue
+        value, size, land = dollars(r.get("APRTOTAL")), dollars(r.get("RES_LIVING_AREA")), dollars(r.get("APRLAND"))
+        if value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        kind = "condo" if "CONDO" in style else "townhouse" if "TOWN" in style or "ROW" in style else "single family"
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("SITE_ST_DIR", "SITE_ST_NAME", "SITE_ST_SUF")).upper().split())
+        row = co_row("York", pin, str(int(num)), street, "", "", "", kind, value, size, dollars(r.get("YRBLT")), None,
+                     r["_pt"], 2006, land if 0 < land < value else 0,
+                     float(r.get("ACRES") or 0) if kind == "single family" else 0)
+        row["COND_SCALE"], row["GRADE_SCALE"] = cond_num(r.get("CDU")), grade_num(r.get("GRADE"))
+        rows.append(row)
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "42")):
+        r["ZIP"], r["CTU_NAME"] = z, c or "York County"
+    print("  York PA kinds:", kinds.most_common(25))
+    print(f"  York PA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "York")))
+
+
+STANDALONE["York PA"] = fetch_york_pa
+
+
+# Upstate New York and the near suburbs: the NYS GIS Program Office's "NYS Tax Parcels Public" layer (2025 roll,
+# services6.arcgis.com/EbVsqZ18sv1kVJ3k NYS_Tax_Parcels_Public/FeatureServer/1; Westchester as its own layer with the
+# same columns), built from the county real property offices' rolls for the counties that share them. Full market
+# value (assessed value over the town's equalization rate), living area, year built, building style, acres, town or
+# city, site address and ZIP. No sales. Homes: class 210 (one family), 215 (one family with an apartment), 240/241
+# (rural residence) and 250 (estate). Owner and mailing columns are never requested. Erie (Buffalo is built from the
+# city's own roll) and Oswego (from the county's own layer) are left out here.
+NYS_PARCELS = "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1"
+NYS_OWN_LAYER = {"Westchester": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0"}
+NYS_COUNTIES = ["Albany", "Broome", "Cayuga", "Chautauqua", "Cortland", "Genesee", "Greene", "Hamilton", "Lewis",
+                "Livingston", "Montgomery", "Oneida", "Onondaga", "Ontario", "Orange", "Otsego", "Putnam", "Rensselaer",
+                "Rockland", "Schuyler", "Steuben", "Suffolk", "Sullivan", "Tioga", "Tompkins", "Ulster", "Warren",
+                "Wayne", "Westchester", "Wyoming"]
+
+
+def fetch_nys(county: str):
+    def run(out: Path) -> int:
+        from collections import Counter
+        url = NYS_OWN_LAYER.get(county, NYS_PARCELS)
+        where = "PROP_CLASS IN ('210','215','240','241','250') AND SQFT_LIVING > 0 AND FULL_MARKET_VAL > 0"
+        if url == NYS_PARCELS:
+            where = f"COUNTY_NAME = '{county}' AND " + where
+        rows, seen, styles, years = [], set(), Counter(), Counter()
+        for r in table_rows(url, ["SWIS_PRINT_KEY_ID", "CITYTOWN_NAME", "LOC_ST_NBR", "LOC_STREET", "LOC_UNIT", "LOC_ZIP",
+                                  "PROP_CLASS", "LAND_AV", "TOTAL_AV", "FULL_MARKET_VAL", "YR_BLT", "SQFT_LIVING", "ACRES",
+                                  "CALC_ACRES", "BLDG_STYLE_DESC", "ROLL_YR"], where=where, page=1000, geom=True):
+            style = str(r.get("BLDG_STYLE_DESC") or "").strip()
+            styles[style] += 1
+            pin, num = str(r.get("SWIS_PRINT_KEY_ID") or "").strip(), str(r.get("LOC_ST_NBR") or "").strip()
+            value, size = dollars(r.get("FULL_MARKET_VAL")), dollars(r.get("SQFT_LIVING"))
+            if not pin or pin in seen or not num.isdigit() or not int(num) or not r.get("_pt") or size < 300 or value <= 0:
+                continue
+            seen.add(pin)
+            kind = "condo" if "CONDO" in style.upper() else "townhouse" if "TOWN" in style.upper() or "ROW" in style.upper() \
+                else "single family"
+            total, land = dollars(r.get("TOTAL_AV")), dollars(r.get("LAND_AV"))
+            land_full = round(land * value / total) if total > 0 and 0 < land < total else 0  # land at full value too
+            vy = dollars(r.get("ROLL_YR")) or 2025
+            years[vy] += 1
+            acres = float(r.get("ACRES") or 0) or float(r.get("CALC_ACRES") or 0)
+            row = co_row(county, pin, str(int(num)), " ".join(str(r.get("LOC_STREET") or "").upper().split()),
+                         str(r.get("LOC_UNIT") or "").strip(), " ".join(str(r.get("CITYTOWN_NAME") or "").split()).title(),
+                         str(r.get("LOC_ZIP") or "").strip()[:5], kind, value, size, dollars(r.get("YR_BLT")), None,
+                         r["_pt"], vy, land_full, acres if kind == "single family" else 0)
+            rows.append(row)
+        need = [i for i, r in enumerate(rows) if not re.fullmatch(r"\d{5}", r["ZIP"] or "")]
+        for i, z in zip(need, zips_at([(rows[i]["LON"], rows[i]["LAT"]) for i in need])):
+            rows[i]["ZIP"] = z
+        print(f"  {county} NY styles:", styles.most_common(12), "roll years:", dict(years))
+        print(f"  {county} NY: {len(rows)} homes")
+        return write_rows(out, split_big_cities(tidy_cities(rows, county)))
+    return run
+
+
+STANDALONE.update({f"{c} NY": fetch_nys(c) for c in NYS_COUNTIES})
 
 
 # City of Buffalo, New York (Erie County): the city's 2026 final assessment roll on data.buffalony.gov (Socrata

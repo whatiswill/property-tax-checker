@@ -77,3 +77,12 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Douglas GA | Values labelled 2023, no land split | Dec 18, 2026 |
 | Putnam NY | Town assessed values only (fractional, no full-market field), no sales: parked | Dec 18, 2026 |
 | Ames IA | One-time export as of Oct 2025 (2025 values): parked | Dec 18, 2026 |
+
+## Added Dec 23, 2026
+| Place | Source | Terms |
+|---|---|---|
+| York PA | York County Planning Commission OPEN_DATA/Parcels MapServer/0 (arcweb1.ycpc.org): living area, year, 2006 base-year value, grade, CDU | Public map service, no terms shown |
+| Monroe TN | Parcels_CAMA_A FeatureServer (services9.arcgis.com/ce7KWJtkyRqyMe6X), state CAMA export columns | Public layer, no terms shown |
+| About 30 New York counties | NYS Tax Parcels Public (services6.arcgis.com/EbVsqZ18sv1kVJ3k NYS_Tax_Parcels_Public/FeatureServer/1; Westchester_County_Parcels/0): 2025 rolls, full market value, SQFT_LIVING, YR_BLT. No sales. Owner/mail columns never requested | NYS GIS open data; counties that share their rolls publicly |
+
+Dead (values but no home size): Winona MN, Memphis/Shelby TN (CERTParcel), Charleston SC, Macomb MI, Indianapolis, Winston-Salem/Forsyth NC, Bucks PA, Lancaster PA, Dauphin PA. NYS layer has no sizes for about 25 counties (Monroe, Nassau, Dutchess, Saratoga, Niagara and others).
