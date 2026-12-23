@@ -6691,6 +6691,20 @@ def fetch_nys(county: str):
                          str(r.get("LOC_ZIP") or "").strip()[:5], kind, value, size, dollars(r.get("YR_BLT")), None,
                          r["_pt"], vy, land_full, acres if kind == "single family" else 0)
             rows.append(row)
+        # A few towns send the state their assessed values as "full market value" (no equalization), so their homes come
+        # out at a small fraction of the rest (Ramapo, Clarkstown, White Plains...). Leave out any town whose median value
+        # per square foot is under 35% of the median town's.
+        by_town = {}
+        for r in rows:
+            by_town.setdefault(r["CTU_NAME"], []).append(r["EMV_TOTAL"] / r["FIN_SQ_FT"])
+        mid = lambda a: sorted(a)[len(a) // 2]
+        town_mid = {t: mid(v) for t, v in by_town.items()}
+        floor = 0.35 * mid(list(town_mid.values())) if town_mid else 0
+        low = {t for t, m in town_mid.items() if m < floor}
+        if low:
+            print(f"  {county} NY: leaving out towns with unequalized values: "
+                  f"{sorted((t, len(by_town[t]), round(town_mid[t])) for t in low)}")
+            rows = [r for r in rows if r["CTU_NAME"] not in low]
         need = [i for i, r in enumerate(rows) if not re.fullmatch(r"\d{5}", r["ZIP"] or "")]
         for i, z in zip(need, zips_at([(rows[i]["LON"], rows[i]["LAT"]) for i in need])):
             rows[i]["ZIP"] = z
