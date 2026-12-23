@@ -1,2 +1,1 @@
-https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Parcel_Centroids/FeatureServer/0
-https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Recent_Property_Sales/FeatureServer/0
+https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Recent_Property_Sales/FeatureServer/0/query?where=1%3D1&outFields=YEAR_SOLD,SALE_PRICE,PARCEL_ID,TRNSF_DATE,IMPRV_TYPE,PROP_CLASS&resultRecordCount=5&f=json
