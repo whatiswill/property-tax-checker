@@ -4990,7 +4990,10 @@ def fetch_snohomish_wa(out: Path) -> int:
     print(f"  Snohomish WA: {len(dw)} dwelling parcels; kinds {types.most_common(25)}")
     sales = {}
     for r in table_rows(SNOHOMISH_WA + "Recent_Property_Sales/FeatureServer/0", ["PARCEL_ID", "SALE_PRICE", "TRNSF_DATE"], page=2000):
-        pin, price, day = digits(r.get("PARCEL_ID")), dollars(r.get("SALE_PRICE")), any_date(r.get("TRNSF_DATE"))
+        pin, price = digits(r.get("PARCEL_ID")), dollars(str(r.get("SALE_PRICE") or "").replace(",", ""))
+        m = re.fullmatch(r"([A-Za-z]{3})-(\d{4})", str(r.get("TRNSF_DATE") or "").strip())  # 'Oct-2025': month only
+        mon = "JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC".find(m.group(1).upper()) // 3 + 1 if m else 0
+        day = f"{m.group(2)}-{mon:02d}-15" if m and mon > 0 else None
         if pin and price >= 10000 and day and (pin not in sales or day > sales[pin][0]):
             sales[pin] = (day, price)
     print(f"  Snohomish WA: {len(sales)} parcels with a recent sale, e.g. {list(sales.values())[:3]}")
