@@ -4966,6 +4966,70 @@ def fetch_kitsap_wa(out: Path) -> int:
 STANDALONE["Kitsap WA"] = fetch_kitsap_wa
 
 
+# ---- Snohomish County WA (Everett): the Assessor's open data on the county hub (owner SnocoGIS). Parcel_Centroids:
+# 2026 tax-year market value (MKTTL, land MKLND; values set January 1, 2025), site address, use code and a point.
+# "Snohomish County Improvement Records" (xlsx item 3c5edc98...): one row per building with use, finished size, year
+# built and condition, keyed by PIN. Recent_Property_Sales: price and transfer date by parcel. Owner, taxpayer and
+# mailing columns are never requested.
+SNOHOMISH_WA = "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/"
+SNOHOMISH_WA_IMPR = "https://www.arcgis.com/sharing/rest/content/items/3c5edc985cec4fba8b3938d16ed1d3c3/data"
+
+
+def fetch_snohomish_wa(out: Path) -> int:
+    from collections import Counter
+    digits = lambda t: re.sub(r"\D", "", str(t or ""))
+    dw, n, types = {}, Counter(), Counter()
+    for r in xlsx_rows(SNOHOMISH_WA_IMPR, ["PIN", "ImprType", "UseDesc", "BldgType", "YrBuilt", "FinSize", "CondCode", "ImpStat"]):
+        if str(r.get("ImprType") or "").strip().upper() != "DWELLING":
+            continue
+        pin = digits(r.get("PIN"))
+        n[pin] += 1
+        btype = str(r.get("BldgType") or "").strip()
+        types[(str(r.get("UseDesc") or "").strip(), re.sub(r"^\d+\s+", "", btype)[:14])] += 1
+        dw[pin] = (dollars(r.get("FinSize")), dollars(r.get("YrBuilt")), btype, str(r.get("UseDesc") or ""), r.get("CondCode"))
+    print(f"  Snohomish WA: {len(dw)} dwelling parcels; kinds {types.most_common(25)}")
+    sales = {}
+    for r in table_rows(SNOHOMISH_WA + "Recent_Property_Sales/FeatureServer/0", ["PARCEL_ID", "SALE_PRICE", "TRNSF_DATE"], page=2000):
+        pin, price, day = digits(r.get("PARCEL_ID")), dollars(r.get("SALE_PRICE")), any_date(r.get("TRNSF_DATE"))
+        if pin and price >= 10000 and day and (pin not in sales or day > sales[pin][0]):
+            sales[pin] = (day, price)
+    print(f"  Snohomish WA: {len(sales)} parcels with a recent sale, e.g. {list(sales.values())[:3]}")
+    rows, uses, years = [], Counter(), Counter()
+    for r in table_rows(SNOHOMISH_WA + "Parcel_Centroids/FeatureServer/0",
+                        ["PARCEL_ID", "USECODE", "MKTTL", "MKLND", "TAX_YEAR", "SITUSHOUSE", "SITUSPREFX", "SITUSSTRT",
+                         "SITUSSTTYP", "SITUSPOSTD", "SITUSUNIT", "SITUSCITY", "SITUSZIP", "GIS_ACRES"],
+                        where="MKTTL > 0", page=2000, geom=True):
+        pin, use = digits(r.get("PARCEL_ID")), str(r.get("USECODE") or "").strip()
+        uses[use[:3]] += 1
+        d = dw.get(pin)
+        if not d or n[pin] != 1 or not r.get("_pt") or not (use.startswith("11") or use[:3] in ("141", "142", "143")):
+            continue
+        size, year, btype, udesc, cond = d
+        if size < 300 or re.search(r"\b(SW|DW|TW)\b|MOBILE|MANUF", btype.upper()):
+            continue
+        num = str(r.get("SITUSHOUSE") or "").strip()
+        if not num.isdigit() or not int(num):
+            continue
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("SITUSPREFX", "SITUSSTRT", "SITUSSTTYP", "SITUSPOSTD")).upper().split())
+        condo = use[:3] in ("141", "142", "143")
+        ty = dollars(r.get("TAX_YEAR")) or 2026
+        years[ty] += 1
+        row = co_row("Snohomish", pin, str(int(num)), street, str(r.get("SITUSUNIT") or "").strip(),
+                     str(r.get("SITUSCITY") or "").strip().title(), str(r.get("SITUSZIP") or "").strip(),
+                     "condo" if condo else "single family", dollars(r.get("MKTTL")), size, year, sales.get(pin), r["_pt"],
+                     ty - 1, 0 if condo else dollars(r.get("MKLND")), 0 if condo else float(r.get("GIS_ACRES") or 0))
+        c = cond_num(cond)
+        if c:
+            row["COND_SCALE"] = c
+        rows.append(row)
+    print(f"  Snohomish WA uses: {uses.most_common(15)}; tax years {dict(years)}")
+    print(f"  Snohomish WA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Snohomish")))
+
+
+STANDALONE["Snohomish WA"] = fetch_snohomish_wa
+
+
 # ---- Thurston County WA (Olympia): the Assessor's extended property table (map.co.thurston.wa.us/assessors/apte.zip),
 # an Access database read with mdbtools. Table residence: finished area by floor, year built, number of families.
 # Table apte: site address, building and land value for SIGMA_YEAR (the tax year; valued the year before), last sale.
