@@ -1,30 +1,74 @@
 
-===== https://www.arcgis.com/sharing/rest/content/items/ee76dfa5905947cc9af1605a25cf216a/data
- status 200 application/zip 33376298
- in zip: Exemptions.csv 743341
-  columns: ï»¿ID | PropId | parcel_number | XmptDescr
-  row: {"\u00ef\u00bb\u00bfID": "1", "PropId": "300004", "parcel_number": "27060100100400", "XmptDescr": "Government Property"}
-  row: {"\u00ef\u00bb\u00bfID": "2", "PropId": "300023", "parcel_number": "27060100102300", "XmptDescr": "Government Property"}
-  row: {"\u00ef\u00bb\u00bfID": "3", "PropId": "300028", "parcel_number": "27060100102800", "XmptDescr": "Tax Commission Operating"}
-  rows: 14694; filled share per column: ï»¿ID=100%, PropId=100%, parcel_number=100%, XmptDescr=100%
- in zip: LegalDescr.csv 57826500
- in zip: MainData.csv 59806387
-  columns: ï»¿ID | PropId | parcel_number | alt_parcel_nr | tax_year | TCAnumber | UseCode | UnitMeas | SIZE | SitusLine1 | SitusLine2 | SitusLine3 | SitusCity | SitusState | SitusZip | TVR | MKIMP | MKLND | CUIMP | CULND | MKTTL
-  row: {"\u00ef\u00bb\u00bfID": "1", "PropId": "300001", "parcel_number": "27060100100100", "alt_parcel_nr": "01270610010009", "tax_year": "2026", "TCAnumber": "00530", "UseCode": "111 Single Family Residence - Detached -Real", "UnitMeas": "Acres", "SIZE": "0.2800000000", "SitusLine1": "431 N KELSEY ST BLDG A", "SitusLine2": "", "SitusLine3": "", "SitusCity": "MONROE", "SitusState": "WA", "SitusZip": "98272", "TVR": "364200", "MKIMP": "103300", "MKLND": "260900", "CUIMP": "0", "CULND": "0", "MKTTL": "364200"}
-  row: {"\u00ef\u00bb\u00bfID": "2", "PropId": "300002", "parcel_number": "27060100100200", "alt_parcel_nr": "01270610020008", "tax_year": "2026", "TCAnumber": "00530", "UseCode": "242 Sawmills & Planing Mills -Real", "UnitMeas": "Acres", "SIZE": "3.0700000000", "SitusLine1": "409 N KELSEY ST BLDG A", "SitusLine2": "", "SitusLine3": "", "SitusCity": "MONROE", "SitusState": "WA", "SitusZip": "98272", "TVR": "2496900", "MKIMP": "978400", "MKLND": "1518500", "CUIMP": "0", "CULND": "0", "MKTTL": "2496900"}
-  row: {"\u00ef\u00bb\u00bfID": "3", "PropId": "300004", "parcel_number": "27060100100400", "alt_parcel_nr": "01270610040006", "tax_year": "2026", "TCAnumber": "00530", "UseCode": "681 Nursery, Primary & Secondary School -Real", "UnitMeas": "Acres", "SIZE": "4.7500000000", "SitusLine1": "210 KELSEY ST", "SitusLine2": "", "SitusLine3": "", "SitusCity": "MONROE", "SitusState": "WA", "SitusZip": "98272", "TVR": "0", "MKIMP": "188800", "MKLND": "2789600", "CUIMP": "0", "CULND": "0", "MKTTL": "2978400"}
-  rows: 316712; filled share per column: ï»¿ID=100%, PropId=100%, parcel_number=100%, alt_parcel_nr=100%, tax_year=100%, TCAnumber=100%, UseCode=100%, UnitMeas=100%, SIZE=100%, SitusLine1=99%, SitusLine2=0%, SitusLine3=0%, SitusCity=99%, SitusState=100%, SitusZip=91%, TVR=100%, MKIMP=100%, MKLND=100%, CUIMP=100%, CULND=100%, MKTTL=100%
- in zip: NameAddr.csv 65042011
- in zip: SegMerge.csv 3098407
-  columns: ï»¿ID | PropId | parcel_number | seg_merge_number | SegMergeType | ParentYear | ChildYear | ParentContinuedPIN | ChildPIN
-  row: {"\u00ef\u00bb\u00bfID": "1", "PropId": "300002", "parcel_number": "27060100100200", "seg_merge_number": "C000932", "SegMergeType": "Merge", "ParentYear": "2000", "ChildYear": "0", "ParentContinuedPIN": "Y", "ChildPIN": ""}
-  row: {"\u00ef\u00bb\u00bfID": "2", "PropId": "300024", "parcel_number": "27060100102400", "seg_merge_number": "C090506", "SegMergeType": "Merge", "ParentYear": "2009", "ChildYear": "0", "ParentContinuedPIN": "Y", "ChildPIN": ""}
-  row: {"\u00ef\u00bb\u00bfID": "3", "PropId": "300098", "parcel_number": "27060100109800", "seg_merge_number": "C250410", "SegMergeType": "Merge", "ParentYear": "2025", "ChildYear": "0", "ParentContinuedPIN": "Y", "ChildPIN": ""}
-  rows: 41280; filled share per column: ï»¿ID=100%, PropId=100%, parcel_number=100%, seg_merge_number=100%, SegMergeType=100%, ParentYear=100%, ChildYear=100%, ParentContinuedPIN=100%, ChildPIN=78%
- in zip: Assessment Records File Layouts.pdf 166426
- in zip: disclaimer_termsofuse.txt 1314
-  columns: All maps |  data |  and information set forth herein (Data) |  
-  row: {"All maps": "are for illustrative purposes only and are not to be "}
-  row: {"All maps": "considered an official citation to", " data": " or representation of", " and information set forth herein (\u0093Data\u0094)": " "}
-  row: {"All maps": "the Snohomish County Code. "}
-  rows: 23; filled share per column: All maps=100%,  data=43%,  and information set forth herein (Data)=9%,  =4%
+===== https://www.arcgis.com/sharing/rest/search?q=owner%3ASnocoGIS%20assessor&num=50&f=json
+  Assessor Roll CSV Collection | CSV Collection | None | SnocoGIS
+  Assessor Roll | Microsoft Excel | None | SnocoGIS
+  PLSS Line | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/PLSS_Line/FeatureServer | SnocoGIS
+  PLSS Polygon | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/PLSS_Polygon/FeatureServer | SnocoGIS
+  Sections | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Sections/FeatureServer | SnocoGIS
+  Quarters | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Quarters/FeatureServer | SnocoGIS
+  Pre and Prop Annex | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Pre_and_Prop_Annex/FeatureServer | SnocoGIS
+  PLSS Points | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/PLSS_Points/FeatureServer | SnocoGIS
+  Parcel Map Page Index | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Parcel_Map_Page_Index/FeatureServer | SnocoGIS
+  Parcel Map Image Updates | CSV | None | SnocoGIS
+  County Boundary | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/County_Boundary/FeatureServer | SnocoGIS
+  All Parcels (Past and Present) | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/All_Parcels_(Past_and_Present)/FeatureServer | SnocoGIS
+  Townships | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Townships/FeatureServer | SnocoGIS
+  Appraisal Neighborhoods | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Appraisal_Neighborhoods/FeatureServer | SnocoGIS
+  Right of Way | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Right_of_Way/FeatureServer | SnocoGIS
+  Tax Code Areas | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Tax_Code_Areas/FeatureServer | SnocoGIS
+  Parcel Centroids | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Parcel_Centroids/FeatureServer | SnocoGIS
+  City Boundaries | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/City_Boundaries/FeatureServer | SnocoGIS
+  Districts Fire | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Districts_Fire/FeatureServer | SnocoGIS
+  Municipal Annexations | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Municipal_Annexations/FeatureServer | SnocoGIS
+  Cadastral Annotation | File Geodatabase | None | SnocoGIS
+  Fire Annexations | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Fire_Annexations/FeatureServer | SnocoGIS
+  Lots | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Lots/FeatureServer | SnocoGIS
+  Easements | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Easements/FeatureServer | SnocoGIS
+  Subdivisions | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Subdivisions/FeatureServer | SnocoGIS
+  Plat Listing By Name | Microsoft Excel | None | SnocoGIS
+  Parcels | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Parcels/FeatureServer | SnocoGIS
+  Assessor_Current_List_Plats_and_Condos | Microsoft Excel | None | SnocoGIS
+  Recent Property Sales | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Recent_Property_Sales/FeatureServer | SnocoGIS
+  Snohomish County Improvement Records | Microsoft Excel | None | SnocoGIS
+  Snohomish County Master Records | Microsoft Excel | None | SnocoGIS
+  Snohomish_County_Land_Records | Microsoft Excel | None | SnocoGIS
+  SCOPI | Web Mapping Application | https://snohomishcountywa.gov/5414/Interactive-Map-SCOPI | SnocoGIS
+  Recent Extensive Assessor Sales | Microsoft Excel | None | SnocoGIS
+  Assessor_SITUS_Address | CSV | None | SnocoGIS
+  Tribal Jurisdiction | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Tribal_Jurisdiction/FeatureServer | SnocoGIS
+  Assessor Thumbnail | Image | None | SnocoGIS
+  Parcels Data Dictionary | PDF | None | SnocoGIS
+  Terms of Use | PDF | None | SnocoGIS
+
+===== https://www.arcgis.com/sharing/rest/search?q=owner%3ASnocoGIS%20improvement&num=50&f=json
+  Snohomish County Improvement Records | Microsoft Excel | None | SnocoGIS
+  35th Ave SE and Seattle Hill Rd Improvements | Web Map | None | SnocoGIS
+  Public Works 2018 ADA Intersection Improvements | Web Map | None | SnocoGIS
+  Maple Rd and Ash Way Intersection Improvements | Web Map | None | SnocoGIS
+  2019 Public Works Transportation Improvement Projects | Web Map | None | SnocoGIS
+  Sidewalk Improvement Project Locations 2021 | Web Map | None | SnocoGIS
+  Culvert Improvements | Web Map | None | SnocoGIS
+  Public Works Resurfacing and Sidewalk Improvement Project Locations 2021 | Web Map |  | SnocoGIS
+  Zoning | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Zoning/FeatureServer | SnocoGIS
+  TIPs | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/TIPs/FeatureServer | SnocoGIS
+  CulvertDrainageProjects | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/CulvertDrainageProjects/FeatureServer | SnocoGIS
+  Public Works 2023 Capital Improvement Projects | Web Map |  | SnocoGIS
+  Larch Way/Logan Road and Locust Way Intersection Improvements | Web Map |  | SnocoGIS
+  84th St NE and 163rd Ave NE Intersection Improvements | Web Map |  | SnocoGIS
+  Recent Property Sales | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Recent_Property_Sales/FeatureServer | SnocoGIS
+  Public Works Annual Report 2021 | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Public_Works_Annual_Report_2021/FeatureServer | SnocoGIS
+  Public Works 2018 ADA Intersection Improvements | Web Map | None | SnocoGIS
+  Public_Works_Annual_Report_2018 | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Public_Works_Annual_Report_2018/FeatureServer | SnocoGIS
+  Public_Works_Annual_Report_2019 | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Public_Works_Annual_Report_2019/FeatureServer | SnocoGIS
+
+===== https://www.arcgis.com/sharing/rest/search?q=owner%3ASnocoGIS%20building&num=50&f=json
+  Building Address Points | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Building_Address_Points/FeatureServer | SnocoGIS
+  Zoning | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Zoning/FeatureServer | SnocoGIS
+  All Parcels (Past and Present) | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/All_Parcels_(Past_and_Present)/FeatureServer | SnocoGIS
+  Parcel Centroids | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Parcel_Centroids/FeatureServer | SnocoGIS
+  Active Permits | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Active_Permits/FeatureServer | SnocoGIS
+  Agricultural Land | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Agricultural_Land/FeatureServer | SnocoGIS
+  Lots | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Lots/FeatureServer | SnocoGIS
+  Subdivisions | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Subdivisions/FeatureServer | SnocoGIS
+  Parcels | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Parcels/FeatureServer | SnocoGIS
+  Wayfinding Campus Basemap | Feature Service | https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Wayfinding_Campus_Basemap/FeatureServer | SnocoGIS
