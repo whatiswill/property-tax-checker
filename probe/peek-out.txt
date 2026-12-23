@@ -1,89 +1,28 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=Monroe%20County%20NY%20parcels%20SQFT&num=30&f=json
-  VacantProperties_within_intersection_of_analysis | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_within_intersection_of_analysis/FeatureServer | zmashbro_suny_buffalo
-  Map _ Remediation_WFL1 | Feature Service | https://services5.arcgis.com/QygLi7lRn9WflKMX/arcgis/rest/services/Map___Remediation_WFL1/FeatureServer | andrea_johnson
-  Charging Station Location_WFL1 | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Charging_Station_Location_WFL1/FeatureServer | moejones_CU
-  Charging Station Locations_WFL1 | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Charging_Station_Locations_WFL1/FeatureServer | moejones_CU
+===== https://services3.arcgis.com/8t0nwJZ0wxETbCE9/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?q=Dutchess%20parcels%20assessment&num=30&f=json
-  AgFootprintEOH_20210129 | Feature Service | https://services9.arcgis.com/jzHsRPm3d1aMJuBp/arcgis/rest/services/AgFootprintEOH_20210129/FeatureServer | staff.H2O
-  Tax Parcels | Feature Service | https://services3.arcgis.com/8t0nwJZ0wxETbCE9/arcgis/rest/services/Tax_Parcels/FeatureServer | PoughkeepsieGIS
-  LargeParcelAnalysis | Feature Service | https://services2.arcgis.com/Iru0GxDFgGL6jQqp/arcgis/rest/services/LargeParcelAnalysis/FeatureServer | admin_scenichudson
-  In District and Out of District Ag Parcels View Layer | Feature Service | https://services2.arcgis.com/HXuDXoXgsUiaeXTG/arcgis/rest/services/In_District_and_Out_of_District_Ag_Parcels_View_Layer/FeatureServer | mburstein_Vassar
-  Union Vale NRI All Layers | Feature Service | https://services2.arcgis.com/HXuDXoXgsUiaeXTG/arcgis/rest/services/DC_CLIPPED_Union_Vale_GIANT_Map_UPDATED_WFL1/FeatureServer | mburstein_Vassar
-  nridata2 | Feature Service | https://services2.arcgis.com/HXuDXoXgsUiaeXTG/arcgis/rest/services/nridata2/FeatureServer | necurri_Vassar
+===== https://services6.arcgis.com/dptt3Slw4IV02m0l/arcgis/rest/services/Nassau_County_Parcels_v2/FeatureServer/0
+ name: Nassau Interactive Map Parcels | max rows per page: 2000
+  fields: OBJECTID | MUNI_NAME | PARCEL_ADD | SBL | CITYTOWN_N | CITYTOWN_S | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | ACRES | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | MUNI_PARCE | PRIMARY_OW | PROP_CLASS | CALC_ACRES | MapID | PreserveName | Description | PreservationType | PrimaryProtectionType | SecondaryPreservation | Link_to_Image | Image_for_Popup | Shape__Area | Shape__Length | Farmland | FarmUse | LandscapeID | Hamlet | ProtectedAcres | CompletedOn | PublicTrails | ThirdPartyEnforcer
+ rows: 420594
+  columns: OBJECTID | MUNI_NAME | PARCEL_ADD | SBL | CITYTOWN_N | CITYTOWN_S | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | ACRES | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | MUNI_PARCE | PRIMARY_OW | PROP_CLASS | CALC_ACRES | MapID | PreserveName | Description | PreservationType | PrimaryProtectionType | SecondaryPreservation | Link_to_Image | Image_for_Popup | Shape__Area | Shape__Length | Farmland | FarmUse | LandscapeID | Hamlet | ProtectedAcres | CompletedOn | PublicTrails | ThirdPartyEnforcer
+  row: {"OBJECTID": 1, "MUNI_NAME": "(hidden)", "PARCEL_ADD": "FLAMINGO ST", "SBL": "58001500030700000000", "CITYTOWN_N": "(hidden)", "CITYTOWN_S": "(hidden)", "LOC_ST_NBR": " ", "LOC_STREET": "FLAMINGO ST", "LOC_UNIT": " ", "LOC_ZIP": " ", "ACRES": 0.0869659005502133, "MAIL_ADDR": "(hidden)", "PO_BOX": " ", "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "MUNI_PARCE": "2820001364920", "PRIMARY_OW": "BEHR RICHARD", "PROP_CLASS": "312", "CALC_ACRES": 0.08692105, "MapID": "Developed", "PreserveName": "(hidden)", "Description": null, "PreservationType": null, "PrimaryProtectionType": null, "SecondaryPreservation": null, "Link_to_Image": null, "Image_for_Popup": null, "Shape__Area": 3788.273666381836, "Shape__Length": 248.8304954303798, "Farmland": null, "FarmUse": null, "LandscapeID": null, "Hamlet": null, "ProtectedAcres": null, "CompletedOn": null, "PublicTrails": null, "ThirdPartyEnforcer": null}
+  row: {"OBJECTID": 2, "MUNI_NAME": "(hidden)", "PARCEL_ADD": "129 FLAMINGO ST", "SBL": "58001500010500000000", "CITYTOWN_N": "(hidden)", "CITYTOWN_S": "(hidden)", "LOC_ST_NBR": "129", "LOC_STREET": "FLAMINGO ST", "LOC_UNIT": " ", "LOC_ZIP": " ", "ACRES": 0.14490569994686917, "MAIL_ADDR": "(hidden)", "PO_BOX": " ", "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "MUNI_PARCE": "2820001364850", "PRIMARY_OW": "LOUCEL ANA", "PROP_CLASS": "210", "CALC_ACRES": 0.14483081, "MapID": "Developed", "PreserveName": "(hidden)", "Description": null, "PreservationType": null, "PrimaryProtectionType": null, "SecondaryPreservation": null, "Link_to_Image": null, "Image_for_Popup": null, "Shape__Area": 6312.157211303711, "Shape__Length": 397.1601896858354, "Farmland": null, "FarmUse": null, "LandscapeID": null, "Hamlet": null, "ProtectedAcres": null, "CompletedOn": null, "PublicTrails": null, "ThirdPartyEnforcer": null}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Saratoga%20County%20tax%20parcels&num=30&f=json
-  Mohawk Water Supply Class by Parcel | Feature Service | https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Mohawk_Water_Supply_Class_by_Parcel/FeatureServer | NYSDOS_GIS
-  Mohawk Sewer Class by Parcel | Feature Service | https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Tax_Parcels_new/FeatureServer | NYSDOS_GIS
-  Northern Utah Environmental and Infrastructure Data | Feature Service | https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/Northern_Utah_PEL_Data/FeatureServer | Brady.Cervetti@hdrinc.com_HDR
-  Mohawk Property Class by Parcel | Feature Service | https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Mohawk_Property_Class_by_Parcel/FeatureServer | NYSDOS_GIS
-  WebMap_Peck | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/WebMap_Peck/FeatureServer | ce301spring20
-  Mohawk Property Class by Parcel selection | Layer Package |  | clb42_njit
-  2020 Tax Parcel | Feature Service | https://services3.arcgis.com/NXAyKn5RPbr3jO6a/arcgis/rest/services/2020_Tax_Parcel/FeatureServer | troyh
-  SCSO Emergency Services Response Map_WFL1 | Feature Service | https://services8.arcgis.com/L31p4Kvi5t2HjDqc/arcgis/rest/services/SCSO_Emergency_Services_Response_Map_WFL1/FeatureServer | Troy.Hilts.SCPlanning
-  Jones Rd Parcels | Map Service | https://tiles.arcgis.com/tiles/sNauqkn10AAheH0G/arcgis/rest/services/Jones_Rd_Parcels/MapServer | MJELS_GIS
-  District Boundary | Feature Service | https://services2.arcgis.com/qmhndvC947rDNl6t/arcgis/rest/services/District_Boundary_(public)/FeatureServer | GIS_MROSD
-  Abigail White Final Project_WFL1 | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Abigail_White_Final_Project_WFL1/FeatureServer | whiteaa
-  UrbanAreas_SaraWarrAlb_WFL1 | Feature Service | https://services8.arcgis.com/4es8iRnwqJ9b7sip/arcgis/rest/services/UrbanAreas_SaraWarrAlb_WFL1/FeatureServer | lcharash@thelagroup.com
+===== https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Nassau_parcels/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?q=Nassau%20County%20parcels%20assessment&num=30&f=json
-  Nassau_parcels | Feature Service | https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Nassau_parcels/FeatureServer | jdvorak_HC
-  webnalagoltaxmapv1 | Feature Service | https://services5.arcgis.com/F73IhFZbCCYUexxB/arcgis/rest/services/webnalagoltaxmapv1/FeatureServer | kmulcahy@nassauflpa.com
-  FL_Parcels | Feature Service | https://services5.arcgis.com/GcvM6vDlR2gM4x31/arcgis/rest/services/FL_Parcels/FeatureServer | digitalRE
-  fc_Parcelswebnal | Feature Service | https://services5.arcgis.com/F73IhFZbCCYUexxB/arcgis/rest/services/fc_Parcelswebnal/FeatureServer | kmulcahy@nassauflpa.com
-  fc_Parcelswebnalagoltaxmap | Feature Service | https://services5.arcgis.com/F73IhFZbCCYUexxB/arcgis/rest/services/fc_Parcelswebnalagoltaxmap/FeatureServer | kmulcahy@nassauflpa.com
-  RealProperty_StatusReport_FDOT | Feature Service | https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/RealProperty_StatusReport_FDOT/FeatureServer | kfinch@vhb.com_VHB
-  Nassau County Parcels v2 | Feature Service | https://services6.arcgis.com/dptt3Slw4IV02m0l/arcgis/rest/services/Nassau_County_Parcels_v2/FeatureServer | tcorcoran_Peconic
-  Nassau Interactive Map Parcels | Feature Service | https://services6.arcgis.com/dptt3Slw4IV02m0l/arcgis/rest/services/Nassau_Interactive_Map_Parcels/FeatureServer | tcorcoran_Peconic
-  Okeechobee_Flood_Depth_Rasters | Feature Service | https://services.arcgis.com/SDgl5bgShzHMOg5y/arcgis/rest/services/Okeechobee_Flood_Depth_Rasters/FeatureServer | JaneyThompson
-  Valley Stream Crash Data_WFL1 | Feature Service | https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/Valley_Stream_Crash_Data_WFL1/FeatureServer | jt735_rutgers
-  Valley Stream Imagery_WFL1 | Feature Service | https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/Valley_Stream_Imagery_WFL1/FeatureServer | jt735_rutgers
-  Valley Stream Base7_WFL1 | Feature Service | https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/Valley_Stream_Base7_WFL1/FeatureServer | jt735_rutgers
-  USACE SPGP V-R1 Regulatory Permit Review, SJRWMD | Feature Service | https://services.arcgis.com/s8wtJX9suxFen6TA/arcgis/rest/services/OpenData_SPGP_VR1/FeatureServer | SJRWMDGeospatialSolutions
-  Valley Stream _ Connectivity_WFL1 | Feature Service | https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/Valley_Stream___Connectivity_WFL1/FeatureServer | jt735_rutgers
-  Valley Stream Base1_WFL1 | Feature Service | https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/Valley_Stream_Base1_WFL1/FeatureServer | jt735_rutgers
-  Corridor Board_VMR_WFL1 | Feature Service | https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/Corridor_Board_VMR_WFL1/FeatureServer | moliveri@hntb.com_HNTBCorp
-  opengov_feature_service | Feature Service | https://services7.arcgis.com/u68hBtg9YrRh9HYX/arcgis/rest/services/opengov_feature_service/FeatureServer | TOB_Planning
-  Ocklawaha Feasibility Study | Feature Service | https://services1.arcgis.com/pdgME6WNwHQeBFHS/arcgis/rest/services/Ocklawaha_Feasibility_Study/FeatureServer | abuchans_jonesedmunds
-  Coastal Outreach Map all three layers | Feature Service | https://services6.arcgis.com/qJtExs7U8OgJ4tSe/arcgis/rest/services/Coastal_Outreach_Map_all_three_layers/FeatureServer | wthelosen@yahoo.com
-
-===== https://www.arcgis.com/sharing/rest/search?q=Niagara%20County%20tax%20parcels&num=30&f=json
-  Parcel Ownership Status | Feature Service | https://services6.arcgis.com/CTLwtbrm3L3oJZaF/arcgis/rest/services/Parcel_Ownership_Status/FeatureServer | labellapc
-  Niagara_Falls_City_Community_Space_Locations | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Niagara_Falls_City_Community_Space_Locations/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_inside_Niagara_Falls_Bicycle_5_minute_walk_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_inside_Niagara_Falls_Bicycle_5_minute_walk_buffer/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_within_10_minute_walk_distance_bus_routes | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_within_10_minute_walk_distance/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_outside_NiagaraFallsCityParks_5minute_walk_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_outside_NiagaraFallsCityParks_5minute_walk_buffer/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_within_intersection_of_analysis | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_within_intersection_of_analysis/FeatureServer | zmashbro_suny_buffalo
-  Substations | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Substations/FeatureServer | empaley_suny_buffalo
-  Mid City Landuse | Feature Service | https://services6.arcgis.com/CTLwtbrm3L3oJZaF/arcgis/rest/services/Mid_City_Landuse/FeatureServer | labellapc
-  Niagara_Falls_City_Community_Space_Locations | Service Definition |  | zmashbro_suny_buffalo
-  VacantProperties_inside_Niagara_Falls_Bicycle_5_minute_walk_buffer | Service Definition |  | zmashbro_suny_buffalo
-  VacantProperties_within_10_minute_walk_distance | Service Definition |  | zmashbro_suny_buffalo
-  VacantProperties_inside_Niagara_Falls_Bicycle_Network_5_minute_walk_buffer | Service Definition |  | zmashbro_suny_buffalo
-  VacantProperties_outside_NiagaraFallsCityParks_5minute_walk_buffer | Service Definition |  | zmashbro_suny_buffalo
-  Lake Ontario Shoreline Classification | Feature Service | https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Shoreline_Classification/FeatureServer | NYSDOS_GIS
-  Lake Ontario Embayments Shoreline Classification | Feature Service | https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Shoreline_Classification_Embayments/FeatureServer | NYSDOS_GIS
-  Niagara Zoom Map_WFL1 | Feature Service | https://services5.arcgis.com/QygLi7lRn9WflKMX/arcgis/rest/services/Niagara_Zoom_Map_WFL1/FeatureServer | andrea_johnson
-  Infrastructure | Feature Service | https://services1.arcgis.com/CgOSc11uky3egK6O/arcgis/rest/services/Infrastructure/FeatureServer | DEP_Intern
-  250410_NIAGARA EXISTING CONDITIONS_WFL1 | Feature Service | https://services5.arcgis.com/d8jqwmZiYBn4CIcG/arcgis/rest/services/250410_NIAGARA_EXISTING_CONDITIONS_WFL1/FeatureServer | Starr_Whitehouse_PD
-  nridata2 | Feature Service | https://services2.arcgis.com/HXuDXoXgsUiaeXTG/arcgis/rest/services/nridata2/FeatureServer | necurri_Vassar
-  NRI layers | Feature Service | https://services.arcgis.com/XKEHpOulfycN9cGC/arcgis/rest/services/NRI_layers/FeatureServer | cqwm_wcgis
-  Parcels (read only) | Feature Service | https://utility.arcgis.com/usrsvcs/servers/cf3d58c430e644bbb9ce0b1888895e99/rest/services/SomersetAGOL_BaseData/MapServer/1 | SomersetTAdmin
-
-===== https://www.arcgis.com/sharing/rest/search?q=Schenectady%20tax%20parcels&num=30&f=json
-  Mohawk Water Supply Class by Parcel | Feature Service | https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Mohawk_Water_Supply_Class_by_Parcel/FeatureServer | NYSDOS_GIS
-  Mohawk Sewer Class by Parcel | Feature Service | https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Tax_Parcels_new/FeatureServer | NYSDOS_GIS
-  Mohawk Property Class by Parcel | Feature Service | https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Mohawk_Property_Class_by_Parcel/FeatureServer | NYSDOS_GIS
-  2017 City of Schenectady Parcels | Feature Service | https://services8.arcgis.com/o8Qc4eWOVfjafsaS/arcgis/rest/services/2017_City_of_Schenectady_Parcels/FeatureServer | jcoluccio
-  Mohawk Property Class by Parcel selection | Layer Package |  | clb42_njit
-  MJ1532_tax_parcels | Feature Service | https://services3.arcgis.com/sNauqkn10AAheH0G/arcgis/rest/services/MJ1532_tax_parcels/FeatureServer | MJELS_GIS
-  Tax Parcels for the City of Schenectady in 2022 | Feature Service | https://services.arcgis.com/wrOLrBHFlpTJzoJ3/arcgis/rest/services/Tax_Parcels_for_the_City_of_Schenectady_in_2022/FeatureServer | DSICBID
-  Abigail White Final Project_WFL1 | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Abigail_White_Final_Project_WFL1/FeatureServer | whiteaa
-
-===== https://www.arcgis.com/sharing/rest/search?q=Suffolk%20County%20parcels%20SQFT_LIVING&num=30&f=json
-  Land Use Focused on Orange County_WFL1 | Feature Service | https://services7.arcgis.com/bArMqVntXvGojzII/arcgis/rest/services/Land_Use_Focused_on_Orange_County_WFL1/FeatureServer | Riley_spring25
-  UCWandWWI Data Collection Upload 04292026 | Feature Service | https://services6.arcgis.com/5cnPAonLVfrs0v64/arcgis/rest/services/UCWandWWI_Data_Collection_Upload_04292026/FeatureServer | klayden_clarkpatterson
-  Onondaga FireStations_WFL1 | Feature Service | https://services2.arcgis.com/RQcpPaCpMAXzUI5g/arcgis/rest/services/Onondaga_FireStations_WFL1/FeatureServer | ajs8873@rit.edu_RITArcGIS
-  MJ1834_01_MS4_Base_Data | Feature Service | https://services3.arcgis.com/sNauqkn10AAheH0G/arcgis/rest/services/MJ1834_01_MS4_Base_Data/FeatureServer | MJELS_GIS
-  CS_BESS_WC1013_WFL1 | Feature Service | https://services2.arcgis.com/IsDCghZ73NgoYoz5/arcgis/rest/services/CS_BESS_WC1013_WFL1/FeatureServer | ym3043_columbia
+===== https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Tax_Parcels_new/FeatureServer/0
+ name: Mohawk Sewer Class by Parcel | max rows per page: 2000
+  fields: OBJECTID | County | SWIS | SBL | CountySBL | PrintKey | SEWER | PROP_DESC | PROP_CLASS | YR_BUILT | REMODELED | WATCODE | WATDIST | RPS_Link | ParcelID | YR_BUILT1 | SEWER1 | SEWER2 | WATCODE1 | WATCODE2 | SWIS3 | PROP_CLASS1 | PropClass_Desc | PropClass_Gen | SWIS_PrintKey | Shape__Area | Shape__Length
+ rows: 584739
+  columns: OBJECTID | County | SWIS | SBL | CountySBL | PrintKey | SEWER | PROP_DESC | PROP_CLASS | YR_BUILT | REMODELED | WATCODE | WATDIST | RPS_Link | ParcelID | YR_BUILT1 | SEWER1 | SEWER2 | WATCODE1 | WATCODE2 | SWIS3 | PROP_CLASS1 | PropClass_Desc | PropClass_Gen | SWIS_PrintKey | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "County": "Fulton", "SWIS": "173003", "SBL": "13701000010020020000", "CountySBL": "13701000010020020000", "PrintKey": "137.10-1-2.2", "SEWER": "2", "PROP_DESC": " ", "PROP_CLASS": "210", "YR_BUILT": 1995, "REMODELED": 0, "WATCODE": "2", "WATDIST": " ", "RPS_Link": " ", "ParcelID": 0, "YR_BUILT1": 1995, "SEWER1": "2", "SEWER2": "2", "WATCODE1": "2", "WATCODE2": "2", "SWIS3": "173000", "PROP_CLASS1": "210", "PropClass_Desc": "1 Family Res", "PropClass_Gen": "Residential", "SWIS_PrintKey": "173003_137.10-1-2.2", "Shape__Area": 2691.52880859375, "Shape__Length": 205.75111856950866}
+  row: {"OBJECTID": 2, "County": "Fulton", "SWIS": "173003", "SBL": "13701000010090000000", "CountySBL": "13701000010090000000", "PrintKey": "137.10-1-9", "SEWER": "3", "PROP_DESC": " ", "PROP_CLASS": "314", "YR_BUILT": null, "REMODELED": 0, "WATCODE": "3", "WATDIST": " ", "RPS_Link": " ", "ParcelID": 0, "YR_BUILT1": null, "SEWER1": "3", "SEWER2": "3", "WATCODE1": "3", "WATCODE2": "3", "SWIS3": "173000", "PROP_CLASS1": "314", "PropClass_Desc": "Rural vac<10", "PropClass_Gen": "Vacant Land", "SWIS_PrintKey": "173003_137.10-1-9", "Shape__Area": 537.314453125, "Shape__Length": 122.43423481582722}
