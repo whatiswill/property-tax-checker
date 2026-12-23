@@ -1,73 +1,11 @@
 
-===== https://www.muni.org/Departments/it/Pages/opendata.aspx
+===== https://www.arcgis.com/sharing/rest/search?q=assessor%20roll%20owner%3Asnoco-gis&num=20&f=json
+
+===== https://www.arcgis.com/sharing/rest/search?q=title%3A%22assessor%20roll%22%20snohomish&num=20&f=json
+  Assessor Roll CSV Collection | CSV Collection | None | SnocoGIS
+  Assessor Roll | Microsoft Excel | None | SnocoGIS
+
+===== https://www.arcgis.com/sharing/rest/search?q=Anchorage%20CAMA%20residential&num=20&f=json
+
+===== https://data.muni.org/api/views/metadata/v1?limit=200
  FAILED <HTTPError 403: 'Forbidden'>
-
-===== https://stpropertysearchv2prod.blob.core.windows.net/cama-certified/FNSB_certified_CAMA_2026.zip
- status 200 application/x-zip-compressed 1716060
- in zip: FNSB_certified_CAMA_2026.csv 12965130
-  columns: TaxYear | PropertyAccountNumber | PhysicalLocation | PropertyType | PropertyUse | AppraisedLandValue | AppraisedImprovementValue | AppraisedTotal | ExemptionType1 | ExemptionValue1 | ExemptionType2 | ExemptionValue2 | ExemptionType3 | ExemptionValue3 | AssessedLandValue | AssessedImprovementValue | AssessedTotal | LegalDescription | Neighborhood | MillageGroup | ResidentialPrimaryLivingUnits | NonResidentialPrimaryLivingUnits | SecondaryStructureLivingUnits | TotalLivingUnits | YearBuilt | EffectiveYear
-  row: {"TaxYear": "2026", "PropertyAccountNumber": "35", "PhysicalLocation": "665 TENTH AVE and 30 more...", "PropertyType": "Condominium", "PropertyUse": "Resi-Condo", "AppraisedLandValue": "0.0000", "AppraisedImprovementValue": "163500.0000", "AppraisedTotal": "163500.0000", "ExemptionType1": "Senior", "ExemptionValue1": "150000.0000", "ExemptionType2": "Residential LOCAL", "ExemptionValue2": "13500.0000", "ExemptionType3": "", "ExemptionValue3": "0.0000", "AssessedLandValue": "0.0000", "AssessedImprovementValue": "0.0000", "AssessedTotal": "0.0000", "LegalDescription": "(hidden)", "Neighborhood": "Townsite", "MillageGroup": "ELDORADO ESTATE", "ResidentialPrimaryLivingUnits": "1", "NonResidentialPrimaryLivingUnits": "0", "SecondaryStructureLivingUnits": "0", "TotalLivingUnits": "1", "YearBuilt": "1973", "EffectiveYear": "1992"}
-  row: {"TaxYear": "2026", "PropertyAccountNumber": "43", "PhysicalLocation": "665 TENTH AVE and 30 more...", "PropertyType": "Condominium", "PropertyUse": "Resi-Condo", "AppraisedLandValue": "0.0000", "AppraisedImprovementValue": "163500.0000", "AppraisedTotal": "163500.0000", "ExemptionType1": "Senior", "ExemptionValue1": "150000.0000", "ExemptionType2": "Residential LOCAL", "ExemptionValue2": "13500.0000", "ExemptionType3": "", "ExemptionValue3": "0.0000", "AssessedLandValue": "0.0000", "AssessedImprovementValue": "0.0000", "AssessedTotal": "0.0000", "LegalDescription": "(hidden)", "Neighborhood": "Townsite", "MillageGroup": "ELDORADO ESTATE", "ResidentialPrimaryLivingUnits": "1", "NonResidentialPrimaryLivingUnits": "0", "SecondaryStructureLivingUnits": "0", "TotalLivingUnits": "1", "YearBuilt": "1973", "EffectiveYear": "1988"}
-  row: {"TaxYear": "2026", "PropertyAccountNumber": "51", "PhysicalLocation": "665 TENTH AVE and 30 more...", "PropertyType": "Condominium", "PropertyUse": "Resi-Condo", "AppraisedLandValue": "0.0000", "AppraisedImprovementValue": "175000.0000", "AppraisedTotal": "175000.0000", "ExemptionType1": "Senior", "ExemptionValue1": "150000.0000", "ExemptionType2": "Residential LOCAL", "ExemptionValue2": "25000.0000", "ExemptionType3": "", "ExemptionValue3": "0.0000", "AssessedLandValue": "0.0000", "AssessedImprovementValue": "0.0000", "AssessedTotal": "0.0000", "LegalDescription": "(hidden)", "Neighborhood": "Townsite", "MillageGroup": "ELDORADO ESTATE", "ResidentialPrimaryLivingUnits": "1", "NonResidentialPrimaryLivingUnits": "0", "SecondaryStructureLivingUnits": "0", "TotalLivingUnits": "1", "YearBuilt": "1973", "EffectiveYear": "1992"}
-  rows: 52517; filled share per column: TaxYear=100%, PropertyAccountNumber=100%, PhysicalLocation=100%, PropertyType=97%, PropertyUse=100%, AppraisedLandValue=100%, AppraisedImprovementValue=100%, AppraisedTotal=100%, ExemptionType1=50%, ExemptionValue1=100%, ExemptionType2=14%, ExemptionValue2=100%, ExemptionType3=0%, ExemptionValue3=100%, AssessedLandValue=100%, AssessedImprovementValue=100%, AssessedTotal=100%, LegalDescription=100%, Neighborhood=100%, MillageGroup=100%, ResidentialPrimaryLivingUnits=100%, NonResidentialPrimaryLivingUnits=100%, SecondaryStructureLivingUnits=100%, TotalLivingUnits=100%, YearBuilt=100%, EffectiveYear=100%
-
-===== https://snohomishcountywa.gov/6206/GIS-Open-Data
- status 200 text/html; charset=utf-8 None
-  page: GIS Open Data | Snohomish County, WA - Official Website
-  link: /5167 | 
-  link: /Search/Results | 
-  link: / | Home
-  link: /MyAccount | My Account
-  link: /EmailPage | Email Page
-  link: /directory.aspx | Contact Us
-  link: /rss.aspx | RSS
-  link: /SiteMap | Site Map
-  link: /list.aspx | Notifications
-  link: /DocumentCenter | Documents
-  link: /325/Assessor-Divisions | Assessor Divisions
-  link: /2949/Online-Services | Online Services
-  link: /326/Forms-Publications | Forms &amp; Publications
-  link: /2951/Information | Information
-  link: /127/Your-Government | Your Government
-  link: /1508/Finance-Records | Finance & Records
-  link: /5167/Assessor | Assessor
-  link: /332/GIS-Mapping | GIS & Mapping
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/search?source=snohomish%2520county%2520assessor | Open Data Portal
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::all-parcels-past-and-present/about | All Parcels (Past and Present)
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/cadastral-annotation/about | Cadastral Annotation
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/c6302833fafd44b0a62d55ec34a63a2d_0/explore | City Boundaries
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::parcels/about | Current Parcels
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::easements/about | Easements
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::municipal-annexations/about | Municipal Annexation History
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::parcel-centroids/about | Parcel Centroids
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::plss-polygon/about | Public Land Survey Grid
-  link: https://www.snohomishcountywa.gov/6322/County-Sales | Recent Property Sales
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::right-of-way/about | Right of Way
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::subdivisions/about | Subdivision Boundaries
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::lots/about | Subdivision Lots
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::tax-code-areas/about | Tax Code Areas
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/assessor-roll-csv-collection/about | Assessment roll
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/documents/assessor-roll/about | Assessment roll
-  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/documents/047d3b81316c4112beace679326ddde6/about | Plat Listing by Name
-  link: /DocumentCenter/View/109292/UNRECORDED_PLATS | Unrecorded Plat PDFs
-  link: /332 | GIS Homepage
-  link: /5414/Interactive-Map-SCOPI | Interactive Map (SCOPI)
-  link: https://www.snoco.org/v1/sas/asrmaps/ | Static Parcel Maps
-  link: /6206/GIS-Open-Data | GIS Open Data
-  link: /FAQ.aspx?TID=34 | Frequently Asked Questions
-  link: https://www.snoco.org/proptax/(S(r0och5dydy24fh4g1c44nwy5))/default.aspx | Property Summary Search
-  link: /3104 | Contact Us
-  link: https://snoco.org/assessorhistoricalrecords/index.html | Historical Records
-  link: /SCOPI | SCOPI Interactive Map
-  link: https://wa-snohomish.publicaccessnow.com/ | eFile
-  link: /2953 | How Do I
-  link: https://wa-snohomish.publicaccessnow.com/SalesSearch.aspx | Property Sales
-  link: /328 | Property Tax Relief
-  link: /accessibility | Accessibility
-  link: /site/copyright | Copyright
-  link: /privacy | Privacy Policy
-  link: /1965/Website-Information | Site Information
-  link: /howarewedoing | Webpage Feedback
-  link: 425-388-3433 | 425-388-3433
-  link: 425-388-3331 | 
-  link: http://www.civicplus.com | CivicPlus&reg;
