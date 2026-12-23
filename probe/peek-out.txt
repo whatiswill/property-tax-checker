@@ -1,115 +1,73 @@
 
-===== https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0
- name: Parcels_2026 | max rows per page: 2000
-  fields: OBJECTID | FIPS_NR | COUNTY_NM | PARCEL_ID_NR | ORIG_PARCEL_ID | SITUS_ADDRESS | SUB_ADDRESS | SITUS_CITY_NM | SITUS_ZIP_NR | LANDUSE_CD | ORIG_LANDUSE_CD | VALUE_LAND | VALUE_BLDG | DATA_LINK | GlobalID | Shape__Area | Shape__Length
- rows: 3321859
-  columns: OBJECTID | FIPS_NR | COUNTY_NM | PARCEL_ID_NR | ORIG_PARCEL_ID | SITUS_ADDRESS | SUB_ADDRESS | SITUS_CITY_NM | SITUS_ZIP_NR | LANDUSE_CD | ORIG_LANDUSE_CD | VALUE_LAND | VALUE_BLDG | DATA_LINK | GlobalID | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "FIPS_NR": "001", "COUNTY_NM": "1", "PARCEL_ID_NR": "001-2038010000001", "ORIG_PARCEL_ID": "2038010000001", "SITUS_ADDRESS": null, "SUB_ADDRESS": "(hidden)", "SITUS_CITY_NM": null, "SITUS_ZIP_NR": null, "LANDUSE_CD": 83, "ORIG_LANDUSE_CD": null, "VALUE_LAND": 111100, "VALUE_BLDG": 0, "DATA_LINK": "https://adamswa-taxsifter.publicaccessnow.com/Assessor.aspx?keyId=593482&parcelNumber=2038010000001&typeID=1", "GlobalID": "471fc9cb-3c8d-4196-8a0d-e78153a07c28", "Shape__Area": 19214466.551513672, "Shape__Length": 17884.750169628278}
-  row: {"OBJECTID": 2, "FIPS_NR": "001", "COUNTY_NM": "1", "PARCEL_ID_NR": "001-2038020000001", "ORIG_PARCEL_ID": "2038020000001", "SITUS_ADDRESS": null, "SUB_ADDRESS": "(hidden)", "SITUS_CITY_NM": null, "SITUS_ZIP_NR": null, "LANDUSE_CD": 83, "ORIG_LANDUSE_CD": null, "VALUE_LAND": 118700, "VALUE_BLDG": 0, "DATA_LINK": "https://adamswa-taxsifter.publicaccessnow.com/Assessor.aspx?keyId=593483&parcelNumber=2038020000001&typeID=1", "GlobalID": "46403410-c19d-4739-ac36-59847b67aff8", "Shape__Area": 20041643.795288086, "Shape__Length": 18168.586687286694}
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer
+===== https://www.muni.org/Departments/it/Pages/opendata.aspx
  FAILED <HTTPError 403: 'Forbidden'>
 
-===== https://services2.arcgis.com/dgGjZc6xAH5m5JyP/arcgis/rest/services/Parcels/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://stpropertysearchv2prod.blob.core.windows.net/cama-certified/FNSB_certified_CAMA_2026.zip
+ status 200 application/x-zip-compressed 1716060
+ in zip: FNSB_certified_CAMA_2026.csv 12965130
+  columns: TaxYear | PropertyAccountNumber | PhysicalLocation | PropertyType | PropertyUse | AppraisedLandValue | AppraisedImprovementValue | AppraisedTotal | ExemptionType1 | ExemptionValue1 | ExemptionType2 | ExemptionValue2 | ExemptionType3 | ExemptionValue3 | AssessedLandValue | AssessedImprovementValue | AssessedTotal | LegalDescription | Neighborhood | MillageGroup | ResidentialPrimaryLivingUnits | NonResidentialPrimaryLivingUnits | SecondaryStructureLivingUnits | TotalLivingUnits | YearBuilt | EffectiveYear
+  row: {"TaxYear": "2026", "PropertyAccountNumber": "35", "PhysicalLocation": "665 TENTH AVE and 30 more...", "PropertyType": "Condominium", "PropertyUse": "Resi-Condo", "AppraisedLandValue": "0.0000", "AppraisedImprovementValue": "163500.0000", "AppraisedTotal": "163500.0000", "ExemptionType1": "Senior", "ExemptionValue1": "150000.0000", "ExemptionType2": "Residential LOCAL", "ExemptionValue2": "13500.0000", "ExemptionType3": "", "ExemptionValue3": "0.0000", "AssessedLandValue": "0.0000", "AssessedImprovementValue": "0.0000", "AssessedTotal": "0.0000", "LegalDescription": "(hidden)", "Neighborhood": "Townsite", "MillageGroup": "ELDORADO ESTATE", "ResidentialPrimaryLivingUnits": "1", "NonResidentialPrimaryLivingUnits": "0", "SecondaryStructureLivingUnits": "0", "TotalLivingUnits": "1", "YearBuilt": "1973", "EffectiveYear": "1992"}
+  row: {"TaxYear": "2026", "PropertyAccountNumber": "43", "PhysicalLocation": "665 TENTH AVE and 30 more...", "PropertyType": "Condominium", "PropertyUse": "Resi-Condo", "AppraisedLandValue": "0.0000", "AppraisedImprovementValue": "163500.0000", "AppraisedTotal": "163500.0000", "ExemptionType1": "Senior", "ExemptionValue1": "150000.0000", "ExemptionType2": "Residential LOCAL", "ExemptionValue2": "13500.0000", "ExemptionType3": "", "ExemptionValue3": "0.0000", "AssessedLandValue": "0.0000", "AssessedImprovementValue": "0.0000", "AssessedTotal": "0.0000", "LegalDescription": "(hidden)", "Neighborhood": "Townsite", "MillageGroup": "ELDORADO ESTATE", "ResidentialPrimaryLivingUnits": "1", "NonResidentialPrimaryLivingUnits": "0", "SecondaryStructureLivingUnits": "0", "TotalLivingUnits": "1", "YearBuilt": "1973", "EffectiveYear": "1988"}
+  row: {"TaxYear": "2026", "PropertyAccountNumber": "51", "PhysicalLocation": "665 TENTH AVE and 30 more...", "PropertyType": "Condominium", "PropertyUse": "Resi-Condo", "AppraisedLandValue": "0.0000", "AppraisedImprovementValue": "175000.0000", "AppraisedTotal": "175000.0000", "ExemptionType1": "Senior", "ExemptionValue1": "150000.0000", "ExemptionType2": "Residential LOCAL", "ExemptionValue2": "25000.0000", "ExemptionType3": "", "ExemptionValue3": "0.0000", "AssessedLandValue": "0.0000", "AssessedImprovementValue": "0.0000", "AssessedTotal": "0.0000", "LegalDescription": "(hidden)", "Neighborhood": "Townsite", "MillageGroup": "ELDORADO ESTATE", "ResidentialPrimaryLivingUnits": "1", "NonResidentialPrimaryLivingUnits": "0", "SecondaryStructureLivingUnits": "0", "TotalLivingUnits": "1", "YearBuilt": "1973", "EffectiveYear": "1992"}
+  rows: 52517; filled share per column: TaxYear=100%, PropertyAccountNumber=100%, PhysicalLocation=100%, PropertyType=97%, PropertyUse=100%, AppraisedLandValue=100%, AppraisedImprovementValue=100%, AppraisedTotal=100%, ExemptionType1=50%, ExemptionValue1=100%, ExemptionType2=14%, ExemptionValue2=100%, ExemptionType3=0%, ExemptionValue3=100%, AssessedLandValue=100%, AssessedImprovementValue=100%, AssessedTotal=100%, LegalDescription=100%, Neighborhood=100%, MillageGroup=100%, ResidentialPrimaryLivingUnits=100%, NonResidentialPrimaryLivingUnits=100%, SecondaryStructureLivingUnits=100%, TotalLivingUnits=100%, YearBuilt=100%, EffectiveYear=100%
 
-===== https://pdsmaps.bernco.gov/server/rest/services/BernCoWebMaps/ParcelSearch/MapServer/18
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/Tax_Parcels_2025/FeatureServer/0
- name: TaxParcels2025 | max rows per page: 2000
-  fields: OBJECTID | ParcelID | StatedArea | StatedAreaUnit | CalculatedArea | HISTORYTYPE | FRONTAGE | DEPTH | DIMENSIONS | TAX_DISTRICT | LEGAL_LOT_NUMBER | LEGAL_BUILDING_NUMBER | LEGAL_UNIT_NUMBER | COMAREA | LEGAL_UPDATE_DATE | CENTROID_X | CENTROID_Y | ZONING | LANDUSE | HIST_DIST | OVERLAY_DIST | ZONING_CONDITIONS | NOTES | TAXYR | STATUS | PROPERTY_CLASS | LANDUSECODE | COMPUTED_ASSESSED | ASSESSED_VALUE | COMPUTED_APPRAISED | APPRAISED_VALUE | LAND_VALUE | BLDG_VALUE | Shape__Area | Shape__Length
- rows: 246602
-  columns: OBJECTID | ParcelID | StatedArea | StatedAreaUnit | CalculatedArea | HISTORYTYPE | FRONTAGE | DEPTH | DIMENSIONS | TAX_DISTRICT | LEGAL_LOT_NUMBER | LEGAL_BUILDING_NUMBER | LEGAL_UNIT_NUMBER | COMAREA | LEGAL_UPDATE_DATE | CENTROID_X | CENTROID_Y | ZONING | LANDUSE | HIST_DIST | OVERLAY_DIST | ZONING_CONDITIONS | NOTES | TAXYR | STATUS | PROPERTY_CLASS | LANDUSECODE | COMPUTED_ASSESSED | ASSESSED_VALUE | COMPUTED_APPRAISED | APPRAISED_VALUE | LAND_VALUE | BLDG_VALUE | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "ParcelID": "12 228 01 007", "StatedArea": null, "StatedAreaUnit": null, "CalculatedArea": null, "HISTORYTYPE": null, "FRONTAGE": null, "DEPTH": null, "DIMENSIONS": null, "TAX_DISTRICT": "04", "LEGAL_LOT_NUMBER": "(hidden)", "LEGAL_BUILDING_NUMBER": "(hidden)", "LEGAL_UNIT_NUMBER": "(hidden)", "COMAREA": null, "LEGAL_UPDATE_DATE": "(hidden)", "CENTROID_X": null, "CENTROID_Y": null, "ZONING": "R-100", "LANDUSE": "SUB", "HIST_DIST": null, "OVERLAY_DIST": null, "ZONING_CONDITIONS": null, "NOTES": null, "TAXYR": "2025", "STATUS": "7", "PROPERTY_CLASS": "R3", "LANDUSECODE": "101", "COMPUTED_ASSESSED": 150160, "ASSESSED_VALUE": 150160, "COMPUTED_APPRAISED": 375400, "APPRAISED_VALUE": 375400, "LAND_VALUE": 33200, "BLDG_VALUE": 342200, "Shape__Area": 151800.46020507812, "Shape__Length": 1859.3334272656773}
-  row: {"OBJECTID": 2, "ParcelID": "12 228 01 021", "StatedArea": 11831, "StatedAreaUnit": "Square Foot", "CalculatedArea": null, "HISTORYTYPE": null, "FRONTAGE": 65, "DEPTH": null, "DIMENSIONS": "65 x 199 x 74 x 164", "TAX_DISTRICT": "04", "LEGAL_LOT_NUMBER": "(hidden)", "LEGAL_BUILDING_NUMBER": "(hidden)", "LEGAL_UNIT_NUMBER": "(hidden)", "COMAREA": null, "LEGAL_UPDATE_DATE": "(hidden)", "CENTROID_X": null, "CENTROID_Y": null, "ZONING": "R-100", "LANDUSE": "SUB", "HIST_DIST": null, "OVERLAY_DIST": null, "ZONING_CONDITIONS": null, "NOTES": null, "TAXYR": "2025", "STATUS": "7", "PROPERTY_CLASS": "R3", "LANDUSECODE": "101", "COMPUTED_ASSESSED": 138120, "ASSESSED_VALUE": 138120, "COMPUTED_APPRAISED": 345300, "APPRAISED_VALUE": 345300, "LAND_VALUE": 55248, "BLDG_VALUE": 290052, "Shape__Area": 11830.509765625, "Shape__Length": 503.2762721855544}
-
-===== https://gisportal.horrycounty.org/server/rest/services/OpenData/Parcels/FeatureServer/0
- name: Parcels | max rows per page: 2000
-  fields: OBJECTID | PARCELTYPE | PIN | MAPSUBBLOCK | TMS | CONDOLABEL | LOT | EffectiveDate | LRSN | ParentPIN | WorkflowID | FacilityID | GlobalID | Shape__Area | Shape__Length
- rows: 303004
-  columns: OBJECTID | PARCELTYPE | PIN | MAPSUBBLOCK | TMS | CONDOLABEL | LOT | EffectiveDate | LRSN | ParentPIN | WorkflowID | FacilityID | GlobalID | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "PARCELTYPE": 5, "PIN": 39308040324, "MAPSUBBLOCK": "(hidden)", "TMS": "1668037030", "CONDOLABEL": null, "LOT": " ", "EffectiveDate": null, "LRSN": 832607, "ParentPIN": null, "WorkflowID": null, "FacilityID": "2", "GlobalID": "{AC301419-A914-4F6C-BBF1-920B8FC83E81}", "Shape__Area": 2597.2143623948527, "Shape__Length": 205.77710849267413}
-  row: {"OBJECTID": 2, "PARCELTYPE": 5, "PIN": 39308040330, "MAPSUBBLOCK": "(hidden)", "TMS": "1668037036", "CONDOLABEL": null, "LOT": " ", "EffectiveDate": null, "LRSN": 832612, "ParentPIN": null, "WorkflowID": null, "FacilityID": "4", "GlobalID": "{C8DCF470-1E90-44B3-9467-BCD888213804}", "Shape__Area": 1840.3111062516718, "Shape__Length": 176.09969246999472}
-
-===== https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataPVA/MapServer
+===== https://snohomishcountywa.gov/6206/GIS-Open-Data
  status 200 text/html; charset=utf-8 None
-  page: LojicSolutions/OpenDataPVA (MapServer)
-  link: https://gis.lojic.org/maps/login/?returnUrl=https://gis.lojic.org/maps/rest/services&app=rest | Login
-  link: /maps/rest/services | Home
-  link: /maps/rest/services/LojicSolutions | LojicSolutions
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer | OpenDataPVA (MapServer)
-  link: https://gis.lojic.org/maps/help/en/rest/router.html?f=rest/services/LojicSolutions/OpenDataPVA/MapServer | API Reference
-  link: ?f=pjson | JSON
-  link: https://gis.lojic.org/maps/services/LojicSolutions/OpenDataPVA/MapServer?wsdl | SOAP
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer?f=jsapi | ArcGIS JavaScript
-  link: https://www.arcgis.com/apps/mapviewer/index.html?url=https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataPVA/MapServer&amp;source=sd | ArcGIS Online Map Viewer
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/kml/mapImage.kmz | ArcGIS Earth
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer?f=pitemx | ArcGIS Pro
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/legend | Legend
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/layers | All Layers and Tables
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/legend?dynamicLayers=%5B%5D& | Dynamic Legend
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/layers?dynamicLayers=%5B%5D& | Dynamic All Layers
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/1 | Jefferson County KY Parcels
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/0 | Jefferson County KY Right of Ways
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/info | Info
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/dynamicLayer | Dynamic Layer
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/export?bbox=1104895.0859535749,175580.32398253435,1356067.0277964252,332671.42601746565 | Export Map
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/identify | Identify
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/queryLegends | QueryLegends
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/queryDomains | QueryDomains
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/find | Find
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer?f=pjson&returnUpdates=true& | Return Updates
-  link: /maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/queryDataElements | Query Data Elements
-
-===== https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataPVA/MapServer/1
- name: Jefferson County KY Parcels | max rows per page: 2000
-  fields: OBJECTID | PARCELID | PARCEL_TYPE | LRSN | SHAPE | GLOBALID | SHAPE.AREA | SHAPE.LEN | PIN
- rows: 293488
-  columns: OBJECTID | PARCELID | PARCEL_TYPE | LRSN | SHAPE | GLOBALID | SHAPE.AREA | SHAPE.LEN | PIN
-  row: {"OBJECTID": 1, "PARCELID": "000100050000", "PARCEL_TYPE": 0, "LRSN": 1, "SHAPE": null, "GLOBALID": "{3BC2967E-39A3-4911-B839-2D9DACBD3392}", "SHAPE.AREA": 3433592.75877031, "SHAPE.LEN": 9372.96353910376, "PIN": null}
-  row: {"OBJECTID": 2, "PARCELID": "0001SROW0000", "PARCEL_TYPE": 16, "LRSN": 710001, "SHAPE": null, "GLOBALID": "{D6F20CFD-A861-4BED-8832-CB68CD9305FF}", "SHAPE.AREA": 109282.696753906, "SHAPE.LEN": 5795.23068116845, "PIN": null}
-
-===== https://gis.nccde.org/agsserver/rest/services/BaseMaps/Base_Layers/MapServer/0
- name: Parcels | max rows per page: 1000
-  fields: ESRI_OID | NEW_OID | shape | PRCLID | PRCLKEY | HANSENKEY | PRCLKY | PARCELNO | LOT | PLANMEDIA | AREA | ATLASPAGE | LOTSZ | LOTDPTH | LOTFRONTAG | BLOCK | TRACT | EXPDATE | MAPNO | TOWNSHIP | ADDRESS | STNO | STNAME | POSTDIR | SUFFIX | PROPCITY | PROPSTATE | PROPZIP | PREDIR | CNTCTLAST | OWNADDR | OWNADDR2 | OWNCITY | OWNSTATE | OWNZIP | OWNCOUNTRY | SUBDIV | PROPCLASS | SHORTPRCL | TAXAREA | INCORP | PRIMADDR | ADDRKY | last_edited_date | created_date
- rows: 203893
-  columns: ESRI_OID | NEW_OID | shape | PRCLID | PRCLKEY | HANSENKEY | PRCLKY | PARCELNO | LOT | PLANMEDIA | AREA | ATLASPAGE | LOTSZ | LOTDPTH | LOTFRONTAG | BLOCK | TRACT | EXPDATE | MAPNO | TOWNSHIP | ADDRESS | STNO | STNAME | POSTDIR | SUFFIX | PROPCITY | PROPSTATE | PROPZIP | PREDIR | CNTCTLAST | OWNADDR | OWNADDR2 | OWNCITY | OWNSTATE | OWNZIP | OWNCOUNTRY | SUBDIV | PROPCLASS | SHORTPRCL | TAXAREA | INCORP | PRIMADDR | ADDRKY | last_edited_date | created_date
-  row: {"ESRI_OID": 1069, "NEW_OID": 1, "shape": null, "PRCLID": "0600100001", "PRCLKEY": 1000, "HANSENKEY": 1000, "PRCLKY": 1000, "PARCELNO": "0600100001", "LOT": null, "PLANMEDIA": "000000", "AREA": "10003800", "ATLASPAGE": null, "LOTSZ": 4.15, "LOTDPTH": 0.0, "LOTFRONTAG": 0.0, "BLOCK": null, "TRACT": "117", "EXPDATE": null, "MAPNO": null, "TOWNSHIP": "(hidden)", "ADDRESS": "1405     SMITH BRIDGE RD  ", "STNO": "1405", "STNAME": "(hidden)", "POSTDIR": " ", "SUFFIX": "RD", "PROPCITY": "WILMINGTON", "PROPSTATE": "DE", "PROPZIP": "19803-    ", "PREDIR": " ", "CNTCTLAST": "SMITH BRIDGE FARM LLC", "OWNADDR": "(hidden)", "OWNADDR2": "(hidden)", "OWNCITY": "(hidden)", "OWNSTATE": "(hidden)", "OWNZIP": "(hidden)", "OWNCOUNTRY": "(hidden)", "SUBDIV": "(hidden)", "PROPCLASS": "RESIDENTIAL", "SHORTPRCL": "0600100001", "TAXAREA": "06", "INCORP": "BRANDYWINE HUNDRED", "PRIMADDR": "(hidden)", "ADDRKY": 216300, "last_edited_date": 1683669217000, "created_date": 1683624424000}
-  row: {"ESRI_OID": 1070, "NEW_OID": 2, "shape": null, "PRCLID": "0600100002", "PRCLKEY": 1001, "HANSENKEY": 1001, "PRCLKY": 1001, "PARCELNO": "0600100002", "LOT": null, "PLANMEDIA": "009424", "AREA": "10003800", "ATLASPAGE": null, "LOTSZ": 33.42, "LOTDPTH": 0.0, "LOTFRONTAG": 0.0, "BLOCK": null, "TRACT": "117", "EXPDATE": null, "MAPNO": null, "TOWNSHIP": "(hidden)", "ADDRESS": "1     RIDGE RD  ", "STNO": "1", "STNAME": "(hidden)", "POSTDIR": " ", "SUFFIX": "RD", "PROPCITY": "WILMINGTON", "PROPSTATE": "DE", "PROPZIP": "19803-    ", "PREDIR": " ", "CNTCTLAST": "VASSALLO FRANK J IV TRUSTEE", "OWNADDR": "(hidden)", "OWNADDR2": "(hidden)", "OWNCITY": "(hidden)", "OWNSTATE": "(hidden)", "OWNZIP": "(hidden)", "OWNCOUNTRY": "(hidden)", "SUBDIV": "(hidden)", "PROPCLASS": "RESIDENTIAL", "SHORTPRCL": "0600100002", "TAXAREA": "06", "INCORP": "BRANDYWINE HUNDRED", "PRIMADDR": "(hidden)", "ADDRKY": 7070, "last_edited_date": 1683669217000, "created_date": 1683624424000}
-
-===== https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/FeatureServer/0
- name: State Parcels | max rows per page: 2000
-  fields: OBJECTID | PIN | ACRES | COUNTY | UPDATED | Shape__Area | Shape__Length
- rows: 455812
-  columns: OBJECTID | PIN | ACRES | COUNTY | UPDATED | Shape__Area | Shape__Length
-  row: {"OBJECTID": 23390977, "PIN": "0600400002", "ACRES": 55.09082906, "COUNTY": "New Castle", "UPDATED": 1797292800000, "Shape__Area": 378574.063921075, "Shape__Length": 2505.5013244514}
-  row: {"OBJECTID": 23390978, "PIN": "0600400003", "ACRES": 2.44324378, "COUNTY": "New Castle", "UPDATED": 1797292800000, "Shape__Area": 16788.223481505, "Shape__Length": 539.542991420932}
-
-===== https://services.arcgis.com/KYvXadMcgf0K1EzK/arcgis/rest/services/Tax_Parcels_2026/FeatureServer/0
- name: Tax Parcel | max rows per page: 2000
-  fields: ID | ID1 | ASSESSMENT_NUM | PRONO | OWNER | OWNER_ADDRESS | OWNER_CITY_STATE_ZIP | PHYSICAL_ADDRESS | SUBDIVISION | LOT | BLOCK | WARD_SECTION | LEGAL_DESCRIPTION | FLOOD_ZONE | STATUS | SUM_FAIR_MARKET_VALUE | SUM_ASSESSED_VALUE | SUM_HOMESTEAD_EXEMPTION | SUM_TOTAL_ASSESSMENT | SUM_LAND_VALUE | SUM_IMPROVEMENT_VALUE | SUM_LOT_VALUE | SALE_YEAR | Shape__Area | Shape__Length
- rows: 205820
-  columns: ID | ID1 | ASSESSMENT_NUM | PRONO | OWNER | OWNER_ADDRESS | OWNER_CITY_STATE_ZIP | PHYSICAL_ADDRESS | SUBDIVISION | LOT | BLOCK | WARD_SECTION | LEGAL_DESCRIPTION | FLOOD_ZONE | STATUS | SUM_FAIR_MARKET_VALUE | SUM_ASSESSED_VALUE | SUM_HOMESTEAD_EXEMPTION | SUM_TOTAL_ASSESSMENT | SUM_LAND_VALUE | SUM_IMPROVEMENT_VALUE | SUM_LOT_VALUE | SALE_YEAR | Shape__Area | Shape__Length
-  row: {"ID": 1, "ID1": 16, "ASSESSMENT_NUM": "000-0000-0", "PRONO": null, "OWNER": "(hidden)", "OWNER_ADDRESS": "(hidden)", "OWNER_CITY_STATE_ZIP": "(hidden)", "PHYSICAL_ADDRESS": null, "SUBDIVISION": "(hidden)", "LOT": null, "BLOCK": null, "WARD_SECTION": null, "LEGAL_DESCRIPTION": "(hidden)", "FLOOD_ZONE": "AE / X", "STATUS": null, "SUM_FAIR_MARKET_VALUE": 0, "SUM_ASSESSED_VALUE": 0, "SUM_HOMESTEAD_EXEMPTION": 0, "SUM_TOTAL_ASSESSMENT": 0, "SUM_LAND_VALUE": 0, "SUM_IMPROVEMENT_VALUE": null, "SUM_LOT_VALUE": 0, "SALE_YEAR": 0, "Shape__Area": 151557.07006835938, "Shape__Length": 4016.056541128609}
-  row: {"ID": 2, "ID1": 17, "ASSESSMENT_NUM": "000-0000-0", "PRONO": null, "OWNER": "(hidden)", "OWNER_ADDRESS": "(hidden)", "OWNER_CITY_STATE_ZIP": "(hidden)", "PHYSICAL_ADDRESS": null, "SUBDIVISION": "(hidden)", "LOT": null, "BLOCK": null, "WARD_SECTION": null, "LEGAL_DESCRIPTION": "(hidden)", "FLOOD_ZONE": "AE / X", "STATUS": null, "SUM_FAIR_MARKET_VALUE": 0, "SUM_ASSESSED_VALUE": 0, "SUM_HOMESTEAD_EXEMPTION": 0, "SUM_TOTAL_ASSESSMENT": 0, "SUM_LAND_VALUE": 0, "SUM_IMPROVEMENT_VALUE": null, "SUM_LOT_VALUE": 0, "SALE_YEAR": 0, "Shape__Area": 1300673.2517089844, "Shape__Length": 5944.592694971937}
-
-===== https://jccgis.jccal.org/server/rest/services/Basemap/Parcels/MapServer/0
- name: Parcels | max rows per page: 2000
-  fields: OBJECTID | Unique_ID | PID | TAX_TOWNSH | ISP_SECTION | SEC | QSECTION | BLOCK | PARCEL | PARCELID | APP_PID | DISTRICT | ESN_NUM | ADDR_PSPR | Bldg_Number | Street_Name | Street_Type | Street_Dir | APARTMENT | ADDRAPT_PS | OWNERNAME | PROP_MAIL | CITYMAIL | ZIP_MAIL | STATE_Mail | Legal_Desc | Property_City | Property_State | NEIGHBOR_N | SUBDIV_NAME | ADDR_APR | ZIP | TotalMHValue | PrevParcelLand | PrevParcelImp | PrevParcelTotal | Gas | ACRES_APR | GIS_ACRES | Remarks | Name2 | Plat_Book | Plat_Book2 | Plat_Page | Plat_Page2 | NbhdCd | Ownership | MaintDate | CITY | NbhName | PriMunCode | PriAcreage | LegalRemarks | ParcelNo | Division | RecordYear | MapNumber | FIREDEPTNAME | Cls | BLDG_IND | TAX_CODE | OBY_IND | AssdValue | Territory | FireFee_District | Shape | Shape.STArea() | Shape.STLength()
- rows: 410164
-  columns: OBJECTID | Unique_ID | PID | TAX_TOWNSH | ISP_SECTION | SEC | QSECTION | BLOCK | PARCEL | PARCELID | APP_PID | DISTRICT | ESN_NUM | ADDR_PSPR | Bldg_Number | Street_Name | Street_Type | Street_Dir | APARTMENT | ADDRAPT_PS | OWNERNAME | PROP_MAIL | CITYMAIL | ZIP_MAIL | STATE_Mail | Legal_Desc | Property_City | Property_State | NEIGHBOR_N | SUBDIV_NAME | ADDR_APR | ZIP | TotalMHValue | PrevParcelLand | PrevParcelImp | PrevParcelTotal | Gas | ACRES_APR | GIS_ACRES | Remarks | Name2 | Plat_Book | Plat_Book2 | Plat_Page | Plat_Page2 | NbhdCd | Ownership | MaintDate | CITY | NbhName | PriMunCode | PriAcreage | LegalRemarks | ParcelNo | Division | RecordYear | MapNumber | FIREDEPTNAME | Cls | BLDG_IND | TAX_CODE | OBY_IND | AssdValue | Territory | FireFee_District | Shape | Shape.STArea() | Shape.STLength()
-  row: {"OBJECTID": 1, "Unique_ID": null, "PID": null, "TAX_TOWNSH": "(hidden)", "ISP_SECTION": null, "SEC": null, "QSECTION": null, "BLOCK": null, "PARCEL": null, "PARCELID": null, "APP_PID": null, "DISTRICT": null, "ESN_NUM": null, "ADDR_PSPR": null, "Bldg_Number": null, "Street_Name": "(hidden)", "Street_Type": null, "Street_Dir": null, "APARTMENT": null, "ADDRAPT_PS": null, "OWNERNAME": "(hidden)", "PROP_MAIL": "(hidden)", "CITYMAIL": "(hidden)", "ZIP_MAIL": "(hidden)", "STATE_Mail": "(hidden)", "Legal_Desc": "(hidden)", "Property_City": null, "Property_State": null, "NEIGHBOR_N": null, "SUBDIV_NAME": "(hidden)", "ADDR_APR": null, "ZIP": null, "TotalMHValue": null, "PrevParcelLand": null, "PrevParcelImp": null, "PrevParcelTotal": null, "Gas": null, "ACRES_APR": null, "GIS_ACRES": 0.02, "Remarks": null, "Name2": "(hidden)", "Plat_Book": null, "Plat_Book2": null, "Plat_Page": null, "Plat_Page2": null, "NbhdCd": null, "Ownership": "(hidden)", "MaintDate": null, "CITY": null, "NbhName": "(hidden)", "PriMunCode": null, "PriAcreage": null, "LegalRemarks": "(hidden)", "ParcelNo": null, "Division": null, "RecordYear": null, "MapNumber": null, "FIREDEPTNAME": "(hidden)", "Cls": null, "BLDG_IND": null, "TAX_CODE": null, "OBY_IND": null, "AssdValue": null, "Territory": null, "FireFee_District": null, "Shape": null, "Shape.STArea()": 973.8164885870854, "Shape.STLength()": 846.5898687505493}
-  row: {"OBJECTID": 2, "Unique_ID": null, "PID": null, "TAX_TOWNSH": "(hidden)", "ISP_SECTION": null, "SEC": null, "QSECTION": null, "BLOCK": null, "PARCEL": null, "PARCELID": null, "APP_PID": null, "DISTRICT": null, "ESN_NUM": null, "ADDR_PSPR": null, "Bldg_Number": null, "Street_Name": "(hidden)", "Street_Type": null, "Street_Dir": null, "APARTMENT": null, "ADDRAPT_PS": null, "OWNERNAME": "(hidden)", "PROP_MAIL": "(hidden)", "CITYMAIL": "(hidden)", "ZIP_MAIL": "(hidden)", "STATE_Mail": "(hidden)", "Legal_Desc": "(hidden)", "Property_City": null, "Property_State": null, "NEIGHBOR_N": null, "SUBDIV_NAME": "(hidden)", "ADDR_APR": null, "ZIP": null, "TotalMHValue": null, "PrevParcelLand": null, "PrevParcelImp": null, "PrevParcelTotal": null, "Gas": null, "ACRES_APR": null, "GIS_ACRES": 0.48, "Remarks": null, "Name2": "(hidden)", "Plat_Book": null, "Plat_Book2": null, "Plat_Page": null, "Plat_Page2": null, "NbhdCd": null, "Ownership": "(hidden)", "MaintDate": null, "CITY": null, "NbhName": "(hidden)", "PriMunCode": null, "PriAcreage": null, "LegalRemarks": "(hidden)", "ParcelNo": null, "Division": null, "RecordYear": null, "MapNumber": null, "FIREDEPTNAME": "(hidden)", "Cls": null, "BLDG_IND": null, "TAX_CODE": null, "OBY_IND": null, "AssdValue": null, "Territory": null, "FireFee_District": null, "Shape": null, "Shape.STArea()": 20912.423720587994, "Shape.STLength()": 580.515071953371}
-
-===== https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/22
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+  page: GIS Open Data | Snohomish County, WA - Official Website
+  link: /5167 | 
+  link: /Search/Results | 
+  link: / | Home
+  link: /MyAccount | My Account
+  link: /EmailPage | Email Page
+  link: /directory.aspx | Contact Us
+  link: /rss.aspx | RSS
+  link: /SiteMap | Site Map
+  link: /list.aspx | Notifications
+  link: /DocumentCenter | Documents
+  link: /325/Assessor-Divisions | Assessor Divisions
+  link: /2949/Online-Services | Online Services
+  link: /326/Forms-Publications | Forms &amp; Publications
+  link: /2951/Information | Information
+  link: /127/Your-Government | Your Government
+  link: /1508/Finance-Records | Finance & Records
+  link: /5167/Assessor | Assessor
+  link: /332/GIS-Mapping | GIS & Mapping
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/search?source=snohomish%2520county%2520assessor | Open Data Portal
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::all-parcels-past-and-present/about | All Parcels (Past and Present)
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/cadastral-annotation/about | Cadastral Annotation
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/c6302833fafd44b0a62d55ec34a63a2d_0/explore | City Boundaries
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::parcels/about | Current Parcels
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::easements/about | Easements
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::municipal-annexations/about | Municipal Annexation History
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::parcel-centroids/about | Parcel Centroids
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::plss-polygon/about | Public Land Survey Grid
+  link: https://www.snohomishcountywa.gov/6322/County-Sales | Recent Property Sales
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::right-of-way/about | Right of Way
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::subdivisions/about | Subdivision Boundaries
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::lots/about | Subdivision Lots
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/snoco-gis::tax-code-areas/about | Tax Code Areas
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/datasets/assessor-roll-csv-collection/about | Assessment roll
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/documents/assessor-roll/about | Assessment roll
+  link: https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/documents/047d3b81316c4112beace679326ddde6/about | Plat Listing by Name
+  link: /DocumentCenter/View/109292/UNRECORDED_PLATS | Unrecorded Plat PDFs
+  link: /332 | GIS Homepage
+  link: /5414/Interactive-Map-SCOPI | Interactive Map (SCOPI)
+  link: https://www.snoco.org/v1/sas/asrmaps/ | Static Parcel Maps
+  link: /6206/GIS-Open-Data | GIS Open Data
+  link: /FAQ.aspx?TID=34 | Frequently Asked Questions
+  link: https://www.snoco.org/proptax/(S(r0och5dydy24fh4g1c44nwy5))/default.aspx | Property Summary Search
+  link: /3104 | Contact Us
+  link: https://snoco.org/assessorhistoricalrecords/index.html | Historical Records
+  link: /SCOPI | SCOPI Interactive Map
+  link: https://wa-snohomish.publicaccessnow.com/ | eFile
+  link: /2953 | How Do I
+  link: https://wa-snohomish.publicaccessnow.com/SalesSearch.aspx | Property Sales
+  link: /328 | Property Tax Relief
+  link: /accessibility | Accessibility
+  link: /site/copyright | Copyright
+  link: /privacy | Privacy Policy
+  link: /1965/Website-Information | Site Information
+  link: /howarewedoing | Webpage Feedback
+  link: 425-388-3433 | 425-388-3433
+  link: 425-388-3331 | 
+  link: http://www.civicplus.com | CivicPlus&reg;
