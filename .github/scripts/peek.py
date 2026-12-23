@@ -319,7 +319,7 @@ for url in open(sys.argv[1]).read().split():
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
                 for it in json.load(r).get("results", []):
-                    print(" ", it.get("title"), "|", it.get("type"), "|", it.get("url"), "|", it.get("owner"))
+                    print(" ", it.get("title"), "|", it.get("type"), "|", it.get("url"), "|", it.get("owner"), "|", it.get("id"))
         except Exception as e:
             print(" FAILED", repr(e)[:300])
         continue
