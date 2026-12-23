@@ -1008,6 +1008,8 @@ const SIGNUP_URL='https://assets.mailerlite.com/jsonp/2856025/forms/206307922678
    deadline, filing_link). EMPTY = not connected yet: the box then shows only on preview sites and sends nothing,
    so the live site never promises an email that would not arrive. */
 const RESULT_FORM_URL='https://assets.mailerlite.com/jsonp/2856025/forms/207602959347877212/subscribe',PREVIEW_HOST=/\.pages\.dev$|^localhost$/.test(location.hostname);
+/* The result email box shows on the live site only when this is true (off until the email footer address is changed). */
+const RESULT_LIVE=false;
 /* "100 BELMONT ROAD" reads better as "100 Belmont Road"; compass letters stay capital. */
 const nice=s=>String(s).toLowerCase().replace(/(^|[\s\-\/])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Ne|Nw|Se|Sw|N|S|E|W)\b(?=\s|$)/g,m=>m.toUpperCase()).replace(/\bMc([a-z])/g,(m,a)=>'Mc'+a.toUpperCase());
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -1829,7 +1831,7 @@ function render(you,r,m){
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref+FAC.utmQuery()}
-  $('saveBox').hidden=!(offer&&(RESULT_FORM_URL||PREVIEW_HOST));if(offer){$('saveNote').textContent='One email, sent once. Unsubscribe with one tap.';$('saveBox').dataset.due=$('buyDue').textContent.replace(/^Deadline: /,'').replace(/\.$/,'')}
+  $('saveBox').hidden=!(offer&&(PREVIEW_HOST||(RESULT_FORM_URL&&RESULT_LIVE)));if(offer){$('saveNote').textContent='One email, sent once. Unsubscribe with one tap.';$('saveBox').dataset.due=$('buyDue').textContent.replace(/^Deadline: /,'').replace(/\.$/,'')}
   setReview(m.path.split('/')[0],m.county,m.city,m.path);
   $('result').style.display='block';drawStrip(r);drawMap(you,r);stickyFor(!!offer);
 }
