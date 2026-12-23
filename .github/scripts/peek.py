@@ -84,6 +84,8 @@ def one(name, fh):
         z = zipfile.ZipFile(fh)
         for info in z.infolist()[:40]:
             print(" in zip:", info.filename, info.file_size)
+            if re.search(r"name|owner|legal|grant|sale", info.filename, re.I):  # person tables and sales: listed, never printed
+                continue
             if info.filename.lower().endswith(".zip") and info.file_size < 300e6:  # a zip inside the zip
                 one(info.filename, io.BytesIO(z.read(info)))
             elif info.filename.lower().endswith((".csv", ".txt", ".tab", ".xlsx")) and info.file_size < 600e6:
@@ -331,10 +333,11 @@ for url in open(sys.argv[1]).read().split():
         with tempfile.TemporaryFile() as tmp:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=900) as r:
                 print(" status", r.status, r.headers.get("content-type"), r.headers.get("content-length"))
+                ctype = r.headers.get("content-type") or ""
                 while chunk := r.read(1 << 20):
                     tmp.write(chunk)
             tmp.seek(0)
-            one(url if url.lower().endswith((".zip", ".xlsx", ".csv", ".pdf")) else url.split("?")[0], tmp)
+            one(url if url.lower().endswith((".zip", ".xlsx", ".csv", ".pdf")) else "x.zip" if "zip" in ctype else url.split("?")[0], tmp)
     except Exception as e:
         print(" FAILED", repr(e)[:300])
     sys.stdout.flush()
