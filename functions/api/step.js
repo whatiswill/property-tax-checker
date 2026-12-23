@@ -5,7 +5,7 @@
    (ARCHIVE binding) under activity/steps/<date>/. What is kept: the step, the landing state (?st / ?c), the ad
    campaign codes, the site the visitor came from (its name only) and the visitor's rough area as Cloudflare sees it. Never the IP
    address, never what was typed. Without the binding it does nothing. */
-const STEPS = new Set(['land', 'type', 'nomatch', 'buy', 'sample']);
+const STEPS = new Set(['land', 'type', 'nomatch', 'buy', 'sample', 'save']);
 
 export async function onRequestPost({ request, env }) {
   const done = new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
