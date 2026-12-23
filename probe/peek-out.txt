@@ -1,118 +1,354 @@
 
-===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer?f=json
- status 200 application/json; charset=utf-8 8001
-  first bytes: b'{"currentVersion":12,"serviceItemId":"8af5cef967f8474a9f262684b8908737","serviceDescription":"2025 NYS Publicly Available Tax Parcel Data","hasVersionedData":false,"supportsDisconnectedEditing":false,"hasStaticData":true,"hasSharedDomains":false,"maxRecordCount":1000,"maxIdsCount":1000000,"supportedQueryFormats":"JSON","supportsVCSProjection":false,"supportedExportFormats":"csv,shapefile,sqlite,geoPackage,filegdb,featureCollection,geojson,kml,excel","supportedConvertFileFormats":"JSON,PBF","supportedConvertContentFormats":"LayerEditCollection","supportedFullTextLocales":["neutral","ar-SA","bg-BG","bn-IN","ca-ES","cs-CZ","da-DK","de-DE","el-GR","en-GB","en-US","es-ES","fr-FR","gu-IN","he-IL","hi-IN","hr-HR","id-ID","is-IS","it-IT","ja-JP","kn-IN","ko-KR","lt-LT","lv-LV","ml-IN","mr-IN","ms-MY","nb-NO","nl-NL","pa-IN","pl-PL","pt-BR","pt-PT","ro-RO","ru-RU","sk-SK","sl-SI","sr-Cyrl-CS","sr-Latn-CS","sv-SE","ta-IN","te-IN","th-TH","tr-TR","uk-UA","ur-PK","vi-VN","zh-CN","zh-HK","zh-MO","zh-SG","zh-TW"],"supportsSharedTemplates":true,"hasSharedTemplates":true,"supportsSharedTemplatesRelationshipId":true,"capabilities":"Query,Extract","description":"\\u003cp\\u003ePublication Date: \\u003cstrong\\u003eMay&nbsp;2026\\u003c/strong\\u003e. 2025 Parcel Data. Updated annually, or as needed.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eThe data can be \\u003cstrong\\u003edownloaded \\u003c/strong\\u003ehere:&nbsp;\\u003ca target=\\"_blank\\" href=\\"https://gis.ny.gov/parcels#data-download\\" rel=\\"nofollow ugc noopener noreferrer\\"\\u003ehttps://gis.ny.gov/parcels#data-download\\u003c/a\\u003e.&nbsp;This feature service has two layers: 1) NYS Tax Parcels Public, and 2) NYS Tax Parcels Public Footprint which contains polygons representing counties for which tax parcel polygons are available in the NYS Tax Parcels Public layer. County footprint polygons display when zoomed out beyond 1:37,050-scale. Tax parcel polygons display when zoomed in below 1:37,051-scale.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eThe NYS Tax Parcels Public layer contains \\u003cstrong\\u003e2025 parcel data\\u003c/strong\\u003e only for NY State counties which gave NYS ITS Geospatial Services permission to share this data with the public. Work to obtain parcel data from additional counties, as well as permission to share the data, is ongoing.&nbsp;&nbsp;To date, 38 counties have provided Geospatial Services permission to share their parcel data with the public. Parcel data for counties which do not allow Geospatial Services to redistribute their data must be obtained directly from those counties.&nbsp;Geospatial Services\' goal is to eventually include parcel data for all counties in New York State. Parcel geometry was incorporated as received from County Real Property Departments. No attempt was made to edge-match parcels along adjacent counties.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eCounty attribute values were populated using \\u003cstrong\\u003e2025 Assessment Roll tabular data\\u003c/strong\\u003e the&nbsp;NYS ITS Geospatial Services&nbsp;obtained from the NYS Department of Tax and Finance\xe2\x80\x99s Office of Real Property Tax Services (ORPTS). Tabular assessment data was joined to the county provided parcel geometry using the SWIS &amp; SBL or SWIS &amp; PRINT KEY unique identifier for each parcel. Detailed information about assessment attributes can be found in the ORPTS Assessor\xe2\x80\x99s Manuals available here:&nbsp;\\u003ca target=\\"_blank\\" href=\\"https://www.tax.ny.gov/research/property/assess/manuals/assersmanual.htm\\" rel=\\"nofollow ugc noopener noreferrer\\"\\u003ehttps://www.tax.ny.gov/research/property/assess/manuals/assersmanual.htm\\u003c/a\\u003e.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eNew York City data comes from \\u003cstrong\\u003eNYC MapPluto\\u003c/strong\\u003e which can be found here:&nbsp;\\u003ca target=\\"_blank\\" href=\\"https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change\\" rel=\\"nofollow ugc noopener noreferrer\\"\\u003ehttps://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change\\u003c/a\\u003e.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eThanks to the following counties that specifically authorized Geospatial Services to share their GIS tax parcel data with the public: Albany, Broome, Cayuga, Chautauqua, Cortland, Erie, Genesee, Greene, Hamilton, Lewis, Livingston, Montgomery, NYC- Bronx, NYC- Kings (Brooklyn), NYC- New York (Manhattan), NYC- Queens, NYC- Richmond (Staten Island), Oneida, Onondaga, Ontario, Orange, Oswego, Otsego, Putnam, Rensselaer, Rockland, Schuyler, St Lawrence, Steuben, Suffolk, Sullivan, Tioga, Tompkins, Ulster, Warren, Wayne, Westchester, and Wyoming.&nbsp;Geometry accuracy varies by contributing county.&nbsp;\\u003c/p\\u003e\\u003cp\\u003e\\u003cstrong\\u003eThis map service is available to the public.&nbsp;&nbsp;\\u003c/strong\\u003e\\u003c/p\\u003e\\u003cp\\u003eThe State of New York, acting through the New York State Office of Information Technology Services, makes no representations or warranties, express or implied, with respect to the use of or reliance on the Data provided. The User accepts the Data provided \xe2\x80\x9cas is\xe2\x80\x9d with no guarantees that it is error free, complete, accurate, current or fit for any particular purpose and assumes all risks associated with its use. The State disclaims any responsibility or legal liability to Users for damages of any kind, relating to the providing of the Data or the use of it. Users should be aware that temporal changes may have occurred since this Data was created.\\u003c/p\\u003e","copyrightText":"Contributing counties, NYS Office of Information Technology Services Geospatial Services and NYS Department of Taxation and Finance\xe2\x80\x99s Office of Real Property Tax Services (ORPTS).  Primary Contact:  nysgis@its.ny.gov, 518-242-5029.","spatialReference":{"wkid":102100,"latestWkid":3857},"initialExtent":{"xmin":-8888716.73147979,"ymin":5359459.4008460306,"xmax":-7983188.9469202086,"ymax":5463021.6521992534,"spatialReference":{"wkid":102100,"latestWkid":3857}},"fullExtent":{"xmin":-8879068.'
-  parcel-like services: []
-  layers: [(0, 'NYS_Tax_Parcels_Public_Footprint'), (1, 'NYS_Tax_Parcels_Public')]
-
-===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/0
- name: NYS_Tax_Parcels_Public_Footprint | max rows per page: 1000
-  fields: OBJECTID | NAME | GNIS_ID | POP1990 | POP2000 | POP2010 | NYC | DOS_LL | DATEMOD | SWIS | ABBREVIATION | SP_ZONE | DOS_LL_DATE | COUNTY_FIPS | CALC_SqMi | Shape__Area | Shape__Length
- rows: 38
-  columns: OBJECTID | NAME | GNIS_ID | POP1990 | POP2000 | POP2010 | NYC | DOS_LL | DATEMOD | SWIS | ABBREVIATION | SP_ZONE | DOS_LL_DATE | COUNTY_FIPS | CALC_SqMi | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "NAME": "(hidden)", "GNIS_ID": "974099", "POP1990": 292594, "POP2000": 294565, "POP2010": 304204, "NYC": "N", "DOS_LL": null, "DATEMOD": 1479168000000, "SWIS": "010000", "ABBREVIATION": "ALBA", "SP_ZONE": "East", "DOS_LL_DATE": null, "COUNTY_FIPS": "001", "CALC_SqMi": 532.8593615360486, "Shape__Area": 2550142823.4414062, "Shape__Length": 225805.32203033383}
-  row: {"OBJECTID": 3, "NAME": "(hidden)", "GNIS_ID": "974101", "POP1990": 1203789, "POP2000": 1332650, "POP2010": 1385108, "NYC": "Y", "DOS_LL": null, "DATEMOD": null, "SWIS": "600000", "ABBREVIATION": "BRON", "SP_ZONE": "Long Island", "DOS_LL_DATE": null, "COUNTY_FIPS": "005", "CALC_SqMi": 57.47109356083647, "Shape__Area": 191848760.21875, "Shape__Length": 146414.266107276}
-
-===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1
- name: NYS_Tax_Parcels_Public | max rows per page: 1000
-  fields: OBJECTID | COUNTY_NAME | MUNI_NAME | SWIS | PARCEL_ADDR | PRINT_KEY | SBL | CITYTOWN_NAME | CITYTOWN_SWIS | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | PROP_CLASS | ROLL_SECTION | LAND_AV | TOTAL_AV | FULL_MARKET_VAL | YR_BLT | FRONT | DEPTH | SQ_FT | ACRES | SCHOOL_CODE | SCHOOL_NAME | SEWER_TYPE | SEWER_DESC | WATER_SUPPLY | WATER_DESC | UTILITIES | UTILITIES_DESC | BLDG_STYLE | BLDG_STYLE_DESC | HEAT_TYPE | HEAT_TYPE_DESC | FUEL_TYPE | FUEL_TYPE_DESC | SQFT_LIVING | NBR_KITCHENS | NBR_FULL_BATHS | NBR_BEDROOMS | USED_AS_CODE | USED_AS_DESC | AG_DIST_CODE | AG_DIST_NAME | PRIMARY_OWNER | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | ADD_OWNER | ADD_MAIL_ADDR | ADD_MAIL_PO_BOX | ADD_MAIL_CITY | ADD_MAIL_STATE | ADD_MAIL_ZIP | BOOK | PAGE | GRID_EAST | GRID_NORTH | MUNI_PARCEL_ID | SWIS_SBL_ID | SWIS_PRINT_KEY_ID | ROLL_YR | SPATIAL_YR | OWNER_TYPE | NYS_NAME | NYS_NAME_SOURCE | DUP_GEO | CALC_ACRES | GFA | Shape__Area | Shape__Length
- rows: 3827530
-  columns: OBJECTID | COUNTY_NAME | MUNI_NAME | SWIS | PARCEL_ADDR | PRINT_KEY | SBL | CITYTOWN_NAME | CITYTOWN_SWIS | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | PROP_CLASS | ROLL_SECTION | LAND_AV | TOTAL_AV | FULL_MARKET_VAL | YR_BLT | FRONT | DEPTH | SQ_FT | ACRES | SCHOOL_CODE | SCHOOL_NAME | SEWER_TYPE | SEWER_DESC | WATER_SUPPLY | WATER_DESC | UTILITIES | UTILITIES_DESC | BLDG_STYLE | BLDG_STYLE_DESC | HEAT_TYPE | HEAT_TYPE_DESC | FUEL_TYPE | FUEL_TYPE_DESC | SQFT_LIVING | NBR_KITCHENS | NBR_FULL_BATHS | NBR_BEDROOMS | USED_AS_CODE | USED_AS_DESC | AG_DIST_CODE | AG_DIST_NAME | PRIMARY_OWNER | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | ADD_OWNER | ADD_MAIL_ADDR | ADD_MAIL_PO_BOX | ADD_MAIL_CITY | ADD_MAIL_STATE | ADD_MAIL_ZIP | BOOK | PAGE | GRID_EAST | GRID_NORTH | MUNI_PARCEL_ID | SWIS_SBL_ID | SWIS_PRINT_KEY_ID | ROLL_YR | SPATIAL_YR | OWNER_TYPE | NYS_NAME | NYS_NAME_SOURCE | DUP_GEO | CALC_ACRES | GFA | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "SWIS": "010100", "PARCEL_ADDR": "190 Karner Rd", "PRINT_KEY": "41.00-2-127", "SBL": "04100000021270000000", "CITYTOWN_NAME": "(hidden)", "CITYTOWN_SWIS": "(hidden)", "LOC_ST_NBR": "190", "LOC_STREET": "Karner Rd", "LOC_UNIT": null, "LOC_ZIP": null, "PROP_CLASS": "311", "ROLL_SECTION": "8", "LAND_AV": 476000, "TOTAL_AV": 476000, "FULL_MARKET_VAL": 495833, "YR_BLT": null, "FRONT": 0, "DEPTH": 0, "SQ_FT": 400752, "ACRES": 9.2, "SCHOOL_CODE": "010100", "SCHOOL_NAME": "(hidden)", "SEWER_TYPE": "3", "SEWER_DESC": "Comm/public", "WATER_SUPPLY": "3", "WATER_DESC": "Comm/public", "UTILITIES": "4", "UTILITIES_DESC": "Gas & elec", "BLDG_STYLE": null, "BLDG_STYLE_DESC": null, "HEAT_TYPE": null, "HEAT_TYPE_DESC": null, "FUEL_TYPE": null, "FUEL_TYPE_DESC": null, "SQFT_LIVING": null, "NBR_KITCHENS": null, "NBR_FULL_BATHS": null, "NBR_BEDROOMS": null, "USED_AS_CODE": null, "USED_AS_DESC": null, "AG_DIST_CODE": null, "AG_DIST_NAME": "(hidden)", "PRIMARY_OWNER": "(hidden)", "MAIL_ADDR": "(hidden)", "PO_BOX": null, "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "ADD_OWNER": "(hidden)", "ADD_MAIL_ADDR": "(hidden)", "ADD_MAIL_PO_BOX": "(hidden)", "ADD_MAIL_CITY": "(hidden)", "ADD_MAIL_STATE": "(hidden)", "ADD_MAIL_ZIP": "(hidden)", "BOOK": 3085, "PAGE": 788, "GRID_EAST": 624850, "GRID_NORTH": 991670, "MUNI_PARCEL_ID": "01010031094", "SWIS_SBL_ID": "01010004100000021270000000", "SWIS_PRINT_KEY_ID": "01010041.00-2-127", "ROLL_YR": 2025, "SPATIAL_YR": 2025, "OWNER_TYPE": "(hidden)", "NYS_NAME": "(hidden)", "NYS_NAME_SOURCE": "(hidden)", "DUP_GEO": null, "CALC_ACRES": 9.402750491587106, "GFA": null, "Shape__Area": 70540.3828125, "Shape__Length": 1518.2785910357145}
-  row: {"OBJECTID": 2, "COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "SWIS": "010100", "PARCEL_ADDR": "Rear 41 Madison Ave Ex", "PRINT_KEY": "41.00-2-104", "SBL": "04100000021040000000", "CITYTOWN_NAME": "(hidden)", "CITYTOWN_SWIS": "(hidden)", "LOC_ST_NBR": null, "LOC_STREET": "Rear 41 Madison Ave Ex", "LOC_UNIT": null, "LOC_ZIP": null, "PROP_CLASS": "330", "ROLL_SECTION": "8", "LAND_AV": 1315000, "TOTAL_AV": 1315000, "FULL_MARKET_VAL": 1369792, "YR_BLT": null, "FRONT": 0, "DEPTH": 0, "SQ_FT": 209088, "ACRES": 4.8, "SCHOOL_CODE": "010100", "SCHOOL_NAME": "(hidden)", "SEWER_TYPE": "3", "SEWER_DESC": "Comm/public", "WATER_SUPPLY": "3", "WATER_DESC": "Comm/public", "UTILITIES": "4", "UTILITIES_DESC": "Gas & elec", "BLDG_STYLE": null, "BLDG_STYLE_DESC": null, "HEAT_TYPE": null, "HEAT_TYPE_DESC": null, "FUEL_TYPE": null, "FUEL_TYPE_DESC": null, "SQFT_LIVING": null, "NBR_KITCHENS": null, "NBR_FULL_BATHS": null, "NBR_BEDROOMS": null, "USED_AS_CODE": null, "USED_AS_DESC": null, "AG_DIST_CODE": null, "AG_DIST_NAME": "(hidden)", "PRIMARY_OWNER": "(hidden)", "MAIL_ADDR": "(hidden)", "PO_BOX": null, "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "ADD_OWNER": "(hidden)", "ADD_MAIL_ADDR": "(hidden)", "ADD_MAIL_PO_BOX": "(hidden)", "ADD_MAIL_CITY": "(hidden)", "ADD_MAIL_STATE": "(hidden)", "ADD_MAIL_ZIP": "(hidden)", "BOOK": null, "PAGE": null, "GRID_EAST": 622882, "GRID_NORTH": 991329, "MUNI_PARCEL_ID": "01010031071", "SWIS_SBL_ID": "01010004100000021040000000", "SWIS_PRINT_KEY_ID": "01010041.00-2-104", "ROLL_YR": 2025, "SPATIAL_YR": 2025, "OWNER_TYPE": "(hidden)", "NYS_NAME": "(hidden)", "NYS_NAME_SOURCE": "(hidden)", "DUP_GEO": null, "CALC_ACRES": 4.640313120311918, "GFA": null, "Shape__Area": 34810.1171875, "Shape__Length": 1001.4187366453218}
-
-===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=1%3D1&groupByFieldsForStatistics=COUNTY_NAME&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
- status 200 application/json; charset=utf-8 None
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriMeters"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"COUNTY_NAME","type":"esriFieldTypeString","alias":"COUNTY_NAME","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":43900,"COUNTY_NAME":"Wayne"}},{"attributes":{"n":258145,"COUNTY_NAME":"Westchester"}},{"attributes":{"n":67717,"COUNTY_NAME":"StLawrence"}},{"attributes":{"n":105058,"COUNTY_NAME":"Oneida"}},{"attributes":{"n":28266,"COUNTY_NAME":"Genesee"}},{"attributes":{"n":59567,"COUNTY_NAME":"Oswego"}},{"attributes":{"n":45869,"COUNTY_NAME":"Warren"}},{"attributes":{"n":324164,"COUNTY_NAME":"Queens"}},{"attributes":{"n":51318,"COUNTY_NAME":"Ontario"}},{"attributes":{"n":55384,"COUNTY_NAME":"Steuben"}},{"attributes":{"n":125536,"COUNTY_NAME":"Richmond"}},{"attributes":{"n":38418,"COUNTY_NAME":"Greene"}},{"attributes":{"n":89229,"COUNTY_NAME":"Bronx"}},{"attributes":{"n":13274,"COUNTY_NAME":"Schuyler"}},{"attributes":{"n":25260,"COUNTY_NAME":"Montgomery"}},{"attributes":{"n":42291,"COUNTY_NAME":"Putnam"}},{"attributes":{"n":22662,"COUNTY_NAME":"Cortland"}},{"attributes":{"n":35369,"COUNTY_NAME":"Tompkins"}},{"attributes":{"n":39127,"COUNTY_NAME":"Cayuga"}},{"attributes":{"n":181909,"COUNTY_NAME":"Onondaga"}},{"attributes":{"n":12947,"COUNTY_NAME":"Hamilton"}},{"attributes":{"n":586600,"COUNTY_NAME":"Suffolk"}},{"attributes":{"n":85058,"COUNTY_NAME":"Broome"}},{"attributes":{"n":64346,"COUNTY_NAME":"Rensselaer"}},{"attributes":{"n":275680,"COUNTY_NAME":"Kings"}},{"attributes":{"n":145694,"COUNTY_NAME":"Orange"}},{"attributes":{"n":92620,"COUNTY_NAME":"Rockland"}},{"attributes":{"n":112804,"COUNTY_NAME":"Albany"}},{"attributes":{"n":88396,"COUNTY_NAME":"Chautauqua"}},{"attributes":{"n":26133,"COUNTY_NAME":"Tioga"}},{"attributes":{"n":24688,"COUNTY_NAME":"Lewis"}},{"attributes":{"n":88260,"COUNTY_NAME":"Ulster"}},{"attributes":{"n":370424,"COUNTY_NAME":"Erie"}},{"attributes":{"n":23530,"COUNTY_NAME":"Wyoming"}},{"attributes":{"n":42061,"COUNTY_NAME":"NewYork"}},{"attributes":{"n":28780,"COUNTY_NAME":"Livingston"}},{"attributes":{"n":39706,"COUNTY_NAME":"Otsego"}},{"attributes":{"n":67340,"COUNTY_NAME":"Sullivan"}}]}'
-  parcel-like services: []
-  layers: []
-  feat: {"n": 43900, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 258145, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 67717, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 105058, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 28266, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 59567, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 45869, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 324164, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 51318, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 55384, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 125536, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 38418, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 89229, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 13274, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 25260, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 42291, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 22662, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 35369, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 39127, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 181909, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 12947, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 586600, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 85058, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 64346, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 275680, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 145694, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 92620, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 112804, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 88396, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 26133, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 24688, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 88260, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 370424, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 23530, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 42061, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 28780, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 39706, "COUNTY_NAME": "(hidden)"}
-  feat: {"n": 67340, "COUNTY_NAME": "(hidden)"}
-
-===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=SQFT_LIV+%3E+0&groupByFieldsForStatistics=COUNTY_NAME&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
- status 200 application/json; charset=utf-8 96
-  first bytes: b'{"error":{"code":400,"message":"","details":["\'Invalid field: SQFT_LIV\' parameter is invalid"]}}'
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Albany%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":87065}\r\n'
   parcel-like services: []
   layers: []
 
-===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0
- name: Westchester_Parcels | max rows per page: 1000
-  fields: OBJECTID | COUNTY_NAME | MUNI_NAME | SWIS | PARCEL_ADDR | PRINT_KEY | SBL | CITYTOWN_NAME | CITYTOWN_SWIS | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | PROP_CLASS | ROLL_SECTION | LAND_AV | TOTAL_AV | FULL_MARKET_VAL | YR_BLT | FRONT | DEPTH | SQ_FT | ACRES | SCHOOL_CODE | SCHOOL_NAME | SEWER_TYPE | SEWER_DESC | WATER_SUPPLY | WATER_DESC | UTILITIES | UTILITIES_DESC | BLDG_STYLE | BLDG_STYLE_DESC | HEAT_TYPE | HEAT_TYPE_DESC | FUEL_TYPE | FUEL_TYPE_DESC | SQFT_LIVING | GFA | NBR_KITCHENS | NBR_FULL_BATHS | NBR_BEDROOMS | USED_AS_CODE | USED_AS_DESC | AG_DIST_CODE | AG_DIST_NAME | PRIMARY_OWNER | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | ADD_OWNER | ADD_MAIL_ADDR | ADD_MAIL_PO_BOX | ADD_MAIL_CITY | ADD_MAIL_STATE | ADD_MAIL_ZIP | BOOK | PAGE | GRID_EAST | GRID_NORTH | MUNI_PARCEL_ID | SWIS_SBL_ID | SWIS_PRINT_KEY_ID | ROLL_YR | SPATIAL_YR | OWNER_TYPE | NYS_NAME | NYS_NAME_SOURCE | DUP_GEO | CALC_ACRES | Shape__Area | Shape__Length
- rows: 258145
-  columns: OBJECTID | COUNTY_NAME | MUNI_NAME | SWIS | PARCEL_ADDR | PRINT_KEY | SBL | CITYTOWN_NAME | CITYTOWN_SWIS | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | PROP_CLASS | ROLL_SECTION | LAND_AV | TOTAL_AV | FULL_MARKET_VAL | YR_BLT | FRONT | DEPTH | SQ_FT | ACRES | SCHOOL_CODE | SCHOOL_NAME | SEWER_TYPE | SEWER_DESC | WATER_SUPPLY | WATER_DESC | UTILITIES | UTILITIES_DESC | BLDG_STYLE | BLDG_STYLE_DESC | HEAT_TYPE | HEAT_TYPE_DESC | FUEL_TYPE | FUEL_TYPE_DESC | SQFT_LIVING | GFA | NBR_KITCHENS | NBR_FULL_BATHS | NBR_BEDROOMS | USED_AS_CODE | USED_AS_DESC | AG_DIST_CODE | AG_DIST_NAME | PRIMARY_OWNER | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | ADD_OWNER | ADD_MAIL_ADDR | ADD_MAIL_PO_BOX | ADD_MAIL_CITY | ADD_MAIL_STATE | ADD_MAIL_ZIP | BOOK | PAGE | GRID_EAST | GRID_NORTH | MUNI_PARCEL_ID | SWIS_SBL_ID | SWIS_PRINT_KEY_ID | ROLL_YR | SPATIAL_YR | OWNER_TYPE | NYS_NAME | NYS_NAME_SOURCE | DUP_GEO | CALC_ACRES | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "SWIS": "552601", "PARCEL_ADDR": "990 & 1030 SAW MILL RIVER RD", "PRINT_KEY": "6.10-1-1", "SBL": "00601000010010000000", "CITYTOWN_NAME": "(hidden)", "CITYTOWN_SWIS": "(hidden)", "LOC_ST_NBR": "990 & 1030", "LOC_STREET": "SAW MILL RIVER RD", "LOC_UNIT": null, "LOC_ZIP": null, "PROP_CLASS": "962", "ROLL_SECTION": "8", "LAND_AV": 17400, "TOTAL_AV": 17400, "FULL_MARKET_VAL": 0, "YR_BLT": null, "FRONT": 0, "DEPTH": 0, "SQ_FT": 0, "ACRES": 0.18, "SCHOOL_CODE": "552605", "SCHOOL_NAME": "(hidden)", "SEWER_TYPE": null, "SEWER_DESC": null, "WATER_SUPPLY": null, "WATER_DESC": null, "UTILITIES": null, "UTILITIES_DESC": null, "BLDG_STYLE": null, "BLDG_STYLE_DESC": null, "HEAT_TYPE": null, "HEAT_TYPE_DESC": null, "FUEL_TYPE": null, "FUEL_TYPE_DESC": null, "SQFT_LIVING": null, "GFA": null, "NBR_KITCHENS": null, "NBR_FULL_BATHS": null, "NBR_BEDROOMS": null, "USED_AS_CODE": null, "USED_AS_DESC": null, "AG_DIST_CODE": null, "AG_DIST_NAME": "(hidden)", "PRIMARY_OWNER": "(hidden)", "MAIL_ADDR": "(hidden)", "PO_BOX": null, "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "ADD_OWNER": "(hidden)", "ADD_MAIL_ADDR": "(hidden)", "ADD_MAIL_PO_BOX": "(hidden)", "ADD_MAIL_CITY": "(hidden)", "ADD_MAIL_STATE": "(hidden)", "ADD_MAIL_ZIP": "(hidden)", "BOOK": null, "PAGE": null, "GRID_EAST": 0, "GRID_NORTH": 0, "MUNI_PARCEL_ID": "55260010", "SWIS_SBL_ID": "55260100601000010010000000", "SWIS_PRINT_KEY_ID": "5526016.10-1-1", "ROLL_YR": 2025, "SPATIAL_YR": 2025, "OWNER_TYPE": "(hidden)", "NYS_NAME": "(hidden)", "NYS_NAME_SOURCE": "(hidden)", "DUP_GEO": null, "CALC_ACRES": 0.11652693112299632, "Shape__Area": 829.28515625, "Shape__Length": 269.7844804973923}
-  row: {"OBJECTID": 2, "COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "SWIS": "552601", "PARCEL_ADDR": "1019 SAW MILL RIVER RD", "PRINT_KEY": "6.10-1-8", "SBL": "00601000010080000000", "CITYTOWN_NAME": "(hidden)", "CITYTOWN_SWIS": "(hidden)", "LOC_ST_NBR": "1019", "LOC_STREET": "SAW MILL RIVER RD", "LOC_UNIT": null, "LOC_ZIP": null, "PROP_CLASS": "210", "ROLL_SECTION": "1", "LAND_AV": 239600, "TOTAL_AV": 1237000, "FULL_MARKET_VAL": 0, "YR_BLT": null, "FRONT": 0, "DEPTH": 0, "SQ_FT": 0, "ACRES": 0.22, "SCHOOL_CODE": "552605", "SCHOOL_NAME": "(hidden)", "SEWER_TYPE": null, "SEWER_DESC": null, "WATER_SUPPLY": null, "WATER_DESC": null, "UTILITIES": null, "UTILITIES_DESC": null, "BLDG_STYLE": null, "BLDG_STYLE_DESC": null, "HEAT_TYPE": null, "HEAT_TYPE_DESC": null, "FUEL_TYPE": null, "FUEL_TYPE_DESC": null, "SQFT_LIVING": null, "GFA": null, "NBR_KITCHENS": null, "NBR_FULL_BATHS": null, "NBR_BEDROOMS": null, "USED_AS_CODE": null, "USED_AS_DESC": null, "AG_DIST_CODE": null, "AG_DIST_NAME": "(hidden)", "PRIMARY_OWNER": "(hidden)", "MAIL_ADDR": "(hidden)", "PO_BOX": null, "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "ADD_OWNER": "(hidden)", "ADD_MAIL_ADDR": "(hidden)", "ADD_MAIL_PO_BOX": "(hidden)", "ADD_MAIL_CITY": "(hidden)", "ADD_MAIL_STATE": "(hidden)", "ADD_MAIL_ZIP": "(hidden)", "BOOK": 61309, "PAGE": 3339, "GRID_EAST": 0, "GRID_NORTH": 0, "MUNI_PARCEL_ID": "55260050", "SWIS_SBL_ID": "55260100601000010080000000", "SWIS_PRINT_KEY_ID": "5526016.10-1-8", "ROLL_YR": 2025, "SPATIAL_YR": 2025, "OWNER_TYPE": "(hidden)", "NYS_NAME": "(hidden)", "NYS_NAME_SOURCE": "(hidden)", "DUP_GEO": null, "CALC_ACRES": 0.21392184847759266, "Shape__Area": 1522.3828125, "Shape__Length": 161.40370438475998}
-
-===== https://scgis.shelbycountytn.gov/serverhigh/rest/services/Parcel/ASSR_INT_CUR_Parcel/MapServer?f=json
- status 200 application/json; charset=UTF-8 3378
-  first bytes: b'{"currentVersion":11.5,"cimVersion":"3.5.0","serviceDescription":"This data is owned by Shelby County Government and is for the sole use of ReGIS its participants and their authorized agents.\\nThis data may NOT be displayed publicly, sold or transferred to any other entity without the written consent of ReGIS.\\nThis data is shared via the ReGIS Cooperative GIS Data Sharing Agreement and subject to all limitations therein specified.\\nPlease Contact ReGIS Administrator at 160 N Main St STE1000 Memphis, TN 38103 for more information.","mapName":"Layers","description":"","copyrightText":"Shelby County ITS / ReGIS 160 North Main, Suite 1000, Memphis, TN 38103 email: ReGIS@shelbycountytn.gov | www.gis.shelbycountytn.gov ","supportsDynamicLayers":true,"layers":[{"id":0,"name":"Current Parcels","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":250000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true}],"tables":[],"spatialReference":{"wkid":102100,"latestWkid":3857,"xyTolerance":0.001,"zTolerance":0.001,"mTolerance":0.001,"falseX":-20037700,"falseY":-30241100,"xyUnits":1.4892314192838538E8,"falseZ":-100000,"zUnits":10000,"falseM":-100000,"mUnits":10000},"singleFusedMapCache":false,"initialExtent":{"xmin":-1.0055426600301431E7,"ymin":4182525.7626200025,"xmax":-9975280.130998572,"ymax":4222451.66920286,"spatialReference":{"wkid":102100,"latestWkid":3857,"xyTolerance":0.001,"zTolerance":0.001,"mTolerance":0.001,"falseX":-20037700,"falseY":-30241100,"xyUnits":1.4892314192838538E8,"falseZ":-100000,"zUnits":10000,"falseM":-100000,"mUnits":10000}},"fullExtent":{"xmin":-1.00527529256E7,"ymin":4162931.1295000017,"xmax":-9977954.4678,"ymax":4219653.331600003,"spatialReference":{"wkid":102100,"latestWkid":3857,"xyTolerance":0.001,"zTolerance":0.001,"mTolerance":0.001,"falseX":-20037700,"falseY":-30241100,"xyUnits":1.4892314192838538E8,"falseZ":-100000,"zUnits":10000,"falseM":-100000,"mUnits":10000}},"datesInUnknownTimezone":false,"minScale":250000,"maxScale":0,"units":"esriMeters","supportedImageFormatTypes":"PNG32,PNG24,PNG,JPG,DIB,TIFF,EMF,PS,PDF,GIF,SVG,SVGZ,BMP","documentInfo":{"Title":"","Author":"","Comments":"This data is owned by Shelby County Government and is for the sole use of ReGIS its participants and their authorized agents.\\nThis data may NOT be displayed publicly, sold or transferred to any other entity without the written consent of ReGIS.\\nThis data is shared via the ReGIS Cooperative GIS Data Sharing Agreement and subject to all limitations therein specified.\\nPlease Contact ReGIS Administrator at 160 N Main St STE1000 Memphis, TN 38103 for more information.","Subject":"Parcels for Internal Use ONLY","Category":"","Version":"10.1","AntialiasingMode":"None","TextAntialiasingMode":"Force","Keywords":"Parcels"},"supportsQueryDomains":true,"capabilities":"Map,Query,Data","supportedQueryFormats":"JSON, geoJSON, PBF","exportTilesAllowed":false,"referenceScale":0.0,"supportsDatumTransformation":true,"archivingInfo":{"supportsHistoricMoment":false},"supportsClipping":true,"supportsSpatialFilter":true,"supportsTimeRelation":true,"supportsQueryDataElements":true,"mapUnits":{"uwkid":9001},"maxSelectionCount":2000,"maxRecordCount":1000,"maxImageHeight":4096,"maxImageWidth":4096,"supportedExtensions":"","serviceItemId":"06d178bd3024444ea19b218eea4a39e0"}'
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Allegany%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
   parcel-like services: []
-  layers: [(0, 'Current Parcels')]
+  layers: []
 
-===== https://services1.arcgis.com/I6XnrlnguPDoEObn/arcgis/rest/services/Parcels_HUBnew/FeatureServer/0
- name: Parcels | max rows per page: 2000
-  fields: OBJECTID | PIN | X_Y | ACCOUNT | DISTRICT | MAP | BLOCK | LOT | C_T | MASTERCARD | DEED_AREA | SOURCE | REF_BLOCK | REF_LOT | PARENT_PIN | EFF_DATE | SUBPLAN | OLD_PIN | LANDUSECD | DEED_ACRES | HOUSE_NO | STREET_DIR | STREET_NAME | STREET_SFX | STR_POST_DIR | STR_UNIT_T | STR_UNIT_N | OWNER_NAME | OWNERADD1 | OWNERADD2 | OWNERADD3 | OWNER_CITY | OWNERSTATE | OWNER_ZIP | SALE_PRICE | LANDASSESS | BLDGASSESS | TOTLASSESS | TAX_EXEMPT | ACT_319 | SALE_DATE | DEED_DATE | ACTIVEFLAG | DEED_BK_PG | ADDRESS | HOUSE_NO_S | HOUSE_TO_N | NEIGHBORHOOD | EDIT_DATE | EDIT_BY | EDIT_TYPE | TRANS_ID | TRANS_STATUS | TRATE_ID | GlobalID | PRSVD_FARM | Shape__Area | Shape__Length
- rows: 189197
-  columns: OBJECTID | PIN | X_Y | ACCOUNT | DISTRICT | MAP | BLOCK | LOT | C_T | MASTERCARD | DEED_AREA | SOURCE | REF_BLOCK | REF_LOT | PARENT_PIN | EFF_DATE | SUBPLAN | OLD_PIN | LANDUSECD | DEED_ACRES | HOUSE_NO | STREET_DIR | STREET_NAME | STREET_SFX | STR_POST_DIR | STR_UNIT_T | STR_UNIT_N | OWNER_NAME | OWNERADD1 | OWNERADD2 | OWNERADD3 | OWNER_CITY | OWNERSTATE | OWNER_ZIP | SALE_PRICE | LANDASSESS | BLDGASSESS | TOTLASSESS | TAX_EXEMPT | ACT_319 | SALE_DATE | DEED_DATE | ACTIVEFLAG | DEED_BK_PG | ADDRESS | HOUSE_NO_S | HOUSE_TO_N | NEIGHBORHOOD | EDIT_DATE | EDIT_BY | EDIT_TYPE | TRANS_ID | TRANS_STATUS | TRATE_ID | GlobalID | PRSVD_FARM | Shape__Area | Shape__Length
-  row: {"OBJECTID": 281867517, "PIN": "090-2414238-361344-0-0000", "X_Y": "2414238-361344", "ACCOUNT": "0902384400000", "DISTRICT": "090", "MAP": "1N", "BLOCK": "2", "LOT": "2", "C_T": " ", "MASTERCARD": "N", "DEED_AREA": "5.5", "SOURCE": "AC", "REF_BLOCK": " ", "REF_LOT": " ", "PARENT_PIN": " ", "EFF_DATE": null, "SUBPLAN": "(hidden)", "OLD_PIN": "0901N    2    2", "LANDUSECD": "190", "DEED_ACRES": 5.5, "HOUSE_NO": "1164", "STREET_DIR": " ", "STREET_NAME": "(hidden)", "STREET_SFX": "RD", "STR_POST_DIR": " ", "STR_UNIT_T": " ", "STR_UNIT_N": " ", "OWNER_NAME": "(hidden)", "OWNERADD1": "(hidden)", "OWNERADD2": "(hidden)", "OWNERADD3": "(hidden)", "OWNER_CITY": "(hidden)", "OWNERSTATE": "(hidden)", "OWNER_ZIP": "(hidden)", "SALE_PRICE": 1, "LANDASSESS": 81600, "BLDGASSESS": 200, "TOTLASSESS": 81800, "TAX_EXEMPT": "N", "ACT_319": " ", "SALE_DATE": 20020128, "DEED_DATE": 20020128, "ACTIVEFLAG": " ", "DEED_BK_PG": "5043769", "ADDRESS": "1164 SPORTSMAN RD", "HOUSE_NO_S": " ", "HOUSE_TO_N": " ", "NEIGHBORHOOD": "0901", "EDIT_DATE": 1339495447000, "EDIT_BY": "BARANOWD", "EDIT_TYPE": 1, "TRANS_ID": null, "TRANS_STATUS": null, "TRATE_ID": "2414239361344_TRATE", "GlobalID": "95205eb3-f1a1-4dfa-8d84-c18306c061f9", "PRSVD_FARM": "", "Shape__Area": 240074.95056152344, "Shape__Length": 2104.0978915556666}
-  row: {"OBJECTID": 281867518, "PIN": "090-2414697-360563-0-0000", "X_Y": "2414458-360604", "ACCOUNT": "0906976300000", "DISTRICT": "090", "MAP": "1N", "BLOCK": "2", "LOT": "7", "C_T": " ", "MASTERCARD": "N", "DEED_AREA": "28.7", "SOURCE": "AC", "REF_BLOCK": " ", "REF_LOT": "1A", "PARENT_PIN": "901N-2-7", "EFF_DATE": 907804800000, "SUBPLAN": "(hidden)", "OLD_PIN": "0901N    2    7", "LANDUSECD": "910", "DEED_ACRES": 28.7, "HOUSE_NO": "1156", "STREET_DIR": " ", "STREET_NAME": "(hidden)", "STREET_SFX": "RD", "STR_POST_DIR": " ", "STR_UNIT_T": " ", "STR_UNIT_N": " ", "OWNER_NAME": "(hidden)", "OWNERADD1": "(hidden)", "OWNERADD2": "(hidden)", "OWNERADD3": "(hidden)", "OWNER_CITY": "(hidden)", "OWNERSTATE": "(hidden)", "OWNER_ZIP": "(hidden)", "SALE_PRICE": 625000, "LANDASSESS": 299500, "BLDGASSESS": 313700, "TOTLASSESS": 613200, "TAX_EXEMPT": "N", "ACT_319": "01", "SALE_DATE": 20200714, "DEED_DATE": 20200714, "ACTIVEFLAG": " ", "DEED_BK_PG": "6532628", "ADDRESS": "1156 SPORTSMAN RD", "HOUSE_NO_S": " ", "HOUSE_TO_N": " ", "NEIGHBORHOOD": "0901", "EDIT_DATE": 1493031314000, "EDIT_BY": "STRICKLD", "EDIT_TYPE": 1, "TRANS_ID": null, "TRANS_STATUS": null, "TRATE_ID": "2414457360603_TRATE", "GlobalID": "54426218-a2e8-497f-a1a5-ba09fd31ec6e", "PRSVD_FARM": "", "Shape__Area": 1213909.9059448242, "Shape__Length": 4457.222707468632}
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Broome%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":57008}\r\n'
+  parcel-like services: []
+  layers: []
 
-===== https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Parcels/FeatureServer/0
- name: Bucks County Parcels | max rows per page: 2000
-  fields: OBJECTID | PARCEL_NUM | ADDRESS | MUNICIPALITY | DEED_AREA | OWNER1 | OWNER2 | CARE_OF | LAND_VALUE | BUILDING_VALUE | TOTAL_VALUE | LAND_USE_CODE | MODIFY_DATE | Shape__Area | Shape__Length
- rows: 238306
-  columns: OBJECTID | PARCEL_NUM | ADDRESS | MUNICIPALITY | DEED_AREA | OWNER1 | OWNER2 | CARE_OF | LAND_VALUE | BUILDING_VALUE | TOTAL_VALUE | LAND_USE_CODE | MODIFY_DATE | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "PARCEL_NUM": "54-010-001-914", "ADDRESS": "914 YARDLEY COMMONS", "MUNICIPALITY": "Yardley Borough", "DEED_AREA": null, "OWNER1": "(hidden)", "OWNER2": "(hidden)", "CARE_OF": null, "LAND_VALUE": 0, "BUILDING_VALUE": 15200, "TOTAL_VALUE": 15200, "LAND_USE_CODE": "1013", "MODIFY_DATE": 1753879136000, "Shape__Area": 652.2422485351562, "Shape__Length": 120.69431264792044}
-  row: {"OBJECTID": 2, "PARCEL_NUM": "54-010-001-913", "ADDRESS": "913 YARDLEY COMMONS", "MUNICIPALITY": "Yardley Borough", "DEED_AREA": null, "OWNER1": "(hidden)", "OWNER2": "(hidden)", "CARE_OF": null, "LAND_VALUE": 0, "BUILDING_VALUE": 15520, "TOTAL_VALUE": 15520, "LAND_USE_CODE": "1013", "MODIFY_DATE": 1753879136000, "Shape__Area": 532.90625, "Shape__Length": 99.77277583149477}
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Cattaraugus%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
 
-===== https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/MapServer/0
- name: Parcels | max rows per page: 2000
-  fields: OBJECTID | PIDN | DISTRICT | BLOCK | MAP | PARCEL | PARCEL_MAJOR | PARCEL_MINOR | LEASEHD | DEED_BK | DEED_PG | SITE_ST_NO | SITE_ST_DIR | SITE_ST_NAME | SITE_ST_SUF | PROPADR | OWNER_FULL | OWN_NAME1 | OWN_NAME2 | MAIL_ADDR_FULL | MAIL_ADDR1 | MAIL_ADDR2 | MAIL_ADDR3 | PREV_OWNER | CLASS | LUC | ACRES | STYLE | NUM_STORIE | RES_LIVING_AREA | YRBLT | CLEAN_GREEN | HEATSYS | FUEL | UTILITY | APRLAND | APRBLDG | APRTOTAL | SALEDT | PRICE | PREV_PRICE | SCHOOL_DIS | COMM_STRUC | COMM_YEAR_BUILT | COMM_BUILDING_SQ_FT | GRADE | CDU | Shape | GlobalID
- rows: 176507
-  columns: OBJECTID | PIDN | DISTRICT | BLOCK | MAP | PARCEL | PARCEL_MAJOR | PARCEL_MINOR | LEASEHD | DEED_BK | DEED_PG | SITE_ST_NO | SITE_ST_DIR | SITE_ST_NAME | SITE_ST_SUF | PROPADR | OWNER_FULL | OWN_NAME1 | OWN_NAME2 | MAIL_ADDR_FULL | MAIL_ADDR1 | MAIL_ADDR2 | MAIL_ADDR3 | PREV_OWNER | CLASS | LUC | ACRES | STYLE | NUM_STORIE | RES_LIVING_AREA | YRBLT | CLEAN_GREEN | HEATSYS | FUEL | UTILITY | APRLAND | APRBLDG | APRTOTAL | SALEDT | PRICE | PREV_PRICE | SCHOOL_DIS | COMM_STRUC | COMM_YEAR_BUILT | COMM_BUILDING_SQ_FT | GRADE | CDU | Shape | GlobalID
-  row: {"OBJECTID": 1, "PIDN": "0100101000100", "DISTRICT": "01", "BLOCK": "001", "MAP": "01", "PARCEL": "000100", "PARCEL_MAJOR": "0001", "PARCEL_MINOR": "00", "LEASEHD": "00000", "DEED_BK": "2890", "DEED_PG": "6945", "SITE_ST_NO": 1, "SITE_ST_DIR": "S", "SITE_ST_NAME": "(hidden)", "SITE_ST_SUF": "ST", "PROPADR": "1 S GEORGE ST", "OWNER_FULL": "(hidden)", "OWN_NAME1": "(hidden)", "OWN_NAME2": "(hidden)", "MAIL_ADDR_FULL": "(hidden)", "MAIL_ADDR1": "(hidden)", "MAIL_ADDR2": "(hidden)", "MAIL_ADDR3": "(hidden)", "PREV_OWNER": "(hidden)", "CLASS": "C", "LUC": "371", "ACRES": 0.048, "STYLE": null, "NUM_STORIE": null, "RES_LIVING_AREA": null, "YRBLT": null, "CLEAN_GREEN": null, "HEATSYS": null, "FUEL": null, "UTILITY": "All Public", "APRLAND": 32600.0, "APRBLDG": 474520.0, "APRTOTAL": 507120.0, "SALEDT": "10-JUN-2026", "PRICE": 1.0, "PREV_PRICE": 1300000.0, "SCHOOL_DIS": "028", "COMM_STRUC": "371", "COMM_YEAR_BUILT": 1900, "COMM_BUILDING_SQ_FT": 4290, "GRADE": null, "CDU": null, "Shape": null, "GlobalID": "{BFB45A8D-84B6-4C0E-966F-F860DE8239BD}"}
-  row: {"OBJECTID": 2, "PIDN": "0100101000200", "DISTRICT": "01", "BLOCK": "001", "MAP": "01", "PARCEL": "000200", "PARCEL_MAJOR": "0002", "PARCEL_MINOR": "00", "LEASEHD": "00000", "DEED_BK": "1830", "DEED_PG": "3825", "SITE_ST_NO": 7, "SITE_ST_DIR": "S", "SITE_ST_NAME": "(hidden)", "SITE_ST_SUF": "ST", "PROPADR": "7 S GEORGE ST", "OWNER_FULL": "(hidden)", "OWN_NAME1": "(hidden)", "OWN_NAME2": "(hidden)", "MAIL_ADDR_FULL": "(hidden)", "MAIL_ADDR1": "(hidden)", "MAIL_ADDR2": "(hidden)", "MAIL_ADDR3": "(hidden)", "PREV_OWNER": "(hidden)", "CLASS": "C", "LUC": "372", "ACRES": 0.055, "STYLE": null, "NUM_STORIE": null, "RES_LIVING_AREA": null, "YRBLT": null, "CLEAN_GREEN": null, "HEATSYS": null, "FUEL": null, "UTILITY": "All Public", "APRLAND": 27990.0, "APRBLDG": 130030.0, "APRTOTAL": 158020.0, "SALEDT": "02-AUG-2006", "PRICE": 265000.0, "PREV_PRICE": 1.0, "SCHOOL_DIS": "028", "COMM_STRUC": "371", "COMM_YEAR_BUILT": 1900, "COMM_BUILDING_SQ_FT": 5508, "GRADE": null, "CDU": null, "Shape": null, "GlobalID": "{33B23CC4-CAD3-4BED-B789-BDFF430D6CED}"}
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Cayuga%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":23977}\r\n'
+  parcel-like services: []
+  layers: []
 
-===== https://gis.dauphincounty.org/arcgis/rest/services/Parcels/MapServer/1
- name: Parcels | max rows per page: 1000
-  fields: OBJECTID | Shape | PID | MUNICIPALITY | Shape_Length | Shape_Area | property_id | land | building | house_number | prefix_directional | street_name | street_suffix | acres | WEBLINK
- rows: 117832
-  columns: OBJECTID | Shape | PID | MUNICIPALITY | Shape_Length | Shape_Area | property_id | land | building | house_number | prefix_directional | street_name | street_suffix | acres | WEBLINK
-  row: {"OBJECTID": 1, "Shape": null, "PID": "32-010-019", "MUNICIPALITY": "JACKSON", "Shape_Length": 1220.1914911809422, "Shape_Area": 85870.45686536389, "property_id": "32-010-019", "land": 41300, "building": 52300, "house_number": "381", "prefix_directional": "", "street_name": "(hidden)", "street_suffix": "RD", "acres": 12.97, "WEBLINK": "https://dauphinpa.devnetwedge.com/parcel/view/320100190000000"}
-  row: {"OBJECTID": 2, "Shape": null, "PID": "32-006-171", "MUNICIPALITY": "JACKSON", "Shape_Length": 2335.2229851092407, "Shape_Area": 239199.73994970808, "property_id": "32-006-171", "land": 81000, "building": 266000, "house_number": "2278", "prefix_directional": "", "street_name": "(hidden)", "street_suffix": "RD", "acres": 34.46, "WEBLINK": "https://dauphinpa.devnetwedge.com/parcel/view/320061710000000"}
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Chautauqua%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":45516}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Chemung%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Chenango%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Clinton%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Columbia%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Cortland%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":13261}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Delaware%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Dutchess%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Erie%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 104
+  first bytes: b'{"error":{"code":400,"message":"","details":["Unable to perform query. Please check your parameters."]}}'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Essex%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Franklin%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Fulton%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Genesee%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":17973}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Greene%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":21801}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Hamilton%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 16
+  first bytes: b'{"count":4081}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Herkimer%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Jefferson%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Lewis%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 16
+  first bytes: b'{"count":8999}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Livingston%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":18394}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Madison%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Monroe%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Montgomery%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":14677}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Nassau%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Niagara%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Oneida%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":65977}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Onondaga%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 104
+  first bytes: b'{"error":{"code":400,"message":"","details":["Unable to perform query. Please check your parameters."]}}'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Ontario%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":36581}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Orange%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 18
+  first bytes: b'{"count":110548}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Orleans%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Oswego%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":35542}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Otsego%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":18081}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Putnam%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":32845}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Rensselaer%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":46606}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Rockland%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":78988}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27St.+Lawrence%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Saratoga%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Schenectady%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Schoharie%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Schuyler%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 16
+  first bytes: b'{"count":6666}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Seneca%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Steuben%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":30989}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Suffolk%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 104
+  first bytes: b'{"error":{"code":400,"message":"","details":["Unable to perform query. Please check your parameters."]}}'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Sullivan%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":33374}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Tioga%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":15021}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Tompkins%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":22179}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Ulster%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":59044}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Warren%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":26503}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Washington%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Wayne%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":30071}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Westchester%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 104
+  first bytes: b'{"error":{"code":400,"message":"","details":["Unable to perform query. Please check your parameters."]}}'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Wyoming%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 17
+  first bytes: b'{"count":12763}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=COUNTY_NAME%3D%27Yates%27+AND+SQFT_LIVING+%3E+0+AND+PROP_CLASS+IN+%28%27210%27%2C%27215%27%2C%27220%27%2C%27230%27%2C%27240%27%2C%27241%27%2C%27250%27%2C%27270%27%2C%27281%27%2C%27411%27%29&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 13
+  first bytes: b'{"count":0}\r\n'
+  parcel-like services: []
+  layers: []
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=PROP_CLASS%3D%27210%27+AND+SQFT_LIVING+%3E+0&outFields=COUNTY_NAME%2CMUNI_NAME%2CCITYTOWN_NAME%2CLOC_ST_NBR%2CLOC_STREET%2CLOC_ZIP%2CPROP_CLASS%2CLAND_AV%2CTOTAL_AV%2CFULL_MARKET_VAL%2CYR_BLT%2CSQFT_LIVING%2CACRES%2CROLL_YR%2CSPATIAL_YR%2CBLDG_STYLE_DESC%2CDUP_GEO%2CSWIS_PRINT_KEY_ID&resultRecordCount=6&returnGeometry=false&f=json
+ status 200 application/json; charset=utf-8 5108
+  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"COUNTY_NAME","type":"esriFieldTypeString","alias":"COUNTY_NAME","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null},{"name":"MUNI_NAME","type":"esriFieldTypeString","alias":"MUNI_NAME","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null},{"name":"CITYTOWN_NAME","type":"esriFieldTypeString","alias":"CITYTOWN_NAME","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null},{"name":"LOC_ST_NBR","type":"esriFieldTypeString","alias":"LOC_ST_NBR","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"LOC_STREET","type":"esriFieldTypeString","alias":"LOC_STREET","sqlType":"sqlTypeOther","length":255,"domain":null,"defaultValue":null},{"name":"LOC_ZIP","type":"esriFieldTypeString","alias":"LOC_ZIP","sqlType":"sqlTypeOther","length":25,"domain":null,"defaultValue":null},{"name":"PROP_CLASS","type":"esriFieldTypeString","alias":"PROP_CLASS","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null},{"name":"LAND_AV","type":"esriFieldTypeDouble","alias":"LAND_AV","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"TOTAL_AV","type":"esriFieldTypeDouble","alias":"TOTAL_AV","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"FULL_MARKET_VAL","type":"esriFieldTypeDouble","alias":"FULL_MARKET_VAL","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"YR_BLT","type":"esriFieldTypeInteger","alias":"YR_BLT","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SQFT_LIVING","type":"esriFieldTypeDouble","alias":"SQFT_LIVING","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ACRES","type":"esriFieldTypeDouble","alias":"ACRES","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"ROLL_YR","type":"esriFieldTypeInteger","alias":"ROLL_YR","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"SPATIAL_YR","type":"esriFieldTypeInteger","alias":"SPATIAL_YR","sqlType":"sqlTypeOther","domain":null,"defaultValue":null},{"name":"BLDG_STYLE_DESC","type":"esriFieldTypeString","alias":"BLDG_STYLE_DESC","sqlType":"sqlTypeOther","length":255,"domain":null,"defaultValue":null},{"name":"DUP_GEO","type":"esriFieldTypeString","alias":"DUP_GEO","sqlType":"sqlTypeOther","length":5,"domain":null,"defaultValue":null},{"name":"SWIS_PRINT_KEY_ID","type":"esriFieldTypeString","alias":"SWIS_PRINT_KEY_ID","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null}],"exceededTransferLimit":true,"features":[{"attributes":{"COUNTY_NAME":"Albany","MUNI_NAME":"Albany","CITYTOWN_NAME":"Albany","LOC_ST_NBR":"68","LOC_STREET":"Point Of Woods Dr","LOC_ZIP":null,"PROP_CLASS":"210","LAND_AV":46000,"TOTAL_AV":230000,"FULL_MARKET_VAL":239583,"YR_BLT":1974,"SQFT_LIVING":1431,"ACRES":0,"ROLL_YR":2025,"SPATIAL_YR":2025,"BLDG_STYLE_DESC":"Townhouse","DUP_GEO":null,"SWIS_PRINT_KEY_ID":"01010040.12-2-6.-68"}},{"attributes":{"COUNTY_NAME":"Albany","MUNI_NAME":"Albany","CITYTOWN_NAME":"Albany","LOC_ST_NBR":"66","LOC_STREET":"Point Of Woods Dr","LOC_ZIP":null,"PROP_CLASS":"210","LAND_AV":35600,"TOTAL_AV":178000,"FULL_MARKET_VAL":185417,"YR_BLT":1974,"SQFT_LIVING":1064,"ACRES":0,"ROLL_YR":2025,"SPATIAL_YR":2025,"BLDG_STYLE_DESC":"Townhouse","DUP_GEO":null,"SWIS_PRINT_KEY_ID":"01010040.12-2-6.-66"}},{"attributes":{"COUNTY_NAME":"Albany","MUNI_NAME":"Albany","CITYTOWN_NAME":"Albany","LOC_ST_NBR":"67","LOC_STREET":"Point Of Woods Dr","LOC_ZIP":"12203","PROP_CLASS":"210","LAND_AV":41000,"TOTAL_AV":205000,"FULL_MARKET_VAL":213542,"YR_BLT":1974,"SQFT_LIVING":1224,"ACRES":0,"ROLL_YR":2025,"SPATIAL_YR":2025,"BLDG_STYLE_DESC":"Townhouse","DUP_GEO":null,"SWIS_PRINT_KEY_ID":"01010040.12-2-6.-67"}},{"attributes":{"COUNTY_NAME":"Albany","MUNI_NAME":"Albany","CITYTOWN_NAME":"Albany","LOC_ST_NBR":"129","LOC_STREET":"Point of Woods Dr","LOC_ZIP":null,"PROP_CLASS":"210","LAND_AV":40200,"TOTAL_AV":201000,"FULL_MARKET_VAL":209375,"YR_BLT":1976,"SQFT_LIVING":1200,"ACRES":0,"ROLL_YR":2025,"SPATIAL_YR":2025,"BLDG_STYLE_DESC":"Townhouse","DUP_GEO":null,"SWIS_PRINT_KEY_ID":"01010040.12-2-6.-129"}},{"attributes":{"COUNTY_NAME":"Albany","MUNI_NAME":"Albany","CITYTOWN_NAME":"Albany","LOC_ST_NBR":"130","LOC_STREET":"Point Of Woods Dr","LOC_ZIP":"12203","PROP_CLASS":"210","LAND_AV":35600,"TOTAL_AV":178000,"FULL_MARKET_VAL":185417,"YR_BLT":1976,"SQFT_LIVING":1064,"ACRES":0,"ROLL_YR":2025,"SPATIAL_YR":2025,"BLDG_STYLE_DESC":"Townhouse","DUP_GEO":null,"SWIS_PRINT_KEY_ID":"01010040.12-2-6.-130"}},{"attributes":{"COUNTY_NAME":"Albany","MUNI_NAME":"Albany","CITYTOWN_NAME":"Albany","LOC_ST_NBR":"131","LOC_STREET":"Point Of Woods Dr","LOC_ZIP":null,"PROP_CLASS":"210","LAND_AV":41000,"TOTAL_AV":205000,"FULL_MARKET_VAL":213542,"YR_BLT":1976,"SQFT_LIVING":1224,"ACRES":0,"ROLL_YR":2025,"SPATIAL_YR":2025,"BLDG_STYLE_DESC":"Townhouse","DUP_GEO":null,"SWIS_PRINT_KEY_ID":"01010040.12-2-6.-131"}}]}'
+  parcel-like services: []
+  layers: []
+  feat: {"COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "CITYTOWN_NAME": "(hidden)", "LOC_ST_NBR": "68", "LOC_STREET": "Point Of Woods Dr", "LOC_ZIP": null, "PROP_CLASS": "210", "LAND_AV": 46000, "TOTAL_AV": 230000, "FULL_MARKET_VAL": 239583, "YR_BLT": 1974, "SQFT_LIVING": 1431, "ACRES": 0, "ROLL_YR": 2025, "SPATIAL_YR": 2025, "BLDG_STYLE_DESC": "Townhouse", "DUP_GEO": null, "SWIS_PRINT_KEY_ID": "01010040.12-2-6.-68"}
+  feat: {"COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "CITYTOWN_NAME": "(hidden)", "LOC_ST_NBR": "66", "LOC_STREET": "Point Of Woods Dr", "LOC_ZIP": null, "PROP_CLASS": "210", "LAND_AV": 35600, "TOTAL_AV": 178000, "FULL_MARKET_VAL": 185417, "YR_BLT": 1974, "SQFT_LIVING": 1064, "ACRES": 0, "ROLL_YR": 2025, "SPATIAL_YR": 2025, "BLDG_STYLE_DESC": "Townhouse", "DUP_GEO": null, "SWIS_PRINT_KEY_ID": "01010040.12-2-6.-66"}
+  feat: {"COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "CITYTOWN_NAME": "(hidden)", "LOC_ST_NBR": "67", "LOC_STREET": "Point Of Woods Dr", "LOC_ZIP": "12203", "PROP_CLASS": "210", "LAND_AV": 41000, "TOTAL_AV": 205000, "FULL_MARKET_VAL": 213542, "YR_BLT": 1974, "SQFT_LIVING": 1224, "ACRES": 0, "ROLL_YR": 2025, "SPATIAL_YR": 2025, "BLDG_STYLE_DESC": "Townhouse", "DUP_GEO": null, "SWIS_PRINT_KEY_ID": "01010040.12-2-6.-67"}
+  feat: {"COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "CITYTOWN_NAME": "(hidden)", "LOC_ST_NBR": "129", "LOC_STREET": "Point of Woods Dr", "LOC_ZIP": null, "PROP_CLASS": "210", "LAND_AV": 40200, "TOTAL_AV": 201000, "FULL_MARKET_VAL": 209375, "YR_BLT": 1976, "SQFT_LIVING": 1200, "ACRES": 0, "ROLL_YR": 2025, "SPATIAL_YR": 2025, "BLDG_STYLE_DESC": "Townhouse", "DUP_GEO": null, "SWIS_PRINT_KEY_ID": "01010040.12-2-6.-129"}
+  feat: {"COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "CITYTOWN_NAME": "(hidden)", "LOC_ST_NBR": "130", "LOC_STREET": "Point Of Woods Dr", "LOC_ZIP": "12203", "PROP_CLASS": "210", "LAND_AV": 35600, "TOTAL_AV": 178000, "FULL_MARKET_VAL": 185417, "YR_BLT": 1976, "SQFT_LIVING": 1064, "ACRES": 0, "ROLL_YR": 2025, "SPATIAL_YR": 2025, "BLDG_STYLE_DESC": "Townhouse", "DUP_GEO": null, "SWIS_PRINT_KEY_ID": "01010040.12-2-6.-130"}
+  feat: {"COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "CITYTOWN_NAME": "(hidden)", "LOC_ST_NBR": "131", "LOC_STREET": "Point Of Woods Dr", "LOC_ZIP": null, "PROP_CLASS": "210", "LAND_AV": 41000, "TOTAL_AV": 205000, "FULL_MARKET_VAL": 213542, "YR_BLT": 1976, "SQFT_LIVING": 1224, "ACRES": 0, "ROLL_YR": 2025, "SPATIAL_YR": 2025, "BLDG_STYLE_DESC": "Townhouse", "DUP_GEO": null, "SWIS_PRINT_KEY_ID": "01010040.12-2-6.-131"}
