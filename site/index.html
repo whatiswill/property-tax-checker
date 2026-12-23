@@ -1008,8 +1008,8 @@ const SIGNUP_URL='https://assets.mailerlite.com/jsonp/2856025/forms/206307922678
    deadline, filing_link). EMPTY = not connected yet: the box then shows only on preview sites and sends nothing,
    so the live site never promises an email that would not arrive. */
 const RESULT_FORM_URL='https://assets.mailerlite.com/jsonp/2856025/forms/207602959347877212/subscribe',PREVIEW_HOST=/\.pages\.dev$|^localhost$/.test(location.hostname);
-/* The result email box shows on the live site only when this is true (off until the email footer address is changed). */
-const RESULT_LIVE=false;
+/* The result email box shows on the live site only when this is true. */
+const RESULT_LIVE=true;
 /* "100 BELMONT ROAD" reads better as "100 Belmont Road"; compass letters stay capital. */
 const nice=s=>String(s).toLowerCase().replace(/(^|[\s\-\/])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Ne|Nw|Se|Sw|N|S|E|W)\b(?=\s|$)/g,m=>m.toUpperCase()).replace(/\bMc([a-z])/g,(m,a)=>'Mc'+a.toUpperCase());
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
