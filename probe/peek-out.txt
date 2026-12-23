@@ -1,123 +1,62 @@
 
-===== https://gis.cravencountync.gov/Downloads/fileDescriptions/parcels_with_bldgs_info_dbf_file_description.txt
- status 200 text/plain None
-  | Press back button on browser to return to previous page.
-  | 
-  | parcels_with_bldgs_info.dbf file columns
-  | 
-  | ITEM NAME	Description
-  | 
-  | PID		County Parcel Id
-  | PANAME	        Owner name(s)
-  | TMADDR	        1st line of bill mailing address
-  | CITYNM	        City of bill mailing address
-  | TAXSTE	        State of bill mailing address
-  | ZIP		Zip code of bill mailing address
-  | PASTNU          Property address number
-  | PASTDR          Property address directional
-  | PASTNA          Property address street/road name
-  | PASTAB          Property address street/road abbreviation
-  | PALOTD          Lot description
-  | LEGDES          Legal description
-  | PABOOK          Deed book
-  | PAPAGE          Deed page
-  | MAPCABINET      Recorded survey map/plat cabinet
-  | PAESTN          Estate file (will) year-folder
-  | PAEXMP          Tax exempt (blank = No, X = yes)
-  | PACREA          Assessed acreage
-  | PRECDY          Recorded date day for deed
-  | PRECMN          Recorded date month for deed
-  | PRECYR          Recorded date year for deed
-  | TOTVAL          Total assessed value of property
-  | TOTLND          Total assessed land value
-  | TOTBLD          Total assessed value of all improvements
-  | PACITY          City code
-  | PAFIRE          Fire district code
-  | PASPEC          Special service district code
-  | PADRAN          Drainage district code
-  | PLUSC           Landuse code
-  | LUDESC          Landuse description
-  | PROP_ADD        Property Address
-  | SUBGROUP        Subdivison group
-  | SALE_DATE       Sale date (m/d/y format)
-  | SALE_PRICE      Sale price
-  | SELLER1         Sellers name 1st line
-  | SELLER2         Sellers name 2nd line
-  | BUYER1          Buyers name 1st line
-  | BUYER2          Buyers name 2nd line
-  | STSTYP          Type of transfer
-  | BSEQ		CAMA System sequence number of structure
-  | BCARD		CAMA System card structure will be printed on
-  | BTYPE		Structure Type (U residential, M commercial, I other structure improvement)
-  | BTYPEDESC       Building Type Description Unit/Marshall and Swift/Other Improvement
-  | BDSTYP		Detailed Structure Type Code
-  | STRUCTTYPE      Detailed Structure Type Description
-  | BBSAR		Base area of 1st level/floor
-  | BYRBL           Year Built
-  | BNURM           Number of Rooms
-  | BNUBR           Number of Bedrooms
-  | BBATH           Number of Bathrooms(full.half)
-  | BSTOR           Number of Stories
-  | BDQLCD		Building Quality Code
-  | QUALITY_DE      Building Quality Description
-  | BDHTCD		Heating Code
-  | HEAT_DESC       Heating Description
-  | BDELCD		Electric Code
-  | ELEC_DESC       Electric Description
-  | BDPLCD		Plumbing Code
-  | PLUMB_DESC      Plumbing Description
-  | BDFOCD		Foundation Code
-  | FOUND_DESC      Foundation Description
-  | BDWACD		Exterior Walls Code
-  | EXTWA_DESC      Exterior Walls Description
-  | BDRFCD		Roof Type Code
-  | ROOF_DESC       Roof Type Description
-  | BDRMCD		Roof Material Code
-  | RFMAT_DESC      Roof Material Description
-  | BDFLCD		Floor Code
-  | FLOOR_DESC      Floor Description
-  | BDFCCD		Floor Covering Code
-  | FLCOV_DESC      Floor Covering Description
-  | BDIFCD		Interior Finish Code
-  | INTFINISH_      Interior Finish Description
-  | BDICCD		Interior Ceiling Code
-  | INTCEIL_DE      Interior Ceiling Description
-  | BDIWCD		Interior Walls Code
-  | INTWALL_DE      Interior Walls Description
-  | BDGARA          Attached Garage (Y or N)
-  | BDBASE		Has Basement (Y or N and blank for No)
-  | BAPVA           Building Appraised Value for this structure
-  | Shape_Leng	* Ignore internal system length information
-  | Shape_Area	* Ignore internal system area information
-  | 
-  | Press back button on browser to return to previous page.
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer?f=json
+ status 200 application/json; charset=UTF-8 None
+  first bytes: b'{"documentInfo":{"Category":"","Keywords":"Winona County,Public Access,GIS","Version":"3.8.0","Comments":"","AntialiasingMode":"Fast","Title":"Map","Author":"","TextAntialiasingMode":"Force","Subject":""},"maxImageWidth":4096,"maxRecordCount":2000,"description":"","datesInUnknownTimezone":false,"supportsQueryDomains":true,"units":"esriFeet","maxSelectionCount":2000,"supportedImageFormatTypes":"PNG32,PNG24,PNG,JPG,DIB,TIFF,EMF,PS,PDF,GIF,SVG,SVGZ,BMP","supportsClipping":true,"exportTilesAllowed":false,"maxImageHeight":4096,"tables":[],"hasVersionedData":false,"supportsDatumTransformation":true,"cimVersion":"3.7.0","supportsQueryDataElements":true,"layers":[{"subLayerIds":null,"maxScale":0,"name":"CountyAddresses","defaultVisibility":true,"id":0,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPoint"},{"subLayerIds":null,"maxScale":0,"name":"Winona_City_Zoning","defaultVisibility":false,"id":1,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"ParkingLots","defaultVisibility":false,"id":2,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Tree_Inventory","defaultVisibility":false,"id":3,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPoint"},{"subLayerIds":null,"maxScale":0,"name":"Bedrock_Geology_Polygons","defaultVisibility":false,"id":4,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Bldg_Setback","defaultVisibility":false,"id":5,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Shoreland","defaultVisibility":false,"id":6,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Archaeological_Site_Probability_High","defaultVisibility":false,"id":7,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Wetlands","defaultVisibility":false,"id":8,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"MRB","defaultVisibility":false,"id":9,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Zoning_County_Municipalities","defaultVisibility":false,"id":10,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Wilson_Zoning","defaultVisibility":false,"id":11,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"RuralHeritage_Zoning","defaultVisibility":false,"id":12,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Winona_Bluffs_100ft_Setback","defaultVisibility":false,"id":13,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Floodplain","defaultVisibility":false,"id":14,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Roads","defaultVisibility":false,"id":15,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolyline"},{"subLayerIds":null,"maxScale":0,"name":"Railroads","defaultVisibility":false,"id":16,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolyline"},{"subLayerIds":null,"maxScale":0,"name":"Sections","defaultVisibility":false,"id":17,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Block","defaultVisibility":false,"id":18,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Lots","defaultVisibility":false,"id":19,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Quarter_Quarter","defaultVisibility":false,"id":20,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Municipalities","defaultVisibility":false,"id":21,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Winona_Boundary","defaultVisibility":false,"id":22,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"School_Districts","defaultVisibility":false,"id":23,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"subLayerIds":null,"maxScale":0,"name":"Parcels","defaultVisibility":true,"id":24,"minScale":0,"supportsDynamicLegends":true,"type":"Feature Layer","parentLayerId":-1,"geometryType":"esriGeometryPolygon"},{"su'
+  parcel-like services: []
+  layers: [(0, 'CountyAddresses'), (1, 'Winona_City_Zoning'), (2, 'ParkingLots'), (3, 'Tree_Inventory'), (4, 'Bedrock_Geology_Polygons'), (5, 'Bldg_Setback'), (6, 'Shoreland'), (7, 'Archaeological_Site_Probability_High'), (8, 'Wetlands'), (9, 'MRB'), (10, 'Zoning_County_Municipalities'), (11, 'Wilson_Zoning'), (12, 'RuralHeritage_Zoning'), (13, 'Winona_Bluffs_100ft_Setback'), (14, 'Floodplain'), (15, 'Roads'), (16, 'Railroads'), (17, 'Sections'), (18, 'Block'), (19, 'Lots'), (20, 'Quarter_Quarter'), (21, 'Municipalities'), (22, 'Winona_Boundary'), (23, 'School_Districts'), (24, 'Parcels'), (25, 'City_Town_Halls'), (26, 'Streams')]
 
-===== https://gis.cravencountync.gov/Downloads/CSV_files/Sales_For_Current_Calendar_Year_csv_file_description.txt
- status 200 text/plain None
-  | Press back button on browser to return to previous page.
-  | 
-  | Sales_For_Current_Calendar_Year.csv file columns as of 4/25/2023
-  | 
-  | Note all sales for the entire County from January 1st of the current calendar to the present date
-  | are included in this file.
-  | 
-  | ITEM NAME	Description
-  | 
-  | OID         System id all -1
-  | Row_Number	Unique number for each sale
-  | Parcel_Id	County Parcel Id
-  | Address		Property address
-  | SellerName	Seller's name
-  | SellerNam2	Additional Seller names
-  | BuyerName	Buyer's name
-  | BuyerNam2	Additional Buyer names
-  | Deed_Book	Deed book for sale
-  | Deed_Page	Deed page for sale
-  | Sale_Date	Date in YYYYMMDD format
-  | MMDDYYYY	Sale date in Month/Day/Year format
-  | Sale_Price	Sale Price as determined by deed stamps. Zero indicates no stamps were on the deed.
-  | Sale_Type	Type of Sale. Straight Transfer, Multi-Parcel-Sale, Property Split
-  | LandAtSale	Appraised value of land at the time of the sale
-  | PropAtSale	Total appraised value of parcel including land, structures and other improvements
-  | 
-  | Press back button on browser to return to previous page.
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/0
+ name: CountyAddresses | max rows per page: 2000
+  fields: OBJECTID | PREADDRNUM | ADDRNUM | ADDRNUMSUF | ST_PRE_DIR | ST_PRE_TYP | ST_PRE_SEP | ST_NAME | ST_POS_TYP | ST_POS_DIR | ST_POS_MOD | FULL_ST_ADD | POSTCOMM | COUNTY | STATE | COUNTRY | ZIP | ZIP4 | BUILDING | FLOOR | UNIT | ROOM | SEAT | LANDMARK | LOC_DESC | LST_PREDIR | LST_NAME | LST_POSTYP | LST_POSDIR | LONGITUDE | LATITUDE | USNG_CODE | ELEVATION | PLACEMENT | ESN | MSAG | PSAP | RCL_GEO | SOURCE | EDITED_DT | EFF_DATE | EXP_DATE | ADDDATAURI | ADD_ID_LOC | SUB_TYPE1 | SUB_ID1 | SUB_TYPE2 | SUB_ID2 | PIN | MUNI_CODE | CO_CODE | RESIDENCE | MAILABLE | STATUS | AAUTHORITY | EDIT_ORD | COMMENTS | MUNI_NAME | PLACE_TYPE_JOIN | ST_ADD_COMBINED | GlobalID | ALT_ST_NAME | ALT_FULL_ST_ADD | ALT_ST_ | PSAPADDRESS | Shape | ST_ADD_COMBINE_REORDER | PIN_LOCATOR | PIN_ADJUST
+ rows: 20031
+  columns: OBJECTID | PREADDRNUM | ADDRNUM | ADDRNUMSUF | ST_PRE_DIR | ST_PRE_TYP | ST_PRE_SEP | ST_NAME | ST_POS_TYP | ST_POS_DIR | ST_POS_MOD | FULL_ST_ADD | POSTCOMM | COUNTY | STATE | COUNTRY | ZIP | ZIP4 | BUILDING | FLOOR | UNIT | ROOM | SEAT | LANDMARK | LOC_DESC | LST_PREDIR | LST_NAME | LST_POSTYP | LST_POSDIR | LONGITUDE | LATITUDE | USNG_CODE | ELEVATION | PLACEMENT | ESN | MSAG | PSAP | RCL_GEO | SOURCE | EDITED_DT | EFF_DATE | EXP_DATE | ADDDATAURI | ADD_ID_LOC | SUB_TYPE1 | SUB_ID1 | SUB_TYPE2 | SUB_ID2 | PIN | MUNI_CODE | CO_CODE | RESIDENCE | MAILABLE | STATUS | AAUTHORITY | EDIT_ORD | COMMENTS | MUNI_NAME | PLACE_TYPE_JOIN | ST_ADD_COMBINED | GlobalID | ALT_ST_NAME | ALT_FULL_ST_ADD | ALT_ST_ | PSAPADDRESS | Shape | ST_ADD_COMBINE_REORDER | PIN_LOCATOR | PIN_ADJUST
+  row: {"OBJECTID": 1, "PREADDRNUM": null, "ADDRNUM": "139", "ADDRNUMSUF": null, "ST_PRE_DIR": null, "ST_PRE_TYP": null, "ST_PRE_SEP": null, "ST_NAME": "(hidden)", "ST_POS_TYP": "DR", "ST_POS_DIR": null, "ST_POS_MOD": null, "FULL_ST_ADD": "CINDY DR", "POSTCOMM": "MINNESOTA CITY", "COUNTY": "WINONA", "STATE": "MN", "COUNTRY": "US", "ZIP": "55959", "ZIP4": null, "BUILDING": null, "FLOOR": null, "UNIT": null, "ROOM": null, "SEAT": null, "LANDMARK": null, "LOC_DESC": null, "LST_PREDIR": null, "LST_NAME": "(hidden)", "LST_POSTYP": null, "LST_POSDIR": null, "LONGITUDE": -91.73628773, "LATITUDE": 44.08337626, "USNG_CODE": "XJ 010810", "ELEVATION": 666, "PLACEMENT": "GEOCODED TO CENTERLINE", "ESN": "3385", "MSAG": "MINNESOTA CITY", "PSAP": "0406", "RCL_GEO": "YES", "SOURCE": "WINONA COUNTY", "EDITED_DT": 1486944000000, "EFF_DATE": null, "EXP_DATE": null, "ADDDATAURI": null, "ADD_ID_LOC": "WINO-40000", "SUB_TYPE1": "(hidden)", "SUB_ID1": "(hidden)", "SUB_TYPE2": "(hidden)", "SUB_ID2": "(hidden)", "PIN": "120020050", "MUNI_CODE": "00665449", "CO_CODE": "27169", "RESIDENCE": "YES", "MAILABLE": "(hidden)", "STATUS": "ACTIVE", "AAUTHORITY": "GOODVIEW", "EDIT_ORD": "WINONA COUNTY", "COMMENTS": null, "MUNI_NAME": "(hidden)", "PLACE_TYPE_JOIN": "RESIDENCE", "ST_ADD_COMBINED": "139 CINDY DR MINNESOTA CITY, MN 55959", "GlobalID": "{8C000BAE-05E1-4E36-AEF5-517B09F43382}", "ALT_ST_NAME": "(hidden)", "ALT_FULL_ST_ADD": null, "ALT_ST_": " ", "PSAPADDRESS": "WINX", "Shape": null, "ST_ADD_COMBINE_REORDER": "139 CINDY DR MINNESOTA CITY, MN 55959", "PIN_LOCATOR": 120020050, "PIN_ADJUST": "120020050"}
+  row: {"OBJECTID": 2, "PREADDRNUM": null, "ADDRNUM": "104", "ADDRNUMSUF": null, "ST_PRE_DIR": null, "ST_PRE_TYP": null, "ST_PRE_SEP": null, "ST_NAME": "(hidden)", "ST_POS_TYP": "LN", "ST_POS_DIR": null, "ST_POS_MOD": null, "FULL_ST_ADD": "MISTY LN", "POSTCOMM": "MINNESOTA CITY", "COUNTY": "WINONA", "STATE": "MN", "COUNTRY": "US", "ZIP": "55959", "ZIP4": null, "BUILDING": null, "FLOOR": null, "UNIT": null, "ROOM": null, "SEAT": null, "LANDMARK": null, "LOC_DESC": null, "LST_PREDIR": null, "LST_NAME": "(hidden)", "LST_POSTYP": null, "LST_POSDIR": null, "LONGITUDE": -91.73360805, "LATITUDE": 44.08243976, "USNG_CODE": "XJ 010810", "ELEVATION": 687, "PLACEMENT": "GEOCODED TO CENTERLINE", "ESN": "3385", "MSAG": "MINNESOTA CITY", "PSAP": "0406", "RCL_GEO": "YES", "SOURCE": "WINONA COUNTY", "EDITED_DT": 1486944000000, "EFF_DATE": null, "EXP_DATE": null, "ADDDATAURI": null, "ADD_ID_LOC": "WINO-40001", "SUB_TYPE1": "(hidden)", "SUB_ID1": "(hidden)", "SUB_TYPE2": "(hidden)", "SUB_ID2": "(hidden)", "PIN": "120010090", "MUNI_CODE": "00665449", "CO_CODE": "27169", "RESIDENCE": "YES", "MAILABLE": "(hidden)", "STATUS": "ACTIVE", "AAUTHORITY": "GOODVIEW", "EDIT_ORD": "WINONA COUNTY", "COMMENTS": null, "MUNI_NAME": "(hidden)", "PLACE_TYPE_JOIN": "RESIDENCE", "ST_ADD_COMBINED": "104 MISTY LN MINNESOTA CITY, MN 55959", "GlobalID": "{CD53AA77-0E1C-4967-BE0D-9DD38B7AD459}", "ALT_ST_NAME": "(hidden)", "ALT_FULL_ST_ADD": null, "ALT_ST_": " ", "PSAPADDRESS": "WINX", "Shape": null, "ST_ADD_COMBINE_REORDER": "104 MISTY LN MINNESOTA CITY, MN 55959", "PIN_LOCATOR": 120010090, "PIN_ADJUST": "120010090"}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/1
+ name: Winona_City_Zoning | max rows per page: 2000
+  fields: OBJECTID | AREA | PERIMETER | ZONING_ | ZONING_ID | ZONE_CODE | ZONE_ | PRINCIPAL_ | HEIGHT_ST_ | HEIGHT_FT_ | YARDS_FT__ | YARDS_FT_1 | YARDS_FT_2 | FRONTAGE_F | LOT_AREA_F | CLUSTER_DE | ACRES | PERFEET | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 189
+  columns: OBJECTID | AREA | PERIMETER | ZONING_ | ZONING_ID | ZONE_CODE | ZONE_ | PRINCIPAL_ | HEIGHT_ST_ | HEIGHT_FT_ | YARDS_FT__ | YARDS_FT_1 | YARDS_FT_2 | FRONTAGE_F | LOT_AREA_F | CLUSTER_DE | ACRES | PERFEET | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 788, "AREA": null, "PERIMETER": null, "ZONING_": null, "ZONING_ID": null, "ZONE_CODE": "B-3", "ZONE_": 13, "PRINCIPAL_": "General Business District", "HEIGHT_ST_": null, "HEIGHT_FT_": null, "YARDS_FT__": null, "YARDS_FT_1": null, "YARDS_FT_2": null, "FRONTAGE_F": null, "LOT_AREA_F": null, "CLUSTER_DE": null, "ACRES": 4.135, "PERFEET": null, "Shape": null, "created_user": "WINONA4", "created_date": 1498593212000, "last_edited_user": "WINONA4", "last_edited_date": 1569354056000, "Shape_Length": 1715.282570643321, "Shape_Area": 174711.61746540948}
+  row: {"OBJECTID": 789, "AREA": null, "PERIMETER": null, "ZONING_": null, "ZONING_ID": null, "ZONE_CODE": "B-2", "ZONE_": 12, "PRINCIPAL_": "Community Business District", "HEIGHT_ST_": null, "HEIGHT_FT_": null, "YARDS_FT__": null, "YARDS_FT_1": null, "YARDS_FT_2": null, "FRONTAGE_F": null, "LOT_AREA_F": null, "CLUSTER_DE": null, "ACRES": 3.174, "PERFEET": null, "Shape": null, "created_user": "WINONA4", "created_date": 1498593212000, "last_edited_user": "WINONA4", "last_edited_date": 1498593212000, "Shape_Length": 1585.72449529043, "Shape_Area": 138362.13559961316}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/2
+ name: ParkingLots | max rows per page: 2000
+  fields: OBJECTID | STALLS | LOT_NUMBER | name | hr_limit_A | hr_limit_B | address | Shape | Shape_Length | Shape_Area
+ rows: 29
+  columns: OBJECTID | STALLS | LOT_NUMBER | name | hr_limit_A | hr_limit_B | address | Shape | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "STALLS": 20, "LOT_NUMBER": 15, "name": "(hidden)", "hr_limit_A": 0, "hr_limit_B": 0, "address": "131 W Broadway Street", "Shape": null, "Shape_Length": 299.7956231977469, "Shape_Area": 5391.240397665803}
+  row: {"OBJECTID": 2, "STALLS": 41, "LOT_NUMBER": 12, "name": "(hidden)", "hr_limit_A": 12, "hr_limit_B": 2, "address": "110 Johnson Street", "Shape": null, "Shape_Length": 439.34461807811397, "Shape_Area": 10397.242146036262}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/3
+ name: Tree_Inventory | max rows per page: 2000
+  fields: OBJECTID | Tree_ID | Address | Date | Species | DBH | Health | EAB_Treate | Clearance_ | Notes | WaterBag | PruneDate | Field | PlantDate | EditBy | GlobalID | Shape
+ rows: 11895
+  columns: OBJECTID | Tree_ID | Address | Date | Species | DBH | Health | EAB_Treate | Clearance_ | Notes | WaterBag | PruneDate | Field | PlantDate | EditBy | GlobalID | Shape
+  row: {"OBJECTID": 1, "Tree_ID": "TMIDTOWN3", "Address": "midtown lot on e 4th", "Date": 1601510400000, "Species": "Ash - Green", "DBH": 25, "Health": "Good", "EAB_Treate": "Yes", "Clearance_": " ", "Notes": "5, treated 2022", "WaterBag": " ", "PruneDate": -2209161600000, "Field": 5, "PlantDate": -2209161600000, "EditBy": " ", "GlobalID": "9011f91f-9615-4f14-ad79-7ee9aa142074", "Shape": null}
+  row: {"OBJECTID": 2, "Tree_ID": "TMIDTOWN1", "Address": "midtown lot on e 4th", "Date": 1601510400000, "Species": "Oak - Chinkapin", "DBH": 2, "Health": "Good", "EAB_Treate": "No", "Clearance_": " ", "Notes": " ", "WaterBag": " ", "PruneDate": -2209161600000, "Field": 0, "PlantDate": -2209161600000, "EditBy": " ", "GlobalID": "bf2daa15-cd60-4f55-9614-dec6cd1b16b8", "Shape": null}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/4
+ name: Bedrock_Geology_Polygons | max rows per page: 2000
+  fields: OBJECTID | ID | MAP_LABEL | SHAPE_LENG | DESCRIPTN | MAJOR_LITH | LITHO_MODI | MINOR_LITH | AGE | MATRX_COMP | ERA | Shape | Shape_Length | Shape_Area
+ rows: 470
+  columns: OBJECTID | ID | MAP_LABEL | SHAPE_LENG | DESCRIPTN | MAJOR_LITH | LITHO_MODI | MINOR_LITH | AGE | MATRX_COMP | ERA | Shape | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "ID": 0, "MAP_LABEL": "Opg", "SHAPE_LENG": 269.91965659, "DESCRIPTN": "Platteville and Glenwood Formations", "MAJOR_LITH": "Limestone", "LITHO_MODI": " ", "MINOR_LITH": "Shale", "AGE": "Upper Ordovician", "MATRX_COMP": "Carbonate and fine clastic", "ERA": "Paleozoic", "Shape": null, "Shape_Length": 885.9022905323939, "Shape_Area": 27533.62122924672}
+  row: {"OBJECTID": 2, "ID": 0, "MAP_LABEL": "Os", "SHAPE_LENG": 341.88288506, "DESCRIPTN": "St. Peter Sandstone", "MAJOR_LITH": "Sandstone", "LITHO_MODI": "Fine to medium grained", "MINOR_LITH": " ", "AGE": "Middle to Upper Ordovician", "MATRX_COMP": "Coarse clastic", "ERA": "Paleozoic", "Shape": null, "Shape_Length": 1122.083463550058, "Shape_Area": 71252.2777949336}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/5
+ name: Bldg_Setback | max rows per page: 2000
+  fields: OBJECTID | ID | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 8
+  columns: OBJECTID | ID | Shape | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "ID": 0, "Shape": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 2087.239969757678, "Shape_Area": 122401.0477663487}
+  row: {"OBJECTID": 2, "ID": 0, "Shape": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 3232.7885356214842, "Shape_Area": 196884.54177060883}
+
+===== https://web2.winonaco.com/server/rest/services/Public_Access_GIS_Layers/MapServer/6
+ name: Shoreland | max rows per page: 2000
+  fields: OBJECTID | BUFF_AREA | BUFF_ID | BUFF_DIST | NEWBUFF_DI | SHORELAND | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+ rows: 23
+  columns: OBJECTID | BUFF_AREA | BUFF_ID | BUFF_DIST | NEWBUFF_DI | SHORELAND | Shape | GlobalID | created_user | created_date | last_edited_user | last_edited_date | Shape_Length | Shape_Area
+  row: {"OBJECTID": 1, "BUFF_AREA": 20.63365, "BUFF_ID": 0, "BUFF_DIST": 302.5, "NEWBUFF_DI": null, "SHORELAND": "0", "Shape": null, "GlobalID": "{4DC2BC2E-BC7D-435E-81B6-F3DE0C82E706}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 4167.602806452998, "Shape_Area": 898802.125846303}
+  row: {"OBJECTID": 2, "BUFF_AREA": 7.33721, "BUFF_ID": 0, "BUFF_DIST": 302.5, "NEWBUFF_DI": null, "SHORELAND": "0", "Shape": null, "GlobalID": "{D413A7BB-35FD-4E15-A6AE-378C4314DDAD}", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape_Length": 2007.2249672538333, "Shape_Area": 319609.0184456183}
