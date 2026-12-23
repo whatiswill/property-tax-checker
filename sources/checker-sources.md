@@ -86,3 +86,6 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | About 30 New York counties | NYS Tax Parcels Public (services6.arcgis.com/EbVsqZ18sv1kVJ3k NYS_Tax_Parcels_Public/FeatureServer/1; Westchester_County_Parcels/0): 2025 rolls, full market value, SQFT_LIVING, YR_BLT. No sales. Owner/mail columns never requested | NYS GIS open data; counties that share their rolls publicly |
 
 Dead (values but no home size): Winona MN, Memphis/Shelby TN (CERTParcel), Charleston SC, Macomb MI, Indianapolis, Winston-Salem/Forsyth NC, Bucks PA, Lancaster PA, Dauphin PA. NYS layer has no sizes for about 25 counties (Monroe, Nassau, Dutchess, Saratoga, Niagara and others).
+| Snohomish WA | County hub (owner SnocoGIS): Parcel_Centroids FeatureServer (2026 values, situs, point), "Snohomish County Improvement Records" xlsx (item 3c5edc985cec4fba8b3938d16ed1d3c3: FinSize, YrBuilt, CondCode), Recent_Property_Sales (price, month-year). Owner/taxpayer columns never requested | Hub disclaimer_termsofuse.txt: maps/data illustrative, not an official citation; free, no login |
+
+NY towns left out (their roll's "full market value" is the unequalized assessed value): Ramapo, Clarkstown (Rockland); White Plains, Mount Pleasant, Somers, New Castle, Eastchester (Westchester). Rule in fetch_nys: drop a town whose median $/sq ft is under 35% of the median town's.
