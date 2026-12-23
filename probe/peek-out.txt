@@ -1,393 +1,118 @@
 
-===== https://scgis.shelbycountytn.gov/serverhigh/rest/services?f=json
- status 200 application/json; charset=UTF-8 227
-  first bytes: b'{"currentVersion":11.5,"folders":["Address","Assessor","ElectionCommission","EnvironmentalCourt","FireDepartment","Hydrology_Flood","OPD_Codes","Parcel","SCGEmergencyManagement","StormWater","Utilities","Zoning"],"services":[]}'
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer?f=json
+ status 200 application/json; charset=utf-8 8001
+  first bytes: b'{"currentVersion":12,"serviceItemId":"8af5cef967f8474a9f262684b8908737","serviceDescription":"2025 NYS Publicly Available Tax Parcel Data","hasVersionedData":false,"supportsDisconnectedEditing":false,"hasStaticData":true,"hasSharedDomains":false,"maxRecordCount":1000,"maxIdsCount":1000000,"supportedQueryFormats":"JSON","supportsVCSProjection":false,"supportedExportFormats":"csv,shapefile,sqlite,geoPackage,filegdb,featureCollection,geojson,kml,excel","supportedConvertFileFormats":"JSON,PBF","supportedConvertContentFormats":"LayerEditCollection","supportedFullTextLocales":["neutral","ar-SA","bg-BG","bn-IN","ca-ES","cs-CZ","da-DK","de-DE","el-GR","en-GB","en-US","es-ES","fr-FR","gu-IN","he-IL","hi-IN","hr-HR","id-ID","is-IS","it-IT","ja-JP","kn-IN","ko-KR","lt-LT","lv-LV","ml-IN","mr-IN","ms-MY","nb-NO","nl-NL","pa-IN","pl-PL","pt-BR","pt-PT","ro-RO","ru-RU","sk-SK","sl-SI","sr-Cyrl-CS","sr-Latn-CS","sv-SE","ta-IN","te-IN","th-TH","tr-TR","uk-UA","ur-PK","vi-VN","zh-CN","zh-HK","zh-MO","zh-SG","zh-TW"],"supportsSharedTemplates":true,"hasSharedTemplates":true,"supportsSharedTemplatesRelationshipId":true,"capabilities":"Query,Extract","description":"\\u003cp\\u003ePublication Date: \\u003cstrong\\u003eMay&nbsp;2026\\u003c/strong\\u003e. 2025 Parcel Data. Updated annually, or as needed.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eThe data can be \\u003cstrong\\u003edownloaded \\u003c/strong\\u003ehere:&nbsp;\\u003ca target=\\"_blank\\" href=\\"https://gis.ny.gov/parcels#data-download\\" rel=\\"nofollow ugc noopener noreferrer\\"\\u003ehttps://gis.ny.gov/parcels#data-download\\u003c/a\\u003e.&nbsp;This feature service has two layers: 1) NYS Tax Parcels Public, and 2) NYS Tax Parcels Public Footprint which contains polygons representing counties for which tax parcel polygons are available in the NYS Tax Parcels Public layer. County footprint polygons display when zoomed out beyond 1:37,050-scale. Tax parcel polygons display when zoomed in below 1:37,051-scale.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eThe NYS Tax Parcels Public layer contains \\u003cstrong\\u003e2025 parcel data\\u003c/strong\\u003e only for NY State counties which gave NYS ITS Geospatial Services permission to share this data with the public. Work to obtain parcel data from additional counties, as well as permission to share the data, is ongoing.&nbsp;&nbsp;To date, 38 counties have provided Geospatial Services permission to share their parcel data with the public. Parcel data for counties which do not allow Geospatial Services to redistribute their data must be obtained directly from those counties.&nbsp;Geospatial Services\' goal is to eventually include parcel data for all counties in New York State. Parcel geometry was incorporated as received from County Real Property Departments. No attempt was made to edge-match parcels along adjacent counties.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eCounty attribute values were populated using \\u003cstrong\\u003e2025 Assessment Roll tabular data\\u003c/strong\\u003e the&nbsp;NYS ITS Geospatial Services&nbsp;obtained from the NYS Department of Tax and Finance\xe2\x80\x99s Office of Real Property Tax Services (ORPTS). Tabular assessment data was joined to the county provided parcel geometry using the SWIS &amp; SBL or SWIS &amp; PRINT KEY unique identifier for each parcel. Detailed information about assessment attributes can be found in the ORPTS Assessor\xe2\x80\x99s Manuals available here:&nbsp;\\u003ca target=\\"_blank\\" href=\\"https://www.tax.ny.gov/research/property/assess/manuals/assersmanual.htm\\" rel=\\"nofollow ugc noopener noreferrer\\"\\u003ehttps://www.tax.ny.gov/research/property/assess/manuals/assersmanual.htm\\u003c/a\\u003e.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eNew York City data comes from \\u003cstrong\\u003eNYC MapPluto\\u003c/strong\\u003e which can be found here:&nbsp;\\u003ca target=\\"_blank\\" href=\\"https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change\\" rel=\\"nofollow ugc noopener noreferrer\\"\\u003ehttps://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change\\u003c/a\\u003e.&nbsp;\\u003c/p\\u003e\\u003cp\\u003eThanks to the following counties that specifically authorized Geospatial Services to share their GIS tax parcel data with the public: Albany, Broome, Cayuga, Chautauqua, Cortland, Erie, Genesee, Greene, Hamilton, Lewis, Livingston, Montgomery, NYC- Bronx, NYC- Kings (Brooklyn), NYC- New York (Manhattan), NYC- Queens, NYC- Richmond (Staten Island), Oneida, Onondaga, Ontario, Orange, Oswego, Otsego, Putnam, Rensselaer, Rockland, Schuyler, St Lawrence, Steuben, Suffolk, Sullivan, Tioga, Tompkins, Ulster, Warren, Wayne, Westchester, and Wyoming.&nbsp;Geometry accuracy varies by contributing county.&nbsp;\\u003c/p\\u003e\\u003cp\\u003e\\u003cstrong\\u003eThis map service is available to the public.&nbsp;&nbsp;\\u003c/strong\\u003e\\u003c/p\\u003e\\u003cp\\u003eThe State of New York, acting through the New York State Office of Information Technology Services, makes no representations or warranties, express or implied, with respect to the use of or reliance on the Data provided. The User accepts the Data provided \xe2\x80\x9cas is\xe2\x80\x9d with no guarantees that it is error free, complete, accurate, current or fit for any particular purpose and assumes all risks associated with its use. The State disclaims any responsibility or legal liability to Users for damages of any kind, relating to the providing of the Data or the use of it. Users should be aware that temporal changes may have occurred since this Data was created.\\u003c/p\\u003e","copyrightText":"Contributing counties, NYS Office of Information Technology Services Geospatial Services and NYS Department of Taxation and Finance\xe2\x80\x99s Office of Real Property Tax Services (ORPTS).  Primary Contact:  nysgis@its.ny.gov, 518-242-5029.","spatialReference":{"wkid":102100,"latestWkid":3857},"initialExtent":{"xmin":-8888716.73147979,"ymin":5359459.4008460306,"xmax":-7983188.9469202086,"ymax":5463021.6521992534,"spatialReference":{"wkid":102100,"latestWkid":3857}},"fullExtent":{"xmin":-8879068.'
+  parcel-like services: []
+  layers: [(0, 'NYS_Tax_Parcels_Public_Footprint'), (1, 'NYS_Tax_Parcels_Public')]
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/0
+ name: NYS_Tax_Parcels_Public_Footprint | max rows per page: 1000
+  fields: OBJECTID | NAME | GNIS_ID | POP1990 | POP2000 | POP2010 | NYC | DOS_LL | DATEMOD | SWIS | ABBREVIATION | SP_ZONE | DOS_LL_DATE | COUNTY_FIPS | CALC_SqMi | Shape__Area | Shape__Length
+ rows: 38
+  columns: OBJECTID | NAME | GNIS_ID | POP1990 | POP2000 | POP2010 | NYC | DOS_LL | DATEMOD | SWIS | ABBREVIATION | SP_ZONE | DOS_LL_DATE | COUNTY_FIPS | CALC_SqMi | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "NAME": "(hidden)", "GNIS_ID": "974099", "POP1990": 292594, "POP2000": 294565, "POP2010": 304204, "NYC": "N", "DOS_LL": null, "DATEMOD": 1479168000000, "SWIS": "010000", "ABBREVIATION": "ALBA", "SP_ZONE": "East", "DOS_LL_DATE": null, "COUNTY_FIPS": "001", "CALC_SqMi": 532.8593615360486, "Shape__Area": 2550142823.4414062, "Shape__Length": 225805.32203033383}
+  row: {"OBJECTID": 3, "NAME": "(hidden)", "GNIS_ID": "974101", "POP1990": 1203789, "POP2000": 1332650, "POP2010": 1385108, "NYC": "Y", "DOS_LL": null, "DATEMOD": null, "SWIS": "600000", "ABBREVIATION": "BRON", "SP_ZONE": "Long Island", "DOS_LL_DATE": null, "COUNTY_FIPS": "005", "CALC_SqMi": 57.47109356083647, "Shape__Area": 191848760.21875, "Shape__Length": 146414.266107276}
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1
+ name: NYS_Tax_Parcels_Public | max rows per page: 1000
+  fields: OBJECTID | COUNTY_NAME | MUNI_NAME | SWIS | PARCEL_ADDR | PRINT_KEY | SBL | CITYTOWN_NAME | CITYTOWN_SWIS | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | PROP_CLASS | ROLL_SECTION | LAND_AV | TOTAL_AV | FULL_MARKET_VAL | YR_BLT | FRONT | DEPTH | SQ_FT | ACRES | SCHOOL_CODE | SCHOOL_NAME | SEWER_TYPE | SEWER_DESC | WATER_SUPPLY | WATER_DESC | UTILITIES | UTILITIES_DESC | BLDG_STYLE | BLDG_STYLE_DESC | HEAT_TYPE | HEAT_TYPE_DESC | FUEL_TYPE | FUEL_TYPE_DESC | SQFT_LIVING | NBR_KITCHENS | NBR_FULL_BATHS | NBR_BEDROOMS | USED_AS_CODE | USED_AS_DESC | AG_DIST_CODE | AG_DIST_NAME | PRIMARY_OWNER | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | ADD_OWNER | ADD_MAIL_ADDR | ADD_MAIL_PO_BOX | ADD_MAIL_CITY | ADD_MAIL_STATE | ADD_MAIL_ZIP | BOOK | PAGE | GRID_EAST | GRID_NORTH | MUNI_PARCEL_ID | SWIS_SBL_ID | SWIS_PRINT_KEY_ID | ROLL_YR | SPATIAL_YR | OWNER_TYPE | NYS_NAME | NYS_NAME_SOURCE | DUP_GEO | CALC_ACRES | GFA | Shape__Area | Shape__Length
+ rows: 3827530
+  columns: OBJECTID | COUNTY_NAME | MUNI_NAME | SWIS | PARCEL_ADDR | PRINT_KEY | SBL | CITYTOWN_NAME | CITYTOWN_SWIS | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | PROP_CLASS | ROLL_SECTION | LAND_AV | TOTAL_AV | FULL_MARKET_VAL | YR_BLT | FRONT | DEPTH | SQ_FT | ACRES | SCHOOL_CODE | SCHOOL_NAME | SEWER_TYPE | SEWER_DESC | WATER_SUPPLY | WATER_DESC | UTILITIES | UTILITIES_DESC | BLDG_STYLE | BLDG_STYLE_DESC | HEAT_TYPE | HEAT_TYPE_DESC | FUEL_TYPE | FUEL_TYPE_DESC | SQFT_LIVING | NBR_KITCHENS | NBR_FULL_BATHS | NBR_BEDROOMS | USED_AS_CODE | USED_AS_DESC | AG_DIST_CODE | AG_DIST_NAME | PRIMARY_OWNER | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | ADD_OWNER | ADD_MAIL_ADDR | ADD_MAIL_PO_BOX | ADD_MAIL_CITY | ADD_MAIL_STATE | ADD_MAIL_ZIP | BOOK | PAGE | GRID_EAST | GRID_NORTH | MUNI_PARCEL_ID | SWIS_SBL_ID | SWIS_PRINT_KEY_ID | ROLL_YR | SPATIAL_YR | OWNER_TYPE | NYS_NAME | NYS_NAME_SOURCE | DUP_GEO | CALC_ACRES | GFA | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "SWIS": "010100", "PARCEL_ADDR": "190 Karner Rd", "PRINT_KEY": "41.00-2-127", "SBL": "04100000021270000000", "CITYTOWN_NAME": "(hidden)", "CITYTOWN_SWIS": "(hidden)", "LOC_ST_NBR": "190", "LOC_STREET": "Karner Rd", "LOC_UNIT": null, "LOC_ZIP": null, "PROP_CLASS": "311", "ROLL_SECTION": "8", "LAND_AV": 476000, "TOTAL_AV": 476000, "FULL_MARKET_VAL": 495833, "YR_BLT": null, "FRONT": 0, "DEPTH": 0, "SQ_FT": 400752, "ACRES": 9.2, "SCHOOL_CODE": "010100", "SCHOOL_NAME": "(hidden)", "SEWER_TYPE": "3", "SEWER_DESC": "Comm/public", "WATER_SUPPLY": "3", "WATER_DESC": "Comm/public", "UTILITIES": "4", "UTILITIES_DESC": "Gas & elec", "BLDG_STYLE": null, "BLDG_STYLE_DESC": null, "HEAT_TYPE": null, "HEAT_TYPE_DESC": null, "FUEL_TYPE": null, "FUEL_TYPE_DESC": null, "SQFT_LIVING": null, "NBR_KITCHENS": null, "NBR_FULL_BATHS": null, "NBR_BEDROOMS": null, "USED_AS_CODE": null, "USED_AS_DESC": null, "AG_DIST_CODE": null, "AG_DIST_NAME": "(hidden)", "PRIMARY_OWNER": "(hidden)", "MAIL_ADDR": "(hidden)", "PO_BOX": null, "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "ADD_OWNER": "(hidden)", "ADD_MAIL_ADDR": "(hidden)", "ADD_MAIL_PO_BOX": "(hidden)", "ADD_MAIL_CITY": "(hidden)", "ADD_MAIL_STATE": "(hidden)", "ADD_MAIL_ZIP": "(hidden)", "BOOK": 3085, "PAGE": 788, "GRID_EAST": 624850, "GRID_NORTH": 991670, "MUNI_PARCEL_ID": "01010031094", "SWIS_SBL_ID": "01010004100000021270000000", "SWIS_PRINT_KEY_ID": "01010041.00-2-127", "ROLL_YR": 2025, "SPATIAL_YR": 2025, "OWNER_TYPE": "(hidden)", "NYS_NAME": "(hidden)", "NYS_NAME_SOURCE": "(hidden)", "DUP_GEO": null, "CALC_ACRES": 9.402750491587106, "GFA": null, "Shape__Area": 70540.3828125, "Shape__Length": 1518.2785910357145}
+  row: {"OBJECTID": 2, "COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "SWIS": "010100", "PARCEL_ADDR": "Rear 41 Madison Ave Ex", "PRINT_KEY": "41.00-2-104", "SBL": "04100000021040000000", "CITYTOWN_NAME": "(hidden)", "CITYTOWN_SWIS": "(hidden)", "LOC_ST_NBR": null, "LOC_STREET": "Rear 41 Madison Ave Ex", "LOC_UNIT": null, "LOC_ZIP": null, "PROP_CLASS": "330", "ROLL_SECTION": "8", "LAND_AV": 1315000, "TOTAL_AV": 1315000, "FULL_MARKET_VAL": 1369792, "YR_BLT": null, "FRONT": 0, "DEPTH": 0, "SQ_FT": 209088, "ACRES": 4.8, "SCHOOL_CODE": "010100", "SCHOOL_NAME": "(hidden)", "SEWER_TYPE": "3", "SEWER_DESC": "Comm/public", "WATER_SUPPLY": "3", "WATER_DESC": "Comm/public", "UTILITIES": "4", "UTILITIES_DESC": "Gas & elec", "BLDG_STYLE": null, "BLDG_STYLE_DESC": null, "HEAT_TYPE": null, "HEAT_TYPE_DESC": null, "FUEL_TYPE": null, "FUEL_TYPE_DESC": null, "SQFT_LIVING": null, "NBR_KITCHENS": null, "NBR_FULL_BATHS": null, "NBR_BEDROOMS": null, "USED_AS_CODE": null, "USED_AS_DESC": null, "AG_DIST_CODE": null, "AG_DIST_NAME": "(hidden)", "PRIMARY_OWNER": "(hidden)", "MAIL_ADDR": "(hidden)", "PO_BOX": null, "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "ADD_OWNER": "(hidden)", "ADD_MAIL_ADDR": "(hidden)", "ADD_MAIL_PO_BOX": "(hidden)", "ADD_MAIL_CITY": "(hidden)", "ADD_MAIL_STATE": "(hidden)", "ADD_MAIL_ZIP": "(hidden)", "BOOK": null, "PAGE": null, "GRID_EAST": 622882, "GRID_NORTH": 991329, "MUNI_PARCEL_ID": "01010031071", "SWIS_SBL_ID": "01010004100000021040000000", "SWIS_PRINT_KEY_ID": "01010041.00-2-104", "ROLL_YR": 2025, "SPATIAL_YR": 2025, "OWNER_TYPE": "(hidden)", "NYS_NAME": "(hidden)", "NYS_NAME_SOURCE": "(hidden)", "DUP_GEO": null, "CALC_ACRES": 4.640313120311918, "GFA": null, "Shape__Area": 34810.1171875, "Shape__Length": 1001.4187366453218}
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=1%3D1&groupByFieldsForStatistics=COUNTY_NAME&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
+ status 200 application/json; charset=utf-8 None
+  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriMeters"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"COUNTY_NAME","type":"esriFieldTypeString","alias":"COUNTY_NAME","sqlType":"sqlTypeOther","length":50,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":43900,"COUNTY_NAME":"Wayne"}},{"attributes":{"n":258145,"COUNTY_NAME":"Westchester"}},{"attributes":{"n":67717,"COUNTY_NAME":"StLawrence"}},{"attributes":{"n":105058,"COUNTY_NAME":"Oneida"}},{"attributes":{"n":28266,"COUNTY_NAME":"Genesee"}},{"attributes":{"n":59567,"COUNTY_NAME":"Oswego"}},{"attributes":{"n":45869,"COUNTY_NAME":"Warren"}},{"attributes":{"n":324164,"COUNTY_NAME":"Queens"}},{"attributes":{"n":51318,"COUNTY_NAME":"Ontario"}},{"attributes":{"n":55384,"COUNTY_NAME":"Steuben"}},{"attributes":{"n":125536,"COUNTY_NAME":"Richmond"}},{"attributes":{"n":38418,"COUNTY_NAME":"Greene"}},{"attributes":{"n":89229,"COUNTY_NAME":"Bronx"}},{"attributes":{"n":13274,"COUNTY_NAME":"Schuyler"}},{"attributes":{"n":25260,"COUNTY_NAME":"Montgomery"}},{"attributes":{"n":42291,"COUNTY_NAME":"Putnam"}},{"attributes":{"n":22662,"COUNTY_NAME":"Cortland"}},{"attributes":{"n":35369,"COUNTY_NAME":"Tompkins"}},{"attributes":{"n":39127,"COUNTY_NAME":"Cayuga"}},{"attributes":{"n":181909,"COUNTY_NAME":"Onondaga"}},{"attributes":{"n":12947,"COUNTY_NAME":"Hamilton"}},{"attributes":{"n":586600,"COUNTY_NAME":"Suffolk"}},{"attributes":{"n":85058,"COUNTY_NAME":"Broome"}},{"attributes":{"n":64346,"COUNTY_NAME":"Rensselaer"}},{"attributes":{"n":275680,"COUNTY_NAME":"Kings"}},{"attributes":{"n":145694,"COUNTY_NAME":"Orange"}},{"attributes":{"n":92620,"COUNTY_NAME":"Rockland"}},{"attributes":{"n":112804,"COUNTY_NAME":"Albany"}},{"attributes":{"n":88396,"COUNTY_NAME":"Chautauqua"}},{"attributes":{"n":26133,"COUNTY_NAME":"Tioga"}},{"attributes":{"n":24688,"COUNTY_NAME":"Lewis"}},{"attributes":{"n":88260,"COUNTY_NAME":"Ulster"}},{"attributes":{"n":370424,"COUNTY_NAME":"Erie"}},{"attributes":{"n":23530,"COUNTY_NAME":"Wyoming"}},{"attributes":{"n":42061,"COUNTY_NAME":"NewYork"}},{"attributes":{"n":28780,"COUNTY_NAME":"Livingston"}},{"attributes":{"n":39706,"COUNTY_NAME":"Otsego"}},{"attributes":{"n":67340,"COUNTY_NAME":"Sullivan"}}]}'
+  parcel-like services: []
+  layers: []
+  feat: {"n": 43900, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 258145, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 67717, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 105058, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 28266, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 59567, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 45869, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 324164, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 51318, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 55384, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 125536, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 38418, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 89229, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 13274, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 25260, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 42291, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 22662, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 35369, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 39127, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 181909, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 12947, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 586600, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 85058, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 64346, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 275680, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 145694, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 92620, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 112804, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 88396, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 26133, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 24688, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 88260, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 370424, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 23530, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 42061, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 28780, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 39706, "COUNTY_NAME": "(hidden)"}
+  feat: {"n": 67340, "COUNTY_NAME": "(hidden)"}
+
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?where=SQFT_LIV+%3E+0&groupByFieldsForStatistics=COUNTY_NAME&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
+ status 200 application/json; charset=utf-8 96
+  first bytes: b'{"error":{"code":400,"message":"","details":["\'Invalid field: SQFT_LIV\' parameter is invalid"]}}'
   parcel-like services: []
   layers: []
 
-===== https://scgis.shelbycountytn.gov/serverhigh/rest/services/Parcel?f=json
- status 200 application/json; charset=UTF-8 544
-  first bytes: b'{"currentVersion":11.5,"folders":[],"services":[{"name":"Parcel/ASSR_INT_CUR_Parcel","type":"MapServer"},{"name":"Parcel/ASSR_INTydcEQxWyaFx59QVHvm","type":"MapServer"},{"name":"Parcel/Cert_Parcel_Lables","type":"MapServer"},{"name":"Parcel/CertParcel_NOAttributes","type":"MapServer"},{"name":"Parcel/CertParcelAnno","type":"MapServer"},{"name":"Parcel/CERTParcel","type":"MapServer"},{"name":"Parcel/CUR_Parcel_Anno","type":"MapServer"},{"name":"Parcel/CurrentParcels","type":"MapServer"},{"name":"Parcel/Parcel_LandUse","type":"MapServer"}]}'
-  parcel-like services: ['Parcel/ASSR_INT_CUR_Parcel/MapServer', 'Parcel/ASSR_INTydcEQxWyaFx59QVHvm/MapServer', 'Parcel/Cert_Parcel_Lables/MapServer', 'Parcel/CertParcel_NOAttributes/MapServer', 'Parcel/CertParcelAnno/MapServer', 'Parcel/CERTParcel/MapServer', 'Parcel/CUR_Parcel_Anno/MapServer', 'Parcel/CurrentParcels/MapServer', 'Parcel/Parcel_LandUse/MapServer']
-  layers: []
+===== https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0
+ name: Westchester_Parcels | max rows per page: 1000
+  fields: OBJECTID | COUNTY_NAME | MUNI_NAME | SWIS | PARCEL_ADDR | PRINT_KEY | SBL | CITYTOWN_NAME | CITYTOWN_SWIS | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | PROP_CLASS | ROLL_SECTION | LAND_AV | TOTAL_AV | FULL_MARKET_VAL | YR_BLT | FRONT | DEPTH | SQ_FT | ACRES | SCHOOL_CODE | SCHOOL_NAME | SEWER_TYPE | SEWER_DESC | WATER_SUPPLY | WATER_DESC | UTILITIES | UTILITIES_DESC | BLDG_STYLE | BLDG_STYLE_DESC | HEAT_TYPE | HEAT_TYPE_DESC | FUEL_TYPE | FUEL_TYPE_DESC | SQFT_LIVING | GFA | NBR_KITCHENS | NBR_FULL_BATHS | NBR_BEDROOMS | USED_AS_CODE | USED_AS_DESC | AG_DIST_CODE | AG_DIST_NAME | PRIMARY_OWNER | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | ADD_OWNER | ADD_MAIL_ADDR | ADD_MAIL_PO_BOX | ADD_MAIL_CITY | ADD_MAIL_STATE | ADD_MAIL_ZIP | BOOK | PAGE | GRID_EAST | GRID_NORTH | MUNI_PARCEL_ID | SWIS_SBL_ID | SWIS_PRINT_KEY_ID | ROLL_YR | SPATIAL_YR | OWNER_TYPE | NYS_NAME | NYS_NAME_SOURCE | DUP_GEO | CALC_ACRES | Shape__Area | Shape__Length
+ rows: 258145
+  columns: OBJECTID | COUNTY_NAME | MUNI_NAME | SWIS | PARCEL_ADDR | PRINT_KEY | SBL | CITYTOWN_NAME | CITYTOWN_SWIS | LOC_ST_NBR | LOC_STREET | LOC_UNIT | LOC_ZIP | PROP_CLASS | ROLL_SECTION | LAND_AV | TOTAL_AV | FULL_MARKET_VAL | YR_BLT | FRONT | DEPTH | SQ_FT | ACRES | SCHOOL_CODE | SCHOOL_NAME | SEWER_TYPE | SEWER_DESC | WATER_SUPPLY | WATER_DESC | UTILITIES | UTILITIES_DESC | BLDG_STYLE | BLDG_STYLE_DESC | HEAT_TYPE | HEAT_TYPE_DESC | FUEL_TYPE | FUEL_TYPE_DESC | SQFT_LIVING | GFA | NBR_KITCHENS | NBR_FULL_BATHS | NBR_BEDROOMS | USED_AS_CODE | USED_AS_DESC | AG_DIST_CODE | AG_DIST_NAME | PRIMARY_OWNER | MAIL_ADDR | PO_BOX | MAIL_CITY | MAIL_STATE | MAIL_ZIP | ADD_OWNER | ADD_MAIL_ADDR | ADD_MAIL_PO_BOX | ADD_MAIL_CITY | ADD_MAIL_STATE | ADD_MAIL_ZIP | BOOK | PAGE | GRID_EAST | GRID_NORTH | MUNI_PARCEL_ID | SWIS_SBL_ID | SWIS_PRINT_KEY_ID | ROLL_YR | SPATIAL_YR | OWNER_TYPE | NYS_NAME | NYS_NAME_SOURCE | DUP_GEO | CALC_ACRES | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "SWIS": "552601", "PARCEL_ADDR": "990 & 1030 SAW MILL RIVER RD", "PRINT_KEY": "6.10-1-1", "SBL": "00601000010010000000", "CITYTOWN_NAME": "(hidden)", "CITYTOWN_SWIS": "(hidden)", "LOC_ST_NBR": "990 & 1030", "LOC_STREET": "SAW MILL RIVER RD", "LOC_UNIT": null, "LOC_ZIP": null, "PROP_CLASS": "962", "ROLL_SECTION": "8", "LAND_AV": 17400, "TOTAL_AV": 17400, "FULL_MARKET_VAL": 0, "YR_BLT": null, "FRONT": 0, "DEPTH": 0, "SQ_FT": 0, "ACRES": 0.18, "SCHOOL_CODE": "552605", "SCHOOL_NAME": "(hidden)", "SEWER_TYPE": null, "SEWER_DESC": null, "WATER_SUPPLY": null, "WATER_DESC": null, "UTILITIES": null, "UTILITIES_DESC": null, "BLDG_STYLE": null, "BLDG_STYLE_DESC": null, "HEAT_TYPE": null, "HEAT_TYPE_DESC": null, "FUEL_TYPE": null, "FUEL_TYPE_DESC": null, "SQFT_LIVING": null, "GFA": null, "NBR_KITCHENS": null, "NBR_FULL_BATHS": null, "NBR_BEDROOMS": null, "USED_AS_CODE": null, "USED_AS_DESC": null, "AG_DIST_CODE": null, "AG_DIST_NAME": "(hidden)", "PRIMARY_OWNER": "(hidden)", "MAIL_ADDR": "(hidden)", "PO_BOX": null, "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "ADD_OWNER": "(hidden)", "ADD_MAIL_ADDR": "(hidden)", "ADD_MAIL_PO_BOX": "(hidden)", "ADD_MAIL_CITY": "(hidden)", "ADD_MAIL_STATE": "(hidden)", "ADD_MAIL_ZIP": "(hidden)", "BOOK": null, "PAGE": null, "GRID_EAST": 0, "GRID_NORTH": 0, "MUNI_PARCEL_ID": "55260010", "SWIS_SBL_ID": "55260100601000010010000000", "SWIS_PRINT_KEY_ID": "5526016.10-1-1", "ROLL_YR": 2025, "SPATIAL_YR": 2025, "OWNER_TYPE": "(hidden)", "NYS_NAME": "(hidden)", "NYS_NAME_SOURCE": "(hidden)", "DUP_GEO": null, "CALC_ACRES": 0.11652693112299632, "Shape__Area": 829.28515625, "Shape__Length": 269.7844804973923}
+  row: {"OBJECTID": 2, "COUNTY_NAME": "(hidden)", "MUNI_NAME": "(hidden)", "SWIS": "552601", "PARCEL_ADDR": "1019 SAW MILL RIVER RD", "PRINT_KEY": "6.10-1-8", "SBL": "00601000010080000000", "CITYTOWN_NAME": "(hidden)", "CITYTOWN_SWIS": "(hidden)", "LOC_ST_NBR": "1019", "LOC_STREET": "SAW MILL RIVER RD", "LOC_UNIT": null, "LOC_ZIP": null, "PROP_CLASS": "210", "ROLL_SECTION": "1", "LAND_AV": 239600, "TOTAL_AV": 1237000, "FULL_MARKET_VAL": 0, "YR_BLT": null, "FRONT": 0, "DEPTH": 0, "SQ_FT": 0, "ACRES": 0.22, "SCHOOL_CODE": "552605", "SCHOOL_NAME": "(hidden)", "SEWER_TYPE": null, "SEWER_DESC": null, "WATER_SUPPLY": null, "WATER_DESC": null, "UTILITIES": null, "UTILITIES_DESC": null, "BLDG_STYLE": null, "BLDG_STYLE_DESC": null, "HEAT_TYPE": null, "HEAT_TYPE_DESC": null, "FUEL_TYPE": null, "FUEL_TYPE_DESC": null, "SQFT_LIVING": null, "GFA": null, "NBR_KITCHENS": null, "NBR_FULL_BATHS": null, "NBR_BEDROOMS": null, "USED_AS_CODE": null, "USED_AS_DESC": null, "AG_DIST_CODE": null, "AG_DIST_NAME": "(hidden)", "PRIMARY_OWNER": "(hidden)", "MAIL_ADDR": "(hidden)", "PO_BOX": null, "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "ADD_OWNER": "(hidden)", "ADD_MAIL_ADDR": "(hidden)", "ADD_MAIL_PO_BOX": "(hidden)", "ADD_MAIL_CITY": "(hidden)", "ADD_MAIL_STATE": "(hidden)", "ADD_MAIL_ZIP": "(hidden)", "BOOK": 61309, "PAGE": 3339, "GRID_EAST": 0, "GRID_NORTH": 0, "MUNI_PARCEL_ID": "55260050", "SWIS_SBL_ID": "55260100601000010080000000", "SWIS_PRINT_KEY_ID": "5526016.10-1-8", "ROLL_YR": 2025, "SPATIAL_YR": 2025, "OWNER_TYPE": "(hidden)", "NYS_NAME": "(hidden)", "NYS_NAME_SOURCE": "(hidden)", "DUP_GEO": null, "CALC_ACRES": 0.21392184847759266, "Shape__Area": 1522.3828125, "Shape__Length": 161.40370438475998}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Washtenaw%20County%20parcels&num=30&f=json
-  Washtenaw County Farmland Solar Potential | Web Mapping Application | https://umich.maps.arcgis.com/apps/webappviewer/index.html?id=7635ec46056b42e8bf6720dbc68e37ec | dmudie_umich
-  Ypsilanti Township Parcels (Public) | Feature Service | https://services8.arcgis.com/6m86fn7rrAVhWRoc/arcgis/rest/services/Ypsilanti_Township_Parcels_Public/FeatureServer | myandrick@ypsitownship.org
-  Parcels | Feature Service | https://utility.arcgis.com/usrsvcs/servers/62c5543223854bfd87a0f0317a08098e/rest/services/OverlayQuery/MapServer/0 | rozekc_washtenaw
-  Parcels - City of Milan | Feature Service | https://utility.arcgis.com/usrsvcs/servers/62c5543223854bfd87a0f0317a08098e/rest/services/OverlayQuery/MapServer/0 | rozekc_washtenaw
-  Washtenaw County Plat Books | Document Link | https://www.washtenaw.org/3202/Plat-Books-Other-Maps | rozekc_washtenaw
-  WashtenawParcels | Feature Service | https://services1.arcgis.com/7k5pwykhBf04bSfy/arcgis/rest/services/WashtenawParcels/FeatureServer | mgoodri4_emich
-  WhitneyAreaParcels | Feature Service | https://services1.arcgis.com/4ezfu5dIwH83BUNL/arcgis/rest/services/WhitneyAreaParcels/FeatureServer | sjbrines_umich
-  GI Opportunities | Feature Service | https://services1.arcgis.com/7k5pwykhBf04bSfy/arcgis/rest/services/GI_Opportunities/FeatureServer | esanfor4@emich.edu_emich
-  Parcels | Document Link | https://ewashtenaw.sharefile.com/d-s5770550a0a10456a88b9d4415a01f681 | rozekc_washtenaw
-  WashtenawCountyBoundaries | Feature Service | https://services9.arcgis.com/OZpFar0P6ONJzHod/arcgis/rest/services/WashtenawCountyBoundaries/FeatureServer | clarkjoela
-  Parcels for Washtenaw County | Feature Service | https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/Parcels_for_Washtenaw_County/FeatureServer | sdavid0600@scrippscollege.edu_claremont
-  Washtenaw County Parcel Data | Feature Service | https://services1.arcgis.com/4ezfu5dIwH83BUNL/arcgis/rest/services/Washtenaw_County_Parcel_Data/FeatureServer | dmudie_umich
-  ParcelDrafter | Feature Service | https://services2.arcgis.com/xRI3cTw3hPVoEJP0/arcgis/rest/services/ParcelDrafter/FeatureServer | rozekc_washtenaw
-  Washtenaw County rail adjacent parcels  | Feature Service | https://services5.arcgis.com/CMOQT7mWtUUHliSs/arcgis/rest/services/Washtenaw_County_rail_adjacent_parcels_/FeatureServer | Blake_ShowersTurner20
-  Southeast Michigan Conservation and Recreation Fee Lands | Feature Service | https://services2.arcgis.com/5I7u4SJE1vUr79JC/arcgis/rest/services/SE_MI_Fee_Lands/FeatureServer | hmarshall@ducks.org_duinc
-  Washtenaw County Subdivisions | Feature Service | https://services1.arcgis.com/4ezfu5dIwH83BUNL/arcgis/rest/services/Washtenaw_County_Subdivisions/FeatureServer | jmschell_umich
-  ann arbor zipcodes | Feature Service | https://services1.arcgis.com/4ezfu5dIwH83BUNL/arcgis/rest/services/ann_arbor_zipcodes/FeatureServer | brianast_umich
-  MunicipalBoundary | Feature Service | https://services9.arcgis.com/iVM3zkrYbp8yN9qF/arcgis/rest/services/MunicipalBoundary/FeatureServer | admin.dexter.mi
-  Parcels - City of Ypsilanti | Feature Service | https://utility.arcgis.com/usrsvcs/servers/62c5543223854bfd87a0f0317a08098e/rest/services/OverlayQuery/MapServer/0 | rozekc_washtenaw
-  Township_Parcels_120621 | Feature Service | https://services1.arcgis.com/ZyuQAFDZ3HsELH0k/arcgis/rest/services/Township_Parcels_120621/FeatureServer | user_PCT
-  Parcels - City of Dexter | Feature Service | https://utility.arcgis.com/usrsvcs/servers/62c5543223854bfd87a0f0317a08098e/rest/services/OverlayQuery/MapServer/0 | rozekc_washtenaw
-  Land Use 2010 | Feature Service | https://services2.arcgis.com/PpbvckyUgaYqseNQ/arcgis/rest/services/Land_Use_2010/FeatureServer | SmithGroupAnnArbor
-  Millage_PARCELS_2025 | Feature Service | https://services1.arcgis.com/ZyuQAFDZ3HsELH0k/arcgis/rest/services/Millage_PARCELS_2025/FeatureServer | user_PCT
-  Ann Arbor Parcels | Feature Service | https://services2.arcgis.com/PpbvckyUgaYqseNQ/arcgis/rest/services/Ann_Arbor_Parcels/FeatureServer | SmithGroupAnnArbor
-  Rentals by Municipality | Feature Service | https://services2.arcgis.com/xRI3cTw3hPVoEJP0/arcgis/rest/services/Rentals_by_Municipality/FeatureServer | rozekc_washtenaw
-  2025 Auction Parcels | Feature Service | https://services2.arcgis.com/xRI3cTw3hPVoEJP0/arcgis/rest/services/2025_Auction_Parcels/FeatureServer | saltield_washtenaw
-  2026 Auction Parcels | Feature Service | https://services2.arcgis.com/xRI3cTw3hPVoEJP0/arcgis/rest/services/2026_Auction_Parcels/FeatureServer | saltield_washtenaw
-  Civic Rec Residency | Feature Service | https://services.arcgis.com/eKu0BIfy09ymzWZF/arcgis/rest/services/RecPro_Residency/FeatureServer | kvasquez1
-  MunicipalBoundaries | Feature Service | https://services9.arcgis.com/iVM3zkrYbp8yN9qF/arcgis/rest/services/MunicipalBoundaries/FeatureServer | admin.dexter.mi
-  AEOIP 2024: Park Lyndon | StoryMap | https://storymaps.arcgis.com/stories/73c148168cb34698b195940e93045f68 | jepaki_mtu
+===== https://scgis.shelbycountytn.gov/serverhigh/rest/services/Parcel/ASSR_INT_CUR_Parcel/MapServer?f=json
+ status 200 application/json; charset=UTF-8 3378
+  first bytes: b'{"currentVersion":11.5,"cimVersion":"3.5.0","serviceDescription":"This data is owned by Shelby County Government and is for the sole use of ReGIS its participants and their authorized agents.\\nThis data may NOT be displayed publicly, sold or transferred to any other entity without the written consent of ReGIS.\\nThis data is shared via the ReGIS Cooperative GIS Data Sharing Agreement and subject to all limitations therein specified.\\nPlease Contact ReGIS Administrator at 160 N Main St STE1000 Memphis, TN 38103 for more information.","mapName":"Layers","description":"","copyrightText":"Shelby County ITS / ReGIS 160 North Main, Suite 1000, Memphis, TN 38103 email: ReGIS@shelbycountytn.gov | www.gis.shelbycountytn.gov ","supportsDynamicLayers":true,"layers":[{"id":0,"name":"Current Parcels","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":250000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon","supportsDynamicLegends":true}],"tables":[],"spatialReference":{"wkid":102100,"latestWkid":3857,"xyTolerance":0.001,"zTolerance":0.001,"mTolerance":0.001,"falseX":-20037700,"falseY":-30241100,"xyUnits":1.4892314192838538E8,"falseZ":-100000,"zUnits":10000,"falseM":-100000,"mUnits":10000},"singleFusedMapCache":false,"initialExtent":{"xmin":-1.0055426600301431E7,"ymin":4182525.7626200025,"xmax":-9975280.130998572,"ymax":4222451.66920286,"spatialReference":{"wkid":102100,"latestWkid":3857,"xyTolerance":0.001,"zTolerance":0.001,"mTolerance":0.001,"falseX":-20037700,"falseY":-30241100,"xyUnits":1.4892314192838538E8,"falseZ":-100000,"zUnits":10000,"falseM":-100000,"mUnits":10000}},"fullExtent":{"xmin":-1.00527529256E7,"ymin":4162931.1295000017,"xmax":-9977954.4678,"ymax":4219653.331600003,"spatialReference":{"wkid":102100,"latestWkid":3857,"xyTolerance":0.001,"zTolerance":0.001,"mTolerance":0.001,"falseX":-20037700,"falseY":-30241100,"xyUnits":1.4892314192838538E8,"falseZ":-100000,"zUnits":10000,"falseM":-100000,"mUnits":10000}},"datesInUnknownTimezone":false,"minScale":250000,"maxScale":0,"units":"esriMeters","supportedImageFormatTypes":"PNG32,PNG24,PNG,JPG,DIB,TIFF,EMF,PS,PDF,GIF,SVG,SVGZ,BMP","documentInfo":{"Title":"","Author":"","Comments":"This data is owned by Shelby County Government and is for the sole use of ReGIS its participants and their authorized agents.\\nThis data may NOT be displayed publicly, sold or transferred to any other entity without the written consent of ReGIS.\\nThis data is shared via the ReGIS Cooperative GIS Data Sharing Agreement and subject to all limitations therein specified.\\nPlease Contact ReGIS Administrator at 160 N Main St STE1000 Memphis, TN 38103 for more information.","Subject":"Parcels for Internal Use ONLY","Category":"","Version":"10.1","AntialiasingMode":"None","TextAntialiasingMode":"Force","Keywords":"Parcels"},"supportsQueryDomains":true,"capabilities":"Map,Query,Data","supportedQueryFormats":"JSON, geoJSON, PBF","exportTilesAllowed":false,"referenceScale":0.0,"supportsDatumTransformation":true,"archivingInfo":{"supportsHistoricMoment":false},"supportsClipping":true,"supportsSpatialFilter":true,"supportsTimeRelation":true,"supportsQueryDataElements":true,"mapUnits":{"uwkid":9001},"maxSelectionCount":2000,"maxRecordCount":1000,"maxImageHeight":4096,"maxImageWidth":4096,"supportedExtensions":"","serviceItemId":"06d178bd3024444ea19b218eea4a39e0"}'
+  parcel-like services: []
+  layers: [(0, 'Current Parcels')]
 
-===== https://www.arcgis.com/sharing/rest/search?q=Lancaster%20County%20PA%20parcels%20assessment&num=30&f=json
-  Parcels | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Parcels_owners/FeatureServer | mjlittle_Chesco
-  County Parcels Patriot View | Feature Service | https://services3.arcgis.com/rJcpRneDUBgTeCT3/arcgis/rest/services/SDE_County_Parcels_Patriot_View/FeatureServer | lcg-admin_LANCOGIS
-  Parcels Research | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Parcels_owners/FeatureServer | achan_udel
-  Parcels | Feature Service | https://services1.arcgis.com/I6XnrlnguPDoEObn/arcgis/rest/services/Parcels_HUBnew/FeatureServer | CPintarch_lancastercountypa
-  University of South Carolina System Parcels  | Feature Service | https://services1.arcgis.com/pRKvFlmLlelBHFfD/arcgis/rest/services/USC_System_Parcels/FeatureServer | kevinbhaynes
-  Parcels_HUB_390 | Feature Service | https://services3.arcgis.com/yy3Y2xxSi397ufGR/arcgis/rest/services/Parcels_HUB_390/FeatureServer | jmassrie
-  ParcelsMTonly_07252023 | Feature Service | https://services3.arcgis.com/yy3Y2xxSi397ufGR/arcgis/rest/services/ParcelsMTonly_07252023/FeatureServer | GISVendor_MTParks
-  Parcels_HUB_02052024 | Feature Service | https://services3.arcgis.com/yy3Y2xxSi397ufGR/arcgis/rest/services/Parcels_HUB_02052024/FeatureServer | GISVendor_MTParks
-  Parcels_MT09212023_Clip | Feature Service | https://services3.arcgis.com/yy3Y2xxSi397ufGR/arcgis/rest/services/Parcels_MT09212023_Clip/FeatureServer | GISVendor_MTParks
-  Parcel Boundaries | Feature Service | https://services5.arcgis.com/epd1ZYzxKHYU5K04/arcgis/rest/services/Parcel_Boundaries/FeatureServer | lancasterfarmlandtrust
-  Parcels_HUB | Feature Service | https://services3.arcgis.com/yy3Y2xxSi397ufGR/arcgis/rest/services/Parcels_HUB/FeatureServer | GISVendor_MTParks
-  Parcels Authoritative | Feature Service | https://services2.arcgis.com/yoSAzTl66kF8evWN/arcgis/rest/services/Parcles/FeatureServer | LASA_GIS
-  Indian Run Catchment Parcels_WFL1 | Feature Service | https://services8.arcgis.com/YdYfF1JggYoLfoFj/arcgis/rest/services/Indian_Run_Catchment_Parcels_WFL1/FeatureServer | dmerritt_fandm
-  Parcels | Feature Service | https://services3.arcgis.com/yy3Y2xxSi397ufGR/arcgis/rest/services/Parcels/FeatureServer | jmassrie
-  Parcels_HUB_02052024 | Layer Package |  | GISVendor_MTParks
-  Parcel360 | Feature Service | https://services3.arcgis.com/cxygbzM0bxWuEMa0/arcgis/rest/services/Parcel360/FeatureServer | greidel_rettew
-  Parcels_HUB_390 | Service Definition |  | jmassrie
-  Parcels_HUB_02052024 | Service Definition |  | GISVendor_MTParks
-  Parcels_HUB | Service Definition |  | GISVendor_MTParks
-  Parcels | Feature Service | https://services3.arcgis.com/Llt7kctnaMEA6beb/arcgis/rest/services/Parcels_2024/FeatureServer | Elijah.Yearick
-  ParcelsMTonly_07252023 | Service Definition |  | GISVendor_MTParks
-  Cityview Parcels | Feature Service | https://services1.arcgis.com/jdavPUqnBVRDsKgB/arcgis/rest/services/Cityview_Parcels/FeatureServer | Dave@GIS
-  ParcelsInLancasterCity (Enterprise) | Feature Service | https://utility.arcgis.com/usrsvcs/servers/57799aca95d04dddae987d80f955149b/rest/services/City_Parcels/FeatureServer/0 | Dave@GIS
-  County Parcels on Enterprise gdb | Feature Service | https://utility.arcgis.com/usrsvcs/servers/5256184463dc48c3abfed1c55b9e9874/rest/services/County_Parcels/FeatureServer/0 | Dave@GIS
-  Parks Analysis | Feature Service | https://services7.arcgis.com/2hYXmwteFLemN5bW/arcgis/rest/services/Parks_Analysis_WFL1/FeatureServer | pphelan@ucla.edu_gisucla
-  Parcels | Feature Service | https://services1.arcgis.com/I6XnrlnguPDoEObn/arcgis/rest/services/Parcels/FeatureServer | CPintarch_lancastercountypa
-  Parcel View | Feature Service | https://services2.arcgis.com/yoSAzTl66kF8evWN/arcgis/rest/services/Parcel_View/FeatureServer | LASA_GIS
+===== https://services1.arcgis.com/I6XnrlnguPDoEObn/arcgis/rest/services/Parcels_HUBnew/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | PIN | X_Y | ACCOUNT | DISTRICT | MAP | BLOCK | LOT | C_T | MASTERCARD | DEED_AREA | SOURCE | REF_BLOCK | REF_LOT | PARENT_PIN | EFF_DATE | SUBPLAN | OLD_PIN | LANDUSECD | DEED_ACRES | HOUSE_NO | STREET_DIR | STREET_NAME | STREET_SFX | STR_POST_DIR | STR_UNIT_T | STR_UNIT_N | OWNER_NAME | OWNERADD1 | OWNERADD2 | OWNERADD3 | OWNER_CITY | OWNERSTATE | OWNER_ZIP | SALE_PRICE | LANDASSESS | BLDGASSESS | TOTLASSESS | TAX_EXEMPT | ACT_319 | SALE_DATE | DEED_DATE | ACTIVEFLAG | DEED_BK_PG | ADDRESS | HOUSE_NO_S | HOUSE_TO_N | NEIGHBORHOOD | EDIT_DATE | EDIT_BY | EDIT_TYPE | TRANS_ID | TRANS_STATUS | TRATE_ID | GlobalID | PRSVD_FARM | Shape__Area | Shape__Length
+ rows: 189197
+  columns: OBJECTID | PIN | X_Y | ACCOUNT | DISTRICT | MAP | BLOCK | LOT | C_T | MASTERCARD | DEED_AREA | SOURCE | REF_BLOCK | REF_LOT | PARENT_PIN | EFF_DATE | SUBPLAN | OLD_PIN | LANDUSECD | DEED_ACRES | HOUSE_NO | STREET_DIR | STREET_NAME | STREET_SFX | STR_POST_DIR | STR_UNIT_T | STR_UNIT_N | OWNER_NAME | OWNERADD1 | OWNERADD2 | OWNERADD3 | OWNER_CITY | OWNERSTATE | OWNER_ZIP | SALE_PRICE | LANDASSESS | BLDGASSESS | TOTLASSESS | TAX_EXEMPT | ACT_319 | SALE_DATE | DEED_DATE | ACTIVEFLAG | DEED_BK_PG | ADDRESS | HOUSE_NO_S | HOUSE_TO_N | NEIGHBORHOOD | EDIT_DATE | EDIT_BY | EDIT_TYPE | TRANS_ID | TRANS_STATUS | TRATE_ID | GlobalID | PRSVD_FARM | Shape__Area | Shape__Length
+  row: {"OBJECTID": 281867517, "PIN": "090-2414238-361344-0-0000", "X_Y": "2414238-361344", "ACCOUNT": "0902384400000", "DISTRICT": "090", "MAP": "1N", "BLOCK": "2", "LOT": "2", "C_T": " ", "MASTERCARD": "N", "DEED_AREA": "5.5", "SOURCE": "AC", "REF_BLOCK": " ", "REF_LOT": " ", "PARENT_PIN": " ", "EFF_DATE": null, "SUBPLAN": "(hidden)", "OLD_PIN": "0901N    2    2", "LANDUSECD": "190", "DEED_ACRES": 5.5, "HOUSE_NO": "1164", "STREET_DIR": " ", "STREET_NAME": "(hidden)", "STREET_SFX": "RD", "STR_POST_DIR": " ", "STR_UNIT_T": " ", "STR_UNIT_N": " ", "OWNER_NAME": "(hidden)", "OWNERADD1": "(hidden)", "OWNERADD2": "(hidden)", "OWNERADD3": "(hidden)", "OWNER_CITY": "(hidden)", "OWNERSTATE": "(hidden)", "OWNER_ZIP": "(hidden)", "SALE_PRICE": 1, "LANDASSESS": 81600, "BLDGASSESS": 200, "TOTLASSESS": 81800, "TAX_EXEMPT": "N", "ACT_319": " ", "SALE_DATE": 20020128, "DEED_DATE": 20020128, "ACTIVEFLAG": " ", "DEED_BK_PG": "5043769", "ADDRESS": "1164 SPORTSMAN RD", "HOUSE_NO_S": " ", "HOUSE_TO_N": " ", "NEIGHBORHOOD": "0901", "EDIT_DATE": 1339495447000, "EDIT_BY": "BARANOWD", "EDIT_TYPE": 1, "TRANS_ID": null, "TRANS_STATUS": null, "TRATE_ID": "2414239361344_TRATE", "GlobalID": "95205eb3-f1a1-4dfa-8d84-c18306c061f9", "PRSVD_FARM": "", "Shape__Area": 240074.95056152344, "Shape__Length": 2104.0978915556666}
+  row: {"OBJECTID": 281867518, "PIN": "090-2414697-360563-0-0000", "X_Y": "2414458-360604", "ACCOUNT": "0906976300000", "DISTRICT": "090", "MAP": "1N", "BLOCK": "2", "LOT": "7", "C_T": " ", "MASTERCARD": "N", "DEED_AREA": "28.7", "SOURCE": "AC", "REF_BLOCK": " ", "REF_LOT": "1A", "PARENT_PIN": "901N-2-7", "EFF_DATE": 907804800000, "SUBPLAN": "(hidden)", "OLD_PIN": "0901N    2    7", "LANDUSECD": "910", "DEED_ACRES": 28.7, "HOUSE_NO": "1156", "STREET_DIR": " ", "STREET_NAME": "(hidden)", "STREET_SFX": "RD", "STR_POST_DIR": " ", "STR_UNIT_T": " ", "STR_UNIT_N": " ", "OWNER_NAME": "(hidden)", "OWNERADD1": "(hidden)", "OWNERADD2": "(hidden)", "OWNERADD3": "(hidden)", "OWNER_CITY": "(hidden)", "OWNERSTATE": "(hidden)", "OWNER_ZIP": "(hidden)", "SALE_PRICE": 625000, "LANDASSESS": 299500, "BLDGASSESS": 313700, "TOTLASSESS": 613200, "TAX_EXEMPT": "N", "ACT_319": "01", "SALE_DATE": 20200714, "DEED_DATE": 20200714, "ACTIVEFLAG": " ", "DEED_BK_PG": "6532628", "ADDRESS": "1156 SPORTSMAN RD", "HOUSE_NO_S": " ", "HOUSE_TO_N": " ", "NEIGHBORHOOD": "0901", "EDIT_DATE": 1493031314000, "EDIT_BY": "STRICKLD", "EDIT_TYPE": 1, "TRANS_ID": null, "TRANS_STATUS": null, "TRATE_ID": "2414457360603_TRATE", "GlobalID": "54426218-a2e8-497f-a1a5-ba09fd31ec6e", "PRSVD_FARM": "", "Shape__Area": 1213909.9059448242, "Shape__Length": 4457.222707468632}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Chester%20County%20PA%20parcels&num=30&f=json
-  Chester County Land Use Symbolized | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Chester_County_Land_Use_Symbolized/FeatureServer | rdrake_Chesco
-  Parcels | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Parcels_owners/FeatureServer | mjlittle_Chesco
-  Chester County Land Use | Map Service | https://tiles.arcgis.com/tiles/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Chester_County_Land_Use/MapServer | cmurtoff_Chesco
-  Solar Grid Opportunities Parcels | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Solar_Grid_Opportunities_Parcels/FeatureServer | cmurtoff_Chesco
-  PARCEL_INACTIVE | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/PARCEL_INACTIVE/FeatureServer | mvolz_Chesco
-  Parcels East Vincent | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Parcels_East_Vincent/FeatureServer | rdrake_Chesco
-  OSP_Parcels | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/OSP_Parcels/FeatureServer | cmurtoff_Chesco
-  Updated Development Map | Feature Service | https://services8.arcgis.com/F06fszt0Xp6od73d/arcgis/rest/services/Parcels4/FeatureServer | mstraut_phoenixville
-  Publicly_Owned_Parcels | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Publicly_Owned_Parcels/FeatureServer | cmurtoff_Chesco
-  ClimateFarmsNaturalFeatures_Parcels | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/ClimateFarmsNaturalFeatures_Parcels/FeatureServer | cmurtoff_Chesco
-  RecreationAccess_Parcels | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/RecreationAccess_Parcels/FeatureServer | cmurtoff_Chesco
-  Accessible_Guide_Parcels_20260812 | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Accessible_Guide_Parcels_20260812/FeatureServer | cmurtoff_Chesco
-  Development | Feature Service | https://services8.arcgis.com/F06fszt0Xp6od73d/arcgis/rest/services/Development/FeatureServer | astrunk_Phoenixville
-  Top Ten Largest Non Residential Projects in SQFT 2022 | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Top_Ten_Largest_Non_Residential_Projects_in_SQFT_2022/FeatureServer | rdrake_Chesco
-  Top Ten Largest Non Residential Projects in SQFT 2023 | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Top_Ten_Largest_Non_Residential_Projects_in_SQFT_2023/FeatureServer | rdrake_Chesco
-  Birmingham_HR_20260227 | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Birmingham_HR_20260227/FeatureServer | cmurtoff_Chesco
-  Top Ten Largest Non Residential Projects in SQFT 2024 | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Figure_11_Top_Ten_Largest_Non_Residential_Projects_in_SQFT_2024/FeatureServer | rdrake_Chesco
-  Updated Borough Map | Feature Service | https://services8.arcgis.com/F06fszt0Xp6od73d/arcgis/rest/services/Updated_Borough_Map/FeatureServer | astrunk_Phoenixville
-  UpperOxford_ASA_2023 | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/UpperOxford_ASA_2023/FeatureServer | cmurtoff_Chesco
-  Solar2024v2 | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Solar2024v2/FeatureServer | rdrake_Chesco
-  Development_Opportunity_Sites | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Development_Opportunity_Sites/FeatureServer | cmurtoff_Chesco
-  Borough | Feature Service | https://services8.arcgis.com/F06fszt0Xp6od73d/arcgis/rest/services/Borough/FeatureServer | mstraut_phoenixville
-  ClimateFarmsNaturalFeatures_Parcels | Service Definition |  | cmurtoff_Chesco
-  RecreationAccess_Parcels | Service Definition |  | cmurtoff_Chesco
-  Figure19_2025 | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Figure19_2025/FeatureServer | rdrake_Chesco
-  OpenSpacePrioritization_SubjectParcels | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/OpenSpacePrioritization_SubjectParcels/FeatureServer | cmurtoff_Chesco
-  Parcels Research | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Parcels_owners/FeatureServer | achan_udel
-  Duplexes | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Duplexes/FeatureServer | rdrake_Chesco
-  Protected_Farms | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/Protected_Farms/FeatureServer | cmurtoff_Chesco
-  HOA_Parcels24_23d | Feature Service | https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/HOA_Parcels24_23d/FeatureServer | cmurtoff_Chesco
+===== https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Parcels/FeatureServer/0
+ name: Bucks County Parcels | max rows per page: 2000
+  fields: OBJECTID | PARCEL_NUM | ADDRESS | MUNICIPALITY | DEED_AREA | OWNER1 | OWNER2 | CARE_OF | LAND_VALUE | BUILDING_VALUE | TOTAL_VALUE | LAND_USE_CODE | MODIFY_DATE | Shape__Area | Shape__Length
+ rows: 238306
+  columns: OBJECTID | PARCEL_NUM | ADDRESS | MUNICIPALITY | DEED_AREA | OWNER1 | OWNER2 | CARE_OF | LAND_VALUE | BUILDING_VALUE | TOTAL_VALUE | LAND_USE_CODE | MODIFY_DATE | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "PARCEL_NUM": "54-010-001-914", "ADDRESS": "914 YARDLEY COMMONS", "MUNICIPALITY": "Yardley Borough", "DEED_AREA": null, "OWNER1": "(hidden)", "OWNER2": "(hidden)", "CARE_OF": null, "LAND_VALUE": 0, "BUILDING_VALUE": 15200, "TOTAL_VALUE": 15200, "LAND_USE_CODE": "1013", "MODIFY_DATE": 1753879136000, "Shape__Area": 652.2422485351562, "Shape__Length": 120.69431264792044}
+  row: {"OBJECTID": 2, "PARCEL_NUM": "54-010-001-913", "ADDRESS": "913 YARDLEY COMMONS", "MUNICIPALITY": "Yardley Borough", "DEED_AREA": null, "OWNER1": "(hidden)", "OWNER2": "(hidden)", "CARE_OF": null, "LAND_VALUE": 0, "BUILDING_VALUE": 15520, "TOTAL_VALUE": 15520, "LAND_USE_CODE": "1013", "MODIFY_DATE": 1753879136000, "Shape__Area": 532.90625, "Shape__Length": 99.77277583149477}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Bucks%20County%20parcels&num=30&f=json
-  Bucks County Owned Parcels | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Owned_Parcels/FeatureServer | BucksCountyGIS
-  Bucks County Parcels | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Parcels/FeatureServer | BucksCountyGIS
-  Bucks County Preserved Parcels | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Preserved_Parcels/FeatureServer | BucksCountyGIS
-  DVRPC_Land_Use_2015___Undeveloped | Feature Service | https://services1.arcgis.com/LWtWv6q6BJyKidj8/arcgis/rest/services/DVRPC_Land_Use_2015___Undeveloped/FeatureServer | DVRPCGIS
-  Bucks County Owned Parcels | Web Map |  | agheimark_BucksGIS
-  East Fork Buck Creek Watershed Parcels_WFL1 | Feature Service | https://services5.arcgis.com/HBIN2hfRscrws7eM/arcgis/rest/services/East_Fork_Buck_Creek_Watershed_Parcels_WFL1/FeatureServer | engineer4848
-  East Fork Buck Creek Watershed Parcels | Web Map | None | engineer4848
-  East Fork Buck Creek Watershed Parcels_WFL1 | Service Definition | None | engineer4848
-  Archbold's Buck Island Ranch - Current Boundaries | Feature Service | https://services6.arcgis.com/r6oiZlMlrZIl4SUx/arcgis/rest/services/Archbold_Buck_Island_Ranch_Current_Boundaries/FeatureServer | FLWC_GIS1
-  Bucks County PA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/bucks_county_pa_parcels/FeatureServer | wharcgisdeveloper
-  Impervious Surface Viewer | Web Map | None | CGrossRVE
-  Bucks County Act 319 | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Act_319/FeatureServer | BucksCountyGIS
-  BM_Parcels_Aug23 | Feature Service | https://services9.arcgis.com/w0Aghr4FUhMpT8fY/arcgis/rest/services/BM_Parcels_Sept2021/FeatureServer | radulaney
-  Bucks County Owned Parcels | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Owned_Parcels/FeatureServer | ckenny_BucksGIS
-  Bucks County Industrial Parcels | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Industrial_Parcels/FeatureServer | jsung_BucksGIS
-  BM_Parcels_Aug25 | Feature Service | https://services9.arcgis.com/w0Aghr4FUhMpT8fY/arcgis/rest/services/BM_Parcels_Aug25/FeatureServer | radulaney
-  DVRPC_County_Boundaries | Feature Service | https://services1.arcgis.com/LWtWv6q6BJyKidj8/arcgis/rest/services/DVRPC_County_Boundaries/FeatureServer | DVRPCGIS
-  Impervious Surface Viewer Middletown | Web Map | None | CGrossRVE
-  Impervious Surface Viewer | Web Mapping Application | https://rve.maps.arcgis.com/apps/instant/sidebar/index.html?appid=9a0b1f84094b4562a52443deeaa287f6 | CGrossRVE
-  Other Private Preserved Parcels | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Other_Private_Preserved_Parcels/FeatureServer | BucksCountyGIS
-  COUNTY OF BUCKS | Web Map | None | ksspencer
-  BM_Parcels_Aug23 | Service Definition |  | radulaney
-  Sylvania_CityLimits | Feature Service | https://services5.arcgis.com/6IiydNrBLAAfmCgg/arcgis/rest/services/Sylvania_CityLimits/FeatureServer | hlarisey_ISE
-  Bucks County Parcels | Feature Service | https://services8.arcgis.com/5WoHUYj3fs3XBjAg/arcgis/rest/services/Bucks_County_Parcels/FeatureServer | KCI_NEPA
-  Bucks County Parcel & Floodplain Viewer | Web Mapping Application | https://BucksGIS.maps.arcgis.com/apps/webappviewer/index.html?id=2eda3020dd9847eaa00d1d6c0764a607 | agheimark_BucksGIS
-  Delaware Canal Parcels | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Delaware_Canal_Parcels/FeatureServer | jcapista_BucksGIS
-  Bucks County Agricultural Security Areas | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/D0CAc/FeatureServer | BucksCountyGIS
-  Bucks County Attachment 7, Locations of Islands and Parcels | Web Map | None | penndotgis
-  Bucks County Parcels | Feature Service | https://services8.arcgis.com/tYbyA2CnUcjfSnwp/arcgis/rest/services/Bucks_County_Parcels/FeatureServer | Amber.McCann@kci.com_kci_am
-  East Fork Buck Creek Watershed Parcels | Web Mapping Application | https://cceo.maps.arcgis.com/apps/webappviewer/index.html?id=030f4d79f3a54d84bf1f0821f1ebe2ce | engineer4848
+===== https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/MapServer/0
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | PIDN | DISTRICT | BLOCK | MAP | PARCEL | PARCEL_MAJOR | PARCEL_MINOR | LEASEHD | DEED_BK | DEED_PG | SITE_ST_NO | SITE_ST_DIR | SITE_ST_NAME | SITE_ST_SUF | PROPADR | OWNER_FULL | OWN_NAME1 | OWN_NAME2 | MAIL_ADDR_FULL | MAIL_ADDR1 | MAIL_ADDR2 | MAIL_ADDR3 | PREV_OWNER | CLASS | LUC | ACRES | STYLE | NUM_STORIE | RES_LIVING_AREA | YRBLT | CLEAN_GREEN | HEATSYS | FUEL | UTILITY | APRLAND | APRBLDG | APRTOTAL | SALEDT | PRICE | PREV_PRICE | SCHOOL_DIS | COMM_STRUC | COMM_YEAR_BUILT | COMM_BUILDING_SQ_FT | GRADE | CDU | Shape | GlobalID
+ rows: 176507
+  columns: OBJECTID | PIDN | DISTRICT | BLOCK | MAP | PARCEL | PARCEL_MAJOR | PARCEL_MINOR | LEASEHD | DEED_BK | DEED_PG | SITE_ST_NO | SITE_ST_DIR | SITE_ST_NAME | SITE_ST_SUF | PROPADR | OWNER_FULL | OWN_NAME1 | OWN_NAME2 | MAIL_ADDR_FULL | MAIL_ADDR1 | MAIL_ADDR2 | MAIL_ADDR3 | PREV_OWNER | CLASS | LUC | ACRES | STYLE | NUM_STORIE | RES_LIVING_AREA | YRBLT | CLEAN_GREEN | HEATSYS | FUEL | UTILITY | APRLAND | APRBLDG | APRTOTAL | SALEDT | PRICE | PREV_PRICE | SCHOOL_DIS | COMM_STRUC | COMM_YEAR_BUILT | COMM_BUILDING_SQ_FT | GRADE | CDU | Shape | GlobalID
+  row: {"OBJECTID": 1, "PIDN": "0100101000100", "DISTRICT": "01", "BLOCK": "001", "MAP": "01", "PARCEL": "000100", "PARCEL_MAJOR": "0001", "PARCEL_MINOR": "00", "LEASEHD": "00000", "DEED_BK": "2890", "DEED_PG": "6945", "SITE_ST_NO": 1, "SITE_ST_DIR": "S", "SITE_ST_NAME": "(hidden)", "SITE_ST_SUF": "ST", "PROPADR": "1 S GEORGE ST", "OWNER_FULL": "(hidden)", "OWN_NAME1": "(hidden)", "OWN_NAME2": "(hidden)", "MAIL_ADDR_FULL": "(hidden)", "MAIL_ADDR1": "(hidden)", "MAIL_ADDR2": "(hidden)", "MAIL_ADDR3": "(hidden)", "PREV_OWNER": "(hidden)", "CLASS": "C", "LUC": "371", "ACRES": 0.048, "STYLE": null, "NUM_STORIE": null, "RES_LIVING_AREA": null, "YRBLT": null, "CLEAN_GREEN": null, "HEATSYS": null, "FUEL": null, "UTILITY": "All Public", "APRLAND": 32600.0, "APRBLDG": 474520.0, "APRTOTAL": 507120.0, "SALEDT": "10-JUN-2026", "PRICE": 1.0, "PREV_PRICE": 1300000.0, "SCHOOL_DIS": "028", "COMM_STRUC": "371", "COMM_YEAR_BUILT": 1900, "COMM_BUILDING_SQ_FT": 4290, "GRADE": null, "CDU": null, "Shape": null, "GlobalID": "{BFB45A8D-84B6-4C0E-966F-F860DE8239BD}"}
+  row: {"OBJECTID": 2, "PIDN": "0100101000200", "DISTRICT": "01", "BLOCK": "001", "MAP": "01", "PARCEL": "000200", "PARCEL_MAJOR": "0002", "PARCEL_MINOR": "00", "LEASEHD": "00000", "DEED_BK": "1830", "DEED_PG": "3825", "SITE_ST_NO": 7, "SITE_ST_DIR": "S", "SITE_ST_NAME": "(hidden)", "SITE_ST_SUF": "ST", "PROPADR": "7 S GEORGE ST", "OWNER_FULL": "(hidden)", "OWN_NAME1": "(hidden)", "OWN_NAME2": "(hidden)", "MAIL_ADDR_FULL": "(hidden)", "MAIL_ADDR1": "(hidden)", "MAIL_ADDR2": "(hidden)", "MAIL_ADDR3": "(hidden)", "PREV_OWNER": "(hidden)", "CLASS": "C", "LUC": "372", "ACRES": 0.055, "STYLE": null, "NUM_STORIE": null, "RES_LIVING_AREA": null, "YRBLT": null, "CLEAN_GREEN": null, "HEATSYS": null, "FUEL": null, "UTILITY": "All Public", "APRLAND": 27990.0, "APRBLDG": 130030.0, "APRTOTAL": 158020.0, "SALEDT": "02-AUG-2006", "PRICE": 265000.0, "PREV_PRICE": 1.0, "SCHOOL_DIS": "028", "COMM_STRUC": "371", "COMM_YEAR_BUILT": 1900, "COMM_BUILDING_SQ_FT": 5508, "GRADE": null, "CDU": null, "Shape": null, "GlobalID": "{33B23CC4-CAD3-4BED-B789-BDFF430D6CED}"}
 
-===== https://www.arcgis.com/sharing/rest/search?q=Dauphin%20County%20parcels&num=30&f=json
-  Dauphin County Parcel Map | Web Map |  | kpiatt_dauphinco
-  DC Parcels | Feature Service | https://gis.dauphincounty.org/arcgis/rest/services/Parcels/MapServer/1 | kpiatt_dauphinco
-  Dauphin County Parcel Viewer Backup | Web Experience | https://experience.arcgis.com/experience/e5e7ed9d062343709354d09730d4a421 | mmillhouse_dauphinco
-  Dauphin County PA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/dauphin_county_pa_parcels/FeatureServer | wharcgisdeveloper
-  Dauphin County Parcel Viewer Experience Builder | Web Experience | https://experience.arcgis.com/experience/fad6c1de6d294923acfaa212d6d33d1d | mmillhouse_dauphinco
-  Parcel Characteristics | Feature Service | https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_ParcelCharacteristic/FeatureServer | mmillhouse_dauphinco
-  Parcel Dimensions | Feature Service | https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_ParcelDimensions/FeatureServer | kpiatt_dauphinco
-  Parcels Master | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Hbg_Parcels2015/FeatureServer | gknight3
-  DC Parcel Dimensions | Feature Service | https://gis.dauphincounty.org/arcgis/rest/services/Parcels/MapServer/0 | kpiatt_dauphinco
-  Parcels | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/CoH_Parcels/FeatureServer | alevendoski_cohbg
-  Parcel Boundaries Dauphin County | Feature Service | https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/Parcel_Boundaries_NEW/FeatureServer | emrubin_COHBG
-  Tax Roll Table | Feature Service | https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/Tax_Roll_Table/FeatureServer | mmillhouse_dauphinco
-  Parcel Boundaries | Feature Service | https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_Parcels/FeatureServer | mmillhouse_dauphinco
-  Tax Assessment District Codes | Feature Service | https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_TAX_CODES/FeatureServer | kpiatt_dauphinco
-  Parks and Playgrounds | Feature Service | https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_ParksPlaygrounds/FeatureServer | kpiatt_dauphinco
-  Property Tax Parcels July 2026 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Property_Tax_Parcels_July_2026/FeatureServer | ncdow_COHBG
-  Property Tax Parcels January 2026 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Property_Tax_Parcels_January_2026/FeatureServer | ncdow_COHBG
-  Property Tax Parcels January 2025 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Property_Tax_Parcels_January_2025/FeatureServer | ncdow_COHBG
-  Dauphin County Parcel View | Document Link | https://gis.dauphincounty.org/dauphincountyparcelviewer/ | twilson@swataratwp.com
-  Dauphin | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/dauphin/FeatureServer | wharcgisdeveloper
-  Property Tax Parcels January 2024 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Property_Tax_Parcels_January_2024/FeatureServer | alevendoski_cohbg
-  Property Tax Parcels July 2022 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Property_Tax_Parcels_June_2022_New/FeatureServer | alevendoski_cohbg
-  Property Tax Parcels January 2022 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Property_Tax_Parcels_January_2022/FeatureServer | alevendoski_cohbg
-  Property Tax Parcels January 2023 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Property_Tax_Parcels_January_2023/FeatureServer | alevendoski_cohbg
-  Property Tax Parcels July 2024 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/PTP_20240628/FeatureServer | alevendoski_cohbg
-  Parcel Viewer | Web Mapping Application | https://gis.dauphincounty.org/dauphincountyparcelviewer/ | kpiatt_dauphinco
-  Property Tax Parcels July 2023 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Property_Tax_Parcels_July_2023/FeatureServer | alevendoski_cohbg
-  Property Tax Parcels September 2026 | Feature Service | https://services5.arcgis.com/9n3LUAMi3B692MBL/arcgis/rest/services/Property_Tax_Parcels_September_2026/FeatureServer | ncdow_COHBG
-  Kittattiny_Ridge_Parcels | Feature Service | https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/Kittattiny_Ridge_Parcels/FeatureServer | GIS_Help_audubon
-  Dauphin County Parcels | Feature Service | https://services1.arcgis.com/IqEe3YDHhqT8n4KU/arcgis/rest/services/Dauphin_County_Parcels/FeatureServer | hnb68273_HACC
-
-===== https://www.arcgis.com/sharing/rest/search?q=York%20County%20PA%20parcels&num=30&f=json
-  Regrid USA Nationwide Parcel Boundaries | Map Service | https://tiles.arcgis.com/tiles/KzeiCaQsMoeCfoCq/arcgis/rest/services/Regrid_Nationwide_Parcel_Boundaries_v1/MapServer | data_regrid
-  Parcels | Feature Service | https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Parcels/FeatureServer | yorkcountysc_gisonline
-  Monroe County Parcels | Feature Service | https://services1.arcgis.com/yisUfwZZ4fyubK3R/arcgis/rest/services/Monroe_County_Parcels/FeatureServer | PlanningDesign
-  Public Parcels | Feature Service | https://services2.arcgis.com/WosK7QpOS4eVSn36/arcgis/rest/services/Public_Parcels_2024/FeatureServer | penfieldny.admin
-  Town of Webster Parks | Feature Service | https://services2.arcgis.com/wyaWIkxBL9rvTGzh/arcgis/rest/services/Town_of_Webster_Parks/FeatureServer | ICSGIS_WebsterTown
-  Westchester County Parcels | Feature Service | https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer | NYSGIS_GPO
-  NYS Tax Parcels Public | Feature Service | https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer | NYSGIS_GPO
-  Montgomery County Parcels | Feature Service | https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Montgomery_County_Parcels/FeatureServer | NYSGIS_GPO
-  Trumansburg Zoning Parcels | Feature Service | https://services.arcgis.com/oJbAAWNInLrxvF0A/arcgis/rest/services/T_burgZoning/FeatureServer | svetla.borovska_tompkinscounty
-  NYS Tax Parcel Centroid Points | Feature Service | https://nysgeohub.ny.gov/arcgis/rest/services/Parcels/NYS_Tax_Parcel_Centroid_Points/FeatureServer/0 | NYSGIS_GPO
-  Monroe County NY Vacant Parcels 2018 | Feature Service | https://services3.arcgis.com/Ue34o2qxc9h430hV/arcgis/rest/services/Monroe_County_NY_Vacant_Parcels_2018/FeatureServer | btinker_urochester
-  Monroe County NY Tax Parcels 2018 | Feature Service | https://services3.arcgis.com/Ue34o2qxc9h430hV/arcgis/rest/services/Parcels_features/FeatureServer | btinker_urochester
-  Public Parcels | Service Definition |  | penfieldny.admin
-  Wyoming County Parcels | Feature Service | https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Wyoming_County_Parcels/FeatureServer | NYSGIS_GPO
-  Tax Parcels SteubenCoNY | Feature Service | https://services2.arcgis.com/NZkLeERo9XICXiuy/arcgis/rest/services/Tax_Parcels_SteubenCoNY/FeatureServer | larryr_scnygis
-  York County Parcels - LIVE | Feature Service | https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/MapServer/0 | nws108
-  Parcels _2022_ Village of Altamont _Final | Feature Service | https://services9.arcgis.com/FV1e05n225oAVwkh/arcgis/rest/services/Parcels__2022__Village_of_Altamont/FeatureServer | tasz_TOGNY
-  Hudson County Parks Application | Feature Service | https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Parks_Application/FeatureServer | fhagerty_hcnj
-  Town Owned Parcels | Feature Service | https://services9.arcgis.com/FV1e05n225oAVwkh/arcgis/rest/services/Town_Owned_Parcels/FeatureServer | tasz_TOGNY
-  NYS Tax Parcels State Owned | Feature Service | https://nysgeohub.ny.gov/arcgis/rest/services/Parcels/NYS_Tax_Parcels_State_Owned/FeatureServer/0 | NYSGIS_GPO
-  York County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/york_county_va_parcels/FeatureServer | wharcgisdeveloper
-  Hudson County Parks Locations | Feature Service | https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Parks_Locations/FeatureServer | fhagerty_hcnj
-  Tax Parcel Dataset for Public View | Feature Service | https://services6.arcgis.com/JJzptGyn7EDStgyp/arcgis/rest/services/Tax_Parcel_Dataset_for_Public_View/FeatureServer | mmillus
-  NYS Tax Parcels_Public_DeRuyterWatershed_OnCort | Feature Service | https://services7.arcgis.com/TJV6ppOz4CURhO5F/arcgis/rest/services/NYS_Tax_Parcels_Public_DeRuyterWatershed_OnCort/FeatureServer | CNYRPDB
-  NYS Tax Parcels (Public) | Feature Service | https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer | gregdebruin
-  Erie County Parcels (2023) | Feature Service | https://services1.arcgis.com/CgOSc11uky3egK6O/arcgis/rest/services/Erie_County_Parcels/FeatureServer | michaelgangemi
-  NYS Tax Parcels Centroid Points (public) | Feature Service | https://nysgeohub.ny.gov/arcgis/rest/services/Parcels/NYS_Tax_Parcel_Centroid_Points/FeatureServer | srvDECGISPub@srv_cld.ny.gov_nysdec
-  Schenectady County New York Parcels Final21 | Feature Service | https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/Final21/FeatureServer | jkennedy_SpatialDataLogic
-  Albany County Tax Parcels 2026 | Feature Service | https://services6.arcgis.com/mBzcjj7yrA6fBe9F/arcgis/rest/services/Albany_County_Parcels_2024/FeatureServer | Ken.Galluccio_rptsa
-  York County Parcels Layer | Feature Service | https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/MapServer/0 | nfbgis
-
-===== https://www.arcgis.com/sharing/rest/search?q=Monroe%20County%20NY%20parcels&num=30&f=json
-  Monroe County Parcels | Feature Service | https://services1.arcgis.com/yisUfwZZ4fyubK3R/arcgis/rest/services/Monroe_County_Parcels/FeatureServer | PlanningDesign
-  Public Parcels | Feature Service | https://services2.arcgis.com/WosK7QpOS4eVSn36/arcgis/rest/services/Public_Parcels_2024/FeatureServer | penfieldny.admin
-  Chili_Parcels | Feature Service | https://services2.arcgis.com/cq1pTb3EAewf5sk5/arcgis/rest/services/Chili_Parcels/FeatureServer | townofchili
-  BrockportVlg_NY_Parcels | Feature Service | https://services3.arcgis.com/DvTqoyLKkslnGFR5/arcgis/rest/services/BrockportVlg_NY_Parcels/FeatureServer | daryl.pemberton_SpatialDataLogic
-  Town of Webster Parks | Feature Service | https://services2.arcgis.com/wyaWIkxBL9rvTGzh/arcgis/rest/services/Town_of_Webster_Parks/FeatureServer | ICSGIS_WebsterTown
-  Monroe County NY Vacant Parcels 2018 | Feature Service | https://services3.arcgis.com/Ue34o2qxc9h430hV/arcgis/rest/services/Monroe_County_NY_Vacant_Parcels_2018/FeatureServer | btinker_urochester
-  Monroe County NY Tax Parcels 2018 | Feature Service | https://services3.arcgis.com/Ue34o2qxc9h430hV/arcgis/rest/services/Parcels_features/FeatureServer | btinker_urochester
-  Public Parcels | Service Definition |  | penfieldny.admin
-  Monroe_Vacant_Parcels_WFL1 | Feature Service | https://services2.arcgis.com/RQcpPaCpMAXzUI5g/arcgis/rest/services/Monroe_Vacant_Parcels_WFL1/FeatureServer | jonah_saitz@rit.edu_RITArcGIS
-  Monroe_Vacant_Parcels | Web Map | None | jonah_saitz@rit.edu_RITArcGIS
-  WebsterParcels 1 View | Feature Service | https://services2.arcgis.com/wyaWIkxBL9rvTGzh/arcgis/rest/services/WebsterParcels_1_View/FeatureServer | ICSGIS_WebsterTown
-  VacantProperties_within_intersection_of_analysis | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_within_intersection_of_analysis/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_within_10_minute_walk_distance_bus_routes | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_within_10_minute_walk_distance/FeatureServer | zmashbro_suny_buffalo
-  Vacant_properties_within_PEJA | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Vacant_properties_within_PEJA/FeatureServer | zmashbro_suny_buffalo
-  Vacant_properties_within_100ft_residential_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Vacant_properties_within_100ft_residential_buffer/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_within_CommercialRetail_Properties_10_minute_walk_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_within_CommercialRetail_Properties_10_minute_walk_buffer/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_outside_NiagaraFallsCityParks_5minute_walk_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_outside_NiagaraFallsCityParks_5minute_walk_buffer/FeatureServer | zmashbro_suny_buffalo
-  Commercial_Retail_Properties_Propclass_450_through_457_CopyFeatures | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Commercial_Retail_Properties_Propclass_450_through_457_CopyFeatures/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_outside_10m_community_garden_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_outside_10m_community_garden_buffer/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_outside_10m_walk_buffer_of_food_access_points | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_outside_10m_walk_buffer_of_food_access_points/FeatureServer | zmashbro_suny_buffalo
-  Vacant Properties | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Vacant_Properties/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_outside_HighIncome_BlockGroups | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_outside_HighIncome_BlockGroups/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_inside_Niagara_Falls_Bicycle_5_minute_walk_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_inside_Niagara_Falls_Bicycle_5_minute_walk_buffer/FeatureServer | zmashbro_suny_buffalo
-  Residential Properties | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Residential_Properties/FeatureServer | zmashbro_suny_buffalo
-  Vacant_Properties_within_Remediation_site_borders_100ft_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Vacant_Properties_within_Remediation_site_borders_100ft_buffer/FeatureServer | zmashbro_suny_buffalo
-  VacantProperties_within_community_space_5minute_walk_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/VacantProperties_within_community_space_5minute_walk_buffer/FeatureServer | zmashbro_suny_buffalo
-  Niagara_Falls_City_Community_Space_Locations | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Niagara_Falls_City_Community_Space_Locations/FeatureServer | zmashbro_suny_buffalo
-  Monroe County NY Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/monroe_county_ny_parcels/FeatureServer | wharcgisdeveloper
-  Vacant_Properties_outside_Remediation_site_borders_100ft_buffer | Feature Service | https://services1.arcgis.com/npLnRW3gAaK3foIj/arcgis/rest/services/Vacant_Properties_outside_Remediation_site_borders_100ft_buffer/FeatureServer | zmashbro_suny_buffalo
-  MS4 Hotspot Parcels in Town of Monroe | Feature Service | https://services6.arcgis.com/w3bu2YA6khEUZpa8/arcgis/rest/services/MS4_Hotspot_Parcels_in_Town_of_Monroe/FeatureServer | dgoodman_MHEDPC
-
-===== https://www.arcgis.com/sharing/rest/search?q=Onondaga%20County%20parcels&num=30&f=json
-  NYS Tax Parcels Public | Feature Service | https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer | NYSGIS_GPO
-  Rezone_Syracuse_Parcels2026_2026_09_08_Public | Feature Service | https://services6.arcgis.com/bdPqSfflsdgFRVVM/arcgis/rest/services/Rezone_Syracuse_Parcels2026_2026_09_08_Public/FeatureServer | rtardiff_syr
-  Land Trust Properties | Feature Service | https://services3.arcgis.com/6QuzuucBh0MLJk7u/arcgis/rest/services/Land_Trust_Properties/FeatureServer | colliers_eng
-  Onondaga Tax Parcels | Feature Service | https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/Onondaga_Tax_Parcels/FeatureServer | planning-OSWE
-  Syracuse Parcel Map (2026 Q3) | Feature Service | https://services6.arcgis.com/bdPqSfflsdgFRVVM/arcgis/rest/services/QPD_2026_10_19_L1_ODP_view/FeatureServer | admin_syr
-  Onondaga Wetland Trust Parcels | Feature Service | https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/Onondaga_Wetland_Trust_Parcels/FeatureServer | planning-OSWE
-  Onondaga County NY Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/onondaga_county_ny_parcels/FeatureServer | wharcgisdeveloper
-  Syracuse City Parks Shapefile_SCG_May2014 | Feature Service | https://services6.arcgis.com/bdPqSfflsdgFRVVM/arcgis/rest/services/Syracuse_City_Parks_Shapefile_SCG_May2014/FeatureServer | jscharf_syr
-  agricultural_parcels | Feature Service | https://services3.arcgis.com/6QuzuucBh0MLJk7u/arcgis/rest/services/agricultural_parcels/FeatureServer | giovannicolberg
-  Lake George Tax Parcels | Feature Service | https://services.arcgis.com/WaDY7IiSMLKvtZVX/arcgis/rest/services/Lake_George_Tax_Parcels/FeatureServer | susanws
-  Lake George Parcels_v2 | Feature Service | https://services.arcgis.com/WaDY7IiSMLKvtZVX/arcgis/rest/services/Lake_George_Parcels_v2/FeatureServer | susanws
-  Parcels_lewis_vector_tile | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Parcels_lewis_vector_tile/FeatureServer | wbolsen
-  Parcels_lewis_feature | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Parcels_lewis_feature/FeatureServer | wbolsen
-  NYS Parcels Extra | Feature Service | https://services1.arcgis.com/4oMMDQGZOv7y40Xb/arcgis/rest/services/NYS_Parcels_Extra/FeatureServer | ascheer_bowmanconsulting
-  onondaga_county_clay_town_parcels | Feature Service | https://services6.arcgis.com/g0aLRCsb9E6XXVpC/arcgis/rest/services/onondaga_county_clay_town_parcels/FeatureServer | mdupras
-  onondaga_county_cicero_town_parcels | Feature Service | https://services6.arcgis.com/g0aLRCsb9E6XXVpC/arcgis/rest/services/onondaga_county_cicero_town_parcels/FeatureServer | mdupras
-  DUB_Parcels_ThreeRCs | Feature Service | https://services2.arcgis.com/Iru0GxDFgGL6jQqp/arcgis/rest/services/DUB_Parcels_ThreeRCs/FeatureServer | kpatel_scenichudson
-  NYC Parcels | Feature Service | https://services3.arcgis.com/ImYoiBnIj5kSaAsi/arcgis/rest/services/NYC_Parcels/FeatureServer | blevine_ss
-  NYS_Tax_Parcels_Public | Map Service | https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer | Adaml@cortland.edu_SUNCortlandAdmin
-  NFTA Bailey Ave _ Affected Parcels Shapefile (Updated 20250725) | Feature Service | https://services3.arcgis.com/9qXdejD95RJW2c9F/arcgis/rest/services/NFTA_Bailey_Ave___Affected_Parcels_Shapefile_(Updated_20250725)/FeatureServer | bfreiman_cmellp
-  NYS Tax Parcels_Public_DeRuyterWatershed_OnCort | Feature Service | https://services7.arcgis.com/TJV6ppOz4CURhO5F/arcgis/rest/services/NYS_Tax_Parcels_Public_DeRuyterWatershed_OnCort/FeatureServer | CNYRPDB
-  NYS_Tax_Parcels_Public_Geneva | Feature Service | https://services3.arcgis.com/frmzxFY0KO1myZAB/arcgis/rest/services/NYS_Tax_Parcels_Public_Geneva/FeatureServer | whitney.campbell_arcadislcrr
-  NYS Tax Parcels (Public) | Feature Service | https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer | gregdebruin
-  natural_resources_score | Feature Service | https://services3.arcgis.com/6QuzuucBh0MLJk7u/arcgis/rest/services/natural_resources_score/FeatureServer | giovannicolberg
-  ag_density_score | Feature Service | https://services3.arcgis.com/6QuzuucBh0MLJk7u/arcgis/rest/services/ag_density_score/FeatureServer | giovannicolberg
-  development_pressure_score | Feature Service | https://services3.arcgis.com/6QuzuucBh0MLJk7u/arcgis/rest/services/development_pressure_score/FeatureServer | giovannicolberg
-  Line 67 Tax Parcels 24 | Feature Service | https://services1.arcgis.com/rsFAP6n5M97PsICl/arcgis/rest/services/Line_67_Tax_Parcels_24/FeatureServer | rbarber_TRC
-  Oneida_MVWA_Parcels | Feature Service | https://services2.arcgis.com/nb4uqzTWJlKyQgoA/arcgis/rest/services/Oneida_MVWA_Parcels/FeatureServer | rfrieman_MVWA
-  NFTA Bailey Ave _ Affected Parcels Shapefile (Updated 20250725) | Feature Service | https://services1.arcgis.com/NbEF7l0gBsrypoec/arcgis/rest/services/NFTA_Bailey_Ave___Affected_Parcels_Shapefile__Updated_20250725_/FeatureServer | bfreiman_CME
-  Parcels of Solar Application Corning PA | Feature Service | https://services2.arcgis.com/qO6xd1V1VbSyViir/arcgis/rest/services/Parcels_of_Solar_Application_Corning_PA/FeatureServer | stcrpdb
-
-===== https://www.arcgis.com/sharing/rest/search?q=Westchester%20parcels%20assessment&num=30&f=json
-  Westchester County Parcels | Feature Service | https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer | NYSGIS_GPO
-  wcparcels_SWIS_Dissolve2 | Feature Service | https://services.arcgis.com/XKEHpOulfycN9cGC/arcgis/rest/services/wcparcels_SWIS_Dissolve2/FeatureServer | aeh2_wcgis
-  parcels_halfmile_vacant_nonprivate_halfacre | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/parcels_halfmile_vacant_nonprivate_halfacre/FeatureServer | kmack_AKRF
-  parcels_halfmile | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/parcels_halfmile/FeatureServer | kmack_AKRF
-  parcels_halfmile_public_services | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/parcels_halfmile_public_services/FeatureServer | kmack_AKRF
-  NYS Tax Parcels Public | Feature Service | https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer | NYSGIS_GPO
-  parcels_halfmile_vacant_nonprivate_small | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/parcels_halfmile_vacant_nonprivate_small/FeatureServer | kmack_AKRF
-  Parcel_Boundaries_Simplified_6_2_24_Update | Feature Service | https://services8.arcgis.com/gaqmegz7qPj113v0/arcgis/rest/services/Parcel_Boundaries_Simplified_6_2_24_Update/FeatureServer | Brightcore
-  Lake George Tax Parcels | Feature Service | https://services.arcgis.com/WaDY7IiSMLKvtZVX/arcgis/rest/services/Lake_George_Tax_Parcels/FeatureServer | susanws
-  Parcel_Boundaries_Simplified_9_7_23 | Feature Service | https://services8.arcgis.com/gaqmegz7qPj113v0/arcgis/rest/services/Parcel_Boundaries_Simplified_9_7_23/FeatureServer | Brightcore
-  Parcels_lewis_feature | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Parcels_lewis_feature/FeatureServer | wbolsen
-  Lake George Parcels_v2 | Feature Service | https://services.arcgis.com/WaDY7IiSMLKvtZVX/arcgis/rest/services/Lake_George_Parcels_v2/FeatureServer | susanws
-  Potential BESS Parcels - Common Ownership | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/Potential_Parcels___Common_OwnershipBESS/FeatureServer | mherrman_AKRF
-  Parcels_lewis_vector_tile | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Parcels_lewis_vector_tile/FeatureServer | wbolsen
-  Potential Data Center Parcels - Common Ownership | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/Potential_Parcels___Data_Centers_Common_Ownership/FeatureServer | mherrman_AKRF
-  Parcel_Boundaries_Simplified | Feature Service | https://services8.arcgis.com/gaqmegz7qPj113v0/arcgis/rest/services/Parcel_Boundaries_Simplified/FeatureServer | Brightcore
-  NYS Parcels Extra | Feature Service | https://services1.arcgis.com/4oMMDQGZOv7y40Xb/arcgis/rest/services/NYS_Parcels_Extra/FeatureServer | ascheer_bowmanconsulting
-  DUB_Parcels_ThreeRCs | Feature Service | https://services2.arcgis.com/Iru0GxDFgGL6jQqp/arcgis/rest/services/DUB_Parcels_ThreeRCs/FeatureServer | kpatel_scenichudson
-  NYS_Tax_Parcels_Public | Map Service | https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer | CityOfCortland1
-  NFTA Bailey Ave _ Affected Parcels Shapefile (Updated 20250725) | Feature Service | https://services3.arcgis.com/9qXdejD95RJW2c9F/arcgis/rest/services/NFTA_Bailey_Ave___Affected_Parcels_Shapefile_(Updated_20250725)/FeatureServer | bfreiman_cmellp
-  NYC Parcels | Feature Service | https://services3.arcgis.com/ImYoiBnIj5kSaAsi/arcgis/rest/services/NYC_Parcels/FeatureServer | blevine_ss
-  NYS Tax Parcels_Public_DeRuyterWatershed_OnCort | Feature Service | https://services7.arcgis.com/TJV6ppOz4CURhO5F/arcgis/rest/services/NYS_Tax_Parcels_Public_DeRuyterWatershed_OnCort/FeatureServer | CNYRPDB
-  NYS_Tax_Parcels_Public | Map Service | https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer | Adaml@cortland.edu_SUNCortlandAdmin
-  Orangetown Parcels | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/Parcels_Orangetown_2021_06/FeatureServer | mherrman_AKRF
-  NYS Tax Parcels (Public) | Feature Service | https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer | gregdebruin
-  NYS_Tax_Parcels_Public_Geneva | Feature Service | https://services3.arcgis.com/frmzxFY0KO1myZAB/arcgis/rest/services/NYS_Tax_Parcels_Public_Geneva/FeatureServer | whitney.campbell_arcadislcrr
-  ColdSpring_Parcels | Feature Service | https://services.arcgis.com/DLnibhup4q6cqLxj/arcgis/rest/services/ColdSpring_Parcels/FeatureServer | jlabate55
-  Oneida_MVWA_Parcels | Feature Service | https://services2.arcgis.com/nb4uqzTWJlKyQgoA/arcgis/rest/services/Oneida_MVWA_Parcels/FeatureServer | rfrieman_MVWA
-  NFTA Bailey Ave _ Affected Parcels Shapefile (Updated 20250725) | Feature Service | https://services1.arcgis.com/NbEF7l0gBsrypoec/arcgis/rest/services/NFTA_Bailey_Ave___Affected_Parcels_Shapefile__Updated_20250725_/FeatureServer | bfreiman_CME
-  Sullivan_2021_Tax_Parcels_SHP_2203 | Feature Service | https://services7.arcgis.com/qa9lgxOEmOSHoWNZ/arcgis/rest/services/Sullivan_2021_Tax_Parcels_SHP_2203/FeatureServer | thanley
-
-===== https://www.arcgis.com/sharing/rest/search?q=Kalamazoo%20County%20parcels&num=30&f=json
-  Kalamazoo County Parcel Viewer | Web Mapping Application | https://kalcounty.maps.arcgis.com/apps/webappviewer/index.html?id=659542cd5d0c47ce9b8ad8c623499b81 | awfran_kalcounty
-  Kalamazoo County Parcel Map | Web Map |  | awfran_kalcounty
-  Kalamazoo County Home Finder | Web Experience | https://experience.arcgis.com/experience/39aba0a405b544468cef8461de87f2a2 | A_AnwariWMU25
-  Kalamazoo County 2020 Parcel Forfeitures | Web Map | None | awfran_kalcounty
-  Kalamazoo County 2015 Parcel Forfeitures | Web Map | None | bessertc_kcgis
-  Kalamazoo County Home Search | Web Map |  | A_AnwariWMU25
-  Kalamazoo County Parcel Map_Test | Web Map |  | tjjenn_kalcounty
-  Forfeitures_2023_08 | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Forfeitures_2023_08/FeatureServer | awfran_kalcounty
-  PLSS_Sections | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/PLSS_Sections/FeatureServer | awfran_kalcounty
-  ROBIN Award Parcels | Feature Service | https://services.arcgis.com/c7dWWm1ypMYuIJ4A/arcgis/rest/services/ROBIN_Award_Parcels/FeatureServer | Gerrit_Anderson
-  Plats | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Plats/FeatureServer | awfran_kalcounty
-  Cemetery_Points | Feature Service | https://services3.arcgis.com/8hkokaLV1aAYgTzL/arcgis/rest/services/Cemetery_Points/FeatureServer | OshTWPAdmin
-  2020 Forfeiture Parcels | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/2020_Forfeiture_Parcels/FeatureServer | awfran_kalcounty
-  OshtemotwpJoinedwithApexdataandBSAData | Feature Service | https://services3.arcgis.com/8hkokaLV1aAYgTzL/arcgis/rest/services/OshtemotwpJoinedwithApexdataandBSAData/FeatureServer | OshTWPAdmin
-  OshtemotwpJoinedwithApexdata | Feature Service | https://services3.arcgis.com/8hkokaLV1aAYgTzL/arcgis/rest/services/OshtemotwpJoinedwithApexdata/FeatureServer | OshTWPAdmin
-  LandJoinedBeg | Feature Service | https://services3.arcgis.com/8hkokaLV1aAYgTzL/arcgis/rest/services/LandJoinedBeg/FeatureServer | OshTWPAdmin
-  Parcel_Info | Feature Service | https://services3.arcgis.com/8hkokaLV1aAYgTzL/arcgis/rest/services/Parcel_Info/FeatureServer | OshTWPAdmin
-  Parcel_View_Joined | Feature Service | https://services3.arcgis.com/8hkokaLV1aAYgTzL/arcgis/rest/services/Parcel_View_Joined/FeatureServer | OshTWPAdmin
-  2024 Forfeitures - Kalamazoo County | Web Mapping Application | https://kalcounty.maps.arcgis.com/apps/webappviewer/index.html?id=69ba1f9efb6341af8f920412d9c5a089 | awfran_kalcounty
-  Forfeitures 2023 | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Forfeitures_2023/FeatureServer | awfran_kalcounty
-  ParcelAOI | Feature Service | https://services2.arcgis.com/djh8oO0rYU7YdX5J/arcgis/rest/services/ParcelAOI/FeatureServer | SWMPC_GIS
-  Kalamazoo County Residential Parcels 2025 (401, 407, and 410) | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Parcels_2025_view/FeatureServer | A_AnwariWMU25
-  Parcels 2025 | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Parcels_2025/FeatureServer | tjjenn_kalcounty
-  City_Limits | Feature Service | https://services6.arcgis.com/o5a9nldztUcivksS/arcgis/rest/services/City_Limits/FeatureServer | amilne_abon
-  2018ForfeitureParcels | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/2018ForfeitureParcels/FeatureServer | awfran_kalcounty
-  Texas_Twp_Tornado_Recovery_Parcels | Feature Service | https://services1.arcgis.com/UlGD4PVPFVBb4Q5E/arcgis/rest/services/Texas_Twp_Tornado_Recovery_Parcels/FeatureServer | jferia_pn
-  SidewalkAgreements | Feature Service | https://services3.arcgis.com/8hkokaLV1aAYgTzL/arcgis/rest/services/SidewalkAgreements/FeatureServer | OshTWPAdmin
-  Parcels 2025 view | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Parcels_2025_view/FeatureServer | tjjenn_kalcounty
-  Parcels _2025_ view | Feature Service | https://gis.kalcounty.com/server/rest/services/Hosted/Parcels__2025__view/FeatureServer | awfran_kalcounty
-  Parcels - MI - Kalamazoo County | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/ArcGIS/rest/services/Parcels_2020_(Secure_view_layer)/FeatureServer/0 | GDITAdmin
-
-===== https://www.arcgis.com/sharing/rest/search?q=Lehigh%20County%20parcels&num=30&f=json
-  Lehigh County Parcel View | Web Mapping Application | https://lehighgis.maps.arcgis.com/apps/Viewer/index.html?appid=44c36d2a3ddf41e69e778113e35d2dbf | LehighCountyPA
-  Assessment Parcels  | Feature Service | https://services1.arcgis.com/XWDNR4PQlDQwrRCL/arcgis/rest/services/ATestParcel/FeatureServer | LehighCountyPA
-  Lehigh County Parcels | Feature Service | https://services1.arcgis.com/XWDNR4PQlDQwrRCL/ArcGIS/rest/services/ATestParcel/FeatureServer | SWT_zlawlor
-  Parcel Boundaries | Shapefile | None | LehighCountyPA
-  ParcelAnnotation | Map Service | https://gis.lehighcounty.org/arcgis/rest/services/ParcelViewer/ParcelAnnotation/MapServer | LehighCountyPA
-  Parcel View | Web Map | None | LehighCountyPA
-  Lehigh Mountain Park_WFL1 | Feature Service | https://services7.arcgis.com/IqOvclSVgrGqtnIu/arcgis/rest/services/Lehigh_Mountain_Park_WFL1/FeatureServer | mwitmer
-  Lehigh County Parcel Viewer | Web Mapping Application | https://lehighgis.maps.arcgis.com/apps/webappviewer/index.html?id=42536953612d4526b62805bb7e2782a4 | LehighCountyPA
-  Lehigh County Parcels | Feature Service | https://services3.arcgis.com/eWJXbcaMRoaFxXQs/arcgis/rest/services/LeCo_Parcels_2024/FeatureServer | cdintern_SWT_Public_Works
-  Lehigh County Parcels | Feature Service | https://services2.arcgis.com/msvwBSym92cmf7k2/arcgis/rest/services/Lehigh_County_Parcels/FeatureServer | delawareandlehigh
-  Lehigh County PA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/lehigh_county_pa_parcels/FeatureServer | wharcgisdeveloper
-  Kittattiny_Ridge_Parcels | Feature Service | https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/Kittattiny_Ridge_Parcels/FeatureServer | GIS_Help_audubon
-  County Parks and Parcels | Feature Service | https://services1.arcgis.com/XWDNR4PQlDQwrRCL/arcgis/rest/services/County_Parks_and_Parcels/FeatureServer | LehighCountyPA
-  Parcel2021YearBuilt | Feature Service | https://services7.arcgis.com/LpwpAXCmAO9jp13P/arcgis/rest/services/Parcel2021YearBuilt/FeatureServer | lcacoa8813
-  County_Parcel_Municipality | Feature Service | https://services2.arcgis.com/NlbUAihbvA50xxJw/arcgis/rest/services/County_Parcel_Municipality/FeatureServer | SKruzik_COB
-  Lee County Hospitals at Risk AlmaM | Web Map | None | alma94
-  Lee County by Ernesto | Web Map | None | ernesto67
-  Lee County Basemap-Copia | Web Map | None | ManuelMtzM
-  Historic_Parcel_Layers | Map Service | https://gis.lehighcounty.org/arcgis/rest/services/Assessment/Historic_Parcel_Layers/MapServer | LehighCountyPA
-  Assessment Reference Prod | Web Map | None | LehighCountyPA
-  ParcelViewer WebMap  Lehigh County | Web Map | None | EMATablet1
-  HT Parcels | Feature Service | https://services7.arcgis.com/n33ZkGC2m9SnOfiy/arcgis/rest/services/HT_Parcels_01_2023/FeatureServer | Hanover2202
-  The #BackMtnTrail ~ Misericordia University Freshman Orientation Workshop 8/23/2014 | Web Map | None | nettiegino
-  School Parcels Buffering | Web Mapping Application | https://www.arcgis.com/apps/OnePane/basicviewer/index.html?appid=041bc86a664e4c9fb4a4880dbfa09112 | ryanclose
-  Lehigh Acres Building Footprints | Feature Service | https://services2.arcgis.com/LvWGAAhHwbCJ2GMP/arcgis/rest/services/BuildingFootprints_LehighAcres/FeatureServer | hyzerg@Lee_County_FL.gov_LeeGIS
-  Lehigh County MS4 Map _ Hosted Feature View for StoryMap | Feature Service | https://services6.arcgis.com/BPTJmIvUBBOcMdHH/arcgis/rest/services/Lehigh_County_MS4_Map___Hosted_Feature_View_for_StoryMap/FeatureServer | jakoch23
-  The Back Mountain Trail ~ Transforming Railroads into Greenways | Web Map | None | nettiegino
-  Catasauqua Ave | Web Map | None | SSMGroupGIS
-  PHMC Historical Markers of Lehigh County_WFL1 | Feature Service | https://services1.arcgis.com/xEV3jNq9KMSkUQHq/arcgis/rest/services/PHMC_Historical_Markers_of_Lehigh_County_WFL1/FeatureServer | ntkfc@iup.edu_IUP
-  Site Suitability Analysis: Catasauqua Avenue | Web Mapping Application | https://ssm.maps.arcgis.com/apps/webappviewer/index.html?id=d39f86edc79342a4bc23dce7aa641d41 | SSMGroupGIS
-
-===== https://www.arcgis.com/sharing/rest/search?q=Lackawanna%20parcels&num=30&f=json
-  Lackawanna (city) Parcel Performance | Web Map |  | bwconley
-  Railroads | Feature Service | https://services7.arcgis.com/c8axx5qqzVWAC8iN/arcgis/rest/services/Railroads/FeatureServer | scrplan
-  Jefferson Township, Lackawanna County, PA Interactive Map | Web Mapping Application | https://www.arcgis.com/apps/View/index.html?appid=88a2d4a009df4b439898baa877fb138c | jbhollister
-  City of Scranton - Vacant Parcels | Feature Service | https://services7.arcgis.com/c8axx5qqzVWAC8iN/arcgis/rest/services/Vacant_Parcels/FeatureServer | scrplan
-  Lackawanna County PA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/lackawanna_county_pa_parcels/FeatureServer | wharcgisdeveloper
-  City of Scranton - City Owned Parcels | Web Mapping Application | https://scrantonplanning.maps.arcgis.com/apps/webappviewer/index.html?id=c9c95e9da0444f77bff91f05a65b3060 | scrplan
-  Benton_Parcels | Feature Service | https://services.arcgis.com/0POQ0PQT9pHLMnL2/arcgis/rest/services/Benton_Parcels/FeatureServer | WyomingCounty
-  Parcels | Feature Service | https://gis.lackawannacounty.org/arcgis/rest/services/GISViewer/Parcels/FeatureServer | rich.debell_LackaCounty
-  BENTON TOWNSHIP - MAP | Web Map |  | WyomingCounty
-  The #BackMtnTrail ~ Misericordia University Freshman Orientation Workshop 8/23/2014 | Web Map | None | nettiegino
-  Jefferson Township Map | Web Map |  | jbhollister
-  Lackawanna County PDOT Owned LBI Locations | Feature Service | https://services3.arcgis.com/dBSpWiMm4bd648G0/arcgis/rest/services/Lackawanna_County_PDOT_Owned_LBI_Locations_and_Parcels/FeatureServer | anwentzel@pa.gov_PennMap
-  SAPA_CG_STREAMS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_CG_STREAMS/FeatureServer | epd_llc
-  SAPA_CS_STREAMS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_CS_STREAMS/FeatureServer | epd_llc
-  SAPA_DA_STREAMS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_DA_STREAMS/FeatureServer | epd_llc
-  SAPA_SA_STREAMS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_SA_STREAMS/FeatureServer | epd_llc
-  SAPA_STREAMS_07242019 | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_STREAMS_07242019/FeatureServer | epd_llc
-  SAPA_SC_STREAMS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_SC_STREAMS/FeatureServer | epd_llc
-  Chemung Parcels | Feature Service | https://services6.arcgis.com/krSNOBBGf8rF7cNp/arcgis/rest/services/Chemung_Parcels/FeatureServer | jen.kern
-  Steuben Parcels | Feature Service | https://services6.arcgis.com/krSNOBBGf8rF7cNp/arcgis/rest/services/Steuben_Parcels/FeatureServer | jen.kern
-  Lackawanna County PDOT Owned LBI | Shapefile | None | anwentzel@pa.gov_PennMap
-  SAPA_WA_STREAMS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_WA_STREAMS/FeatureServer | epd_llc
-  14th Annual Back Mountain Trail Bicycle Ride ~ June 21, 2014 | Web Map | None | nettiegino
-  SAPA_WA_PONDS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_WA_PONDS/FeatureServer | epd_llc
-  14th Annual BMT Bicycle Ride June 21, 2014 | Web Mapping Application | https://www.arcgis.com/apps/OnePane/basicviewer/index.html?appid=86b065dec9f846bd825017b1cff9d201 | nettiegino
-  SAPA_NT_STREAMS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_NT_STREAMS/FeatureServer | epd_llc
-  SAPA_DU_STREAMS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_DU_STREAMS/FeatureServer | epd_llc
-  SAPA_WT_STREAMS | Feature Service | https://services1.arcgis.com/Ps1YVQiv5JQLIFu2/arcgis/rest/services/SAPA_WT_STREAMS/FeatureServer | epd_llc
-  Lackawanna County Parcels | Feature Service | https://gis.lackawannacounty.org/arcgis/rest/services/GISViewer/Parcels/MapServer/0 | PA_AgMaps_Admin
-  Benton_Parcels | Shapefile | None | WyomingCounty
+===== https://gis.dauphincounty.org/arcgis/rest/services/Parcels/MapServer/1
+ name: Parcels | max rows per page: 1000
+  fields: OBJECTID | Shape | PID | MUNICIPALITY | Shape_Length | Shape_Area | property_id | land | building | house_number | prefix_directional | street_name | street_suffix | acres | WEBLINK
+ rows: 117832
+  columns: OBJECTID | Shape | PID | MUNICIPALITY | Shape_Length | Shape_Area | property_id | land | building | house_number | prefix_directional | street_name | street_suffix | acres | WEBLINK
+  row: {"OBJECTID": 1, "Shape": null, "PID": "32-010-019", "MUNICIPALITY": "JACKSON", "Shape_Length": 1220.1914911809422, "Shape_Area": 85870.45686536389, "property_id": "32-010-019", "land": 41300, "building": 52300, "house_number": "381", "prefix_directional": "", "street_name": "(hidden)", "street_suffix": "RD", "acres": 12.97, "WEBLINK": "https://dauphinpa.devnetwedge.com/parcel/view/320100190000000"}
+  row: {"OBJECTID": 2, "Shape": null, "PID": "32-006-171", "MUNICIPALITY": "JACKSON", "Shape_Length": 2335.2229851092407, "Shape_Area": 239199.73994970808, "property_id": "32-006-171", "land": 81000, "building": 266000, "house_number": "2278", "prefix_directional": "", "street_name": "(hidden)", "street_suffix": "RD", "acres": 34.46, "WEBLINK": "https://dauphinpa.devnetwedge.com/parcel/view/320061710000000"}
