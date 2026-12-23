@@ -1007,7 +1007,7 @@ const SIGNUP_URL='https://assets.mailerlite.com/jsonp/2856025/forms/206307922678
 /* "Email me this result": posts to its own MailerLite form, whose automation sends the email (fields: city, result_link,
    deadline, filing_link). EMPTY = not connected yet: the box then shows only on preview sites and sends nothing,
    so the live site never promises an email that would not arrive. */
-const RESULT_FORM_URL='',PREVIEW_HOST=/\.pages\.dev$|^localhost$/.test(location.hostname);
+const RESULT_FORM_URL='https://assets.mailerlite.com/jsonp/2856025/forms/207602959347877212/subscribe',PREVIEW_HOST=/\.pages\.dev$|^localhost$/.test(location.hostname);
 /* "100 BELMONT ROAD" reads better as "100 Belmont Road"; compass letters stay capital. */
 const nice=s=>String(s).toLowerCase().replace(/(^|[\s\-\/])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Ne|Nw|Se|Sw|N|S|E|W)\b(?=\s|$)/g,m=>m.toUpperCase()).replace(/\bMc([a-z])/g,(m,a)=>'Mc'+a.toUpperCase());
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
