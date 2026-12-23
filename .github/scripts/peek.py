@@ -337,7 +337,7 @@ for url in open(sys.argv[1]).read().split():
                 while chunk := r.read(1 << 20):
                     tmp.write(chunk)
             tmp.seek(0)
-            one(url if url.lower().endswith((".zip", ".xlsx", ".csv", ".pdf")) else "x.zip" if "zip" in ctype else url.split("?")[0], tmp)
+            one(url if url.lower().endswith((".zip", ".xlsx", ".csv", ".pdf")) else "x.zip" if "zip" in ctype else "x.xlsx" if "sheet" in ctype else url.split("?")[0], tmp)
     except Exception as e:
         print(" FAILED", repr(e)[:300])
     sys.stdout.flush()
