@@ -32,7 +32,7 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 /* An address box right on the page: it opens the checker with the address already typed (?a=), so a visitor from
    search starts the check here instead of tapping through and typing again. */
 const checkForm = href => { const q = new URLSearchParams(href.split('?')[1] || ''); let hid = ''; q.forEach((v, k) => { hid += `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`; });
-  return `<form class="lc" action="/" method="get">${hid}<input name="a" type="text" autocomplete="street-address" enterkeyhint="search" autocapitalize="words" placeholder="e.g. 123 Main St" aria-label="Your street address" required><button type="submit">Check my home</button></form><p class="lcnote">Free · no sign-up · about 20 seconds</p>`; };
+  return `<form class="lc" action="/" method="get">${hid}<input name="a" type="text" autocomplete="street-address" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. 123 Main St" aria-label="Your street address" required><button type="submit">Check my home</button></form><p class="lcnote">Free · no sign-up · about 20 seconds</p>`; };
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 /* Middle of a place (average of its homes' map points), to list the places nearest to it. */
 const centre = homes => { let la = 0, lo = 0, k = 0; for (const h of homes) if (h.lat && h.lon) { la += h.lat; lo += h.lon; k++; } return k ? { lat: la / k, lon: lo / k } : null; };

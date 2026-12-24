@@ -1501,6 +1501,12 @@ let matches=[],active=-1,seq=0,picked=null;
 const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC','VA','WA','CO','PA','AZ','UT','OR','NV','WI','MI','MD','NE','NY','DC','TN','MO','OK','SC','GA','IA'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
 /* Street-type and unit words, in the forms people type and the forms county records use. */
 const STREET_TYPE=new Set('ST AVE AV LN LA CT DR RD CIR CI CR TRL TR PL BLVD BL BLV PKWY PKY TER TERR WAY WY CV COVE PT POINT BND BEND RDG RIDGE TRCE TRACE HWY HIGHWAY SQ SQUARE EXT EXTENSION XING CROSSING HTS HEIGHTS APT UNIT STE SUITE LOT'.split(' '));
+/* True when two words differ by one letter changed, missing, extra, or two neighbours swapped. */
+const oneOff=(a,b)=>{if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;
+  let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;
+  if(la===lb)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  return la<lb?a.slice(i)===b.slice(i+1):a.slice(i+1)===b.slice(i)};
+const UNIT_WORD=new Set(['APT','UNIT','STE','SUITE','LOT']);
 const parseQ=v=>{const m=/^\s*(\d+)(-\d+)?\s*(.*)$/.exec(v);return m?{num:+m[1],sub:m[2]||'',rest:norm(m[3])}:null};/* sub: Queens-style "83-28" */
 const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|WA|WASH|WASHINGTON|CO|COLO|COLORADO|PA|PENN|PENNSYLVANIA|AZ|ARIZ|ARIZONA|UT|UTAH|OR|OREGON|ORE|NV|NEV|NEVADA|WI|WIS|WISCONSIN|MI|MICH|MICHIGAN|MD|MARYLAND|NEB|NEBR|NEBRASKA|NY|NYC|DC|TN|TENN|TENNESSEE|MO|MISSOURI|OK|OKLA|OKLAHOMA|SC|GA|GEORGIA|IA|IOWA|USA|US|\d{5}(-\d{4})?|\d{4})$/,
   STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA',WA:'WA',WASH:'WA',WASHINGTON:'WA',CO:'CO',COLO:'CO',COLORADO:'CO',PA:'PA',PENN:'PA',PENNSYLVANIA:'PA',AZ:'AZ',ARIZ:'AZ',ARIZONA:'AZ',UT:'UT',UTAH:'UT',OR:'OR',OREGON:'OR',ORE:'OR',NV:'NV',NEV:'NV',NEVADA:'NV',WI:'WI',WIS:'WI',WISCONSIN:'WI',MI:'MI',MICH:'MI',MICHIGAN:'MI',MD:'MD',MARYLAND:'MD',NEB:'NE',NEBR:'NE',NEBRASKA:'NE',NY:'NY',NYC:'NY',DC:'DC',TN:'TN',TENN:'TN',TENNESSEE:'TN',MO:'MO',MISSOURI:'MO',OK:'OK',OKLA:'OK',OKLAHOMA:'OK',SC:'SC',GA:'GA',GEORGIA:'GA',IA:'IA',IOWA:'IA'};
@@ -1545,9 +1551,17 @@ async function findMatches(v){
      nothing fits at all, drop words from the end (a postal city the records file under another name, a typo in the
      last word) and offer what is left as "closest", which always needs a tap. */
   if(toks.length){
-    const core=toks.filter(t=>!STREET_TYPE.has(t));
+    const core=toks.filter((t,i)=>!STREET_TYPE.has(t)&&!(i&&UNIT_WORD.has(toks[i-1])));/* also the unit number after APT or UNIT */
     if(core.length&&core.length<toks.length){const have=new Set(out.map(o=>o.addr+'|'+o.path));
       for(const o of scan(core,null))if(!have.has(o.addr+'|'+o.path)){o.alt=1;out.push(o)}}
+    /* A typo in a word ("Eurika", "Mian"): one letter wrong, missing, extra or swapped still finds the street. */
+    if(!out.length){const use=core.length?core:toks;
+      for(const [addr,ki] of b.r){
+        if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
+        const [path,city,county]=b.k[ki].split('|'),st=norm(addr).split(' ').slice(1),hay=[...st,...norm(city).split(' ')];
+        if(use.every(t=>hay.some(h=>h.startsWith(t)||(t.length>=3&&oneOff(t,h)))))out.push({addr,path,city,county,inStreet:0});
+      }
+      loose=out.length>0}
     for(let n=(core.length||toks.length)-1;!out.length&&n>=1;n--){out=scan((core.length?core:toks).slice(0,n),null);loose=out.length>0}
   }
   /* A typed state or ZIP ("109 Liberty St Quincy MA 02169") keeps only homes that fit it. If none do, the homes found
