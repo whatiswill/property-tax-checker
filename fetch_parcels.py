@@ -6372,6 +6372,130 @@ def fetch_st_louis_city_mo(out: Path) -> int:
 STANDALONE["St. Louis City MO"] = fetch_st_louis_city_mo
 
 
+# ---- Montana: the Department of Revenue's Orion appraisal database for each county, posted free by the Montana State
+# Library (ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/COUNTY<n>.ZIP, one SQL Server .mdf per
+# county, refreshed monthly). It is opened in a throwaway SQL Server container (Docker on the Actions runner) and only
+# the columns below are read: the site address (Property), the house (Res: type, living area SFLA, year built) and the
+# final value with its land part (FinalVal) for the newest tax year, plus acres (Assessment). Owner tables (Owner,
+# PartyName, PartyAddr, OwnerSearch) and deeds are never queried. Montana does not disclose sale prices, so there are
+# no sales. Map points from the state's cadastral parcel layer (PARCELID = the database's GeoCode). Counties are
+# numbered in the state's licence-plate order.
+MT_ORION = "https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/COUNTY{n}.ZIP"
+MT_PARCELS = "https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1"
+MT_COUNTIES = ["Silver Bow", "Cascade", "Yellowstone", "Missoula", "Lewis and Clark", "Gallatin", "Flathead", "Fergus",
+               "Powder River", "Carbon", "Phillips", "Hill", "Ravalli", "Custer", "Lake", "Dawson", "Roosevelt",
+               "Beaverhead", "Chouteau", "Valley", "Toole", "Big Horn", "Musselshell", "Blaine", "Madison", "Pondera",
+               "Richland", "Powell", "Rosebud", "Deer Lodge", "Teton", "Stillwater", "Treasure", "Sheridan", "Sanders",
+               "Judith Basin", "Daniels", "Glacier", "Fallon", "Sweet Grass", "McCone", "Carter", "Broadwater",
+               "Wheatland", "Prairie", "Granite", "Meagher", "Liberty", "Park", "Garfield", "Jefferson", "Wibaux",
+               "Golden Valley", "Mineral", "Petroleum", "Lincoln"]
+MT_SQL = """SET NOCOUNT ON;
+WITH y AS (SELECT MAX(TaxYear) ty FROM FinalVal),
+one AS (SELECT PropertyID, MIN(ResID) rid, COUNT(*) n FROM Res WHERE TaxYear=(SELECT ty FROM y) GROUP BY PropertyID),
+ac AS (SELECT PropertyID, SUM(Acres) acres FROM Assessment WHERE TaxYear=(SELECT ty FROM y) GROUP BY PropertyID)
+SELECT p.County, p.GeoCode, p.Addr_Number, p.Addr_PreDirectional, p.Addr_Street, p.Addr_RoadSuffix,
+  p.Addr_PostDirectional, p.Addr_UnitNumber, p.Addr_City, p.Addr_Zip, p.PropCategory+'/'+p.PropSubCategory, r.ResType,
+  CAST(r.SFLA AS int), CAST(r.YearBuilt AS int), CAST(f.FinalTotal AS bigint), CAST(f.FinalLand AS bigint),
+  CAST(ac.acres AS decimal(12,3)), f.TaxYear
+FROM one JOIN Res r ON r.ResID=one.rid
+JOIN Property p ON p.PropertyID=r.PropertyID AND p.TaxYear=r.TaxYear
+JOIN FinalVal f ON f.PropertyID=r.PropertyID AND f.TaxYear=r.TaxYear
+LEFT JOIN ac ON ac.PropertyID=r.PropertyID
+WHERE one.n=1 AND r.ResType IN ('SFR','Condominium','Townhouse')"""
+
+
+def mt_sql_rows(n: int) -> list[list[str]]:
+    """Rows of MT_SQL from county n's Orion database (needs Docker; one SQL Server container per job, reused)."""
+    import os
+    import secrets
+    import subprocess
+    import tempfile
+    import zipfile
+    work = Path(tempfile.mkdtemp(prefix="mt", dir="/tmp"))
+    with open(work / "c.zip", "wb") as fh, urllib.request.urlopen(urllib.request.Request(MT_ORION.format(n=n), headers=UA),
+                                                                   timeout=1800) as r:
+        while chunk := r.read(1 << 20):
+            fh.write(chunk)
+    zipfile.ZipFile(work / "c.zip").extractall(work)
+    (work / "c.zip").unlink()
+    mdf = next(work.glob("*.mdf"))
+    os.chmod(work, 0o777)
+    os.chmod(mdf, 0o666)
+    pw = os.environ.setdefault("MT_SQL_PW", "P" + secrets.token_hex(10) + "a!")
+    name = f"mt{n}"
+    if subprocess.run(["docker", "inspect", "mtsql"], capture_output=True).returncode:
+        subprocess.run(["docker", "run", "-d", "--name", "mtsql", "-e", "ACCEPT_EULA=Y", "-e", f"MSSQL_SA_PASSWORD={pw}",
+                        "-v", "/tmp:/tmp", "mcr.microsoft.com/mssql/server:2022-latest"], check=True, capture_output=True)
+
+    def q(sql, **kw):
+        return subprocess.run(["docker", "exec", "mtsql", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-S", "localhost", "-U", "sa",
+                               "-P", pw, "-b", "-y", "0", "-s", "\t", "-Q", sql], capture_output=True, text=True, **kw)
+    for _ in range(100):
+        if q("SELECT 1").returncode == 0:
+            break
+        time.sleep(3)
+    att = q(f"CREATE DATABASE {name} ON (FILENAME='{mdf}') FOR ATTACH_REBUILD_LOG")
+    if att.returncode:
+        raise RuntimeError(f"Montana county {n}: attach failed {att.stdout[-300:]} {att.stderr[-300:]}")
+    out = q(f"USE {name}; " + MT_SQL.replace("\n", " "))
+    q(f"ALTER DATABASE {name} SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE {name}")
+    for f in work.iterdir():
+        f.unlink(missing_ok=True)
+    if out.returncode:
+        raise RuntimeError(f"Montana county {n}: query failed {out.stdout[-300:]} {out.stderr[-300:]}")
+    rows = [line.split("\t") for line in out.stdout.splitlines()]
+    return [r for r in rows if len(r) == 18 and r[0].strip().isdigit()]
+
+
+def fetch_montana(county: str):
+    n = MT_COUNTIES.index(county) + 1
+
+    def run(out: Path) -> int:
+        from collections import Counter
+        pts = {}
+        for r in table_rows(MT_PARCELS, ["PARCELID"], where=f"PARCELID LIKE '{n:02d}-%'", page=1000, geom=True):
+            if r.get("_pt") and r.get("PARCELID"):
+                pts[str(r["PARCELID"]).strip()] = r["_pt"]
+        print(f"  {county} MT map points: {len(pts)}")
+        clean = lambda v: "" if str(v or "").strip().upper() == "NULL" else " ".join(str(v).split())
+        rows, kinds, skipped = [], Counter(), Counter()
+        for c in mt_sql_rows(n):
+            c = [clean(v) for v in c]
+            if int(c[0]) != n:
+                raise RuntimeError(f"Montana county {n} file holds county {c[0]}")
+            kinds[(c[10], c[11])] += 1
+            if c[10].split("/")[-1] not in ("RP", "AG_TMBR", "NONQ"):
+                skipped["not residential"] += 1
+                continue
+            num, pt = c[2], pts.get(c[1])
+            size, year, value, land = dollars(c[12]), dollars(c[13]), dollars(c[14]), dollars(c[15])
+            if size < 300 or value <= 0 or not num.isdigit() or not int(num) or not pt:
+                skipped["no size/value/number/point"] += 1
+                continue
+            street = " ".join(" ".join(c[3:7]).upper().split())
+            kind = {"SFR": "single family", "Condominium": "condo", "Townhouse": "townhouse"}[c[11]]
+            condo = kind == "condo"
+            acres = float(c[16] or 0)
+            rows.append(co_row(county, c[1], str(int(num)), street, c[7], c[8].title(), c[9][:5], kind, value, size,
+                               year if 1800 < year <= date.today().year else 0, None,
+                               (round(float(pt[0]), 6), round(float(pt[1]), 6)), int(c[17]),
+                               0 if condo else (land if 0 < land < value else 0), 0 if condo else acres))
+        missing = [i for i, r in enumerate(rows) if not r["CTU_NAME"] or not r["ZIP"]]
+        if missing:
+            pl = [(rows[i]["LON"], rows[i]["LAT"]) for i in missing]
+            for i, z, city in zip(missing, zips_at(pl), places_at(pl, "30")):
+                rows[i]["ZIP"] = rows[i]["ZIP"] or z
+                rows[i]["CTU_NAME"] = rows[i]["CTU_NAME"] or city or f"{county} County"
+        print(f"  {county} MT kinds: {kinds.most_common(12)}; skipped {dict(skipped)}")
+        print(f"  {county} MT: {len(rows)} homes")
+        return write_rows(out, split_big_cities(tidy_cities(rows, county)))
+    return run
+
+
+for _mt in MT_COUNTIES:
+    STANDALONE[f"{_mt} MT"] = fetch_montana(_mt)
+
+
 # Rutherford County, Tennessee (Murfreesboro, Smyrna, La Vergne): the county's open parcel layer joined to its
 # appraisal records (Parcel_Data layer 1): total and land value (tax year 2027 roll, values as of 2026), finished area,
 # year built, building type, last sale with the county's code (V = valid). Owner, grantor/grantee and mailing columns
