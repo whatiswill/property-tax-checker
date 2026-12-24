@@ -1,54 +1,16 @@
 
-===== https://mapsdev.hamiltontn.gov/hcwa03/rest/services/OpenGov/OpenGov_HamiltonTN/MapServer
- status 200 text/html; charset=utf-8 None
-  page: OpenGov_HamiltonTN (MapServer)
-  link: https://gis.hamiltontn.gov/server/login/?returnUrl=https://gis.hamiltontn.gov/server/rest/services&app=rest | Login
-  link: /server/rest/services | Home
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer | OpenGov_HamiltonTN (MapServer)
-  link: https://gis.hamiltontn.gov/server/help/en/rest/router.html?f=rest/services/OpenGov_HamiltonTN/MapServer | API Reference
-  link: ?f=pjson | JSON
-  link: https://gis.hamiltontn.gov/server/services/OpenGov_HamiltonTN/MapServer?wsdl | SOAP
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer?f=jsapi | ArcGIS JavaScript
-  link: https://www.arcgis.com/apps/mapviewer/index.html?url=https://gis.hamiltontn.gov/server/rest/services/OpenGov_HamiltonTN/MapServer&amp;source=sd | ArcGIS Online Map Viewer
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/kml/mapImage.kmz | ArcGIS Earth
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer?f=pitemx | ArcGIS Pro
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/legend | Legend
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/layers | All Layers and Tables
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/legend?dynamicLayers=%5B%5D& | Dynamic Legend
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/layers?dynamicLayers=%5B%5D& | Dynamic All Layers
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/0 | Addressing
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/1 | Streets
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/9 | Parcels
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/2 | Water Quality Program Boundary
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/3 | Groundwater_Inspection_Zones
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/4 | FEMA
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/5 | LOMA
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/6 | Floodway
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/7 | 100 Year Flood
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/8 | 500 Year Flood
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/10 | OTHER ZONING
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/11 | Zoning_Collegedale
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/12 | Zoning_RevCond_RedBank
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/13 | Zoning_RedBank
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/14 | Zoning_Soddy Daisy
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/15 | RPA ZONING
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/16 | Cases Before 2002
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/17 | Special Permits
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/18 | Zoning
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/19 | Municipalities
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/20 | Hamilton County
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/info | Info
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/dynamicLayer | Dynamic Layer
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/export?bbox=2119464.0855589146,253545.9517358404,2291455.920479208,401492.32624009333 | Export Map
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/identify | Identify
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/queryLegends | QueryLegends
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/queryDomains | QueryDomains
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/find | Find
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer?f=pjson&returnUpdates=true& | Return Updates
-  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/queryDataElements | Query Data Elements
+===== https://gis.hamiltontn.gov/server/rest/services/OpenGov_HamiltonTN/MapServer/9
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | PARCEL_TYPE | PBA_NUM | GISLINK | OWNERNAME1 | OWNERNAME2 | STNUM | DIRPFX | STNAME | TYPESFX | ADDRESS | MAP | GROUP_ | PARCEL | TAX_MAP_NO | MASTNUM | MADIRPFX | MASTNAME | MATYPESFX | MALINE2 | MACITY | MASTATE | MAZIP | LEGALDESC1 | CALCACRES | LUCODE | NEIGHCODE | LANDVALUE | BUILDVALUE | YardItemsValue | APPVALUE | ASSVALUE | DISTRICT | PROPTYPE | EXEMPTCODE | SALE1DATE | SALE1CONSD | SALE1BOOK | SALE1PAGE | SALE2DATE | SALE2CONSD | SALE2BOOK | SALE2PAGE | SALE3DATE | SALE3CONSD | SALE3BOOK | SALE3PAGE | SALE4DATE | SALE4CONSD | SALE4BOOK | SALE4PAGE | CURRENTUSE | RecordsOnlineLink | NEIGHBORHOODMODIFIER | NEIGHBORHOODMODIFIERSHORTDESC | Shape | Shape.STArea() | Shape.STLength()
+ rows: 84837
+  columns: OBJECTID | PARCEL_TYPE | PBA_NUM | GISLINK | OWNERNAME1 | OWNERNAME2 | STNUM | DIRPFX | STNAME | TYPESFX | ADDRESS | MAP | GROUP_ | PARCEL | TAX_MAP_NO | MASTNUM | MADIRPFX | MASTNAME | MATYPESFX | MALINE2 | MACITY | MASTATE | MAZIP | LEGALDESC1 | CALCACRES | LUCODE | NEIGHCODE | LANDVALUE | BUILDVALUE | YardItemsValue | APPVALUE | ASSVALUE | DISTRICT | PROPTYPE | EXEMPTCODE | SALE1DATE | SALE1CONSD | SALE1BOOK | SALE1PAGE | SALE2DATE | SALE2CONSD | SALE2BOOK | SALE2PAGE | SALE3DATE | SALE3CONSD | SALE3BOOK | SALE3PAGE | SALE4DATE | SALE4CONSD | SALE4BOOK | SALE4PAGE | CURRENTUSE | RecordsOnlineLink | NEIGHBORHOODMODIFIER | NEIGHBORHOODMODIFIERSHORTDESC | Shape | Shape.STArea() | Shape.STLength()
+  row: {"OBJECTID": 94308023, "PARCEL_TYPE": 1, "PBA_NUM": "033150    16400P000", "GISLINK": "033150    16400", "OWNERNAME1": "(hidden)", "OWNERNAME2": "(hidden)", "STNUM": "8327", "DIRPFX": "", "STNAME": "(hidden)", "TYPESFX": "RD", "ADDRESS": "8327 STANDIFER GAP RD", "MAP": "150", "GROUP_": null, "PARCEL": "164", "TAX_MAP_NO": "150  164", "MASTNUM": "", "MADIRPFX": "", "MASTNAME": "(hidden)", "MATYPESFX": "", "MALINE2": "", "MACITY": "CHATTANOOGA", "MASTATE": "TN", "MAZIP": "37402", "LEGALDESC1": "(hidden)", "CALCACRES": 24.5, "LUCODE": 672.0, "NEIGHCODE": "1", "LANDVALUE": 1163600.0, "BUILDVALUE": 0.0, "YardItemsValue": 0.0, "APPVALUE": 1163600.0, "ASSVALUE": 0.0, "DISTRICT": "2", "PROPTYPE": "01", "EXEMPTCODE": "EX  ", "SALE1DATE": 246153600000, "SALE1CONSD": 0.0, "SALE1BOOK": "2444", "SALE1PAGE": "0545", "SALE2DATE": -94694400000, "SALE2CONSD": 0.0, "SALE2BOOK": "1744", "SALE2PAGE": "0508", "SALE3DATE": -2208988800000, "SALE3CONSD": 0.0, "SALE3BOOK": "", "SALE3PAGE": "", "SALE4DATE": -2208988800000, "SALE4CONSD": 0.0, "SALE4BOOK": "", "SALE4PAGE": "", "CURRENTUSE": "EX  ", "RecordsOnlineLink": "https://assessor.hamiltontn.gov/card/150_164", "NEIGHBORHOODMODIFIER": " ", "NEIGHBORHOODMODIFIERSHORTDESC": " ", "Shape": null, "Shape.STArea()": 1117391.9651759241, "Shape.STLength()": 4242.437968998941}
+  row: {"OBJECTID": 94308026, "PARCEL_TYPE": 1, "PBA_NUM": "033169K K 00200P000", "GISLINK": "033169K K 00200", "OWNERNAME1": "(hidden)", "OWNERNAME2": "(hidden)", "STNUM": "1505", "DIRPFX": "", "STNAME": "(hidden)", "TYPESFX": "ST", "ADDRESS": "1505 WATERHOUSE ST", "MAP": "169K", "GROUP_": "K", "PARCEL": "002", "TAX_MAP_NO": "169K K 002", "MASTNUM": "", "MADIRPFX": "", "MASTNAME": "(hidden)", "MATYPESFX": "", "MALINE2": "", "MACITY": "CHATTANOOGA", "MASTATE": "TN", "MAZIP": "37421", "LEGALDESC1": "(hidden)", "CALCACRES": 1.0, "LUCODE": 650.0, "NEIGHCODE": "1CC83", "LANDVALUE": 59300.0, "BUILDVALUE": 199700.0, "YardItemsValue": 5800.0, "APPVALUE": 264800.0, "ASSVALUE": 0.0, "DISTRICT": "2E", "PROPTYPE": "01", "EXEMPTCODE": "EX  ", "SALE1DATE": 1701302400000, "SALE1CONSD": 325000.0, "SALE1BOOK": "13459", "SALE1PAGE": "0231", "SALE2DATE": 1149206400000, "SALE2CONSD": 50000.0, "SALE2BOOK": "7969", "SALE2PAGE": "0685", "SALE3DATE": 434332800000, "SALE3CONSD": 30000.0, "SALE3BOOK": "2933", "SALE3PAGE": "0837", "SALE4DATE": -157766400000, "SALE4CONSD": 0.0, "SALE4BOOK": "18WB", "SALE4PAGE": "0556", "CURRENTUSE": "EX  ", "RecordsOnlineLink": "https://assessor.hamiltontn.gov/card/169K_K_002", "NEIGHBORHOODMODIFIER": " ", "NEIGHBORHOODMODIFIERSHORTDESC": " ", "Shape": null, "Shape.STArea()": 11935.611139349765, "Shape.STLength()": 468.3383010417141}
 
-===== https://mapsdev.hamiltontn.gov/hcwa03/rest/services/Live_Overview/MapServer
- FAILED <HTTPError 522: '<none>'>
-
-===== https://geoviewer.cot.tn.gov/arcgis/rest/services/GeoViewer/NonImpact_Parcels/MapServer
- FAILED <HTTPError 404: 'Not Found'>
+===== https://gis.hamiltontn.gov/server/rest/services/OpenGov_HamiltonTN/MapServer/0
+ name: Addressing | max rows per page: 2000
+  fields: OBJECTID | OIRID | STNUM | DIRPFX | PRETYPE | STNAME | TYPESFX | DIRSFX | CATEGORY | UNIT | BUILDING | ADDRESS | TAX_MAP_NO | PB | PG | CITY | ZIPCODE | PREV_NAME | PREV_DIR | PREV_TYPE | SHAPE | STATUS
+ rows: 97596
+  columns: OBJECTID | OIRID | STNUM | DIRPFX | PRETYPE | STNAME | TYPESFX | DIRSFX | CATEGORY | UNIT | BUILDING | ADDRESS | TAX_MAP_NO | PB | PG | CITY | ZIPCODE | PREV_NAME | PREV_DIR | PREV_TYPE | SHAPE | STATUS
+  row: {"OBJECTID": 574203, "OIRID": "HAMILTON_100138", "STNUM": 5044, "DIRPFX": null, "PRETYPE": null, "STNAME": "(hidden)", "TYPESFX": "DR", "DIRSFX": null, "CATEGORY": "School Campus", "UNIT": null, "BUILDING": null, "ADDRESS": "5044 COLCORD DR", "TAX_MAP_NO": "141  031", "PB": null, "PG": null, "CITY": "COLLEGEDALE", "ZIPCODE": "37363", "PREV_NAME": "(hidden)", "PREV_DIR": null, "PREV_TYPE": "DR", "SHAPE": null, "STATUS": 730}
+  row: {"OBJECTID": 574204, "OIRID": "HAMILTON_100056", "STNUM": 4174, "DIRPFX": null, "PRETYPE": null, "STNAME": "(hidden)", "TYPESFX": "LN", "DIRSFX": null, "CATEGORY": null, "UNIT": null, "BUILDING": null, "ADDRESS": "4174 CYNTHIA LN", "TAX_MAP_NO": "151M A 026.02", "PB": null, "PG": null, "CITY": "HAMILTON COUNTY", "ZIPCODE": "37302", "PREV_NAME": "(hidden)", "PREV_DIR": null, "PREV_TYPE": "RD", "SHAPE": null, "STATUS": 730}
