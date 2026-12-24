@@ -1,35 +1,43 @@
 
-===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/Statewide/
- status 200 text/html; charset=UTF-8 1340
-  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/ | [To Parent Directory]
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MontanaCadastral_ParcelMetadata.xml | MontanaCadastral_ParcelMetadata.xml
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MontanaTownshipCodes.xlsx | MontanaTownshipCodes.xlsx
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MonthlyCadastralUpdateMap.pdf | MonthlyCadastralUpdateMap.pdf
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MonthlyCadastralUpdateMap.png | MonthlyCadastralUpdateMap.png
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MTParcels_GDB.zip | MTParcels_GDB.zip
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MTParcels_SHP.zip | MTParcels_SHP.zip
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/StatewideCama.zip | StatewideCama.zip
-
-===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/
- status 200 text/html; charset=UTF-8 762
-  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/ | [To Parent Directory]
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/MontanaCadastral_ParcelMetadata.xml | MontanaCadastral_ParcelMetadata.xml
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/Yellowstone_GDB.zip | Yellowstone_GDB.zip
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/Yellowstone_SHP.zip | Yellowstone_SHP.zip
-
-===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/
- status 200 text/html; charset=UTF-8 1115
-  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Documentation/Orion CAMA Documentation/
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/ | [To Parent Directory]
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/OldCamaDic(ReferenceOnly).zip | OldCamaDic(ReferenceOnly).zip
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/Orion%20Data%20File%20Diagram.pdf | Orion Data File Diagram.pdf
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/Orion%20Data%20Portal%20Database%20Overview.docx | Orion Data Portal Database Overview.docx
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/OrionCAMADataDictionary.xlsx | OrionCAMADataDictionary.xlsx
-
-===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Documentation/SQL_QueryScripts/
- status 200 text/html; charset=UTF-8 497
-  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Documentation/SQL_QueryScripts/
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/ | [To Parent Directory]
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/SQL_QueryScripts/QueryScriptSamples.zip | QueryScriptSamples.zip
+===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/Statewide/StatewideCama.zip
+ status 200 application/x-zip-compressed 80238862
+ in zip: StatewideCama.gdb/ 0
+ in zip: StatewideCama.gdb/a00000001.freelist 4440
+ in zip: StatewideCama.gdb/a00000001.gdbindexes 110
+ in zip: StatewideCama.gdb/a00000001.gdbtable 331
+ in zip: StatewideCama.gdb/a00000001.gdbtablx 5152
+ in zip: StatewideCama.gdb/a00000001.TablesByName.atx 4118
+ in zip: StatewideCama.gdb/a00000002.gdbtable 2055
+ in zip: StatewideCama.gdb/a00000002.gdbtablx 5152
+ in zip: StatewideCama.gdb/a00000003.gdbindexes 42
+ in zip: StatewideCama.gdb/a00000003.gdbtable 525
+ in zip: StatewideCama.gdb/a00000003.gdbtablx 5152
+ in zip: StatewideCama.gdb/a00000004.CatItemsByPhysicalName.atx 4118
+ in zip: StatewideCama.gdb/a00000004.CatItemsByType.atx 4118
+ in zip: StatewideCama.gdb/a00000004.FDO_UUID.atx 4118
+ in zip: StatewideCama.gdb/a00000004.gdbindexes 310
+ in zip: StatewideCama.gdb/a00000004.gdbtable 43943
+ in zip: StatewideCama.gdb/a00000004.gdbtablx 5152
+ in zip: StatewideCama.gdb/a00000004.horizon 32
+ in zip: StatewideCama.gdb/a00000004.spx 4118
+ in zip: StatewideCama.gdb/a00000005.CatItemTypesByName.atx 12310
+ in zip: StatewideCama.gdb/a00000005.CatItemTypesByParentTypeID.atx 4118
+ in zip: StatewideCama.gdb/a00000005.CatItemTypesByUUID.atx 4118
+ in zip: StatewideCama.gdb/a00000005.gdbindexes 296
+ in zip: StatewideCama.gdb/a00000005.gdbtable 2021
+ in zip: StatewideCama.gdb/a00000005.gdbtablx 5152
+ in zip: StatewideCama.gdb/a00000006.CatRelsByDestinationID.atx 4118
+ in zip: StatewideCama.gdb/a00000006.CatRelsByOriginID.atx 4118
+ in zip: StatewideCama.gdb/a00000006.CatRelsByType.atx 4118
+ in zip: StatewideCama.gdb/a00000006.FDO_UUID.atx 4118
+ in zip: StatewideCama.gdb/a00000006.freelist 4440
+ in zip: StatewideCama.gdb/a00000006.gdbindexes 318
+ in zip: StatewideCama.gdb/a00000006.gdbtable 263
+ in zip: StatewideCama.gdb/a00000006.gdbtablx 5152
+ in zip: StatewideCama.gdb/a00000007.CatRelTypesByBackwardLabel.atx 12310
+ in zip: StatewideCama.gdb/a00000007.CatRelTypesByDestItemTypeID.atx 4118
+ in zip: StatewideCama.gdb/a00000007.CatRelTypesByForwardLabel.atx 12310
+ in zip: StatewideCama.gdb/a00000007.CatRelTypesByName.atx 12310
+ in zip: StatewideCama.gdb/a00000007.CatRelTypesByOriginItemTypeID.atx 4118
+ in zip: StatewideCama.gdb/a00000007.CatRelTypesByUUID.atx 4118
+ in zip: StatewideCama.gdb/a00000007.gdbindexes 602
