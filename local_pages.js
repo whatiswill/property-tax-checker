@@ -34,6 +34,14 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 const checkForm = href => { const q = new URLSearchParams(href.split('?')[1] || ''); let hid = ''; q.forEach((v, k) => { hid += `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`; });
   return `<form class="lc" action="/" method="get">${hid}<input name="a" type="text" autocomplete="street-address" enterkeyhint="search" autocapitalize="words" placeholder="e.g. 123 Main St" aria-label="Your street address" required><button type="submit">Check my home</button></form><p class="lcnote">Free · no sign-up · about 20 seconds</p>`; };
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+/* Middle of a place (average of its homes' map points), to list the places nearest to it. */
+const centre = homes => { let la = 0, lo = 0, k = 0; for (const h of homes) if (h.lat && h.lon) { la += h.lat; lo += h.lon; k++; } return k ? { lat: la / k, lon: lo / k } : null; };
+const apart = (a, b) => a && b ? Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos(a.lat * Math.PI / 180)) : 1e9;
+/* Every page in a county, so each page can link to the places next to it: byCounty[county slug] = [{name, slug, homes, at}]. */
+const byCounty = {};
+const nearLinks = (cslug, self, at, max) => (byCounty[cslug] || []).filter(x => x.slug && x.slug !== self)
+  .sort((a, b) => at ? apart(at, a.at) - apart(at, b.at) : b.homes - a.homes).slice(0, max)
+  .map(x => `<a href="/local/${x.slug}/">${esc(x.name)}</a>`).join('');
 const num = n => Math.round(n).toLocaleString('en-US');
 const oneIn = p => p >= 45 ? 'about half' : p >= 30 ? `about 1 in ${Math.round(100 / p)}` : p >= 3 ? `about 1 in ${Math.round(100 / p)}` : 'very few';
 const builtDate = (() => { const d = new Date(index.built || Date.now()); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); })();
@@ -87,7 +95,7 @@ for (const c of index.counties) {
   if (c.state === 'MA') for (const t of c.cities) {
     if (!FAC.maOpen(`${c.slug}/${t.file}`)) continue;
     const homes = load(c, t.file), s = salesStats(homes), a = await standsAbove(c, [{ file: t.file, homes }], homes.length);
-    places.push({ kind: 'ma', file: t.file, name: t.name, state: 'Massachusetts', slug: `${slug(t.name)}-ma`, county: c,
+    places.push({ kind: 'ma', file: t.file, name: t.name, state: 'Massachusetts', slug: `${slug(t.name)}-ma`, county: c, at: centre(homes),
       homes: homes.length, ...s, ...a, parts: [], check: '/?st=ma' });
   }
 }
@@ -128,14 +136,17 @@ footer{margin-top:auto;padding:22px 0 40px}footer .wrap{padding:0 36px}
 @media(min-width:720px){.hero{border-radius:0 0 36px 36px;padding-bottom:46px}section{padding:8px 20px}main.wrap>section{padding:28px 30px;margin:16px 0}section>.wrap{padding:28px 30px}.wrap{max-width:820px}}
 @media print{html,body{background:#fff}section>.wrap,main.wrap>section{box-shadow:none}}`;
 
-const head = (title, desc, url) => `<!DOCTYPE html>
+/* Breadcrumbs for search engines: [[name, url], ...] from the home page down to this page. */
+const crumbsLd = crumbs => !crumbs || !crumbs.length ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + u })) }).replace(/</g, '\\u003c')}</script>`;
+const head = (title, desc, url, crumbs) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${ORIGIN}${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${ORIGIN}/brand/share.png"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#26282c"><link rel="icon" href="/brand/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
-<style>${CSS}</style></head><body>
+${crumbsLd(crumbs)}<style>${CSS}</style></head><body>
 <header><div class="wrap"><a href="/"><img src="/brand/icon.svg" alt="">Fair Assessment Check</a></div></header>`;
 
 const FOOT = `<footer><div class="wrap"><p>These figures are counts of public county and state records. This is not an appraisal or legal advice. Fair Assessment Check is independent and is not affiliated with any government office. We never file for anyone. Deadlines and rules can change; check with your county or town.</p>
@@ -154,7 +165,8 @@ function page(p) {
   const title = `${where}: ${share}% of recent homes sold for less than the ${p.kind === 'oh' ? 'county value' : 'assessment'}`;
   const desc = `Of ${num(p.n)} homes sold in ${p.name} since January 2025, ${share}% sold for $10,000 or more below the ${valueWord} now on record. Check your own address free.`;
   const rows = p.parts.slice(0, 15).map(x => `<tr><td>${esc(x.name)}</td><td class="n">${num(x.n)}</td><td class="n">${pct(x.below, x.n)}%</td></tr>`).join('');
-  return head(title, desc, `/local/${p.slug}/`) + `
+  const near = nearLinks(p.county.slug, p.slug, p.kind === 'ma' ? p.at : null, 12);
+  return head(title, desc, `/local/${p.slug}/`, [['Home', '/'], [p.state, `/local/${slug(p.state)}/`], [p.name, `/local/${p.slug}/`]]) + `
 <div class="hero"><div class="wrap">
 <div class="eyebrow">${esc(where)} · public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
 <h1>${share}% of recent ${esc(p.name)} homes sold for $10,000+ less than the ${valueWord}</h1>
@@ -174,13 +186,14 @@ ${rows ? `<section><h2>By area</h2><p>Areas with at least ${MIN_PLACE_SALES} cou
 <p>A sale below the value does not by itself mean that home is valued too high: homes differ in condition, updates and lot. The free check lines your home up against the 25 nearest similar homes and recent sales, so you can decide whether to ask for a review.</p>
 <p><a href="${p.check}">Check your address</a>. The check is free with no sign-up. An optional $39 do-it-yourself packet is offered when the numbers support asking for a review.</p>
 </section>
+${near ? `<section><h2>${p.kind === 'oh' ? `Cities in ${esc(p.name)}` : `Towns near ${esc(p.name)}`}</h2><div class="list">${near}</div><p><a href="/local/${slug(p.state)}/">All of ${esc(p.state)}</a></p></section>` : ''}
 </main>` + FOOT;
 }
 
 function hub() {
   const by = st => places.filter(p => p.state === st).map(p => `<a href="/local/${p.slug}/">${esc(p.name)}<span>${pct(p.below, p.n)}%</span></a>`).join('');
   return head('Property assessments by place: recent sales below the value | Fair Assessment Check',
-    'For each Ohio county and Massachusetts town covered: the share of homes sold since January 2025 for $10,000 or more below the value on record.', '/local/') + `
+    'For each Ohio county and Massachusetts town covered: the share of homes sold since January 2025 for $10,000 or more below the value on record.', '/local/', [['Home', '/'], ['Places', '/local/']]) + `
 <div class="hero"><div class="wrap"><div class="eyebrow">Public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
 <h1>Where recent homes sold for less than the value on record</h1>
 <p>Share of homes sold since January 2025 for at least $10,000 less than the county value or town assessment. Places where a review can still be requested this season.</p>
@@ -251,7 +264,7 @@ function summarize(files) {
   const vals = [], per = [], tax = [];
   for (const h of homes) { if (h.emv > 0) vals.push(h.emv); if (h.emv > 0 && h.sqft > 0) per.push(h.emv / h.sqft); if (h.tax > 0) tax.push(h.tax); }
   const tested = files.reduce((a, f) => a + f.t.tested, 0), over = files.reduce((a, f) => a + f.t.over, 0);
-  return { homes: homes.length, ...s, tested, over, midValue: FAC.median(vals), midPer: FAC.median(per), midTax: FAC.median(tax) };
+  return { homes: homes.length, at: centre(homes), ...s, tested, over, midValue: FAC.median(vals), midPer: FAC.median(per), midTax: FAC.median(tax) };
 }
 
 for (const c of index.counties) {
@@ -298,6 +311,8 @@ for (const c of index.counties) {
     g.slug = ns;
   }
 }
+for (const g of general) if (g.kind !== 'county') (byCounty[g.county.slug] = byCounty[g.county.slug] || []).push({ name: g.name, slug: g.slug, homes: g.homes, at: g.at });
+for (const p of places) if (p.kind === 'ma') (byCounty[p.county.slug] = byCounty[p.county.slug] || []).push({ name: p.name, slug: p.slug, homes: p.homes, at: p.at });
 general.sort((a, b) => a.state.localeCompare(b.state) || (a.kind === 'county' ? 0 : 1) - (b.kind === 'county' ? 0 : 1) || a.name.localeCompare(b.name));
 
 const money0 = n => '$' + num(n);
@@ -306,19 +321,27 @@ function gpage(g) {
   const valueWord = g.st === 'MA' || g.st === 'CT' ? 'assessment' : 'value on record';
   const hasSales = g.n >= MIN_PLACE_SALES, share = pct(g.below, g.n);
   const title = `${where} property assessments: is yours too high?`;
-  const desc = `In a sample of ${num(g.tested)} ${zip ? 'homes in ' + g.name : g.name + ' homes'}, ${num(g.over)} (${above}%) are valued higher per square foot than most similar homes nearby. Compare yours with up to 25 similar homes, free, from public records.`;
+  /* The search-result description leads with the strongest true figure for this place: the flagged share when the
+     sample is big enough to mean something, else recent sales below the value, else the size of the record. */
+  const flagOk = g.tested >= 20 && above >= 3;
+  const desc = flagOk ? `In a sample of ${num(g.tested)} ${zip ? 'homes in ' + g.name : g.name + ' homes'}, ${num(g.over)} (${above}%) are valued higher per square foot than most similar homes nearby. Compare yours with up to 25 similar homes, free, from public records.`
+    : hasSales && share >= 5 ? `Of ${num(g.n)} ${zip ? 'homes in ' + g.name : g.name + ' homes'} sold since January 2025, ${share}% sold for $10,000 or more below the ${valueWord}. Compare your home with up to 25 similar homes nearby, free, from public records.`
+    : `Compare your ${zip ? 'home in ' + g.name : g.name + ' home'}'s ${valueWord} with up to 25 similar homes nearby, free, from public records. ${num(g.homes)} houses and condos on record${g.midPer ? `; median value per square foot ${money0(g.midPer)}` : ''}.`;
+  const near = g.kind === 'county' ? '' : nearLinks(g.county.slug, g.slug, g.at, 10);
+  const crumbs = [['Home', '/'], [g.state, `/local/${slug(g.state)}/`], ...(g.countyPage && g.kind === 'city' ? [[`${g.county.name} County`, `/local/${g.countyPage}/`]] : []), [g.name, `/local/${g.slug}/`]];
   const rows = g.kind === 'county' ? (cityRows[g.slug] || []).filter(r => r.homes >= 200).slice(0, 40) : [];
   const table = rows.length ? `<section><h2>By city</h2><p>Median value per square foot, and the share of sampled homes flagged for a closer look.</p><table><thead><tr><th>City</th><th class="n">Homes</th><th class="n">Value per sq ft</th><th class="n">Flagged</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.slug ? `<a href="/local/${r.slug}/">${esc(r.name)}</a>` : esc(r.name)}</td><td class="n">${num(r.homes)}</td><td class="n">${r.midPer ? money0(r.midPer) : '–'}</td><td class="n">${r.tested >= 10 ? pct(r.over, r.tested) + '%' : '–'}</td></tr>`).join('')}</tbody></table></section>` : '';
   const up = g.countyPage && g.kind === 'city' ? `<p><a href="/local/${g.countyPage}/">All of ${esc(g.county.name)} County</a></p>` : '';
   const sellLine = g.sells ? ' An optional $39 do-it-yourself packet is offered when recent sales support asking for a review.' : '';
-  return head(title, desc, `/local/${g.slug}/`) + `
+  return head(title, desc, `/local/${g.slug}/`, crumbs) + `
 <div class="hero"><div class="wrap">
 <div class="eyebrow">${esc(where)} · public records${builtDate ? ', updated ' + esc(builtDate) : ''}</div>
 <h1>${zip ? `Is your home in ${esc(g.name)} assessed too high?` : `Is your ${esc(g.name)} home assessed too high?`}</h1>
 <p>Type your address and see how your ${valueWord} compares with up to 25 similar homes.</p>
 ${checkForm(g.check)}
 <div class="stats">
-<div class="stat"><b>${num(g.over)} of ${num(g.tested)}</b><span>${zip ? 'homes we checked in ' + esc(g.name) : esc(g.name) + ' homes we checked'} were flagged for a closer look</span></div>
+${flagOk || !g.midValue ? `<div class="stat"><b>${num(g.over)} of ${num(g.tested)}</b><span>${zip ? 'homes we checked in ' + esc(g.name) : esc(g.name) + ' homes we checked'} were flagged for a closer look</span></div>`
+    : `<div class="stat"><b>${money0(g.midValue)}</b><span>median ${valueWord}${zip ? ' in ' + esc(g.name) : ' of a ' + esc(g.name) + ' home'}, from public records</span></div>`}
 ${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes whose last recorded sale was since Jan 2025 sold for at least $10,000 less than the ${valueWord}</span></div>`
     : `<div class="stat"><b>${g.midPer ? money0(g.midPer) : '–'}</b><span>median ${valueWord} per square foot, across ${num(g.homes)} houses and condos</span></div>`}
 </div>
@@ -331,6 +354,7 @@ ${up}</section>
 ${table}
 <section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.county && g.county.slug] || (g.st === 'NY' && g.county && !['bronx-ny', 'kings-ny', 'new-york-ny', 'queens-ny', 'richmond-ny'].includes(g.county.slug) ? RULES['oswego-ny'].replace(' The cities of Oswego and Fulton set their own dates.', ' Some cities and villages set their own dates.') : '') || RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
 <p><a href="${g.check}">Check your address</a>. The check is free with no sign-up.${sellLine}</p></section>
+${near ? `<section><h2>Nearby</h2><div class="list">${near}</div><p><a href="/local/${slug(g.state)}/">All of ${esc(g.state)}</a></p></section>` : ''}
 </main>` + FOOT;
 }
 function stateHub(st) {
@@ -344,7 +368,7 @@ function stateHub(st) {
   const seen = {}; for (const g of towns) seen[g.name] = (seen[g.name] || 0) + 1;
   const tlink = x => seen[x.name] > 1 && !(x.kind === 'town' && x.st === 'VA') ? `<a href="/local/${x.slug}/">${esc(x.name)} <small>(${esc(x.county.name)} County)</small></a>` : link(x);
   return head(`${name} property assessments by place | Fair Assessment Check`,
-    `Free check for ${name} homeowners: see how your home's value compares with similar homes nearby. Pick your ${st === 'MA' || st === 'CT' ? 'town' : 'county or city'}.`, `/local/${slug(name)}/`) + `
+    `Free check for ${name} homeowners: see how your home's value compares with similar homes nearby. Pick your ${st === 'MA' || st === 'CT' ? 'town' : 'county or city'}.`, `/local/${slug(name)}/`, [['Home', '/'], [name, `/local/${slug(name)}/`]]) + `
 <div class="hero"><div class="wrap"><div class="eyebrow">${esc(name)} · public records</div>
 <h1>Is your ${esc(name)} home assessed too high?</h1><p>Pick your place, or check your address right away.</p>
 ${checkForm('/?st=' + st.toLowerCase())}</div></div>
@@ -370,8 +394,9 @@ for (const st of hubStates) {
   fs.writeFileSync(path.join(OUT, slug(STATE[st]), 'index.html'), stateHub(st));
 }
 fs.writeFileSync(path.join(OUT, 'index.html'), hub());
-const urls = ['/', '/local/', ...hubStates.map(st => `/local/${slug(STATE[st])}/`), ...places.map(p => `/local/${p.slug}/`), ...general.map(g => `/local/${g.slug}/`)];
-fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+const lastmod = (() => { const d = new Date(index.built || Date.now()); return (isNaN(d) ? new Date() : d).toISOString().slice(0, 10); })();
+const urls = ['/', '/guarantee', '/local/', ...hubStates.map(st => `/local/${slug(STATE[st])}/`), ...places.map(p => `/local/${p.slug}/`), ...general.map(g => `/local/${g.slug}/`)];
+fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /packet\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, 'states.json'), JSON.stringify(Object.entries(stateAgg).map(([state, a]) => ({ state, tested: a.tested, flagged: a.gaps.length, gap_mid: Math.round(FAC.median(a.gaps) || 0), yearly_mid: Math.round(FAC.median(a.yearly) || 0) })).sort((x, y) => y.flagged - x.flagged)));
 fs.writeFileSync(path.join(OUT, 'numbers.json'), JSON.stringify(places.map(p => ({ place: `${p.name}, ${p.state}`, page: `/local/${p.slug}/`, homes: p.homes, sales: p.n, below: p.below, below_pct: pct(p.below, p.n), stands_above_pct: pct(p.over, p.tested), stands_above_count: p.over, stands_above_sampled: p.tested })), null, 1) + '\n');
