@@ -1,14 +1,14 @@
 + mkdir -p /tmp/mt
 + cd /tmp/mt
-+ curl -sSL -o c.zip 'https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/COUNTY5.ZIP #2'
++ curl -sSL -o c.zip 'https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/COUNTY5.ZIP #3'
 curl: (3) URL rejected: Malformed input to a URL function
 + chmod -R 777 /tmp/mt
 + set +x
 Unable to find image 'mcr.microsoft.com/mssql/server:2022-latest' locally
 2022-latest: Pulling from mssql/server
-b30baa8eef67: Pulling fs layer
 fa6db66daf85: Pulling fs layer
 e3d00ae20739: Pulling fs layer
+b30baa8eef67: Pulling fs layer
 b30baa8eef67: Download complete
 e3d00ae20739: Download complete
 b30baa8eef67: Pull complete
@@ -17,14 +17,21 @@ fa6db66daf85: Pull complete
 e3d00ae20739: Pull complete
 Digest: sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
 Status: Downloaded newer image for mcr.microsoft.com/mssql/server:2022-latest
-5a4ca62bd861209b3e7982d88cd700ded6eed613dd44cc81a80ec42ae4a9cccf
+10ae01a0aa2e48c5d0a26bd46ed252874d431964bf6c421b091e69017b83f861
 ls: cannot access '/tmp/mt/*.mdf': No such file or directory
 basename: missing operand
 Try 'basename --help' for more information.
-Sqlcmd: The -h and the -y 0 options are mutually exclusive.
+Msg 5120, Level 16, State 101, Server 10ae01a0aa2e, Line 1
+Unable to open the physical file "/data/". Operating system error 5: "5(Access is denied.)".
+Msg 1802, Level 16, State 7, Server 10ae01a0aa2e, Line 1
+CREATE DATABASE failed. Some file names listed could not be created. Check related errors.
 == tables
-Sqlcmd: The -h and the -y 0 options are mutually exclusive.
+Msg 911, Level 16, State 1, Server 10ae01a0aa2e, Line 1
+Database 'c' does not exist. Make sure that the name is entered correctly.
 == columns
-Sqlcmd: The -h and the -y 0 options are mutually exclusive.
-2026-12-24 18:47:54.00 Server      Logging SQL Server messages in file '/var/opt/mssql/log/errorlog'.
+Msg 911, Level 16, State 1, Server 10ae01a0aa2e, Line 1
+Database 'c' does not exist. Make sure that the name is entered correctly.
+2026-12-24 18:54:12.02 Server      Logging SQL Server messages in file '/var/opt/mssql/log/errorlog'.
 	 -e /var/opt/mssql/log/errorlog
+2026-12-24 18:54:14.63 spid52      Error: 17204, Severity: 16, State: 1.
+2026-12-24 18:54:14.63 spid52      FCB::Open failed: Could not open file /data/ for file number 0.  OS error: 5(Access is denied.).
