@@ -1,1 +1,2 @@
-https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/COUNTY5.ZIP
+https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1/query?where=PARCELID%20LIKE%20%2705-%25%27&outFields=PARCELID,COUNTYCD,OBJECTID&returnGeometry=false&resultRecordCount=3&f=json
+https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1/query?where=OBJECTID%3C5&outFields=PARCELID,COUNTYCD,CountyName,OBJECTID&returnGeometry=false&f=json
