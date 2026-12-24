@@ -1,16 +1,72 @@
 
-===== https://gis.hamiltontn.gov/server/rest/services/OpenGov_HamiltonTN/MapServer/9
- name: Parcels | max rows per page: 2000
-  fields: OBJECTID | PARCEL_TYPE | PBA_NUM | GISLINK | OWNERNAME1 | OWNERNAME2 | STNUM | DIRPFX | STNAME | TYPESFX | ADDRESS | MAP | GROUP_ | PARCEL | TAX_MAP_NO | MASTNUM | MADIRPFX | MASTNAME | MATYPESFX | MALINE2 | MACITY | MASTATE | MAZIP | LEGALDESC1 | CALCACRES | LUCODE | NEIGHCODE | LANDVALUE | BUILDVALUE | YardItemsValue | APPVALUE | ASSVALUE | DISTRICT | PROPTYPE | EXEMPTCODE | SALE1DATE | SALE1CONSD | SALE1BOOK | SALE1PAGE | SALE2DATE | SALE2CONSD | SALE2BOOK | SALE2PAGE | SALE3DATE | SALE3CONSD | SALE3BOOK | SALE3PAGE | SALE4DATE | SALE4CONSD | SALE4BOOK | SALE4PAGE | CURRENTUSE | RecordsOnlineLink | NEIGHBORHOODMODIFIER | NEIGHBORHOODMODIFIERSHORTDESC | Shape | Shape.STArea() | Shape.STLength()
- rows: 84837
-  columns: OBJECTID | PARCEL_TYPE | PBA_NUM | GISLINK | OWNERNAME1 | OWNERNAME2 | STNUM | DIRPFX | STNAME | TYPESFX | ADDRESS | MAP | GROUP_ | PARCEL | TAX_MAP_NO | MASTNUM | MADIRPFX | MASTNAME | MATYPESFX | MALINE2 | MACITY | MASTATE | MAZIP | LEGALDESC1 | CALCACRES | LUCODE | NEIGHCODE | LANDVALUE | BUILDVALUE | YardItemsValue | APPVALUE | ASSVALUE | DISTRICT | PROPTYPE | EXEMPTCODE | SALE1DATE | SALE1CONSD | SALE1BOOK | SALE1PAGE | SALE2DATE | SALE2CONSD | SALE2BOOK | SALE2PAGE | SALE3DATE | SALE3CONSD | SALE3BOOK | SALE3PAGE | SALE4DATE | SALE4CONSD | SALE4BOOK | SALE4PAGE | CURRENTUSE | RecordsOnlineLink | NEIGHBORHOODMODIFIER | NEIGHBORHOODMODIFIERSHORTDESC | Shape | Shape.STArea() | Shape.STLength()
-  row: {"OBJECTID": 94308023, "PARCEL_TYPE": 1, "PBA_NUM": "033150    16400P000", "GISLINK": "033150    16400", "OWNERNAME1": "(hidden)", "OWNERNAME2": "(hidden)", "STNUM": "8327", "DIRPFX": "", "STNAME": "(hidden)", "TYPESFX": "RD", "ADDRESS": "8327 STANDIFER GAP RD", "MAP": "150", "GROUP_": null, "PARCEL": "164", "TAX_MAP_NO": "150  164", "MASTNUM": "", "MADIRPFX": "", "MASTNAME": "(hidden)", "MATYPESFX": "", "MALINE2": "", "MACITY": "CHATTANOOGA", "MASTATE": "TN", "MAZIP": "37402", "LEGALDESC1": "(hidden)", "CALCACRES": 24.5, "LUCODE": 672.0, "NEIGHCODE": "1", "LANDVALUE": 1163600.0, "BUILDVALUE": 0.0, "YardItemsValue": 0.0, "APPVALUE": 1163600.0, "ASSVALUE": 0.0, "DISTRICT": "2", "PROPTYPE": "01", "EXEMPTCODE": "EX  ", "SALE1DATE": 246153600000, "SALE1CONSD": 0.0, "SALE1BOOK": "2444", "SALE1PAGE": "0545", "SALE2DATE": -94694400000, "SALE2CONSD": 0.0, "SALE2BOOK": "1744", "SALE2PAGE": "0508", "SALE3DATE": -2208988800000, "SALE3CONSD": 0.0, "SALE3BOOK": "", "SALE3PAGE": "", "SALE4DATE": -2208988800000, "SALE4CONSD": 0.0, "SALE4BOOK": "", "SALE4PAGE": "", "CURRENTUSE": "EX  ", "RecordsOnlineLink": "https://assessor.hamiltontn.gov/card/150_164", "NEIGHBORHOODMODIFIER": " ", "NEIGHBORHOODMODIFIERSHORTDESC": " ", "Shape": null, "Shape.STArea()": 1117391.9651759241, "Shape.STLength()": 4242.437968998941}
-  row: {"OBJECTID": 94308026, "PARCEL_TYPE": 1, "PBA_NUM": "033169K K 00200P000", "GISLINK": "033169K K 00200", "OWNERNAME1": "(hidden)", "OWNERNAME2": "(hidden)", "STNUM": "1505", "DIRPFX": "", "STNAME": "(hidden)", "TYPESFX": "ST", "ADDRESS": "1505 WATERHOUSE ST", "MAP": "169K", "GROUP_": "K", "PARCEL": "002", "TAX_MAP_NO": "169K K 002", "MASTNUM": "", "MADIRPFX": "", "MASTNAME": "(hidden)", "MATYPESFX": "", "MALINE2": "", "MACITY": "CHATTANOOGA", "MASTATE": "TN", "MAZIP": "37421", "LEGALDESC1": "(hidden)", "CALCACRES": 1.0, "LUCODE": 650.0, "NEIGHCODE": "1CC83", "LANDVALUE": 59300.0, "BUILDVALUE": 199700.0, "YardItemsValue": 5800.0, "APPVALUE": 264800.0, "ASSVALUE": 0.0, "DISTRICT": "2E", "PROPTYPE": "01", "EXEMPTCODE": "EX  ", "SALE1DATE": 1701302400000, "SALE1CONSD": 325000.0, "SALE1BOOK": "13459", "SALE1PAGE": "0231", "SALE2DATE": 1149206400000, "SALE2CONSD": 50000.0, "SALE2BOOK": "7969", "SALE2PAGE": "0685", "SALE3DATE": 434332800000, "SALE3CONSD": 30000.0, "SALE3BOOK": "2933", "SALE3PAGE": "0837", "SALE4DATE": -157766400000, "SALE4CONSD": 0.0, "SALE4BOOK": "18WB", "SALE4PAGE": "0556", "CURRENTUSE": "EX  ", "RecordsOnlineLink": "https://assessor.hamiltontn.gov/card/169K_K_002", "NEIGHBORHOODMODIFIER": " ", "NEIGHBORHOODMODIFIERSHORTDESC": " ", "Shape": null, "Shape.STArea()": 11935.611139349765, "Shape.STLength()": 468.3383010417141}
+===== https://static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-1997-Current.zip
+ status 200 application/x-zip-compressed 301887914
+ in zip: parcels_csv_1997-2025/ 0
+ in zip: parcels_csv_1997-2025/1997.csv 54423578
+  headerless delimited file (','), 69 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/1998.csv 55293292
+  headerless delimited file (','), 71 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/1999.csv 55375530
+  headerless delimited file (','), 71 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2000.csv 55359157
+  headerless delimited file (','), 71 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2001.csv 55498714
+  headerless delimited file (','), 71 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2002.csv 55940433
+  headerless delimited file (','), 72 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2003.csv 56195470
+  headerless delimited file (','), 73 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2004.csv 56151433
+  headerless delimited file (','), 73 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2005.csv 56166757
+  headerless delimited file (','), 73 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2006.csv 56151713
+  headerless delimited file (','), 73 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2007.csv 56228657
+  headerless delimited file (','), 73 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2008.csv 56185060
+  headerless delimited file (','), 73 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2009.csv 59225228
+  headerless delimited file (','), 74 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2010.csv 59204697
+  headerless delimited file (','), 74 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2011.csv 59988056
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2012.csv 60037775
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2013.csv 60029857
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2014.csv 59920760
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2015.csv 59857316
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2016.csv 58992897
+  headerless delimited file (','), 80 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2017.csv 58650630
+  headerless delimited file (','), 80 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2018.csv 58588709
+  headerless delimited file (','), 80 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2019.csv 58524614
+  headerless delimited file (','), 80 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2020.csv 58645142
+  headerless delimited file (','), 80 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2021.csv 59313259
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2022.csv 59263379
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2023.csv 59193565
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2024.csv 59138481
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
+ in zip: parcels_csv_1997-2025/2025.csv 59135527
+  headerless delimited file (','), 76 columns: values not printed (they may hold names)
 
-===== https://gis.hamiltontn.gov/server/rest/services/OpenGov_HamiltonTN/MapServer/0
- name: Addressing | max rows per page: 2000
-  fields: OBJECTID | OIRID | STNUM | DIRPFX | PRETYPE | STNAME | TYPESFX | DIRSFX | CATEGORY | UNIT | BUILDING | ADDRESS | TAX_MAP_NO | PB | PG | CITY | ZIPCODE | PREV_NAME | PREV_DIR | PREV_TYPE | SHAPE | STATUS
- rows: 97596
-  columns: OBJECTID | OIRID | STNUM | DIRPFX | PRETYPE | STNAME | TYPESFX | DIRSFX | CATEGORY | UNIT | BUILDING | ADDRESS | TAX_MAP_NO | PB | PG | CITY | ZIPCODE | PREV_NAME | PREV_DIR | PREV_TYPE | SHAPE | STATUS
-  row: {"OBJECTID": 574203, "OIRID": "HAMILTON_100138", "STNUM": 5044, "DIRPFX": null, "PRETYPE": null, "STNAME": "(hidden)", "TYPESFX": "DR", "DIRSFX": null, "CATEGORY": "School Campus", "UNIT": null, "BUILDING": null, "ADDRESS": "5044 COLCORD DR", "TAX_MAP_NO": "141  031", "PB": null, "PG": null, "CITY": "COLLEGEDALE", "ZIPCODE": "37363", "PREV_NAME": "(hidden)", "PREV_DIR": null, "PREV_TYPE": "DR", "SHAPE": null, "STATUS": 730}
-  row: {"OBJECTID": 574204, "OIRID": "HAMILTON_100056", "STNUM": 4174, "DIRPFX": null, "PRETYPE": null, "STNAME": "(hidden)", "TYPESFX": "LN", "DIRSFX": null, "CATEGORY": null, "UNIT": null, "BUILDING": null, "ADDRESS": "4174 CYNTHIA LN", "TAX_MAP_NO": "151M A 026.02", "PB": null, "PG": null, "CITY": "HAMILTON COUNTY", "ZIPCODE": "37302", "PREV_NAME": "(hidden)", "PREV_DIR": null, "PREV_TYPE": "RD", "SHAPE": null, "STATUS": 730}
+===== https://www.arcgis.com/sharing/rest/search?q=St.%20Louis%20City%20parcels%20HANDLE&num=15&f=json
+  StLouis_Parcels | Feature Service | https://services2.arcgis.com/PpbvckyUgaYqseNQ/arcgis/rest/services/StLouis_Parcels/FeatureServer | SmithGroupMadison | 1866e9b0fa8e4971a309242f74b94450
+  Map NS_SS Corridor Investments DRAFT | Feature Service | https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Map_NS_SS_Corridor_Investments_DRAFT/FeatureServer | mccarterj_stlcity | 09711c7c8915430986651c38b387f8f2
+  Parcel Info | Feature Service | https://services5.arcgis.com/GqKSNSsjLGWhm1yT/arcgis/rest/services/Parcel_Info/FeatureServer | PGAV_MANAGER | 389cfb72d0774aaa9d10b325bb18f2dc
+  Lot Maintenance DRAFT 2 | Feature Service | https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Lot_Maintenance_DRAFT_2/FeatureServer | mccarterj_stlcity | 00ee23f32d87417da5bc49283a08d495
+  The Delmar Divide_vF_WFL1 | Feature Service | https://services1.arcgis.com/sQOueNHZBxRJjRN3/arcgis/rest/services/The_Delmar_Divide_vF_WFL1/FeatureServer | U51611207_usflibrary | b5a2849e3c6c4a9ca0f4b1f5f8355db8
+  CDA Awards Basemap | Feature Service | https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/CDA_Awards_Basemap/FeatureServer | mccarterj_stlcity | 4c7d0bbffb2e4614badad006dd96ecdd
+  LRA Property Map 1_WFL1 | Feature Service | https://services1.arcgis.com/RpVCghfSj7XHqAKQ/arcgis/rest/services/LRA_Property_Map_1_WFL1/FeatureServer | mcartjr0 | bfaffbb695ba4d2b8856255944c5d50b
+  LRA Property Map_WFL1 | Feature Service | https://services1.arcgis.com/RpVCghfSj7XHqAKQ/arcgis/rest/services/LRA_Property_Map_WFL1/FeatureServer | mcartjr0 | e74c9c5ad19144be81967c0cf2a52c8e
