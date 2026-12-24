@@ -6225,9 +6225,10 @@ STANDALONE.update({f"{c} TN": fetch_tn_export(c) for c in TN_EXPORTS})
 # refreshed monthly): AssessorExportCSV.zip (headerless; columns in the order of AssessorExtractLayout.pdf: site
 # address, map/group/parcel, land use, land, building and appraised value from the 2025 reappraisal, four sales) and
 # AssessorBuildingExport.zip (fixed width: map, group, parcel, building type, land use, year built, size, stories).
-# Map points from the county's OpenGov parcel layer, joined by GIS link. Owner, mailing and legal columns are skipped.
+# Map points from the county's OpenGov parcel layer and the City of Chattanooga's (each holds about half), by GIS link. Owner, mailing and legal columns are skipped.
 HAMILTON_TN = "https://www.hamiltontn.gov/_downloadsAssessor/"
 HAMILTON_TN_PARCELS = "https://gis.hamiltontn.gov/server/rest/services/OpenGov_HamiltonTN/MapServer/9"
+CHATTANOOGA_TN_PARCELS = "https://pwgis.chattanooga.gov/arcgis/rest/services/Misc/Parcels/FeatureServer/0"  # the city's own
 
 
 def fetch_hamilton_tn(out: Path) -> int:
@@ -6256,11 +6257,13 @@ def fetch_hamilton_tn(out: Path) -> int:
             nb[k] += 2
             continue
         nb[k] += 1
-        size = dollars(line[180:200].strip().split(".")[0])
+        raw = line[180:200].strip()  # "Decimal 5": five implied decimal places when no point is written
+        size = round(float(raw) / 1e5) if raw and "." not in raw else round(float(raw or 0))
         bld[k] = (size, dollars(line[156:160]), btype)
     print(f"  Hamilton TN buildings: {len(bld)} dwelling parcels; types {btypes.most_common(30)}")
     pts = {}
-    for r in table_rows(HAMILTON_TN_PARCELS, ["GISLINK", "PBA_NUM"], page=2000, geom=True):
+    for r in [*table_rows(HAMILTON_TN_PARCELS, ["GISLINK", "PBA_NUM"], page=2000, geom=True),
+              *table_rows(CHATTANOOGA_TN_PARCELS, ["GISLINK", "PBA_NUM"], page=2000, geom=True)]:
         if r.get("_pt"):
             for k in (compact(r.get("GISLINK")), re.sub(r"[A-Z]\d{3}$", "", compact(r.get("PBA_NUM")))):
                 if k:
