@@ -1498,6 +1498,7 @@ async function loadIndexOnce(){
 
 /* Address search: one box. Type a house number and street; matches come from a small per-number file. */
 let matches=[],active=-1,seq=0,picked=null;
+const landNear=(()=>{const q=new URLSearchParams(location.search),v=(q.get('near')||q.get('c')||'').toLowerCase();return /^[a-z0-9.-]+(~[a-z0-9-]+)?$/.test(v)?v.split('~'):[]})();
 const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC','VA','WA','CO','PA','AZ','UT','OR','NV','WI','MI','MD','NE','NY','DC','TN','MO','OK','SC','GA','IA'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
 /* Street-type and unit words, in the forms people type and the forms county records use. */
 const STREET_TYPE=new Set('ST AVE AV LN LA CT DR RD CIR CI CR TRL TR PL BLVD BL BLV PKWY PKY TER TERR WAY WY CV COVE PT POINT BND BEND RDG RIDGE TRCE TRACE HWY HIGHWAY SQ SQUARE EXT EXTENSION XING CROSSING HTS HEIGHTS APT UNIT STE SUITE LOT'.split(' '));
@@ -1572,7 +1573,11 @@ async function findMatches(v){
     if(ok.length)out=ok;else if(out.length)out.conflict=zip&&!typed.length?'ZIP '+zip:typed.length===1?(STATE_NAME[typed[0]]||typed[0])+(zip?' (ZIP '+zip+')':''):'the state and ZIP you typed';
   }
   /* A state landing page (?st=ma) lists that state's homes first. */
-  const first=o=>landState&&stateOf(o.path.split('/')[0])!==landState?1:0;
+  /* ...and a visitor who came from a place's own page (?near=county~city, or ?c=county) sees that place's homes at the top. */
+  const first=o=>{const cs=o.path.split('/')[0];
+    if(landNear[0]&&cs===landNear[0])return !landNear[1]||slug(String(o.city).replace(/\s*\([^)]*\)\s*$/,''))===landNear[1]?0:1;
+    return landState&&stateOf(cs)!==landState?3:2};
+  for(const o of out)o.rank=first(o);
   /* Street-name matches first; a typed city name only narrows. */
   const conflict=out.conflict;
   out.sort((a,b)=>first(a)-first(b)||(a.alt||0)-(b.alt||0)||a.inStreet-b.inStreet||a.addr.localeCompare(b.addr)||a.city.localeCompare(b.city));
@@ -1987,7 +1992,9 @@ if(LAND.get('st')==='ct'){
 loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA',co:'CO',pa:'PA',az:'AZ',ut:'UT',or:'OR',nv:'NV',wi:'WI',mi:'MI',md:'MD',ne:'NE',ny:'NY',dc:'DC',tn:'TN',mo:'MO',ok:'OK',sc:'SC',ga:'GA',ia:'IA'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()}).then(async()=>{
   step('land');const a=(LAND.get('a')||'').slice(0,120);if(!a||location.hash)return;
   $('addr').value=a;step('type');await onType();
-  if(matches.length===1&&!matches.conflict&&!matches.loose)choose(matches[0]);else if(!matches.length&&parseQ(a))notFound();});
+  /* One match, or one match in the very town whose page they came from: open it. */
+  const here=landNear[1]?matches.filter(m=>m.rank===0&&!m.alt):[];
+  if(!matches.conflict&&!matches.loose&&(matches.length===1||here.length===1))choose(here.length===1?here[0]:matches[0]);else if(!matches.length&&parseQ(a)&&!/^\s*\d+\s*$/.test(a))notFound();});
 }
 </script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body>

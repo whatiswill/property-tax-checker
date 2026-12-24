@@ -96,7 +96,7 @@ for (const c of index.counties) {
     if (!FAC.maOpen(`${c.slug}/${t.file}`)) continue;
     const homes = load(c, t.file), s = salesStats(homes), a = await standsAbove(c, [{ file: t.file, homes }], homes.length);
     places.push({ kind: 'ma', file: t.file, name: t.name, state: 'Massachusetts', slug: `${slug(t.name)}-ma`, county: c, at: centre(homes),
-      homes: homes.length, ...s, ...a, parts: [], check: '/?st=ma' });
+      homes: homes.length, ...s, ...a, parts: [], check: `/?st=ma&near=${c.slug}~${slug(String(t.name).replace(/\s*\([^)]*\)\s*$/, ''))}` });
   }
 }
 places.sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
@@ -282,7 +282,7 @@ for (const c of index.counties) {
   const town = st === 'MA' || st === 'CT' || ((st === 'VA' || st === 'MD' || st === 'MO' || st === 'DC') && / City$/.test(c.name) && !/^(James|Charles) City$/.test(c.name));
   const countyPage = town ? '' : `${cslug}-county-${st.toLowerCase()}`;
   if (!town && !sellingSlugs.has(countyPage) && files.length) {
-    general.push({ kind: 'county', st, state: stName, name: `${c.name} County`, slug: countyPage, county: c, check, sells, ...summarize(files) });
+    general.push({ kind: 'county', st, state: stName, name: `${c.name} County`, slug: countyPage, county: c, check: sells ? check : `${check}&near=${c.slug}`, sells, ...summarize(files) });
   }
   /* Cities: join a city's ZIP parts ("San Antonio (78245)") into one page. */
   const groups = new Map();
@@ -294,7 +294,7 @@ for (const c of index.counties) {
     let pslug = '';
     if (sum.homes >= (town ? TOWN_MIN : CITY_MIN)) {
       pslug = `${slug(name)}-${st.toLowerCase()}`;
-      general.push({ kind: town ? 'town' : 'city', st, state: stName, name, slug: pslug, county: c, countyPage, check, sells, ...sum });
+      general.push({ kind: town ? 'town' : 'city', st, state: stName, name, slug: pslug, county: c, countyPage, check: `${check}&near=${c.slug}~${slug(name)}`, sells, ...sum });
     }
     rows.push({ name, slug: pslug, ...sum });
   }
