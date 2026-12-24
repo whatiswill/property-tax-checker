@@ -50,6 +50,9 @@ def text(fh, name):
               f"{street} lines ({street / max(n, 1):.0%}) hold a street address pattern")
         return
     rows = [next(csv.reader([first], delimiter=delim))]
+    if sum(bool(re.search(r"\d", c)) for c in rows[0]) > len(rows[0]) * 0.25:  # headerless: the first line is a record
+        print(f"  headerless delimited file ({delim!r}), {len(rows[0])} columns: values not printed (they may hold names)")
+        return
     rd = csv.reader(t, delimiter=delim)
     for _ in range(3):
         rows.append(next(rd, []))
