@@ -1,13 +1,19 @@
 + mkdir -p /tmp/mt
 + cd /tmp/mt
-+ curl -sSL -o c.zip 'https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/COUNTY5.ZIP #3'
-curl: (3) URL rejected: Malformed input to a URL function
++ curl -sSL -o c.zip https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/COUNTY5.ZIP
++ unzip -o -q c.zip
++ ls -la
+total 630032
+drwxr-xr-x  2 runner runner      4096 Dec 24 18:56 .
+drwxrwxrwt 12 root   root        4096 Dec 24 18:55 ..
+-rw-r--r--  1 runner runner 557056000 Dec 23 01:35 Output.mdf
+-rw-r--r--  1 runner runner  88084485 Dec 24 18:56 c.zip
 + chmod -R 777 /tmp/mt
 + set +x
 Unable to find image 'mcr.microsoft.com/mssql/server:2022-latest' locally
 2022-latest: Pulling from mssql/server
-fa6db66daf85: Pulling fs layer
 e3d00ae20739: Pulling fs layer
+fa6db66daf85: Pulling fs layer
 b30baa8eef67: Pulling fs layer
 b30baa8eef67: Download complete
 e3d00ae20739: Download complete
@@ -17,21 +23,141 @@ fa6db66daf85: Pull complete
 e3d00ae20739: Pull complete
 Digest: sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
 Status: Downloaded newer image for mcr.microsoft.com/mssql/server:2022-latest
-10ae01a0aa2e48c5d0a26bd46ed252874d431964bf6c421b091e69017b83f861
-ls: cannot access '/tmp/mt/*.mdf': No such file or directory
-basename: missing operand
-Try 'basename --help' for more information.
-Msg 5120, Level 16, State 101, Server 10ae01a0aa2e, Line 1
-Unable to open the physical file "/data/". Operating system error 5: "5(Access is denied.)".
-Msg 1802, Level 16, State 7, Server 10ae01a0aa2e, Line 1
-CREATE DATABASE failed. Some file names listed could not be created. Check related errors.
+b7a6caf940b9a60ae49204d0063d364eb21eebf26682b12a4ee3b16de5f796aa
+File activation failure. The physical file name "L:\MSSQLuserDBlogs\Output.ldf" may be incorrect.
+New log file '/data/c_log.ldf' was created.
+Converting database 'c' from version 904 to the current version 957.
+Database 'c' running the upgrade step from version 904 to version 905.
+Database 'c' running the upgrade step from version 905 to version 906.
+Database 'c' running the upgrade step from version 906 to version 907.
+Database 'c' running the upgrade step from version 907 to version 908.
+Database 'c' running the upgrade step from version 908 to version 909.
+Database 'c' running the upgrade step from version 909 to version 910.
+Database 'c' running the upgrade step from version 910 to version 911.
+Database 'c' running the upgrade step from version 911 to version 912.
+Database 'c' running the upgrade step from version 912 to version 913.
+Database 'c' running the upgrade step from version 913 to version 914.
+Database 'c' running the upgrade step from version 914 to version 915.
+Database 'c' running the upgrade step from version 915 to version 916.
+Database 'c' running the upgrade step from version 916 to version 917.
+Database 'c' running the upgrade step from version 917 to version 918.
+Database 'c' running the upgrade step from version 918 to version 919.
+Database 'c' running the upgrade step from version 919 to version 920.
+Database 'c' running the upgrade step from version 920 to version 921.
+Database 'c' running the upgrade step from version 921 to version 922.
+Database 'c' running the upgrade step from version 922 to version 923.
+Database 'c' running the upgrade step from version 923 to version 924.
+Database 'c' running the upgrade step from version 924 to version 925.
+Database 'c' running the upgrade step from version 925 to version 926.
+Database 'c' running the upgrade step from version 926 to version 927.
+Database 'c' running the upgrade step from version 927 to version 928.
+Database 'c' running the upgrade step from version 928 to version 929.
+Database 'c' running the upgrade step from version 929 to version 930.
+Database 'c' running the upgrade step from version 930 to version 931.
+Database 'c' running the upgrade step from version 931 to version 932.
+Database 'c' running the upgrade step from version 932 to version 933.
+Database 'c' running the upgrade step from version 933 to version 934.
+Database 'c' running the upgrade step from version 934 to version 935.
+Database 'c' running the upgrade step from version 935 to version 936.
+Database 'c' running the upgrade step from version 936 to version 937.
+Database 'c' running the upgrade step from version 937 to version 938.
+Database 'c' running the upgrade step from version 938 to version 939.
+Database 'c' running the upgrade step from version 939 to version 940.
+Database 'c' running the upgrade step from version 940 to version 941.
+Database 'c' running the upgrade step from version 941 to version 942.
+Database 'c' running the upgrade step from version 942 to version 943.
+Database 'c' running the upgrade step from version 943 to version 944.
+Database 'c' running the upgrade step from version 944 to version 945.
+Database 'c' running the upgrade step from version 945 to version 946.
+Database 'c' running the upgrade step from version 946 to version 947.
+Database 'c' running the upgrade step from version 947 to version 948.
+Database 'c' running the upgrade step from version 948 to version 949.
+Database 'c' running the upgrade step from version 949 to version 950.
+Database 'c' running the upgrade step from version 950 to version 951.
+Database 'c' running the upgrade step from version 951 to version 952.
+Database 'c' running the upgrade step from version 952 to version 953.
+Database 'c' running the upgrade step from version 953 to version 954.
+Database 'c' running the upgrade step from version 954 to version 955.
+Database 'c' running the upgrade step from version 955 to version 956.
+Database 'c' running the upgrade step from version 956 to version 957.
 == tables
-Msg 911, Level 16, State 1, Server 10ae01a0aa2e, Line 1
-Database 'c' does not exist. Make sure that the name is entered correctly.
+Changed database context to 'c'.
+dbo.InspHistory 761913
+dbo.Assessment 255905
+dbo.ResAddn 207876
+dbo.Oby 186566
+dbo.Deed 179471
+dbo.OwnerSearch 174645
+dbo.Property 136937
+dbo.Owner 136937
+dbo.FinalVal 136080
+dbo.AgForest 109023
+dbo.MarketLand 94141
+dbo.Res 86502
+dbo.PartyName 64826
+dbo.PartyAddr 54265
+dbo.ObyMod 35555
+dbo.Permit 32809
+dbo.ComBof 25650
+dbo.ComIntExt 25256
+dbo.Exemptions 15277
+dbo.Com 13029
+dbo.Appeal 10789
+dbo.LinkedProperty 5987
+dbo.CondoMaster 5339
+dbo.ResOthFeat 4063
+dbo.AssessmentPP 3263
+dbo.ConservationEasement 1962
+dbo.ClassCodes 1254
+dbo.FlatValue 683
+dbo.ComElev 435
+dbo.AssessmentCA 136
+dbo.Rsn_Code 94
+dbo.Factors 32
+dbo.SystemInfo 1
+dbo.WaterRight 0
+dbo.Equipment 0
+dbo.sysdiagrams 0
 == columns
-Msg 911, Level 16, State 1, Server 10ae01a0aa2e, Line 1
-Database 'c' does not exist. Make sure that the name is entered correctly.
-2026-12-24 18:54:12.02 Server      Logging SQL Server messages in file '/var/opt/mssql/log/errorlog'.
+Changed database context to 'c'.
+dbo.AgForest: AgForestID:int | PropertyID:int | TaxYear:int | Type:varchar | Type_Desc:varchar | Productivity:decimal | ProdCommodity:varchar | ProdUnits:varchar | IrrigationType:varchar | TimberZone:varchar | Acres:decimal | ClassCode:varchar | PerAcreValue:decimal | Value:decimal
+dbo.Appeal: AppealID:int | PropertyID:int | Year:int | ApLevel:varchar | CaseNumber:varchar | Status:varchar | Action:varchar | DecisionDate:datetime
+dbo.Assessment: AssessmentID:int | PropertyID:int | TaxYear:int | ClassCode:varchar | LandValue:decimal | BuildingValue:decimal | TotalValue:decimal | VBR:decimal | PhaseInValue:decimal | ExemptValue:decimal | TaxableMktValue:decimal | TaxClass:varchar | TaxablePct:decimal | TaxableValue:decimal | Acres:decimal | TIFBaseVal:decimal | TIFIncVal:decimal | ProRateFactor:decimal | TotalMills:varchar | TaxAmount:decimal
+dbo.AssessmentCA: AssessmentCAID:int | PropertyID:int | TaxYear:int | ClassCode:varchar | TotalMarketValue:decimal | SpecialMobileValue:decimal | MarketValue:decimal | EstPenalty:decimal | AppliedMarket:decimal | TaxClass:varchar | TaxablePercent:decimal | TotalTaxableValue:decimal | SpecialMobileTaxable:decimal | TaxableValue:decimal | AppliedTaxableValue:decimal | ClassQuantity:decimal | TotMills:varchar | TaxAmount:decimal
+dbo.AssessmentPP: AssessmentPPID:int | PropertyID:int | TaxYear:int | ClassCode:varchar | EstimatedFlag:varchar | UnderThresholdFlag:varchar | TotalMarketValue:decimal | SpecialMobileValue:decimal | EstPenalty:decimal | MarketValue:decimal | TaxClass:varchar | TaxablePercent:decimal | TotalTaxableValue:decimal | SpecialMobileTaxable:decimal | TaxableValue:decimal | ClassQuantity:decimal | TIFBaseValue:decimal | TIFIncrementalValue:decimal | TotalMills:varchar | TaxAmount:decimal
+dbo.ClassCodes: Code:varchar | Description:varchar
+dbo.Com: ComID:int | PropertyID:int | TaxYear:int | BuildingNumber:varchar | UnitsPerBldg:decimal | StructureType:varchar | StructureType_Desc:varchar | IdenticalUnits:decimal | Grade:varchar | BuildingName:varchar | ClassCode:varchar | YearBuilt:decimal | YearEffective:decimal | YearRemod:decimal | PctComplete:decimal | Comments:text | PctCompleteFactor:decimal | ECF:decimal | CountyIndex:decimal | GradeFactor:decimal | RCN:decimal | UnAdjRCNLD:decimal | RCNLD:decimal | ElevatorUnAdjRCNLD:decimal | ElevatorECNLD:decimal | AvgSFCost:decimal | AvgPctGood:decimal | TotalIdenticalUnits:decimal | TotalRCNLD:decimal | TotCostArea:decimal
+dbo.ComBof: ComBofID:int | ComIntExtID:int | PropertyID:int | TaxYear:int | Type:varchar | Type_Desc:varchar | Qty:decimal | Width:decimal | Length:decimal | Height:decimal | Area:decimal | CalcValue:decimal | UnAdjValue:decimal
+dbo.ComElev: ComElevID:int | ComID:int | PropertyID:int | TaxYear:int | Type:varchar | Type_Desc:varchar | Units:decimal | Rise:decimal | Stops:decimal | Speed:decimal | Capacity:decimal | Value:decimal
+dbo.ComIntExt: ComIntExtID:int | ComID:int | PropertyID:int | TaxYear:int | LevelFrom:varchar | LevelTo:varchar | UseType:varchar | UseType_Desc:varchar | Area:decimal | UseSkArea:decimal | Perimeter:decimal | WallHeight:decimal | ExtWall:varchar | ExtWall_Desc:varchar | Construction:varchar | EconomicLife:decimal | PctIntFinish:decimal | Partitions:varchar | HeatType:varchar | ACType:varchar | Plumbing:varchar | PhysCondition:varchar | FuncUtility:varchar | AdjBaseRate:decimal | InteriorRate:decimal | BOFTotal:decimal | PctGood:decimal | RCN:decimal | RCNLD:decimal
+dbo.CondoMaster: PropertyID:int | TaxYear:int | CondoMasterId:int
+dbo.ConservationEasement: PropertyID:int | TaxYear:int | ConservationEasementOrgCode:varchar | DateCreated:datetime | DeedInformation:varchar | Acres:decimal | ConservationEasementOrgDescription:varchar
+dbo.Deed: DeedID:int | PropertyID:int | Book:varchar | Page:varchar | DeedDate:datetime | DocNumber:varchar | DocType:int | DocType_Desc:varchar | RecordedDate:datetime
+dbo.Equipment: PropertyID:int | TaxYear:int | Type:varchar | ItemDesc:varchar | YearAcq:decimal | Cost:decimal | ClassCode:varchar
+dbo.Exemptions: PropertyID:int | TaxYear:int | Type:varchar | TypeDesc:varchar | TIFNumber:varchar
+dbo.Factors: FactorType:varchar | Code:varchar | Description:varchar
+dbo.FinalVal: FinalValID:int | PropertyID:int | TaxYear:int | FinalLand:money | FinalBuilding:money | FinalTotal:money | Method:varchar | CostLand:money | CostBuilding:money | CostTotal:money | MarketVal:money | IncomeVal:money | MRAVal:money | OvrLand:money | OvrBuilding:money | OvrTotal:money
+dbo.FlatValue: FlatValueID:int | PropertyID:int | TaxYear:int | Type:varchar | FlatDesc:varchar | Value:decimal | ClassCode:varchar
+dbo.InspHistory: InspHistoryID:int | PropertyID:int | TaxYear:int | InspDate:datetime | Rsn_Code:varchar | Reason:varchar | ContactCode:varchar | ContactName:varchar
+dbo.LinkedProperty: PropertyID:int | TaxYear:int | LinkedProperty:varchar | LinkType:int | LinkTypeDesc:varchar | LinkedPropertyID:int
+dbo.MarketLand: MarketLandID:int | PropertyID:int | TaxYear:int | Method:varchar | Type:varchar | Width:decimal | Depth:decimal | SqFt:decimal | Acres:decimal | InfluenceCd:varchar | InfluencePct:decimal | UnitPrice:decimal | ClassCode:varchar | EffRate:decimal | Value:decimal
+dbo.Oby: ObyID:int | PropertyID:int | TaxYear:int | Type:varchar | Description:varchar | Description_Desc:varchar | Grade:varchar | YearBlt:decimal | Qty:decimal | Condition:varchar | Condition_Desc:varchar | Functional:varchar | ClassCode:varchar | Width:decimal | Lenth:decimal | Area:decimal | Height:decimal | Bushels:decimal | Circumference:decimal | OvrVal:decimal | GradeFactor:decimal | ModAdj:decimal | RCN:decimal | ECF:decimal | CoIndex:decimal | PctGood:decimal | PctComplete:decimal | Value:decimal
+dbo.ObyMod: ObyModID:int | ObyID:int | PropertyId:int | TaxYear:int | ModCode:varchar | ModDesc:varchar | Qty:decimal | Area:decimal | Value:decimal
+dbo.Owner: PropertyID:int | TaxYear:int | PartyID:int | PercentOwnership:decimal | PrimaryOwner:bit | InterestType:varchar | TimestampChange:datetime
+dbo.OwnerSearch: OwnerSearchID:int | Propertyid:int | TaxYear:int | County:varchar | FullName:varchar
+dbo.PartyAddr: PartyAddrID:int | PartyID:int | DefaultAddress:bit | Address1:varchar | Address2:varchar | Address3:varchar | Country:varchar | PostalCode:varchar | City:varchar | State:varchar | ZIP:varchar
+dbo.PartyName: PartyNameID:int | PartyID:int | DefaultName:bit | FullName:varchar | NameType:int | NameType_Desc:varchar
+dbo.Permit: PermitID:int | PropertyID:int | PermitNumber:varchar | Status:varchar | IssueDate:datetime | Amount:money | Type:varchar | Description:text
+dbo.Property: PropertyID:int | TaxYear:int | County:varchar | GeoCode:varchar | AssessmentCode:varchar | LevyDistrict:varchar | SubSection:varchar | SubBlock:varchar | SubLot:varchar | SubLotRange:varchar | SubdivisionCode:varchar | Subdivision:varchar | Section:varchar | Township:varchar | Range:varchar | NBHD:varchar | Addr_Number:varchar | Addr_PreDirectional:varchar | Addr_Street:varchar | Addr_RoadSuffix:varchar | Addr_PostDirectional:varchar | Addr_City:varchar | Addr_State:char | Addr_Zip:varchar | Addr_UnitNumber:varchar | Addr_UnitType:varchar | PropType:varchar | LegalDescription:text | Condo_GenPct:decimal | Condo_LtdPct:decimal | LivUnits:decimal | Zoning:varchar | Topo:varchar | Utilities:varchar | Access:varchar | Location:varchar | Location_Desc:varchar | Fronting:varchar | Fronting_Desc:varchar | Parking_Type:varchar | Parking_Type_Desc:varchar | Parking_Quan:varchar | Parking_Quan_Desc:varchar | Parking_Prox:varchar | Parking_Prox_Desc:varchar | Dwel_Val:decimal | MOB_Val:decimal | Com_Val:decimal | ObyFlat_Val:decimal | TotImpt_Val:decimal | TotAg_Acres:decimal | TotAg_Val:decimal | TotCrop_Acres:decimal | TotCrop_Val:decimal | TotFallow_Acres:decimal | TotFallow_Val:decimal | TotFarmsite_Acres:decimal | TotFarmsite_Val:decimal | TotGrz_Acres:decimal | TotGrz_Val:decimal | TotHay_Acres:decimal | TotHay_Val:decimal | TotIrr_Acres:decimal | TotIrr_Val:decimal | TotNonQual_Acres:decimal | TotNonQual_Val:decimal | TotForest_Acres:decimal | TotForest_Val:decimal | GeoCodeSearch:varchar | QuickRefID:varchar | ShortLegalDescription:varchar | TotMarket_Acres:decimal | TotMarket_Val:decimal | CertificateOfSurvey:varchar | COSParcel:varchar | TimestampChange:datetime | Levy_County:varchar | Levy_District:varchar | Levy_CountyNameForDist:varchar | PropCategory:varchar | PropSubCategory:varchar | PropSubCategory_Desc:varchar | TotRow_Acres:decimal | TotRow_Val:decimal | TotNPMC_Acres:decimal | TotNPMC_Val:decimal | TotNavRiver_Acres:decimal | TotNavRiver_Val:decimal | fDNRCLeaseNo:varchar
+dbo.Res: ResID:int | PropertyID:int | TaxYear:int | ResType:varchar | Style:varchar | Style_Desc:varchar | Grade:varchar | ClassCode:varchar | YearBuilt:decimal | EffectiveYear:decimal | StoryHeight:varchar | Attic:varchar | Attic_Desc:varchar | ExtWall:varchar | ExtWall_Desc:varchar | ExtWallFinish:varchar | ExtWallFinish_Desc:varchar | RoofType:varchar | RoofType_Desc:varchar | RoofMaterial:varchar | RoofMaterial_Desc:varchar | YearRemod:decimal | DgreeRemod:varchar | Foundation:varchar | Foundation_Desc:varchar | Basement:varchar | Basement_Desc:varchar | DayLightBasement:varchar | BasementFinishedArea:decimal | BasementQuality:varchar | HCType:varchar | HCFuelType:varchar | HCFuelType_Desc:varchar | HCSystemType:varchar | HCSystemType_Desc:varchar | HeatedArea:decimal | Bedrooms:decimal | FamilyRooms:decimal | FullBaths:decimal | HalfBaths:decimal | AddlFixtures:decimal | FPStacks:decimal | FPStories:varchar | FPOpenings:decimal | FPPrefab:decimal | GarageCap:decimal | CostDsgnPct:decimal | CostDsgnDesc:varchar | FlatValue:decimal | FlatDesc:varchar | PctComplete:decimal | DAView:varchar | DAAccess:varchar | Comments:text | BasementCostArea:decimal | FirstCostArea:decimal | SecondCostArea:decimal | AdditionalFlCostArea:decimal | HalfCostArea:decimal | AtticCostArea:decimal | UnfinishedArea:decimal | SFLA:decimal | BasementCost:decimal | FirstCost:decimal | SecondCost:decimal | AdditionalFlCost:decimal | HalfCost:decimal | AtticCost:decimal | MainRCN:decimal | UnfinishedAdj:decimal | HVACAdj:decimal | PlumbingAdj:decimal | AdditionsValue:decimal | FlatValueTot:decimal | OtherFeatTot:decimal | MainRCN2:decimal | RCN:decimal | CDU:varchar | CDU_Desc:varchar | PhyCondition:varchar | PhyCondition_Desc:varchar | Utility:varchar | Utility_Desc:varchar | PropDesirability:varchar | PropDesirability_Desc:varchar | LocDesirability:varchar | LocDesirability_Desc:varchar | CostandDesign:decimal | GradeFactor:decimal | ResIndex:decimal | ECF:decimal | PctCompleteFactor:decimal | Age:decimal | PctGood:decimal | RCNLD:decimal | MHWidth:decimal | MHLength:decimal | MHMake:varchar | MHModel:varchar | MHSerialNo:varchar
+dbo.ResAddn: ResAddnID:int | ResID:int | PropertyID:int | TaxYear:int | Lower:varchar | Lower_Desc:varchar | First:varchar | First_Desc:varchar | Second:varchar | Second_Desc:varchar | Third:varchar | Third_Desc:varchar | Area:decimal | Year:decimal | Cost:decimal
+dbo.ResOthFeat: ResOthFeatID:int | ResID:int | PropertyID:int | TaxYear:int | Type:varchar | Type_Desc:varchar | Quantity:decimal | Value:decimal
+dbo.Rsn_Code: Code:varchar | Description:varchar
+dbo.sysdiagrams: name:nvarchar | principal_id:int | diagram_id:int | version:int | definition:varbinary
+dbo.SystemInfo: RefreshDate:datetime
+dbo.WaterRight: WaterRightId:int | PropertyId:int | TaxYear:int | RightNumber:int | DrainageBasin:varchar | Extension:varchar | RightType:varchar | DateModified:datetime
+2026-12-24 18:56:37.86 Server      Logging SQL Server messages in file '/var/opt/mssql/log/errorlog'.
 	 -e /var/opt/mssql/log/errorlog
-2026-12-24 18:54:14.63 spid52      Error: 17204, Severity: 16, State: 1.
-2026-12-24 18:54:14.63 spid52      FCB::Open failed: Could not open file /data/ for file number 0.  OS error: 5(Access is denied.).
+2026-12-24 18:56:40.67 spid52      Error: 17207, Severity: 16, State: 1.
+2026-12-24 18:56:40.67 spid52      FileMgr::StartLogFiles: Operating system error 2(The system cannot find the file specified.) occurred while creating or opening file 'L:\MSSQLuserDBlogs\Output.ldf'. Diagnose and correct the operating system error, and retry the operation.
+2026-12-24 18:56:40.72 spid52      CHECKDB for database 'c' finished without errors on 2023-11-30 07:24:07.510 (local time). This is an informational message only; no user action is required.
