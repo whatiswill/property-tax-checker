@@ -21357,6 +21357,120 @@
   },
   {
    "name": "Hamilton",
+   "slug": "hamilton-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Apison",
+     "file": "apison.json",
+     "homes": 1796
+    },
+    {
+     "name": "Chattanooga",
+     "file": "chattanooga.json",
+     "homes": 64
+    },
+    {
+     "name": "Collegedale",
+     "file": "collegedale.json",
+     "homes": 2325
+    },
+    {
+     "name": "East Ridge",
+     "file": "east-ridge.json",
+     "homes": 6852
+    },
+    {
+     "name": "Fairmount",
+     "file": "fairmount.json",
+     "homes": 812
+    },
+    {
+     "name": "Falling Water",
+     "file": "falling-water.json",
+     "homes": 714
+    },
+    {
+     "name": "Flat Top Mountain",
+     "file": "flat-top-mountain.json",
+     "homes": 219
+    },
+    {
+     "name": "Hamilton County",
+     "file": "hamilton-county.json",
+     "homes": 29960
+    },
+    {
+     "name": "Harrison",
+     "file": "harrison.json",
+     "homes": 2865
+    },
+    {
+     "name": "Lakesite",
+     "file": "lakesite.json",
+     "homes": 739
+    },
+    {
+     "name": "Lookout Mountain",
+     "file": "lookout-mountain.json",
+     "homes": 784
+    },
+    {
+     "name": "Middle Valley",
+     "file": "middle-valley.json",
+     "homes": 4767
+    },
+    {
+     "name": "Mowbray Mountain",
+     "file": "mowbray-mountain.json",
+     "homes": 582
+    },
+    {
+     "name": "Ooltewah",
+     "file": "ooltewah.json",
+     "homes": 242
+    },
+    {
+     "name": "Red Bank",
+     "file": "red-bank.json",
+     "homes": 4027
+    },
+    {
+     "name": "Ridgeside",
+     "file": "ridgeside.json",
+     "homes": 157
+    },
+    {
+     "name": "Sale Creek",
+     "file": "sale-creek.json",
+     "homes": 958
+    },
+    {
+     "name": "Signal Mountain",
+     "file": "signal-mountain.json",
+     "homes": 1
+    },
+    {
+     "name": "Soddy-Daisy",
+     "file": "soddy-daisy.json",
+     "homes": 4060
+    },
+    {
+     "name": "Walden",
+     "file": "walden.json",
+     "homes": 693
+    }
+   ],
+   "homes": 62619,
+   "with_size": 1.0,
+   "with_sale": 0.173,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2025,
+   "source": "Hamilton County Assessor of Property"
+  },
+  {
+   "name": "Hamilton",
    "slug": "hamilton-ny",
    "state": "NY",
    "cities": [
