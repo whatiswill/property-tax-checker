@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20",
+ "built": "2026-12-24",
  "fields": [
   "pin",
   "addr",
@@ -425,6 +425,85 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Alamance County Assessor's Office"
+  },
+  {
+   "name": "Albany",
+   "slug": "albany-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Albany",
+     "file": "albany.json",
+     "homes": 13447
+    },
+    {
+     "name": "Berne",
+     "file": "berne.json",
+     "homes": 1031
+    },
+    {
+     "name": "Bethlehem",
+     "file": "bethlehem.json",
+     "homes": 10842
+    },
+    {
+     "name": "Coeymans",
+     "file": "coeymans.json",
+     "homes": 1851
+    },
+    {
+     "name": "Cohoes",
+     "file": "cohoes.json",
+     "homes": 2435
+    },
+    {
+     "name": "Colonie",
+     "file": "colonie.json",
+     "homes": 25802
+    },
+    {
+     "name": "Green Island",
+     "file": "green-island.json",
+     "homes": 232
+    },
+    {
+     "name": "Guilderland",
+     "file": "guilderland.json",
+     "homes": 10479
+    },
+    {
+     "name": "Knox",
+     "file": "knox.json",
+     "homes": 894
+    },
+    {
+     "name": "New Scotland",
+     "file": "new-scotland.json",
+     "homes": 3235
+    },
+    {
+     "name": "Rensselaerville",
+     "file": "rensselaerville.json",
+     "homes": 813
+    },
+    {
+     "name": "Watervliet",
+     "file": "watervliet.json",
+     "homes": 1149
+    },
+    {
+     "name": "Westerlo",
+     "file": "westerlo.json",
+     "homes": 1152
+    }
+   ],
+   "homes": 73679,
+   "with_size": 0.996,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Albemarle",
@@ -5572,6 +5651,100 @@
    "source": "New York City Department of Finance, with City Planning's PLUTO file"
   },
   {
+   "name": "Broome",
+   "slug": "broome-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Barker",
+     "file": "barker.json",
+     "homes": 771
+    },
+    {
+     "name": "Binghamton",
+     "file": "binghamton.json",
+     "homes": 9950
+    },
+    {
+     "name": "Chenango",
+     "file": "chenango.json",
+     "homes": 4044
+    },
+    {
+     "name": "Colesville",
+     "file": "colesville.json",
+     "homes": 1523
+    },
+    {
+     "name": "Conklin",
+     "file": "conklin.json",
+     "homes": 1556
+    },
+    {
+     "name": "Dickinson",
+     "file": "dickinson.json",
+     "homes": 1402
+    },
+    {
+     "name": "Fenton",
+     "file": "fenton.json",
+     "homes": 1978
+    },
+    {
+     "name": "Kirkwood",
+     "file": "kirkwood.json",
+     "homes": 1712
+    },
+    {
+     "name": "Lisle",
+     "file": "lisle.json",
+     "homes": 513
+    },
+    {
+     "name": "Maine",
+     "file": "maine.json",
+     "homes": 1407
+    },
+    {
+     "name": "Nanticoke",
+     "file": "nanticoke.json",
+     "homes": 328
+    },
+    {
+     "name": "Sanford",
+     "file": "sanford.json",
+     "homes": 833
+    },
+    {
+     "name": "Triangle",
+     "file": "triangle.json",
+     "homes": 648
+    },
+    {
+     "name": "Union",
+     "file": "union.json",
+     "homes": 15184
+    },
+    {
+     "name": "Vestal",
+     "file": "vestal.json",
+     "homes": 6892
+    },
+    {
+     "name": "Windsor",
+     "file": "windsor.json",
+     "homes": 1667
+    }
+   ],
+   "homes": 50469,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
    "name": "Broomfield",
    "slug": "broomfield-co",
    "state": "CO",
@@ -7486,6 +7659,140 @@
    "source": "Catawba County Assessor's Office"
   },
   {
+   "name": "Cayuga",
+   "slug": "cayuga-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Auburn",
+     "file": "auburn.json",
+     "homes": 5677
+    },
+    {
+     "name": "Aurelius",
+     "file": "aurelius.json",
+     "homes": 915
+    },
+    {
+     "name": "Brutus",
+     "file": "brutus.json",
+     "homes": 1046
+    },
+    {
+     "name": "Cato",
+     "file": "cato.json",
+     "homes": 827
+    },
+    {
+     "name": "Conquest",
+     "file": "conquest.json",
+     "homes": 551
+    },
+    {
+     "name": "Fleming",
+     "file": "fleming.json",
+     "homes": 991
+    },
+    {
+     "name": "Genoa",
+     "file": "genoa.json",
+     "homes": 651
+    },
+    {
+     "name": "Ira",
+     "file": "ira.json",
+     "homes": 622
+    },
+    {
+     "name": "Ledyard",
+     "file": "ledyard.json",
+     "homes": 581
+    },
+    {
+     "name": "Locke",
+     "file": "locke.json",
+     "homes": 420
+    },
+    {
+     "name": "Mentz",
+     "file": "mentz.json",
+     "homes": 578
+    },
+    {
+     "name": "Montezuma",
+     "file": "montezuma.json",
+     "homes": 340
+    },
+    {
+     "name": "Moravia",
+     "file": "moravia.json",
+     "homes": 788
+    },
+    {
+     "name": "Niles",
+     "file": "niles.json",
+     "homes": 424
+    },
+    {
+     "name": "Owasco",
+     "file": "owasco.json",
+     "homes": 1594
+    },
+    {
+     "name": "Scipio",
+     "file": "scipio.json",
+     "homes": 515
+    },
+    {
+     "name": "Sempronius",
+     "file": "sempronius.json",
+     "homes": 290
+    },
+    {
+     "name": "Sennett",
+     "file": "sennett.json",
+     "homes": 1190
+    },
+    {
+     "name": "Springport",
+     "file": "springport.json",
+     "homes": 848
+    },
+    {
+     "name": "Sterling",
+     "file": "sterling.json",
+     "homes": 1195
+    },
+    {
+     "name": "Summerhill",
+     "file": "summerhill.json",
+     "homes": 311
+    },
+    {
+     "name": "Throop",
+     "file": "throop.json",
+     "homes": 724
+    },
+    {
+     "name": "Venice",
+     "file": "venice.json",
+     "homes": 364
+    },
+    {
+     "name": "Victory",
+     "file": "victory.json",
+     "homes": 417
+    }
+   ],
+   "homes": 21998,
+   "with_size": 0.994,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
    "name": "Cecil",
    "slug": "cecil-md",
    "state": "MD",
@@ -8068,6 +8375,160 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Chase County Assessor, via the State of Nebraska's parcel layer"
+  },
+  {
+   "name": "Chautauqua",
+   "slug": "chautauqua-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Arkwright",
+     "file": "arkwright.json",
+     "homes": 351
+    },
+    {
+     "name": "Busti",
+     "file": "busti.json",
+     "homes": 2902
+    },
+    {
+     "name": "Carroll",
+     "file": "carroll.json",
+     "homes": 1013
+    },
+    {
+     "name": "Charlotte",
+     "file": "charlotte.json",
+     "homes": 453
+    },
+    {
+     "name": "Chautauqua",
+     "file": "chautauqua.json",
+     "homes": 2830
+    },
+    {
+     "name": "Cherry Creek",
+     "file": "cherry-creek.json",
+     "homes": 367
+    },
+    {
+     "name": "Clymer",
+     "file": "clymer.json",
+     "homes": 426
+    },
+    {
+     "name": "Dunkirk",
+     "file": "dunkirk.json",
+     "homes": 3931
+    },
+    {
+     "name": "Ellery",
+     "file": "ellery.json",
+     "homes": 1894
+    },
+    {
+     "name": "Ellicott",
+     "file": "ellicott.json",
+     "homes": 3080
+    },
+    {
+     "name": "Ellington",
+     "file": "ellington.json",
+     "homes": 410
+    },
+    {
+     "name": "French Creek",
+     "file": "french-creek.json",
+     "homes": 506
+    },
+    {
+     "name": "Gerry",
+     "file": "gerry.json",
+     "homes": 485
+    },
+    {
+     "name": "Hanover",
+     "file": "hanover.json",
+     "homes": 2550
+    },
+    {
+     "name": "Harmony",
+     "file": "harmony.json",
+     "homes": 668
+    },
+    {
+     "name": "Jamestown",
+     "file": "jamestown.json",
+     "homes": 6902
+    },
+    {
+     "name": "Kiantone",
+     "file": "kiantone.json",
+     "homes": 522
+    },
+    {
+     "name": "Mina",
+     "file": "mina.json",
+     "homes": 541
+    },
+    {
+     "name": "North Harmony",
+     "file": "north-harmony.json",
+     "homes": 1047
+    },
+    {
+     "name": "Poland",
+     "file": "poland.json",
+     "homes": 670
+    },
+    {
+     "name": "Pomfret",
+     "file": "pomfret.json",
+     "homes": 3238
+    },
+    {
+     "name": "Portland",
+     "file": "portland.json",
+     "homes": 1068
+    },
+    {
+     "name": "Ripley",
+     "file": "ripley.json",
+     "homes": 760
+    },
+    {
+     "name": "Sheridan",
+     "file": "sheridan.json",
+     "homes": 831
+    },
+    {
+     "name": "Sherman",
+     "file": "sherman.json",
+     "homes": 466
+    },
+    {
+     "name": "Stockton",
+     "file": "stockton.json",
+     "homes": 673
+    },
+    {
+     "name": "Villenova",
+     "file": "villenova.json",
+     "homes": 201
+    },
+    {
+     "name": "Westfield",
+     "file": "westfield.json",
+     "homes": 1713
+    }
+   ],
+   "homes": 40527,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Chesterfield",
@@ -11435,6 +11896,100 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2027,
    "source": "Cook County Assessor's Office"
+  },
+  {
+   "name": "Cortland",
+   "slug": "cortland-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Cincinnatus",
+     "file": "cincinnatus.json",
+     "homes": 317
+    },
+    {
+     "name": "Cortland",
+     "file": "cortland.json",
+     "homes": 2920
+    },
+    {
+     "name": "Cortlandville",
+     "file": "cortlandville.json",
+     "homes": 2340
+    },
+    {
+     "name": "Cuyler",
+     "file": "cuyler.json",
+     "homes": 178
+    },
+    {
+     "name": "Freetown",
+     "file": "freetown.json",
+     "homes": 205
+    },
+    {
+     "name": "Harford",
+     "file": "harford.json",
+     "homes": 240
+    },
+    {
+     "name": "Homer",
+     "file": "homer.json",
+     "homes": 1930
+    },
+    {
+     "name": "Lapeer",
+     "file": "lapeer.json",
+     "homes": 224
+    },
+    {
+     "name": "Marathon",
+     "file": "marathon.json",
+     "homes": 563
+    },
+    {
+     "name": "Preble",
+     "file": "preble.json",
+     "homes": 428
+    },
+    {
+     "name": "Scott",
+     "file": "scott.json",
+     "homes": 322
+    },
+    {
+     "name": "Solon",
+     "file": "solon.json",
+     "homes": 308
+    },
+    {
+     "name": "Taylor",
+     "file": "taylor.json",
+     "homes": 157
+    },
+    {
+     "name": "Truxton",
+     "file": "truxton.json",
+     "homes": 272
+    },
+    {
+     "name": "Virgil",
+     "file": "virgil.json",
+     "homes": 964
+    },
+    {
+     "name": "Willet",
+     "file": "willet.json",
+     "homes": 227
+    }
+   ],
+   "homes": 11618,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Coshocton",
@@ -19905,6 +20460,85 @@
    "source": "Geauga County Auditor"
   },
   {
+   "name": "Genesee",
+   "slug": "genesee-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Alabama",
+     "file": "alabama.json",
+     "homes": 548
+    },
+    {
+     "name": "Alexander",
+     "file": "alexander.json",
+     "homes": 733
+    },
+    {
+     "name": "Batavia",
+     "file": "batavia.json",
+     "homes": 5256
+    },
+    {
+     "name": "Bergen",
+     "file": "bergen.json",
+     "homes": 845
+    },
+    {
+     "name": "Bethany",
+     "file": "bethany.json",
+     "homes": 546
+    },
+    {
+     "name": "Byron",
+     "file": "byron.json",
+     "homes": 704
+    },
+    {
+     "name": "Darien",
+     "file": "darien.json",
+     "homes": 994
+    },
+    {
+     "name": "Elba",
+     "file": "elba.json",
+     "homes": 701
+    },
+    {
+     "name": "Le Roy",
+     "file": "le-roy.json",
+     "homes": 2084
+    },
+    {
+     "name": "Oakfield",
+     "file": "oakfield.json",
+     "homes": 909
+    },
+    {
+     "name": "Pavilion",
+     "file": "pavilion.json",
+     "homes": 638
+    },
+    {
+     "name": "Pembroke",
+     "file": "pembroke.json",
+     "homes": 1349
+    },
+    {
+     "name": "Stafford",
+     "file": "stafford.json",
+     "homes": 845
+    }
+   ],
+   "homes": 16160,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
    "name": "Gilchrist",
    "slug": "gilchrist-fl",
    "state": "FL",
@@ -20216,6 +20850,90 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Grayson County appraisal district"
+  },
+  {
+   "name": "Greene",
+   "slug": "greene-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Ashland",
+     "file": "ashland.json",
+     "homes": 496
+    },
+    {
+     "name": "Athens",
+     "file": "athens.json",
+     "homes": 1714
+    },
+    {
+     "name": "Cairo",
+     "file": "cairo.json",
+     "homes": 2227
+    },
+    {
+     "name": "Catskill",
+     "file": "catskill.json",
+     "homes": 3211
+    },
+    {
+     "name": "Coxsackie",
+     "file": "coxsackie.json",
+     "homes": 1931
+    },
+    {
+     "name": "Durham",
+     "file": "durham.json",
+     "homes": 1089
+    },
+    {
+     "name": "Greenville",
+     "file": "greenville.json",
+     "homes": 1384
+    },
+    {
+     "name": "Halcott",
+     "file": "halcott.json",
+     "homes": 224
+    },
+    {
+     "name": "Hunter",
+     "file": "hunter.json",
+     "homes": 1740
+    },
+    {
+     "name": "Jewett",
+     "file": "jewett.json",
+     "homes": 938
+    },
+    {
+     "name": "Lexington",
+     "file": "lexington.json",
+     "homes": 658
+    },
+    {
+     "name": "New Baltimore",
+     "file": "new-baltimore.json",
+     "homes": 1077
+    },
+    {
+     "name": "Prattsville",
+     "file": "prattsville.json",
+     "homes": 341
+    },
+    {
+     "name": "Windham",
+     "file": "windham.json",
+     "homes": 2071
+    }
+   ],
+   "homes": 19341,
+   "with_size": 0.988,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Greene",
@@ -20636,6 +21354,65 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Gulf County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Hamilton",
+   "slug": "hamilton-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Arietta",
+     "file": "arietta.json",
+     "homes": 258
+    },
+    {
+     "name": "Benson",
+     "file": "benson.json",
+     "homes": 113
+    },
+    {
+     "name": "Hope",
+     "file": "hope.json",
+     "homes": 177
+    },
+    {
+     "name": "Indian Lake",
+     "file": "indian-lake.json",
+     "homes": 1088
+    },
+    {
+     "name": "Inlet",
+     "file": "inlet.json",
+     "homes": 379
+    },
+    {
+     "name": "Lake Pleasant",
+     "file": "lake-pleasant.json",
+     "homes": 703
+    },
+    {
+     "name": "Long Lake",
+     "file": "long-lake.json",
+     "homes": 674
+    },
+    {
+     "name": "Morehouse",
+     "file": "morehouse.json",
+     "homes": 70
+    },
+    {
+     "name": "Wells",
+     "file": "wells.json",
+     "homes": 419
+    }
+   ],
+   "homes": 3883,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Hamilton",
@@ -28498,6 +29275,105 @@
    "source": "Levy County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Lewis",
+   "slug": "lewis-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Croghan",
+     "file": "croghan.json",
+     "homes": 980
+    },
+    {
+     "name": "Denmark",
+     "file": "denmark.json",
+     "homes": 691
+    },
+    {
+     "name": "Diana",
+     "file": "diana.json",
+     "homes": 655
+    },
+    {
+     "name": "Greig",
+     "file": "greig.json",
+     "homes": 617
+    },
+    {
+     "name": "Harrisburg",
+     "file": "harrisburg.json",
+     "homes": 152
+    },
+    {
+     "name": "Lewis",
+     "file": "lewis.json",
+     "homes": 289
+    },
+    {
+     "name": "Leyden",
+     "file": "leyden.json",
+     "homes": 516
+    },
+    {
+     "name": "Lowville",
+     "file": "lowville.json",
+     "homes": 1206
+    },
+    {
+     "name": "Lyonsdale",
+     "file": "lyonsdale.json",
+     "homes": 314
+    },
+    {
+     "name": "Martinsburg",
+     "file": "martinsburg.json",
+     "homes": 352
+    },
+    {
+     "name": "Montague",
+     "file": "montague.json",
+     "homes": 39
+    },
+    {
+     "name": "New Bremen",
+     "file": "new-bremen.json",
+     "homes": 806
+    },
+    {
+     "name": "Osceola",
+     "file": "osceola.json",
+     "homes": 122
+    },
+    {
+     "name": "Pinckney",
+     "file": "pinckney.json",
+     "homes": 131
+    },
+    {
+     "name": "Turin",
+     "file": "turin.json",
+     "homes": 301
+    },
+    {
+     "name": "Watson",
+     "file": "watson.json",
+     "homes": 667
+    },
+    {
+     "name": "West Turin",
+     "file": "west-turin.json",
+     "homes": 625
+    }
+   ],
+   "homes": 8520,
+   "with_size": 0.993,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
    "name": "Liberty",
    "slug": "liberty-fl",
    "state": "FL",
@@ -28899,6 +29775,105 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2028,
    "source": "Linn County Assessor"
+  },
+  {
+   "name": "Livingston",
+   "slug": "livingston-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Avon",
+     "file": "avon.json",
+     "homes": 1818
+    },
+    {
+     "name": "Caledonia",
+     "file": "caledonia.json",
+     "homes": 1279
+    },
+    {
+     "name": "Conesus",
+     "file": "conesus.json",
+     "homes": 1001
+    },
+    {
+     "name": "Geneseo",
+     "file": "geneseo.json",
+     "homes": 1681
+    },
+    {
+     "name": "Groveland",
+     "file": "groveland.json",
+     "homes": 471
+    },
+    {
+     "name": "Leicester",
+     "file": "leicester.json",
+     "homes": 599
+    },
+    {
+     "name": "Lima",
+     "file": "lima.json",
+     "homes": 1208
+    },
+    {
+     "name": "Livonia",
+     "file": "livonia.json",
+     "homes": 2565
+    },
+    {
+     "name": "Mount Morris",
+     "file": "mount-morris.json",
+     "homes": 1118
+    },
+    {
+     "name": "North Dansville",
+     "file": "north-dansville.json",
+     "homes": 1618
+    },
+    {
+     "name": "Nunda",
+     "file": "nunda.json",
+     "homes": 835
+    },
+    {
+     "name": "Ossian",
+     "file": "ossian.json",
+     "homes": 278
+    },
+    {
+     "name": "Portage",
+     "file": "portage.json",
+     "homes": 238
+    },
+    {
+     "name": "Sparta",
+     "file": "sparta.json",
+     "homes": 524
+    },
+    {
+     "name": "Springwater",
+     "file": "springwater.json",
+     "homes": 793
+    },
+    {
+     "name": "West Sparta",
+     "file": "west-sparta.json",
+     "homes": 382
+    },
+    {
+     "name": "York",
+     "file": "york.json",
+     "homes": 992
+    }
+   ],
+   "homes": 17406,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Logan",
@@ -32606,6 +33581,61 @@
   },
   {
    "name": "Monroe",
+   "slug": "monroe-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Coker Creek",
+     "file": "coker-creek.json",
+     "homes": 19
+    },
+    {
+     "name": "Kahite",
+     "file": "kahite.json",
+     "homes": 61
+    },
+    {
+     "name": "Madisonville",
+     "file": "madisonville.json",
+     "homes": 1284
+    },
+    {
+     "name": "Monroe County",
+     "file": "monroe-county.json",
+     "homes": 5913
+    },
+    {
+     "name": "Rarity Bay",
+     "file": "rarity-bay.json",
+     "homes": 29
+    },
+    {
+     "name": "Sweetwater",
+     "file": "sweetwater.json",
+     "homes": 1901
+    },
+    {
+     "name": "Tellico Plains",
+     "file": "tellico-plains.json",
+     "homes": 178
+    },
+    {
+     "name": "Vonore",
+     "file": "vonore.json",
+     "homes": 310
+    }
+   ],
+   "homes": 9695,
+   "with_size": 1.0,
+   "with_sale": 0.348,
+   "other_year_dropped": 4,
+   "value_year": 2023,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2023,
+   "source": "Monroe County Assessor of Property"
+  },
+  {
+   "name": "Monroe",
    "slug": "monroe-fl",
    "state": "FL",
    "cities": [
@@ -32797,6 +33827,70 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Monroe County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Montgomery",
+   "slug": "montgomery-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Amsterdam",
+     "file": "amsterdam.json",
+     "homes": 4640
+    },
+    {
+     "name": "Canajoharie",
+     "file": "canajoharie.json",
+     "homes": 1044
+    },
+    {
+     "name": "Charleston",
+     "file": "charleston.json",
+     "homes": 455
+    },
+    {
+     "name": "Florida",
+     "file": "florida.json",
+     "homes": 935
+    },
+    {
+     "name": "Glen",
+     "file": "glen.json",
+     "homes": 610
+    },
+    {
+     "name": "Minden",
+     "file": "minden.json",
+     "homes": 1064
+    },
+    {
+     "name": "Mohawk",
+     "file": "mohawk.json",
+     "homes": 1141
+    },
+    {
+     "name": "Palatine",
+     "file": "palatine.json",
+     "homes": 616
+    },
+    {
+     "name": "Root",
+     "file": "root.json",
+     "homes": 544
+    },
+    {
+     "name": "St Johnsville",
+     "file": "st-johnsville.json",
+     "homes": 644
+    }
+   ],
+   "homes": 11861,
+   "with_size": 0.986,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Montgomery",
@@ -35592,6 +36686,279 @@
    "source": "Okeechobee County Property Appraiser, via the Florida Department of Revenue's tax roll file"
   },
   {
+   "name": "Oneida",
+   "slug": "oneida-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Annsville",
+     "file": "annsville.json",
+     "homes": 390
+    },
+    {
+     "name": "Augusta",
+     "file": "augusta.json",
+     "homes": 583
+    },
+    {
+     "name": "Ava",
+     "file": "ava.json",
+     "homes": 221
+    },
+    {
+     "name": "Boonville",
+     "file": "boonville.json",
+     "homes": 1478
+    },
+    {
+     "name": "Bridgewater",
+     "file": "bridgewater.json",
+     "homes": 317
+    },
+    {
+     "name": "Camden",
+     "file": "camden.json",
+     "homes": 1395
+    },
+    {
+     "name": "Deerfield",
+     "file": "deerfield.json",
+     "homes": 1513
+    },
+    {
+     "name": "Florence",
+     "file": "florence.json",
+     "homes": 125
+    },
+    {
+     "name": "Floyd",
+     "file": "floyd.json",
+     "homes": 1153
+    },
+    {
+     "name": "Forestport",
+     "file": "forestport.json",
+     "homes": 966
+    },
+    {
+     "name": "Kirkland",
+     "file": "kirkland.json",
+     "homes": 2278
+    },
+    {
+     "name": "Lee",
+     "file": "lee.json",
+     "homes": 144
+    },
+    {
+     "name": "Marcy",
+     "file": "marcy.json",
+     "homes": 1983
+    },
+    {
+     "name": "Marshall",
+     "file": "marshall.json",
+     "homes": 590
+    },
+    {
+     "name": "New Hartford",
+     "file": "new-hartford.json",
+     "homes": 6344
+    },
+    {
+     "name": "Paris",
+     "file": "paris.json",
+     "homes": 1313
+    },
+    {
+     "name": "Remsen",
+     "file": "remsen.json",
+     "homes": 552
+    },
+    {
+     "name": "Rome",
+     "file": "rome.json",
+     "homes": 7623
+    },
+    {
+     "name": "Sangerfield",
+     "file": "sangerfield.json",
+     "homes": 578
+    },
+    {
+     "name": "Sherrill",
+     "file": "sherrill.json",
+     "homes": 1006
+    },
+    {
+     "name": "Steuben",
+     "file": "steuben.json",
+     "homes": 339
+    },
+    {
+     "name": "Trenton",
+     "file": "trenton.json",
+     "homes": 1339
+    },
+    {
+     "name": "Utica",
+     "file": "utica.json",
+     "homes": 10294
+    },
+    {
+     "name": "Vernon",
+     "file": "vernon.json",
+     "homes": 1529
+    },
+    {
+     "name": "Verona",
+     "file": "verona.json",
+     "homes": 1984
+    },
+    {
+     "name": "Vienna",
+     "file": "vienna.json",
+     "homes": 2039
+    },
+    {
+     "name": "Western",
+     "file": "western.json",
+     "homes": 666
+    },
+    {
+     "name": "Westmoreland",
+     "file": "westmoreland.json",
+     "homes": 1903
+    },
+    {
+     "name": "Whitestown",
+     "file": "whitestown.json",
+     "homes": 5592
+    }
+   ],
+   "homes": 56464,
+   "with_size": 0.996,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
+   "name": "Onondaga",
+   "slug": "onondaga-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Camillus",
+     "file": "camillus.json",
+     "homes": 9098
+    },
+    {
+     "name": "Cicero",
+     "file": "cicero.json",
+     "homes": 11123
+    },
+    {
+     "name": "Clay",
+     "file": "clay.json",
+     "homes": 18732
+    },
+    {
+     "name": "De Witt",
+     "file": "de-witt.json",
+     "homes": 7676
+    },
+    {
+     "name": "Elbridge",
+     "file": "elbridge.json",
+     "homes": 1694
+    },
+    {
+     "name": "Fabius",
+     "file": "fabius.json",
+     "homes": 627
+    },
+    {
+     "name": "Geddes",
+     "file": "geddes.json",
+     "homes": 5739
+    },
+    {
+     "name": "Lafayette",
+     "file": "lafayette.json",
+     "homes": 1666
+    },
+    {
+     "name": "Lysander",
+     "file": "lysander.json",
+     "homes": 7756
+    },
+    {
+     "name": "Manlius",
+     "file": "manlius.json",
+     "homes": 11611
+    },
+    {
+     "name": "Marcellus",
+     "file": "marcellus.json",
+     "homes": 2125
+    },
+    {
+     "name": "Onondaga",
+     "file": "onondaga.json",
+     "homes": 7441
+    },
+    {
+     "name": "Otisco",
+     "file": "otisco.json",
+     "homes": 623
+    },
+    {
+     "name": "Pompey",
+     "file": "pompey.json",
+     "homes": 2466
+    },
+    {
+     "name": "Salina",
+     "file": "salina.json",
+     "homes": 10880
+    },
+    {
+     "name": "Skaneateles",
+     "file": "skaneateles.json",
+     "homes": 2790
+    },
+    {
+     "name": "Spafford",
+     "file": "spafford.json",
+     "homes": 927
+    },
+    {
+     "name": "Syracuse",
+     "file": "syracuse.json",
+     "homes": 23693
+    },
+    {
+     "name": "Tully",
+     "file": "tully.json",
+     "homes": 893
+    },
+    {
+     "name": "Van Buren",
+     "file": "van-buren.json",
+     "homes": 4160
+    }
+   ],
+   "homes": 131879,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
    "name": "Onslow",
    "slug": "onslow-nc",
    "state": "NC",
@@ -35679,6 +37046,229 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Onslow County Assessor's Office"
+  },
+  {
+   "name": "Ontario",
+   "slug": "ontario-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Bristol",
+     "file": "bristol.json",
+     "homes": 874
+    },
+    {
+     "name": "Canadice",
+     "file": "canadice.json",
+     "homes": 712
+    },
+    {
+     "name": "Canandaigua",
+     "file": "canandaigua.json",
+     "homes": 6188
+    },
+    {
+     "name": "East Bloomfield",
+     "file": "east-bloomfield.json",
+     "homes": 1115
+    },
+    {
+     "name": "Farmington",
+     "file": "farmington.json",
+     "homes": 3911
+    },
+    {
+     "name": "Geneva",
+     "file": "geneva.json",
+     "homes": 4176
+    },
+    {
+     "name": "Gorham",
+     "file": "gorham.json",
+     "homes": 1743
+    },
+    {
+     "name": "Hopewell",
+     "file": "hopewell.json",
+     "homes": 928
+    },
+    {
+     "name": "Manchester",
+     "file": "manchester.json",
+     "homes": 2057
+    },
+    {
+     "name": "Naples",
+     "file": "naples.json",
+     "homes": 888
+    },
+    {
+     "name": "Phelps",
+     "file": "phelps.json",
+     "homes": 2160
+    },
+    {
+     "name": "Richmond",
+     "file": "richmond.json",
+     "homes": 1446
+    },
+    {
+     "name": "Seneca",
+     "file": "seneca.json",
+     "homes": 894
+    },
+    {
+     "name": "South Bristol",
+     "file": "south-bristol.json",
+     "homes": 1132
+    },
+    {
+     "name": "Victor",
+     "file": "victor.json",
+     "homes": 5194
+    },
+    {
+     "name": "West Bloomfield",
+     "file": "west-bloomfield.json",
+     "homes": 683
+    }
+   ],
+   "homes": 34262,
+   "with_size": 0.995,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
+   "name": "Orange",
+   "slug": "orange-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Blooming Grove",
+     "file": "blooming-grove.json",
+     "homes": 5661
+    },
+    {
+     "name": "Chester",
+     "file": "chester.json",
+     "homes": 3847
+    },
+    {
+     "name": "Cornwall",
+     "file": "cornwall.json",
+     "homes": 3581
+    },
+    {
+     "name": "Crawford",
+     "file": "crawford.json",
+     "homes": 2624
+    },
+    {
+     "name": "Deerpark",
+     "file": "deerpark.json",
+     "homes": 2326
+    },
+    {
+     "name": "Goshen",
+     "file": "goshen.json",
+     "homes": 3676
+    },
+    {
+     "name": "Greenville",
+     "file": "greenville.json",
+     "homes": 1448
+    },
+    {
+     "name": "Hamptonburgh",
+     "file": "hamptonburgh.json",
+     "homes": 1768
+    },
+    {
+     "name": "Highlands",
+     "file": "highlands.json",
+     "homes": 1331
+    },
+    {
+     "name": "Middletown",
+     "file": "middletown.json",
+     "homes": 5457
+    },
+    {
+     "name": "Minisink",
+     "file": "minisink.json",
+     "homes": 1379
+    },
+    {
+     "name": "Monroe",
+     "file": "monroe.json",
+     "homes": 6336
+    },
+    {
+     "name": "Montgomery",
+     "file": "montgomery.json",
+     "homes": 6209
+    },
+    {
+     "name": "Mount Hope",
+     "file": "mount-hope.json",
+     "homes": 1757
+    },
+    {
+     "name": "New Windsor",
+     "file": "new-windsor.json",
+     "homes": 7654
+    },
+    {
+     "name": "Newburgh",
+     "file": "newburgh.json",
+     "homes": 13132
+    },
+    {
+     "name": "Palm Tree",
+     "file": "palm-tree.json",
+     "homes": 6285
+    },
+    {
+     "name": "Port Jervis",
+     "file": "port-jervis.json",
+     "homes": 1903
+    },
+    {
+     "name": "Tuxedo",
+     "file": "tuxedo.json",
+     "homes": 1222
+    },
+    {
+     "name": "Wallkill",
+     "file": "wallkill.json",
+     "homes": 7756
+    },
+    {
+     "name": "Warwick",
+     "file": "warwick.json",
+     "homes": 10696
+    },
+    {
+     "name": "Wawayanda",
+     "file": "wawayanda.json",
+     "homes": 2218
+    },
+    {
+     "name": "Woodbury",
+     "file": "woodbury.json",
+     "homes": 3546
+    }
+   ],
+   "homes": 102212,
+   "with_size": 0.996,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Orange",
@@ -36265,6 +37855,140 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Otoe County Assessor, via the State of Nebraska's parcel layer"
+  },
+  {
+   "name": "Otsego",
+   "slug": "otsego-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Burlington",
+     "file": "burlington.json",
+     "homes": 332
+    },
+    {
+     "name": "Butternuts",
+     "file": "butternuts.json",
+     "homes": 678
+    },
+    {
+     "name": "Cherry Valley",
+     "file": "cherry-valley.json",
+     "homes": 479
+    },
+    {
+     "name": "Decatur",
+     "file": "decatur.json",
+     "homes": 107
+    },
+    {
+     "name": "Edmeston",
+     "file": "edmeston.json",
+     "homes": 547
+    },
+    {
+     "name": "Exeter",
+     "file": "exeter.json",
+     "homes": 339
+    },
+    {
+     "name": "Hartwick",
+     "file": "hartwick.json",
+     "homes": 698
+    },
+    {
+     "name": "Laurens",
+     "file": "laurens.json",
+     "homes": 619
+    },
+    {
+     "name": "Maryland",
+     "file": "maryland.json",
+     "homes": 683
+    },
+    {
+     "name": "Middlefield",
+     "file": "middlefield.json",
+     "homes": 775
+    },
+    {
+     "name": "Milford",
+     "file": "milford.json",
+     "homes": 922
+    },
+    {
+     "name": "Morris",
+     "file": "morris.json",
+     "homes": 482
+    },
+    {
+     "name": "New Lisbon",
+     "file": "new-lisbon.json",
+     "homes": 313
+    },
+    {
+     "name": "Oneonta",
+     "file": "oneonta.json",
+     "homes": 3490
+    },
+    {
+     "name": "Otego",
+     "file": "otego.json",
+     "homes": 764
+    },
+    {
+     "name": "Otsego",
+     "file": "otsego.json",
+     "homes": 1257
+    },
+    {
+     "name": "Pittsfield",
+     "file": "pittsfield.json",
+     "homes": 382
+    },
+    {
+     "name": "Plainfield",
+     "file": "plainfield.json",
+     "homes": 294
+    },
+    {
+     "name": "Richfield",
+     "file": "richfield.json",
+     "homes": 756
+    },
+    {
+     "name": "Roseboom",
+     "file": "roseboom.json",
+     "homes": 307
+    },
+    {
+     "name": "Springfield",
+     "file": "springfield.json",
+     "homes": 481
+    },
+    {
+     "name": "Unadilla",
+     "file": "unadilla.json",
+     "homes": 1280
+    },
+    {
+     "name": "Westford",
+     "file": "westford.json",
+     "homes": 388
+    },
+    {
+     "name": "Worcester",
+     "file": "worcester.json",
+     "homes": 29
+    }
+   ],
+   "homes": 16651,
+   "with_size": 0.985,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Ottawa",
@@ -52560,6 +54284,50 @@
   },
   {
    "name": "Putnam",
+   "slug": "putnam-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Carmel",
+     "file": "carmel.json",
+     "homes": 10510
+    },
+    {
+     "name": "Kent",
+     "file": "kent.json",
+     "homes": 4682
+    },
+    {
+     "name": "Patterson",
+     "file": "patterson.json",
+     "homes": 3492
+    },
+    {
+     "name": "Philipstown",
+     "file": "philipstown.json",
+     "homes": 3313
+    },
+    {
+     "name": "Putnam Valley",
+     "file": "putnam-valley.json",
+     "homes": 4112
+    },
+    {
+     "name": "Southeast",
+     "file": "southeast.json",
+     "homes": 5436
+    }
+   ],
+   "homes": 31672,
+   "with_size": 0.996,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
+   "name": "Putnam",
    "slug": "putnam-fl",
    "state": "FL",
    "cities": [
@@ -53160,6 +54928,100 @@
    "source": "Ramsey County"
   },
   {
+   "name": "Rensselaer",
+   "slug": "rensselaer-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Berlin",
+     "file": "berlin.json",
+     "homes": 514
+    },
+    {
+     "name": "Brunswick",
+     "file": "brunswick.json",
+     "homes": 4085
+    },
+    {
+     "name": "East Greenbush",
+     "file": "east-greenbush.json",
+     "homes": 5429
+    },
+    {
+     "name": "Grafton",
+     "file": "grafton.json",
+     "homes": 834
+    },
+    {
+     "name": "Hoosick",
+     "file": "hoosick.json",
+     "homes": 1849
+    },
+    {
+     "name": "Nassau",
+     "file": "nassau.json",
+     "homes": 1429
+    },
+    {
+     "name": "North Greenbush",
+     "file": "north-greenbush.json",
+     "homes": 4199
+    },
+    {
+     "name": "Petersburgh",
+     "file": "petersburgh.json",
+     "homes": 471
+    },
+    {
+     "name": "Pittstown",
+     "file": "pittstown.json",
+     "homes": 1613
+    },
+    {
+     "name": "Poestenkill",
+     "file": "poestenkill.json",
+     "homes": 1461
+    },
+    {
+     "name": "Rensselaer",
+     "file": "rensselaer.json",
+     "homes": 1695
+    },
+    {
+     "name": "Sand Lake",
+     "file": "sand-lake.json",
+     "homes": 2876
+    },
+    {
+     "name": "Schaghticoke",
+     "file": "schaghticoke.json",
+     "homes": 2579
+    },
+    {
+     "name": "Schodack",
+     "file": "schodack.json",
+     "homes": 4117
+    },
+    {
+     "name": "Stephentown",
+     "file": "stephentown.json",
+     "homes": 992
+    },
+    {
+     "name": "Troy",
+     "file": "troy.json",
+     "homes": 5661
+    }
+   ],
+   "homes": 40285,
+   "with_size": 0.988,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
    "name": "Richland",
    "slug": "richland-oh",
    "state": "OH",
@@ -53442,6 +55304,35 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Roanoke County Real Estate Assessments"
+  },
+  {
+   "name": "Rockland",
+   "slug": "rockland-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Haverstraw",
+     "file": "haverstraw.json",
+     "homes": 6356
+    },
+    {
+     "name": "Orangetown",
+     "file": "orangetown.json",
+     "homes": 11707
+    },
+    {
+     "name": "Stony Point",
+     "file": "stony-point.json",
+     "homes": 4199
+    }
+   ],
+   "homes": 22370,
+   "with_size": 0.995,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Ross",
@@ -54322,6 +56213,60 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Saunders County Assessor, via the State of Nebraska's parcel layer"
+  },
+  {
+   "name": "Schuyler",
+   "slug": "schuyler-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Catharine",
+     "file": "catharine.json",
+     "homes": 570
+    },
+    {
+     "name": "Cayuta",
+     "file": "cayuta.json",
+     "homes": 133
+    },
+    {
+     "name": "Dix",
+     "file": "dix.json",
+     "homes": 1109
+    },
+    {
+     "name": "Hector",
+     "file": "hector.json",
+     "homes": 1861
+    },
+    {
+     "name": "Montour",
+     "file": "montour.json",
+     "homes": 675
+    },
+    {
+     "name": "Orange",
+     "file": "orange.json",
+     "homes": 472
+    },
+    {
+     "name": "Reading",
+     "file": "reading.json",
+     "homes": 675
+    },
+    {
+     "name": "Tyrone",
+     "file": "tyrone.json",
+     "homes": 695
+    }
+   ],
+   "homes": 6232,
+   "with_size": 0.993,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Scioto",
@@ -55277,6 +57222,155 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Smith County appraisal district"
+  },
+  {
+   "name": "Snohomish",
+   "slug": "snohomish-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Arlington",
+     "file": "arlington.json",
+     "homes": 11806
+    },
+    {
+     "name": "Bothel",
+     "file": "bothel.json",
+     "homes": 17
+    },
+    {
+     "name": "Bothell",
+     "file": "bothell.json",
+     "homes": 25719
+    },
+    {
+     "name": "Brier",
+     "file": "brier.json",
+     "homes": 2376
+    },
+    {
+     "name": "Darrington",
+     "file": "darrington.json",
+     "homes": 622
+    },
+    {
+     "name": "Edmonds",
+     "file": "edmonds.json",
+     "homes": 19538
+    },
+    {
+     "name": "Everett",
+     "file": "everett.json",
+     "homes": 38803
+    },
+    {
+     "name": "Gold Bar",
+     "file": "gold-bar.json",
+     "homes": 1316
+    },
+    {
+     "name": "Granite Falls",
+     "file": "granite-falls.json",
+     "homes": 2993
+    },
+    {
+     "name": "Hat Island",
+     "file": "hat-island.json",
+     "homes": 264
+    },
+    {
+     "name": "Index",
+     "file": "index.json",
+     "homes": 197
+    },
+    {
+     "name": "Lake Stevens",
+     "file": "lake-stevens.json",
+     "homes": 16570
+    },
+    {
+     "name": "Lynnwood",
+     "file": "lynnwood.json",
+     "homes": 25318
+    },
+    {
+     "name": "Marysville",
+     "file": "marysville.json",
+     "homes": 23107
+    },
+    {
+     "name": "Mill Creek",
+     "file": "mill-creek.json",
+     "homes": 5677
+    },
+    {
+     "name": "Monroe",
+     "file": "monroe.json",
+     "homes": 8126
+    },
+    {
+     "name": "Mountlake Terrace",
+     "file": "mountlake-terrace.json",
+     "homes": 6327
+    },
+    {
+     "name": "Mukilteo",
+     "file": "mukilteo.json",
+     "homes": 6378
+    },
+    {
+     "name": "Silvana",
+     "file": "silvana.json",
+     "homes": 11
+    },
+    {
+     "name": "Snohomish",
+     "file": "snohomish.json",
+     "homes": 20182
+    },
+    {
+     "name": "Stanwood",
+     "file": "stanwood.json",
+     "homes": 7463
+    },
+    {
+     "name": "Stanwoood",
+     "file": "stanwoood.json",
+     "homes": 8
+    },
+    {
+     "name": "Startup",
+     "file": "startup.json",
+     "homes": 22
+    },
+    {
+     "name": "Sultan",
+     "file": "sultan.json",
+     "homes": 2911
+    },
+    {
+     "name": "Tulalip",
+     "file": "tulalip.json",
+     "homes": 196
+    },
+    {
+     "name": "Woodinville",
+     "file": "woodinville.json",
+     "homes": 1094
+    },
+    {
+     "name": "Woodway",
+     "file": "woodway.json",
+     "homes": 441
+    }
+   ],
+   "homes": 227482,
+   "with_size": 1.0,
+   "with_sale": 0.088,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Snohomish County Assessor"
   },
   {
    "name": "Somerset",
@@ -56604,6 +58698,214 @@
    "source": "Steele County, via the State of Minnesota's parcel data"
   },
   {
+   "name": "Steuben",
+   "slug": "steuben-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Addison",
+     "file": "addison.json",
+     "homes": 707
+    },
+    {
+     "name": "Avoca",
+     "file": "avoca.json",
+     "homes": 667
+    },
+    {
+     "name": "Bath",
+     "file": "bath.json",
+     "homes": 2762
+    },
+    {
+     "name": "Bradford",
+     "file": "bradford.json",
+     "homes": 200
+    },
+    {
+     "name": "Cameron",
+     "file": "cameron.json",
+     "homes": 268
+    },
+    {
+     "name": "Campbell",
+     "file": "campbell.json",
+     "homes": 970
+    },
+    {
+     "name": "Canisteo",
+     "file": "canisteo.json",
+     "homes": 1100
+    },
+    {
+     "name": "Caton",
+     "file": "caton.json",
+     "homes": 732
+    },
+    {
+     "name": "Cohocton",
+     "file": "cohocton.json",
+     "homes": 770
+    },
+    {
+     "name": "Corning",
+     "file": "corning.json",
+     "homes": 5052
+    },
+    {
+     "name": "Dansville",
+     "file": "dansville.json",
+     "homes": 597
+    },
+    {
+     "name": "Erwin",
+     "file": "erwin.json",
+     "homes": 2216
+    },
+    {
+     "name": "Fremont",
+     "file": "fremont.json",
+     "homes": 326
+    },
+    {
+     "name": "Greenwood",
+     "file": "greenwood.json",
+     "homes": 262
+    },
+    {
+     "name": "Hartsville",
+     "file": "hartsville.json",
+     "homes": 237
+    },
+    {
+     "name": "Hornby",
+     "file": "hornby.json",
+     "homes": 500
+    },
+    {
+     "name": "Hornell",
+     "file": "hornell.json",
+     "homes": 2186
+    },
+    {
+     "name": "Hornellsville",
+     "file": "hornellsville.json",
+     "homes": 1285
+    },
+    {
+     "name": "Howard",
+     "file": "howard.json",
+     "homes": 463
+    },
+    {
+     "name": "Jasper",
+     "file": "jasper.json",
+     "homes": 339
+    },
+    {
+     "name": "Lindley",
+     "file": "lindley.json",
+     "homes": 419
+    },
+    {
+     "name": "Prattsburgh",
+     "file": "prattsburgh.json",
+     "homes": 709
+    },
+    {
+     "name": "Pulteney",
+     "file": "pulteney.json",
+     "homes": 712
+    },
+    {
+     "name": "Rathbone",
+     "file": "rathbone.json",
+     "homes": 270
+    },
+    {
+     "name": "Thurston",
+     "file": "thurston.json",
+     "homes": 129
+    },
+    {
+     "name": "Troupsburg",
+     "file": "troupsburg.json",
+     "homes": 314
+    },
+    {
+     "name": "Tuscarora",
+     "file": "tuscarora.json",
+     "homes": 292
+    },
+    {
+     "name": "Urbana",
+     "file": "urbana.json",
+     "homes": 1022
+    },
+    {
+     "name": "Wayland",
+     "file": "wayland.json",
+     "homes": 1258
+    },
+    {
+     "name": "Wayne",
+     "file": "wayne.json",
+     "homes": 616
+    },
+    {
+     "name": "West Union",
+     "file": "west-union.json",
+     "homes": 118
+    },
+    {
+     "name": "Wheeler",
+     "file": "wheeler.json",
+     "homes": 378
+    },
+    {
+     "name": "Woodhull",
+     "file": "woodhull.json",
+     "homes": 522
+    }
+   ],
+   "homes": 28433,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
+   "name": "Suffolk",
+   "slug": "suffolk-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Riverhead",
+     "file": "riverhead.json",
+     "homes": 10942
+    },
+    {
+     "name": "Shelter Island",
+     "file": "shelter-island.json",
+     "homes": 2235
+    },
+    {
+     "name": "Smithtown",
+     "file": "smithtown.json",
+     "homes": 22794
+    }
+   ],
+   "homes": 36044,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
    "name": "Suffolk",
    "slug": "suffolk-ma",
    "state": "MA",
@@ -56805,6 +59107,95 @@
    "with_size": 0.995,
    "with_sale": 0.083,
    "source": "Your city or town's assessors, via the State of Massachusetts' parcel file (MassGIS)"
+  },
+  {
+   "name": "Sullivan",
+   "slug": "sullivan-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Bethel",
+     "file": "bethel.json",
+     "homes": 2565
+    },
+    {
+     "name": "Callicoon",
+     "file": "callicoon.json",
+     "homes": 1371
+    },
+    {
+     "name": "Cochecton",
+     "file": "cochecton.json",
+     "homes": 774
+    },
+    {
+     "name": "Delaware",
+     "file": "delaware.json",
+     "homes": 1020
+    },
+    {
+     "name": "Fallsburg",
+     "file": "fallsburg.json",
+     "homes": 5707
+    },
+    {
+     "name": "Forestburgh",
+     "file": "forestburgh.json",
+     "homes": 483
+    },
+    {
+     "name": "Fremont",
+     "file": "fremont.json",
+     "homes": 683
+    },
+    {
+     "name": "Highland",
+     "file": "highland.json",
+     "homes": 1338
+    },
+    {
+     "name": "Liberty",
+     "file": "liberty.json",
+     "homes": 2913
+    },
+    {
+     "name": "Lumberland",
+     "file": "lumberland.json",
+     "homes": 1206
+    },
+    {
+     "name": "Mamakating",
+     "file": "mamakating.json",
+     "homes": 3883
+    },
+    {
+     "name": "Neversink",
+     "file": "neversink.json",
+     "homes": 1336
+    },
+    {
+     "name": "Rockland",
+     "file": "rockland.json",
+     "homes": 1462
+    },
+    {
+     "name": "Thompson",
+     "file": "thompson.json",
+     "homes": 5183
+    },
+    {
+     "name": "Tusten",
+     "file": "tusten.json",
+     "homes": 682
+    }
+   ],
+   "homes": 30658,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Summit",
@@ -58148,6 +60539,65 @@
    "source": "Thurston County Assessor"
   },
   {
+   "name": "Tioga",
+   "slug": "tioga-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Barton",
+     "file": "barton.json",
+     "homes": 2184
+    },
+    {
+     "name": "Berkshire",
+     "file": "berkshire.json",
+     "homes": 393
+    },
+    {
+     "name": "Candor",
+     "file": "candor.json",
+     "homes": 1231
+    },
+    {
+     "name": "Newark Valley",
+     "file": "newark-valley.json",
+     "homes": 1018
+    },
+    {
+     "name": "Nichols",
+     "file": "nichols.json",
+     "homes": 738
+    },
+    {
+     "name": "Owego",
+     "file": "owego.json",
+     "homes": 6339
+    },
+    {
+     "name": "Richford",
+     "file": "richford.json",
+     "homes": 272
+    },
+    {
+     "name": "Spencer",
+     "file": "spencer.json",
+     "homes": 713
+    },
+    {
+     "name": "Tioga",
+     "file": "tioga.json",
+     "homes": 1226
+    }
+   ],
+   "homes": 14177,
+   "with_size": 0.996,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
    "name": "Tipton",
    "slug": "tipton-tn",
    "state": "TN",
@@ -58210,6 +60660,65 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Tipton County Assessor of Property"
+  },
+  {
+   "name": "Tompkins",
+   "slug": "tompkins-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Caroline",
+     "file": "caroline.json",
+     "homes": 845
+    },
+    {
+     "name": "Danby",
+     "file": "danby.json",
+     "homes": 927
+    },
+    {
+     "name": "Dryden",
+     "file": "dryden.json",
+     "homes": 3199
+    },
+    {
+     "name": "Enfield",
+     "file": "enfield.json",
+     "homes": 794
+    },
+    {
+     "name": "Groton",
+     "file": "groton.json",
+     "homes": 1495
+    },
+    {
+     "name": "Ithaca",
+     "file": "ithaca.json",
+     "homes": 5955
+    },
+    {
+     "name": "Lansing",
+     "file": "lansing.json",
+     "homes": 2798
+    },
+    {
+     "name": "Newfield",
+     "file": "newfield.json",
+     "homes": 1129
+    },
+    {
+     "name": "Ulysses",
+     "file": "ulysses.json",
+     "homes": 1562
+    }
+   ],
+   "homes": 18731,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Tooele",
@@ -58992,6 +61501,120 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Tuscarawas County Auditor"
+  },
+  {
+   "name": "Ulster",
+   "slug": "ulster-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Denning",
+     "file": "denning.json",
+     "homes": 256
+    },
+    {
+     "name": "Esopus",
+     "file": "esopus.json",
+     "homes": 2842
+    },
+    {
+     "name": "Gardiner",
+     "file": "gardiner.json",
+     "homes": 1961
+    },
+    {
+     "name": "Hardenburgh",
+     "file": "hardenburgh.json",
+     "homes": 112
+    },
+    {
+     "name": "Hurley",
+     "file": "hurley.json",
+     "homes": 2567
+    },
+    {
+     "name": "Kingston",
+     "file": "kingston.json",
+     "homes": 5300
+    },
+    {
+     "name": "Lloyd",
+     "file": "lloyd.json",
+     "homes": 2979
+    },
+    {
+     "name": "Marbletown",
+     "file": "marbletown.json",
+     "homes": 2299
+    },
+    {
+     "name": "Marlborough",
+     "file": "marlborough.json",
+     "homes": 2453
+    },
+    {
+     "name": "New Paltz",
+     "file": "new-paltz.json",
+     "homes": 2958
+    },
+    {
+     "name": "Olive",
+     "file": "olive.json",
+     "homes": 1939
+    },
+    {
+     "name": "Plattekill",
+     "file": "plattekill.json",
+     "homes": 2199
+    },
+    {
+     "name": "Rochester",
+     "file": "rochester.json",
+     "homes": 2827
+    },
+    {
+     "name": "Rosendale",
+     "file": "rosendale.json",
+     "homes": 1852
+    },
+    {
+     "name": "Saugerties",
+     "file": "saugerties.json",
+     "homes": 6452
+    },
+    {
+     "name": "Shandaken",
+     "file": "shandaken.json",
+     "homes": 1566
+    },
+    {
+     "name": "Shawangunk",
+     "file": "shawangunk.json",
+     "homes": 3462
+    },
+    {
+     "name": "Ulster",
+     "file": "ulster.json",
+     "homes": 3459
+    },
+    {
+     "name": "Wawarsing",
+     "file": "wawarsing.json",
+     "homes": 3058
+    },
+    {
+     "name": "Woodstock",
+     "file": "woodstock.json",
+     "homes": 3142
+    }
+   ],
+   "homes": 54213,
+   "with_size": 0.99,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Union",
@@ -60043,6 +62666,75 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Walton County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Warren",
+   "slug": "warren-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Bolton",
+     "file": "bolton.json",
+     "homes": 1586
+    },
+    {
+     "name": "Chester",
+     "file": "chester.json",
+     "homes": 1835
+    },
+    {
+     "name": "Glens Falls",
+     "file": "glens-falls.json",
+     "homes": 3393
+    },
+    {
+     "name": "Hague",
+     "file": "hague.json",
+     "homes": 710
+    },
+    {
+     "name": "Horicon",
+     "file": "horicon.json",
+     "homes": 1191
+    },
+    {
+     "name": "Johnsburg",
+     "file": "johnsburg.json",
+     "homes": 1335
+    },
+    {
+     "name": "Lake George",
+     "file": "lake-george.json",
+     "homes": 1649
+    },
+    {
+     "name": "Lake Luzerne",
+     "file": "lake-luzerne.json",
+     "homes": 1374
+    },
+    {
+     "name": "Queensbury",
+     "file": "queensbury.json",
+     "homes": 9594
+    },
+    {
+     "name": "Thurman",
+     "file": "thurman.json",
+     "homes": 448
+    },
+    {
+     "name": "Warrensburg",
+     "file": "warrensburg.json",
+     "homes": 1288
+    }
+   ],
+   "homes": 24442,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Wasatch",
@@ -61358,6 +64050,95 @@
   },
   {
    "name": "Wayne",
+   "slug": "wayne-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Arcadia",
+     "file": "arcadia.json",
+     "homes": 3646
+    },
+    {
+     "name": "Butler",
+     "file": "butler.json",
+     "homes": 515
+    },
+    {
+     "name": "Galen",
+     "file": "galen.json",
+     "homes": 1272
+    },
+    {
+     "name": "Huron",
+     "file": "huron.json",
+     "homes": 844
+    },
+    {
+     "name": "Lyons",
+     "file": "lyons.json",
+     "homes": 1526
+    },
+    {
+     "name": "Macedon",
+     "file": "macedon.json",
+     "homes": 2847
+    },
+    {
+     "name": "Marion",
+     "file": "marion.json",
+     "homes": 1500
+    },
+    {
+     "name": "Ontario",
+     "file": "ontario.json",
+     "homes": 3537
+    },
+    {
+     "name": "Palmyra",
+     "file": "palmyra.json",
+     "homes": 2096
+    },
+    {
+     "name": "Rose",
+     "file": "rose.json",
+     "homes": 769
+    },
+    {
+     "name": "Savannah",
+     "file": "savannah.json",
+     "homes": 469
+    },
+    {
+     "name": "Sodus",
+     "file": "sodus.json",
+     "homes": 2773
+    },
+    {
+     "name": "Walworth",
+     "file": "walworth.json",
+     "homes": 3286
+    },
+    {
+     "name": "Williamson",
+     "file": "williamson.json",
+     "homes": 2296
+    },
+    {
+     "name": "Wolcott",
+     "file": "wolcott.json",
+     "homes": 1270
+    }
+   ],
+   "homes": 28695,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
+   "name": "Wayne",
    "slug": "wayne-mi",
    "state": "MI",
    "cities": [
@@ -61839,6 +64620,75 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2027,
    "source": "Weld County Assessor"
+  },
+  {
+   "name": "Westchester",
+   "slug": "westchester-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Bedford",
+     "file": "bedford.json",
+     "homes": 532
+    },
+    {
+     "name": "Cortlandt",
+     "file": "cortlandt.json",
+     "homes": 459
+    },
+    {
+     "name": "Mamaroneck",
+     "file": "mamaroneck.json",
+     "homes": 5951
+    },
+    {
+     "name": "Mount Kisco",
+     "file": "mount-kisco.json",
+     "homes": 975
+    },
+    {
+     "name": "New Rochelle",
+     "file": "new-rochelle.json",
+     "homes": 7405
+    },
+    {
+     "name": "Peekskill",
+     "file": "peekskill.json",
+     "homes": 77
+    },
+    {
+     "name": "Pelham",
+     "file": "pelham.json",
+     "homes": 2900
+    },
+    {
+     "name": "Pound Ridge",
+     "file": "pound-ridge.json",
+     "homes": 1862
+    },
+    {
+     "name": "Rye",
+     "file": "rye.json",
+     "homes": 6772
+    },
+    {
+     "name": "Scarsdale",
+     "file": "scarsdale.json",
+     "homes": 5328
+    },
+    {
+     "name": "Yonkers",
+     "file": "yonkers.json",
+     "homes": 17643
+    }
+   ],
+   "homes": 49995,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
   },
   {
    "name": "Whatcom",
@@ -63221,6 +66071,590 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Maryland State Department of Assessments and Taxation"
+  },
+  {
+   "name": "Wyoming",
+   "slug": "wyoming-ny",
+   "state": "NY",
+   "cities": [
+    {
+     "name": "Arcade",
+     "file": "arcade.json",
+     "homes": 1146
+    },
+    {
+     "name": "Attica",
+     "file": "attica.json",
+     "homes": 1110
+    },
+    {
+     "name": "Bennington",
+     "file": "bennington.json",
+     "homes": 1235
+    },
+    {
+     "name": "Castile",
+     "file": "castile.json",
+     "homes": 948
+    },
+    {
+     "name": "Covington",
+     "file": "covington.json",
+     "homes": 317
+    },
+    {
+     "name": "Eagle",
+     "file": "eagle.json",
+     "homes": 393
+    },
+    {
+     "name": "Gainesville",
+     "file": "gainesville.json",
+     "homes": 687
+    },
+    {
+     "name": "Genesee Falls",
+     "file": "genesee-falls.json",
+     "homes": 156
+    },
+    {
+     "name": "Java",
+     "file": "java.json",
+     "homes": 726
+    },
+    {
+     "name": "Middlebury",
+     "file": "middlebury.json",
+     "homes": 460
+    },
+    {
+     "name": "Orangeville",
+     "file": "orangeville.json",
+     "homes": 460
+    },
+    {
+     "name": "Perry",
+     "file": "perry.json",
+     "homes": 1300
+    },
+    {
+     "name": "Pike",
+     "file": "pike.json",
+     "homes": 351
+    },
+    {
+     "name": "Sheldon",
+     "file": "sheldon.json",
+     "homes": 748
+    },
+    {
+     "name": "Warsaw",
+     "file": "warsaw.json",
+     "homes": 1401
+    },
+    {
+     "name": "Wethersfield",
+     "file": "wethersfield.json",
+     "homes": 239
+    }
+   ],
+   "homes": 11696,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
+  },
+  {
+   "name": "York",
+   "slug": "york-pa",
+   "state": "PA",
+   "cities": [
+    {
+     "name": "Cross Roads",
+     "file": "cross-roads.json",
+     "homes": 156
+    },
+    {
+     "name": "Dallastown",
+     "file": "dallastown.json",
+     "homes": 1089
+    },
+    {
+     "name": "Delta",
+     "file": "delta.json",
+     "homes": 226
+    },
+    {
+     "name": "Dillsburg",
+     "file": "dillsburg.json",
+     "homes": 742
+    },
+    {
+     "name": "Dover",
+     "file": "dover.json",
+     "homes": 561
+    },
+    {
+     "name": "East Prospect",
+     "file": "east-prospect.json",
+     "homes": 328
+    },
+    {
+     "name": "East York",
+     "file": "east-york.json",
+     "homes": 2701
+    },
+    {
+     "name": "Emigsville",
+     "file": "emigsville.json",
+     "homes": 1208
+    },
+    {
+     "name": "Fawn Grove",
+     "file": "fawn-grove.json",
+     "homes": 157
+    },
+    {
+     "name": "Felton",
+     "file": "felton.json",
+     "homes": 176
+    },
+    {
+     "name": "Franklintown",
+     "file": "franklintown.json",
+     "homes": 184
+    },
+    {
+     "name": "Glen Rock",
+     "file": "glen-rock.json",
+     "homes": 627
+    },
+    {
+     "name": "Goldsboro",
+     "file": "goldsboro.json",
+     "homes": 321
+    },
+    {
+     "name": "Grantley",
+     "file": "grantley.json",
+     "homes": 1005
+    },
+    {
+     "name": "Hallam",
+     "file": "hallam.json",
+     "homes": 621
+    },
+    {
+     "name": "Hanover",
+     "file": "hanover.json",
+     "homes": 4821
+    },
+    {
+     "name": "Jacobus",
+     "file": "jacobus.json",
+     "homes": 634
+    },
+    {
+     "name": "Jefferson",
+     "file": "jefferson.json",
+     "homes": 226
+    },
+    {
+     "name": "Lewisberry",
+     "file": "lewisberry.json",
+     "homes": 118
+    },
+    {
+     "name": "Loganville",
+     "file": "loganville.json",
+     "homes": 481
+    },
+    {
+     "name": "Manchester",
+     "file": "manchester.json",
+     "homes": 691
+    },
+    {
+     "name": "Mount Wolf",
+     "file": "mount-wolf.json",
+     "homes": 481
+    },
+    {
+     "name": "New Freedom",
+     "file": "new-freedom.json",
+     "homes": 1627
+    },
+    {
+     "name": "New Market",
+     "file": "new-market.json",
+     "homes": 125
+    },
+    {
+     "name": "New Salem",
+     "file": "new-salem.json",
+     "homes": 306
+    },
+    {
+     "name": "North York",
+     "file": "north-york.json",
+     "homes": 608
+    },
+    {
+     "name": "Parkville",
+     "file": "parkville.json",
+     "homes": 3002
+    },
+    {
+     "name": "Pennville",
+     "file": "pennville.json",
+     "homes": 580
+    },
+    {
+     "name": "Pleasureville",
+     "file": "pleasureville.json",
+     "homes": 853
+    },
+    {
+     "name": "Queens Gate",
+     "file": "queens-gate.json",
+     "homes": 160
+    },
+    {
+     "name": "Railroad",
+     "file": "railroad.json",
+     "homes": 85
+    },
+    {
+     "name": "Red Lion",
+     "file": "red-lion.json",
+     "homes": 1806
+    },
+    {
+     "name": "Seven Valleys",
+     "file": "seven-valleys.json",
+     "homes": 157
+    },
+    {
+     "name": "Shiloh",
+     "file": "shiloh.json",
+     "homes": 3236
+    },
+    {
+     "name": "Shrewsbury",
+     "file": "shrewsbury.json",
+     "homes": 1288
+    },
+    {
+     "name": "Spring Grove",
+     "file": "spring-grove.json",
+     "homes": 701
+    },
+    {
+     "name": "Spry",
+     "file": "spry.json",
+     "homes": 1339
+    },
+    {
+     "name": "Stewartstown",
+     "file": "stewartstown.json",
+     "homes": 730
+    },
+    {
+     "name": "Stonybrook",
+     "file": "stonybrook.json",
+     "homes": 1067
+    },
+    {
+     "name": "Susquehanna Trails",
+     "file": "susquehanna-trails.json",
+     "homes": 950
+    },
+    {
+     "name": "Tyler Run",
+     "file": "tyler-run.json",
+     "homes": 463
+    },
+    {
+     "name": "Valley Green",
+     "file": "valley-green.json",
+     "homes": 1273
+    },
+    {
+     "name": "Valley View",
+     "file": "valley-view.json",
+     "homes": 1156
+    },
+    {
+     "name": "Weigelstown",
+     "file": "weigelstown.json",
+     "homes": 4810
+    },
+    {
+     "name": "Wellsville",
+     "file": "wellsville.json",
+     "homes": 91
+    },
+    {
+     "name": "West York",
+     "file": "west-york.json",
+     "homes": 1478
+    },
+    {
+     "name": "Windsor",
+     "file": "windsor.json",
+     "homes": 438
+    },
+    {
+     "name": "Winterstown",
+     "file": "winterstown.json",
+     "homes": 200
+    },
+    {
+     "name": "Wrightsville",
+     "file": "wrightsville.json",
+     "homes": 769
+    },
+    {
+     "name": "Yoe",
+     "file": "yoe.json",
+     "homes": 241
+    },
+    {
+     "name": "York",
+     "file": "york.json",
+     "homes": 11128
+    },
+    {
+     "name": "York County (17011)",
+     "file": "york-county-17011.json",
+     "homes": 687
+    },
+    {
+     "name": "York County (17019)",
+     "file": "york-county-17019.json",
+     "homes": 4750
+    },
+    {
+     "name": "York County (17055)",
+     "file": "york-county-17055.json",
+     "homes": 316
+    },
+    {
+     "name": "York County (17070)",
+     "file": "york-county-17070.json",
+     "homes": 2441
+    },
+    {
+     "name": "York County (17301)",
+     "file": "york-county-17301.json",
+     "homes": 433
+    },
+    {
+     "name": "York County (17302)",
+     "file": "york-county-17302.json",
+     "homes": 648
+    },
+    {
+     "name": "York County (17309)",
+     "file": "york-county-17309.json",
+     "homes": 581
+    },
+    {
+     "name": "York County (17313)",
+     "file": "york-county-17313.json",
+     "homes": 1539
+    },
+    {
+     "name": "York County (17314)",
+     "file": "york-county-17314.json",
+     "homes": 1090
+    },
+    {
+     "name": "York County (17315)",
+     "file": "york-county-17315.json",
+     "homes": 3290
+    },
+    {
+     "name": "York County (17316)",
+     "file": "york-county-17316.json",
+     "homes": 438
+    },
+    {
+     "name": "York County (17318)",
+     "file": "york-county-17318.json",
+     "homes": 36
+    },
+    {
+     "name": "York County (17319)",
+     "file": "york-county-17319.json",
+     "homes": 1969
+    },
+    {
+     "name": "York County (17321)",
+     "file": "york-county-17321.json",
+     "homes": 563
+    },
+    {
+     "name": "York County (17322)",
+     "file": "york-county-17322.json",
+     "homes": 1357
+    },
+    {
+     "name": "York County (17327)",
+     "file": "york-county-17327.json",
+     "homes": 1620
+    },
+    {
+     "name": "York County (17329)",
+     "file": "york-county-17329.json",
+     "homes": 789
+    },
+    {
+     "name": "York County (17331)",
+     "file": "york-county-17331.json",
+     "homes": 6790
+    },
+    {
+     "name": "York County (17339)",
+     "file": "york-county-17339.json",
+     "homes": 2142
+    },
+    {
+     "name": "York County (17345)",
+     "file": "york-county-17345.json",
+     "homes": 1727
+    },
+    {
+     "name": "York County (17347)",
+     "file": "york-county-17347.json",
+     "homes": 1542
+    },
+    {
+     "name": "York County (17349)",
+     "file": "york-county-17349.json",
+     "homes": 1195
+    },
+    {
+     "name": "York County (17352)",
+     "file": "york-county-17352.json",
+     "homes": 351
+    },
+    {
+     "name": "York County (17356)",
+     "file": "york-county-17356.json",
+     "homes": 4939
+    },
+    {
+     "name": "York County (17360)",
+     "file": "york-county-17360.json",
+     "homes": 1645
+    },
+    {
+     "name": "York County (17361)",
+     "file": "york-county-17361.json",
+     "homes": 737
+    },
+    {
+     "name": "York County (17362)",
+     "file": "york-county-17362.json",
+     "homes": 3714
+    },
+    {
+     "name": "York County (17363)",
+     "file": "york-county-17363.json",
+     "homes": 2516
+    },
+    {
+     "name": "York County (17364)",
+     "file": "york-county-17364.json",
+     "homes": 892
+    },
+    {
+     "name": "York County (17365)",
+     "file": "york-county-17365.json",
+     "homes": 745
+    },
+    {
+     "name": "York County (17366)",
+     "file": "york-county-17366.json",
+     "homes": 1272
+    },
+    {
+     "name": "York County (17368)",
+     "file": "york-county-17368.json",
+     "homes": 1642
+    },
+    {
+     "name": "York County (17370)",
+     "file": "york-county-17370.json",
+     "homes": 1858
+    },
+    {
+     "name": "York County (17372)",
+     "file": "york-county-17372.json",
+     "homes": 37
+    },
+    {
+     "name": "York County (17402)",
+     "file": "york-county-17402.json",
+     "homes": 3973
+    },
+    {
+     "name": "York County (17403)",
+     "file": "york-county-17403.json",
+     "homes": 3817
+    },
+    {
+     "name": "York County (17404)",
+     "file": "york-county-17404.json",
+     "homes": 7218
+    },
+    {
+     "name": "York County (17406)",
+     "file": "york-county-17406.json",
+     "homes": 4233
+    },
+    {
+     "name": "York County (17407)",
+     "file": "york-county-17407.json",
+     "homes": 155
+    },
+    {
+     "name": "York County (17408)",
+     "file": "york-county-17408.json",
+     "homes": 3572
+    },
+    {
+     "name": "York County (17512)",
+     "file": "york-county-17512.json",
+     "homes": 8
+    },
+    {
+     "name": "York Haven",
+     "file": "york-haven.json",
+     "homes": 185
+    },
+    {
+     "name": "Yorkana",
+     "file": "yorkana.json",
+     "homes": 77
+    },
+    {
+     "name": "Yorklyn",
+     "file": "yorklyn.json",
+     "homes": 531
+    }
+   ],
+   "homes": 138492,
+   "with_size": 0.998,
+   "with_sale": 0.0,
+   "value_year": 2006,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "base_year": 2006,
+   "source": "York County Assessment Office, via the York County Planning Commission"
   },
   {
    "name": "York",

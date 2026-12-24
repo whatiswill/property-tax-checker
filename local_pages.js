@@ -329,7 +329,7 @@ ${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes whose
 <p>Homes of the same size and age, a few streets apart, are often valued differently. The free check finds the 25 nearest similar homes and shows where yours stands, so you can decide whether to ask for a review.</p>
 ${up}</section>
 ${table}
-<section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.county && g.county.slug] || RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
+<section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.county && g.county.slug] || (g.st === 'NY' && g.county && !['bronx-ny', 'kings-ny', 'new-york-ny', 'queens-ny', 'richmond-ny'].includes(g.county.slug) ? RULES['oswego-ny'].replace(' The cities of Oswego and Fulton set their own dates.', ' Some cities and villages set their own dates.') : '') || RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
 <p><a href="${g.check}">Check your address</a>. The check is free with no sign-up.${sellLine}</p></section>
 </main>` + FOOT;
 }
