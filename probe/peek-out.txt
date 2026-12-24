@@ -1,14 +1,69 @@
 
-===== https://www.arcgis.com/sharing/rest/search?q=CAMAGISDATA&num=100&f=json
-  CAMAGISDATA | Feature Service | https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer | tiptongis00 | be2bcb8deefd440da16c282566583e7c
-  Cadastral Layer | Feature Service | https://services5.arcgis.com/I2fcoygeHRmx0WzS/arcgis/rest/services/Cadastral_Layer/FeatureServer | johnhurt | 7e70190b0dad4cc0b522d5ed37920e29
-
-===== https://www.arcgis.com/sharing/rest/search?q=title:CAMA%20AND%20tags:Tennessee&num=100&f=json
-  Parcels_CAMA_A | Feature Service | https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer | monroeco | a53c92aa92924fcc9f99cd152c6070cc
-  Map_3D_2D_WFL1 | Feature Service | https://services8.arcgis.com/qJpn8feEWHB40aWm/arcgis/rest/services/Map_3D_2D_WFL1/FeatureServer | kheischmi42_tntech | babcf3b741544e1cb032e9260c155ac1
-  Parcels_CAMA_A | Service Definition |  | monroeco | 72a216ffb5c449fca2d5168d41c67a6f
-
-===== https://www.arcgis.com/sharing/rest/search?q=Tennessee%20parcels%20SFLA&num=100&f=json
-  WhiteHouseTN_EnergovAGOL | Feature Service | https://services3.arcgis.com/pFngyvIqq2CUcLpI/arcgis/rest/services/WhiteHouseTN_EnergovAGOL/FeatureServer | WhiteHouse_TN | 3a88fd1fd5bf49b69056c55ed9d77e8f
-  Tennessee Coal Mining Bonds Map_WFL1 | Feature Service | https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Tennessee_Coal_Mining_Bonds_Map_WFL1/FeatureServer | elipschu_myUTK | 8b31043cd3d34b4da61b01090090aed8
-  Tornado Incident Web Map | Feature Service | https://services8.arcgis.com/xMDlahVcw6bSUp5O/arcgis/rest/services/Tornado_Incident_Web_Map/FeatureServer | jzambrano_hvilletn | 3db1d463c424446f907fea867d03dd65
+===== https://comptroller.tn.gov/office-functions/pa/gisredistricting/redistricting-and-land-use-maps/parcel-data.html
+ status 200 text/html;charset=utf-8 36004
+  page: Parcel Data
+  link: https://comptroller.tn.gov/ | 
+  link: /office-functions/pa.html | 
+  link: javascript:window.print(); | Print This Page
+  link: / | Go to Home | Tennessee Comptroller of the Treasury
+  link: /about-us.html | About Us
+  link: /about-us/jason-mumpower.html | Comptroller of the Treasury Jason E. Mumpower
+  link: /about-us/meet-the-comptroller-of-the-treasury.html | Comptroller Emeritus Justin P. Wilson
+  link: /about-us/learn-about-our-office.html | Learn About Our Office
+  link: /about-us/public-records-requests.html | Public Records Requests
+  link: /office-functions.html | Office Functions
+  link: /office-functions/state-audit.html | State Audit
+  link: /office-functions/la.html | Local Government Audit
+  link: /office-functions/investigations.html | Investigations
+  link: /office-functions/state-assessed-properties.html | State Assessed Properties
+  link: /office-functions/sgf.html | State Government Finance
+  link: /office-functions/lgf.html | Local Government Finance
+  link: /office-functions/research-and-education-accountability.html | Research and Education Accountability
+  link: /office-functions/hpr.html | Health Provider Review
+  link: /office-functions/open-records-counsel.html | Open Records Counsel
+  link: /office-functions/small-business-advocate.html | Small Business Advocate
+  link: /office-functions/hero.html | Higher Education Resource Officer
+  link: /boards.html | Boards
+  link: /boards/state-board-of-equalization.html | State Board of Equalization
+  link: /boards/tennessee-state-funding-board.html | State Funding Board
+  link: /boards/tennessee-local-development-authority.html | Tennessee Local Development Authority
+  link: /boards/tennessee-state-school-bond-authority.html | Tennessee State School Bond Authority
+  link: /boards/sepc.html | State Energy Policy Council
+  link: /boards/utilities.html | Tennessee Board of Utility Regulation
+  link: /boards/tennessee-transportation-financing-authority.html | Tennessee Transportation Financing Authority
+  link: /boards/jctb.html | Joint Capital Tourism Board
+  link: /advanced-search.html | Find a Report
+  link: /maps.html | Maps
+  link: /careers.html | Careers
+  link: /news.html | News
+  link: /contact-us.html | Contact Us
+  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps.html | Download Redistricting, Land Use Maps and Parcel Data
+  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps/land-use-maps.html | Land Use Maps
+  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps/redistricting-maps.html | County District Maps
+  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps/parcel-data.html | Parcel Data
+  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps/county-indices.html | County Indices
+  link: https://chester.capturecama.com/CAMA/CAPortal/CZ_MainPage.aspx | Chester County Assessor of Property
+  link: https://www.padctn.org/ | Metro Nashville/Davidson County Assessor of Property
+  link: http://assessor.hamiltontn.gov/ | Hamilton County Assessor of Property
+  link: https://hickman.capturecama.com/CAMA/CAPortal/CZ_MainPage.aspx | Hickman County Assessor of Property
+  link: https://www.knoxcounty.org/property/ | Knox County Assessor of Property
+  link: https://mcgtn.org/assessor | Montgomery County Assessor of Property
+  link: https://secured.rutherfordcountytn.gov/propertydata/ | Rutherford County Assessor of Property
+  link: https://www.assessor.shelbycountytn.gov/welcome | Shelby County Assessor of Property
+  link: http://www.williamsoncounty-tn.gov/64/Property-Assessor | Williamson County Assessor of Property
+  link: https://twitter.com/TNCOT | x-twitter
+  link: https://www.youtube.com/channel/UC4dL4UT121nAXov6AW0S9Nw | youtube
+  link: https://www.instagram.com/tncot/ | instagram
+  link: https://www.linkedin.com/company/tennesseecomptrollerofthetreasury/ | linkedin
+  link: /quick-links/home.html | Home
+  link: /quick-links/tn-property-assessment-data.html | Tennessee Property Assessment Data
+  link: /quick-links/find-an-audit-or-report.html | Find an Audit or Report
+  link: /office-functions/investigations/fraud-waste-and-abuse.html | Fraud, Waste, and Abuse
+  link: /quick-links/public-records-request.html | Public Records Request
+  link: /important-links/tennessee-general-assembly.html | Tennessee General Assembly
+  link: /important-links/department-of-state.html | Department of State
+  link: /important-links/department-of-treasury.html | Department of Treasury
+  link: /important-links/tn-gov.html | TN.gov
+  link: /disclaimer.html | Disclaimer
+  link: /accessibility-statement.html | Accessibility Statement
+  link: /mgwb.html | Our Mission: Make Government Work Better.
