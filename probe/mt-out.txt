@@ -1,0 +1,36 @@
++ mkdir -p /tmp/mt
++ cd /tmp/mt
++ curl -sSL -o c.zip https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/COUNTY5.ZIP
++ unzip -o -q c.zip
++ ls -la
+total 630032
+drwxr-xr-x  2 runner runner      4096 Dec 24 18:42 .
+drwxrwxrwt 12 root   root        4096 Dec 24 18:41 ..
+-rw-r--r--  1 runner runner 557056000 Dec 23 01:35 Output.mdf
+-rw-r--r--  1 runner runner  88084485 Dec 24 18:42 c.zip
++ chmod -R 777 /tmp/mt
+++ openssl rand -hex 10
++ PW='P9986e1b3652a2fc1dba4a!'
++ docker run -d --name sql -e ACCEPT_EULA=Y -e 'MSSQL_SA_PASSWORD=P9986e1b3652a2fc1dba4a!' -v /tmp/mt:/data mcr.microsoft.com/mssql/server:2022-latest
+Unable to find image 'mcr.microsoft.com/mssql/server:2022-latest' locally
+2022-latest: Pulling from mssql/server
+e3d00ae20739: Pulling fs layer
+fa6db66daf85: Pulling fs layer
+b30baa8eef67: Pulling fs layer
+b30baa8eef67: Download complete
+e3d00ae20739: Download complete
+b30baa8eef67: Pull complete
+fa6db66daf85: Download complete
+fa6db66daf85: Pull complete
+e3d00ae20739: Pull complete
+Digest: sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+Status: Downloaded newer image for mcr.microsoft.com/mssql/server:2022-latest
+9a4c204d4b4697d0bc6ab35ba889e551f0d9318913d8c5857d6657400e5afe18
++ set +x
+Sqlcmd: The W and the y options are mutually exclusive.
+== tables
+Sqlcmd: The W and the y options are mutually exclusive.
+== columns
+Sqlcmd: The W and the y options are mutually exclusive.
+2026-12-24 18:42:52.20 Server      Logging SQL Server messages in file '/var/opt/mssql/log/errorlog'.
+	 -e /var/opt/mssql/log/errorlog
