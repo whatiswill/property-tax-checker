@@ -1498,7 +1498,16 @@ async function loadIndexOnce(){
 
 /* Address search: one box. Type a house number and street; matches come from a small per-number file. */
 let matches=[],active=-1,seq=0,picked=null;
+const landNear=(()=>{const q=new URLSearchParams(location.search),v=(q.get('near')||q.get('c')||'').toLowerCase();return /^[a-z0-9.-]+(~[a-z0-9-]+)?$/.test(v)?v.split('~'):[]})();
 const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC','VA','WA','CO','PA','AZ','UT','OR','NV','WI','MI','MD','NE','NY','DC','TN','MO','OK','SC','GA','IA'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
+/* Street-type and unit words, in the forms people type and the forms county records use. */
+const STREET_TYPE=new Set('ST AVE AV LN LA CT DR RD CIR CI CR TRL TR PL BLVD BL BLV PKWY PKY TER TERR WAY WY CV COVE PT POINT BND BEND RDG RIDGE TRCE TRACE HWY HIGHWAY SQ SQUARE EXT EXTENSION XING CROSSING HTS HEIGHTS APT UNIT STE SUITE LOT'.split(' '));
+/* True when two words differ by one letter changed, missing, extra, or two neighbours swapped. */
+const oneOff=(a,b)=>{if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;
+  let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;
+  if(la===lb)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  return la<lb?a.slice(i)===b.slice(i+1):a.slice(i+1)===b.slice(i)};
+const UNIT_WORD=new Set(['APT','UNIT','STE','SUITE','LOT']);
 const parseQ=v=>{const m=/^\s*(\d+)(-\d+)?\s*(.*)$/.exec(v);return m?{num:+m[1],sub:m[2]||'',rest:norm(m[3])}:null};/* sub: Queens-style "83-28" */
 const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|WA|WASH|WASHINGTON|CO|COLO|COLORADO|PA|PENN|PENNSYLVANIA|AZ|ARIZ|ARIZONA|UT|UTAH|OR|OREGON|ORE|NV|NEV|NEVADA|WI|WIS|WISCONSIN|MI|MICH|MICHIGAN|MD|MARYLAND|NEB|NEBR|NEBRASKA|NY|NYC|DC|TN|TENN|TENNESSEE|MO|MISSOURI|OK|OKLA|OKLAHOMA|SC|GA|GEORGIA|IA|IOWA|USA|US|\d{5}(-\d{4})?|\d{4})$/,
   STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA',WA:'WA',WASH:'WA',WASHINGTON:'WA',CO:'CO',COLO:'CO',COLORADO:'CO',PA:'PA',PENN:'PA',PENNSYLVANIA:'PA',AZ:'AZ',ARIZ:'AZ',ARIZONA:'AZ',UT:'UT',UTAH:'UT',OR:'OR',OREGON:'OR',ORE:'OR',NV:'NV',NEV:'NV',NEVADA:'NV',WI:'WI',WIS:'WI',WISCONSIN:'WI',MI:'MI',MICH:'MI',MICHIGAN:'MI',MD:'MD',MARYLAND:'MD',NEB:'NE',NEBR:'NE',NEBRASKA:'NE',NY:'NY',NYC:'NY',DC:'DC',TN:'TN',TENN:'TN',TENNESSEE:'TN',MO:'MO',MISSOURI:'MO',OK:'OK',OKLA:'OK',OKLAHOMA:'OK',SC:'SC',GA:'GA',GEORGIA:'GA',IA:'IA',IOWA:'IA'};
@@ -1528,6 +1537,7 @@ async function findMatches(v){
   tail=all.slice(end),typed=[...new Set(tail.map(t=>STATE_WORD[t]||zipState(t)).filter(Boolean))],zip=(tail.find(t=>/^\d{5}/.test(t))||'').slice(0,5);let out=[];
   /* "12 Elm St Hartford CT": a last word CT can be Connecticut as well as Court. */
   const endCT=toks.length>1&&toks[toks.length-1]==='CT',short=endCT?toks.slice(0,-1):null,conn=[];
+  const scan=(toks,short)=>{const out=[],conn=[];
   for(const [addr,ki] of b.r){
     if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
     const [path,city,county]=b.k[ki].split('|');
@@ -1535,7 +1545,26 @@ async function findMatches(v){
     if(toks.every(t=>hay.some(h=>h.startsWith(t))))out.push({addr,path,city,county,inStreet:toks.every(t=>st.some(h=>h.startsWith(t)))?0:1});
     else if(short&&stateOf(path.split('/')[0])==='CT'&&short.every(t=>hay.some(h=>h.startsWith(t))))conn.push({addr,path,city,county,inStreet:short.every(t=>st.some(h=>h.startsWith(t)))?0:1});
   }
-  out.push(...conn);
+  out.push(...conn);return out};
+  out=scan(toks,short);let loose=false;
+  /* County records shorten street types their own way ("AV", "WY", "CV", "TR"), so "12 Hancock Avenue" must still
+     find "12 HANCOCK AV": homes that fit without the street-type and unit words are listed after the exact ones. If
+     nothing fits at all, drop words from the end (a postal city the records file under another name, a typo in the
+     last word) and offer what is left as "closest", which always needs a tap. */
+  if(toks.length){
+    const core=toks.filter((t,i)=>!STREET_TYPE.has(t)&&!(i&&UNIT_WORD.has(toks[i-1])));/* also the unit number after APT or UNIT */
+    if(core.length&&core.length<toks.length){const have=new Set(out.map(o=>o.addr+'|'+o.path));
+      for(const o of scan(core,null))if(!have.has(o.addr+'|'+o.path)){o.alt=1;out.push(o)}}
+    /* A typo in a word ("Eurika", "Mian"): one letter wrong, missing, extra or swapped still finds the street. */
+    if(!out.length){const use=core.length?core:toks;
+      for(const [addr,ki] of b.r){
+        if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
+        const [path,city,county]=b.k[ki].split('|'),st=norm(addr).split(' ').slice(1),hay=[...st,...norm(city).split(' ')];
+        if(use.every(t=>hay.some(h=>h.startsWith(t)||(t.length>=3&&oneOff(t,h)))))out.push({addr,path,city,county,inStreet:0});
+      }
+      loose=out.length>0}
+    for(let n=(core.length||toks.length)-1;!out.length&&n>=1;n--){out=scan((core.length?core:toks).slice(0,n),null);loose=out.length>0}
+  }
   /* A typed state or ZIP ("109 Liberty St Quincy MA 02169") keeps only homes that fit it. If none do, the homes found
      elsewhere are not passed off as a match: they come back marked, shown as "did you mean", and need a tap. */
   if(typed.length||zip){
@@ -1544,18 +1573,22 @@ async function findMatches(v){
     if(ok.length)out=ok;else if(out.length)out.conflict=zip&&!typed.length?'ZIP '+zip:typed.length===1?(STATE_NAME[typed[0]]||typed[0])+(zip?' (ZIP '+zip+')':''):'the state and ZIP you typed';
   }
   /* A state landing page (?st=ma) lists that state's homes first. */
-  const first=o=>landState&&stateOf(o.path.split('/')[0])!==landState?1:0;
+  /* ...and a visitor who came from a place's own page (?near=county~city, or ?c=county) sees that place's homes at the top. */
+  const first=o=>{const cs=o.path.split('/')[0];
+    if(landNear[0]&&cs===landNear[0])return !landNear[1]||slug(String(o.city).replace(/\s*\([^)]*\)\s*$/,''))===landNear[1]?0:1;
+    return landState&&stateOf(cs)!==landState?3:2};
+  for(const o of out)o.rank=first(o);
   /* Street-name matches first; a typed city name only narrows. */
   const conflict=out.conflict;
-  out.sort((a,b)=>first(a)-first(b)||a.inStreet-b.inStreet||a.addr.localeCompare(b.addr)||a.city.localeCompare(b.city));
-  out.conflict=conflict;
+  out.sort((a,b)=>first(a)-first(b)||(a.alt||0)-(b.alt||0)||a.inStreet-b.inStreet||a.addr.localeCompare(b.addr)||a.city.localeCompare(b.city));
+  out.conflict=conflict;out.loose=loose&&!conflict;
   return out;
 }
 function showSug(html){const s=$('sug');s.innerHTML=html;s.hidden=!html;$('addr').setAttribute('aria-expanded',html?'true':'false')}
 function renderSug(){
   if(!matches.length){showSug('');return}
   const shown=matches.slice(0,8);
-  showSug((matches.conflict?`<li class="info" role="presentation">We couldn't find that address in ${esc(matches.conflict)} in our records. Did you mean one of these?</li>`:'')+shown.map((m,i)=>`<li role="option" id="sug${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(nice(m.addr))}</b><span>${esc(m.city)} · ${esc(countyLabel(m.path.split('/')[0],m.county))}</span></li>`).join('')
+  showSug((matches.conflict?`<li class="info" role="presentation">We couldn't find that address in ${esc(matches.conflict)} in our records. Did you mean one of these?</li>`:matches.loose?'<li class="info" role="presentation">No exact match. Closest in our records:</li>':'')+shown.map((m,i)=>`<li role="option" id="sug${i}" data-i="${i}" aria-selected="${i===active}"><b>${esc(nice(m.addr))}</b><span>${esc(m.city)} · ${esc(countyLabel(m.path.split('/')[0],m.county))}</span></li>`).join('')
    +(matches.length>8?`<li class="info" role="presentation">${matches.length-8} more. Keep typing the street name to narrow it down.</li>`:''));
   $('addr').setAttribute('aria-activedescendant',active>=0?'sug'+active:'');
   if(active>=0)$('sug'+active)?.scrollIntoView({block:'nearest'});
@@ -1589,6 +1622,7 @@ async function submit(e){
     if(my!==seq)return;matches=found||[];active=-1;
     if(!matches.length){showSug('');notFound();return}
     if(matches.conflict){renderSug();$('err').textContent=`We couldn't find that address in ${matches.conflict} in our records. If you meant one of the homes listed, pick it.`;$('addr').focus();return}
+    if(matches.loose){renderSug();$('err').textContent='We couldn\'t find that exact address. If yours is listed, pick it.';$('addr').focus();return}
     if(matches.length>1){renderSug();$('err').textContent='More than one home matches. Pick yours from the list.';$('addr').focus();return}
     m=matches[0];
   }
@@ -1958,7 +1992,9 @@ if(LAND.get('st')==='ct'){
 loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA',co:'CO',pa:'PA',az:'AZ',ut:'UT',or:'OR',nv:'NV',wi:'WI',mi:'MI',md:'MD',ne:'NE',ny:'NY',dc:'DC',tn:'TN',mo:'MO',ok:'OK',sc:'SC',ga:'GA',ia:'IA'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()}).then(async()=>{
   step('land');const a=(LAND.get('a')||'').slice(0,120);if(!a||location.hash)return;
   $('addr').value=a;step('type');await onType();
-  if(matches.length===1&&!matches.conflict)choose(matches[0]);else if(!matches.length&&parseQ(a))notFound();});
+  /* One match, or one match in the very town whose page they came from: open it. */
+  const here=landNear[1]?matches.filter(m=>m.rank===0&&!m.alt):[];
+  if(!matches.conflict&&!matches.loose&&(matches.length===1||here.length===1))choose(here.length===1?here[0]:matches[0]);else if(!matches.length&&parseQ(a)&&!/^\s*\d+\s*$/.test(a))notFound();});
 }
 </script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body>
