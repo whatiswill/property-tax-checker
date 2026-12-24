@@ -1,17 +1,14 @@
 
-===== https://gis.ose.nm.gov/server_s/rest/services/Parcels/County_Parcels_2025/MapServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?q=CAMAGISDATA&num=100&f=json
+  CAMAGISDATA | Feature Service | https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer | tiptongis00 | be2bcb8deefd440da16c282566583e7c
+  Cadastral Layer | Feature Service | https://services5.arcgis.com/I2fcoygeHRmx0WzS/arcgis/rest/services/Cadastral_Layer/FeatureServer | johnhurt | 7e70190b0dad4cc0b522d5ed37920e29
 
-===== https://gismap.bernco.gov/arcgis/rest/services/Public_Permits/MapServer/15
- FAILED URLError(TimeoutError('timed out'))
+===== https://www.arcgis.com/sharing/rest/search?q=title:CAMA%20AND%20tags:Tennessee&num=100&f=json
+  Parcels_CAMA_A | Feature Service | https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer | monroeco | a53c92aa92924fcc9f99cd152c6070cc
+  Map_3D_2D_WFL1 | Feature Service | https://services8.arcgis.com/qJpn8feEWHB40aWm/arcgis/rest/services/Map_3D_2D_WFL1/FeatureServer | kheischmi42_tntech | babcf3b741544e1cb032e9260c155ac1
+  Parcels_CAMA_A | Service Definition |  | monroeco | 72a216ffb5c449fca2d5168d41c67a6f
 
-===== https://services1.arcgis.com/WHM6qC35aMtyAAlN/ArcGIS/rest/services/NACFR_Parcels/FeatureServer/0
- name: HiddenSpringsParcels | max rows per page: 2000
-  fields: OBJECTID | PARCEL | PROPYEAR | PRIMOWNER | LASTNM | SECOWNER | ADDCONCAT | ADDSTNUM | ADDPREDIR | ADDSTNM | ADDSTTYPE | ADDPOST | ADDUNIT | ADDUNUM | STATCONCAT | CITY | STATE | ZIPCODE | PROPCODE | ADDRESS | PROPADDNUM | PROPPREDIR | PROPSTNM | PROPSTTYPE | PROPPOST | PROPUNIT | PROPUNUM | CITY_STATE | LEGAL1 | LEGAL2 | LEGAL3 | LEGAL4 | LEGAL5 | ZONING | BANKCODE | CODEAREA | TOTALVALUE | HOMEEXEMPT | ACRES | SECTION | SUBNM | Shape__Area | Shape__Length
- rows: 7640
-  columns: OBJECTID | PARCEL | PROPYEAR | PRIMOWNER | LASTNM | SECOWNER | ADDCONCAT | ADDSTNUM | ADDPREDIR | ADDSTNM | ADDSTTYPE | ADDPOST | ADDUNIT | ADDUNUM | STATCONCAT | CITY | STATE | ZIPCODE | PROPCODE | ADDRESS | PROPADDNUM | PROPPREDIR | PROPSTNM | PROPSTTYPE | PROPPOST | PROPUNIT | PROPUNUM | CITY_STATE | LEGAL1 | LEGAL2 | LEGAL3 | LEGAL4 | LEGAL5 | ZONING | BANKCODE | CODEAREA | TOTALVALUE | HOMEEXEMPT | ACRES | SECTION | SUBNM | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "PARCEL": "O0525110200", "PROPYEAR": 2022, "PRIMOWNER": "(hidden)", "LASTNM": "BOISE                    ", "SECOWNER": "(hidden)", "ADDCONCAT": "5600 N GLENWOOD ST                                          ", "ADDSTNUM": "5600      ", "ADDPREDIR": "N ", "ADDSTNM": "GLENWOOD                 ", "ADDSTTYPE": "ST        ", "ADDPOST": "  ", "ADDUNIT": "          ", "ADDUNUM": "          ", "STATCONCAT": "GARDEN CITY, ID 83714-0000               ", "CITY": "GARDEN CITY              ", "STATE": "ID", "ZIPCODE": "83714-0000", "PROPCODE": "C", "ADDRESS": "5600 N GLENWOOD ST                                          ", "PROPADDNUM": "5600      ", "PROPPREDIR": "N ", "PROPSTNM": "GLENWOOD                 ", "PROPSTTYPE": "ST        ", "PROPPOST": "  ", "PROPUNIT": "          ", "PROPUNUM": "          ", "CITY_STATE": "GARDEN CITY, ID 83714-0000               ", "LEGAL1": "(hidden)", "LEGAL2": "(hidden)", "LEGAL3": "(hidden)", "LEGAL4": "(hidden)", "LEGAL5": "(hidden)", "ZONING": "C2        ", "BANKCODE": "   ", "CODEAREA": "115   ", "TOTALVALUE": 1836000, "HOMEEXEMPT": 0, "ACRES": 0, "SECTION": "4N1E25", "SUBNM": "(hidden)", "Shape__Area": 247864.52270507812, "Shape__Length": 2014.2024031683868}
-  row: {"OBJECTID": 2, "PARCEL": "O0525141900", "PROPYEAR": 2022, "PRIMOWNER": "(hidden)", "LASTNM": "B/                       ", "SECOWNER": "(hidden)", "ADDCONCAT": "PO BOX 2868                                                 ", "ADDSTNUM": "          ", "ADDPREDIR": "  ", "ADDSTNM": "PO BOX 2868              ", "ADDSTTYPE": "          ", "ADDPOST": "  ", "ADDUNIT": "          ", "ADDUNUM": "          ", "STATCONCAT": "BOISE, ID 83701-0000                     ", "CITY": "BOISE                    ", "STATE": "ID", "ZIPCODE": "83701-0000", "PROPCODE": "C", "ADDRESS": "6000  GLENWOOD ST                                           ", "PROPADDNUM": "6000      ", "PROPPREDIR": "  ", "PROPSTNM": "GLENWOOD                 ", "PROPSTTYPE": "ST        ", "PROPPOST": "  ", "PROPUNIT": "          ", "PROPUNUM": "          ", "CITY_STATE": "BOISE, ID 83714-0000                     ", "LEGAL1": "(hidden)", "LEGAL2": "(hidden)", "LEGAL3": "(hidden)", "LEGAL4": "(hidden)", "LEGAL5": "(hidden)", "ZONING": "RUT       ", "BANKCODE": "   ", "CODEAREA": "115   ", "TOTALVALUE": 0, "HOMEEXEMPT": 0, "ACRES": 0, "SECTION": "4N1E25", "SUBNM": "(hidden)", "Shape__Area": 2570.2640380859375, "Shape__Length": 237.2418408303842}
+===== https://www.arcgis.com/sharing/rest/search?q=Tennessee%20parcels%20SFLA&num=100&f=json
+  WhiteHouseTN_EnergovAGOL | Feature Service | https://services3.arcgis.com/pFngyvIqq2CUcLpI/arcgis/rest/services/WhiteHouseTN_EnergovAGOL/FeatureServer | WhiteHouse_TN | 3a88fd1fd5bf49b69056c55ed9d77e8f
+  Tennessee Coal Mining Bonds Map_WFL1 | Feature Service | https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Tennessee_Coal_Mining_Bonds_Map_WFL1/FeatureServer | elipschu_myUTK | 8b31043cd3d34b4da61b01090090aed8
+  Tornado Incident Web Map | Feature Service | https://services8.arcgis.com/xMDlahVcw6bSUp5O/arcgis/rest/services/Tornado_Incident_Web_Map/FeatureServer | jzambrano_hvilletn | 3db1d463c424446f907fea867d03dd65
