@@ -292,7 +292,33 @@ def xlsx_dump(url):
                         print("  |", " | ".join("" if c is None else str(c) for c in row)[:300])
 
 
+def gdb_info(url):
+    # Tables of a zipped file geodatabase: names, row counts, field names, and only NUMBER values from two rows
+    # (text values are never printed, so no names or addresses can leak).
+    import os, subprocess, pyogrio
+    print("\n===== gdb", url)
+    d = tempfile.mkdtemp()
+    subprocess.run(["curl", "-sSL", "-o", d + "/f.zip", url], check=False)
+    zipfile.ZipFile(d + "/f.zip").extractall(d)
+    for root, dirs, _ in os.walk(d):
+        for g in [x for x in dirs if x.lower().endswith(".gdb")]:
+            path = os.path.join(root, g)
+            for name, gtype in pyogrio.list_layers(path):
+                info = pyogrio.read_info(path, layer=name)
+                print(" table", name, gtype, "rows", info.get("features"))
+                print("  fields:", " | ".join(f"{f}:{t}" for f, t in zip(info["fields"], info["dtypes"])))
+                try:
+                    df = pyogrio.read_dataframe(path, layer=name, max_features=2, read_geometry=False)
+                    for _, r in df.iterrows():
+                        print("  nums:", {k: v for k, v in r.items() if isinstance(v, (int, float)) and not isinstance(v, bool)})
+                except Exception as e:
+                    print("  read failed", repr(e)[:200])
+
+
 for url in open(sys.argv[1]).read().split():
+    if url.startswith("gdbinfo:"):
+        gdb_info(url[8:])
+        continue
     if url.startswith("xlsxdump:"):
         xlsx_dump(url[9:])
         continue
