@@ -6378,7 +6378,7 @@ STANDALONE["St. Louis City MO"] = fetch_st_louis_city_mo
 # the columns below are read: the site address (Property), the house (Res: type, living area SFLA, year built) and the
 # final value with its land part (FinalVal) for the newest tax year, plus acres (Assessment). Owner tables (Owner,
 # PartyName, PartyAddr, OwnerSearch) and deeds are never queried. Montana does not disclose sale prices, so there are
-# no sales. Map points from the state's cadastral parcel layer (PARCELID = the database's GeoCode). Counties are
+# no sales. Map points from the state's cadastral parcel layer (PARCELID = the database's GeoCode without dashes). Counties are
 # numbered in the state's licence-plate order.
 MT_ORION = "https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/COUNTY{n}.ZIP"
 MT_PARCELS = "https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1"
@@ -6453,9 +6453,9 @@ def fetch_montana(county: str):
     def run(out: Path) -> int:
         from collections import Counter
         pts = {}
-        for r in table_rows(MT_PARCELS, ["PARCELID"], where=f"PARCELID LIKE '{n:02d}-%'", page=1000, geom=True):
+        for r in table_rows(MT_PARCELS, ["PARCELID"], where=f"COUNTYCD = {n} AND PARCELID IS NOT NULL", page=1000, geom=True):
             if r.get("_pt") and r.get("PARCELID"):
-                pts[str(r["PARCELID"]).strip()] = r["_pt"]
+                pts[str(r["PARCELID"]).strip()] = r["_pt"]  # the geocode without its dashes
         print(f"  {county} MT map points: {len(pts)}")
         clean = lambda v: "" if str(v or "").strip().upper() == "NULL" else " ".join(str(v).split())
         rows, kinds, skipped = [], Counter(), Counter()
@@ -6467,7 +6467,7 @@ def fetch_montana(county: str):
             if c[10].split("/")[-1] not in ("RP", "AG_TMBR", "NONQ"):
                 skipped["not residential"] += 1
                 continue
-            num, pt = c[2], pts.get(c[1])
+            num, pt = c[2], pts.get(c[1].replace("-", ""))
             size, year, value, land = dollars(c[12]), dollars(c[13]), dollars(c[14]), dollars(c[15])
             if size < 300 or value <= 0 or not num.isdigit() or not int(num) or not pt:
                 skipped["no size/value/number/point"] += 1
