@@ -6314,6 +6314,64 @@ def fetch_hamilton_tn(out: Path) -> int:
 STANDALONE["Hamilton TN"] = fetch_hamilton_tn
 
 
+# ---- City of St. Louis MO (an independent city, outside St. Louis County): the Assessor's parcel file on the city's
+# open data site (static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-1997-Current.zip; one CSV per year, newest
+# used): assessed land, improvement and total (residential is assessed at 19% of market value, set in the 2025
+# reassessment), first building's year built and area, units, site address and ZIP, keyed by HANDLE. Map points from
+# the city's STL-Parcels layer (same HANDLE). No sales. Owner, mailing and legal columns are never read.
+STL_CITY_MO = "https://static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-1997-Current.zip"
+STL_CITY_MO_PARCELS = "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Parcels/FeatureServer/0"
+
+
+def fetch_st_louis_city_mo(out: Path) -> int:
+    import csv
+    import io
+    import tempfile
+    import zipfile
+    from collections import Counter
+    pts = {}
+    for r in table_rows(STL_CITY_MO_PARCELS, ["HANDLE"], oid="FID", page=2000, geom=True):
+        if r.get("_pt") and r.get("HANDLE"):
+            pts[str(r["HANDLE"]).strip().split(".")[0]] = r["_pt"]
+    print(f"  St. Louis City MO map points: {len(pts)}")
+    clean = lambda v: "" if str(v or "").strip().upper() == "NULL" else str(v or "").strip()
+    want = ["HANDLE", "NUMUNITS", "ASMTLAND", "ASMTTOTAL", "LANDUSE1", "ASRCLASS1", "NUMBLDGS", "BDG1YEAR", "BDG1AREA",
+            "ADDRNUM", "STREETPRE", "STREETNAME", "STREETSUF", "STRSUFDIR", "UNITNUM", "ZIP", "VACANTLAND"]
+    rows, uses, skipped = [], Counter(), Counter()
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(urllib.request.Request(STL_CITY_MO, headers=UA), timeout=1800) as r:
+            while chunk := r.read(1 << 20):
+                tmp.write(chunk)
+        tmp.seek(0)
+        z = zipfile.ZipFile(tmp)
+        newest = max((n for n in z.namelist() if re.search(r"(\d{4})\.csv$", n)), key=lambda n: re.search(r"(\d{4})\.csv$", n).group(1))
+        year = int(re.search(r"(\d{4})\.csv$", newest).group(1))
+        print(f"  St. Louis City MO: reading {newest}")
+        for r in csv.DictReader(io.TextIOWrapper(z.open(newest), encoding="utf-8-sig", newline="")):
+            r = {k: clean(r.get(k)) for k in want}
+            uses[(r["LANDUSE1"], r["ASRCLASS1"])] += 1
+            handle = r["HANDLE"].split(".")[0]
+            size, built, total = dollars(r["BDG1AREA"].split(".")[0]), dollars(r["BDG1YEAR"][:4]), dollars(r["ASMTTOTAL"].split(".")[0])
+            if r["NUMUNITS"] != "1" or r["NUMBLDGS"] != "1" or not r["LANDUSE1"].startswith("11") or r["VACANTLAND"] == "Y":
+                skipped["not a one-unit home"] += 1
+                continue
+            num, pt = r["ADDRNUM"].split(".")[0], pts.get(handle)
+            if size < 300 or total <= 0 or not num.isdigit() or not int(num) or not pt:
+                skipped["no size/value/number/point"] += 1
+                continue
+            value, land = round(total / 0.19), round(dollars(r["ASMTLAND"].split(".")[0]) / 0.19)
+            street = " ".join(" ".join(r[k] for k in ("STREETPRE", "STREETNAME", "STREETSUF", "STRSUFDIR")).upper().split())
+            rows.append(co_row("St. Louis City", handle, str(int(num)), street, r["UNITNUM"], "St. Louis", r["ZIP"][:5],
+                               "single family", value, size, built if built > 1800 else 0, None,
+                               (round(float(pt[0]), 6), round(float(pt[1]), 6)), year, land if 0 < land < value else 0, 0))
+    print(f"  St. Louis City MO uses: {uses.most_common(15)}; skipped {dict(skipped)}")
+    print(f"  St. Louis City MO: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["St. Louis City MO"] = fetch_st_louis_city_mo
+
+
 # Rutherford County, Tennessee (Murfreesboro, Smyrna, La Vergne): the county's open parcel layer joined to its
 # appraisal records (Parcel_Data layer 1): total and land value (tax year 2027 roll, values as of 2026), finished area,
 # year built, building type, last sale with the county's code (V = valid). Owner, grantor/grantee and mailing columns

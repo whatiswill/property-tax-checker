@@ -549,6 +549,8 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "OK":
         return f"{name} County Assessor"
     if state == "MO":
+        if name == "St. Louis City":
+            return "City of St. Louis Assessor's Office"
         return f"{name} County Assessment Department"
     if state == "DC":
         return "DC Office of Tax and Revenue, via DC GIS"
