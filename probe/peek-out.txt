@@ -1,27 +1,12 @@
 
-===== https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer/0
- name: TENNESSEE PROPERTY BOUNDARIES | max rows per page: 2000
-  fields: OBJECTID | COUNTY_ID | PARCEL_TYPE | GISLINK | PARCELID | CMAP | GP | PARCEL | ADDRESS | DEEDAC | OWNER | OWNER2 | SUBDIV | LOT | LINK_TPAD | LINK_TPV | COUNTY_NAME | GlobalID
- rows: 2145664
-  columns: OBJECTID | COUNTY_ID | PARCEL_TYPE | GISLINK | PARCELID | CMAP | GP | PARCEL | ADDRESS | DEEDAC | OWNER | OWNER2 | SUBDIV | LOT | LINK_TPAD | LINK_TPV | COUNTY_NAME | GlobalID
-  row: {"OBJECTID": 2161, "COUNTY_ID": 1, "PARCEL_TYPE": 1, "GISLINK": "001003    00100", "PARCELID": "001 003    00100 000 2026", "CMAP": "003", "GP": " ", "PARCEL": "001.00", "ADDRESS": "DUNCAN LN 419", "DEEDAC": 1.42, "OWNER": "(hidden)", "OWNER2": "(hidden)", "SUBDIV": "(hidden)", "LOT": "  11", "LINK_TPAD": "https://assessment.cot.tn.gov/TPAD/Parcel/GIS?gislink=001003%20%20%20%2000100", "LINK_TPV": "https://tnmap.tn.gov/assessment/#/parcel/001003%20%20%20%2000100", "COUNTY_NAME": "(hidden)", "GlobalID": "0d8a8410-5b3a-4326-9bb0-6fd542a42e69"}
-  row: {"OBJECTID": 2162, "COUNTY_ID": 1, "PARCEL_TYPE": 1, "GISLINK": "001003    00200", "PARCELID": "001 003    00200 000 2026", "CMAP": "003", "GP": " ", "PARCEL": "002.00", "ADDRESS": "DUNCAN LN", "DEEDAC": 5.02, "OWNER": "(hidden)", "OWNER2": "(hidden)", "SUBDIV": "(hidden)", "LOT": "0083", "LINK_TPAD": "https://assessment.cot.tn.gov/TPAD/Parcel/GIS?gislink=001003%20%20%20%2000200", "LINK_TPV": "https://tnmap.tn.gov/assessment/#/parcel/001003%20%20%20%2000200", "COUNTY_NAME": "(hidden)", "GlobalID": "6a7a334d-899a-472f-89dd-5c7f842be74c"}
+===== https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer/0/query?where=COUNTY_ID%3D33&returnCountOnly=true&f=json
+ status 200 application/json; charset=utf-8 None
+  first bytes: b'{"count":0}'
+  parcel-like services: []
+  layers: []
 
-===== https://www.arcgis.com/sharing/rest/search?q=Hamilton%20County%20TN%20parcels%20GISLink&num=15&f=json
-
-===== https://www.arcgis.com/sharing/rest/search?q=Chattanooga%20Hamilton%20County%20parcels&num=15&f=json
-  Chattanooga Map Viewer | Web Experience | https://experience.arcgis.com/experience/8cb7e890782c46a28ab37a8f0294ec28 | WStuart_CHATTGIS | 8cb7e890782c46a28ab37a8f0294ec28
-  LandUse_SF | Feature Service | https://services2.arcgis.com/cclAu9OKhOfjeUdr/arcgis/rest/services/LandUse_SF/FeatureServer | RandA_CHCRPA | 01f84b46b0ba4e549322f41cea4463e9
-  What does Chattanooga's Big Nine look like now? | StoryMap | https://storymaps.arcgis.com/stories/c3491bc7b9c249e799d8278bf4f4ee5c | XCB317_IGTLab7 | c3491bc7b9c249e799d8278bf4f4ee5c
-  Hamilton County Parcels owned by University of Tennessee (2025) | Feature Service | https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/Hamilton_County_Parcels_owned_by_University_of_Tennessee_(2025)/FeatureServer | NHunt73 | 8d9b8f84388547f18b8ff25908d84410
-  Hamilton County Parcels 2025 | KML Collection | https://mymocs.maps.arcgis.com/sharing/rest/content/items/99e7aa92e1e04555a81fab74fc504788/data | hgc668_IGTLab | 99e7aa92e1e04555a81fab74fc504788
-  January2022 | Feature Service | https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/January2022/FeatureServer | chris_acuff | f20d816c7ecd404cb834c5fdfb35739c
-  University of Tennessee owned Parcels (2025) | Web Map |  | NHunt73 | e6d4477f623b4d6a9e7145d4b1feb125
-  Chattanooga_Land_Use_Housing_Units_12_15_2025 | Feature Service | https://services2.arcgis.com/cclAu9OKhOfjeUdr/arcgis/rest/services/Chattanooga_Land_Use_Housing_Units_12_15_2025/FeatureServer | lbissinger | 2d59daba75f2406db8fd36a4328127b6
-  Parcels | Feature Service | https://pwgis.chattanooga.gov/arcgis/rest/services/Misc/Parcels/FeatureServer | GISAdmin_CHATTGIS | 700dd5c93f7f47dca3c19059a3bda592
-  TN Property Viewer | Web Mapping Application | https://tnmap.tn.gov/assessment/ | tnmap_oir | 965d6fade7a842c8a89f9e1b8c9daa85
-  Chattanooga_Land_Use_Housing_Units_12_15_2025 | Service Definition |  | lbissinger | 52c9b0b9a06a4741978a89b959c526bc
-  Tree Canopy Measurement Tool | Web Experience | https://experience.arcgis.com/experience/a52859f599ba4c16bccbc70883e314d5 | AWilliams2_CHATTGIS | a52859f599ba4c16bccbc70883e314d5
-  Hamilton County Replica Origin_Destination Trip Links_WFL1 | Feature Service | https://services1.arcgis.com/llO4ttsMjl6osyXM/arcgis/rest/services/Hamilton_County_Replica_Origin_Destination_Trip_Links_WFL1/FeatureServer | isaacmercer | 30ded9fa093445079729b436b5996e7b
-  Hamilton County Zoning 4_WFL1 | Feature Service | https://services2.arcgis.com/cclAu9OKhOfjeUdr/arcgis/rest/services/Hamilton_County_Zoning_4_WFL1/FeatureServer | lbissinger | 1945a1c7506245c69db706d00638beae
-  Hamilton_County_Zoning_6_23_2026_WFL1 | Feature Service | https://services2.arcgis.com/cclAu9OKhOfjeUdr/arcgis/rest/services/Hamilton_County_Zoning_6_23_2026_WFL1/FeatureServer | lbissinger | 007e7e387c4144d4b7109c4e4a5bc746
+===== https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer/0/query?where=COUNTY_ID%3D33&outFields=GISLINK,ADDRESS,PARCEL_TYPE&resultRecordCount=4&returnCentroid=true&f=json
+ status 200 application/json; charset=utf-8 257
+  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"GlobalID","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriMeters"},"features":[]}'
+  parcel-like services: []
+  layers: []
