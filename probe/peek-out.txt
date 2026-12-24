@@ -1,6 +1,18 @@
 
-===== https://gis.shelbycountytn.gov/arcgis/rest/services/Parcel/CERT_Parcel/MapServer?f=json
- FAILED <HTTPError 403: 'Forbidden'>
+===== https://311.memphistn.gov/server/rest/services/311/ParcelCentroids/MapServer/1
+ name: Tax Parcels | max rows per page: 2000
+  fields: OBJECTID_12 | OBJECTID | PARCEL_TYP | CALC_ACRE | MAP | PARCELID | PARCELID2 | CITY | DISTRICT | WARD | D_BLOCK | C_BLOCK | D_INSERT | C_INSERT | PARCEL | CODE | IN_DATE | EDITOR_NAM | EDIT_DATE | SHAPE_Leng | OBJECTID_1 | ZipCode | Council_District | Distance | X | Y | POINT_X | POINT_Y | Shape | Shape.STArea() | Shape.STLength()
+ rows: 350835
+  columns: OBJECTID_12 | OBJECTID | PARCEL_TYP | CALC_ACRE | MAP | PARCELID | PARCELID2 | CITY | DISTRICT | WARD | D_BLOCK | C_BLOCK | D_INSERT | C_INSERT | PARCEL | CODE | IN_DATE | EDITOR_NAM | EDIT_DATE | SHAPE_Leng | OBJECTID_1 | ZipCode | Council_District | Distance | X | Y | POINT_X | POINT_Y | Shape | Shape.STArea() | Shape.STLength()
+  row: {"OBJECTID_12": 2095216, "OBJECTID": 216, "PARCEL_TYP": null, "CALC_ACRE": 3.37864883, "MAP": "7C", "PARCELID": "D0108   00105", "PARCELID2": " ", "CITY": null, "DISTRICT": null, "WARD": null, "D_BLOCK": null, "C_BLOCK": null, "D_INSERT": null, "C_INSERT": null, "PARCEL": " 00105", "CODE": 604, "IN_DATE": null, "EDITOR_NAM": null, "EDIT_DATE": null, "SHAPE_Leng": null, "OBJECTID_1": 272028, "ZipCode": "38004", "Council_District": null, "Distance": null, "X": -89.77663628, "Y": 35.40394066, "POINT_X": 843285.24172848, "POINT_Y": 411422.14802459, "Shape": null, "Shape.STArea()": 147173.35443385702, "Shape.STLength()": 1678.6376452586405}
+  row: {"OBJECTID_12": 2095217, "OBJECTID": 217, "PARCEL_TYP": null, "CALC_ACRE": 1.79521965, "MAP": "7C", "PARCELID": "D0108   00507", "PARCELID2": " ", "CITY": null, "DISTRICT": null, "WARD": null, "D_BLOCK": null, "C_BLOCK": null, "D_INSERT": null, "C_INSERT": null, "PARCEL": "507", "CODE": 604, "IN_DATE": null, "EDITOR_NAM": null, "EDIT_DATE": null, "SHAPE_Leng": null, "OBJECTID_1": 97905, "ZipCode": "38004", "Council_District": null, "Distance": null, "X": -89.77324582, "Y": 35.40426791, "POINT_X": 844299.48754022, "POINT_Y": 411502.21306217, "Shape": null, "Shape.STArea()": 78199.4550482893, "Shape.STLength()": 1119.202368324}
 
-===== https://gis.shelbycountytn.gov/arcgis/rest/services/Parcel/CERT_Parcel/MapServer/0
- FAILED <HTTPError 403: 'Forbidden'>
+===== https://maps.memphistn.gov/mapping/rest/services/Tolemi/Tolemi_Feed/MapServer?f=json
+ status 200 application/json; charset=UTF-8 62
+  first bytes: b'{"error":{"code":499,"message":"Token Required","details":[]}}'
+  parcel-like services: []
+  layers: []
+
+===== https://www.arcgis.com/sharing/rest/search?q=Shelby%20County%20Assessor%20parcels%20sqft&num=30&f=json
+
+===== https://www.arcgis.com/sharing/rest/search?q=Knox%20County%20TN%20parcels%20year%20built&num=30&f=json
