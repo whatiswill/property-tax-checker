@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: bash .github/scripts/mt_probe.sh "$(head -1 probe/mt.txt)" > probe/mt-out.txt 2>&1 || true
+      - run: bash .github/scripts/mt_probe.sh "$(head -1 probe/mt.txt | cut -d" " -f1)" > probe/mt-out.txt 2>&1 || true
       - run: |
           git config user.name "peek"
           git config user.email "actions@users.noreply.github.com"
