@@ -1,0 +1,22 @@
+name: mtsql
+# Opens one Montana DOR Orion county database (SQL Server .mdf from the State Library) in a throwaway SQL Server
+# container and prints table names, row counts and column names only (no row values). Peek branch only.
+on:
+  push:
+    branches: ["claude/peek-*"]
+    paths: [probe/mt.txt]
+permissions:
+  contents: write
+jobs:
+  mt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/scripts/mt_probe.sh "$(head -1 probe/mt.txt)" > probe/mt-out.txt 2>&1 || true
+      - run: |
+          git config user.name "peek"
+          git config user.email "actions@users.noreply.github.com"
+          git add probe/mt-out.txt
+          git commit -m "MT output" || exit 0
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
