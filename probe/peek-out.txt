@@ -1,5 +1,14 @@
 
-===== gdb https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/Statewide/StatewideCama.zip
- table DORMonthlyCamaUpdate None rows 136920
-  fields: ParcelID:object | TaxYear:int32 | PropertyID:int32 | AssessmentCode:object | Township:object | Range:object | Section:object | LegalDescriptionShort:object | Subdivision:object | CertificateOfSurvey:object | AddressLine1:object | AddressLine2:object | CityStateZip:object | LevyDistrict:object | PropType:object | ContinuousCropAcres:float64 | FallowAcres:float64 | FarmsiteAcres:float64 | ForestAcres:float64 | GrazingAcres:float64 | WildHayAcres:float64 | IrrigatedAcres:float64 | NonQualAcres:float64 | TotalAcres:float64 | TotalBuildingValue:int32 | TotalLandValue:int32 | TotalValue:int32 | OwnerName:object | OwnerAddress1:object | OwnerAddress2:object | OwnerAddress3:object | OwnerCity:object | OwnerState:object | OwnerZipCode:object | CareOfTaxpayer:object | DbaName:object
-  read failed ImportError('geopandas is required to use pyogrio.read_dataframe()')
+===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/
+ status 200 text/html; charset=UTF-8 1311
+  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/
+  link: /Data/Spatial/MSDI/ | [To Parent Directory]
+  link: /Data/Spatial/MSDI/Cadastral/CadastralHistoric/ | CadastralHistoric
+  link: /Data/Spatial/MSDI/Cadastral/ConservationEasements/ | ConservationEasements
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/ | Documentation
+  link: /Data/Spatial/MSDI/Cadastral/MontanaCadastral_GDB.zip | MontanaCadastral_GDB.zip
+  link: /Data/Spatial/MSDI/Cadastral/MontanaCadastral_SHP.zip | MontanaCadastral_SHP.zip
+  link: /Data/Spatial/MSDI/Cadastral/ORION_SQLDatabases/ | ORION_SQLDatabases
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/ | Parcels
+  link: /Data/Spatial/MSDI/Cadastral/PLSS/ | PLSS
+  link: /Data/Spatial/MSDI/Cadastral/PublicLands/ | PublicLands
