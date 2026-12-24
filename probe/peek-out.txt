@@ -1,79 +1,35 @@
 
-===== https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1
- name: Montana Parcels | max rows per page: 2000
-  fields: OBJECTID | PARCELID | COUNTYCD | CountyName | CountyAbbr | GISAcres | TaxYear | PropertyID | AssessmentCode | Township | Range | Section | LegalDescriptionShort | Subdivision | CertificateOfSurvey | AddressLine1 | AddressLine2 | CityStateZip | PropAccess | LevyDistrict | PropType | ContinuousCropAcres | FallowAcres | FarmsiteAcres | ForestAcres | GrazingAcres | WildHayAcres | IrrigatedAcres | NonQualAcres | TotalAcres | TotalBuildingValue | TotalLandValue | TotalValue | OwnerName | OwnerAddress1 | OwnerAddress2 | OwnerAddress3 | OwnerCity | OwnerState | OwnerZipCode | DbaName | CareOfTaxpayer | Shape | Shape_Length | Shape_Area | GlobalID
- rows: 921301
-  columns: OBJECTID | PARCELID | COUNTYCD | CountyName | CountyAbbr | GISAcres | TaxYear | PropertyID | AssessmentCode | Township | Range | Section | LegalDescriptionShort | Subdivision | CertificateOfSurvey | AddressLine1 | AddressLine2 | CityStateZip | PropAccess | LevyDistrict | PropType | ContinuousCropAcres | FallowAcres | FarmsiteAcres | ForestAcres | GrazingAcres | WildHayAcres | IrrigatedAcres | NonQualAcres | TotalAcres | TotalBuildingValue | TotalLandValue | TotalValue | OwnerName | OwnerAddress1 | OwnerAddress2 | OwnerAddress3 | OwnerCity | OwnerState | OwnerZipCode | DbaName | CareOfTaxpayer | Shape | Shape_Length | Shape_Area | GlobalID
-  row: {"OBJECTID": 1, "PARCELID": null, "COUNTYCD": 56, "CountyName": "(hidden)", "CountyAbbr": "LN", "GISAcres": 0.16419617, "TaxYear": null, "PropertyID": null, "AssessmentCode": null, "Township": "(hidden)", "Range": null, "Section": null, "LegalDescriptionShort": "(hidden)", "Subdivision": "(hidden)", "CertificateOfSurvey": null, "AddressLine1": "(hidden)", "AddressLine2": "(hidden)", "CityStateZip": null, "PropAccess": null, "LevyDistrict": null, "PropType": null, "ContinuousCropAcres": null, "FallowAcres": null, "FarmsiteAcres": null, "ForestAcres": null, "GrazingAcres": null, "WildHayAcres": null, "IrrigatedAcres": null, "NonQualAcres": null, "TotalAcres": null, "TotalBuildingValue": null, "TotalLandValue": null, "TotalValue": null, "OwnerName": "(hidden)", "OwnerAddress1": "(hidden)", "OwnerAddress2": "(hidden)", "OwnerAddress3": "(hidden)", "OwnerCity": "(hidden)", "OwnerState": "(hidden)", "OwnerZipCode": "(hidden)", "DbaName": "(hidden)", "CareOfTaxpayer": "(hidden)", "Shape": null, "Shape_Length": 220.6032851406873, "Shape_Area": 664.4783175623763, "GlobalID": "{D024D03E-A875-4DA0-9E80-8FD49D220333}"}
-  row: {"OBJECTID": 2, "PARCELID": null, "COUNTYCD": 56, "CountyName": "(hidden)", "CountyAbbr": "LN", "GISAcres": 56.69214338, "TaxYear": null, "PropertyID": null, "AssessmentCode": null, "Township": "(hidden)", "Range": null, "Section": null, "LegalDescriptionShort": "(hidden)", "Subdivision": "(hidden)", "CertificateOfSurvey": null, "AddressLine1": "(hidden)", "AddressLine2": "(hidden)", "CityStateZip": null, "PropAccess": null, "LevyDistrict": null, "PropType": null, "ContinuousCropAcres": null, "FallowAcres": null, "FarmsiteAcres": null, "ForestAcres": null, "GrazingAcres": null, "WildHayAcres": null, "IrrigatedAcres": null, "NonQualAcres": null, "TotalAcres": null, "TotalBuildingValue": null, "TotalLandValue": null, "TotalValue": null, "OwnerName": "(hidden)", "OwnerAddress1": "(hidden)", "OwnerAddress2": "(hidden)", "OwnerAddress3": "(hidden)", "OwnerCity": "(hidden)", "OwnerState": "(hidden)", "OwnerZipCode": "(hidden)", "DbaName": "(hidden)", "CareOfTaxpayer": "(hidden)", "Shape": null, "Shape_Length": 19093.194314600827, "Shape_Area": 229424.96455385198, "GlobalID": "{23965E80-099B-4C1E-8533-D13DB6C7B0C1}"}
+===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/Statewide/
+ status 200 text/html; charset=UTF-8 1340
+  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/ | [To Parent Directory]
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MontanaCadastral_ParcelMetadata.xml | MontanaCadastral_ParcelMetadata.xml
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MontanaTownshipCodes.xlsx | MontanaTownshipCodes.xlsx
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MonthlyCadastralUpdateMap.pdf | MonthlyCadastralUpdateMap.pdf
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MonthlyCadastralUpdateMap.png | MonthlyCadastralUpdateMap.png
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MTParcels_GDB.zip | MTParcels_GDB.zip
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/MTParcels_SHP.zip | MTParcels_SHP.zip
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/StatewideCama.zip | StatewideCama.zip
 
-===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/
- status 200 text/html; charset=UTF-8 6780
-  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Parcels/
-  link: /Data/Spatial/MSDI/Cadastral/ | [To Parent Directory]
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Beaverhead/ | Beaverhead
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/BigHorn/ | BigHorn
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Blaine/ | Blaine
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Broadwater/ | Broadwater
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Carbon/ | Carbon
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Carter/ | Carter
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Cascade/ | Cascade
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Chouteau/ | Chouteau
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Custer/ | Custer
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Daniels/ | Daniels
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Dawson/ | Dawson
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/DeerLodge/ | DeerLodge
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Fallon/ | Fallon
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Fergus/ | Fergus
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Flathead/ | Flathead
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Gallatin/ | Gallatin
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Garfield/ | Garfield
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Glacier/ | Glacier
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/GoldenValley/ | GoldenValley
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Granite/ | Granite
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Hill/ | Hill
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Jefferson/ | Jefferson
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/JudithBasin/ | JudithBasin
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Lake/ | Lake
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/LewisClark/ | LewisClark
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Liberty/ | Liberty
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Lincoln/ | Lincoln
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Madison/ | Madison
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/McCone/ | McCone
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Meagher/ | Meagher
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Mineral/ | Mineral
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Missoula/ | Missoula
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/MontanaCadastral_ParcelMetadata.xml | MontanaCadastral_ParcelMetadata.xml
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Musselshell/ | Musselshell
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Park/ | Park
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Petroleum/ | Petroleum
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Phillips/ | Phillips
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Pondera/ | Pondera
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/PowderRiver/ | PowderRiver
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Powell/ | Powell
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Prairie/ | Prairie
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Ravalli/ | Ravalli
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Richland/ | Richland
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Roosevelt/ | Roosevelt
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Rosebud/ | Rosebud
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Sanders/ | Sanders
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Sheridan/ | Sheridan
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/SilverBow/ | SilverBow
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/ | Statewide
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Stillwater/ | Stillwater
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/SweetGrass/ | SweetGrass
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Teton/ | Teton
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Toole/ | Toole
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Treasure/ | Treasure
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Valley/ | Valley
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Wheatland/ | Wheatland
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Wibaux/ | Wibaux
-  link: /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/ | Yellowstone
+===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/
+ status 200 text/html; charset=UTF-8 762
+  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/ | [To Parent Directory]
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/MontanaCadastral_ParcelMetadata.xml | MontanaCadastral_ParcelMetadata.xml
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/Yellowstone_GDB.zip | Yellowstone_GDB.zip
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/Yellowstone_SHP.zip | Yellowstone_SHP.zip
 
-===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Documentation/
- status 200 text/html; charset=UTF-8 729
-  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Documentation/
-  link: /Data/Spatial/MSDI/Cadastral/ | [To Parent Directory]
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/ | Orion CAMA Documentation
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/SQL_QueryScripts/ | SQL_QueryScripts
-  link: /Data/Spatial/MSDI/Cadastral/Documentation/SQLExpressDocumentation/ | SQLExpressDocumentation
+===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/
+ status 200 text/html; charset=UTF-8 1115
+  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Documentation/Orion CAMA Documentation/
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/ | [To Parent Directory]
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/OldCamaDic(ReferenceOnly).zip | OldCamaDic(ReferenceOnly).zip
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/Orion%20Data%20File%20Diagram.pdf | Orion Data File Diagram.pdf
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/Orion%20Data%20Portal%20Database%20Overview.docx | Orion Data Portal Database Overview.docx
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/OrionCAMADataDictionary.xlsx | OrionCAMADataDictionary.xlsx
+
+===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Documentation/SQL_QueryScripts/
+ status 200 text/html; charset=UTF-8 497
+  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Documentation/SQL_QueryScripts/
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/ | [To Parent Directory]
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/SQL_QueryScripts/QueryScriptSamples.zip | QueryScriptSamples.zip
