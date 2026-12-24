@@ -1,69 +1,79 @@
 
-===== https://comptroller.tn.gov/office-functions/pa/gisredistricting/redistricting-and-land-use-maps/parcel-data.html
- status 200 text/html;charset=utf-8 36004
-  page: Parcel Data
-  link: https://comptroller.tn.gov/ | 
-  link: /office-functions/pa.html | 
-  link: javascript:window.print(); | Print This Page
-  link: / | Go to Home | Tennessee Comptroller of the Treasury
-  link: /about-us.html | About Us
-  link: /about-us/jason-mumpower.html | Comptroller of the Treasury Jason E. Mumpower
-  link: /about-us/meet-the-comptroller-of-the-treasury.html | Comptroller Emeritus Justin P. Wilson
-  link: /about-us/learn-about-our-office.html | Learn About Our Office
-  link: /about-us/public-records-requests.html | Public Records Requests
-  link: /office-functions.html | Office Functions
-  link: /office-functions/state-audit.html | State Audit
-  link: /office-functions/la.html | Local Government Audit
-  link: /office-functions/investigations.html | Investigations
-  link: /office-functions/state-assessed-properties.html | State Assessed Properties
-  link: /office-functions/sgf.html | State Government Finance
-  link: /office-functions/lgf.html | Local Government Finance
-  link: /office-functions/research-and-education-accountability.html | Research and Education Accountability
-  link: /office-functions/hpr.html | Health Provider Review
-  link: /office-functions/open-records-counsel.html | Open Records Counsel
-  link: /office-functions/small-business-advocate.html | Small Business Advocate
-  link: /office-functions/hero.html | Higher Education Resource Officer
-  link: /boards.html | Boards
-  link: /boards/state-board-of-equalization.html | State Board of Equalization
-  link: /boards/tennessee-state-funding-board.html | State Funding Board
-  link: /boards/tennessee-local-development-authority.html | Tennessee Local Development Authority
-  link: /boards/tennessee-state-school-bond-authority.html | Tennessee State School Bond Authority
-  link: /boards/sepc.html | State Energy Policy Council
-  link: /boards/utilities.html | Tennessee Board of Utility Regulation
-  link: /boards/tennessee-transportation-financing-authority.html | Tennessee Transportation Financing Authority
-  link: /boards/jctb.html | Joint Capital Tourism Board
-  link: /advanced-search.html | Find a Report
-  link: /maps.html | Maps
-  link: /careers.html | Careers
-  link: /news.html | News
-  link: /contact-us.html | Contact Us
-  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps.html | Download Redistricting, Land Use Maps and Parcel Data
-  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps/land-use-maps.html | Land Use Maps
-  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps/redistricting-maps.html | County District Maps
-  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps/parcel-data.html | Parcel Data
-  link: /office-functions/pa/gisredistricting/redistricting-and-land-use-maps/county-indices.html | County Indices
-  link: https://chester.capturecama.com/CAMA/CAPortal/CZ_MainPage.aspx | Chester County Assessor of Property
-  link: https://www.padctn.org/ | Metro Nashville/Davidson County Assessor of Property
-  link: http://assessor.hamiltontn.gov/ | Hamilton County Assessor of Property
-  link: https://hickman.capturecama.com/CAMA/CAPortal/CZ_MainPage.aspx | Hickman County Assessor of Property
-  link: https://www.knoxcounty.org/property/ | Knox County Assessor of Property
-  link: https://mcgtn.org/assessor | Montgomery County Assessor of Property
-  link: https://secured.rutherfordcountytn.gov/propertydata/ | Rutherford County Assessor of Property
-  link: https://www.assessor.shelbycountytn.gov/welcome | Shelby County Assessor of Property
-  link: http://www.williamsoncounty-tn.gov/64/Property-Assessor | Williamson County Assessor of Property
-  link: https://twitter.com/TNCOT | x-twitter
-  link: https://www.youtube.com/channel/UC4dL4UT121nAXov6AW0S9Nw | youtube
-  link: https://www.instagram.com/tncot/ | instagram
-  link: https://www.linkedin.com/company/tennesseecomptrollerofthetreasury/ | linkedin
-  link: /quick-links/home.html | Home
-  link: /quick-links/tn-property-assessment-data.html | Tennessee Property Assessment Data
-  link: /quick-links/find-an-audit-or-report.html | Find an Audit or Report
-  link: /office-functions/investigations/fraud-waste-and-abuse.html | Fraud, Waste, and Abuse
-  link: /quick-links/public-records-request.html | Public Records Request
-  link: /important-links/tennessee-general-assembly.html | Tennessee General Assembly
-  link: /important-links/department-of-state.html | Department of State
-  link: /important-links/department-of-treasury.html | Department of Treasury
-  link: /important-links/tn-gov.html | TN.gov
-  link: /disclaimer.html | Disclaimer
-  link: /accessibility-statement.html | Accessibility Statement
-  link: /mgwb.html | Our Mission: Make Government Work Better.
+===== https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1
+ name: Montana Parcels | max rows per page: 2000
+  fields: OBJECTID | PARCELID | COUNTYCD | CountyName | CountyAbbr | GISAcres | TaxYear | PropertyID | AssessmentCode | Township | Range | Section | LegalDescriptionShort | Subdivision | CertificateOfSurvey | AddressLine1 | AddressLine2 | CityStateZip | PropAccess | LevyDistrict | PropType | ContinuousCropAcres | FallowAcres | FarmsiteAcres | ForestAcres | GrazingAcres | WildHayAcres | IrrigatedAcres | NonQualAcres | TotalAcres | TotalBuildingValue | TotalLandValue | TotalValue | OwnerName | OwnerAddress1 | OwnerAddress2 | OwnerAddress3 | OwnerCity | OwnerState | OwnerZipCode | DbaName | CareOfTaxpayer | Shape | Shape_Length | Shape_Area | GlobalID
+ rows: 921301
+  columns: OBJECTID | PARCELID | COUNTYCD | CountyName | CountyAbbr | GISAcres | TaxYear | PropertyID | AssessmentCode | Township | Range | Section | LegalDescriptionShort | Subdivision | CertificateOfSurvey | AddressLine1 | AddressLine2 | CityStateZip | PropAccess | LevyDistrict | PropType | ContinuousCropAcres | FallowAcres | FarmsiteAcres | ForestAcres | GrazingAcres | WildHayAcres | IrrigatedAcres | NonQualAcres | TotalAcres | TotalBuildingValue | TotalLandValue | TotalValue | OwnerName | OwnerAddress1 | OwnerAddress2 | OwnerAddress3 | OwnerCity | OwnerState | OwnerZipCode | DbaName | CareOfTaxpayer | Shape | Shape_Length | Shape_Area | GlobalID
+  row: {"OBJECTID": 1, "PARCELID": null, "COUNTYCD": 56, "CountyName": "(hidden)", "CountyAbbr": "LN", "GISAcres": 0.16419617, "TaxYear": null, "PropertyID": null, "AssessmentCode": null, "Township": "(hidden)", "Range": null, "Section": null, "LegalDescriptionShort": "(hidden)", "Subdivision": "(hidden)", "CertificateOfSurvey": null, "AddressLine1": "(hidden)", "AddressLine2": "(hidden)", "CityStateZip": null, "PropAccess": null, "LevyDistrict": null, "PropType": null, "ContinuousCropAcres": null, "FallowAcres": null, "FarmsiteAcres": null, "ForestAcres": null, "GrazingAcres": null, "WildHayAcres": null, "IrrigatedAcres": null, "NonQualAcres": null, "TotalAcres": null, "TotalBuildingValue": null, "TotalLandValue": null, "TotalValue": null, "OwnerName": "(hidden)", "OwnerAddress1": "(hidden)", "OwnerAddress2": "(hidden)", "OwnerAddress3": "(hidden)", "OwnerCity": "(hidden)", "OwnerState": "(hidden)", "OwnerZipCode": "(hidden)", "DbaName": "(hidden)", "CareOfTaxpayer": "(hidden)", "Shape": null, "Shape_Length": 220.6032851406873, "Shape_Area": 664.4783175623763, "GlobalID": "{D024D03E-A875-4DA0-9E80-8FD49D220333}"}
+  row: {"OBJECTID": 2, "PARCELID": null, "COUNTYCD": 56, "CountyName": "(hidden)", "CountyAbbr": "LN", "GISAcres": 56.69214338, "TaxYear": null, "PropertyID": null, "AssessmentCode": null, "Township": "(hidden)", "Range": null, "Section": null, "LegalDescriptionShort": "(hidden)", "Subdivision": "(hidden)", "CertificateOfSurvey": null, "AddressLine1": "(hidden)", "AddressLine2": "(hidden)", "CityStateZip": null, "PropAccess": null, "LevyDistrict": null, "PropType": null, "ContinuousCropAcres": null, "FallowAcres": null, "FarmsiteAcres": null, "ForestAcres": null, "GrazingAcres": null, "WildHayAcres": null, "IrrigatedAcres": null, "NonQualAcres": null, "TotalAcres": null, "TotalBuildingValue": null, "TotalLandValue": null, "TotalValue": null, "OwnerName": "(hidden)", "OwnerAddress1": "(hidden)", "OwnerAddress2": "(hidden)", "OwnerAddress3": "(hidden)", "OwnerCity": "(hidden)", "OwnerState": "(hidden)", "OwnerZipCode": "(hidden)", "DbaName": "(hidden)", "CareOfTaxpayer": "(hidden)", "Shape": null, "Shape_Length": 19093.194314600827, "Shape_Area": 229424.96455385198, "GlobalID": "{23965E80-099B-4C1E-8533-D13DB6C7B0C1}"}
+
+===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/
+ status 200 text/html; charset=UTF-8 6780
+  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Parcels/
+  link: /Data/Spatial/MSDI/Cadastral/ | [To Parent Directory]
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Beaverhead/ | Beaverhead
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/BigHorn/ | BigHorn
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Blaine/ | Blaine
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Broadwater/ | Broadwater
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Carbon/ | Carbon
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Carter/ | Carter
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Cascade/ | Cascade
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Chouteau/ | Chouteau
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Custer/ | Custer
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Daniels/ | Daniels
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Dawson/ | Dawson
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/DeerLodge/ | DeerLodge
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Fallon/ | Fallon
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Fergus/ | Fergus
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Flathead/ | Flathead
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Gallatin/ | Gallatin
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Garfield/ | Garfield
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Glacier/ | Glacier
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/GoldenValley/ | GoldenValley
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Granite/ | Granite
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Hill/ | Hill
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Jefferson/ | Jefferson
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/JudithBasin/ | JudithBasin
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Lake/ | Lake
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/LewisClark/ | LewisClark
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Liberty/ | Liberty
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Lincoln/ | Lincoln
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Madison/ | Madison
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/McCone/ | McCone
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Meagher/ | Meagher
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Mineral/ | Mineral
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Missoula/ | Missoula
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/MontanaCadastral_ParcelMetadata.xml | MontanaCadastral_ParcelMetadata.xml
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Musselshell/ | Musselshell
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Park/ | Park
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Petroleum/ | Petroleum
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Phillips/ | Phillips
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Pondera/ | Pondera
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/PowderRiver/ | PowderRiver
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Powell/ | Powell
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Prairie/ | Prairie
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Ravalli/ | Ravalli
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Richland/ | Richland
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Roosevelt/ | Roosevelt
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Rosebud/ | Rosebud
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Sanders/ | Sanders
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Sheridan/ | Sheridan
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/SilverBow/ | SilverBow
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Statewide/ | Statewide
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Stillwater/ | Stillwater
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/SweetGrass/ | SweetGrass
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Teton/ | Teton
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Toole/ | Toole
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Treasure/ | Treasure
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Valley/ | Valley
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Wheatland/ | Wheatland
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Wibaux/ | Wibaux
+  link: /Data/Spatial/MSDI/Cadastral/Parcels/Yellowstone/ | Yellowstone
+
+===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Documentation/
+ status 200 text/html; charset=UTF-8 729
+  page: ftpgeoinfo.msl.mt.gov - /Data/Spatial/MSDI/Cadastral/Documentation/
+  link: /Data/Spatial/MSDI/Cadastral/ | [To Parent Directory]
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/Orion%20CAMA%20Documentation/ | Orion CAMA Documentation
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/SQL_QueryScripts/ | SQL_QueryScripts
+  link: /Data/Spatial/MSDI/Cadastral/Documentation/SQLExpressDocumentation/ | SQLExpressDocumentation
