@@ -1,43 +1,5 @@
 
-===== https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/Statewide/StatewideCama.zip
- status 200 application/x-zip-compressed 80238862
- in zip: StatewideCama.gdb/ 0
- in zip: StatewideCama.gdb/a00000001.freelist 4440
- in zip: StatewideCama.gdb/a00000001.gdbindexes 110
- in zip: StatewideCama.gdb/a00000001.gdbtable 331
- in zip: StatewideCama.gdb/a00000001.gdbtablx 5152
- in zip: StatewideCama.gdb/a00000001.TablesByName.atx 4118
- in zip: StatewideCama.gdb/a00000002.gdbtable 2055
- in zip: StatewideCama.gdb/a00000002.gdbtablx 5152
- in zip: StatewideCama.gdb/a00000003.gdbindexes 42
- in zip: StatewideCama.gdb/a00000003.gdbtable 525
- in zip: StatewideCama.gdb/a00000003.gdbtablx 5152
- in zip: StatewideCama.gdb/a00000004.CatItemsByPhysicalName.atx 4118
- in zip: StatewideCama.gdb/a00000004.CatItemsByType.atx 4118
- in zip: StatewideCama.gdb/a00000004.FDO_UUID.atx 4118
- in zip: StatewideCama.gdb/a00000004.gdbindexes 310
- in zip: StatewideCama.gdb/a00000004.gdbtable 43943
- in zip: StatewideCama.gdb/a00000004.gdbtablx 5152
- in zip: StatewideCama.gdb/a00000004.horizon 32
- in zip: StatewideCama.gdb/a00000004.spx 4118
- in zip: StatewideCama.gdb/a00000005.CatItemTypesByName.atx 12310
- in zip: StatewideCama.gdb/a00000005.CatItemTypesByParentTypeID.atx 4118
- in zip: StatewideCama.gdb/a00000005.CatItemTypesByUUID.atx 4118
- in zip: StatewideCama.gdb/a00000005.gdbindexes 296
- in zip: StatewideCama.gdb/a00000005.gdbtable 2021
- in zip: StatewideCama.gdb/a00000005.gdbtablx 5152
- in zip: StatewideCama.gdb/a00000006.CatRelsByDestinationID.atx 4118
- in zip: StatewideCama.gdb/a00000006.CatRelsByOriginID.atx 4118
- in zip: StatewideCama.gdb/a00000006.CatRelsByType.atx 4118
- in zip: StatewideCama.gdb/a00000006.FDO_UUID.atx 4118
- in zip: StatewideCama.gdb/a00000006.freelist 4440
- in zip: StatewideCama.gdb/a00000006.gdbindexes 318
- in zip: StatewideCama.gdb/a00000006.gdbtable 263
- in zip: StatewideCama.gdb/a00000006.gdbtablx 5152
- in zip: StatewideCama.gdb/a00000007.CatRelTypesByBackwardLabel.atx 12310
- in zip: StatewideCama.gdb/a00000007.CatRelTypesByDestItemTypeID.atx 4118
- in zip: StatewideCama.gdb/a00000007.CatRelTypesByForwardLabel.atx 12310
- in zip: StatewideCama.gdb/a00000007.CatRelTypesByName.atx 12310
- in zip: StatewideCama.gdb/a00000007.CatRelTypesByOriginItemTypeID.atx 4118
- in zip: StatewideCama.gdb/a00000007.CatRelTypesByUUID.atx 4118
- in zip: StatewideCama.gdb/a00000007.gdbindexes 602
+===== gdb https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/Statewide/StatewideCama.zip
+ table DORMonthlyCamaUpdate None rows 136920
+  fields: ParcelID:object | TaxYear:int32 | PropertyID:int32 | AssessmentCode:object | Township:object | Range:object | Section:object | LegalDescriptionShort:object | Subdivision:object | CertificateOfSurvey:object | AddressLine1:object | AddressLine2:object | CityStateZip:object | LevyDistrict:object | PropType:object | ContinuousCropAcres:float64 | FallowAcres:float64 | FarmsiteAcres:float64 | ForestAcres:float64 | GrazingAcres:float64 | WildHayAcres:float64 | IrrigatedAcres:float64 | NonQualAcres:float64 | TotalAcres:float64 | TotalBuildingValue:int32 | TotalLandValue:int32 | TotalValue:int32 | OwnerName:object | OwnerAddress1:object | OwnerAddress2:object | OwnerAddress3:object | OwnerCity:object | OwnerState:object | OwnerZipCode:object | CareOfTaxpayer:object | DbaName:object
+  read failed ImportError('geopandas is required to use pyogrio.read_dataframe()')
