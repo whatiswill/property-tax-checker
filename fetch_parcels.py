@@ -6397,9 +6397,10 @@ SELECT p.County, p.GeoCode, p.Addr_Number, p.Addr_PreDirectional, p.Addr_Street,
   p.Addr_PostDirectional, p.Addr_UnitNumber, p.Addr_City, p.Addr_Zip, p.PropCategory+'/'+p.PropSubCategory, r.ResType,
   CAST(r.SFLA AS int), CAST(r.YearBuilt AS int), CAST(f.FinalTotal AS bigint), CAST(f.FinalLand AS bigint),
   CAST(ac.acres AS decimal(12,3)), f.TaxYear
-FROM one JOIN Res r ON r.ResID=one.rid
+FROM one JOIN Res r ON r.ResID=one.rid AND r.TaxYear=(SELECT ty FROM y)
 JOIN Property p ON p.PropertyID=r.PropertyID AND p.TaxYear=r.TaxYear
-JOIN FinalVal f ON f.PropertyID=r.PropertyID AND f.TaxYear=r.TaxYear
+JOIN (SELECT PropertyID, TaxYear, MAX(FinalTotal) FinalTotal, MAX(FinalLand) FinalLand FROM FinalVal GROUP BY PropertyID, TaxYear) f
+  ON f.PropertyID=r.PropertyID AND f.TaxYear=r.TaxYear
 LEFT JOIN ac ON ac.PropertyID=r.PropertyID
 WHERE one.n=1 AND r.ResType IN ('SFR','Condominium','Townhouse')"""
 
@@ -6458,9 +6459,13 @@ def fetch_montana(county: str):
                 pts[str(r["PARCELID"]).strip()] = r["_pt"]  # the geocode without its dashes
         print(f"  {county} MT map points: {len(pts)}")
         clean = lambda v: "" if str(v or "").strip().upper() == "NULL" else " ".join(str(v).split())
-        rows, kinds, skipped = [], Counter(), Counter()
+        rows, kinds, skipped, seen = [], Counter(), Counter(), set()
         for c in mt_sql_rows(n):
             c = [clean(v) for v in c]
+            if c[1] in seen:
+                skipped["repeat"] += 1
+                continue
+            seen.add(c[1])
             if int(c[0]) != n:
                 raise RuntimeError(f"Montana county {n} file holds county {c[0]}")
             kinds[(c[10], c[11])] += 1
