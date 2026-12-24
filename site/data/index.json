@@ -21357,6 +21357,215 @@
   },
   {
    "name": "Hamilton",
+   "slug": "hamilton-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Apison",
+     "file": "apison.json",
+     "homes": 1796
+    },
+    {
+     "name": "Chattanooga (37341)",
+     "file": "chattanooga-37341.json",
+     "homes": 21
+    },
+    {
+     "name": "Chattanooga (37343)",
+     "file": "chattanooga-37343.json",
+     "homes": 7606
+    },
+    {
+     "name": "Chattanooga (37351)",
+     "file": "chattanooga-37351.json",
+     "homes": 212
+    },
+    {
+     "name": "Chattanooga (37363)",
+     "file": "chattanooga-37363.json",
+     "homes": 94
+    },
+    {
+     "name": "Chattanooga (37377)",
+     "file": "chattanooga-37377.json",
+     "homes": 31
+    },
+    {
+     "name": "Chattanooga (37402)",
+     "file": "chattanooga-37402.json",
+     "homes": 243
+    },
+    {
+     "name": "Chattanooga (37403)",
+     "file": "chattanooga-37403.json",
+     "homes": 724
+    },
+    {
+     "name": "Chattanooga (37404)",
+     "file": "chattanooga-37404.json",
+     "homes": 3936
+    },
+    {
+     "name": "Chattanooga (37405)",
+     "file": "chattanooga-37405.json",
+     "homes": 5325
+    },
+    {
+     "name": "Chattanooga (37406)",
+     "file": "chattanooga-37406.json",
+     "homes": 4131
+    },
+    {
+     "name": "Chattanooga (37407)",
+     "file": "chattanooga-37407.json",
+     "homes": 2562
+    },
+    {
+     "name": "Chattanooga (37408)",
+     "file": "chattanooga-37408.json",
+     "homes": 779
+    },
+    {
+     "name": "Chattanooga (37409)",
+     "file": "chattanooga-37409.json",
+     "homes": 1152
+    },
+    {
+     "name": "Chattanooga (37410)",
+     "file": "chattanooga-37410.json",
+     "homes": 818
+    },
+    {
+     "name": "Chattanooga (37411)",
+     "file": "chattanooga-37411.json",
+     "homes": 5790
+    },
+    {
+     "name": "Chattanooga (37412)",
+     "file": "chattanooga-37412.json",
+     "homes": 87
+    },
+    {
+     "name": "Chattanooga (37415)",
+     "file": "chattanooga-37415.json",
+     "homes": 4507
+    },
+    {
+     "name": "Chattanooga (37416)",
+     "file": "chattanooga-37416.json",
+     "homes": 3560
+    },
+    {
+     "name": "Chattanooga (37419)",
+     "file": "chattanooga-37419.json",
+     "homes": 2463
+    },
+    {
+     "name": "Chattanooga (37421)",
+     "file": "chattanooga-37421.json",
+     "homes": 11077
+    },
+    {
+     "name": "Collegedale",
+     "file": "collegedale.json",
+     "homes": 2325
+    },
+    {
+     "name": "East Ridge",
+     "file": "east-ridge.json",
+     "homes": 6852
+    },
+    {
+     "name": "Fairmount",
+     "file": "fairmount.json",
+     "homes": 812
+    },
+    {
+     "name": "Falling Water",
+     "file": "falling-water.json",
+     "homes": 714
+    },
+    {
+     "name": "Flat Top Mountain",
+     "file": "flat-top-mountain.json",
+     "homes": 219
+    },
+    {
+     "name": "Hamilton County",
+     "file": "hamilton-county.json",
+     "homes": 29966
+    },
+    {
+     "name": "Harrison",
+     "file": "harrison.json",
+     "homes": 2865
+    },
+    {
+     "name": "Lakesite",
+     "file": "lakesite.json",
+     "homes": 739
+    },
+    {
+     "name": "Lookout Mountain",
+     "file": "lookout-mountain.json",
+     "homes": 784
+    },
+    {
+     "name": "Middle Valley",
+     "file": "middle-valley.json",
+     "homes": 4767
+    },
+    {
+     "name": "Mowbray Mountain",
+     "file": "mowbray-mountain.json",
+     "homes": 582
+    },
+    {
+     "name": "Ooltewah",
+     "file": "ooltewah.json",
+     "homes": 242
+    },
+    {
+     "name": "Red Bank",
+     "file": "red-bank.json",
+     "homes": 4027
+    },
+    {
+     "name": "Ridgeside",
+     "file": "ridgeside.json",
+     "homes": 156
+    },
+    {
+     "name": "Sale Creek",
+     "file": "sale-creek.json",
+     "homes": 958
+    },
+    {
+     "name": "Signal Mountain",
+     "file": "signal-mountain.json",
+     "homes": 11
+    },
+    {
+     "name": "Soddy-Daisy",
+     "file": "soddy-daisy.json",
+     "homes": 4058
+    },
+    {
+     "name": "Walden",
+     "file": "walden.json",
+     "homes": 693
+    }
+   ],
+   "homes": 117687,
+   "with_size": 1.0,
+   "with_sale": 0.174,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2025,
+   "source": "Hamilton County Assessor of Property"
+  },
+  {
+   "name": "Hamilton",
    "slug": "hamilton-ny",
    "state": "NY",
    "cities": [
@@ -57813,6 +58022,145 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "St. Louis County, via the State of Minnesota's parcel data"
+  },
+  {
+   "name": "St. Louis City",
+   "slug": "st.-louis-city-mo",
+   "state": "MO",
+   "cities": [
+    {
+     "name": "St. Louis (63101)",
+     "file": "st-louis-63101.json",
+     "homes": 46
+    },
+    {
+     "name": "St. Louis (63103)",
+     "file": "st-louis-63103.json",
+     "homes": 5
+    },
+    {
+     "name": "St. Louis (63104)",
+     "file": "st-louis-63104.json",
+     "homes": 3217
+    },
+    {
+     "name": "St. Louis (63105)",
+     "file": "st-louis-63105.json",
+     "homes": 102
+    },
+    {
+     "name": "St. Louis (63106)",
+     "file": "st-louis-63106.json",
+     "homes": 341
+    },
+    {
+     "name": "St. Louis (63107)",
+     "file": "st-louis-63107.json",
+     "homes": 403
+    },
+    {
+     "name": "St. Louis (63108)",
+     "file": "st-louis-63108.json",
+     "homes": 1513
+    },
+    {
+     "name": "St. Louis (63109)",
+     "file": "st-louis-63109.json",
+     "homes": 8452
+    },
+    {
+     "name": "St. Louis (63110)",
+     "file": "st-louis-63110.json",
+     "homes": 3450
+    },
+    {
+     "name": "St. Louis (63111)",
+     "file": "st-louis-63111.json",
+     "homes": 4340
+    },
+    {
+     "name": "St. Louis (63112)",
+     "file": "st-louis-63112.json",
+     "homes": 1915
+    },
+    {
+     "name": "St. Louis (63113)",
+     "file": "st-louis-63113.json",
+     "homes": 1183
+    },
+    {
+     "name": "St. Louis (63115)",
+     "file": "st-louis-63115.json",
+     "homes": 1635
+    },
+    {
+     "name": "St. Louis (63116)",
+     "file": "st-louis-63116.json",
+     "homes": 12210
+    },
+    {
+     "name": "St. Louis (63117)",
+     "file": "st-louis-63117.json",
+     "homes": 218
+    },
+    {
+     "name": "St. Louis (63118)",
+     "file": "st-louis-63118.json",
+     "homes": 4904
+    },
+    {
+     "name": "St. Louis (63120)",
+     "file": "st-louis-63120.json",
+     "homes": 217
+    },
+    {
+     "name": "St. Louis (63123)",
+     "file": "st-louis-63123.json",
+     "homes": 1034
+    },
+    {
+     "name": "St. Louis (63125)",
+     "file": "st-louis-63125.json",
+     "homes": 173
+    },
+    {
+     "name": "St. Louis (63130)",
+     "file": "st-louis-63130.json",
+     "homes": 85
+    },
+    {
+     "name": "St. Louis (63136)",
+     "file": "st-louis-63136.json",
+     "homes": 236
+    },
+    {
+     "name": "St. Louis (63137)",
+     "file": "st-louis-63137.json",
+     "homes": 240
+    },
+    {
+     "name": "St. Louis (63139)",
+     "file": "st-louis-63139.json",
+     "homes": 7945
+    },
+    {
+     "name": "St. Louis (63143)",
+     "file": "st-louis-63143.json",
+     "homes": 594
+    },
+    {
+     "name": "St. Louis (63147)",
+     "file": "st-louis-63147.json",
+     "homes": 2365
+    }
+   ],
+   "homes": 56823,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "City of St. Louis Assessor's Office"
   },
   {
    "name": "St. Lucie",

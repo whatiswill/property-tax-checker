@@ -4546,6 +4546,33 @@
   "with_sale": 0.666,
   "with_size": 1.0
  },
+ "hamilton-tn": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.17,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 117687,
+  "pay_year": 2025,
+  "rows": 118387,
+  "source": "Hamilton County Assessor of Property",
+  "useclass_top": [
+   [
+    "Residential",
+    118387
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.174,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "hampden-ma": {
   "filled": {
    "ANUMBER": 1.0,
@@ -9914,6 +9941,32 @@
   "value_year": 2025,
   "with_sale": 0.729,
   "with_size": 0.879,
+  "year_basis": "Stated in the county's file."
+ },
+ "st.-louis-city-mo": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 56823,
+  "pay_year": 2026,
+  "rows": 68700,
+  "source": "City of St. Louis Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    68700
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "st.-lucie-fl": {

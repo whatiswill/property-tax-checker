@@ -1303,8 +1303,8 @@ const okSteps=(county,vy)=>`
    set in odd years; 2025 notices went out from June 5, 2025 and Board of Equalization appeals were due July 14, 2025;
    the 2025 values carry into 2026; then the State Tax Commission. */
 const moSteps=(county)=>`
-      <li><b>Check your home's record first.</b> Look your home up on the ${esc(county||'county')} County Assessment website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
-      <li><b>Know which value you are checking.</b> The values shown here are ${esc(county||'the county')}'s 2025 market values, which also apply for 2026. Missouri counties set new values in odd years, so the next notices come around June 2027.</li>
+      <li><b>Check your home's record first.</b> Look your home up on the ${county==='St. Louis City'?"City of St. Louis Assessor's":esc(county||'county')+' County Assessment'} website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>Know which value you are checking.</b> The values shown here are ${county==='St. Louis City'?'the City of St. Louis':esc(county||'the county')}'s 2025 market values, which also apply for 2026. Missouri counties set new values in odd years, so the next notices come around June 2027.</li>
       <li><b>Appeal to the County Board of Equalization</b> by its deadline, usually in July (for 2025 values it was July 14, 2025). Bring the similar homes and sales above.</li>
       <li><b>Then the Missouri State Tax Commission</b> if you disagree with the board's decision.</li>`;
 /* Virginia counties set values as of January 1; some reassess every year, others every two to six years. */
@@ -1508,7 +1508,7 @@ const zipState=t=>{if(!/^\d{5}(-\d{4})?$/.test(t))return '';const z=+t.slice(0,3
 const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington',CO:'Colorado',PA:'Pennsylvania',AZ:'Arizona',UT:'Utah',OR:'Oregon',NV:'Nevada',WI:'Wisconsin',MI:'Michigan',MD:'Maryland',NE:'Nebraska',NY:'New York',DC:'Washington, DC',TN:'Tennessee',MO:'Missouri',OK:'Oklahoma',SC:'South Carolina',GA:'Georgia',IA:'Iowa'};
 /* Named when no home matches, so a visitor from a state we don't cover knows at once (not a list on the main screen:
    Will, Dec 13). */
-const COVERED='Ohio, Massachusetts, Minnesota, Connecticut, Illinois (Cook, Lake and Peoria counties), Texas, Florida, North Carolina, Virginia, Washington, Colorado, Pennsylvania (Philadelphia, Allegheny, Montgomery, Berks and York counties), Arizona (Maricopa and Pima counties), Utah, Oregon (Portland area), Nevada (Washoe County), Wisconsin (Madison and Milwaukee), Michigan (Detroit and Oakland County), Maryland, Nebraska, New York (New York City, Buffalo and about 30 other counties), Washington DC, Tennessee, Missouri (Kansas City area), Oklahoma (Cleveland County), South Carolina (York County), Georgia (Forsyth County) and Iowa (Linn County and Iowa City)';
+const COVERED='Ohio, Massachusetts, Minnesota, Connecticut, Illinois (Cook, Lake and Peoria counties), Texas, Florida, North Carolina, Virginia, Washington, Colorado, Pennsylvania (Philadelphia, Allegheny, Montgomery, Berks and York counties), Arizona (Maricopa and Pima counties), Utah, Oregon (Portland area), Nevada (Washoe County), Wisconsin (Madison and Milwaukee), Michigan (Detroit and Oakland County), Maryland, Nebraska, New York (New York City, Buffalo and about 30 other counties), Washington DC, Tennessee, Missouri (Kansas City area and the City of St. Louis), Oklahoma (Cleveland County), South Carolina (York County), Georgia (Forsyth County) and Iowa (Linn County and Iowa City)';
 /* Light, private step counts (landed, started typing, no match) next to the check record, to see where visitors stop.
    Only the step, the landing state and ad codes go; the server adds the rough area. Never what was typed. */
 const stepDone={};

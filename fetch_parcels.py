@@ -6221,6 +6221,157 @@ def fetch_tn_export(county: str):
 STANDALONE.update({f"{c} TN": fetch_tn_export(c) for c in TN_EXPORTS})
 
 
+# ---- Hamilton County TN (Chattanooga): the Assessor of Property's free downloads (hamiltontn.gov/DownloadRecords.aspx,
+# refreshed monthly): AssessorExportCSV.zip (headerless; columns in the order of AssessorExtractLayout.pdf: site
+# address, map/group/parcel, land use, land, building and appraised value from the 2025 reappraisal, four sales) and
+# AssessorBuildingExport.zip (fixed width: map, group, parcel, building type, land use, year built, size, stories).
+# Map points from the county's OpenGov parcel layer and the City of Chattanooga's (each holds about half), by GIS link. Owner, mailing and legal columns are skipped.
+HAMILTON_TN = "https://www.hamiltontn.gov/_downloadsAssessor/"
+HAMILTON_TN_PARCELS = "https://gis.hamiltontn.gov/server/rest/services/OpenGov_HamiltonTN/MapServer/9"
+CHATTANOOGA_TN_PARCELS = "https://pwgis.chattanooga.gov/arcgis/rest/services/Misc/Parcels/FeatureServer/0"  # the city's own
+
+
+def fetch_hamilton_tn(out: Path) -> int:
+    import csv
+    import io
+    import zipfile
+    from collections import Counter
+
+    def zipped(name):
+        data = urllib.request.urlopen(urllib.request.Request(HAMILTON_TN + name, headers=UA), timeout=1800).read()
+        z = zipfile.ZipFile(io.BytesIO(data))
+        return io.TextIOWrapper(z.open(z.namelist()[0]), encoding="latin-1", newline="")
+
+    key3 = lambda m, g, p: "|".join(x.strip().upper() for x in (m, g, p))
+    compact = lambda t: re.sub(r"\s", "", str(t or "")).upper()
+    bld, nb, btypes = {}, Counter(), Counter()
+    for line in zipped("AssessorBuildingExport.zip"):
+        if len(line) < 210:
+            continue
+        k = key3(line[0:12], line[12:24], line[24:36])
+        btype, use = line[46:96].strip(), line[106:156].strip()
+        btypes[(btype[:24], use[:24])] += 1
+        if re.search(r"GARAGE|SHED|BARN|CARPORT|POOL|UTILITY|STORAGE|CANOPY|GREENHOUSE|PAVING", btype.upper()):
+            continue  # outbuildings: not the home
+        if re.search(r"MOBILE|MANUF|DUPLEX|TRIPLEX|APART|COMMER", btype.upper()):
+            nb[k] += 2
+            continue
+        nb[k] += 1
+        raw = line[180:200].strip()  # "Decimal 5": five implied decimal places when no point is written
+        size = round(float(raw) / 1e5) if raw and "." not in raw else round(float(raw or 0))
+        bld[k] = (size, dollars(line[156:160]), btype)
+    print(f"  Hamilton TN buildings: {len(bld)} dwelling parcels; types {btypes.most_common(30)}")
+    pts = {}
+    for r in [*table_rows(HAMILTON_TN_PARCELS, ["GISLINK", "PBA_NUM"], page=2000, geom=True),
+              *table_rows(CHATTANOOGA_TN_PARCELS, ["GISLINK", "PBA_NUM"], page=2000, geom=True)]:
+        if r.get("_pt"):
+            for k in (compact(r.get("GISLINK")), re.sub(r"[A-Z]\d{3}$", "", compact(r.get("PBA_NUM")))):
+                if k:
+                    pts[k] = r["_pt"]
+    print(f"  Hamilton TN map points: {len(pts)}")
+    rows, uses, conf, skipped = [], Counter(), Counter(), Counter()
+    for c in csv.reader(zipped("AssessorExportCSV.zip")):
+        if len(c) < 67 or not re.fullmatch(r"\d\d-\d\d-\d{4}", c[43].strip()):
+            skipped["layout"] += 1
+            continue
+        k = key3(c[10], c[11], c[12])
+        uses[c[23].strip()[:30]] += 1
+        b = bld.get(k)
+        if not b or nb[k] != 1 or not c[23].strip().upper().startswith(("ONE FAMILY", "CONDO", "TOWN")):
+            skipped["not one dwelling"] += 1
+            continue
+        size, year, btype = b
+        value, land = dollars(c[29].strip()), dollars(c[26].strip())
+        num = c[4].strip()
+        pt = pts.get(compact(c[0]))
+        if size < 300 or value <= 0 or not num.isdigit() or not int(num) or not pt:
+            skipped["no size/value/number/point"] += 1
+            continue
+        sale = None
+        for i in range(4):
+            d, price = c[43 + 6 * i].strip(), dollars(c[44 + 6 * i].strip().split(".")[0])
+            m = re.fullmatch(r"(\d\d)-(\d\d)-(\d{4})", d)
+            if m and price >= 10000:
+                day = f"{m.group(3)}-{m.group(1)}-{m.group(2)}"
+                if day >= "2023" and (not sale or day > sale[0]):
+                    sale = (day, price)
+                    conf[(c[47 + 6 * i].strip(), c[48 + 6 * i].strip())] += 1
+        condo = c[23].strip().upper().startswith("CONDO")
+        street = " ".join(" ".join(c[j] for j in (5, 6, 7)).upper().split())
+        rows.append(co_row("Hamilton", compact(c[0]), str(int(num)), street, c[8].strip(), "", "",
+                           "condo" if condo else "townhouse" if c[23].strip().upper().startswith("TOWN") else "single family",
+                           value, size, year, sale, (round(float(pt[0]), 6), round(float(pt[1]), 6)), 2025,
+                           0 if condo else (land if 0 < land < value else 0),
+                           0 if condo else float(c[21].strip() or 0)))
+    pl = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, city in zip(rows, zips_at(pl), places_at(pl, "47")):
+        r["ZIP"], r["CTU_NAME"] = z, city or "Hamilton County"
+    print(f"  Hamilton TN uses: {uses.most_common(15)}; skipped {dict(skipped)}; sale type/conf {conf.most_common(10)}")
+    print(f"  Hamilton TN: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Hamilton TN"] = fetch_hamilton_tn
+
+
+# ---- City of St. Louis MO (an independent city, outside St. Louis County): the Assessor's parcel file on the city's
+# open data site (static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-1997-Current.zip; one CSV per year, newest
+# used): assessed land, improvement and total (residential is assessed at 19% of market value, set in the 2025
+# reassessment), first building's year built and area, units, site address and ZIP, keyed by HANDLE. Map points from
+# the city's STL-Parcels layer (same HANDLE). No sales. Owner, mailing and legal columns are never read.
+STL_CITY_MO = "https://static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-1997-Current.zip"
+STL_CITY_MO_PARCELS = "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Parcels/FeatureServer/0"
+
+
+def fetch_st_louis_city_mo(out: Path) -> int:
+    import csv
+    import io
+    import tempfile
+    import zipfile
+    from collections import Counter
+    pts = {}
+    for r in table_rows(STL_CITY_MO_PARCELS, ["HANDLE"], oid="FID", page=2000, geom=True):
+        if r.get("_pt") and r.get("HANDLE"):
+            pts[str(r["HANDLE"]).strip().split(".")[0]] = r["_pt"]
+    print(f"  St. Louis City MO map points: {len(pts)}")
+    clean = lambda v: "" if str(v or "").strip().upper() == "NULL" else str(v or "").strip()
+    want = ["HANDLE", "NUMUNITS", "ASMTLAND", "ASMTTOTAL", "LANDUSE1", "ASRCLASS1", "NUMBLDGS", "BDG1YEAR", "BDG1AREA",
+            "ADDRNUM", "STREETPRE", "STREETNAME", "STREETSUF", "STRSUFDIR", "UNITNUM", "ZIP", "VACANTLAND"]
+    rows, uses, skipped = [], Counter(), Counter()
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(urllib.request.Request(STL_CITY_MO, headers=UA), timeout=1800) as r:
+            while chunk := r.read(1 << 20):
+                tmp.write(chunk)
+        tmp.seek(0)
+        z = zipfile.ZipFile(tmp)
+        newest = max((n for n in z.namelist() if re.search(r"(\d{4})\.csv$", n)), key=lambda n: re.search(r"(\d{4})\.csv$", n).group(1))
+        year = int(re.search(r"(\d{4})\.csv$", newest).group(1))
+        print(f"  St. Louis City MO: reading {newest}")
+        for r in csv.DictReader(io.TextIOWrapper(z.open(newest), encoding="utf-8-sig", newline="")):
+            r = {k: clean(r.get(k)) for k in want}
+            uses[(r["LANDUSE1"], r["ASRCLASS1"])] += 1
+            handle = r["HANDLE"].split(".")[0]
+            size, built, total = dollars(r["BDG1AREA"].split(".")[0]), dollars(r["BDG1YEAR"][:4]), dollars(r["ASMTTOTAL"].split(".")[0])
+            if r["NUMUNITS"] != "1" or r["NUMBLDGS"] != "1" or not r["LANDUSE1"].startswith("11") or r["VACANTLAND"] == "Y":
+                skipped["not a one-unit home"] += 1
+                continue
+            num, pt = r["ADDRNUM"].split(".")[0], pts.get(handle)
+            if size < 300 or total <= 0 or not num.isdigit() or not int(num) or not pt:
+                skipped["no size/value/number/point"] += 1
+                continue
+            value, land = round(total / 0.19), round(dollars(r["ASMTLAND"].split(".")[0]) / 0.19)
+            street = " ".join(" ".join(r[k] for k in ("STREETPRE", "STREETNAME", "STREETSUF", "STRSUFDIR")).upper().split())
+            rows.append(co_row("St. Louis City", handle, str(int(num)), street, r["UNITNUM"], "St. Louis", r["ZIP"][:5],
+                               "single family", value, size, built if built > 1800 else 0, None,
+                               (round(float(pt[0]), 6), round(float(pt[1]), 6)), year, land if 0 < land < value else 0, 0))
+    print(f"  St. Louis City MO uses: {uses.most_common(15)}; skipped {dict(skipped)}")
+    print(f"  St. Louis City MO: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["St. Louis City MO"] = fetch_st_louis_city_mo
+
+
 # Rutherford County, Tennessee (Murfreesboro, Smyrna, La Vergne): the county's open parcel layer joined to its
 # appraisal records (Parcel_Data layer 1): total and land value (tax year 2027 roll, values as of 2026), finished area,
 # year built, building type, last sale with the county's code (V = valid). Owner, grantor/grantee and mailing columns
