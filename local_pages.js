@@ -149,8 +149,9 @@ const head = (title, desc, url, crumbs) => `<!DOCTYPE html>
 ${crumbsLd(crumbs)}<style>${CSS}</style></head><body>
 <header><div class="wrap"><a href="/"><img src="/brand/icon.svg" alt="">Fair Assessment Check</a></div></header>`;
 
-const FOOT = `<footer><div class="wrap"><p>These figures are counts of public county and state records. This is not an appraisal or legal advice. Fair Assessment Check is independent and is not affiliated with any government office. We never file for anyone. Deadlines and rules can change; check with your county or town.</p>
-<p><a href="/local/">All places</a> · <a href="/">Check an address</a></p></div></footer><!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body></html>\n`;
+/* kind: sales, place or hub. Counts the visit (no address, no IP kept; see functions/api/step.js). */
+const FOOT_ = kind => `<footer><div class="wrap"><p>These figures are counts of public county and state records. This is not an appraisal or legal advice. Fair Assessment Check is independent and is not affiliated with any government office. We never file for anyone. Deadlines and rules can change; check with your county or town.</p>
+<p><a href="/local/">All places</a> · <a href="/">Check an address</a></p></div></footer><script>try{fetch('/api/step',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({s:'local',page:'${kind}',ref:(()=>{try{return new URL(document.referrer).hostname}catch{return ''}})()})}).catch(()=>{})}catch{}</script><!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body></html>\n`;
 
 function deadline(p) {
   if (p.kind === 'ma') return `<p class="due"><b>File by the due date on your first actual tax bill${FAC.maDue(`${p.county.slug}/${p.file}`) ? ': ' + esc(FAC.maDue(`${p.county.slug}/${p.file}`)) + ' in ' + esc(p.name) : ', usually February 1, 2027'}.</b> ${esc(p.name)} sends quarterly tax bills, so the application (State Tax Form 128) goes to the ${esc(p.name)} Board of Assessors by the due date of the first actual bill of fiscal 2027. If the actual bills were mailed after December 31, the due date is May 1 or 30 days after mailing, whichever is later. Check the date on your bill. It is free to apply, and a postmark counts. Keep paying your bill on time while you wait.</p>`;
@@ -187,7 +188,7 @@ ${rows ? `<section><h2>By area</h2><p>Areas with at least ${MIN_PLACE_SALES} cou
 <p><a href="${p.check}">Check your address</a>. The check is free with no sign-up. An optional $39 do-it-yourself packet is offered when the numbers support asking for a review.</p>
 </section>
 ${near ? `<section><h2>${p.kind === 'oh' ? `Cities in ${esc(p.name)}` : `Towns near ${esc(p.name)}`}</h2><div class="list">${near}</div><p><a href="/local/${slug(p.state)}/">All of ${esc(p.state)}</a></p></section>` : ''}
-</main>` + FOOT;
+</main>` + FOOT_('sales');
 }
 
 function hub() {
@@ -202,7 +203,7 @@ ${checkForm('/')}</div></div>
 <section><h2>Ohio counties</h2><p>Board of Revision complaints are due March 31, 2027.</p><div class="list">${by('Ohio')}</div></section>
 <section><h2>Massachusetts towns</h2><p>File by the due date on your first actual tax bill, usually February 1, 2027 in these towns. Check the date on your bill.</p><div class="list">${by('Massachusetts')}</div></section>
 <section><h2>Every place we cover</h2><p>Pick your state to find your county, city or town.</p><div class="list">${hubStates.map(st => `<a href="/local/${slug(STATE[st])}/">${esc(STATE[st])}</a>`).join('')}</div></section>
-</main>` + FOOT;
+</main>` + FOOT_('hub');
 }
 
 /* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
@@ -355,7 +356,7 @@ ${table}
 <section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.county && g.county.slug] || (g.st === 'NY' && g.county && !['bronx-ny', 'kings-ny', 'new-york-ny', 'queens-ny', 'richmond-ny'].includes(g.county.slug) ? RULES['oswego-ny'].replace(' The cities of Oswego and Fulton set their own dates.', ' Some cities and villages set their own dates.') : '') || RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
 <p><a href="${g.check}">Check your address</a>. The check is free with no sign-up.${sellLine}</p></section>
 ${near ? `<section><h2>Nearby</h2><div class="list">${near}</div><p><a href="/local/${slug(g.state)}/">All of ${esc(g.state)}</a></p></section>` : ''}
-</main>` + FOOT;
+</main>` + FOOT_('place');
 }
 function stateHub(st) {
   const list = general.filter(g => g.st === st), name = STATE[st];
@@ -376,7 +377,7 @@ ${checkForm('/?st=' + st.toLowerCase())}</div></div>
 ${sell.length ? `<section><h2>Recent sales below the value</h2><div class="list">${sell.map(link).join('')}</div></section>` : ''}
 ${counties.length ? `<section><h2>Counties</h2><div class="list">${counties.map(link).join('')}</div></section>` : ''}
 ${towns.length ? `<section><h2>${st === 'MA' || st === 'CT' ? 'Towns' : 'Cities and communities'}</h2><div class="list">${towns.map(tlink).join('')}</div></section>` : ''}
-</main>` + FOOT;
+</main>` + FOOT_('hub');
 }
 const hubStates = Object.keys(STATE).filter(st => general.some(g => g.st === st) || places.some(p => p.state === STATE[st]));
 
