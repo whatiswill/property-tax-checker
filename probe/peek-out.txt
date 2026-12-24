@@ -1,16 +1,15 @@
 
-===== https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1/query?where=PARCELID%20LIKE%20%2705-%25%27&outFields=PARCELID,COUNTYCD,OBJECTID&returnGeometry=false&resultRecordCount=3&f=json
- status 200 application/json; charset=UTF-8 360
-  first bytes: b'{"displayFieldName":"CountyName","fieldAliases":{"PARCELID":"PARCELID","COUNTYCD":"COUNTYCD","OBJECTID":"OBJECTID"},"fields":[{"name":"PARCELID","type":"esriFieldTypeString","alias":"PARCELID","length":17},{"name":"COUNTYCD","type":"esriFieldTypeSmallInteger","alias":"COUNTYCD"},{"name":"OBJECTID","type":"esriFieldTypeOID","alias":"OBJECTID"}],"features":[]}'
+===== https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1/query?where=COUNTYCD%3D5%20AND%20PARCELID%20IS%20NOT%20NULL&outFields=PARCELID,OBJECTID&returnGeometry=false&resultRecordCount=3&f=json
+ status 200 application/json; charset=UTF-8 490
+  first bytes: b'{"displayFieldName":"CountyName","fieldAliases":{"PARCELID":"PARCELID","OBJECTID":"OBJECTID"},"fields":[{"name":"PARCELID","type":"esriFieldTypeString","alias":"PARCELID","length":17},{"name":"OBJECTID","type":"esriFieldTypeOID","alias":"OBJECTID"}],"features":[{"attributes":{"PARCELID":"05188728104160000","OBJECTID":669986}},{"attributes":{"PARCELID":"05188728104140000","OBJECTID":669987}},{"attributes":{"PARCELID":"05188728104120000","OBJECTID":669988}}],"exceededTransferLimit":true}'
   parcel-like services: []
   layers: []
+  feat: {"PARCELID": "05188728104160000", "OBJECTID": 669986}
+  feat: {"PARCELID": "05188728104140000", "OBJECTID": 669987}
+  feat: {"PARCELID": "05188728104120000", "OBJECTID": 669988}
 
-===== https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1/query?where=OBJECTID%3C5&outFields=PARCELID,COUNTYCD,CountyName,OBJECTID&returnGeometry=false&f=json
- status 200 application/json; charset=UTF-8 801
-  first bytes: b'{"displayFieldName":"CountyName","fieldAliases":{"PARCELID":"PARCELID","COUNTYCD":"COUNTYCD","CountyName":"CountyName","OBJECTID":"OBJECTID"},"fields":[{"name":"PARCELID","type":"esriFieldTypeString","alias":"PARCELID","length":17},{"name":"COUNTYCD","type":"esriFieldTypeSmallInteger","alias":"COUNTYCD"},{"name":"CountyName","type":"esriFieldTypeString","alias":"CountyName","length":32},{"name":"OBJECTID","type":"esriFieldTypeOID","alias":"OBJECTID"}],"features":[{"attributes":{"PARCELID":null,"COUNTYCD":56,"CountyName":"Lincoln","OBJECTID":1}},{"attributes":{"PARCELID":null,"COUNTYCD":56,"CountyName":"Lincoln","OBJECTID":2}},{"attributes":{"PARCELID":null,"COUNTYCD":56,"CountyName":"Lincoln","OBJECTID":3}},{"attributes":{"PARCELID":null,"COUNTYCD":56,"CountyName":"Lincoln","OBJECTID":4}}]}'
+===== https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1/query?where=COUNTYCD%3D5&returnCountOnly=true&f=json
+ status 200 application/json; charset=UTF-8 15
+  first bytes: b'{"count":40205}'
   parcel-like services: []
   layers: []
-  feat: {"PARCELID": null, "COUNTYCD": 56, "CountyName": "(hidden)", "OBJECTID": 1}
-  feat: {"PARCELID": null, "COUNTYCD": 56, "CountyName": "(hidden)", "OBJECTID": 2}
-  feat: {"PARCELID": null, "COUNTYCD": 56, "CountyName": "(hidden)", "OBJECTID": 3}
-  feat: {"PARCELID": null, "COUNTYCD": 56, "CountyName": "(hidden)", "OBJECTID": 4}
