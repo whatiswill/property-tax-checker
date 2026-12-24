@@ -1,13 +1,54 @@
 
-===== https://pwgis.chattanooga.gov/arcgis/rest/services/Misc/Parcels/FeatureServer/0
- name: Parcels | max rows per page: 2000
-  fields: OBJECTID | PBA_NUM | GISLINK | OWNERNAME1 | OWNERNAME2 | STNUM | DIRPFX | STNAME | TYPESFX | ADDRESS | MAP | GROUP_ | PARCEL | TAX_MAP_NO | MASTNUM | MADIRPFX | MASTNAME | MATYPESFX | MALINE2 | MACITY | MASTATE | MAZIP | LEGALDESC1 | LEGALDESC2 | LEGALDESC3 | LEGALDESC4 | LEGALDESC5 | LEGALDESC6 | LEGALDESC7 | LEGALDESC8 | LOTDIM1 | LOTDIM2 | CALCACRES | MAPACRES | DEEDACRES | LUCODE | NEIGHCODE | LANDVALUE | BUILDVALUE | YardItemsValue | APPVALUE | ASSVALUE | DISTRICT | CONTROLMAP | IMPCODE | PROPTYPE | CURRENTUSE | EXEMPTCODE | PLAT1BOOK | PLAT1PAGE | PLAT1PG | PLAT1LOT | PLAT2BOOK | PLAT2PAGE | PLAT2PG | PLAT2LOT | TAXRLFCODE | TXBILLNUM | LYRBILLNUM | PRINTMAP | MORTCO | MORTACCNUM | BNKRPTIND | BCKTAXYRS | SALE1DATE | SALE1CONSD | SALE1BOOK | SALE1PAGE | SALE1TYPE | SALE1CONF | SALE2DATE | SALE2CONSD | SALE2BOOK | SALE2PAGE | SALE2TYPE | SALE2CONF | SALE3DATE | SALE3CONSD | SALE3BOOK | SALE3PAGE | SALE3TYPE | SALE3CONF | SALE4DATE | SALE4CONSD | SALE4BOOK | SALE4PAGE | SALE4TYPE | SALE4CONF | MUNTAXAMT | CNYTAXAMT | SUBDIVNAME | SORTDIST | PARCEL_TYPE | RecordsOnlineLink | Shape__Area | Shape__Length
- rows: 86286
-  columns: OBJECTID | PBA_NUM | GISLINK | OWNERNAME1 | OWNERNAME2 | STNUM | DIRPFX | STNAME | TYPESFX | ADDRESS | MAP | GROUP_ | PARCEL | TAX_MAP_NO | MASTNUM | MADIRPFX | MASTNAME | MATYPESFX | MALINE2 | MACITY | MASTATE | MAZIP | LEGALDESC1 | LEGALDESC2 | LEGALDESC3 | LEGALDESC4 | LEGALDESC5 | LEGALDESC6 | LEGALDESC7 | LEGALDESC8 | LOTDIM1 | LOTDIM2 | CALCACRES | MAPACRES | DEEDACRES | LUCODE | NEIGHCODE | LANDVALUE | BUILDVALUE | YardItemsValue | APPVALUE | ASSVALUE | DISTRICT | CONTROLMAP | IMPCODE | PROPTYPE | CURRENTUSE | EXEMPTCODE | PLAT1BOOK | PLAT1PAGE | PLAT1PG | PLAT1LOT | PLAT2BOOK | PLAT2PAGE | PLAT2PG | PLAT2LOT | TAXRLFCODE | TXBILLNUM | LYRBILLNUM | PRINTMAP | MORTCO | MORTACCNUM | BNKRPTIND | BCKTAXYRS | SALE1DATE | SALE1CONSD | SALE1BOOK | SALE1PAGE | SALE1TYPE | SALE1CONF | SALE2DATE | SALE2CONSD | SALE2BOOK | SALE2PAGE | SALE2TYPE | SALE2CONF | SALE3DATE | SALE3CONSD | SALE3BOOK | SALE3PAGE | SALE3TYPE | SALE3CONF | SALE4DATE | SALE4CONSD | SALE4BOOK | SALE4PAGE | SALE4TYPE | SALE4CONF | MUNTAXAMT | CNYTAXAMT | SUBDIVNAME | SORTDIST | PARCEL_TYPE | RecordsOnlineLink | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "PBA_NUM": null, "GISLINK": null, "OWNERNAME1": "(hidden)", "OWNERNAME2": "(hidden)", "STNUM": null, "DIRPFX": null, "STNAME": "(hidden)", "TYPESFX": null, "ADDRESS": null, "MAP": null, "GROUP_": null, "PARCEL": null, "TAX_MAP_NO": null, "MASTNUM": null, "MADIRPFX": null, "MASTNAME": "(hidden)", "MATYPESFX": null, "MALINE2": null, "MACITY": null, "MASTATE": null, "MAZIP": null, "LEGALDESC1": "(hidden)", "LEGALDESC2": "(hidden)", "LEGALDESC3": "(hidden)", "LEGALDESC4": "(hidden)", "LEGALDESC5": "(hidden)", "LEGALDESC6": "(hidden)", "LEGALDESC7": "(hidden)", "LEGALDESC8": "(hidden)", "LOTDIM1": null, "LOTDIM2": null, "CALCACRES": null, "MAPACRES": null, "DEEDACRES": null, "LUCODE": null, "NEIGHCODE": null, "LANDVALUE": null, "BUILDVALUE": null, "YardItemsValue": null, "APPVALUE": null, "ASSVALUE": null, "DISTRICT": null, "CONTROLMAP": null, "IMPCODE": null, "PROPTYPE": null, "CURRENTUSE": null, "EXEMPTCODE": null, "PLAT1BOOK": null, "PLAT1PAGE": null, "PLAT1PG": null, "PLAT1LOT": null, "PLAT2BOOK": null, "PLAT2PAGE": null, "PLAT2PG": null, "PLAT2LOT": null, "TAXRLFCODE": null, "TXBILLNUM": null, "LYRBILLNUM": null, "PRINTMAP": null, "MORTCO": null, "MORTACCNUM": null, "BNKRPTIND": null, "BCKTAXYRS": null, "SALE1DATE": null, "SALE1CONSD": null, "SALE1BOOK": null, "SALE1PAGE": null, "SALE1TYPE": null, "SALE1CONF": null, "SALE2DATE": null, "SALE2CONSD": null, "SALE2BOOK": null, "SALE2PAGE": null, "SALE2TYPE": null, "SALE2CONF": null, "SALE3DATE": null, "SALE3CONSD": null, "SALE3BOOK": null, "SALE3PAGE": null, "SALE3TYPE": null, "SALE3CONF": null, "SALE4DATE": null, "SALE4CONSD": null, "SALE4BOOK": null, "SALE4PAGE": null, "SALE4TYPE": null, "SALE4CONF": null, "MUNTAXAMT": null, "CNYTAXAMT": null, "SUBDIVNAME": "(hidden)", "SORTDIST": null, "PARCEL_TYPE": 5, "RecordsOnlineLink": "https://assessor.hamiltontn.gov/card/_", "Shape__Area": 2330.9186270719183, "Shape__Length": 239.88189569792172}
-  row: {"OBJECTID": 2, "PBA_NUM": "033148N F 00100P000", "GISLINK": null, "OWNERNAME1": "(hidden)", "OWNERNAME2": "(hidden)", "STNUM": null, "DIRPFX": null, "STNAME": "(hidden)", "TYPESFX": null, "ADDRESS": null, "MAP": null, "GROUP_": null, "PARCEL": null, "TAX_MAP_NO": null, "MASTNUM": null, "MADIRPFX": null, "MASTNAME": "(hidden)", "MATYPESFX": null, "MALINE2": null, "MACITY": null, "MASTATE": null, "MAZIP": null, "LEGALDESC1": "(hidden)", "LEGALDESC2": "(hidden)", "LEGALDESC3": "(hidden)", "LEGALDESC4": "(hidden)", "LEGALDESC5": "(hidden)", "LEGALDESC6": "(hidden)", "LEGALDESC7": "(hidden)", "LEGALDESC8": "(hidden)", "LOTDIM1": null, "LOTDIM2": null, "CALCACRES": null, "MAPACRES": null, "DEEDACRES": null, "LUCODE": null, "NEIGHCODE": null, "LANDVALUE": null, "BUILDVALUE": null, "YardItemsValue": null, "APPVALUE": null, "ASSVALUE": null, "DISTRICT": null, "CONTROLMAP": null, "IMPCODE": null, "PROPTYPE": null, "CURRENTUSE": null, "EXEMPTCODE": null, "PLAT1BOOK": null, "PLAT1PAGE": null, "PLAT1PG": null, "PLAT1LOT": null, "PLAT2BOOK": null, "PLAT2PAGE": null, "PLAT2PG": null, "PLAT2LOT": null, "TAXRLFCODE": null, "TXBILLNUM": null, "LYRBILLNUM": null, "PRINTMAP": null, "MORTCO": null, "MORTACCNUM": null, "BNKRPTIND": null, "BCKTAXYRS": null, "SALE1DATE": null, "SALE1CONSD": null, "SALE1BOOK": null, "SALE1PAGE": null, "SALE1TYPE": null, "SALE1CONF": null, "SALE2DATE": null, "SALE2CONSD": null, "SALE2BOOK": null, "SALE2PAGE": null, "SALE2TYPE": null, "SALE2CONF": null, "SALE3DATE": null, "SALE3CONSD": null, "SALE3BOOK": null, "SALE3PAGE": null, "SALE3TYPE": null, "SALE3CONF": null, "SALE4DATE": null, "SALE4CONSD": null, "SALE4BOOK": null, "SALE4PAGE": null, "SALE4TYPE": null, "SALE4CONF": null, "MUNTAXAMT": null, "CNYTAXAMT": null, "SUBDIVNAME": "(hidden)", "SORTDIST": null, "PARCEL_TYPE": 1, "RecordsOnlineLink": "https://assessor.hamiltontn.gov/card/_", "Shape__Area": 3074.729720558496, "Shape__Length": 446.4955740427561}
+===== https://mapsdev.hamiltontn.gov/hcwa03/rest/services/OpenGov/OpenGov_HamiltonTN/MapServer
+ status 200 text/html; charset=utf-8 None
+  page: OpenGov_HamiltonTN (MapServer)
+  link: https://gis.hamiltontn.gov/server/login/?returnUrl=https://gis.hamiltontn.gov/server/rest/services&app=rest | Login
+  link: /server/rest/services | Home
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer | OpenGov_HamiltonTN (MapServer)
+  link: https://gis.hamiltontn.gov/server/help/en/rest/router.html?f=rest/services/OpenGov_HamiltonTN/MapServer | API Reference
+  link: ?f=pjson | JSON
+  link: https://gis.hamiltontn.gov/server/services/OpenGov_HamiltonTN/MapServer?wsdl | SOAP
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer?f=jsapi | ArcGIS JavaScript
+  link: https://www.arcgis.com/apps/mapviewer/index.html?url=https://gis.hamiltontn.gov/server/rest/services/OpenGov_HamiltonTN/MapServer&amp;source=sd | ArcGIS Online Map Viewer
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/kml/mapImage.kmz | ArcGIS Earth
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer?f=pitemx | ArcGIS Pro
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/legend | Legend
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/layers | All Layers and Tables
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/legend?dynamicLayers=%5B%5D& | Dynamic Legend
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/layers?dynamicLayers=%5B%5D& | Dynamic All Layers
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/0 | Addressing
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/1 | Streets
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/9 | Parcels
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/2 | Water Quality Program Boundary
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/3 | Groundwater_Inspection_Zones
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/4 | FEMA
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/5 | LOMA
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/6 | Floodway
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/7 | 100 Year Flood
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/8 | 500 Year Flood
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/10 | OTHER ZONING
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/11 | Zoning_Collegedale
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/12 | Zoning_RevCond_RedBank
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/13 | Zoning_RedBank
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/14 | Zoning_Soddy Daisy
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/15 | RPA ZONING
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/16 | Cases Before 2002
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/17 | Special Permits
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/18 | Zoning
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/19 | Municipalities
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/20 | Hamilton County
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/info | Info
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/dynamicLayer | Dynamic Layer
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/export?bbox=2119464.0855589146,253545.9517358404,2291455.920479208,401492.32624009333 | Export Map
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/identify | Identify
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/queryLegends | QueryLegends
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/queryDomains | QueryDomains
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/find | Find
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer?f=pjson&returnUpdates=true& | Return Updates
+  link: /server/rest/services/OpenGov_HamiltonTN/MapServer/queryDataElements | Query Data Elements
 
-===== https://www.arcgis.com/sharing/rest/search?q=Hamilton%20County%20Tennessee%20tax%20parcels%20type%3A%22Feature%20Service%22&num=20&f=json
-  LH_Parcel_FP | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer | BG26028@tn.gov_TDEC | 576b77fc3eca47f5bee3bad79820513d
-  Haston Point Gulf | Feature Service | https://services9.arcgis.com/ezefw4WiOWroiiQ0/arcgis/rest/services/Haston_Point_Gulf/FeatureServer | kim@tenngreen.org | 687bc2910fc24182bfe05b1bafbbe554
-  CumminsParcels | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/CumminsParcels/FeatureServer | andrew.mcdonagh | 47ffbaba3b94409fa255b884eff6a656
+===== https://mapsdev.hamiltontn.gov/hcwa03/rest/services/Live_Overview/MapServer
+ FAILED <HTTPError 522: '<none>'>
+
+===== https://geoviewer.cot.tn.gov/arcgis/rest/services/GeoViewer/NonImpact_Parcels/MapServer
+ FAILED <HTTPError 404: 'Not Found'>
