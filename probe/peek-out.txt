@@ -1,8 +1,6 @@
 
-===== https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Parcels/FeatureServer/0
- name: STL-Parcels | max rows per page: 2000
-  fields: FID | AsrLandUse | AsrLandu_1 | VacantLot | Zoning | NbrOfBld_1 | FirstYearB | LastYearBu | VacBldgYea | HANDLE | SITEADDR | Shape_STAr | Shape_STLe | Shape__Area | Shape__Length
- rows: 135603
-  columns: FID | AsrLandUse | AsrLandu_1 | VacantLot | Zoning | NbrOfBld_1 | FirstYearB | LastYearBu | VacBldgYea | HANDLE | SITEADDR | Shape_STAr | Shape_STLe | Shape__Area | Shape__Length
-  row: {"FID": 1, "AsrLandUse": 3000, "AsrLandu_1": 0, "VacantLot": 0, "Zoning": "K", "NbrOfBld_1": 0, "FirstYearB": 0, "LastYearBu": 0, "VacBldgYea": 0, "HANDLE": "10048000100", "SITEADDR": "1030 S 3RD ST", "Shape_STAr": 6723.42758606, "Shape_STLe": 749.791235491, "Shape__Area": 6723.427673339844, "Shape__Length": 749.7912354905775}
-  row: {"FID": 2, "AsrLandUse": 3000, "AsrLandu_1": 0, "VacantLot": 0, "Zoning": " ", "NbrOfBld_1": 0, "FirstYearB": 0, "LastYearBu": 0, "VacBldgYea": 0, "HANDLE": "10417000105", "SITEADDR": "805  POPLAR ST", "Shape_STAr": 13750.8529209, "Shape_STLe": 496.753391474, "Shape__Area": 13750.852966308594, "Shape__Length": 496.75339147561874}
+===== https://gis.shelbycountytn.gov/arcgis/rest/services/Parcel/CERT_Parcel/MapServer?f=json
+ FAILED <HTTPError 403: 'Forbidden'>
+
+===== https://gis.shelbycountytn.gov/arcgis/rest/services/Parcel/CERT_Parcel/MapServer/0
+ FAILED <HTTPError 403: 'Forbidden'>
