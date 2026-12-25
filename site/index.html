@@ -1525,6 +1525,7 @@ function step(s){if(stepDone[s])return;stepDone[s]=1;try{const utm={};new URLSea
   fetch('/api/step',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({s,st:landState,utm,ref:(()=>{try{return new URL(document.referrer).hostname}catch{return ''}})()})}).catch(()=>{})}catch{}}
 /* After an offer: did the visitor tap the buy button or open the sample? (Counts only, as above.) */
 addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('#buyBtn,#buySample');if(a)step(a.id==='buyBtn'?'buy':'sample')},true);
+const ABC=new Intl.Collator();/* same order as localeCompare, far quicker over thousands of homes */
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
@@ -1537,11 +1538,16 @@ async function findMatches(v){
   tail=all.slice(end),typed=[...new Set(tail.map(t=>STATE_WORD[t]||zipState(t)).filter(Boolean))],zip=(tail.find(t=>/^\d{5}/.test(t))||'').slice(0,5);let out=[];
   /* "12 Elm St Hartford CT": a last word CT can be Connecticut as well as Court. */
   const endCT=toks.length>1&&toks[toks.length-1]==='CT',short=endCT?toks.slice(0,-1):null,conn=[];
+  /* The homes at this house number, with their street and city words split once (not on every key typed: a file
+     holds some 45,000 addresses, and redoing this per letter made slower phones lag). */
+  const key=q.num+'|'+q.sub;
+  if(b.pk!==key){b.pk=key;b.pr=[];const ks=b.ks||(b.ks=b.k.map(k=>{const [path,city,county]=k.split('|');return {path,city,county,ct:norm(city).split(' ')}}));
+    for(const [addr,ki] of b.r){
+      if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
+      const k=ks[ki],st=norm(addr).split(' ').slice(1);b.pr.push({addr,path:k.path,city:k.city,county:k.county,st,hay:st.concat(k.ct)})}}
+  const rows=b.pr;
   const scan=(toks,short)=>{const out=[],conn=[];
-  for(const [addr,ki] of b.r){
-    if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
-    const [path,city,county]=b.k[ki].split('|');
-    const st=norm(addr).split(' ').slice(1),hay=[...st,...norm(city).split(' ')];
+  for(const {addr,path,city,county,st,hay} of rows){
     if(toks.every(t=>hay.some(h=>h.startsWith(t))))out.push({addr,path,city,county,inStreet:toks.every(t=>st.some(h=>h.startsWith(t)))?0:1});
     else if(short&&stateOf(path.split('/')[0])==='CT'&&short.every(t=>hay.some(h=>h.startsWith(t))))conn.push({addr,path,city,county,inStreet:short.every(t=>st.some(h=>h.startsWith(t)))?0:1});
   }
@@ -1557,9 +1563,7 @@ async function findMatches(v){
       for(const o of scan(core,null))if(!have.has(o.addr+'|'+o.path)){o.alt=1;out.push(o)}}
     /* A typo in a word ("Eurika", "Mian"): one letter wrong, missing, extra or swapped still finds the street. */
     if(!out.length){const use=core.length?core:toks;
-      for(const [addr,ki] of b.r){
-        if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
-        const [path,city,county]=b.k[ki].split('|'),st=norm(addr).split(' ').slice(1),hay=[...st,...norm(city).split(' ')];
+      for(const {addr,path,city,county,hay} of rows){
         if(use.every(t=>hay.some(h=>h.startsWith(t)||(t.length>=3&&oneOff(t,h)))))out.push({addr,path,city,county,inStreet:0});
       }
       loose=out.length>0}
@@ -1580,7 +1584,7 @@ async function findMatches(v){
   for(const o of out)o.rank=first(o);
   /* Street-name matches first; a typed city name only narrows. */
   const conflict=out.conflict;
-  out.sort((a,b)=>first(a)-first(b)||(a.alt||0)-(b.alt||0)||a.inStreet-b.inStreet||a.addr.localeCompare(b.addr)||a.city.localeCompare(b.city));
+  out.sort((a,b)=>a.rank-b.rank||(a.alt||0)-(b.alt||0)||a.inStreet-b.inStreet||ABC.compare(a.addr,b.addr)||ABC.compare(a.city,b.city));
   out.conflict=conflict;out.loose=loose&&!conflict;
   return out;
 }
@@ -1594,12 +1598,15 @@ function renderSug(){
   if(active>=0)$('sug'+active)?.scrollIntoView({block:'nearest'});
 }
 async function onType(){
-  picked=null;$('err').textContent='';const v=$('addr').value,my=++seq;
+  picked=null;$('err').textContent='';clearTimeout(pre);const v=$('addr').value,my=++seq;
   if(!v.trim()){matches=[];showSug('');return}
   if(!parseQ(v)){matches=[];showSug('<li class="info" role="presentation">Start with your house number, like 123 Main St.</li>');return}
   /* While only the house number is typed, wait: each number has its own file, so loading on every digit of "134"
      fetched three files on a phone and the matches came seconds late. */
-  if(/^\s*\d+$/.test(v)){matches=[];showSug('<li class="info" role="presentation">Now add the street name.</li>');return}
+  if(/^\s*\d+$/.test(v)){matches=[];showSug('<li class="info" role="presentation">Now add the street name.</li>');
+    /* A pause after the number (switching the phone keyboard to letters) means it is complete: start loading its
+       file now, so the matches are ready sooner. Not for one digit: "1" then "34" would fetch the largest file for nothing. */
+    if(v.trim().length>1)pre=setTimeout(()=>{if(my===seq)loadBucket(+v)},500);return}
   const q=parseQ(v),cold=!bucketCache.has(q.num%buckets),wait=cold&&setTimeout(()=>{if(my===seq)showSug(`<li class="info wait" role="presentation">Finding homes at ${q.num}…</li>`)},150);
   const found=await findMatches(v);clearTimeout(wait);if(my!==seq)return;
   matches=found||[];active=-1;
@@ -1890,7 +1897,7 @@ $('stickyBuy').addEventListener('click',e=>{e.preventDefault();$('buy').scrollIn
 $('more').addEventListener('click',()=>{const on=$('comps').classList.toggle('all');$('more').textContent=on?'Show fewer':`Show all ${last.comps.length} similar homes`;$('more').setAttribute('aria-expanded',on)});
 
 /* Search box events */
-let timer=0;
+let timer=0,pre=0;
 $('addr').addEventListener('input',()=>{step('type');clearTimeout(timer);timer=setTimeout(onType,120)});
 $('addr').addEventListener('focus',()=>{if(matches.length&&!picked)renderSug()});
 $('addr').addEventListener('keydown',e=>{
