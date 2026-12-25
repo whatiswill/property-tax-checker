@@ -42,3 +42,10 @@ Los Angeles parcels 2,433,845; Los Angeles assessor sales 75,854 (Aug 2022 to Ju
 San Francisco assessor rolls 3,934,467 rows (all years); Napa assessor parcels 50,938; San Bernardino property characteristics
 914,759 rows plus secured rolls (raw). Roadblocks: San Bernardino blanks street addresses in every row (joined by parcel number);
 Riverside assessor service answers 403 (human check); no free current sale prices found in any California county.
+
+## Hand-delivered files (private archive only)
+Cobb County GA parcels 266,753 (emailed by the county Dec 2026; county terms forbid redistribution, derivative works and
+commercial use, so private only). Uploaded to the bucket by hand and tabled by the "uploaded" group.
+
+## City building permits on ArcGIS Online (Dec 19 2026)
+Columbus OH 693,920 (2010 on); Cleveland OH 204,171 (2015 on). Akron publishes none as open data.

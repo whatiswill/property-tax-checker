@@ -209,5 +209,35 @@
   "restricted": false,
   "checked": "2026-12-13",
   "note": "Site policies page has no statement on reuse of content or data."
+ },
+ "r2://CobbCLT.csv": {
+  "publisher": "Cobb County GA Tax Assessor (emailed to Will, Dec 2026)",
+  "note": "County's written terms: no redistribution, no derivative works, no use in a commercial product or service. PRIVATE ARCHIVE ONLY (Will, Dec 18 2026); never the site, checker, packet or repo.",
+  "checked": true
+ },
+ "arc.sbcounty.gov": {
+  "publisher": "San Bernardino County CA Assessor",
+  "note": "Free downloads, no fee/login/agreement stated; 'for internal use only in the determination of property value'; names and situs addresses withheld under Gov. Code 7928.205 (blank in every row). No warranty. Private archive only (California kept out of the checker, Will Dec 18 2026).",
+  "checked": true
+ },
+ "webmaps.sandiego.gov": {
+  "publisher": "SanGIS (County and City of San Diego)",
+  "note": "Credit 'SanGIS using legal recorded data provided by the County Recorders and Assessor's Office'. Bulk download needs a SanGIS account and terms (not used). Private archive only.",
+  "checked": false
+ },
+ "lacounty.gov": {
+  "publisher": "Los Angeles County Assessor / GIS",
+  "note": "No licence stated on the layers. Sales layer prices are derived from transfer tax (round them). Private archive only.",
+  "checked": false
+ },
+ "data.sf.gov": {
+  "publisher": "City and County of San Francisco (DataSF)",
+  "note": "DataSF open data; licence not shown in the API (DataSF generally publishes under its open data terms). Private archive only.",
+  "checked": false
+ },
+ "gis.napa.ca.gov": {
+  "publisher": "Napa County CA",
+  "note": "No licence stated on the layer. Private archive only.",
+  "checked": false
  }
 }
