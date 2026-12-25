@@ -5,9 +5,9 @@
    The numbers come from the same public records the checker uses. Every figure is a count of recorded sales or a
    comparison with county values; no page says what any home is worth. */
 'use strict';
-const fs = require('fs'), path = require('path'), vm = require('vm');
+const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto'), os = require('os'), { spawn } = require('child_process');
 
-const ROOT = process.argv[2] || __dirname, SITE = path.join(ROOT, 'site'), OUT = path.join(SITE, 'local');
+const ROOT = process.argv.slice(2).find(a => !a.startsWith('--')) || __dirname, SITE = path.join(ROOT, 'site'), OUT = path.join(SITE, 'local');
 const ORIGIN = 'https://fairassessmentcheck.com';
 const SINCE = '2025-01-01';          // sales counted: closed on or after this date
 const GAP = 10000;                   // "below" means at least this many dollars under the current value
@@ -32,7 +32,7 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 /* An address box right on the page: it opens the checker with the address already typed (?a=), so a visitor from
    search starts the check here instead of tapping through and typing again. */
 const checkForm = href => { const q = new URLSearchParams(href.split('?')[1] || ''); let hid = ''; q.forEach((v, k) => { hid += `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`; });
-  return `<form class="lc" action="/" method="get">${hid}<input name="a" type="text" autocomplete="street-address" enterkeyhint="search" autocapitalize="words" placeholder="e.g. 123 Main St" aria-label="Your street address" required><button type="submit">Check my home</button></form><p class="lcnote">Free · no sign-up · about 20 seconds</p>`; };
+  return `<form class="lc" action="/" method="get">${hid}<input name="a" type="text" autocomplete="street-address" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. 123 Main St" aria-label="Your street address" required><button type="submit">Check my home</button></form><p class="lcnote">Free · no sign-up · about 20 seconds</p>`; };
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 /* Middle of a place (average of its homes' map points), to list the places nearest to it. */
 const centre = homes => { let la = 0, lo = 0, k = 0; for (const h of homes) if (h.lat && h.lon) { la += h.lat; lo += h.lon; k++; } return k ? { lat: la / k, lon: lo / k } : null; };
@@ -81,25 +81,24 @@ function check(c, f, you) {
 
 const load = (c, file) => JSON.parse(fs.readFileSync(path.join(SITE, 'data', c.slug, file), 'utf8')).map(FAC.toHome);
 
+/* ---------- Saved county summaries. Reading every home and running the comparisons is what takes the time (about two
+   hours for every county), and a data run usually changes only a few counties. Each county's figures are saved in
+   local_pages_cache/<county>.json with a fingerprint of everything they come from: this file, site/compare.js, the
+   county's entry in index.json, its data files and its boxes file. A county whose fingerprint still matches is not
+   read again; change the generator or compare.js and every county is redone. Every page, hub and the sitemap is still
+   written fresh on each run, so links and counts always match. `node local_pages.js --full` ignores what is saved.
+   The folder sits outside site/, so it is not published. ---------- */
+const CACHE = path.join(ROOT, 'local_pages_cache'), FULL = process.argv.includes('--full');
+const CODE = crypto.createHash('sha1').update(fs.readFileSync(__filename)).update(fs.readFileSync(path.join(SITE, 'compare.js'))).digest('hex');
+function fingerprint(c) {
+  const h = crypto.createHash('sha1').update(CODE).update(JSON.stringify(c));
+  for (const t of c.cities) h.update('\n' + t.file + '\n').update(fs.readFileSync(path.join(SITE, 'data', c.slug, t.file)));
+  try { h.update(fs.readFileSync(path.join(SITE, 'data', 'boxes', c.slug + '.json'))); } catch { h.update('no boxes'); }
+  return h.digest('hex');
+}
+
 const places = [];
 (async () => {
-for (const c of index.counties) {
-  if (c.state === 'OH' && FAC.SELL_IN.includes(c.slug)) {
-    const files = c.cities.map(t => ({ name: t.name, file: t.file, homes: load(c, t.file) }));
-    const all = files.flatMap(f => f.homes), s = salesStats(all), a = await standsAbove(c, files, all.length);
-    const parts = files.map(f => ({ name: f.name, ...salesStats(f.homes) })).filter(p => p.n >= MIN_PLACE_SALES)
-      .sort((x, y) => y.below / y.n - x.below / x.n);
-    places.push({ kind: 'oh', name: `${c.name} County`, state: 'Ohio', slug: `${slug(c.name)}-county-oh`, county: c,
-      homes: all.length, ...s, ...a, parts, check: `/?c=${c.slug}`, filing: filing[c.slug] });
-  }
-  if (c.state === 'MA') for (const t of c.cities) {
-    if (!FAC.maOpen(`${c.slug}/${t.file}`)) continue;
-    const homes = load(c, t.file), s = salesStats(homes), a = await standsAbove(c, [{ file: t.file, homes }], homes.length);
-    places.push({ kind: 'ma', file: t.file, name: t.name, state: 'Massachusetts', slug: `${slug(t.name)}-ma`, county: c, at: centre(homes),
-      homes: homes.length, ...s, ...a, parts: [], check: '/?st=ma' });
-  }
-}
-places.sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
 
 const CSS = `:root{--ink:#1b1d21;--body:#3a3f47;--mute:#6b7280;--line:#e5e7eb;--char:#26282c;--teal:#0e7490;--teal-d:#0b5c72;--coral:#ef4b3f;--brick:#b91c1c;--tint:#f6f7f8}
 *{box-sizing:border-box}body{margin:0;color:var(--body);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -149,8 +148,9 @@ const head = (title, desc, url, crumbs) => `<!DOCTYPE html>
 ${crumbsLd(crumbs)}<style>${CSS}</style></head><body>
 <header><div class="wrap"><a href="/"><img src="/brand/icon.svg" alt="">Fair Assessment Check</a></div></header>`;
 
-const FOOT = `<footer><div class="wrap"><p>These figures are counts of public county and state records. This is not an appraisal or legal advice. Fair Assessment Check is independent and is not affiliated with any government office. We never file for anyone. Deadlines and rules can change; check with your county or town.</p>
-<p><a href="/local/">All places</a> · <a href="/">Check an address</a></p></div></footer><!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body></html>\n`;
+/* kind: sales, place or hub. Counts the visit (no address, no IP kept; see functions/api/step.js). */
+const FOOT_ = kind => `<footer><div class="wrap"><p>These figures are counts of public county and state records. This is not an appraisal or legal advice. Fair Assessment Check is independent and is not affiliated with any government office. We never file for anyone. Deadlines and rules can change; check with your county or town.</p>
+<p><a href="/local/">All places</a> · <a href="/">Check an address</a></p></div></footer><script>try{fetch('/api/step',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({s:'local',page:'${kind}',ref:(()=>{try{return new URL(document.referrer).hostname}catch{return ''}})()})}).catch(()=>{})}catch{}</script><!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6c8add5579834ba5ba5ab6adc33cbbbf"}'></script></body></html>\n`;
 
 function deadline(p) {
   if (p.kind === 'ma') return `<p class="due"><b>File by the due date on your first actual tax bill${FAC.maDue(`${p.county.slug}/${p.file}`) ? ': ' + esc(FAC.maDue(`${p.county.slug}/${p.file}`)) + ' in ' + esc(p.name) : ', usually February 1, 2027'}.</b> ${esc(p.name)} sends quarterly tax bills, so the application (State Tax Form 128) goes to the ${esc(p.name)} Board of Assessors by the due date of the first actual bill of fiscal 2027. If the actual bills were mailed after December 31, the due date is May 1 or 30 days after mailing, whichever is later. Check the date on your bill. It is free to apply, and a postmark counts. Keep paying your bill on time while you wait.</p>`;
@@ -187,7 +187,7 @@ ${rows ? `<section><h2>By area</h2><p>Areas with at least ${MIN_PLACE_SALES} cou
 <p><a href="${p.check}">Check your address</a>. The check is free with no sign-up. An optional $39 do-it-yourself packet is offered when the numbers support asking for a review.</p>
 </section>
 ${near ? `<section><h2>${p.kind === 'oh' ? `Cities in ${esc(p.name)}` : `Towns near ${esc(p.name)}`}</h2><div class="list">${near}</div><p><a href="/local/${slug(p.state)}/">All of ${esc(p.state)}</a></p></section>` : ''}
-</main>` + FOOT;
+</main>` + FOOT_('sales');
 }
 
 function hub() {
@@ -202,7 +202,7 @@ ${checkForm('/')}</div></div>
 <section><h2>Ohio counties</h2><p>Board of Revision complaints are due March 31, 2027.</p><div class="list">${by('Ohio')}</div></section>
 <section><h2>Massachusetts towns</h2><p>File by the due date on your first actual tax bill, usually February 1, 2027 in these towns. Check the date on your bill.</p><div class="list">${by('Massachusetts')}</div></section>
 <section><h2>Every place we cover</h2><p>Pick your state to find your county, city or town.</p><div class="list">${hubStates.map(st => `<a href="/local/${slug(STATE[st])}/">${esc(STATE[st])}</a>`).join('')}</div></section>
-</main>` + FOOT;
+</main>` + FOOT_('hub');
 }
 
 /* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
@@ -247,16 +247,14 @@ const RULES = {
 const baseName = n => String(n).replace(/\s*\([^)]*\)\s*$/, '').trim().replace(/\bMc([a-z])/g, (m, a) => 'Mc' + a.toUpperCase());
 /* What "flagged for a closer look" means, said once under the counts. */
 const FLAG = 'A home is flagged when its value per square foot is higher than at least three quarters of its 25 nearest similar homes, and its value is $10,000 or more above what the typical one\'s value per square foot would give it.';
-const sellingSlugs = new Set(places.map(p => p.slug));
 const general = [], cityRows = {};      // cityRows[countyPageSlug] = rows for that county's table
 
 /* Per state, for the home page's "what's at stake" card: the flagged homes' gaps and estimated yearly tax differences. */
 const stateAgg = {};
 /* Samples a few homes per file and runs the same comparison the checker shows; returns per-file results. */
-async function sampleFile(c, f) {
+async function sampleFile(c, f, agg) {
   const homes = f.homes, want = Math.min(100, Math.max(10, Math.ceil(homes.length / 200))), step = Math.max(1, Math.floor(homes.length / want));
   let tested = 0, over = 0;
-  const agg = stateAgg[c.state] || (stateAgg[c.state] = { tested: 0, gaps: [], yearly: [] });
   for (let i = 0; i < homes.length; i += step) { const r = await check(c, f, homes[i]); if (!r) continue; tested++; agg.tested++; if (r.verdict === 'over') { over++; agg.gaps.push(r.gap); agg.yearly.push(Math.max(r.gap, 0) * r.rate); } }
   return { tested, over };
 }
@@ -268,21 +266,35 @@ function summarize(files) {
   return { homes: homes.length, at: centre(homes), ...s, tested, over, midValue: FAC.median(vals), midPer: FAC.median(per), midTax: FAC.median(tax) };
 }
 
-for (const c of index.counties) {
+/* Everything the pages need to know about one county, as plain data (this is what gets saved): its sales pages
+   (places), its county, city and town pages (general), the rows of its county table, and its share of the state's
+   "what's at stake" numbers. */
+async function countyFacts(c) {
   const st = c.state, stName = STATE[st] || st, cslug = slug(c.name);
-  const files = [];
-  for (const t of c.cities) {
-    const f = { name: t.name, file: t.file, base: baseName(t.name), homes: fileCache[`${c.slug}/${t.file}`] || (fileCache[`${c.slug}/${t.file}`] = load(c, t.file)) };
-    f.t = await sampleFile(c, f); files.push(f);
+  const out = { files: c.cities.length, places: [], general: [], countyPage: '', rows: [], agg: null };
+  const files = c.cities.map(t => ({ name: t.name, file: t.file, base: baseName(t.name), homes: fileCache[`${c.slug}/${t.file}`] = load(c, t.file) }));
+  if (st === 'OH' && FAC.SELL_IN.includes(c.slug)) {
+    const all = files.flatMap(f => f.homes), s = salesStats(all), a = await standsAbove(c, files, all.length);
+    const parts = files.map(f => ({ name: f.name, ...salesStats(f.homes) })).filter(p => p.n >= MIN_PLACE_SALES)
+      .sort((x, y) => y.below / y.n - x.below / x.n);
+    out.places.push({ kind: 'oh', name: `${c.name} County`, state: 'Ohio', slug: `${cslug}-county-oh`,
+      homes: all.length, ...s, ...a, parts, check: `/?c=${c.slug}` });
   }
-  for (const k of Object.keys(fileCache)) if (!k.startsWith(c.slug + '/')) delete fileCache[k];
+  if (st === 'MA') for (const f of files) {
+    if (!FAC.maOpen(`${c.slug}/${f.file}`)) continue;
+    const homes = f.homes, s = salesStats(homes), a = await standsAbove(c, [f], homes.length);
+    out.places.push({ kind: 'ma', file: f.file, name: f.name, state: 'Massachusetts', slug: `${slug(f.name)}-ma`, at: centre(homes),
+      homes: homes.length, ...s, ...a, parts: [], check: `/?st=ma&near=${c.slug}~${slug(f.base)}` });
+  }
+  if (files.length) out.agg = { tested: 0, gaps: [], yearly: [] };
+  for (const f of files) f.t = await sampleFile(c, f, out.agg);
   const sells = st === 'OH' && FAC.SELL_IN.includes(c.slug);
   const check = sells ? `/?c=${c.slug}` : `/?st=${st.toLowerCase()}`;
   /* Virginia's independent cities ("Newport News City") are one city, not a county: no county page. */
   const town = st === 'MA' || st === 'CT' || ((st === 'VA' || st === 'MD' || st === 'MO' || st === 'DC') && / City$/.test(c.name) && !/^(James|Charles) City$/.test(c.name));
   const countyPage = town ? '' : `${cslug}-county-${st.toLowerCase()}`;
-  if (!town && !sellingSlugs.has(countyPage) && files.length) {
-    general.push({ kind: 'county', st, state: stName, name: `${c.name} County`, slug: countyPage, county: c, check, sells, ...summarize(files) });
+  if (!town && files.length) {
+    out.general.push({ kind: 'county', st, state: stName, name: `${c.name} County`, slug: countyPage, check: sells ? check : `${check}&near=${c.slug}`, sells, ...summarize(files) });
   }
   /* Cities: join a city's ZIP parts ("San Antonio (78245)") into one page. */
   const groups = new Map();
@@ -294,12 +306,45 @@ for (const c of index.counties) {
     let pslug = '';
     if (sum.homes >= (town ? TOWN_MIN : CITY_MIN)) {
       pslug = `${slug(name)}-${st.toLowerCase()}`;
-      general.push({ kind: town ? 'town' : 'city', st, state: stName, name, slug: pslug, county: c, countyPage, check, sells, ...sum });
+      out.general.push({ kind: town ? 'town' : 'city', st, state: stName, name, slug: pslug, countyPage, check: `${check}&near=${c.slug}~${slug(name)}`, sells, ...sum });
     }
     rows.push({ name, slug: pslug, ...sum });
   }
-  if (countyPage) cityRows[countyPage] = rows.sort((a, b) => b.homes - a.homes);
-  console.log(`${c.slug}: ${files.length} files`);
+  out.countyPage = countyPage; out.rows = rows.sort((a, b) => b.homes - a.homes);
+  for (const k of Object.keys(fileCache)) delete fileCache[k];
+  return out;
+}
+
+/* Read again only the counties whose fingerprint changed. When several need it (a first run, or after a change to
+   this file or compare.js), the work is shared between copies of this script, one per processor core (--only=<county>
+   reads one county and saves its figures); this run then reads what they saved. */
+const cacheFile = c => path.join(CACHE, c.slug + '.json');
+const saved = c => { try { const r = JSON.parse(fs.readFileSync(cacheFile(c), 'utf8')); return r.key === fingerprint(c) ? r : null; } catch { return null; } };
+const redo = async c => { fs.writeFileSync(cacheFile(c), JSON.stringify({ key: fingerprint(c), ...(await countyFacts(c)) })); console.log(`${c.slug}: ${c.cities.length} files read`); };
+fs.mkdirSync(CACHE, { recursive: true });
+const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
+if (ONLY) { for (const s of ONLY.split(',')) await redo(index.counties.find(c => c.slug === s)); return; }
+const recs = new Map(), miss = [];
+for (const c of index.counties) { const r = FULL ? null : saved(c); if (r) recs.set(c.slug, r); else miss.push(c); }
+const jobs = Math.min(os.availableParallelism(), 4, miss.length);
+if (jobs > 1) {
+  /* Largest first, each core taking the next county as it finishes one, so one slow county does not hold up a share of the rest. */
+  const size = c => c.cities.reduce((a, t) => a + (t.homes || 0), 0), queue = [...miss].sort((x, y) => size(y) - size(x));
+  const one = c => new Promise((ok, fail) => spawn(process.execPath, [__filename, ROOT, '--only=' + c.slug], { stdio: 'inherit' })
+    .on('error', fail).on('exit', code => code ? fail(new Error(c.slug + ': worker stopped with code ' + code)) : ok()));
+  await Promise.all(Array.from({ length: jobs }, async () => { for (let c; (c = queue.shift());) await one(c); }));
+} else for (const c of miss) await redo(c);
+const facts = index.counties.map(c => { const rec = recs.get(c.slug) || saved(c); if (!rec) throw new Error('no figures for ' + c.slug); return [c, rec]; });
+for (const f of fs.readdirSync(CACHE)) if (!index.counties.some(c => c.slug + '.json' === f)) fs.rmSync(path.join(CACHE, f));
+console.log(`${miss.length} of ${index.counties.length} counties read again, ${index.counties.length - miss.length} unchanged`);
+
+for (const [c, rec] of facts) for (const p of rec.places) places.push({ ...p, county: c, filing: filing[c.slug] });
+places.sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
+const sellingSlugs = new Set(places.map(p => p.slug));
+for (const [c, rec] of facts) {
+  for (const g of rec.general) if (!(g.kind === 'county' && sellingSlugs.has(g.slug))) general.push({ ...g, county: c });
+  if (rec.countyPage) cityRows[rec.countyPage] = rec.rows;
+  if (rec.agg) { const a = stateAgg[c.state] || (stateAgg[c.state] = { tested: 0, gaps: [], yearly: [] }); a.tested += rec.agg.tested; for (const x of rec.agg.gaps) a.gaps.push(x); for (const x of rec.agg.yearly) a.yearly.push(x); }
 }
 /* The same city name in two counties of one state: add the county to both slugs. */
 {
@@ -356,7 +401,7 @@ ${table}
 <section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.county && g.county.slug] || (g.st === 'NY' && g.county && !['bronx-ny', 'kings-ny', 'new-york-ny', 'queens-ny', 'richmond-ny'].includes(g.county.slug) ? RULES['oswego-ny'].replace(' The cities of Oswego and Fulton set their own dates.', ' Some cities and villages set their own dates.') : '') || RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
 <p><a href="${g.check}">Check your address</a>. The check is free with no sign-up.${sellLine}</p></section>
 ${near ? `<section><h2>Nearby</h2><div class="list">${near}</div><p><a href="/local/${slug(g.state)}/">All of ${esc(g.state)}</a></p></section>` : ''}
-</main>` + FOOT;
+</main>` + FOOT_('place');
 }
 function stateHub(st) {
   const list = general.filter(g => g.st === st), name = STATE[st];
@@ -377,7 +422,7 @@ ${checkForm('/?st=' + st.toLowerCase())}</div></div>
 ${sell.length ? `<section><h2>Recent sales below the value</h2><div class="list">${sell.map(link).join('')}</div></section>` : ''}
 ${counties.length ? `<section><h2>Counties</h2><div class="list">${counties.map(link).join('')}</div></section>` : ''}
 ${towns.length ? `<section><h2>${st === 'MA' || st === 'CT' ? 'Towns' : 'Cities and communities'}</h2><div class="list">${towns.map(tlink).join('')}</div></section>` : ''}
-</main>` + FOOT;
+</main>` + FOOT_('hub');
 }
 const hubStates = Object.keys(STATE).filter(st => general.some(g => g.st === st) || places.some(p => p.state === STATE[st]));
 

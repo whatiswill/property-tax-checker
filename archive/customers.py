@@ -345,6 +345,17 @@ def steps_summary(steps) -> None:
                                                         f"{(r.get('utm') or {}).get('utm_source') or r.get('ref') or 'direct'}")):
         c = Counter(key(r) for r in steps)
         print(f"  {name}: " + ", ".join(f"{k}={v}" for k, v in sorted(c.items())))
+    # Who the visitors are, last 14 days (counts only): phone or desktop, United States or elsewhere.
+    days = sorted({day(r.get("t")) for r in steps})[-14:]
+    recent = [r for r in steps if day(r.get("t")) in days]
+    for name, key in (("last 14 days, by device", lambda r: f"{r.get('s')} {'phone' if r.get('mobile') else 'desktop'}"),
+                      ("last 14 days, by device and source", lambda r: f"{r.get('s')} {'phone' if r.get('mobile') else 'desktop'} "
+                                                                    f"{(r.get('utm') or {}).get('utm_source') or r.get('ref') or 'direct'}"),
+                      ("last 14 days, by country", lambda r: f"{r.get('s')} {r.get('country') or '-'}"),
+                      ("last 14 days, robots (by browser name; counted since Dec 24)", lambda r: f"{r.get('s')} {'robot' if r.get('bot') else 'person'}"),
+                      ("last 14 days, by page", lambda r: f"{r.get('s')} {r.get('page') or 'home'}")):
+        c = Counter(key(r) for r in recent)
+        print(f"  {name}: " + ", ".join(f"{k}={v}" for k, v in sorted(c.items())))
 
 
 def main() -> None:
