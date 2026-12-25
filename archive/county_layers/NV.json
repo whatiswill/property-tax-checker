@@ -145,5 +145,15 @@
    "GROSSTAX",
    "TAXVALUE"
   ]
+ },
+ "Washoe County (Assessor GSA CAMA)": {
+  "count": 200000,
+  "fields": null,
+  "in_state": true,
+  "url": "https://gisweb.washoecounty.gov/arcgis/rest/services/Assessor/Assessor_GSACAMA/MapServer/0",
+  "value_fields": [
+   "TOTALTXBLE_CURRENT",
+   "SALEPRICE"
+  ]
  }
 }
