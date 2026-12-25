@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: g
-        run: echo "groups=$(python3 -c 'import json;print(json.dumps([l.strip() for l in open("probe/new-states.txt") if l.strip()]))')" >> "$GITHUB_OUTPUT"
+        run: echo "groups=$(python3 -c 'import json;print(json.dumps([l.strip() for l in open("probe/new-states.txt") if l.strip() and not l.startswith("#")]))')" >> "$GITHUB_OUTPUT"
   fetch:
     needs: plan
     runs-on: ubuntu-latest
@@ -59,7 +59,8 @@ jobs:
       - name: Build site data
         run: python build_data.py --raw raw --out site/data
       - name: Rebuild local sold-below-value pages
-        run: node local_pages.js
+        # A line "#skip-pages" in probe/new-states.txt skips this long step (pages then refresh on the next full run).
+        run: grep -qx '#skip-pages' probe/new-states.txt && echo "Skipped" || node local_pages.js
       - name: Save if changed
         run: |
           git config user.name "county-data robot"

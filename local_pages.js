@@ -208,7 +208,7 @@ ${checkForm('/')}</div></div>
 /* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
    town with enough homes, so people searching for their own place find the free check. These pages never mention the
    packet outside the places where it is on sale, and state each state's appeal window only in general terms. ---------- */
-const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado', PA: 'Pennsylvania', AZ: 'Arizona', UT: 'Utah', OR: 'Oregon', NV: 'Nevada', WI: 'Wisconsin', MI: 'Michigan', MD: 'Maryland', NE: 'Nebraska', NY: 'New York', DC: 'Washington, DC', TN: 'Tennessee', MO: 'Missouri', OK: 'Oklahoma', SC: 'South Carolina', GA: 'Georgia', IA: 'Iowa' };
+const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado', PA: 'Pennsylvania', AZ: 'Arizona', UT: 'Utah', OR: 'Oregon', NV: 'Nevada', WI: 'Wisconsin', MI: 'Michigan', MD: 'Maryland', NE: 'Nebraska', NY: 'New York', DC: 'Washington, DC', TN: 'Tennessee', MO: 'Missouri', OK: 'Oklahoma', SC: 'South Carolina', GA: 'Georgia', IA: 'Iowa', MT: 'Montana' };
 const CITY_MIN = 1500;               // a city (all its ZIP parts together) needs this many homes for its own page
 const TOWN_MIN = 300;                // Massachusetts and Connecticut towns: each town is its own assessor
 const RULES = {
@@ -238,6 +238,7 @@ const RULES = {
   MO: "In Missouri, counties set new values in odd years, with notices around June. Appeals go to the County Board of Equalization, usually by mid-July.",
   SC: "In South Carolina, counties reassess every five years. In other years you can send the County Assessor a written objection at any time; filed before January 16 it counts for that tax year.",
   IA: "In Iowa, values are set as of January 1. Protests go to the county Board of Review from April 2 to April 30.",
+  MT: "In Montana, the Department of Revenue reappraises every two years. Ask for an informal review (Form AB-26) within 30 days of your notice; new notices come in 2027.",
   GA: "In Georgia, counties mail assessment notices each spring. Appeals go to the county Board of Assessors within 45 days of the notice.",
   OK: "In Oklahoma, values are set as of January 1. A written informal protest to the County Assessor is due 30 days after a notice of increase, or by the first Monday in April if the value did not change; then the County Board of Equalization.",
   AZ: "In Arizona, the county Assessor mails notices of value in February, and you have 60 days from the notice to appeal to the Assessor; after that, the State Board of Equalization.",
