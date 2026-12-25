@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24",
+ "built": "2026-12-25",
  "fields": [
   "pin",
   "addr",
@@ -3313,63 +3313,67 @@
    "state": "MT",
    "cities": [
     {
+     "name": "Beaverhead County",
+     "file": "beaverhead-county.json",
+     "homes": 1
+    },
+    {
      "name": "Dell",
      "file": "dell.json",
-     "homes": 11
+     "homes": 35
     },
     {
      "name": "Dillon",
      "file": "dillon.json",
-     "homes": 1566
+     "homes": 2361
     },
     {
      "name": "Divide",
      "file": "divide.json",
-     "homes": 5
+     "homes": 13
     },
     {
      "name": "Glen",
      "file": "glen.json",
-     "homes": 9
+     "homes": 28
     },
     {
      "name": "Jackson",
      "file": "jackson.json",
-     "homes": 13
+     "homes": 35
     },
     {
      "name": "Lima",
      "file": "lima.json",
-     "homes": 76
+     "homes": 161
     },
     {
      "name": "Melrose",
      "file": "melrose.json",
-     "homes": 10
+     "homes": 17
     },
     {
      "name": "Polaris",
      "file": "polaris.json",
-     "homes": 92
+     "homes": 159
     },
     {
      "name": "Wisdom",
      "file": "wisdom.json",
-     "homes": 36
+     "homes": 75
     },
     {
      "name": "Wise River",
      "file": "wise-river.json",
-     "homes": 51
+     "homes": 82
     }
    ],
-   "homes": 1869,
+   "homes": 2967,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 2975,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -4886,17 +4890,17 @@
     {
      "name": "Big Horn County",
      "file": "big-horn-county.json",
-     "homes": 2
+     "homes": 11
     },
     {
      "name": "Busby",
      "file": "busby.json",
-     "homes": 9
+     "homes": 11
     },
     {
      "name": "Crow Agency",
      "file": "crow-agency.json",
-     "homes": 19
+     "homes": 34
     },
     {
      "name": "Custer",
@@ -4906,68 +4910,57 @@
     {
      "name": "Decker",
      "file": "decker.json",
-     "homes": 9
+     "homes": 18
     },
     {
      "name": "Fort Smith",
      "file": "fort-smith.json",
-     "homes": 7
+     "homes": 9
     },
     {
      "name": "Ft Smith",
      "file": "ft-smith.json",
-     "homes": 35
+     "homes": 46
     },
     {
      "name": "Garryowen",
      "file": "garryowen.json",
-     "homes": 7
+     "homes": 10
     },
     {
      "name": "Hardin",
      "file": "hardin.json",
-     "homes": 760
-    },
-    {
-     "name": "Hysham",
-     "file": "hysham.json",
-     "homes": 2
-    },
-    {
-     "name": "Lame Deer",
-     "file": "lame-deer.json",
-     "homes": 2
+     "homes": 1132
     },
     {
      "name": "Lodge Grass",
      "file": "lodge-grass.json",
-     "homes": 47
+     "homes": 82
     },
     {
      "name": "Pryor",
      "file": "pryor.json",
-     "homes": 16
+     "homes": 18
     },
     {
      "name": "Saint Xavier",
      "file": "saint-xavier.json",
-     "homes": 17
+     "homes": 23
     },
     {
      "name": "St Xavier",
      "file": "st-xavier.json",
-     "homes": 4
+     "homes": 8
     },
     {
      "name": "Wyola",
      "file": "wyola.json",
-     "homes": 12
+     "homes": 16
     }
    ],
-   "homes": 953,
+   "homes": 1423,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1231,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -4981,43 +4974,42 @@
     {
      "name": "Chinook",
      "file": "chinook.json",
-     "homes": 446
+     "homes": 680
     },
     {
      "name": "Harlem",
      "file": "harlem.json",
-     "homes": 177
+     "homes": 247
     },
     {
      "name": "Hays",
      "file": "hays.json",
-     "homes": 5
+     "homes": 6
     },
     {
      "name": "Hogeland",
      "file": "hogeland.json",
-     "homes": 5
+     "homes": 7
     },
     {
      "name": "Lloyd",
      "file": "lloyd.json",
-     "homes": 10
+     "homes": 15
     },
     {
      "name": "Turner",
      "file": "turner.json",
-     "homes": 27
+     "homes": 41
     },
     {
      "name": "Zurich",
      "file": "zurich.json",
-     "homes": 13
+     "homes": 15
     }
    ],
-   "homes": 683,
+   "homes": 1011,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 664,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -5724,43 +5716,42 @@
     {
      "name": "East Helena",
      "file": "east-helena.json",
-     "homes": 72
+     "homes": 112
     },
     {
      "name": "Radersburg",
      "file": "radersburg.json",
-     "homes": 25
+     "homes": 38
     },
     {
      "name": "Three Forks",
      "file": "three-forks.json",
-     "homes": 356
+     "homes": 604
     },
     {
      "name": "Toston",
      "file": "toston.json",
-     "homes": 89
+     "homes": 139
     },
     {
      "name": "Townsend",
      "file": "townsend.json",
-     "homes": 874
+     "homes": 1472
     },
     {
      "name": "Wheatland",
      "file": "wheatland.json",
-     "homes": 3
+     "homes": 5
     },
     {
      "name": "Winston",
      "file": "winston.json",
-     "homes": 45
+     "homes": 72
     }
    ],
-   "homes": 1464,
+   "homes": 2442,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 2218,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -7139,78 +7130,77 @@
     {
      "name": "Absarokee",
      "file": "absarokee.json",
-     "homes": 11
+     "homes": 20
     },
     {
      "name": "Bearcreek",
      "file": "bearcreek.json",
-     "homes": 34
+     "homes": 53
     },
     {
      "name": "Belfry",
      "file": "belfry.json",
-     "homes": 100
+     "homes": 176
     },
     {
      "name": "Boyd",
      "file": "boyd.json",
-     "homes": 26
+     "homes": 38
     },
     {
      "name": "Bridger",
      "file": "bridger.json",
-     "homes": 303
+     "homes": 500
     },
     {
      "name": "Columbus",
      "file": "columbus.json",
-     "homes": 3
+     "homes": 5
     },
     {
      "name": "Edgar",
      "file": "edgar.json",
-     "homes": 35
+     "homes": 60
     },
     {
      "name": "Fromberg",
      "file": "fromberg.json",
-     "homes": 105
+     "homes": 186
     },
     {
      "name": "Joliet",
      "file": "joliet.json",
-     "homes": 359
+     "homes": 616
     },
     {
      "name": "Laurel",
      "file": "laurel.json",
-     "homes": 76
+     "homes": 132
     },
     {
      "name": "Red Lodge",
      "file": "red-lodge.json",
-     "homes": 1328
+     "homes": 2265
     },
     {
      "name": "Roberts",
      "file": "roberts.json",
-     "homes": 401
+     "homes": 618
     },
     {
      "name": "Roscoe",
      "file": "roscoe.json",
-     "homes": 82
+     "homes": 142
     },
     {
      "name": "Silesia",
      "file": "silesia.json",
-     "homes": 28
+     "homes": 40
     }
    ],
-   "homes": 2891,
+   "homes": 4851,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 4617,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -7932,101 +7922,85 @@
     {
      "name": "Belt",
      "file": "belt.json",
-     "homes": 349
+     "homes": 565
     },
     {
      "name": "Black Eagle",
      "file": "black-eagle.json",
-     "homes": 192
+     "homes": 283
     },
     {
      "name": "Cascade",
      "file": "cascade.json",
-     "homes": 567
+     "homes": 1013
     },
     {
      "name": "Floweree",
      "file": "floweree.json",
-     "homes": 8
+     "homes": 16
     },
     {
      "name": "Fort Shaw",
      "file": "fort-shaw.json",
-     "homes": 113
+     "homes": 252
     },
     {
-     "name": "Great Falls (50404)",
-     "file": "great-falls-50404.json",
-     "homes": 5
-    },
-    {
-     "name": "Great Falls (59401)",
-     "file": "great-falls-59401.json",
-     "homes": 2628
-    },
-    {
-     "name": "Great Falls (59404)",
-     "file": "great-falls-59404.json",
-     "homes": 6116
-    },
-    {
-     "name": "Great Falls (59405)",
-     "file": "great-falls-59405.json",
-     "homes": 4914
+     "name": "Great Falls",
+     "file": "great-falls.json",
+     "homes": 21245
     },
     {
      "name": "Monarch",
      "file": "monarch.json",
-     "homes": 167
+     "homes": 235
     },
     {
      "name": "Neihart",
      "file": "neihart.json",
-     "homes": 119
+     "homes": 149
     },
     {
      "name": "Power",
      "file": "power.json",
-     "homes": 7
+     "homes": 16
     },
     {
      "name": "Sand Coulee",
      "file": "sand-coulee.json",
-     "homes": 104
+     "homes": 141
     },
     {
      "name": "Simms",
      "file": "simms.json",
-     "homes": 57
+     "homes": 121
     },
     {
      "name": "Stockett",
      "file": "stockett.json",
-     "homes": 61
+     "homes": 126
     },
     {
      "name": "Sun River",
      "file": "sun-river.json",
-     "homes": 51
+     "homes": 108
     },
     {
      "name": "Ulm",
      "file": "ulm.json",
-     "homes": 170
+     "homes": 248
     },
     {
      "name": "Vaughn",
      "file": "vaughn.json",
-     "homes": 162
+     "homes": 303
     }
    ],
-   "homes": 15790,
+   "homes": 24821,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 24933,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -9087,68 +9061,67 @@
     {
      "name": "Big Sandy",
      "file": "big-sandy.json",
-     "homes": 236
+     "homes": 374
     },
     {
      "name": "Brady",
      "file": "brady.json",
-     "homes": 13
+     "homes": 20
     },
     {
      "name": "Carter",
      "file": "carter.json",
-     "homes": 42
+     "homes": 64
+    },
+    {
+     "name": "Chouteau County",
+     "file": "chouteau-county.json",
+     "homes": 8
     },
     {
      "name": "Floweree",
      "file": "floweree.json",
-     "homes": 25
+     "homes": 36
     },
     {
      "name": "Fort Benton",
      "file": "fort-benton.json",
-     "homes": 403
+     "homes": 625
     },
     {
      "name": "Geraldine",
      "file": "geraldine.json",
-     "homes": 108
+     "homes": 165
     },
     {
      "name": "Great Falls",
      "file": "great-falls.json",
-     "homes": 9
+     "homes": 14
     },
     {
      "name": "Highwood",
      "file": "highwood.json",
-     "homes": 77
+     "homes": 110
     },
     {
      "name": "Loma",
      "file": "loma.json",
-     "homes": 52
-    },
-    {
-     "name": "Rudyard",
-     "file": "rudyard.json",
-     "homes": 2
+     "homes": 77
     },
     {
      "name": "Shonkin",
      "file": "shonkin.json",
-     "homes": 7
+     "homes": 11
     },
     {
      "name": "Square Butte",
      "file": "square-butte.json",
-     "homes": 10
+     "homes": 12
     }
    ],
-   "homes": 984,
+   "homes": 1516,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1301,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -13064,38 +13037,52 @@
    "state": "MT",
    "cities": [
     {
+     "name": "Custer County",
+     "file": "custer-county.json",
+     "homes": 2
+    },
+    {
      "name": "Ismay",
      "file": "ismay.json",
-     "homes": 2
+     "homes": 46
     },
     {
      "name": "Kinsey",
      "file": "kinsey.json",
-     "homes": 27
+     "homes": 56
     },
     {
      "name": "Miles City",
      "file": "miles-city.json",
-     "homes": 2500
+     "homes": 3504
+    },
+    {
+     "name": "Powderville",
+     "file": "powderville.json",
+     "homes": 12
     },
     {
      "name": "Rosebud",
      "file": "rosebud.json",
-     "homes": 1
+     "homes": 5
     },
     {
      "name": "Terry",
      "file": "terry.json",
-     "homes": 3
+     "homes": 17
+    },
+    {
+     "name": "Volborg",
+     "file": "volborg.json",
+     "homes": 10
     }
    ],
-   "homes": 2533,
+   "homes": 3652,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 3682,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -14151,6 +14138,40 @@
    "source": "City of Madison Assessor's Office"
   },
   {
+   "name": "Daniels",
+   "slug": "daniels-mt",
+   "state": "MT",
+   "cities": [
+    {
+     "name": "Daniels County",
+     "file": "daniels-county.json",
+     "homes": 3
+    },
+    {
+     "name": "Flaxville",
+     "file": "flaxville.json",
+     "homes": 38
+    },
+    {
+     "name": "Peerless",
+     "file": "peerless.json",
+     "homes": 6
+    },
+    {
+     "name": "Scobey",
+     "file": "scobey.json",
+     "homes": 464
+    }
+   ],
+   "homes": 511,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Montana Department of Revenue, via the Montana State Library"
+  },
+  {
    "name": "Darke",
    "slug": "darke-oh",
    "state": "OH",
@@ -14655,31 +14676,35 @@
     {
      "name": "Bloomfield",
      "file": "bloomfield.json",
-     "homes": 2
+     "homes": 46
+    },
+    {
+     "name": "Dawson County",
+     "file": "dawson-county.json",
+     "homes": 4
     },
     {
      "name": "Glendive",
      "file": "glendive.json",
-     "homes": 1831
+     "homes": 2483
     },
     {
      "name": "Lindsay",
      "file": "lindsay.json",
-     "homes": 2
+     "homes": 22
     },
     {
      "name": "Richey",
      "file": "richey.json",
-     "homes": 26
+     "homes": 79
     }
    ],
-   "homes": 1861,
+   "homes": 2634,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 2635,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -14714,28 +14739,27 @@
     {
      "name": "Anaconda",
      "file": "anaconda.json",
-     "homes": 2435
+     "homes": 3666
     },
     {
      "name": "Deer Lodge",
      "file": "deer-lodge.json",
-     "homes": 28
+     "homes": 53
     },
     {
      "name": "Deerlodge",
      "file": "deerlodge.json",
-     "homes": 4
+     "homes": 5
     },
     {
      "name": "Wise River",
      "file": "wise-river.json",
-     "homes": 41
+     "homes": 55
     }
    ],
-   "homes": 2508,
+   "homes": 3779,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 3562,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -17441,33 +17465,27 @@
     {
      "name": "Baker",
      "file": "baker.json",
-     "homes": 478
+     "homes": 754
     },
     {
      "name": "Fallon County",
      "file": "fallon-county.json",
-     "homes": 1
+     "homes": 4
     },
     {
      "name": "Ismay",
      "file": "ismay.json",
-     "homes": 8
-    },
-    {
-     "name": "Ollie",
-     "file": "ollie.json",
-     "homes": 2
+     "homes": 11
     },
     {
      "name": "Plevna",
      "file": "plevna.json",
-     "homes": 55
+     "homes": 92
     }
    ],
-   "homes": 544,
+   "homes": 861,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 857,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -17715,78 +17733,77 @@
     {
      "name": "Buffalo",
      "file": "buffalo.json",
-     "homes": 5
+     "homes": 7
     },
     {
      "name": "Coffee Creek",
      "file": "coffee-creek.json",
-     "homes": 20
+     "homes": 41
     },
     {
      "name": "Denton",
      "file": "denton.json",
-     "homes": 114
+     "homes": 192
+    },
+    {
+     "name": "Fergus County",
+     "file": "fergus-county.json",
+     "homes": 3
     },
     {
      "name": "Forest Grove",
      "file": "forest-grove.json",
-     "homes": 29
+     "homes": 54
     },
     {
      "name": "Garneill",
      "file": "garneill.json",
-     "homes": 7
+     "homes": 17
     },
     {
      "name": "Grass Range",
      "file": "grass-range.json",
-     "homes": 80
+     "homes": 122
     },
     {
      "name": "Hilger",
      "file": "hilger.json",
-     "homes": 55
+     "homes": 76
     },
     {
      "name": "Judith Gap",
      "file": "judith-gap.json",
-     "homes": 6
+     "homes": 7
     },
     {
      "name": "Lewistown",
      "file": "lewistown.json",
-     "homes": 1920
+     "homes": 3173
     },
     {
      "name": "Moccasin",
      "file": "moccasin.json",
-     "homes": 4
+     "homes": 5
     },
     {
      "name": "Moore",
      "file": "moore.json",
-     "homes": 89
-    },
-    {
-     "name": "Roundup",
-     "file": "roundup.json",
-     "homes": 2
+     "homes": 161
     },
     {
      "name": "Roy",
      "file": "roy.json",
-     "homes": 55
+     "homes": 94
     },
     {
      "name": "Winifred",
      "file": "winifred.json",
-     "homes": 94
+     "homes": 132
     }
    ],
-   "homes": 2480,
+   "homes": 4084,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 3652,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -17849,96 +17866,95 @@
     {
      "name": "Bigfork",
      "file": "bigfork.json",
-     "homes": 1791
+     "homes": 3119
     },
     {
      "name": "Columbia Falls",
      "file": "columbia-falls.json",
-     "homes": 3275
+     "homes": 4884
     },
     {
      "name": "Coram",
      "file": "coram.json",
-     "homes": 126
+     "homes": 226
     },
     {
      "name": "Essex",
      "file": "essex.json",
-     "homes": 131
+     "homes": 248
     },
     {
      "name": "Flathead County",
      "file": "flathead-county.json",
-     "homes": 5
+     "homes": 7
     },
     {
      "name": "Hungry Horse",
      "file": "hungry-horse.json",
-     "homes": 174
+     "homes": 282
     },
     {
-     "name": "Kalispell (59901)",
-     "file": "kalispell-59901.json",
-     "homes": 12433
+     "name": "Kalispell",
+     "file": "kalispell.json",
+     "homes": 18365
     },
     {
      "name": "Kila",
      "file": "kila.json",
-     "homes": 341
+     "homes": 693
     },
     {
      "name": "Lakeside",
      "file": "lakeside.json",
-     "homes": 855
+     "homes": 1371
     },
     {
      "name": "Marion",
      "file": "marion.json",
-     "homes": 436
+     "homes": 767
     },
     {
      "name": "Martin City",
      "file": "martin-city.json",
-     "homes": 94
+     "homes": 154
     },
     {
      "name": "Niarada",
      "file": "niarada.json",
-     "homes": 2
+     "homes": 7
     },
     {
      "name": "Olney",
      "file": "olney.json",
-     "homes": 68
+     "homes": 120
     },
     {
      "name": "Polebridge",
      "file": "polebridge.json",
-     "homes": 108
+     "homes": 258
     },
     {
      "name": "Somers",
      "file": "somers.json",
-     "homes": 479
+     "homes": 744
     },
     {
      "name": "West Glacier",
      "file": "west-glacier.json",
-     "homes": 196
+     "homes": 280
     },
     {
      "name": "Whitefish",
      "file": "whitefish.json",
-     "homes": 4023
+     "homes": 8038
     }
    ],
-   "homes": 24537,
+   "homes": 39563,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 39749,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -20696,101 +20712,85 @@
     {
      "name": "Belgrade",
      "file": "belgrade.json",
-     "homes": 4116
+     "homes": 5937
     },
     {
      "name": "Big Sky",
      "file": "big-sky.json",
-     "homes": 491
+     "homes": 888
     },
     {
-     "name": "Bozeman (59715)",
-     "file": "bozeman-59715.json",
-     "homes": 11143
-    },
-    {
-     "name": "Bozeman (59718)",
-     "file": "bozeman-59718.json",
-     "homes": 1090
-    },
-    {
-     "name": "Bridger",
-     "file": "bridger.json",
-     "homes": 2
+     "name": "Bozeman",
+     "file": "bozeman.json",
+     "homes": 17904
     },
     {
      "name": "Churchill",
      "file": "churchill.json",
-     "homes": 1
+     "homes": 7
     },
     {
      "name": "Four Corners",
      "file": "four-corners.json",
-     "homes": 287
+     "homes": 427
     },
     {
      "name": "Gallatin County",
      "file": "gallatin-county.json",
-     "homes": 723
+     "homes": 1147
     },
     {
      "name": "Gallatin Gateway",
      "file": "gallatin-gateway.json",
-     "homes": 394
-    },
-    {
-     "name": "Gateway",
-     "file": "gateway.json",
-     "homes": 2
+     "homes": 660
     },
     {
      "name": "King Arthur Park",
      "file": "king-arthur-park.json",
-     "homes": 68
+     "homes": 84
     },
     {
      "name": "Manhattan",
      "file": "manhattan.json",
-     "homes": 953
+     "homes": 1498
     },
     {
      "name": "Ponderosa Pines",
      "file": "ponderosa-pines.json",
-     "homes": 5
+     "homes": 6
     },
     {
      "name": "Springhill",
      "file": "springhill.json",
-     "homes": 3
+     "homes": 6
     },
     {
      "name": "Three Forks",
      "file": "three-forks.json",
-     "homes": 535
+     "homes": 863
     },
     {
      "name": "West Yellowstone",
      "file": "west-yellowstone.json",
-     "homes": 552
+     "homes": 769
     },
     {
      "name": "Willow Creek",
      "file": "willow-creek.json",
-     "homes": 47
+     "homes": 74
     },
     {
      "name": "Wilsall",
      "file": "wilsall.json",
-     "homes": 7
+     "homes": 23
     }
    ],
-   "homes": 20419,
+   "homes": 30293,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 30352,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -21555,33 +21555,32 @@
     {
      "name": "Babb",
      "file": "babb.json",
-     "homes": 8
+     "homes": 18
     },
     {
      "name": "Browning",
      "file": "browning.json",
-     "homes": 104
+     "homes": 180
     },
     {
      "name": "Cut Bank",
      "file": "cut-bank.json",
-     "homes": 784
+     "homes": 1251
     },
     {
      "name": "East Glacier Park",
      "file": "east-glacier-park.json",
-     "homes": 49
+     "homes": 79
     },
     {
      "name": "Glacier County",
      "file": "glacier-county.json",
-     "homes": 1
+     "homes": 2
     }
    ],
-   "homes": 946,
+   "homes": 1530,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1294,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -21740,33 +21739,32 @@
     {
      "name": "Anaconda",
      "file": "anaconda.json",
-     "homes": 242
+     "homes": 363
     },
     {
      "name": "Clinton",
      "file": "clinton.json",
-     "homes": 126
+     "homes": 189
     },
     {
      "name": "Drummond",
      "file": "drummond.json",
-     "homes": 155
+     "homes": 246
     },
     {
      "name": "Hall",
      "file": "hall.json",
-     "homes": 119
+     "homes": 162
     },
     {
      "name": "Philipsburg",
      "file": "philipsburg.json",
-     "homes": 584
+     "homes": 856
     }
    ],
-   "homes": 1226,
+   "homes": 1816,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1612,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -25662,17 +25660,17 @@
     {
      "name": "Box Elder",
      "file": "box-elder.json",
-     "homes": 22
+     "homes": 41
     },
     {
      "name": "Gildford",
      "file": "gildford.json",
-     "homes": 84
+     "homes": 99
     },
     {
      "name": "Havre",
      "file": "havre.json",
-     "homes": 2382
+     "homes": 3413
     },
     {
      "name": "Hill County",
@@ -25682,28 +25680,27 @@
     {
      "name": "Hingham",
      "file": "hingham.json",
-     "homes": 52
+     "homes": 67
     },
     {
      "name": "Inverness",
      "file": "inverness.json",
-     "homes": 18
+     "homes": 23
     },
     {
      "name": "Kremlin",
      "file": "kremlin.json",
-     "homes": 43
+     "homes": 70
     },
     {
      "name": "Rudyard",
      "file": "rudyard.json",
-     "homes": 74
+     "homes": 116
     }
    ],
-   "homes": 2676,
+   "homes": 3830,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 3444,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -27565,73 +27562,67 @@
     {
      "name": "Basin",
      "file": "basin.json",
-     "homes": 48
+     "homes": 73
     },
     {
      "name": "Boulder",
      "file": "boulder.json",
-     "homes": 282
+     "homes": 464
     },
     {
      "name": "Butte",
      "file": "butte.json",
-     "homes": 12
-    },
-    {
-     "name": "Butte/Elk Park",
-     "file": "butte-elk-park.json",
-     "homes": 3
+     "homes": 23
     },
     {
      "name": "Cardwell",
      "file": "cardwell.json",
-     "homes": 45
+     "homes": 55
     },
     {
      "name": "Clancy",
      "file": "clancy.json",
-     "homes": 1079
+     "homes": 1874
     },
     {
      "name": "East Helena",
      "file": "east-helena.json",
-     "homes": 25
+     "homes": 36
     },
     {
      "name": "Elk Park",
      "file": "elk-park.json",
-     "homes": 11
+     "homes": 24
     },
     {
      "name": "Elkhorn",
      "file": "elkhorn.json",
-     "homes": 7
+     "homes": 9
     },
     {
      "name": "Jefferson City",
      "file": "jefferson-city.json",
-     "homes": 149
+     "homes": 260
     },
     {
      "name": "Montana City",
      "file": "montana-city.json",
-     "homes": 16
+     "homes": 32
     },
     {
      "name": "Three Forks",
      "file": "three-forks.json",
-     "homes": 30
+     "homes": 38
     },
     {
      "name": "Whitehall",
      "file": "whitehall.json",
-     "homes": 585
+     "homes": 881
     }
    ],
-   "homes": 2292,
+   "homes": 3769,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 3688,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -28105,6 +28096,60 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Johnson County appraisal district"
+  },
+  {
+   "name": "Judith Basin",
+   "slug": "judith-basin-mt",
+   "state": "MT",
+   "cities": [
+    {
+     "name": "Buffalo",
+     "file": "buffalo.json",
+     "homes": 11
+    },
+    {
+     "name": "Geyser",
+     "file": "geyser.json",
+     "homes": 61
+    },
+    {
+     "name": "Hobson",
+     "file": "hobson.json",
+     "homes": 193
+    },
+    {
+     "name": "Judith Basin County",
+     "file": "judith-basin-county.json",
+     "homes": 7
+    },
+    {
+     "name": "Moccasin",
+     "file": "moccasin.json",
+     "homes": 55
+    },
+    {
+     "name": "Raynesford",
+     "file": "raynesford.json",
+     "homes": 47
+    },
+    {
+     "name": "Stanford",
+     "file": "stanford.json",
+     "homes": 246
+    },
+    {
+     "name": "Windham",
+     "file": "windham.json",
+     "homes": 5
+    }
+   ],
+   "homes": 625,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
    "name": "Kaufman",
@@ -29143,88 +29188,82 @@
     {
      "name": "Arlee",
      "file": "arlee.json",
-     "homes": 195
+     "homes": 336
     },
     {
      "name": "Big Arm",
      "file": "big-arm.json",
-     "homes": 163
+     "homes": 252
     },
     {
      "name": "Bigfork",
      "file": "bigfork.json",
-     "homes": 949
+     "homes": 1553
     },
     {
      "name": "Charlo",
      "file": "charlo.json",
-     "homes": 217
+     "homes": 385
     },
     {
      "name": "Dayton",
      "file": "dayton.json",
-     "homes": 143
+     "homes": 234
     },
     {
      "name": "Elmo",
      "file": "elmo.json",
-     "homes": 75
+     "homes": 128
     },
     {
      "name": "Hot Springs",
      "file": "hot-springs.json",
-     "homes": 7
+     "homes": 19
     },
     {
      "name": "Lakeside",
      "file": "lakeside.json",
-     "homes": 44
+     "homes": 55
     },
     {
      "name": "Pablo",
      "file": "pablo.json",
-     "homes": 43
+     "homes": 92
     },
     {
      "name": "Polson",
      "file": "polson.json",
-     "homes": 2514
+     "homes": 4332
     },
     {
      "name": "Proctor",
      "file": "proctor.json",
-     "homes": 80
+     "homes": 132
     },
     {
      "name": "Ravalli",
      "file": "ravalli.json",
-     "homes": 7
+     "homes": 16
     },
     {
      "name": "Rollins",
      "file": "rollins.json",
-     "homes": 166
+     "homes": 274
     },
     {
      "name": "Ronan",
      "file": "ronan.json",
-     "homes": 830
+     "homes": 1424
     },
     {
      "name": "St Ignatius",
      "file": "st-ignatius.json",
-     "homes": 389
-    },
-    {
-     "name": "Swan Lake",
-     "file": "swan-lake.json",
-     "homes": 2
+     "homes": 708
     }
    ],
-   "homes": 5824,
+   "homes": 9940,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 8766,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -30865,61 +30904,50 @@
     {
      "name": "Augusta",
      "file": "augusta.json",
-     "homes": 174
+     "homes": 318
     },
     {
      "name": "Canyon Creek",
      "file": "canyon-creek.json",
-     "homes": 58
+     "homes": 117
     },
     {
      "name": "Cascade",
      "file": "cascade.json",
-     "homes": 55
-    },
-    {
-     "name": "Craig",
-     "file": "craig.json",
-     "homes": 1
+     "homes": 132
     },
     {
      "name": "East Helena",
      "file": "east-helena.json",
-     "homes": 1551
+     "homes": 2545
     },
     {
-     "name": "Helena (59601)",
-     "file": "helena-59601.json",
-     "homes": 5647
-    },
-    {
-     "name": "Helena (59602)",
-     "file": "helena-59602.json",
-     "homes": 6215
+     "name": "Helena",
+     "file": "helena.json",
+     "homes": 16829
     },
     {
      "name": "Lincoln",
      "file": "lincoln.json",
-     "homes": 386
+     "homes": 726
     },
     {
      "name": "Marysville",
      "file": "marysville.json",
-     "homes": 37
+     "homes": 53
     },
     {
      "name": "Wolf Creek",
      "file": "wolf-creek.json",
-     "homes": 267
+     "homes": 468
     }
    ],
-   "homes": 14391,
+   "homes": 21188,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 21232,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -31135,48 +31163,47 @@
     {
      "name": "Eukeka",
      "file": "eukeka.json",
-     "homes": 4
+     "homes": 9
     },
     {
      "name": "Eureka",
      "file": "eureka.json",
-     "homes": 1141
+     "homes": 1998
     },
     {
      "name": "Fortine",
      "file": "fortine.json",
-     "homes": 138
+     "homes": 231
     },
     {
      "name": "Libby",
      "file": "libby.json",
-     "homes": 1767
+     "homes": 3320
     },
     {
      "name": "Rexford",
      "file": "rexford.json",
-     "homes": 454
+     "homes": 761
     },
     {
      "name": "Stryker",
      "file": "stryker.json",
-     "homes": 4
+     "homes": 9
     },
     {
      "name": "Trego",
      "file": "trego.json",
-     "homes": 127
+     "homes": 234
     },
     {
      "name": "Troy",
      "file": "troy.json",
-     "homes": 922
+     "homes": 1549
     }
    ],
-   "homes": 4557,
+   "homes": 8111,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 7369,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -31926,32 +31953,32 @@
     {
      "name": "Alder",
      "file": "alder.json",
-     "homes": 24
+     "homes": 45
     },
     {
      "name": "Big Sky",
      "file": "big-sky.json",
-     "homes": 283
+     "homes": 402
     },
     {
      "name": "Cameron",
      "file": "cameron.json",
-     "homes": 165
+     "homes": 239
     },
     {
      "name": "Cardwell",
      "file": "cardwell.json",
-     "homes": 27
+     "homes": 33
     },
     {
      "name": "Ennis",
      "file": "ennis.json",
-     "homes": 452
+     "homes": 776
     },
     {
      "name": "Harrison",
      "file": "harrison.json",
-     "homes": 38
+     "homes": 60
     },
     {
      "name": "Madison County",
@@ -31961,58 +31988,57 @@
     {
      "name": "Mc Allister",
      "file": "mc-allister.json",
-     "homes": 6
+     "homes": 9
     },
     {
      "name": "McAllister",
      "file": "mcallister.json",
-     "homes": 104
+     "homes": 148
     },
     {
      "name": "Melrose",
      "file": "melrose.json",
-     "homes": 3
+     "homes": 5
     },
     {
      "name": "Norris",
      "file": "norris.json",
-     "homes": 11
+     "homes": 16
     },
     {
      "name": "Pony",
      "file": "pony.json",
-     "homes": 25
+     "homes": 34
     },
     {
      "name": "Sheridan",
      "file": "sheridan.json",
-     "homes": 184
+     "homes": 325
     },
     {
      "name": "Silver Star",
      "file": "silver-star.json",
-     "homes": 23
+     "homes": 44
     },
     {
      "name": "Twin Bridges",
      "file": "twin-bridges.json",
-     "homes": 88
+     "homes": 150
     },
     {
      "name": "Virginia City",
      "file": "virginia-city.json",
-     "homes": 31
+     "homes": 53
     },
     {
      "name": "Whitehall",
      "file": "whitehall.json",
-     "homes": 36
+     "homes": 43
     }
    ],
-   "homes": 1501,
+   "homes": 2383,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1945,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -33392,6 +33418,50 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Martin County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "McCone",
+   "slug": "mccone-mt",
+   "state": "MT",
+   "cities": [
+    {
+     "name": "Brockway",
+     "file": "brockway.json",
+     "homes": 52
+    },
+    {
+     "name": "Circle",
+     "file": "circle.json",
+     "homes": 415
+    },
+    {
+     "name": "Fort Peck",
+     "file": "fort-peck.json",
+     "homes": 33
+    },
+    {
+     "name": "McCone County",
+     "file": "mccone-county.json",
+     "homes": 1
+    },
+    {
+     "name": "Vida",
+     "file": "vida.json",
+     "homes": 104
+    },
+    {
+     "name": "Wolf Point",
+     "file": "wolf-point.json",
+     "homes": 44
+    }
+   ],
+   "homes": 649,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
    "name": "Mecklenburg",
@@ -35291,43 +35361,42 @@
     {
      "name": "Alberton",
      "file": "alberton.json",
-     "homes": 218
+     "homes": 294
     },
     {
      "name": "De Borgia",
      "file": "de-borgia.json",
-     "homes": 40
+     "homes": 62
     },
     {
      "name": "Haugan",
      "file": "haugan.json",
-     "homes": 28
+     "homes": 42
     },
     {
      "name": "Saint Regis",
      "file": "saint-regis.json",
-     "homes": 215
+     "homes": 323
     },
     {
      "name": "Saltese",
      "file": "saltese.json",
-     "homes": 19
+     "homes": 30
     },
     {
      "name": "St Regis",
      "file": "st-regis.json",
-     "homes": 1
+     "homes": 5
     },
     {
      "name": "Superior",
      "file": "superior.json",
-     "homes": 466
+     "homes": 730
     }
    ],
-   "homes": 987,
+   "homes": 1486,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1302,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -35341,108 +35410,82 @@
     {
      "name": "Alberton",
      "file": "alberton.json",
-     "homes": 157
+     "homes": 231
     },
     {
      "name": "Arlee",
      "file": "arlee.json",
-     "homes": 68
+     "homes": 102
     },
     {
      "name": "Bonner",
      "file": "bonner.json",
-     "homes": 380
+     "homes": 534
     },
     {
      "name": "Clinton",
      "file": "clinton.json",
-     "homes": 364
+     "homes": 515
     },
     {
      "name": "Condon",
      "file": "condon.json",
-     "homes": 305
+     "homes": 462
     },
     {
      "name": "Florence",
      "file": "florence.json",
-     "homes": 271
+     "homes": 415
     },
     {
      "name": "Frenchtown",
      "file": "frenchtown.json",
-     "homes": 438
+     "homes": 680
     },
     {
      "name": "Greenough",
      "file": "greenough.json",
-     "homes": 23
+     "homes": 29
     },
     {
      "name": "Huson",
      "file": "huson.json",
-     "homes": 310
+     "homes": 482
     },
     {
      "name": "Lolo",
      "file": "lolo.json",
-     "homes": 1209
+     "homes": 1852
     },
     {
      "name": "Milltown",
      "file": "milltown.json",
-     "homes": 34
+     "homes": 59
     },
     {
-     "name": "Missoula (59801)",
-     "file": "missoula-59801.json",
-     "homes": 4946
-    },
-    {
-     "name": "Missoula (59802)",
-     "file": "missoula-59802.json",
-     "homes": 3408
-    },
-    {
-     "name": "Missoula (59803)",
-     "file": "missoula-59803.json",
-     "homes": 3730
-    },
-    {
-     "name": "Missoula (59804)",
-     "file": "missoula-59804.json",
-     "homes": 1439
-    },
-    {
-     "name": "Missoula (59808)",
-     "file": "missoula-59808.json",
-     "homes": 3237
-    },
-    {
-     "name": "Missoula (59834)",
-     "file": "missoula-59834.json",
-     "homes": 6
+     "name": "Missoula",
+     "file": "missoula.json",
+     "homes": 25512
     },
     {
      "name": "Missoula County",
      "file": "missoula-county.json",
-     "homes": 3
+     "homes": 6
     },
     {
      "name": "Potomac",
      "file": "potomac.json",
-     "homes": 21
+     "homes": 27
     },
     {
      "name": "Seeley Lake",
      "file": "seeley-lake.json",
-     "homes": 946
+     "homes": 1444
     }
    ],
-   "homes": 21295,
+   "homes": 32350,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 25228,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -37727,22 +37770,22 @@
     {
      "name": "Broadview",
      "file": "broadview.json",
-     "homes": 6
+     "homes": 9
     },
     {
      "name": "Lavina",
      "file": "lavina.json",
-     "homes": 47
+     "homes": 64
     },
     {
      "name": "Melstone",
      "file": "melstone.json",
-     "homes": 21
+     "homes": 40
     },
     {
      "name": "Musselshell",
      "file": "musselshell.json",
-     "homes": 26
+     "homes": 52
     },
     {
      "name": "Musselshell County",
@@ -37752,13 +37795,12 @@
     {
      "name": "Roundup",
      "file": "roundup.json",
-     "homes": 892
+     "homes": 1438
     }
    ],
-   "homes": 994,
+   "homes": 1605,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1392,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -40496,71 +40538,70 @@
     {
      "name": "Bozeman",
      "file": "bozeman.json",
-     "homes": 25
+     "homes": 46
     },
     {
      "name": "Clyde Park",
      "file": "clyde-park.json",
-     "homes": 110
+     "homes": 204
     },
     {
      "name": "Cooke City",
      "file": "cooke-city.json",
-     "homes": 113
+     "homes": 172
     },
     {
      "name": "Emigrant",
      "file": "emigrant.json",
-     "homes": 148
+     "homes": 335
     },
     {
      "name": "Gardiner",
      "file": "gardiner.json",
-     "homes": 217
+     "homes": 306
     },
     {
      "name": "Livingston",
      "file": "livingston.json",
-     "homes": 2974
+     "homes": 4516
     },
     {
      "name": "McLeod",
      "file": "mcleod.json",
-     "homes": 55
+     "homes": 80
     },
     {
      "name": "Pray",
      "file": "pray.json",
-     "homes": 114
+     "homes": 179
     },
     {
      "name": "Silver Gate",
      "file": "silver-gate.json",
-     "homes": 3
+     "homes": 9
     },
     {
      "name": "Silvergate",
      "file": "silvergate.json",
-     "homes": 6
+     "homes": 9
     },
     {
      "name": "Springdale",
      "file": "springdale.json",
-     "homes": 10
+     "homes": 18
     },
     {
      "name": "Wilsall",
      "file": "wilsall.json",
-     "homes": 106
+     "homes": 259
     }
    ],
-   "homes": 3881,
+   "homes": 6133,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 6211,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -41053,41 +41094,40 @@
     {
      "name": "Dodson",
      "file": "dodson.json",
-     "homes": 27
+     "homes": 79
     },
     {
      "name": "Loring",
      "file": "loring.json",
-     "homes": 4
+     "homes": 24
     },
     {
      "name": "Malta",
      "file": "malta.json",
-     "homes": 648
+     "homes": 1026
     },
     {
      "name": "Saco",
      "file": "saco.json",
-     "homes": 65
+     "homes": 158
     },
     {
      "name": "Whitewater",
      "file": "whitewater.json",
-     "homes": 7
+     "homes": 29
     },
     {
      "name": "Zortman",
      "file": "zortman.json",
-     "homes": 21
+     "homes": 40
     }
    ],
-   "homes": 772,
+   "homes": 1356,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1359,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -56170,22 +56210,22 @@
     {
      "name": "Brady",
      "file": "brady.json",
-     "homes": 78
+     "homes": 110
     },
     {
      "name": "Conrad",
      "file": "conrad.json",
-     "homes": 745
+     "homes": 1101
     },
     {
      "name": "Dupuyer",
      "file": "dupuyer.json",
-     "homes": 48
+     "homes": 62
     },
     {
      "name": "Ledger",
      "file": "ledger.json",
-     "homes": 6
+     "homes": 10
     },
     {
      "name": "Pondera County",
@@ -56195,13 +56235,12 @@
     {
      "name": "Valier",
      "file": "valier.json",
-     "homes": 234
+     "homes": 368
     }
    ],
-   "homes": 1112,
+   "homes": 1652,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1182,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -56215,58 +56254,57 @@
     {
      "name": "Avon",
      "file": "avon.json",
-     "homes": 60
+     "homes": 81
     },
     {
      "name": "Deer Lodge",
      "file": "deer-lodge.json",
-     "homes": 941
+     "homes": 1435
     },
     {
      "name": "Drummond",
      "file": "drummond.json",
-     "homes": 5
+     "homes": 9
     },
     {
      "name": "Elliston",
      "file": "elliston.json",
-     "homes": 117
+     "homes": 173
     },
     {
      "name": "Garrison",
      "file": "garrison.json",
-     "homes": 55
+     "homes": 90
     },
     {
      "name": "Gold Creek",
      "file": "gold-creek.json",
-     "homes": 44
+     "homes": 64
     },
     {
      "name": "Helmville",
      "file": "helmville.json",
-     "homes": 143
+     "homes": 196
     },
     {
      "name": "Lincoln",
      "file": "lincoln.json",
-     "homes": 6
+     "homes": 10
     },
     {
      "name": "Ovando",
      "file": "ovando.json",
-     "homes": 85
+     "homes": 136
     },
     {
-     "name": "Seeley Lake",
-     "file": "seeley-lake.json",
-     "homes": 2
+     "name": "Powell County",
+     "file": "powell-county.json",
+     "homes": 4
     }
    ],
-   "homes": 1458,
+   "homes": 2198,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1662,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -57079,56 +57117,60 @@
     {
      "name": "Conner",
      "file": "conner.json",
-     "homes": 62
+     "homes": 114
     },
     {
      "name": "Corvallis",
      "file": "corvallis.json",
-     "homes": 1163
+     "homes": 2102
     },
     {
      "name": "Darby",
      "file": "darby.json",
-     "homes": 563
+     "homes": 1072
     },
     {
      "name": "Florence",
      "file": "florence.json",
-     "homes": 1044
+     "homes": 1707
     },
     {
      "name": "Hamilton",
      "file": "hamilton.json",
-     "homes": 2742
+     "homes": 4901
+    },
+    {
+     "name": "Philipsburg",
+     "file": "philipsburg.json",
+     "homes": 5
     },
     {
      "name": "Pinesdale",
      "file": "pinesdale.json",
-     "homes": 9
+     "homes": 16
     },
     {
      "name": "Stevensville",
      "file": "stevensville.json",
-     "homes": 2026
+     "homes": 3926
     },
     {
      "name": "Sula",
      "file": "sula.json",
-     "homes": 120
+     "homes": 205
     },
     {
      "name": "Victor",
      "file": "victor.json",
-     "homes": 642
+     "homes": 1229
     }
    ],
-   "homes": 8371,
+   "homes": 15277,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 15361,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -57233,43 +57275,37 @@
     {
      "name": "Crane",
      "file": "crane.json",
-     "homes": 5
-    },
-    {
-     "name": "Culbertson",
-     "file": "culbertson.json",
-     "homes": 2
+     "homes": 8
     },
     {
      "name": "Fairview",
      "file": "fairview.json",
-     "homes": 102
+     "homes": 157
     },
     {
      "name": "Lambert",
      "file": "lambert.json",
-     "homes": 39
+     "homes": 43
     },
     {
      "name": "Richland County",
      "file": "richland-county.json",
-     "homes": 5
+     "homes": 10
     },
     {
      "name": "Savage",
      "file": "savage.json",
-     "homes": 72
+     "homes": 109
     },
     {
      "name": "Sidney",
      "file": "sidney.json",
-     "homes": 1018
+     "homes": 1746
     }
    ],
-   "homes": 1243,
+   "homes": 2073,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1883,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -57596,41 +57632,45 @@
     {
      "name": "Bainville",
      "file": "bainville.json",
-     "homes": 45
+     "homes": 60
     },
     {
      "name": "Brockton",
      "file": "brockton.json",
-     "homes": 2
+     "homes": 5
     },
     {
      "name": "Culbertson",
      "file": "culbertson.json",
-     "homes": 139
+     "homes": 185
     },
     {
      "name": "Froid",
      "file": "froid.json",
-     "homes": 53
+     "homes": 75
     },
     {
      "name": "Poplar",
      "file": "poplar.json",
-     "homes": 118
+     "homes": 148
+    },
+    {
+     "name": "Roosevelt County",
+     "file": "roosevelt-county.json",
+     "homes": 4
     },
     {
      "name": "Wolf Point",
      "file": "wolf-point.json",
-     "homes": 515
+     "homes": 647
     }
    ],
-   "homes": 872,
+   "homes": 1124,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1128,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -57641,51 +57681,70 @@
     {
      "name": "Ashland",
      "file": "ashland.json",
-     "homes": 58
+     "homes": 85
     },
     {
      "name": "Birney",
      "file": "birney.json",
-     "homes": 6
+     "homes": 9
     },
     {
      "name": "Colstrip",
      "file": "colstrip.json",
-     "homes": 382
+     "homes": 458
     },
     {
      "name": "Forsyth",
      "file": "forsyth.json",
-     "homes": 513
+     "homes": 840
+    },
+    {
+     "name": "Hathaway",
+     "file": "hathaway.json",
+     "homes": 10
     },
     {
      "name": "Ingomar",
      "file": "ingomar.json",
-     "homes": 2
+     "homes": 6
+    },
+    {
+     "name": "Lame Deer",
+     "file": "lame-deer.json",
+     "homes": 5
     },
     {
      "name": "Melstone",
      "file": "melstone.json",
-     "homes": 1
+     "homes": 19
+    },
+    {
+     "name": "Miles City",
+     "file": "miles-city.json",
+     "homes": 10
     },
     {
      "name": "Rosebud",
      "file": "rosebud.json",
-     "homes": 8
+     "homes": 60
     },
     {
      "name": "Rosebud County",
      "file": "rosebud-county.json",
-     "homes": 1
+     "homes": 2
+    },
+    {
+     "name": "Sumatra",
+     "file": "sumatra.json",
+     "homes": 5
     }
    ],
-   "homes": 971,
+   "homes": 1509,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1546,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -58215,68 +58274,62 @@
     {
      "name": "Dixon",
      "file": "dixon.json",
-     "homes": 29
+     "homes": 64
     },
     {
      "name": "Heron",
      "file": "heron.json",
-     "homes": 144
+     "homes": 237
     },
     {
      "name": "Hot Springs",
      "file": "hot-springs.json",
-     "homes": 194
+     "homes": 358
     },
     {
      "name": "Lonepine",
      "file": "lonepine.json",
-     "homes": 29
-    },
-    {
-     "name": "Marion",
-     "file": "marion.json",
-     "homes": 2
+     "homes": 51
     },
     {
      "name": "Noxon",
      "file": "noxon.json",
-     "homes": 205
+     "homes": 339
     },
     {
      "name": "Paradise",
      "file": "paradise.json",
-     "homes": 41
+     "homes": 74
     },
     {
      "name": "Plains",
      "file": "plains.json",
-     "homes": 696
+     "homes": 1238
     },
     {
      "name": "Sanders County",
      "file": "sanders-county.json",
-     "homes": 3
+     "homes": 8
     },
     {
      "name": "St Regis",
      "file": "st-regis.json",
-     "homes": 23
+     "homes": 43
     },
     {
      "name": "Thompson Falls",
      "file": "thompson-falls.json",
-     "homes": 759
+     "homes": 1374
     },
     {
      "name": "Trout Creek",
      "file": "trout-creek.json",
-     "homes": 373
+     "homes": 658
     }
    ],
-   "homes": 2498,
+   "homes": 4444,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 4142,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -59531,66 +59584,65 @@
     {
      "name": "Antelope",
      "file": "antelope.json",
-     "homes": 28
+     "homes": 58
     },
     {
      "name": "Dagmar",
      "file": "dagmar.json",
-     "homes": 15
-    },
-    {
-     "name": "Froid",
-     "file": "froid.json",
-     "homes": 2
+     "homes": 58
     },
     {
      "name": "Homestead",
      "file": "homestead.json",
-     "homes": 6
+     "homes": 25
     },
     {
      "name": "Medicine Lake",
      "file": "medicine-lake.json",
-     "homes": 94
+     "homes": 140
     },
     {
      "name": "Outlook",
      "file": "outlook.json",
-     "homes": 17
+     "homes": 53
     },
     {
      "name": "Plentywood",
      "file": "plentywood.json",
-     "homes": 582
+     "homes": 781
     },
     {
      "name": "Raymond",
      "file": "raymond.json",
-     "homes": 12
+     "homes": 28
     },
     {
      "name": "Redstone",
      "file": "redstone.json",
-     "homes": 8
+     "homes": 25
     },
     {
      "name": "Reserve",
      "file": "reserve.json",
-     "homes": 20
+     "homes": 48
+    },
+    {
+     "name": "Sheridan County",
+     "file": "sheridan-county.json",
+     "homes": 4
     },
     {
      "name": "Westby",
      "file": "westby.json",
-     "homes": 56
+     "homes": 115
     }
    ],
-   "homes": 840,
+   "homes": 1335,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1338,
-   "value_year": 2024,
+   "value_year": 2026,
    "year_basis": "Stated in the county's file.",
-   "pay_year": 2024,
+   "pay_year": 2026,
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
@@ -59601,68 +59653,62 @@
     {
      "name": "Anaconda",
      "file": "anaconda.json",
-     "homes": 32
+     "homes": 49
     },
     {
      "name": "Butte",
      "file": "butte.json",
-     "homes": 6981
-    },
-    {
-     "name": "Butte-Silver Bow (Balance)",
-     "file": "butte-silver-bow-balance.json",
-     "homes": 1
+     "homes": 11078
     },
     {
      "name": "Buxton",
      "file": "buxton.json",
-     "homes": 8
+     "homes": 12
     },
     {
      "name": "Divide",
      "file": "divide.json",
-     "homes": 27
+     "homes": 37
     },
     {
      "name": "Melrose",
      "file": "melrose.json",
-     "homes": 25
+     "homes": 37
     },
     {
      "name": "Ramsay",
      "file": "ramsay.json",
-     "homes": 65
+     "homes": 103
     },
     {
      "name": "Rocker",
      "file": "rocker.json",
-     "homes": 35
+     "homes": 54
     },
     {
      "name": "Silver Bow",
      "file": "silver-bow.json",
-     "homes": 17
+     "homes": 34
+    },
+    {
+     "name": "Silver Bow County",
+     "file": "silver-bow-county.json",
+     "homes": 4
     },
     {
      "name": "Walkerville",
      "file": "walkerville.json",
-     "homes": 175
-    },
-    {
-     "name": "Whitehall",
-     "file": "whitehall.json",
-     "homes": 2
+     "homes": 263
     },
     {
      "name": "Wise River",
      "file": "wise-river.json",
-     "homes": 6
+     "homes": 10
     }
    ],
-   "homes": 7374,
+   "homes": 11681,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 11423,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -61597,58 +61643,52 @@
     {
      "name": "Absarokee",
      "file": "absarokee.json",
-     "homes": 408
+     "homes": 596
     },
     {
      "name": "Broadview",
      "file": "broadview.json",
-     "homes": 12
+     "homes": 17
     },
     {
      "name": "Columbus",
      "file": "columbus.json",
-     "homes": 997
+     "homes": 1467
     },
     {
      "name": "Fishtail",
      "file": "fishtail.json",
-     "homes": 102
+     "homes": 151
     },
     {
      "name": "Molt",
      "file": "molt.json",
-     "homes": 20
+     "homes": 33
     },
     {
      "name": "Nye",
      "file": "nye.json",
-     "homes": 187
+     "homes": 258
     },
     {
      "name": "Park City",
      "file": "park-city.json",
-     "homes": 479
+     "homes": 686
     },
     {
      "name": "Rapelje",
      "file": "rapelje.json",
-     "homes": 47
+     "homes": 58
     },
     {
      "name": "Reed Point",
      "file": "reed-point.json",
-     "homes": 91
-    },
-    {
-     "name": "Stillwater County",
-     "file": "stillwater-county.json",
-     "homes": 4
+     "homes": 123
     }
    ],
-   "homes": 2347,
+   "homes": 3389,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 2956,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -62441,43 +62481,42 @@
     {
      "name": "Big Timber",
      "file": "big-timber.json",
-     "homes": 730
+     "homes": 1072
     },
     {
      "name": "Greycliff",
      "file": "greycliff.json",
-     "homes": 18
+     "homes": 22
     },
     {
      "name": "McLeod",
      "file": "mcleod.json",
-     "homes": 31
+     "homes": 52
     },
     {
      "name": "Melville",
      "file": "melville.json",
-     "homes": 12
+     "homes": 20
     },
     {
      "name": "Reed Point",
      "file": "reed-point.json",
-     "homes": 13
+     "homes": 16
     },
     {
      "name": "Reedpoint",
      "file": "reedpoint.json",
-     "homes": 39
+     "homes": 53
     },
     {
-     "name": "Springdale",
-     "file": "springdale.json",
-     "homes": 2
+     "name": "Sweet Grass County",
+     "file": "sweet-grass-county.json",
+     "homes": 4
     }
    ],
-   "homes": 845,
+   "homes": 1239,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1037,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -63201,53 +63240,47 @@
     {
      "name": "Bynum",
      "file": "bynum.json",
-     "homes": 5
+     "homes": 6
     },
     {
      "name": "Choteau",
      "file": "choteau.json",
-     "homes": 505
+     "homes": 764
     },
     {
      "name": "Dutton",
      "file": "dutton.json",
-     "homes": 92
+     "homes": 143
     },
     {
      "name": "Fairfield",
      "file": "fairfield.json",
-     "homes": 362
+     "homes": 548
     },
     {
      "name": "Fort Shaw",
      "file": "fort-shaw.json",
-     "homes": 3
-    },
-    {
-     "name": "Pendroy",
-     "file": "pendroy.json",
-     "homes": 4
+     "homes": 7
     },
     {
      "name": "Power",
      "file": "power.json",
-     "homes": 58
+     "homes": 84
     },
     {
      "name": "Teton County",
      "file": "teton-county.json",
-     "homes": 6
+     "homes": 12
     },
     {
      "name": "Vaughn",
      "file": "vaughn.json",
-     "homes": 7
+     "homes": 8
     }
    ],
-   "homes": 1042,
+   "homes": 1572,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1252,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -63673,60 +63706,54 @@
    "state": "MT",
    "cities": [
     {
-     "name": "Cut Bank",
-     "file": "cut-bank.json",
-     "homes": 2
-    },
-    {
      "name": "Ethridge",
      "file": "ethridge.json",
-     "homes": 7
+     "homes": 15
     },
     {
      "name": "Galata",
      "file": "galata.json",
-     "homes": 19
+     "homes": 33
     },
     {
      "name": "Kevin",
      "file": "kevin.json",
-     "homes": 42
+     "homes": 84
     },
     {
      "name": "Ledger",
      "file": "ledger.json",
-     "homes": 19
+     "homes": 32
     },
     {
      "name": "Oilmont",
      "file": "oilmont.json",
-     "homes": 18
+     "homes": 29
     },
     {
      "name": "Shelby",
      "file": "shelby.json",
-     "homes": 579
+     "homes": 990
     },
     {
      "name": "Sunburst",
      "file": "sunburst.json",
-     "homes": 131
+     "homes": 195
     },
     {
      "name": "Sweetgrass",
      "file": "sweetgrass.json",
-     "homes": 50
+     "homes": 57
     },
     {
      "name": "Toole County",
      "file": "toole-county.json",
-     "homes": 5
+     "homes": 6
     }
    ],
-   "homes": 872,
+   "homes": 1441,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 1206,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -64988,83 +65015,82 @@
     {
      "name": "Fort Peck",
      "file": "fort-peck.json",
-     "homes": 203
+     "homes": 274
     },
     {
      "name": "Frazer",
      "file": "frazer.json",
-     "homes": 29
+     "homes": 45
     },
     {
      "name": "Glasgow",
      "file": "glasgow.json",
-     "homes": 1076
+     "homes": 1652
     },
     {
      "name": "Glentana",
      "file": "glentana.json",
-     "homes": 6
+     "homes": 9
     },
     {
      "name": "Hinsdale",
      "file": "hinsdale.json",
-     "homes": 99
+     "homes": 153
     },
     {
      "name": "Larslan",
      "file": "larslan.json",
-     "homes": 16
+     "homes": 36
     },
     {
      "name": "Lustre",
      "file": "lustre.json",
-     "homes": 16
+     "homes": 20
     },
     {
      "name": "Nashua",
      "file": "nashua.json",
-     "homes": 235
+     "homes": 344
     },
     {
      "name": "Opheim",
      "file": "opheim.json",
-     "homes": 60
+     "homes": 102
     },
     {
      "name": "Oswego",
      "file": "oswego.json",
-     "homes": 2
-    },
-    {
-     "name": "Peerless",
-     "file": "peerless.json",
-     "homes": 3
+     "homes": 5
     },
     {
      "name": "Richland",
      "file": "richland.json",
-     "homes": 32
+     "homes": 46
     },
     {
      "name": "Saco",
      "file": "saco.json",
-     "homes": 7
+     "homes": 17
+    },
+    {
+     "name": "Valley County",
+     "file": "valley-county.json",
+     "homes": 4
     },
     {
      "name": "Vandalia",
      "file": "vandalia.json",
-     "homes": 4
+     "homes": 9
     },
     {
      "name": "Wolf Point",
      "file": "wolf-point.json",
-     "homes": 12
+     "homes": 18
     }
    ],
-   "homes": 1800,
+   "homes": 2734,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 2132,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -67823,6 +67849,50 @@
    "source": "Whatcom County Assessor"
   },
   {
+   "name": "Wheatland",
+   "slug": "wheatland-mt",
+   "state": "MT",
+   "cities": [
+    {
+     "name": "Harlowton",
+     "file": "harlowton.json",
+     "homes": 486
+    },
+    {
+     "name": "Judith Gap",
+     "file": "judith-gap.json",
+     "homes": 79
+    },
+    {
+     "name": "Shawmut",
+     "file": "shawmut.json",
+     "homes": 55
+    },
+    {
+     "name": "Two Dot",
+     "file": "two-dot.json",
+     "homes": 24
+    },
+    {
+     "name": "Twodot",
+     "file": "twodot.json",
+     "homes": 5
+    },
+    {
+     "name": "Wheatland County",
+     "file": "wheatland-county.json",
+     "homes": 4
+    }
+   ],
+   "homes": 653,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Montana Department of Revenue, via the Montana State Library"
+  },
+  {
    "name": "Wicomico",
    "slug": "wicomico-md",
    "state": "MD",
@@ -69217,118 +69287,107 @@
     {
      "name": "Acton",
      "file": "acton.json",
-     "homes": 23
+     "homes": 35
     },
     {
      "name": "Ballantine",
      "file": "ballantine.json",
-     "homes": 128
+     "homes": 218
     },
     {
      "name": "Bilings",
      "file": "bilings.json",
-     "homes": 6
+     "homes": 11
     },
     {
      "name": "Billings (59101)",
      "file": "billings-59101.json",
-     "homes": 6116
+     "homes": 10437
     },
     {
      "name": "Billings (59102)",
      "file": "billings-59102.json",
-     "homes": 9670
+     "homes": 15348
     },
     {
      "name": "Billings (59105)",
      "file": "billings-59105.json",
-     "homes": 6213
+     "homes": 10230
     },
     {
      "name": "Billings (59106)",
      "file": "billings-59106.json",
-     "homes": 5247
+     "homes": 7857
     },
     {
      "name": "Broadview",
      "file": "broadview.json",
-     "homes": 66
+     "homes": 115
     },
     {
      "name": "Custer",
      "file": "custer.json",
-     "homes": 77
+     "homes": 128
     },
     {
      "name": "Huntley",
      "file": "huntley.json",
-     "homes": 285
+     "homes": 515
     },
     {
      "name": "Joliet",
      "file": "joliet.json",
-     "homes": 7
+     "homes": 9
     },
     {
      "name": "Laurel",
      "file": "laurel.json",
-     "homes": 2094
+     "homes": 3574
     },
     {
      "name": "Lockwood",
      "file": "lockwood.json",
-     "homes": 1
+     "homes": 7
     },
     {
      "name": "Molt",
      "file": "molt.json",
-     "homes": 113
-    },
-    {
-     "name": "Nibbe",
-     "file": "nibbe.json",
-     "homes": 1
+     "homes": 199
     },
     {
      "name": "Park City",
      "file": "park-city.json",
-     "homes": 7
+     "homes": 10
     },
     {
      "name": "Pompey Pillar",
      "file": "pompey-pillar.json",
-     "homes": 3
+     "homes": 6
     },
     {
      "name": "Pompeys Pillar",
      "file": "pompeys-pillar.json",
-     "homes": 35
+     "homes": 57
     },
     {
      "name": "Shepherd",
      "file": "shepherd.json",
-     "homes": 533
-    },
-    {
-     "name": "Silesia",
-     "file": "silesia.json",
-     "homes": 1
+     "homes": 974
     },
     {
      "name": "Worden",
      "file": "worden.json",
-     "homes": 223
+     "homes": 360
     },
     {
      "name": "Yellowstone County",
      "file": "yellowstone-county.json",
-     "homes": 7
+     "homes": 10
     }
    ],
-   "homes": 30856,
+   "homes": 50100,
    "with_size": 1.0,
    "with_sale": 0.0,
-   "other_year_dropped": 48975,
    "value_year": 2026,
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
@@ -70011,98 +70070,70 @@
   {
    "name": "Carter",
    "slug": "carter-mt",
-   "homes": 125,
-   "with_size": 1.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Daniels",
-   "slug": "daniels-mt",
-   "homes": 381,
+   "homes": 165,
    "with_size": 1.0,
    "with_sale": 0.0
   },
   {
    "name": "Garfield",
    "slug": "garfield-mt",
-   "homes": 245,
+   "homes": 408,
    "with_size": 1.0,
    "with_sale": 0.0
   },
   {
    "name": "Golden Valley",
    "slug": "golden-valley-mt",
-   "homes": 181,
-   "with_size": 1.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Judith Basin",
-   "slug": "judith-basin-mt",
-   "homes": 343,
+   "homes": 306,
    "with_size": 1.0,
    "with_sale": 0.0
   },
   {
    "name": "Liberty",
    "slug": "liberty-mt",
-   "homes": 284,
-   "with_size": 1.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "McCone",
-   "slug": "mccone-mt",
-   "homes": 428,
+   "homes": 381,
    "with_size": 1.0,
    "with_sale": 0.0
   },
   {
    "name": "Meagher",
    "slug": "meagher-mt",
-   "homes": 254,
+   "homes": 386,
    "with_size": 1.0,
    "with_sale": 0.0
   },
   {
    "name": "Petroleum",
    "slug": "petroleum-mt",
-   "homes": 97,
+   "homes": 144,
    "with_size": 1.0,
    "with_sale": 0.0
   },
   {
    "name": "Powder River",
    "slug": "powder-river-mt",
-   "homes": 214,
+   "homes": 373,
    "with_size": 1.0,
    "with_sale": 0.0
   },
   {
    "name": "Prairie",
    "slug": "prairie-mt",
-   "homes": 330,
+   "homes": 472,
    "with_size": 1.0,
    "with_sale": 0.0
   },
   {
    "name": "Treasure",
    "slug": "treasure-mt",
-   "homes": 134,
-   "with_size": 1.0,
-   "with_sale": 0.0
-  },
-  {
-   "name": "Wheatland",
-   "slug": "wheatland-mt",
-   "homes": 442,
+   "homes": 222,
    "with_size": 1.0,
    "with_sale": 0.0
   },
   {
    "name": "Wibaux",
    "slug": "wibaux-mt",
-   "homes": 185,
+   "homes": 317,
    "with_size": 1.0,
    "with_sale": 0.0
   },
