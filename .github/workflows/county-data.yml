@@ -38,6 +38,8 @@ jobs:
         run: |
           git config user.name "county-data robot"
           git config user.email "actions@users.noreply.github.com"
-          git add site/data data_report.json site/local site/sitemap.xml site/robots.txt
+          git add site/data data_report.json site/local site/sitemap.xml site/robots.txt local_pages_cache
           git diff --cached --quiet && echo "No change" && exit 0
-          git commit -m "County data refresh ($COUNTIES)" && git pull --rebase && git push
+          git commit -m "County data refresh ($COUNTIES)"
+          # Only this branch: a plain "git pull" downloads every branch of the repository, which took 24 minutes.
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"
