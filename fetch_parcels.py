@@ -4966,6 +4966,73 @@ def fetch_kitsap_wa(out: Path) -> int:
 STANDALONE["Kitsap WA"] = fetch_kitsap_wa
 
 
+# ---- Snohomish County WA (Everett): the Assessor's open data on the county hub (owner SnocoGIS). Parcel_Centroids:
+# 2026 tax-year market value (MKTTL, land MKLND; values set January 1, 2025), site address, use code and a point.
+# "Snohomish County Improvement Records" (xlsx item 3c5edc98...): one row per building with use, finished size, year
+# built and condition, keyed by PIN. Recent_Property_Sales: price and transfer date by parcel. Owner, taxpayer and
+# mailing columns are never requested.
+SNOHOMISH_WA = "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/"
+SNOHOMISH_WA_IMPR = "https://www.arcgis.com/sharing/rest/content/items/3c5edc985cec4fba8b3938d16ed1d3c3/data"
+
+
+def fetch_snohomish_wa(out: Path) -> int:
+    from collections import Counter
+    digits = lambda t: re.sub(r"\D", "", str(t or ""))
+    dw, n, types = {}, Counter(), Counter()
+    for r in xlsx_rows(SNOHOMISH_WA_IMPR, ["PIN", "ImprType", "UseDesc", "BldgType", "YrBuilt", "FinSize", "CondCode", "ImpStat"]):
+        if str(r.get("ImprType") or "").strip().upper() != "DWELLING":
+            continue
+        pin = digits(r.get("PIN"))
+        n[pin] += 1
+        btype = str(r.get("BldgType") or "").strip()
+        types[(str(r.get("UseDesc") or "").strip(), re.sub(r"^\d+\s+", "", btype)[:14])] += 1
+        dw[pin] = (dollars(r.get("FinSize")), dollars(r.get("YrBuilt")), btype, str(r.get("UseDesc") or ""), r.get("CondCode"))
+    print(f"  Snohomish WA: {len(dw)} dwelling parcels; kinds {types.most_common(25)}")
+    sales = {}
+    for r in table_rows(SNOHOMISH_WA + "Recent_Property_Sales/FeatureServer/0", ["PARCEL_ID", "SALE_PRICE", "TRNSF_DATE"], page=2000):
+        pin, price = digits(r.get("PARCEL_ID")), dollars(str(r.get("SALE_PRICE") or "").replace(",", ""))
+        m = re.fullmatch(r"([A-Za-z]{3})-(\d{4})", str(r.get("TRNSF_DATE") or "").strip())  # 'Oct-2025': month only
+        mon = "JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC".find(m.group(1).upper()) // 3 + 1 if m else 0
+        day = f"{m.group(2)}-{mon:02d}-15" if m and mon > 0 else None
+        if pin and price >= 10000 and day and (pin not in sales or day > sales[pin][0]):
+            sales[pin] = (day, price)
+    print(f"  Snohomish WA: {len(sales)} parcels with a recent sale, e.g. {list(sales.values())[:3]}")
+    rows, uses, years = [], Counter(), Counter()
+    for r in table_rows(SNOHOMISH_WA + "Parcel_Centroids/FeatureServer/0",
+                        ["PARCEL_ID", "USECODE", "MKTTL", "MKLND", "TAX_YEAR", "SITUSHOUSE", "SITUSPREFX", "SITUSSTRT",
+                         "SITUSSTTYP", "SITUSPOSTD", "SITUSUNIT", "SITUSCITY", "SITUSZIP", "GIS_ACRES"],
+                        where="MKTTL > 0", page=2000, geom=True):
+        pin, use = digits(r.get("PARCEL_ID")), str(r.get("USECODE") or "").strip()
+        uses[use[:3]] += 1
+        d = dw.get(pin)
+        if not d or n[pin] != 1 or not r.get("_pt") or not (use.startswith("11") or use[:3] in ("141", "142", "143")):
+            continue
+        size, year, btype, udesc, cond = d
+        if size < 300 or re.search(r"\b(SW|DW|TW)\b|MOBILE|MANUF", btype.upper()):
+            continue
+        num = str(r.get("SITUSHOUSE") or "").strip()
+        if not num.isdigit() or not int(num):
+            continue
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("SITUSPREFX", "SITUSSTRT", "SITUSSTTYP", "SITUSPOSTD")).upper().split())
+        condo = use[:3] in ("141", "142", "143")
+        ty = dollars(r.get("TAX_YEAR")) or 2026
+        years[ty] += 1
+        row = co_row("Snohomish", pin, str(int(num)), street, str(r.get("SITUSUNIT") or "").strip(),
+                     str(r.get("SITUSCITY") or "").strip().title(), str(r.get("SITUSZIP") or "").strip(),
+                     "condo" if condo else "single family", dollars(r.get("MKTTL")), size, year, sales.get(pin), r["_pt"],
+                     ty - 1, 0 if condo else dollars(r.get("MKLND")), 0 if condo else float(r.get("GIS_ACRES") or 0))
+        c = cond_num(cond)
+        if c:
+            row["COND_SCALE"] = c
+        rows.append(row)
+    print(f"  Snohomish WA uses: {uses.most_common(15)}; tax years {dict(years)}")
+    print(f"  Snohomish WA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Snohomish")))
+
+
+STANDALONE["Snohomish WA"] = fetch_snohomish_wa
+
+
 # ---- Thurston County WA (Olympia): the Assessor's extended property table (map.co.thurston.wa.us/assessors/apte.zip),
 # an Access database read with mdbtools. Table residence: finished area by floor, year built, number of families.
 # Table apte: site address, building and land value for SIGMA_YEAR (the tax year; valued the year before), last sale.
@@ -6098,6 +6165,7 @@ TN_EXPORTS = {
     "Wilson": ("https://services1.arcgis.com/SXlSqsMsFxtSuzjx/arcgis/rest/services/Mt_Juliet_PLM_Tyler/FeatureServer/5", "FID", False),
     "Tipton": ("https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer/0", "OID", True),
     "Washington": ("https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0", "FID", False),
+    "Monroe": ("https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer/0", "FID", False),
 }
 
 
@@ -6151,6 +6219,157 @@ def fetch_tn_export(county: str):
 
 
 STANDALONE.update({f"{c} TN": fetch_tn_export(c) for c in TN_EXPORTS})
+
+
+# ---- Hamilton County TN (Chattanooga): the Assessor of Property's free downloads (hamiltontn.gov/DownloadRecords.aspx,
+# refreshed monthly): AssessorExportCSV.zip (headerless; columns in the order of AssessorExtractLayout.pdf: site
+# address, map/group/parcel, land use, land, building and appraised value from the 2025 reappraisal, four sales) and
+# AssessorBuildingExport.zip (fixed width: map, group, parcel, building type, land use, year built, size, stories).
+# Map points from the county's OpenGov parcel layer and the City of Chattanooga's (each holds about half), by GIS link. Owner, mailing and legal columns are skipped.
+HAMILTON_TN = "https://www.hamiltontn.gov/_downloadsAssessor/"
+HAMILTON_TN_PARCELS = "https://gis.hamiltontn.gov/server/rest/services/OpenGov_HamiltonTN/MapServer/9"
+CHATTANOOGA_TN_PARCELS = "https://pwgis.chattanooga.gov/arcgis/rest/services/Misc/Parcels/FeatureServer/0"  # the city's own
+
+
+def fetch_hamilton_tn(out: Path) -> int:
+    import csv
+    import io
+    import zipfile
+    from collections import Counter
+
+    def zipped(name):
+        data = urllib.request.urlopen(urllib.request.Request(HAMILTON_TN + name, headers=UA), timeout=1800).read()
+        z = zipfile.ZipFile(io.BytesIO(data))
+        return io.TextIOWrapper(z.open(z.namelist()[0]), encoding="latin-1", newline="")
+
+    key3 = lambda m, g, p: "|".join(x.strip().upper() for x in (m, g, p))
+    compact = lambda t: re.sub(r"\s", "", str(t or "")).upper()
+    bld, nb, btypes = {}, Counter(), Counter()
+    for line in zipped("AssessorBuildingExport.zip"):
+        if len(line) < 210:
+            continue
+        k = key3(line[0:12], line[12:24], line[24:36])
+        btype, use = line[46:96].strip(), line[106:156].strip()
+        btypes[(btype[:24], use[:24])] += 1
+        if re.search(r"GARAGE|SHED|BARN|CARPORT|POOL|UTILITY|STORAGE|CANOPY|GREENHOUSE|PAVING", btype.upper()):
+            continue  # outbuildings: not the home
+        if re.search(r"MOBILE|MANUF|DUPLEX|TRIPLEX|APART|COMMER", btype.upper()):
+            nb[k] += 2
+            continue
+        nb[k] += 1
+        raw = line[180:200].strip()  # "Decimal 5": five implied decimal places when no point is written
+        size = round(float(raw) / 1e5) if raw and "." not in raw else round(float(raw or 0))
+        bld[k] = (size, dollars(line[156:160]), btype)
+    print(f"  Hamilton TN buildings: {len(bld)} dwelling parcels; types {btypes.most_common(30)}")
+    pts = {}
+    for r in [*table_rows(HAMILTON_TN_PARCELS, ["GISLINK", "PBA_NUM"], page=2000, geom=True),
+              *table_rows(CHATTANOOGA_TN_PARCELS, ["GISLINK", "PBA_NUM"], page=2000, geom=True)]:
+        if r.get("_pt"):
+            for k in (compact(r.get("GISLINK")), re.sub(r"[A-Z]\d{3}$", "", compact(r.get("PBA_NUM")))):
+                if k:
+                    pts[k] = r["_pt"]
+    print(f"  Hamilton TN map points: {len(pts)}")
+    rows, uses, conf, skipped = [], Counter(), Counter(), Counter()
+    for c in csv.reader(zipped("AssessorExportCSV.zip")):
+        if len(c) < 67 or not re.fullmatch(r"\d\d-\d\d-\d{4}", c[43].strip()):
+            skipped["layout"] += 1
+            continue
+        k = key3(c[10], c[11], c[12])
+        uses[c[23].strip()[:30]] += 1
+        b = bld.get(k)
+        if not b or nb[k] != 1 or not c[23].strip().upper().startswith(("ONE FAMILY", "CONDO", "TOWN")):
+            skipped["not one dwelling"] += 1
+            continue
+        size, year, btype = b
+        value, land = dollars(c[29].strip()), dollars(c[26].strip())
+        num = c[4].strip()
+        pt = pts.get(compact(c[0]))
+        if size < 300 or value <= 0 or not num.isdigit() or not int(num) or not pt:
+            skipped["no size/value/number/point"] += 1
+            continue
+        sale = None
+        for i in range(4):
+            d, price = c[43 + 6 * i].strip(), dollars(c[44 + 6 * i].strip().split(".")[0])
+            m = re.fullmatch(r"(\d\d)-(\d\d)-(\d{4})", d)
+            if m and price >= 10000:
+                day = f"{m.group(3)}-{m.group(1)}-{m.group(2)}"
+                if day >= "2023" and (not sale or day > sale[0]):
+                    sale = (day, price)
+                    conf[(c[47 + 6 * i].strip(), c[48 + 6 * i].strip())] += 1
+        condo = c[23].strip().upper().startswith("CONDO")
+        street = " ".join(" ".join(c[j] for j in (5, 6, 7)).upper().split())
+        rows.append(co_row("Hamilton", compact(c[0]), str(int(num)), street, c[8].strip(), "", "",
+                           "condo" if condo else "townhouse" if c[23].strip().upper().startswith("TOWN") else "single family",
+                           value, size, year, sale, (round(float(pt[0]), 6), round(float(pt[1]), 6)), 2025,
+                           0 if condo else (land if 0 < land < value else 0),
+                           0 if condo else float(c[21].strip() or 0)))
+    pl = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, city in zip(rows, zips_at(pl), places_at(pl, "47")):
+        r["ZIP"], r["CTU_NAME"] = z, city or "Hamilton County"
+    print(f"  Hamilton TN uses: {uses.most_common(15)}; skipped {dict(skipped)}; sale type/conf {conf.most_common(10)}")
+    print(f"  Hamilton TN: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Hamilton TN"] = fetch_hamilton_tn
+
+
+# ---- City of St. Louis MO (an independent city, outside St. Louis County): the Assessor's parcel file on the city's
+# open data site (static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-1997-Current.zip; one CSV per year, newest
+# used): assessed land, improvement and total (residential is assessed at 19% of market value, set in the 2025
+# reassessment), first building's year built and area, units, site address and ZIP, keyed by HANDLE. Map points from
+# the city's STL-Parcels layer (same HANDLE). No sales. Owner, mailing and legal columns are never read.
+STL_CITY_MO = "https://static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-1997-Current.zip"
+STL_CITY_MO_PARCELS = "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Parcels/FeatureServer/0"
+
+
+def fetch_st_louis_city_mo(out: Path) -> int:
+    import csv
+    import io
+    import tempfile
+    import zipfile
+    from collections import Counter
+    pts = {}
+    for r in table_rows(STL_CITY_MO_PARCELS, ["HANDLE"], oid="FID", page=2000, geom=True):
+        if r.get("_pt") and r.get("HANDLE"):
+            pts[str(r["HANDLE"]).strip().split(".")[0]] = r["_pt"]
+    print(f"  St. Louis City MO map points: {len(pts)}")
+    clean = lambda v: "" if str(v or "").strip().upper() == "NULL" else str(v or "").strip()
+    want = ["HANDLE", "NUMUNITS", "ASMTLAND", "ASMTTOTAL", "LANDUSE1", "ASRCLASS1", "NUMBLDGS", "BDG1YEAR", "BDG1AREA",
+            "ADDRNUM", "STREETPRE", "STREETNAME", "STREETSUF", "STRSUFDIR", "UNITNUM", "ZIP", "VACANTLAND"]
+    rows, uses, skipped = [], Counter(), Counter()
+    with tempfile.TemporaryFile() as tmp:
+        with urllib.request.urlopen(urllib.request.Request(STL_CITY_MO, headers=UA), timeout=1800) as r:
+            while chunk := r.read(1 << 20):
+                tmp.write(chunk)
+        tmp.seek(0)
+        z = zipfile.ZipFile(tmp)
+        newest = max((n for n in z.namelist() if re.search(r"(\d{4})\.csv$", n)), key=lambda n: re.search(r"(\d{4})\.csv$", n).group(1))
+        year = int(re.search(r"(\d{4})\.csv$", newest).group(1))
+        print(f"  St. Louis City MO: reading {newest}")
+        for r in csv.DictReader(io.TextIOWrapper(z.open(newest), encoding="utf-8-sig", newline="")):
+            r = {k: clean(r.get(k)) for k in want}
+            uses[(r["LANDUSE1"], r["ASRCLASS1"])] += 1
+            handle = r["HANDLE"].split(".")[0]
+            size, built, total = dollars(r["BDG1AREA"].split(".")[0]), dollars(r["BDG1YEAR"][:4]), dollars(r["ASMTTOTAL"].split(".")[0])
+            if r["NUMUNITS"] != "1" or r["NUMBLDGS"] != "1" or not r["LANDUSE1"].startswith("11") or r["VACANTLAND"] == "Y":
+                skipped["not a one-unit home"] += 1
+                continue
+            num, pt = r["ADDRNUM"].split(".")[0], pts.get(handle)
+            if size < 300 or total <= 0 or not num.isdigit() or not int(num) or not pt:
+                skipped["no size/value/number/point"] += 1
+                continue
+            value, land = round(total / 0.19), round(dollars(r["ASMTLAND"].split(".")[0]) / 0.19)
+            street = " ".join(" ".join(r[k] for k in ("STREETPRE", "STREETNAME", "STREETSUF", "STRSUFDIR")).upper().split())
+            rows.append(co_row("St. Louis City", handle, str(int(num)), street, r["UNITNUM"], "St. Louis", r["ZIP"][:5],
+                               "single family", value, size, built if built > 1800 else 0, None,
+                               (round(float(pt[0]), 6), round(float(pt[1]), 6)), year, land if 0 < land < value else 0, 0))
+    print(f"  St. Louis City MO uses: {uses.most_common(15)}; skipped {dict(skipped)}")
+    print(f"  St. Louis City MO: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["St. Louis City MO"] = fetch_st_louis_city_mo
 
 
 # Rutherford County, Tennessee (Murfreesboro, Smyrna, La Vergne): the county's open parcel layer joined to its
@@ -6535,6 +6754,121 @@ def fetch_berks_pa(out: Path) -> int:
 
 
 STANDALONE["Berks PA"] = fetch_berks_pa
+
+
+# York County, Pennsylvania: the York County Planning Commission's open parcel layer (arcweb1.ycpc.org OPEN_DATA/
+# Parcels/MapServer/0) carries the assessment roll: appraised total and land value (APRTOTAL, APRLAND, on the 2006
+# countywide reassessment base, market value as of July 1, 2004), residential living area, year built, style,
+# grade and CDU condition, acres, site address. No city or ZIP: Census place and ZIP area of each parcel. Sales are
+# left out, as for the other base-year counties. Owner, mailing and previous-owner columns are never requested.
+YORK_PA = "https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/MapServer/0"
+
+
+def fetch_york_pa(out: Path) -> int:
+    from collections import Counter
+    rows, seen, kinds = [], set(), Counter()
+    for r in table_rows(YORK_PA, ["PIDN", "SITE_ST_NO", "SITE_ST_DIR", "SITE_ST_NAME", "SITE_ST_SUF", "CLASS", "LUC",
+                                  "ACRES", "STYLE", "RES_LIVING_AREA", "YRBLT", "APRLAND", "APRTOTAL", "GRADE", "CDU",
+                                  "COMM_STRUC"], where="RES_LIVING_AREA > 0 AND APRTOTAL > 0", geom=True):
+        cls, luc, style = str(r.get("CLASS") or "").strip().upper(), str(r.get("LUC") or "").strip(), \
+            str(r.get("STYLE") or "").strip().upper()
+        kinds[(cls, luc[:3], style[:14])] += 1
+        pin, num = str(r.get("PIDN") or "").strip(), str(r.get("SITE_ST_NO") or "").strip()
+        if not cls.startswith("R") or re.search(r"MOBILE|MANUF|DUPLEX|MULTI|APART|TRIPLEX", style) or \
+                str(r.get("COMM_STRUC") or "").strip() or not pin or pin in seen or not num.isdigit() or not int(num) \
+                or not r.get("_pt"):
+            continue
+        value, size, land = dollars(r.get("APRTOTAL")), dollars(r.get("RES_LIVING_AREA")), dollars(r.get("APRLAND"))
+        if value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        kind = "condo" if "CONDO" in style else "townhouse" if "TOWN" in style or "ROW" in style else "single family"
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("SITE_ST_DIR", "SITE_ST_NAME", "SITE_ST_SUF")).upper().split())
+        row = co_row("York", pin, str(int(num)), street, "", "", "", kind, value, size, dollars(r.get("YRBLT")), None,
+                     r["_pt"], 2006, land if 0 < land < value else 0,
+                     float(r.get("ACRES") or 0) if kind == "single family" else 0)
+        row["COND_SCALE"], row["GRADE_SCALE"] = cond_num(r.get("CDU")), grade_num(r.get("GRADE"))
+        rows.append(row)
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "42")):
+        r["ZIP"], r["CTU_NAME"] = z, c or "York County"
+    print("  York PA kinds:", kinds.most_common(25))
+    print(f"  York PA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "York")))
+
+
+STANDALONE["York PA"] = fetch_york_pa
+
+
+# Upstate New York and the near suburbs: the NYS GIS Program Office's "NYS Tax Parcels Public" layer (2025 roll,
+# services6.arcgis.com/EbVsqZ18sv1kVJ3k NYS_Tax_Parcels_Public/FeatureServer/1; Westchester as its own layer with the
+# same columns), built from the county real property offices' rolls for the counties that share them. Full market
+# value (assessed value over the town's equalization rate), living area, year built, building style, acres, town or
+# city, site address and ZIP. No sales. Homes: class 210 (one family), 215 (one family with an apartment), 240/241
+# (rural residence) and 250 (estate). Owner and mailing columns are never requested. Erie (Buffalo is built from the
+# city's own roll) and Oswego (from the county's own layer) are left out here.
+NYS_PARCELS = "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1"
+NYS_OWN_LAYER = {"Westchester": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Westchester_County_Parcels/FeatureServer/0"}
+NYS_COUNTIES = ["Albany", "Broome", "Cayuga", "Chautauqua", "Cortland", "Genesee", "Greene", "Hamilton", "Lewis",
+                "Livingston", "Montgomery", "Oneida", "Onondaga", "Ontario", "Orange", "Otsego", "Putnam", "Rensselaer",
+                "Rockland", "Schuyler", "Steuben", "Suffolk", "Sullivan", "Tioga", "Tompkins", "Ulster", "Warren",
+                "Wayne", "Westchester", "Wyoming"]
+
+
+def fetch_nys(county: str):
+    def run(out: Path) -> int:
+        from collections import Counter
+        url = NYS_OWN_LAYER.get(county, NYS_PARCELS)
+        where = "PROP_CLASS IN ('210','215','240','241','250') AND SQFT_LIVING > 0 AND FULL_MARKET_VAL > 0"
+        if url == NYS_PARCELS:
+            where = f"COUNTY_NAME = '{county}' AND " + where
+        rows, seen, styles, years = [], set(), Counter(), Counter()
+        for r in table_rows(url, ["SWIS_PRINT_KEY_ID", "CITYTOWN_NAME", "LOC_ST_NBR", "LOC_STREET", "LOC_UNIT", "LOC_ZIP",
+                                  "PROP_CLASS", "LAND_AV", "TOTAL_AV", "FULL_MARKET_VAL", "YR_BLT", "SQFT_LIVING", "ACRES",
+                                  "CALC_ACRES", "BLDG_STYLE_DESC", "ROLL_YR"], where=where, page=1000, geom=True):
+            style = str(r.get("BLDG_STYLE_DESC") or "").strip()
+            styles[style] += 1
+            pin, num = str(r.get("SWIS_PRINT_KEY_ID") or "").strip(), str(r.get("LOC_ST_NBR") or "").strip()
+            value, size = dollars(r.get("FULL_MARKET_VAL")), dollars(r.get("SQFT_LIVING"))
+            if not pin or pin in seen or not num.isdigit() or not int(num) or not r.get("_pt") or size < 300 or value <= 0:
+                continue
+            seen.add(pin)
+            kind = "condo" if "CONDO" in style.upper() else "townhouse" if "TOWN" in style.upper() or "ROW" in style.upper() \
+                else "single family"
+            total, land = dollars(r.get("TOTAL_AV")), dollars(r.get("LAND_AV"))
+            land_full = round(land * value / total) if total > 0 and 0 < land < total else 0  # land at full value too
+            vy = dollars(r.get("ROLL_YR")) or 2025
+            years[vy] += 1
+            acres = float(r.get("ACRES") or 0) or float(r.get("CALC_ACRES") or 0)
+            row = co_row(county, pin, str(int(num)), " ".join(str(r.get("LOC_STREET") or "").upper().split()),
+                         str(r.get("LOC_UNIT") or "").strip(), " ".join(str(r.get("CITYTOWN_NAME") or "").split()).title(),
+                         str(r.get("LOC_ZIP") or "").strip()[:5], kind, value, size, dollars(r.get("YR_BLT")), None,
+                         r["_pt"], vy, land_full, acres if kind == "single family" else 0)
+            rows.append(row)
+        # A few towns send the state their assessed values as "full market value" (no equalization), so their homes come
+        # out at a small fraction of the rest (Ramapo, Clarkstown, White Plains...). Leave out any town whose median value
+        # per square foot is under 35% of the median town's.
+        by_town = {}
+        for r in rows:
+            by_town.setdefault(r["CTU_NAME"], []).append(r["EMV_TOTAL"] / r["FIN_SQ_FT"])
+        mid = lambda a: sorted(a)[len(a) // 2]
+        town_mid = {t: mid(v) for t, v in by_town.items()}
+        floor = 0.35 * mid(list(town_mid.values())) if town_mid else 0
+        low = {t for t, m in town_mid.items() if m < floor}
+        if low:
+            print(f"  {county} NY: leaving out towns with unequalized values: "
+                  f"{sorted((t, len(by_town[t]), round(town_mid[t])) for t in low)}")
+            rows = [r for r in rows if r["CTU_NAME"] not in low]
+        need = [i for i, r in enumerate(rows) if not re.fullmatch(r"\d{5}", r["ZIP"] or "")]
+        for i, z in zip(need, zips_at([(rows[i]["LON"], rows[i]["LAT"]) for i in need])):
+            rows[i]["ZIP"] = z
+        print(f"  {county} NY styles:", styles.most_common(12), "roll years:", dict(years))
+        print(f"  {county} NY: {len(rows)} homes")
+        return write_rows(out, split_big_cities(tidy_cities(rows, county)))
+    return run
+
+
+STANDALONE.update({f"{c} NY": fetch_nys(c) for c in NYS_COUNTIES})
 
 
 # City of Buffalo, New York (Erie County): the city's 2026 final assessment roll on data.buffalony.gov (Socrata

@@ -77,3 +77,17 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Douglas GA | Values labelled 2023, no land split | Dec 18, 2026 |
 | Putnam NY | Town assessed values only (fractional, no full-market field), no sales: parked | Dec 18, 2026 |
 | Ames IA | One-time export as of Oct 2025 (2025 values): parked | Dec 18, 2026 |
+
+## Added Dec 23, 2026
+| Place | Source | Terms |
+|---|---|---|
+| York PA | York County Planning Commission OPEN_DATA/Parcels MapServer/0 (arcweb1.ycpc.org): living area, year, 2006 base-year value, grade, CDU | Public map service, no terms shown |
+| Monroe TN | Parcels_CAMA_A FeatureServer (services9.arcgis.com/ce7KWJtkyRqyMe6X), state CAMA export columns | Public layer, no terms shown |
+| About 30 New York counties | NYS Tax Parcels Public (services6.arcgis.com/EbVsqZ18sv1kVJ3k NYS_Tax_Parcels_Public/FeatureServer/1; Westchester_County_Parcels/0): 2025 rolls, full market value, SQFT_LIVING, YR_BLT. No sales. Owner/mail columns never requested | NYS GIS open data; counties that share their rolls publicly |
+
+Dead (values but no home size): Winona MN, Memphis/Shelby TN (CERTParcel), Charleston SC, Macomb MI, Indianapolis, Winston-Salem/Forsyth NC, Bucks PA, Lancaster PA, Dauphin PA. NYS layer has no sizes for about 25 counties (Monroe, Nassau, Dutchess, Saratoga, Niagara and others).
+| Snohomish WA | County hub (owner SnocoGIS): Parcel_Centroids FeatureServer (2026 values, situs, point), "Snohomish County Improvement Records" xlsx (item 3c5edc985cec4fba8b3938d16ed1d3c3: FinSize, YrBuilt, CondCode), Recent_Property_Sales (price, month-year). Owner/taxpayer columns never requested | Hub disclaimer_termsofuse.txt: maps/data illustrative, not an official citation; free, no login |
+
+NY towns left out (their roll's "full market value" is the unequalized assessed value): Ramapo, Clarkstown (Rockland); White Plains, Mount Pleasant, Somers, New Castle, Eastchester (Westchester). Rule in fetch_nys: drop a town whose median $/sq ft is under 35% of the median town's.
+| Hamilton TN | Assessor of Property downloads (hamiltontn.gov/DownloadRecords.aspx): AssessorExportCSV.zip (headerless, layout PDF order) + AssessorBuildingExport.zip (fixed width; SizeArea has 5 implied decimals). Points: county OpenGov_HamiltonTN/MapServer/9 + City of Chattanooga pwgis Misc/Parcels (each about half), by GIS link. 2025 reappraisal | Public download page, no terms beyond "data only"; free, no login |
+| St. Louis City MO | City open data: static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-1997-Current.zip (newest year CSV; ASMTTOTAL / 0.19 = market; BDG1AREA, BDG1YEAR). Points: city STL-Parcels FeatureServer (HANDLE). No sales | City open data portal, no license stated |

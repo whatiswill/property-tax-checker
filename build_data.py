@@ -448,7 +448,7 @@ def write_boxes(out: Path, index: dict) -> int:
 # tax year 2025 sheet, less the non-business credit. Licking and Summit: the middle of the rates measured in the
 # Ohio counties that do publish tax amounts (1.6% to 2.2%).
 COUNTY_TAX_RATE = {"ashtabula-oh": 0.016, "clark-oh": 0.016, "richland-oh": 0.017, "fairfield-oh": 0.0134, "licking-oh": 0.017, "summit-oh": 0.017, "clermont-oh": 0.017,
-                   "allegheny-pa": 0.025, "montgomery-pa": 0.05, "berks-pa": 0.04,
+                   "allegheny-pa": 0.025, "montgomery-pa": 0.05, "berks-pa": 0.04, "york-pa": 0.03,
                    "erie-ny": 0.017, "oswego-ny": 0.027, "oakland-mi": 0.014}  # Allegheny: county + municipal + school millage on 2012 base-year values
 STATES = {"oh": "OH", "ma": "MA", "ct": "CT", "il": "IL", "tx": "TX", "fl": "FL", "nc": "NC", "va": "VA", "wa": "WA", "co": "CO", "pa": "PA", "az": "AZ", "ut": "UT", "or": "OR", "nv": "NV", "wi": "WI", "mi": "MI", "md": "MD", "ne": "NE", "ny": "NY", "dc": "DC", "tn": "TN", "mo": "MO", "ok": "OK", "sc": "SC", "ga": "GA", "ia": "IA"}  # a raw file named <county>-<state>.jsonl is outside Minnesota, e.g. franklin-oh
 # States whose public file has no tax amounts: a statewide rate stands in until town rates are added. Massachusetts:
@@ -512,7 +512,7 @@ CARRIED_INTO = {slug: 2026 for slug in (
     "clark-oh", "logan-oh", "carroll-oh", "fairfield-oh", "medina-oh", "holmes-oh",
     "lucas-oh")}  # Lucas: reappraised 2024; the state's January 2026 schedule change put its next update after 2026  # reappraised or updated 2025
 # Counties still billing on an old base-year value: slug -> the tax year the values are used for.
-BASE_YEAR = {"allegheny-pa": 2027, "montgomery-pa": 2027, "berks-pa": 2027}
+BASE_YEAR = {"allegheny-pa": 2027, "montgomery-pa": 2027, "berks-pa": 2027, "york-pa": 2027}
 # Who published the values, as a homeowner would name them.
 SOURCES = {"summit-oh": "Summit County Fiscal Office", "ramsey": "Ramsey County", "goodhue": "Goodhue County", "becker": "Becker County", "waseca": "Waseca County"}
 
@@ -549,6 +549,8 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "OK":
         return f"{name} County Assessor"
     if state == "MO":
+        if name == "St. Louis City":
+            return "City of St. Louis Assessor's Office"
         return f"{name} County Assessment Department"
     if state == "DC":
         return "DC Office of Tax and Revenue, via DC GIS"
@@ -557,6 +559,8 @@ def source_name(stem: str, name: str, state: str) -> str:
             return "City of Buffalo Department of Assessment and Taxation"
         if name == "Oswego":
             return "Oswego County Real Property Tax Services, from the town and city assessors' rolls"
+        if name not in ("Bronx", "Kings", "New York", "Queens", "Richmond"):
+            return "Town and city assessors' rolls, via the NYS Tax Parcels open data from the New York State GIS Program Office"
         return "New York City Department of Finance, with City Planning's PLUTO file"
     if state == "IA":
         return "Iowa City Assessor" if name == "Johnson" else f"{name} County Assessor"
@@ -583,7 +587,7 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "AZ":
         return f"{name} County Assessor's Office"
     if state == "PA":
-        return "Philadelphia Office of Property Assessment" if name == "Philadelphia" else "Montgomery County Board of Assessment Appeals, via PASDA" if name == "Montgomery" else "Berks County Assessment Office" if name == "Berks" else f"{name} County Office of Property Assessments"
+        return "Philadelphia Office of Property Assessment" if name == "Philadelphia" else "Montgomery County Board of Assessment Appeals, via PASDA" if name == "Montgomery" else "Berks County Assessment Office" if name == "Berks" else "York County Assessment Office, via the York County Planning Commission" if name == "York" else f"{name} County Office of Property Assessments"
     if state == "VA":
         if name.endswith(" City") and name not in ("James City", "Charles City"):
             return f"City of {name[:-5]} Real Estate Assessments"
@@ -649,6 +653,8 @@ def build(raw: Path, out: Path) -> dict:
         else:
             homes, years = same_year(path.stem, read_jsonl(path))
         rate = COUNTY_TAX_RATE.get(path.stem) or STATE_TAX_RATE.get(state)
+        if state == "NY" and not COUNTY_TAX_RATE.get(path.stem) and path.stem.split("-")[0] not in ("bronx", "kings", "new", "queens", "richmond"):
+            rate = 0.025  # upstate and suburban NY: county + town + school taxes run roughly 2-3% of full value
         billed = [h["tax"] / h["emv"] for h in homes if h["tax"] and h["emv"]]
         if len(billed) >= len(homes) / 2 and len(billed) < len(homes):  # most homes have a bill: the rest get the median
             billed.sort()
