@@ -49,3 +49,7 @@ commercial use, so private only). Uploaded to the bucket by hand and tabled by t
 
 ## City building permits on ArcGIS Online (Dec 19 2026)
 Columbus OH 693,920 (2010 on); Cleveland OH 204,171 (2015 on). Akron publishes none as open data.
+
+## More county and city layers (Dec 24 2026)
+Portland Metro taxlots (Multnomah, Washington, Clackamas OR) 657,272; Washoe County NV assessor layer 194,539; City of
+Madison WI assessor layer 82,746.
