@@ -1,7 +1,7 @@
 /* Opens a copy of the site the way a visitor would and says whether it works, at iPhone and desktop size.
      node .github/scripts/check_preview.js <site address> [--places=franklin-oh,middlesex-ma,dakota] [--out=folder]
    For each place it takes a real home from the biggest city file, types its address, picks it and waits for a result.
-   Needs Playwright with Chromium. Cloud sessions can't open the pages.dev previews; a computer can.
+   Needs Playwright, with its Chromium or Chrome. Cloud sessions can't open the pages.dev previews; a computer can.
    Calls to /api/ are answered here and visitor-count and ad scripts are blocked, so a check adds nothing to the numbers. Nothing is bought or sent.
    Ends with code 1 if anything failed. */
 'use strict';
@@ -15,7 +15,8 @@ const nice = s => s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch();
+  /* Playwright's own Chromium, or the computer's Chrome (with an empty profile) where that isn't installed. */
+  const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
   let failed = 0;
   const say = (ok, what) => { if (!ok) failed++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); };
   for (const [size, device] of Object.entries(SIZES)) {
@@ -49,7 +50,7 @@ const nice = s => s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
         const verdict = (await page.textContent('#verdict')).trim().replace(/\s+/g, ' ');
         say(!errors.length, `${name}: opened in ${(loaded / 1000).toFixed(1)} s, "${verdict.slice(0, 70)}"${errors.length ? ' | ' + errors.join('; ') : ''}`);
       } catch (e) { say(false, `${name}: ${[e.message.split('\n')[0], ...errors].join('; ')}`); }
-      await page.waitForTimeout(800);
+      await page.waitForTimeout(2500);   // let the chart finish drawing
       await page.screenshot({ path: path.join(out, `${size}-${place}.png`) }).catch(() => {});
       await page.close();
     }
