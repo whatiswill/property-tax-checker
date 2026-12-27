@@ -1650,6 +1650,9 @@ const boxCache=new Map();
 const loadBoxes=cs=>{if(!boxCache.has(cs))boxCache.set(cs,getJSON('data/boxes/'+cs+'.json').catch(()=>null));return boxCache.get(cs)};
 async function choose(m,quiet){
   const my=++pickSeq,mine=()=>my===pickSeq;
+  /* A key typed just before the pick is still waiting to search: drop it, or its list reopens over the result,
+     forgets the pick and stops the page partway down. */
+  clearTimeout(timer);clearTimeout(pre);seq++;
   picked=m;matches=[];showSug('');$('addr').value=nice(m.addr);hideKeyboard();stickyFor(false);$('err').textContent='';
   $('result').classList.add('stale');busy(true);
   try{
@@ -1925,7 +1928,9 @@ $('err').addEventListener('click',e=>{if(e.target.id==='errOther')toggleOther(tr
 /* Print and share */
 $('againBtn').addEventListener('click',()=>{stickyFor(false);$('addr').value='';picked=null;history.replaceState(null,'',location.pathname);$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('addr').focus({preventScroll:true}),350)});
 /* On a phone the keyboard covers half the screen: lift the search box to the top so the matches show above it. */
-$('addr').addEventListener('focus',()=>{if(innerWidth<720)setTimeout(()=>{const y=$('addr').getBoundingClientRect().top+scrollY-70;if(Math.abs(y-scrollY)>40)scrollTo({top:y,behavior:'smooth'})},250)});
+/* Not if the box lost focus again meanwhile: picking a home focuses it for a moment, and this late scroll back to
+   the box used to cancel the scroll down to the result, leaving the page partway. */
+$('addr').addEventListener('focus',()=>{if(innerWidth<720)setTimeout(()=>{if(document.activeElement!==$('addr'))return;const y=$('addr').getBoundingClientRect().top+scrollY-70;if(Math.abs(y-scrollY)>40)scrollTo({top:y,behavior:'smooth'})},250)});
 $('printBtn').addEventListener('click',()=>{$('comps').classList.add('all');window.print()});
 $('shareBtn').addEventListener('click',async()=>{
   const url=location.href,t=$('shareTxt'),done=msg=>{t.textContent=msg;setTimeout(()=>t.textContent='Share',2500)};
