@@ -1546,9 +1546,13 @@ async function findMatches(v){
       if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
       const k=ks[ki],st=norm(addr).split(' ').slice(1);b.pr.push({addr,path:k.path,city:k.city,county:k.county,st,hay:st.concat(k.ct)})}}
   const rows=b.pr;
+  /* "1030 Highland" means Highland Ave before Cedar Highlands Blvd: homes whose street name begins with the typed
+     words (a leading N, S, E or W aside, typed or on record) come ahead of homes where a word only appears later. */
+  const DIR=/^(N|S|E|W|NE|NW|SE|SW)$/,lead=(st,toks)=>{const a=st.length>1&&DIR.test(st[0])?st.slice(1):st,t=toks.length>1&&DIR.test(toks[0])?toks.slice(1):toks;
+    return t.length&&t.length<=a.length&&t.every((x,i)=>i<t.length-1?a[i]===x:a[i].startsWith(x))?0:1};
   const scan=(toks,short)=>{const out=[],conn=[];
   for(const {addr,path,city,county,st,hay} of rows){
-    if(toks.every(t=>hay.some(h=>h.startsWith(t))))out.push({addr,path,city,county,inStreet:toks.every(t=>st.some(h=>h.startsWith(t)))?0:1});
+    if(toks.every(t=>hay.some(h=>h.startsWith(t))))out.push({addr,path,city,county,inStreet:toks.every(t=>st.some(h=>h.startsWith(t)))?0:1,lead:lead(st,toks)});
     else if(short&&stateOf(path.split('/')[0])==='CT'&&short.every(t=>hay.some(h=>h.startsWith(t))))conn.push({addr,path,city,county,inStreet:short.every(t=>st.some(h=>h.startsWith(t)))?0:1});
   }
   out.push(...conn);return out};
@@ -1584,7 +1588,7 @@ async function findMatches(v){
   for(const o of out)o.rank=first(o);
   /* Street-name matches first; a typed city name only narrows. */
   const conflict=out.conflict;
-  out.sort((a,b)=>a.rank-b.rank||(a.alt||0)-(b.alt||0)||a.inStreet-b.inStreet||ABC.compare(a.addr,b.addr)||ABC.compare(a.city,b.city));
+  out.sort((a,b)=>a.rank-b.rank||(a.alt||0)-(b.alt||0)||a.inStreet-b.inStreet||(a.lead??1)-(b.lead??1)||ABC.compare(a.addr,b.addr)||ABC.compare(a.city,b.city));
   out.conflict=conflict;out.loose=loose&&!conflict;
   return out;
 }
