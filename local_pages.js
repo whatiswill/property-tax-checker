@@ -154,7 +154,8 @@ const FOOT_ = kind => `<footer><div class="wrap"><p>These figures are counts of 
 
 function deadline(p) {
   if (p.kind === 'ma') return `<p class="due"><b>File by the due date on your first actual tax bill${FAC.maDue(`${p.county.slug}/${p.file}`) ? ': ' + esc(FAC.maDue(`${p.county.slug}/${p.file}`)) + ' in ' + esc(p.name) : ', usually February 1, 2027'}.</b> ${esc(p.name)} sends quarterly tax bills, so the application (State Tax Form 128) goes to the ${esc(p.name)} Board of Assessors by the due date of the first actual bill of fiscal 2027. If the actual bills were mailed after December 31, the due date is May 1 or 30 days after mailing, whichever is later. Check the date on your bill. It is free to apply, and a postmark counts. Keep paying your bill on time while you wait.</p>`;
-  const open = p.county.slug === 'franklin-oh' ? 'The board is taking complaints now, until March 31, 2027.' : 'The board takes complaints from January 1 to March 31, 2027.';
+  /* Pages are rebuilt every Monday, so from the build of January 4, 2027 (when board offices reopen) they say the window is open. */
+  const open = p.county.slug === 'franklin-oh' || Date.now() >= Date.UTC(2027, 0, 4) ? 'The board is taking complaints now, until March 31, 2027.' : 'The board takes complaints from January 1 to March 31, 2027.';
   const link = p.filing ? ` <a href="${esc(p.filing)}" rel="nofollow">The board's filing page</a>.` : '';
   return `<p class="due"><b>Board of Revision complaints are due March 31, 2027.</b> ${open} Filing is free.${link} Ohio boards decide mostly on sales and appraisals, so a recent sale of your home, or of similar homes nearby, is the strongest evidence.</p>`;
 }
