@@ -26,6 +26,12 @@ try {
   const src = fs.readFileSync(path.join(ROOT, 'server', 'packet_app.js'), 'utf8');
   for (const m of src.matchAll(/'([a-z-]+-oh)':\{county:'[^']+'[^]*?filing:'([^']+)'/g)) filing[m[1]] = m[2];
 } catch { /* pages still build; they fall back to a search link */ }
+/* Each Ohio board's own filing steps (where the form goes, online or paper, notary), also as the packet states them. */
+const filingHow = {};
+try {
+  const src = fs.readFileSync(path.join(ROOT, 'server', 'packet_app.js'), 'utf8');
+  for (const m of src.matchAll(/'([a-z-]+-oh)':\{county:'[^']+'[^]*?filing:'[^']+',\s*how:'((?:[^'\\]|\\.)*)'/g)) filingHow[m[1]] = m[2].replace(/\\(.)/g, '$1');
+} catch { /* pages still build without the section */ }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -113,6 +119,7 @@ h2{font-size:22px;margin:0 0 10px}.hero p{margin:0;max-width:600px}
 .lc{display:flex;margin:20px 0 0;max-width:560px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.lc input[name=a]{flex:1;min-width:0;border:0;padding:0 14px;font:500 17px Inter,sans-serif;height:54px;color:var(--ink);outline:0}.lc button{border:0;background:var(--teal);color:#fff;font:700 16px Inter,sans-serif;padding:0 16px;cursor:pointer;white-space:nowrap}.lc button:hover{background:var(--teal-d)}.lcnote{font-size:13px;color:#9ba1a9;margin:8px 0 0!important}
 section{padding:30px 0;border-bottom:1px solid var(--line)}section p{margin:0 0 10px}
 .due{background:var(--tint);border-left:4px solid var(--coral);padding:14px 16px;border-radius:8px}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin:10px 0}.small{font-size:13px;color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace}
 .list a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}.list a span{float:right;font-weight:500;color:var(--brick);font-family:"IBM Plex Mono",ui-monospace,monospace}
 footer{font-size:13px;color:var(--mute);padding:26px 0 40px}
@@ -159,6 +166,22 @@ function deadline(p) {
   return `<p class="due"><b>Board of Revision complaints are due March 31, 2027.</b> ${open} Filing is free.${link} Ohio boards decide mostly on sales and appraisals, so a recent sale of your home, or of similar homes nearby, is the strongest evidence.</p>`;
 }
 
+/* "How do I file with the <county> Board of Revision": the steps in one place, for people who search for exactly that.
+   Ohio selling counties only, and only where the board's own steps are on record in server/packet_app.js. */
+function howToFile(p) {
+  const how = p.kind === 'oh' && filingHow[p.county.slug];
+  if (!how) return '';
+  const form = p.filing ? `<a href="${esc(p.filing)}" rel="nofollow">The board's filing page</a> has it.` : "The county auditor's website has it.";
+  return `<section id="how-to-file"><h2>How to file with the ${esc(p.name)} Board of Revision</h2>
+<ol class="steps">
+<li><b>See whether you have a case.</b> <a href="${p.check}">Check your address</a>, free. It lines your home up against the 25 nearest similar homes and recent sales.</li>
+<li><b>Get the form.</b> The complaint is Ohio's form DTE 1, "Complaint Against the Valuation of Real Property". ${form}</li>
+<li><b>Send it in on time.</b> ${esc(how)}</li>
+<li><b>Add your evidence.</b> A recent sale of your home, or an appraisal, counts most. Filing is free and you can do it yourself.</li>
+</ol>
+<p class="small">Taken from the board's own pages, checked in December 2026. Rules can change, so the board's instructions are the final word.</p></section>`;
+}
+
 function page(p) {
   const share = pct(p.below, p.n), above = pct(p.over, p.tested), where = p.kind === 'oh' ? `${p.name}, Ohio` : `${p.name}, Massachusetts`;
   const valueWord = p.kind === 'oh' ? "county's value" : 'assessment';
@@ -179,6 +202,7 @@ ${checkForm(p.check)}
 </div></div>
 <main class="wrap">
 <section><h2>The deadline</h2>${deadline(p)}</section>
+${howToFile(p)}
 ${rows ? `<section><h2>By area</h2><p>Areas with at least ${MIN_PLACE_SALES} counted sales, highest share first.</p><table><thead><tr><th>Area</th><th class="n">Sales</th><th class="n">Below</th></tr></thead><tbody>${rows}</tbody></table></section>` : ''}
 <section><h2>How we counted</h2>
 <p>We looked at all ${num(p.homes)} houses and condos in the ${p.kind === 'oh' ? "auditor's" : "state's"} public parcel records for ${esc(p.name)}. The records keep each home's last recorded sale. A sale counts if it closed on or after January 1, 2025 at a price of at least half the ${valueWord}; we leave out lower prices because many are not open-market sales. These are not verified open-market sales. "Below" means the price was at least $10,000 under the ${valueWord} on record today.</p>
