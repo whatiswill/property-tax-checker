@@ -1038,6 +1038,9 @@ function spanLine(cs,yearly){const c=countyOf(cs),nx=OH_NEXT[cs],n=nx-2026;
    gives each town's assessment year (vy). */
 const townYear=path=>{const [cs,file]=String(path||'').split('/'),t=(countyOf(cs).cities||[]).find(x=>x.file===file);return t&&t.vy||0};
 const MA_FY=2027,MA_DUE='February 1, 2027';
+/* Whole days from today to a date written like "March 31, 2027" (the visitor's own calendar day); null if it can't be read. */
+const daysLeft=txt=>{const d=new Date(txt);if(isNaN(d))return null;const n=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const ohOpenNow=cs=>cs==='franklin-oh'||new Date()>=new Date(2027,0,4);
 /* Connecticut: towns revalue every five years. A town marked rv has new October 1, 2026 values on its notices that the
    state's file does not hold yet, so the owner types the new value in and it is compared with recent sales. */
 const CT_DUE='February 20, 2027',CT_LIST=2026;
@@ -1075,7 +1078,7 @@ const ctSteps=(town,rv)=>{const T=town?esc(town):'',the=T||'town';return `
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
 const ohSteps=(county,site,how,deadline,window)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${site?`<a href="${site}">${county} County Auditor's site</a>`:`${county} County Auditor's website`} and check the size, bedrooms and baths. Errors are the easiest fix.</li>
-      <li><b>File a free complaint by ${deadline}.</b> Form DTE 1, to the ${county} County Board of Revision. ${how?`<a href="${how}">How to file</a>.`:`The Auditor's website has the form.`}</li>
+      <li><b>File a free complaint by ${deadline}.</b> Form DTE 1, to the ${county} County Board of Revision, which takes complaints ${window}. ${how?`<a href="${how}">How to file</a>.`:`The Auditor's website has the form.`}</li>
       <li><b>Bring sales, not just values.</b> The board decides your value as of January 1, 2026. Recent sales of similar homes (listed above) or an appraisal count most. Repair estimates help show condition.</li>
       <li><b>Make it count.</b> You usually get one complaint per home until the next county-wide update.</li>`;
 /* Illinois (Cook County), Texas and Florida: the free checker only, no packet. Steps checked December 2026 against the
@@ -1892,12 +1895,18 @@ function render(you,r,m){
     $('buyWhat').textContent='A printable packet made for this home:';
     $('buyList').innerHTML=(st==='MA'?['Similar homes\' sales and assessments','Form 128, filled in from your answers',`${m.city} steps and deadline`]:mn?['The similar homes, side by side','Ready-to-sign letters',"Your county's steps"]
       :[ownBuy?'The recorded sale and nearby sales':'Recent nearby sales','The state\'s DTE 1 form, filled in from your answers',`${m.county} County steps and deadline`]).map(x=>`<li>${esc(x)}</li>`).join('');
-    $('buyDue').textContent=mn?'':st==='MA'?(FAC.maDue(m.path)?`Deadline: ${FAC.maDue(m.path)}.`:`Deadline: your actual bill's due date, usually ${MA_DUE}.`):'Deadline: March 31, 2027.';
+    /* The deadline, how many days are left, and for Ohio whether the board is taking complaints yet. Ohio boards take
+       them January 1 to March 31; offices reopen Monday, January 4, 2027, so "open now" starts then (Franklin
+       County's board already takes them). */
+    const due=mn?'':st==='MA'?(FAC.maDue(m.path)?`${FAC.maDue(m.path)}`:`your actual bill's due date, usually ${MA_DUE}`):'March 31, 2027';
+    const left=daysLeft(st==='MA'?(FAC.maDue(m.path)||MA_DUE):'March 31, 2027'),about=st==='MA'&&!FAC.maDue(m.path)?'about ':'',leftTxt=left>1?` (${about}${left} days left)`:left===1?' (1 day left)':left===0?' (today)':'';
+    const openTxt=st!=='OH'?'':ohOpenNow(cs)?'Filing is open now. ':'Filing opens in early January. ';
+    $('buyDue').textContent=mn?'':`${openTxt}Deadline: ${due}${leftTxt}.`;$('buyDue').dataset.due=due;
     $('buySample').href='packet.html?sample=1'+(mn?'':st==='MA'?'&state=ma':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref+FAC.utmQuery()}
-  $('saveBox').hidden=!(offer&&(PREVIEW_HOST||(RESULT_FORM_URL&&RESULT_LIVE)));if(offer){$('saveNote').textContent='One email, sent once. Unsubscribe with one tap.';$('saveBox').dataset.due=$('buyDue').textContent.replace(/^Deadline: /,'').replace(/\.$/,'')}
+  $('saveBox').hidden=!(offer&&(PREVIEW_HOST||(RESULT_FORM_URL&&RESULT_LIVE)));if(offer){$('saveNote').textContent='One email, sent once. Unsubscribe with one tap.';$('saveBox').dataset.due=$('buyDue').dataset.due||''}
   setReview(m.path.split('/')[0],m.county,m.city,m.path);
   $('result').style.display='block';drawStrip(r);drawMap(you,r);stickyFor(!!offer);
 }
