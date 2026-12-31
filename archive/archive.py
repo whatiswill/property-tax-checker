@@ -626,13 +626,19 @@ FHFA = ["https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv", "https://www
         "https://www.fhfa.gov/hpi/download/annual/hpi_at_bdl_tract.csv", "https://www.fhfa.gov/hpi/download/annual/hpi_at_bdl_zip5.csv"]
 
 
+# Places whose data is on hold (no new copies) until Will decides: Waseca MN's attorney asked on Dec 30 2026 that the
+# Dec 16 file be deleted as non-public. Nothing already stored is deleted here; new copies just leave it out.
+ON_HOLD = ("waseca",)
+
+
 def extras_group(work: Path, store: Store, entries: list, table) -> None:
     import tarfile
     site = Path(__file__).resolve().parent.parent / "site" / "data"
     if site.exists():
         dest = work / "checker-site-data.tar.gz"
         with tarfile.open(dest, "w:gz") as tar:
-            tar.add(site, arcname="site-data")
+            tar.add(site, arcname="site-data",
+                    filter=lambda ti: None if any(h in ti.name.lower() for h in ON_HOLD) else ti)
         digest = sha256(dest)
         key = f"raw/{digest}.tar.gz"
         fresh = not store.has(key)
