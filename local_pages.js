@@ -26,6 +26,12 @@ try {
   const src = fs.readFileSync(path.join(ROOT, 'server', 'packet_app.js'), 'utf8');
   for (const m of src.matchAll(/'([a-z-]+-oh)':\{county:'[^']+'[^]*?filing:'([^']+)'/g)) filing[m[1]] = m[2];
 } catch { /* pages still build; they fall back to a search link */ }
+/* Each Ohio board's own filing steps (where the form goes, online or paper, notary), also as the packet states them. */
+const filingHow = {};
+try {
+  const src = fs.readFileSync(path.join(ROOT, 'server', 'packet_app.js'), 'utf8');
+  for (const m of src.matchAll(/'([a-z-]+-oh)':\{county:'[^']+'[^]*?filing:'[^']+',\s*how:'((?:[^'\\]|\\.)*)'/g)) filingHow[m[1]] = m[2].replace(/\\(.)/g, '$1');
+} catch { /* pages still build without the section */ }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -113,6 +119,7 @@ h2{font-size:22px;margin:0 0 10px}.hero p{margin:0;max-width:600px}
 .lc{display:flex;margin:20px 0 0;max-width:560px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.lc input[name=a]{flex:1;min-width:0;border:0;padding:0 14px;font:500 17px Inter,sans-serif;height:54px;color:var(--ink);outline:0}.lc button{border:0;background:var(--teal);color:#fff;font:700 16px Inter,sans-serif;padding:0 16px;cursor:pointer;white-space:nowrap}.lc button:hover{background:var(--teal-d)}.lcnote{font-size:13px;color:#9ba1a9;margin:8px 0 0!important}
 section{padding:30px 0;border-bottom:1px solid var(--line)}section p{margin:0 0 10px}
 .due{background:var(--tint);border-left:4px solid var(--coral);padding:14px 16px;border-radius:8px}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin:10px 0}.small{font-size:13px;color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace}
 .list a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}.list a span{float:right;font-weight:500;color:var(--brick);font-family:"IBM Plex Mono",ui-monospace,monospace}
 footer{font-size:13px;color:var(--mute);padding:26px 0 40px}
@@ -154,9 +161,26 @@ const FOOT_ = kind => `<footer><div class="wrap"><p>These figures are counts of 
 
 function deadline(p) {
   if (p.kind === 'ma') return `<p class="due"><b>File by the due date on your first actual tax bill${FAC.maDue(`${p.county.slug}/${p.file}`) ? ': ' + esc(FAC.maDue(`${p.county.slug}/${p.file}`)) + ' in ' + esc(p.name) : ', usually February 1, 2027'}.</b> ${esc(p.name)} sends quarterly tax bills, so the application (State Tax Form 128) goes to the ${esc(p.name)} Board of Assessors by the due date of the first actual bill of fiscal 2027. If the actual bills were mailed after December 31, the due date is May 1 or 30 days after mailing, whichever is later. Check the date on your bill. It is free to apply, and a postmark counts. Keep paying your bill on time while you wait.</p>`;
-  const open = p.county.slug === 'franklin-oh' ? 'The board is taking complaints now, until March 31, 2027.' : 'The board takes complaints from January 1 to March 31, 2027.';
+  /* Pages are rebuilt every Monday, so from the build of January 4, 2027 (when board offices reopen) they say the window is open. */
+  const open = p.county.slug === 'franklin-oh' || Date.now() >= Date.UTC(2027, 0, 4) ? 'The board is taking complaints now, until March 31, 2027.' : 'The board takes complaints from January 1 to March 31, 2027.';
   const link = p.filing ? ` <a href="${esc(p.filing)}" rel="nofollow">The board's filing page</a>.` : '';
   return `<p class="due"><b>Board of Revision complaints are due March 31, 2027.</b> ${open} Filing is free.${link} Ohio boards decide mostly on sales and appraisals, so a recent sale of your home, or of similar homes nearby, is the strongest evidence.</p>`;
+}
+
+/* "How do I file with the <county> Board of Revision": the steps in one place, for people who search for exactly that.
+   Ohio selling counties only, and only where the board's own steps are on record in server/packet_app.js. */
+function howToFile(p) {
+  const how = p.kind === 'oh' && filingHow[p.county.slug];
+  if (!how) return '';
+  const form = p.filing ? `<a href="${esc(p.filing)}" rel="nofollow">The board's filing page</a> has it.` : "The county auditor's website has it.";
+  return `<section id="how-to-file"><h2>How to file with the ${esc(p.name)} Board of Revision</h2>
+<ol class="steps">
+<li><b>See whether you have a case.</b> <a href="${p.check}">Check your address</a>, free. It lines your home up against the 25 nearest similar homes and recent sales.</li>
+<li><b>Get the form.</b> The complaint is Ohio's form DTE 1, "Complaint Against the Valuation of Real Property". ${form}</li>
+<li><b>Send it in on time.</b> ${esc(how)}</li>
+<li><b>Add your evidence.</b> A recent sale of your home, or an appraisal, counts most. Filing is free and you can do it yourself.</li>
+</ol>
+<p class="small">Taken from the board's own pages, checked in December 2026. Rules can change, so the board's instructions are the final word.</p></section>`;
 }
 
 function page(p) {
@@ -179,6 +203,7 @@ ${checkForm(p.check)}
 </div></div>
 <main class="wrap">
 <section><h2>The deadline</h2>${deadline(p)}</section>
+${howToFile(p)}
 ${rows ? `<section><h2>By area</h2><p>Areas with at least ${MIN_PLACE_SALES} counted sales, highest share first.</p><table><thead><tr><th>Area</th><th class="n">Sales</th><th class="n">Below</th></tr></thead><tbody>${rows}</tbody></table></section>` : ''}
 <section><h2>How we counted</h2>
 <p>We looked at all ${num(p.homes)} houses and condos in the ${p.kind === 'oh' ? "auditor's" : "state's"} public parcel records for ${esc(p.name)}. The records keep each home's last recorded sale. A sale counts if it closed on or after January 1, 2025 at a price of at least half the ${valueWord}; we leave out lower prices because many are not open-market sales. These are not verified open-market sales. "Below" means the price was at least $10,000 under the ${valueWord} on record today.</p>
@@ -208,7 +233,7 @@ ${checkForm('/')}</div></div>
 /* ---------- Every other covered place: one "is your home assessed too high?" page per county and per city or
    town with enough homes, so people searching for their own place find the free check. These pages never mention the
    packet outside the places where it is on sale, and state each state's appeal window only in general terms. ---------- */
-const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado', PA: 'Pennsylvania', AZ: 'Arizona', UT: 'Utah', OR: 'Oregon', NV: 'Nevada', WI: 'Wisconsin', MI: 'Michigan', MD: 'Maryland', NE: 'Nebraska', NY: 'New York', DC: 'Washington, DC', TN: 'Tennessee', MO: 'Missouri', OK: 'Oklahoma', SC: 'South Carolina', GA: 'Georgia', IA: 'Iowa' };
+const STATE = { OH: 'Ohio', MA: 'Massachusetts', MN: 'Minnesota', CT: 'Connecticut', IL: 'Illinois', TX: 'Texas', FL: 'Florida', NC: 'North Carolina', VA: 'Virginia', WA: 'Washington', CO: 'Colorado', PA: 'Pennsylvania', AZ: 'Arizona', UT: 'Utah', OR: 'Oregon', NV: 'Nevada', WI: 'Wisconsin', MI: 'Michigan', MD: 'Maryland', NE: 'Nebraska', NY: 'New York', DC: 'Washington, DC', TN: 'Tennessee', MO: 'Missouri', OK: 'Oklahoma', SC: 'South Carolina', GA: 'Georgia', IA: 'Iowa', MT: 'Montana' };
 const CITY_MIN = 1500;               // a city (all its ZIP parts together) needs this many homes for its own page
 const TOWN_MIN = 300;                // Massachusetts and Connecticut towns: each town is its own assessor
 const RULES = {
@@ -238,6 +263,7 @@ const RULES = {
   MO: "In Missouri, counties set new values in odd years, with notices around June. Appeals go to the County Board of Equalization, usually by mid-July.",
   SC: "In South Carolina, counties reassess every five years. In other years you can send the County Assessor a written objection at any time; filed before January 16 it counts for that tax year.",
   IA: "In Iowa, values are set as of January 1. Protests go to the county Board of Review from April 2 to April 30.",
+  MT: "In Montana, the Department of Revenue reappraises every two years. Ask for an informal review (Form AB-26) within 30 days of your notice; new notices come in 2027.",
   GA: "In Georgia, counties mail assessment notices each spring. Appeals go to the county Board of Assessors within 45 days of the notice.",
   OK: "In Oklahoma, values are set as of January 1. A written informal protest to the County Assessor is due 30 days after a notice of increase, or by the first Monday in April if the value did not change; then the County Board of Equalization.",
   AZ: "In Arizona, the county Assessor mails notices of value in February, and you have 60 days from the notice to appeal to the Assessor; after that, the State Board of Equalization.",

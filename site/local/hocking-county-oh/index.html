@@ -18,6 +18,7 @@ h2{font-size:22px;margin:0 0 10px}.hero p{margin:0;max-width:600px}
 .lc{display:flex;margin:20px 0 0;max-width:560px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.lc input[name=a]{flex:1;min-width:0;border:0;padding:0 14px;font:500 17px Inter,sans-serif;height:54px;color:var(--ink);outline:0}.lc button{border:0;background:var(--teal);color:#fff;font:700 16px Inter,sans-serif;padding:0 16px;cursor:pointer;white-space:nowrap}.lc button:hover{background:var(--teal-d)}.lcnote{font-size:13px;color:#9ba1a9;margin:8px 0 0!important}
 section{padding:30px 0;border-bottom:1px solid var(--line)}section p{margin:0 0 10px}
 .due{background:var(--tint);border-left:4px solid var(--coral);padding:14px 16px;border-radius:8px}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin:10px 0}.small{font-size:13px;color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace}
 .list a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}.list a span{float:right;font-weight:500;color:var(--brick);font-family:"IBM Plex Mono",ui-monospace,monospace}
 footer{font-size:13px;color:var(--mute);padding:26px 0 40px}
@@ -41,7 +42,7 @@ footer{margin-top:auto;padding:22px 0 40px}footer .wrap{padding:0 36px}
 @media print{html,body{background:#fff}section>.wrap,main.wrap>section{box-shadow:none}}</style></head><body>
 <header><div class="wrap"><a href="/"><img src="/brand/icon.svg" alt="">Fair Assessment Check</a></div></header>
 <div class="hero"><div class="wrap">
-<div class="eyebrow">Hocking County, Ohio · public records, updated December 25, 2026</div>
+<div class="eyebrow">Hocking County, Ohio · public records, updated December 28, 2026</div>
 <h1>13% of recent Hocking County homes sold for $10,000+ less than the county's value</h1>
 <p>That is about 1 in 8 homes sold since January 2025. If yours looks high too, you can ask for a review yourself, for free.</p>
 <form class="lc" action="/" method="get"><input type="hidden" name="c" value="hocking-oh"><input name="a" type="text" autocomplete="street-address" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. 123 Main St" aria-label="Your street address" required><button type="submit">Check my home</button></form><p class="lcnote">Free · no sign-up · about 20 seconds</p>
@@ -52,6 +53,14 @@ footer{margin-top:auto;padding:22px 0 40px}footer .wrap{padding:0 36px}
 </div></div>
 <main class="wrap">
 <section><h2>The deadline</h2><p class="due"><b>Board of Revision complaints are due March 31, 2027.</b> The board takes complaints from January 1 to March 31, 2027. Filing is free. <a href="https://auditor.hocking.oh.gov/Posts" rel="nofollow">The board's filing page</a>. Ohio boards decide mostly on sales and appraisals, so a recent sale of your home, or of similar homes nearby, is the strongest evidence.</p></section>
+<section id="how-to-file"><h2>How to file with the Hocking County Board of Revision</h2>
+<ol class="steps">
+<li><b>See whether you have a case.</b> <a href="/?c=hocking-oh">Check your address</a>, free. It lines your home up against the 25 nearest similar homes and recent sales.</li>
+<li><b>Get the form.</b> The complaint is Ohio's form DTE 1, "Complaint Against the Valuation of Real Property". <a href="https://auditor.hocking.oh.gov/Posts" rel="nofollow">The board's filing page</a> has it.</li>
+<li><b>Send it in on time.</b> The Hocking County board takes complaints from January 1 to March 31, 2027, in person or by mail at the Hocking County Auditor, 1 East Main Street, Logan, OH 43138. The state&#39;s printed form has a notary block: unless the board tells you otherwise, sign it in front of a notary. Call (740) 385-2127 with questions.</li>
+<li><b>Add your evidence.</b> A recent sale of your home, or an appraisal, counts most. Filing is free and you can do it yourself.</li>
+</ol>
+<p class="small">Taken from the board's own pages, checked in December 2026. Rules can change, so the board's instructions are the final word.</p></section>
 
 <section><h2>How we counted</h2>
 <p>We looked at all 3,884 houses and condos in the auditor's public parcel records for Hocking County. The records keep each home's last recorded sale. A sale counts if it closed on or after January 1, 2025 at a price of at least half the county's value; we leave out lower prices because many are not open-market sales. These are not verified open-market sales. "Below" means the price was at least $10,000 under the county's value on record today.</p>

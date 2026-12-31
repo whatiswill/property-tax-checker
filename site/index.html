@@ -1038,6 +1038,9 @@ function spanLine(cs,yearly){const c=countyOf(cs),nx=OH_NEXT[cs],n=nx-2026;
    gives each town's assessment year (vy). */
 const townYear=path=>{const [cs,file]=String(path||'').split('/'),t=(countyOf(cs).cities||[]).find(x=>x.file===file);return t&&t.vy||0};
 const MA_FY=2027,MA_DUE='February 1, 2027';
+/* Whole days from today to a date written like "March 31, 2027" (the visitor's own calendar day); null if it can't be read. */
+const daysLeft=txt=>{const d=new Date(txt);if(isNaN(d))return null;const n=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const ohOpenNow=cs=>cs==='franklin-oh'||new Date()>=new Date(2027,0,4);
 /* Connecticut: towns revalue every five years. A town marked rv has new October 1, 2026 values on its notices that the
    state's file does not hold yet, so the owner types the new value in and it is compared with recent sales. */
 const CT_DUE='February 20, 2027',CT_LIST=2026;
@@ -1075,13 +1078,13 @@ const ctSteps=(town,rv)=>{const T=town?esc(town):'',the=T||'town';return `
 /* "What to do" for Ohio homes: Ohio has one Board of Revision step, with its own dates and evidence rules. */
 const ohSteps=(county,site,how,deadline,window)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${site?`<a href="${site}">${county} County Auditor's site</a>`:`${county} County Auditor's website`} and check the size, bedrooms and baths. Errors are the easiest fix.</li>
-      <li><b>File a free complaint by ${deadline}.</b> Form DTE 1, to the ${county} County Board of Revision. ${how?`<a href="${how}">How to file</a>.`:`The Auditor's website has the form.`}</li>
+      <li><b>File a free complaint by ${deadline}.</b> Form DTE 1, to the ${county} County Board of Revision, which takes complaints ${window}. ${how?`<a href="${how}">How to file</a>.`:`The Auditor's website has the form.`}</li>
       <li><b>Bring sales, not just values.</b> The board decides your value as of January 1, 2026. Recent sales of similar homes (listed above) or an appraisal count most. Repair estimates help show condition.</li>
       <li><b>Make it count.</b> You usually get one complaint per home until the next county-wide update.</li>`;
 /* Illinois (Cook County), Texas and Florida: the free checker only, no packet. Steps checked December 2026 against the
    Cook County Assessor's and Board of Review's appeal pages, the Texas Comptroller's protest guide and the Florida
    Department of Revenue's Value Adjustment Board guide. */
-const NEW_STATES={IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington',CO:'Colorado',PA:'Pennsylvania',AZ:'Arizona',UT:'Utah',OR:'Oregon',NV:'Nevada',WI:'Wisconsin',MI:'Michigan',MD:'Maryland',NE:'Nebraska',NY:'New York',DC:'Washington, DC',TN:'Tennessee',MO:'Missouri',OK:'Oklahoma',SC:'South Carolina',GA:'Georgia',IA:'Iowa'};
+const NEW_STATES={IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington',CO:'Colorado',PA:'Pennsylvania',AZ:'Arizona',UT:'Utah',OR:'Oregon',NV:'Nevada',WI:'Wisconsin',MI:'Michigan',MD:'Maryland',NE:'Nebraska',NY:'New York',DC:'Washington, DC',TN:'Tennessee',MO:'Missouri',OK:'Oklahoma',SC:'South Carolina',GA:'Georgia',IA:'Iowa',MT:'Montana'};
 /* Lake County, Illinois: checked December 2026 against the Lake County Board of Review's 2026 information and
    filing-deadline pages (each township's window closes about 30 days after its assessments are published, late
    July to October; online filing, no fee). */
@@ -1214,6 +1217,14 @@ const iaSteps=(county,vy)=>`
       <li><b>Know which value you are checking.</b> The values shown here are ${county==='Johnson'?'Iowa City':esc(county||'the county')}'s ${vy||2026} assessments, as of January 1. Iowa taxes part of that value under the state's rollback.</li>
       <li><b>Ask the Assessor for an informal review in April</b>, then file a protest with the Board of Review between April 2 and April 30, 2027. It is free. Bring the similar homes and sales above.</li>
       <li><b>Then the Property Assessment Appeal Board or district court</b> if you disagree with the board.</li>`;
+/* Montana (Department of Revenue appeals page, checked December 2026): statewide reappraisal every two years; the
+   2025-2026 values are as of January 1, 2024, and new notices come in 2027. Informal review (Form AB-26) within 30 days
+   of the notice's date, or a direct appeal to the County Tax Appeal Board in the same 30 days. */
+const mtSteps=(county,vy)=>`
+      <li><b>Check your home's record first.</b> Look your home up in the Montana Department of Revenue's property records (Montana Cadastral) and check the size, age and features. A wrong record is the easiest thing to fix.</li>
+      <li><b>Know which value you are checking.</b> The values shown here are the Department of Revenue's ${vy||2026} market values for ${esc(county||'the county')} County, from the 2025-2026 reappraisal (valued as of January 1, 2024). New values come with the 2027 notices.</li>
+      <li><b>Ask for an informal review (Form AB-26) within 30 days of the date on your notice.</b> It is free. Bring the similar homes above.</li>
+      <li><b>Then the County Tax Appeal Board</b>, and after it the Montana Tax Appeal Board, if you disagree.</li>`;
 const scSteps=(county)=>`
       <li><b>Check your home's record first.</b> Look your home up on the ${esc(county||'county')} County Assessor's website and check the size, age and features. A wrong record is the easiest thing to fix.</li>
       <li><b>Know which value you are checking.</b> The values shown here are ${esc(county||'the county')}'s appraised market values from its 2025 reassessment (as of December 31, 2024), used until the next reassessment. They are not the capped taxable value or the 4% assessment on your bill.</li>
@@ -1405,6 +1416,8 @@ const REMIND={
       teaser:'<b>In South Carolina you can object to your value in writing at any time</b>; before January 16 it counts for that tax year. We can send you one reminder.',btn:'Remind me'},
   IA:{none:true,tag:'Iowa homes · protests in April',price:false,letters:'appeal worksheet',head:'Get a reminder before April protests',note:'One email before the April 2027 window. No spam.',
       teaser:'<b>Iowa protests go to the Board of Review April 2 to 30</b>. We can send you one reminder.',btn:'Remind me'},
+  MT:{none:true,tag:'Montana homes · reviews after 2027 notices',price:false,letters:'appeal worksheet',head:'Get a reminder when 2027 notices come',note:'One email when the 2027 reappraisal notices arrive. No spam.',
+      teaser:'<b>Montana reviews are due 30 days after your notice</b>. New notices come in 2027. We can send you one reminder.',btn:'Remind me'},
   GA:{none:true,tag:'Georgia homes · notices in spring',price:false,letters:'appeal worksheet',head:'Get a reminder when notices go out',note:'One email when 2027 notices go out. No spam.',
       teaser:'<b>Georgia counties mail assessment notices in spring</b>, with 45 days to appeal. We can send you one reminder.',btn:'Remind me'},
   OK:{none:true,tag:'Oklahoma homes · notices in spring',price:false,letters:'appeal worksheet',head:'Get a reminder before the protest deadline',note:'One email before the 2027 deadline. No spam.',
@@ -1435,8 +1448,8 @@ function setSteps(countySlug,town,path){
   const st=$('steps');
   const state=stateOf(countySlug),oh=state==='OH',ma=state==='MA',ct=state==='CT',c=index&&index.counties.find(x=>x.slug===countySlug);
   const nw=NEW_STATES[state],cn=c?c.name:'';
-  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):state==='VA'?vaSteps(cn,c&&c.value_year):state==='WA'?waSteps(cn,c&&c.value_year):state==='CO'?coSteps(cn,c&&c.value_year):state==='PA'?paSteps(cn):state==='AZ'?azSteps(cn,c&&c.value_year):state==='UT'?utSteps(cn):state==='OR'?orSteps(cn):state==='NV'?nvSteps(cn):state==='WI'?wiSteps(cn):state==='MI'?miSteps(cn):state==='MD'?mdSteps(cn):state==='NY'?nySteps(cn):state==='DC'?dcSteps():state==='TN'?tnSteps(cn,c&&c.value_year):state==='MO'?moSteps(cn):state==='OK'?okSteps(cn,c&&c.value_year):state==='SC'?scSteps(cn):state==='GA'?gaSteps(cn):state==='IA'?iaSteps(cn,c&&c.value_year):state==='NE'?neSteps(cn,c&&c.value_year):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
-  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NY'&&cn==='Erie'?`New York's steps, for the City of Buffalo.`:state==='NY'&&cn==='Oswego'?`New York's steps, for Oswego County's towns and cities.`:state==='NY'&&cn&&!['Bronx','Kings','New York','Queens','Richmond'].includes(cn)?`New York's steps, for ${cn} County's towns and cities.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn?place(cn):'this county'}.`:state==='WA'?`Washington's steps, for ${cn||'this'} County.`:state==='CO'?`Colorado's steps, for ${cn==='Denver'||cn==='Broomfield'?cn:(cn||'this')+' County'}.`:state==='PA'?`Pennsylvania's steps, for ${cn==='Philadelphia'?cn:(cn||'this')+' County'}.`:state==='AZ'?`Arizona's steps, for ${cn||'this'} County.`:state==='WI'?`Wisconsin's steps, for the City of ${cn==='Milwaukee'?'Milwaukee':'Madison'}.`:state==='MI'?(cn==='Oakland'?`Michigan's steps, for Oakland County's cities and townships.`:`Michigan's steps, for the City of Detroit.`):state==='MD'?`Maryland's steps, the same in every county.`:state==='NE'?`Nebraska's steps, for ${cn||'this'} County.`:state==='NY'?`New York City's steps, the same in all five boroughs.`:state==='DC'?`Washington, DC's steps.`:state==='TN'?`Tennessee's steps, for ${cn||'this'} County.`:state==='MO'?`Missouri's steps, for ${cn||'this'} County.`:state==='OK'?`Oklahoma's steps, for ${cn||'this'} County.`:state==='SC'?`South Carolina's steps, for ${cn||'this'} County.`:state==='GA'?`Georgia's steps, for ${cn||'this'} County.`:state==='IA'?`Iowa's steps, for ${cn||'this'} County.`:NEW_STATES[state]&&['UT','OR','NV'].includes(state)?`${NEW_STATES[state]}'s steps, for ${cn||'this'} County.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
+  st.innerHTML=state==='IL'?ilSteps(countySlug):state==='TX'?txSteps(cn,c&&c.value_year):state==='FL'?flSteps(cn):state==='NC'?ncSteps(cn,countySlug):state==='VA'?vaSteps(cn,c&&c.value_year):state==='WA'?waSteps(cn,c&&c.value_year):state==='CO'?coSteps(cn,c&&c.value_year):state==='PA'?paSteps(cn):state==='AZ'?azSteps(cn,c&&c.value_year):state==='UT'?utSteps(cn):state==='OR'?orSteps(cn):state==='NV'?nvSteps(cn):state==='WI'?wiSteps(cn):state==='MI'?miSteps(cn):state==='MD'?mdSteps(cn):state==='NY'?nySteps(cn):state==='DC'?dcSteps():state==='TN'?tnSteps(cn,c&&c.value_year):state==='MO'?moSteps(cn):state==='OK'?okSteps(cn,c&&c.value_year):state==='SC'?scSteps(cn):state==='GA'?gaSteps(cn):state==='IA'?iaSteps(cn,c&&c.value_year):state==='MT'?mtSteps(cn,c&&c.value_year):state==='NE'?neSteps(cn,c&&c.value_year):ct?ctSteps(town||'',townRv(path)):ma?maSteps(town||'city or town',path):OH_STEPS[countySlug]||(oh&&c?ohSteps(c.name,'','','March 31, 2027','from January 1 to March 31, 2027'):mnSteps);
+  $('stepsNote').hidden=true;$('stepsNote').textContent=state==='IL'?`${cn||'Cook'} County's steps.`:state==='NY'&&cn==='Erie'?`New York's steps, for the City of Buffalo.`:state==='NY'&&cn==='Oswego'?`New York's steps, for Oswego County's towns and cities.`:state==='NY'&&cn&&!['Bronx','Kings','New York','Queens','Richmond'].includes(cn)?`New York's steps, for ${cn} County's towns and cities.`:state==='NC'?`North Carolina's steps, for ${cn||'this'} County.`:state==='VA'?`Virginia's steps, for ${cn?place(cn):'this county'}.`:state==='WA'?`Washington's steps, for ${cn||'this'} County.`:state==='CO'?`Colorado's steps, for ${cn==='Denver'||cn==='Broomfield'?cn:(cn||'this')+' County'}.`:state==='PA'?`Pennsylvania's steps, for ${cn==='Philadelphia'?cn:(cn||'this')+' County'}.`:state==='AZ'?`Arizona's steps, for ${cn||'this'} County.`:state==='WI'?`Wisconsin's steps, for the City of ${cn==='Milwaukee'?'Milwaukee':'Madison'}.`:state==='MI'?(cn==='Oakland'?`Michigan's steps, for Oakland County's cities and townships.`:`Michigan's steps, for the City of Detroit.`):state==='MD'?`Maryland's steps, the same in every county.`:state==='NE'?`Nebraska's steps, for ${cn||'this'} County.`:state==='NY'?`New York City's steps, the same in all five boroughs.`:state==='DC'?`Washington, DC's steps.`:state==='TN'?`Tennessee's steps, for ${cn||'this'} County.`:state==='MO'?`Missouri's steps, for ${cn||'this'} County.`:state==='OK'?`Oklahoma's steps, for ${cn||'this'} County.`:state==='SC'?`South Carolina's steps, for ${cn||'this'} County.`:state==='GA'?`Georgia's steps, for ${cn||'this'} County.`:state==='IA'?`Iowa's steps, for ${cn||'this'} County.`:state==='MT'?`Montana's steps, for ${cn||'this'} County.`:NEW_STATES[state]&&['UT','OR','NV'].includes(state)?`${NEW_STATES[state]}'s steps, for ${cn||'this'} County.`:nw?`${nw==='Texas'?"Texas'":nw+"'s"} steps, the same in every county.`:ct?"Connecticut's steps, the same in every town.":ma?"Massachusetts' steps, the same in every city and town.":oh?"Ohio's steps, for this county.":"Minnesota's steps, for Minnesota homes.";
 }
 /* County review pages for the "what to do" list; others fall back to the notice's office. */
 const REVIEW={dakota:['Dakota County','https://dakotacountymn.gov/residents/home-property/appeal-property-value']};
@@ -1447,7 +1460,7 @@ function setReview(countySlug,countyName,town,path){
    :`<b>Ask your assessor for a free review.</b> The office is on your ${esc(countyName)} County notice. Bring the similar homes above.`;
 }
 /* The numbers section: every figure comes from the site's own files (data/index.json and local/numbers.json). */
-const STATE_FULL={FL:'Florida',TX:'Texas',OH:'Ohio',MD:'Maryland',MA:'Massachusetts',AZ:'Arizona',NC:'North Carolina',IL:'Illinois',PA:'Pennsylvania',WA:'Washington',MN:'Minnesota',CO:'Colorado',CT:'Connecticut',VA:'Virginia',UT:'Utah',NY:'New York',MI:'Michigan',TN:'Tennessee',OR:'Oregon',NE:'Nebraska',MO:'Missouri',WI:'Wisconsin',NV:'Nevada',DC:'Washington, DC',SC:'South Carolina',OK:'Oklahoma',GA:'Georgia',IA:'Iowa'};
+const STATE_FULL={FL:'Florida',TX:'Texas',OH:'Ohio',MD:'Maryland',MA:'Massachusetts',AZ:'Arizona',NC:'North Carolina',IL:'Illinois',PA:'Pennsylvania',WA:'Washington',MN:'Minnesota',CO:'Colorado',CT:'Connecticut',VA:'Virginia',UT:'Utah',NY:'New York',MI:'Michigan',TN:'Tennessee',OR:'Oregon',NE:'Nebraska',MO:'Missouri',WI:'Wisconsin',NV:'Nevada',DC:'Washington, DC',SC:'South Carolina',OK:'Oklahoma',GA:'Georgia',IA:'Iowa',MT:'Montana'};
 function fillNumbers(){
   const big=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':String(n),by={};let homes=0,sold=0;
   for(const c of index.counties){const st=c.state||'MN';by[st]=(by[st]||0)+(c.homes||0);homes+=c.homes||0;sold+=(c.homes||0)*(c.with_sale||0)}
@@ -1499,7 +1512,7 @@ async function loadIndexOnce(){
 /* Address search: one box. Type a house number and street; matches come from a small per-number file. */
 let matches=[],active=-1,seq=0,picked=null;
 const landNear=(()=>{const q=new URLSearchParams(location.search),v=(q.get('near')||q.get('c')||'').toLowerCase();return /^[a-z0-9.-]+(~[a-z0-9-]+)?$/.test(v)?v.split('~'):[]})();
-const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC','VA','WA','CO','PA','AZ','UT','OR','NV','WI','MI','MD','NE','NY','DC','TN','MO','OK','SC','GA','IA'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
+const landState=(()=>{const q=new URLSearchParams(location.search),st=(q.get('st')||'').toUpperCase();return ['MA','OH','MN','CT','IL','TX','FL','NC','VA','WA','CO','PA','AZ','UT','OR','NV','WI','MI','MD','NE','NY','DC','TN','MO','OK','SC','GA','IA','MT'].includes(st)?st:/-oh$/.test(q.get('c')||'')?'OH':''})();
 /* Street-type and unit words, in the forms people type and the forms county records use. */
 const STREET_TYPE=new Set('ST AVE AV LN LA CT DR RD CIR CI CR TRL TR PL BLVD BL BLV PKWY PKY TER TERR WAY WY CV COVE PT POINT BND BEND RDG RIDGE TRCE TRACE HWY HIGHWAY SQ SQUARE EXT EXTENSION XING CROSSING HTS HEIGHTS APT UNIT STE SUITE LOT'.split(' '));
 /* True when two words differ by one letter changed, missing, extra, or two neighbours swapped. */
@@ -1509,15 +1522,15 @@ const oneOff=(a,b)=>{if(a===b)return true;const la=a.length,lb=b.length;if(Math.
   return la<lb?a.slice(i)===b.slice(i+1):a.slice(i+1)===b.slice(i)};
 const UNIT_WORD=new Set(['APT','UNIT','STE','SUITE','LOT']);
 const parseQ=v=>{const m=/^\s*(\d+)(-\d+)?\s*(.*)$/.exec(v);return m?{num:+m[1],sub:m[2]||'',rest:norm(m[3])}:null};/* sub: Queens-style "83-28" */
-const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|WA|WASH|WASHINGTON|CO|COLO|COLORADO|PA|PENN|PENNSYLVANIA|AZ|ARIZ|ARIZONA|UT|UTAH|OR|OREGON|ORE|NV|NEV|NEVADA|WI|WIS|WISCONSIN|MI|MICH|MICHIGAN|MD|MARYLAND|NEB|NEBR|NEBRASKA|NY|NYC|DC|TN|TENN|TENNESSEE|MO|MISSOURI|OK|OKLA|OKLAHOMA|SC|GA|GEORGIA|IA|IOWA|USA|US|\d{5}(-\d{4})?|\d{4})$/,
-  STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA',WA:'WA',WASH:'WA',WASHINGTON:'WA',CO:'CO',COLO:'CO',COLORADO:'CO',PA:'PA',PENN:'PA',PENNSYLVANIA:'PA',AZ:'AZ',ARIZ:'AZ',ARIZONA:'AZ',UT:'UT',UTAH:'UT',OR:'OR',OREGON:'OR',ORE:'OR',NV:'NV',NEV:'NV',NEVADA:'NV',WI:'WI',WIS:'WI',WISCONSIN:'WI',MI:'MI',MICH:'MI',MICHIGAN:'MI',MD:'MD',MARYLAND:'MD',NEB:'NE',NEBR:'NE',NEBRASKA:'NE',NY:'NY',NYC:'NY',DC:'DC',TN:'TN',TENN:'TN',TENNESSEE:'TN',MO:'MO',MISSOURI:'MO',OK:'OK',OKLA:'OK',OKLAHOMA:'OK',SC:'SC',GA:'GA',GEORGIA:'GA',IA:'IA',IOWA:'IA'};
+const TAIL=/^(MN|MINNESOTA|OH|OHIO|MA|MASS|MASSACHUSETTS|CONN|CONNECTICUT|IL|ILLINOIS|TX|TEXAS|FL|FLA|FLORIDA|NC|CAROLINA|VA|VIRGINIA|WA|WASH|WASHINGTON|CO|COLO|COLORADO|PA|PENN|PENNSYLVANIA|AZ|ARIZ|ARIZONA|UT|UTAH|OR|OREGON|ORE|NV|NEV|NEVADA|WI|WIS|WISCONSIN|MI|MICH|MICHIGAN|MD|MARYLAND|NEB|NEBR|NEBRASKA|NY|NYC|DC|TN|TENN|TENNESSEE|MO|MISSOURI|OK|OKLA|OKLAHOMA|SC|GA|GEORGIA|IA|IOWA|MT|MONT|MONTANA|USA|US|\d{5}(-\d{4})?|\d{4})$/,
+  STATE_WORD={MN:'MN',MINNESOTA:'MN',OH:'OH',OHIO:'OH',MA:'MA',MASS:'MA',MASSACHUSETTS:'MA',CONN:'CT',CONNECTICUT:'CT',IL:'IL',ILLINOIS:'IL',TX:'TX',TEXAS:'TX',FL:'FL',FLA:'FL',FLORIDA:'FL',NC:'NC',CAROLINA:'NC',VA:'VA',VIRGINIA:'VA',WA:'WA',WASH:'WA',WASHINGTON:'WA',CO:'CO',COLO:'CO',COLORADO:'CO',PA:'PA',PENN:'PA',PENNSYLVANIA:'PA',AZ:'AZ',ARIZ:'AZ',ARIZONA:'AZ',UT:'UT',UTAH:'UT',OR:'OR',OREGON:'OR',ORE:'OR',NV:'NV',NEV:'NV',NEVADA:'NV',WI:'WI',WIS:'WI',WISCONSIN:'WI',MI:'MI',MICH:'MI',MICHIGAN:'MI',MD:'MD',MARYLAND:'MD',NEB:'NE',NEBR:'NE',NEBRASKA:'NE',NY:'NY',NYC:'NY',DC:'DC',TN:'TN',TENN:'TN',TENNESSEE:'TN',MO:'MO',MISSOURI:'MO',OK:'OK',OKLA:'OK',OKLAHOMA:'OK',SC:'SC',GA:'GA',GEORGIA:'GA',IA:'IA',IOWA:'IA',MT:'MT',MONT:'MT',MONTANA:'MT'};
 /* The state a ZIP belongs to, by its first three digits, for the states covered. */
 const zipState=t=>{if(!/^\d{5}(-\d{4})?$/.test(t))return '';const z=+t.slice(0,3);
-  return z>=550&&z<=567?'MN':z>=430&&z<=459?'OH':(z>=10&&z<=27)||z===55?'MA':z>=60&&z<=69?'CT':z>=600&&z<=629?'IL':(z>=750&&z<=799)||z===733||z===885?'TX':z>=320&&z<=349?'FL':z>=270&&z<=289?'NC':z===201||(z>=220&&z<=246)?'VA':z>=980&&z<=994?'WA':z>=800&&z<=816?'CO':z>=150&&z<=196?'PA':z>=850&&z<=865?'AZ':z>=840&&z<=847?'UT':z>=970&&z<=979?'OR':z>=889&&z<=898?'NV':z>=530&&z<=549?'WI':z>=480&&z<=499?'MI':z>=206&&z<=219?'MD':z>=680&&z<=693?'NE':z>=100&&z<=149?'NY':z===200||(z>=202&&z<=205)?'DC':z>=370&&z<=385?'TN':z>=630&&z<=658?'MO':z>=730&&z<=749?'OK':z>=290&&z<=299?'SC':(z>=300&&z<=319)||z===398||z===399?'GA':z>=500&&z<=528?'IA':''};
-const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington',CO:'Colorado',PA:'Pennsylvania',AZ:'Arizona',UT:'Utah',OR:'Oregon',NV:'Nevada',WI:'Wisconsin',MI:'Michigan',MD:'Maryland',NE:'Nebraska',NY:'New York',DC:'Washington, DC',TN:'Tennessee',MO:'Missouri',OK:'Oklahoma',SC:'South Carolina',GA:'Georgia',IA:'Iowa'};
+  return z>=550&&z<=567?'MN':z>=430&&z<=459?'OH':(z>=10&&z<=27)||z===55?'MA':z>=60&&z<=69?'CT':z>=600&&z<=629?'IL':(z>=750&&z<=799)||z===733||z===885?'TX':z>=320&&z<=349?'FL':z>=270&&z<=289?'NC':z===201||(z>=220&&z<=246)?'VA':z>=980&&z<=994?'WA':z>=800&&z<=816?'CO':z>=150&&z<=196?'PA':z>=850&&z<=865?'AZ':z>=840&&z<=847?'UT':z>=970&&z<=979?'OR':z>=889&&z<=898?'NV':z>=530&&z<=549?'WI':z>=480&&z<=499?'MI':z>=206&&z<=219?'MD':z>=680&&z<=693?'NE':z>=100&&z<=149?'NY':z===200||(z>=202&&z<=205)?'DC':z>=370&&z<=385?'TN':z>=630&&z<=658?'MO':z>=730&&z<=749?'OK':z>=290&&z<=299?'SC':(z>=300&&z<=319)||z===398||z===399?'GA':z>=500&&z<=528?'IA':z>=590&&z<=599?'MT':''};
+const STATE_NAME={MN:'Minnesota',OH:'Ohio',MA:'Massachusetts',CT:'Connecticut',IL:'Illinois',TX:'Texas',FL:'Florida',NC:'North Carolina',VA:'Virginia',WA:'Washington',CO:'Colorado',PA:'Pennsylvania',AZ:'Arizona',UT:'Utah',OR:'Oregon',NV:'Nevada',WI:'Wisconsin',MI:'Michigan',MD:'Maryland',NE:'Nebraska',NY:'New York',DC:'Washington, DC',TN:'Tennessee',MO:'Missouri',OK:'Oklahoma',SC:'South Carolina',GA:'Georgia',IA:'Iowa',MT:'Montana'};
 /* Named when no home matches, so a visitor from a state we don't cover knows at once (not a list on the main screen:
    Will, Dec 13). */
-const COVERED='Ohio, Massachusetts, Minnesota, Connecticut, Illinois (Cook, Lake and Peoria counties), Texas, Florida, North Carolina, Virginia, Washington, Colorado, Pennsylvania (Philadelphia, Allegheny, Montgomery, Berks and York counties), Arizona (Maricopa and Pima counties), Utah, Oregon (Portland area), Nevada (Washoe County), Wisconsin (Madison and Milwaukee), Michigan (Detroit and Oakland County), Maryland, Nebraska, New York (New York City, Buffalo and about 30 other counties), Washington DC, Tennessee, Missouri (Kansas City area and the City of St. Louis), Oklahoma (Cleveland County), South Carolina (York County), Georgia (Forsyth County) and Iowa (Linn County and Iowa City)';
+const COVERED='Ohio, Massachusetts, Minnesota, Connecticut, Illinois (Cook, Lake and Peoria counties), Texas, Florida, North Carolina, Virginia, Washington, Colorado, Pennsylvania (Philadelphia, Allegheny, Montgomery, Berks and York counties), Arizona (Maricopa and Pima counties), Utah, Oregon (Portland area), Nevada (Washoe County), Wisconsin (Madison and Milwaukee), Michigan (Detroit and Oakland County), Maryland, Nebraska, New York (New York City, Buffalo and about 30 other counties), Washington DC, Tennessee, Missouri (Kansas City area and the City of St. Louis), Oklahoma (Cleveland County), South Carolina (York County), Georgia (Forsyth County), Iowa (Linn County and Iowa City) and Montana';
 /* Light, private step counts (landed, started typing, no match) next to the check record, to see where visitors stop.
    Only the step, the landing state and ad codes go; the server adds the rough area. Never what was typed. */
 const stepDone={};
@@ -1525,6 +1538,7 @@ function step(s){if(stepDone[s])return;stepDone[s]=1;try{const utm={};new URLSea
   fetch('/api/step',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({s,st:landState,utm,ref:(()=>{try{return new URL(document.referrer).hostname}catch{return ''}})()})}).catch(()=>{})}catch{}}
 /* After an offer: did the visitor tap the buy button or open the sample? (Counts only, as above.) */
 addEventListener('click',e=>{const a=e.target&&e.target.closest&&e.target.closest('#buyBtn,#buySample');if(a)step(a.id==='buyBtn'?'buy':'sample')},true);
+const ABC=new Intl.Collator();/* same order as localeCompare, far quicker over thousands of homes */
 async function findMatches(v){
   const q=parseQ(v);if(!q)return null;
   const b=await loadBucket(q.num),/* A pasted address often ends with "MN 56511": the state and ZIP are not in our street or city names. */
@@ -1537,12 +1551,21 @@ async function findMatches(v){
   tail=all.slice(end),typed=[...new Set(tail.map(t=>STATE_WORD[t]||zipState(t)).filter(Boolean))],zip=(tail.find(t=>/^\d{5}/.test(t))||'').slice(0,5);let out=[];
   /* "12 Elm St Hartford CT": a last word CT can be Connecticut as well as Court. */
   const endCT=toks.length>1&&toks[toks.length-1]==='CT',short=endCT?toks.slice(0,-1):null,conn=[];
+  /* The homes at this house number, with their street and city words split once (not on every key typed: a file
+     holds some 45,000 addresses, and redoing this per letter made slower phones lag). */
+  const key=q.num+'|'+q.sub;
+  if(b.pk!==key){b.pk=key;b.pr=[];const ks=b.ks||(b.ks=b.k.map(k=>{const [path,city,county]=k.split('|');return {path,city,county,ct:norm(city).split(' ')}}));
+    for(const [addr,ki] of b.r){
+      if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
+      const k=ks[ki],st=norm(addr).split(' ').slice(1);b.pr.push({addr,path:k.path,city:k.city,county:k.county,st,hay:st.concat(k.ct)})}}
+  const rows=b.pr;
+  /* "1030 Highland" means Highland Ave before Cedar Highlands Blvd: homes whose street name begins with the typed
+     words (a leading N, S, E or W aside, typed or on record) come ahead of homes where a word only appears later. */
+  const DIR=/^(N|S|E|W|NE|NW|SE|SW)$/,lead=(st,toks)=>{const a=st.length>1&&DIR.test(st[0])?st.slice(1):st,t=toks.length>1&&DIR.test(toks[0])?toks.slice(1):toks;
+    return t.length&&t.length<=a.length&&t.every((x,i)=>i<t.length-1?a[i]===x:a[i].startsWith(x))?0:1};
   const scan=(toks,short)=>{const out=[],conn=[];
-  for(const [addr,ki] of b.r){
-    if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
-    const [path,city,county]=b.k[ki].split('|');
-    const st=norm(addr).split(' ').slice(1),hay=[...st,...norm(city).split(' ')];
-    if(toks.every(t=>hay.some(h=>h.startsWith(t))))out.push({addr,path,city,county,inStreet:toks.every(t=>st.some(h=>h.startsWith(t)))?0:1});
+  for(const {addr,path,city,county,st,hay} of rows){
+    if(toks.every(t=>hay.some(h=>h.startsWith(t))))out.push({addr,path,city,county,inStreet:toks.every(t=>st.some(h=>h.startsWith(t)))?0:1,lead:lead(st,toks)});
     else if(short&&stateOf(path.split('/')[0])==='CT'&&short.every(t=>hay.some(h=>h.startsWith(t))))conn.push({addr,path,city,county,inStreet:short.every(t=>st.some(h=>h.startsWith(t)))?0:1});
   }
   out.push(...conn);return out};
@@ -1557,9 +1580,7 @@ async function findMatches(v){
       for(const o of scan(core,null))if(!have.has(o.addr+'|'+o.path)){o.alt=1;out.push(o)}}
     /* A typo in a word ("Eurika", "Mian"): one letter wrong, missing, extra or swapped still finds the street. */
     if(!out.length){const use=core.length?core:toks;
-      for(const [addr,ki] of b.r){
-        if(parseInt(addr,10)!==q.num||(q.sub&&!addr.startsWith(q.num+q.sub+' ')))continue;
-        const [path,city,county]=b.k[ki].split('|'),st=norm(addr).split(' ').slice(1),hay=[...st,...norm(city).split(' ')];
+      for(const {addr,path,city,county,hay} of rows){
         if(use.every(t=>hay.some(h=>h.startsWith(t)||(t.length>=3&&oneOff(t,h)))))out.push({addr,path,city,county,inStreet:0});
       }
       loose=out.length>0}
@@ -1580,7 +1601,7 @@ async function findMatches(v){
   for(const o of out)o.rank=first(o);
   /* Street-name matches first; a typed city name only narrows. */
   const conflict=out.conflict;
-  out.sort((a,b)=>first(a)-first(b)||(a.alt||0)-(b.alt||0)||a.inStreet-b.inStreet||a.addr.localeCompare(b.addr)||a.city.localeCompare(b.city));
+  out.sort((a,b)=>a.rank-b.rank||(a.alt||0)-(b.alt||0)||a.inStreet-b.inStreet||(a.lead??1)-(b.lead??1)||ABC.compare(a.addr,b.addr)||ABC.compare(a.city,b.city));
   out.conflict=conflict;out.loose=loose&&!conflict;
   return out;
 }
@@ -1594,12 +1615,15 @@ function renderSug(){
   if(active>=0)$('sug'+active)?.scrollIntoView({block:'nearest'});
 }
 async function onType(){
-  picked=null;$('err').textContent='';const v=$('addr').value,my=++seq;
+  picked=null;$('err').textContent='';clearTimeout(pre);const v=$('addr').value,my=++seq;
   if(!v.trim()){matches=[];showSug('');return}
   if(!parseQ(v)){matches=[];showSug('<li class="info" role="presentation">Start with your house number, like 123 Main St.</li>');return}
   /* While only the house number is typed, wait: each number has its own file, so loading on every digit of "134"
      fetched three files on a phone and the matches came seconds late. */
-  if(/^\s*\d+$/.test(v)){matches=[];showSug('<li class="info" role="presentation">Now add the street name.</li>');return}
+  if(/^\s*\d+$/.test(v)){matches=[];showSug('<li class="info" role="presentation">Now add the street name.</li>');
+    /* A pause after the number (switching the phone keyboard to letters) means it is complete: start loading its
+       file now, so the matches are ready sooner. Not for one digit: "1" then "34" would fetch the largest file for nothing. */
+    if(v.trim().length>1)pre=setTimeout(()=>{if(my===seq)loadBucket(+v)},500);return}
   const q=parseQ(v),cold=!bucketCache.has(q.num%buckets),wait=cold&&setTimeout(()=>{if(my===seq)showSug(`<li class="info wait" role="presentation">Finding homes at ${q.num}…</li>`)},150);
   const found=await findMatches(v);clearTimeout(wait);if(my!==seq)return;
   matches=found||[];active=-1;
@@ -1639,6 +1663,9 @@ const boxCache=new Map();
 const loadBoxes=cs=>{if(!boxCache.has(cs))boxCache.set(cs,getJSON('data/boxes/'+cs+'.json').catch(()=>null));return boxCache.get(cs)};
 async function choose(m,quiet){
   const my=++pickSeq,mine=()=>my===pickSeq;
+  /* A key typed just before the pick is still waiting to search: drop it, or its list reopens over the result,
+     forgets the pick and stops the page partway down. */
+  clearTimeout(timer);clearTimeout(pre);seq++;
   picked=m;matches=[];showSug('');$('addr').value=nice(m.addr);hideKeyboard();stickyFor(false);$('err').textContent='';
   $('result').classList.add('stale');busy(true);
   try{
@@ -1868,12 +1895,18 @@ function render(you,r,m){
     $('buyWhat').textContent='A printable packet made for this home:';
     $('buyList').innerHTML=(st==='MA'?['Similar homes\' sales and assessments','Form 128, filled in from your answers',`${m.city} steps and deadline`]:mn?['The similar homes, side by side','Ready-to-sign letters',"Your county's steps"]
       :[ownBuy?'The recorded sale and nearby sales':'Recent nearby sales','The state\'s DTE 1 form, filled in from your answers',`${m.county} County steps and deadline`]).map(x=>`<li>${esc(x)}</li>`).join('');
-    $('buyDue').textContent=mn?'':st==='MA'?(FAC.maDue(m.path)?`Deadline: ${FAC.maDue(m.path)}.`:`Deadline: your actual bill's due date, usually ${MA_DUE}.`):'Deadline: March 31, 2027.';
+    /* The deadline, how many days are left, and for Ohio whether the board is taking complaints yet. Ohio boards take
+       them January 1 to March 31; offices reopen Monday, January 4, 2027, so "open now" starts then (Franklin
+       County's board already takes them). */
+    const due=mn?'':st==='MA'?(FAC.maDue(m.path)?`${FAC.maDue(m.path)}`:`your actual bill's due date, usually ${MA_DUE}`):'March 31, 2027';
+    const left=daysLeft(st==='MA'?(FAC.maDue(m.path)||MA_DUE):'March 31, 2027'),about=st==='MA'&&!FAC.maDue(m.path)?'about ':'',leftTxt=left>1?` (${about}${left} days left)`:left===1?' (1 day left)':left===0?' (today)':'';
+    const openTxt=st!=='OH'?'':ohOpenNow(cs)?'Filing is open now. ':'Filing opens in early January. ';
+    $('buyDue').textContent=mn?'':`${openTxt}Deadline: ${due}${leftTxt}.`;$('buyDue').dataset.due=due;
     $('buySample').href='packet.html?sample=1'+(mn?'':st==='MA'?'&state=ma':'&state=oh');
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref+FAC.utmQuery()}
-  $('saveBox').hidden=!(offer&&(PREVIEW_HOST||(RESULT_FORM_URL&&RESULT_LIVE)));if(offer){$('saveNote').textContent='One email, sent once. Unsubscribe with one tap.';$('saveBox').dataset.due=$('buyDue').textContent.replace(/^Deadline: /,'').replace(/\.$/,'')}
+  $('saveBox').hidden=!(offer&&(PREVIEW_HOST||(RESULT_FORM_URL&&RESULT_LIVE)));if(offer){$('saveNote').textContent='One email, sent once. Unsubscribe with one tap.';$('saveBox').dataset.due=$('buyDue').dataset.due||''}
   setReview(m.path.split('/')[0],m.county,m.city,m.path);
   $('result').style.display='block';drawStrip(r);drawMap(you,r);stickyFor(!!offer);
 }
@@ -1890,7 +1923,7 @@ $('stickyBuy').addEventListener('click',e=>{e.preventDefault();$('buy').scrollIn
 $('more').addEventListener('click',()=>{const on=$('comps').classList.toggle('all');$('more').textContent=on?'Show fewer':`Show all ${last.comps.length} similar homes`;$('more').setAttribute('aria-expanded',on)});
 
 /* Search box events */
-let timer=0;
+let timer=0,pre=0;
 $('addr').addEventListener('input',()=>{step('type');clearTimeout(timer);timer=setTimeout(onType,120)});
 $('addr').addEventListener('focus',()=>{if(matches.length&&!picked)renderSug()});
 $('addr').addEventListener('keydown',e=>{
@@ -1914,7 +1947,9 @@ $('err').addEventListener('click',e=>{if(e.target.id==='errOther')toggleOther(tr
 /* Print and share */
 $('againBtn').addEventListener('click',()=>{stickyFor(false);$('addr').value='';picked=null;history.replaceState(null,'',location.pathname);$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('addr').focus({preventScroll:true}),350)});
 /* On a phone the keyboard covers half the screen: lift the search box to the top so the matches show above it. */
-$('addr').addEventListener('focus',()=>{if(innerWidth<720)setTimeout(()=>{const y=$('addr').getBoundingClientRect().top+scrollY-70;if(Math.abs(y-scrollY)>40)scrollTo({top:y,behavior:'smooth'})},250)});
+/* Not if the box lost focus again meanwhile: picking a home focuses it for a moment, and this late scroll back to
+   the box used to cancel the scroll down to the result, leaving the page partway. */
+$('addr').addEventListener('focus',()=>{if(innerWidth<720)setTimeout(()=>{if(document.activeElement!==$('addr'))return;const y=$('addr').getBoundingClientRect().top+scrollY-70;if(Math.abs(y-scrollY)>40)scrollTo({top:y,behavior:'smooth'})},250)});
 $('printBtn').addEventListener('click',()=>{$('comps').classList.add('all');window.print()});
 $('shareBtn').addEventListener('click',async()=>{
   const url=location.href,t=$('shareTxt'),done=msg=>{t.textContent=msg;setTimeout(()=>t.textContent='Share',2500)};
@@ -1983,13 +2018,13 @@ if(LAND.get('st')==='ct'){
   $('lede').textContent='Compare your home\'s value with similar homes and recent sales nearby. Free. Appeals are due February 20, 2027.';
   setReminder('CT');
 }
-{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',co:'Colorado',pa:'Pennsylvania',az:'Arizona',ut:'Utah',or:'Oregon',nv:'Nevada',wi:'Wisconsin',mi:'Michigan',md:'Maryland',ne:'Nebraska',ny:'New York',dc:'Washington, DC',tn:'Tennessee',mo:'Missouri',ok:'Oklahoma',sc:'South Carolina',ga:'Georgia',ia:'Iowa',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`${nm} homes`}
+{const nm=({il:'Illinois',tx:'Texas',fl:'Florida',nc:'North Carolina',va:'Virginia',wa:'Washington',co:'Colorado',pa:'Pennsylvania',az:'Arizona',ut:'Utah',or:'Oregon',nv:'Nevada',wi:'Wisconsin',mi:'Michigan',md:'Maryland',ne:'Nebraska',ny:'New York',dc:'Washington, DC',tn:'Tennessee',mo:'Missouri',ok:'Oklahoma',sc:'South Carolina',ga:'Georgia',ia:'Iowa',mt:'Montana',mn:'Minnesota'})[LAND.get('st')];if(nm)$('eyebrow').textContent=`${nm} homes`}
 /* One true local number over the box, so an ad visitor sees why it is worth typing: the share of recent sales that
    came in $10,000+ under the value on record (same figures as the /local/ pages). */
 {const pg=OH_NAMES[landCounty]?`/local/${landCounty.replace(/-oh$/,'-county-oh')}/`:'';
  if(pg)fetch('/local/numbers.json').then(r=>r.ok?r.json():[]).then(rows=>{const x=rows.find(r=>r.page===pg);if(!x||x.below_pct<5||x.sales<300)return;
    const one=Math.round(100/x.below_pct);$('proof').innerHTML=`<b>1 in ${one}</b> ${esc(x.place.replace(/, (OH|Ohio)$/,''))} homes sold since Jan 2025 went for $10,000+ under the county's value.`;$('proof').hidden=false}).catch(()=>{})}
-loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA',co:'CO',pa:'PA',az:'AZ',ut:'UT',or:'OR',nv:'NV',wi:'WI',mi:'MI',md:'MD',ne:'NE',ny:'NY',dc:'DC',tn:'TN',mo:'MO',ok:'OK',sc:'SC',ga:'GA',ia:'IA'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()}).then(async()=>{
+loadIndex().then(()=>{const want=({mn:'MN',ma:'MA',ct:'CT',il:'IL',tx:'TX',fl:'FL',nc:'NC',va:'VA',wa:'WA',co:'CO',pa:'PA',az:'AZ',ut:'UT',or:'OR',nv:'NV',wi:'WI',mi:'MI',md:'MD',ne:'NE',ny:'NY',dc:'DC',tn:'TN',mo:'MO',ok:'OK',sc:'SC',ga:'GA',ia:'IA',mt:'MT'})[LAND.get('st')]||'',c=want&&!location.hash&&index&&index.counties.find(c=>(c.state||'MN')===want);if(c)setSteps(c.slug);return fromHash()}).then(async()=>{
   step('land');const a=(LAND.get('a')||'').slice(0,120);if(!a||location.hash)return;
   $('addr').value=a;step('type');await onType();
   /* One match, or one match in the very town whose page they came from: open it. */
