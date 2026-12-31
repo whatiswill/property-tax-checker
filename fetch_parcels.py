@@ -225,7 +225,7 @@ def fetch_becker(fh) -> int:
 # ---- Minnesota counties that sent their assessment file in answer to a records request. Only the columns the checker
 # needs were copied into the repository (received/<county>-mn/homes.csv); owner and mailing columns were left out.
 # The state parcel file gives each home's map point; these rows add size, year built, the county's value and last sale.
-RECEIVED_MN = {"Waseca": 2026}  # county -> the assessment year of the values in its file
+RECEIVED_MN = {}  # county -> the assessment year of the values in its file (none at present)
 
 
 def received_mn(county: str, fh) -> int:
