@@ -1,16 +1,9 @@
 
-===== https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/ArcGIS/rest/services/Parcel/FeatureServer/0
- name: Parcel | max rows per page: 2000
-  fields: PVANUM | NUM1 | NUM2 | DIR | NAME | TYPE | ADDRESS | UNIT | TAX | CLASS | PVA_ACRE | CONDO | CAB_SLIDE | DATEENTRD | OBJECTID | created_date | created_by | last_edited_by | last_edited_date | Shape__Area | Shape__Length
- rows: 114514
-  columns: PVANUM | NUM1 | NUM2 | DIR | NAME | TYPE | ADDRESS | UNIT | TAX | CLASS | PVA_ACRE | CONDO | CAB_SLIDE | DATEENTRD | OBJECTID | created_date | created_by | last_edited_by | last_edited_date | Shape__Area | Shape__Length
-  row: {"PVANUM": null, "NUM1": "2546", "NUM2": null, "DIR": null, "NAME": "(hidden)", "TYPE": "LN", "ADDRESS": "2546 BUCK LN", "UNIT": null, "TAX": null, "CLASS": null, "PVA_ACRE": null, "CONDO": null, "CAB_SLIDE": null, "DATEENTRD": 1320105600000, "OBJECTID": 55500748, "created_date": 1797092047985, "created_by": "gis_lfucg", "last_edited_by": "gis_lfucg", "last_edited_date": 1797092047985, "Shape__Area": 13660.688293457031, "Shape__Length": 1769.2382138819753}
-  row: {"PVANUM": null, "NUM1": "3455", "NUM2": null, "DIR": null, "NAME": "(hidden)", "TYPE": "RD", "ADDRESS": "3455 SAYBROOK RD", "UNIT": null, "TAX": null, "CLASS": null, "PVA_ACRE": null, "CONDO": null, "CAB_SLIDE": null, "DATEENTRD": 1308182400000, "OBJECTID": 55500749, "created_date": 1797092047985, "created_by": "gis_lfucg", "last_edited_by": "gis_lfucg", "last_edited_date": 1797092047985, "Shape__Area": 27687.576721191406, "Shape__Length": 835.2199153487636}
-
-===== https://aims.jocogov.org/AIMSData/Default.aspx
+===== https://aims.jocogov.org/AIMSData/FreeData.aspx
  status 200 text/html; charset=utf-8 None
-  page: AIMS | AIMS Data
+  page: AIMS | Free Data
   link: /Default.aspx | Home
+  link: /AIMSData/Default.aspx | AIMS Data
   link: / | Home
   link: /OnlineMapping/default.aspx | Main
   link: https://aims.jocogov.org/OtherResources/imsterms.aspx | JoCo Online Mapping
@@ -73,15 +66,14 @@
   link: /ContactUS/default.aspx | Contact Us
   link: /OtherResources/imsterms.aspx | 
   link: /ProductsAndServices/Default.aspx | 
-  link: /AIMSData/Default.aspx | 
   link: /OtherResources/Default.aspx | 
   link: /AboutAIMS/Default.aspx | 
-  link: http://ims.jocogov.org/ddr/ | Digital Data Request (DDR)
-  link: /AIMSData/Imagery.aspx | Imagery
-  link: //ContactUs/MOD.aspx | Mapper of the Day
-  link: //ims.jocogov.org/ddr/ | Go to DDR
-  link: //aims.jocogov.org/AIMSData/FreeData.aspx | View and Download Free Data
-  link: //aims.jocogov.org/AIMSData/aimsonline.aspx | View AIMS Server Services
+  link: AIMSOnline.aspx | Portal
+  link: //ims.jocogov.org/ddr/ | Digital Data Request
+  link: /AIMSData/datainfo.aspx | GIS Data Listing
+  link: /products/data/freedata/BlockGroupACS_PL_MOE_csv.zip | csv
+  link: /products/data/freedata/TractACS_PL_MOE_csv.zip | csv
+  link: /documents/SVI2018Documentation-H.pdf | pdf
   link: https://www.youtube.com/user/AIMSMapper | 
   link: https://www.linkedin.com/showcase/johnson-county-aims | 
   link: ../myaims.aspx | myAIMS
