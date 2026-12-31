@@ -29,6 +29,22 @@ def main() -> None:
     bucket = os.environ.get("R2_BUCKET") or "property-archive"
     subprocess.run(["aws", "--endpoint-url", endpoint, "--region", "auto", "s3", "sync", "--only-show-errors",
                     f"s3://{bucket}/manifests/", str(work)], check=True)
+    find = os.environ.get("FIND", "waseca").lower()
+    site_copies = []
+    for f in sorted(work.rglob("*.json")):          # where a held place's data sits: keys and dates only
+        try:
+            m = json.loads(f.read_text())
+        except ValueError:
+            continue
+        for s in m.get("entries", []):
+            text = " ".join(str(s.get(k) or "") for k in ("source", "url", "label")).lower()
+            if find in text:
+                print(f"FIND {find}: {f.relative_to(work)} | {s.get('source')} | {s.get('key')}")
+            if s.get("url") == "repo:site/data":
+                site_copies.append(f"{f.relative_to(work)} | {s.get('key')} | new={s.get('new')}")
+    print(f"checker site data copies ({len(site_copies)}):")
+    for c in site_copies:
+        print("  " + c)
     seen: dict[str, dict] = {}
     for f in sorted(work.rglob("*.json")):          # dated folders, newest last, so the latest columns win
         try:
