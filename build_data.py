@@ -514,7 +514,7 @@ CARRIED_INTO = {slug: 2026 for slug in (
 # Counties still billing on an old base-year value: slug -> the tax year the values are used for.
 BASE_YEAR = {"allegheny-pa": 2027, "montgomery-pa": 2027, "berks-pa": 2027, "york-pa": 2027}
 # Who published the values, as a homeowner would name them.
-SOURCES = {"summit-oh": "Summit County Fiscal Office", "ramsey": "Ramsey County", "goodhue": "Goodhue County", "becker": "Becker County", "waseca": "Waseca County"}
+SOURCES = {"summit-oh": "Summit County Fiscal Office", "ramsey": "Ramsey County", "goodhue": "Goodhue County", "becker": "Becker County"}
 
 
 def source_name(stem: str, name: str, state: str) -> str:
