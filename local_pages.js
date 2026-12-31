@@ -170,6 +170,19 @@ function deadline(p) {
 /* "How do I file with the <county> Board of Revision": the steps in one place, for people who search for exactly that.
    Ohio selling counties only, and only where the board's own steps are on record in server/packet_app.js. */
 function howToFile(p) {
+  /* Massachusetts: the same steps the packet gives (server/packet_app.js), which were checked against Form 128 and the state's rules. */
+  if (p.kind === 'ma') {
+    const due = FAC.maDue(`${p.county.slug}/${p.file}`);
+    return `<section id="how-to-file"><h2>How to apply for a property tax abatement in ${esc(p.name)}</h2>
+<ol class="steps">
+<li><b>See whether you have a case.</b> <a href="${p.check}">Check your address</a>, free. It lines your home up against the 25 nearest similar homes and recent sales.</li>
+<li><b>Check your property record card.</b> Get it from the ${esc(p.name)} assessors' office or its website. If the living area, bedrooms, baths or condition are wrong, say so in your application.</li>
+<li><b>Get the form.</b> It is State Tax Form 128, "Application for Abatement of Real Property Tax". The ${esc(p.name)} assessors' office has it.</li>
+<li><b>Send it in on time.</b> The form goes to the ${esc(p.name)} Board of Assessors by the due date of your first actual tax bill${due ? ', ' + esc(due) : ', usually February 1, 2027'}. It must be in the office by the close of business that day or carry a U.S. Postal Service postmark by then. The assessors cannot extend this deadline. Filing is free.</li>
+<li><b>Wait for the decision.</b> The assessors have three months. If you hear nothing in that time, the application counts as denied, and you may appeal to the state Appellate Tax Board.</li>
+</ol>
+<p class="small">General Massachusetts rules, checked in December 2026. Rules can change, so your bill and the assessors' instructions are the final word.</p></section>`;
+  }
   const how = p.kind === 'oh' && filingHow[p.county.slug];
   if (!how) return '';
   const form = p.filing ? `<a href="${esc(p.filing)}" rel="nofollow">The board's filing page</a> has it.` : "The county auditor's website has it.";

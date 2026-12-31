@@ -5948,7 +5948,8 @@ STANDALONE["Maricopa AZ"] = fetch_maricopa_az
 # Pima County (Tucson): the Assessor's download files (asr.pima.gov/Downloads/Data): Mas27 (residential characteristics
 # for tax year 2027: single-family or condo, living area, year built), Notice27 (the 2027 notice of value: full cash
 # value with its land part, land measure, site address), the 2025 and 2026 sale files (only sales the Assessor marks
-# "Good Sale"; buyer/seller columns never read). Map points, place and ZIP from the county's parcel centroid layer.
+# "Good Sale"; buyer/seller columns never read). Map points and place from the county's parcel centroid layer; ZIP from
+# the Census ZIP areas (the layer's ZIP column is the owner's mailing ZIP, never used).
 PIMA_AZ = "https://www.asr.pima.gov/Downloads/Data/"
 PIMA_AZ_POINTS = "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/LandRecords/MapServer/0"
 
@@ -5984,7 +5985,7 @@ def fetch_pima_az(out: Path) -> int:
                 sales[r["Parcel"]] = (when, price)
     print("  Pima sale reasons:", why.most_common(6))
     pts = {}
-    for r in table_rows(PIMA_AZ_POINTS, ["PARCEL", "LON", "LAT", "JURIS_OL", "ZIP"]):
+    for r in table_rows(PIMA_AZ_POINTS, ["PARCEL", "LON", "LAT", "JURIS_OL"]):
         if r.get("PARCEL") in value and r.get("LON") and r.get("LAT"):
             pts[r["PARCEL"]] = r
     rows = []
@@ -6003,9 +6004,13 @@ def fetch_pima_az(out: Path) -> int:
         acres = 0 if kind == "condo" else meas if v["LANDUNIT"] == "A" else meas / 43560 if v["LANDUNIT"] == "F" else 0
         land = dollars(v["LandFcv"])
         rows.append(co_row("Pima", pin, num, " ".join(street.upper().split()), "", place,
-                           str(p.get("ZIP") or "").replace("00000", ""), kind, total, size, dollars(h["YEAR"]),
+                           "", kind, total, size, dollars(h["YEAR"]),
                            sales.get(pin), (round(float(p["LON"]), 6), round(float(p["LAT"]), 6)), 2027,
                            land if 0 < land < total else 0, round(acres, 4)))
+    # The layer's ZIP column is the owner's mailing ZIP (Calabasas, Chicago...), which scattered homes into ~2,600
+    # one-home files; the home's own ZIP comes from the Census ZIP area holding its point.
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = z
     print(f"  Pima AZ: {len(homes)} homes in Mas27, {len(value)} with values, {len(rows)} kept, "
           f"{sum(1 for r in rows if r['SALE_DATE'])} with a sale")
     return write_rows(out, split_big_cities(rows))
