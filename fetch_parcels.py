@@ -6322,6 +6322,61 @@ def fetch_tn_export(county: str):
 STANDALONE.update({f"{c} TN": fetch_tn_export(c) for c in TN_EXPORTS})
 
 
+# Sevier County TN (Sevierville, Pigeon Forge, Gatlinburg): an older form of the same export (CLASS "00 RESIDENTIAL"
+# instead of PROPTYPE, ADDRESS as street then number, no sale acceptability code: an improved sale counts only at half
+# to twice the value). "Special_Res" buildings (mostly rental cabins) are left out. Owner and mailing columns are never
+# requested.
+SEVIER_TN = "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/ArcGIS/rest/services/Parcel_Sevier_County/FeatureServer/0"
+
+
+def fetch_sevier_tn(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime, timezone
+    fields = ["PARID", "ADDRESS", "IMP", "YRBLT", "SFLA", "BLDGCOND", "LANDMKTVAL", "APPRAISAL", "SALEDATE", "PRICE",
+              "VI", "BLDGS", "CALCAC"]
+    rows, seen, kinds = [], set(), Counter()
+    for r in table_rows(SEVIER_TN, fields, where="CLASS = '00 RESIDENTIAL' AND SFLA > 0", page=1000, geom=True):
+        imp = str(r.get("IMP") or "").upper()
+        kinds[imp] += 1
+        kind = "condo" if "CONDO RES" in imp else "townhouse" if "TOWN" in imp else "single family" if "SINGLE FAM" in imp else ""
+        pin = " ".join(str(r.get("PARID") or "").split())
+        m = re.match(r"\s*(.+?)\s+(\d+)\s*$", str(r.get("ADDRESS") or "").upper()) or \
+            re.match(r"\s*(\d+)\s+(.+?)\s*$", str(r.get("ADDRESS") or "").upper())
+        if m and m.group(1).isdigit():
+            num, street = m.group(1), m.group(2)
+        elif m:
+            num, street = m.group(2), m.group(1)
+        else:
+            num, street = "", ""
+        value, size = dollars(r.get("APPRAISAL")), dollars(r.get("SFLA"))
+        if not kind or not pin or pin in seen or not num or not street or not r.get("_pt") or dollars(r.get("BLDGS")) > 1 \
+                or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        when, raw = None, r.get("SALEDATE")
+        if isinstance(raw, (int, float)) and raw > 0:
+            when = datetime.fromtimestamp(int(raw) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        elif raw:
+            when = any_date(raw)
+        price = dollars(r.get("PRICE"))
+        sale = (when, price) if when and price >= 10000 and str(r.get("VI") or "").strip() == "I" else None
+        land = dollars(r.get("LANDMKTVAL"))
+        row = co_row("Sevier", pin, num, " ".join(street.split()), "", "", "", kind, value, size, dollars(r.get("YRBLT")),
+                     sale, r["_pt"], 2026, land if 0 < land < value else 0,
+                     float(r.get("CALCAC") or 0) if kind == "single family" else 0)
+        row["COND_SCALE"] = cond_num(r.get("BLDGCOND"))
+        rows.append(row)
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "47")):
+        r["ZIP"], r["CTU_NAME"] = z, c or "Sevier County"
+    print("  Sevier TN kinds:", kinds.most_common(10))
+    print(f"  Sevier TN: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Sevier TN"] = fetch_sevier_tn
+
+
 # ---- Hamilton County TN (Chattanooga): the Assessor of Property's free downloads (hamiltontn.gov/DownloadRecords.aspx,
 # refreshed monthly): AssessorExportCSV.zip (headerless; columns in the order of AssessorExtractLayout.pdf: site
 # address, map/group/parcel, land use, land, building and appraised value from the 2025 reappraisal, four sales) and
