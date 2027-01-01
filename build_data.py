@@ -512,7 +512,7 @@ CARRIED_INTO = {slug: 2026 for slug in (
     "clark-oh", "logan-oh", "carroll-oh", "fairfield-oh", "medina-oh", "holmes-oh",
     "lucas-oh")}  # Lucas: reappraised 2024; the state's January 2026 schedule change put its next update after 2026  # reappraised or updated 2025
 # Counties still billing on an old base-year value: slug -> the tax year the values are used for.
-BASE_YEAR = {"allegheny-pa": 2027, "montgomery-pa": 2027, "berks-pa": 2027, "york-pa": 2027}
+BASE_YEAR = {"allegheny-pa": 2027, "montgomery-pa": 2027, "berks-pa": 2027, "york-pa": 2027, "cumberland-pa": 2027}
 # Who published the values, as a homeowner would name them.
 SOURCES = {"summit-oh": "Summit County Fiscal Office", "ramsey": "Ramsey County", "goodhue": "Goodhue County", "becker": "Becker County"}
 
