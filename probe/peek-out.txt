@@ -1,11 +1,6 @@
 
-===== grep \.(zip|txt|csv|xlsx?) https://lubbockcad.org/Data-Exports
- bytes 29858
+===== https://www.scottcountyiowa.gov/assessor/property-data-bulk-download?folder=assessor-property-data/202607
+ FAILED <HTTPError 403: 'Forbidden'>
 
-===== grep (LinkClick|fileticket|Portals/0/) https://lubbockcad.org/Data-Exports
- bytes 29858
-  ~ t"/><link href="/Portals/_default/Skins/TylerFlexSkin/skin.css?cdv=1313" type="text/css" rel="stylesheet"/><link href="/Portals/0/portal.css?cdv=1313" type="text/css" rel="stylesheet"/><script src="/Resources/libraries/jQuery/03_07_01/jquery.js?cdv=1313" type="text/javascript"></script><sc
-  ~  href="/Portals/_default/Skins/TylerFlexSkin/tools/multiselect/jquery.multiselect.css"/> <link rel="stylesheet" href="/Portals/0/custom.css" type="text/css" /> <script src="/Portals/_default/Skins/TylerFlexSkin/bootstrap/bootstrap.bundle.min.js"></script> <link rel="stylesheet" href="/P
-  ~   <script src="/Portals/_default/Skins/TylerFlexSkin/tools/multiselect/jquery.multiselect.js"></script> <script src="/Portals/0/customScript.js"></script>     <meta name="google-translate-customization" content="d7cf9fce20450319-fa9ca322a6d9645a-ge8d48c1011a4a737-d"/> <meta http-eq
-  ~        InitializePage(); //This is used in customScript.js       $('.seal').css('background', 'center / contain url("/Portals/0/Images/CountySeal/TexasSeal.png") no-repeat');       $('a').each(function () {         if ($(this).prop('href') == ("http://" + window.location.host + window.
-  ~ <!--CDF(Css|/DesktopModules/TylerTechnologies/DocumentList/module.css?cdv=1313|DnnPageHeaderProvider|10)--><!--CDF(Css|/Portals/0/portal.css?cdv=1313|DnnPageHeaderProvider|35)--><!--CDF(Javascript|/Resources/libraries/jQuery/03_07_01/jquery.js?cdv=1313|DnnPageHeaderProvider|5)--><!--CDF(Ja
+===== https://www3.scottcountyiowa.gov/assessor/pub/property-data/202607/Readme.txt
+ FAILED <HTTPError 403: 'Forbidden'>
