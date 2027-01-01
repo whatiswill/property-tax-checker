@@ -1,2 +1,9 @@
-https://sfcomaps.santafecountynm.gov/restsvc/rest/services/TaxParcelsDB/MapServer/0/query?where=resflrarea+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22cntassdval%22%2C+%22outStatisticFieldName%22%3A+%22a%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22cnttxblval%22%2C+%22outStatisticFieldName%22%3A+%22t%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22resflrarea%22%2C+%22outStatisticFieldName%22%3A+%22f%22%7D%2C+%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22last_edited_date%22%2C+%22outStatisticFieldName%22%3A+%22e%22%7D%5D&groupByFieldsForStatistics=classcd&f=json
-https://sfcomaps.santafecountynm.gov/restsvc/rest/services/TaxParcelsDB/MapServer/0/query?where=resflrarea+%3E+0&outFields=parcelid%2Csiteaddress%2Cusedscrp%2Cclassdscrp%2Cresflrarea%2Cresyrblt%2Clndvalue%2Ccntassdval%2Ccnttxblval%2Cprvassdval%2Clastupdate&returnGeometry=false&resultRecordCount=4&f=json
+https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20AZ%22%20owner%3AGDITAdmin
+https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20WA%22%20owner%3AGDITAdmin
+https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20OR%22%20owner%3AGDITAdmin
+https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20CO%22%20owner%3AGDITAdmin
+https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20OK%22%20owner%3AGDITAdmin
+https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20IA%22%20owner%3AGDITAdmin
+https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20WI%22%20owner%3AGDITAdmin
+https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20MI%22%20owner%3AGDITAdmin
+https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20PA%22%20owner%3AGDITAdmin
