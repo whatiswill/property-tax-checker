@@ -7594,6 +7594,63 @@ def fetch_josephine_or(out: Path) -> int:
 STANDALONE["Josephine OR"] = fetch_josephine_or
 
 
+# Crook County, Oregon (Prineville): the county's open tax lot tables (gis.crookcountyor.gov OpenData/TaxlotandTables):
+# 0 tax lot shapes, 1 property class, 3 improvements (one row per floor; TOTAL_SQFT per improvement), 6 sales (grantor
+# and grantee never requested; no qualification code, so sales between half and twice the value only), 7 site addresses,
+# 10 real market values.
+CROOK_OR = "https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer"
+
+
+def fetch_crook_or(out: Path) -> int:
+    from collections import Counter, defaultdict
+    key = lambda v: str(v or "").strip()
+    pts = {key(r.get("MapTaxlot")): r["_pt"] for r in table_rows(f"{CROOK_OR}/0", ["MapTaxlot"], geom=True) if r["_pt"]}
+    pclass = {key(r.get("MAPTAXLOT")): key(r.get("PROP_CLASS")) for r in table_rows(f"{CROOK_OR}/1", ["MAPTAXLOT", "PROP_CLASS"])}
+    vals, years = {}, Counter()
+    for r in table_rows(f"{CROOK_OR}/10", ["MAPTAXLOT", "RMV_LAND", "RMV_TOTAL", "TAX_YEAR"]):
+        years[key(r.get("TAX_YEAR"))] += 1
+        vals[key(r.get("MAPTAXLOT"))] = r
+    houses = defaultdict(dict)
+    for r in table_rows(f"{CROOK_OR}/3", ["MAPTAXLOT", "IMPR_ID", "STAT_CLASS_TYPE", "STAT_CLASS_DESC", "TOTAL_SQFT",
+                                          "YEAR_BUILT", "EFF_YEAR_BUILT"]):
+        if key(r.get("STAT_CLASS_TYPE")).upper() == "RESIDENCE" and dollars(r.get("TOTAL_SQFT")) > 0:
+            houses[key(r.get("MAPTAXLOT"))][key(r.get("IMPR_ID"))] = r
+    sales = {}
+    for r in table_rows(f"{CROOK_OR}/6", ["MAPTAXLOT", "SALES_DATE", "SALES_PRICE"]):
+        d, price, lot = any_date(r.get("SALES_DATE")), dollars(r.get("SALES_PRICE")), key(r.get("MAPTAXLOT"))
+        if d and price > 1000 and d > sales.get(lot, ("", 0))[0]:
+            sales[lot] = (d, price)
+    why, rows, seen = Counter(), [], set()
+    for a in table_rows(f"{CROOK_OR}/7", ["MAPTAXLOT", "NUMBER", "DIR", "STREET", "TYPE", "UNIT", "CITY", "ZIP"]):
+        lot = key(a.get("MAPTAXLOT"))
+        if lot in seen or not re.fullmatch(r"[14]\d1", pclass.get(lot, "")):
+            why["not improved residential"] += 1
+            continue
+        seen.add(lot)
+        h, v, pt = list(houses.get(lot, {}).values()), vals.get(lot), pts.get(lot)
+        desc = key(h[0].get("STAT_CLASS_DESC")).upper() if h else ""
+        if len(h) != 1 or any(w in desc for w in ("MANUF", "MOBILE", "PLEX", "MULTI")):
+            why["not one house"] += 1
+            continue
+        num = key(a.get("NUMBER"))
+        street = " ".join(key(a.get(k)) for k in ("DIR", "STREET", "TYPE") if key(a.get(k))).upper()
+        if not v or not pt or not num.isdigit() or not street:
+            why["no value, point or address"] += 1
+            continue
+        kind = "condo" if "CONDO" in desc or "TOWN" in desc else "single family"
+        row = co_row("Crook", lot, num, street, key(a.get("UNIT")), key(a.get("CITY")).title(), key(a.get("ZIP")), kind,
+                     dollars(v.get("RMV_TOTAL")), dollars(h[0].get("TOTAL_SQFT")), dollars(h[0].get("YEAR_BUILT")),
+                     sales.get(lot), pt, 2026, dollars(v.get("RMV_LAND")), 0)
+        row["EFF_YEAR"] = eff_year(h[0].get("YEAR_BUILT"), h[0].get("EFF_YEAR_BUILT"))
+        rows.append(row)
+    print(f"  Crook OR: tax years {years.most_common(3)}; left out {dict(why)}; {len(rows)} homes, "
+          f"{sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Crook")))
+
+
+STANDALONE["Crook OR"] = fetch_crook_or
+
+
 # Washoe County, Nevada (Reno, Sparks): the Assessor's GSA/CAMA parcel layer (gisweb.washoecounty.gov Assessor_GSACAMA
 # layer 0): taxable value for the current year with its land part, building square feet, year built, acres, site
 # address. Single-family residences (land use 200). Nevada taxable value is land at market plus building at cost less
