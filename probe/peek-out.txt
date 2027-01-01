@@ -1,32 +1,35 @@
 
-===== https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/31
+===== https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Walker_Parcels/FeatureServer/0
  name: None | max rows per page: None
   fields: 
  rows: None
   columns: 
 
-===== https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/ArcGIS/rest/services/ParcelsCAMA/FeatureServer/0
- name: ParcelsCAMA | max rows per page: 2000
-  fields: FID | OBJECTID_1 | OBJECTID | MAP_ROUTE | CALC_ACRE | GRID_ID | created_us | created_da | last_edite | last_edi_1 | EditID | LOT_INFO | Shape_STAr | Shape_STLe | OBJKEY | MAP_ROUT_1 | SITEADDRES | PARCEL_NO | REALKEY | OWNKEY | TOTALACRES | HOUSE_NO | EXTENSION | STDIRECT | STTYPE | STREET_NAM | UNIT | SITE_ZIP | ZONINGCODE | LEGAL_DESC | TAXDISTRIC | HOMEEXEMPT | ACC | DESIRE | LASTNAME | ADDRESS1 | ADDRESS2 | ADDRESS3 | CITY | STATE | ZIP | DEEDPAGE | PLOTPAGE | SALEPRICE | SALEDATE | REASON | INCOME | FMVRES | FMVCOM | FMVACC | LANDVAL | CURR_VAL | PREV_VAL | NEIGHBHOOD | SUBD_NAME | PCY | CCY | FLCY | DIGCLASS | DIGSTRAT | NWPARID | Shape__Area | Shape__Length
- rows: 68828
-  columns: FID | OBJECTID_1 | OBJECTID | MAP_ROUTE | CALC_ACRE | GRID_ID | created_us | created_da | last_edite | last_edi_1 | EditID | LOT_INFO | Shape_STAr | Shape_STLe | OBJKEY | MAP_ROUT_1 | SITEADDRES | PARCEL_NO | REALKEY | OWNKEY | TOTALACRES | HOUSE_NO | EXTENSION | STDIRECT | STTYPE | STREET_NAM | UNIT | SITE_ZIP | ZONINGCODE | LEGAL_DESC | TAXDISTRIC | HOMEEXEMPT | ACC | DESIRE | LASTNAME | ADDRESS1 | ADDRESS2 | ADDRESS3 | CITY | STATE | ZIP | DEEDPAGE | PLOTPAGE | SALEPRICE | SALEDATE | REASON | INCOME | FMVRES | FMVCOM | FMVACC | LANDVAL | CURR_VAL | PREV_VAL | NEIGHBHOOD | SUBD_NAME | PCY | CCY | FLCY | DIGCLASS | DIGSTRAT | NWPARID | Shape__Area | Shape__Length
-  row: {"FID": 1, "OBJECTID_1": 1, "OBJECTID": 414093, "MAP_ROUTE": "N130-0370", "CALC_ACRE": 0.74806017, "GRID_ID": "N13", "created_us": " ", "created_da": null, "last_edite": "PHILL", "last_edi_1": 1472515200000, "EditID": 0, "LOT_INFO": "214 13", "Shape_STAr": 32585.3706055, "Shape_STLe": 770.864661674, "OBJKEY": 9676, "MAP_ROUT_1": "N130-0370", "SITEADDRES": "207 STONEFIELD CIR", "PARCEL_NO": "N1300370", "REALKEY": 9676, "OWNKEY": "(hidden)", "TOTALACRES": 0.72, "HOUSE_NO": 207, "EXTENSION": " ", "STDIRECT": " ", "STTYPE": "CIR", "STREET_NAM": "STONEFIELD", "UNIT": " ", "SITE_ZIP": 31216, "ZONINGCODE": "R-1AAA", "LEGAL_DESC": "(hidden)", "TAXDISTRIC": 11, "HOMEEXEMPT": "S1", "ACC": 0, "DESIRE": "NULL", "LASTNAME": "(hidden)", "ADDRESS1": "207 STONEFIELD CIR", "ADDRESS2": " ", "ADDRESS3": " ", "CITY": "MACON", "STATE": "GA", "ZIP": 312166287, "DEEDPAGE": " 2994  103", "PLOTPAGE": "   85   18", "SALEPRICE": 57037, "SALEDATE": "NULL", "REASON": "CP", "INCOME": 0, "FMVRES": 156821, "FMVCOM": 0, "FMVACC": 1216, "LANDVAL": 19777, "CURR_VAL": 177814, "PREV_VAL": 177814, "NEIGHBHOOD": 6379, "SUBD_NAME": "(hidden)", "PCY": " ", "CCY": " ", "FLCY": "NULL", "DIGCLASS": "R", "DIGSTRAT": 3, "NWPARID": "N1300370", "Shape__Area": 32585.37060546875, "Shape__Length": 770.8646616808132}
-  row: {"FID": 2, "OBJECTID_1": 2, "OBJECTID": 414094, "MAP_ROUTE": "M130-0475", "CALC_ACRE": 0.3883578, "GRID_ID": "M13", "created_us": " ", "created_da": null, "last_edite": "PHILL", "last_edi_1": 1472515200000, "EditID": 0, "LOT_INFO": "200-85", "Shape_STAr": 16916.7978516, "Shape_STLe": 542.728521757, "OBJKEY": 55762, "MAP_ROUT_1": "M130-0475", "SITEADDRES": "1045 ALMA DR", "PARCEL_NO": "M1300475", "REALKEY": 55762, "OWNKEY": "(hidden)", "TOTALACRES": 0.46, "HOUSE_NO": 1045, "EXTENSION": " ", "STDIRECT": " ", "STTYPE": "DR", "STREET_NAM": "ALMA", "UNIT": " ", "SITE_ZIP": 31216, "ZONINGCODE": "R-1AAA", "LEGAL_DESC": "(hidden)", "TAXDISTRIC": 11, "HOMEEXEMPT": "S1", "ACC": 0, "DESIRE": " ", "LASTNAME": "(hidden)", "ADDRESS1": "1045 ALMA DRIVE", "ADDRESS2": "NULL", "ADDRESS3": "NULL", "CITY": "MACON", "STATE": "GA", "ZIP": 31216, "DEEDPAGE": " 8632  191", "PLOTPAGE": "   89  266", "SALEPRICE": 1, "SALEDATE": "2011-12-07 00:00:00.000", "REASON": "QD", "INCOME": 0, "FMVRES": 117793, "FMVCOM": 0, "FMVACC": 0, "LANDVAL": 22100, "CURR_VAL": 139893, "PREV_VAL": 139893, "NEIGHBHOOD": 6394, "SUBD_NAME": "(hidden)", "PCY": " ", "CCY": " ", "FLCY": "NULL", "DIGCLASS": "R", "DIGSTRAT": 3, "NWPARID": "M1300475", "Shape__Area": 16916.7978515625, "Shape__Length": 542.7285217467805}
-
-===== https://gis.cherokeega.com/arcgis/rest/services/MainLayers/MapServer/1
- FAILED URLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'gis.cherokeega.com'. (_ssl.c:1011)"))
-
-===== https://mapsonline.columbiacountyga.gov/arcgis/rest/services/Map_LayersJS/MapServer/68
- FAILED URLError(gaierror(-2, 'Name or service not known'))
-
-===== https://gis.ncboc.com/arcgis/rest/services/Public/Newton_Parcels/FeatureServer/0
+===== https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/ArcGIS/rest/services/Carroll_Parcels/FeatureServer/0
  name: None | max rows per page: None
   fields: 
  rows: None
   columns: 
 
-===== https://gis3.gwinnettcounty.com/mapvis/rest/services/OnPoint/GC_Parcel/MapServer/9
+===== https://arcgis5.roktech.net/arcgis/rest/services/Paulding/GoMaps4/MapServer/36
  name: None | max rows per page: None
   fields: 
  rows: None
   columns: 
+
+===== https://weba.co.clayton.ga.us:5443/server/rest/services/TaxAssessor/Parcels/MapServer/0
+ FAILED URLError(TimeoutError('timed out'))
+
+===== https://services2.arcgis.com/nV67H1IJR8GS6SAA/ArcGIS/rest/services/Current_Parcels/FeatureServer/3
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://gis.whitfieldcountyga.com/server/rest/services/Parcels_and_Development/MapServer/5
+ name: Land Lots | max rows per page: 1000
+  fields: Shape | OBJECTID | LL_No | District | Shape.area | Shape.len | DIST_LL | N_LL_NO | S_LL_NO | E_LLNO | W_LL_NO
+ rows: 1236
+  columns: Shape | OBJECTID | LL_No | District | Shape.area | Shape.len | DIST_LL | N_LL_NO | S_LL_NO | E_LLNO | W_LL_NO
+  row: {"Shape": null, "OBJECTID": 1, "LL_No": "001", "District": "08", "Shape.area": 5844230.275253353, "Shape.len": 10675.99256586775, "DIST_LL": "08-001", "N_LL_NO": "09-324", "S_LL_NO": "08-036", "E_LLNO": "08-002", "W_LL_NO": "13-018"}
+  row: {"Shape": null, "OBJECTID": 2, "LL_No": "001", "District": "09", "Shape.area": 6983506.49682476, "Shape.len": 10571.57923572401, "DIST_LL": "09-001", "N_LL_NO": "10-324", "S_LL_NO": "09-036", "E_LLNO": "09-002", "W_LL_NO": "12-019"}
