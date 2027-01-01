@@ -7545,6 +7545,50 @@ def fetch_jackson_or(out: Path) -> int:
 STANDALONE["Jackson OR"] = fetch_jackson_or
 
 
+# Josephine County, Oregon (Grants Pass): the county's public tax lot layer (services3.arcgis.com/qwqIu50nUr6wRrbz
+# JoCo_Taxlot): real market value with its land part, living area, year built, property class, site address, last sale.
+# Owner and mailing columns are never requested. No sale qualification code is used: sales between half and twice the
+# value only (as for the Portland-area counties).
+JOSEPHINE_OR = "https://services3.arcgis.com/qwqIu50nUr6wRrbz/arcgis/rest/services/JoCo_Taxlot/FeatureServer/0"
+
+
+def fetch_josephine_or(out: Path) -> int:
+    from collections import Counter
+    classes, stypes, newest, why, rows, seen = Counter(), Counter(), "", Counter(), [], set()
+    for r in table_rows(JOSEPHINE_OR, ["ACCOUNT", "PROP_CLASS", "ST_NO", "SITUS_PREF", "ST_NAME", "SITUS_SUFF", "SITUS_CITY",
+                                       "SITUS_ZIP", "RMV", "LAND_MKT", "ACREAGE", "YR_BLT", "LIVING_ARE", "MH_VALUE",
+                                       "SALE_DATE", "SALE_PRICE", "SALE_TYPE", "Latitude", "Longitude"], oid="FID", geom=True):
+        acct = str(r.get("ACCOUNT") or "").strip()
+        pc = str(r.get("PROP_CLASS") or "").strip()
+        classes[pc] += 1
+        if acct in seen or not re.fullmatch(r"[14]\d1", pc) or dollars(r.get("MH_VALUE")) > 0:
+            why["not improved residential"] += 1
+            continue
+        seen.add(acct)
+        num = str(r.get("ST_NO") or "").strip()
+        street = " ".join(str(r.get(k) or "").strip() for k in ("SITUS_PREF", "ST_NAME", "SITUS_SUFF") if str(r.get(k) or "").strip()).upper()
+        value, size = dollars(r.get("RMV")), dollars(r.get("LIVING_ARE"))
+        pt = r["_pt"]
+        if not pt and r.get("Longitude") and r.get("Latitude"):
+            pt = (round(float(r["Longitude"]), 6), round(float(r["Latitude"]), 6))
+        if not num.isdigit() or not street or not pt or value <= 0 or size < 300:
+            why["no address, point, value or size"] += 1
+            continue
+        d = any_date(r.get("SALE_DATE"))
+        stypes[str(r.get("SALE_TYPE") or "").strip()] += 1
+        newest = max(newest, d or "")
+        sale = (d, dollars(r.get("SALE_PRICE"))) if d and dollars(r.get("SALE_PRICE")) > 1000 else None
+        rows.append(co_row("Josephine", acct, num, street, "", " ".join(str(r.get("SITUS_CITY") or "").split()).title(),
+                           str(r.get("SITUS_ZIP") or ""), "single family", value, size, dollars(r.get("YR_BLT")), sale, pt,
+                           2026, dollars(r.get("LAND_MKT")), float(r.get("ACREAGE") or 0)))
+    print(f"  Josephine OR: classes {classes.most_common(10)}; sale types {stypes.most_common(8)}; newest sale {newest}; "
+          f"left out {dict(why)}; {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Josephine")))
+
+
+STANDALONE["Josephine OR"] = fetch_josephine_or
+
+
 # Washoe County, Nevada (Reno, Sparks): the Assessor's GSA/CAMA parcel layer (gisweb.washoecounty.gov Assessor_GSACAMA
 # layer 0): taxable value for the current year with its land part, building square feet, year built, acres, site
 # address. Single-family residences (land use 200). Nevada taxable value is land at market plus building at cost less
