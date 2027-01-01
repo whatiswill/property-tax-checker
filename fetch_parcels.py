@@ -5773,6 +5773,18 @@ ARAPAHOE_CO = "https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/Ma
 ARAPAHOE_CO_SITUS = "https://gis.arapahoegov.com/arcgis/rest/services/OpenDataService/FeatureServer/0"
 
 
+# The situs layer runs some town names together or misspells them. "Denver" there is a Denver mailing address outside
+# the City and County of Denver, so those homes are listed under the county.
+ARAPAHOE_CITY_FIX = {"CHERRYHILLSVILLAGE": "Cherry Hills Village", "GREENWOODVILLAGE": "Greenwood Village",
+                     "COLUMBINEVALLEY": "Columbine Valley", "DEERTRAIL": "Deer Trail", "AUROERA": "Aurora",
+                     "DENVER": "Arapahoe County", "": "Arapahoe County"}
+
+
+def arapahoe_city(text) -> str:
+    key = " ".join(str(text or "").upper().split())
+    return ARAPAHOE_CITY_FIX.get(key.replace(" ", ""), ARAPAHOE_CITY_FIX.get(key, key.title()))
+
+
 def fetch_arapahoe_co(out: Path) -> int:
     situs = {}
     for r in window_rows(ARAPAHOE_CO_SITUS, ["PARCEL_ID", "Addr_NUM", "Pre_Dir", "Street", "St_Type", "Post_Dir", "Unit",
@@ -5796,7 +5808,7 @@ def fetch_arapahoe_co(out: Path) -> int:
         sale = (d, dollars(r.get("Sale_Price"))) if d and r.get("QorU") == "Q" else None
         kind = "condo" if r.get("DOR_Code") == "1230" else "single family"
         rows.append(co_row("Arapahoe", pin, num, street, str(s.get("Unit") or "").strip(),
-                           str(s.get("City") or "").strip().title() or "Arapahoe County", str(s.get("Zip") or ""), kind,
+                           arapahoe_city(s.get("City")), str(s.get("Zip") or ""), kind,
                            value, size, dollars(r.get("Yr_Built")), sale,
                            (float(r["INSIDE_X"]), float(r["INSIDE_Y"])), 2026, dollars(r.get("Land_Val")),
                            float(r.get("GIS_AREA2") or 0) / 43560 if kind == "single family" else 0))
