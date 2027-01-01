@@ -12814,6 +12814,50 @@
    "source": "Crawford County Auditor"
   },
   {
+   "name": "Crook",
+   "slug": "crook-or",
+   "state": "OR",
+   "cities": [
+    {
+     "name": "Crook County",
+     "file": "crook-county.json",
+     "homes": 2
+    },
+    {
+     "name": "Paulina",
+     "file": "paulina.json",
+     "homes": 3
+    },
+    {
+     "name": "Powell Butte",
+     "file": "powell-butte.json",
+     "homes": 1179
+    },
+    {
+     "name": "Prineville",
+     "file": "prineville.json",
+     "homes": 5255
+    },
+    {
+     "name": "Redmond",
+     "file": "redmond.json",
+     "homes": 23
+    },
+    {
+     "name": "Terrebonne",
+     "file": "terrebonne.json",
+     "homes": 9
+    }
+   ],
+   "homes": 7111,
+   "with_size": 0.91,
+   "with_sale": 0.472,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Crook County Assessor's Office"
+  },
+  {
    "name": "Cumberland",
    "slug": "cumberland-nc",
    "state": "NC",
@@ -27125,7 +27169,7 @@
     {
      "name": "Jackson County",
      "file": "jackson-county.json",
-     "homes": 2938
+     "homes": 2939
     },
     {
      "name": "Jacksonville",
@@ -27183,7 +27227,7 @@
      "homes": 346
     }
    ],
-   "homes": 56044,
+   "homes": 56045,
    "with_size": 1.0,
    "with_sale": 0.0,
    "value_year": 2026,
@@ -28244,6 +28288,75 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Johnson County appraisal district"
+  },
+  {
+   "name": "Josephine",
+   "slug": "josephine-or",
+   "state": "OR",
+   "cities": [
+    {
+     "name": "Applegate",
+     "file": "applegate.json",
+     "homes": 11
+    },
+    {
+     "name": "Cave Junction",
+     "file": "cave-junction.json",
+     "homes": 1987
+    },
+    {
+     "name": "Grants Pass",
+     "file": "grants-pass.json",
+     "homes": 21242
+    },
+    {
+     "name": "Kerby",
+     "file": "kerby.json",
+     "homes": 114
+    },
+    {
+     "name": "Merlin",
+     "file": "merlin.json",
+     "homes": 879
+    },
+    {
+     "name": "O Brien",
+     "file": "o-brien.json",
+     "homes": 182
+    },
+    {
+     "name": "Selma",
+     "file": "selma.json",
+     "homes": 557
+    },
+    {
+     "name": "Sunny Valley",
+     "file": "sunny-valley.json",
+     "homes": 15
+    },
+    {
+     "name": "Wilderville",
+     "file": "wilderville.json",
+     "homes": 153
+    },
+    {
+     "name": "Williams",
+     "file": "williams.json",
+     "homes": 494
+    },
+    {
+     "name": "Wolf Creek",
+     "file": "wolf-creek.json",
+     "homes": 299
+    }
+   ],
+   "homes": 25935,
+   "with_size": 1.0,
+   "with_sale": 0.53,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Josephine County Assessor's Office"
   },
   {
    "name": "Judith Basin",
