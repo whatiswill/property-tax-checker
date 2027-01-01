@@ -1,1 +1,2 @@
-https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/10
+https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Improvements/FeatureServer/0/query?where=ACCOUNT+IN+(10361654,10350865,10390938)&outFields=ACCOUNT,YEAR,TOTALSF,RMV,ASSESSEDVALUE,STATCLASS&f=json
+https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Taxlots2/FeatureServer/1/query?where=ACCOUNT+IN+(10361654,10350865,10390938)&outFields=ACCOUNT,IMPRMV,LANDRMV,IMPRAV,LANDAV,ASSESSEDVALUE&f=json
