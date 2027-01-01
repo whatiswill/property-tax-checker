@@ -8777,6 +8777,101 @@ def fetch_galveston_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Galveston", open_zip(roll), points, year))
 
 
+MIDLAND_PAGE = "https://midcad.org/open-records/"
+MIDLAND_PARCELS = "https://services5.arcgis.com/1pOc2HE5GDuzMESK/arcgis/rest/services/MidlandCADWebService/FeatureServer/0"
+
+
+def delim_rows(z, member_test, want: list[str]):
+    """Rows of one delimited text file inside a zip (tab, pipe or comma, read from the heading line), holding only
+    the wanted columns."""
+    import csv
+    import io
+    name = next(n for n in z.namelist() if member_test(n))
+    with z.open(name) as raw:
+        text = io.TextIOWrapper(raw, encoding="latin-1", newline="")
+        first = text.readline()
+        sep = max("\t|,", key=first.count)
+        header = [h.strip().strip('"') for h in first.rstrip("\r\n").split(sep)]
+        keep = [(header.index(w), w) for w in want if w in header]
+        for row in csv.reader(text, delimiter=sep):
+            yield {w: (row[i].strip() if i < len(row) else "") for i, w in keep}
+
+
+def prop_key(v) -> str:
+    """'R000012345' and 'R12345' both become 'R12345'."""
+    m = re.fullmatch(r"([A-Za-z]*)0*(\d+)", str(v or "").strip())
+    return (m.group(1).upper() + m.group(2)) if m else ""
+
+
+def fetch_midland_tx(out: Path) -> int:
+    """Midland's district posts its certified roll free on midcad.org/open-records: a 'collectors' file (situs
+    address, state use code, land and improvement values) and a 'web' file (building segments with size and year
+    built). Owner columns are never read. The map is its public MidlandCADWebService parcel layer (prop_id_text)."""
+    from collections import Counter, defaultdict
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request(MIDLAND_PAGE, headers=UA), timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    coll = next(u for u in links if f"/{year}-MIDLAND-CERTIFIED-COLLECTORS" in u.upper().replace("%20", "-"))
+    web = next(u for u in links if f"/{year}-MIDLAND-CERTIFIED-WEB" in u.upper().replace("%20", "-"))
+    print("  Midland roll:", coll, web)
+    points = {}
+    for r in table_rows(MIDLAND_PARCELS, ["prop_id_text"], geom=True, oid="ObjectID_1"):
+        k = prop_key(r.get("prop_id_text"))
+        if k and r["_pt"]:
+            points.setdefault(k, r["_pt"])
+    print(f"  Midland: {len(points)} map points, sample {list(points.items())[:2]}")
+    wz = open_zip(web)
+    main_codes = {r["webxbld_code"] for r in delim_rows(wz, lambda n: n.lower().endswith("export_webxbld.txt"),
+                                                        ["webxbld_code", "webxbld_ma"]) if r["webxbld_ma"].lower() == "true"}
+    print("  Midland main-area codes:", sorted(main_codes))
+    segs = defaultdict(lambda: defaultdict(lambda: [0, 0, 0]))  # id -> impseq -> [sqft, year, biggest piece]
+    for r in delim_rows(wz, lambda n: n.lower().endswith("export_webbld.txt"),
+                        ["webbld_id", "webbld_impseq", "webbld_code", "webbld_constyr", "webbld_sqft"]):
+        code = r["webbld_code"].upper()
+        if code not in main_codes or code.startswith("MH"):
+            continue
+        s = segs[prop_key(r["webbld_id"])][r["webbld_impseq"]]
+        sq = dollars(r["webbld_sqft"])
+        s[0] += sq
+        if sq > s[2]:
+            s[1], s[2] = dollars(r["webbld_constyr"]), sq
+    cz = open_zip(coll)
+    want = ["collector_id", "collector_yr", "collector_strnum", "collector_strdir", "collector_street", "collector_strsfx",
+            "collector_unitnum", "collector_strzip", "collector_lndhs", "collector_lndnonhs", "collector_imphs",
+            "collector_impnonhs", "collector_ptdimphs", "collector_ptdimpnonhs", "collector_ptdlndhs", "collector_ptdlndnonhs"]
+    rows, codes, why, seen = [], Counter(), Counter(), set()
+    for r in delim_rows(cz, lambda n: n.lower().endswith(".txt"), want):
+        k = prop_key(r["collector_id"])
+        if not k.startswith("R") or k in seen:
+            continue
+        seen.add(k)
+        ptd = (r.get("collector_ptdimphs") or r.get("collector_ptdimpnonhs") or "").upper()
+        codes[ptd[:2]] += 1
+        if not ptd.startswith("A1"):
+            why["not A1"] += 1
+            continue
+        b = [v for v in segs.get(k, {}).values() if v[0] > 0]
+        if len(b) != 1:
+            why[f"{min(len(b), 2)} houses"] += 1
+            continue
+        pt = points.get(k)
+        if not pt:
+            why["no point"] += 1
+            continue
+        street = " ".join(x for x in (r["collector_strdir"], r["collector_street"], r["collector_strsfx"]) if x.strip())
+        value = sum(dollars(r.get(c)) for c in ("collector_lndhs", "collector_lndnonhs", "collector_imphs", "collector_impnonhs"))
+        row = tx_row("Midland", k, tx_address(r["collector_strnum"], street, r["collector_unitnum"]), "",
+                     r["collector_strzip"], "single family", value, b[0][0], b[0][1], pt, year)
+        if row:
+            rows.append(row)
+        else:
+            why["no address or value"] += 1
+    print(f"  Midland: state codes {codes.most_common(10)}; left out {dict(why)}; {len(rows)} homes")
+    for row, city in zip(rows, places_at([(x["LON"], x["LAT"]) for x in rows], "48")):
+        row["CTU_NAME"] = city.title() if city else ""
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Midland")))
+
+
 BRAZORIA_ROLLS = "kZYMUV7ZD6GgiyP3moR0gLKHGc1l5Qd0c9xV"  # pCloud public folder "2026 Certified Roll Data" on brazoriacad.org
 BRAZORIA_PARCELS = "https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/BrazoriaCADWebService/FeatureServer/0"
 
@@ -8898,7 +8993,7 @@ STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx,
                    "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
                    "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
                    "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx,
-                   "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx,
+                   "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx, "Midland TX": fetch_midland_tx,
                    "Galveston TX": fetch_galveston_tx, "Brazoria TX": fetch_brazoria_tx,
                    "Bexar TX": fetch_bexar_tx, "Denton TX": fetch_denton_tx})
 
