@@ -1,6 +1,59 @@
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=%22Parcels%20-%20NC%22%20owner%3AGDITAdmin
-  Parcels - NC - Statewide | Feature Service | https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1 | GDITAdmin | 6ea250f829ca4018b229dfa13e05bd9e
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=rowan%20county%20parcels
+  Rowan County Tax Parcels | Feature Service | https://gis.rowancountync.gov/arcgis/rest/services/Public/RowanTaxParcels/MapServer/0 | rowancountygis | 455cab5f486c4650aa11663bfa335dac
+  Zoning Information | Web Map |  | lcold_SalisburyNCGIS | fac8a2368cbd410492e07604b547f416
+  Basic Location Information Search | Web Map |  | lcold_SalisburyNCGIS | 53e1220f773f4af4b59e35c7d4521e9b
+  Development Activity Viewer | Web Map |  | lcold_SalisburyNCGIS | adcb64b055394291affed764ec3b5784
+  Tenant Occupied Property Search | Web Map | None | lcold_SalisburyNCGIS | baf0ba161ef346edaa788945b5122f76
+  Flood Document Mapping | Web Map | None | lcold_SalisburyNCGIS | 3b3fb0ebf02145289c08a20bddde2be7
+  Working_Parcels | Map Service | https://gis.rowancountync.gov/arcgis/rest/services/Public/Working_Parcels/MapServer | columbus | 7c51dfb1d105409c892bb751bfc137d5
+  Basic Location Information Search | Web Mapping Application | https://salisburyncgis.maps.arcgis.com/apps/webappviewer/index.html?id=f0b5faea41e7429495678e7672eebe68 | lcold_SalisburyNCGIS | f0b5faea41e7429495678e7672eebe68
+  Rowan County Parcels | Feature Service | https://gis.rowancountync.gov/arcgis/rest/services/Public/IntranetMap/MapServer/29 | columbus | 153bff7f76844c9b9bf904f25fd866b0
+  Zoning Information Search | Web Mapping Application | https://salisburyncgis.maps.arcgis.com/apps/webappviewer/index.html?id=84b1c3f47b404304b38660b07c9c6a99 | lcold_SalisburyNCGIS | 84b1c3f47b404304b38660b07c9c6a99
+  WhiteStar Parcel Demo App | Web Mapping Application | https://whitestar.maps.arcgis.com/apps/webappviewer/index.html?id=ffa6cdaa8577417fa56365c4fbe912bd | mikeschiewe | ffa6cdaa8577417fa56365c4fbe912bd
+  Flood Document Mapping | Web Mapping Application | https://salisburyncgis.maps.arcgis.com/apps/View/index.html?appid=60cbd0456dcd48a294d4289ad929bc91 | lcold_SalisburyNCGIS | 60cbd0456dcd48a294d4289ad929bc91
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=%22Parcels%20-%20VA%22%20owner%3AGDITAdmin
-  Parcels - VA - Statewide | Feature Service | https://gismaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Parcels/MapServer/0 | GDITAdmin | 868c0b691fac4a128cd912d517381333
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=lincoln%20county%20nc%20parcels
+  Lincoln County Development Dashboard | Dashboard |  | lincolncountync | 5c5f1ac18f2047a58d11bcdd79d34be4
+  Mobile Home Parks | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/Mobile_Home_Parks/FeatureServer | lincolncountync | 27a3e813aa9d490db6907f8738b673af
+  HD General Map | Web Map |  | lincolncountync | e232eb568d3c427abb93722dd9671c3b
+  Lincoln County, North Carolina | Web Map | None | esri_db_services | 0b8cd27959c94474b78cdf9449402a6e
+  LEDA DPI Map Layers | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/LEDA_DPI_Map_Layers/FeatureServer | lincolncountync | 4e75c1e28b6d47ed90306f36fb7e47cc
+  Public Notification App -  Lincoln County, NC | Web Mapping Application | https://lincolncountync.maps.arcgis.com/apps/instant/notification/index.html?appid=7d73e4cf6044489ca5ca6cdba94c595d | lincolncountync | 7d73e4cf6044489ca5ca6cdba94c595d
+  Lincoln County Zoning Case Log | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/ZoningCaseLog_AllCases_Feb2018/FeatureServer | lincolncountync | 133b929098a6405aaba8f1e36ab28baa
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV | e84aa52f8a824a2799d75a95ba148172
+  Development Data | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/Development_Data/FeatureServer | lincolncountync | ae31677273d1463eb5fe1eb9401fce2a
+  Family Care Homes | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/Family_Care_Homes/FeatureServer | lincolncountync | 9401fb98b2524e0aaed4a51fb5f36a67
+  School Boundaries and Tax Districts | Feature Service | https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services/School_Boundaries_and_Tax_Districts/FeatureServer | lincolncountync | 21d5062e1ed342828302ad6625e46fd6
+  HD General Map Viewer | Web Mapping Application | https://lincolncountync.maps.arcgis.com/apps/instant/sidebar/index.html?appid=4d481a899e9f4f7eabbc535c939e0700 | lincolncountync | 4d481a899e9f4f7eabbc535c939e0700
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=cleveland%20county%20nc%20parcels
+  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV | e84aa52f8a824a2799d75a95ba148172
+  NCDOT Airport Property Boundaries | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AirportPropertyBoundaries/FeatureServer | Aviation.NCDOT.GOV | 66d71cb25b2e42f982127e2c51da8d67
+  R2707_CPM_fgdb | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/R2707_CPM_FGDB/FeatureServer | Photogrammetry.NCDOT.GOV | 6127f01a70b9464ab797dc0e1d60107a
+  Current Conditions | Feature Service | https://services2.arcgis.com/tUcNZGjl0sYxJaxf/arcgis/rest/services/Current_Conditions/FeatureServer | efoyouz_esp_assoc | 33356722d91c401aa7193020681b2cad
+  Gastonia Bond Prioritization Projects Map_WFL1 | Feature Service | https://services1.arcgis.com/ySdDRRYRdCC5uUJz/arcgis/rest/services/Gastonia_Bond_Prioritization_Projects_Map_WFL1/FeatureServer | CNormile_McAdams | 68280dc0b4d3470ea4464167377ae8e3
+  NationalCityFinalEOS_WFL1 | Feature Service | https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/NationalCityFinalEOS_WFL1/FeatureServer | hgruen_UCSDOnline | 882bdeec3e834b9690574282b3849acb
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=johnston%20county%20parcels%20tax
+  Johnston County NC Parcels 2023 | Feature Service | https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/Johnston_County_NC_Parcels_2020/FeatureServer | Account_Archive | e3f4244af9784452a8ed93f06a353152
+  Johnston County Parcels | Feature Service | https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/Johnston_County_NC_Parcels_2020/FeatureServer | benwilliams99 | 0a9a888b85db438db43a3926d26e984d
+  Environmental | Feature Service | https://services.arcgis.com/klfX5Vz1Hy74tGIF/arcgis/rest/services/Environmental/FeatureServer | JCGISTeam | 85e98206a9954441be2341ea7635cd99
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=hanover%20county%20virginia%20parcels
+  Hanover County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/hanover_county_va_parcels/FeatureServer | wharcgisdeveloper | 2708abb944774e9fa0769e36d22d8721
+  Hanover County Atlas | Web Map |  | jamie_cvg | 673e8984b4e34017a5ff082965c9c3ec
+  Hanover_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Hanover_county/FeatureServer | vcao_washlee | b943ba4c42c849cca689677bd82f22fd
+  Contributing Resources_Structures | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Historic_Other_Locations/FeatureServer | CSI_TEAM | a4ebbe72adaf4b7ba73542daf8779cb2
+  Contributing_Resources | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Historic_Other_Locations/FeatureServer | CSI_TEAM | d66ee2a5f71a41739e2b0a94e63e0e7a
+  DOM_CRCH_RG_Commenter_Map | Feature Service | https://services1.arcgis.com/Sh1QwLSVKYk2AYjx/arcgis/rest/services/DOM_CRCH_RG_Commenter_Map/FeatureServer | MSPGIS | 3e2c4079edd044129c94d174e06919d0
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=frederick%20county%20virginia%20parcels
+  Frederick County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/frederick_county_va_parcels/FeatureServer | wharcgisdeveloper | ba80a324330240d2a46b72898895a047
+  Frederick_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Frederick_county/FeatureServer | vcao_washlee | 2353ded371c646e081f83eab1151bf5c
+  Study Area Parcels | Shapefile | None | FredCoVAPlanning | c2e08451a97f4c87a5c676a75e6b3704
+  CommForests_Select_CFs_20Feb2025 | Feature Service | https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Select_CFs_17Jan25/FeatureServer | USFSPacNWResearchStation | 6c11e45a746e412193a5de9a94afab0f
+  Northern Shenandoah Valley Regional Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/Northern_Shenandoah_Valley_Regional_Map_WFL1/FeatureServer | NSVRC | 658a33908911488e859114f72187eda6
+  NSV Region BMP Inventory Map_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSV_Region_BMP_Inventory_Map_WFL1/FeatureServer | NSVRC | 3570ed8766c744719d69984947e84b8f
+  NSVRC_RegionExplorer_WFL1 | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/NSVRC_RegionExplorer_WFL1/FeatureServer | NSVRC | 201f6b2fd96e4a28ad89e8e961cb9ba6
+  LandUse | Feature Service | https://services3.arcgis.com/Xc1WHX1cdzveRoFl/arcgis/rest/services/LandUse/FeatureServer | NSVRC | 8fd2ba835f2f4a4c8fcc16858480c5ae
