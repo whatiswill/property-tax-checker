@@ -1,40 +1,337 @@
 
-===== https://services6.arcgis.com/ubRvNDgGwwJuZMcL/ArcGIS/rest/services/Parcels/FeatureServer/1
- name: Parcels | max rows per page: 2000
-  fields: FID | COUNTY_ID | PARCEL_TYP | GISLINK | GISLINK2 | CALC_ACRE | LAST_UPDAT | CREATED_US | CREATED_DA | LAST_EDITE | LAST_EDI_1 | SHAPE_STAr | SHAPE_STLe | JUR | PARID | TAXYR | PARCELID | GISLINK_1 | ID | MAP | CITYNUM | ST_NUM | STREET | ADDRESS | OWNER | OWNER2 | OWNJAN1 | OWNJAN1_2 | PROPTYPE | PT | MKTAREA | MARKETAREA | ZONING | WATERSEWER | ELEC | GAS | CAMADEEDAC | CAMACALCAC | LANDUNITS | PLANREGION | SUBDIV | BLOCK | LOT | PLATBK | PLATPG | TRACT | LNDAPRDATE | BLDGS | NUM_MH | CONSTCD | TOPO | ROADTYPE | DISTRICT | WARD | LANDUSE | IMPTYPE | IMP | YRBLT | EFFYRBLT | STORIES | EXTWALL | BASEAREA | SFLA | GRADE | BLDGCOND | DEPR | OVRDEPR | OTHRPHYS | FUNCTOBS | EXTOBS | LANDTYPE | LOCATION | LANDTABLE | LANDVAL | LANDUSEVAL | OBYVAL | IMPVAL | APPRAISAL | SALEDATE | SALEYEAR | PRICE | VI | AR | RATIO | DEEDBKPG | SALELABEL | V_SALEDATE | V_SALEYEAR | V_PRICE | V_VI | V_AR | V_RATIO | V_DEEDBKPG | V_SALELABL | LANDRATIO | LANDBLDG | LANDIMP | PRICE_SQFT | APR_SQFT | PRIC_SFBLD | APR_SFBLD | APRLNDUNIT | APRLNDUNPR | LNDMKTUNPR | OVRRATE | UNITS | FRONTEFF | FLOODFACTR | LOCFACTOR | TOPOFACTOR | SIZEFACTOR | DEPTHFACTR | MKTCOND | USECOND | V_APRLNU | V_PRICELNU | V_UNITVAL | PI | SI | MAILADDR | MAILCITY | STATE | ZIP | OSAP_NAME | OSAP_TYPE | OSAP_CODE | OSAP_PARID | UPDSORT | UPDATED | LASTUPD | COUNTY | CMAP | GP | PARCEL | PARCELWP | INC_USE | INC_RATE | INC_HOWBIG | INCVACLOSS | VACLOSSPCL | VACLOSSOVR | INC_TYPE | INC_CAPOVR | INC_GRMOVR | INC_GIMOVR | PERMITTYPE | Shape__Area | Shape__Length | Acres
- rows: 53273
-  columns: FID | COUNTY_ID | PARCEL_TYP | GISLINK | GISLINK2 | CALC_ACRE | LAST_UPDAT | CREATED_US | CREATED_DA | LAST_EDITE | LAST_EDI_1 | SHAPE_STAr | SHAPE_STLe | JUR | PARID | TAXYR | PARCELID | GISLINK_1 | ID | MAP | CITYNUM | ST_NUM | STREET | ADDRESS | OWNER | OWNER2 | OWNJAN1 | OWNJAN1_2 | PROPTYPE | PT | MKTAREA | MARKETAREA | ZONING | WATERSEWER | ELEC | GAS | CAMADEEDAC | CAMACALCAC | LANDUNITS | PLANREGION | SUBDIV | BLOCK | LOT | PLATBK | PLATPG | TRACT | LNDAPRDATE | BLDGS | NUM_MH | CONSTCD | TOPO | ROADTYPE | DISTRICT | WARD | LANDUSE | IMPTYPE | IMP | YRBLT | EFFYRBLT | STORIES | EXTWALL | BASEAREA | SFLA | GRADE | BLDGCOND | DEPR | OVRDEPR | OTHRPHYS | FUNCTOBS | EXTOBS | LANDTYPE | LOCATION | LANDTABLE | LANDVAL | LANDUSEVAL | OBYVAL | IMPVAL | APPRAISAL | SALEDATE | SALEYEAR | PRICE | VI | AR | RATIO | DEEDBKPG | SALELABEL | V_SALEDATE | V_SALEYEAR | V_PRICE | V_VI | V_AR | V_RATIO | V_DEEDBKPG | V_SALELABL | LANDRATIO | LANDBLDG | LANDIMP | PRICE_SQFT | APR_SQFT | PRIC_SFBLD | APR_SFBLD | APRLNDUNIT | APRLNDUNPR | LNDMKTUNPR | OVRRATE | UNITS | FRONTEFF | FLOODFACTR | LOCFACTOR | TOPOFACTOR | SIZEFACTOR | DEPTHFACTR | MKTCOND | USECOND | V_APRLNU | V_PRICELNU | V_UNITVAL | PI | SI | MAILADDR | MAILCITY | STATE | ZIP | OSAP_NAME | OSAP_TYPE | OSAP_CODE | OSAP_PARID | UPDSORT | UPDATED | LASTUPD | COUNTY | CMAP | GP | PARCEL | PARCELWP | INC_USE | INC_RATE | INC_HOWBIG | INCVACLOSS | VACLOSSPCL | VACLOSSOVR | INC_TYPE | INC_CAPOVR | INC_GRMOVR | INC_GIMOVR | PERMITTYPE | Shape__Area | Shape__Length | Acres
-  row: {"FID": 1, "COUNTY_ID": 60, "PARCEL_TYP": 1, "GISLINK": "060001    00304", "GISLINK2": " ", "CALC_ACRE": 30.11010866, "LAST_UPDAT": "8/13/2013 7:10:57 AM", "CREATED_US": " ", "CREATED_DA": null, "LAST_EDITE": "IG09035@COT", "LAST_EDI_1": 1753333200000, "SHAPE_STAr": 1311590.9519, "SHAPE_STLe": 5143.54969376, "JUR": "060", "PARID": "001    00304 000", "TAXYR": 2025, "PARCELID": "060 001    00304 000 2025", "GISLINK_1": "060001    00304", "ID": "001  003.04", "MAP": "001", "CITYNUM": " ", "ST_NUM": "            6825", "STREET": "(words)", "ADDRESS": "LICK CREEK RD 6825", "OWNER": "(hidden)", "OWNER2": "(hidden)", "OWNJAN1": "(hidden)", "OWNJAN1_2": "(hidden)", "PROPTYPE": "10", "PT": "10 Farm", "MKTAREA": "F", "MARKETAREA": "F99", "ZONING": " ", "WATERSEWER": "06 Private/Private", "ELEC": "01 Public", "GAS": "00 None", "CAMADEEDAC": 29.6, "CAMACALCAC": 0, "LANDUNITS": 29.6, "PLANREGION": " ", "SUBDIV": "(hidden)", "BLOCK": " ", "LOT": " ", "PLATBK": " ", "PLATPG": " ", "TRACT": " ", "LNDAPRDATE": "01/01/2006", "BLDGS": 1, "NUM_MH": 0, "CONSTCD": " ", "TOPO": "1", "ROADTYPE": "3", "DISTRICT": "01", "WARD": " ", "LANDUSE": "11:81 - MULTI", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 1981, "EFFYRBLT": 1990, "STORIES": 1, "EXTWALL": "04", "BASEAREA": 1625, "SFLA": 1625, "GRADE": "1", "BLDGCOND": "AV", "DEPR": 40, "OVRDEPR": 0, "OTHRPHYS": 0, "FUNCTOBS": 0, "EXTOBS": 0, "LANDTYPE": "04", "LOCATION": "B", "LANDTABLE": "AC", "LANDVAL": 222500, "LANDUSEVAL": 0, "OBYVAL": 1190, "IMPVAL": 116900, "APPRAISAL": 339400, "SALEDATE": " ", "SALEYEAR": " ", "PRICE": 0, "VI": " ", "AR": " ", "RATIO": " ", "DEEDBKPG": " ", "SALELABEL": " ", "V_SALEDATE": " ", "V_SALEYEAR": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_RATIO": " ", "V_DEEDBKPG": " ", "V_SALELABL": " ", "LANDRATIO": 0.66, "LANDBLDG": 1.92, "LANDIMP": 1.9, "PRICE_SQFT": 0, "APR_SQFT": 208.86, "PRIC_SFBLD": 0, "APR_SFBLD": 71.21, "APRLNDUNIT": 7517, "APRLNDUNPR": 25000, "LNDMKTUNPR": "25000", "OVRRATE": " ", "UNITS": "1", "FRONTEFF": 0, "FLOODFACTR": 0, "LOCFACTOR": 0, "TOPOFACTOR": 0, "SIZEFACTOR": 0, "DEPTHFACTR": 0, "MKTCOND": 0, "USECOND": 0, "V_APRLNU": 0, "V_PRICELNU": 0, "V_UNITVAL": "Apr: 7,517", "PI": " ", "SI": " ", "MAILADDR": "(hidden)", "MAILCITY": "(hidden)", "STATE": "TN", "ZIP": "38476", "OSAP_NAME": "(hidden)", "OSAP_TYPE": " ", "OSAP_CODE": " ", "OSAP_PARID": " ", "UPDSORT": "20241004", "UPDATED": "10/04/2024", "LASTUPD": 1728018000000, "COUNTY": "MAURY", "CMAP": "001", "GP": " ", "PAR
-  row: {"FID": 2, "COUNTY_ID": 60, "PARCEL_TYP": 1, "GISLINK": "060001    00302", "GISLINK2": " ", "CALC_ACRE": 13.68032238, "LAST_UPDAT": "8/13/2013 7:11:04 AM", "CREATED_US": " ", "CREATED_DA": null, "LAST_EDITE": "IG09035@COT", "LAST_EDI_1": 1753333200000, "SHAPE_STAr": 595912.144104, "SHAPE_STLe": 3353.16707873, "JUR": "060", "PARID": "001    00302 000", "TAXYR": 2025, "PARCELID": "060 001    00302 000 2025", "GISLINK_1": "060001    00302", "ID": "001  003.02", "MAP": "001", "CITYNUM": " ", "ST_NUM": " ", "STREET": "(words)", "ADDRESS": "(words)", "OWNER": "(hidden)", "OWNER2": "(hidden)", "OWNJAN1": "(hidden)", "OWNJAN1_2": "(hidden)", "PROPTYPE": "00", "PT": "00 Residential", "MKTAREA": "F", "MARKETAREA": "F99", "ZONING": " ", "WATERSEWER": "12 None/None", "ELEC": "01 Public", "GAS": "00 None", "CAMADEEDAC": 14, "CAMACALCAC": 0, "LANDUNITS": 14, "PLANREGION": " ", "SUBDIV": "(hidden)", "BLOCK": " ", "LOT": " ", "PLATBK": " ", "PLATPG": " ", "TRACT": " ", "LNDAPRDATE": "01/01/2006", "BLDGS": 0, "NUM_MH": 0, "CONSTCD": " ", "TOPO": "1", "ROADTYPE": "3", "DISTRICT": "01", "WARD": " ", "LANDUSE": "91 - UNDEVELOPED AND UNUSED LAND AREA", "IMPTYPE": " ", "IMP": " ", "YRBLT": 0, "EFFYRBLT": 0, "STORIES": 0, "EXTWALL": " ", "BASEAREA": 0, "SFLA": 0, "GRADE": " ", "BLDGCOND": " ", "DEPR": 0, "OVRDEPR": 0, "OTHRPHYS": 0, "FUNCTOBS": 0, "EXTOBS": 0, "LANDTYPE": "03", "LOCATION": " ", "LANDTABLE": "13", "LANDVAL": 133400, "LANDUSEVAL": 0, "OBYVAL": 0, "IMPVAL": 0, "APPRAISAL": 133400, "SALEDATE": " ", "SALEYEAR": " ", "PRICE": 0, "VI": " ", "AR": " ", "RATIO": " ", "DEEDBKPG": " ", "SALELABEL": " ", "V_SALEDATE": " ", "V_SALEYEAR": " ", "V_PRICE": 0, "V_VI": " ", "V_AR": " ", "V_RATIO": " ", "V_DEEDBKPG": " ", "V_SALELABL": " ", "LANDRATIO": 1, "LANDBLDG": 0, "LANDIMP": 0, "PRICE_SQFT": 0, "APR_SQFT": 0, "PRIC_SFBLD": 0, "APR_SFBLD": 0, "APRLNDUNIT": 9529, "APRLNDUNPR": 25000, "LNDMKTUNPR": "25000", "OVRRATE": " ", "UNITS": "14", "FRONTEFF": 0, "FLOODFACTR": 0, "LOCFACTOR": 100, "TOPOFACTOR": 0, "SIZEFACTOR": 0, "DEPTHFACTR": 0, "MKTCOND": 90, "USECOND": 0, "V_APRLNU": 9529, "V_PRICELNU": 0, "V_UNITVAL": "Apr: 9,529", "PI": " ", "SI": " ", "MAILADDR": "(hidden)", "MAILCITY": "(hidden)", "STATE": "TN", "ZIP": "38476", "OSAP_NAME": "(hidden)", "OSAP_TYPE": " ", "OSAP_CODE": " ", "OSAP_PARID": " ", "UPDSORT": "20241004", "UPDATED": "10/04/2024", "LASTUPD": 1728018000000, "COUNTY": "MAURY", "CMAP": "001", "GP": " ", "PARCEL": "00302", "PARCELWP": "003.02", "INC_USE": " ", 
+===== https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/ArcGIS/rest/services/Parcel_Sevier_County/FeatureServer/0/query?where=SFLA%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=CLASS,IMP&f=json
+ status 200 application/json; charset=utf-8 12245
+  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102736,"latestWkid":2274},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"CLASS","type":"esriFieldTypeString","alias":"CLASS","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"IMP","type":"esriFieldTypeString","alias":"IMP","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":20374,"CLASS":"00 RESIDENTIAL","IMP":"01 Single Family"}},{"attributes":{"n":11,"CLASS":"01 COUNTY","IMP":"01 Single Family"}},{"attributes":{"n":6,"CLASS":"02 CITY","IMP":"01 Single Family"}},{"attributes":{"n":1,"CLASS":"03 STATE","IMP":"01 Single Family"}},{"attributes":{"n":20,"CLASS":"05 RELIGIOUS","IMP":"01 Single Family"}},{"attributes":{"n":7,"CLASS":"06 ED/SCI/CHARITABLE","IMP":"01 Single Family"}},{"attributes":{"n":1,"CLASS":"07 OTHER EXEMPT","IMP":"01 Single Family"}},{"attributes":{"n":572,"CLASS":"08 COMMERCIAL","IMP":"01 Single Family"}},{"attributes":{"n":167,"CLASS":"10 FARM","IMP":"01 Single Family"}},{"attributes":{"n":896,"CLASS":"11 AGRICULTURAL","IMP":"01 Single Family"}},{"attributes":{"n":101,"CLASS":"12 FOREST","IMP":"01 Single Family"}},{"attributes":{"n":6,"CLASS":"13 OPEN SPACE","IMP":"01 Single Family"}},{"attributes":{"n":3,"CLASS":"14 HOMEBELT","IMP":"01 Single Family"}},{"attributes":{"n":87,"CLASS":"00 RESIDENTIAL","IMP":"02 Duplex"}},{"attributes":{"n":355,"CLASS":"08 COMMERCIAL","IMP":"02 Duplex"}},{"attributes":{"n":1,"CLASS":"11 AGRICULTURAL","IMP":"02 Duplex"}},{"attributes":{"n":4863,"CLASS":"00 RESIDENTIAL","IMP":"03 Special_Res"}},{"attributes":{"n":5,"CLASS":"01 COUNTY","IMP":"03 Special_Res"}},{"attributes":{"n":18,"CLASS":"02 CITY","IMP":"03 Special_Res"}},{"attributes":{"n":2,"CLASS":"03 STATE","IMP":"03 Special_Res"}},{"attributes":{"n":2,"CLASS":"04 FEDERAL","IMP":"03 Special_Res"}},{"attributes":{"n":6,"CLASS":"05 RELIGIOUS","IMP":"03 Special_Res"}},{"attributes":{"n":11737,"CLASS":"08 COMMERCIAL","IMP":"03 Special_Res"}},{"attributes":{"n":24,"CLASS":"10 FARM","IMP":"03 Special_Res"}},{"attributes":{"n":44,"CLASS":"11 AGRICULTURAL","IMP":"03 Special_Res"}},{"attributes":{"n":20,"CLASS":"12 FOREST","IMP":"03 Special_Res"}},{"attributes":{"n":1,"CLASS":"13 OPEN SPACE","IMP":"03 Special_Res"}},{"attributes":{"n":1,"CLASS":"14 HOMEBELT","IMP":"03 Special_Res"}},{"attributes":{"n":189,"CLASS":"00 RESIDENTIAL","IMP":"04 Townhouse"}},{"attributes":{"n":79,"CLASS":"08 COMMERCIAL","IMP":"04 Townhouse"}},{"attributes":{"n":286,"CLASS":"00 RESIDENTIAL","IMP":"05 Single Family"}},{"attributes":{"n":2,"CLASS":"02 CITY","IMP":"05 Single Family"}},{"attributes":{"n":1465,"CLASS":"08 COMMERCIAL","IMP":"05 Single Family"}},{"attributes":{"n":3,"CLASS":"10 FARM","IMP":"05 Single Family"}},{"attributes":{"n":6,"CLASS":"11 AGRICULTURAL","IMP":"05 Single Family"}},{"attributes":{"n":2,"CLASS":"12 FOREST","IMP":"05 Single Family"}},{"attributes":{"n":5,"CLASS":"00 RESIDENTIAL","IMP":"06 Apartment"}},{"attributes":{"n":3,"CLASS":"02 CITY","IMP":"06 Apartment"}},{"attributes":{"n":1,"CLASS":"04 FEDERAL","IMP":"06 Apartment"}},{"attributes":{"n":2,"CLASS":"06 ED/SCI/CHARITABLE","IMP":"06 Apartment"}},{"attributes":{"n":201,"CLASS":"08 COMMERCIAL","IMP":"06 Apartment"}},{"attributes":{"n":39,"CLASS":"00 RESIDENTIAL","IMP":"07 Rental"}},{"attributes":{"n":6,"CLASS":"01 COUNTY","IMP":"07 Rental"}},{"attributes":{"n":7,"CLASS":"02 CITY","IMP":"07 Rental"}},{"attributes":{"n":1,"CLASS":"04 FEDERAL","IMP":"07 Rental"}},{"attributes":{"n":13,"CLASS":"05 RELIGIOUS","IMP":"07 Rental"}},{"attributes":{"n":2,"CLASS":"06 ED/SCI/CHARITABLE","IMP":"07 Rental"}},{"attributes":{"n":1,"CLASS":"07 OTHER EXEMPT","IMP":"07 Rental"}},{"attributes":{"n":321,"CLASS":"08 COMMERCIAL","IMP":"07 Rental"}},{"attributes":{"n":1,"CLASS":"10 FARM","IMP":"07 Rental"}},{"attributes":{"n":2,"CLASS":"11 AGRICULTURAL","IMP":"07 Rental"}},{"attributes":{"n":1,"CLASS":"12 FOREST","IMP":"07 Rental"}},{"attributes":{"n":1215,"CLASS":"00 RESIDENTIAL","IMP":"08 Condo Res"}},{"attributes":{"n":1,"CLASS":"05 RELIGIOUS","IMP":"08 Condo Res"}},{"attributes":{"n":145,"CLASS":"08 COMMERCIAL","IMP":"08 Condo Res"}},{"attributes":{"n":27,"CLASS":"00 RESIDENTIAL","IMP":"09 Exceptional"}},{"attributes":{"n":85,"CLASS":"08 COMMERCIAL","IMP":"09 Exceptional"}},{"attributes":{"n":1,"CLASS":"10 FARM","IMP":"09 Exceptional"}},{"attributes":{"n":2,"CLASS":"11 AGRICULTURAL","IMP":"09 Exceptional"}},{"attributes":{"n":3,"CLASS":"02 CITY","IMP":"10 Apartment"}},{"attributes":{"n":34,"CLASS":"08 COMMERCIAL","IMP":"10 Apartment"}},{"attributes":{"n":8,"CLASS":"08 COMMERCIAL","IMP":"11 Nursing"}},{"attributes":{"n":976,"CLASS":"00 RESIDENTIAL","IMP":"12 Condo Com"}},{"attributes":{"n":1,"CLASS":"01 COUNTY","IMP":"12 Condo Com"}},{"attributes":{"n":4,"CLASS":"02 CITY","IMP":"12 Condo Com"}},{"attributes":{"n":5015,"CLASS":"08 COMMERCIAL","IMP":"12 Condo Com"}},{"attributes":{"n":2,"CLASS":"00 RESIDENTIAL","IMP":"14 Motel"}},{"attributes":{"n":1,"CLASS":"05 RELIGIOUS","IMP":"14 Motel"}},{"attributes":{"n":144,"CLASS":"08 COMMERCIAL","IMP":"14 Motel"}},{"attributes":{"n":82,"CLASS":"08 COMMERCIAL","IMP":"16 Hotel"}},{"attributes":{"n":3,"CLASS":"05 RELIGIOUS","IMP":"17 Hospital"}},{"attributes":{"n":2,"CLASS":"08 COMMERCIAL","IMP":"17 Hospital"}},{"attributes":{"n":1,"CLASS":"00 RESIDENTIAL","IMP":"18 Store Class S"}},{"attributes":{"n":1,"CLASS":"07 OTHER EXEMPT","IMP":"18 Store Class S"}},{"attributes":{"n":56,"CLASS":"08 COMMERCIAL","IMP":"18 Store Class S"}},{"attributes":{"n":8,"CLASS":"00 RESIDENTIAL","IMP":"20 Store"}},{"attributes":{"n":3,"CLASS":"01 COUNTY","IMP":"20 Store"}},{"attributes":{"'
+  parcel-like services: []
+  layers: []
+  feat: {"n": 20374, "CLASS": "00 RESIDENTIAL", "IMP": "01 Single Family"}
+  feat: {"n": 11, "CLASS": "01 COUNTY", "IMP": "01 Single Family"}
+  feat: {"n": 6, "CLASS": "02 CITY", "IMP": "01 Single Family"}
+  feat: {"n": 1, "CLASS": "03 STATE", "IMP": "01 Single Family"}
+  feat: {"n": 20, "CLASS": "05 RELIGIOUS", "IMP": "01 Single Family"}
+  feat: {"n": 7, "CLASS": "06 ED/SCI/CHARITABLE", "IMP": "01 Single Family"}
+  feat: {"n": 1, "CLASS": "07 OTHER EXEMPT", "IMP": "01 Single Family"}
+  feat: {"n": 572, "CLASS": "08 COMMERCIAL", "IMP": "01 Single Family"}
+  feat: {"n": 167, "CLASS": "10 FARM", "IMP": "01 Single Family"}
+  feat: {"n": 896, "CLASS": "11 AGRICULTURAL", "IMP": "01 Single Family"}
+  feat: {"n": 101, "CLASS": "12 FOREST", "IMP": "01 Single Family"}
+  feat: {"n": 6, "CLASS": "13 OPEN SPACE", "IMP": "01 Single Family"}
+  feat: {"n": 3, "CLASS": "14 HOMEBELT", "IMP": "01 Single Family"}
+  feat: {"n": 87, "CLASS": "00 RESIDENTIAL", "IMP": "02 Duplex"}
+  feat: {"n": 355, "CLASS": "08 COMMERCIAL", "IMP": "02 Duplex"}
+  feat: {"n": 1, "CLASS": "11 AGRICULTURAL", "IMP": "02 Duplex"}
+  feat: {"n": 4863, "CLASS": "00 RESIDENTIAL", "IMP": "03 Special_Res"}
+  feat: {"n": 5, "CLASS": "01 COUNTY", "IMP": "03 Special_Res"}
+  feat: {"n": 18, "CLASS": "02 CITY", "IMP": "03 Special_Res"}
+  feat: {"n": 2, "CLASS": "03 STATE", "IMP": "03 Special_Res"}
+  feat: {"n": 2, "CLASS": "04 FEDERAL", "IMP": "03 Special_Res"}
+  feat: {"n": 6, "CLASS": "05 RELIGIOUS", "IMP": "03 Special_Res"}
+  feat: {"n": 11737, "CLASS": "08 COMMERCIAL", "IMP": "03 Special_Res"}
+  feat: {"n": 24, "CLASS": "10 FARM", "IMP": "03 Special_Res"}
+  feat: {"n": 44, "CLASS": "11 AGRICULTURAL", "IMP": "03 Special_Res"}
+  feat: {"n": 20, "CLASS": "12 FOREST", "IMP": "03 Special_Res"}
+  feat: {"n": 1, "CLASS": "13 OPEN SPACE", "IMP": "03 Special_Res"}
+  feat: {"n": 1, "CLASS": "14 HOMEBELT", "IMP": "03 Special_Res"}
+  feat: {"n": 189, "CLASS": "00 RESIDENTIAL", "IMP": "04 Townhouse"}
+  feat: {"n": 79, "CLASS": "08 COMMERCIAL", "IMP": "04 Townhouse"}
+  feat: {"n": 286, "CLASS": "00 RESIDENTIAL", "IMP": "05 Single Family"}
+  feat: {"n": 2, "CLASS": "02 CITY", "IMP": "05 Single Family"}
+  feat: {"n": 1465, "CLASS": "08 COMMERCIAL", "IMP": "05 Single Family"}
+  feat: {"n": 3, "CLASS": "10 FARM", "IMP": "05 Single Family"}
+  feat: {"n": 6, "CLASS": "11 AGRICULTURAL", "IMP": "05 Single Family"}
+  feat: {"n": 2, "CLASS": "12 FOREST", "IMP": "05 Single Family"}
+  feat: {"n": 5, "CLASS": "00 RESIDENTIAL", "IMP": "06 Apartment"}
+  feat: {"n": 3, "CLASS": "02 CITY", "IMP": "06 Apartment"}
+  feat: {"n": 1, "CLASS": "04 FEDERAL", "IMP": "06 Apartment"}
+  feat: {"n": 2, "CLASS": "06 ED/SCI/CHARITABLE", "IMP": "06 Apartment"}
+  feat: {"n": 201, "CLASS": "08 COMMERCIAL", "IMP": "06 Apartment"}
+  feat: {"n": 39, "CLASS": "00 RESIDENTIAL", "IMP": "07 Rental"}
+  feat: {"n": 6, "CLASS": "01 COUNTY", "IMP": "07 Rental"}
+  feat: {"n": 7, "CLASS": "02 CITY", "IMP": "07 Rental"}
+  feat: {"n": 1, "CLASS": "04 FEDERAL", "IMP": "07 Rental"}
+  feat: {"n": 13, "CLASS": "05 RELIGIOUS", "IMP": "07 Rental"}
+  feat: {"n": 2, "CLASS": "06 ED/SCI/CHARITABLE", "IMP": "07 Rental"}
+  feat: {"n": 1, "CLASS": "07 OTHER EXEMPT", "IMP": "07 Rental"}
+  feat: {"n": 321, "CLASS": "08 COMMERCIAL", "IMP": "07 Rental"}
+  feat: {"n": 1, "CLASS": "10 FARM", "IMP": "07 Rental"}
+  feat: {"n": 2, "CLASS": "11 AGRICULTURAL", "IMP": "07 Rental"}
+  feat: {"n": 1, "CLASS": "12 FOREST", "IMP": "07 Rental"}
+  feat: {"n": 1215, "CLASS": "00 RESIDENTIAL", "IMP": "08 Condo Res"}
+  feat: {"n": 1, "CLASS": "05 RELIGIOUS", "IMP": "08 Condo Res"}
+  feat: {"n": 145, "CLASS": "08 COMMERCIAL", "IMP": "08 Condo Res"}
+  feat: {"n": 27, "CLASS": "00 RESIDENTIAL", "IMP": "09 Exceptional"}
+  feat: {"n": 85, "CLASS": "08 COMMERCIAL", "IMP": "09 Exceptional"}
+  feat: {"n": 1, "CLASS": "10 FARM", "IMP": "09 Exceptional"}
+  feat: {"n": 2, "CLASS": "11 AGRICULTURAL", "IMP": "09 Exceptional"}
+  feat: {"n": 3, "CLASS": "02 CITY", "IMP": "10 Apartment"}
+  feat: {"n": 34, "CLASS": "08 COMMERCIAL", "IMP": "10 Apartment"}
+  feat: {"n": 8, "CLASS": "08 COMMERCIAL", "IMP": "11 Nursing"}
+  feat: {"n": 976, "CLASS": "00 RESIDENTIAL", "IMP": "12 Condo Com"}
+  feat: {"n": 1, "CLASS": "01 COUNTY", "IMP": "12 Condo Com"}
+  feat: {"n": 4, "CLASS": "02 CITY", "IMP": "12 Condo Com"}
+  feat: {"n": 5015, "CLASS": "08 COMMERCIAL", "IMP": "12 Condo Com"}
+  feat: {"n": 2, "CLASS": "00 RESIDENTIAL", "IMP": "14 Motel"}
+  feat: {"n": 1, "CLASS": "05 RELIGIOUS", "IMP": "14 Motel"}
+  feat: {"n": 144, "CLASS": "08 COMMERCIAL", "IMP": "14 Motel"}
+  feat: {"n": 82, "CLASS": "08 COMMERCIAL", "IMP": "16 Hotel"}
+  feat: {"n": 3, "CLASS": "05 RELIGIOUS", "IMP": "17 Hospital"}
+  feat: {"n": 2, "CLASS": "08 COMMERCIAL", "IMP": "17 Hospital"}
+  feat: {"n": 1, "CLASS": "00 RESIDENTIAL", "IMP": "18 Store Class S"}
+  feat: {"n": 1, "CLASS": "07 OTHER EXEMPT", "IMP": "18 Store Class S"}
+  feat: {"n": 56, "CLASS": "08 COMMERCIAL", "IMP": "18 Store Class S"}
+  feat: {"n": 8, "CLASS": "00 RESIDENTIAL", "IMP": "20 Store"}
+  feat: {"n": 3, "CLASS": "01 COUNTY", "IMP": "20 Store"}
+  feat: {"n": 1, "CLASS": "02 CITY", "IMP": "20 Store"}
+  feat: {"n": 4, "CLASS": "05 RELIGIOUS", "IMP": "20 Store"}
+  feat: {"n": 1, "CLASS": "07 OTHER EXEMPT", "IMP": "20 Store"}
+  feat: {"n": 428, "CLASS": "08 COMMERCIAL", "IMP": "20 Store"}
+  feat: {"n": 22, "CLASS": "08 COMMERCIAL", "IMP": "201 Strip Mall"}
+  feat: {"n": 8, "CLASS": "08 COMMERCIAL", "IMP": "205 Drug Store"}
+  feat: {"n": 28, "CLASS": "08 COMMERCIAL", "IMP": "21 Dept Store"}
+  feat: {"n": 2, "CLASS": "02 CITY", "IMP": "215 Grocery Store"}
+  feat: {"n": 11, "CLASS": "08 COMMERCIAL", "IMP": "215 Grocery Store"}
+  feat: {"n": 16, "CLASS": "00 RESIDENTIAL", "IMP": "22 Sales"}
+  feat: {"n": 2, "CLASS": "02 CITY", "IMP": "22 Sales"}
+  feat: {"n": 3, "CLASS": "05 RELIGIOUS", "IMP": "22 Sales"}
+  feat: {"n": 1, "CLASS": "07 OTHER EXEMPT", "IMP": "22 Sales"}
+  feat: {"n": 100, "CLASS": "08 COMMERCIAL", "IMP": "22 Sales"}
+  feat: {"n": 70, "CLASS": "08 COMMERCIAL", "IMP": "23 Serv Sta/Market"}
+  feat: {"n": 2, "CLASS": "01 COUNTY", "IMP": "24 Rec/Bowling"}
+  feat: {"n": 1, "CLASS": "02 CITY", "IMP": "24 Rec/Bowling"}
+  feat: {"n": 2, "CLASS": "05 RELIGIOUS", "IMP": "24 Rec/Bowling"}
+  feat: {"n": 14, "CLASS": "08 COMMERCIAL", "IMP": "24 Rec/Bowling"}
+  feat: {"n": 136, "CLASS": "08 COMMERCIAL", "IMP": "25 Restaurant"}
+  feat: {"n": 91, "CLASS": "08 COMMERCIAL", "IMP": "26 Fast Food"}
+  feat: {"n": 4, "CLASS": "02 CITY", "IMP": "27 Theater"}
+  feat: {"n": 2, "CLASS": "05 RELIGIOUS", "IMP": "27 Theater"}
+  feat: {"n": 25, "CLASS": "08 COMMERCIAL", "IMP": "27 Theater"}
+  feat: {"n": 1, "CLASS": "08 COMMERCIAL", "IMP": "28 Mall/Shopping"}
+  feat: {"n": 2, "CLASS": "00 RESIDENTIAL", "IMP": "30 Office"}
+  feat: {"n": 9, "CLASS": "01 COUNTY", "IMP": "30 Office"}
+  feat: {"n": 5, "CLASS": "02 CITY", "IMP": "30 Office"}
+  feat: {"n": 4, "CLASS": "05 RELIGIOUS", "IMP": "30 Office"}
+  feat: {"n": 5, "CLASS": "06 ED/SCI/CHARITABLE", "IMP": "30 Office"}
+  feat: {"n": 2, "CLASS": "07 OTHER EXEMPT", "IMP": "30 Office"}
+  feat: {"n": 154, "CLASS": "08 COMMERCIAL", "IMP": "30 Office"}
+  feat: {"n": 3, "CLASS": "09 INDUSTRIAL", "IMP": "30 Office"}
+  feat: {"n": 1, "CLASS": "15 LOCAL UTILITY", "IMP": "30 Office"}
+  feat: {"n": 1, "CLASS": "00 RESIDENTIAL", "IMP": "31 Educ/Religious"}
+  feat: {"n": 8, "CLASS": "02 CITY", "IMP": "31 Educ/Religious"}
+  feat: {"n": 10, "CLASS": "05 RELIGIOUS", "IMP": "31 Educ/Religious"}
+  feat: {"n": 2, "CLASS": "01 COUNTY", "IMP": "32 Medical Office"}
+  feat: {"n": 2, "CLASS": "06 ED/SCI/CHARITABLE", "IMP": "32 Medical Office"}
+  feat: {"n": 62, "CLASS": "08 COMMERCIAL", "IMP": "32 Medical Office"}
+  feat: {"n": 1, "CLASS": "02 CITY", "IMP": "33 Bank"}
+  feat: {"n": 45, "CLASS": "08 COMMERCIAL", "IMP": "33 Bank"}
+  feat: {"n": 1, "CLASS": "01 COUNTY", "IMP": "34 Office Class S"}
+  feat: {"n": 2, "CLASS": "08 COMMERCIAL", "IMP": "34 Office Class S"}
+  feat: {"n": 1, "CLASS": "01 COUNTY", "IMP": "35 Public Building"}
+  feat: {"n": 1, "CLASS": "06 ED/SCI/CHARITABLE", "IMP": "35 Public Building"}
+  feat: {"n": 2, "CLASS": "08 COMMERCIAL", "IMP": "35 Public Building"}
+  feat: {"n": 141, "CLASS": "00 RESIDENTIAL", "IMP": "40 Warehouse"}
+  feat: {"n": 34, "CLASS": "01 COUNTY", "IMP": "40 Warehouse"}
+  feat: {"n": 2, "CLASS": "02 CITY", "IMP": "40 Warehouse"}
+  feat: {"n": 2, "CLASS": "05 RELIGIOUS", "IMP": "40 Warehouse"}
+  feat: {"n": 1, "CLASS": "06 ED/SCI/CHARITABLE", "IMP": "40 Warehouse"}
+  feat: {"n": 300, "CLASS": "08 COMMERCIAL", "IMP": "40 Warehouse"}
+  feat: {"n": 3, "CLASS": "09 INDUSTRIAL", "IMP": "40 Warehouse"}
+  feat: {"n": 5, "CLASS": "10 FARM", "IMP": "40 Warehouse"}
+  feat: {"n": 5, "CLASS": "11 AGRICULTURAL", "IMP": "40 Warehouse"}
+  feat: {"n": 1, "CLASS": "12 FOREST", "IMP": "40 Warehouse"}
+  feat: {"n": 62, "CLASS": "08 COMMERCIAL", "IMP": "401 Mini Warehouse"}
+  feat: {"n": 1, "CLASS": "09 INDUSTRIAL", "IMP": "401 Mini Warehouse"}
+  feat: {"n": 13, "CLASS": "00 RESIDENTIAL", "IMP": "41 Garage"}
+  feat: {"n": 3, "CLASS": "01 COUNTY", "IMP": "41 Garage"}
+  feat: {"n": 6, "CLASS": "02 CITY", "IMP": "41 Garage"}
+  feat: {"n": 1, "CLASS": "05 RELIGIOUS", "IMP": "41 Garage"}
+  feat: {"n": 2, "CLASS": "06 ED/SCI/CHARITABLE", "IMP": "41 Garage"}
+  feat: {"n": 117, "CLASS": "08 COMMERCIAL", "IMP": "41 Garage"}
+  feat: {"n": 1, "CLASS": "09 INDUSTRIAL", "IMP": "41 Garage"}
+  feat: {"n": 1, "CLASS": "00 RESIDENTIAL", "IMP": "42 Auto Center"}
+  feat: {"n": 8, "CLASS": "08 COMMERCIAL", "IMP": "42 Auto Center"}
+  feat: {"n": 7, "CLASS": "08 COMMERCIAL", "IMP": "422 Carwash"}
+  feat: {"n": 2, "CLASS": "00 RESIDENTIAL", "IMP": "44 Light Mfg"}
+  feat: {"n": 3, "CLASS": "01 COUNTY", "IMP": "44 Light Mfg"}
+  feat: {"n": 2, "CLASS": "02 CITY", "IMP": "44 Light Mfg"}
+  feat: {"n": 32, "CLASS": "08 COMMERCIAL", "IMP": "44 Light Mfg"}
+  feat: {"n": 12, "CLASS": "09 INDUSTRIAL", "IMP": "44 Light Mfg"}
+  feat: {"n": 1, "CLASS": "02 CITY", "IMP": "45 Average Mfg"}
+  feat: {"n": 2, "CLASS": "09 INDUSTRIAL", "IMP": "45 Average Mfg"}
+  feat: {"n": 6, "CLASS": "08 COMMERCIAL", "IMP": "46 Big Box Store"}
+  feat: {"n": 1, "CLASS": "00 RESIDENTIAL", "IMP": "47 Prefab"}
+  feat: {"n": 10, "CLASS": "08 COMMERCIAL", "IMP": "47 Prefab"}
+  feat: {"n": 3, "CLASS": "08 COMMERCIAL", "IMP": "48 Barn"}
+  feat: {"n": 931, "CLASS": "00 RESIDENTIAL", "IMP": "50 Manufactured"}
+  feat: {"n": 1, "CLASS": "05 RELIGIOUS", "IMP": "50 Manufactured"}
+  feat: {"n": 15, "CLASS": "08 COMMERCIAL", "IMP": "50 Manufactured"}
+  feat: {"n": 6, "CLASS": "10 FARM", "IMP": "50 Manufactured"}
+  feat: {"n": 16, "CLASS": "11 AGRICULTURAL", "IMP": "50 Manufactured"}
+  feat: {"n": 3, "CLASS": "12 FOREST", "IMP": "50 Manufactured"}
+  feat: {"n": 2981, "CLASS": "00 RESIDENTIAL", "IMP": "51 Single Family"}
+  feat: {"n": 1, "CLASS": "05 RELIGIOUS", "IMP": "51 Single Family"}
+  feat: {"n": 157, "CLASS": "08 COMMERCIAL", "IMP": "51 Single Family"}
+  feat: {"n": 1, "CLASS": "10 FARM", "IMP": "51 Single Family"}
+  feat: {"n": 8, "CLASS": "11 AGRICULTURAL", "IMP": "51 Single Family"}
+  feat: {"n": 4, "CLASS": "12 FOREST", "IMP": "51 Single Family"}
 
-===== https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/0
- name: Special Interest | max rows per page: 2000
-  fields: OBJECTID_1 | ASSESSORLI | GISLINK | SPECIALINT | CAMAACCT | PROPERTYID | PRIMARYNEI | LONG | LAT | X_STATEPLA | Y_STATEPLA | CREATEEDIT | CREATEDATE | MODIFYEDIT | MODIFYDATE | SICODE | GlobalID | OBJECTID | GISKEY | PropertyID_1 | YearID | ParcelID | UserAccount | ImprovedStatus | TotalArea | TotalAreaUOM | DistrictGroup | AccountType | AppraisalArea | FormattedLocation | LocationCity | LocationZip | SaleDate | LegalReference | Grantor | Grantee | MapBook | Block | Subdivision | Lot | Section | Township | NALCode | SalePrice | TotalLandArea | TotalLandValue | TotalYardItemValue | TotalBuildingValue | TotalValue | TotalAssessedValue | YearBuilt | TotalFinishedArea | BuildingTypeDescription | Owner1 | Owner2 | Owner3 | MailingAddress | MailingAddress2 | MailingCity | MailingState | MailingZipCode | TotalLandValueWithAg | AgriculturalCredit | StoryHeight
- rows: 15787
-  columns: OBJECTID_1 | ASSESSORLI | GISLINK | SPECIALINT | CAMAACCT | PROPERTYID | PRIMARYNEI | LONG | LAT | X_STATEPLA | Y_STATEPLA | CREATEEDIT | CREATEDATE | MODIFYEDIT | MODIFYDATE | SICODE | GlobalID | OBJECTID | GISKEY | PropertyID_1 | YearID | ParcelID | UserAccount | ImprovedStatus | TotalArea | TotalAreaUOM | DistrictGroup | AccountType | AppraisalArea | FormattedLocation | LocationCity | LocationZip | SaleDate | LegalReference | Grantor | Grantee | MapBook | Block | Subdivision | Lot | Section | Township | NALCode | SalePrice | TotalLandArea | TotalLandValue | TotalYardItemValue | TotalBuildingValue | TotalValue | TotalAssessedValue | YearBuilt | TotalFinishedArea | BuildingTypeDescription | Owner1 | Owner2 | Owner3 | MailingAddress | MailingAddress2 | MailingCity | MailingState | MailingZipCode | TotalLandValueWithAg | AgriculturalCredit | StoryHeight
-  row: {"OBJECTID_1": null, "ASSESSORLI": "075019    02100   001", "GISLINK": "019    02100", "SPECIALINT": "001", "CAMAACCT": "R0010022", "PROPERTYID": "10022", "PRIMARYNEI": "UM33", "LONG": "-86.4925254119*", "LAT": "35.99718315805*", "X_STATEPLA": 1822807.4204312, "Y_STATEPLA": 606017.96574889, "CREATEEDIT": "BFD", "CREATEDATE": 1435726800000, "MODIFYEDIT": " ", "MODIFYDATE": null, "SICODE": null, "GlobalID": "18d415ba-8257-4610-a4b3-c849d3a5dcd4", "OBJECTID": 1, "GISKEY": "NULL", "PropertyID_1": 10022, "YearID": 2027, "ParcelID": "019-021.00-001", "UserAccount": "R0010022", "ImprovedStatus": "Improved - Improved", "TotalArea": 0.69, "TotalAreaUOM": "AC - Acres", "DistrictGroup": "674 - Smyrna", "AccountType": "00 - Residential", "AppraisalArea": "S29 - East Smyrna", "FormattedLocation": "115 GILS ST", "LocationCity": "SMYRNA", "LocationZip": "37167", "SaleDate": -169930800000, "LegalReference": "(hidden)", "Grantor": "(hidden)", "Grantee": "(hidden)", "MapBook": null, "Block": null, "Subdivision": "(hidden)", "Lot": null, "Section": null, "Township": "(hidden)", "NALCode": "I", "SalePrice": 0, "TotalLandArea": 1, "TotalLandValue": 102300, "TotalYardItemValue": 4100, "TotalBuildingValue": 154800, "TotalValue": 261200, "TotalAssessedValue": 65300, "YearBuilt": 1957, "TotalFinishedArea": 1116, "BuildingTypeDescription": "Single Family", "Owner1": "(hidden)", "Owner2": "(hidden)", "Owner3": "(hidden)", "MailingAddress": "(hidden)", "MailingAddress2": "(hidden)", "MailingCity": "(hidden)", "MailingState": "(hidden)", "MailingZipCode": "(hidden)", "TotalLandValueWithAg": 102300, "AgriculturalCredit": 0, "StoryHeight": "1.0"}
-  row: {"OBJECTID_1": null, "ASSESSORLI": "075019    03100 L 002", "GISLINK": "019    03100", "SPECIALINT": "L-002", "CAMAACCT": "R0010069", "PROPERTYID": "10069", "PRIMARYNEI": "C17", "LONG": "-86.5148848800*", "LAT": "35.99646456570*", "X_STATEPLA": 1816192.01152903, "Y_STATEPLA": 605790.42834067, "CREATEEDIT": "BFD", "CREATEDATE": 1420351200000, "MODIFYEDIT": " ", "MODIFYDATE": null, "SICODE": "L", "GlobalID": "73946730-c0a8-419d-aa95-7c3311ac0882", "OBJECTID": 2, "GISKEY": "NULL", "PropertyID_1": 10069, "YearID": 2027, "ParcelID": "019-031.00-L-002", "UserAccount": "R0010069", "ImprovedStatus": "Improved - Improved", "TotalArea": 0, "TotalAreaUOM": "  -  ", "DistrictGroup": "674 - Smyrna", "AccountType": "02 - City", "AppraisalArea": "S29 - East Smyrna", "FormattedLocation": "101 E SAM RIDLEY PKWY", "LocationCity": "SMYRNA", "LocationZip": "37167", "SaleDate": null, "LegalReference": "(hidden)", "Grantor": "(hidden)", "Grantee": "(hidden)", "MapBook": null, "Block": null, "Subdivision": "(hidden)", "Lot": null, "Section": null, "Township": "(hidden)", "NALCode": null, "SalePrice": null, "TotalLandArea": 0, "TotalLandValue": 0, "TotalYardItemValue": 1681500, "TotalBuildingValue": 487000, "TotalValue": 2168500, "TotalAssessedValue": 0, "YearBuilt": 1985, "TotalFinishedArea": 12516, "BuildingTypeDescription": "Clubhouse", "Owner1": "(hidden)", "Owner2": "(hidden)", "Owner3": "(hidden)", "MailingAddress": "(hidden)", "MailingAddress2": "(hidden)", "MailingCity": "(hidden)", "MailingState": "(hidden)", "MailingZipCode": "(hidden)", "TotalLandValueWithAg": 0, "AgriculturalCredit": 0, "StoryHeight": "1.0"}
+===== https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/ArcGIS/rest/services/Parcel_Sevier_County/FeatureServer/0/query?where=SFLA%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=TAXYR,VI&f=json
+ status 200 application/json; charset=utf-8 910
+  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102736,"latestWkid":2274},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"TAXYR","type":"esriFieldTypeString","alias":"TAXYR","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null},{"name":"VI","type":"esriFieldTypeString","alias":"VI","sqlType":"sqlTypeOther","length":1,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":23326,"TAXYR":"C","VI":" "}},{"attributes":{"n":1,"TAXYR":"F","VI":" "}},{"attributes":{"n":29058,"TAXYR":"C","VI":"I"}},{"attributes":{"n":3616,"TAXYR":"C","VI":"V"}}]}\r\n'
+  parcel-like services: []
+  layers: []
+  feat: {"n": 23326, "TAXYR": "C", "VI": " "}
+  feat: {"n": 1, "TAXYR": "F", "VI": " "}
+  feat: {"n": 29058, "TAXYR": "C", "VI": "I"}
+  feat: {"n": 3616, "TAXYR": "C", "VI": "V"}
 
-===== https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/ArcGIS/rest/services/Parcel_Sevier_County/FeatureServer/0
- name: Parcels | max rows per page: 1000
-  fields: OBJECTID | COUNTY_ID | PARCEL_TYP | GISLINK | GISLINK2 | CALC_ACRE | GLOBALID | LAST_UPDAT | CREATED_US | CREATED_DA | LAST_EDITE | LAST_EDI_1 | SHAPE_STAr | SHAPE_STLe | GISLINK_1 | PARCELID | FILE_TYPE | CONUM | CMAP | GP | PARCEL | PI | SI | MAP | TAXYR | TAXYR_NUM | ADDRESS | CLASS | CITY | SSD1 | SSD2 | DEEDAC | CALCAC | LANDUNITS | DISTRICT | MARKETAREA | NHOODTREND | ROADTYPE | TOPO | BLDGS | NUM_MH | WATER | SEWER | ELEC | GAS | GASTYPE | OWNER | OWNER2 | MAILADDR | MAILCITY | STATE | ZIP | LANDMKTVAL | LANDUSEVAL | IMPVAL | APPRAISAL | USEVALUE | ASMTPCT | ASSESSMENT | SALEDATE | PRICE | DEED_BOOK | DEED_PAGE | VI | TYPEINSTR | LASTUPDATE | LANDUSE | SUBDIV | BLOCK | LOT | ZONING | ID | IMPTYPE | IMP | YRBLT | STORIES | EXTWALL | BASEAREA | SFLA | GRADE | BLDGCOND | Shape__Area | Shape__Length | JUR | PARID
- rows: 86193
-  columns: OBJECTID | COUNTY_ID | PARCEL_TYP | GISLINK | GISLINK2 | CALC_ACRE | GLOBALID | LAST_UPDAT | CREATED_US | CREATED_DA | LAST_EDITE | LAST_EDI_1 | SHAPE_STAr | SHAPE_STLe | GISLINK_1 | PARCELID | FILE_TYPE | CONUM | CMAP | GP | PARCEL | PI | SI | MAP | TAXYR | TAXYR_NUM | ADDRESS | CLASS | CITY | SSD1 | SSD2 | DEEDAC | CALCAC | LANDUNITS | DISTRICT | MARKETAREA | NHOODTREND | ROADTYPE | TOPO | BLDGS | NUM_MH | WATER | SEWER | ELEC | GAS | GASTYPE | OWNER | OWNER2 | MAILADDR | MAILCITY | STATE | ZIP | LANDMKTVAL | LANDUSEVAL | IMPVAL | APPRAISAL | USEVALUE | ASMTPCT | ASSESSMENT | SALEDATE | PRICE | DEED_BOOK | DEED_PAGE | VI | TYPEINSTR | LASTUPDATE | LANDUSE | SUBDIV | BLOCK | LOT | ZONING | ID | IMPTYPE | IMP | YRBLT | STORIES | EXTWALL | BASEAREA | SFLA | GRADE | BLDGCOND | Shape__Area | Shape__Length | JUR | PARID
-  row: {"OBJECTID": 1, "COUNTY_ID": 78, "PARCEL_TYP": 1, "GISLINK": "078001    00300", "GISLINK2": " ", "CALC_ACRE": 2.91194686, "GLOBALID": "{7439E3CB-C214-4D37-A6EA-140962685B60}", "LAST_UPDAT": "1/5/2010 10:27:30 AM", "CREATED_US": " ", "CREATED_DA": null, "LAST_EDITE": "IG09035@COT", "LAST_EDI_1": 1754352000000, "SHAPE_STAr": null, "SHAPE_STLe": null, "GISLINK_1": "078001    00300", "PARCELID": "078 001    00300 000 2027", "FILE_TYPE": "A", "CONUM": "078", "CMAP": "001", "GP": " ", "PARCEL": "003.00", "PI": " ", "SI": "000", "MAP": "001", "TAXYR": "C", "TAXYR_NUM": 2027, "ADDRESS": "HICKORY RD 2941", "CLASS": "00 RESIDENTIAL", "CITY": "000", "SSD1": "000", "SSD2": "000", "DEEDAC": 0, "CALCAC": 4, "LANDUNITS": 4, "DISTRICT": "12", "MARKETAREA": "A01", "NHOODTREND": "1 IMPROVING", "ROADTYPE": "3 PAVED", "TOPO": "1 ROLLING", "BLDGS": 1, "NUM_MH": 1, "WATER": "INDIVIDUAL", "SEWER": "INDIVIDUAL", "ELEC": "PUBLIC", "GAS": "NONE", "GASTYPE": " ", "OWNER": "(hidden)", "OWNER2": "(hidden)", "MAILADDR": "(hidden)", "MAILCITY": "(hidden)", "STATE": "TN", "ZIP": "37871", "LANDMKTVAL": 89400, "LANDUSEVAL": 0, "IMPVAL": 9600, "APPRAISAL": 99000, "USEVALUE": 0, "ASMTPCT": 25, "ASSESSMENT": 24750, "SALEDATE": -335059200000, "PRICE": 0, "DEED_BOOK": "   00130", "DEED_PAGE": "   00434", "VI": " ", "TYPEINSTR": " ", "LASTUPDATE": 1790640000000, "LANDUSE": "11 - HOUSEHOLD UNITS", "SUBDIV": "(hidden)", "BLOCK": " ", "LOT": " ", "ZONING": "A-1", "ID": "001 003.00", "IMPTYPE": " ", "IMP": " ", "YRBLT": 0, "STORIES": 0, "EXTWALL": "0", "BASEAREA": 0, "SFLA": 0, "GRADE": "0", "BLDGCOND": " ", "Shape__Area": 126843.89794921875, "Shape__Length": 1563.5001196670105, "JUR": "078", "PARID": "001    00300 000"}
-  row: {"OBJECTID": 2, "COUNTY_ID": 78, "PARCEL_TYP": 1, "GISLINK": "078005    07402", "GISLINK2": " ", "CALC_ACRE": 1.0993752, "GLOBALID": "{F699F870-094C-40AE-B747-8CCD82B5EA88}", "LAST_UPDAT": " ", "CREATED_US": " ", "CREATED_DA": null, "LAST_EDITE": "IG09035@COT", "LAST_EDI_1": 1754352000000, "SHAPE_STAr": null, "SHAPE_STLe": null, "GISLINK_1": "078005    07402", "PARCELID": "078 005    07402 000 2027", "FILE_TYPE": "A", "CONUM": "078", "CMAP": "005", "GP": " ", "PARCEL": "074.02", "PI": " ", "SI": "000", "MAP": "005", "TAXYR": "C", "TAXYR_NUM": 2027, "ADDRESS": "DOAN DR 3919", "CLASS": "00 RESIDENTIAL", "CITY": "000", "SSD1": "000", "SSD2": "000", "DEEDAC": 1.39, "CALCAC": 0, "LANDUNITS": 1.39, "DISTRICT": "08", "MARKETAREA": "A01", "NHOODTREND": "1 IMPROVING", "ROADTYPE": "3 PAVED", "TOPO": "1 ROLLING", "BLDGS": 1, "NUM_MH": 0, "WATER": "PUBLIC", "SEWER": "INDIVIDUAL", "ELEC": "PUBLIC", "GAS": "NONE", "GASTYPE": " ", "OWNER": "(hidden)", "OWNER2": "(hidden)", "MAILADDR": "(hidden)", "MAILCITY": "(hidden)", "STATE": "TN", "ZIP": "37764", "LANDMKTVAL": 59000, "LANDUSEVAL": 0, "IMPVAL": 199500, "APPRAISAL": 258500, "USEVALUE": 0, "ASMTPCT": 25, "ASSESSMENT": 64625, "SALEDATE": 1775001600000, "PRICE": 369225, "DEED_BOOK": "    6915", "DEED_PAGE": "     685", "VI": "I", "TYPEINSTR": "WD", "LASTUPDATE": 1790640000000, "LANDUSE": "11 - HOUSEHOLD UNITS", "SUBDIV": "(hidden)", "BLOCK": " ", "LOT": " ", "ZONING": "R-1", "ID": "005 074.02", "IMPTYPE": "01", "IMP": "01 Single Family", "YRBLT": 1980, "STORIES": 1, "EXTWALL": "04", "BASEAREA": 1156, "SFLA": 1156, "GRADE": "1", "BLDGCOND": "AV", "Shape__Area": 47888.59167480469, "Shape__Length": 942.931583164107, "JUR": "078", "PARID": "005    07402 000"}
-
-===== https://maps.sevier.utah.gov/server/rest/services/ParcelsTaxData/FeatureServer/0
- name: ParcelsTaxData | max rows per page: 2000
-  fields: Parcel_Number | Owner_Name | Situs_Address | Account_Number | Subdivision_Name | Deeded_Acres | District_Number | Tax_Year | TOWNSHIP | RANGE | SECTION | QuarterSection | QuarterQuarter | Mailing_Address_Line_1 | Mailing_Address_Line_2 | Mailing_Address_City | Mailing_Address_State | Mailing_Address_Zip | Mailing_Address_Country | Market_Value_Land | Market_Value_Improvements | Taxable_Value | Assessment_Code | Assessment_Code_Market_Value | Assessment_Code_Taxable_Value | Total_Taxes | Legal_Description | AssessorMap | GlobalID | OBJECTID | Shape__Area | Shape__Length
- rows: 19760
-  columns: Parcel_Number | Owner_Name | Situs_Address | Account_Number | Subdivision_Name | Deeded_Acres | District_Number | Tax_Year | TOWNSHIP | RANGE | SECTION | QuarterSection | QuarterQuarter | Mailing_Address_Line_1 | Mailing_Address_Line_2 | Mailing_Address_City | Mailing_Address_State | Mailing_Address_Zip | Mailing_Address_Country | Market_Value_Land | Market_Value_Improvements | Taxable_Value | Assessment_Code | Assessment_Code_Market_Value | Assessment_Code_Taxable_Value | Total_Taxes | Legal_Description | AssessorMap | GlobalID | OBJECTID | Shape__Area | Shape__Length
-  row: {"Parcel_Number": "4-108-6", "Owner_Name": "(hidden)", "Situs_Address": "", "Account_Number": "0001525", "Subdivision_Name": "(hidden)", "Deeded_Acres": "(hidden)", "District_Number": "15", "Tax_Year": "2026", "TOWNSHIP": "(hidden)", "RANGE": null, "SECTION": "30", "QuarterSection": null, "QuarterQuarter": null, "Mailing_Address_Line_1": "(hidden)", "Mailing_Address_Line_2": "(hidden)", "Mailing_Address_City": "(hidden)", "Mailing_Address_State": "(hidden)", "Mailing_Address_Zip": "(hidden)", "Mailing_Address_Country": "(hidden)", "Market_Value_Land": "178583.00", "Market_Value_Improvements": "0.00", "Taxable_Value": "5981.00", "Assessment_Code": "FAA", "Assessment_Code_Market_Value": "178583.00", "Assessment_Code_Taxable_Value": "5981.00", "Total_Taxes": "45.64", "Legal_Description": "(hidden)", "AssessorMap": "4-108", "GlobalID": "{94ABA2C2-CE1B-42F5-95AE-AC20BEF67360}", "OBJECTID": 18707242, "Shape__Area": 682240.6630477102, "Shape__Length": 3890.3703565345554}
-  row: {"Parcel_Number": "4-108-7", "Owner_Name": "(hidden)", "Situs_Address": "", "Account_Number": "0001533", "Subdivision_Name": "(hidden)", "Deeded_Acres": "(hidden)", "District_Number": "15", "Tax_Year": "2026", "TOWNSHIP": "(hidden)", "RANGE": null, "SECTION": "30", "QuarterSection": null, "QuarterQuarter": null, "Mailing_Address_Line_1": "(hidden)", "Mailing_Address_Line_2": "(hidden)", "Mailing_Address_City": "(hidden)", "Mailing_Address_State": "(hidden)", "Mailing_Address_Zip": "(hidden)", "Mailing_Address_Country": "(hidden)", "Market_Value_Land": "117045.00", "Market_Value_Improvements": "0.00", "Taxable_Value": "117045.00", "Assessment_Code": "AgLand", "Assessment_Code_Market_Value": "117045.00", "Assessment_Code_Taxable_Value": "117045.00", "Total_Taxes": "893.52", "Legal_Description": "(hidden)", "AssessorMap": "4-108", "GlobalID": "{4070ABEE-42D4-4E84-B3E3-15BE51B45A17}", "OBJECTID": 18707243, "Shape__Area": 409457.93199740245, "Shape__Length": 3162.8276585855306}
-
-===== https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0
- name: Tax Parcels | max rows per page: 2000
-  fields: OBJECTID | PARCEL_TYP | GISLINK | CALC_ACRE | JUR | TAXYR | ID | MAP | CITYNUM | ST_NUM | STREET | ADDRESS | OWNER | OWNER2 | OWNJAN1 | OWNJAN1_2 | PROPTYPE | PT | ZONING | WATERSEWER | ELEC | GAS | CAMADEEDAC | LANDUNITS | SUBDIV | LOT | LNDAPRDATE | BLDGS | NUM_MH | DISTRICT | LANDUSE | IMPTYPE | IMP | YRBLT | EFFYRBLT | STORIES | BASEAREA | LANDTYPE | LANDVAL | LANDUSEVAL | IMPVAL | APPRAISAL | SALEDATE | SALEYEAR | PRICE | DEEDBKPG | SALELABEL | PRICE_SQFT | APR_SQFT | PRIC_SFBLD | APR_SFBLD | FRONTEFF | MAILADDR | MAILCITY | STATE | ZIP | UPDSORT | UPDATED | COUNTYNAME | CITYNAME | ZONECLASS | ZONEDESC | ZONEAUTHORITY | ZONEURL | LANDUSECODE | MAILCOUNTRY | CARDURL | created_user | created_date | last_edited_user | last_edited_date | COUNTY_ID | CVTTXDSCRP | Shape | GlobalID | PARID | MAILLINE1 | MAILLINE2 | CDPCT | COMMKTADJ | LONGITUDE | LATITUDE | Shape.STArea() | Shape.STLength() | ESTTAXCO_INTERNAL | ESTTAXCITY_INTERNAL | ESTTAX_INTERNAL | BLDGCOND | CITY | CLASS | CONUM | DEED_BOOK | DEED_PAGE | GASTYPE | LANDMKTVAL | LASTUPDATE | MARKETAREA | NHOODTREND | ROADTYPE | SEWER | TAXYR_NUM | TOPO | WATER | GISLINKCount
- rows: 183731
-  columns: OBJECTID | PARCEL_TYP | GISLINK | CALC_ACRE | JUR | TAXYR | ID | MAP | CITYNUM | ST_NUM | STREET | ADDRESS | OWNER | OWNER2 | OWNJAN1 | OWNJAN1_2 | PROPTYPE | PT | ZONING | WATERSEWER | ELEC | GAS | CAMADEEDAC | LANDUNITS | SUBDIV | LOT | LNDAPRDATE | BLDGS | NUM_MH | DISTRICT | LANDUSE | IMPTYPE | IMP | YRBLT | EFFYRBLT | STORIES | BASEAREA | LANDTYPE | LANDVAL | LANDUSEVAL | IMPVAL | APPRAISAL | SALEDATE | SALEYEAR | PRICE | DEEDBKPG | SALELABEL | PRICE_SQFT | APR_SQFT | PRIC_SFBLD | APR_SFBLD | FRONTEFF | MAILADDR | MAILCITY | STATE | ZIP | UPDSORT | UPDATED | COUNTYNAME | CITYNAME | ZONECLASS | ZONEDESC | ZONEAUTHORITY | ZONEURL | LANDUSECODE | MAILCOUNTRY | CARDURL | created_user | created_date | last_edited_user | last_edited_date | COUNTY_ID | CVTTXDSCRP | Shape | GlobalID | PARID | MAILLINE1 | MAILLINE2 | CDPCT | COMMKTADJ | LONGITUDE | LATITUDE | Shape.STArea() | Shape.STLength() | ESTTAXCO_INTERNAL | ESTTAXCITY_INTERNAL | ESTTAX_INTERNAL | BLDGCOND | CITY | CLASS | CONUM | DEED_BOOK | DEED_PAGE | GASTYPE | LANDMKTVAL | LASTUPDATE | MARKETAREA | NHOODTREND | ROADTYPE | SEWER | TAXYR_NUM | TOPO | WATER | GISLINKCount
-  row: {"OBJECTID": 260, "PARCEL_TYP": null, "GISLINK": "ROW299", "CALC_ACRE": null, "JUR": null, "TAXYR": null, "ID": null, "MAP": null, "CITYNUM": null, "ST_NUM": null, "STREET": "(words)", "ADDRESS": "5500 OAK GROVE RD", "OWNER": "(hidden)", "OWNER2": "(hidden)", "OWNJAN1": "(hidden)", "OWNJAN1_2": "(hidden)", "PROPTYPE": null, "PT": null, "ZONING": null, "WATERSEWER": null, "ELEC": null, "GAS": null, "CAMADEEDAC": null, "LANDUNITS": null, "SUBDIV": "(hidden)", "LOT": null, "LNDAPRDATE": null, "BLDGS": null, "NUM_MH": null, "DISTRICT": null, "LANDUSE": null, "IMPTYPE": null, "IMP": null, "YRBLT": null, "EFFYRBLT": null, "STORIES": null, "BASEAREA": null, "LANDTYPE": null, "LANDVAL": null, "LANDUSEVAL": null, "IMPVAL": null, "APPRAISAL": null, "SALEDATE": null, "SALEYEAR": null, "PRICE": null, "DEEDBKPG": null, "SALELABEL": null, "PRICE_SQFT": null, "APR_SQFT": null, "PRIC_SFBLD": null, "APR_SFBLD": null, "FRONTEFF": null, "MAILADDR": "(hidden)", "MAILCITY": "(hidden)", "STATE": "TN", "ZIP": "37615", "UPDSORT": null, "UPDATED": null, "COUNTYNAME": "(hidden)", "CITYNAME": "(hidden)", "ZONECLASS": null, "ZONEDESC": null, "ZONEAUTHORITY": null, "ZONEURL": null, "LANDUSECODE": null, "MAILCOUNTRY": "(hidden)", "CARDURL": null, "created_user": null, "created_date": null, "last_edited_user": "BWILKERSON", "last_edited_date": 1746624869000, "COUNTY_ID": 90, "CVTTXDSCRP": null, "Shape": null, "GlobalID": "{013621D9-220C-42C7-903B-C1086B992B6A}", "PARID": null, "MAILLINE1": "(hidden)", "MAILLINE2": "(hidden)", "CDPCT": null, "COMMKTADJ": null, "LONGITUDE": null, "LATITUDE": null, "Shape.STArea()": 3.125727192977554, "Shape.STLength()": 6.27527607771018, "ESTTAXCO_INTERNAL": null, "ESTTAXCITY_INTERNAL": null, "ESTTAX_INTERNAL": null, "BLDGCOND": null, "CITY": null, "CLASS": null, "CONUM": null, "DEED_BOOK": null, "DEED_PAGE": null, "GASTYPE": null, "LANDMKTVAL": null, "LASTUPDATE": null, "MARKETAREA": null, "NHOODTREND": null, "ROADTYPE": null, "SEWER": null, "TAXYR_NUM": null, "TOPO": null, "WATER": null, "GISLINKCount": null}
-  row: {"OBJECTID": 458, "PARCEL_TYP": null, "GISLINK": "ROW500", "CALC_ACRE": null, "JUR": null, "TAXYR": null, "ID": null, "MAP": null, "CITYNUM": null, "ST_NUM": null, "STREET": null, "ADDRESS": null, "OWNER": "(hidden)", "OWNER2": "(hidden)", "OWNJAN1": "(hidden)", "OWNJAN1_2": "(hidden)", "PROPTYPE": null, "PT": null, "ZONING": null, "WATERSEWER": null, "ELEC": null, "GAS": null, "CAMADEEDAC": null, "LANDUNITS": null, "SUBDIV": "(hidden)", "LOT": null, "LNDAPRDATE": null, "BLDGS": null, "NUM_MH": null, "DISTRICT": null, "LANDUSE": null, "IMPTYPE": null, "IMP": null, "YRBLT": null, "EFFYRBLT": null, "STORIES": null, "BASEAREA": null, "LANDTYPE": null, "LANDVAL": null, "LANDUSEVAL": null, "IMPVAL": null, "APPRAISAL": null, "SALEDATE": null, "SALEYEAR": null, "PRICE": null, "DEEDBKPG": null, "SALELABEL": null, "PRICE_SQFT": null, "APR_SQFT": null, "PRIC_SFBLD": null, "APR_SFBLD": null, "FRONTEFF": null, "MAILADDR": "(hidden)", "MAILCITY": "(hidden)", "STATE": "TN", "ZIP": null, "UPDSORT": null, "UPDATED": null, "COUNTYNAME": "(hidden)", "CITYNAME": "(hidden)", "ZONECLASS": null, "ZONEDESC": null, "ZONEAUTHORITY": null, "ZONEURL": null, "LANDUSECODE": null, "MAILCOUNTRY": "(hidden)", "CARDURL": null, "created_user": null, "created_date": null, "last_edited_user": "BWILKERSON", "last_edited_date": 1746624869000, "COUNTY_ID": 86, "CVTTXDSCRP": null, "Shape": null, "GlobalID": "{06615AFE-1053-49FE-8174-25BC9D31F366}", "PARID": null, "MAILLINE1": "(hidden)", "MAILLINE2": "(hidden)", "CDPCT": null, "COMMKTADJ": null, "LONGITUDE": null, "LATITUDE": null, "Shape.STArea()": 3.125727192977554, "Shape.STLength()": 6.27527607771018, "ESTTAXCO_INTERNAL": null, "ESTTAXCITY_INTERNAL": null, "ESTTAX_INTERNAL": null, "BLDGCOND": null, "CITY": null, "CLASS": null, "CONUM": null, "DEED_BOOK": null, "DEED_PAGE": null, "GASTYPE": null, "LANDMKTVAL": null, "LASTUPDATE": null, "MARKETAREA": null, "NHOODTREND": null, "ROADTYPE": null, "SEWER": null, "TAXYR_NUM": null, "TOPO": null, "WATER": null, "GISLINKCount": null}
+===== https://services6.arcgis.com/ubRvNDgGwwJuZMcL/ArcGIS/rest/services/Parcels/FeatureServer/1/query?where=SFLA%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22FID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=PROPTYPE,IMP,TAXYR&f=json
+ status 200 application/json; charset=utf-8 11639
+  first bytes: b'{"objectIdFieldName":"FID","uniqueIdField":{"name":"FID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102736,"latestWkid":2274},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"PROPTYPE","type":"esriFieldTypeString","alias":"PROPTYPE","sqlType":"sqlTypeOther","length":2,"domain":null,"defaultValue":null},{"name":"IMP","type":"esriFieldTypeString","alias":"IMP","sqlType":"sqlTypeOther","length":20,"domain":null,"defaultValue":null},{"name":"TAXYR","type":"esriFieldTypeInteger","alias":"TAXYR","sqlType":"sqlTypeOther","domain":null,"defaultValue":null}],"features":[{"attributes":{"n":1,"PROPTYPE":"08","IMP":"231 Truck Stop","TAXYR":2025}},{"attributes":{"n":4,"PROPTYPE":"05","IMP":"30 Office","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"05","IMP":"24 Rec/Bowling","TAXYR":2025}},{"attributes":{"n":1187,"PROPTYPE":"00","IMP":"03 Special_Res","TAXYR":2025}},{"attributes":{"n":90,"PROPTYPE":"08","IMP":"41 Garage","TAXYR":2025}},{"attributes":{"n":4,"PROPTYPE":"08","IMP":"24 Rec/Bowling","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"12","IMP":"51 Single Family","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"00","IMP":"41 Garage","TAXYR":2025}},{"attributes":{"n":2,"PROPTYPE":"00","IMP":"40 Warehouse","TAXYR":2025}},{"attributes":{"n":5,"PROPTYPE":"08","IMP":"422 Carwash","TAXYR":2025}},{"attributes":{"n":2,"PROPTYPE":"00","IMP":"30 Office","TAXYR":2025}},{"attributes":{"n":2,"PROPTYPE":"11","IMP":"01 Single Family","TAXYR":2026}},{"attributes":{"n":105,"PROPTYPE":"11","IMP":"03 Special_Res","TAXYR":2025}},{"attributes":{"n":40,"PROPTYPE":"08","IMP":"201 Strip Mall","TAXYR":2025}},{"attributes":{"n":5,"PROPTYPE":"09","IMP":"30 Office","TAXYR":2025}},{"attributes":{"n":10,"PROPTYPE":"08","IMP":"42 Auto Center","TAXYR":2025}},{"attributes":{"n":3,"PROPTYPE":"01","IMP":"20 Store","TAXYR":2025}},{"attributes":{"n":60,"PROPTYPE":"08","IMP":"23 Serv Sta/Market","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"06","IMP":"07 Rental","TAXYR":2025}},{"attributes":{"n":27,"PROPTYPE":"08","IMP":"34 Office Class S","TAXYR":2025}},{"attributes":{"n":12,"PROPTYPE":"09","IMP":"40 Warehouse","TAXYR":2025}},{"attributes":{"n":2,"PROPTYPE":"06","IMP":"47 Prefab","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"08","IMP":"40 Warehouse","TAXYR":2026}},{"attributes":{"n":571,"PROPTYPE":"08","IMP":"02 Duplex","TAXYR":2025}},{"attributes":{"n":29,"PROPTYPE":"08","IMP":"33 Bank","TAXYR":2025}},{"attributes":{"n":219,"PROPTYPE":"08","IMP":"30 Office","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"05","IMP":"33 Bank","TAXYR":2025}},{"attributes":{"n":6,"PROPTYPE":"10","IMP":"05 Single Family","TAXYR":2025}},{"attributes":{"n":4,"PROPTYPE":"02","IMP":"20 Store","TAXYR":2025}},{"attributes":{"n":207,"PROPTYPE":"08","IMP":"04 Townhouse","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"01","IMP":"22 Sales","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"06","IMP":"34 Office Class S","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"02","IMP":"05 Single Family","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"05","IMP":"22 Sales","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"00","IMP":"18 Store Class S","TAXYR":2025}},{"attributes":{"n":2,"PROPTYPE":"00","IMP":"20 Store","TAXYR":2025}},{"attributes":{"n":88,"PROPTYPE":"08","IMP":"10 Apartment","TAXYR":2025}},{"attributes":{"n":4,"PROPTYPE":"01","IMP":"45 Average Mfg","TAXYR":2025}},{"attributes":{"n":27,"PROPTYPE":"08","IMP":"401 Mini Warehouse","TAXYR":2025}},{"attributes":{"n":3,"PROPTYPE":"08","IMP":"27 Theater","TAXYR":2025}},{"attributes":{"n":236,"PROPTYPE":"10","IMP":"01 Single Family","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"00","IMP":"05 Single Family","TAXYR":2026}},{"attributes":{"n":3,"PROPTYPE":"05","IMP":"03 Special_Res","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"01","IMP":"40 Warehouse","TAXYR":2025}},{"attributes":{"n":10,"PROPTYPE":"09","IMP":"44 Light Mfg","TAXYR":2025}},{"attributes":{"n":2,"PROPTYPE":"05","IMP":"40 Warehouse","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"02","IMP":"28 Mall/Shopping","TAXYR":2025}},{"attributes":{"n":5,"PROPTYPE":"01","IMP":"01 Single Family","TAXYR":2025}},{"attributes":{"n":2,"PROPTYPE":"11","IMP":"09 Exceptional","TAXYR":2025}},{"attributes":{"n":7,"PROPTYPE":"12","IMP":"05 Single Family","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"06","IMP":"20 Store","TAXYR":2025}},{"attributes":{"n":5,"PROPTYPE":"08","IMP":"36 Funeral Home","TAXYR":2025}},{"attributes":{"n":2,"PROPTYPE":"02","IMP":"40 Warehouse","TAXYR":2025}},{"attributes":{"n":64,"PROPTYPE":"08","IMP":"25 Restaurant","TAXYR":2025}},{"attributes":{"n":3,"PROPTYPE":"10","IMP":"01 Single Family","TAXYR":2026}},{"attributes":{"n":1,"PROPTYPE":"03","IMP":"30 Office","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"06","IMP":"11 Nursing","TAXYR":2025}},{"attributes":{"n":4,"PROPTYPE":"11","IMP":"07 Rental","TAXYR":2025}},{"attributes":{"n":2,"PROPTYPE":"00","IMP":"03 Special_Res","TAXYR":2026}},{"attributes":{"n":1,"PROPTYPE":"02","IMP":"47 Prefab","TAXYR":2025}},{"attributes":{"n":12,"PROPTYPE":"08","IMP":"21 Dept Store","TAXYR":2025}},{"attributes":{"n":98,"PROPTYPE":"08","IMP":"18 Store Class S","TAXYR":2025}},{"attributes":{"n":6,"PROPTYPE":"09","IMP":"45 Average Mfg","TAXYR":2025}},{"attributes":{"n":10,"PROPTYPE":"08","IMP":"16 Hotel","TAXYR":2025}},{"attributes":{"n":6,"PROPTYPE":"08","IMP":"05 Single Family","TAXYR":2025}},{"attributes":{"n":6,"PROPTYPE":"08","IMP":"14 Motel","TAXYR":2025}},{"attributes":{"n":1,"PROPTYPE":"00","IMP":"09 Exceptional","TAXYR":2025}},{"attributes":{"n":220,"PROPTYPE":"08","IMP":"20 Store","TAXYR":2025}},{"attributes":{"n":4,"PROPTYPE":"01","IMP":"35 Public Building","TAXYR":2025}},{"attributes":{"n":38,"PROPTYPE":"08","IMP":"22 Sales","TAXYR":2025}}'
+  parcel-like services: []
+  layers: []
+  feat: {"n": 1, "PROPTYPE": "08", "IMP": "231 Truck Stop", "TAXYR": 2025}
+  feat: {"n": 4, "PROPTYPE": "05", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "05", "IMP": "24 Rec/Bowling", "TAXYR": 2025}
+  feat: {"n": 1187, "PROPTYPE": "00", "IMP": "03 Special_Res", "TAXYR": 2025}
+  feat: {"n": 90, "PROPTYPE": "08", "IMP": "41 Garage", "TAXYR": 2025}
+  feat: {"n": 4, "PROPTYPE": "08", "IMP": "24 Rec/Bowling", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "12", "IMP": "51 Single Family", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "00", "IMP": "41 Garage", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "00", "IMP": "40 Warehouse", "TAXYR": 2025}
+  feat: {"n": 5, "PROPTYPE": "08", "IMP": "422 Carwash", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "00", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "11", "IMP": "01 Single Family", "TAXYR": 2026}
+  feat: {"n": 105, "PROPTYPE": "11", "IMP": "03 Special_Res", "TAXYR": 2025}
+  feat: {"n": 40, "PROPTYPE": "08", "IMP": "201 Strip Mall", "TAXYR": 2025}
+  feat: {"n": 5, "PROPTYPE": "09", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 10, "PROPTYPE": "08", "IMP": "42 Auto Center", "TAXYR": 2025}
+  feat: {"n": 3, "PROPTYPE": "01", "IMP": "20 Store", "TAXYR": 2025}
+  feat: {"n": 60, "PROPTYPE": "08", "IMP": "23 Serv Sta/Market", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "06", "IMP": "07 Rental", "TAXYR": 2025}
+  feat: {"n": 27, "PROPTYPE": "08", "IMP": "34 Office Class S", "TAXYR": 2025}
+  feat: {"n": 12, "PROPTYPE": "09", "IMP": "40 Warehouse", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "06", "IMP": "47 Prefab", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "08", "IMP": "40 Warehouse", "TAXYR": 2026}
+  feat: {"n": 571, "PROPTYPE": "08", "IMP": "02 Duplex", "TAXYR": 2025}
+  feat: {"n": 29, "PROPTYPE": "08", "IMP": "33 Bank", "TAXYR": 2025}
+  feat: {"n": 219, "PROPTYPE": "08", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "05", "IMP": "33 Bank", "TAXYR": 2025}
+  feat: {"n": 6, "PROPTYPE": "10", "IMP": "05 Single Family", "TAXYR": 2025}
+  feat: {"n": 4, "PROPTYPE": "02", "IMP": "20 Store", "TAXYR": 2025}
+  feat: {"n": 207, "PROPTYPE": "08", "IMP": "04 Townhouse", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "01", "IMP": "22 Sales", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "06", "IMP": "34 Office Class S", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "02", "IMP": "05 Single Family", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "05", "IMP": "22 Sales", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "00", "IMP": "18 Store Class S", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "00", "IMP": "20 Store", "TAXYR": 2025}
+  feat: {"n": 88, "PROPTYPE": "08", "IMP": "10 Apartment", "TAXYR": 2025}
+  feat: {"n": 4, "PROPTYPE": "01", "IMP": "45 Average Mfg", "TAXYR": 2025}
+  feat: {"n": 27, "PROPTYPE": "08", "IMP": "401 Mini Warehouse", "TAXYR": 2025}
+  feat: {"n": 3, "PROPTYPE": "08", "IMP": "27 Theater", "TAXYR": 2025}
+  feat: {"n": 236, "PROPTYPE": "10", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "00", "IMP": "05 Single Family", "TAXYR": 2026}
+  feat: {"n": 3, "PROPTYPE": "05", "IMP": "03 Special_Res", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "01", "IMP": "40 Warehouse", "TAXYR": 2025}
+  feat: {"n": 10, "PROPTYPE": "09", "IMP": "44 Light Mfg", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "05", "IMP": "40 Warehouse", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "02", "IMP": "28 Mall/Shopping", "TAXYR": 2025}
+  feat: {"n": 5, "PROPTYPE": "01", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "11", "IMP": "09 Exceptional", "TAXYR": 2025}
+  feat: {"n": 7, "PROPTYPE": "12", "IMP": "05 Single Family", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "06", "IMP": "20 Store", "TAXYR": 2025}
+  feat: {"n": 5, "PROPTYPE": "08", "IMP": "36 Funeral Home", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "02", "IMP": "40 Warehouse", "TAXYR": 2025}
+  feat: {"n": 64, "PROPTYPE": "08", "IMP": "25 Restaurant", "TAXYR": 2025}
+  feat: {"n": 3, "PROPTYPE": "10", "IMP": "01 Single Family", "TAXYR": 2026}
+  feat: {"n": 1, "PROPTYPE": "03", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "06", "IMP": "11 Nursing", "TAXYR": 2025}
+  feat: {"n": 4, "PROPTYPE": "11", "IMP": "07 Rental", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "00", "IMP": "03 Special_Res", "TAXYR": 2026}
+  feat: {"n": 1, "PROPTYPE": "02", "IMP": "47 Prefab", "TAXYR": 2025}
+  feat: {"n": 12, "PROPTYPE": "08", "IMP": "21 Dept Store", "TAXYR": 2025}
+  feat: {"n": 98, "PROPTYPE": "08", "IMP": "18 Store Class S", "TAXYR": 2025}
+  feat: {"n": 6, "PROPTYPE": "09", "IMP": "45 Average Mfg", "TAXYR": 2025}
+  feat: {"n": 10, "PROPTYPE": "08", "IMP": "16 Hotel", "TAXYR": 2025}
+  feat: {"n": 6, "PROPTYPE": "08", "IMP": "05 Single Family", "TAXYR": 2025}
+  feat: {"n": 6, "PROPTYPE": "08", "IMP": "14 Motel", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "00", "IMP": "09 Exceptional", "TAXYR": 2025}
+  feat: {"n": 220, "PROPTYPE": "08", "IMP": "20 Store", "TAXYR": 2025}
+  feat: {"n": 4, "PROPTYPE": "01", "IMP": "35 Public Building", "TAXYR": 2025}
+  feat: {"n": 38, "PROPTYPE": "08", "IMP": "22 Sales", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "07", "IMP": "35 Public Building", "TAXYR": 2025}
+  feat: {"n": 7, "PROPTYPE": "00", "IMP": "47 Prefab", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "06", "IMP": "31 Educ/Religious", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "09", "IMP": "34 Office Class S", "TAXYR": 2025}
+  feat: {"n": 6, "PROPTYPE": "00", "IMP": "22 Sales", "TAXYR": 2025}
+  feat: {"n": 3, "PROPTYPE": "11", "IMP": "51 Single Family", "TAXYR": 2025}
+  feat: {"n": 12, "PROPTYPE": "00", "IMP": "51 Single Family", "TAXYR": 2025}
+  feat: {"n": 24, "PROPTYPE": "06", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 5, "PROPTYPE": "12", "IMP": "03 Special_Res", "TAXYR": 2025}
+  feat: {"n": 146, "PROPTYPE": "12", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 224, "PROPTYPE": "00", "IMP": "05 Single Family", "TAXYR": 2025}
+  feat: {"n": 6, "PROPTYPE": "05", "IMP": "34 Office Class S", "TAXYR": 2025}
+  feat: {"n": 3, "PROPTYPE": "01", "IMP": "47 Prefab", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "03", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 48, "PROPTYPE": "08", "IMP": "26 Fast Food", "TAXYR": 2025}
+  feat: {"n": 5, "PROPTYPE": "08", "IMP": "15 Assisted Living", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "06", "IMP": "06 Apartment", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "05", "IMP": "20 Store", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "06", "IMP": "40 Warehouse", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "02", "IMP": "33 Bank", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "05", "IMP": "07 Rental", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "10", "IMP": "07 Rental", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "01", "IMP": "32 Medical Office", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "08", "IMP": "10 Apartment", "TAXYR": 2026}
+  feat: {"n": 2, "PROPTYPE": "06", "IMP": "33 Bank", "TAXYR": 2025}
+  feat: {"n": 6, "PROPTYPE": "08", "IMP": "46 Big Box Store", "TAXYR": 2025}
+  feat: {"n": 4, "PROPTYPE": "08", "IMP": "215 Grocery Store", "TAXYR": 2025}
+  feat: {"n": 1891, "PROPTYPE": "11", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "10", "IMP": "41 Garage", "TAXYR": 2025}
+  feat: {"n": 95, "PROPTYPE": "11", "IMP": "05 Single Family", "TAXYR": 2025}
+  feat: {"n": 3, "PROPTYPE": "02", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "05", "IMP": "18 Store Class S", "TAXYR": 2025}
+  feat: {"n": 76, "PROPTYPE": "00", "IMP": "02 Duplex", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "02", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "07", "IMP": "24 Rec/Bowling", "TAXYR": 2025}
+  feat: {"n": 63, "PROPTYPE": "00", "IMP": "01 Single Family", "TAXYR": 2026}
+  feat: {"n": 2, "PROPTYPE": "09", "IMP": "41 Garage", "TAXYR": 2025}
+  feat: {"n": 32, "PROPTYPE": "10", "IMP": "03 Special_Res", "TAXYR": 2025}
+  feat: {"n": 3, "PROPTYPE": "01", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 10, "PROPTYPE": "05", "IMP": "31 Educ/Religious", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "07", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "02", "IMP": "22 Sales", "TAXYR": 2025}
+  feat: {"n": 35, "PROPTYPE": "05", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 2, "PROPTYPE": "08", "IMP": "35 Public Building", "TAXYR": 2025}
+  feat: {"n": 3, "PROPTYPE": "08", "IMP": "45 Average Mfg", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "08", "IMP": "48 Barn", "TAXYR": 2025}
+  feat: {"n": 5, "PROPTYPE": "08", "IMP": "08 Condo Res", "TAXYR": 2025}
+  feat: {"n": 4, "PROPTYPE": "08", "IMP": "205 Drug Store", "TAXYR": 2025}
+  feat: {"n": 23, "PROPTYPE": "08", "IMP": "44 Light Mfg", "TAXYR": 2025}
+  feat: {"n": 68, "PROPTYPE": "08", "IMP": "07 Rental", "TAXYR": 2025}
+  feat: {"n": 2101, "PROPTYPE": "00", "IMP": "04 Townhouse", "TAXYR": 2025}
+  feat: {"n": 7, "PROPTYPE": "08", "IMP": "11 Nursing", "TAXYR": 2025}
+  feat: {"n": 7, "PROPTYPE": "08", "IMP": "03 Special_Res", "TAXYR": 2025}
+  feat: {"n": 32042, "PROPTYPE": "00", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "15", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "07", "IMP": "20 Store", "TAXYR": 2025}
+  feat: {"n": 90, "PROPTYPE": "08", "IMP": "40 Warehouse", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "08", "IMP": "43 Cold Storage", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "02", "IMP": "41 Garage", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "03", "IMP": "47 Prefab", "TAXYR": 2025}
+  feat: {"n": 273, "PROPTYPE": "08", "IMP": "01 Single Family", "TAXYR": 2025}
+  feat: {"n": 27, "PROPTYPE": "08", "IMP": "06 Apartment", "TAXYR": 2025}
+  feat: {"n": 19, "PROPTYPE": "09", "IMP": "47 Prefab", "TAXYR": 2025}
+  feat: {"n": 78, "PROPTYPE": "08", "IMP": "32 Medical Office", "TAXYR": 2025}
+  feat: {"n": 7, "PROPTYPE": "00", "IMP": "07 Rental", "TAXYR": 2025}
+  feat: {"n": 3, "PROPTYPE": "05", "IMP": "47 Prefab", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "01", "IMP": "25 Restaurant", "TAXYR": 2025}
+  feat: {"n": 5, "PROPTYPE": "08", "IMP": "421 Express Lube", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "02", "IMP": "44 Light Mfg", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "02", "IMP": "45 Average Mfg", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "08", "IMP": "17 Hospital", "TAXYR": 2025}
+  feat: {"n": 222, "PROPTYPE": "08", "IMP": "47 Prefab", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "06", "IMP": "05 Single Family", "TAXYR": 2025}
+  feat: {"n": 5, "PROPTYPE": "06", "IMP": "30 Office", "TAXYR": 2025}
+  feat: {"n": 1, "PROPTYPE": "10", "IMP": "31 Educ/Religious", "TAXYR": 2025}
+  feat: {"n": 34, "PROPTYPE": "00", "IMP": "08 Condo Res", "TAXYR": 2025}
