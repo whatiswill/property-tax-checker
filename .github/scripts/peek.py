@@ -323,7 +323,7 @@ for url in open(sys.argv[1]).read().split():
         xlsx_dump(url[9:])
         continue
     if url.startswith("grep:"):
-        pat, _, u = url[5:].partition("|")
+        pat, _, u = url[5:].rpartition("|")
         print("\n===== grep", pat, u)
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120) as r:
