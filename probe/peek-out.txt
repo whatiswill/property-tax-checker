@@ -1,185 +1,50 @@
 
-===== https://lcgispubags.lanecountyor.gov/arcgis/rest/services
- status 200 text/html; charset=utf-8 None
-  page: Folder: /
-  link: https://lcgispubags.lanecountyor.gov/arcgis/login?returnUrl=https://lcgispubags.lanecountyor.gov/arcgis/rest/services | Login
-  link: /arcgis/rest/services | Home
-  link: https://lcgispubags.lanecountyor.gov/arcgis/help/en/rest/router.html?f=rest/services | API Reference
-  link: ?f=pjson | JSON
-  link: https://lcgispubags.lanecountyor.gov/arcgis/services?wsdl | SOAP
-  link: /arcgis/rest/services/AirPhotos | AirPhotos
-  link: /arcgis/rest/services/AT | AT
-  link: /arcgis/rest/services/Basemaps | Basemaps
-  link: /arcgis/rest/services/Bridge | Bridge
-  link: /arcgis/rest/services/CommishSearch | CommishSearch
-  link: /arcgis/rest/services/Contours | Contours
-  link: /arcgis/rest/services/Culverts | Culverts
-  link: /arcgis/rest/services/eLane | eLane
-  link: /arcgis/rest/services/Elections | Elections
-  link: /arcgis/rest/services/EmergencyResponse | EmergencyResponse
-  link: /arcgis/rest/services/ePass | ePass
-  link: /arcgis/rest/services/EPIL | EPIL
-  link: /arcgis/rest/services/Geotech | Geotech
-  link: /arcgis/rest/services/Health | Health
-  link: /arcgis/rest/services/HealthScore | HealthScore
-  link: /arcgis/rest/services/Hosted | Hosted
-  link: /arcgis/rest/services/Jurisdiction | Jurisdiction
-  link: /arcgis/rest/services/LaneCountyMaps | LaneCountyMaps
-  link: /arcgis/rest/services/LawAndFire | LawAndFire
-  link: /arcgis/rest/services/LMD | LMD
-  link: /arcgis/rest/services/Locators | Locators
-  link: /arcgis/rest/services/McKenzieRebuild | McKenzieRebuild
-  link: /arcgis/rest/services/Natural | Natural
-  link: /arcgis/rest/services/Parks | Parks
-  link: /arcgis/rest/services/Permits | Permits
-  link: /arcgis/rest/services/PlanMaps | PlanMaps
-  link: /arcgis/rest/services/Plants | Plants
-  link: /arcgis/rest/services/PrintServices | PrintServices
-  link: /arcgis/rest/services/PWUtilityCollect | PWUtilityCollect
-  link: /arcgis/rest/services/RoadClosures | RoadClosures
-  link: /arcgis/rest/services/RoadIncident | RoadIncident
-  link: /arcgis/rest/services/Shared | Shared
-  link: /arcgis/rest/services/SIDO | SIDO
-  link: /arcgis/rest/services/Signs | Signs
-  link: /arcgis/rest/services/Stormwater | Stormwater
-  link: /arcgis/rest/services/Tableau | Tableau
-  link: /arcgis/rest/services/test | test
-  link: /arcgis/rest/services/Traffic | Traffic
-  link: /arcgis/rest/services/Utilities | Utilities
-  link: /arcgis/rest/services/VueWorks | VueWorks
-  link: https://lcgispubags.lanecountyor.gov/arcgis/rest/services/?f=pjson | REST
-  link: https://lcgispubags.lanecountyor.gov/arcgis/rest/services/?f=sitemap | Sitemap
-  link: https://lcgispubags.lanecountyor.gov/arcgis/rest/services/?f=geositemap | Geo Sitemap
+===== https://services3.arcgis.com/qwqIu50nUr6wRrbz/arcgis/rest/services/JoCo_Taxlot/FeatureServer/0
+ name: JoCo_Taxlot | max rows per page: 2000
+  fields: FID | MapNum | MNX | SD | ACCOUNT | TWN | RNG | SEC | QQ | TAXLOT | TYPE | LOC_DESC | LOT | Lot_1 | BLOCK | NAME | ADDRESS | ADDR1 | ADDR2 | ADDR3 | City | State | ZIP | CSZ | SITUS | SITUS_CITY | SITUS_ST | SITUS_ZIP | ST_NO | SITUS_PREF | ST_NAME | SITUS_SUFF | SITUS_SUF0 | ACCTSTATUS | APPR_VALUE | ASSD_VALUE | IMP_VALUE | LAND_APPR | LAND_MKT | RMV | ACREAGE | LEGAL_ACRE | PROP_CLASS | BLDG_CLASS | CODE | MAINT | NBHD | YR_BLT | SQ_FT | LIVING_ARE | BEDRMS | Exempt | Zone | SPTB_CODES | MH_MAKE | MH_VALUE | COMP_MTL | Taxes | SALE_DATE | SALE_PRICE | DEED_TYPE | INST_NO | SALE_TYPE | Latitude | Longitude | GIS_Acres | SHAPE_STAr | SHAPE_STLe | Shape__Area | Shape__Length | GlobalID
+ rows: 41768
+  columns: FID | MapNum | MNX | SD | ACCOUNT | TWN | RNG | SEC | QQ | TAXLOT | TYPE | LOC_DESC | LOT | Lot_1 | BLOCK | NAME | ADDRESS | ADDR1 | ADDR2 | ADDR3 | City | State | ZIP | CSZ | SITUS | SITUS_CITY | SITUS_ST | SITUS_ZIP | ST_NO | SITUS_PREF | ST_NAME | SITUS_SUFF | SITUS_SUF0 | ACCTSTATUS | APPR_VALUE | ASSD_VALUE | IMP_VALUE | LAND_APPR | LAND_MKT | RMV | ACREAGE | LEGAL_ACRE | PROP_CLASS | BLDG_CLASS | CODE | MAINT | NBHD | YR_BLT | SQ_FT | LIVING_ARE | BEDRMS | Exempt | Zone | SPTB_CODES | MH_MAKE | MH_VALUE | COMP_MTL | Taxes | SALE_DATE | SALE_PRICE | DEED_TYPE | INST_NO | SALE_TYPE | Latitude | Longitude | GIS_Acres | SHAPE_STAr | SHAPE_STLe | Shape__Area | Shape__Length | GlobalID
+  row: {"FID": 1, "MapNum": "34050700000408", "MNX": "3405070000040800", "SD": "3 RIVERS SCHOOL DISTRICT", "ACCOUNT": "R300814", "TWN": "34", "RNG": "05", "SEC": "07", "QQ": "00", "TAXLOT": "000408", "TYPE": "N", "LOC_DESC": " ", "LOT": " ", "Lot_1": " ", "BLOCK": " ", "NAME": "(hidden)", "ADDRESS": "PO BOX 304", "ADDR1": "PO BOX 304", "ADDR2": " ", "ADDR3": " ", "City": "WOLF CREEK", "State": "OR", "ZIP": "97497", "CSZ": "WOLF CREEK,OR,97497", "SITUS": "1776 PLACER RD", "SITUS_CITY": "WOLF CREEK", "SITUS_ST": "OR", "SITUS_ZIP": "97497", "ST_NO": "1776", "SITUS_PREF": " ", "ST_NAME": "(hidden)", "SITUS_SUFF": "RD", "SITUS_SUF0": 0, "ACCTSTATUS": "A", "APPR_VALUE": 548270, "ASSD_VALUE": 311830, "IMP_VALUE": 337940, "LAND_APPR": 210330, "LAND_MKT": 210330, "RMV": 548270, "ACREAGE": 6.85, "LEGAL_ACRE": "(hidden)", "PROP_CLASS": "401", "BLDG_CLASS": "141", "CODE": "08", "MAINT": "E", "NBHD": "0300", "YR_BLT": 1999, "SQ_FT": 1783, "LIVING_ARE": 1783, "BEDRMS": 2, "Exempt": 0, "Zone": "RR5", "SPTB_CODES": "SFP;SFPI", "MH_MAKE": " ", "MH_VALUE": 0, "COMP_MTL": 0, "Taxes": 2386.67, "SALE_DATE": 1086048000000, "SALE_PRICE": 350000, "DEED_TYPE": "WD", "INST_NO": "04-012657", "SALE_TYPE": "UC", "Latitude": 42.62910352, "Longitude": -123.3441595, "GIS_Acres": 6.80879026, "SHAPE_STAr": 296618.30987, "SHAPE_STLe": 2419.97292576, "Shape__Area": 50940.4296875, "Shape__Length": 1003.6504157508268, "GlobalID": "3855acfa-5359-4beb-9263-3b740b2c75b3"}
+  row: {"FID": 2, "MapNum": "34050700000409", "MNX": "3405070000040900", "SD": "3 RIVERS SCHOOL DISTRICT", "ACCOUNT": "R300815", "TWN": "34", "RNG": "05", "SEC": "07", "QQ": "00", "TAXLOT": "000409", "TYPE": "N", "LOC_DESC": " ", "LOT": " ", "Lot_1": " ", "BLOCK": " ", "NAME": "(hidden)", "ADDRESS": "1961 PLACER RD", "ADDR1": "1961 PLACER RD", "ADDR2": " ", "ADDR3": " ", "City": "WOLF CREEK", "State": "OR", "ZIP": "97497", "CSZ": "WOLF CREEK,OR,97497", "SITUS": "* PLACER RD", "SITUS_CITY": "WOLF CREEK", "SITUS_ST": "OR", "SITUS_ZIP": "97497", "ST_NO": "*", "SITUS_PREF": " ", "ST_NAME": "(hidden)", "SITUS_SUFF": "RD", "SITUS_SUF0": 0, "ACCTSTATUS": "A", "APPR_VALUE": 169800, "ASSD_VALUE": 14680, "IMP_VALUE": 0, "LAND_APPR": 169800, "LAND_MKT": 169800, "RMV": 169800, "ACREAGE": 5.31, "LEGAL_ACRE": "(hidden)", "PROP_CLASS": "640", "BLDG_CLASS": " ", "CODE": "08", "MAINT": "E", "NBHD": "0300", "YR_BLT": 0, "SQ_FT": 0, "LIVING_ARE": 0, "BEDRMS": 0, "Exempt": 0, "Zone": "RR5", "SPTB_CODES": "SFP", "MH_MAKE": " ", "MH_VALUE": 0, "COMP_MTL": 0, "Taxes": 128.51, "SALE_DATE": null, "SALE_PRICE": 0, "DEED_TYPE": " ", "INST_NO": " ", "SALE_TYPE": " ", "Latitude": 42.6272349, "Longitude": -123.34346229, "GIS_Acres": 5.88631792, "SHAPE_STAr": 256381.442966, "SHAPE_STLe": 2079.34587499, "Shape__Area": 44027.625, "Shape__Length": 861.3824425671781, "GlobalID": "c1e19230-6000-4551-9bcf-a39d85df7fde"}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=taxlots%20improvements%20oregon
-  Baker County | Feature Service | https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/Baker_County/FeatureServer | dpauls_pdxedu | 20df7e4f5d4b4e7d8e02277a405db8c0
-  Tax Lots (AGOL) | Feature Service | https://services1.arcgis.com/DwYBkWQPdaJNWrPG/arcgis/rest/services/Taxlots/FeatureServer | JCGIS_Owner | dc45c11c575f4122baf72c3c8a4b5ec6
-  Parcels | Feature Service | https://services3.arcgis.com/SXXjryU22GsO8OEC/arcgis/rest/services/Parcels/FeatureServer | ikintz_cityofstayton | bc90901732a4443bbfa1f949cc9cc205
-  Vacant Lands (36"x48") | PDF |  | OC_GIS | cf6522989d6342478b12d1fa16c8a6ed
-  CTCLUSI Land Holdings, Facilities, and Property Records | Feature Service | https://services5.arcgis.com/47RKfLqPxCcajoMD/arcgis/rest/services/CTCLUSI_Land_Holdings_and_Facilities/FeatureServer | rmatthewman_clusi | 20bb7c0f67c14d948982b55eb59721ef
-  Developed Land | Feature Service | https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Developed_Land/FeatureServer | OregonMetro.RLIS | 9ebd18bf38784eae93c30ecf1f48cb0b
-  Improvements | Feature Service | https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Improvements/MapServer/0 | JCGIS_Owner | 4015e6392b1b4e0a8c56da92deff94ef
-  Oregon Taxlots of Interest Max Root | Feature Service | https://services.arcgis.com/VYsrLd1WbPJ93eyz/arcgis/rest/services/Oregon_Taxlots_of_Interest_Max_Root/FeatureServer | FirstAmericanTitle | 5ea2f12177b146dc8d39f6c3d01023d4
-  222194 Gates Oregon Basemap_WFL1 | Feature Service | https://services5.arcgis.com/lIHH39JBU3FScVe5/arcgis/rest/services/222194_Gates_Oregon_Basemap_WFL1/FeatureServer | nicolemnovak4 | 0fdc16998a2543beb0e3e6222e6b1439
-  DeschutesCounty_PublicUseRestrictions2025 | Feature Service | https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/DeschutesCounty_PersonalUseRestrictions2025/FeatureServer | DeschutesCo | b46b6e11ec5e4b2d84b2b48d5ba3261c
-  Hubbard Oregon Taxlots 7k less | Feature Service | https://services.arcgis.com/VYsrLd1WbPJ93eyz/arcgis/rest/services/Hubbard_Oregon_Taxlots_7k_less/FeatureServer | afalkner_FATCO | c15912b5a9ff42cbaa6f01e5cd8f374b
-  Quarter Sections | Feature Service | https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Quarter_Sections/FeatureServer | OregonMetro.RLIS | eb4757ce943543229bf4dd67874d5218
-  Phase1_Parcels_STATUS | Feature Service | https://services3.arcgis.com/AIedJ8QOuTCbJmk4/arcgis/rest/services/Parcels_Opps_STATUS/FeatureServer | CM-GIS | 902a9e1489de45f98cc37ce365755736
-  Deschtues County Public Use Restrictions | Web Experience | https://experience.arcgis.com/experience/5c4971bd4ba9476285d61effa9193fe3 | DeschutesCo | 5c4971bd4ba9476285d61effa9193fe3
-  property_view | Feature Service | https://services2.arcgis.com/pc4beVTMEhYHqerq/arcgis/rest/services/property_view/FeatureServer | erose_GrantsPassOregon | 59aa803b92294c78aab9fdf36b032fba
-  National Scenic Area - Land-Use Designations | Feature Service | https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/National_Scenic_Area_Landuse_Designations/FeatureServer | jake.edwards_HRC | 77156053f5f8434b8b702d407292199a
-  Parcels on all zones_WFL1 | Feature Service | https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Parcels_on_all_zones_WFL1/FeatureServer | Oregon_ODA | 358ab4ce84da41538bbaea4bb98cad8b
-  Deschutes County Public Use Fire Restrictions | Web Map |  | DeschutesCo | 8f90fc53562248789dcf6de88e8e8034
-  SFG Survey Basemap | Web Map |  | forest.resources_ODF | 8f6b6cd345cb431b8b8de6e3de7b068d
-  Jackson County Land Explorer | Hub Site Application | https://jim-jcgis.hub.arcgis.com | JCGIS_Owner | fea4cfef52414634b594472a5f36c584
-  Salem_s Environmentally Significant Lands_WFL1 | Feature Service | https://services3.arcgis.com/QaDiKTIlNoZpCurI/arcgis/rest/services/Salem_s_Environmentally_Significant_Lands_WFL1/FeatureServer | michaelkslater | 853270c9988543e5944eb47c9d0e1ab9
-  Draft Employment BLI | Feature Service | https://services6.arcgis.com/FyuuHO4sqcgu4Cm1/arcgis/rest/services/Draft_Employment_BLI/FeatureServer | aparish_migcom | b61a12e83a3c42c28144a30704675e10
-  12145 City of Newport Street Improvements_WFL1 | Feature Service | https://services9.arcgis.com/Y1fwdgzxQObaf8Ll/arcgis/rest/services/12145_City_of_Newport_Street_Improvements_WFL1/FeatureServer | jordan.dessert_aks | 1e06b748621140e69ff3f51db6f7bdf4
-  Tax Lots - Property Info | Feature Service | https://services1.arcgis.com/DwYBkWQPdaJNWrPG/arcgis/rest/services/Tax_Lots/FeatureServer | JCGIS_Owner | ada5c81b69ce428d966c5d658d98a4c5
-  North_Klaskanine_Watersheds_Map_WFL1 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/North_Klaskanine_Watersheds_Map_WFL1/FeatureServer | klagra09 | 99df7f12884642c8a7a6366106df2021
-  North_Klaskanine_Intake_Watersheds_WFL1 | Feature Service | https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/North_Klaskanine_Intake_Watersheds_WFL1/FeatureServer | klagra09 | d77b3851682f43d29e0ff907d67409b3
-  missing_sidewalks_service | Feature Service | https://services2.arcgis.com/pc4beVTMEhYHqerq/arcgis/rest/services/missing_sidewalks_service/FeatureServer | erose_GrantsPassOregon | 35c48f22f34f4c33b9a36534a9cce7a2
-  The Dalles BLI_WFL1 | Feature Service | https://services6.arcgis.com/FyuuHO4sqcgu4Cm1/arcgis/rest/services/The_Dalles_BLI_WFL1/FeatureServer | aparish_migcom | facc78d1f7924a03b745f9ee0c2aa222
-  TeamGIS CityGIS | Feature Service | https://services2.arcgis.com/h7NQM1XqjqsHDRs4/arcgis/rest/services/TeamGIS_CityGIS/FeatureServer | austinmich | c5912ee2a6204790b9f209fa0b3a239b
-  Planning | Feature Service | https://services3.arcgis.com/hrGHbYKdjpN9Dagg/arcgis/rest/services/Planning/FeatureServer | GISinfo_Keizer | 3e0320b361b6483d89bb58adf2a22a59
+===== https://services2.arcgis.com/pc4beVTMEhYHqerq/arcgis/rest/services/property_view/FeatureServer/0
+ name: Subdivisions | max rows per page: 2000
+  fields: OBJECTID | DATE | NAME | PG | YEAR | GlobalID | created_user | created_date | last_edited_user | last_edited_date | DOC_LINK | DECADE | NOTES | Shape__Area | Shape__Length
+ rows: 627
+  columns: OBJECTID | DATE | NAME | PG | YEAR | GlobalID | created_user | created_date | last_edited_user | last_edited_date | DOC_LINK | DECADE | NOTES | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "DATE": "08-11-2008", "NAME": "(hidden)", "PG": 705, "YEAR": "2008", "GlobalID": "82e225a8-46b4-4ad8-8858-e5b8582961ee", "created_user": "erose_GrantsPassOregon", "created_date": 1798741121914, "last_edited_user": "erose_GrantsPassOregon", "last_edited_date": 1798741121914, "DOC_LINK": "O:\\PDFS\\PLATS\\SEQUOIA VILLAGE PHASE 3.PDF", "DECADE": "2000", "NOTES": null, "Shape__Area": 7436.273650884628, "Shape__Length": 374.4064881843524}
+  row: {"OBJECTID": 2, "DATE": "06-28-1991", "NAME": "(hidden)", "PG": 29, "YEAR": "1991", "GlobalID": "99bcf0dc-c7f6-43bf-a700-934db93c9f01", "created_user": "erose_GrantsPassOregon", "created_date": 1798741121914, "last_edited_user": "erose_GrantsPassOregon", "last_edited_date": 1798741121914, "DOC_LINK": "O:\\PDFS\\PLATS\\MEADOW CREEK SUBDIVISION PHASE 3.PDF", "DECADE": "1990", "NOTES": null, "Shape__Area": 16493.473059892654, "Shape__Length": 522.1830020930765}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=Linn%20county%20oregon%20taxlots
-  Linn_County_Tax_Lots_Main | Feature Service | https://services9.arcgis.com/6EuFgO4fLTqfNOhu/arcgis/rest/services/Linn_County_Tax_Lots_Main/FeatureServer | dbl5743_pennstate | a8fdd997ac4b40c0a4efc6ecec7d3d02
-  Linn_County_Tax_Lots_Final | Feature Service | https://services9.arcgis.com/6EuFgO4fLTqfNOhu/arcgis/rest/services/Linn_County_Tax_Lots_Final/FeatureServer | dbl5743_pennstate | 0fc447955951482081707c27b448e5db
-  LBCC Controlled | Feature Service | https://services7.arcgis.com/Rn5kYFdW0SCmutLw/arcgis/rest/services/LBCC_Controlled/FeatureServer | vandric_linn_benton_cc | c97905d8677e43cd9c415c346af3cf90
-  Linn_County_Tax_Lots_Final | Service Definition |  | dbl5743_pennstate | 44e624179e9e4c84a9b931ce359b0d94
-  Forest Highlights | Feature Service | https://services9.arcgis.com/6EuFgO4fLTqfNOhu/arcgis/rest/services/Forest_Highlights/FeatureServer | dbl5743_pennstate | cc1ef0ea0e514ba4a8cde24b6566049f
-  taxlots web | Feature Service | https://services9.arcgis.com/PqtMqei1mqyJiBzd/arcgis/rest/services/taxlots/FeatureServer | Keith.Olsen | 7cdd8b56fb9c4ee684d10ffc4297f215
-  Ag Zoning and Infrastructure TaxLots in Washington County | Feature Service | https://services8.arcgis.com/tblHe99qQFMcNzpC/arcgis/rest/services/Ag_Zoning_and_Infrastructure_TaxLots_in_Washington_County/FeatureServer | alex.clasen_portlandcc | 6a1220211dd8481d9e47d6045c116685
-  Linn Parcels | Feature Service | https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Linn_Parcels/FeatureServer | paul.platosh_CFO | ce0b63bbec1046178f834f12ef9ca25e
-  ECSI_Sites_Linn_Benton | Feature Service | https://services1.arcgis.com/DjfAyvUwdiY6gnFC/arcgis/rest/services/ECSI_Sites_Linn_Benton/FeatureServer | flo_publisher | e2b7cd00818c4f108499b9ebb5a52022
-  TaxLotsSweetHome Web View | Feature Service | https://services3.arcgis.com/BsoDXITBbyVjvV7L/arcgis/rest/services/TaxLotsSweetHome_Web_View/FeatureServer | lgideonSH | 0a21e75dd9ba43d9abc14d316c7b3e30
-  TaxLotsSweetHome | Feature Service | https://services3.arcgis.com/BsoDXITBbyVjvV7L/arcgis/rest/services/TaxLotsSweetHome/FeatureServer | lgideonSH | 5658add7841b4ac6a729aac1924243a7
-  Sweet Home Taxlots Web Layer View | Feature Service | https://services3.arcgis.com/BsoDXITBbyVjvV7L/arcgis/rest/services/Sweet_Home_Taxlots_Web_Layer_View/FeatureServer | lgideonSH | cd4c2663a04f4d1db79841f38ffe6054
-  Web Map 2_WFL1 | Feature Service | https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/Web_Map_2_WFL1/FeatureServer | iworden_pdxedu | e2068ec3763c460b9fef7b82b8990a38
-  Sauvie Island_W Hills_WFL1 | Feature Service | https://services8.arcgis.com/6cqcwP9DOZtbwePh/arcgis/rest/services/Sauvie_Island_W_Hills_WFL1/FeatureServer | SimonApostol | cfd03744981342fdb2c2489ccfcf4712
-  City_of_Madras_DOI_New_WFL1 | Feature Service | https://services1.arcgis.com/6U2F5NNPeWcgDM10/arcgis/rest/services/City_of_Madras_DOI_New_WFL1/FeatureServer | mambrozy | 819f5f17815c4a608a9708a62103f41d
+===== https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/Taxlots_and_Taxing_Districts/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=Josephine%20county%20taxlots
-  JoCo_Taxlots | Feature Service | https://services8.arcgis.com/tTnPnfrm4tbv649q/arcgis/rest/services/JoCo_Taxlots/FeatureServer | justin.moore_lomkatsi | 36af7528c3e0407cb8c4291b1fd035f3
-  Josephine County Planning Web Map | Web Map |  | RNoyes_JoCo | b5b30f850fc448ee9040c60dd11f92fe
-  JoCo_Taxlot | Feature Service | https://services3.arcgis.com/qwqIu50nUr6wRrbz/arcgis/rest/services/JoCo_Taxlot/FeatureServer | RNoyes_JoCo | ec349df7ebfc4d73b6db2da315481c16
-  ParksBoundary | Feature Service | https://services3.arcgis.com/qwqIu50nUr6wRrbz/arcgis/rest/services/ParksBoundary/FeatureServer | cnichols_joco | 8a631450150e420ca310aeb599974f7e
-  Jackson & Josephine Counties relief w/ taxlots | Web Map | None | thephilster | f9f8bd4cb3964832ae1d02aab2fac4ee
-  Ag Zoning and Infrastructure TaxLots in Washington County | Feature Service | https://services8.arcgis.com/tblHe99qQFMcNzpC/arcgis/rest/services/Ag_Zoning_and_Infrastructure_TaxLots_in_Washington_County/FeatureServer | alex.clasen_portlandcc | 6a1220211dd8481d9e47d6045c116685
-  Address Search Tool - Dispatch | Web Map |  | RNoyes_JoCo | 13cbfb88fcfe49b29ed9e821464f4890
-  Taxlots with Owner Name | Group Layer | None | ShannonD_JCFD3 | 6264e0d43da24e83bea2fd36d7c4da0d
-  property_view | Feature Service | https://services2.arcgis.com/pc4beVTMEhYHqerq/arcgis/rest/services/property_view/FeatureServer | erose_GrantsPassOregon | 59aa803b92294c78aab9fdf36b032fba
-  missing_sidewalks_service | Feature Service | https://services2.arcgis.com/pc4beVTMEhYHqerq/arcgis/rest/services/missing_sidewalks_service/FeatureServer | erose_GrantsPassOregon | 35c48f22f34f4c33b9a36534a9cce7a2
-  Updated Applegate Zoning Map4_WFL1 | Feature Service | https://services5.arcgis.com/W1uyphp8h2tna3qJ/arcgis/rest/services/Updated_Applegate_Zoning_Map4_WFL1/FeatureServer | mgracios_UO_online | 11058d57f7754d53aa3570764fd6fb66
-  Web Map 2_WFL1 | Feature Service | https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/Web_Map_2_WFL1/FeatureServer | iworden_pdxedu | e2068ec3763c460b9fef7b82b8990a38
-  Sauvie Island_W Hills_WFL1 | Feature Service | https://services8.arcgis.com/6cqcwP9DOZtbwePh/arcgis/rest/services/Sauvie_Island_W_Hills_WFL1/FeatureServer | SimonApostol | cfd03744981342fdb2c2489ccfcf4712
-  Social Vulnerability Index_WFL1 | Feature Service | https://services2.arcgis.com/pc4beVTMEhYHqerq/arcgis/rest/services/Social_Vulnerability_Index_WFL1/FeatureServer | erose_GrantsPassOregon | f76f7288251d46aa993e5bc13b1243a8
-  City_of_Madras_DOI_New_WFL1 | Feature Service | https://services1.arcgis.com/6U2F5NNPeWcgDM10/arcgis/rest/services/City_of_Madras_DOI_New_WFL1/FeatureServer | mambrozy | 819f5f17815c4a608a9708a62103f41d
+===== https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/ConnectExplorer_YAMHILL_COUNTY_PARCELS/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=Douglas%20county%20oregon%20taxlots
-  CTCLUSI Land Holdings, Facilities, and Property Records | Feature Service | https://services5.arcgis.com/47RKfLqPxCcajoMD/arcgis/rest/services/CTCLUSI_Land_Holdings_and_Facilities/FeatureServer | rmatthewman_clusi | 20bb7c0f67c14d948982b55eb59721ef
-  Ag Zoning and Infrastructure TaxLots in Washington County | Feature Service | https://services8.arcgis.com/tblHe99qQFMcNzpC/arcgis/rest/services/Ag_Zoning_and_Infrastructure_TaxLots_in_Washington_County/FeatureServer | alex.clasen_portlandcc | 6a1220211dd8481d9e47d6045c116685
-  Web Map 2_WFL1 | Feature Service | https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/Web_Map_2_WFL1/FeatureServer | iworden_pdxedu | e2068ec3763c460b9fef7b82b8990a38
-  Sauvie Island_W Hills_WFL1 | Feature Service | https://services8.arcgis.com/6cqcwP9DOZtbwePh/arcgis/rest/services/Sauvie_Island_W_Hills_WFL1/FeatureServer | SimonApostol | cfd03744981342fdb2c2489ccfcf4712
-  City_of_Madras_DOI_New_WFL1 | Feature Service | https://services1.arcgis.com/6U2F5NNPeWcgDM10/arcgis/rest/services/City_of_Madras_DOI_New_WFL1/FeatureServer | mambrozy | 819f5f17815c4a608a9708a62103f41d
+===== https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/CDES_Marion/FeatureServer/0
+ name: TaxCode | max rows per page: 2000
+  fields: OBJECTID | County | TaxCode | Shape__Area | Shape__Length
+ rows: 409
+  columns: OBJECTID | County | TaxCode | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "County": 24, "TaxCode": "15610", "Shape__Area": 9732579.377929688, "Shape__Length": 19596.0095213748}
+  row: {"OBJECTID": 2, "County": 24, "TaxCode": "16560", "Shape__Area": 6654118.1142578125, "Shape__Length": 12572.146867340978}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=Marion%20county%20oregon%20taxlots
-  CDES_Marion | Feature Service | https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/CDES_Marion/FeatureServer | Marion_County | a8f35f847c954638a8a6e19776a1f27e
-  Parcels | Feature Service | https://services3.arcgis.com/SXXjryU22GsO8OEC/arcgis/rest/services/Parcels/FeatureServer | ikintz_cityofstayton | bc90901732a4443bbfa1f949cc9cc205
-  Planning Map, City of Turner, Oregon | Web Mapping Application | https://turneror.maps.arcgis.com/apps/webappviewer/index.html?id=48ec3586e83f44468856b0a3cbe52036 | turnerpw | 48ec3586e83f44468856b0a3cbe52036
-  Ag Zoning and Infrastructure TaxLots in Washington County | Feature Service | https://services8.arcgis.com/tblHe99qQFMcNzpC/arcgis/rest/services/Ag_Zoning_and_Infrastructure_TaxLots_in_Washington_County/FeatureServer | alex.clasen_portlandcc | 6a1220211dd8481d9e47d6045c116685
-  222194 Gates Oregon Basemap_WFL1 | Feature Service | https://services5.arcgis.com/lIHH39JBU3FScVe5/arcgis/rest/services/222194_Gates_Oregon_Basemap_WFL1/FeatureServer | nicolemnovak4 | 0fdc16998a2543beb0e3e6222e6b1439
-  CityMap | Feature Service | https://services.arcgis.com/IKUCWhYQFTu5bCRS/arcgis/rest/services/CityMap/FeatureServer | turnerpw | 3926f25c35cb480c98e4279da5263c46
-  Web Map 2_WFL1 | Feature Service | https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/Web_Map_2_WFL1/FeatureServer | iworden_pdxedu | e2068ec3763c460b9fef7b82b8990a38
-  PenitentiaryDamMitigationMeasure_WFL1 | Feature Service | https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/PenitentiaryDamMitigationMeasure_WFL1/FeatureServer | kevin.j.rybacki_ODFW | 2bad714aa6044e848380d4795e25fa0a
-  LandUseOverlays_LandUseView | Feature Service | https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/LandUseOverlays_LandUseView/FeatureServer | Marion_County | bdc5493c10b24512b4f8fb2093076836
-  Sauvie Island_W Hills_WFL1 | Feature Service | https://services8.arcgis.com/6cqcwP9DOZtbwePh/arcgis/rest/services/Sauvie_Island_W_Hills_WFL1/FeatureServer | SimonApostol | cfd03744981342fdb2c2489ccfcf4712
-  City_of_Madras_DOI_New_WFL1 | Feature Service | https://services1.arcgis.com/6U2F5NNPeWcgDM10/arcgis/rest/services/City_of_Madras_DOI_New_WFL1/FeatureServer | mambrozy | 819f5f17815c4a608a9708a62103f41d
-  Land Use Overlays | Feature Service | https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/LandUseOverlays/FeatureServer | Marion_County | 4b410110b6664217a4b0356d21723035
+===== https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Linn_Parcels/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=Yamhill%20county%20taxlots
-  AT Taxlots | Feature Service | https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlots/FeatureServer | hansberryb | 2d7b3aa4cc654b89b92821a9c10d03aa
-  AT Taxlot Parcels | Feature Service | https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlot_Parcels/FeatureServer | hansberryb | 876096a65ad343ce878fc7e16a89682b
-  Taxlots and Taxing Districts | Feature Service | https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/Taxlots_and_Taxing_Districts/FeatureServer | hansberryb | 76fe604139d3425fb73c97949f65fa73
-  ConnectExplorer YAMHILL COUNTY PARCELS | Feature Service | https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/ConnectExplorer_YAMHILL_COUNTY_PARCELS/FeatureServer | hansberryb | 854aab5751e84293bcd28033f5182f0e
-  Taxlots | Microsoft Excel | None | tony.mode | 391b9ae59b874d688c1f2af827eb0bc2
-  YC Basemap | Feature Service | https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/YC_Basemap/FeatureServer | hansberryb | 21c6a3c7b11c4554aa6a6374c5626d0f
-  Ag Zoning and Infrastructure TaxLots in Washington County | Feature Service | https://services8.arcgis.com/tblHe99qQFMcNzpC/arcgis/rest/services/Ag_Zoning_and_Infrastructure_TaxLots_in_Washington_County/FeatureServer | alex.clasen_portlandcc | 6a1220211dd8481d9e47d6045c116685
-  Landowner Permissions | Feature Service | https://services3.arcgis.com/psFPG9JNmFwLruqu/arcgis/rest/services/Weed_Clients_beta/FeatureServer | YamhillSWCD | 1c57e1ef581d4b7d89bd32e28599a716
-  Taxlots Yamhill Co | Feature Service | https://services5.arcgis.com/MzDTvcMx2K6Svy8O/arcgis/rest/services/Taxlots_Yamhill_Co/FeatureServer | etoda_NN | ef165c99553a4628b68977e7915ce41f
-  Yamhill County Taxlots 2025 | Feature Service | https://services3.arcgis.com/psFPG9JNmFwLruqu/arcgis/rest/services/Yamhill_County_Taxlots_2025/FeatureServer | YamhillSWCD | 05e8c40e5e60438f90d7fd0be757c7e4
-  Solar_Map | Feature Service | https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/Solar_Map/FeatureServer | lance.woods | 4e8f19ecee5c41f385c409b4d608db35
-  Yamhill County Taxlots Map | Web Map |  | YamhillSWCD | bd83df8352c946d5a729b61f7e72e82b
-  Yamhill_County_GISPublic2015 - Taxlots | Feature Service | http://54.186.47.160:6080/arcgis/rest/services/public2015/Yamhill_County_GISPublic2015/MapServer/41 | Alexander0 | 4c91de1c656943488fbb8637bfff1433
-  CozineYellowFlagIris_WFL1 | Feature Service | https://services9.arcgis.com/cdCm0yTOt2NKVXdO/arcgis/rest/services/CozineYellowFlagIris_WFL1/FeatureServer | greateryamhillwsc | a44ad2218b914fc4ac98d133a2172f58
-  Survey123 Reference_WFL1 | Feature Service | https://services3.arcgis.com/psFPG9JNmFwLruqu/arcgis/rest/services/Survey123_Reference_WFL1/FeatureServer | YamhillSWCD | 967c392acb784db4a872773132471d69
-  Web Map 2_WFL1 | Feature Service | https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/Web_Map_2_WFL1/FeatureServer | iworden_pdxedu | e2068ec3763c460b9fef7b82b8990a38
-  Sauvie Island_W Hills_WFL1 | Feature Service | https://services8.arcgis.com/6cqcwP9DOZtbwePh/arcgis/rest/services/Sauvie_Island_W_Hills_WFL1/FeatureServer | SimonApostol | cfd03744981342fdb2c2489ccfcf4712
-  City_of_Madras_DOI_New_WFL1 | Feature Service | https://services1.arcgis.com/6U2F5NNPeWcgDM10/arcgis/rest/services/City_of_Madras_DOI_New_WFL1/FeatureServer | mambrozy | 819f5f17815c4a608a9708a62103f41d
-  Yamhill County Taxlots | Feature Service | https://www.yamhillcountygis.com/server/rest/services/2023_Planning/Private_2023/MapServer/61 | YamhillSWCD | ed1b9fa826f146a8920ddc71c9277e92
-  Permissions to Access and Treat on Private Land | Form | None | YamhillSWCD | dab6466229274ab080eab592dddff9bf
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=Klamath%20county%20taxlots
-  KC_Taxlots | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Taxlots/FeatureServer | ewilde | e3ea8ceb692f405caad95e28eed50688
-  Klamath County Zoning | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Zoning/FeatureServer | ewilde | 07f30fa8a1db48fe8cf9a9f924e61684
-  KC_TaxlotPolys | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_TaxlotPolys/FeatureServer | ewilde | 4e53e5d62efb47cdba8e223ffb601e6c
-  TR_SEC | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/TR_SEC/FeatureServer | ewilde | 21624e7e34d3446fb8a7c135203caa68
-  LakeCoTaxlots | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/LakeCoTaxlots/FeatureServer | ewilde | 54d8031a856c4298b9f59d36b9673fe6
-  KC_VectorDistricts | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_VectorDistricts/FeatureServer | ewilde | b3643fd84005481ba1cc563e02fb8d97
-  KC_CensusBlocks2020 | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_CensusBlocks2020/FeatureServer | ewilde | 248eb296bbaa4dae9419b19fc3d1bb2a
-  KC_CenterlinesRC | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_CenterlinesRC/FeatureServer | ewilde | 12fdad1d13504e509e94b6f76a4403a3
-  KC_PLSS_IDX | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_PLSS_IDX/FeatureServer | ewilde | fdfc3b9539d745779ab9983d5c0e243f
-  KC_TrapperDistrict | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_TrapperDistrict/FeatureServer | ewilde | 48f8adbb9e884c399c2a881ffad90583
-  KC_ParcelSales | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_ParcelSales/FeatureServer | ewilde | f6314b12b8cc4c35899157172601bf59
-  Weed Code Enforcement Case view | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/Weed_Code_Enforcement_Case_view/FeatureServer | ewilde | 227dce6c4ffc42b19e46d94c58a10493
-  Ag Zoning and Infrastructure TaxLots in Washington County | Feature Service | https://services8.arcgis.com/tblHe99qQFMcNzpC/arcgis/rest/services/Ag_Zoning_and_Infrastructure_TaxLots_in_Washington_County/FeatureServer | alex.clasen_portlandcc | 6a1220211dd8481d9e47d6045c116685
-  Klamath County WR Taxlots | Web Map | None | mmayfield_tu | 73d2c2bfba024f478abb7fd197058700
-  Klamath County WR Taxlots | Web Mapping Application | https://trout.maps.arcgis.com/apps/webappviewer/index.html?id=1ac5e0c280914c5fa27ac8ce2935509d | mmayfield_tu | 1ac5e0c280914c5fa27ac8ce2935509d
-  FEMA Unapproved Areas | Layer Package |  | ACDC_Jacqueline | f5a47624cafd4300976b7c3466750ff7
-  Drainage Inventory _WFL1 | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/Drainage_Inventory_1_WFL1/FeatureServer | KCGIS_mzarosinski | a9c6ab39c6a945d49a7095b2b077e2c0
-  FEMA Approval Status ACDC | Feature Service | https://services2.arcgis.com/838g19zxqIFhRivI/arcgis/rest/services/FEMA_Approval_Status_ACDC/FeatureServer | Json.Olmsted_Maguire | c657fd2e75c54f4fae5815035a74a26e
-  Web Map 2_WFL1 | Feature Service | https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/Web_Map_2_WFL1/FeatureServer | iworden_pdxedu | e2068ec3763c460b9fef7b82b8990a38
-  Sauvie Island_W Hills_WFL1 | Feature Service | https://services8.arcgis.com/6cqcwP9DOZtbwePh/arcgis/rest/services/Sauvie_Island_W_Hills_WFL1/FeatureServer | SimonApostol | cfd03744981342fdb2c2489ccfcf4712
-  City_of_Madras_DOI_New_WFL1 | Feature Service | https://services1.arcgis.com/6U2F5NNPeWcgDM10/arcgis/rest/services/City_of_Madras_DOI_New_WFL1/FeatureServer | mambrozy | 819f5f17815c4a608a9708a62103f41d
-  Klamath County WR Taxlots | Code Attachment | //trout.maps.arcgis.com/sharing/rest/content/items/1ac5e0c280914c5fa27ac8ce2935509d/package | mmayfield_tu | 1aec95b61dc743159ceb5491d655c4b0
+===== https://services1.arcgis.com/DwYBkWQPdaJNWrPG/arcgis/rest/services/Tax_Lots/FeatureServer/0
+ name: Tax Lots | max rows per page: 2000
+  fields: OBJECTID | MAPNUMBER | MAPTAXLOT | DSMAPLOT | MAPLOT | TAXLOT | TOWNSHIP | RANGE | SECTION | QUARTER | QUARTERQUARTER | ACCOUNT | FEEOWNER | CONTRACT | INCAREOF | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIPCODE | ACREAGE | ASSESSEDVALUE | IMPRAV | LANDAV | IMPRMV | LANDRMV | ZONECLASS | LANDCLASS | MAINTENANCE | NEIGHBORHOOD | PROPCLASS | SPECIALINTEREST | STUDYAREA | TAXCODE | UNITID | SITEADD | ADDRESSNUM | STREETNAME | Shape__Area | Shape__Length
+ rows: 103827
+  columns: OBJECTID | MAPNUMBER | MAPTAXLOT | DSMAPLOT | MAPLOT | TAXLOT | TOWNSHIP | RANGE | SECTION | QUARTER | QUARTERQUARTER | ACCOUNT | FEEOWNER | CONTRACT | INCAREOF | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIPCODE | ACREAGE | ASSESSEDVALUE | IMPRAV | LANDAV | IMPRMV | LANDRMV | ZONECLASS | LANDCLASS | MAINTENANCE | NEIGHBORHOOD | PROPCLASS | SPECIALINTEREST | STUDYAREA | TAXCODE | UNITID | SITEADD | ADDRESSNUM | STREETNAME | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "MAPNUMBER": "302E", "MAPTAXLOT": "302E000000100", "DSMAPLOT": "30-2E-100", "MAPLOT": "302E100", "TAXLOT": 100, "TOWNSHIP": "(hidden)", "RANGE": "2E", "SECTION": "00", "QUARTER": "0", "QUARTERQUARTER": "0", "ACCOUNT": 10212750, "FEEOWNER": "(hidden)", "CONTRACT": null, "INCAREOF": "(hidden)", "ADDRESS1": null, "ADDRESS2": null, "CITY": null, "STATE": null, "ZIPCODE": "0", "ACREAGE": 3169.09, "ASSESSEDVALUE": 0, "IMPRAV": 0, "LANDAV": 0, "IMPRMV": 0, "LANDRMV": 0, "ZONECLASS": "FR", "LANDCLASS": null, "MAINTENANCE": 1, "NEIGHBORHOOD": 0, "PROPCLASS": "970", "SPECIALINTEREST": null, "STUDYAREA": "01", "TAXCODE": "0902", "UNITID": 113381, "SITEADD": "ABBOTT CR RD", "ADDRESSNUM": null, "STREETNAME": "(hidden)", "Shape__Area": 139291135.66281128, "Shape__Length": 52921.728716056896}
+  row: {"OBJECTID": 2, "MAPNUMBER": "303E", "MAPTAXLOT": "303E000000100", "DSMAPLOT": "30-3E-100", "MAPLOT": "303E100", "TAXLOT": 100, "TOWNSHIP": "(hidden)", "RANGE": "3E", "SECTION": "00", "QUARTER": "0", "QUARTERQUARTER": "0", "ACCOUNT": 10507568, "FEEOWNER": "(hidden)", "CONTRACT": null, "INCAREOF": "(hidden)", "ADDRESS1": "PO BOX 5630", "ADDRESS2": null, "CITY": "CENTRAL POINT", "STATE": "OR", "ZIPCODE": "97502-0066", "ACREAGE": 0, "ASSESSEDVALUE": 25040, "IMPRAV": 25040, "LANDAV": 0, "IMPRMV": 25040, "LANDRMV": 0, "ZONECLASS": "FR", "LANDCLASS": null, "MAINTENANCE": 1, "NEIGHBORHOOD": 0, "PROPCLASS": "801", "SPECIALINTEREST": "A002", "STUDYAREA": "15", "TAXCODE": "5901", "UNITID": 113383, "SITEADD": "57889 HWY 230", "ADDRESSNUM": "57889", "STREETNAME": "(hidden)", "Shape__Area": 507615183.56474304, "Shape__Length": 182119.48464492682}
