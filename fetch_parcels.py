@@ -8847,8 +8847,8 @@ def fetch_midland_tx(out: Path) -> int:
         seen.add(k)
         ptd = (r.get("collector_ptdimphs") or r.get("collector_ptdimpnonhs") or "").upper()
         codes[ptd[:2]] += 1
-        if not ptd.startswith("A1"):
-            why["not A1"] += 1
+        if not ptd.startswith(("A1", "A3", "A4")):
+            why["not A1/A3/A4"] += 1
             continue
         b = [v for v in segs.get(k, {}).values() if v[0] > 0]
         if len(b) != 1:
@@ -8861,14 +8861,17 @@ def fetch_midland_tx(out: Path) -> int:
         street = " ".join(x for x in (r["collector_strdir"], r["collector_street"], r["collector_strsfx"]) if x.strip())
         value = sum(dollars(r.get(c)) for c in ("collector_lndhs", "collector_lndnonhs", "collector_imphs", "collector_impnonhs"))
         row = tx_row("Midland", k, tx_address(r["collector_strnum"], street, r["collector_unitnum"]), "",
-                     r["collector_strzip"], "single family", value, b[0][0], b[0][1], pt, year)
+                     r["collector_strzip"], "condo" if ptd.startswith("A4") else "single family", value, b[0][0], b[0][1], pt, year)
         if row:
             rows.append(row)
         else:
             why["no address or value"] += 1
     print(f"  Midland: state codes {codes.most_common(10)}; left out {dict(why)}; {len(rows)} homes")
-    for row, city in zip(rows, places_at([(x["LON"], x["LAT"]) for x in rows], "48")):
+    pts = [(x["LON"], x["LAT"]) for x in rows]
+    for row, city, zc in zip(rows, places_at(pts, "48"), zips_at(pts)):
         row["CTU_NAME"] = city.title() if city else ""
+        if not re.fullmatch(r"7\d{4}", row["ZIP"]):
+            row["ZIP"] = zc
     return write_rows(out, split_big_cities(tidy_cities(rows, "Midland")))
 
 
