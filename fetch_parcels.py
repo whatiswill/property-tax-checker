@@ -6267,6 +6267,8 @@ TN_EXPORTS = {
     "Washington": ("https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0", "FID", False),
     "Monroe": ("https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer/0", "FID", False),
     "Maury": ("https://services6.arcgis.com/ubRvNDgGwwJuZMcL/ArcGIS/rest/services/Parcels/FeatureServer/1", "FID", False),
+    "Anderson": ("https://services8.arcgis.com/vL7QLF4BNi1wukPE/arcgis/rest/services/Cadastral/FeatureServer/37", "OBJECTID", False),
+    "Jefferson": ("https://services7.arcgis.com/in9ruKxwZKI20efQ/arcgis/rest/services/Parcel_Upload/FeatureServer/0", "FID", False),
 }
 
 
@@ -6375,6 +6377,57 @@ def fetch_sevier_tn(out: Path) -> int:
 
 
 STANDALONE["Sevier TN"] = fetch_sevier_tn
+
+
+# Bradley County TN (Cleveland): the county's public Parcel_Query layer (a different CAMA vendor's columns): total
+# value, building type, square feet, year built, last sale with its sale code and vacant flag, site address, city and
+# ZIP. Owner, mailing, grantor and grantee columns are never requested. A sale counts only when improved, between half
+# and twice the value.
+BRADLEY_TN = "https://services1.arcgis.com/Ev0M319ggvf3XvKr/arcgis/rest/services/Parcel_Query/FeatureServer/0"
+
+
+def fetch_bradley_tn(out: Path) -> int:
+    from collections import Counter
+    fields = ["ParcelID", "Tax_Year", "AddrNum", "StName", "LocCityCounty", "LocationZip", "PropType", "BldType",
+              "YearBuilt", "BldSqFt", "SalePrice", "SaleDate", "SaleCode", "SoldAsVacant", "LandValue", "TotalValue",
+              "LandArea", "AreaUOM"]
+    rows, seen, kinds, codes, years = [], set(), Counter(), Counter(), Counter()
+    for r in table_rows(BRADLEY_TN, fields, where="BldSqFt > 0", oid="OBJECTID_1", geom=True):
+        bt = str(r.get("BldType") or "").upper()
+        kinds[(str(r.get("PropType") or ""), bt[:30])] += 1
+        kind = "condo" if "CONDO" in bt else "townhouse" if "TOWN" in bt else "single family" if "SINGLE" in bt else ""
+        pin = " ".join(str(r.get("ParcelID") or "").split())
+        num = str(r.get("AddrNum") or "").strip()
+        street = " ".join(str(r.get("StName") or "").upper().split())
+        value, size = dollars(r.get("TotalValue")), dollars(r.get("BldSqFt"))
+        if not kind or not pin or pin in seen or not num.isdigit() or not street or not r.get("_pt") or value <= 0 \
+                or size < 300:
+            continue
+        seen.add(pin)
+        years[str(r.get("Tax_Year") or "")] += 1
+        codes[str(r.get("SaleCode") or "").strip()] += 1
+        when, price = any_date(r.get("SaleDate")), dollars(r.get("SalePrice"))
+        vacant = str(r.get("SoldAsVacant") or "").strip().upper() in ("Y", "YES", "V", "TRUE", "1")
+        sale = (when, price) if when and price >= 10000 and not vacant else None
+        city = str(r.get("LocCityCounty") or "").strip().title()
+        land = dollars(r.get("LandValue"))
+        acres = float(r.get("LandArea") or 0) if "AC" in str(r.get("AreaUOM") or "").upper() else 0
+        rows.append(co_row("Bradley", pin, num, street, "", "" if "County" in city else city,
+                           str(r.get("LocationZip") or "").strip(), kind, value, size, dollars(r.get("YearBuilt")),
+                           sale, r["_pt"], 2026, land if 0 < land < value else 0, acres if kind == "single family" else 0))
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "47")):
+        r["ZIP"] = r["ZIP"] or z
+        r["CTU_NAME"] = r["CTU_NAME"] or c or "Bradley County"
+    y = years.most_common(1)[0][0] if years else ""
+    for r in rows:
+        r["VALUE_YEAR"] = min(int(y), 2026) if str(y).isdigit() else 2026
+    print("  Bradley TN kinds:", kinds.most_common(12), "sale codes:", codes.most_common(8), "years:", years.most_common(3))
+    print(f"  Bradley TN: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Bradley")))
+
+
+STANDALONE["Bradley TN"] = fetch_bradley_tn
 
 
 # ---- Hamilton County TN (Chattanooga): the Assessor of Property's free downloads (hamiltontn.gov/DownloadRecords.aspx,
