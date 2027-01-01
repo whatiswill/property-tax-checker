@@ -1,3 +1,3 @@
-https://gis.sccmo.org/scc_gis/rest/services/appservices/JS_parcel_info/MapServer/0
-https://services7.arcgis.com/n2n27A5sWjEWTpfF/arcgis/rest/services/St_Charles_County_Parcels/FeatureServer/0
-https://services7.arcgis.com/wooIevDLYznutGEM/arcgis/rest/services/CHS_Parcels_Taxdata2025/FeatureServer/0
+https://services7.arcgis.com/n2n27A5sWjEWTpfF/arcgis/rest/services/St_Charles_County_Parcels/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22SaleDate1%22%2C%22outStatisticFieldName%22%3A%22s%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Date%22%2C%22outStatisticFieldName%22%3A%22d%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Date%22%2C%22outStatisticFieldName%22%3A%22d0%22%7D%5D&f=json
+https://gis.sccmo.org/scc_gis/rest/services/appservices?f=json
+https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=owner%3AGDITAdmin
