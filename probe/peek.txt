@@ -1,3 +1,2 @@
-https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/ParcelsWithDwellingsBefore1978/FeatureServer/0
-https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/Parcels_Test_Cori_2026/FeatureServer/0
-https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/ApartmentParcelsOlderThan1940/FeatureServer/0
+grep:(?i)href=[^>]*(download|\.zip|\.csv|\.txt)|https://www.assess.co.polk.ia.us/
+grep:(?i)href=[^>]*(download|data)|https://www.assess.co.polk.ia.us/web/basic/
