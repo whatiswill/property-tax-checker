@@ -5137,6 +5137,49 @@ def fetch_whatcom_wa(out: Path) -> int:
 STANDALONE["Whatcom WA"] = fetch_whatcom_wa
 
 
+# ---- Skagit County WA (Mount Vernon, Anacortes, Burlington): the county's public tax parcel layer (geo.skagitcountywa.gov
+# PortalServiceLayers/Tax_Parcels MapServer/0): total market value with land, living area, year built, land use, site
+# address with city and ZIP, last sale with deed type, appraisal year. Owner columns are in the layer and never requested.
+SKAGIT_WA = "https://geo.skagitcountywa.gov/server/rest/services/PortalServiceLayers/Tax_Parcels/MapServer/0"
+
+
+def fetch_skagit_wa(out: Path) -> int:
+    from collections import Counter
+    fields = ["PARCELID", "SitusStNo", "SitusStName", "SitusCSZ", "Unit", "LandUse", "TotalMktValue", "ImprLandValue",
+              "Acres", "SaleDate", "SalePrice", "SaleDeedType", "YearBuilt", "EffYearBuilt", "LivingArea", "AppraisalYear"]
+    uses, deeds, years, rows, seen = Counter(), Counter(), Counter(), [], set()
+    for r in table_rows(SKAGIT_WA, fields, geom=True):
+        use = str(r.get("LandUse") or "").strip()
+        uses[use[:40]] += 1
+        code = (re.search(r"\d+", use) or [""])[0]
+        kind = "single family" if code.startswith("11") else "condo" if code.startswith("14") else None
+        pid = str(r.get("PARCELID") or "").strip()
+        num, value, size = str(r.get("SitusStNo") or "").strip(), dollars(r.get("TotalMktValue")), dollars(r.get("LivingArea"))
+        street = " ".join(str(r.get("SitusStName") or "").upper().split())
+        if not kind or not r["_pt"] or not num.isdigit() or not street or value <= 0 or size < 300 or pid in seen:
+            continue
+        seen.add(pid)
+        years[str(r.get("AppraisalYear") or "")] += 1
+        m = re.match(r"\s*(.*?),?\s+WA\s+(\d{5})", str(r.get("SitusCSZ") or "").upper())
+        deed = str(r.get("SaleDeedType") or "").strip().upper()
+        deeds[deed] += 1
+        d, price = any_date(r.get("SaleDate")), dollars(r.get("SalePrice"))
+        sale = (d, price) if d and price > 1000 and ("W" in deed or deed in ("", "DEED")) else None
+        row = co_row("Skagit", pid, num, street, str(r.get("Unit") or "").strip(), (m.group(1).title() if m else ""),
+                     (m.group(2) if m else ""), kind, value, size, dollars(r.get("YearBuilt")), sale, r["_pt"], 2026,
+                     dollars(r.get("ImprLandValue")), float(r.get("Acres") or 0) if kind == "single family" else 0)
+        row["EFF_YEAR"] = eff_year(r.get("YearBuilt"), r.get("EffYearBuilt"))
+        rows.append(row)
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = r["ZIP"] or z
+    print(f"  Skagit uses {uses.most_common(15)}; deeds {deeds.most_common(8)}; appraisal years {years.most_common(3)}")
+    print(f"  Skagit WA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Skagit")))
+
+
+STANDALONE["Skagit WA"] = fetch_skagit_wa
+
+
 # ---- Colorado. Counties reappraise every odd year (values as of June 30 of the even year before); the value on a
 # 2026 tax bill is the 2025 reappraisal. Next notices: May 1, 2027.
 def url_csv(url: str, want: list[str]):
@@ -7442,6 +7485,218 @@ def fetch_rlis_or(county: str):
 STANDALONE.update({f"{name} OR": fetch_rlis_or(name) for name in RLIS_COUNTIES})
 
 
+# Deschutes County, Oregon (Bend, Redmond): the county's open assessor tables (maps.deschutes.org OpenData/TablesFD):
+# tax lot shapes (0), account site address (1), improvements with size and year built (2), real market values (3) and
+# the two newest sales with the county's reject code (9; seller and buyer columns never requested).
+DESCHUTES = "https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer"
+
+
+def fetch_deschutes_or(out: Path) -> int:
+    from collections import Counter
+    pts = {str(r.get("TAXLOT") or "").strip(): r["_pt"] for r in table_rows(f"{DESCHUTES}/0", ["TAXLOT"], geom=True, page=1000)
+           if r["_pt"]}
+    print(f"  Deschutes: {len(pts)} tax lot points")
+    vals = {str(r.get("Taxlot") or "").strip(): r for r in table_rows(f"{DESCHUTES}/3", ["Taxlot", "RMV_Land", "RMV_Total"], page=1000)}
+    sales, codes = {}, Counter()
+    for r in table_rows(f"{DESCHUTES}/9", ["Taxlot", "Reject_Code_1", "Reject_Description_1", "Total_Sales_Price_1",
+                                           "Sales_Date_1"], page=1000):
+        d, price = any_date(r.get("Sales_Date_1")), dollars(r.get("Total_Sales_Price_1"))
+        code = str(r.get("Reject_Code_1") or "").strip()
+        if d and price > 1000:
+            codes[(code, str(r.get("Reject_Description_1") or "")[:30])] += 1
+            if code in ("30", "33", "34"):  # unconfirmed, confirmed, confirmed adjusted (the rest are related, multi, distress...)
+                sales[str(r.get("Taxlot") or "").strip()] = (d, price)
+    print(f"  Deschutes: sale codes {codes.most_common(12)}; {len(sales)} usable sales")
+    addr = {str(r.get("TaxLot") or "").strip(): r for r in table_rows(
+        f"{DESCHUTES}/1", ["TaxLot", "House_Number", "Direction", "Street_Name", "Street_Type", "Unit_Number", "City", "Zip"], page=1000)}
+    classes, descs, why, rows = Counter(), Counter(), Counter(), []
+    for r in table_rows(f"{DESCHUTES}/2", ["Taxlot", "Land_Size_Acres", "Year_Appr", "Property_Class", "Stat_Class_Desc_1",
+                                          "Total_Sqft_1", "Year_Built_1", "impr_ID_2", "Total_Sqft_2"], page=1000):
+        lot = str(r.get("Taxlot") or "").strip()
+        pc = str(r.get("Property_Class") or "").strip()
+        desc = str(r.get("Stat_Class_Desc_1") or "").upper()
+        classes[pc] += 1
+        if not re.fullmatch(r"[14]\d1", pc):
+            why["not improved residential"] += 1
+            continue
+        descs[desc] += 1
+        if any(w in desc for w in ("MANUF", "MOBILE", "PLEX", "MULTI", "APART")) or dollars(r.get("Total_Sqft_2")) > 0:
+            why["manufactured, multi-unit or second house"] += 1
+            continue
+        a, v, pt = addr.get(lot), vals.get(lot), pts.get(lot)
+        size = dollars(r.get("Total_Sqft_1"))
+        if not a or not v or not pt or size < 300:
+            why["no address, value, point or size"] += 1
+            continue
+        num = str(a.get("House_Number") or "").strip()
+        street = " ".join(str(x or "").strip() for x in (a.get("Direction"), a.get("Street_Name"), a.get("Street_Type")) if str(x or "").strip()).upper()
+        if not num.isdigit() or not street:
+            why["no site address"] += 1
+            continue
+        kind = "condo" if "CONDO" in desc or "TOWN" in desc else "single family"
+        rows.append(co_row("Deschutes", lot, num, street, str(a.get("Unit_Number") or "").strip(),
+                           " ".join(str(a.get("City") or "").split()).title(), str(a.get("Zip") or ""), kind,
+                           dollars(v.get("RMV_Total")), size, dollars(r.get("Year_Built_1")), sales.get(lot), pt, 2026,
+                           dollars(v.get("RMV_Land")), float(r.get("Land_Size_Acres") or 0) if kind == "single family" else 0))
+    print(f"  Deschutes: classes {classes.most_common(12)}; types {descs.most_common(10)}; left out {dict(why)}")
+    print(f"  Deschutes OR: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Deschutes")))
+
+
+STANDALONE["Deschutes OR"] = fetch_deschutes_or
+
+
+# Jackson County, Oregon (Medford, Ashland): the county's public property layers (jcportal.jacksoncountyor.gov):
+# Taxlots2 (site address, land real market value, property class, acres; its city/ZIP columns are the owner's mailing
+# address and are not used) and Improvements (building real market value, total square feet, year built), by ACCOUNT.
+JACKSON_OR = "https://jcportal.jacksoncountyor.gov/server/rest/services/Property"
+
+
+def fetch_jackson_or(out: Path) -> int:
+    from collections import Counter, defaultdict
+    imps = defaultdict(list)
+    for r in table_rows(f"{JACKSON_OR}/Improvements/FeatureServer/0", ["ACCOUNT", "STATCLASS", "YEARBUILT", "YEARBUILTEFFECTIVE",
+                                                                        "TOTALSF", "RMV"]):
+        if dollars(r.get("TOTALSF")) > 0:
+            imps[str(r.get("ACCOUNT") or "").strip()].append(r)
+    classes, why, rows, seen = Counter(), Counter(), [], set()
+    for r in table_rows(f"{JACKSON_OR}/Taxlots2/FeatureServer/1", ["ACCOUNT", "PROPCLASS", "SITEADD", "ADDRESSNUM", "ACREAGE",
+                                                                    "IMPRMV", "LANDRMV"], geom=True):
+        acct = str(r.get("ACCOUNT") or "").strip()
+        pc = str(r.get("PROPCLASS") or "").strip()
+        classes[pc] += 1
+        if acct in seen or not re.fullmatch(r"[14]\d1", pc):
+            why["not improved residential"] += 1
+            continue
+        seen.add(acct)
+        b = imps.get(acct, [])
+        if len(b) != 1:
+            why[f"{min(len(b), 2)} buildings"] += 1
+            continue
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("SITEADD") or "").upper().split()))
+        # The Improvements layer's RMV is the building's market value; Taxlots2's IMPRMV is often far lower (checked on
+        # sample Medford homes Jan 1 2027), so the value is the building RMV plus the lot's land RMV.
+        value = dollars(b[0].get("RMV")) + dollars(r.get("LANDRMV"))
+        size = dollars(b[0].get("TOTALSF"))
+        if not m or not r["_pt"] or value <= 0 or size < 300:
+            why["no address, point, value or size"] += 1
+            continue
+        row = co_row("Jackson", acct, m.group(1), m.group(2), "", "", "", "single family", value, size,
+                     dollars(b[0].get("YEARBUILT")), None, r["_pt"], 2026, dollars(r.get("LANDRMV")), float(r.get("ACREAGE") or 0))
+        row["EFF_YEAR"] = eff_year(b[0].get("YEARBUILT"), b[0].get("YEARBUILTEFFECTIVE"))
+        rows.append(row)
+    pts = [(x["LON"], x["LAT"]) for x in rows]
+    for row, city, zc in zip(rows, places_at(pts, "41"), zips_at(pts)):
+        row["CTU_NAME"], row["ZIP"] = (city or "").title(), zc
+    print(f"  Jackson OR: classes {classes.most_common(12)}; left out {dict(why)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Jackson")))
+
+
+STANDALONE["Jackson OR"] = fetch_jackson_or
+
+
+# Josephine County, Oregon (Grants Pass): the county's public tax lot layer (services3.arcgis.com/qwqIu50nUr6wRrbz
+# JoCo_Taxlot): real market value with its land part, living area, year built, property class, site address, last sale.
+# Owner and mailing columns are never requested. Sales typed GS (good sale) only. The layer is not refreshed often.
+JOSEPHINE_OR = "https://services3.arcgis.com/qwqIu50nUr6wRrbz/arcgis/rest/services/JoCo_Taxlot/FeatureServer/0"
+JOSEPHINE_YEAR = 2024  # the layer's newest sale is Feb 2025 (checked Jan 1 2027): its values are the 2024-25 roll
+
+
+def fetch_josephine_or(out: Path) -> int:
+    from collections import Counter
+    classes, stypes, newest, why, rows, seen = Counter(), Counter(), "", Counter(), [], set()
+    for r in table_rows(JOSEPHINE_OR, ["ACCOUNT", "PROP_CLASS", "ST_NO", "SITUS_PREF", "ST_NAME", "SITUS_SUFF", "SITUS_CITY",
+                                       "SITUS_ZIP", "RMV", "LAND_MKT", "ACREAGE", "YR_BLT", "LIVING_ARE", "MH_VALUE",
+                                       "SALE_DATE", "SALE_PRICE", "SALE_TYPE", "Latitude", "Longitude"], oid="FID", geom=True):
+        acct = str(r.get("ACCOUNT") or "").strip()
+        pc = str(r.get("PROP_CLASS") or "").strip()
+        classes[pc] += 1
+        if acct in seen or not re.fullmatch(r"[14]\d1", pc) or dollars(r.get("MH_VALUE")) > 0:
+            why["not improved residential"] += 1
+            continue
+        seen.add(acct)
+        num = str(r.get("ST_NO") or "").strip()
+        street = " ".join(str(r.get(k) or "").strip() for k in ("SITUS_PREF", "ST_NAME", "SITUS_SUFF") if str(r.get(k) or "").strip()).upper()
+        value, size = dollars(r.get("RMV")), dollars(r.get("LIVING_ARE"))
+        pt = r["_pt"]
+        if not pt and r.get("Longitude") and r.get("Latitude"):
+            pt = (round(float(r["Longitude"]), 6), round(float(r["Latitude"]), 6))
+        if not num.isdigit() or not street or not pt or value <= 0 or size < 300:
+            why["no address, point, value or size"] += 1
+            continue
+        d = any_date(r.get("SALE_DATE"))
+        stypes[str(r.get("SALE_TYPE") or "").strip()] += 1
+        newest = max(newest, d or "")
+        good = str(r.get("SALE_TYPE") or "").strip().upper() == "GS"
+        sale = (d, dollars(r.get("SALE_PRICE"))) if d and good and dollars(r.get("SALE_PRICE")) > 1000 else None
+        rows.append(co_row("Josephine", acct, num, street, "", " ".join(str(r.get("SITUS_CITY") or "").split()).title(),
+                           str(r.get("SITUS_ZIP") or ""), "single family", value, size, dollars(r.get("YR_BLT")), sale, pt,
+                           JOSEPHINE_YEAR, dollars(r.get("LAND_MKT")), float(r.get("ACREAGE") or 0)))
+    print(f"  Josephine OR: classes {classes.most_common(10)}; sale types {stypes.most_common(8)}; newest sale {newest}; "
+          f"left out {dict(why)}; {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Josephine")))
+
+
+STANDALONE["Josephine OR"] = fetch_josephine_or
+
+
+# Crook County, Oregon (Prineville): the county's open tax lot tables (gis.crookcountyor.gov OpenData/TaxlotandTables):
+# 0 tax lot shapes, 1 property class, 3 improvements (one row per floor; TOTAL_SQFT per improvement), 6 sales (grantor
+# and grantee never requested; no qualification code, so sales between half and twice the value only), 7 site addresses,
+# 10 real market values.
+CROOK_OR = "https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer"
+
+
+def fetch_crook_or(out: Path) -> int:
+    from collections import Counter, defaultdict
+    key = lambda v: str(v or "").strip()
+    pts = {key(r.get("MapTaxlot")): r["_pt"] for r in table_rows(f"{CROOK_OR}/0", ["MapTaxlot"], geom=True) if r["_pt"]}
+    pclass = {key(r.get("MAPTAXLOT")): key(r.get("PROP_CLASS")) for r in table_rows(f"{CROOK_OR}/1", ["MAPTAXLOT", "PROP_CLASS"])}
+    vals, years = {}, Counter()
+    for r in table_rows(f"{CROOK_OR}/10", ["MAPTAXLOT", "RMV_LAND", "RMV_TOTAL", "TAX_YEAR"]):
+        years[key(r.get("TAX_YEAR"))] += 1
+        vals[key(r.get("MAPTAXLOT"))] = r
+    houses = defaultdict(dict)
+    for r in table_rows(f"{CROOK_OR}/3", ["MAPTAXLOT", "IMPR_ID", "STAT_CLASS_TYPE", "STAT_CLASS_DESC", "TOTAL_SQFT",
+                                          "YEAR_BUILT", "EFF_YEAR_BUILT"]):
+        if key(r.get("STAT_CLASS_TYPE")).upper() == "RESIDENCE" and dollars(r.get("TOTAL_SQFT")) > 0:
+            houses[key(r.get("MAPTAXLOT"))][key(r.get("IMPR_ID"))] = r
+    sales = {}
+    for r in table_rows(f"{CROOK_OR}/6", ["MAPTAXLOT", "SALES_DATE", "SALES_PRICE"]):
+        d, price, lot = any_date(r.get("SALES_DATE")), dollars(r.get("SALES_PRICE")), key(r.get("MAPTAXLOT"))
+        if d and price > 1000 and d > sales.get(lot, ("", 0))[0]:
+            sales[lot] = (d, price)
+    why, rows, seen = Counter(), [], set()
+    for a in table_rows(f"{CROOK_OR}/7", ["MAPTAXLOT", "NUMBER", "DIR", "STREET", "TYPE", "UNIT", "CITY", "ZIP"]):
+        lot = key(a.get("MAPTAXLOT"))
+        if lot in seen or not re.fullmatch(r"[14]\d1", pclass.get(lot, "")):
+            why["not improved residential"] += 1
+            continue
+        seen.add(lot)
+        h, v, pt = list(houses.get(lot, {}).values()), vals.get(lot), pts.get(lot)
+        desc = key(h[0].get("STAT_CLASS_DESC")).upper() if h else ""
+        if len(h) != 1 or any(w in desc for w in ("MANUF", "MOBILE", "PLEX", "MULTI")):
+            why["not one house"] += 1
+            continue
+        num = key(a.get("NUMBER"))
+        street = " ".join(key(a.get(k)) for k in ("DIR", "STREET", "TYPE") if key(a.get(k))).upper()
+        if not v or not pt or not num.isdigit() or not street:
+            why["no value, point or address"] += 1
+            continue
+        kind = "condo" if "CONDO" in desc or "TOWN" in desc else "single family"
+        row = co_row("Crook", lot, num, street, key(a.get("UNIT")), key(a.get("CITY")).title(), key(a.get("ZIP")), kind,
+                     dollars(v.get("RMV_TOTAL")), dollars(h[0].get("TOTAL_SQFT")), dollars(h[0].get("YEAR_BUILT")),
+                     sales.get(lot), pt, 2026, dollars(v.get("RMV_LAND")), 0)
+        row["EFF_YEAR"] = eff_year(h[0].get("YEAR_BUILT"), h[0].get("EFF_YEAR_BUILT"))
+        rows.append(row)
+    print(f"  Crook OR: tax years {years.most_common(3)}; left out {dict(why)}; {len(rows)} homes, "
+          f"{sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Crook")))
+
+
+STANDALONE["Crook OR"] = fetch_crook_or
+
+
 # Washoe County, Nevada (Reno, Sparks): the Assessor's GSA/CAMA parcel layer (gisweb.washoecounty.gov Assessor_GSACAMA
 # layer 0): taxable value for the current year with its land part, building square feet, year built, acres, site
 # address. Single-family residences (land use 200). Nevada taxable value is land at market plus building at cost less
@@ -8777,6 +9032,104 @@ def fetch_galveston_tx(out: Path) -> int:
     return write_rows(out, pacs_rows("Galveston", open_zip(roll), points, year))
 
 
+MIDLAND_PAGE = "https://midcad.org/open-records/"
+MIDLAND_PARCELS = "https://services5.arcgis.com/1pOc2HE5GDuzMESK/arcgis/rest/services/MidlandCADWebService/FeatureServer/0"
+
+
+def delim_rows(z, member_test, want: list[str]):
+    """Rows of one delimited text file inside a zip (tab, pipe or comma, read from the heading line), holding only
+    the wanted columns."""
+    import csv
+    import io
+    name = next(n for n in z.namelist() if member_test(n))
+    with z.open(name) as raw:
+        text = io.TextIOWrapper(raw, encoding="latin-1", newline="")
+        first = text.readline()
+        sep = max("\t|,", key=first.count)
+        header = [h.strip().strip('"') for h in first.rstrip("\r\n").split(sep)]
+        keep = [(header.index(w), w) for w in want if w in header]
+        for row in csv.reader(text, delimiter=sep):
+            yield {w: (row[i].strip() if i < len(row) else "") for i, w in keep}
+
+
+def prop_key(v) -> str:
+    """'R000012345' and 'R12345' both become 'R12345'."""
+    m = re.fullmatch(r"([A-Za-z]*)0*(\d+)", str(v or "").strip())
+    return (m.group(1).upper() + m.group(2)) if m else ""
+
+
+def fetch_midland_tx(out: Path) -> int:
+    """Midland's district posts its certified roll free on midcad.org/open-records: a 'collectors' file (situs
+    address, state use code, land and improvement values) and a 'web' file (building segments with size and year
+    built). Owner columns are never read. The map is its public MidlandCADWebService parcel layer (prop_id_text)."""
+    from collections import Counter, defaultdict
+    year = date.today().year if date.today().month >= 8 else date.today().year - 1
+    page = urllib.request.urlopen(urllib.request.Request(MIDLAND_PAGE, headers=UA), timeout=120).read().decode("utf-8", "replace")
+    links = re.findall(r'href="([^"]+\.zip)"', page)
+    coll = next(u for u in links if f"/{year}-MIDLAND-CERTIFIED-COLLECTORS" in u.upper().replace("%20", "-"))
+    web = next(u for u in links if f"/{year}-MIDLAND-CERTIFIED-WEB" in u.upper().replace("%20", "-"))
+    print("  Midland roll:", coll, web)
+    points = {}
+    for r in table_rows(MIDLAND_PARCELS, ["prop_id_text"], geom=True, oid="ObjectID_1"):
+        k = prop_key(r.get("prop_id_text"))
+        if k and r["_pt"]:
+            points.setdefault(k, r["_pt"])
+    print(f"  Midland: {len(points)} map points, sample {list(points.items())[:2]}")
+    wz = open_zip(web)
+    main_codes = {r["webxbld_code"] for r in delim_rows(wz, lambda n: n.lower().endswith("export_webxbld.txt"),
+                                                        ["webxbld_code", "webxbld_ma"]) if r["webxbld_ma"].lower() == "true"}
+    print("  Midland main-area codes:", sorted(main_codes))
+    segs = defaultdict(lambda: defaultdict(lambda: [0, 0, 0]))  # id -> impseq -> [sqft, year, biggest piece]
+    for r in delim_rows(wz, lambda n: n.lower().endswith("export_webbld.txt"),
+                        ["webbld_id", "webbld_impseq", "webbld_code", "webbld_constyr", "webbld_sqft"]):
+        code = r["webbld_code"].upper()
+        if code not in main_codes or code.startswith("MH"):
+            continue
+        s = segs[prop_key(r["webbld_id"])][r["webbld_impseq"]]
+        sq = dollars(r["webbld_sqft"])
+        s[0] += sq
+        if sq > s[2]:
+            s[1], s[2] = dollars(r["webbld_constyr"]), sq
+    cz = open_zip(coll)
+    want = ["collector_id", "collector_yr", "collector_strnum", "collector_strdir", "collector_street", "collector_strsfx",
+            "collector_unitnum", "collector_strzip", "collector_lndhs", "collector_lndnonhs", "collector_imphs",
+            "collector_impnonhs", "collector_ptdimphs", "collector_ptdimpnonhs", "collector_ptdlndhs", "collector_ptdlndnonhs"]
+    rows, codes, why, seen = [], Counter(), Counter(), set()
+    for r in delim_rows(cz, lambda n: n.lower().endswith(".txt"), want):
+        k = prop_key(r["collector_id"])
+        if not k.startswith("R") or k in seen:
+            continue
+        seen.add(k)
+        ptd = (r.get("collector_ptdimphs") or r.get("collector_ptdimpnonhs") or "").upper()
+        codes[ptd[:2]] += 1
+        if not ptd.startswith(("A1", "A3", "A4")):
+            why["not A1/A3/A4"] += 1
+            continue
+        b = [v for v in segs.get(k, {}).values() if v[0] > 0]
+        if len(b) != 1:
+            why[f"{min(len(b), 2)} houses"] += 1
+            continue
+        pt = points.get(k)
+        if not pt:
+            why["no point"] += 1
+            continue
+        street = " ".join(x for x in (r["collector_strdir"], r["collector_street"], r["collector_strsfx"]) if x.strip())
+        value = sum(dollars(r.get(c)) for c in ("collector_lndhs", "collector_lndnonhs", "collector_imphs", "collector_impnonhs"))
+        row = tx_row("Midland", k, tx_address(r["collector_strnum"], street, r["collector_unitnum"]), "",
+                     r["collector_strzip"], "condo" if ptd.startswith("A4") else "single family", value, b[0][0], b[0][1], pt, year)
+        if row:
+            rows.append(row)
+        else:
+            why["no address or value"] += 1
+    print(f"  Midland: state codes {codes.most_common(10)}; left out {dict(why)}; {len(rows)} homes")
+    pts = [(x["LON"], x["LAT"]) for x in rows]
+    for row, city, zc in zip(rows, places_at(pts, "48"), zips_at(pts)):
+        row["CTU_NAME"] = city.title() if city else ""
+        if not re.fullmatch(r"7\d{4}", row["ZIP"]):
+            row["ZIP"] = zc
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Midland")))
+
+
 BRAZORIA_ROLLS = "kZYMUV7ZD6GgiyP3moR0gLKHGc1l5Qd0c9xV"  # pCloud public folder "2026 Certified Roll Data" on brazoriacad.org
 BRAZORIA_PARCELS = "https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/BrazoriaCADWebService/FeatureServer/0"
 
@@ -8898,7 +9251,7 @@ STANDALONE.update({"Travis TX": fetch_travis_tx, "Tarrant TX": fetch_tarrant_tx,
                    "Brazos TX": fetch_brazos_tx, "Cameron TX": fetch_cameron_tx,
                    "Jefferson TX": fetch_jefferson_tx, "Taylor TX": fetch_taylor_tx,
                    "Ector TX": fetch_ector_tx, "Bell TX": fetch_bell_tx,
-                   "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx,
+                   "Guadalupe TX": fetch_guadalupe_tx, "Smith TX": fetch_smith_tx, "Midland TX": fetch_midland_tx,
                    "Galveston TX": fetch_galveston_tx, "Brazoria TX": fetch_brazoria_tx,
                    "Bexar TX": fetch_bexar_tx, "Denton TX": fetch_denton_tx})
 
