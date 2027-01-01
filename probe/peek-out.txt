@@ -1,11 +1,42 @@
 
-===== https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6
- name: PARCEL_POLYGON_CAMP | max rows per page: 200
-  fields: objectid | countyfips | countyid | parcelid | parcellgl | sourceref | sourcedate | ownername | adrnum | predir | pstrnam | pstrtype | psufdir | adrcity | adrzip5 | adrlabel | parceltype | assessvalue | impvalue | landvalue | totalvalue | subdivision | nbhd | section | township | range | str | taxcode | taxarea | camakey | camaprov | county | dataprov | camadate | pubdate | natcoordsys | globalid | Shape__Area | Shape__Length
- rows: 2149446
-  columns: objectid | countyfips | countyid | parcelid | parcellgl | sourceref | sourcedate | ownername | adrnum | predir | pstrnam | pstrtype | psufdir | adrcity | adrzip5 | adrlabel | parceltype | assessvalue | impvalue | landvalue | totalvalue | subdivision | nbhd | section | township | range | str | taxcode | taxarea | camakey | camaprov | county | dataprov | camadate | pubdate | natcoordsys | globalid | Shape__Area | Shape__Length
-  row: {"objectid": 1, "countyfips": "005", "countyid": "005-001-00352-008", "parcelid": "001-00352-008", "parcellgl": "PT SE SE AND PT SW SE 1.41 AC M/L", "sourceref": "2015/652", "sourcedate": 1409720400000, "ownername": "(hidden)", "adrnum": null, "predir": null, "pstrnam": "HAND COVE (1ST MH S OF CR 149)", "pstrtype": null, "psufdir": null, "adrcity": "ELIZABETH", "adrzip5": 72531, "adrlabel": "  HAND COVE (1ST MH S OF CR 149) ", "parceltype": "RI", "assessvalue": 8000.0, "impvalue": 25905.0, "landvalue": 14100.0, "totalvalue": 40005.0, "subdivision": "(hidden)", "nbhd": "1 - RE", "section": 7, "township": "(hidden)", "range": "11", "str": "07-19-11", "taxcode": "00515", "taxarea": 1.41, "camakey": 513.0, "camaprov": "AIS", "county": "Baxter", "dataprov": "(words)", "camadate": 1783314000000, "pubdate": 1790830800000, "natcoordsys": "North", "globalid": "{6D153C05-79F0-4585-B5D0-CA2D77A952FB}", "Shape__Area": 6116.406442715, "Shape__Length": 357.01510186705707}
-  row: {"objectid": 2, "countyfips": "005", "countyid": "005-001-00351-401", "parcelid": "001-00351-401", "parcellgl": "PT S 1/2 FRL. SW 0.02 ACRES", "sourceref": "94/05937", "sourcedate": 772866000000, "ownername": "(hidden)", "adrnum": null, "predir": null, "pstrnam": "CR 94", "pstrtype": null, "psufdir": null, "adrcity": "Rural", "adrzip5": 0, "adrlabel": "  CR 94 ", "parceltype": "PS", "assessvalue": 0.0, "impvalue": 0.0, "landvalue": 0.0, "totalvalue": 0.0, "subdivision": "(hidden)", "nbhd": "1 - RE", "section": 7, "township": "(hidden)", "range": "11", "str": "07-19-11", "taxcode": "00515", "taxarea": 0.02, "camakey": 504.0, "camaprov": "AIS", "county": "Baxter", "dataprov": "(words)", "camadate": 1783314000000, "pubdate": 1790830800000, "natcoordsys": "North", "globalid": "{9EBF8478-193E-4706-80C1-87ED90A6959A}", "Shape__Area": 83.560565585, "Shape__Length": 36.56458737029587}
+===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/25
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://eoc.iowa.gov/arcgis/rest/services/Public/parcels_da/MapServer/0
- FAILED <HTTPError 500: 'Internal Server Error'>
+===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/11
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/17
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/27
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/30
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/21
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/22
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
