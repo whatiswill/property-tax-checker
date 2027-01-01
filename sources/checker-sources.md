@@ -91,3 +91,11 @@ Dead (values but no home size): Winona MN, Memphis/Shelby TN (CERTParcel), Charl
 NY towns left out (their roll's "full market value" is the unequalized assessed value): Ramapo, Clarkstown (Rockland); White Plains, Mount Pleasant, Somers, New Castle, Eastchester (Westchester). Rule in fetch_nys: drop a town whose median $/sq ft is under 35% of the median town's.
 | Hamilton TN | Assessor of Property downloads (hamiltontn.gov/DownloadRecords.aspx): AssessorExportCSV.zip (headerless, layout PDF order) + AssessorBuildingExport.zip (fixed width; SizeArea has 5 implied decimals). Points: county OpenGov_HamiltonTN/MapServer/9 + City of Chattanooga pwgis Misc/Parcels (each about half), by GIS link. 2025 reappraisal | Public download page, no terms beyond "data only"; free, no login |
 | St. Louis City MO | City open data: static.stlouis-mo.gov/open-data/assessor/Parcels-CSV-1997-Current.zip (newest year CSV; ASMTTOTAL / 0.19 = market; BDG1AREA, BDG1YEAR). Points: city STL-Parcels FeatureServer (HANDLE). No sales | City open data portal, no license stated |
+
+## Added Jan 1, 2027
+| Place | Source | Terms |
+|---|---|---|
+| La Plata CO | County CityView parcel layer (gis.laplata.co.us JS_website/CityViewGIS/MapServer/0): actual land + improvement values, IMPSQFT, YR_BLT, building code 1212/1230, last sale (warranty deeds). Owner/mailing/legal columns never requested | Public map service, no terms shown |
+| Bannock ID | County parcel layer (maps.bannockcounty.us Parcels_Public/MapServer/0): current market value, current tax charge, year built, first/second/third floor areas (basement left out); city and ZIP from the site address. No sales (Idaho non-disclosure). Owner/mailing/deed/legal columns never requested | Public map service, no terms shown |
+
+Dead Jan 1 (no home size, stale or unreachable): Summit CO (public copy 2022), Garfield, Montrose, Routt, Pueblo, Elbert, Chaffee, Delta, Gunnison CO; Minnehaha/Sioux Falls, Pennington SD; Burleigh ND; Twin Falls, Latah, Madison, Nez Perce, Ada, Bonner ID; Laramie, Natrona WY; Sussex DE; Macon-Bibb GA. Dona Ana NM has sizes and values, but New Mexico caps yearly value growth at 3% until a sale, so it is held out like California.
