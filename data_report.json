@@ -1032,20 +1032,25 @@
    "EMV_TOTAL": 1.0,
    "FIN_SQ_FT": 1.0,
    "LAT": 1.0,
+   "SALE_VALUE": 0.48,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 3,
-  "rows": 3,
+  "homes": 27675,
+  "pay_year": 2018,
+  "rows": 27705,
+  "source": "Bradley County Assessor of Property",
   "useclass_top": [
    [
     "Residential",
-    3
+    27705
    ]
   ],
-  "with_sale": 0.0,
-  "with_size": 1.0
+  "value_year": 2018,
+  "with_sale": 0.484,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
  },
  "brazoria-tx": {
   "filled": {
