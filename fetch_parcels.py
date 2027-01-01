@@ -6983,6 +6983,41 @@ def fetch_forsyth_ga(out: Path) -> int:
 STANDALONE["Forsyth GA"] = fetch_forsyth_ga
 
 
+# Bartow County GA (Cartersville, Adairsville): the county GIS tax parcel layer (BartowLand/FeatureServer/2): total fair
+# market value, land value, finished area, year built, house number, street and property ZIP. Improvement strata "R1"
+# alone = one residence. No sales. Owner and mailing columns are never requested. No value year in the layer: Georgia
+# values are as of Jan 1 and 2026 notices come out in spring, so these are the 2025 values.
+BARTOW_GA = "https://www.bartowgis.org/arcgis/rest/services/AGOServices/BartowLand/FeatureServer/2"
+
+
+def fetch_bartow_ga(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(BARTOW_GA, ["PARCELID", "HOUSE_NO", "UNIT", "STREET_NAM", "Property_Zip", "TOTALACRES",
+                                    "LandValue", "ImprvStrata", "Total_Taxable_FMV", "YearBuilt", "FinishedArea"],
+                        where="FinishedArea > 0 AND Total_Taxable_FMV > 0", page=2000, geom=True):
+        if " ".join(str(r.get("ImprvStrata") or "").split()) != "R1":
+            continue
+        pin = " ".join(str(r.get("PARCELID") or "").split())
+        num = str(r.get("HOUSE_NO") or "").strip()
+        street = " ".join(str(r.get("STREET_NAM") or "").upper().split())
+        value, size = dollars(r.get("Total_Taxable_FMV")), dollars(r.get("FinishedArea"))
+        if not pin or pin in seen or not num.isdigit() or num == "0" or not street or not r.get("_pt") or size < 300:
+            continue
+        seen.add(pin)
+        land = dollars(r.get("LandValue"))
+        rows.append(co_row("Bartow", pin, num, street, str(r.get("UNIT") or "").strip(), "", str(r.get("Property_Zip") or "").strip(),
+                           "single family", value, size, dollars(r.get("YearBuilt")), None, r["_pt"], 2025,
+                           land if 0 < land < value else 0, float(r.get("TOTALACRES") or 0)))
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "13")):
+        r["ZIP"], r["CTU_NAME"] = r["ZIP"] or z, c or "Bartow County"
+    print(f"  Bartow GA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Bartow GA"] = fetch_bartow_ga
+
+
 # Union County (Monroe, Indian Trail, Waxhaw) and Gaston County (Gastonia, Belmont), North Carolina: the counties'
 # assessment map services (same vendor, same columns), joined on parcel_number: structures (Residential_Costing_Layer 1: living area, year built, effective year,
 # quality, condition, style), appraisal values (Assessed_Value 2, category AV: market total and land) and address with
