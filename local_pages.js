@@ -336,7 +336,7 @@ function summarize(files) {
   const vals = [], per = [], tax = [];
   for (const h of homes) { if (h.emv > 0) vals.push(h.emv); if (h.emv > 0 && h.sqft > 0) per.push(h.emv / h.sqft); if (h.tax > 0) tax.push(h.tax); }
   const tested = files.reduce((a, f) => a + f.t.tested, 0), over = files.reduce((a, f) => a + f.t.over, 0);
-  return { homes: homes.length, at: centre(homes), ...s, tested, over, midValue: FAC.median(vals), midPer: FAC.median(per), midTax: FAC.median(tax) };
+  return { homes: homes.length, at: centre(homes), ...s, tested, over, midValue: FAC.median(vals), midPer: FAC.median(per), midTax: FAC.median(tax), prof: profile(homes) };
 }
 
 /* Everything the pages need to know about one county, as plain data (this is what gets saved): its sales pages
@@ -435,11 +435,26 @@ for (const p of places) if (p.kind === 'ma') (byCounty[p.county.slug] = byCounty
 general.sort((a, b) => a.state.localeCompare(b.state) || (a.kind === 'county' ? 0 : 1) - (b.kind === 'county' ? 0 : 1) || a.name.localeCompare(b.name));
 
 const money0 = n => '$' + num(n);
+/* A place's values by home size, for the county, city and town pages: its own figures, so pages do not read alike. */
+function bySize(g, valueWord) {
+  const f = g.prof; if (!f) return '';
+  const rows = f.bands.map((b, i) => b.n >= 20 ? `<tr><td style="white-space:nowrap">${BANDS[i][2]}</td><td class="n">${num(b.n)}</td><td class="n">$${num(b.midValue)}</td><td class="n">$${num(b.midPer)}</td></tr>` : '').join('');
+  if (!rows || !f.midSize) return '';
+  const zip = /^ZIP /.test(g.name);
+  return `<section><h2>${zip ? `Values by home size in ${esc(g.name)}` : `${esc(g.name)} values by home size`}</h2>
+<p>The median home here has ${num(f.midSize)} square feet on record${f.midYear ? ` and was built in ${f.midYear}` : ''}. Median ${valueWord} by size:</p>
+<div style="overflow-x:auto"><style>.g th,.g td{padding:9px 3px;font-size:13px}</style><table class="g"><thead><tr><th>Sq ft</th><th class="n">Homes</th><th class="n">Value</th><th class="n" style="white-space:nowrap">Per sq ft</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="small">Medians from public records. If your home sits well above the per-square-foot figure for its size, <a href="${g.check}">check your address</a> to see it against its nearest similar homes.</p></section>`;
+}
+
 function gpage(g) {
   const above = pct(g.over, g.tested), zip = /^ZIP /.test(g.name), where = zip ? `${g.name}, ${g.county.name} County, ${g.state}` : `${g.name}, ${g.state}`;
   const valueWord = g.st === 'MA' || g.st === 'CT' ? 'assessment' : 'value on record';
   const hasSales = g.n >= MIN_PLACE_SALES, share = pct(g.below, g.n);
-  const title = `${where} property assessments: is yours too high?`;
+  /* The words people search with differ by state (Search Console, Dec 2026): Florida's office is the property
+     appraiser, Texas has appraisal districts, New England towns have assessors. */
+  const office = { FL: 'property appraiser values', TX: 'appraisal district values', MA: "assessors' values", CT: "assessors' values" }[g.st] || 'property assessments';
+  const title = `${where} ${office}: is yours too high?`;
   /* The search-result description leads with the strongest true figure for this place: the flagged share when the
      sample is big enough to mean something, else recent sales below the value, else the size of the record. */
   const flagOk = g.tested >= 20 && above >= 3;
@@ -470,6 +485,7 @@ ${hasSales ? `<div class="stat"><b>${share}%</b><span>of ${num(g.n)} homes whose
 <p>We looked at ${num(g.homes)} houses and condos in the public parcel records for ${esc(g.name)}. Median ${valueWord}: ${money0(g.midValue)}.${g.midPer ? ` Median value per square foot: ${money0(g.midPer)}.` : ''} We ran the free check on a sample of ${num(g.tested)} of them, spread across ${esc(g.name)}, and ${num(g.over)} were flagged for a closer look. ${FLAG}</p>
 <p>Homes of the same size and age, a few streets apart, are often valued differently. The free check finds the 25 nearest similar homes and shows where yours stands, so you can decide whether to ask for a review.</p>
 ${up}</section>
+${bySize(g, valueWord)}
 ${table}
 <section><h2>Asking for a review</h2><p class="due">${esc(RULES[g.county && g.county.slug] || (g.st === 'NY' && g.county && !['bronx-ny', 'kings-ny', 'new-york-ny', 'queens-ny', 'richmond-ny'].includes(g.county.slug) ? RULES['oswego-ny'].replace(' The cities of Oswego and Fulton set their own dates.', ' Some cities and villages set their own dates.') : '') || RULES[g.st] || 'Each county sets its own appeal window, usually soon after value notices go out.')} Dates can change, so check with your ${g.st === 'MA' || g.st === 'CT' ? 'town' : 'county'}.</p>
 <p><a href="${g.check}">Check your address</a>. The check is free with no sign-up.${sellLine}</p></section>
