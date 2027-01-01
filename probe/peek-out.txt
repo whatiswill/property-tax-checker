@@ -1,31 +1,146 @@
 
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer
- FAILED <HTTPError 403: 'Forbidden'>
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/3
+ name: Plats | max rows per page: 2000
+  fields: OBJECTID | Plat_Name | Shape | Shape.STArea() | Shape.STLength()
+ rows: 6981
+  columns: OBJECTID | Plat_Name | Shape | Shape.STArea() | Shape.STLength()
+  row: {"OBJECTID": 1, "Plat_Name": "(hidden)", "Shape": null, "Shape.STArea()": 165051.95823428303, "Shape.STLength()": 1642.72376858997}
+  row: {"OBJECTID": 2, "Plat_Name": "(hidden)", "Shape": null, "Shape.STArea()": 177203.86999793097, "Shape.STLength()": 1714.2018176585195}
 
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/2
- name: Lots | max rows per page: 2000
-  fields: OBJECTID | Lot_Num | Block_Num | Plat_Name | Vacated | SHAPE | SHAPE.STArea() | SHAPE.STLength()
- rows: 225176
-  columns: OBJECTID | Lot_Num | Block_Num | Plat_Name | Vacated | SHAPE | SHAPE.STArea() | SHAPE.STLength()
-  row: {"OBJECTID": 1, "Lot_Num": "9", "Block_Num": "1", "Plat_Name": "(hidden)", "Vacated": 0, "SHAPE": null, "SHAPE.STArea()": 5485.158757808961, "SHAPE.STLength()": 301.0151438474699}
-  row: {"OBJECTID": 2, "Lot_Num": "32", "Block_Num": "1", "Plat_Name": "(hidden)", "Vacated": 0, "SHAPE": null, "SHAPE.STArea()": 6850.482300375573, "SHAPE.STLength()": 335.80066554265073}
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/4
+ name: Sales | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/19
- name: 2025 | max rows per page: 2000
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/5
+ name: 2022 | max rows per page: 2000
   fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
- rows: 10386
+ rows: 12231
   columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
-  row: {"OBJECTID": 101602, "Parcel": "04091.9010", "vacant_land_flag": "N", "excise_nbr": "202500782", "gross_sale_price": 312000.0, "document_date": 1737446400000, "prop_use_code": "11", "Shape": null, "Shape.STArea()": 218625.46320072675, "Shape.STLength()": 2140.002693627279}
-  row: {"OBJECTID": 101603, "Parcel": "04364.0114", "vacant_land_flag": "N", "excise_nbr": "202500145", "gross_sale_price": 120000.0, "document_date": 1735804800000, "prop_use_code": "14", "Shape": null, "Shape.STArea()": 2815.821231236898, "Shape.STLength()": 188.30185860823195}
+  row: {"OBJECTID": 1, "Parcel": "03021.9022", "vacant_land_flag": "Y", "excise_nbr": "202200406", "gross_sale_price": 50000.0, "document_date": 1641542400000, "prop_use_code": "91", "Shape": null, "Shape.STArea()": 221341.30183053168, "Shape.STLength()": 2008.0995491627423}
+  row: {"OBJECTID": 2, "Parcel": "03213.9040", "vacant_land_flag": "Y", "excise_nbr": "202200186", "gross_sale_price": 385000.0, "document_date": 1641283200000, "prop_use_code": "83", "Shape": null, "Shape.STArea()": 622800.8338534727, "Shape.STLength()": 3328.934989437778}
 
-===== https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/ConnectExplorer_YAMHILL_COUNTY_PARCELS/FeatureServer/0
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/6
+ name: 2016 | max rows per page: 2000
+  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+ rows: 14067
+  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+  row: {"OBJECTID": 1, "Parcel": "45061.0415", "vacant_land_flag": "N", "excise_nbr": "201600111", "gross_sale_price": 130000.0, "document_date": 1451721600000, "SHAPE": null, "SHAPE.STArea()": 43521.34465794213, "SHAPE.STLength()": 1070.7796299130725}
+  row: {"OBJECTID": 2, "Parcel": "45202.0313", "vacant_land_flag": "N", "excise_nbr": "201600098", "gross_sale_price": 126000.0, "document_date": 1451635200000, "SHAPE": null, "SHAPE.STArea()": 6375.122848345119, "SHAPE.STLength()": 320.00775785440743}
+
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/7
+ name: 2015 | max rows per page: 2000
+  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+ rows: 12216
+  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+  row: {"OBJECTID": 1, "Parcel": "45353.1012", "vacant_land_flag": "N", "excise_nbr": "201508621", "gross_sale_price": 300000.0, "document_date": 1435046400000, "SHAPE": null, "SHAPE.STArea()": 19514.72003721276, "SHAPE.STLength()": 570.2494880339891}
+  row: {"OBJECTID": 2, "Parcel": "45351.1604", "vacant_land_flag": "N", "excise_nbr": "201507786", "gross_sale_price": 289900.0, "document_date": 1434355200000, "SHAPE": null, "SHAPE.STArea()": 37442.7606081901, "SHAPE.STLength()": 845.5205542073442}
+
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/8
  name: None | max rows per page: None
   fields: 
  rows: None
   columns: 
 
-===== https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlots/FeatureServer/0
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/9
  name: None | max rows per page: None
   fields: 
  rows: None
   columns: 
+
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/10
+ name: 2018 | max rows per page: 2000
+  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | Shape | Shape.STArea() | Shape.STLength() | prop_use_code
+ rows: 14978
+  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | Shape | Shape.STArea() | Shape.STLength() | prop_use_code
+  row: {"OBJECTID": 2928, "Parcel": "35204.1515", "vacant_land_flag": null, "excise_nbr": "PLACEHOLDER", "gross_sale_price": 0.0, "document_date": null, "Shape": null, "Shape.STArea()": 34.558638851334045, "Shape.STLength()": 29.98548033223686, "prop_use_code": "91"}
+  row: {"OBJECTID": 2929, "Parcel": "35204.1515", "vacant_land_flag": null, "excise_nbr": "PLACEHOLDER", "gross_sale_price": 0.0, "document_date": null, "Shape": null, "Shape.STArea()": 34.55923786055269, "Shape.STLength()": 29.985838474973967, "prop_use_code": "1"}
+
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/11
+ name: 2017 | max rows per page: 2000
+  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | GlobalID | prop_use_code | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+ rows: 14840
+  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | GlobalID | prop_use_code | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+  row: {"OBJECTID": 1, "Parcel": "34031.2401", "vacant_land_flag": "N", "excise_nbr": "201700181", "gross_sale_price": 230000.0, "document_date": 1483430400000, "GlobalID": "{FBC160A5-8682-428A-B703-22C390CBBA1B}", "prop_use_code": "11", "SHAPE": null, "SHAPE.STArea()": 11584.827108611937, "SHAPE.STLength()": 425.81346736314174}
+  row: {"OBJECTID": 2, "Parcel": "36191.1212", "vacant_land_flag": "N", "excise_nbr": "201700174", "gross_sale_price": 228000.0, "document_date": 1483430400000, "GlobalID": "{0BCFEDA1-0055-48A4-96CE-BEB845D63CC3}", "prop_use_code": "12", "SHAPE": null, "SHAPE.STArea()": 13313.143212205456, "SHAPE.STLength()": 470.276982154739}
+
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/12
+ name: Site Address Points | max rows per page: 2000
+  fields: OBJECTID | ADDRNUM | ADDRNUMSUF | UNITTYPE | UNITID | FULLNAME | PrefixDirection | PrefixType | StreetName | StreetType | FULLADDR | CITY | STATE | SHAPE
+ rows: 236973
+  columns: OBJECTID | ADDRNUM | ADDRNUMSUF | UNITTYPE | UNITID | FULLNAME | PrefixDirection | PrefixType | StreetName | StreetType | FULLADDR | CITY | STATE | SHAPE
+  row: {"OBJECTID": 1, "ADDRNUM": "3923", "ADDRNUMSUF": null, "UNITTYPE": null, "UNITID": null, "FULLNAME": "(hidden)", "PrefixDirection": "S", "PrefixType": null, "StreetName": "(hidden)", "StreetType": "Rd", "FULLADDR": "3923 S Woodruff Rd", "CITY": "Spokane Valley", "STATE": "WA", "SHAPE": null}
+  row: {"OBJECTID": 2, "ADDRNUM": "18407", "ADDRNUMSUF": null, "UNITTYPE": null, "UNITID": null, "FULLNAME": "(hidden)", "PrefixDirection": "E", "PrefixType": null, "StreetName": "(hidden)", "StreetType": "Ave", "FULLADDR": "18407 E 9th Ave", "CITY": "Spokane Valley", "STATE": "WA", "SHAPE": null}
+
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/13
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/14
+ name: 2019 | max rows per page: 2000
+  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | GlobalID | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
+ rows: 14702
+  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | GlobalID | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
+  row: {"OBJECTID": 28676, "Parcel": "45364.9095", "vacant_land_flag": "N", "excise_nbr": "201900144", "gross_sale_price": 565000.0, "document_date": 1546416000000, "GlobalID": "{20B283AF-1BAF-4212-9928-84C521597FC3}", "prop_use_code": "11", "Shape": null, "Shape.STArea()": 213324.7869341769, "Shape.STLength()": 2139.9988531772824}
+  row: {"OBJECTID": 28823, "Parcel": "56311.0210", "vacant_land_flag": "N", "excise_nbr": "201900138", "gross_sale_price": 419700.0, "document_date": 1546416000000, "GlobalID": "{A3CF3EC9-8DC9-413D-B108-E68F0A94E7C3}", "prop_use_code": "11", "Shape": null, "Shape.STArea()": 11920.877613462708, "Shape.STLength()": 444.6349780626082}
+
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData?f=json
+ status 200 application/json;charset=UTF-8 None
+  first bytes: b'{"currentVersion":10.91,"folders":[],"services":[{"name":"OpenData/Boundary","type":"MapServer"},{"name":"OpenData/Environment","type":"MapServer"},{"name":"OpenData/Planning","type":"MapServer"},{"name":"OpenData/Property","type":"MapServer"},{"name":"OpenData/Transportation","type":"MapServer"}]}'
+  parcel-like services: ['OpenData/Boundary/MapServer', 'OpenData/Environment/MapServer', 'OpenData/Planning/MapServer', 'OpenData/Property/MapServer', 'OpenData/Transportation/MapServer']
+  layers: []
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=50&q=owner:GISspokane
+  Open Data Site | Hub Site Application | https://gisdatacatalog-SpokaneCounty.opendata.arcgis.com | GISspokane | dbb036d8bfdd424eb49b81264e565123
+  Mobile Home Parcels | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/0 | GISspokane | f3c10efed2a54b4fa0d34f2fd0e5b824
+  Property Sales 2020 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/15 | GISspokane | eeea26f12ed1411da40158248ce69091
+  Property Sales 2025 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/19 | GISspokane | aa939954d7ab492a84b6a91b87b65db7
+  Property Sales 2024 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/18 | GISspokane | 6b389878478242a19b4f9da064eab719
+  Parcel Data Files | Hub Page |  | GISspokane | af9429c2afdd46729872ce1a439ade12
+  Property Sales 2019 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/14 | GISspokane | 690e116ed3e14919a66dd185c8b33cec
+  Vertical Unit Parcels | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/1 | GISspokane | 1163095f196e476d94c23cfa2c328bb4
+  BuildingAndPlanningPermits | Microsoft Excel | None | GISspokane | 3fcb39ac614d41af9fd22b87af8ff245
+  Property Sales 2017 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/11 | GISspokane | ffe10a176b16413b8c4b7de7b7017468
+  Property Sales 2018 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/10 | GISspokane | b3dad257f7d249e08a6d078d4bf34c9c
+  Property Sales 2015 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/7 | GISspokane | ac6dc60de5e247ba8caceccbb23a5d21
+  WA State Imagery (Current) | WMS | https://services.hxgncontent.com/streaming/wms | GISspokane | 2775a3334d124d08a476afb7da029824
+  Parcels | Feature Service | https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/Parcels/FeatureServer | GISspokane | 228db1be1d6940a3b5e3f2104e470134
+  Plats | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/3 | GISspokane | e6bbf00f37ec448c81500fc5b4b5fda1
+  Lots | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/2 | GISspokane | 85a80bf0dec44f84b14a59abff5bed42
+  Property Sales 2026 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/20 | GISspokane | 61267e473841408183b67e12ff784017
+  Quarter Sections | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/18 | GISspokane | d461a132f1424b23b00ecce03ecbb15c
+  Current Imagery | Web Map | None | GISspokane | 9518e65017b6483b9519a28b45cc7c13
+  Property Viewer | Web Map |  | GISspokane | f7c4a143388645fabf5c73be95033971
+  Sections | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/17 | GISspokane | ce1ea4bba8a148a9abb46a606dedd872
+  Sales | Map Service | https://gisappserv.spokanecounty.org/arcgis/rest/services/Assessor/Sales_VacancyStatus/MapServer | GISspokane | 27d2288562d7478bbdb7c2af4b5f1475
+  ParcelHistory-Complete | Web Map | None | GISspokane | cd4b369d1e4c402c8a10e26849693697
+  Townships | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/16 | GISspokane | 9f823518c17449e9b639ab4f002cf7d7
+  Signals | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Transportation/MapServer/3 | GISspokane | 07e825aae12d4bdfa12a35235b677300
+  Property Sales 2016 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/6 | GISspokane | 670b61a23f7c4f03a180cc424d266a9f
+  2026 Spokane County  Imagery | Web Map |  | GISspokane | b8343bfbbec64950982aa8e1df7ae229
+  Addresses | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/12 | GISspokane | 7647df97a93745bb82a966269290c6b5
+  Data Categories | Hub Page |  | GISspokane | 9b564695c65c48ae8db137acf60c2711
+  All | CSV Collection | None | GISspokane | daae3a5c7d31471184f4013015b90c14
+  Flood Hazard Areas | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/14 | GISspokane | 764d5aac27ab48e489cb366a8d90bd2d
+  Public Safety Streets | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Transportation/MapServer/1 | GISspokane | 09f8298a3c5841e0b2e3733430ee2835
+  Engineering Roads | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Transportation/MapServer/0 | GISspokane | be28331d99c146bfb568833480d3b9c3
+  Mobile Home Point Editing | Web Map | None | GISspokane | 87b4870a6d954e5aa6999c555d630e20
+  2026 Spokane County Imagery w/Labels | Web Map |  | GISspokane | fd7722700be04d1585956e5e7249e89d
+  Parcel Data File Download Disclaimer | Hub Page |  | GISspokane | 0fe87bc6c62f4eddbc02661becd4d564
+  Voting Precincts | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/9 | GISspokane | c5beb68a353f45f58103b48e2a076b34
+  Signs | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Transportation/MapServer/5 | GISspokane | eeec2b46572244fe81120a9ff52def70
+  Appraisal Neighborhood Routing | Web Map | None | GISspokane | 5c1353840d2f4d76abb1cfed754af493
+  City Boundaries | Feature Service | https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/City_Boundaries/FeatureServer | GISspokane | 369abf88beec4c2da457c04e3e4f8849
+  BuildingFootprints | Map Service | https://GISMO.spokanecounty.org/arcgis/rest/services/ThirdPartySDE/BuildingFootprints/MapServer | GISspokane | b923e6c719954c70bb27a1ce1ad48fae
+  sale_info | CSV Collection | None | GISspokane | ace97f2396ac4688abaedea212e73361
+  Urban Growth Areas | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Planning/MapServer/1 | GISspokane | 5ab64b4ac9464be59774d1c1f05929dd
+  Fire Districts | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/1 | GISspokane | dc47a0f4b5234ff0912d1e12477d60c4
+  All | CSV Collection | None | GISspokane | 51c60d57e44949eca1a8e12a4ca29bbf
+  Municipal Boundaries | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/3 | GISspokane | cd1b0240640d4cb4bd7d624d4b3b917a
+  Zoning District | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Planning/MapServer/0 | GISspokane | 21b64896929846099d0df5eb224ee09e
+  Water Lines | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Environment/MapServer/1 | GISspokane | eca84abcc445421bae673b7cd7bc0535
+  ParcelHistory-Complete | Web Mapping Application | https://spokanecounty.maps.arcgis.com/apps/webappviewer/index.html?id=837689c30726474f8f1b6be7fa570d37 | GISspokane | 837689c30726474f8f1b6be7fa570d37
+  Tax Statements | CSV Collection | None | GISspokane | bd239ac5aa934a6fb491caec66d6a489
