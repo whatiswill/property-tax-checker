@@ -5137,6 +5137,49 @@ def fetch_whatcom_wa(out: Path) -> int:
 STANDALONE["Whatcom WA"] = fetch_whatcom_wa
 
 
+# ---- Skagit County WA (Mount Vernon, Anacortes, Burlington): the county's public tax parcel layer (geo.skagitcountywa.gov
+# PortalServiceLayers/Tax_Parcels MapServer/0): total market value with land, living area, year built, land use, site
+# address with city and ZIP, last sale with deed type, appraisal year. Owner columns are in the layer and never requested.
+SKAGIT_WA = "https://geo.skagitcountywa.gov/server/rest/services/PortalServiceLayers/Tax_Parcels/MapServer/0"
+
+
+def fetch_skagit_wa(out: Path) -> int:
+    from collections import Counter
+    fields = ["PARCELID", "SitusStNo", "SitusStName", "SitusCSZ", "Unit", "LandUse", "TotalMktValue", "ImprLandValue",
+              "Acres", "SaleDate", "SalePrice", "SaleDeedType", "YearBuilt", "EffYearBuilt", "LivingArea", "AppraisalYear"]
+    uses, deeds, years, rows, seen = Counter(), Counter(), Counter(), [], set()
+    for r in table_rows(SKAGIT_WA, fields, geom=True):
+        use = str(r.get("LandUse") or "").strip()
+        uses[use[:40]] += 1
+        code = (re.match(r"\d+", use) or [""])[0]
+        kind = "single family" if code.startswith("11") else "condo" if code.startswith("14") else None
+        pid = str(r.get("PARCELID") or "").strip()
+        num, value, size = str(r.get("SitusStNo") or "").strip(), dollars(r.get("TotalMktValue")), dollars(r.get("LivingArea"))
+        street = " ".join(str(r.get("SitusStName") or "").upper().split())
+        if not kind or not r["_pt"] or not num.isdigit() or not street or value <= 0 or size < 300 or pid in seen:
+            continue
+        seen.add(pid)
+        years[str(r.get("AppraisalYear") or "")] += 1
+        m = re.match(r"\s*(.*?),?\s+WA\s+(\d{5})", str(r.get("SitusCSZ") or "").upper())
+        deed = str(r.get("SaleDeedType") or "").strip().upper()
+        deeds[deed] += 1
+        d, price = any_date(r.get("SaleDate")), dollars(r.get("SalePrice"))
+        sale = (d, price) if d and price > 1000 and ("W" in deed or deed in ("", "DEED")) else None
+        row = co_row("Skagit", pid, num, street, str(r.get("Unit") or "").strip(), (m.group(1).title() if m else ""),
+                     (m.group(2) if m else ""), kind, value, size, dollars(r.get("YearBuilt")), sale, r["_pt"], 2026,
+                     dollars(r.get("ImprLandValue")), float(r.get("Acres") or 0) if kind == "single family" else 0)
+        row["EFF_YEAR"] = eff_year(r.get("YearBuilt"), r.get("EffYearBuilt"))
+        rows.append(row)
+    for r, z in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
+        r["ZIP"] = r["ZIP"] or z
+    print(f"  Skagit uses {uses.most_common(15)}; deeds {deeds.most_common(8)}; appraisal years {years.most_common(3)}")
+    print(f"  Skagit WA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Skagit")))
+
+
+STANDALONE["Skagit WA"] = fetch_skagit_wa
+
+
 # ---- Colorado. Counties reappraise every odd year (values as of June 30 of the even year before); the value on a
 # 2026 tax bill is the 2025 reappraisal. Next notices: May 1, 2027.
 def url_csv(url: str, want: list[str]):
