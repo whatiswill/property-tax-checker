@@ -1,174 +1,55 @@
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20AZ%22%20owner%3AGDITAdmin
-  Parcels - AZ - Statewide | Feature Service | https://azgeo.az.gov/arcgis/rest/services/TerraSystems/AZParcel_Cache/FeatureServer/0 | GDITAdmin | fdfab492f11d46d4ae7bd07953422421
+===== https://gis.co.lancaster.pa.us/arcgis/rest/services/ParcelsMOX/MapServer/5
+ FAILED URLError(gaierror(-2, 'Name or service not known'))
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20WA%22%20owner%3AGDITAdmin
-  Parcels - WA - Statewide | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0 | GDITAdmin | e78de45712dd4732b3b2e8ef95657462
+===== https://dcgis.co.delaware.pa.us/arcgis/rest/services/AssessmentViewer_Parcels/MapServer/0
+ FAILED URLError(TimeoutError('timed out'))
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20OR%22%20owner%3AGDITAdmin
-  Parcels - OR - Deschutes County | Feature Service | https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/Taxlots/FeatureServer/0 | GDITAdmin | 29ea4a7a048d449b92f3dc744f446672
-  Parcels - OR - Marion County | Feature Service | https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | d73d912937dd4e1fa0a87e07db2e1ca3
-  Parcels - OR - Lane County | Feature Service | https://lcmaps.lanecounty.org/arcgis/rest/services/LaneCountyMaps/AddressParcel/MapServer/2 | GDITAdmin | 1bbb0e011cb440d2ae0cc221f23d700f
-  Parcels - OR - Crook County | Feature Service | https://geo.co.crook.or.us/server/rest/services/publicApp/landGroup/MapServer/1 | GDITAdmin | d5ea9f0ad8604f11a8fac2bccd7e7705
-  Parcels - OR - Jackson County | Feature Service | https://spatial.jacksoncounty.org/arcgis/rest/services/OpenData/ReferenceData/MapServer/3 | GDITAdmin | bf42deac6f26443a9a756483375da1b1
-  Parcels - OR - Wasco County | Feature Service | https://public.co.wasco.or.us/gisserver/rest/services/Taxlots/MapServer/0 | GDITAdmin | 13bff6a1bdea4a7d8affb8d4c2116b72
-  Parcels - OR - Clatsop County | Feature Service | https://delta.co.clatsop.or.us/server/rest/services/Taxlots/FeatureServer/1 | GDITAdmin | 3a3f1f256b1f4ac79c71098c0e8be547
-  Parcels - OR - Harney County | Feature Service | https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/02_arcgis_online_Address_and_Tax_Lots_1/FeatureServer/1 | GDITAdmin | 5dc252f593414d12943ef411560d98cc
-  Parcels - OR - Malheur County | Feature Service | https://services.arcgis.com/uUvqNMGPm7axC2dD/ArcGIS/rest/services/June2022/FeatureServer/0 | GDITAdmin | 51cd59503da4403fb00a181344c4c60b
-  Parcels - OR - Yamhill County | Feature Service | https://services3.arcgis.com/bmrnS1GnJG9pdwm3/arcgis/rest/services/AGO_Public_gdb/FeatureServer/7 | GDITAdmin | 0537096ab3494e7cb9a02b4d25c4a460
-  Parcels - OR - Curry County | Feature Service | https://gateway.maps.rlid.org/maps1/rest/services/Curry/GeneralMap/MapServer/20 | GDITAdmin | fcebaabae5e84338bba292d39faa5f4f
-  Parcels - OR - Umatilla County | Feature Service | https://services3.arcgis.com/tNPgIZWOB0Efvm0g/ArcGIS/rest/services/Tax_Lots/FeatureServer/0 | GDITAdmin | a4871e4790cf4e4faa5ad3f3036b927d
-  Parcels - OR - Clackamas County | Feature Service | https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Taxlots_Basic/FeatureServer/0 | GDITAdmin | b8501a1a8fe343b58cb097c9bb24a1a5
-  Parcels - OR - Klamath County | Feature Service | https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Taxlots/FeatureServer/0 | GDITAdmin | f981a66daa0642f5bf4413c332c225e7
-  Parcels - OR - Multnomah County | Feature Service | https://www3.multco.us/arcgispublic/rest/services/DART/Taxlots_Orion_Public/MapServer/0 | GDITAdmin | 59a89c9f8d58428f81243fa986a4f9a7
-  Parcels - OR - Polk County | Feature Service | https://geoweb.cityofsalem.net/salemgis/rest/services/Basemaps/Basemap_MarionPolk_Local/MapServer/10 | GDITAdmin | 2bfd3cdb0f9b4cb0a78d58dc662ae9f8
-  Parcels - OR - Coos County | Feature Service | https://services.arcgis.com/or6I5QjRIBzpPc8G/arcgis/rest/services/GIS_Online_May_2022/FeatureServer/4 | GDITAdmin | e7f1a5c531e44658844ea0bc228279d8
-  Parcels - OR - Josephine County | Feature Service | https://gis.co.josephine.or.us/arcgis/rest/services/Planning/JOCO_PLN_TAXLOTS/MapServer/1 | GDITAdmin | 210eb455791c4bceafb00698784b0871
-  Parcels - OR - Hood River County | Feature Service | https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | 9ce22e890df24c9ba64a51710f084d26
-  Parcels - OR - Douglas County | Feature Service | https://services6.arcgis.com/nxEeSkbuddqUS9zv/arcgis/rest/services/Douglas_County_Oregon_Base_Map/FeatureServer/7 | GDITAdmin | 4809e56e57984e958add58254b1e4de8
-  Parcels - OR - Gilliam County | Feature Service | https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Gilliam01_TL/FeatureServer/6 | GDITAdmin | 361a2233fdbb44869f6c31b9a0992182
-  Parcels - OR - Benton County | Feature Service | https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/MapServer/0 | GDITAdmin | 94d823e8c8824a9bb9d22fceddc64da0
-  Parcels - OR - Lincoln County | Feature Service | https://services5.arcgis.com/W1uyphp8h2tna3qJ/arcgis/rest/services/Lincoln_County_Tax_Lots/FeatureServer/1 | GDITAdmin | 9dbd2a97e6dd406e990edf6c1c42b266
-  Parcels - OR - Columbia County | Feature Service | https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0 | GDITAdmin | 0501608b49404adb853beea6e05386e0
-  Parcels - OR - Wheeler County | Feature Service | https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Wheeler01_TL/FeatureServer/0 | GDITAdmin | 39373ce3d39e46098693292c5acfcbf0
-  Parcels - MT - Statewide | Feature Service | https://gisservicemt.gov/arcgis/rest/services/MSDI_Framework/Parcels/MapServer/0 | GDITAdmin | e629413924c6452091aa746540256c8b
-  Parcels - MN - Hennepin County | Feature Service | https://gis.hennepin.us/arcgis/rest/services/HennepinData/LAND_PROPERTY/MapServer/1 | GDITAdmin | 213989fa0ada4b42b91967930f220b97
-  Parcels - CA - Shasta County | Feature Service | https://services2.arcgis.com/22p1CUjMjjRWlw6O/ArcGIS/rest/services/ParcelSitusAddress/FeatureServer/0 | GDITAdmin | 864122ca7b0149eeb069915d54e7749f
+===== https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA/MapServer/1
+ FAILED URLError(TimeoutError('timed out'))
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20CO%22%20owner%3AGDITAdmin
-  Parcels - CO - Gunnison County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/14 | GDITAdmin | d46b7ad6874a453e9fc62c37ea0c9b93
-  Parcels - CO - Adams County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/All_Public_Parcel_Map_Service/MapServer/0 | GDITAdmin | d8878ecb4ae1453c94d70a1b463c0ef7
-  Parcels - CO - Summit County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/30 | GDITAdmin | 4b7b40bdb67d4fe3abc49c0e98960db5
-  Parcels - CO - Alamosa County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/1 | GDITAdmin | ae87e4ec02254f7eb6ce7085671cfea2
-  Parcels - CO - Pueblo County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/25 | GDITAdmin | 4eb10a30ac72447bbcaf8420e3ade886
-  Parcels - CO - Larimer County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/18 | GDITAdmin | 996c3645b5e949ed829e0cab1bd32635
-  Parcels - CO - ElPaso County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/10 | GDITAdmin | ba133687ffb54aa7b8da45fef9a4d4a9
-  Parcels - CO - Ouray County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/23 | GDITAdmin | e6c1636652d84ad18c54e2cfd4798448
-  Parcels - CO - Clear Creek County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/6 | GDITAdmin | e06d9f4b3d884b6fa78c4d6c88546465
-  Parcels - CO - Gilpin County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/12 | GDITAdmin | 923e46427c4d48678106535e1576585e
-  Parcels - CO - Weld County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/31 | GDITAdmin | 5fe29efe308b41ac89eceb2ff1aafa91
-  Parcels - CO - Mesa County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/20 | GDITAdmin | 0c4aec31caac4b4d8f7dcc30538415fd
-  Parcels - CO - Douglas County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/8 | GDITAdmin | 54ff42087cba49d4bcd47126961a2b79
-  Parcels - CO - Rio Blanco County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/26 | GDITAdmin | b0b2880365244df08df43942bfbfc864
-  Parcels - CO - Garfield County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/11 | GDITAdmin | 0b4bb3a18c5a437c8bac7724758d6af3
-  Parcels - CO - Archuleta County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/3 | GDITAdmin | f43cb9762db34468b81d3e2140c375c2
-  Parcels - CO - Jefferson County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/15 | GDITAdmin | 46fc1cdda048466eac111f95f56aa6c2
-  Parcels - CO - Pitkin County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/24 | GDITAdmin | 2db5056765ca446584352163b9b7f17b
-  Parcels - CO - Boulder County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/4 | GDITAdmin | 47875d2c58844901ac2e43f96c432c4e
-  Parcels - CO - Grand County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/13 | GDITAdmin | 8f991ab31b2443d6a8106e6a9b91f516
-  Parcels - CO - Sedgwick County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/29 | GDITAdmin | 4200f62ae85e429bb8f7abe086554bcd
-  Parcels - CO - Denver County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/7 | GDITAdmin | 9215198066d4491995a86b8b9696bcb9
-  Parcels - CO - La Plata County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/17 | GDITAdmin | 2c31b4c70f9c4605a8840bf364774d13
-  Parcels - CO - Arapahoe | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/2 | GDITAdmin | 86b2c1214eb3438199f61ca873e521f1
-  Parcels - CO - Routt County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/27 | GDITAdmin | 90e34f867dca4e1b93fbb96947a83330
-  Parcels - CO - San Miguel County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/28 | GDITAdmin | 2c281654615645b1ad710b2ce84c5332
-  Parcels - CO - Montezuma County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/21 | GDITAdmin | 0cdee19d568144129c97f8f281315676
-  Parcels - CO - Lake County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/16 | GDITAdmin | e7d64e0c4bba4f5e95e870f343cd3e1c
-  Parcels - CO - Eagle County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/9 | GDITAdmin | de2b14fd2d0444cea101046fe0bf9167
-  Parcels - CO - Morgan County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/22 | GDITAdmin | 9103e78b219a4864a8d7b202294d0ecd
-  Parcels - CO - Broomfield County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/5 | GDITAdmin | 1093f38400124d1ebe5d9480a474740f
-  Parcels - CO - Logan County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/19 | GDITAdmin | e65093ce0f634f9db3948854ff34186b
+===== https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0
+ name: Tax Parcel Tax Estimates | max rows per page: 2000
+  fields: OBJECTID | created_date | last_edited_date | DATASCOUT_LINK | PID | Fcode | PIN | Suffix | Notes | Link | CalcAcre | OWNER | SITUS | SITUS2 | SITUS_ZIP | P_TYPE | LUC | SUBDIVISIO | NBHD_ID | LAND_DESC | DB_PG | DEEDED_AC | SQFT | TAX_STAT | C_G_FLAG | HOMESTEAD | FARMSTEAD | LAND_VAL | BLDG_VAL | TOTAL_VAL | SALEPRICE | SALEDATE | YEAR_BLT | MUNI_CODE | MUNI_NAME | SCHOOL_DIST | CTRL_NO | STORY_HEIG | DWELLING_T | FINISHED_B | BASEMENT_G | FULL_BATH_ | HALF_BATH_ | TOTAL_ROOM | BEDROOM_CO | PRIMARY_EX | AIR_CONDIT | BASEMENT_P | COUNTYMILL | COUNTYTAX | MUNICIPALTAX | MUNIMILL | SCHOOLMILL | SCHOOLTAX | TOTALTAX | Landex_Link | SALEPRICE_FORMATTED | Shape__Area | Shape__Length
+ rows: 104614
+  columns: OBJECTID | created_date | last_edited_date | DATASCOUT_LINK | PID | Fcode | PIN | Suffix | Notes | Link | CalcAcre | OWNER | SITUS | SITUS2 | SITUS_ZIP | P_TYPE | LUC | SUBDIVISIO | NBHD_ID | LAND_DESC | DB_PG | DEEDED_AC | SQFT | TAX_STAT | C_G_FLAG | HOMESTEAD | FARMSTEAD | LAND_VAL | BLDG_VAL | TOTAL_VAL | SALEPRICE | SALEDATE | YEAR_BLT | MUNI_CODE | MUNI_NAME | SCHOOL_DIST | CTRL_NO | STORY_HEIG | DWELLING_T | FINISHED_B | BASEMENT_G | FULL_BATH_ | HALF_BATH_ | TOTAL_ROOM | BEDROOM_CO | PRIMARY_EX | AIR_CONDIT | BASEMENT_P | COUNTYMILL | COUNTYTAX | MUNICIPALTAX | MUNIMILL | SCHOOLMILL | SCHOOLTAX | TOTALTAX | Landex_Link | SALEPRICE_FORMATTED | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "created_date": null, "last_edited_date": 1709041837000, "DATASCOUT_LINK": "https://www.actdatascout.com/RealProperty/ParcelViewAccess?countyId=42041&pid=516660&apiKey=35296690-0600-4DA5-9096-1DAC5705F6C2", "PID": "516660", "Fcode": 10, "PIN": "09-13-1002-412", "Suffix": " ", "Notes": " ", "Link": "09-13-1002-412", "CalcAcre": 0.14, "OWNER": "(hidden)", "SITUS": "115 BUNGALOW ROAD", "SITUS2": null, "SITUS_ZIP": "17025", "P_TYPE": "R", "LUC": "Residential 1 Family (101)", "SUBDIVISIO": "(hidden)", "NBHD_ID": 975, "LAND_DESC": "LOT 6 PB 92 PG 64", "DB_PG": "202033757", "DEEDED_AC": "(hidden)", "SQFT": 1720, "TAX_STAT": "TAXABLE", "C_G_FLAG": "No", "HOMESTEAD": "No", "FARMSTEAD": "No", "LAND_VAL": 46300, "BLDG_VAL": 135200, "TOTAL_VAL": 181500, "SALEPRICE": 221000, "SALEDATE": 1605571200000, "YEAR_BLT": "2007", "MUNI_CODE": 9, "MUNI_NAME": "(hidden)", "SCHOOL_DIST": "(words)", "CTRL_NO": "516660", "STORY_HEIG": "2 Stories", "DWELLING_T": "(words)", "FINISHED_B": null, "BASEMENT_G": 0, "FULL_BATH_": 2, "HALF_BATH_": 1, "TOTAL_ROOM": 6, "BEDROOM_CO": 3, "PRIMARY_EX": "Vinyl", "AIR_CONDIT": "Central", "BASEMENT_P": "100", "COUNTYMILL": "0.002875", "COUNTYTAX": 521, "MUNICIPALTAX": 537, "MUNIMILL": 0.00296, "SCHOOLMILL": 0.0158597, "SCHOOLTAX": 2878, "TOTALTAX": 3936, "Landex_Link": "https://www.landex.com/webstore/jsp/cart/DocumentSearchResults.jsp?InstrumentNumberState=PA&CountyCriteria=14&InstrumentNumberCriteria=202033757&DisplayItemsPerPage=50", "SALEPRICE_FORMATTED": "$221,000", "Shape__Area": 6201.518737792969, "Shape__Length": 550.3884351434596}
+  row: {"OBJECTID": 2, "created_date": null, "last_edited_date": 1709041837000, "DATASCOUT_LINK": "https://www.actdatascout.com/RealProperty/ParcelViewAccess?countyId=42041&pid=9000930&apiKey=35296690-0600-4DA5-9096-1DAC5705F6C2", "PID": "9000930", "Fcode": 10, "PIN": "09-12-2994-003", "Suffix": " ", "Notes": " ", "Link": "09-12-2994-003", "CalcAcre": 0.85, "OWNER": "(hidden)", "SITUS": "551 VALLEY ROAD", "SITUS2": null, "SITUS_ZIP": null, "P_TYPE": "R", "LUC": "Residential 1 Family (101)", "SUBDIVISIO": "(hidden)", "NBHD_ID": 900, "LAND_DESC": "LAND APPROX 1 ACRE", "DB_PG": "00256-00430", "DEEDED_AC": "(hidden)", "SQFT": 1129, "TAX_STAT": "TAXABLE", "C_G_FLAG": "No", "HOMESTEAD": "No", "FARMSTEAD": "No", "LAND_VAL": 54000, "BLDG_VAL": 94500, "TOTAL_VAL": 148500, "SALEPRICE": 88000, "SALEDATE": 1047513600000, "YEAR_BLT": "1946", "MUNI_CODE": 9, "MUNI_NAME": "(hidden)", "SCHOOL_DIST": "(words)", "CTRL_NO": "9000930", "STORY_HEIG": "1.5 Stories (Ul 67% Of Lla)", "DWELLING_T": "(words)", "FINISHED_B": null, "BASEMENT_G": 0, "FULL_BATH_": 1, "HALF_BATH_": 0, "TOTAL_ROOM": 5, "BEDROOM_CO": 2, "PRIMARY_EX": "Brick", "AIR_CONDIT": "None", "BASEMENT_P": "100", "COUNTYMILL": "0.002875", "COUNTYTAX": 426, "MUNICIPALTAX": 439, "MUNIMILL": 0.00296, "SCHOOLMILL": 0.0158597, "SCHOOLTAX": 2355, "TOTALTAX": 3220, "Landex_Link": "https://www.landex.com/webstore/jsp/cart/DocumentSearchResults.jsp?BookNumberCriteria=256&BookAndPageNumberState=PA&CountyCriteria=14&PageNumberCriteria=430&DisplayItemsPerPage=50", "SALEPRICE_FORMATTED": "$88,000", "Shape__Area": 36984.072265625, "Shape__Length": 795.524380174453}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20OK%22%20owner%3AGDITAdmin
-  Parcels - OK - Statewide | WMS | https://okmaps.org/geoserver/wms | GDITAdmin | 752b5ccfac1947b4a939a964804f62c1
+===== https://gis.dauphincounty.org/arcgis/rest/services/Parcels/MapServer/1
+ name: Parcels | max rows per page: 1000
+  fields: OBJECTID | Shape | PID | MUNICIPALITY | Shape_Length | Shape_Area | property_id | land | building | house_number | prefix_directional | street_name | street_suffix | acres | WEBLINK
+ rows: 117828
+  columns: OBJECTID | Shape | PID | MUNICIPALITY | Shape_Length | Shape_Area | property_id | land | building | house_number | prefix_directional | street_name | street_suffix | acres | WEBLINK
+  row: {"OBJECTID": 1, "Shape": null, "PID": "25-024-129", "MUNICIPALITY": "EAST HANOVER", "Shape_Length": 837.40199802378, "Shape_Area": 35569.51529107452, "property_id": "25-024-129", "land": 118000, "building": 323300, "house_number": "670", "prefix_directional": "E", "street_name": "(hidden)", "street_suffix": "RD", "acres": 5.04, "WEBLINK": "https://dauphinpa.devnetwedge.com/parcel/view/250241290000000"}
+  row: {"OBJECTID": 2, "Shape": null, "PID": "32-010-019", "MUNICIPALITY": "JACKSON", "Shape_Length": 1220.1914911809422, "Shape_Area": 85870.45686536389, "property_id": "32-010-019", "land": 41300, "building": 52300, "house_number": "381", "prefix_directional": "", "street_name": "(hidden)", "street_suffix": "RD", "acres": 12.97, "WEBLINK": "https://dauphinpa.devnetwedge.com/parcel/view/320100190000000"}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20IA%22%20owner%3AGDITAdmin
-  Parcels - IA - Statewide | Feature Service | https://eoc.iowa.gov/arcgis/rest/services/Public/parcels_da/MapServer/0 | GDITAdmin | 2322eea5df774ab7a968788fdc80452e
+===== https://www.wcgis.us/arcgis/rest/services/Upgrade/Parcels_AS400_VIEW_Upgrade/MapServer/2
+ FAILED <HTTPError 526: '<none>'>
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20WI%22%20owner%3AGDITAdmin
-  Parcels - WI - Statewide | Feature Service | https://mapservices.legis.wisconsin.gov/arcgis/rest/services/WLIP/Parcels/MapServer/0 | GDITAdmin | 232bb16dd8fe4176b98c02c5c0f2448c
+===== https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer/1
+ name: Parcel Lines | max rows per page: 1000
+  fields: OBJECTID | Shape | BEARING | DISTANCE | RADIUS | ARC_LENGTH | CENTRAL_ANGLE | LINE_TYPE | SYSTEM_START | SYSTEM_END | LEGAL_START | LEGAL_END | CREATED_BY | EDITED_BY | EDITED_DATE | Shape.STLength()
+ rows: 410506
+  columns: OBJECTID | Shape | BEARING | DISTANCE | RADIUS | ARC_LENGTH | CENTRAL_ANGLE | LINE_TYPE | SYSTEM_START | SYSTEM_END | LEGAL_START | LEGAL_END | CREATED_BY | EDITED_BY | EDITED_DATE | Shape.STLength()
+  row: {"OBJECTID": 1, "Shape": null, "BEARING": null, "DISTANCE": null, "RADIUS": null, "ARC_LENGTH": null, "CENTRAL_ANGLE": null, "LINE_TYPE": 7, "SYSTEM_START": null, "SYSTEM_END": null, "LEGAL_START": "(hidden)", "LEGAL_END": "(hidden)", "CREATED_BY": null, "EDITED_BY": "KWEHR", "EDITED_DATE": 1796739994000, "Shape.STLength()": 254.81384583479667}
+  row: {"OBJECTID": 2, "Shape": null, "BEARING": null, "DISTANCE": null, "RADIUS": null, "ARC_LENGTH": null, "CENTRAL_ANGLE": null, "LINE_TYPE": 7, "SYSTEM_START": null, "SYSTEM_END": null, "LEGAL_START": "(hidden)", "LEGAL_END": "(hidden)", "CREATED_BY": null, "EDITED_BY": "KWEHR", "EDITED_DATE": 1796739994000, "Shape.STLength()": 61.04710406252864}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20MI%22%20owner%3AGDITAdmin
-  Parcels - MI - Emmett County | Feature Service | https://gis.emmetcounty.org/arcgis/rest/services/ParcelOverlay/MapServer/4 | GDITAdmin | 6d43d53ed7ea4d93aabdfd63bc158905
-  Parcels - MI - Ottawa County | Feature Service | https://utility.arcgis.com/usrsvcs/servers/a9e69a4d7dbf486dbd5e667dcbeca5a2/rest/services/Geocortex/ParcelLabels/MapServer/1 | GDITAdmin | 02b71e3c63994ac6b16dfd3bc5e52235
-  Parcels - MI - City of Ann Arbor | Feature Service | https://a2maps.a2gov.org/a2arcgis/rest/services/AVLDynamic/MapServer/3 | GDITAdmin | 022b7bb3c41842898d3ef1c35e1b6ddb
-  Parcels - MI - Allegan County | Feature Service | https://services7.arcgis.com/abcn8A25PPQFVHHF/arcgis/rest/services/Parcels/FeatureServer/4 | GDITAdmin | 435e74fb26ec46e1a07a68dca3bb182f
-  Parcels - MI - Newaygo County | Feature Service | https://arcgisweb.countyofnewaygo.com/hosting/rest/services/WebMaps/PublicCountyViewerV2/MapServer/2 | GDITAdmin | b9fb3bbec1ad41839aee790bb90f4824
-  Parcels - MI - Jackson County | Feature Service | https://gis.mijackson.org/countygis/rest/services/ParcelViewer/Parcels/FeatureServer/0 | GDITAdmin | 86792285ee6d4910b90e7403e8801b5f
-  Parcels - MI - Kent County | Feature Service | https://gis.kentcountymi.gov/agisprod/rest/services/ParcelsWithCondos/FeatureServer/0 | GDITAdmin | 060ab9e9756d44f49a09d51362a19bb4
-  Parcels - MI - Sanilac County | Feature Service | https://services.arcgis.com/mq0BGE5kHpm8mHFz/arcgis/rest/services/Sanilac_Parcels/FeatureServer/17 | GDITAdmin | 0c344cfccb5f41d28639645fc3848826
-  Parcels - MI - Wayne County | Feature Service | https://services1.arcgis.com/b6rkZNtCd6Mx2gvB/ArcGIS/rest/services/Wayne_County_Parcel_Shape_File/FeatureServer/0 | GDITAdmin | 9f68a701ac2b47478612317b3d4e9b08
-  Parcels - MI - Macomb County | Feature Service | https://gis.macombgov.org/arcgis1/rest/services/FLEX2/Parcel_Layers/MapServer/4 | GDITAdmin | c318b91766cb40f98e7b5dc96f7a3fc9
-  Parcels - MI - Oakland County | Feature Service | https://gisservices.oakgov.com/arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1 | GDITAdmin | 5b96e950740a4008a8f32eb5dcd09588
-  Parcels - MI - Ingham County | Feature Service | https://services3.arcgis.com/ySzhFSJfYeginRjx/arcgis/rest/services/Ingham_County_2022_Parcels_view/FeatureServer/0 | GDITAdmin | 4f595c47b34245c69dd315533c519f7f
-  Parcels - MI - Grand Traverse County | Feature Service | https://gis.grandtraverse.org/arcgis/rest/services/Public_Services/Tax_Parcel_Public/MapServer/0 | GDITAdmin | 6eb11f8048744f569d2283f93336ec0f
-  Parcels - MI - Hillsdale County | Feature Service | https://services.arcgis.com/OeX2IGuO6RXdWbJX/arcgis/rest/services/Hillsdale_Parcels_Select_And_Query_Layer2/FeatureServer/0 | GDITAdmin | 65520780bbac4bbabaa478bd20f9da2b
-  Parcels - MI - Eaton County | Feature Service | https://services2.arcgis.com/c9l1e4fKpsCnqD7H/arcgis/rest/services/Parcels_AGO/FeatureServer/0 | GDITAdmin | 91ef26e70d3f48a29a439db5c3138d7c
-  Parcels - MI - Leelanau County | Feature Service | https://services.arcgis.com/F7SeTaZ2Nijdg6lG/arcgis/rest/services/Tax_Parcels/FeatureServer/0 | GDITAdmin | 11fcb008e3f54e94be6240d49fc85a4e
-  Parcels - MI - Saginaw County | Feature Service | https://services3.arcgis.com/CmHnqlf5e6ltOCrY/arcgis/rest/services/County_Parcels_2_15_22/FeatureServer/0 | GDITAdmin | 14b9674990644f979562160a03856d56
-  Parcels - MI - Montcalm County | Feature Service | https://services6.arcgis.com/GJ2uZAPsEvtmqpe1/arcgis/rest/services/Tax_Parcels/FeatureServer/0 | GDITAdmin | 28baac0756454f77a1f6763347c21802
-  Parcels - MI - Monroe County | Feature Service | https://services2.arcgis.com/vn6CmLDc5f5u0ONG/arcgis/rest/services/TaxParMasterPublic/FeatureServer/0 | GDITAdmin | f4162ae8e63841bf95983192879ff2de
-  Parcels - MI - Tuscola County | Feature Service | https://services6.arcgis.com/FA2StDZ4LO95Cm3q/arcgis/rest/services/TuscolaCountyParcelsCurrentYearAddresses/FeatureServer/0 | GDITAdmin | 191cb00151a844949fd9b732fd9296ef
-  Parcels - MI - Lenawee County | Feature Service | https://services6.arcgis.com/mjEvhc9AE3ceAXtG/arcgis/rest/services/Lenawee_County_Parcels_Public/FeatureServer/0 | GDITAdmin | afbf65c00e82405692d8d5d819953c42
-  Parcels - MI - Berrien County | Feature Service | https://services6.arcgis.com/IayoqyljYgJ4O5Ft/arcgis/rest/services/Berrien_County_Drain_Map_WFL1/FeatureServer/42 | GDITAdmin | 890df47ab9474283abb3aeb07531d8be
-  Parcels - MI - Kalamazoo County | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/ArcGIS/rest/services/Parcels_2020_(Secure_view_layer)/FeatureServer/0 | GDITAdmin | 9dc6f733273c419fb2b205e4d349d8a7
-  Parcels - MI - Ionia County | Feature Service | https://services9.arcgis.com/i2awudUyJK8gxxEe/ArcGIS/rest/services/Ionia_County_Tax_Parcels/FeatureServer/0 | GDITAdmin | 69482c3036c54e4fa6a6a22ae843eae8
-  Parcels - MI - Menominee County | Feature Service | https://services.arcgis.com/QO4ojJFbNchRP0Bg/ArcGIS/rest/services/menominee_parcels_New_050120/FeatureServer/0 | GDITAdmin | 1be491a94f2241068e57acad76d8233e
-  Parcels - MI - Iron County | Feature Service | https://services8.arcgis.com/ahtZbIJBv5S4YTzC/ArcGIS/rest/services/Parcels/FeatureServer/0 | GDITAdmin | 4f4e0ee558c44fa58eb5fcaeeca729d4
-  Parcels - MI - Antrim County | Feature Service | https://services6.arcgis.com/ZcCP0G3kEnUDVego/arcgis/rest/services/AllParcels_shp/FeatureServer/0 | GDITAdmin | b35f08eda06c46e798fb7ecf0f51e8de
-  Parcels - MI - Midland County (Unincorporated) | Feature Service | https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/Land_Information/FeatureServer/2 | GDITAdmin | de8662974f114c28a59aac24d83ec1bd
-  Parcels - MI - Arenac County | Feature Service | https://services8.arcgis.com/SWvtgOskziun2bFF/arcgis/rest/services/Parcels_09012021/FeatureServer/0 | GDITAdmin | 1c404890de7d416c84b34973405531ea
-  Parcels - MI - Oceana County | Feature Service | https://services9.arcgis.com/WUMuyB4xpXjBnX9E/arcgis/rest/services/Property_2020/FeatureServer/0 | GDITAdmin | 7d0bffd1359c4a51b8cab1ec921a55e3
-  Parcels - MI - Cheboygan County | Feature Service | https://services6.arcgis.com/j6ueqNZduqQcCpQQ/ArcGIS/rest/services/Parcel_Info/FeatureServer/0 | GDITAdmin | 12ae0a405918427a8517986398dae725
-  Parcels - MI - Missaukee County | Feature Service | https://services6.arcgis.com/eMOJjCfGCG4dbJmr/arcgis/rest/services/MissaukeeParcels/FeatureServer/0 | GDITAdmin | a807e96dbafe44848247c17df24381c6
-  Parcels - MI - Roscommon County | Feature Service | https://services3.arcgis.com/rAGekBpQuVeYptc1/arcgis/rest/services/Parcel51122/FeatureServer/141 | GDITAdmin | 8cc72dd431614e5b96b118cebc32f760
-  Parcels - MI - Charlevoix County | Feature Service | https://services9.arcgis.com/y5L48PgYtx9anhMP/arcgis/rest/services/Charlevoix_County_Spatial_Data_Viewer/FeatureServer/2 | GDITAdmin | 18656a3f6f9343528562927c74e66ff8
-  Parcels - MI - Gladwin County | Feature Service | https://services.arcgis.com/edGXqVKidagzAIPB/arcgis/rest/services/Gladwin_County_Parcels/FeatureServer/0 | GDITAdmin | 82f554fb3c344d409b4f1ae4773a1cf5
+===== https://services1.arcgis.com/XWDNR4PQlDQwrRCL/ArcGIS/rest/services/ATestParcel/FeatureServer/1
+ name: Parcel Boundaries | max rows per page: 1000
+  fields: OBJECTID | PIN | ACRES | COUNTY_CODE | MUNI_CODE | SITUS_ADDR_NUM | SITUS_FDPRE | SITUS_FNAME | SITUS_FTYPE | SITUS_FDSUF | SITUS_UNIT_NUM | SITUS_CITY | SITUS_ZIP | EDIT_DATE | EDIT_NAME | created_user | created_date | last_edited_user | last_edited_date | Shape__Area | Shape__Length
+ rows: 127054
+  columns: OBJECTID | PIN | ACRES | COUNTY_CODE | MUNI_CODE | SITUS_ADDR_NUM | SITUS_FDPRE | SITUS_FNAME | SITUS_FTYPE | SITUS_FDSUF | SITUS_UNIT_NUM | SITUS_CITY | SITUS_ZIP | EDIT_DATE | EDIT_NAME | created_user | created_date | last_edited_user | last_edited_date | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "PIN": "448899899155", "ACRES": 1.322, "COUNTY_CODE": "077", "MUNI_CODE": "14", "SITUS_ADDR_NUM": "7522", "SITUS_FDPRE": null, "SITUS_FNAME": "(hidden)", "SITUS_FTYPE": "RD", "SITUS_FDSUF": null, "SITUS_UNIT_NUM": null, "SITUS_CITY": "KEMPTON", "SITUS_ZIP": "19529", "EDIT_DATE": null, "EDIT_NAME": "(hidden)", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape__Area": 55985.43176269531, "Shape__Length": 1054.8777306381028}
+  row: {"OBJECTID": 2, "PIN": "448899979217", "ACRES": 1.06, "COUNTY_CODE": "077", "MUNI_CODE": "14", "SITUS_ADDR_NUM": "9217", "SITUS_FDPRE": null, "SITUS_FNAME": "(hidden)", "SITUS_FTYPE": "RD", "SITUS_FDSUF": null, "SITUS_UNIT_NUM": null, "SITUS_CITY": "KEMPTON", "SITUS_ZIP": "19529", "EDIT_DATE": null, "EDIT_NAME": "(hidden)", "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "Shape__Area": 41067.88427734375, "Shape__Length": 824.6276433668045}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=%22Parcels%20-%20PA%22%20owner%3AGDITAdmin
-  Parcels - PA - Allegheny County | Feature Service | https://gisdata.alleghenycounty.us/arcgis/rest/services/EGIS/Web_Parcels/MapServer/0 | GDITAdmin | 89431ec82ef6414d97e32f1cffa23f51
-  Parcels - PA - Clarion County | Feature Service | https://gis.co.clarion.pa.us/hosting/rest/services/Hosted/Parcel_Viewer/FeatureServer/3 | GDITAdmin | c4ae053418404595a301eebba8a78226
-  Parcels - PA - Greene County | Feature Service | https://services7.arcgis.com/0JhPFgxDlwicqVHq/arcgis/rest/services/TaxParcels/FeatureServer/0 | GDITAdmin | f6e6dc1eb2cf4d02b38de63d44b9fe6c
-  Parcels - PA - Lebanon County | Feature Service | https://utility.arcgis.com/usrsvcs/servers/7072ca11c43c43feb1ab453851e847b9/rest/services/LandRecords/TaxParcels/MapServer/0 | GDITAdmin | 4b8161aeb3e84f9e959a6f22103f001b
-  Parcels - PA - Cambria County | Feature Service | https://services1.arcgis.com/Fw15y9AZK02r2ZNA/ArcGIS/rest/services/GIS_Layers/FeatureServer/7 | GDITAdmin | c3579fbd78bb41fb824bd8b17f43c5da
-  Parcels - PA - Philadelphia County | Feature Service | https://services.arcgis.com/fLeGjb7u4uXqeF9q/ArcGIS/rest/services/PWD_PARCELS/FeatureServer/0 | GDITAdmin | 456254ed3cc947cdbfbf5d5f221914e7
-  Parcels - PA - Beaver County | Feature Service | https://gis.mbakerintl.com/server/rest/services/InfoAtlas/Parcels/MapServer/9 | GDITAdmin | 4b0d79e782f04fa08d3fcb689f6be462
-  Parcels - PA - Berks County | Feature Service | https://gis.co.berks.pa.us/arcgis/rest/services/Assess/ParcelBase4/MapServer/3 | GDITAdmin | 319441a4484b425e8337906d4f870aa8
-  Parcels - PA - Westmoreland County | Feature Service | https://www.wcgis.us/arcgis/rest/services/Upgrade/Parcels_AS400_VIEW_Upgrade/MapServer/2 | GDITAdmin | 6f3a2e98b3124667b4fa27286f72a34a
-  Parcels - PA - Butler County | Feature Service | https://gis.co.butler.pa.us/arcgis/rest/services/PAT/ButlerPA_PAT_Taxmap/MapServer/4 | GDITAdmin | a3d54f3c083b494c91388d43a818c495
-  Parcels - PA - Lawrence County | Feature Service | https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA/MapServer/1 | GDITAdmin | 47059bb2ea204567a26ac0a1ba8247bb
-  Parcels - PA - Delaware County | Feature Service | https://dcgis.co.delaware.pa.us/arcgis/rest/services/AssessmentViewer_Parcels/MapServer/0 | GDITAdmin | d455b7fe430648b181df9a8b3aabbbbc
-  Parcels - PA - Mifflin County | Feature Service | https://services3.arcgis.com/9PrY5vQAoyxoIswz/ArcGIS/rest/services/pvUpdates_View/FeatureServer/1 | GDITAdmin | b987b8662bd84d18abe87618e5afa598
-  Parcels - PA - Centre County | Feature Service | https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0 | GDITAdmin | c18817614b2c4b4bad90a4277bc0e50e
-  Parcels - PA - Schuylkill County | Feature Service | https://services6.arcgis.com/0AlbvN7ye5x3v4IA/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | 25b6b9f740cf422d8ba38442e7fe77b1
-  Parcels - PA - Mercer County | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/mercer_county_pa_parcels/FeatureServer/0 | GDITAdmin | 67063bbb8d624089850ad9634c57c011
-  Parcels - PA - Montgomery County | Feature Service | https://services1.arcgis.com/kOChldNuKsox8qZD/ArcGIS/rest/services/Montgomery_County_Parcels/FeatureServer/0 | GDITAdmin | 5a0f3d9dc7a44e7b849016283145e03a
-  Parcels - PA - Bucks County | Feature Service | https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/ParcelsMay2019/FeatureServer/7 | GDITAdmin | 6d29c6c4555142f29292b005aecb2bff
-  Parcels - PA - Venango County | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/venango_county_pa_parcels/FeatureServer/0 | GDITAdmin | 2207626477504419b93b02613cfb46f0
-  Parcels - PA - McKean County | Feature Service | https://gismaps.mckeancountypa.org/arcgis/rest/services/BPV2_Parcels/MapServer/0 | GDITAdmin | 75bdc27e8eea444e8dbd1b45ed2500cb
-  Parcels - PA - Washington County | Feature Service | https://wcsvrgis.washcopa.org/arcgis1051/rest/services/AGOL/Parcels_slim_attributes/MapServer/0 | GDITAdmin | f1d28ed50c4d44d98fd781d5359fb634
-  Parcels - PA - Potter County | Feature Service | https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0 | GDITAdmin | c43e4289a18f412ab06e04ae8e41141d
-  Parcels - PA - York County | Feature Service | https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/MapServer/0 | GDITAdmin | 168446cd5258498b95a1771a64e9e171
-  Parcels - PA - Bradford County | Feature Service | https://bcmaps.bradfordco.org/arcgis/rest/services/Parcel/MapServer/1 | GDITAdmin | 57d55890a7af418cb367cd0d2d76705f
-  Parcels - PA - Luzerne County | Feature Service | https://gis.luzernecounty.org/arcgis/rest/services/PublicMap/MapServer/1 | GDITAdmin | 6a6421dbd7e6498aa8aaa112c22566af
-  Parcels - PA - Perry County | Feature Service | https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/PC_Parcels/FeatureServer/0 | GDITAdmin | d3390e0110de4b9e83e691bc1ae95901
-  Parcels - PA - Franklin County | Feature Service | https://gis.franklincountypa.gov/esriarcgiswebadapter/rest/services/FranklinHostedGIS/FC_TaxRecords/MapServer/0 | GDITAdmin | 600c8f1507ad43498844e2d3545848c8
-  Parcels - PA - Chester County | Feature Service | https://gisprodops.chesco.org/server/rest/services/GIS_Services/ChescoViews_OpLayers_D_GIS_CL2/MapServer/14 | GDITAdmin | 8fedd6f2a5a84f56a220869e77d1fc7c
-  Parcels - PA - Indiana County | Feature Service | https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5 | GDITAdmin | 3476bbb653de4de183f27841f3d292e9
-  Parcels - PA - Dauphin County | Feature Service | https://gis.dauphincounty.org/arcgis/rest/services/Parcels/MapServer/1 | GDITAdmin | 226892b2f2b04360b20f28affd6eae44
-  Parcels - PA - Lancaster County | Feature Service | https://gis.co.lancaster.pa.us/arcgis/rest/services/ParcelsMOX/MapServer/5 | GDITAdmin | 3e7b53ad5892496f9fee2630617ee937
-  Parcels - PA - Sullivan County | Feature Service | https://services.arcgis.com/v23hD9oBVGlp45Zy/ArcGIS/rest/services/March21_Parcels/FeatureServer/0 | GDITAdmin | 12feacd9b9ac48ef9c829cee1a04e018
-  Parcels - PA - Northumberland County | Feature Service | https://gis.norrycopa.net/arcgis/rest/services/Parcels/MapServer/2 | GDITAdmin | 01acd42fb0304f078fca38e6807e3a13
-  Parcels - PA - Wyoming County | Feature Service | https://services.arcgis.com/0POQ0PQT9pHLMnL2/arcgis/rest/services/WyomingCountyParcels/FeatureServer/0 | GDITAdmin | 1babcdfdbb4148a69a8e27383d329a79
-  Parcels - PA - Blair County | Feature Service | https://gis.blairco.org/arcgis/rest/services/BCWebMap/WebParcels/MapServer/0 | GDITAdmin | 3be0195072e64855b4040423f59e9849
-  Parcels - PA - Susquehanna County | Feature Service | https://services5.arcgis.com/lmuC4NmaSm4GH9h5/ArcGIS/rest/services/Parcel/FeatureServer/0 | GDITAdmin | 0653a6fa5ae74f8aa5cd59103f9d5118
-  Parcels - PA - Lehigh County | Feature Service | https://services1.arcgis.com/XWDNR4PQlDQwrRCL/ArcGIS/rest/services/ATestParcel/FeatureServer/1 | GDITAdmin | bafed4bef31042279406d8b3967cb8e2
-  Parcels - PA - Adams County | Feature Service | https://mapping.adamscounty.us/arcgis/rest/services/AGOL/Parcel_Owners/FeatureServer/0 | GDITAdmin | fe61cf717d364270a80a5bbff0fece75
-  Parcels - PA - Clinton County | Feature Service | https://maps.clintoncountypa.gov/arcgis/rest/services/Testing/PARCELS417/MapServer/0 | GDITAdmin | 83c4a807be9b4c289a9fad049d433ee0
-  Parcels - PA - Huntingdon | Feature Service | https://mapping.huntingdoncounty.net/arcgisweb/rest/services/ParcelMap/MapServer/0 | GDITAdmin | 3c78de4400bf47979524eed53276fce2
-  Parcels - PA - Lycoming County | Feature Service | https://gis.lyco.org/arcgis/rest/services/Parcels/MapServer/4 | GDITAdmin | 6048336fb6c244429a7356a43a6ff1b3
-  Parcels - PA - Crawford County | Feature Service | https://ccgis.crawfordcountypa.net/arcgis/rest/services/Crawford_Web/TaxParcelGroup_web/MapServer/2 | GDITAdmin | e51ca481915c460fbfa58240d4968f85
-  Parcels - PA - Wayne County | Feature Service | https://services1.arcgis.com/VMKRr2Ecl6EFwJpm/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | f4c3c9570f2d4761bd05b544e4d623d6
-  Parcels - PA - Fulton County | Feature Service | https://services6.arcgis.com/pcp4UiBBXQK2kACC/arcgis/rest/services/Property_Parcels/FeatureServer/0 | GDITAdmin | 1f5f72958c8347ba90c44f2c37b60e1e
-  Parcels - PA - Juniata County | Feature Service | https://parcelviewer.geodecisions.com/arcgis/rest/services/Juniata/Public/MapServer/1 | GDITAdmin | 9beffd6f7c87456e9d09b70fab61b03a
-  Parcels - PA - Monroe County | Feature Service | https://www.monroegis.org/webadaptor/rest/services/public/MapServer/3 | GDITAdmin | f2328e39e2414bf2936670c5b433e54f
-  Parcels - PA - Northampton | Feature Service | https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer/1 | GDITAdmin | 1c7abcaa863740f091bc0294629a51a7
-  Parcels - PA - Cumberland County | Feature Service | https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0 | GDITAdmin | 5a77dc44a769422187579b0e501d9be6
-  Parcels - PA - Bedford County | Feature Service | https://services2.arcgis.com/tXFMtuwRfEDEFdnG/ArcGIS/rest/services/OnlineParcelViewer_WFL1/FeatureServer/4 | GDITAdmin | bfbbf610ccd245148b6d71f4cbe4942a
-  Parcels - PA - Forest County | Feature Service | https://arcgis.mobile311.com/arcgis/rest/services/Pennsylvania/ForestCountyPa/MapServer/3 | GDITAdmin | d2b09031836c4465b0578bff2f626af6
-  Parcels - PA - Carbon County | Feature Service | https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0 | GDITAdmin | aeec8b3eef2a46caa85da3c7d685b929
-  Parcels - PA - Snyder County | Feature Service | https://www.unionco.org/unioncomaps/rest/services/Snyder/SnyderLandRecords/MapServer/2 | GDITAdmin | ce8f462b226d48d8bc8941bc8eaf0621
-  Parcels - PA - Union County | Feature Service | https://www.unionco.org/unioncomaps/rest/services/Union/UnionLandRecords/MapServer/2 | GDITAdmin | fea6e83c61a74f50a99e7772c8a83ac0
-  Parcels - PA - Warren County | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/warren_county_pa_parcels/FeatureServer/0 | GDITAdmin | 1b8b11fa14a445dc8c921be6c213d6d0
-  Parcels - PA - Pike County | Feature Service | https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1 | GDITAdmin | 955e650fc1814f07a2f2c14eee783abd
-  Parcels - PA - Tioga County | Feature Service | https://tiogagis.tiogacountypa.us/arcgis2017/rest/services/Individual_Services/01_Parcel_Fabric_CAMA_Lines/MapServer/0 | GDITAdmin | 3c44a4eadcf446b6b5336f1cee75fba7
+===== https://gis.franklincountypa.gov/esriarcgiswebadapter/rest/services/FranklinHostedGIS/FC_TaxRecords/MapServer/0
+ FAILED URLError(TimeoutError('timed out'))
+
+===== https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0
+ name: ParcelsPlus | max rows per page: 75000
+  fields: OBJECTID | TAXIDNUM | PARCEL_TYPE | MAP_ACRES | COMMENT1 | COMMENT2 | PLATREF1 | PLATREF2 | Cama_acres | Lot | District | Township | DateSale | DeedBook | SalePrice | Type_ | CNG | LivingArea | OpenAcres | AssVal | Wooded | PhotoID | School | GlobalID | Shape | Shape.STArea() | Shape.STLength() | Homestead | Farmstead
+ rows: 62247
+  columns: OBJECTID | TAXIDNUM | PARCEL_TYPE | MAP_ACRES | COMMENT1 | COMMENT2 | PLATREF1 | PLATREF2 | Cama_acres | Lot | District | Township | DateSale | DeedBook | SalePrice | Type_ | CNG | LivingArea | OpenAcres | AssVal | Wooded | PhotoID | School | GlobalID | Shape | Shape.STArea() | Shape.STLength() | Homestead | Farmstead
+  row: {"OBJECTID": 165003752, "TAXIDNUM": "32-301-,002-,0000-", "PARCEL_TYPE": "Standard", "MAP_ACRES": 0.26109657, "COMMENT1": " ", "COMMENT2": null, "PLATREF1": " ", "PLATREF2": null, "Cama_acres": 0.24, "Lot": " ", "District": "32", "Township": "(hidden)", "DateSale": "06/27/2022", "DeedBook": "2294-0820", "SalePrice": 156250, "Type_": "R", "CNG": "N", "LivingArea": 1716, "OpenAcres": 0.0, "AssVal": 20360.0, "Wooded": 0.0, "PhotoID": "BD00207", "School": "2", "GlobalID": "{056F1266-538C-446B-AAA5-86C910F267FF}", "Shape": null, "Shape.STArea()": 11373.366378280773, "Shape.STLength()": 452.0191822752319, "Homestead": "N", "Farmstead": "N"}
+  row: {"OBJECTID": 165003753, "TAXIDNUM": "32-301-,003-,0000-", "PARCEL_TYPE": "Standard", "MAP_ACRES": 0.23571046, "COMMENT1": " ", "COMMENT2": null, "PLATREF1": " ", "PLATREF2": null, "Cama_acres": 0.23, "Lot": " ", "District": "32", "Township": "(hidden)", "DateSale": "11/19/2021", "DeedBook": "2283-0785", "SalePrice": 123100, "Type_": "R", "CNG": "N", "LivingArea": 1160, "OpenAcres": 0.0, "AssVal": 16125.0, "Wooded": 0.0, "PhotoID": "BD00208", "School": "2", "GlobalID": "{050AF063-D546-4DCE-8EE3-CEE0031A4A74}", "Shape": null, "Shape.STArea()": 10267.547657891386, "Shape.STLength()": 481.5640871236126, "Homestead": "N", "Farmstead": "N"}
