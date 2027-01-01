@@ -284,12 +284,20 @@ def keep_copy(store, path: Path, name: str) -> None:
 
 
 
+TEST_CHECKS = [("butler", "2027-01-01T06:00", "2027-01-01T07:00")]
+
+
 def usage_summary(lookups, purchases) -> None:
     """Counts only (public log): checks per day (Central), state, verdict, traffic source; repeat and test share."""
     from collections import Counter
     from datetime import datetime, timedelta
     real = [lk for lk in lookups if not (lk.get("home") or "").startswith("test|")]
     test_homes = {p.get("home") for p in purchases if p.get("test") and p.get("home")}
+    # Our own checkout checks, by county and time window (UTC); the home itself is then treated as a test home.
+    # Jan 1 2027 ~12:28 AM Central: checkout check from Will's Mac on a Butler County OH home.
+    for county, start, end in TEST_CHECKS:
+        test_homes |= {lk.get("home") for lk in real if county in (lk.get("home") or "").lower()
+                       and start <= str(lk.get("t")) <= end}
     per_home = Counter(lk.get("home") for lk in real)
     def day(t):
         try:
