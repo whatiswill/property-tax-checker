@@ -1,55 +1,16 @@
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=montgomery%20county%20tennessee%20parcels
-  Tennessee Property Boundaries Public Use | Feature Service | https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer | tnmap_oir | e356f1a241844d6f9025f2fa4e977df3
-  Preliminary Subdivisions Montgomery County | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/PrelimSD/FeatureServer | cmcrpc | 353054e85a374ebb877c9fb6088df2d0
-  Final Subdivisions Montgomery County | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/FinalSD/FeatureServer | cmcrpc | bb8fb7566b9a4a5e8a4a2935efb08c0d
-  GrowthPlan2040 | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/GrowthPlan2040/FeatureServer | cmcrpc | 51fe7e0dda184e24ba93bbfc2ee3bd91
-  Tennessee Property Boundaries Public Use | Vector Tile Service | https://tiles.arcgis.com/tiles/YuVBSS7Y1of2Qud1/arcgis/rest/services/Property_Boundaries_86_Counties/VectorTileServer | tnmap_oir | 53ee269639334ad8b70bfea77bde7333
-  Growth_Plan | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/Growth_Plan/FeatureServer | cmcrpc | 79b710f4b7654eb0a771c1de96fb8a90
-  ClarksvilleBoundary2025 | Feature Service | https://services6.arcgis.com/H9ihyy27OU16MQR3/arcgis/rest/services/ClarksvilleBoundary2025/FeatureServer | gisadminstreets1 | d03a8393aefe47cc8d5772c275a906d1
-  State Owned Lands Public Map | Web Map |  | kwilliams_sts | ba8f89a0e20d4041ac575a27b2a2fa00
-  TN Property Viewer | Web Mapping Application | https://tnmap.tn.gov/assessment/ | tnmap_oir | 965d6fade7a842c8a89f9e1b8c9daa85
-  Current_Subdivisions | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/Current_Subdivisions/FeatureServer | cmcrpc | 1eefa4285d634ef9bce146296a300496
-  LH_Parcel_FP | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer | BG26028@tn.gov_TDEC | 576b77fc3eca47f5bee3bad79820513d
-  ActivePrelims | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/ActivePrelims/FeatureServer | cmcrpc | 75a2450db6444db6aad5bb392a1390c3
-  State-Owned Lands | Web Experience | https://experience.arcgis.com/experience/3acb19c61dae4ce38096bf755daeba00 | kwilliams_sts | 3acb19c61dae4ce38096bf755daeba00
-  Clarksville City Limits | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/Clarksville_City_Limits/FeatureServer | cmcrpc | 47b094b7b20c462686bd929805140158
-  Mowing_Areas | Feature Service | https://services6.arcgis.com/H9ihyy27OU16MQR3/arcgis/rest/services/Mowing_Areas/FeatureServer | gisadminstreets1 | 1f700c1234a3418e833527800baa4d8a
-  Haston Point Gulf | Feature Service | https://services9.arcgis.com/ezefw4WiOWroiiQ0/arcgis/rest/services/Haston_Point_Gulf/FeatureServer | kim@tenngreen.org | 687bc2910fc24182bfe05b1bafbbe554
-  TNGeology | Web Mapping Application | https://ccim.maps.arcgis.com/apps/instant/3dviewer/index.html?appid=c2c20038bfab4d76bd911dbfeefe63eb | james.church@kwcommercial.com_CCIM | c2c20038bfab4d76bd911dbfeefe63eb
-  TNG | Web Scene |  | james.church@kwcommercial.com_CCIM | f5ec7c64d407489f9a42fe606878cbaa
-  152.86 /- Acres For Sale in Clarksville TN | Web Scene |  | james.church@kwcommercial.com_CCIM | 87f463c1fffd49ef8ab83817ec1e9462
-  1001 Dotsonville Rd. Clarksville TN | Web Scene |  | james.church@kwcommercial.com_CCIM | 5a28b80805e94bbaa2bb95581b40fd1a
-  GeoViewer | StoryMap | https://storymaps.arcgis.com/stories/0dd16ab79ca841a1b36bc6fea360ff04 | DerrickHughesTN | 0dd16ab79ca841a1b36bc6fea360ff04
-  CumminsParcels | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/CumminsParcels/FeatureServer | andrew.mcdonagh | 47ffbaba3b94409fa255b884eff6a656
-  Columbia survey_WFL1 | Feature Service | https://services7.arcgis.com/JTAZ3WwabnbqJhaC/arcgis/rest/services/Columbia_survey_WFL1/FeatureServer | zada.law@mtsu.edu | 573d4cde15e445939227ed889b5637e3
+===== https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer/0
+ name: TENNESSEE PROPERTY BOUNDARIES | max rows per page: 2000
+  fields: OBJECTID | COUNTY_ID | PARCEL_TYPE | GISLINK | PARCELID | CMAP | GP | PARCEL | ADDRESS | DEEDAC | OWNER | OWNER2 | SUBDIV | LOT | LINK_TPAD | LINK_TPV | COUNTY_NAME | GlobalID
+ rows: 2145664
+  columns: OBJECTID | COUNTY_ID | PARCEL_TYPE | GISLINK | PARCELID | CMAP | GP | PARCEL | ADDRESS | DEEDAC | OWNER | OWNER2 | SUBDIV | LOT | LINK_TPAD | LINK_TPV | COUNTY_NAME | GlobalID
+  row: {"OBJECTID": 2161, "COUNTY_ID": 1, "PARCEL_TYPE": 1, "GISLINK": "001003    00100", "PARCELID": "001 003    00100 000 2026", "CMAP": "003", "GP": " ", "PARCEL": "001.00", "ADDRESS": "DUNCAN LN 419", "DEEDAC": 1.42, "OWNER": "(hidden)", "OWNER2": "(hidden)", "SUBDIV": "(hidden)", "LOT": "  11", "LINK_TPAD": "https://assessment.cot.tn.gov/TPAD/Parcel/GIS?gislink=001003%20%20%20%2000100", "LINK_TPV": "https://tnmap.tn.gov/assessment/#/parcel/001003%20%20%20%2000100", "COUNTY_NAME": "(hidden)", "GlobalID": "0d8a8410-5b3a-4326-9bb0-6fd542a42e69"}
+  row: {"OBJECTID": 2162, "COUNTY_ID": 1, "PARCEL_TYPE": 1, "GISLINK": "001003    00200", "PARCELID": "001 003    00200 000 2026", "CMAP": "003", "GP": " ", "PARCEL": "002.00", "ADDRESS": "(words)", "DEEDAC": 5.02, "OWNER": "(hidden)", "OWNER2": "(hidden)", "SUBDIV": "(hidden)", "LOT": "0083", "LINK_TPAD": "https://assessment.cot.tn.gov/TPAD/Parcel/GIS?gislink=001003%20%20%20%2000200", "LINK_TPV": "https://tnmap.tn.gov/assessment/#/parcel/001003%20%20%20%2000200", "COUNTY_NAME": "(hidden)", "GlobalID": "6a7a334d-899a-472f-89dd-5c7f842be74c"}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=madison%20county%20tennessee%20parcels
-  Presettlement Landscape of Madison and Limestone Counties_ Alabama_WFL1 | Feature Service | https://services1.arcgis.com/YiULsZbgRKmBtdZN/arcgis/rest/services/Presettlement_Landscape_of_Madison_and_Limestone_Counties__Alabama_WFL1/FeatureServer | rlangell@uvm.edu_UVM | ee76fcd168dd48a984c284879edd5e4f
-  Presettlement Landscape of Madison and Limestone Counties, Alabama | Web Map | None | rlangell@uvm.edu_UVM | 4783191a0887413dad1b776e9cfd6217
-  Madison County Parcels | Feature Service | https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer | layermanager | 709a9f27d8ed472c8e2e0d23b1b85e1a
-  Land Use Parcel Map (Published) | Feature Service | https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/BO_Pub_WFL1/FeatureServer | Bridget.Wagner@hdrinc.com_HDR | ac9acc8c202149f9bd70cd74600e4c42
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=robertson%20county%20tennessee%20parcels
-  WhiteHouseTN_EnergovAGOL | Feature Service | https://services3.arcgis.com/pFngyvIqq2CUcLpI/arcgis/rest/services/WhiteHouseTN_EnergovAGOL/FeatureServer | WhiteHouse_TN | 3a88fd1fd5bf49b69056c55ed9d77e8f
-  TNGeology | Web Mapping Application | https://ccim.maps.arcgis.com/apps/instant/3dviewer/index.html?appid=c2c20038bfab4d76bd911dbfeefe63eb | james.church@kwcommercial.com_CCIM | c2c20038bfab4d76bd911dbfeefe63eb
-  TNG | Web Scene |  | james.church@kwcommercial.com_CCIM | f5ec7c64d407489f9a42fe606878cbaa
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=putnam%20county%20tennessee%20parcels
-  Putnam County Parcels VPA | Feature Service | https://services8.arcgis.com/qJpn8feEWHB40aWm/arcgis/rest/services/Putnam_County_Parcels_VPA/FeatureServer | kheischmi42_tntech | 5a636397a1c7431ebada22787f6d98f8
-  Algood Parcels 220802 | Feature Service | https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Algood_Parcels_220802/FeatureServer | ppurgiel_ucdd | dd5d41f7428f4cd49cffa4b14c0adaea
-  TN Parcels - BSW | Feature Service | https://services8.arcgis.com/qJpn8feEWHB40aWm/arcgis/rest/services/Putnam_County_Parcels_VPA/FeatureServer | bswebster6 | 9ed2dc382a1646c6be0d8369b313e4f8
-  Algood Parcels 220802 | Shapefile | None | ppurgiel_ucdd | 858e082f93d14e82bb73a8cb44bca0ed
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=dickson%20county%20parcels
-  Dickson County Zoning Embedded Map | Web Map |  | RCSPlanners | 1cb4091c79054783bbd8dd317c259fb5
-  Water_WADC | Feature Service | https://services7.arcgis.com/8PmFuaCvSsknw5Z0/arcgis/rest/services/Water_WADC/FeatureServer | RCSPlanners | 40a42da399cf4d479bf93b08939285fd
-  Sewer_WADC | Feature Service | https://services7.arcgis.com/8PmFuaCvSsknw5Z0/arcgis/rest/services/Sewer_WADC/FeatureServer | RCSPlanners | d3d65e400de44435b506533dac2781b0
-  Dickson County Zoning Application | Web Experience | https://experience.arcgis.com/experience/c9bad3d7d0ee4147b09374b6804b8703 | RCSPlanners | c9bad3d7d0ee4147b09374b6804b8703
-  Coffee County Zoning Embedded Map | Web Map |  | RCSPlanners | c6c203ba5c64467c90a63d4b63c67b2a
-  Historic Downtown Walking Tour | Web Mapping Application | https://cityofcambridge.maps.arcgis.com/apps/MapTour/index.html?appid=b8d6131a37684232b0661b7d65f7bb32 | Cambridge.GIS | b8d6131a37684232b0661b7d65f7bb32
-  Coffee County Zoning Application | Web Experience | https://experience.arcgis.com/experience/8924e60e3e0d4164a0de62d3554b2844 | RCSPlanners | 8924e60e3e0d4164a0de62d3554b2844
-  TN County Parcel Map | Feature Service | https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/TN_County_Parcel_Map/FeatureServer | kross@hntb.com_HNTBCorp | 9d2d8bc50570400980193df338fdfd19
-  ParkingDECKStudy_HillStreet | Feature Service | https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/ParkingDECKStudy_HillStreet/FeatureServer | eddie1975 | d291682e6fe044998c8dad733f6e6d0e
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=coffee%20county%20tennessee%20parcels
+===== https://services8.arcgis.com/qJpn8feEWHB40aWm/arcgis/rest/services/Putnam_County_Parcels_VPA/FeatureServer/0
+ name: Putnam County Parcels | max rows per page: 2000
+  fields: FID | CALC_ACRE | LAST_EDITE | LAST_EDI_1 | PARCELID | ADDRESS | OWNER | OWNER2 | ZONING | DEPR | LANDVAL | LANDUSEVAL | OBYVAL | IMPVAL | APPRAISAL | OSAP_NAME | Acres | VPA | Shape__Area | Shape__Length
+ rows: 37134
+  columns: FID | CALC_ACRE | LAST_EDITE | LAST_EDI_1 | PARCELID | ADDRESS | OWNER | OWNER2 | ZONING | DEPR | LANDVAL | LANDUSEVAL | OBYVAL | IMPVAL | APPRAISAL | OSAP_NAME | Acres | VPA | Shape__Area | Shape__Length
+  row: {"FID": 1, "CALC_ACRE": 3.09205251, "LAST_EDITE": "TOM.ROMINE", "LAST_EDI_1": 1583280000000, "PARCELID": "071 004    00200 000 2020", "ADDRESS": "(words)", "OWNER": "(hidden)", "OWNER2": "(hidden)", "ZONING": " ", "DEPR": 0, "LANDVAL": 28000, "LANDUSEVAL": 0, "OBYVAL": 0, "IMPVAL": 0, "APPRAISAL": 28000, "OSAP_NAME": "(hidden)", "Acres": 3.09204977831, "VPA": 9055.48164082, "Shape__Area": 1.2555503872135887e-06, "Shape__Length": 0.004793989489406191}
+  row: {"FID": 2, "CALC_ACRE": 4.16777119, "LAST_EDITE": "TOM.ROMINE", "LAST_EDI_1": 1583280000000, "PARCELID": "071 004    00201 000 2020", "ADDRESS": "LYNN CHAPEL RD 9525", "OWNER": "(hidden)", "OWNER2": "(hidden)", "ZONING": " ", "DEPR": 1.25, "LANDVAL": 26500, "LANDUSEVAL": 0, "OBYVAL": 3970, "IMPVAL": 77400, "APPRAISAL": 103900, "OSAP_NAME": "(hidden)", "Acres": 4.16776750897, "VPA": 24929.4135953, "Shape__Area": 1.6923470411711605e-06, "Shape__Length": 0.006237811103641312}
