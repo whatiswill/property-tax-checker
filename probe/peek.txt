@@ -1,2 +1,10 @@
-https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22SALEDATE%22%2C+%22outStatisticFieldName%22%3A+%22s%22%7D%2C+%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22last_edited_date%22%2C+%22outStatisticFieldName%22%3A+%22e%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
-https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0/query?where=SQFT+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=LUC&f=json
+https://gis.luzernecounty.org/arcgis/rest/services/PublicMap/MapServer/1
+https://gis.lyco.org/arcgis/rest/services/Parcels/MapServer/4
+https://gis.blairco.org/arcgis/rest/services/BCWebMap/WebParcels/MapServer/0
+https://mapping.adamscounty.us/arcgis/rest/services/AGOL/Parcel_Owners/FeatureServer/0
+https://gis.mbakerintl.com/server/rest/services/InfoAtlas/Parcels/MapServer/9
+https://gis.co.butler.pa.us/arcgis/rest/services/PAT/ButlerPA_PAT_Taxmap/MapServer/4
+https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/mercer_county_pa_parcels/FeatureServer/0
+https://www.monroegis.org/webadaptor/rest/services/public/MapServer/3
+https://services6.arcgis.com/0AlbvN7ye5x3v4IA/arcgis/rest/services/Parcels/FeatureServer/0
+https://wcsvrgis.washcopa.org/arcgis1051/rest/services/AGOL/Parcels_slim_attributes/MapServer/0
