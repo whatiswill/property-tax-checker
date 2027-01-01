@@ -7179,17 +7179,16 @@ STANDALONE["York PA"] = fetch_york_pa
 
 # Cumberland County PA (Carlisle, Mechanicsburg, Camp Hill, Hampden and Silver Spring townships): the county's tax
 # parcel layer (services1.arcgis.com/1Cfo0re3un0w6a30 Tax_Parcels/FeatureServer/0): total assessed value, land value,
-# living area (SQFT), year built, site address and ZIP, last sale price and date, and the year's total tax bill. Land use
-# 101 = one family, 107 = fee simple condominium. No sale qualification code: co_row keeps a sale only at 0.5x to 2x the
-# value. Owner, subdivision and legal columns are never requested.
+# living area (SQFT), year built, site address and ZIP, and the year's total tax bill. Land use 101 = one family, 107 = fee
+# simple condominium. Values are still on the 2010 base year (no countywide reassessment since), so recent sales run about
+# 1.6x the value and are left out, as in York and Berks. Owner, subdivision and legal columns are never requested.
 CUMBERLAND_PA = "https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0"
 
 
 def fetch_cumberland_pa(out: Path) -> int:
-    from datetime import datetime, timezone
     rows, seen = [], set()
     for r in table_rows(CUMBERLAND_PA, ["PIN", "SITUS", "SITUS_ZIP", "LUC", "SQFT", "YEAR_BLT", "LAND_VAL", "TOTAL_VAL",
-                                        "SALEPRICE", "SALEDATE", "TOTALTAX", "CalcAcre"],
+                                        "TOTALTAX", "CalcAcre"],
                         where="SQFT > 0 AND TOTAL_VAL > 0", page=2000, geom=True):
         luc = str(r.get("LUC") or "")
         kind = "single family" if "(101)" in luc else "condo" if "(107)" in luc else ""
@@ -7199,20 +7198,16 @@ def fetch_cumberland_pa(out: Path) -> int:
         if not kind or not pin or pin in seen or not m or not int(m.group(1)) or not r.get("_pt") or size < 300:
             continue
         seen.add(pin)
-        sale = None
-        if r.get("SALEDATE") and dollars(r.get("SALEPRICE")) >= 10000:
-            d = datetime.fromtimestamp(int(r["SALEDATE"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
-            sale = (d, dollars(r.get("SALEPRICE")))
         land = dollars(r.get("LAND_VAL"))
         row = co_row("Cumberland", pin, str(int(m.group(1))), m.group(2), "", "", str(r.get("SITUS_ZIP") or "").strip(),
-                     kind, value, size, dollars(r.get("YEAR_BLT")), sale, r["_pt"], 2026,
+                     kind, value, size, dollars(r.get("YEAR_BLT")), None, r["_pt"], 2010,
                      land if 0 < land < value else 0, float(r.get("CalcAcre") or 0) if kind == "single family" else 0)
         row["TOTAL_TAX"] = dollars(r.get("TOTALTAX"))
         rows.append(row)
     pts = [(r["LON"], r["LAT"]) for r in rows]
     for r, z, c in zip(rows, zips_at(pts), places_at(pts, "42")):
         r["ZIP"], r["CTU_NAME"] = r["ZIP"] or z, c or "Cumberland County"
-    print(f"  Cumberland PA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    print(f"  Cumberland PA: {len(rows)} homes")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Cumberland")))
 
 
