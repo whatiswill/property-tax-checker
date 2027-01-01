@@ -1,38 +1,72 @@
 
-===== https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer
- status 200 text/html; charset=utf-8 None
-  page: Layers/Tax_Parcels_and_CAMA_Data_External (FeatureServer)
-  link: https://portal.henrico.gov/mapping/login/?returnUrl=https://portal.henrico.gov/mapping/rest/services&app=rest | Login
-  link: /mapping/rest/services | Home
-  link: /mapping/rest/services/Layers | Layers
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer | Tax_Parcels_and_CAMA_Data_External (FeatureServer)
-  link: https://portal.henrico.gov/mapping/help/en/rest/router.html?f=rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer | API Reference
-  link: ?f=pjson | JSON
-  link: https://portal.henrico.gov/mapping/services/Layers/Tax_Parcels_and_CAMA_Data_External/MapServer/FeatureServer?wsdl | SOAP
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer?f=jsapi | ArcGIS JavaScript
-  link: https://www.arcgis.com/apps/mapviewer/index.html?url=https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer&source=sd | ArcGIS Online Map Viewer
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/layers | All Layers and Tables
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0 | Tax Parcels and CAMA Data External
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/info | Info
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/queryDataElements | Query Data Elements
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/relationships | Relationships
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/query | Query
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/queryContingentValues | Query Contingent Values
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/queryDomains | QueryDomains
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/append | Append
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/extractChanges | Extract Changes
-  link: /mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/getEstimates | Get Estimates
+===== https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0/query?where=RESIDENTIAL_COMMERCIAL%3D%27R%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=USE_CODE,USE_DESCRIPTION&f=json
+ status 200 application/json; charset=UTF-8 2593
+  first bytes: b'{"displayFieldName":"","fieldAliases":{"USE_CODE":"USE_CODE","USE_DESCRIPTION":"USE_DESCRIPTION","n":"n"},"fields":[{"name":"USE_CODE","type":"esriFieldTypeString","alias":"USE_CODE","length":6},{"name":"USE_DESCRIPTION","type":"esriFieldTypeString","alias":"USE_DESCRIPTION","length":30},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"USE_CODE":"032C","USE_DESCRIPTION":"Common Area (Non-HOA)","n":2}},{"attributes":{"USE_CODE":"280","USE_DESCRIPTION":"Condominium","n":7621}},{"attributes":{"USE_CODE":"024","USE_DESCRIPTION":"Vacant 5 - 10 Acres","n":279}},{"attributes":{"USE_CODE":"270","USE_DESCRIPTION":"Townhouse","n":12485}},{"attributes":{"USE_CODE":"013","USE_DESCRIPTION":"Vacant Res (Sub. Wtrfrnt)","n":3}},{"attributes":{"USE_CODE":"225","USE_DESCRIPTION":"Res - Imprv 10 - 20 Acres","n":175}},{"attributes":{"USE_CODE":"230","USE_DESCRIPTION":"Res - Subd (3 Fam)","n":3}},{"attributes":{"USE_CODE":"025","USE_DESCRIPTION":"Vacant 10 - 20 Acres","n":179}},{"attributes":{"USE_CODE":"026","USE_DESCRIPTION":"Vacant 20 - 100 Acres","n":231}},{"attributes":{"USE_CODE":"032V","USE_DESCRIPTION":"Common Area (Non-HOA)","n":245}},{"attributes":{"USE_CODE":"031","USE_DESCRIPTION":"Imprv Common Area (HOA)","n":5}},{"attributes":{"USE_CODE":"290","USE_DESCRIPTION":"Coop","n":1}},{"attributes":{"USE_CODE":"226","USE_DESCRIPTION":"Res - Imprv 20 - 100 Acres","n":119}},{"attributes":{"USE_CODE":"030C","USE_DESCRIPTION":"Vacant Common Area (HOA)","n":24}},{"attributes":{"USE_CODE":"260","USE_DESCRIPTION":"Manufactured Home","n":35}},{"attributes":{"USE_CODE":"210","USE_DESCRIPTION":"Res - Subd (1 Fam)","n":84037}},{"attributes":{"USE_CODE":"027","USE_DESCRIPTION":"Vacant \\u003e 100 Acres","n":60}},{"attributes":{"USE_CODE":"011","USE_DESCRIPTION":"Vacant Residential","n":4292}},{"attributes":{"USE_CODE":"224","USE_DESCRIPTION":"Res - Imprv 5 - 10 Acres","n":444}},{"attributes":{"USE_CODE":"220","USE_DESCRIPTION":"Res - Subd (2 Fam)","n":120}},{"attributes":{"USE_CODE":"031C","USE_DESCRIPTION":"HOA(Improved)","n":32}},{"attributes":{"USE_CODE":"023","USE_DESCRIPTION":"Vacant \\u003c 5 Acres","n":1718}},{"attributes":{"USE_CODE":"030","USE_DESCRIPTION":"Vacant Common Area (HOA)","n":1305}},{"attributes":{"USE_CODE":"090","USE_DESCRIPTION":"Cemetery Residential","n":51}},{"attributes":{"USE_CODE":"223","USE_DESCRIPTION":"Res - Imprv \\u003c 5 Acres","n":4884}},{"attributes":{"USE_CODE":"032","USE_DESCRIPTION":"Common Area (Non-HOA)","n":26}},{"attributes":{"USE_CODE":"227","USE_DESCRIPTION":"Res - Imprv \\u003e 100 Acres","n":38}}]}'
+  parcel-like services: []
+  layers: []
+  feat: {"USE_CODE": "032C", "USE_DESCRIPTION": "Common Area (Non-HOA)", "n": 2}
+  feat: {"USE_CODE": "280", "USE_DESCRIPTION": "Condominium", "n": 7621}
+  feat: {"USE_CODE": "024", "USE_DESCRIPTION": "Vacant 5 - 10 Acres", "n": 279}
+  feat: {"USE_CODE": "270", "USE_DESCRIPTION": "Townhouse", "n": 12485}
+  feat: {"USE_CODE": "013", "USE_DESCRIPTION": "Vacant Res (Sub. Wtrfrnt)", "n": 3}
+  feat: {"USE_CODE": "225", "USE_DESCRIPTION": "Res - Imprv 10 - 20 Acres", "n": 175}
+  feat: {"USE_CODE": "230", "USE_DESCRIPTION": "Res - Subd (3 Fam)", "n": 3}
+  feat: {"USE_CODE": "025", "USE_DESCRIPTION": "Vacant 10 - 20 Acres", "n": 179}
+  feat: {"USE_CODE": "026", "USE_DESCRIPTION": "Vacant 20 - 100 Acres", "n": 231}
+  feat: {"USE_CODE": "032V", "USE_DESCRIPTION": "Common Area (Non-HOA)", "n": 245}
+  feat: {"USE_CODE": "031", "USE_DESCRIPTION": "Imprv Common Area (HOA)", "n": 5}
+  feat: {"USE_CODE": "290", "USE_DESCRIPTION": "Coop", "n": 1}
+  feat: {"USE_CODE": "226", "USE_DESCRIPTION": "Res - Imprv 20 - 100 Acres", "n": 119}
+  feat: {"USE_CODE": "030C", "USE_DESCRIPTION": "Vacant Common Area (HOA)", "n": 24}
+  feat: {"USE_CODE": "260", "USE_DESCRIPTION": "Manufactured Home", "n": 35}
+  feat: {"USE_CODE": "210", "USE_DESCRIPTION": "Res - Subd (1 Fam)", "n": 84037}
+  feat: {"USE_CODE": "027", "USE_DESCRIPTION": "Vacant > 100 Acres", "n": 60}
+  feat: {"USE_CODE": "011", "USE_DESCRIPTION": "Vacant Residential", "n": 4292}
+  feat: {"USE_CODE": "224", "USE_DESCRIPTION": "Res - Imprv 5 - 10 Acres", "n": 444}
+  feat: {"USE_CODE": "220", "USE_DESCRIPTION": "Res - Subd (2 Fam)", "n": 120}
+  feat: {"USE_CODE": "031C", "USE_DESCRIPTION": "HOA(Improved)", "n": 32}
+  feat: {"USE_CODE": "023", "USE_DESCRIPTION": "Vacant < 5 Acres", "n": 1718}
+  feat: {"USE_CODE": "030", "USE_DESCRIPTION": "Vacant Common Area (HOA)", "n": 1305}
+  feat: {"USE_CODE": "090", "USE_DESCRIPTION": "Cemetery Residential", "n": 51}
+  feat: {"USE_CODE": "223", "USE_DESCRIPTION": "Res - Imprv < 5 Acres", "n": 4884}
+  feat: {"USE_CODE": "032", "USE_DESCRIPTION": "Common Area (Non-HOA)", "n": 26}
+  feat: {"USE_CODE": "227", "USE_DESCRIPTION": "Res - Imprv > 100 Acres", "n": 38}
 
-===== https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0
- name: Tax Parcels and CAMA Data External | max rows per page: 5000
-  fields: OBJECTID | PID | GPIN | CAMA_GPIN | ADDRESS_KEY | FULL_ADDRESS | CITY | ZIP_CODE | LAST_SALE_DATE | LAST_SALE_PRICE | MAGISTERIAL_DISTRICT_NAME | MAGISTERIAL_DISTRICT_CODE | SANITARY_DISTRICT_NAME | SANITARY_DISTRICT_CODE | USE_DESCRIPTION | USE_CODE | RESIDENTIAL_COMMERCIAL | ACREAGE | NUMBER_PROPERTY_CARDS | NUMBER_STORIES_COMMERCIAL | BUILDING_NAME | TAX_YEAR | LAND_VALUE_CURRENT | IMPROVEMENTS_VALUE_CURRENT | LAND_VALUE_PRIOR | IMPROVEMENTS_VALUE_PRIOR | IMAGE_FILE_LOCATION | HOUSE_NUMBER | PRE_DIR | ST_NAME | ST_TYPE | SUF_DIR | UNIT | ACCOUNT_STATUS | LEGAL_DESCRIPTION | SUBDIVISION_SECTION | SUBDIVISION_BLOCK | SUBDIVISION_LOT | TAX_TYPE_CODE | NEIGHBORHOOD_CODE | PARCEL_ACREAGE | PARCEL_STREET_DIRECTION | PARCEL_STREET_NUMBER | PARCEL_STREET_NAME | PARCEL_UNIT | STATE_TAX_TYPE_CODE | SUBDIVISION_CODE | SUBDIVISION_NAME | WATER_SEWER_CODE | WATER_SEWER_DESCRIPTION | NUMBER_UNITS_APARTMENT | SALE_CLASSIFICATION_CODE | AIR_COOLING_CODE | AIR_COOLING_DESCRIPTION | SQFT_ATTIC | SQFT_FINISHED_BASEMENT | SQFT_BASEMENT | PROPERTY_CONDITION | EXTERIOR_WALL_TYPE_CODE | EXTERIOR_WALL_TYPE_DESCRIPTION | FOUNDATION_TYPE_CODE | NUMBER_FULL_BATHS | NUMBER_HALF_BATHS | HEATING_TYPE_CODE | HEATING_TYPE_DESCRIPTION | PROPERTY_GRADE_ADJUSTMENT | SQFT_FINISHED | SQFT_UNFINISHED | NUMBER_BEDROOMS | ROOF_MATERIAL_CODE | ROOF_MATERIAL_DESCRIPTION | APPRAISER_CODE | SQFT_BUILDING_FOOTPRINT | NUMBER_STORIES_RESIDENTIAL | HOUSE_STYLE_CODE | HOUSE_STYLE_DESCRIPTION | NUMBER_ROOMS | FLOOR_MATERIAL_CODE | FLOOR_MATERIAL_DESCRIPTION | YEAR_BUILT | DEED_BOOK | DEED_PAGE | Shape__Area | Shape__Length
- rows: 124492
-  columns: OBJECTID | PID | GPIN | CAMA_GPIN | ADDRESS_KEY | FULL_ADDRESS | CITY | ZIP_CODE | LAST_SALE_DATE | LAST_SALE_PRICE | MAGISTERIAL_DISTRICT_NAME | MAGISTERIAL_DISTRICT_CODE | SANITARY_DISTRICT_NAME | SANITARY_DISTRICT_CODE | USE_DESCRIPTION | USE_CODE | RESIDENTIAL_COMMERCIAL | ACREAGE | NUMBER_PROPERTY_CARDS | NUMBER_STORIES_COMMERCIAL | BUILDING_NAME | TAX_YEAR | LAND_VALUE_CURRENT | IMPROVEMENTS_VALUE_CURRENT | LAND_VALUE_PRIOR | IMPROVEMENTS_VALUE_PRIOR | IMAGE_FILE_LOCATION | HOUSE_NUMBER | PRE_DIR | ST_NAME | ST_TYPE | SUF_DIR | UNIT | ACCOUNT_STATUS | LEGAL_DESCRIPTION | SUBDIVISION_SECTION | SUBDIVISION_BLOCK | SUBDIVISION_LOT | TAX_TYPE_CODE | NEIGHBORHOOD_CODE | PARCEL_ACREAGE | PARCEL_STREET_DIRECTION | PARCEL_STREET_NUMBER | PARCEL_STREET_NAME | PARCEL_UNIT | STATE_TAX_TYPE_CODE | SUBDIVISION_CODE | SUBDIVISION_NAME | WATER_SEWER_CODE | WATER_SEWER_DESCRIPTION | NUMBER_UNITS_APARTMENT | SALE_CLASSIFICATION_CODE | AIR_COOLING_CODE | AIR_COOLING_DESCRIPTION | SQFT_ATTIC | SQFT_FINISHED_BASEMENT | SQFT_BASEMENT | PROPERTY_CONDITION | EXTERIOR_WALL_TYPE_CODE | EXTERIOR_WALL_TYPE_DESCRIPTION | FOUNDATION_TYPE_CODE | NUMBER_FULL_BATHS | NUMBER_HALF_BATHS | HEATING_TYPE_CODE | HEATING_TYPE_DESCRIPTION | PROPERTY_GRADE_ADJUSTMENT | SQFT_FINISHED | SQFT_UNFINISHED | NUMBER_BEDROOMS | ROOF_MATERIAL_CODE | ROOF_MATERIAL_DESCRIPTION | APPRAISER_CODE | SQFT_BUILDING_FOOTPRINT | NUMBER_STORIES_RESIDENTIAL | HOUSE_STYLE_CODE | HOUSE_STYLE_DESCRIPTION | NUMBER_ROOMS | FLOOR_MATERIAL_CODE | FLOOR_MATERIAL_DESCRIPTION | YEAR_BUILT | DEED_BOOK | DEED_PAGE | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "PID": "123577", "GPIN": "778-751-1951", "CAMA_GPIN": "778-751-1951", "ADDRESS_KEY": null, "FULL_ADDRESS": "HERMITAGE RD", "CITY": "HENRICO VA", "ZIP_CODE": "23228", "LAST_SALE_DATE": 1306886400000, "LAST_SALE_PRICE": 7000, "MAGISTERIAL_DISTRICT_NAME": "(hidden)", "MAGISTERIAL_DISTRICT_CODE": "003", "SANITARY_DISTRICT_NAME": "(hidden)", "SANITARY_DISTRICT_CODE": "01", "USE_DESCRIPTION": "Vacant < 5 Acres", "USE_CODE": "023", "RESIDENTIAL_COMMERCIAL": "R", "ACREAGE": null, "NUMBER_PROPERTY_CARDS": 1.0, "NUMBER_STORIES_COMMERCIAL": null, "BUILDING_NAME": "(hidden)", "TAX_YEAR": "2026", "LAND_VALUE_CURRENT": 25500, "IMPROVEMENTS_VALUE_CURRENT": 0, "LAND_VALUE_PRIOR": 24600, "IMPROVEMENTS_VALUE_PRIOR": 0, "IMAGE_FILE_LOCATION": "\\0416\\IMG_0003_416912.JPG", "HOUSE_NUMBER": null, "PRE_DIR": null, "ST_NAME": "(hidden)", "ST_TYPE": "RD", "SUF_DIR": null, "UNIT": " ", "ACCOUNT_STATUS": 0, "LEGAL_DESCRIPTION": "(hidden)", "SUBDIVISION_SECTION": "(hidden)", "SUBDIVISION_BLOCK": "(hidden)", "SUBDIVISION_LOT": "(hidden)", "TAX_TYPE_CODE": "1", "NEIGHBORHOOD_CODE": "4E090", "PARCEL_ACREAGE": 1.0, "PARCEL_STREET_DIRECTION": "", "PARCEL_STREET_NUMBER": "", "PARCEL_STREET_NAME": "(hidden)", "PARCEL_UNIT": "", "STATE_TAX_TYPE_CODE": "1.0", "SUBDIVISION_CODE": "(hidden)", "SUBDIVISION_NAME": "(hidden)", "WATER_SEWER_CODE": "05", "WATER_SEWER_DESCRIPTION": "Utilities Available", "NUMBER_UNITS_APARTMENT": null, "SALE_CLASSIFICATION_CODE": "17", "AIR_COOLING_CODE": null, "AIR_COOLING_DESCRIPTION": null, "SQFT_ATTIC": null, "SQFT_FINISHED_BASEMENT": null, "SQFT_BASEMENT": 0.0, "PROPERTY_CONDITION": null, "EXTERIOR_WALL_TYPE_CODE": null, "EXTERIOR_WALL_TYPE_DESCRIPTION": null, "FOUNDATION_TYPE_CODE": null, "NUMBER_FULL_BATHS": null, "NUMBER_HALF_BATHS": null, "HEATING_TYPE_CODE": null, "HEATING_TYPE_DESCRIPTION": null, "PROPERTY_GRADE_ADJUSTMENT": null, "SQFT_FINISHED": 1373.0, "SQFT_UNFINISHED": null, "NUMBER_BEDROOMS": null, "ROOF_MATERIAL_CODE": null, "ROOF_MATERIAL_DESCRIPTION": null, "APPRAISER_CODE": "V", "SQFT_BUILDING_FOOTPRINT": null, "NUMBER_STORIES_RESIDENTIAL": null, "HOUSE_STYLE_CODE": null, "HOUSE_STYLE_DESCRIPTION": null, "NUMBER_ROOMS": null, "FLOOR_MATERIAL_CODE": null, "FLOOR_MATERIAL_DESCRIPTION": null, "YEAR_BUILT": null, "DEED_BOOK": "4880", "DEED_PAGE": "1840", "Shape__Area": 41132.60252085267, "Shape__Length": 886.9011788333723}
-  row: {"OBJECTID": 2, "PID": "47639", "GPIN": "764-744-7995", "CAMA_GPIN": "764-744-7995", "ADDRESS_KEY": null, "FULL_ADDRESS": "FOREST AVE", "CITY": "HENRICO VA", "ZIP_CODE": "23226", "LAST_SALE_DATE": 462844800000, "LAST_SALE_PRICE": 0, "MAGISTERIAL_DISTRICT_NAME": "(hidden)", "MAGISTERIAL_DISTRICT_CODE": "001", "SANITARY_DISTRICT_NAME": "(hidden)", "SANITARY_DISTRICT_CODE": "01", "USE_DESCRIPTION": "Vacant Office O1-O3", "USE_CODE": "702", "RESIDENTIAL_COMMERCIAL": "C", "ACREAGE": null, "NUMBER_PROPERTY_CARDS": 1.0, "NUMBER_STORIES_COMMERCIAL": null, "BUILDING_NAME": "(hidden)", "TAX_YEAR": "2026", "LAND_VALUE_CURRENT": 600, "IMPROVEMENTS_VALUE_CURRENT": 0, "LAND_VALUE_PRIOR": 600, "IMPROVEMENTS_VALUE_PRIOR": 0, "IMAGE_FILE_LOCATION": "\\0462\\47639_47639_1_1.JPG", "HOUSE_NUMBER": null, "PRE_DIR": null, "ST_NAME": "(hidden)", "ST_TYPE": "AVE", "SUF_DIR": null, "UNIT": " ", "ACCOUNT_STATUS": 0, "LEGAL_DESCRIPTION": "(hidden)", "SUBDIVISION_SECTION": "(hidden)", "SUBDIVISION_BLOCK": "(hidden)", "SUBDIVISION_LOT": "(hidden)", "TAX_TYPE_CODE": "1", "NEIGHBORHOOD_CODE": "09154", "PARCEL_ACREAGE": 0.33, "PARCEL_STREET_DIRECTION": "", "PARCEL_STREET_NUMBER": "", "PARCEL_STREET_NAME": "(hidden)", "PARCEL_UNIT": "", "STATE_TAX_TYPE_CODE": "4.0", "SUBDIVISION_CODE": "(hidden)", "SUBDIVISION_NAME": "(hidden)", "WATER_SEWER_CODE": "01", "WATER_SEWER_DESCRIPTION": "Sewer/Water", "NUMBER_UNITS_APARTMENT": null, "SALE_CLASSIFICATION_CODE": "0", "AIR_COOLING_CODE": null, "AIR_COOLING_DESCRIPTION": null, "SQFT_ATTIC": null, "SQFT_FINISHED_BASEMENT": null, "SQFT_BASEMENT": 0.0, "PROPERTY_CONDITION": null, "EXTERIOR_WALL_TYPE_CODE": null, "EXTERIOR_WALL_TYPE_DESCRIPTION": null, "FOUNDATION_TYPE_CODE": null, "NUMBER_FULL_BATHS": null, "NUMBER_HALF_BATHS": null, "HEATING_TYPE_CODE": null, "HEATING_TYPE_DESCRIPTION": null, "PROPERTY_GRADE_ADJUSTMENT": null, "SQFT_FINISHED": 0.0, "SQFT_UNFINISHED": null, "NUMBER_BEDROOMS": null, "ROOF_MATERIAL_CODE": null, "ROOF_MATERIAL_DESCRIPTION": null, "APPRAISER_CODE": "B", "SQFT_BUILDING_FOOTPRINT": null, "NUMBER_STORIES_RESIDENTIAL": null, "HOUSE_STYLE_CODE": null, "HOUSE_STYLE_DESCRIPTION": null, "NUMBER_ROOMS": null, "FLOOR_MATERIAL_CODE": null, "FLOOR_MATERIAL_DESCRIPTION": null, "YEAR_BUILT": 0.0, "DEED_BOOK": "1933", "DEED_PAGE": "0012", "Shape__Area": 1450.8630486691416, "Shape__Length": 155.1655741008606}
+===== https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0/query?where=RESIDENTIAL_COMMERCIAL%3D%27R%27+AND+LAST_SALE_DATE%3E%3Ddate+%272024-01-01%27&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=SALE_CLASSIFICATION_CODE&f=json
+ status 200 application/json; charset=UTF-8 1299
+  first bytes: b'{"displayFieldName":"","fieldAliases":{"SALE_CLASSIFICATION_CODE":"SALE_CLASSIFICATION_CODE","n":"n"},"fields":[{"name":"SALE_CLASSIFICATION_CODE","type":"esriFieldTypeString","alias":"SALE_CLASSIFICATION_CODE","length":2},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"SALE_CLASSIFICATION_CODE":null,"n":26}},{"attributes":{"SALE_CLASSIFICATION_CODE":"0","n":12505}},{"attributes":{"SALE_CLASSIFICATION_CODE":"1","n":91}},{"attributes":{"SALE_CLASSIFICATION_CODE":"10","n":2}},{"attributes":{"SALE_CLASSIFICATION_CODE":"11","n":5299}},{"attributes":{"SALE_CLASSIFICATION_CODE":"13","n":2}},{"attributes":{"SALE_CLASSIFICATION_CODE":"15","n":1272}},{"attributes":{"SALE_CLASSIFICATION_CODE":"17","n":204}},{"attributes":{"SALE_CLASSIFICATION_CODE":"18","n":2}},{"attributes":{"SALE_CLASSIFICATION_CODE":"19","n":26}},{"attributes":{"SALE_CLASSIFICATION_CODE":"2","n":6}},{"attributes":{"SALE_CLASSIFICATION_CODE":"20","n":51}},{"attributes":{"SALE_CLASSIFICATION_CODE":"21","n":100}},{"attributes":{"SALE_CLASSIFICATION_CODE":"22","n":1}},{"attributes":{"SALE_CLASSIFICATION_CODE":"3","n":303}},{"attributes":{"SALE_CLASSIFICATION_CODE":"6","n":2810}},{"attributes":{"SALE_CLASSIFICATION_CODE":"8","n":6}},{"attributes":{"SALE_CLASSIFICATION_CODE":"9","n":20}}]}'
+  parcel-like services: []
+  layers: []
+  feat: {"SALE_CLASSIFICATION_CODE": null, "n": 26}
+  feat: {"SALE_CLASSIFICATION_CODE": "0", "n": 12505}
+  feat: {"SALE_CLASSIFICATION_CODE": "1", "n": 91}
+  feat: {"SALE_CLASSIFICATION_CODE": "10", "n": 2}
+  feat: {"SALE_CLASSIFICATION_CODE": "11", "n": 5299}
+  feat: {"SALE_CLASSIFICATION_CODE": "13", "n": 2}
+  feat: {"SALE_CLASSIFICATION_CODE": "15", "n": 1272}
+  feat: {"SALE_CLASSIFICATION_CODE": "17", "n": 204}
+  feat: {"SALE_CLASSIFICATION_CODE": "18", "n": 2}
+  feat: {"SALE_CLASSIFICATION_CODE": "19", "n": 26}
+  feat: {"SALE_CLASSIFICATION_CODE": "2", "n": 6}
+  feat: {"SALE_CLASSIFICATION_CODE": "20", "n": 51}
+  feat: {"SALE_CLASSIFICATION_CODE": "21", "n": 100}
+  feat: {"SALE_CLASSIFICATION_CODE": "22", "n": 1}
+  feat: {"SALE_CLASSIFICATION_CODE": "3", "n": 303}
+  feat: {"SALE_CLASSIFICATION_CODE": "6", "n": 2810}
+  feat: {"SALE_CLASSIFICATION_CODE": "8", "n": 6}
+  feat: {"SALE_CLASSIFICATION_CODE": "9", "n": 20}
 
-===== https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/1
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=CITY&f=json
+ status 200 application/json; charset=UTF-8 629
+  first bytes: b'{"displayFieldName":"","fieldAliases":{"CITY":"CITY","n":"n"},"fields":[{"name":"CITY","type":"esriFieldTypeString","alias":"CITY","length":30},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"CITY":null,"n":59}},{"attributes":{"CITY":"CHARLES CITY VA","n":11}},{"attributes":{"CITY":"GLEN ALLEN  VA","n":1}},{"attributes":{"CITY":"GLEN ALLEN VA","n":29201}},{"attributes":{"CITY":"HENRICO  VA","n":11}},{"attributes":{"CITY":"HENRICO VA","n":88963}},{"attributes":{"CITY":"RICHMOND VA","n":42}},{"attributes":{"CITY":"SANDSTON VA","n":6203}},{"attributes":{"CITY":"WOLFE MANOR CT VA","n":1}}]}'
+  parcel-like services: []
+  layers: []
+  feat: {"CITY": null, "n": 59}
+  feat: {"CITY": "CHARLES CITY VA", "n": 11}
+  feat: {"CITY": "GLEN ALLEN  VA", "n": 1}
+  feat: {"CITY": "GLEN ALLEN VA", "n": 29201}
+  feat: {"CITY": "HENRICO  VA", "n": 11}
+  feat: {"CITY": "HENRICO VA", "n": 88963}
+  feat: {"CITY": "RICHMOND VA", "n": 42}
+  feat: {"CITY": "SANDSTON VA", "n": 6203}
+  feat: {"CITY": "WOLFE MANOR CT VA", "n": 1}
