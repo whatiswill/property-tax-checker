@@ -1,34 +1,66 @@
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=gwinnett%20county%20parcels%20assessment
-  CensusSurveyParcels2 | Feature Service | https://services3.arcgis.com/jEYjQXUX2JTVoctH/arcgis/rest/services/CensusSurveyParcels2/FeatureServer | ltaylor_PeachtreeCorners | 01a0598c552c4f5c989ae8ac6bfa3695
-  Master_Basemap_20221228_WFL1 | Feature Service | https://services3.arcgis.com/16nyMR1mdhEaLG41/arcgis/rest/services/Master_Basemap_20221228_WFL1/FeatureServer | Misha.Plis_DIV.IWM | f3acc1648d1942d49d53ba7bb6277774
+===== https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Charleston_County_Parcel_Boundaries/FeatureServer/0
+ name: PARCEL BOUNDARIES | max rows per page: 2000
+  fields: OBJECTID | PID | GlobalID | CreationDate | Creator | EditDate | Editor | Shape__Area | Shape__Length
+ rows: 197741
+  columns: OBJECTID | PID | GlobalID | CreationDate | Creator | EditDate | Editor | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "PID": "0230000028", "GlobalID": "5b015b49-8ea1-4875-8438-2b0b9a4c8b9e", "CreationDate": 1797862624139, "Creator": "agosnell_chascogis", "EditDate": 1797862624139, "Editor": "agosnell_chascogis", "Shape__Area": 110399.25305175781, "Shape__Length": 1406.9436482500791}
+  row: {"OBJECTID": 4, "PID": "0230000042", "GlobalID": "9230f24b-3e14-4575-b52b-b3aafa19a49b", "CreationDate": 1797862624139, "Creator": "agosnell_chascogis", "EditDate": 1797862624139, "Editor": "agosnell_chascogis", "Shape__Area": 35567.75244140625, "Shape__Length": 796.3778952441411}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=chatham%20county%20georgia%20parcels%20sagis
-  Chatham Canopy Vector Data | Feature Service | https://services2.arcgis.com/I9cUOJUZvdGAJncI/arcgis/rest/services/Chatham_Canopy_Data/FeatureServer | tgiarrusso | 9951f0c2931b464fbfa345ab3ce228ec
-  Winter Weather Map Update | Feature Service | https://services5.arcgis.com/CEpuXecVrKGiDoOH/arcgis/rest/services/Winter_Weather_Map_Update/FeatureServer | Brian.Conaway | fb57d4b6d62b42fc955fa00e9f7dd49a
-  Road _ Bridge Priority Map | Feature Service | https://services5.arcgis.com/CEpuXecVrKGiDoOH/arcgis/rest/services/Road___Bridge_Priority_Map/FeatureServer | Brian.Conaway | 75465ffad9ad47299c6d40490c58713f
-  Proposed FLUM Changes_WFL1 | Feature Service | https://services2.arcgis.com/2SoNIbP3sKErGFHa/arcgis/rest/services/Proposed_FLUM_Changes_WFL1/FeatureServer | coxv_SAGIS | 115233ea35a84697baeb135a3b6c2f92
+===== https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/39
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=cherokee%20county%20georgia%20parcels
-  Land Lottery Map of Bartow County | Web Mapping Application | https://evhsonline.maps.arcgis.com/apps/webappviewer/index.html?id=292c47854dd44513b9adbc69a2b08783 | EVHSAdmin | 292c47854dd44513b9adbc69a2b08783
-  Land Lottery Map of Bartow | Web Map | None | EVHSAdmin | d68d3b2db5d74d0cbbc546171bef43e7
-  Native Americans in Bartow County | Web Mapping Application | https://evhsonline.maps.arcgis.com/apps/webappviewer/index.html?id=aa71c4fd86db41918402575a4d81cc11 | EVHSAdmin | aa71c4fd86db41918402575a4d81cc11
-  Native Americans in Bartow | Web Map | None | KSUGISLab | e0bdaa3a0e3b4d11baedde5e5d43955b
-  LandPro 2012 | Feature Service | https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/LandPro_2012/FeatureServer | ryanbarrett | 0823030f80a749e99f867bb6a9deca7f
-  Ball Ground City Map | Web Experience | https://experience.arcgis.com/experience/1e6ecfd49502439faa6d7a372e7f9937 | CityOfBallGround | 1e6ecfd49502439faa6d7a372e7f9937
-  Atlanta Food Refugia_WFL1 | Feature Service | https://services7.arcgis.com/lywOeXBd71oqDPrG/arcgis/rest/services/Atlanta_Food_Refugia_WFL1/FeatureServer | mehill3_emory | d3fa00bd7f77461199274390bb1e420f
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=charleston%20county%20parcels%20assessor
-  Land Use Classification | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Land_Use/FeatureServer | mradams_chascogis | c9d729b7203d4360b4383d5199afabbd
-  Edisto Parcels_Major Flooding_MLC | Feature Service | https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/Edisto_Parcels_Major_Flooding_MLC/FeatureServer | callahanml@g.cofc.edu_SCGIS | cfecde75b7034ca4b44cae75207a9361
-  Edisto Parcels_ Moderate Flooding_MLC2 | Feature Service | https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/Edisto_Parcels__Moderate_Flooding_MLC2/FeatureServer | callahanml@g.cofc.edu_SCGIS | b6b3376903284770bcf830b612707183
-  Edisto Parcels_ Minor Flooding_MLC_2 | Feature Service | https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/Edisto_Parcels__Minor_Flooding_MLC_2/FeatureServer | callahanml@g.cofc.edu_SCGIS | 21814ef638fd4d35b61f94b3513ad287
-  External Website | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/External_Website/FeatureServer | mradams_chascogis | d6a4ebb0ed5d4a0aafaab05cb4c7e704
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=50&q=owner:agosnell_chascogis
+  Water | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Water/FeatureServer | agosnell_chascogis | 13127bfa97704815b43493fecd3f6a02
+  Charleston County Streets | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Charleston_County_Streets/FeatureServer | agosnell_chascogis | 976d2691836441b2a991b8f9ed3fcf63
+  Charleston County Council Districts | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Charleston_County_Council_Districts/FeatureServer | agosnell_chascogis | 477aafebee754ef5a3a0d68bbb986b57
+  Postal Codes | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Postal_Codes/FeatureServer | agosnell_chascogis | b29d15e042fc4dfba439e1d7ba690b04
+  2025 Building Outlines | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/FEATURES_SDE_S_BLDG_2025/FeatureServer | agosnell_chascogis | 64f5ee87a8774a8e92b94814c68ea7e9
+  Charleston_County_Boundary | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Charleston_County_Boundary/FeatureServer | agosnell_chascogis | 745afc3fd56e4817a377fbb5ccdc2ed9
+  Charleston County GIS | StoryMap | https://storymaps.arcgis.com/stories/b826823364e44978b51319105d0cf5c2 | agosnell_chascogis | b826823364e44978b51319105d0cf5c2
+  Charleston County GIS | Hub Site Application | https://charleston-county-gis-chascogis.hub.arcgis.com | agosnell_chascogis | b96c970103654cd082d5f126daff4f30
+  FEMA Flood Zones | Web Map |  | agosnell_chascogis | 19ca0615638c41fe88bf6c69f64b077d
+  TPL_ParkServe_10MWServiceAreas_CharlestonCounty | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/TPL_ParkServe_10MWServiceAreas_CharlestonCounty/FeatureServer | agosnell_chascogis | 1ca0c748310c43dab74835aab2e6960c
   Charleston County Parcel Boundaries | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Charleston_County_Parcel_Boundaries/FeatureServer | agosnell_chascogis | 7594b8f18f5c4e4fa2af2ad06a5da5c2
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=richland%20county%20sc%20parcels
-  University of South Carolina System Parcels  | Feature Service | https://services1.arcgis.com/pRKvFlmLlelBHFfD/arcgis/rest/services/USC_System_Parcels/FeatureServer | kevinbhaynes | 720e235e58de4ee89845db94a25bb794
-  Lexington Richland Web Map | Web Map |  | RFA_Administrator | 927cdf93051c4979b30decca7368b14a
-  ColumbiaSC_Parcels_Address | Feature Service | https://services5.arcgis.com/74bZbbuf05Ctvbzv/arcgis/rest/services/ColumbiaSC_Parcels_Address/FeatureServer | sshrestha_hla | d83e27ca520a4946a229bc457f525d8f
-  Parcels - SC - Richland County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/39 | GDITAdmin | c7aab114e9714d67b114498b0770c2d7
-  Parcels - SC - Richland County -Latest | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/39 | mcadirci | a77a97d2248549da80b1cc21003101e2
+  Reserve Street Names | Web Experience | https://experience.arcgis.com/experience/803be6db729d4c19b5261b558634a39d | agosnell_chascogis | 803be6db729d4c19b5261b558634a39d
+  Addressing | StoryMap | https://storymaps.arcgis.com/stories/67535619d263413286b1cedcdceea7b5 | agosnell_chascogis | 67535619d263413286b1cedcdceea7b5
+  Street Name Table | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Street_Name_Table/FeatureServer | agosnell_chascogis | 2950bca2214f4d4c92fe3d29ad2a07bd
+  Municipal Boundary Map | Web Map |  | agosnell_chascogis | 64de23c851de4480a90f9ea2df943a7d
+  County Council Districts | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/County_Council_2020/FeatureServer | agosnell_chascogis | b12bc2d20ab44f1ba19aff659635761f
+  Open Data | Hub Page |  | agosnell_chascogis | 8fe71407220f49c6ae7a55ca8c14a2f8
+  Charleston County Council Districts | Web Map |  | agosnell_chascogis | 6a0a14a5066848d88245f12499736493
+  SC_House | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/SC_House/FeatureServer | agosnell_chascogis | 04c229ce0d804341af2f71cc64ac8b76
+  County_Council | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/County_Council/FeatureServer | agosnell_chascogis | 53153e5c3db44c8da286994d7be8209d
+  SC_Senate | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/SC_Senate/FeatureServer | agosnell_chascogis | a4aa17b997184538aaeaa6e5f6be6b35
+  Mosquito Control Spray Zones | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Mosquito_Control_Spray_Zones/FeatureServer | agosnell_chascogis | e478d8d40b8347408a278a9fa599d64b
+  CC911RoadClosures | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/CC911RoadClosures/FeatureServer | agosnell_chascogis | a7f0e6032f544c4eb774e078bb3a7182
+  GISViewer | Image | None | agosnell_chascogis | c910972b648e4fd0b11a7e60ce1c5453
+  Special Protection Areas | Web Map |  | agosnell_chascogis | 7a58676622674bb29c34e7a597a5df66
+  US_House | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/US_House/FeatureServer | agosnell_chascogis | cfbadc92cf894206b420ced40f2841ac
+  Coversheets | Web Experience | https://experience.arcgis.com/experience/50a77fe2a24b4e6c89777454b21c813d/ | agosnell_chascogis | 50a77fe2a24b4e6c89777454b21c813d
+  CC_VOTING_PRECINCT | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/CC_VOTING_PRECINCT/FeatureServer | agosnell_chascogis | c53ccd3f855544c69cb6aa9990a3279a
+  MyElectedRep | Web Map |  | agosnell_chascogis | 4e304883b6004e559b414f7406c56eeb
+  Urban_Area | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Urban_Area/FeatureServer | agosnell_chascogis | 8fe72e0ee48943298de5f8ea9db6824a
+  Polling Places | Web Map |  | agosnell_chascogis | 6fc703e8791044e587f8baaf1b8ebdbc
+  Folly Viewer Web Map | Web Map |  | agosnell_chascogis | 75da4f74e3494c47a843a2f8b2f30940
+  County Parking_WFL1 | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/County_Parking_WFL1/FeatureServer | agosnell_chascogis | df322bcf1b2e45c08d304abccb331181
+  USACensus2020RedistrictingBlockGroups_CC | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/USACensus2020RedistrictingBlockGroups_CC/FeatureServer | agosnell_chascogis | 091b5c72085444bbb0b4d1a2fc8351b9
+  Corridors_Parcels_unprotected | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Corridors_Parcels_unprotected/FeatureServer | agosnell_chascogis | ef28b610af23413884a4eae36b0f1a8a
+  GISDAY | StoryMap Theme | None | agosnell_chascogis | 4b9dcfa01e5e4dd79e9136eb208a11f5
+  Tax Districts | Web Map |  | agosnell_chascogis | e8bc2bebbff644839dcab7dc72b84055
+  Greenbelt_Public_copy | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Greenbelt_Public_copy/FeatureServer | agosnell_chascogis | 715e08cbc09145949759b0ca0fcc093e
+  Greenbelt_Future_copy | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Greenbelt_Future_copy/FeatureServer | agosnell_chascogis | 02343c88c40247ad89f341d69f1608b1
+  Charleston County Industrial Zoning | Web Map | None | agosnell_chascogis | 2f79cff55d6b4e17bc5765eb6c312f64
+  10minpublic_population | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/10minpublic_population/FeatureServer | agosnell_chascogis | c4a1d5f576f943c0b8c498cc531f5f1d
+  Greenbelt_Public_10minWalk_Points | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Greenbelt_Public_10minWalk_Points/FeatureServer | agosnell_chascogis | 517ce6e7970c41be9b849fb0f8912aba
+  Palmetto Road Closures | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/Palmetto_Road_Closures/FeatureServer | agosnell_chascogis | a501d3901de94dbf8780f91127279918
+  NewMyElectedRepMap-Copy | Web Map |  | agosnell_chascogis | 6e13599b20814996baaed4b08f2a4071
+  PIOViewer | Web Experience | https://experience.arcgis.com/experience/91824d67bb604d2596ea0d7a894e0eed/ | agosnell_chascogis | 91824d67bb604d2596ea0d7a894e0eed
+  reservestreetname | Image | None | agosnell_chascogis | eeee80cb4e894d74838a1b751cf198ff
+  Energov Citizen Map | Web Map | None | agosnell_chascogis | 5515b1ded319474e975a6e0ebec62445
+  NC_Council_Districts | Feature Service | https://services.arcgis.com/jR9eNCjAkxwH2nLe/arcgis/rest/services/NC_Council_Districts/FeatureServer | agosnell_chascogis | c91b50898adb453689b969c04d7e83f3
+  Municipal Boundaries | Web Map | None | agosnell_chascogis | 9d87834b108e43d8987fbd552c8d8364
+  Addressing | Hub Page |  | agosnell_chascogis | 230a58df4a1e447ba2533443afe0a60f
