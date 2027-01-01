@@ -3150,6 +3150,60 @@
    ]
   },
   {
+   "name": "Bartow",
+   "slug": "bartow-ga",
+   "state": "GA",
+   "cities": [
+    {
+     "name": "Adairsville",
+     "file": "adairsville.json",
+     "homes": 1966
+    },
+    {
+     "name": "Bartow County",
+     "file": "bartow-county.json",
+     "homes": 23047
+    },
+    {
+     "name": "Cartersville",
+     "file": "cartersville.json",
+     "homes": 7382
+    },
+    {
+     "name": "Emerson",
+     "file": "emerson.json",
+     "homes": 557
+    },
+    {
+     "name": "Euharlee",
+     "file": "euharlee.json",
+     "homes": 1443
+    },
+    {
+     "name": "Kingston",
+     "file": "kingston.json",
+     "homes": 478
+    },
+    {
+     "name": "Taylorsville",
+     "file": "taylorsville.json",
+     "homes": 59
+    },
+    {
+     "name": "White",
+     "file": "white.json",
+     "homes": 167
+    }
+   ],
+   "homes": 35105,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2025,
+   "source": "Bartow County Board of Assessors"
+  },
+  {
    "name": "Bastrop",
    "slug": "bastrop-tx",
    "state": "TX",
