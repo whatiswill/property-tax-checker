@@ -63,6 +63,26 @@ function salesStats(homes) {
   return { n, below };
 }
 
+/* A place's own figures for its sales page: medians across every home on record, the same by living-area band, and
+   how the recent counted sales compare with the value on record. Counts and medians of public records only. */
+const BANDS = [[0, 1200, 'Under 1,200'], [1200, 1800, '1,200-1,799'], [1800, 2500, '1,800-2,499'], [2500, Infinity, '2,500+']];
+function profile(homes) {
+  const vals = [], per = [], size = [], year = [], price = [], ratio = [], bands = BANDS.map(() => ({ n: 0, vals: [], per: [] }));
+  for (const h of homes) {
+    if (!(h.emv > 0)) continue;
+    vals.push(h.emv);
+    if (h.year > 1700) year.push(h.year);
+    if (h.sqft > 0) {
+      size.push(h.sqft); per.push(h.emv / h.sqft);
+      const b = bands[BANDS.findIndex(x => h.sqft >= x[0] && h.sqft < x[1])]; b.n++; b.vals.push(h.emv); b.per.push(h.emv / h.sqft);
+    }
+    if (h.price > 0 && h.sale && h.sale >= SINCE && h.price >= 0.5 * h.emv) { price.push(h.price); ratio.push(h.emv / h.price); }
+  }
+  const mid = a => Math.round(FAC.median(a) || 0);
+  return { midValue: mid(vals), midPer: mid(per), midSize: mid(size), midYear: mid(year), midPrice: mid(price),
+    ratio: Math.round(100 * (FAC.median(ratio) || 0)), bands: bands.map(b => ({ n: b.n, midValue: mid(b.vals), midPer: mid(b.per) })) };
+}
+
 /* Share of sampled homes whose value per square foot stands above at least 3 of 4 similar nearby homes by $10,000+
    (the checker's "Take a closer look" result). */
 async function standsAbove(c, files, total) {
@@ -196,6 +216,18 @@ function howToFile(p) {
 <p class="small">Taken from the board's own pages, checked in December 2026. Rules can change, so the board's instructions are the final word.</p></section>`;
 }
 
+/* "<Place> at a glance": the place's own medians and a table by home size. */
+function glance(p) {
+  const f = p.prof; if (!f || !f.midValue) return '';
+  const v = p.kind === 'oh' ? "county's value" : 'assessment';
+  const rows = f.bands.map((b, i) => b.n >= 20 ? `<tr><td style="white-space:nowrap">${BANDS[i][2]}</td><td class="n">${num(b.n)}</td><td class="n">$${num(b.midValue)}</td><td class="n">$${num(b.midPer)}</td></tr>` : '').join('');
+  const sold = f.midPrice && p.n >= 60 && f.ratio >= 70 && f.ratio <= 115 ? ` Among the ${num(p.n)} homes with a counted sale since January 2025, the median price was $${num(f.midPrice)}, and the ${v} was typically ${f.ratio}% of the price paid.` : '';
+  return `<section><h2>${esc(p.name)} ${p.kind === 'oh' ? 'property values' : 'assessed values'} at a glance</h2>
+<p>The median ${p.kind === 'oh' ? 'county value' : 'assessment'} of a ${esc(p.name)} house or condo is $${num(f.midValue)}${f.midPer ? `, or $${num(f.midPer)} per square foot` : ''}.${f.midSize ? ` The median home has ${num(f.midSize)} square feet of living area${f.midYear ? ` and was built in ${f.midYear}` : ''}.` : ''}${sold}</p>
+${rows ? `<div style="overflow-x:auto"><style>.g th,.g td{padding:9px 3px;font-size:13px}</style><table class="g"><thead><tr><th>Sq ft</th><th class="n">Homes</th><th class="n">Value</th><th class="n" style="white-space:nowrap">Per sq ft</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="small">Medians from public records. If your home sits well above the per-square-foot figure for its size, <a href="${p.check}">check your address</a> to see it against its nearest similar homes.</p>` : ''}</section>`;
+}
+
 function page(p) {
   const share = pct(p.below, p.n), above = pct(p.over, p.tested), where = p.kind === 'oh' ? `${p.name}, Ohio` : `${p.name}, Massachusetts`;
   const valueWord = p.kind === 'oh' ? "county's value" : 'assessment';
@@ -219,6 +251,7 @@ ${checkForm(p.check)}
 <main class="wrap">
 <section><h2>The deadline</h2>${deadline(p)}</section>
 ${howToFile(p)}
+${glance(p)}
 ${rows ? `<section><h2>By area</h2><p>Areas with at least ${MIN_PLACE_SALES} counted sales, highest share first.</p><table><thead><tr><th>Area</th><th class="n">Sales</th><th class="n">Below</th></tr></thead><tbody>${rows}</tbody></table></section>` : ''}
 <section><h2>How we counted</h2>
 <p>We looked at all ${num(p.homes)} houses and condos in the ${p.kind === 'oh' ? "auditor's" : "state's"} public parcel records for ${esc(p.name)}. The records keep each home's last recorded sale. A sale counts if it closed on or after January 1, 2025 at a price of at least half the ${valueWord}; we leave out lower prices because many are not open-market sales. These are not verified open-market sales. "Below" means the price was at least $10,000 under the ${valueWord} on record today.</p>
@@ -318,13 +351,13 @@ async function countyFacts(c) {
     const parts = files.map(f => ({ name: f.name, ...salesStats(f.homes) })).filter(p => p.n >= MIN_PLACE_SALES)
       .sort((x, y) => y.below / y.n - x.below / x.n);
     out.places.push({ kind: 'oh', name: `${c.name} County`, state: 'Ohio', slug: `${cslug}-county-oh`,
-      homes: all.length, ...s, ...a, parts, check: `/?c=${c.slug}` });
+      homes: all.length, ...s, ...a, parts, prof: profile(all), check: `/?c=${c.slug}` });
   }
   if (st === 'MA') for (const f of files) {
     if (!FAC.maOpen(`${c.slug}/${f.file}`)) continue;
     const homes = f.homes, s = salesStats(homes), a = await standsAbove(c, [f], homes.length);
     out.places.push({ kind: 'ma', file: f.file, name: f.name, state: 'Massachusetts', slug: `${slug(f.name)}-ma`, at: centre(homes),
-      homes: homes.length, ...s, ...a, parts: [], check: `/?st=ma&near=${c.slug}~${slug(f.base)}` });
+      homes: homes.length, ...s, ...a, parts: [], prof: profile(homes), check: `/?st=ma&near=${c.slug}~${slug(f.base)}` });
   }
   if (files.length) out.agg = { tested: 0, gaps: [], yearly: [] };
   for (const f of files) f.t = await sampleFile(c, f, out.agg);
