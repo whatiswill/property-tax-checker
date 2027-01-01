@@ -6,13 +6,27 @@ import ssl as _ssl
 _ctx = _ssl.create_default_context()
 _ctx.options |= getattr(_ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)  # some county servers still need legacy renegotiation
 urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPSHandler(context=_ctx)))
-HIDE = re.compile(r"^m_|^additional|^addl|propertyde|descr|person|taxpayer|^tp_|own|grant|mail|maddr|addressline|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", re.I)
+HIDE = re.compile(r"^m_|^additional|^addl|propertyde|legaldesc|person|taxpayer|^tp_|own|grant|mail|maddr|addressline|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", re.I)
+
+
+WORDS = re.compile(r"^[A-Za-z][A-Za-z.,'&-]*( +[A-Za-z][A-Za-z.,'&-]*)+$")  # two or more words, no digits: could be a person
+SAFE = re.compile(r"city|town|place|muni|juris|use|class|type|style|status|zone|district|neigh|county|state|cond|qual", re.I)
+
+
+def mask(h, v):
+    """Hide owner-like columns, and any other text that looks like a name (words only, no digits)."""
+    h = str(h)
+    if HIDE.search(h):
+        return "(hidden)"
+    if isinstance(v, str) and WORDS.match(v.strip()) and not SAFE.search(h):
+        return "(words)"
+    return v
 
 
 def show(header, rows):
     print("  columns:", " | ".join(str(h) for h in header))
     for r in rows:
-        print("  row:", json.dumps({str(h): ("(hidden)" if HIDE.search(str(h)) else v) for h, v in zip(header, r)}, default=str)[:2500])
+        print("  row:", json.dumps({str(h): mask(h, v) for h, v in zip(header, r)}, default=str)[:2500])
 
 
 def xlsx(fh):
@@ -163,7 +177,7 @@ def one(name, fh):
                 print("  layers:", [(x.get("id"), x.get("name")) for x in d.get("layers", []) + d.get("tables", [])])
                 for f in (d.get("features") or [])[:400]:  # query results: one line per row, owner-like keys hidden
                     a = f.get("attributes") or {}
-                    print("  feat:", json.dumps({k: ("(hidden)" if HIDE.search(k) else v) for k, v in a.items()}, default=str)[:1500])
+                    print("  feat:", json.dumps({k: mask(k, v) for k, v in a.items()}, default=str)[:1500])
             except ValueError:
                 pass
             found = sorted(set(re.findall(rb"https?://[^\"'\\ <>]+(?:FeatureServer|MapServer)(?:/\d+)?", body)))
