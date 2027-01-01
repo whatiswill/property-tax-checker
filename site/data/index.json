@@ -1475,6 +1475,60 @@
    "source": "Allen County Auditor"
   },
   {
+   "name": "Anderson",
+   "slug": "anderson-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Anderson County",
+     "file": "anderson-county.json",
+     "homes": 8326
+    },
+    {
+     "name": "Andersonville",
+     "file": "andersonville.json",
+     "homes": 185
+    },
+    {
+     "name": "Briceville",
+     "file": "briceville.json",
+     "homes": 101
+    },
+    {
+     "name": "Clinton",
+     "file": "clinton.json",
+     "homes": 2809
+    },
+    {
+     "name": "Norris",
+     "file": "norris.json",
+     "homes": 551
+    },
+    {
+     "name": "Oak Ridge",
+     "file": "oak-ridge.json",
+     "homes": 8530
+    },
+    {
+     "name": "Oliver Springs",
+     "file": "oliver-springs.json",
+     "homes": 838
+    },
+    {
+     "name": "Rocky Top",
+     "file": "rocky-top.json",
+     "homes": 381
+    }
+   ],
+   "homes": 21721,
+   "with_size": 1.0,
+   "with_sale": 0.521,
+   "value_year": 2020,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2020,
+   "source": "Anderson County Assessor of Property"
+  },
+  {
    "name": "Anne Arundel",
    "slug": "anne-arundel-md",
    "state": "MD",
@@ -27842,6 +27896,60 @@
   },
   {
    "name": "Jefferson",
+   "slug": "jefferson-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Baneberry",
+     "file": "baneberry.json",
+     "homes": 97
+    },
+    {
+     "name": "Dandridge",
+     "file": "dandridge.json",
+     "homes": 849
+    },
+    {
+     "name": "Jefferson City",
+     "file": "jefferson-city.json",
+     "homes": 2074
+    },
+    {
+     "name": "Jefferson County",
+     "file": "jefferson-county.json",
+     "homes": 7519
+    },
+    {
+     "name": "Morristown",
+     "file": "morristown.json",
+     "homes": 2
+    },
+    {
+     "name": "New Market",
+     "file": "new-market.json",
+     "homes": 431
+    },
+    {
+     "name": "Strawberry Plains",
+     "file": "strawberry-plains.json",
+     "homes": 574
+    },
+    {
+     "name": "White Pine",
+     "file": "white-pine.json",
+     "homes": 728
+    }
+   ],
+   "homes": 12275,
+   "with_size": 1.0,
+   "with_sale": 0.412,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Jefferson County Assessor of Property"
+  },
+  {
+   "name": "Jefferson",
    "slug": "jefferson-mt",
    "state": "MT",
    "cities": [
@@ -33773,6 +33881,41 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Martin County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Maury",
+   "slug": "maury-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Columbia",
+     "file": "columbia.json",
+     "homes": 14295
+    },
+    {
+     "name": "Maury County",
+     "file": "maury-county.json",
+     "homes": 10767
+    },
+    {
+     "name": "Mount Pleasant",
+     "file": "mount-pleasant.json",
+     "homes": 1495
+    },
+    {
+     "name": "Spring Hill",
+     "file": "spring-hill.json",
+     "homes": 7244
+    }
+   ],
+   "homes": 33801,
+   "with_size": 1.0,
+   "with_sale": 0.612,
+   "other_year_dropped": 41,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2025,
+   "source": "Maury County Assessor of Property"
   },
   {
    "name": "McCone",
@@ -46323,6 +46466,55 @@
    "source": "Seneca County Auditor"
   },
   {
+   "name": "Sevier",
+   "slug": "sevier-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Fairgarden",
+     "file": "fairgarden.json",
+     "homes": 166
+    },
+    {
+     "name": "Gatlinburg",
+     "file": "gatlinburg.json",
+     "homes": 178
+    },
+    {
+     "name": "Pigeon Forge",
+     "file": "pigeon-forge.json",
+     "homes": 1198
+    },
+    {
+     "name": "Pittman Center",
+     "file": "pittman-center.json",
+     "homes": 32
+    },
+    {
+     "name": "Sevier County",
+     "file": "sevier-county.json",
+     "homes": 14164
+    },
+    {
+     "name": "Sevierville",
+     "file": "sevierville.json",
+     "homes": 4143
+    },
+    {
+     "name": "Seymour",
+     "file": "seymour.json",
+     "homes": 3725
+    }
+   ],
+   "homes": 23606,
+   "with_size": 1.0,
+   "with_sale": 0.302,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Sevier County Assessor of Property"
+  },
+  {
    "name": "Seward",
    "slug": "seward-ne",
    "state": "NE",
@@ -57076,6 +57268,13 @@
   }
  ],
  "skipped": [
+  {
+   "name": "Bradley",
+   "slug": "bradley-tn",
+   "homes": 3,
+   "with_size": 1.0,
+   "with_sale": 0.0
+  },
   {
    "name": "Carter",
    "slug": "carter-mt",

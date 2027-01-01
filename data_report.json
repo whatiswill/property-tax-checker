@@ -318,6 +318,33 @@
   "with_sale": 0.444,
   "with_size": 1.0
  },
+ "anderson-tn": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.52,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 21721,
+  "pay_year": 2020,
+  "rows": 21816,
+  "source": "Anderson County Assessor of Property",
+  "useclass_top": [
+   [
+    "Residential",
+    21816
+   ]
+  ],
+  "value_year": 2020,
+  "with_sale": 0.521,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "anne-arundel-md": {
   "filled": {
    "ANUMBER": 1.0,
@@ -1024,6 +1051,28 @@
   "with_sale": 0.057,
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
+ },
+ "bradley-tn": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 3,
+  "rows": 3,
+  "useclass_top": [
+   [
+    "Residential",
+    3
+   ]
+  ],
+  "with_sale": 0.0,
+  "with_size": 1.0
  },
  "brazoria-tx": {
   "filled": {
@@ -6340,6 +6389,33 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "jefferson-tn": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.41,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 12275,
+  "pay_year": 2026,
+  "rows": 12277,
+  "source": "Jefferson County Assessor of Property",
+  "useclass_top": [
+   [
+    "Residential",
+    12277
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.412,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "jefferson-tx": {
   "filled": {
    "ANUMBER": 1.0,
@@ -7747,6 +7823,34 @@
   "value_year": 2026,
   "with_sale": 0.086,
   "with_size": 0.99,
+  "year_basis": "Stated in the county's file."
+ },
+ "maury-tn": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.61,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 33801,
+  "other_year_dropped": 41,
+  "pay_year": 2025,
+  "rows": 33851,
+  "source": "Maury County Assessor of Property",
+  "useclass_top": [
+   [
+    "Residential",
+    33851
+   ]
+  ],
+  "value_year": 2025,
+  "with_sale": 0.612,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "mccone-mt": {
@@ -10973,6 +11077,33 @@
   "value_year": 2025,
   "with_sale": 0.417,
   "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "sevier-tn": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.3,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 23606,
+  "pay_year": 2026,
+  "rows": 23606,
+  "source": "Sevier County Assessor of Property",
+  "useclass_top": [
+   [
+    "Residential",
+    23606
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.302,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "seward-ne": {
