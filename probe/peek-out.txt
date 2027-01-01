@@ -1,36 +1,34 @@
 
-===== https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Pueblo_Parcels__082725/FeatureServer/0
+===== https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/Parcels/FeatureServer/0
  name: None | max rows per page: None
   fields: 
  rows: None
   columns: 
 
-===== https://maps.elbertcounty-co.gov/data/rest/services/Tax_Parcels_of_Elbert_County_Colorado/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://gis.kcgov.us/arcgis/rest/services?f=json
+ status 200 application/json; charset=utf-8 113
+  first bytes: b'{"status":"error","messages":["Could not access any server machines. Please contact your system administrator."]}'
+  parcel-like services: []
+  layers: []
 
-===== https://services8.arcgis.com/fRzYA77NIM7odeAM/arcgis/rest/services/CHAFFEE_PARCELS_20260803/FeatureServer/0
- name: CHAFFEE_PARCELS_20260803 | max rows per page: 2000
-  fields: FID | RecepNum | PARCEL | PARCELN | MAP | GIS_TYPE | LOT | BLK | SUB | MAPLOC | STREETNO | PREDIRECTI | STREETNAME | STREETTYPE | UNITTYPE | UNITNAME | PROPERTYCI | ADDRESS | BUSINESSNA | MR | EXEMPT | STATUS | ACCT_TYPE | FIRE_DIST | TAX_DIST | NOTE_01 | NOTE_02 | Plat_Acres | GIS_Acres | Plat_SqFt | GIS_SqFt | Shape_Leng | Shape_Area | NBHDCODE | LONG_X | LAT_Y | GlobalID | ACCOUNTNO | PARCELNO | ACCTTYPE | ACCTSTATUS | DEFAULTTAX | NAME1 | NAME2 | ADDRESS1 | ADDRESS2 | CITY | COUNTRY | STATECODE | ZIPCODE | STREETNO_1 | PREDIREC_1 | STREETNA_1 | STREETTY_1 | UNITNAME_1 | PROPERTY_1 | OBJECTID_1 | Shape__Area | Shape__Length
- rows: 18403
-  columns: FID | RecepNum | PARCEL | PARCELN | MAP | GIS_TYPE | LOT | BLK | SUB | MAPLOC | STREETNO | PREDIRECTI | STREETNAME | STREETTYPE | UNITTYPE | UNITNAME | PROPERTYCI | ADDRESS | BUSINESSNA | MR | EXEMPT | STATUS | ACCT_TYPE | FIRE_DIST | TAX_DIST | NOTE_01 | NOTE_02 | Plat_Acres | GIS_Acres | Plat_SqFt | GIS_SqFt | Shape_Leng | Shape_Area | NBHDCODE | LONG_X | LAT_Y | GlobalID | ACCOUNTNO | PARCELNO | ACCTTYPE | ACCTSTATUS | DEFAULTTAX | NAME1 | NAME2 | ADDRESS1 | ADDRESS2 | CITY | COUNTRY | STATECODE | ZIPCODE | STREETNO_1 | PREDIREC_1 | STREETNA_1 | STREETTY_1 | UNITNAME_1 | PROPERTY_1 | OBJECTID_1 | Shape__Area | Shape__Length
-  row: {"FID": 1, "RecepNum": " ", "PARCEL": "368316200005", "PARCELN": 368316200005, "MAP": "005", "GIS_TYPE": "Exempt: CO", "LOT": "(words)", "BLK": " ", "SUB": "(hidden)", "MAPLOC": "3683", "STREETNO": " ", "PREDIRECTI": " ", "STREETNAME": "(hidden)", "STREETTYPE": " ", "UNITTYPE": " ", "UNITNAME": "(hidden)", "PROPERTYCI": "UNINCORPORATED", "ADDRESS": "UNINCORPORATED", "BUSINESSNA": "(words)", "MR": " ", "EXEMPT": "(words)", "STATUS": "Active", "ACCT_TYPE": "Exempt", "FIRE_DIST": "(words)", "TAX_DIST": "04", "NOTE_01": " ", "NOTE_02": " ", "Plat_Acres": 1200, "GIS_Acres": 1207.52586254, "Plat_SqFt": 0, "GIS_SqFt": 52599826.5724, "Shape_Leng": 11335.6193491, "Shape_Area": 4886683.79205, "NBHDCODE": 0, "LONG_X": 402807.490985, "LAT_Y": 4271450.94508, "GlobalID": "{69C1F6AB-834D-428E-BF84-B72EC1892813}", "ACCOUNTNO": "R368316200005", "PARCELNO": "368316200005", "ACCTTYPE": "Exempt", "ACCTSTATUS": "A", "DEFAULTTAX": "04", "NAME1": "(hidden)", "NAME2": "(hidden)", "ADDRESS1": " ", "ADDRESS2": " ", "CITY": " ", "COUNTRY": " ", "STATECODE": "CO", "ZIPCODE": "0", "STREETNO_1": " ", "PREDIREC_1": " ", "STREETNA_1": " ", "STREETTY_1": " ", "UNITNAME_1": "(hidden)", "PROPERTY_1": "(words)", "OBJECTID_1": 15438, "Shape__Area": 8014298.62890625, "Shape__Length": 14503.867059846483}
-  row: {"FID": 2, "RecepNum": " ", "PARCEL": "353317200029", "PARCELN": 353317200029, "MAP": "029", "GIS_TYPE": "Parcel", "LOT": "18", "BLK": " ", "SUB": "(hidden)", "MAPLOC": "3533 17", "STREETNO": "12789", "PREDIRECTI": " ", "STREETNAME": "(hidden)", "STREETTYPE": " ", "UNITTYPE": " ", "UNITNAME": "(hidden)", "PROPERTYCI": "UNINCORPORATED", "ADDRESS": "12789 CO RD 261 P UNINCORPORATED", "BUSINESSNA": " ", "MR": " ", "EXEMPT": "NO", "STATUS": "Active", "ACCT_TYPE": "Residential", "FIRE_DIST": "(words)", "TAX_DIST": "02", "NOTE_01": " ", "NOTE_02": " ", "Plat_Acres": 5.77, "GIS_Acres": 5.77142848236, "Plat_SqFt": 0, "GIS_SqFt": 251403.424692, "Shape_Leng": 624.88285183, "Shape_Area": 23342.8800919, "NBHDCODE": 518, "LONG_X": -106.10972634, "LAT_Y": 38.68040908, "GlobalID": "{1467521A-ED39-4D8D-B41B-8D0B534282A7}", "ACCOUNTNO": "R353317200029", "PARCELNO": "353317200029", "ACCTTYPE": "Residential", "ACCTSTATUS": "A", "DEFAULTTAX": "02", "NAME1": "(hidden)", "NAME2": "(hidden)", "ADDRESS1": " ", "ADDRESS2": "12789 COUNTY ROAD 261P", "CITY": "NATHROP", "COUNTRY": " ", "STATECODE": "CO", "ZIPCODE": "812368720", "STREETNO_1": "12789", "PREDIREC_1": " ", "STREETNA_1": "COUNTY ROAD 261 P", "STREETTY_1": " ", "UNITNAME_1": "(hidden)", "PROPERTY_1": "(words)", "OBJECTID_1": 4960, "Shape__Area": 38388.23046875, "Shape__Length": 801.3996647687577}
-
-===== https://services3.arcgis.com/iISaUisYi4rM2M0D/arcgis/rest/services/Delta_County_Parcels_01232025/FeatureServer/0
- name: Delta_County_Parcels_01232025 | max rows per page: 2000
-  fields: FID | TaxPIN_GIS | Shape__Area | Shape__Length
- rows: 19009
-  columns: FID | TaxPIN_GIS | Shape__Area | Shape__Length
-  row: {"FID": 1, "TaxPIN_GIS": "323924200002", "Shape__Area": 1353006.484375, "Shape__Length": 4729.658821596936}
-  row: {"FID": 2, "TaxPIN_GIS": "324121104003", "Shape__Area": 60073.5546875, "Shape__Length": 1558.6402289071675}
-
-===== https://services3.arcgis.com/8xb9EjXemnmbZ7XM/arcgis/rest/services/GunnCo_TaxParcel_Public/FeatureServer/0
- name: TaxParcel | max rows per page: 1000
-  fields: OBJECTID | ID | AccountNo | ParcelNo | AccountType | OwnerName | OneLineOwnerMailing | BusinessName | PropertyLocation | Legaldescription | ParcelNotes | subdivision | SiteAccess | ReceptionNo | SalesAmount | SaleDate | DeedType | LandActual | ImpsActual | TotalActual | TaxDistrict | MillLevy | TaxYear | AssessorAcres | GISacres | AssessorLink | SourceID | Shape__Area | Shape__Length
- rows: 21379
-  columns: OBJECTID | ID | AccountNo | ParcelNo | AccountType | OwnerName | OneLineOwnerMailing | BusinessName | PropertyLocation | Legaldescription | ParcelNotes | subdivision | SiteAccess | ReceptionNo | SalesAmount | SaleDate | DeedType | LandActual | ImpsActual | TotalActual | TaxDistrict | MillLevy | TaxYear | AssessorAcres | GISacres | AssessorLink | SourceID | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "ID": 12553760, "AccountNo": "R005219", "ParcelNo": "317723421021", "AccountType": "Residential", "OwnerName": "(hidden)", "OneLineOwnerMailing": "(hidden)", "BusinessName": "(hidden)", "PropertyLocation": "721 GOTHIC RD UNIT# P1, MT CRESTED BUTTE", "Legaldescription": "(hidden)", "ParcelNotes": "DEED RESTRICTION - PRICE CAP", "subdivision": "(hidden)", "SiteAccess": null, "ReceptionNo": "651154", "SalesAmount": 145000, "SaleDate": 1506988800000, "DeedType": "SPEC WARR DEED - FEE", "LandActual": 0, "ImpsActual": 174000, "TotalActual": 174000, "TaxDistrict": 500, "MillLevy": 75.819, "TaxYear": 2026, "AssessorAcres": null, "GISacres": 3.047, "AssessorLink": "https://property.spatialest.com/co/gunnison#/property/R005219", "SourceID": 2, "Shape__Area": 20391.203125, "Shape__Length": 722.6253525750792}
-  row: {"OBJECTID": 2, "ID": 12553761, "AccountNo": "R005223", "ParcelNo": "317723424002", "AccountType": "Residential", "OwnerName": "(hidden)", "OneLineOwnerMailing": "(hidden)", "BusinessName": "(hidden)", "PropertyLocation": "15 MARCELLINA LN UNIT# 102, MT CRESTED BUTTE", "Legaldescription": "(hidden)", "ParcelNotes": null, "subdivision": "(hidden)", "SiteAccess": null, "ReceptionNo": "704184", "SalesAmount": 875000, "SaleDate": 1756857600000, "DeedType": "GEN WARR DEED - FEE", "LandActual": 0, "ImpsActual": 684790, "TotalActual": 684790, "TaxDistrict": 500, "MillLevy": 75.819, "TaxYear": 2026, "AssessorAcres": null, "GISacres": 1.085, "AssessorLink": "https://property.spatialest.com/co/gunnison#/property/R005223", "SourceID": 3, "Shape__Area": 7262.90625, "Shape__Length": 351.1547219327395}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=20&q=%22Parcels%20-%20ID%22%20owner%3AGDITAdmin
+  Parcels - ID - Latah County | Feature Service | https://gis.latah.id.us/arcgis/rest/services/Appraiser_Data/MapServer/0 | GDITAdmin | fec4e026cca94d87937cfe624b7bbf4d
+  Parcels - ID - Madison County | Feature Service | https://madison.rexburg.org/mrgis/rest/services/Data/Parcels/MapServer/0 | GDITAdmin | 519cc385406343a580049b861b24148a
+  Parcels - ID - Clearwater County | Feature Service | https://gis3.clearwatercounty.org/arcgis2/rest/services/PublicServices/CadastralBase/MapServer/69 | GDITAdmin | 8d372afeee4741408eb4217e9a18f69d
+  Parcels - ID - Kootenai County | Feature Service | https://gis.kcgov.us/arcgis/rest/services/NewServices/Data_Layers/MapServer/8 | GDITAdmin | 5eafc57dc072477598bf77cf80587c40
+  Parcels - ID - Bannock County | Feature Service | https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0 | GDITAdmin | 133c1107f01e4dabb9b181f081a0efb2
+  Parcels - ID - Elmore County | Feature Service | https://services1.arcgis.com/Qqv4dYPC8Vv8e3c3/ArcGIS/rest/services/D3_Parcels/FeatureServer/3 | GDITAdmin | 204ebf7aba3d4cbda91a756ac6cd8758
+  Parcels - ID - Nez Perce County | Feature Service | https://gis.co.nezperce.id.us/arcgis/rest/services/Public/Operational/MapServer/1 | GDITAdmin | 4b78ae430bb74e1db08c3803636b2c0b
+  Parcels - ID - Bingham County | Feature Service | https://www.co.bingham.id.us/arcgis/rest/services/General_Maps/Parcels_and_Ag_Use/MapServer/0 | GDITAdmin | 0aa36b6eb47d4d23bd1777ade4f2cc4b
+  Parcels - ID - Idaho County | Feature Service | https://services7.arcgis.com/gqcDdwE7LMrYrEMJ/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | 6f613576107b43138b77a5a7e30c62f3
+  Parcels - ID - Jefferson County | Feature Service | https://grant.co.jefferson.id.us/arcgis/rest/services/Cadastre/MapServer/12 | GDITAdmin | 485e738dd6954660aad7e37982393c28
+  Parcels - ID - Ada County | Feature Service | https://adacountyassessor.org/arcgis/rest/services/External/ExternalMap/MapServer/24 | GDITAdmin | a4633cfe07104c60bda4fc9396c6316a
+  Parcels - ID - Valley County | Feature Service | https://services6.arcgis.com/ikurHvtarxfN6u3u/ArcGIS/rest/services/ParcelsForReporting/FeatureServer/19 | GDITAdmin | 45f2810abe134f82a04338fb7e17f6d0
+  Parcels - ID - Caribou County | Feature Service | https://services1.arcgis.com/qnw9CxcuDG55fwTB/arcgis/rest/services/Caribou_Parcels_Webmap/FeatureServer/5 | GDITAdmin | f9c355ac25de401798be49cacc60b9e6
+  Parcels - ID - Bonner County | Feature Service | https://cloudgis.bonnercountyid.gov/server/rest/services/Map_Services/Cadastral_Public/MapServer/0 | GDITAdmin | b0414f5b8aba4c1282408e664056da61
+  Parcels - ID - Blaine County | Feature Service | https://maps.co.blaine.id.us/server/rest/services/ParcelInfo/MapServer/5 | GDITAdmin | d1c52814c10445e6acbf40779e1411a5
+  Parcels - ID - Teton County | Feature Service | https://gisserver18.co.teton.id.us/arcgis/rest/services/PARCEL_ADDRESS_SEARCH/MapServer/5 | GDITAdmin | ef29baf2547b4e388b4b0feb586ac51c
+  Parcels - ID - Bonneville County | Feature Service | https://bonneville.esriemcs.com/arcgis/rest/services/ParcelViewer/MapServer/0 | GDITAdmin | 7b00a5062ed943b794543ff912cf6b06
+  Parcels - ID - Adams County | Feature Service | https://services9.arcgis.com/ab7oZGsZDc90ZJE2/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | d4d6650e11c941a1a4c2b21ebb6cb01b
+  Parcels - MN - Hennepin County | Feature Service | https://gis.hennepin.us/arcgis/rest/services/HennepinData/LAND_PROPERTY/MapServer/1 | GDITAdmin | 213989fa0ada4b42b91967930f220b97
+  Parcels - ID - Boise County | WMS | https://maps.idahoparcels.us/cgi-bin/mapserv?SCALE=10414.059176942108&LAYER=parcels&MAP=/srv/geomoose/gm3-demo-data/./demo/parcels/boise/parcels.map | GDITAdmin | 251b5e0544e44bb8a15e98ecf42906d1
