@@ -1,3 +1,2 @@
-https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/ArcGIS/rest/services/Parcel_Sevier_County/FeatureServer/0/query?where=SFLA%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=CLASS,IMP&f=json
-https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/ArcGIS/rest/services/Parcel_Sevier_County/FeatureServer/0/query?where=SFLA%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=TAXYR,VI&f=json
-https://services6.arcgis.com/ubRvNDgGwwJuZMcL/ArcGIS/rest/services/Parcels/FeatureServer/1/query?where=SFLA%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22FID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=PROPTYPE,IMP,TAXYR&f=json
+https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=%22Parcels%20-%20TN%22
+https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=%22Parcels%20-%20TN%22&start=101
