@@ -442,7 +442,7 @@ function bySize(g, valueWord) {
   if (!rows || !f.midSize) return '';
   const zip = /^ZIP /.test(g.name);
   return `<section><h2>${zip ? `Values by home size in ${esc(g.name)}` : `${esc(g.name)} values by home size`}</h2>
-<p>The median home here has ${num(f.midSize)} square feet of living area${f.midYear ? ` and was built in ${f.midYear}` : ''}. Median ${valueWord} by size:</p>
+<p>The median home here has ${num(f.midSize)} square feet on record${f.midYear ? ` and was built in ${f.midYear}` : ''}. Median ${valueWord} by size:</p>
 <div style="overflow-x:auto"><style>.g th,.g td{padding:9px 3px;font-size:13px}</style><table class="g"><thead><tr><th>Sq ft</th><th class="n">Homes</th><th class="n">Value</th><th class="n" style="white-space:nowrap">Per sq ft</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="small">Medians from public records. If your home sits well above the per-square-foot figure for its size, <a href="${g.check}">check your address</a> to see it against its nearest similar homes.</p></section>`;
 }
