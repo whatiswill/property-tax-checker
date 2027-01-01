@@ -1,48 +1,66 @@
 
-===== https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/0
- name: Taxlot | max rows per page: 1000
-  fields: OBJECTID | TAXLOT | RELIABILITYCODE | AUTODATE | AUTOMETHOD | AUTOWHO | TOWNSHIP | RANGE | SECTION | QUARTER | SIXTEENTH | PARCEL | MAPSUP | MAPNUMBER | Shape | Shape_Length | Shape_Area | DIAL
- rows: 109774
-  columns: OBJECTID | TAXLOT | RELIABILITYCODE | AUTODATE | AUTOMETHOD | AUTOWHO | TOWNSHIP | RANGE | SECTION | QUARTER | SIXTEENTH | PARCEL | MAPSUP | MAPNUMBER | Shape | Shape_Length | Shape_Area | DIAL
-  row: {"OBJECTID": 1, "TAXLOT": "1408000000400", "RELIABILITYCODE": 0, "AUTODATE": 1267800619000, "AUTOMETHOD": "COG", "AUTOWHO": "TEAM", "TOWNSHIP": "(hidden)", "RANGE": "08", "SECTION": "00", "QUARTER": "0", "SIXTEENTH": "0", "PARCEL": "00400", "MAPSUP": "000", "MAPNUMBER": "14080000000", "Shape": null, "Shape_Length": 6644.8893122632635, "Shape_Area": 2470879.203950528, "DIAL": "http://dial.deschutes.org/results/taxlot?value=1408000000400"}
-  row: {"OBJECTID": 2, "TAXLOT": "141027C007400", "RELIABILITYCODE": 0, "AUTODATE": 1267800623000, "AUTOMETHOD": "COG", "AUTOWHO": "TEAM", "TOWNSHIP": "(hidden)", "RANGE": "10", "SECTION": "27", "QUARTER": "C", "SIXTEENTH": "0", "PARCEL": "07400", "MAPSUP": "000", "MAPNUMBER": "141027C0000", "Shape": null, "Shape_Length": 351.1047136009638, "Shape_Area": 7776.117470724373, "DIAL": "http://dial.deschutes.org/results/taxlot?value=141027C007400"}
+===== https://maps.deschutes.org/arcgis/rest/services/OpenData
+ status 200 text/html;charset=utf-8 3513
+  page: Folder: OpenData
+  link: https://maps.deschutes.org/arcgis/rest/login | Login
+  link: https://maps.deschutes.org/arcgis/tokens/ | Get Token
+  link: /arcgis/rest/services | Home
+  link: /arcgis/rest/services/OpenData | OpenData
+  link: https://maps.deschutes.org/arcgis/sdk/rest/02ss/02ss00000057000000.htm | Help
+  link: https://maps.deschutes.org/arcgis/rest/services/OpenData?f=help | API Reference
+  link: ?f=pjson | JSON
+  link: https://maps.deschutes.org/arcgis/services/OpenData?wsdl | SOAP
+  link: http://www.arcgis.com/home/webmap/viewer.html?featurecollection=https%3A%2F%2Fmaps.deschutes.org%2Farcgis%2Frest%2Fservices%2FOpenData%3Ff%3Djson%26option%3Dfootprints&supportsProjection=true&supports | ArcGIS Online map viewer
+  link: /arcgis/rest/services/OpenData/CensusFD/MapServer | OpenData/CensusFD
+  link: /arcgis/rest/services/OpenData/EnvironmentFD/MapServer | OpenData/EnvironmentFD
+  link: /arcgis/rest/services/OpenData/LandFD/MapServer | OpenData/LandFD
+  link: /arcgis/rest/services/OpenData/PlaceFD/MapServer | OpenData/PlaceFD
+  link: /arcgis/rest/services/OpenData/PLSSFD/MapServer | OpenData/PLSSFD
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer | OpenData/TablesFD
+  link: /arcgis/rest/services/OpenData/TransportationFD/MapServer | OpenData/TransportationFD
+  link: /arcgis/rest/services/OpenData/UtilityFD/MapServer | OpenData/UtilityFD
+  link: /arcgis/rest/services/OpenData/WaterFD/MapServer | OpenData/WaterFD
+  link: https://maps.deschutes.org/arcgis/rest/services/OpenData?f=pjson | REST
+  link: https://maps.deschutes.org/arcgis/services?wsdl | SOAP
+  link: https://maps.deschutes.org/arcgis/rest/services/OpenData?f=sitemap | Sitemap
+  link: https://maps.deschutes.org/arcgis/rest/services/OpenData?f=geositemap | Geo Sitemap
 
-===== https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/1
- name: Assessor Account | max rows per page: 1000
-  fields: OBJECTID | TaxLot | Address | House_Number | Direction | Street_Name | Street_Type | Unit_Number | City | State | Zip | Subdiv_Code | Subdivision | Block | Lot | MA | SA | Percent_Good | LegalLot | UGB | FirePatrol | NH
- rows: 109744
-  columns: OBJECTID | TaxLot | Address | House_Number | Direction | Street_Name | Street_Type | Unit_Number | City | State | Zip | Subdiv_Code | Subdivision | Block | Lot | MA | SA | Percent_Good | LegalLot | UGB | FirePatrol | NH
-  row: {"OBJECTID": 1, "TaxLot": "1407000000100", "Address": null, "House_Number": null, "Direction": null, "Street_Name": "(hidden)", "Street_Type": null, "Unit_Number": null, "City": null, "State": null, "Zip": null, "Subdiv_Code": "(hidden)", "Subdivision": "(hidden)", "Block": "", "Lot": "", "MA": "6", "SA": "22", "Percent_Good": "", "LegalLot": "(hidden)", "UGB": "", "FirePatrol": "", "NH": "000"}
-  row: {"OBJECTID": 2, "TaxLot": "1408000000100", "Address": null, "House_Number": null, "Direction": null, "Street_Name": "(hidden)", "Street_Type": null, "Unit_Number": null, "City": null, "State": null, "Zip": null, "Subdiv_Code": "(hidden)", "Subdivision": "(hidden)", "Block": "", "Lot": "", "MA": "6", "SA": "22", "Percent_Good": "", "LegalLot": "(hidden)", "UGB": "", "FirePatrol": "Y", "NH": "000"}
-
-===== https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/2
- name: Improvements | max rows per page: 1000
-  fields: OBJECTID | Taxlot | Land_Size_Acres | Year_Appr | Property_Class | impr_ID_1 | Stat_Class_1 | Stat_Class_Desc_1 | Total_Sqft_1 | Year_Built_1 | Garage_Sqft_1 | impr_ID_2 | Stat_Class_2 | Stat_Class_Desc_2 | Total_Sqft_2 | Year_Built_2 | Garage_Sqft_2 | Outcode_1_1 | Outcode_1_1_Description | Outcode_1_2 | Outcode_1_2_Description | Outcode_1_3 | Outcode_1_3_Description | Outcode_2_1 | Outcode_2_1_Description | Outcode_2_2 | Outcode_2_2_Description | Outcode_2_3 | Outcode_2_3_Description | Bedrooms | Bathrooms
- rows: 109744
-  columns: OBJECTID | Taxlot | Land_Size_Acres | Year_Appr | Property_Class | impr_ID_1 | Stat_Class_1 | Stat_Class_Desc_1 | Total_Sqft_1 | Year_Built_1 | Garage_Sqft_1 | impr_ID_2 | Stat_Class_2 | Stat_Class_Desc_2 | Total_Sqft_2 | Year_Built_2 | Garage_Sqft_2 | Outcode_1_1 | Outcode_1_1_Description | Outcode_1_2 | Outcode_1_2_Description | Outcode_1_3 | Outcode_1_3_Description | Outcode_2_1 | Outcode_2_1_Description | Outcode_2_2 | Outcode_2_2_Description | Outcode_2_3 | Outcode_2_3_Description | Bedrooms | Bathrooms
-  row: {"OBJECTID": 1, "Taxlot": "1407000000100", "Land_Size_Acres": 1428.88, "Year_Appr": "1993", "Property_Class": "970", "impr_ID_1": null, "Stat_Class_1": null, "Stat_Class_Desc_1": null, "Total_Sqft_1": null, "Year_Built_1": null, "Garage_Sqft_1": null, "impr_ID_2": null, "Stat_Class_2": null, "Stat_Class_Desc_2": null, "Total_Sqft_2": null, "Year_Built_2": null, "Garage_Sqft_2": null, "Outcode_1_1": null, "Outcode_1_1_Description": null, "Outcode_1_2": null, "Outcode_1_2_Description": null, "Outcode_1_3": null, "Outcode_1_3_Description": null, "Outcode_2_1": null, "Outcode_2_1_Description": null, "Outcode_2_2": null, "Outcode_2_2_Description": null, "Outcode_2_3": null, "Outcode_2_3_Description": null, "Bedrooms": null, "Bathrooms": null}
-  row: {"OBJECTID": 2, "Taxlot": "1408000000100", "Land_Size_Acres": 640.48, "Year_Appr": "1993", "Property_Class": "600", "impr_ID_1": null, "Stat_Class_1": null, "Stat_Class_Desc_1": null, "Total_Sqft_1": null, "Year_Built_1": null, "Garage_Sqft_1": null, "impr_ID_2": null, "Stat_Class_2": null, "Stat_Class_Desc_2": null, "Total_Sqft_2": null, "Year_Built_2": null, "Garage_Sqft_2": null, "Outcode_1_1": null, "Outcode_1_1_Description": null, "Outcode_1_2": null, "Outcode_1_2_Description": null, "Outcode_1_3": null, "Outcode_1_3_Description": null, "Outcode_2_1": null, "Outcode_2_1_Description": null, "Outcode_2_2": null, "Outcode_2_2_Description": null, "Outcode_2_3": null, "Outcode_2_3_Description": null, "Bedrooms": null, "Bathrooms": null}
-
-===== https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/3
- name: Roll Values | max rows per page: 1000
-  fields: OBJECTID | Taxlot | RMV_Land | RMV_Impr | RMV_Total | AV_Total
- rows: 109451
-  columns: OBJECTID | Taxlot | RMV_Land | RMV_Impr | RMV_Total | AV_Total
-  row: {"OBJECTID": 1, "Taxlot": "1407000000100", "RMV_Land": 642850, "RMV_Impr": 0, "RMV_Total": 642850, "AV_Total": 0}
-  row: {"OBJECTID": 2, "Taxlot": "1408000000100", "RMV_Land": 1339030, "RMV_Impr": 0, "RMV_Total": 1339030, "AV_Total": 64387}
-
-===== https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/6
- name: Property Class/Stat Class | max rows per page: 1000
-  fields: OBJECTID | UniqueID | TAXLOT | PROPERTY_CLASS | STAT_CLASS | STAT_CLASS_DESC | YEAR_BUILT | TOTAL_SQFT | RMV_IMPR
- rows: 148739
-  columns: OBJECTID | UniqueID | TAXLOT | PROPERTY_CLASS | STAT_CLASS | STAT_CLASS_DESC | YEAR_BUILT | TOTAL_SQFT | RMV_IMPR
-  row: {"OBJECTID": 1, "UniqueID": "1408000000201-601-133-Two story-2008-2288-573100.00-1", "TAXLOT": "1408000000201", "PROPERTY_CLASS": "601", "STAT_CLASS": "133", "STAT_CLASS_DESC": "Two story", "YEAR_BUILT": "2008", "TOTAL_SQFT": "2288", "RMV_IMPR": 573100}
-  row: {"OBJECTID": 2, "UniqueID": "1409000000200-601-163-Two story-2022-5514-2378930.00-1", "TAXLOT": "1409000000200", "PROPERTY_CLASS": "601", "STAT_CLASS": "163", "STAT_CLASS_DESC": "Two story", "YEAR_BUILT": "2022", "TOTAL_SQFT": "5514", "RMV_IMPR": 2378930}
-
-===== https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/9
- name: Sales | max rows per page: 1000
-  fields: OBJECTID | Taxlot | Book_Page_1 | Reject_Code_1 | Reject_Description_1 | Total_Sales_Price_1 | Sales_Date_1 | Seller_1 | Buyer_1 | Book_Page_2 | Reject_Code_2 | Reject_Description_2 | Total_Sales_Price_2 | Sales_Date_2 | Seller_2 | Buyer_2
- rows: 109744
-  columns: OBJECTID | Taxlot | Book_Page_1 | Reject_Code_1 | Reject_Description_1 | Total_Sales_Price_1 | Sales_Date_1 | Seller_1 | Buyer_1 | Book_Page_2 | Reject_Code_2 | Reject_Description_2 | Total_Sales_Price_2 | Sales_Date_2 | Seller_2 | Buyer_2
-  row: {"OBJECTID": 1, "Taxlot": "1407000000100", "Book_Page_1": null, "Reject_Code_1": null, "Reject_Description_1": null, "Total_Sales_Price_1": 0, "Sales_Date_1": null, "Seller_1": "(hidden)", "Buyer_1": "(hidden)", "Book_Page_2": null, "Reject_Code_2": null, "Reject_Description_2": null, "Total_Sales_Price_2": 0, "Sales_Date_2": null, "Seller_2": "(hidden)", "Buyer_2": "(hidden)"}
-  row: {"OBJECTID": 2, "Taxlot": "1408000000100", "Book_Page_1": "2012-47203", "Reject_Code_1": "06", "Reject_Description_1": "GRANTEE IS RELATED/FRIENDS/BUSINESS ASSOCIATES", "Total_Sales_Price_1": 0, "Sales_Date_1": 1353283200000, "Seller_1": "(hidden)", "Buyer_1": "(hidden)", "Book_Page_2": "2004-33398", "Reject_Code_2": "35", "Reject_Description_2": "MULTIPLE ACCOUNTS INVOLVED IN SALE", "Total_Sales_Price_2": 960730, "Sales_Date_2": 1085356800000, "Seller_2": "(hidden)", "Buyer_2": "(hidden)"}
+===== https://maps.deschutes.org/arcgis/rest/services
+ status 200 text/html;charset=utf-8 4520
+  page: Folder: /
+  link: https://maps.deschutes.org/arcgis/rest/login | Login
+  link: https://maps.deschutes.org/arcgis/tokens/ | Get Token
+  link: /arcgis/rest/services | Home
+  link: https://maps.deschutes.org/arcgis/sdk/rest/02ss/02ss00000057000000.htm | Help
+  link: https://maps.deschutes.org/arcgis/rest/services?f=help | API Reference
+  link: ?f=pjson | JSON
+  link: https://maps.deschutes.org/arcgis/services?wsdl | SOAP
+  link: http://www.arcgis.com/home/webmap/viewer.html?featurecollection=https%3A%2F%2Fmaps.deschutes.org%2Farcgis%2Frest%2Fservices%3Ff%3Djson%26option%3Dfootprints&supportsProjection=true&supportsJSONP=true | ArcGIS Online map viewer
+  link: /arcgis/rest/services/911 | 911
+  link: /arcgis/rest/services/AssessorDepartment | AssessorDepartment
+  link: /arcgis/rest/services/CDDDepartment | CDDDepartment
+  link: /arcgis/rest/services/Dial | Dial
+  link: /arcgis/rest/services/Elections | Elections
+  link: /arcgis/rest/services/EmergencyMgt_SAR | EmergencyMgt_SAR
+  link: /arcgis/rest/services/EmergencyOpsCenter | EmergencyOpsCenter
+  link: /arcgis/rest/services/FairExpo | FairExpo
+  link: /arcgis/rest/services/Forestry | Forestry
+  link: /arcgis/rest/services/GP_Services | GP_Services
+  link: /arcgis/rest/services/HealthDept | HealthDept
+  link: /arcgis/rest/services/MACC_Operations | MACC_Operations
+  link: /arcgis/rest/services/OpenData | OpenData
+  link: /arcgis/rest/services/PrintingTemplates | PrintingTemplates
+  link: /arcgis/rest/services/Property_Management | Property_Management
+  link: /arcgis/rest/services/RoadDepartment | RoadDepartment
+  link: /arcgis/rest/services/Surveyor | Surveyor
+  link: /arcgis/rest/services/tests | tests
+  link: /arcgis/rest/services/Utilities | Utilities
+  link: /arcgis/rest/services/DeschutesCounty_PublicUseFireRestrictions/MapServer | DeschutesCounty_PublicUseFireRestrictions
+  link: /arcgis/rest/services/Dial2_ReferenceMap/MapServer | Dial2_ReferenceMap
+  link: /arcgis/rest/services/Dial2_StreetMap/MapServer | Dial2_StreetMap
+  link: /arcgis/rest/services/Dial2_Taxlots/MapServer | Dial2_Taxlots
+  link: /arcgis/rest/services/Operational_Layers/MapServer | Operational_Layers
+  link: /arcgis/rest/services/Summary_Information/MapServer | Summary_Information
+  link: https://maps.deschutes.org/arcgis/rest/services/?f=pjson | REST
+  link: https://maps.deschutes.org/arcgis/rest/services/?f=sitemap | Sitemap
+  link: https://maps.deschutes.org/arcgis/rest/services/?f=geositemap | Geo Sitemap
