@@ -439,7 +439,10 @@ function gpage(g) {
   const above = pct(g.over, g.tested), zip = /^ZIP /.test(g.name), where = zip ? `${g.name}, ${g.county.name} County, ${g.state}` : `${g.name}, ${g.state}`;
   const valueWord = g.st === 'MA' || g.st === 'CT' ? 'assessment' : 'value on record';
   const hasSales = g.n >= MIN_PLACE_SALES, share = pct(g.below, g.n);
-  const title = `${where} property assessments: is yours too high?`;
+  /* The words people search with differ by state (Search Console, Dec 2026): Florida's office is the property
+     appraiser, Texas has appraisal districts, New England towns have assessors. */
+  const office = { FL: 'property appraiser values', TX: 'appraisal district values', MA: "assessors' values", CT: "assessors' values" }[g.st] || 'property assessments';
+  const title = `${where} ${office}: is yours too high?`;
   /* The search-result description leads with the strongest true figure for this place: the flagged share when the
      sample is big enough to mean something, else recent sales below the value, else the size of the record. */
   const flagOk = g.tested >= 20 && above >= 3;
