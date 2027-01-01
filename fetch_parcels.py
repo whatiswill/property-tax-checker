@@ -5855,6 +5855,45 @@ def fetch_mesa_co(out: Path) -> int:
 STANDALONE["Mesa CO"] = fetch_mesa_co
 
 
+# La Plata County (Durango, Bayfield, Ignacio): the county's CityView parcel layer (gis.laplata.co.us JS_website/
+# CityViewGIS/MapServer/0): actual land and improvement values (2025 reappraisal), improvement square feet, year built,
+# building code (DOR 1212 single family, 1230 condominium), site address, city and ZIP, and the last sale price and date.
+# No sale qualification code: warranty deeds only, and co_row keeps a sale only at 0.5x to 2x the value. Owner, mailing and legal columns are
+# never requested.
+LAPLATA_CO = "https://gis.laplata.co.us/arcgis/rest/services/JS_website/CityViewGIS/MapServer/0"
+
+
+def fetch_laplata_co(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(LAPLATA_CO, ["APN", "STREET_NO", "STREET_DIR", "STREET_NM", "STREETSUF", "UNIT_NO", "SITE_CITY",
+                                     "SITE_ZIP", "YR_BLT", "IMPSQFT", "LANDACT", "IMPACT", "BUILDING_CODE", "SALEDT",
+                                     "SALEP", "DEEDTYPE", "ACRES"],
+                        where="BUILDING_CODE IN ('1212', '1230') AND IMPSQFT > 0", oid="OBJECTID", page=2000, geom=True):
+        pin = str(r.get("APN") or "").strip()
+        num = str(r.get("STREET_NO") or "").strip()
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("STREET_DIR", "STREET_NM", "STREETSUF")).upper().split())
+        land, value, size = dollars(r.get("LANDACT")), dollars(r.get("LANDACT")) + dollars(r.get("IMPACT")), \
+            dollars(r.get("IMPSQFT"))
+        if not pin or pin in seen or not num.isdigit() or not int(num) or not street or not r.get("_pt") \
+                or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        d = epoch_date(r.get("SALEDT"))
+        deed = str(r.get("DEEDTYPE") or "").upper()
+        sale = (d, dollars(r.get("SALEP"))) if d and deed.endswith("WD") and dollars(r.get("SALEP")) >= 10000 else None
+        kind = "condo" if str(r.get("BUILDING_CODE")) == "1230" else "single family"
+        rows.append(co_row("La Plata", pin, str(int(num)), street, str(r.get("UNIT_NO") or "").strip(),
+                           str(r.get("SITE_CITY") or "").strip().title() or "La Plata County",
+                           str(r.get("SITE_ZIP") or "").strip(), kind, value, size, dollars(r.get("YR_BLT")), sale,
+                           r["_pt"], 2026, land if 0 < land < value else 0,
+                           float(r.get("ACRES") or 0) if kind == "single family" else 0))
+    print(f"  La Plata CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "La Plata")))
+
+
+STANDALONE["La Plata CO"] = fetch_laplata_co
+
+
 # Broomfield (City and County): its open data parcel layer (Parcels/FeatureServer/0): property use, living area, year
 # built, final actual value, tax year, last sale (price, date, document type), site address. Owner columns are never
 # requested. No sale qualification code: sales between half and twice the value only.
