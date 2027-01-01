@@ -199,8 +199,10 @@ function howToFile(p) {
 function page(p) {
   const share = pct(p.below, p.n), above = pct(p.over, p.tested), where = p.kind === 'oh' ? `${p.name}, Ohio` : `${p.name}, Massachusetts`;
   const valueWord = p.kind === 'oh' ? "county's value" : 'assessment';
-  const title = `${where}: ${share}% of recent homes sold for less than the ${p.kind === 'oh' ? 'county value' : 'assessment'}`;
-  const desc = `Of ${num(p.n)} homes sold in ${p.name} since January 2025, ${share}% sold for $10,000 or more below the ${valueWord} now on record. Check your own address free.`;
+  /* Titles carry the words people search with (Search Console, Dec 2026: "<town> ma assessors database", "<county> property ..."). */
+  const title = p.kind === 'oh' ? `${where} property values: ${share}% of recent homes sold for less than the county value`
+    : `${p.name}, MA assessed values: ${share}% of recent homes sold for less than the assessment`;
+  const desc = `Of ${num(p.n)} homes sold in ${p.name} since January 2025, ${share}% sold for $10,000 or more below the ${valueWord} now on record. ${p.kind === 'oh' ? "Check your address against the county's property records, free." : "Check your address against the assessors' records, free. Independent, not the town's database."}`;
   const rows = p.parts.slice(0, 15).map(x => `<tr><td>${esc(x.name)}</td><td class="n">${num(x.n)}</td><td class="n">${pct(x.below, x.n)}%</td></tr>`).join('');
   const near = nearLinks(p.county.slug, p.slug, p.kind === 'ma' ? p.at : null, 12);
   return head(title, desc, `/local/${p.slug}/`, [['Home', '/'], [p.state, `/local/${slug(p.state)}/`], [p.name, `/local/${p.slug}/`]]) + `
