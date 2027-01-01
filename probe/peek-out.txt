@@ -1,16 +1,74 @@
 
-===== https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISMParcels_ViewLayerAssessorsSalesApp/FeatureServer/0
- name: PrISM_Parcels | max rows per page: 2000
-  fields: OBJECTID_1 | PPI | PropertyScheduleText | SubdivisionName | BriefPropertyDescription | SitusAddress
- rows: 38590
-  columns: OBJECTID_1 | PPI | PropertyScheduleText | SubdivisionName | BriefPropertyDescription | SitusAddress
-  row: {"OBJECTID_1": 43149964, "PPI": "2371-1830-00-017", "PropertyScheduleText": "100786", "SubdivisionName": "(hidden)", "BriefPropertyDescription": "(hidden)", "SitusAddress": ""}
-  row: {"OBJECTID_1": 43149965, "PPI": "2371-0740-11-027", "PropertyScheduleText": "100791", "SubdivisionName": "(hidden)", "BriefPropertyDescription": "(hidden)", "SitusAddress": "0266 Gold Nugget DR (CR 576)"}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=kootenai%20county%20parcels
+  YVFC Study Area | Feature Service | https://services1.arcgis.com/m2P61lEGyIFsbZ6I/arcgis/rest/services/YVFC_Study_Area/FeatureServer | YaakValley | 51a3473a17fd49209ee6a30c371b8276
+  YVFC Study Area | Service Definition | None | YaakValley | 4ba5a7a96ba64b8dbfda6c6470ef8a00
+  District_FI_20_ExportFeature1 | Feature Service | https://services5.arcgis.com/zlPCYMa2XFQgY6yK/arcgis/rest/services/District_FI_20_ExportFeature1/FeatureServer | Tylerlewis51 | 1c8fe7f74b7e41d9b234779f46783c59
+  Idaho County Herd Districts | Feature Service | https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Idaho_County_Herd_Districts/FeatureServer | tstrom_ISDA | de769931de1645d28a544197b45d135e
+  Kootenai Dispatch UnitFireID June 23 | Feature Service | https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Kootenai_Dispatch_UnitFireID_June_23/FeatureServer | dcopple_nifc | 9256b1c1d90b493c980b93bdcec13445
+  Parcels - ID - Kootenai County | Feature Service | https://gis.kcgov.us/arcgis/rest/services/NewServices/Data_Layers/MapServer/8 | GDITAdmin | 5eafc57dc072477598bf77cf80587c40
+  Load Limit Map_WFL1 | Feature Service | https://services9.arcgis.com/0oZH8Q33BLONOEkT/arcgis/rest/services/Load_Limit_Map_WFL1/FeatureServer | LHD | 9a5fcdabeb734663b5caddce82ad9a00
+  CWPP WUI Current | Feature Service | https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/CWPP_WUI_Update_2024/FeatureServer | MontanaDNRC | 90fa4d2d0e974bd1aece9e7e7d94b068
+  ParcelsFull_KC | Feature Service | https://services1.arcgis.com/igNkUJZ7SGoMjDNi/arcgis/rest/services/ParcelsFull_KC/FeatureServer | vonhumboldt | d0f33aa987ad48a88ec8bbabff6b6949
+  Idaho_Grazing_Hunting_and_Parcels (1) | Feature Service | https://services.arcgis.com/FvF9MZKp3JWPrSkg/arcgis/rest/services/Idaho_Grazing_Hunting_and_Parcels_(1)/FeatureServer | degday@byu.edu_byu | 07bac0abebdf4be18210bc57db1fdbd4
+  BWSD_Water | Feature Service | https://services1.arcgis.com/QjiQKkFtXufcXWpu/arcgis/rest/services/BWSD_Water/FeatureServer | DanikaM | 09fec7d414ca4dec8ad984509e4cfa2f
+  BWSD_Water_EDITS | Feature Service | https://services1.arcgis.com/QjiQKkFtXufcXWpu/arcgis/rest/services/BWSD_Water_EDITS/FeatureServer | DanikaM | 2d0281afd981495a96e0a2e8771968de
 
-===== https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_Parcels_Public/FeatureServer/0
- name: PrISM_Parcels | max rows per page: 2000
-  fields: OBJECTID_1 | PPI | PropertyScheduleText | SubdivisionName | BriefPropertyDescription | SitusAddress | ThoroughfareFullName | TownName | OwnerSearchValue | OwnerFullName | OwnerNamesPublicHTML | OwnerContactPublicMailingAddr | OwnerContactPubMailingAddrHTML | SubdivisionFilingPhase
- rows: 38590
-  columns: OBJECTID_1 | PPI | PropertyScheduleText | SubdivisionName | BriefPropertyDescription | SitusAddress | ThoroughfareFullName | TownName | OwnerSearchValue | OwnerFullName | OwnerNamesPublicHTML | OwnerContactPublicMailingAddr | OwnerContactPubMailingAddrHTML | SubdivisionFilingPhase
-  row: {"OBJECTID_1": 43149964, "PPI": "2371-1830-00-017", "PropertyScheduleText": "100786", "SubdivisionName": "(hidden)", "BriefPropertyDescription": "(hidden)", "SitusAddress": "", "ThoroughfareFullName": "(hidden)", "TownName": "(hidden)", "OwnerSearchValue": "(hidden)", "OwnerFullName": "(hidden)", "OwnerNamesPublicHTML": "(hidden)", "OwnerContactPublicMailingAddr": "(hidden)", "OwnerContactPubMailingAddrHTML": "(hidden)", "SubdivisionFilingPhase": "(hidden)"}
-  row: {"OBJECTID_1": 43149965, "PPI": "2371-0740-11-027", "PropertyScheduleText": "100791", "SubdivisionName": "(hidden)", "BriefPropertyDescription": "(hidden)", "SitusAddress": "0266 Gold Nugget DR (CR 576)", "ThoroughfareFullName": "(hidden)", "TownName": "(hidden)", "OwnerSearchValue": "(hidden)", "OwnerFullName": "(hidden)", "OwnerNamesPublicHTML": "(hidden)", "OwnerContactPublicMailingAddr": "(hidden)", "OwnerContactPubMailingAddrHTML": "(hidden)", "SubdivisionFilingPhase": "(hidden)"}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=canyon%20county%20idaho%20parcels
+  WASD_Parcels | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/WASD_Parcels/FeatureServer | Horner.Marci | b5c5aa89be254f7dbb002c81d0dc1b73
+  WASD_Parcels | Service Definition |  | Horner.Marci | 0415d43af4344efd8907f9272d3ba453
+  Parcels | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/Parcels/FeatureServer | Horner.Marci | 9eeac677b3174f619e5c9c98a545a622
+  Parcels_7_22_Merge | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/Parcels_7_22_Merge/FeatureServer | Horner.Marci | d5f3907cff1f4f01a7ebb641310dacc1
+  District_FI_20_ExportFeature1 | Feature Service | https://services5.arcgis.com/zlPCYMa2XFQgY6yK/arcgis/rest/services/District_FI_20_ExportFeature1/FeatureServer | Tylerlewis51 | 1c8fe7f74b7e41d9b234779f46783c59
+  Mapbook_Index | Feature Service | https://services6.arcgis.com/yJkQae6D8ZW5y5Tt/arcgis/rest/services/Mapbook_Index/FeatureServer | summit_environmental | 6644d7c0e123429e8072322eafc651d8
+  Tax Lots | Feature Service | https://services.arcgis.com/cfmdyB05xBau1dNQ/arcgis/rest/services/Tax_Lots/FeatureServer | alertsense | 0a07fdbaa2c04a179b0fc7217c7ab544
+  Hells Canyon NRA | Feature Service | https://services7.arcgis.com/gqcDdwE7LMrYrEMJ/arcgis/rest/services/Hells_Canyon_NRA/FeatureServer | gis_idahocounty | 0b11b7343a8c4960b6a1d66a2fe5da1c
+  D3_Parcels | Feature Service | https://services1.arcgis.com/Qqv4dYPC8Vv8e3c3/arcgis/rest/services/D3_Parcels/FeatureServer | D3_GISData | 8c3e12d752af4bb49cc7ff0aeb487a7d
+  CanyonParcels4_4_22 | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/CanyonParcels4_4_22/FeatureServer | Horner.Marci | 631be472e880497687819290cacff5f0
+  Community Change Grant Guidelines for Map_WFL1 | Feature Service | https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/Community_Change_Grant_Guidelines_for_Map_WFL1/FeatureServer | awing_boise | 783ccbafd56d4433b0a59e07ab99d39b
+  Clery (Archive 2023) | Feature Service | https://services1.arcgis.com/z5tlnpYHokW9isdE/arcgis/rest/services/Clery_Archive_2023/FeatureServer | entrjess | 2e92f95ba4f14f85a9b98396344c41e2
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=laramie%20county%20parcels%20assessor
+  Assessor Parcels | Feature Service | https://maps.laramiecounty.com/arcgis/rest/services/features/CountyBaseMapFeatures/MapServer/2 | CLCGISC | d051f2ef8f7141cf8cd049a521c02b06
+  CityProperty11_25 | Feature Service | https://services1.arcgis.com/e5t4ywWgRBNUuDeU/arcgis/rest/services/CityProperty11_25/FeatureServer | jfisher773 | 5e26b20ca4b64452bddfcfa07b3a591e
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=natrona%20county%20parcels
+  Natrona County Ownership Data | Map Service | https://maps.casperwy.gov/nrgisc/rest/services/Parcel_Ownership/Public_Property_Ownership/MapServer | dwyskup_CityofCasper7 | c2450ebc4bf54374b4e9904ee42dfaf1
+  Natrona County Ownership Data | Feature Service | https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Natrona_County_Ownership_Data/FeatureServer | dwyskup_CityofCasper7 | 56f6c75753c8490b838dbabc7c86cd8a
+  Natrona_County_Addressing | Map Service | https://maps.casperwy.gov/nrgisc/rest/services/Addressing/Natrona_County_Addressing/MapServer | dwyskup_CityofCasper7 | a1130ad565f74c769423284cfa2076c9
+  Natrona_County_Addressing | Map Service | https://maps.casperwy.gov/nrgisc/rest/services/Addressing/Natrona_County_Addressing/MapServer | dwyskup_CityofCasper7 | 8823203c80aa42e294f89c53d59eae64
+  Natrona County Ownership Approx | Feature Service | https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Natrona_County_Ownership_Approx/FeatureServer | dwyskup_CityofCasper7 | 7921022596e542be8a8e8dbae88e83af
+  Natrona County Ownership Data | File Geodatabase | None | dwyskup_CityofCasper7 | 5f50f0ab591148029e72b9443a1891e4
+  Parcels | Map Service | http://10.130.99.51:6080/arcgis/rest/services/Matix/Parcels/MapServer | nmoody_CityofCasper | 498104caad1f425a809cbc897e9d6060
+  Assessor | Feature Service | https://maps.casperwy.gov/nrgisc/rest/services/Hub_Feature_Access/Assessor/FeatureServer | dwyskup_CityofCasper7 | 5e3688e0f20a48d59c5ab023a36ddb39
+  MatixParcels | Map Service | http://10.130.99.51:6080/arcgis/rest/services/Matix/MatixParcels/MapServer | nmoody_CityofCasper | 94d68fac54fd4d298e5a7f09d0de4fcb
+  Mailing Notification | Web Mapping Application | https://cityofcasper.maps.arcgis.com/apps/instant/notification/index.html?appid=7fa377c6501d41c0aa7f69a7d298fc00 | nmoody_CityofCasper | 7fa377c6501d41c0aa7f69a7d298fc00
+  Assessor | Map Service | https://maps.casperwy.gov/nrgisc/rest/services/Hub_Feature_Access/Assessor/MapServer | dwyskup_CityofCasper7 | 1dc1f6dafdc2467a866706f8d18c2b8e
+  Local Government Properties | Map Service | https://maps.casperwy.gov/nrgisc/rest/services/Parcel_Ownership/CityOwnedPropertyViewer/MapServer | dwyskup_CityofCasper7 | 8da879bcc7654c70b4a9ba2c80143827
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=sussex%20county%20delaware%20parcels
+  Delaware Sussex County Parcels With Ownership | Map Service | https://map.sussexcountyde.gov/trdserver/rest/services/Geographic_Information_Office/Parcels_PIN_With_Assessment_Unit/MapServer | FirstMap@De | 319259eb04d24a9ca7947ec6d3718de1
+  Sussex County Parcels | Feature Service | https://maps.sussexcountyde.gov/gis/rest/services/County_Layers/ParcelsWithOwnerFeature/FeatureServer | brian.tolley_SussexCounty | 369a60d3afa54c3e8ed78a7ac8e03ac5
+  Delaware Sussex County Parcels - copy | Map Service | https://maps.sussexcountyde.gov/gis/rest/services/County_Layers/ParcelsWithOwnerFeature/MapServer | mbbiggins | 6f4c87ce327c48f18d279e4f0390126a
+  Parcels Adjusted | Feature Service | https://services2.arcgis.com/JSw5FPLGACZknOZv/arcgis/rest/services/Parcels_Adjusted/FeatureServer | WSD_John.Inkster | 2c75d3fc65d348f5b09dc5254ecb57f7
+  Sussex County Parcels | Feature Service | https://maps.sussexcountyde.gov/gis/rest/services/County_Layers/ParcelsWithOwnerFeature/FeatureServer | codywilgus | decbf04c972849b79e1a08ee7da269d9
+  Sussex County - TaxParcels | Feature Service | https://maps.sussexcountyde.gov/gis/rest/services/County_Layers/ParcelsWithOwnerFeature/FeatureServer | WSD_John.Inkster | 7e340c542c5944b180778729ed9eab85
+  City of Lewes, Delaware Zoning Map App | Web Mapping Application | https://udel.maps.arcgis.com/apps/View/index.html?appid=d87a8fb75d52479cb981cb7b2b44e2a1 | nminni_ud | d87a8fb75d52479cb981cb7b2b44e2a1
+  DE_StateParcels - State Parcels - Sussex FM2 | Feature Service | https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/FeatureServer | WSD_John.Inkster | 52fecece3bc84ef489e23904b656aa99
+  DWL Data Dashboard_WFL1 | Feature Service | https://services6.arcgis.com/m2mMLn0aIFxw4vEp/arcgis/rest/services/DWL_Data_Dashboard_WFL1/FeatureServer | hsmall3 | aef3ddb7b2e7424fa46398e133cb0520
+  Sussex County Parcels | Feature Service | https://www.arcgis.com/home/content.html?view=table&sortOrder=desc&sortField=modified&folder=mbbiggins&start=1&num=20#content | mbbiggins | 93967223d53f40af9dea4a54b06d4a3b
+  ParcelsOct14MapAcreFt | Feature Service | https://services2.arcgis.com/JSw5FPLGACZknOZv/arcgis/rest/services/ParcelsOct14MapAcreFt/FeatureServer | WSD_John.Inkster | 45daedf139d34e338f310364ca0fddf3
+  Lower Delaware Municipalities | Feature Service | https://services1.arcgis.com/HERT3Lrqxe0YUfxz/arcgis/rest/services/Lower_Delaware_Municalities/FeatureServer | karenreavy | f1985c0fe9504327af31b46865c168d0
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=dona%20ana%20county%20parcels
+  Doña Ana County Assessed Parcels | Feature Service | https://services7.arcgis.com/JMIoqakAkedEx0oU/arcgis/rest/services/DAC_Parcels/FeatureServer | rebeccama_donaana | 0bc04c9f958e47c0bc3096cd1b32828c
+  Community Centers Boundaries | Feature Service | https://services7.arcgis.com/JMIoqakAkedEx0oU/arcgis/rest/services/Community_Centers_boundaries/FeatureServer | rebeccama_donaana | efc31574f8c248a9b93e04e97de8e9ce
+  Sunland Park Zoning | Feature Service | https://services5.arcgis.com/4MEMBPMfRkN9N7wp/arcgis/rest/services/Sunland_Park_Zoning/FeatureServer | Cosp1983 | 4eb5e2f3cceb40629a03733855b0d7b0
+  DAC Parcel | Feature Service | https://services1.arcgis.com/ejcbAsQEUUGWEyzb/arcgis/rest/services/DAC_Parcel/FeatureServer | lfellure@las_cruces.org_las_cruces | 0751990301444f41b4ad64d2352300ca
+  SunlandPark_Parcels | Feature Service | https://services5.arcgis.com/4MEMBPMfRkN9N7wp/arcgis/rest/services/SunlandPark_Parcels/FeatureServer | luis.ruvalcaba6 | 620ffd90658f4a7c9e7f946b8018ea4f
+  2022 DAC Parcel Complete | Feature Service | https://services7.arcgis.com/JMIoqakAkedEx0oU/arcgis/rest/services/2022_DAC_Parcel_Complete/FeatureServer | andreeg_donaana | cae2998d1b2047e79187a46c25aaef0b
+  lamancha_parcel_utm | Feature Service | https://services1.arcgis.com/CDe8d2aaeFz4FBy6/arcgis/rest/services/lamancha_parcel_utm/FeatureServer | janet777@nmsu.edu_NMSU | 9421e622ebea46f2a0d610d844defd1f
+  Land Use Map (Version Nov_2018) | Web Map | None | Cosp1983 | 5e7c147886ab4a8fa826cf2b8096c432
+  2019 DAC Parcel Complete | Feature Service | https://services7.arcgis.com/JMIoqakAkedEx0oU/arcgis/rest/services/2019_DAC_Parcel_Complete/FeatureServer | andreeg_donaana | 9881fb7ec5984a65b599f860b510f115
+  Restoration Boundary | Feature Service | https://services1.arcgis.com/CDe8d2aaeFz4FBy6/arcgis/rest/services/Restoration_Boundary/FeatureServer | janet777@nmsu.edu_NMSU | fbb9dfb94406405f85c2a152e40d5950
+  SunlandParkZoning2026 | Feature Service | https://services5.arcgis.com/4MEMBPMfRkN9N7wp/arcgis/rest/services/SunlandParkZoning2026/FeatureServer | luis.ruvalcaba6 | a65bb70ddfb3451ca13d8374580279df
+  City's Website: Zoning, Parcels and Parks Info (Version Nov_2018) | Web Mapping Application | https://sunlandpark-nm.maps.arcgis.com/apps/PublicInformation/index.html?appid=99ac3b4f606946dcb6fd8407724649b6 | Cosp1983 | 99ac3b4f606946dcb6fd8407724649b6
