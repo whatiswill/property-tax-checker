@@ -1,36 +1,131 @@
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Sedgwick%20county%20parcels%20appraised
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Sedgwick%20county%20parcels%20appraised
+  Sedgwick County Permit Status Parcels 2024 | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Permit_Status_2024/FeatureServer | Admin_MaizeKs | 9b42a2b528cb434bb2aa6178178f6922
+  Sedgwick County Land Records | Feature Service | https://services7.arcgis.com/McLat6HlPl45bNBv/arcgis/rest/services/Sedgwick_County_Land_Records/FeatureServer | SedgwickCounty-GIS | 8ec61bb649314a56bdfda742b45fbe43
+  Wichita and Sedgwick County Owned Parcels | Web Mapping Application | https://www.arcgis.com/apps/instant/basic/index.html?appid=5db947769b4245598439b9e910300e53 | jbpwichita1 | 5db947769b4245598439b9e910300e53
+  PermitStatus2024-2025 | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/PermitStatus2024view/FeatureServer | Admin_MaizeKs | 433615ef696547058b64f46990ecbc38
+  Permit_Status_2025_Count | Feature Service | https://services3.arcgis.com/PRyeAMTgQS8gkd0F/arcgis/rest/services/Permit_Status_2025_Count/FeatureServer | Admin_MaizeKs | 232b03c7d6dc463b902cdc6b4e0a1855
+  lots | Feature Service | https://services5.arcgis.com/dyHW1hcbq5PZqr6w/arcgis/rest/services/lots/FeatureServer | g476q567@wichita.edu_wichitastate | b7545c2fa831485396c9385d2d0998e4
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Tulsa%20county%20parcels%20assessor
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Tulsa%20county%20parcels%20assessor
+  Parcels | Feature Service | https://asps0305.tulsacounty.org/arcgis/rest/services/TCA_Mapping_Application/Parcels/MapServer/161 | tca_cperkins | a9d0445ec24c41f590e18d8d1d183713
+  Downtown Tulsa Parking Lots | Web Map |  | tsimmons_INCOG | 5740209615324ccb9e60e41f1d8972da
+  IDL_Parcels_Parking | Feature Service | https://services2.arcgis.com/Yl3gDnSPJVdpCPgG/arcgis/rest/services/IDL_Parcels_Parking/FeatureServer | tsimmons_INCOG | e7dafe43eae1464eb795f0d912f9ae15
+  Production Full | Feature Service | https://asps0305.tulsacounty.org/arcgis/rest/services/TCA_Production/Production_Full/FeatureServer | tca_cperkins | 2e69f77646c34680b825c4d554f452a5
+  Production Full | Map Service | https://asps0305.tulsacounty.org/arcgis/rest/services/TCA_Production/Production_Full/MapServer | tca_cperkins | aa9cf8b40d2348188b8e8fca329ae740
+  ENERGOV FS | Feature Service | https://services3.arcgis.com/isyssYY3DsxBggm1/arcgis/rest/services/ENERGOV_FS/FeatureServer | rcooper@wagonercounty.ok.gov | 3203e4d3bba64265b211a383995c0dc6
+  SuitabilityStudyforDowntownandRiverview2 | Feature Service | https://services.arcgis.com/3xOwF6p0r7IHIjfn/arcgis/rest/services/SuitabilityStudyforDowntownandRiverview2/FeatureServer | dunn0167_uok | 427421515ec24b89afaab78d8217946e
+  Suitability Study for Downtown and Riverside4 | Feature Service | https://services.arcgis.com/3xOwF6p0r7IHIjfn/arcgis/rest/services/Suitability_Study_for_Downtown_and_Riverside4/FeatureServer | dunn0167_uok | 82bd1f8f2a78495aad26b6334355b925
+  SuitabilityStudyforDowntownandRiverview1 | Feature Service | https://services.arcgis.com/3xOwF6p0r7IHIjfn/arcgis/rest/services/SuitabilityStudyforDowntownandRiverview1/FeatureServer | dunn0167_uok | e568e120c3cd4f86bc0e5f87db3b3eb7
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Oklahoma%20county%20parcels%20assessor
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Oklahoma%20county%20parcels%20assessor
+  Regrid USA Nationwide Parcel Boundaries | Map Service | https://tiles.arcgis.com/tiles/KzeiCaQsMoeCfoCq/arcgis/rest/services/Regrid_Nationwide_Parcel_Boundaries_v1/MapServer | data_regrid | a2050b09baff493aa4ad7848ba2fac00
+  Canadian County Parcel Data (Public) | Feature Service | https://services2.arcgis.com/0NjdXxmJp53hZWPd/arcgis/rest/services/ParcelDataService_2_view/FeatureServer | CanadianCounty | 7bbc6322290241a891f237dc43ed16bd
+  ParcelBoundary_RiverParksAuth | Feature Service | https://services3.arcgis.com/yrIZ0Nv0mSGTWJsH/arcgis/rest/services/ParcelBoundary_RiverParksAuth/FeatureServer | CMask_OKForestry | abbe7ba2d00b4733a2bbcc7d49f7eee7
+  Adair County Parcel Data | Feature Service | https://services3.arcgis.com/Saiq4fph9UFbozPk/arcgis/rest/services/Adair_County_Parcel_Data/FeatureServer | sfrank_TB | a989125bd54646a5a471f8e6b3c17841
+  Government Properties within OKC | Web Map |  | Holly.Jacobson_OKC | 6d2c78759353498ba7b6fb774f7fa31e
+  Canadian County Assessor Tabular Data | Document Link | https://canadiancounty.sharepoint.com/sites/Public/_layouts/15/guestaccess.aspx?share=IgD1mDAOwEHRSJv8NiJV7-CcAWd46TbvZ4LusGV9bfphV-A&e=gs10Lh | CanadianCounty | adca3d1af3324c1aac4f9ac07cdfffae
+  Fritz Rd Parcels view layer | Feature Service | https://services5.arcgis.com/Fq0TUmdRNerGcci4/arcgis/rest/services/Fritz_Rd_Parcels_view_layer/FeatureServer | jnally | b7c52e72a71e415b97631f8093e21beb
+  OK Parcel Dashboard | Dashboard |  | prmorrison | 8b84b767a9204d6c914cc29aca0486fb
+  Buffer Report App | Web Mapping Application | https://canadiancounty.maps.arcgis.com/apps/webappviewer/index.html?id=39b7d2818d514d9284989c7a6e431333 | CanadianCounty | 39b7d2818d514d9284989c7a6e431333
+  Government Properties within OKC WebApp | Web Mapping Application | https://okc.maps.arcgis.com/apps/instant/basic/index.html?appid=76d599e6ff40461188191cab49d535c4 | Holly.Jacobson_OKC | 76d599e6ff40461188191cab49d535c4
+  DELAWARE COUNTY, OKLAHOMA | Web Map | None | bboulmay_home | f41410bb6f0648b9b3067f102ebdb039
+  Parcels 2026 | Feature Service | https://services8.arcgis.com/gbzZfTaSTnfRdQPt/arcgis/rest/services/Parcels_2026/FeatureServer | MustangGIS | 6ec706c9b738411eac525f6e009b5c16
+  Parcels | Map Service | https://maps.midwestcityok.org/arcgis/rest/services/OpenData/Parcels/MapServer | productionUser | b5577b86d60e4ce493e09d1d4db18b9b
+  Moving to Countywide GIS | StoryMap | https://storymaps.arcgis.com/briefings/3573141c9baa4de2a57346810b15000f | argabkni | 3573141c9baa4de2a57346810b15000f
+  North Lincoln Ownership | Map Document | None | okplanning3 | 3844dc9033354796842cd6c5ba914a09
+  Parcel View | Feature Service | https://services3.arcgis.com/yrIZ0Nv0mSGTWJsH/arcgis/rest/services/Parcel_View/FeatureServer | CMask_OKForestry | 6f82fe7447fa42ab8c46932e07f11095
+  ENERGOV FS | Feature Service | https://services3.arcgis.com/isyssYY3DsxBggm1/arcgis/rest/services/ENERGOV_FS/FeatureServer | rcooper@wagonercounty.ok.gov | 3203e4d3bba64265b211a383995c0dc6
+  SuitabilityStudyforDowntownandRiverview2 | Feature Service | https://services.arcgis.com/3xOwF6p0r7IHIjfn/arcgis/rest/services/SuitabilityStudyforDowntownandRiverview2/FeatureServer | dunn0167_uok | 427421515ec24b89afaab78d8217946e
+  Suitability Study for Downtown and Riverside4 | Feature Service | https://services.arcgis.com/3xOwF6p0r7IHIjfn/arcgis/rest/services/Suitability_Study_for_Downtown_and_Riverside4/FeatureServer | dunn0167_uok | 82bd1f8f2a78495aad26b6334355b925
+  SuitabilityStudyforDowntownandRiverview1 | Feature Service | https://services.arcgis.com/3xOwF6p0r7IHIjfn/arcgis/rest/services/SuitabilityStudyforDowntownandRiverview1/FeatureServer | dunn0167_uok | e568e120c3cd4f86bc0e5f87db3b3eb7
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Polk%20county%20Iowa%20assessor%20parcels
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Polk%20county%20Iowa%20assessor%20parcels
+  Sales2011 | Feature Service | https://services.arcgis.com/Ak4vS4r1vIYUiU3q/arcgis/rest/services/Sales2011/FeatureServer | jenn775 | 871009ba1dd3498a92161f72dbd0d708
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Madison%20county%20Alabama%20parcels%20assessor
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Madison%20county%20Alabama%20parcels%20assessor
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Orleans%20parish%20assessor%20parcels
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Orleans%20parish%20assessor%20parcels
+  New Orleans Parcels | Map Service | https://gis.nola.gov/arcgis/rest/services/LandBase/Parcels/MapServer | eGIS_ADMIN | 273cc01f8dae4765b2924ba5de028c27
+  Federal Land in Orleans Parish | Feature Service | https://services.arcgis.com/VhMjCzR3cIjEkh7L/arcgis/rest/services/FederalLands/FeatureServer | cbdemay | e4a6eea3a69c4e9b82344cdcaac7bafe
+  Ambiguous Space | Map Service | https://gis.nola.gov/arcgis/rest/services/ReferenceData/Ambiguous_Space/MapServer | eGIS_ADMIN | 47236a491b924614a8267f20868afb2b
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Jefferson%20parish%20assessor%20parcels
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Jefferson%20parish%20assessor%20parcels
+  East Jefferson Levee District Property | Feature Service | https://services8.arcgis.com/2Qg8U2KZT8mou4Gd/arcgis/rest/services/East_Jefferson_Levee_District_Property/FeatureServer | gis_user17 | 2e9e34432ed74753ab9e2428f25ee43a
+  Parcel View | Feature Service | https://services3.arcgis.com/3OuwdDUqRzQS6PA4/arcgis/rest/services/MGO_Parcels_View/FeatureServer | gretna_es2 | 692b7bbd1fa2430f8992eaafe007b1b2
+  RECON NOTES | Feature Service | https://services.arcgis.com/FqQ2BQIKVGpUWqAa/arcgis/rest/services/RECON_NOTES/FeatureServer | ALewis1_westwood | 178c7879fd124d02973c01d330b6c818
+  Gretna LA Community Improvement Plan Sites_WFL1 | Feature Service | https://services.arcgis.com/FqQ2BQIKVGpUWqAa/arcgis/rest/services/Gretna_LA_Community_Improvement_Plan_Sites_WFL1/FeatureServer | ALewis1_westwood | 4771811235b1404392b0c992d9be3c48
+  Gretna LA Project Improvement Sites | Feature Service | https://services.arcgis.com/FqQ2BQIKVGpUWqAa/arcgis/rest/services/Gretna_LA_Project_Improvement_Sites/FeatureServer | ALewis1_westwood | 513dfd16776d4ce38024040f59c340b2
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Cass%20county%20ND%20parcels
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Cass%20county%20ND%20parcels
+  Cass County - Feature Layer  | Feature Service | https://services9.arcgis.com/p32OFU0tOg1QpCBl/arcgis/rest/services/Cass_40k_MP/FeatureServer | AdamU3 | 3b86c37c0bc9437c95de17d1e9d62259
+  Tax Parcels | Feature Service |  https://gisweb.casscountynd.gov/arcgis/rest/services/OpenData/OpenData/FeatureServer/7 | CassCountyND | ef3abbb09d9a41c8a0650639f211aa8d
+  Cass County, North Dakota | Web Map | None | esri_db_services | fcc54f716d8a493bb20ebd1ff5391323
+  Cass County - Scene Layer  | Scene Service | https://services9.arcgis.com/p32OFU0tOg1QpCBl/arcgis/rest/services/Cass_40k_MP/SceneServer | AdamU3 | a8d4ea1291274361968f8423d0355518
+  Fargo - Feature Layer  | Feature Service | https://services9.arcgis.com/p32OFU0tOg1QpCBl/arcgis/rest/services/Fargo_40k_MP/FeatureServer | AdamU3 | 2900abb40eae42289071997639d0a61e
+  Fargo - Scene Layer  | Scene Service | https://services9.arcgis.com/p32OFU0tOg1QpCBl/arcgis/rest/services/Fargo_40k_MP/SceneServer | AdamU3 | c1c5b84f13f7470daf8722ac9e3ee009
+  Fargo - Service Definition  | Service Definition |  | AdamU3 | 48ae01ab22854784960a7d8319ff8b50
+  HernandoBuilders | Feature Service | https://services2.arcgis.com/x5zvhhxfUuRDntRe/arcgis/rest/services/HernandoBuilders/FeatureServer | hcopropappr | 833afd12dc134c0a91f85e903aaf032f
+  Hernando County, FL EPL Feature Layer | Feature Service | https://services6.arcgis.com/HIgwINUB3SYLTb14/arcgis/rest/services/Map/FeatureServer | sduganswiftbuild | 54564be8a1434ee9bfd96055ecdf6518
+  Basemap_PublicMapGallery | Feature Service | https://services2.arcgis.com/x5zvhhxfUuRDntRe/arcgis/rest/services/Basemap_PublicMapGallery/FeatureServer | hcopropappr | 18954f651b524f13a9ce52ec30f6449c
+  Hernando County EPL System | Feature Service | https://services6.arcgis.com/HIgwINUB3SYLTb14/arcgis/rest/services/Hernando_County_EPL_System/FeatureServer | sduganswiftbuild | f84e06dcaa054906bce530f0ea83868c
+  EPL_WebMap7_31_2026 | Feature Service | https://services5.arcgis.com/dOCUDKAdLtMOxC0c/arcgis/rest/services/EPL_WebMap7_31_2026/FeatureServer | Hernando_Tech | 1704a43743ac47bb92f08d5c862b20dc
+  EPL_TEST_WFL1 | Feature Service | https://services5.arcgis.com/dOCUDKAdLtMOxC0c/arcgis/rest/services/EPL_TEST_WFL1/FeatureServer | Hernando_Tech | d96c02bb9e16452fb0d66ddfd8d4fade
+  JEMASmobileWeb | Feature Service | https://services2.arcgis.com/x5zvhhxfUuRDntRe/arcgis/rest/services/JEMASmobileWeb/FeatureServer | hcopropappr | cccc0125ca614aca894a14f8183bc77a
+  EPL_WebMap | Feature Service | https://services5.arcgis.com/dOCUDKAdLtMOxC0c/arcgis/rest/services/EPL_WebMap/FeatureServer | Hernando_Tech | c3537bfbb21040d8a2bf80b41ca83686
+  HC EPL Publish REST Service | Feature Service | https://services6.arcgis.com/HIgwINUB3SYLTb14/arcgis/rest/services/HC_EPL_Publish_REST_Service/FeatureServer | sduganswiftbuild | 6943d3c048004834b6cc8bfc1c4e45c0
+  EPL_PROD | Feature Service | https://services5.arcgis.com/dOCUDKAdLtMOxC0c/arcgis/rest/services/EPL_PROD/FeatureServer | Hernando_Tech | d8874d4df12b4dec8928c8038f2dad91
+  EPL_TEST | Feature Service | https://services5.arcgis.com/dOCUDKAdLtMOxC0c/arcgis/rest/services/EPL_TEST/FeatureServer | Hernando_Tech | 4f5667bcf1214744b389aa138f7f9bd9
+  EPL_WebMap82826 | Feature Service | https://services5.arcgis.com/dOCUDKAdLtMOxC0c/arcgis/rest/services/EPL_WebMap82826/FeatureServer | Hernando_Tech | 5cdbfb5e69ba4946bd6263e19a916c9f
+  HC EPL Map Publish Features_WFL1 | Feature Service | https://services6.arcgis.com/HIgwINUB3SYLTb14/arcgis/rest/services/HC_EPL_Map_Publish_Features_WFL1/FeatureServer | sduganswiftbuild | 8643b331ccec4fb9a88016828ac43019
+  EPL_WebMap__WFL1 | Feature Service | https://services5.arcgis.com/dOCUDKAdLtMOxC0c/arcgis/rest/services/EPL_WebMap__WFL1/FeatureServer | Hernando_Tech | 398f79bea8cc43c8aebfb666bfe6bf7b
+  EPL_Web_Map_WFL1 | Feature Service | https://services5.arcgis.com/dOCUDKAdLtMOxC0c/arcgis/rest/services/EPL_Web_Map_WFL1/FeatureServer | admin_KS6 | ddde7732571243c2ad0389586f06e165
+  EPL_WebLayer | Feature Service | https://services5.arcgis.com/dOCUDKAdLtMOxC0c/arcgis/rest/services/EPL_WebLayer/FeatureServer | admin_KS6 | 800c8c602a6b447cbb3e50f59b51cfed
+  HC EPL Publish | Feature Service | https://services6.arcgis.com/HIgwINUB3SYLTb14/arcgis/rest/services/HC_EPL_Publish/FeatureServer | sduganswiftbuild | 81a7ec08bd014053a2e7db08d7cb1b55
+  HC EPL Publish All | Feature Service | https://services6.arcgis.com/HIgwINUB3SYLTb14/arcgis/rest/services/HC_EPL_Publish_All/FeatureServer | sduganswiftbuild | a17ea5d6b2964c6a934e840259708369
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Minnehaha%20parcels%20assessor
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Minnehaha%20parcels%20assessor
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Canyon%20county%20Idaho%20parcels
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Canyon%20county%20Idaho%20parcels
+  WASD_Parcels | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/WASD_Parcels/FeatureServer | Horner.Marci | b5c5aa89be254f7dbb002c81d0dc1b73
+  WASD_Parcels | Service Definition |  | Horner.Marci | 0415d43af4344efd8907f9272d3ba453
+  Parcels | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/Parcels/FeatureServer | Horner.Marci | 9eeac677b3174f619e5c9c98a545a622
+  Parcels_7_22_Merge | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/Parcels_7_22_Merge/FeatureServer | Horner.Marci | d5f3907cff1f4f01a7ebb641310dacc1
+  District_FI_20_ExportFeature1 | Feature Service | https://services5.arcgis.com/zlPCYMa2XFQgY6yK/arcgis/rest/services/District_FI_20_ExportFeature1/FeatureServer | Tylerlewis51 | 1c8fe7f74b7e41d9b234779f46783c59
+  Mapbook_Index | Feature Service | https://services6.arcgis.com/yJkQae6D8ZW5y5Tt/arcgis/rest/services/Mapbook_Index/FeatureServer | summit_environmental | 6644d7c0e123429e8072322eafc651d8
+  Tax Lots | Feature Service | https://services.arcgis.com/cfmdyB05xBau1dNQ/arcgis/rest/services/Tax_Lots/FeatureServer | alertsense | 0a07fdbaa2c04a179b0fc7217c7ab544
+  Hells Canyon NRA | Feature Service | https://services7.arcgis.com/gqcDdwE7LMrYrEMJ/arcgis/rest/services/Hells_Canyon_NRA/FeatureServer | gis_idahocounty | 0b11b7343a8c4960b6a1d66a2fe5da1c
+  D3_Parcels | Feature Service | https://services1.arcgis.com/Qqv4dYPC8Vv8e3c3/arcgis/rest/services/D3_Parcels/FeatureServer | D3_GISData | 8c3e12d752af4bb49cc7ff0aeb487a7d
+  CanyonParcels4_4_22 | Feature Service | https://services6.arcgis.com/gcOKRHSENxBrmPoN/arcgis/rest/services/CanyonParcels4_4_22/FeatureServer | Horner.Marci | 631be472e880497687819290cacff5f0
+  Community Change Grant Guidelines for Map_WFL1 | Feature Service | https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/Community_Change_Grant_Guidelines_for_Map_WFL1/FeatureServer | awing_boise | 783ccbafd56d4433b0a59e07ab99d39b
+  Clery (Archive 2023) | Feature Service | https://services1.arcgis.com/z5tlnpYHokW9isdE/arcgis/rest/services/Clery_Archive_2023/FeatureServer | entrjess | 2e92f95ba4f14f85a9b98396344c41e2
+  Tax Lots | Shapefile | None | alertsense | 4b917bfca505401e96ee20ec218a8fa5
+  Idaho_Grazing_Hunting_and_Parcels (1) | Feature Service | https://services.arcgis.com/FvF9MZKp3JWPrSkg/arcgis/rest/services/Idaho_Grazing_Hunting_and_Parcels_(1)/FeatureServer | degday@byu.edu_byu | 07bac0abebdf4be18210bc57db1fdbd4
+  Ada County HMP_WFL1 | Feature Service | https://services.arcgis.com/mB8BV33S4QhyHRrC/arcgis/rest/services/Ada_County_HMP_WFL1/FeatureServer | HernandezAA@bv.com_BV | a9eb164227c847d3b1a6a2f75b82aeb6
+  USR_IRWM | Feature Service | https://services6.arcgis.com/MtSzpOZ2FMytnchL/arcgis/rest/services/USR_IRWM/FeatureServer | SNAlliance | bd3fb1afd2954807b565fa1275cad92d
+  CABY_POLYGONS | Feature Service | https://services6.arcgis.com/MtSzpOZ2FMytnchL/arcgis/rest/services/CABY_POLYGONS/FeatureServer | SNAlliance | 97e6e324bef847ca9fc6cab5a137f9e8
+  Lake Tahoe West online Map | Feature Service | https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Lake_Tahoe_West_online_Map_WFL1/FeatureServer | USFSRegion05 | 59c1cdf7fa034673aa5582d0068cf113
+  31994_V2_AdditionalData_Criteria | Feature Service | https://services.arcgis.com/4qIOeADCgonipFEW/arcgis/rest/services/31994_V2_AdditionalData_Criteria/FeatureServer | kstets | 162a0c1c345448709ec8b1401db483b6
+  4Rivers SWCO CFLRP DFC Mapper_WFL1 | Feature Service | https://services8.arcgis.com/OcpsbB1t6G1k007e/arcgis/rest/services/4Rivers_SWCO_CFLRP_DFC_Mapper_WFL1/FeatureServer | MSI.culpepper | fac97a7960e949e19638ee9a17ee829c
+  COMPASS_HCT_PEL_Map_WFL1 | Feature Service | https://services6.arcgis.com/2S9FP4vfcUQQ8G1T/arcgis/rest/services/COMPASS_HCT_PEL_Map_WFL1/FeatureServer | Publisher@COMPASS | 1ce3f98b7f85448a90dd6385049ee6f3
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Pulaski%20county%20Arkansas%20parcels%20assessor
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Pulaski%20county%20Arkansas%20parcels%20assessor
+  Unofficial Pulaski County Flood Hazard Web Map | Web Map |  | PAgisAdmin | dc75bbcac29749f6814813784cd402d0
+  Path_Intersecting_Parcels | Feature Service | https://services.arcgis.com/PwY9ZuZRDiI5nXUB/arcgis/rest/services/Path_Intersecting_Parcels/FeatureServer | matthew.delong | 2bb8499df4bd4fcd83213b22efd3fb29
+  Parcel Centroid- County Assessor Mapping Program (point) | Feature Service | https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/0 | andrew.feltmann | 50f0a05e09bc49308054a4d1aa34c34a
+  PAgis Mapping Application - CAW & LRWU Utilities | Web Map | None | pagisweb | 4027124b6c5b466681e564d05bf2d343
+  Parcel Polygon- County Assessor Mapping Program (polygon) Not A Legal Boundary | Feature Service | https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6 | andrew.feltmann | a137c0ad109e41a99f4d88ca96fbdc2a
+  Parcel Ownership iWorQ (From Assessor) | Feature Service | https://services5.arcgis.com/RVMSajYQji1bjmZ4/arcgis/rest/services/Parcel_Ownership/FeatureServer | hopegis | 90147d1c7bf546ae8dc9a71e272e2245
+  Refined_Candidates | Feature Service | https://services.arcgis.com/PwY9ZuZRDiI5nXUB/arcgis/rest/services/Refined_Candidates/FeatureServer | shelbyjohnson | 09cbe058ef4d42468c61d196db384d1b
+  Property Owners Parcels | Feature Service | https://services5.arcgis.com/RVMSajYQji1bjmZ4/arcgis/rest/services/Property_Owners_Parcels/FeatureServer | hopegis | ac9bcda9e6524ffd9bb64bed9b65c6f9
+  24501100__GWDGIS ProofOfConcept_WFL30 | Feature Service | https://services6.arcgis.com/6TZ2wV0tqNiq5bdQ/arcgis/rest/services/24501100__GWDGIS_ProofOfConcept_WFL30/FeatureServer | john.dennis_craftontull | c6d79f3ebaba46fdaeddb383f8e617e2
+  Greenwood Zoning Map_WFL1 | Feature Service | https://services6.arcgis.com/YnX35jfIPKMwG4ma/arcgis/rest/services/Greenwood_Zoning_Map_WFL1/FeatureServer | Hmikles | eafb7c3c5f6641faa9690bcfd7eee5e0
 
-===== https://www.arcgis.com/sharing/rest/search?num=25&q=Lancaster%20county%20SC%20parcels
- FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=25&q=Lancaster%20county%20SC%20parcels
+  Lancaster County, SC Flooding Impact April 2020 | Web Map | None | lcg-admin_LANCOGIS | dc190d272b6349969a26a7fc5246afcd
+  University of South Carolina System Parcels  | Feature Service | https://services1.arcgis.com/pRKvFlmLlelBHFfD/arcgis/rest/services/USC_System_Parcels/FeatureServer | kevinbhaynes | 720e235e58de4ee89845db94a25bb794
+  Parcels_LancCnty | Service Definition | None | adavis_LANCOGIS | 00685934184348a6a583e19293692ab1
+  Lancaster County Parcels | Feature Service | https://services3.arcgis.com/rJcpRneDUBgTeCT3/arcgis/rest/services/LC_Parcels/FeatureServer | layermanager | d2cbbb556268420bbb0e55f49aa60699
+  Lancaster County Flood Plain Impact | Web Mapping Application | https://lancogis.maps.arcgis.com/apps/View/index.html?appid=b5f1e2a2fecc495eb3a7b46867dbbd3c | lcg-admin_LANCOGIS | b5f1e2a2fecc495eb3a7b46867dbbd3c
+  Parcels - SC - Lancaster County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/28 | GDITAdmin | 35245a2bbd684305b30edf6fa6501343
+  WindVSolarMap_WFL1 | Feature Service | https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/WindVSolarMap_WFL1/FeatureServer | sq51e51@stanford.edu_Stanford | 40ae90fddace4deca4dc2a0b7766cd25
