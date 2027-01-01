@@ -1,6 +1,26 @@
 
-===== https://www.scottcountyiowa.gov/assessor/property-data-bulk-download?folder=assessor-property-data/202607
- FAILED <HTTPError 403: 'Forbidden'>
+===== https://gismaps.pinalcountyaz.gov/webapps/rest/services/Parcels_Webservice/FeatureServer/layers
+ FAILED URLError(gaierror(-2, 'Name or service not known'))
 
-===== https://www3.scottcountyiowa.gov/assessor/pub/property-data/202607/Readme.txt
- FAILED <HTTPError 403: 'Forbidden'>
+===== https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/layers
+ status 200 text/html;charset=utf-8 46722
+  page: All Layers and Tables (OpenData/TablesFD)
+  link: https://maps.deschutes.org/arcgis/rest/login | Login
+  link: https://maps.deschutes.org/arcgis/tokens/ | Get Token
+  link: /arcgis/rest/services | Home
+  link: /arcgis/rest/services/OpenData | OpenData
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer | TablesFD (MapServer)
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/layers | All Layers and Tables
+  link: https://maps.deschutes.org/arcgis/sdk/rest/02ss/02ss00000057000000.htm | Help
+  link: https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/layers?f=help | API Reference
+  link: ?f=pjson | JSON
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/0 | Taxlot
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/1 | Assessor Account
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/2 | Improvements
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/3 | Roll Values
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/4 | Mailing Addresses
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/5 | Owners
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/6 | Property Class/Stat Class
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/7 | Serial Number Cross Reference
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/8 | Dead Numbers
+  link: /arcgis/rest/services/OpenData/TablesFD/MapServer/9 | Sales
