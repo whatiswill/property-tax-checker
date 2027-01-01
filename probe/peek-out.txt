@@ -1,20 +1,14 @@
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=kent%20county%20michigan%20parcels%20assessing
-  North Kent Study Area - Contextual Data | Feature Service | https://services1.arcgis.com/FNjlrOFR0aGJ71Tg/arcgis/rest/services/North_Kent_Study_Area_Contextual_Data/FeatureServer | EgleAdmin | b1ef7dde4ce74671937c95f2e986432a
-  School Address Verification | Web Mapping Application | https://ottawacountymi.maps.arcgis.com/apps/instant/lookup/index.html?appid=55ab1a7f5f65409da7499c119496c83f | ShanePavlak | 55ab1a7f5f65409da7499c119496c83f
+===== https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Parcels_2025/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=washtenaw%20parcels%20assessment
-  GI Opportunities | Feature Service | https://services1.arcgis.com/7k5pwykhBf04bSfy/arcgis/rest/services/GI_Opportunities/FeatureServer | esanfor4@emich.edu_emich | 2157b82c1e8a4901adfe082102e42e7f
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=kalamazoo%20parcels%20assessing
-  Kalamazoo County Parcel Viewer | Web Mapping Application | https://kalcounty.maps.arcgis.com/apps/webappviewer/index.html?id=659542cd5d0c47ce9b8ad8c623499b81 | awfran_kalcounty | 659542cd5d0c47ce9b8ad8c623499b81
-  Parcels Spatial View | Feature Service | https://gis.kalamazoocity.org/hosting/rest/services/General_Items/Parcels_Spatial_View/FeatureServer | ArcOnlineKzooAdmin | 830c37efefec4335a6881a1ff6940ece
-  Parcels 2025 | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Parcels_2025/FeatureServer | tjjenn_kalcounty | a7f1acfb334146ccb1080eef0b78acd0
-  Parcels 2025 view | Feature Service | https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Parcels_2025_view/FeatureServer | tjjenn_kalcounty | 312b7bc4526a4ac6a9b6ba7926c5cf3e
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=grand%20rapids%20parcels%20assessor
-  Updated_MM_Map | Feature Service | https://services2.arcgis.com/L81TiOwAPO1ZvU9b/arcgis/rest/services/Updated_MM_Map/FeatureServer | dpostma@grand_rapids.mi.us_grandrapids | 621d6b3c2c8e4fa6a7bf6eca9758d4c2
-  Annual_Review_Map | Feature Service | https://services2.arcgis.com/L81TiOwAPO1ZvU9b/arcgis/rest/services/Annual_Review_Map/FeatureServer | eshannon@grand_rapids.mi.us_grandrapids | 4a13bbbd39244b0a8d69debd3437c980
-  Residential Annual Review Map 2013-2024 | Web Map |  | eshannon@grand_rapids.mi.us_grandrapids | 5326aaab03004efd8b9cd0ff22bb9d94
-  Annual_Review_Map | WFS | https://dservices2.arcgis.com/L81TiOwAPO1ZvU9b/arcgis/services/Annual_Review_Map/WFSServer | eshannon@grand_rapids.mi.us_grandrapids | fdb88835978c4df6845607bac5f5ee1b
-  GR Parcel layers Basemap | Web Map |  | eshannon@grand_rapids.mi.us_grandrapids | 044006b0231a4796a3153b3a8ef88c82
+===== https://gis.kalamazoocity.org/hosting/rest/services/General_Items/Parcels_Spatial_View/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+  fields: pnum | taxpayname | propaddrnum | unitorapt | propstreetcombined | propcity | propstate | propzip | neighborhood | taxpaycareof | taxpaystreetaddr | taxpaycity | taxpaystate | taxpayzip | totalacres | propclass | exemptcode | schooldist | Taxable | SEV | HOMESTEAD | Year_Built | dontshowonprd | zoning | extrazoning_0 | extrazoning_1 | extrazoning_2 | extrazoning_3 | id | OBJECTID | Expr1 | SBC | PIN | created_date | last_edited_user | last_edited_date | GDB_GEOMATTR_DATA | GlobalID | created_user | Bulk_Trash_Zone | Block_Group | Shape__Area | Shape__Length | Assessed_Value
+ rows: 23390
+  columns: pnum | taxpayname | propaddrnum | unitorapt | propstreetcombined | propcity | propstate | propzip | neighborhood | taxpaycareof | taxpaystreetaddr | taxpaycity | taxpaystate | taxpayzip | totalacres | propclass | exemptcode | schooldist | Taxable | SEV | HOMESTEAD | Year_Built | dontshowonprd | zoning | extrazoning_0 | extrazoning_1 | extrazoning_2 | extrazoning_3 | id | OBJECTID | Expr1 | SBC | PIN | created_date | last_edited_user | last_edited_date | GDB_GEOMATTR_DATA | GlobalID | created_user | Bulk_Trash_Zone | Block_Group | Shape__Area | Shape__Length | Assessed_Value
+  row: {"pnum": "06-01-105-219", "taxpayname": "(hidden)", "propaddrnum": 2410.0, "unitorapt": "", "propstreetcombined": "2410 E G AVE", "propcity": "KALAMAZOO", "propstate": "MI", "propzip": "49004", "neighborhood": "Burke Acres", "taxpaycareof": "(hidden)", "taxpaystreetaddr": "6816 BRIDLE TRL", "taxpaycity": "RICHLAND", "taxpaystate": "MI", "taxpayzip": "49083", "totalacres": 2.024, "propclass": "201", "exemptcode": "TAXABLE", "schooldist": "39010", "Taxable": 222658, "SEV": 330800, "HOMESTEAD": 0, "Year_Built": null, "dontshowonprd": 0, "zoning": "RS5", "extrazoning_0": "   ", "extrazoning_1": "   ", "extrazoning_2": "   ", "extrazoning_3": "   ", "id": 734, "OBJECTID": 1, "Expr1": 1, "SBC": "0428490", "PIN": "06-01-105-219", "created_date": null, "last_edited_user": "SA", "last_edited_date": 1709859945000, "GDB_GEOMATTR_DATA": null, "GlobalID": "{5A54E2E2-DD71-4D14-B913-4379EAB9D367}", "created_user": null, "Bulk_Trash_Zone": "2nd TUESDAY", "Block_Group": "260770055011", "Shape__Area": 95555.44590064007, "Shape__Length": 1781.6348873289091, "Assessed_Value": 330800}
+  row: {"pnum": "06-01-105-217", "taxpayname": "(hidden)", "propaddrnum": 2416.0, "unitorapt": "", "propstreetcombined": "2416 E G AVE", "propcity": "KALAMAZOO", "propstate": "MI", "propzip": "49004", "neighborhood": "Burke Acres", "taxpaycareof": "(hidden)", "taxpaystreetaddr": "2422 E G AVE", "taxpaycity": "KALAMAZOO", "taxpaystate": "MI", "taxpayzip": "49004", "totalacres": 1.152, "propclass": "402", "exemptcode": "TAXABLE", "schooldist": "39010", "Taxable": 5197, "SEV": 19100, "HOMESTEAD": 100, "Year_Built": 1958, "dontshowonprd": 0, "zoning": "RS5", "extrazoning_0": "   ", "extrazoning_1": "   ", "extrazoning_2": "   ", "extrazoning_3": "   ", "id": 733, "OBJECTID": 2, "Expr1": 2, "SBC": "0428460", "PIN": "06-01-105-217", "created_date": null, "last_edited_user": "SA", "last_edited_date": 1709859945000, "GDB_GEOMATTR_DATA": null, "GlobalID": "{BCEF9006-48AA-4829-A102-3525F33F6531}", "created_user": null, "Bulk_Trash_Zone": "2nd TUESDAY", "Block_Group": "260770055011", "Shape__Area": 50664.99530397498, "Shape__Length": 1664.8066966235524, "Assessed_Value": 19100}
