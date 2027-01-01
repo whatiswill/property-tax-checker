@@ -1,86 +1,16 @@
 
-===== https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services?f=json
- status 200 application/json; charset=utf-8 22667
-  first bytes: b'{"currentVersion":12,"services":[{"name":"2022_MP_Private_Open_Space","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2022_MP_Private_Open_Space/FeatureServer"},{"name":"2022_MP_Summit_County_Public_Open_Space","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2022_MP_Summit_County_Public_Open_Space/FeatureServer"},{"name":"2022_MP_Town_of_Breckenridge_Public_Open_Space","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2022_MP_Town_of_Breckenridge_Public_Open_Space/FeatureServer"},{"name":"2022_summit_county_significant_routes","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2022_summit_county_significant_routes/FeatureServer"},{"name":"2025ChipperPoints","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2025ChipperPoints/FeatureServer"},{"name":"Address_Points","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Address_Points/FeatureServer"},{"name":"AddressesForGeocoding","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/AddressesForGeocoding/FeatureServer"},{"name":"Alerts_View_-_Public","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Alerts_View_-_Public/FeatureServer"},{"name":"Animal_Control_Patrol_Areas","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Animal_Control_Patrol_Areas/FeatureServer"},{"name":"Basin_Boundaries","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Basin_Boundaries/FeatureServer"},{"name":"Chipper_Participation_Frequency_2014_2024","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Chipper_Participation_Frequency_2014_2024/FeatureServer"},{"name":"Chipper_Participation_Map_2014___2022_WFL1","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Chipper_Participation_Map_2014___2022_WFL1/FeatureServer"},{"name":"Chipper_Participation_with_Time_2014_2023","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Chipper_Participation_with_Time_2014_2023/FeatureServer"},{"name":"Chipper_Program_Participation_2014_2022","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Chipper_Program_Participation_2014_2022/FeatureServer"},{"name":"ChipperParcels2014","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2014/FeatureServer"},{"name":"ChipperParcels2015","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2015/FeatureServer"},{"name":"ChipperParcels2016","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2016/FeatureServer"},{"name":"ChipperParcels2017","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2017/FeatureServer"},{"name":"ChipperParcels2018","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2018/FeatureServer"},{"name":"ChipperParcels2019","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2019/FeatureServer"},{"name":"ChipperParcels2020","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2020/FeatureServer"},{"name":"ChipperParcels2021","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2021/FeatureServer"},{"name":"ChipperParcels2023_export","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2023_export/FeatureServer"},{"name":"ChipperParcels2024","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2024/FeatureServer"},{"name":"ChipperParticipationFrequency","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParticipationFrequency/FeatureServer"},{"name":"Colorado_County_Boundaries","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Colorado_County_Boundaries/FeatureServer"},{"name":"Confidential_Parcels_Public_View_Layer","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Confidential_Parcels_Public_View_Layer/FeatureServer"},{"name":"conservation_easements","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/conservation_easements/FeatureServer"},{"name":"County_Commons_data_layer","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/County_Commons_data_layer/FeatureServer"},{"name":"CWPP_Project_Locations","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/CWPP_Project_Locations/FeatureServer"},{"name":"Dillon_Nature_Preserve","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Dillon_Nature_Preserve/FeatureServer"},{"name":"DRReC_Boundary","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/DRReC_Boundary/FeatureServer"},{"name":"Election_Polling_and_Ballot_Drop_Box_100_ft_Buffer","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Election_Polling_and_Ballot_Drop_Box_100_ft_Buffer/FeatureServer"},{"name":"Emergency_Animal_Shelter_View_-_Public","type":"FeatureServer","url":"https://services6.arcgis.com/dmNYNuTJZDtk'
-  parcel-like services: ['2022_MP_Private_Open_Space/FeatureServer', '2022_MP_Summit_County_Public_Open_Space/FeatureServer', '2022_MP_Town_of_Breckenridge_Public_Open_Space/FeatureServer', 'ChipperParcels2014/FeatureServer', 'ChipperParcels2015/FeatureServer', 'ChipperParcels2016/FeatureServer', 'ChipperParcels2017/FeatureServer', 'ChipperParcels2018/FeatureServer', 'ChipperParcels2019/FeatureServer', 'ChipperParcels2020/FeatureServer', 'ChipperParcels2021/FeatureServer', 'ChipperParcels2023_export/FeatureServer', 'ChipperParcels2024/FeatureServer', 'Confidential_Parcels_Public_View_Layer/FeatureServer', 'HFI_Parcels_Merge_ALL/FeatureServer', 'Joint_Town_of_Breckenridge_and_Summit_County_Open_Space/FeatureServer', 'Parcel/FeatureServer', 'Parcels_ScheduleSearch/FeatureServer', 'PrISM_APParcelPts_Public_View_Layer/FeatureServer', 'PrISM_APParcelPts_View_For_List/FeatureServer', 'PrISM_APParcelPts_View_Layer_for_Query/FeatureServer', 'PrISM_APParcelPtsByPPI_Public_View_Layer/FeatureServer', 'PrISM_Parcels_Public/FeatureServer', 'PrISM_Subdivisions_AssessorApp/FeatureServer', 'PrISMParcels_ViewLayerAssessorsSalesApp/FeatureServer', 'Private_Open_Space/FeatureServer', 'sde_GIS_OpenSpace/FeatureServer', 'SummitCnty_Parcels_Pictometry/FeatureServer', 'Tax_Area_by_Parcel/FeatureServer', 'TaxAreas/FeatureServer', 'TOB_Open_Space_2022/FeatureServer']
-  layers: []
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2022_MP_Private_Open_Space/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2022_MP_Summit_County_Public_Open_Space/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2022_MP_Town_of_Breckenridge_Public_Open_Space/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2022_summit_county_significant_routes/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/2025ChipperPoints/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Address_Points/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/AddressesForGeocoding/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Alerts_View_-_Public/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Animal_Control_Patrol_Areas/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Basin_Boundaries/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Basins_With_STR_Licenses/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/CWPP_Project_Locations/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2014/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2015/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2016/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2017/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2018/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2019/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2020/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2021/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2023_export/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParcels2024/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/ChipperParticipationFrequency/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Chipper_Participation_Frequency_2014_2024/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Chipper_Participation_Map_2014___2022_WFL1/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Chipper_Participation_with_Time_2014_2023/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Chipper_Program_Participation_2014_2022/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Colorado_County_Boundaries/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Confidential_Parcels_Public_View_Layer/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/County_Commons_data_layer/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/DRReC_Boundary/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Dillon_Nature_Preserve/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/EVT_SBCLS_POLYGONS/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Election_Polling_and_Ballot_Drop_Box_100_ft_Buffer/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Emergency_Animal_Shelter_View_-_Public/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Emergency_Reception_Site_View_-_Public/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Emergency_Shelter_View_-_Public/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/HFI_Parcels_Merge_ALL/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/HousingHelpsPoints/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Interstate_Highway_System/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Joint_Town_of_Breckenridge_and_Summit_County_Open_Space/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/L4_NCAs09_2021/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/L4_PCAs09_2021/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Landfill_Waypoints_Export/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/MagRoutes/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Municipal_Boundaries/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Narcan_Vendors/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/NordicTrails/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/OSTBasemap/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/OST_CEbasemap/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/OST_Interactive_Map_for_Experience_Builder_WFL1/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Parcel/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Parcels_ScheduleSearch/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Participation_Frequency_2014_2023/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PlowRoutes/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PlowRoutesPublic/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISMParcels_ViewLayerAssessorsSalesApp/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_APParcelPtsByPPI_Public_View_Layer/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_APParcelPts_Public_View_Layer/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_APParcelPts_View_For_List/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_APParcelPts_View_Layer_for_Query/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_OwnerNotEmpty/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_Parcels_Public/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_Roads_Public_View_Layer/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_SchedNotZero/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_SitusAddressNotEmpty/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_Subdivisions/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_Subdivisions_AssessorApp/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_Subdivisions_EntireSubs/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_Subdivisions_Filings/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_Subdivisions_Public_View_Layer/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Private_Open_Space/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Reappraisal_Year_2022___Residential_Sales_Near_Me_WFL1/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Recpaths_Winter/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Recreational_Paths/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Resort_Overlay_Zone/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/RoadBridgeSwanMtnProj_WFL1/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/RoadClosures_public_99d83d607173433a80b68b8f8c61d057/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/Road_Centerline/FeatureServer
-  service: https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/SC_Roads_Pictometry/FeatureServer
+===== https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISMParcels_ViewLayerAssessorsSalesApp/FeatureServer/0
+ name: PrISM_Parcels | max rows per page: 2000
+  fields: OBJECTID_1 | PPI | PropertyScheduleText | SubdivisionName | BriefPropertyDescription | SitusAddress
+ rows: 38590
+  columns: OBJECTID_1 | PPI | PropertyScheduleText | SubdivisionName | BriefPropertyDescription | SitusAddress
+  row: {"OBJECTID_1": 43149964, "PPI": "2371-1830-00-017", "PropertyScheduleText": "100786", "SubdivisionName": "(hidden)", "BriefPropertyDescription": "(hidden)", "SitusAddress": ""}
+  row: {"OBJECTID_1": 43149965, "PPI": "2371-0740-11-027", "PropertyScheduleText": "100791", "SubdivisionName": "(hidden)", "BriefPropertyDescription": "(hidden)", "SitusAddress": "0266 Gold Nugget DR (CR 576)"}
+
+===== https://services6.arcgis.com/dmNYNuTJZDtkcRJq/ArcGIS/rest/services/PrISM_Parcels_Public/FeatureServer/0
+ name: PrISM_Parcels | max rows per page: 2000
+  fields: OBJECTID_1 | PPI | PropertyScheduleText | SubdivisionName | BriefPropertyDescription | SitusAddress | ThoroughfareFullName | TownName | OwnerSearchValue | OwnerFullName | OwnerNamesPublicHTML | OwnerContactPublicMailingAddr | OwnerContactPubMailingAddrHTML | SubdivisionFilingPhase
+ rows: 38590
+  columns: OBJECTID_1 | PPI | PropertyScheduleText | SubdivisionName | BriefPropertyDescription | SitusAddress | ThoroughfareFullName | TownName | OwnerSearchValue | OwnerFullName | OwnerNamesPublicHTML | OwnerContactPublicMailingAddr | OwnerContactPubMailingAddrHTML | SubdivisionFilingPhase
+  row: {"OBJECTID_1": 43149964, "PPI": "2371-1830-00-017", "PropertyScheduleText": "100786", "SubdivisionName": "(hidden)", "BriefPropertyDescription": "(hidden)", "SitusAddress": "", "ThoroughfareFullName": "(hidden)", "TownName": "(hidden)", "OwnerSearchValue": "(hidden)", "OwnerFullName": "(hidden)", "OwnerNamesPublicHTML": "(hidden)", "OwnerContactPublicMailingAddr": "(hidden)", "OwnerContactPubMailingAddrHTML": "(hidden)", "SubdivisionFilingPhase": "(hidden)"}
+  row: {"OBJECTID_1": 43149965, "PPI": "2371-0740-11-027", "PropertyScheduleText": "100791", "SubdivisionName": "(hidden)", "BriefPropertyDescription": "(hidden)", "SitusAddress": "0266 Gold Nugget DR (CR 576)", "ThoroughfareFullName": "(hidden)", "TownName": "(hidden)", "OwnerSearchValue": "(hidden)", "OwnerFullName": "(hidden)", "OwnerNamesPublicHTML": "(hidden)", "OwnerContactPublicMailingAddr": "(hidden)", "OwnerContactPubMailingAddrHTML": "(hidden)", "SubdivisionFilingPhase": "(hidden)"}
