@@ -2800,6 +2800,33 @@
   "with_sale": 0.0,
   "with_size": 1.0
  },
+ "crook-or": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.47,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.91,
+   "ZIP": 1.0
+  },
+  "homes": 7111,
+  "pay_year": 2026,
+  "rows": 7113,
+  "source": "Crook County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    7113
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.472,
+  "with_size": 0.91,
+  "year_basis": "Stated in the county's file."
+ },
  "crow-wing": {
   "filled": {
    "ANUMBER": 0.58,
@@ -6190,7 +6217,7 @@
    "YEAR_BUILT": 1.0,
    "ZIP": 1.0
   },
-  "homes": 56044,
+  "homes": 56045,
   "pay_year": 2026,
   "rows": 56045,
   "source": "Jackson County Assessor's Office",
@@ -6392,6 +6419,33 @@
   "value_year": 2026,
   "with_sale": 0.0,
   "with_size": 0.963,
+  "year_basis": "Stated in the county's file."
+ },
+ "josephine-or": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.53,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 25935,
+  "pay_year": 2026,
+  "rows": 25938,
+  "source": "Josephine County Assessor's Office",
+  "useclass_top": [
+   [
+    "Residential",
+    25938
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.53,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "judith-basin-mt": {
