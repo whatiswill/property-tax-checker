@@ -221,10 +221,10 @@ function glance(p) {
   const f = p.prof; if (!f || !f.midValue) return '';
   const v = p.kind === 'oh' ? "county's value" : 'assessment';
   const rows = f.bands.map((b, i) => b.n >= 20 ? `<tr><td style="white-space:nowrap">${BANDS[i][2]}</td><td class="n">${num(b.n)}</td><td class="n">$${num(b.midValue)}</td><td class="n">$${num(b.midPer)}</td></tr>` : '').join('');
-  const sold = f.midPrice && f.ratio ? ` Among the ${num(p.n)} homes with a counted sale since January 2025, the median price was $${num(f.midPrice)}, and the ${v} was typically ${f.ratio}% of the price paid.` : '';
+  const sold = f.midPrice && p.n >= 60 && f.ratio >= 70 && f.ratio <= 115 ? ` Among the ${num(p.n)} homes with a counted sale since January 2025, the median price was $${num(f.midPrice)}, and the ${v} was typically ${f.ratio}% of the price paid.` : '';
   return `<section><h2>${esc(p.name)} ${p.kind === 'oh' ? 'property values' : 'assessed values'} at a glance</h2>
 <p>The median ${p.kind === 'oh' ? 'county value' : 'assessment'} of a ${esc(p.name)} house or condo is $${num(f.midValue)}${f.midPer ? `, or $${num(f.midPer)} per square foot` : ''}.${f.midSize ? ` The median home has ${num(f.midSize)} square feet of living area${f.midYear ? ` and was built in ${f.midYear}` : ''}.` : ''}${sold}</p>
-${rows ? `<table><thead><tr><th>Sq ft</th><th class="n">Homes</th><th class="n">Value</th><th class="n" style="white-space:nowrap">Per sq ft</th></tr></thead><tbody>${rows}</tbody></table>
+${rows ? `<div style="overflow-x:auto"><table style="font-size:14px"><thead><tr><th>Sq ft</th><th class="n">Homes</th><th class="n">Value</th><th class="n" style="white-space:nowrap">Per sq ft</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="small">Medians from public records. If your home sits well above the per-square-foot figure for its size, <a href="${p.check}">check your address</a> to see it against its nearest similar homes.</p>` : ''}</section>`;
 }
 
