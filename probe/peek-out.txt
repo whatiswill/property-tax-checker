@@ -1,8 +1,8 @@
 
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/3
- name: Plats | max rows per page: 2000
-  fields: OBJECTID | Plat_Name | Shape | Shape.STArea() | Shape.STLength()
- rows: 6981
-  columns: OBJECTID | Plat_Name | Shape | Shape.STArea() | Shape.STLength()
-  row: {"OBJECTID": 1, "Plat_Name": "(hidden)", "Shape": null, "Shape.STArea()": 165051.95823428303, "Shape.STLength()": 1642.72376858997}
-  row: {"OBJECTID": 2, "Plat_Name": "(hidden)", "Shape": null, "Shape.STArea()": 177203.86999793097, "Shape.STLength()": 1714.2018176585195}
+===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/19
+ name: 2025 | max rows per page: 2000
+  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
+ rows: 10386
+  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
+  row: {"OBJECTID": 101602, "Parcel": "04091.9010", "vacant_land_flag": "N", "excise_nbr": "202500782", "gross_sale_price": 312000.0, "document_date": 1737446400000, "prop_use_code": "11", "Shape": null, "Shape.STArea()": 218625.46320072675, "Shape.STLength()": 2140.002693627279}
+  row: {"OBJECTID": 101603, "Parcel": "04364.0114", "vacant_land_flag": "N", "excise_nbr": "202500145", "gross_sale_price": 120000.0, "document_date": 1735804800000, "prop_use_code": "14", "Shape": null, "Shape.STArea()": 2815.821231236898, "Shape.STLength()": 188.30185860823195}
