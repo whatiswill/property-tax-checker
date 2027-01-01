@@ -7504,7 +7504,7 @@ def fetch_deschutes_or(out: Path) -> int:
         code = str(r.get("Reject_Code_1") or "").strip()
         if d and price > 1000:
             codes[(code, str(r.get("Reject_Description_1") or "")[:30])] += 1
-            if code in ("", "0", "00") or "VALID" in str(r.get("Reject_Description_1") or "").upper().replace("INVALID", ""):
+            if code in ("30", "33", "34"):  # unconfirmed, confirmed, confirmed adjusted (the rest are related, multi, distress...)
                 sales[str(r.get("Taxlot") or "").strip()] = (d, price)
     print(f"  Deschutes: sale codes {codes.most_common(12)}; {len(sales)} usable sales")
     addr = {str(r.get("TaxLot") or "").strip(): r for r in table_rows(
