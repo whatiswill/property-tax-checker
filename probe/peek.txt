@@ -1,10 +1,2 @@
-https://gis.co.lancaster.pa.us/arcgis/rest/services/ParcelsMOX/MapServer/5
-https://dcgis.co.delaware.pa.us/arcgis/rest/services/AssessmentViewer_Parcels/MapServer/0
-https://gis.leoc.net:6443/arcgis/rest/services/LAWRENCEGIS/TaxParcelCAMA/MapServer/1
-https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0
-https://gis.dauphincounty.org/arcgis/rest/services/Parcels/MapServer/1
-https://www.wcgis.us/arcgis/rest/services/Upgrade/Parcels_AS400_VIEW_Upgrade/MapServer/2
-https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer/1
-https://services1.arcgis.com/XWDNR4PQlDQwrRCL/ArcGIS/rest/services/ATestParcel/FeatureServer/1
-https://gis.franklincountypa.gov/esriarcgiswebadapter/rest/services/FranklinHostedGIS/FC_TaxRecords/MapServer/0
-https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0
+https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22SALEDATE%22%2C+%22outStatisticFieldName%22%3A+%22s%22%7D%2C+%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22last_edited_date%22%2C+%22outStatisticFieldName%22%3A+%22e%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
+https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0/query?where=SQFT+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=LUC&f=json
