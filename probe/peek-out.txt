@@ -1,38 +1,424 @@
 
-===== https://gis.latah.id.us/arcgis/rest/services/Appraiser_Data/MapServer/0
- name: Appraiser Parcels | max rows per page: 1000
-  fields: GlobalID | Shape_Length | Shape_Area | OBJECTID | PARCEL_ID | LABEL | ADDRESS | PARCEL_TXT | PARCEL_UNI | NOTE | NOTE1 | Shape
- rows: 20824
-  columns: GlobalID | Shape_Length | Shape_Area | OBJECTID | PARCEL_ID | LABEL | ADDRESS | PARCEL_TXT | PARCEL_UNI | NOTE | NOTE1 | Shape
-  row: {"GlobalID": "{F95D317B-92DF-4FD7-A436-4AEBE028C74D}", "Shape_Length": 2574.1866219703784, "Shape_Area": 270174.7674774969, "OBJECTID": 1, "PARCEL_ID": "RP39N05W256781", "LABEL": "6781", "ADDRESS": " ", "PARCEL_TXT": " ", "PARCEL_UNI": " ", "NOTE": " ", "NOTE1": " ", "Shape": null}
-  row: {"GlobalID": "{A5043045-C68F-4799-94B4-4EBBAFC93E85}", "Shape_Length": 4136.306667419695, "Shape_Area": 1029956.3153770061, "OBJECTID": 2, "PARCEL_ID": "RP39N05W255611", "LABEL": "5611", "ADDRESS": " ", "PARCEL_TXT": " ", "PARCEL_UNI": " ", "NOTE": " ", "NOTE1": " ", "Shape": null}
+===== https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0/query?where=FIRST_SQFT%3E0&outFields=PARCEL_NO,YEAR_BUILT,BAS_SQFT,FIRST_SQFT,SECOND_SQF,THIRD_SQFT,SitusAddress,CurMktValueLand,CurMktValueImpv,CurMktValue,MktValue,ValCurrentYear,TaxChargeCurrentYear,ValPriorYear,TaxChargePriorYear&resultRecordCount=6&returnGeometry=false&f=json
+ status 200 application/json;charset=UTF-8 4062
+  first bytes: b'{"displayFieldName":"OwnerName","fieldAliases":{"PARCEL_NO":"PARCEL_NO","YEAR_BUILT":"YEAR_BUILT","BAS_SQFT":"BAS_SQFT","FIRST_SQFT":"FIRST_SQFT","SECOND_SQF":"SECOND_SQF","THIRD_SQFT":"THIRD_SQFT","SitusAddress":"SitusAddress","CurMktValueLand":"CurMktValueLand","CurMktValueImpv":"CurMktValueImpv","CurMktValue":"CurMktValue","MktValue":"MktValue","ValCurrentYear":"ValCurrentYear","TaxChargeCurrentYear":"TaxChargeCurrentYear","ValPriorYear":"ValPriorYear","TaxChargePriorYear":"TaxChargePriorYear"},"fields":[{"name":"PARCEL_NO","type":"esriFieldTypeString","alias":"PARCEL_NO","length":254},{"name":"YEAR_BUILT","type":"esriFieldTypeDouble","alias":"YEAR_BUILT"},{"name":"BAS_SQFT","type":"esriFieldTypeDouble","alias":"BAS_SQFT"},{"name":"FIRST_SQFT","type":"esriFieldTypeDouble","alias":"FIRST_SQFT"},{"name":"SECOND_SQF","type":"esriFieldTypeDouble","alias":"SECOND_SQF"},{"name":"THIRD_SQFT","type":"esriFieldTypeDouble","alias":"THIRD_SQFT"},{"name":"SitusAddress","type":"esriFieldTypeString","alias":"SitusAddress","length":255},{"name":"CurMktValueLand","type":"esriFieldTypeDouble","alias":"CurMktValueLand"},{"name":"CurMktValueImpv","type":"esriFieldTypeDouble","alias":"CurMktValueImpv"},{"name":"CurMktValue","type":"esriFieldTypeDouble","alias":"CurMktValue"},{"name":"MktValue","type":"esriFieldTypeDouble","alias":"MktValue"},{"name":"ValCurrentYear","type":"esriFieldTypeDouble","alias":"ValCurrentYear"},{"name":"TaxChargeCurrentYear","type":"esriFieldTypeDouble","alias":"TaxChargeCurrentYear"},{"name":"ValPriorYear","type":"esriFieldTypeDouble","alias":"ValPriorYear"},{"name":"TaxChargePriorYear","type":"esriFieldTypeDouble","alias":"TaxChargePriorYear"}],"features":[{"attributes":{"PARCEL_NO":"R3801000101","YEAR_BUILT":1994,"BAS_SQFT":0,"FIRST_SQFT":2052,"SECOND_SQF":0,"THIRD_SQFT":0,"SitusAddress":"450 SWANSON LOOP, POCATELLO, ID 83202","CurMktValueLand":64585,"CurMktValueImpv":171288,"CurMktValue":235873,"MktValue":207495,"ValCurrentYear":235873,"TaxChargeCurrentYear":635.20000000000005,"ValPriorYear":207495,"TaxChargePriorYear":566.15999999999997}},{"attributes":{"PARCEL_NO":"R3801000200","YEAR_BUILT":1976,"BAS_SQFT":1230,"FIRST_SQFT":1638,"SECOND_SQF":0,"THIRD_SQFT":0,"SitusAddress":"448 SWANSON LOOP, POCATELLO, ID 83202","CurMktValueLand":100351,"CurMktValueImpv":315160,"CurMktValue":415511,"MktValue":410511,"ValCurrentYear":415511,"TaxChargeCurrentYear":1482.6400000000001,"ValPriorYear":410511,"TaxChargePriorYear":1460.5599999999999}},{"attributes":{"PARCEL_NO":"R3801000301","YEAR_BUILT":1960,"BAS_SQFT":1164,"FIRST_SQFT":1164,"SECOND_SQF":0,"THIRD_SQFT":0,"SitusAddress":"609 TYHEE RD, POCATELLO, ID 83202","CurMktValueLand":89682,"CurMktValueImpv":273366,"CurMktValue":363048,"MktValue":351129,"ValCurrentYear":363048,"TaxChargeCurrentYear":1223.8599999999999,"ValPriorYear":351129,"TaxChargePriorYear":1167.2}},{"attributes":{"PARCEL_NO":"R3801000304","YEAR_BUILT":1987,"BAS_SQFT":1232,"FIRST_SQFT":1250,"SECOND_SQF":0,"THIRD_SQFT":0,"SitusAddress":"485 LAUGHRAN RD, POCATELLO, ID 83202","CurMktValueLand":64661,"CurMktValueImpv":243790,"CurMktValue":308451,"MktValue":308783,"ValCurrentYear":308451,"TaxChargeCurrentYear":954.74000000000001,"ValPriorYear":308783,"TaxChargePriorYear":957.94000000000005}},{"attributes":{"PARCEL_NO":"R3801000306","YEAR_BUILT":1997,"BAS_SQFT":1297,"FIRST_SQFT":1400,"SECOND_SQF":0,"THIRD_SQFT":0,"SitusAddress":"16250 W TYHEE RD, POCATELLO, ID 83202","CurMktValueLand":64638,"CurMktValueImpv":307011,"CurMktValue":371649,"MktValue":366649,"ValCurrentYear":371649,"TaxChargeCurrentYear":1882.7,"ValPriorYear":366649,"TaxChargePriorYear":1243.8399999999999}},{"attributes":{"PARCEL_NO":"R3801000401","YEAR_BUILT":1984,"BAS_SQFT":1481,"FIRST_SQFT":1494,"SECOND_SQF":0,"THIRD_SQFT":0,"SitusAddress":"681 RESERVATION RD, POCATELLO, ID 83202","CurMktValueLand":91171,"CurMktValueImpv":389601,"CurMktValue":480772,"MktValue":475772,"ValCurrentYear":480772,"TaxChargeCurrentYear":1804.4400000000001,"ValPriorYear":475772,"TaxChargePriorYear":1782.96}}],"exceededTransferLimit":true}'
+  parcel-like services: []
+  layers: []
+  feat: {"PARCEL_NO": "R3801000101", "YEAR_BUILT": 1994, "BAS_SQFT": 0, "FIRST_SQFT": 2052, "SECOND_SQF": 0, "THIRD_SQFT": 0, "SitusAddress": "450 SWANSON LOOP, POCATELLO, ID 83202", "CurMktValueLand": 64585, "CurMktValueImpv": 171288, "CurMktValue": 235873, "MktValue": 207495, "ValCurrentYear": 235873, "TaxChargeCurrentYear": 635.2, "ValPriorYear": 207495, "TaxChargePriorYear": 566.16}
+  feat: {"PARCEL_NO": "R3801000200", "YEAR_BUILT": 1976, "BAS_SQFT": 1230, "FIRST_SQFT": 1638, "SECOND_SQF": 0, "THIRD_SQFT": 0, "SitusAddress": "448 SWANSON LOOP, POCATELLO, ID 83202", "CurMktValueLand": 100351, "CurMktValueImpv": 315160, "CurMktValue": 415511, "MktValue": 410511, "ValCurrentYear": 415511, "TaxChargeCurrentYear": 1482.64, "ValPriorYear": 410511, "TaxChargePriorYear": 1460.56}
+  feat: {"PARCEL_NO": "R3801000301", "YEAR_BUILT": 1960, "BAS_SQFT": 1164, "FIRST_SQFT": 1164, "SECOND_SQF": 0, "THIRD_SQFT": 0, "SitusAddress": "609 TYHEE RD, POCATELLO, ID 83202", "CurMktValueLand": 89682, "CurMktValueImpv": 273366, "CurMktValue": 363048, "MktValue": 351129, "ValCurrentYear": 363048, "TaxChargeCurrentYear": 1223.86, "ValPriorYear": 351129, "TaxChargePriorYear": 1167.2}
+  feat: {"PARCEL_NO": "R3801000304", "YEAR_BUILT": 1987, "BAS_SQFT": 1232, "FIRST_SQFT": 1250, "SECOND_SQF": 0, "THIRD_SQFT": 0, "SitusAddress": "485 LAUGHRAN RD, POCATELLO, ID 83202", "CurMktValueLand": 64661, "CurMktValueImpv": 243790, "CurMktValue": 308451, "MktValue": 308783, "ValCurrentYear": 308451, "TaxChargeCurrentYear": 954.74, "ValPriorYear": 308783, "TaxChargePriorYear": 957.94}
+  feat: {"PARCEL_NO": "R3801000306", "YEAR_BUILT": 1997, "BAS_SQFT": 1297, "FIRST_SQFT": 1400, "SECOND_SQF": 0, "THIRD_SQFT": 0, "SitusAddress": "16250 W TYHEE RD, POCATELLO, ID 83202", "CurMktValueLand": 64638, "CurMktValueImpv": 307011, "CurMktValue": 371649, "MktValue": 366649, "ValCurrentYear": 371649, "TaxChargeCurrentYear": 1882.7, "ValPriorYear": 366649, "TaxChargePriorYear": 1243.84}
+  feat: {"PARCEL_NO": "R3801000401", "YEAR_BUILT": 1984, "BAS_SQFT": 1481, "FIRST_SQFT": 1494, "SECOND_SQF": 0, "THIRD_SQFT": 0, "SitusAddress": "681 RESERVATION RD, POCATELLO, ID 83202", "CurMktValueLand": 91171, "CurMktValueImpv": 389601, "CurMktValue": 480772, "MktValue": 475772, "ValCurrentYear": 480772, "TaxChargeCurrentYear": 1804.44, "ValPriorYear": 475772, "TaxChargePriorYear": 1782.96}
 
-===== https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0
- name: parcel_public | max rows per page: 2000
-  fields: OBJECTID | Shape | Parcel_PIN | PARCEL_NO | GIS_ACRES | YEAR_BUILT | BAS_SQFT | FIRST_SQFT | SECOND_SQF | THIRD_SQFT | BAS_BDR | BAS_BATH | FL1_BDR | FL1_BATH | FL2_BDR | FL2_BATH | FL3_BDR | FL3_BATH | GRG_SQFT | GRG_TYPE | GlobalID | DEED | OLD_DEED | OwnerName | Address | Address2 | CityStZip | City | Zip5 | State | Country | SitusAddress | LegalDescription | CurMktValueLand | CurMktValueImpv | CurMktValue | MktValueLand | MktValueImpv | MktValue | ValCurrentYear | TaxChargeCurrentYear | ValPriorYear | TaxChargePriorYear | ValYearLess2Year | TaxChargeLess2Year | ValYearLess3Year | TaxChargeLess3Year | ValYearLess4Year | TaxChargeLess4Year | Shape_Length | Shape_Area
- rows: 46108
-  columns: OBJECTID | Shape | Parcel_PIN | PARCEL_NO | GIS_ACRES | YEAR_BUILT | BAS_SQFT | FIRST_SQFT | SECOND_SQF | THIRD_SQFT | BAS_BDR | BAS_BATH | FL1_BDR | FL1_BATH | FL2_BDR | FL2_BATH | FL3_BDR | FL3_BATH | GRG_SQFT | GRG_TYPE | GlobalID | DEED | OLD_DEED | OwnerName | Address | Address2 | CityStZip | City | Zip5 | State | Country | SitusAddress | LegalDescription | CurMktValueLand | CurMktValueImpv | CurMktValue | MktValueLand | MktValueImpv | MktValue | ValCurrentYear | TaxChargeCurrentYear | ValPriorYear | TaxChargePriorYear | ValYearLess2Year | TaxChargeLess2Year | ValYearLess3Year | TaxChargeLess3Year | ValYearLess4Year | TaxChargeLess4Year | Shape_Length | Shape_Area
-  row: {"OBJECTID": 1, "Shape": null, "Parcel_PIN": null, "PARCEL_NO": "?", "GIS_ACRES": 0.14854216737085246, "YEAR_BUILT": 0, "BAS_SQFT": 0, "FIRST_SQFT": 0, "SECOND_SQF": 0, "THIRD_SQFT": 0, "BAS_BDR": 0, "BAS_BATH": 0, "FL1_BDR": 0, "FL1_BATH": 0, "FL2_BDR": 0, "FL2_BATH": 0, "FL3_BDR": 0, "FL3_BATH": 0, "GRG_SQFT": 0, "GRG_TYPE": " ", "GlobalID": "{5B4E2DFB-99ED-4C1E-AAC4-9F60BCE7EE75}", "DEED": null, "OLD_DEED": null, "OwnerName": "(hidden)", "Address": null, "Address2": null, "CityStZip": null, "City": null, "Zip5": null, "State": null, "Country": null, "SitusAddress": null, "LegalDescription": "(hidden)", "CurMktValueLand": null, "CurMktValueImpv": null, "CurMktValue": null, "MktValueLand": null, "MktValueImpv": null, "MktValue": null, "ValCurrentYear": null, "TaxChargeCurrentYear": null, "ValPriorYear": null, "TaxChargePriorYear": null, "ValYearLess2Year": null, "TaxChargeLess2Year": null, "ValYearLess3Year": null, "TaxChargeLess3Year": null, "ValYearLess4Year": null, "TaxChargeLess4Year": null, "Shape_Length": 738.3378941941485, "Shape_Area": 6470.470928712971}
-  row: {"OBJECTID": 2, "Shape": null, "Parcel_PIN": null, "PARCEL_NO": " ", "GIS_ACRES": 0.2876835126162495, "YEAR_BUILT": 0, "BAS_SQFT": 0, "FIRST_SQFT": 0, "SECOND_SQF": 0, "THIRD_SQFT": 0, "BAS_BDR": 0, "BAS_BATH": 0, "FL1_BDR": 0, "FL1_BATH": 0, "FL2_BDR": 0, "FL2_BATH": 0, "FL3_BDR": 0, "FL3_BATH": 0, "GRG_SQFT": 0, "GRG_TYPE": " ", "GlobalID": "{FFA1AAAF-14E3-4E8A-ACD4-9D097F809F62}", "DEED": null, "OLD_DEED": null, "OwnerName": "(hidden)", "Address": null, "Address2": null, "CityStZip": null, "City": null, "Zip5": null, "State": null, "Country": null, "SitusAddress": null, "LegalDescription": "(hidden)", "CurMktValueLand": null, "CurMktValueImpv": null, "CurMktValue": null, "MktValueLand": null, "MktValueImpv": null, "MktValue": null, "ValCurrentYear": null, "TaxChargeCurrentYear": null, "ValPriorYear": null, "TaxChargePriorYear": null, "ValYearLess2Year": null, "TaxChargeLess2Year": null, "ValYearLess3Year": null, "TaxChargeLess3Year": null, "ValYearLess4Year": null, "TaxChargeLess4Year": null, "Shape_Length": 542.4980010945749, "Shape_Area": 12531.443683638716}
+===== https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0/query?where=FIRST_SQFT%3E0&returnCountOnly=true&f=json
+ status 200 application/json;charset=UTF-8 15
+  first bytes: b'{"count":27590}'
+  parcel-like services: []
+  layers: []
 
-===== https://madison.rexburg.org/mrgis/rest/services/Data/Parcels/MapServer/0
- name: Parcels | max rows per page: 1000
-  fields: OBJECTID | Shape | OWNER1 | OWNER2 | ASR_ACRES | TOT_VALUE | MAIL_ADD1 | MAIL_ADD2 | MAIL_CITY | MAIL_STATE | MAIL_ZIP | SITE_ADD | SITE_CITY | SITE_ZIP | DESC1 | DESC2 | DESC3 | DESC4 | DESC5 | PARCEL_ID | SUBDIV | LOCATION | GISSQFT | CATEGORY1 | C1_ACRES | CATEGORY2 | C2_ACRES | CATEGORY3 | C3_ACRES | CATEGORY4 | C4_ACRES | CATEGORY5 | C5_ACRES | CATEGORY6 | C6_ACRES | CATEGORY7 | C7_ACRES | CATEGORY8 | C8_ACRES | CATEGORY9 | C9_ACRES | CATField1Desc | CATField2Desc | CATField3Desc | CATField4Desc | CATField5Desc | CATField6Desc | CATField7Desc | CATField8Desc | CATField9Desc | Name | TAXCODEARE | Shape.STArea() | Shape.STLength() | UPDATE_ | GISACRES | C1_NET_VL | C2_NET_VL | C3_NET_VL | C4_NET_VL | C5_NET_VL | C6_NET_VL | C7_NET_VL | C8_NET_VL | C9_NET_VL | CATEGORY10 | C10_ACRES | C10_NET_VL | CATEGORY11 | CAT11_AC | C11_NET_VL | CATEGORY12 | C12_AC | C12_NET_VL | CATEGORY13 | C13_AC | C13_NET_VL | CATField10Desc | CATField11Desc | CATField12Desc | JURISDICTION | mail1 | mail2 | mail3 | mail4 | mail5 | mail6 | mail7 | ZONING | Lat | Long
- rows: 17946
-  columns: OBJECTID | Shape | OWNER1 | OWNER2 | ASR_ACRES | TOT_VALUE | MAIL_ADD1 | MAIL_ADD2 | MAIL_CITY | MAIL_STATE | MAIL_ZIP | SITE_ADD | SITE_CITY | SITE_ZIP | DESC1 | DESC2 | DESC3 | DESC4 | DESC5 | PARCEL_ID | SUBDIV | LOCATION | GISSQFT | CATEGORY1 | C1_ACRES | CATEGORY2 | C2_ACRES | CATEGORY3 | C3_ACRES | CATEGORY4 | C4_ACRES | CATEGORY5 | C5_ACRES | CATEGORY6 | C6_ACRES | CATEGORY7 | C7_ACRES | CATEGORY8 | C8_ACRES | CATEGORY9 | C9_ACRES | CATField1Desc | CATField2Desc | CATField3Desc | CATField4Desc | CATField5Desc | CATField6Desc | CATField7Desc | CATField8Desc | CATField9Desc | Name | TAXCODEARE | Shape.STArea() | Shape.STLength() | UPDATE_ | GISACRES | C1_NET_VL | C2_NET_VL | C3_NET_VL | C4_NET_VL | C5_NET_VL | C6_NET_VL | C7_NET_VL | C8_NET_VL | C9_NET_VL | CATEGORY10 | C10_ACRES | C10_NET_VL | CATEGORY11 | CAT11_AC | C11_NET_VL | CATEGORY12 | C12_AC | C12_NET_VL | CATEGORY13 | C13_AC | C13_NET_VL | CATField10Desc | CATField11Desc | CATField12Desc | JURISDICTION | mail1 | mail2 | mail3 | mail4 | mail5 | mail6 | mail7 | ZONING | Lat | Long
-  row: {"OBJECTID": 1, "Shape": null, "OWNER1": "(hidden)", "OWNER2": "(hidden)", "ASR_ACRES": 2.002, "TOT_VALUE": 420261, "MAIL_ADD1": "(hidden)", "MAIL_ADD2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "SITE_ADD": "5515 W 5000 N", "SITE_CITY": "Rexburg", "SITE_ZIP": "83440", "DESC1": "TAX 2960                      ", "DESC2": "32-07-39                      ", "DESC3": "                              ", "DESC4": "                              ", "DESC5": "                              ", "PARCEL_ID": "RP07N39E322435", "SUBDIV": "(hidden)", "LOCATION": "5515 W 5000 N", "GISSQFT": 87166.4080833, "CATEGORY1": 34, "C1_ACRES": 0.0, "CATEGORY2": 12, "C2_ACRES": 2.002, "CATEGORY3": null, "C3_ACRES": null, "CATEGORY4": null, "C4_ACRES": null, "CATEGORY5": null, "C5_ACRES": null, "CATEGORY6": null, "C6_ACRES": null, "CATEGORY7": null, "C7_ACRES": null, "CATEGORY8": null, "C8_ACRES": null, "CATEGORY9": null, "C9_ACRES": null, "CATField1Desc": "Improvements on Land Category 12                  ", "CATField2Desc": "(words)", "CATField3Desc": null, "CATField4Desc": null, "CATField5Desc": null, "CATField6Desc": null, "CATField7Desc": null, "CATField8Desc": null, "CATField9Desc": null, "Name": "(hidden)", "TAXCODEARE": "015000", "Shape.STArea()": 87166.408082132, "Shape.STLength()": 1297.8247513168787, "UPDATE_": 1797928222000, "GISACRES": 2.00106538, "C1_NET_VL": 327235, "C2_NET_VL": null, "C3_NET_VL": null, "C4_NET_VL": null, "C5_NET_VL": null, "C6_NET_VL": null, "C7_NET_VL": null, "C8_NET_VL": null, "C9_NET_VL": null, "CATEGORY10": null, "C10_ACRES": null, "C10_NET_VL": null, "CATEGORY11": null, "CAT11_AC": null, "C11_NET_VL": null, "CATEGORY12": null, "C12_AC": null, "C12_NET_VL": null, "CATEGORY13": null, "C13_AC": null, "C13_NET_VL": null, "CATField10Desc": null, "CATField11Desc": null, "CATField12Desc": null, "JURISDICTION": null, "mail1": "(hidden)", "mail2": "(hidden)", "mail3": "(hidden)", "mail4": "(hidden)", "mail5": "(hidden)", "mail6": "(hidden)", "mail7": "(hidden)", "ZONING": "AG", "Lat": "43.89763523", "Long": "-111.88765192"}
-  row: {"OBJECTID": 2, "Shape": null, "OWNER1": "(hidden)", "OWNER2": "(hidden)", "ASR_ACRES": 23.61, "TOT_VALUE": 20047, "MAIL_ADD1": "(hidden)", "MAIL_ADD2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_STATE": "(hidden)", "MAIL_ZIP": "(hidden)", "SITE_ADD": null, "SITE_CITY": null, "SITE_ZIP": null, "DESC1": "TAX 3956                      ", "DESC2": "                              ", "DESC3": "                              ", "DESC4": "                              ", "DESC5": "                              ", "PARCEL_ID": "RP07N39E322404", "SUBDIV": "(hidden)", "LOCATION": null, "GISSQFT": 1044718.16266727, "CATEGORY1": 1, "C1_ACRES": 20.753, "CATEGORY2": 3, "C2_ACRES": 0.91, "CATEGORY3": 19, "C3_ACRES": 1.947, "CATEGORY4": null, "C4_ACRES": null, "CATEGORY5": null, "C5_ACRES": null, "CATEGORY6": null, "C6_ACRES": null, "CATEGORY7": null, "C7_ACRES": null, "CATEGORY8": null, "C8_ACRES": null, "CATEGORY9": null, "C9_ACRES": null, "CATField1Desc": "(words)", "CATField2Desc": "(words)", "CATField3Desc": "Waste                                             ", "CATField4Desc": null, "CATField5Desc": null, "CATField6Desc": null, "CATField7Desc": null, "CATField8Desc": null, "CATField9Desc": null, "Name": "(hidden)", "TAXCODEARE": "015000", "Shape.STArea()": 1044718.1626687053, "Shape.STLength()": 4566.560935064799, "UPDATE_": 1797928222000, "GISACRES": 23.9834289, "C1_NET_VL": 19715, "C2_NET_VL": null, "C3_NET_VL": 0, "C4_NET_VL": null, "C5_NET_VL": null, "C6_NET_VL": null, "C7_NET_VL": null, "C8_NET_VL": null, "C9_NET_VL": null, "CATEGORY10": null, "C10_ACRES": null, "C10_NET_VL": null, "CATEGORY11": null, "CAT11_AC": null, "C11_NET_VL": null, "CATEGORY12": null, "C12_AC": null, "C12_NET_VL": null, "CATEGORY13": null, "C13_AC": null, "C13_NET_VL": null, "CATField10Desc": null, "CATField11Desc": null, "CATField12Desc": null, "JURISDICTION": null, "mail1": "(hidden)", "mail2": "(hidden)", "mail3": "(hidden)", "mail4": "(hidden)", "mail5": "(hidden)", "mail6": "(hidden)", "mail7": "(hidden)", "ZONING": "AG", "Lat": "43.89573101", "Long": "-111.89085245"}
-
-===== https://maps.co.blaine.id.us/server/rest/services/ParcelInfo/MapServer/5
- FAILED <HTTPError 404: 'Not Found'>
-
-===== https://gis.co.nezperce.id.us/arcgis/rest/services/Public/Operational/MapServer/1
- name: parcels | max rows per page: 2000
-  fields: OBJECTID | Shape | NUMBER | LABEL | CRTE_DATE | ACRES | DEAD_DATE | SUB_NUMBER | CONDO_NUM | Shape_Length | Shape_Area | VALUE | Active_Status | GlobalID
- rows: 25759
-  columns: OBJECTID | Shape | NUMBER | LABEL | CRTE_DATE | ACRES | DEAD_DATE | SUB_NUMBER | CONDO_NUM | Shape_Length | Shape_Area | VALUE | Active_Status | GlobalID
-  row: {"OBJECTID": 51348, "Shape": null, "NUMBER": "RP29N04W811401", "LABEL": "1401", "CRTE_DATE": 1072915200000, "ACRES": 57.171, "DEAD_DATE": 7258032000000, "SUB_NUMBER": "(hidden)", "CONDO_NUM": "RP29N04W81", "Shape_Length": 6897.674162462834, "Shape_Area": 2490347.7834566664, "VALUE": -9999, "Active_Status": 1, "GlobalID": "{145E2E30-7DA3-4780-B15E-A91A92E93F67}"}
-  row: {"OBJECTID": 51349, "Shape": null, "NUMBER": "RP29N04W811201", "LABEL": "1201", "CRTE_DATE": 1072915200000, "ACRES": 245.278, "DEAD_DATE": 7258032000000, "SUB_NUMBER": "(hidden)", "CONDO_NUM": "RP29N04W81", "Shape_Length": 16283.83120039347, "Shape_Area": 10684320.817259561, "VALUE": -9999, "Active_Status": 1, "GlobalID": "{D9051E5B-ECAE-4E7E-B111-A407EA8B254E}"}
-
-===== https://www.co.bingham.id.us/arcgis/rest/services/General_Maps/Parcels_and_Ag_Use/MapServer/0
- FAILED URLError(SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.co.bingham.id.us'. (_ssl.c:1011)"))
+===== https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0/query?where=FIRST_SQFT%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=ValCurrentYear&f=json
+ status 200 application/json;charset=UTF-8 94288
+  first bytes: b'{"displayFieldName":"","fieldAliases":{"ValCurrentYear":"ValCurrentYear","n":"n"},"fields":[{"name":"ValCurrentYear","type":"esriFieldTypeDouble","alias":"ValCurrentYear"},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"ValCurrentYear":235873,"n":1}},{"attributes":{"ValCurrentYear":415511,"n":1}},{"attributes":{"ValCurrentYear":363048,"n":1}},{"attributes":{"ValCurrentYear":308451,"n":1}},{"attributes":{"ValCurrentYear":371649,"n":1}},{"attributes":{"ValCurrentYear":480772,"n":1}},{"attributes":{"ValCurrentYear":213916,"n":1}},{"attributes":{"ValCurrentYear":362612,"n":1}},{"attributes":{"ValCurrentYear":524032,"n":1}},{"attributes":{"ValCurrentYear":541614,"n":1}},{"attributes":{"ValCurrentYear":272662,"n":1}},{"attributes":{"ValCurrentYear":260461,"n":1}},{"attributes":{"ValCurrentYear":335972,"n":1}},{"attributes":{"ValCurrentYear":247269,"n":1}},{"attributes":{"ValCurrentYear":0,"n":65}},{"attributes":{"ValCurrentYear":210178,"n":1}},{"attributes":{"ValCurrentYear":322459,"n":1}},{"attributes":{"ValCurrentYear":172028,"n":1}},{"attributes":{"ValCurrentYear":82300,"n":1}},{"attributes":{"ValCurrentYear":152917,"n":1}},{"attributes":{"ValCurrentYear":242889,"n":1}},{"attributes":{"ValCurrentYear":226540,"n":1}},{"attributes":{"ValCurrentYear":491278,"n":1}},{"attributes":{"ValCurrentYear":523565,"n":1}},{"attributes":{"ValCurrentYear":308818,"n":1}},{"attributes":{"ValCurrentYear":431131,"n":1}},{"attributes":{"ValCurrentYear":185659,"n":1}},{"attributes":{"ValCurrentYear":457174,"n":1}},{"attributes":{"ValCurrentYear":221051,"n":1}},{"attributes":{"ValCurrentYear":275579,"n":1}},{"attributes":{"ValCurrentYear":328142,"n":1}},{"attributes":{"ValCurrentYear":358253,"n":1}},{"attributes":{"ValCurrentYear":457485,"n":1}},{"attributes":{"ValCurrentYear":272899,"n":1}},{"attributes":{"ValCurrentYear":255712,"n":1}},{"attributes":{"ValCurrentYear":360903,"n":1}},{"attributes":{"ValCurrentYear":286677,"n":1}},{"attributes":{"ValCurrentYear":239613,"n":1}},{"attributes":{"ValCurrentYear":307210,"n":1}},{"attributes":{"ValCurrentYear":151742,"n":1}},{"attributes":{"ValCurrentYear":214422,"n":1}},{"attributes":{"ValCurrentYear":298235,"n":1}},{"attributes":{"ValCurrentYear":158693,"n":1}},{"attributes":{"ValCurrentYear":305949,"n":1}},{"attributes":{"ValCurrentYear":313405,"n":1}},{"attributes":{"ValCurrentYear":264613,"n":1}},{"attributes":{"ValCurrentYear":271003,"n":1}},{"attributes":{"ValCurrentYear":385750,"n":1}},{"attributes":{"ValCurrentYear":289306,"n":1}},{"attributes":{"ValCurrentYear":222894,"n":1}},{"attributes":{"ValCurrentYear":428623,"n":1}},{"attributes":{"ValCurrentYear":376905,"n":1}},{"attributes":{"ValCurrentYear":508636,"n":1}},{"attributes":{"ValCurrentYear":342082,"n":1}},{"attributes":{"ValCurrentYear":291559,"n":1}},{"attributes":{"ValCurrentYear":298055,"n":2}},{"attributes":{"ValCurrentYear":234210,"n":1}},{"attributes":{"ValCurrentYear":300465,"n":1}},{"attributes":{"ValCurrentYear":611489,"n":1}},{"attributes":{"ValCurrentYear":455072,"n":1}},{"attributes":{"ValCurrentYear":197809,"n":1}},{"attributes":{"ValCurrentYear":148781,"n":1}},{"attributes":{"ValCurrentYear":348260,"n":1}},{"attributes":{"ValCurrentYear":261220,"n":1}},{"attributes":{"ValCurrentYear":314039,"n":1}},{"attributes":{"ValCurrentYear":275836,"n":1}},{"attributes":{"ValCurrentYear":210780,"n":1}},{"attributes":{"ValCurrentYear":301696,"n":1}},{"attributes":{"ValCurrentYear":383510,"n":1}},{"attributes":{"ValCurrentYear":311535,"n":1}},{"attributes":{"ValCurrentYear":523056,"n":1}},{"attributes":{"ValCurrentYear":222916,"n":1}},{"attributes":{"ValCurrentYear":454584,"n":1}},{"attributes":{"ValCurrentYear":292336,"n":1}},{"attributes":{"ValCurrentYear":387661,"n":1}},{"attributes":{"ValCurrentYear":294162,"n":1}},{"attributes":{"ValCurrentYear":323816,"n":1}},{"attributes":{"ValCurrentYear":368066,"n":1}},{"attributes":{"ValCurrentYear":743430,"n":1}},{"attributes":{"ValCurrentYear":513194,"n":1}},{"attributes":{"ValCurrentYear":412880,"n":1}},{"attributes":{"ValCurrentYear":476778,"n":1}},{"attributes":{"ValCurrentYear":294800,"n":1}},{"attributes":{"ValCurrentYear":218493,"n":1}},{"attributes":{"ValCurrentYear":288183,"n":1}},{"attributes":{"ValCurrentYear":1071733,"n":1}},{"attributes":{"ValCurrentYear":274499,"n":1}},{"attributes":{"ValCurrentYear":259279,"n":1}},{"attributes":{"ValCurrentYear":415689,"n":1}},{"attributes":{"ValCurrentYear":292948,"n":1}},{"attributes":{"ValCurrentYear":168418,"n":1}},{"attributes":{"ValCurrentYear":199896,"n":1}},{"attributes":{"ValCurrentYear":436228,"n":1}},{"attributes":{"ValCurrentYear":383103,"n":1}},{"attributes":{"ValCurrentYear":477077,"n":1}},{"attributes":{"ValCurrentYear":268484,"n":1}},{"attributes":{"ValCurrentYear":208532,"n":1}},{"attributes":{"ValCurrentYear":null,"n":47}},{"attributes":{"ValCurrentYear":392859,"n":1}},{"attributes":{"ValCurrentYear":477626,"n":1}},{"attributes":{"ValCurrentYear":394507,"n":1}},{"attributes":{"ValCurrentYear":409670,"n":1}},{"attributes":{"ValCurrentYear":249143,"n":1}},{"attributes":{"ValCurrentYear":350939,"n":1}},{"attributes":{"ValCurrentYear":407085,"n":1}},{"attributes":{"ValCurrentYear":184766,"n":1}},{"attributes":{"ValCurrentYear":325992,"n":1}},{"attributes":{"ValCurrentYear":228802,"n":1}},{"attributes":{"ValCurrentYear":194514,"n":1}},{"attributes":{"ValCurrentYear":157482,"n":1}},{"attributes":{"ValCurrentYear":215324,"n":1}},{"attributes":{"ValCurrentYear":212581,"n":1}},{"attributes":{"ValCurrentYear":321304,"n":1}},{"attributes":{"ValCurrentYear":258640,"n":2}},{"attributes":{"ValCurrentYear":275984,"n":1}},{"attributes":{"ValCurrentYear":244896,"n":1}},{"attributes":{"ValCurrentYear":222674,"n":1}},{"attributes":{"ValCurrentYear":499361,"n":1}},{"attributes":{"ValCurrentYear":353926,"n":1}},{"attributes":{"ValCurrentYear":370173,"n":1}},{"attributes":{"ValCurrentYear":202584,"n":1}},{"attributes":{"ValCurrentYear":323829,"n":1}},{"attributes":{"ValCurrentYear"'
+  parcel-like services: []
+  layers: []
+  feat: {"ValCurrentYear": 235873, "n": 1}
+  feat: {"ValCurrentYear": 415511, "n": 1}
+  feat: {"ValCurrentYear": 363048, "n": 1}
+  feat: {"ValCurrentYear": 308451, "n": 1}
+  feat: {"ValCurrentYear": 371649, "n": 1}
+  feat: {"ValCurrentYear": 480772, "n": 1}
+  feat: {"ValCurrentYear": 213916, "n": 1}
+  feat: {"ValCurrentYear": 362612, "n": 1}
+  feat: {"ValCurrentYear": 524032, "n": 1}
+  feat: {"ValCurrentYear": 541614, "n": 1}
+  feat: {"ValCurrentYear": 272662, "n": 1}
+  feat: {"ValCurrentYear": 260461, "n": 1}
+  feat: {"ValCurrentYear": 335972, "n": 1}
+  feat: {"ValCurrentYear": 247269, "n": 1}
+  feat: {"ValCurrentYear": 0, "n": 65}
+  feat: {"ValCurrentYear": 210178, "n": 1}
+  feat: {"ValCurrentYear": 322459, "n": 1}
+  feat: {"ValCurrentYear": 172028, "n": 1}
+  feat: {"ValCurrentYear": 82300, "n": 1}
+  feat: {"ValCurrentYear": 152917, "n": 1}
+  feat: {"ValCurrentYear": 242889, "n": 1}
+  feat: {"ValCurrentYear": 226540, "n": 1}
+  feat: {"ValCurrentYear": 491278, "n": 1}
+  feat: {"ValCurrentYear": 523565, "n": 1}
+  feat: {"ValCurrentYear": 308818, "n": 1}
+  feat: {"ValCurrentYear": 431131, "n": 1}
+  feat: {"ValCurrentYear": 185659, "n": 1}
+  feat: {"ValCurrentYear": 457174, "n": 1}
+  feat: {"ValCurrentYear": 221051, "n": 1}
+  feat: {"ValCurrentYear": 275579, "n": 1}
+  feat: {"ValCurrentYear": 328142, "n": 1}
+  feat: {"ValCurrentYear": 358253, "n": 1}
+  feat: {"ValCurrentYear": 457485, "n": 1}
+  feat: {"ValCurrentYear": 272899, "n": 1}
+  feat: {"ValCurrentYear": 255712, "n": 1}
+  feat: {"ValCurrentYear": 360903, "n": 1}
+  feat: {"ValCurrentYear": 286677, "n": 1}
+  feat: {"ValCurrentYear": 239613, "n": 1}
+  feat: {"ValCurrentYear": 307210, "n": 1}
+  feat: {"ValCurrentYear": 151742, "n": 1}
+  feat: {"ValCurrentYear": 214422, "n": 1}
+  feat: {"ValCurrentYear": 298235, "n": 1}
+  feat: {"ValCurrentYear": 158693, "n": 1}
+  feat: {"ValCurrentYear": 305949, "n": 1}
+  feat: {"ValCurrentYear": 313405, "n": 1}
+  feat: {"ValCurrentYear": 264613, "n": 1}
+  feat: {"ValCurrentYear": 271003, "n": 1}
+  feat: {"ValCurrentYear": 385750, "n": 1}
+  feat: {"ValCurrentYear": 289306, "n": 1}
+  feat: {"ValCurrentYear": 222894, "n": 1}
+  feat: {"ValCurrentYear": 428623, "n": 1}
+  feat: {"ValCurrentYear": 376905, "n": 1}
+  feat: {"ValCurrentYear": 508636, "n": 1}
+  feat: {"ValCurrentYear": 342082, "n": 1}
+  feat: {"ValCurrentYear": 291559, "n": 1}
+  feat: {"ValCurrentYear": 298055, "n": 2}
+  feat: {"ValCurrentYear": 234210, "n": 1}
+  feat: {"ValCurrentYear": 300465, "n": 1}
+  feat: {"ValCurrentYear": 611489, "n": 1}
+  feat: {"ValCurrentYear": 455072, "n": 1}
+  feat: {"ValCurrentYear": 197809, "n": 1}
+  feat: {"ValCurrentYear": 148781, "n": 1}
+  feat: {"ValCurrentYear": 348260, "n": 1}
+  feat: {"ValCurrentYear": 261220, "n": 1}
+  feat: {"ValCurrentYear": 314039, "n": 1}
+  feat: {"ValCurrentYear": 275836, "n": 1}
+  feat: {"ValCurrentYear": 210780, "n": 1}
+  feat: {"ValCurrentYear": 301696, "n": 1}
+  feat: {"ValCurrentYear": 383510, "n": 1}
+  feat: {"ValCurrentYear": 311535, "n": 1}
+  feat: {"ValCurrentYear": 523056, "n": 1}
+  feat: {"ValCurrentYear": 222916, "n": 1}
+  feat: {"ValCurrentYear": 454584, "n": 1}
+  feat: {"ValCurrentYear": 292336, "n": 1}
+  feat: {"ValCurrentYear": 387661, "n": 1}
+  feat: {"ValCurrentYear": 294162, "n": 1}
+  feat: {"ValCurrentYear": 323816, "n": 1}
+  feat: {"ValCurrentYear": 368066, "n": 1}
+  feat: {"ValCurrentYear": 743430, "n": 1}
+  feat: {"ValCurrentYear": 513194, "n": 1}
+  feat: {"ValCurrentYear": 412880, "n": 1}
+  feat: {"ValCurrentYear": 476778, "n": 1}
+  feat: {"ValCurrentYear": 294800, "n": 1}
+  feat: {"ValCurrentYear": 218493, "n": 1}
+  feat: {"ValCurrentYear": 288183, "n": 1}
+  feat: {"ValCurrentYear": 1071733, "n": 1}
+  feat: {"ValCurrentYear": 274499, "n": 1}
+  feat: {"ValCurrentYear": 259279, "n": 1}
+  feat: {"ValCurrentYear": 415689, "n": 1}
+  feat: {"ValCurrentYear": 292948, "n": 1}
+  feat: {"ValCurrentYear": 168418, "n": 1}
+  feat: {"ValCurrentYear": 199896, "n": 1}
+  feat: {"ValCurrentYear": 436228, "n": 1}
+  feat: {"ValCurrentYear": 383103, "n": 1}
+  feat: {"ValCurrentYear": 477077, "n": 1}
+  feat: {"ValCurrentYear": 268484, "n": 1}
+  feat: {"ValCurrentYear": 208532, "n": 1}
+  feat: {"ValCurrentYear": null, "n": 47}
+  feat: {"ValCurrentYear": 392859, "n": 1}
+  feat: {"ValCurrentYear": 477626, "n": 1}
+  feat: {"ValCurrentYear": 394507, "n": 1}
+  feat: {"ValCurrentYear": 409670, "n": 1}
+  feat: {"ValCurrentYear": 249143, "n": 1}
+  feat: {"ValCurrentYear": 350939, "n": 1}
+  feat: {"ValCurrentYear": 407085, "n": 1}
+  feat: {"ValCurrentYear": 184766, "n": 1}
+  feat: {"ValCurrentYear": 325992, "n": 1}
+  feat: {"ValCurrentYear": 228802, "n": 1}
+  feat: {"ValCurrentYear": 194514, "n": 1}
+  feat: {"ValCurrentYear": 157482, "n": 1}
+  feat: {"ValCurrentYear": 215324, "n": 1}
+  feat: {"ValCurrentYear": 212581, "n": 1}
+  feat: {"ValCurrentYear": 321304, "n": 1}
+  feat: {"ValCurrentYear": 258640, "n": 2}
+  feat: {"ValCurrentYear": 275984, "n": 1}
+  feat: {"ValCurrentYear": 244896, "n": 1}
+  feat: {"ValCurrentYear": 222674, "n": 1}
+  feat: {"ValCurrentYear": 499361, "n": 1}
+  feat: {"ValCurrentYear": 353926, "n": 1}
+  feat: {"ValCurrentYear": 370173, "n": 1}
+  feat: {"ValCurrentYear": 202584, "n": 1}
+  feat: {"ValCurrentYear": 323829, "n": 1}
+  feat: {"ValCurrentYear": 124132, "n": 1}
+  feat: {"ValCurrentYear": 262838, "n": 1}
+  feat: {"ValCurrentYear": 152810, "n": 1}
+  feat: {"ValCurrentYear": 164200, "n": 1}
+  feat: {"ValCurrentYear": 358337, "n": 1}
+  feat: {"ValCurrentYear": 326082, "n": 1}
+  feat: {"ValCurrentYear": 163630, "n": 1}
+  feat: {"ValCurrentYear": 431733, "n": 1}
+  feat: {"ValCurrentYear": 160101, "n": 1}
+  feat: {"ValCurrentYear": 436894, "n": 1}
+  feat: {"ValCurrentYear": 353317, "n": 1}
+  feat: {"ValCurrentYear": 394697, "n": 1}
+  feat: {"ValCurrentYear": 299000, "n": 1}
+  feat: {"ValCurrentYear": 297135, "n": 1}
+  feat: {"ValCurrentYear": 251405, "n": 1}
+  feat: {"ValCurrentYear": 430524, "n": 1}
+  feat: {"ValCurrentYear": 199392, "n": 1}
+  feat: {"ValCurrentYear": 309809, "n": 1}
+  feat: {"ValCurrentYear": 243783, "n": 1}
+  feat: {"ValCurrentYear": 501732, "n": 1}
+  feat: {"ValCurrentYear": 702970, "n": 1}
+  feat: {"ValCurrentYear": 293163, "n": 1}
+  feat: {"ValCurrentYear": 356887, "n": 1}
+  feat: {"ValCurrentYear": 327804, "n": 1}
+  feat: {"ValCurrentYear": 311059, "n": 1}
+  feat: {"ValCurrentYear": 477916, "n": 1}
+  feat: {"ValCurrentYear": 439370, "n": 1}
+  feat: {"ValCurrentYear": 527935, "n": 1}
+  feat: {"ValCurrentYear": 467083, "n": 1}
+  feat: {"ValCurrentYear": 701512, "n": 1}
+  feat: {"ValCurrentYear": 284179, "n": 1}
+  feat: {"ValCurrentYear": 360805, "n": 1}
+  feat: {"ValCurrentYear": 265818, "n": 1}
+  feat: {"ValCurrentYear": 119774, "n": 1}
+  feat: {"ValCurrentYear": 446496, "n": 1}
+  feat: {"ValCurrentYear": 399882, "n": 1}
+  feat: {"ValCurrentYear": 315355, "n": 1}
+  feat: {"ValCurrentYear": 378553, "n": 1}
+  feat: {"ValCurrentYear": 253841, "n": 1}
+  feat: {"ValCurrentYear": 191941, "n": 1}
+  feat: {"ValCurrentYear": 242793, "n": 1}
+  feat: {"ValCurrentYear": 504565, "n": 1}
+  feat: {"ValCurrentYear": 295554, "n": 2}
+  feat: {"ValCurrentYear": 307190, "n": 1}
+  feat: {"ValCurrentYear": 178769, "n": 1}
+  feat: {"ValCurrentYear": 182184, "n": 1}
+  feat: {"ValCurrentYear": 88470, "n": 1}
+  feat: {"ValCurrentYear": 334413, "n": 1}
+  feat: {"ValCurrentYear": 409405, "n": 1}
+  feat: {"ValCurrentYear": 354378, "n": 1}
+  feat: {"ValCurrentYear": 411850, "n": 1}
+  feat: {"ValCurrentYear": 412013, "n": 1}
+  feat: {"ValCurrentYear": 332802, "n": 1}
+  feat: {"ValCurrentYear": 442293, "n": 1}
+  feat: {"ValCurrentYear": 317285, "n": 1}
+  feat: {"ValCurrentYear": 466795, "n": 1}
+  feat: {"ValCurrentYear": 250415, "n": 1}
+  feat: {"ValCurrentYear": 263516, "n": 1}
+  feat: {"ValCurrentYear": 295069, "n": 1}
+  feat: {"ValCurrentYear": 158352, "n": 1}
+  feat: {"ValCurrentYear": 283144, "n": 1}
+  feat: {"ValCurrentYear": 288985, "n": 1}
+  feat: {"ValCurrentYear": 69204, "n": 1}
+  feat: {"ValCurrentYear": 174889, "n": 1}
+  feat: {"ValCurrentYear": 399392, "n": 1}
+  feat: {"ValCurrentYear": 960327, "n": 1}
+  feat: {"ValCurrentYear": 271220, "n": 1}
+  feat: {"ValCurrentYear": 183483, "n": 1}
+  feat: {"ValCurrentYear": 312605, "n": 1}
+  feat: {"ValCurrentYear": 430921, "n": 1}
+  feat: {"ValCurrentYear": 301143, "n": 1}
+  feat: {"ValCurrentYear": 288532, "n": 1}
+  feat: {"ValCurrentYear": 431261, "n": 1}
+  feat: {"ValCurrentYear": 334487, "n": 1}
+  feat: {"ValCurrentYear": 384012, "n": 1}
+  feat: {"ValCurrentYear": 361729, "n": 1}
+  feat: {"ValCurrentYear": 342587, "n": 1}
+  feat: {"ValCurrentYear": 270092, "n": 2}
+  feat: {"ValCurrentYear": 291875, "n": 1}
+  feat: {"ValCurrentYear": 378453, "n": 1}
+  feat: {"ValCurrentYear": 349694, "n": 1}
+  feat: {"ValCurrentYear": 299958, "n": 1}
+  feat: {"ValCurrentYear": 561529, "n": 1}
+  feat: {"ValCurrentYear": 207917, "n": 1}
+  feat: {"ValCurrentYear": 241419, "n": 1}
+  feat: {"ValCurrentYear": 785869, "n": 1}
+  feat: {"ValCurrentYear": 328375, "n": 1}
+  feat: {"ValCurrentYear": 728598, "n": 1}
+  feat: {"ValCurrentYear": 571549, "n": 1}
+  feat: {"ValCurrentYear": 536094, "n": 1}
+  feat: {"ValCurrentYear": 300787, "n": 1}
+  feat: {"ValCurrentYear": 1227376, "n": 1}
+  feat: {"ValCurrentYear": 303287, "n": 1}
+  feat: {"ValCurrentYear": 512760, "n": 1}
+  feat: {"ValCurrentYear": 485184, "n": 1}
+  feat: {"ValCurrentYear": 271185, "n": 1}
+  feat: {"ValCurrentYear": 516176, "n": 1}
+  feat: {"ValCurrentYear": 356540, "n": 1}
+  feat: {"ValCurrentYear": 255116, "n": 1}
+  feat: {"ValCurrentYear": 459375, "n": 1}
+  feat: {"ValCurrentYear": 611485, "n": 1}
+  feat: {"ValCurrentYear": 309156, "n": 1}
+  feat: {"ValCurrentYear": 213508, "n": 1}
+  feat: {"ValCurrentYear": 526431, "n": 1}
+  feat: {"ValCurrentYear": 502946, "n": 1}
+  feat: {"ValCurrentYear": 584797, "n": 1}
+  feat: {"ValCurrentYear": 473023, "n": 1}
+  feat: {"ValCurrentYear": 476479, "n": 1}
+  feat: {"ValCurrentYear": 445868, "n": 1}
+  feat: {"ValCurrentYear": 351901, "n": 1}
+  feat: {"ValCurrentYear": 350035, "n": 1}
+  feat: {"ValCurrentYear": 245458, "n": 1}
+  feat: {"ValCurrentYear": 464244, "n": 1}
+  feat: {"ValCurrentYear": 533100, "n": 1}
+  feat: {"ValCurrentYear": 335974, "n": 1}
+  feat: {"ValCurrentYear": 314483, "n": 1}
+  feat: {"ValCurrentYear": 354640, "n": 1}
+  feat: {"ValCurrentYear": 367852, "n": 1}
+  feat: {"ValCurrentYear": 173037, "n": 2}
+  feat: {"ValCurrentYear": 225456, "n": 1}
+  feat: {"ValCurrentYear": 183765, "n": 1}
+  feat: {"ValCurrentYear": 136386, "n": 1}
+  feat: {"ValCurrentYear": 129860, "n": 1}
+  feat: {"ValCurrentYear": 225469, "n": 1}
+  feat: {"ValCurrentYear": 288370, "n": 1}
+  feat: {"ValCurrentYear": 352726, "n": 1}
+  feat: {"ValCurrentYear": 272766, "n": 1}
+  feat: {"ValCurrentYear": 227861, "n": 1}
+  feat: {"ValCurrentYear": 303460, "n": 1}
+  feat: {"ValCurrentYear": 274350, "n": 1}
+  feat: {"ValCurrentYear": 65013, "n": 1}
+  feat: {"ValCurrentYear": 320811, "n": 1}
+  feat: {"ValCurrentYear": 369057, "n": 1}
+  feat: {"ValCurrentYear": 363757, "n": 1}
+  feat: {"ValCurrentYear": 300861, "n": 1}
+  feat: {"ValCurrentYear": 391968, "n": 1}
+  feat: {"ValCurrentYear": 584689, "n": 1}
+  feat: {"ValCurrentYear": 494584, "n": 1}
+  feat: {"ValCurrentYear": 390302, "n": 1}
+  feat: {"ValCurrentYear": 311482, "n": 1}
+  feat: {"ValCurrentYear": 393295, "n": 1}
+  feat: {"ValCurrentYear": 814732, "n": 1}
+  feat: {"ValCurrentYear": 435799, "n": 1}
+  feat: {"ValCurrentYear": 209139, "n": 1}
+  feat: {"ValCurrentYear": 710151, "n": 1}
+  feat: {"ValCurrentYear": 326786, "n": 1}
+  feat: {"ValCurrentYear": 186458, "n": 1}
+  feat: {"ValCurrentYear": 79056, "n": 1}
+  feat: {"ValCurrentYear": 268864, "n": 1}
+  feat: {"ValCurrentYear": 263499, "n": 1}
+  feat: {"ValCurrentYear": 266422, "n": 1}
+  feat: {"ValCurrentYear": 142274, "n": 1}
+  feat: {"ValCurrentYear": 158329, "n": 1}
+  feat: {"ValCurrentYear": 72600, "n": 1}
+  feat: {"ValCurrentYear": 459615, "n": 1}
+  feat: {"ValCurrentYear": 572683, "n": 1}
+  feat: {"ValCurrentYear": 196331, "n": 1}
+  feat: {"ValCurrentYear": 552134, "n": 1}
+  feat: {"ValCurrentYear": 192771, "n": 1}
+  feat: {"ValCurrentYear": 581088, "n": 1}
+  feat: {"ValCurrentYear": 300332, "n": 1}
+  feat: {"ValCurrentYear": 250941, "n": 1}
+  feat: {"ValCurrentYear": 213906, "n": 1}
+  feat: {"ValCurrentYear": 202705, "n": 1}
+  feat: {"ValCurrentYear": 427079, "n": 1}
+  feat: {"ValCurrentYear": 588655, "n": 1}
+  feat: {"ValCurrentYear": 566237, "n": 1}
+  feat: {"ValCurrentYear": 472246, "n": 1}
+  feat: {"ValCurrentYear": 481484, "n": 1}
+  feat: {"ValCurrentYear": 436457, "n": 1}
+  feat: {"ValCurrentYear": 516702, "n": 1}
+  feat: {"ValCurrentYear": 777099, "n": 1}
+  feat: {"ValCurrentYear": 497793, "n": 1}
+  feat: {"ValCurrentYear": 506572, "n": 1}
+  feat: {"ValCurrentYear": 514504, "n": 1}
+  feat: {"ValCurrentYear": 225326, "n": 1}
+  feat: {"ValCurrentYear": 255240, "n": 1}
+  feat: {"ValCurrentYear": 237335, "n": 1}
+  feat: {"ValCurrentYear": 201219, "n": 1}
+  feat: {"ValCurrentYear": 587441, "n": 1}
+  feat: {"ValCurrentYear": 286583, "n": 1}
+  feat: {"ValCurrentYear": 295506, "n": 1}
+  feat: {"ValCurrentYear": 249390, "n": 2}
+  feat: {"ValCurrentYear": 300865, "n": 1}
+  feat: {"ValCurrentYear": 208573, "n": 1}
+  feat: {"ValCurrentYear": 329677, "n": 1}
+  feat: {"ValCurrentYear": 218249, "n": 1}
+  feat: {"ValCurrentYear": 259528, "n": 1}
+  feat: {"ValCurrentYear": 88300, "n": 1}
+  feat: {"ValCurrentYear": 189089, "n": 1}
+  feat: {"ValCurrentYear": 371018, "n": 1}
+  feat: {"ValCurrentYear": 356376, "n": 1}
+  feat: {"ValCurrentYear": 624410, "n": 1}
+  feat: {"ValCurrentYear": 258100, "n": 1}
+  feat: {"ValCurrentYear": 1052355, "n": 1}
+  feat: {"ValCurrentYear": 702303, "n": 1}
+  feat: {"ValCurrentYear": 410240, "n": 1}
+  feat: {"ValCurrentYear": 530357, "n": 1}
+  feat: {"ValCurrentYear": 496753, "n": 1}
+  feat: {"ValCurrentYear": 513562, "n": 1}
+  feat: {"ValCurrentYear": 547492, "n": 1}
+  feat: {"ValCurrentYear": 410024, "n": 1}
+  feat: {"ValCurrentYear": 431672, "n": 1}
+  feat: {"ValCurrentYear": 437999, "n": 1}
+  feat: {"ValCurrentYear": 718557, "n": 1}
+  feat: {"ValCurrentYear": 231091, "n": 2}
+  feat: {"ValCurrentYear": 422223, "n": 1}
+  feat: {"ValCurrentYear": 288385, "n": 1}
+  feat: {"ValCurrentYear": 154013, "n": 1}
+  feat: {"ValCurrentYear": 331083, "n": 1}
+  feat: {"ValCurrentYear": 323441, "n": 1}
+  feat: {"ValCurrentYear": 294084, "n": 1}
+  feat: {"ValCurrentYear": 292089, "n": 1}
+  feat: {"ValCurrentYear": 674704, "n": 1}
+  feat: {"ValCurrentYear": 760045, "n": 1}
+  feat: {"ValCurrentYear": 457880, "n": 2}
+  feat: {"ValCurrentYear": 578702, "n": 1}
+  feat: {"ValCurrentYear": 465454, "n": 1}
+  feat: {"ValCurrentYear": 806313, "n": 1}
+  feat: {"ValCurrentYear": 538316, "n": 1}
+  feat: {"ValCurrentYear": 237062, "n": 1}
+  feat: {"ValCurrentYear": 1166044, "n": 1}
+  feat: {"ValCurrentYear": 693200, "n": 1}
+  feat: {"ValCurrentYear": 208731, "n": 1}
+  feat: {"ValCurrentYear": 710468, "n": 1}
+  feat: {"ValCurrentYear": 644674, "n": 1}
+  feat: {"ValCurrentYear": 544637, "n": 1}
+  feat: {"ValCurrentYear": 1512144, "n": 1}
+  feat: {"ValCurrentYear": 552597, "n": 1}
+  feat: {"ValCurrentYear": 289159, "n": 1}
+  feat: {"ValCurrentYear": 628486, "n": 1}
+  feat: {"ValCurrentYear": 564432, "n": 1}
+  feat: {"ValCurrentYear": 616175, "n": 1}
+  feat: {"ValCurrentYear": 372397, "n": 1}
+  feat: {"ValCurrentYear": 722811, "n": 1}
+  feat: {"ValCurrentYear": 228665, "n": 1}
+  feat: {"ValCurrentYear": 594894, "n": 1}
+  feat: {"ValCurrentYear": 336193, "n": 1}
+  feat: {"ValCurrentYear": 192740, "n": 1}
+  feat: {"ValCurrentYear": 390961, "n": 1}
+  feat: {"ValCurrentYear": 363917, "n": 1}
+  feat: {"ValCurrentYear": 309005, "n": 1}
+  feat: {"ValCurrentYear": 97330, "n": 1}
+  feat: {"ValCurrentYear": 328369, "n": 1}
+  feat: {"ValCurrentYear": 760070, "n": 1}
+  feat: {"ValCurrentYear": 400689, "n": 1}
+  feat: {"ValCurrentYear": 1137788, "n": 1}
+  feat: {"ValCurrentYear": 337811, "n": 1}
+  feat: {"ValCurrentYear": 512737, "n": 2}
+  feat: {"ValCurrentYear": 525459, "n": 1}
+  feat: {"ValCurrentYear": 389946, "n": 1}
+  feat: {"ValCurrentYear": 494230, "n": 1}
+  feat: {"ValCurrentYear": 399646, "n": 1}
+  feat: {"ValCurrentYear": 483642, "n": 1}
+  feat: {"ValCurrentYear": 263182, "n": 1}
+  feat: {"ValCurrentYear": 311483, "n": 1}
+  feat: {"ValCurrentYear": 349900, "n": 1}
+  feat: {"ValCurrentYear": 356122, "n": 1}
+  feat: {"ValCurrentYear": 304499, "n": 1}
+  feat: {"ValCurrentYear": 385502, "n": 1}
+  feat: {"ValCurrentYear": 497306, "n": 1}
+  feat: {"ValCurrentYear": 475832, "n": 1}
+  feat: {"ValCurrentYear": 419098, "n": 1}
+  feat: {"ValCurrentYear": 597367, "n": 1}
+  feat: {"ValCurrentYear": 392537, "n": 1}
+  feat: {"ValCurrentYear": 348119, "n": 1}
+  feat: {"ValCurrentYear": 444269, "n": 1}
+  feat: {"ValCurrentYear": 548037, "n": 1}
+  feat: {"ValCurrentYear": 213192, "n": 1}
+  feat: {"ValCurrentYear": 366467, "n": 1}
+  feat: {"ValCurrentYear": 391622, "n": 2}
+  feat: {"ValCurrentYear": 376025, "n": 1}
+  feat: {"ValCurrentYear": 366690, "n": 1}
+  feat: {"ValCurrentYear": 387699, "n": 1}
+  feat: {"ValCurrentYear": 308467, "n": 1}
+  feat: {"ValCurrentYear": 438262, "n": 1}
+  feat: {"ValCurrentYear": 379310, "n": 1}
+  feat: {"ValCurrentYear": 314551, "n": 1}
