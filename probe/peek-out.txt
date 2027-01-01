@@ -1,78 +1,36 @@
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=pueblo%20county%20parcels
-  Pueblo County Locator Map | Web Experience | https://experience.arcgis.com/experience/52c849acfb9849e69bc70665a30d31a4 | pueblogis | 52c849acfb9849e69bc70665a30d31a4
-  Pueblo Area Government Buildings - Points | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Community_Government_Offices_Buildings_Pts_Web/FeatureServer | City_Of_Pueblo_GIS | 4a6f02e51b8249989bedf0187360c700
-  Address Points Static | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Address_Points_Static/FeatureServer | eric_clay | f228e802aaa84c8cb9cf3db96218993b
-  Pueblo_Area_Parks_and_Recreation_Facilities_to_Dwelling_Properties_in_Pueblo_County | Feature Service | https://services1.arcgis.com/xnOV358bj0tLwxji/arcgis/rest/services/Pueblo_Area_Parks_and_Recreation_Facilities_to_Dwelling_Properties_in_Pueblo_County/FeatureServer | JP926940@wcupa.edu_WCUPAGIS | da79f99770454533be8035952f4dd2ea
-  Pueblo Parcels  082725 | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Pueblo_Parcels__082725/FeatureServer | debir | 312f0d0efb934c23abff7be4e93bec07
-  Banks | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Banks/FeatureServer | City_Of_Pueblo_GIS | 8d2d9b79e6de4e9f8941a6cebeace926
-  Pueblo Parcels | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Pueblo_Parcels__082725/FeatureServer | deviney_pueblo | 65a7f502e3444c8191caafbbbe860c34
-  County Held Parcel Map | Web Map | None | debir | 16674388019345fdaabe6f62ebc1eecd
-  Aspen Acres Fire - Assessor's Interactive Map | Web Experience | https://experience.arcgis.com/experience/25736e16bf1a4559b03d122943741a82 | pueblogis | 25736e16bf1a4559b03d122943741a82
-  WebMapHistoric1view_2 | Feature Service | https://services3.arcgis.com/hMpg7vsYb74pEKjX/arcgis/rest/services/WebMapHistoric1view_2/FeatureServer | anares@santabarbaraca.gov_santabarbara | 442b8366834246dc98841b6c1f90d8ad
-  Pima County Libraries | Feature Service | https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/Pima_County_Libraries/FeatureServer | Rob.Hastings@pima.gov_Pima | 37afc514ad1d462fa72c30f38700c296
-  County Address Points 082725 | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/County_Address_Points_082725/FeatureServer | debir | 530ee0b029354dd7a8a96939a444917f
+===== https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Pueblo_Parcels__082725/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=pueblo%20parcels%20assessor
-  Pueblo Parcels  082725 | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Pueblo_Parcels__082725/FeatureServer | debir | 312f0d0efb934c23abff7be4e93bec07
-  Address Points Static | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Address_Points_Static/FeatureServer | eric_clay | f228e802aaa84c8cb9cf3db96218993b
-  Aspen Acres Fire - Assessor's Interactive Map | Web Experience | https://experience.arcgis.com/experience/25736e16bf1a4559b03d122943741a82 | pueblogis | 25736e16bf1a4559b03d122943741a82
-  City Address Points_RTCC | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/City_Address_Points_RTCC/FeatureServer | eric_clay | ae5bd13fe62b45ee9483138400fc2e4b
-  CityAddressPoints | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/CityAddressPoints/FeatureServer | eric_clay | 397eec91aca6447e824e42931208c9c2
-  City Address Points_Dynamic | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/City_Address_Points_Dynamic/FeatureServer | eric_clay | da52c65142f24abe8786f044249a6c5c
-  Pima County Libraries | Feature Service | https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/Pima_County_Libraries/FeatureServer | Rob.Hastings@pima.gov_Pima | 37afc514ad1d462fa72c30f38700c296
-  Libraries | Feature Service | https://services3.arcgis.com/9coHY2fvuFjG9HQX/arcgis/rest/services/Libraries/FeatureServer | lsharp1_cotgis | b6b0f159bbcd42bbb2838f27baf5d818
-  County Address Points 082725 | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/County_Address_Points_082725/FeatureServer | debir | 530ee0b029354dd7a8a96939a444917f
-  City Address Points_Phoenix | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/City_Address_Points_CAD/FeatureServer | eric_clay | 2036971cf0ee4ecead4330a3a1248368
-  Residential Homes Built 2015_2020_Parcels_WFL1 | Feature Service | https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Residential_Homes_Built_2015_2020_Parcels_WFL1/FeatureServer | debir | 8bf19a1c3e5141c98673db3c1f3ced20
-  Front Range Freight Emergency Parking_WFL1 | Feature Service | https://services8.arcgis.com/NQi6WKNVwK4sNzw4/arcgis/rest/services/Front_Range_Freight_Emergency_Parking_WFL1/FeatureServer | angus_Stolfus | 054b00b2041a4f2d9991cbf09307ce8e
+===== https://maps.elbertcounty-co.gov/data/rest/services/Tax_Parcels_of_Elbert_County_Colorado/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=elbert%20county%20parcels
-  Tax Parcels of Elbert County Colorado | Feature Service | https://maps.elbertcounty-co.gov/data/rest/services/Tax_Parcels_of_Elbert_County_Colorado/FeatureServer | ElbertCountyCO | 3eb305cbceb94a7385bd403be190a117
-  DELETE Postal Code Areas of Elbert County, Colorado | Feature Service | https://services3.arcgis.com/zfmQMvDXUTQTCFyQ/arcgis/rest/services/Postal_Code_Areas_(HFL)_1/FeatureServer | ElbertCountyCO | fd6dfcd07f3c42429f20d8f5a39222f6
-  Postal Code Areas of Elbert County Colorado | Feature Service | https://maps.elbertcounty-co.gov/data/rest/services/Postal_Code_Areas_of_Elbert_County_Colorado/FeatureServer | ElbertCountyCO | a4abf9ed45374b9387b07034eb8011c4
-  DELETE Subdivisions of Elbert County, Colorado | Feature Service | https://services3.arcgis.com/zfmQMvDXUTQTCFyQ/arcgis/rest/services/Subdivision_(HFL)_1/FeatureServer | ElbertCountyCO | 1831a15c32364cd38d0a23acdb33825a
-  Tax_Parcels_of_Elbert_County_Colorado | Feature Service | https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Tax_Parcels_of_Elbert_County_Colorado/FeatureServer | heather@impactcommercial.co_CCIM | b60adf392515439fbc59a06cea5d1870
-  DELETE Tax Parcels of Elbert County, Colorado (Deprecated) | Feature Service | https://services3.arcgis.com/zfmQMvDXUTQTCFyQ/arcgis/rest/services/TaxParcelsPublic_(HFL)_2/FeatureServer | ElbertCountyCO | 23bf2aa44f0543eab8642b6649e17b8c
+===== https://services8.arcgis.com/fRzYA77NIM7odeAM/arcgis/rest/services/CHAFFEE_PARCELS_20260803/FeatureServer/0
+ name: CHAFFEE_PARCELS_20260803 | max rows per page: 2000
+  fields: FID | RecepNum | PARCEL | PARCELN | MAP | GIS_TYPE | LOT | BLK | SUB | MAPLOC | STREETNO | PREDIRECTI | STREETNAME | STREETTYPE | UNITTYPE | UNITNAME | PROPERTYCI | ADDRESS | BUSINESSNA | MR | EXEMPT | STATUS | ACCT_TYPE | FIRE_DIST | TAX_DIST | NOTE_01 | NOTE_02 | Plat_Acres | GIS_Acres | Plat_SqFt | GIS_SqFt | Shape_Leng | Shape_Area | NBHDCODE | LONG_X | LAT_Y | GlobalID | ACCOUNTNO | PARCELNO | ACCTTYPE | ACCTSTATUS | DEFAULTTAX | NAME1 | NAME2 | ADDRESS1 | ADDRESS2 | CITY | COUNTRY | STATECODE | ZIPCODE | STREETNO_1 | PREDIREC_1 | STREETNA_1 | STREETTY_1 | UNITNAME_1 | PROPERTY_1 | OBJECTID_1 | Shape__Area | Shape__Length
+ rows: 18403
+  columns: FID | RecepNum | PARCEL | PARCELN | MAP | GIS_TYPE | LOT | BLK | SUB | MAPLOC | STREETNO | PREDIRECTI | STREETNAME | STREETTYPE | UNITTYPE | UNITNAME | PROPERTYCI | ADDRESS | BUSINESSNA | MR | EXEMPT | STATUS | ACCT_TYPE | FIRE_DIST | TAX_DIST | NOTE_01 | NOTE_02 | Plat_Acres | GIS_Acres | Plat_SqFt | GIS_SqFt | Shape_Leng | Shape_Area | NBHDCODE | LONG_X | LAT_Y | GlobalID | ACCOUNTNO | PARCELNO | ACCTTYPE | ACCTSTATUS | DEFAULTTAX | NAME1 | NAME2 | ADDRESS1 | ADDRESS2 | CITY | COUNTRY | STATECODE | ZIPCODE | STREETNO_1 | PREDIREC_1 | STREETNA_1 | STREETTY_1 | UNITNAME_1 | PROPERTY_1 | OBJECTID_1 | Shape__Area | Shape__Length
+  row: {"FID": 1, "RecepNum": " ", "PARCEL": "368316200005", "PARCELN": 368316200005, "MAP": "005", "GIS_TYPE": "Exempt: CO", "LOT": "(words)", "BLK": " ", "SUB": "(hidden)", "MAPLOC": "3683", "STREETNO": " ", "PREDIRECTI": " ", "STREETNAME": "(hidden)", "STREETTYPE": " ", "UNITTYPE": " ", "UNITNAME": "(hidden)", "PROPERTYCI": "UNINCORPORATED", "ADDRESS": "UNINCORPORATED", "BUSINESSNA": "(words)", "MR": " ", "EXEMPT": "(words)", "STATUS": "Active", "ACCT_TYPE": "Exempt", "FIRE_DIST": "(words)", "TAX_DIST": "04", "NOTE_01": " ", "NOTE_02": " ", "Plat_Acres": 1200, "GIS_Acres": 1207.52586254, "Plat_SqFt": 0, "GIS_SqFt": 52599826.5724, "Shape_Leng": 11335.6193491, "Shape_Area": 4886683.79205, "NBHDCODE": 0, "LONG_X": 402807.490985, "LAT_Y": 4271450.94508, "GlobalID": "{69C1F6AB-834D-428E-BF84-B72EC1892813}", "ACCOUNTNO": "R368316200005", "PARCELNO": "368316200005", "ACCTTYPE": "Exempt", "ACCTSTATUS": "A", "DEFAULTTAX": "04", "NAME1": "(hidden)", "NAME2": "(hidden)", "ADDRESS1": " ", "ADDRESS2": " ", "CITY": " ", "COUNTRY": " ", "STATECODE": "CO", "ZIPCODE": "0", "STREETNO_1": " ", "PREDIREC_1": " ", "STREETNA_1": " ", "STREETTY_1": " ", "UNITNAME_1": "(hidden)", "PROPERTY_1": "(words)", "OBJECTID_1": 15438, "Shape__Area": 8014298.62890625, "Shape__Length": 14503.867059846483}
+  row: {"FID": 2, "RecepNum": " ", "PARCEL": "353317200029", "PARCELN": 353317200029, "MAP": "029", "GIS_TYPE": "Parcel", "LOT": "18", "BLK": " ", "SUB": "(hidden)", "MAPLOC": "3533 17", "STREETNO": "12789", "PREDIRECTI": " ", "STREETNAME": "(hidden)", "STREETTYPE": " ", "UNITTYPE": " ", "UNITNAME": "(hidden)", "PROPERTYCI": "UNINCORPORATED", "ADDRESS": "12789 CO RD 261 P UNINCORPORATED", "BUSINESSNA": " ", "MR": " ", "EXEMPT": "NO", "STATUS": "Active", "ACCT_TYPE": "Residential", "FIRE_DIST": "(words)", "TAX_DIST": "02", "NOTE_01": " ", "NOTE_02": " ", "Plat_Acres": 5.77, "GIS_Acres": 5.77142848236, "Plat_SqFt": 0, "GIS_SqFt": 251403.424692, "Shape_Leng": 624.88285183, "Shape_Area": 23342.8800919, "NBHDCODE": 518, "LONG_X": -106.10972634, "LAT_Y": 38.68040908, "GlobalID": "{1467521A-ED39-4D8D-B41B-8D0B534282A7}", "ACCOUNTNO": "R353317200029", "PARCELNO": "353317200029", "ACCTTYPE": "Residential", "ACCTSTATUS": "A", "DEFAULTTAX": "02", "NAME1": "(hidden)", "NAME2": "(hidden)", "ADDRESS1": " ", "ADDRESS2": "12789 COUNTY ROAD 261P", "CITY": "NATHROP", "COUNTRY": " ", "STATECODE": "CO", "ZIPCODE": "812368720", "STREETNO_1": "12789", "PREDIREC_1": " ", "STREETNA_1": "COUNTY ROAD 261 P", "STREETTY_1": " ", "UNITNAME_1": "(hidden)", "PROPERTY_1": "(words)", "OBJECTID_1": 4960, "Shape__Area": 38388.23046875, "Shape__Length": 801.3996647687577}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=chaffee%20county%20parcels
-  Parcels _ Unincorporated Chaffee County | Feature Service | https://services1.arcgis.com/JCI9RmcEKdXcjJKx/arcgis/rest/services/Parcels___Unincorporated_Chaffee_County/FeatureServer | TOBVAM | b9b6a44c9a1c4ee0b011e91ab22f6290
-  CHAFFEE_PARCELS_20250603 | Feature Service | https://services8.arcgis.com/fRzYA77NIM7odeAM/arcgis/rest/services/CHAFFEE_PARCELS_20250603/FeatureServer | SalidaGISAdministrator | 30a73c192df5436dadd83ef2ddcf1933
-  CHAFFEE_PARCELS Agricultural | Feature Service | https://services6.arcgis.com/1e7FIS41KPtWwfBv/arcgis/rest/services/CHAFFEE_PARCELS_Agricultural/FeatureServer | RedstoneGIS | 4177c56356a6472cb8474fc3cfd9f246
-  CHAFFEE_PARCELS_20260803 | Feature Service | https://services8.arcgis.com/fRzYA77NIM7odeAM/arcgis/rest/services/CHAFFEE_PARCELS_20260803/FeatureServer | PWDirector2 | 6d0c4585e9934b3eaa25e85dd2bdfb3e
-  CHAFFEE_PARCELS_No_Structures | Feature Service | https://services6.arcgis.com/1e7FIS41KPtWwfBv/arcgis/rest/services/CHAFFEE_PARCELS_No_Structures/FeatureServer | RedstoneGIS | a996cb94fadb4b74825b1f5efdd86332
-  CHAFFEE_PARCELS | Feature Service | https://services6.arcgis.com/1e7FIS41KPtWwfBv/arcgis/rest/services/CHAFFEE_PARCELS/FeatureServer | RedstoneGIS | 88e5a4a6a44d4e7a925b2cc43e471140
-  CHAFFEE_PARCELS | Feature Service | https://services8.arcgis.com/fRzYA77NIM7odeAM/arcgis/rest/services/CHAFFEE_PARCELS/FeatureServer | PWDirector2 | 0e09548d4f2143c4b5b73f185fac4297
-  BV_Parcels_ZoningHazardsInfo_Aug2026 | Feature Service | https://services1.arcgis.com/JCI9RmcEKdXcjJKx/arcgis/rest/services/BV_Parcels_ZoningHazardsInfo_Aug2026/FeatureServer | TOBVAM | 02b8e06207df40238283653c2f4cf18f
-  BVAugust2026Parcels_Zoning | Feature Service | https://services1.arcgis.com/JCI9RmcEKdXcjJKx/arcgis/rest/services/BVAugust2026Parcels_Zoning/FeatureServer | TOBVAM | 2a764f43676047fc95bf06c7106f4084
-  STR_20261021_Points | Feature Service | https://services1.arcgis.com/1IDA5eF9OC4MOzUt/arcgis/rest/services/STR_20261021_Points/FeatureServer | EricLubell | dd9652ed7d8f42e6bb251690423186e7
-  Individual Assistance Chaffee County Radcliffe | Feature Service | https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/IndividualAssistance_public_a057224e1bb04aed8f1f712c8ad4603d/FeatureServer | jradcli6_GISandData | 7943c7e0e1af457ea966b892187b0eb3
-  Chaffee County Parcels Selection | Feature Service | https://services5.arcgis.com/jUQNQLRsFay8U0v4/arcgis/rest/services/Chaffee_County_Parcels_Selection/FeatureServer | tucker_lrewater | 262f35751efb4c3381ae8b761bc81847
+===== https://services3.arcgis.com/iISaUisYi4rM2M0D/arcgis/rest/services/Delta_County_Parcels_01232025/FeatureServer/0
+ name: Delta_County_Parcels_01232025 | max rows per page: 2000
+  fields: FID | TaxPIN_GIS | Shape__Area | Shape__Length
+ rows: 19009
+  columns: FID | TaxPIN_GIS | Shape__Area | Shape__Length
+  row: {"FID": 1, "TaxPIN_GIS": "323924200002", "Shape__Area": 1353006.484375, "Shape__Length": 4729.658821596936}
+  row: {"FID": 2, "TaxPIN_GIS": "324121104003", "Shape__Area": 60073.5546875, "Shape__Length": 1558.6402289071675}
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=delta%20county%20colorado%20parcels
-  Delta County Parcels 01232025 | Feature Service | https://services3.arcgis.com/iISaUisYi4rM2M0D/arcgis/rest/services/Delta_County_Parcels_01232025/FeatureServer | Casey_Delta | fd6a44909d614c5d857f605c0a00dac3
-  School_Childcare_Facilities | Feature Service | https://services.arcgis.com/QeP4KTYupqVTGfvB/arcgis/rest/services/School_Childcare_Facilities/FeatureServer | CarrieDerco_DC | 9d82d05d15d143858071bbe53da4fb27
-  Delta_Parcels | Feature Service | https://services3.arcgis.com/CVWuIkwUmg6AAN07/arcgis/rest/services/Delta_Parcels/FeatureServer | zperdue | 82663dd1525042bfb855ff36aea2fdb9
-  Parcel Linework | Feature Service | https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Parcel_Linework/FeatureServer | AdamsCO_GIS | a2b4cb0ac9694d8e88c993856a66fd12
-  Delta_Parcels_Redevelop | Feature Service | https://services3.arcgis.com/CVWuIkwUmg6AAN07/arcgis/rest/services/Delta_Parcels_Redevelop/FeatureServer | zperdue | 8fec0f24a5ac4dc594c55b9602d837ff
-  DeltaCountyTaxParcels_Jan2025 | Feature Service | https://services3.arcgis.com/iISaUisYi4rM2M0D/arcgis/rest/services/DeltaCountyTaxParcels_Jan2025/FeatureServer | LindsayGIS1 | 5125dab9f3b34f88a9c10860315aeedb
-  School_Childcare_Facilities | Service Definition |  | CarrieDerco_DC | e5a47a69ed514c4f9634ff75288d1dac
-  Parcels_Vacant_Scored_2AC | Feature Service | https://services3.arcgis.com/CVWuIkwUmg6AAN07/arcgis/rest/services/Parcels_Vacant_Scored_2AC/FeatureServer | zperdue | e1399e0a95a848ddbed2386c62f5b0cf
-  CDC_Top_Parcels_R2_08232024 | Feature Service | https://services3.arcgis.com/CVWuIkwUmg6AAN07/arcgis/rest/services/CDC_Top_Parcels_R2_08232024/FeatureServer | zperdue | 043ef45c005a44cc888de9f6a15ef647
-  CDC_Top_Parcels_R1_07262024_shp | Feature Service | https://services3.arcgis.com/CVWuIkwUmg6AAN07/arcgis/rest/services/CDC_Top_Parcels_R1_07262024_shp/FeatureServer | zperdue | 4f6ffd997b144f94af7a6301580ea5e9
-  Final_Selected_Parcels_Assessment | Feature Service | https://services3.arcgis.com/CVWuIkwUmg6AAN07/arcgis/rest/services/Final_Selected_Parcels_Assessment/FeatureServer | zperdue | 71f4e07e19894e70a0278903803ad40d
-  Top_20_All | Feature Service | https://services3.arcgis.com/CVWuIkwUmg6AAN07/arcgis/rest/services/Top_20_All/FeatureServer | zperdue | e010f23b7a0a46a584548c2adc4ee9c1
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=12&q=gunnison%20county%20parcels
-  Mt. Emmons LEX Parcel Data | Feature Service | https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/MEMC_LEX_ParcelData/FeatureServer | USFSRegion02 | 880d9b54e38c49c0b1636e4d6dc4aca1
-  Mt. Emmons Land Exchange | Web Mapping Application | https://usfs.maps.arcgis.com/apps/MapSeries/index.html?appid=ffbc409b2f4b46298549aeacd2c69b0b | USFSRegion02 | ffbc409b2f4b46298549aeacd2c69b0b
-  Mt. Emmons LEX Patented Land | Feature Service | https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/MEMC_LEX_PatentedLand/FeatureServer | USFSRegion02 | 2323eabcda444528bcaf9f079f242acf
-  Tax Parcels | Feature Service | https://services3.arcgis.com/8xb9EjXemnmbZ7XM/arcgis/rest/services/GunnCo_TaxParcel_Public/FeatureServer | mpelletier_gunnicounty | 001086478dcc49fabb1e688e7e1e714e
-  CrestedButteParcels_CloudPermit | Feature Service | https://services8.arcgis.com/sEe3VebDimVZYa0g/arcgis/rest/services/CrestedButteParcels_CloudPermit/FeatureServer | hilarymayes | bcf7647889fd42819c271155b12de81f
-  RMBL USFS & BLM Lands | Feature Service | https://services8.arcgis.com/jOS5YDdMN6EQxI1b/arcgis/rest/services/RMBL_USFS_BLM_Lands/FeatureServer | jboynton | e81597cbc27849f78ea1f361a39b7bae
-  July 2023 ORRCA Study Area and Special Designations | Web Mapping Application | https://ouraycounty.maps.arcgis.com/apps/instant/sidebar/index.html?appid=d29e2ce87fda4e62bde5443ab11e9214 | ourayrrca | d29e2ce87fda4e62bde5443ab11e9214
-  Parcels - CO - Gunnison County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/14 | GDITAdmin | d46b7ad6874a453e9fc62c37ea0c9b93
-  RMBL USFS & BLM Lands.kml | KML | https://rmbl.maps.arcgis.com/sharing/rest/content/items/9de019a5e40345e9a44b397bd14f9661/data | jboynton | 9de019a5e40345e9a44b397bd14f9661
-  RMBL USFS & BLM Lands.FGDB | File Geodatabase | None | jboynton | bc9775ef726a43fa8024cbd0951465c7
-  National Park Service - Park Unit Boundaries - copy | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Park_Boundaries/FeatureServer | mtroutman_ClimateWest | b1ad596e08f0470c96fdbade0605245b
-  North Fork Colorado Additional Data | Feature Service | https://services.arcgis.com/VfpeCk3ouKVuEwug/arcgis/rest/services/North_Fork_Colorado_Additional_Data/FeatureServer | AlisonGallensky | 1a1d0274f64b4af5842c8d7477f7fcd8
+===== https://services3.arcgis.com/8xb9EjXemnmbZ7XM/arcgis/rest/services/GunnCo_TaxParcel_Public/FeatureServer/0
+ name: TaxParcel | max rows per page: 1000
+  fields: OBJECTID | ID | AccountNo | ParcelNo | AccountType | OwnerName | OneLineOwnerMailing | BusinessName | PropertyLocation | Legaldescription | ParcelNotes | subdivision | SiteAccess | ReceptionNo | SalesAmount | SaleDate | DeedType | LandActual | ImpsActual | TotalActual | TaxDistrict | MillLevy | TaxYear | AssessorAcres | GISacres | AssessorLink | SourceID | Shape__Area | Shape__Length
+ rows: 21379
+  columns: OBJECTID | ID | AccountNo | ParcelNo | AccountType | OwnerName | OneLineOwnerMailing | BusinessName | PropertyLocation | Legaldescription | ParcelNotes | subdivision | SiteAccess | ReceptionNo | SalesAmount | SaleDate | DeedType | LandActual | ImpsActual | TotalActual | TaxDistrict | MillLevy | TaxYear | AssessorAcres | GISacres | AssessorLink | SourceID | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "ID": 12553760, "AccountNo": "R005219", "ParcelNo": "317723421021", "AccountType": "Residential", "OwnerName": "(hidden)", "OneLineOwnerMailing": "(hidden)", "BusinessName": "(hidden)", "PropertyLocation": "721 GOTHIC RD UNIT# P1, MT CRESTED BUTTE", "Legaldescription": "(hidden)", "ParcelNotes": "DEED RESTRICTION - PRICE CAP", "subdivision": "(hidden)", "SiteAccess": null, "ReceptionNo": "651154", "SalesAmount": 145000, "SaleDate": 1506988800000, "DeedType": "SPEC WARR DEED - FEE", "LandActual": 0, "ImpsActual": 174000, "TotalActual": 174000, "TaxDistrict": 500, "MillLevy": 75.819, "TaxYear": 2026, "AssessorAcres": null, "GISacres": 3.047, "AssessorLink": "https://property.spatialest.com/co/gunnison#/property/R005219", "SourceID": 2, "Shape__Area": 20391.203125, "Shape__Length": 722.6253525750792}
+  row: {"OBJECTID": 2, "ID": 12553761, "AccountNo": "R005223", "ParcelNo": "317723424002", "AccountType": "Residential", "OwnerName": "(hidden)", "OneLineOwnerMailing": "(hidden)", "BusinessName": "(hidden)", "PropertyLocation": "15 MARCELLINA LN UNIT# 102, MT CRESTED BUTTE", "Legaldescription": "(hidden)", "ParcelNotes": null, "subdivision": "(hidden)", "SiteAccess": null, "ReceptionNo": "704184", "SalesAmount": 875000, "SaleDate": 1756857600000, "DeedType": "GEN WARR DEED - FEE", "LandActual": 0, "ImpsActual": 684790, "TotalActual": 684790, "TaxDistrict": 500, "MillLevy": 75.819, "TaxYear": 2026, "AssessorAcres": null, "GISacres": 1.085, "AssessorLink": "https://property.spatialest.com/co/gunnison#/property/R005223", "SourceID": 3, "Shape__Area": 7262.90625, "Shape__Length": 351.1547219327395}
