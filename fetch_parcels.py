@@ -4437,6 +4437,58 @@ def fetch_york_va(out: Path) -> int:
 STANDALONE["York VA"] = fetch_york_va
 
 
+# ---- Henrico County VA (suburbs around Richmond): the county's public "Tax Parcels and CAMA Data External" layer (one
+# row per parcel): tax year, current land + improvement value (Virginia assesses at full market value), finished
+# square feet, year built, use code, last sale with the county's sale classification (0 = the common open-market code),
+# site address and postal city. Owner and legal fields are never requested.
+HENRICO_VA = "https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0"
+HENRICO_HOME_USES = {"210": "single family", "223": "single family", "224": "single family", "225": "single family",
+                     "226": "single family", "227": "single family", "270": "single family", "280": "condo"}
+
+
+def fetch_henrico_va(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime, timezone
+    fields = ["PID", "GPIN", "CITY", "ZIP_CODE", "LAST_SALE_DATE", "LAST_SALE_PRICE", "USE_CODE", "TAX_YEAR",
+              "LAND_VALUE_CURRENT", "IMPROVEMENTS_VALUE_CURRENT", "HOUSE_NUMBER", "PRE_DIR", "ST_NAME", "ST_TYPE",
+              "SUF_DIR", "UNIT", "NUMBER_PROPERTY_CARDS", "SALE_CLASSIFICATION_CODE", "SQFT_FINISHED", "YEAR_BUILT",
+              "PARCEL_ACREAGE"]
+    years, codes, rows, seen = Counter(), Counter(), [], set()
+    for r in table_rows(HENRICO_VA, fields, where="RESIDENTIAL_COMMERCIAL = 'R'", page=2000, geom=True):
+        kind = HENRICO_HOME_USES.get(str(r.get("USE_CODE") or "").strip())
+        pin = str(r.get("PID") or "").strip()
+        num = str(r.get("HOUSE_NUMBER") or "").strip()
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("PRE_DIR", "ST_NAME", "ST_TYPE", "SUF_DIR")).upper().split())
+        land, imp = dollars(r.get("LAND_VALUE_CURRENT")), dollars(r.get("IMPROVEMENTS_VALUE_CURRENT"))
+        size = dollars(r.get("SQFT_FINISHED"))
+        if (not kind or not pin or pin in seen or not num.isdigit() or not street or imp <= 0 or size < 300
+                or not r.get("_pt") or (r.get("NUMBER_PROPERTY_CARDS") or 1) > 1):
+            continue
+        seen.add(pin)
+        years[str(r.get("TAX_YEAR") or "")] += 1
+        code = str(r.get("SALE_CLASSIFICATION_CODE") or "").strip()
+        codes[code] += 1
+        when = None
+        if isinstance(r.get("LAST_SALE_DATE"), (int, float)) and r["LAST_SALE_DATE"] > 0:
+            when = datetime.fromtimestamp(int(r["LAST_SALE_DATE"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("LAST_SALE_PRICE"))
+        sale = (when, price) if when and price >= 10000 and code == "0" else None
+        city = re.sub(r"\s+VA$", "", " ".join(str(r.get("CITY") or "").split())).title()
+        rows.append(co_row("Henrico", pin, num, street, str(r.get("UNIT") or "").strip(), city,
+                           str(r.get("ZIP_CODE") or "").strip(), kind, land + imp, size, dollars(r.get("YEAR_BUILT")),
+                           sale, r["_pt"], int(years.most_common(1)[0][0] or 2026), land,
+                           float(r.get("PARCEL_ACREAGE") or 0) if kind == "single family" else 0))
+    year = int(years.most_common(1)[0][0] or 2026)
+    for r in rows:
+        r["VALUE_YEAR"] = year
+    print(f"  Henrico years {years.most_common(3)}; sale codes {codes.most_common(8)}")
+    print(f"  Henrico VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Henrico")))
+
+
+STANDALONE["Henrico VA"] = fetch_henrico_va
+
+
 # ---- Newport News VA: the city's operational parcel layer (one row per parcel): current land + improvement value,
 # residential floor area and year built, use, last sale, site address and a parcel point. No sale qualification code
 # (0.5-2x rule). Owner and mailing fields are never requested.
@@ -5721,6 +5773,18 @@ ARAPAHOE_CO = "https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/Ma
 ARAPAHOE_CO_SITUS = "https://gis.arapahoegov.com/arcgis/rest/services/OpenDataService/FeatureServer/0"
 
 
+# The situs layer runs some town names together or misspells them. "Denver" there is a Denver mailing address outside
+# the City and County of Denver, so those homes are listed under the county.
+ARAPAHOE_CITY_FIX = {"CHERRYHILLSVILLAGE": "Cherry Hills Village", "GREENWOODVILLAGE": "Greenwood Village",
+                     "COLUMBINEVALLEY": "Columbine Valley", "DEERTRAIL": "Deer Trail", "AUROERA": "Aurora",
+                     "DENVER": "Arapahoe County", "": "Arapahoe County"}
+
+
+def arapahoe_city(text) -> str:
+    key = " ".join(str(text or "").upper().split())
+    return ARAPAHOE_CITY_FIX.get(key.replace(" ", ""), ARAPAHOE_CITY_FIX.get(key, key.title()))
+
+
 def fetch_arapahoe_co(out: Path) -> int:
     situs = {}
     for r in window_rows(ARAPAHOE_CO_SITUS, ["PARCEL_ID", "Addr_NUM", "Pre_Dir", "Street", "St_Type", "Post_Dir", "Unit",
@@ -5744,7 +5808,7 @@ def fetch_arapahoe_co(out: Path) -> int:
         sale = (d, dollars(r.get("Sale_Price"))) if d and r.get("QorU") == "Q" else None
         kind = "condo" if r.get("DOR_Code") == "1230" else "single family"
         rows.append(co_row("Arapahoe", pin, num, street, str(s.get("Unit") or "").strip(),
-                           str(s.get("City") or "").strip().title() or "Arapahoe County", str(s.get("Zip") or ""), kind,
+                           arapahoe_city(s.get("City")), str(s.get("Zip") or ""), kind,
                            value, size, dollars(r.get("Yr_Built")), sale,
                            (float(r["INSIDE_X"]), float(r["INSIDE_Y"])), 2026, dollars(r.get("Land_Val")),
                            float(r.get("GIS_AREA2") or 0) / 43560 if kind == "single family" else 0))
@@ -6214,6 +6278,10 @@ TN_EXPORTS = {
     "Tipton": ("https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer/0", "OID", True),
     "Washington": ("https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0", "FID", False),
     "Monroe": ("https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer/0", "FID", False),
+    "Maury": ("https://services6.arcgis.com/ubRvNDgGwwJuZMcL/ArcGIS/rest/services/Parcels/FeatureServer/1", "FID", False),
+    # Anderson (Cadastral/FeatureServer/37 on services8.arcgis.com/vL7QLF4BNi1wukPE) has the same columns but only TAXYR
+    # 2020 values: left out.
+    "Jefferson": ("https://services7.arcgis.com/in9ruKxwZKI20efQ/arcgis/rest/services/Parcel_Upload/FeatureServer/0", "FID", False),
 }
 
 
@@ -6267,6 +6335,115 @@ def fetch_tn_export(county: str):
 
 
 STANDALONE.update({f"{c} TN": fetch_tn_export(c) for c in TN_EXPORTS})
+
+
+# Sevier County TN (Sevierville, Pigeon Forge, Gatlinburg): an older form of the same export (CLASS "00 RESIDENTIAL"
+# instead of PROPTYPE, ADDRESS as street then number, no sale acceptability code: an improved sale counts only at half
+# to twice the value). "Special_Res" buildings (mostly rental cabins) are left out. Owner and mailing columns are never
+# requested.
+SEVIER_TN = "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/ArcGIS/rest/services/Parcel_Sevier_County/FeatureServer/0"
+
+
+def fetch_sevier_tn(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime, timezone
+    fields = ["PARID", "ADDRESS", "IMP", "YRBLT", "SFLA", "BLDGCOND", "LANDMKTVAL", "APPRAISAL", "SALEDATE", "PRICE",
+              "VI", "BLDGS", "CALCAC"]
+    rows, seen, kinds = [], set(), Counter()
+    for r in table_rows(SEVIER_TN, fields, where="CLASS = '00 RESIDENTIAL' AND SFLA > 0", page=1000, geom=True):
+        imp = str(r.get("IMP") or "").upper()
+        kinds[imp] += 1
+        kind = "condo" if "CONDO RES" in imp else "townhouse" if "TOWN" in imp else "single family" if "SINGLE FAM" in imp else ""
+        pin = " ".join(str(r.get("PARID") or "").split())
+        m = re.match(r"\s*(.+?)\s+(\d+)\s*$", str(r.get("ADDRESS") or "").upper()) or \
+            re.match(r"\s*(\d+)\s+(.+?)\s*$", str(r.get("ADDRESS") or "").upper())
+        if m and m.group(1).isdigit():
+            num, street = m.group(1), m.group(2)
+        elif m:
+            num, street = m.group(2), m.group(1)
+        else:
+            num, street = "", ""
+        value, size = dollars(r.get("APPRAISAL")), dollars(r.get("SFLA"))
+        if not kind or not pin or pin in seen or not num or not street or not r.get("_pt") or dollars(r.get("BLDGS")) > 1 \
+                or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        when, raw = None, r.get("SALEDATE")
+        if isinstance(raw, (int, float)) and raw > 0:
+            when = datetime.fromtimestamp(int(raw) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        elif raw:
+            when = any_date(raw)
+        price = dollars(r.get("PRICE"))
+        sale = (when, price) if when and price >= 10000 and str(r.get("VI") or "").strip() == "I" else None
+        land = dollars(r.get("LANDMKTVAL"))
+        row = co_row("Sevier", pin, num, " ".join(street.split()), "", "", "", kind, value, size, dollars(r.get("YRBLT")),
+                     sale, r["_pt"], 2026, land if 0 < land < value else 0,
+                     float(r.get("CALCAC") or 0) if kind == "single family" else 0)
+        row["COND_SCALE"] = cond_num(r.get("BLDGCOND"))
+        rows.append(row)
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "47")):
+        r["ZIP"], r["CTU_NAME"] = z, c or "Sevier County"
+    print("  Sevier TN kinds:", kinds.most_common(10))
+    print(f"  Sevier TN: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Sevier TN"] = fetch_sevier_tn
+
+
+# Bradley County TN (Cleveland): the county's public Parcel_Query layer (a different CAMA vendor's columns): total
+# value, building type, square feet, year built, last sale with its sale code and vacant flag, site address, city and
+# ZIP. Owner, mailing, grantor and grantee columns are never requested. A sale counts only when improved, between half
+# and twice the value.
+BRADLEY_TN = "https://services1.arcgis.com/Ev0M319ggvf3XvKr/arcgis/rest/services/Parcel_Query/FeatureServer/0"
+
+
+def fetch_bradley_tn(out: Path) -> int:
+    from collections import Counter
+    fields = ["ParcelID", "Tax_Year", "AddrNum", "StName", "LocCityCounty", "LocationZip", "PropType", "BldType",
+              "YearBuilt", "BldSqFt", "SalePrice", "SaleDate", "SaleCode", "SoldAsVacant", "LandValue", "TotalValue",
+              "LandArea", "AreaUOM"]
+    rows, seen, kinds, codes, years = [], set(), Counter(), Counter(), Counter()
+    for r in table_rows(BRADLEY_TN, fields, where="BldSqFt > 0", oid="OBJECTID_1", geom=True):
+        bt = str(r.get("BldType") or "").upper()
+        kinds[(str(r.get("PropType") or ""), bt[:30])] += 1
+        res = str(r.get("PropType") or "").strip().startswith("00")
+        kind = ("condo" if "CONDO" in bt else "townhouse" if "ROW HOUSE" in bt or "TOWN" in bt
+                else "single family" if bt in ("RESID_STD", "SINGLE FAMILY") else "") if res else ""
+        pin = " ".join(str(r.get("ParcelID") or "").split())
+        num = str(r.get("AddrNum") or "").strip()
+        street = " ".join(str(r.get("StName") or "").upper().split())
+        value, size = dollars(r.get("TotalValue")), dollars(r.get("BldSqFt"))
+        if not kind or not pin or pin in seen or not num.isdigit() or not street or not r.get("_pt") or value <= 0 \
+                or size < 300:
+            continue
+        seen.add(pin)
+        years[str(r.get("Tax_Year") or "")] += 1
+        codes[str(r.get("SaleCode") or "").strip()] += 1
+        when, price = any_date(r.get("SaleDate")), dollars(r.get("SalePrice"))
+        vacant = str(r.get("SoldAsVacant") or "").strip().upper() in ("Y", "YES", "V", "TRUE", "1")
+        sale = (when, price) if when and price >= 10000 and not vacant else None
+        city = str(r.get("LocCityCounty") or "").strip().title()
+        land = dollars(r.get("LandValue"))
+        acres = float(r.get("LandArea") or 0) if "AC" in str(r.get("AreaUOM") or "").upper() else 0
+        rows.append(co_row("Bradley", pin, num, street, "", "" if "County" in city else city,
+                           str(r.get("LocationZip") or "").strip(), kind, value, size, dollars(r.get("YearBuilt")),
+                           sale, r["_pt"], 2026, land if 0 < land < value else 0, acres if kind == "single family" else 0))
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "47")):
+        r["ZIP"] = r["ZIP"] or z
+        r["CTU_NAME"] = r["CTU_NAME"] or c or "Bradley County"
+    y = years.most_common(1)[0][0] if years else ""
+    for r in rows:
+        r["VALUE_YEAR"] = min(int(y), 2026) if str(y).isdigit() else 2026
+    print("  Bradley TN kinds:", kinds.most_common(12), "sale codes:", codes.most_common(8), "years:", years.most_common(3))
+    print(f"  Bradley TN: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Bradley")))
+
+
+# Not registered: the layer holds Tax_Year 2018 values only (checked Jan 1 2027).
+# STANDALONE["Bradley TN"] = fetch_bradley_tn
 
 
 # ---- Hamilton County TN (Chattanooga): the Assessor of Property's free downloads (hamiltontn.gov/DownloadRecords.aspx,
@@ -6818,6 +6995,41 @@ def fetch_forsyth_ga(out: Path) -> int:
 STANDALONE["Forsyth GA"] = fetch_forsyth_ga
 
 
+# Bartow County GA (Cartersville, Adairsville): the county GIS tax parcel layer (BartowLand/FeatureServer/2): total fair
+# market value, land value, finished area, year built, house number, street and property ZIP. Improvement strata "R1"
+# alone = one residence. No sales. Owner and mailing columns are never requested. No value year in the layer: Georgia
+# values are as of Jan 1 and 2026 notices come out in spring, so these are the 2025 values.
+BARTOW_GA = "https://www.bartowgis.org/arcgis/rest/services/AGOServices/BartowLand/FeatureServer/2"
+
+
+def fetch_bartow_ga(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(BARTOW_GA, ["PARCELID", "HOUSE_NO", "UNIT", "STREET_NAM", "Property_Zip", "TOTALACRES",
+                                    "LandValue", "ImprvStrata", "Total_Taxable_FMV", "YearBuilt", "FinishedArea"],
+                        where="FinishedArea > 0 AND Total_Taxable_FMV > 0", page=2000, geom=True):
+        if " ".join(str(r.get("ImprvStrata") or "").split()) != "R1":
+            continue
+        pin = " ".join(str(r.get("PARCELID") or "").split())
+        num = str(r.get("HOUSE_NO") or "").strip()
+        street = " ".join(str(r.get("STREET_NAM") or "").upper().split())
+        value, size = dollars(r.get("Total_Taxable_FMV")), dollars(r.get("FinishedArea"))
+        if not pin or pin in seen or not num.isdigit() or num == "0" or not street or not r.get("_pt") or size < 300:
+            continue
+        seen.add(pin)
+        land = dollars(r.get("LandValue"))
+        rows.append(co_row("Bartow", pin, num, street, str(r.get("UNIT") or "").strip(), "", str(r.get("Property_Zip") or "").strip(),
+                           "single family", value, size, dollars(r.get("YearBuilt")), None, r["_pt"], 2025,
+                           land if 0 < land < value else 0, float(r.get("TOTALACRES") or 0)))
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "13")):
+        r["ZIP"], r["CTU_NAME"] = r["ZIP"] or z, c or "Bartow County"
+    print(f"  Bartow GA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Bartow GA"] = fetch_bartow_ga
+
+
 # Union County (Monroe, Indian Trail, Waxhaw) and Gaston County (Gastonia, Belmont), North Carolina: the counties'
 # assessment map services (same vendor, same columns), joined on parcel_number: structures (Residential_Costing_Layer 1: living area, year built, effective year,
 # quality, condition, style), appraisal values (Assessed_Value 2, category AV: market total and land) and address with
@@ -6975,6 +7187,43 @@ def fetch_york_pa(out: Path) -> int:
 
 
 STANDALONE["York PA"] = fetch_york_pa
+
+
+# Cumberland County PA (Carlisle, Mechanicsburg, Camp Hill, Hampden and Silver Spring townships): the county's tax
+# parcel layer (services1.arcgis.com/1Cfo0re3un0w6a30 Tax_Parcels/FeatureServer/0): total assessed value, land value,
+# living area (SQFT), year built, site address and ZIP, and the year's total tax bill. Land use 101 = one family, 107 = fee
+# simple condominium. Values are still on the 2010 base year (no countywide reassessment since), so recent sales run about
+# 1.6x the value and are left out, as in York and Berks. Owner, subdivision and legal columns are never requested.
+CUMBERLAND_PA = "https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0"
+
+
+def fetch_cumberland_pa(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(CUMBERLAND_PA, ["PIN", "SITUS", "SITUS_ZIP", "LUC", "SQFT", "YEAR_BLT", "LAND_VAL", "TOTAL_VAL",
+                                        "TOTALTAX", "CalcAcre"],
+                        where="SQFT > 0 AND TOTAL_VAL > 0", page=2000, geom=True):
+        luc = str(r.get("LUC") or "")
+        kind = "single family" if "(101)" in luc else "condo" if "(107)" in luc else ""
+        pin = " ".join(str(r.get("PIN") or "").split())
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("SITUS") or "").upper().split()))
+        value, size = dollars(r.get("TOTAL_VAL")), dollars(r.get("SQFT"))
+        if not kind or not pin or pin in seen or not m or not int(m.group(1)) or not r.get("_pt") or size < 300:
+            continue
+        seen.add(pin)
+        land = dollars(r.get("LAND_VAL"))
+        row = co_row("Cumberland", pin, str(int(m.group(1))), m.group(2), "", "", str(r.get("SITUS_ZIP") or "").strip(),
+                     kind, value, size, dollars(r.get("YEAR_BLT")), None, r["_pt"], 2010,
+                     land if 0 < land < value else 0, float(r.get("CalcAcre") or 0) if kind == "single family" else 0)
+        row["TOTAL_TAX"] = dollars(r.get("TOTALTAX"))
+        rows.append(row)
+    pts = [(r["LON"], r["LAT"]) for r in rows]
+    for r, z, c in zip(rows, zips_at(pts), places_at(pts, "42")):
+        r["ZIP"], r["CTU_NAME"] = r["ZIP"] or z, c or "Cumberland County"
+    print(f"  Cumberland PA: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Cumberland")))
+
+
+STANDALONE["Cumberland PA"] = fetch_cumberland_pa
 
 
 # Upstate New York and the near suburbs: the NYS GIS Program Office's "NYS Tax Parcels Public" layer (2025 roll,

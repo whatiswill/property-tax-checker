@@ -1848,6 +1848,160 @@
    "source": "Anoka County, via the State of Minnesota's parcel data"
   },
   {
+   "name": "Arapahoe",
+   "slug": "arapahoe-co",
+   "state": "CO",
+   "cities": [
+    {
+     "name": "Arapahoe County",
+     "file": "arapahoe-county.json",
+     "homes": 5697
+    },
+    {
+     "name": "Aurora",
+     "file": "aurora.json",
+     "homes": 2221
+    },
+    {
+     "name": "Aurora (80010)",
+     "file": "aurora-80010.json",
+     "homes": 4548
+    },
+    {
+     "name": "Aurora (80011)",
+     "file": "aurora-80011.json",
+     "homes": 6536
+    },
+    {
+     "name": "Aurora (80012)",
+     "file": "aurora-80012.json",
+     "homes": 12623
+    },
+    {
+     "name": "Aurora (80013)",
+     "file": "aurora-80013.json",
+     "homes": 23733
+    },
+    {
+     "name": "Aurora (80014)",
+     "file": "aurora-80014.json",
+     "homes": 13899
+    },
+    {
+     "name": "Aurora (80015)",
+     "file": "aurora-80015.json",
+     "homes": 14570
+    },
+    {
+     "name": "Aurora (80016)",
+     "file": "aurora-80016.json",
+     "homes": 16534
+    },
+    {
+     "name": "Aurora (80017)",
+     "file": "aurora-80017.json",
+     "homes": 11084
+    },
+    {
+     "name": "Aurora (80018)",
+     "file": "aurora-80018.json",
+     "homes": 7239
+    },
+    {
+     "name": "Aurora (80113)",
+     "file": "aurora-80113.json",
+     "homes": 8
+    },
+    {
+     "name": "Aurora (80220)",
+     "file": "aurora-80220.json",
+     "homes": 8
+    },
+    {
+     "name": "Aurora (80247)",
+     "file": "aurora-80247.json",
+     "homes": 1330
+    },
+    {
+     "name": "Aurora (80249)",
+     "file": "aurora-80249.json",
+     "homes": 100
+    },
+    {
+     "name": "Bennett",
+     "file": "bennett.json",
+     "homes": 441
+    },
+    {
+     "name": "Byers",
+     "file": "byers.json",
+     "homes": 439
+    },
+    {
+     "name": "Centennial",
+     "file": "centennial.json",
+     "homes": 36655
+    },
+    {
+     "name": "Cherry Hills Village",
+     "file": "cherry-hills-village.json",
+     "homes": 2165
+    },
+    {
+     "name": "Columbine Valley",
+     "file": "columbine-valley.json",
+     "homes": 96
+    },
+    {
+     "name": "Deer Trail",
+     "file": "deer-trail.json",
+     "homes": 475
+    },
+    {
+     "name": "Englewood",
+     "file": "englewood.json",
+     "homes": 16352
+    },
+    {
+     "name": "Foxfield",
+     "file": "foxfield.json",
+     "homes": 272
+    },
+    {
+     "name": "Greenwood Village",
+     "file": "greenwood-village.json",
+     "homes": 4609
+    },
+    {
+     "name": "Littleton",
+     "file": "littleton.json",
+     "homes": 14504
+    },
+    {
+     "name": "Sheridan",
+     "file": "sheridan.json",
+     "homes": 46
+    },
+    {
+     "name": "Strasburg",
+     "file": "strasburg.json",
+     "homes": 329
+    },
+    {
+     "name": "Watkins",
+     "file": "watkins.json",
+     "homes": 623
+    }
+   ],
+   "homes": 197136,
+   "with_size": 1.0,
+   "with_sale": 0.084,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Arapahoe County Assessor"
+  },
+  {
    "name": "Ashtabula",
    "slug": "ashtabula-oh",
    "state": "OH",
@@ -3148,6 +3302,60 @@
     "Eastham",
     "Falmouth"
    ]
+  },
+  {
+   "name": "Bartow",
+   "slug": "bartow-ga",
+   "state": "GA",
+   "cities": [
+    {
+     "name": "Adairsville",
+     "file": "adairsville.json",
+     "homes": 1966
+    },
+    {
+     "name": "Bartow County",
+     "file": "bartow-county.json",
+     "homes": 23047
+    },
+    {
+     "name": "Cartersville",
+     "file": "cartersville.json",
+     "homes": 7382
+    },
+    {
+     "name": "Emerson",
+     "file": "emerson.json",
+     "homes": 557
+    },
+    {
+     "name": "Euharlee",
+     "file": "euharlee.json",
+     "homes": 1443
+    },
+    {
+     "name": "Kingston",
+     "file": "kingston.json",
+     "homes": 478
+    },
+    {
+     "name": "Taylorsville",
+     "file": "taylorsville.json",
+     "homes": 59
+    },
+    {
+     "name": "White",
+     "file": "white.json",
+     "homes": 167
+    }
+   ],
+   "homes": 35105,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2025,
+   "source": "Bartow County Board of Assessors"
   },
   {
    "name": "Bastrop",
@@ -12856,6 +13064,211 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Crook County Assessor's Office"
+  },
+  {
+   "name": "Cumberland",
+   "slug": "cumberland-pa",
+   "state": "PA",
+   "cities": [
+    {
+     "name": "Boiling Springs",
+     "file": "boiling-springs.json",
+     "homes": 1192
+    },
+    {
+     "name": "Camp Hill",
+     "file": "camp-hill.json",
+     "homes": 2668
+    },
+    {
+     "name": "Carlisle",
+     "file": "carlisle.json",
+     "homes": 4645
+    },
+    {
+     "name": "Cumberland County (17007)",
+     "file": "cumberland-county-17007.json",
+     "homes": 890
+    },
+    {
+     "name": "Cumberland County (17011)",
+     "file": "cumberland-county-17011.json",
+     "homes": 4645
+    },
+    {
+     "name": "Cumberland County (17013)",
+     "file": "cumberland-county-17013.json",
+     "homes": 2685
+    },
+    {
+     "name": "Cumberland County (17015)",
+     "file": "cumberland-county-17015.json",
+     "homes": 6554
+    },
+    {
+     "name": "Cumberland County (17019)",
+     "file": "cumberland-county-17019.json",
+     "homes": 83
+    },
+    {
+     "name": "Cumberland County (17025)",
+     "file": "cumberland-county-17025.json",
+     "homes": 3878
+    },
+    {
+     "name": "Cumberland County (17027)",
+     "file": "cumberland-county-17027.json",
+     "homes": 134
+    },
+    {
+     "name": "Cumberland County (17050)",
+     "file": "cumberland-county-17050.json",
+     "homes": 11885
+    },
+    {
+     "name": "Cumberland County (17053)",
+     "file": "cumberland-county-17053.json",
+     "homes": 32
+    },
+    {
+     "name": "Cumberland County (17055)",
+     "file": "cumberland-county-17055.json",
+     "homes": 7755
+    },
+    {
+     "name": "Cumberland County (17065)",
+     "file": "cumberland-county-17065.json",
+     "homes": 797
+    },
+    {
+     "name": "Cumberland County (17090)",
+     "file": "cumberland-county-17090.json",
+     "homes": 14
+    },
+    {
+     "name": "Cumberland County (17093)",
+     "file": "cumberland-county-17093.json",
+     "homes": 56
+    },
+    {
+     "name": "Cumberland County (17240)",
+     "file": "cumberland-county-17240.json",
+     "homes": 431
+    },
+    {
+     "name": "Cumberland County (17241)",
+     "file": "cumberland-county-17241.json",
+     "homes": 2280
+    },
+    {
+     "name": "Cumberland County (17257)",
+     "file": "cumberland-county-17257.json",
+     "homes": 3042
+    },
+    {
+     "name": "Cumberland County (17266)",
+     "file": "cumberland-county-17266.json",
+     "homes": 165
+    },
+    {
+     "name": "Cumberland County (17307)",
+     "file": "cumberland-county-17307.json",
+     "homes": 14
+    },
+    {
+     "name": "Cumberland County (17324)",
+     "file": "cumberland-county-17324.json",
+     "homes": 744
+    },
+    {
+     "name": "Enola",
+     "file": "enola.json",
+     "homes": 1633
+    },
+    {
+     "name": "Lemoyne",
+     "file": "lemoyne.json",
+     "homes": 1221
+    },
+    {
+     "name": "Lower Allen",
+     "file": "lower-allen.json",
+     "homes": 2495
+    },
+    {
+     "name": "Mechanicsburg",
+     "file": "mechanicsburg.json",
+     "homes": 2659
+    },
+    {
+     "name": "Mount Holly Springs",
+     "file": "mount-holly-springs.json",
+     "homes": 521
+    },
+    {
+     "name": "New Cumberland",
+     "file": "new-cumberland.json",
+     "homes": 2570
+    },
+    {
+     "name": "New Kingstown",
+     "file": "new-kingstown.json",
+     "homes": 239
+    },
+    {
+     "name": "Newburg",
+     "file": "newburg.json",
+     "homes": 121
+    },
+    {
+     "name": "Newville",
+     "file": "newville.json",
+     "homes": 319
+    },
+    {
+     "name": "Plainfield",
+     "file": "plainfield.json",
+     "homes": 132
+    },
+    {
+     "name": "Schlusser",
+     "file": "schlusser.json",
+     "homes": 2070
+    },
+    {
+     "name": "Shippensburg",
+     "file": "shippensburg.json",
+     "homes": 882
+    },
+    {
+     "name": "Shippensburg University",
+     "file": "shippensburg-university.json",
+     "homes": 5
+    },
+    {
+     "name": "Shiremanstown",
+     "file": "shiremanstown.json",
+     "homes": 517
+    },
+    {
+     "name": "West Fairview",
+     "file": "west-fairview.json",
+     "homes": 379
+    },
+    {
+     "name": "Wormleysburg",
+     "file": "wormleysburg.json",
+     "homes": 680
+    }
+   ],
+   "homes": 71252,
+   "with_size": 0.997,
+   "with_sale": 0.0,
+   "value_year": 2010,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "base_year": 2010,
+   "source": "Cumberland County Office of Property Assessments"
   },
   {
    "name": "Cumberland",
@@ -25474,6 +25887,100 @@
    "partial": true
   },
   {
+   "name": "Henrico",
+   "slug": "henrico-va",
+   "state": "VA",
+   "cities": [
+    {
+     "name": "Charles City",
+     "file": "charles-city.json",
+     "homes": 6
+    },
+    {
+     "name": "Glen Allen",
+     "file": "glen-allen.json",
+     "homes": 23754
+    },
+    {
+     "name": "Henrico (23075)",
+     "file": "henrico-23075.json",
+     "homes": 3601
+    },
+    {
+     "name": "Henrico (23222)",
+     "file": "henrico-23222.json",
+     "homes": 2283
+    },
+    {
+     "name": "Henrico (23223)",
+     "file": "henrico-23223.json",
+     "homes": 8446
+    },
+    {
+     "name": "Henrico (23226)",
+     "file": "henrico-23226.json",
+     "homes": 2766
+    },
+    {
+     "name": "Henrico (23227)",
+     "file": "henrico-23227.json",
+     "homes": 4354
+    },
+    {
+     "name": "Henrico (23228)",
+     "file": "henrico-23228.json",
+     "homes": 10058
+    },
+    {
+     "name": "Henrico (23229)",
+     "file": "henrico-23229.json",
+     "homes": 10692
+    },
+    {
+     "name": "Henrico (23230)",
+     "file": "henrico-23230.json",
+     "homes": 1491
+    },
+    {
+     "name": "Henrico (23231)",
+     "file": "henrico-23231.json",
+     "homes": 11379
+    },
+    {
+     "name": "Henrico (23233)",
+     "file": "henrico-23233.json",
+     "homes": 8876
+    },
+    {
+     "name": "Henrico (23238)",
+     "file": "henrico-23238.json",
+     "homes": 6509
+    },
+    {
+     "name": "Henrico (23294)",
+     "file": "henrico-23294.json",
+     "homes": 3450
+    },
+    {
+     "name": "Richmond",
+     "file": "richmond.json",
+     "homes": 29
+    },
+    {
+     "name": "Sandston",
+     "file": "sandston.json",
+     "homes": 4940
+    }
+   ],
+   "homes": 102643,
+   "with_size": 1.0,
+   "with_sale": 0.473,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Henrico County Real Estate Assessments"
+  },
+  {
    "name": "Hernando",
    "slug": "hernando-fl",
    "state": "FL",
@@ -27745,6 +28252,60 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "James City County Real Estate Assessments"
+  },
+  {
+   "name": "Jefferson",
+   "slug": "jefferson-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Baneberry",
+     "file": "baneberry.json",
+     "homes": 97
+    },
+    {
+     "name": "Dandridge",
+     "file": "dandridge.json",
+     "homes": 849
+    },
+    {
+     "name": "Jefferson City",
+     "file": "jefferson-city.json",
+     "homes": 2074
+    },
+    {
+     "name": "Jefferson County",
+     "file": "jefferson-county.json",
+     "homes": 7519
+    },
+    {
+     "name": "Morristown",
+     "file": "morristown.json",
+     "homes": 2
+    },
+    {
+     "name": "New Market",
+     "file": "new-market.json",
+     "homes": 431
+    },
+    {
+     "name": "Strawberry Plains",
+     "file": "strawberry-plains.json",
+     "homes": 574
+    },
+    {
+     "name": "White Pine",
+     "file": "white-pine.json",
+     "homes": 728
+    }
+   ],
+   "homes": 12275,
+   "with_size": 1.0,
+   "with_sale": 0.412,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Jefferson County Assessor of Property"
   },
   {
    "name": "Jefferson",
@@ -33679,6 +34240,41 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Martin County Property Appraiser, via the Florida Department of Revenue's tax roll file"
+  },
+  {
+   "name": "Maury",
+   "slug": "maury-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Columbia",
+     "file": "columbia.json",
+     "homes": 14295
+    },
+    {
+     "name": "Maury County",
+     "file": "maury-county.json",
+     "homes": 10767
+    },
+    {
+     "name": "Mount Pleasant",
+     "file": "mount-pleasant.json",
+     "homes": 1495
+    },
+    {
+     "name": "Spring Hill",
+     "file": "spring-hill.json",
+     "homes": 7244
+    }
+   ],
+   "homes": 33801,
+   "with_size": 1.0,
+   "with_sale": 0.612,
+   "other_year_dropped": 41,
+   "value_year": 2025,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2025,
+   "source": "Maury County Assessor of Property"
   },
   {
    "name": "McCone",
@@ -46227,6 +46823,55 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Seneca County Auditor"
+  },
+  {
+   "name": "Sevier",
+   "slug": "sevier-tn",
+   "state": "TN",
+   "cities": [
+    {
+     "name": "Fairgarden",
+     "file": "fairgarden.json",
+     "homes": 166
+    },
+    {
+     "name": "Gatlinburg",
+     "file": "gatlinburg.json",
+     "homes": 178
+    },
+    {
+     "name": "Pigeon Forge",
+     "file": "pigeon-forge.json",
+     "homes": 1198
+    },
+    {
+     "name": "Pittman Center",
+     "file": "pittman-center.json",
+     "homes": 32
+    },
+    {
+     "name": "Sevier County",
+     "file": "sevier-county.json",
+     "homes": 14164
+    },
+    {
+     "name": "Sevierville",
+     "file": "sevierville.json",
+     "homes": 4143
+    },
+    {
+     "name": "Seymour",
+     "file": "seymour.json",
+     "homes": 3725
+    }
+   ],
+   "homes": 23606,
+   "with_size": 1.0,
+   "with_sale": 0.302,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Sevier County Assessor of Property"
   },
   {
    "name": "Seward",
