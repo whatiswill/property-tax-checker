@@ -46640,6 +46640,85 @@
    "source": "Montana Department of Revenue, via the Montana State Library"
   },
   {
+   "name": "Skagit",
+   "slug": "skagit-wa",
+   "state": "WA",
+   "cities": [
+    {
+     "name": "Anacortes",
+     "file": "anacortes.json",
+     "homes": 8612
+    },
+    {
+     "name": "Bellingham",
+     "file": "bellingham.json",
+     "homes": 109
+    },
+    {
+     "name": "Bow",
+     "file": "bow.json",
+     "homes": 1270
+    },
+    {
+     "name": "Burlington",
+     "file": "burlington.json",
+     "homes": 3842
+    },
+    {
+     "name": "Concrete",
+     "file": "concrete.json",
+     "homes": 993
+    },
+    {
+     "name": "Darrington",
+     "file": "darrington.json",
+     "homes": 63
+    },
+    {
+     "name": "La Conner",
+     "file": "la-conner.json",
+     "homes": 759
+    },
+    {
+     "name": "Marblemount",
+     "file": "marblemount.json",
+     "homes": 120
+    },
+    {
+     "name": "Mount Vernon",
+     "file": "mount-vernon.json",
+     "homes": 13189
+    },
+    {
+     "name": "Rockport",
+     "file": "rockport.json",
+     "homes": 117
+    },
+    {
+     "name": "Sedro Woolley",
+     "file": "sedro-woolley.json",
+     "homes": 22
+    },
+    {
+     "name": "Sedro-Woolley",
+     "file": "sedro-woolley.json",
+     "homes": 5648
+    },
+    {
+     "name": "Stanwood",
+     "file": "stanwood.json",
+     "homes": 20
+    }
+   ],
+   "homes": 35434,
+   "with_size": 0.981,
+   "with_sale": 0.361,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "Skagit County Assessor"
+  },
+  {
    "name": "Smith",
    "slug": "smith-tx",
    "state": "TX",
@@ -56903,13 +56982,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Skagit",
-   "slug": "skagit-wa",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Carter",
    "slug": "carter-mt",
