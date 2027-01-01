@@ -1,54 +1,12 @@
 
-===== https://web2.kcsgis.com/kcsgis/rest/services/Madison/Public/MapServer/185
- FAILED URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)'))
+===== https://sfcomaps.santafecountynm.gov/restsvc/rest/services/TaxParcelsDB/MapServer/0/query?where=resflrarea+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22cntassdval%22%2C+%22outStatisticFieldName%22%3A+%22a%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22cnttxblval%22%2C+%22outStatisticFieldName%22%3A+%22t%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22resflrarea%22%2C+%22outStatisticFieldName%22%3A+%22f%22%7D%2C+%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22last_edited_date%22%2C+%22outStatisticFieldName%22%3A+%22e%22%7D%5D&groupByFieldsForStatistics=classcd&f=json
+ status 200 application/json; charset=UTF-8 483
+  first bytes: b'{"displayFieldName":"","fieldAliases":{"classcd":"classcd","n":"n","a":"a","t":"t","f":"f","e":"e"},"fields":[{"name":"classcd","type":"esriFieldTypeString","alias":"classcd","length":10},{"name":"n","type":"esriFieldTypeInteger","alias":"n"},{"name":"a","type":"esriFieldTypeDouble","alias":"a"},{"name":"t","type":"esriFieldTypeDouble","alias":"t"},{"name":"f","type":"esriFieldTypeDouble","alias":"f"},{"name":"e","type":"esriFieldTypeDate","alias":"e","length":8}],"features":[]}'
+  parcel-like services: []
+  layers: []
 
-===== https://web2.kcsgis.com/kcsgis/rest/services/Baldwin/Public/MapServer/31
- FAILED URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)'))
-
-===== https://maps.shelbyal.com/arcgis/rest/services/Basemaps/Cadastral_Current_Dynamic/MapServer/91
- FAILED <HTTPError 500: 'Internal Server Error'>
-
-===== https://maps.linkgis.org/server/rest/services/CC_KC_PCTheme/MapServer/15
- name: Kenton Parcels Owner Labels | max rows per page: 1000
-  fields: OBJECTID | PIDN | OWNER2 | OWNERICO | MAIL_ADD2 | MAIL_CITY | MAIL_ZIP | NUMBER | STREET | Shape | Shape_Length | Shape_Area | LOW_ADDRESSKEY | LOWNUM | LOW_NUMADDR | HIGH_ADDRESSKEY | HIGHNUM | HIGH_NUMADDR | OWNER | MAIL_ADD | MAIL_ST | LANDUSE_CO | LANDUSE_TE | AVIS | CLASS_TEXT | SUB_TEXT | CITY_TEXT | FIRE_TEXT | SCHOOL_TEX | GIS_Acreage | ADDRESS | OWNER_NAME | ACREAGE | MAIL_ADD1 | MAIL_STATE | SUFFIX | SUB_LOT | SUB_SECT
- rows: 64325
-  columns: OBJECTID | PIDN | OWNER2 | OWNERICO | MAIL_ADD2 | MAIL_CITY | MAIL_ZIP | NUMBER | STREET | Shape | Shape_Length | Shape_Area | LOW_ADDRESSKEY | LOWNUM | LOW_NUMADDR | HIGH_ADDRESSKEY | HIGHNUM | HIGH_NUMADDR | OWNER | MAIL_ADD | MAIL_ST | LANDUSE_CO | LANDUSE_TE | AVIS | CLASS_TEXT | SUB_TEXT | CITY_TEXT | FIRE_TEXT | SCHOOL_TEX | GIS_Acreage | ADDRESS | OWNER_NAME | ACREAGE | MAIL_ADD1 | MAIL_STATE | SUFFIX | SUB_LOT | SUB_SECT
-  row: {"OBJECTID": 1, "PIDN": "001-00-00-001.00", "OWNER2": "(hidden)", "OWNERICO": "(hidden)", "MAIL_ADD2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_ZIP": "(hidden)", "NUMBER": "1096", "STREET": "RIVER", "Shape": null, "Shape_Length": null, "Shape_Area": null, "LOW_ADDRESSKEY": "{3FD71415-FC3E-4635-A6E2-1595341D8D37}", "LOWNUM": "(hidden)", "LOW_NUMADDR": "(hidden)", "HIGH_ADDRESSKEY": null, "HIGHNUM": "", "HIGH_NUMADDR": "(hidden)", "OWNER": "(hidden)", "MAIL_ADD": "(hidden)", "MAIL_ST": "(hidden)", "LANDUSE_CO": "0021", "LANDUSE_TE": "SINGLE FAMILY", "AVIS": "0036", "CLASS_TEXT": "Residential", "SUB_TEXT": "(hidden)", "CITY_TEXT": "VILLA HILLS", "FIRE_TEXT": "", "SCHOOL_TEX": "(words)", "GIS_Acreage": "1.740", "ADDRESS": "1096 RIVER RD", "OWNER_NAME": "(hidden)", "ACREAGE": "1.740", "MAIL_ADD1": "(hidden)", "MAIL_STATE": "(hidden)", "SUFFIX": "RD", "SUB_LOT": "(hidden)", "SUB_SECT": "(hidden)"}
-  row: {"OBJECTID": 2, "PIDN": "001-00-00-001.01", "OWNER2": "(hidden)", "OWNERICO": "(hidden)", "MAIL_ADD2": "(hidden)", "MAIL_CITY": "(hidden)", "MAIL_ZIP": "(hidden)", "NUMBER": "1096", "STREET": "RIVER", "Shape": null, "Shape_Length": null, "Shape_Area": null, "LOW_ADDRESSKEY": "{D29CD6E8-4C57-4942-A053-AD262E58B09D}", "LOWNUM": "(hidden)", "LOW_NUMADDR": "(hidden)", "HIGH_ADDRESSKEY": null, "HIGHNUM": "", "HIGH_NUMADDR": "(hidden)", "OWNER": "(hidden)", "MAIL_ADD": "(hidden)", "MAIL_ST": "(hidden)", "LANDUSE_CO": "0020", "LANDUSE_TE": "VACANT LAND", "AVIS": "0036", "CLASS_TEXT": "Residential", "SUB_TEXT": "(hidden)", "CITY_TEXT": "VILLA HILLS", "FIRE_TEXT": "", "SCHOOL_TEX": "(words)", "GIS_Acreage": ".580", "ADDRESS": "(words)", "OWNER_NAME": "(hidden)", "ACREAGE": ".580", "MAIL_ADD1": "(hidden)", "MAIL_STATE": "(hidden)", "SUFFIX": "RD", "SUB_LOT": "(hidden)", "SUB_SECT": "(hidden)"}
-
-===== https://secure.boonecountygis.com/server/rest/services/Cached/Parcel_Layers/MapServer/1
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://gis.kcgov.us/arcgis/rest/services/NewServices/Data_Layers/MapServer/8
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://services1.arcgis.com/Qo2HHQp8vgPs2wg3/ArcGIS/rest/services/Parcels/FeatureServer/0
- name: Parcels | max rows per page: 2000
-  fields: FID | OBJECTID | PARCEL | PARCEL_NBR | ACRE | Shape_Leng | Shape_Area | Landsweb | Shape__Area | Shape__Length
- rows: 68612
-  columns: FID | OBJECTID | PARCEL | PARCEL_NBR | ACRE | Shape_Leng | Shape_Area | Landsweb | Shape__Area | Shape__Length
-  row: {"FID": 1, "OBJECTID": 1, "PARCEL": "900601", "PARCEL_NBR": 900601, "ACRE": 4.17796047475, "Shape_Leng": 2188.85127538, "Shape_Area": 181991.958283, "Landsweb": "http://landsweb.wycokck.org/LandsWeb/search/parcelDisplaySplit.aspx?Parcel=900601", "Shape__Area": 28153.4765625, "Shape__Length": 861.9715624573748}
-  row: {"FID": 2, "OBJECTID": 2, "PARCEL": "114403", "PARCEL_NBR": 114403, "ACRE": 1.27002068726, "Shape_Leng": 959.392969584, "Shape_Area": 55322.1011327, "Landsweb": "http://landsweb.wycokck.org/LandsWeb/search/parcelDisplaySplit.aspx?Parcel=114403", "Shape__Area": 8548.87890625, "Shape__Length": 377.11312509927535}
-
-===== https://services5.arcgis.com/wb2dkDj6yTkvZmS4/arcgis/rest/services/Tax_Parcel/FeatureServer/3
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://webgis.lafayetteassessor.com/arcgis/rest/services/Sidwell/TaxParcelPublic/MapServer/0
- FAILED URLError(TimeoutError('timed out'))
-
-===== https://sfcomaps.santafecountynm.gov/restsvc/rest/services/TaxParcelsDB/MapServer/0
- name: TaxParcels | max rows per page: 2000
-  fields: OBJECTID | Shape | lowparcelid | parcelid | building | unit | statedarea | lglstartdt | cvttxcd | cvttxdscrp | schltxcd | schldscrp | usecd | usedscrp | nghbrhdcd | classcd | classdscrp | siteaddress | prprtydscrp | cnvyname | ownernme1 | ownernme2 | pstladdress | pstlcity | pstlstate | pstlzip5 | pstlzip4 | floorcount | bldgarea | resflrarea | resyrblt | resstrtyp | strclass | classmod | lndvalue | prvassdval | cntassdval | assdvalyrcg | assdpcntcg | prvtxblval | cnttxblval | txblvalyrchg | txblpcntchg | prvwnttxod | prvsmrtxod | totprvtxtod | cntwnttxod | cntsmrtxod | totcnttxod | txodyrchg | txodpcntchg | waterserv | sewerserv | lastupdate | created_date | created_user | last_edited_date | last_edited_user | Shape.STArea() | Shape.STLength()
- rows: 90804
-  columns: OBJECTID | Shape | lowparcelid | parcelid | building | unit | statedarea | lglstartdt | cvttxcd | cvttxdscrp | schltxcd | schldscrp | usecd | usedscrp | nghbrhdcd | classcd | classdscrp | siteaddress | prprtydscrp | cnvyname | ownernme1 | ownernme2 | pstladdress | pstlcity | pstlstate | pstlzip5 | pstlzip4 | floorcount | bldgarea | resflrarea | resyrblt | resstrtyp | strclass | classmod | lndvalue | prvassdval | cntassdval | assdvalyrcg | assdpcntcg | prvtxblval | cnttxblval | txblvalyrchg | txblpcntchg | prvwnttxod | prvsmrtxod | totprvtxtod | cntwnttxod | cntsmrtxod | totcnttxod | txodyrchg | txodpcntchg | waterserv | sewerserv | lastupdate | created_date | created_user | last_edited_date | last_edited_user | Shape.STArea() | Shape.STLength()
-  row: {"OBJECTID": 30459641, "Shape": null, "lowparcelid": "1040060476340000000", "parcelid": "910014447", "building": "EDGEWOOD", "unit": "NM", "statedarea": null, "lglstartdt": 315532800000, "cvttxcd": "8TIN      ", "cvttxdscrp": null, "schltxcd": null, "schldscrp": null, "usecd": "REAL", "usedscrp": "627/034", "nghbrhdcd": "(words)", "classcd": "LNDIM", "classdscrp": "VAC", "siteaddress": "107 HIGH MEADOW LOOP", "prprtydscrp": "T10N R 7E S 3    2.500 AC TR C-5-R-2-B   PLAT 627/034", "cnvyname": "(hidden)", "ownernme1": "(hidden)", "ownernme2": "(hidden)", "pstladdress": "(hidden)", "pstlcity": "(hidden)", "pstlstate": "(hidden)", "pstlzip5": "(hidden)", "pstlzip4": "(hidden)", "floorcount": null, "bldgarea": null, "resflrarea": null, "resyrblt": null, "resstrtyp": null, "strclass": "15197", "classmod": "15197", "lndvalue": 31750.0, "prvassdval": null, "cntassdval": null, "assdvalyrcg": 31750.0, "assdpcntcg": 0.0, "prvtxblval": null, "cnttxblval": null, "txblvalyrchg": 0.0, "txblpcntchg": 0.0, "prvwnttxod": null, "prvsmrtxod": null, "totprvtxtod": 0.0, "cntwnttxod": null, "cntsmrtxod": null, "totcnttxod": 0.0, "txodyrchg": 0.0, "txodpcntchg": 0.0, "waterserv": "2.5000", "sewerserv": null, "lastupdate": null, "created_date": null, "created_user": null, "last_edited_date": null, "last_edited_user": null, "Shape.STArea()": 108800.66274741286, "Shape.STLength()": 1319.4095001603182}
-  row: {"OBJECTID": 30459642, "Shape": null, "lowparcelid": "1040061102086000000", "parcelid": "910019450", "building": "EDGEWOOD", "unit": "NM", "statedarea": null, "lglstartdt": 315532800000, "cvttxcd": "8TIN      ", "cvttxdscrp": null, "schltxcd": null, "schldscrp": null, "usecd": "REAL", "usedscrp": "668/028", "nghbrhdcd": "(words)", "classcd": "LNDIM", "classdscrp": "VAC", "siteaddress": "12 KOHL CT", "prprtydscrp": "T11N R 7E S34          2.17 AC LOT   6", "cnvyname": "(hidden)", "ownernme1": "(hidden)", "ownernme2": "(hidden)", "pstladdress": "(hidden)", "pstlcity": "(hidden)", "pstlstate": "(hidden)", "pstlzip5": "(hidden)", "pstlzip4": "(hidden)", "floorcount": null, "bldgarea": null, "resflrarea": null, "resyrblt": null, "resstrtyp": null, "strclass": "18866", "classmod": "16810", "lndvalue": 30760.0, "prvassdval": null, "cntassdval": null, "assdvalyrcg": 30760.0, "assdpcntcg": 0.0, "prvtxblval": null, "cnttxblval": null, "txblvalyrchg": 0.0, "txblpcntchg": 0.0, "prvwnttxod": null, "prvsmrtxod": null, "totprvtxtod": 0.0, "cntwnttxod": null, "cntsmrtxod": null, "totcnttxod": 0.0, "txodyrchg": 0.0, "txodpcntchg": 0.0, "waterserv": "21.7000", "sewerserv": null, "lastupdate": null, "created_date": null, "created_user": null, "last_edited_date": null, "last_edited_user": null, "Shape.STArea()": 94736.55607715469, "Shape.STLength()": 1273.865242759095}
+===== https://sfcomaps.santafecountynm.gov/restsvc/rest/services/TaxParcelsDB/MapServer/0/query?where=resflrarea+%3E+0&outFields=parcelid%2Csiteaddress%2Cusedscrp%2Cclassdscrp%2Cresflrarea%2Cresyrblt%2Clndvalue%2Ccntassdval%2Ccnttxblval%2Cprvassdval%2Clastupdate&returnGeometry=false&resultRecordCount=4&f=json
+ status 200 application/json; charset=UTF-8 1407
+  first bytes: b'{"displayFieldName":"cnvyname","fieldAliases":{"parcelid":"Parcel Identification Number","siteaddress":"Site Address","usedscrp":"Assessing Use Description","classdscrp":"Property Class","resflrarea":"Residential Floor Area","resyrblt":"Residential Year Built","lndvalue":"Land Value","cntassdval":"Current Assessed Value","cnttxblval":"Current Taxable Value","prvassdval":"Previous Assessed Value","lastupdate":"Last Update Date"},"fields":[{"name":"parcelid","type":"esriFieldTypeString","alias":"Parcel Identification Number","length":30},{"name":"siteaddress","type":"esriFieldTypeString","alias":"Site Address","length":255},{"name":"usedscrp","type":"esriFieldTypeString","alias":"Assessing Use Description","length":100},{"name":"classdscrp","type":"esriFieldTypeString","alias":"Property Class","length":100},{"name":"resflrarea","type":"esriFieldTypeDouble","alias":"Residential Floor Area"},{"name":"resyrblt","type":"esriFieldTypeDouble","alias":"Residential Year Built"},{"name":"lndvalue","type":"esriFieldTypeDouble","alias":"Land Value"},{"name":"cntassdval","type":"esriFieldTypeDouble","alias":"Current Assessed Value"},{"name":"cnttxblval","type":"esriFieldTypeDouble","alias":"Current Taxable Value"},{"name":"prvassdval","type":"esriFieldTypeDouble","alias":"Previous Assessed Value"},{"name":"lastupdate","type":"esriFieldTypeDate","alias":"Last Update Date","length":8}],"features":[]}'
+  parcel-like services: []
+  layers: []
