@@ -65,7 +65,7 @@ function salesStats(homes) {
 
 /* A place's own figures for its sales page: medians across every home on record, the same by living-area band, and
    how the recent counted sales compare with the value on record. Counts and medians of public records only. */
-const BANDS = [[0, 1200, 'Under 1,200'], [1200, 1800, '1,200 to 1,799'], [1800, 2500, '1,800 to 2,499'], [2500, Infinity, '2,500 and up']];
+const BANDS = [[0, 1200, 'Under 1,200'], [1200, 1800, '1,200-1,799'], [1800, 2500, '1,800-2,499'], [2500, Infinity, '2,500+']];
 function profile(homes) {
   const vals = [], per = [], size = [], year = [], price = [], ratio = [], bands = BANDS.map(() => ({ n: 0, vals: [], per: [] }));
   for (const h of homes) {
@@ -224,7 +224,7 @@ function glance(p) {
   const sold = f.midPrice && p.n >= 60 && f.ratio >= 70 && f.ratio <= 115 ? ` Among the ${num(p.n)} homes with a counted sale since January 2025, the median price was $${num(f.midPrice)}, and the ${v} was typically ${f.ratio}% of the price paid.` : '';
   return `<section><h2>${esc(p.name)} ${p.kind === 'oh' ? 'property values' : 'assessed values'} at a glance</h2>
 <p>The median ${p.kind === 'oh' ? 'county value' : 'assessment'} of a ${esc(p.name)} house or condo is $${num(f.midValue)}${f.midPer ? `, or $${num(f.midPer)} per square foot` : ''}.${f.midSize ? ` The median home has ${num(f.midSize)} square feet of living area${f.midYear ? ` and was built in ${f.midYear}` : ''}.` : ''}${sold}</p>
-${rows ? `<div style="overflow-x:auto"><table style="font-size:14px"><thead><tr><th>Sq ft</th><th class="n">Homes</th><th class="n">Value</th><th class="n" style="white-space:nowrap">Per sq ft</th></tr></thead><tbody>${rows}</tbody></table></div>
+${rows ? `<div style="overflow-x:auto"><style>.g th,.g td{padding:9px 3px;font-size:13px}</style><table class="g"><thead><tr><th>Sq ft</th><th class="n">Homes</th><th class="n">Value</th><th class="n" style="white-space:nowrap">Per sq ft</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="small">Medians from public records. If your home sits well above the per-square-foot figure for its size, <a href="${p.check}">check your address</a> to see it against its nearest similar homes.</p>` : ''}</section>`;
 }
 
