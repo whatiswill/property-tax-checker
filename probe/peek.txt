@@ -1,3 +1,4 @@
-https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0/query?where=FIRST_SQFT%3E0&outFields=PARCEL_NO,YEAR_BUILT,BAS_SQFT,FIRST_SQFT,SECOND_SQF,THIRD_SQFT,SitusAddress,CurMktValueLand,CurMktValueImpv,CurMktValue,MktValue,ValCurrentYear,TaxChargeCurrentYear,ValPriorYear,TaxChargePriorYear&resultRecordCount=6&returnGeometry=false&f=json
-https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0/query?where=FIRST_SQFT%3E0&returnCountOnly=true&f=json
-https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0/query?where=FIRST_SQFT%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=ValCurrentYear&f=json
+https://bonneville.esriemcs.com/arcgis/rest/services/ParcelViewer/MapServer/0
+https://adacountyassessor.org/arcgis/rest/services/External/ExternalMap/MapServer/24
+https://services6.arcgis.com/ikurHvtarxfN6u3u/ArcGIS/rest/services/ParcelsForReporting/FeatureServer/19
+https://cloudgis.bonnercountyid.gov/server/rest/services/Map_Services/Cadastral_Public/MapServer/0
