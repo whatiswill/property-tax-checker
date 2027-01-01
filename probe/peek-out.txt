@@ -1,110 +1,243 @@
 
-===== https://services5.arcgis.com/Hg5aLg4LtSINzVWa/arcgis/rest/services/TaxParcels_public/FeatureServer/0/query?where=RESFLRAREA+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22CNTTXBLVAL%22%2C+%22outStatisticFieldName%22%3A+%22v%22%7D%5D&groupByFieldsForStatistics=CLASSCD&f=json
- status 200 application/json; charset=utf-8 829
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriMeters"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102100,"latestWkid":3857},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"v","type":"esriFieldTypeDouble","alias":"v","sqlType":"sqlTypeFloat","domain":null,"defaultValue":null},{"name":"CLASSCD","type":"esriFieldTypeString","alias":"Property Class Code","sqlType":"sqlTypeOther","length":10,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":5,"v":280600,"CLASSCD":"R1"}},{"attributes":{"n":38766,"v":null,"CLASSCD":null}}]}\r\n'
-  parcel-like services: []
-  layers: []
-  feat: {"n": 5, "v": 280600, "CLASSCD": "R1"}
-  feat: {"n": 38766, "v": null, "CLASSCD": null}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20IN%22%20owner%3AGDITAdmin
+  Parcels - IN - Statewide | Feature Service | https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0 | GDITAdmin | a4ef1da5778148eba673e0c298bf0e6f
+  Parcels - CA - San Diego County | Feature Service | https://gissd.sandag.org/rdw/rest/services/Parcel/Parcels/MapServer/1 | GDITAdmin | 6178783503284607a2328a38b6ab3c7b
+  Parcels - OR - Deschutes County | Feature Service | https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/Taxlots/FeatureServer/0 | GDITAdmin | 29ea4a7a048d449b92f3dc744f446672
+  Parcels - OR - Marion County | Feature Service | https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | d73d912937dd4e1fa0a87e07db2e1ca3
+  Parcels - SC - Aiken County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/1 | GDITAdmin | f6e4df7eb59e4223b4493c7a8c6db9ec
+  Parcels - PA - York County | Feature Service | https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/MapServer/0 | GDITAdmin | 168446cd5258498b95a1771a64e9e171
 
-===== https://www.bartowgis.org/arcgis/rest/services/AGOServices/BartowLand/FeatureServer/2/query?where=FinishedArea+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22Total_Taxable_FMV%22%2C+%22outStatisticFieldName%22%3A+%22v%22%7D%2C+%7B%22statisticType%22%3A+%22avg%22%2C+%22onStatisticField%22%3A+%22FinishedArea%22%2C+%22outStatisticFieldName%22%3A+%22a%22%7D%5D&groupByFieldsForStatistics=ImprvStrata&f=json
- status 200 application/json; charset=UTF-8 3164
-  first bytes: b'{"displayFieldName":"","fieldAliases":{"ImprvStrata":"ImprvStrata","n":"n","v":"v","a":"a"},"fields":[{"name":"ImprvStrata","type":"esriFieldTypeString","alias":"ImprvStrata","length":4},{"name":"n","type":"esriFieldTypeInteger","alias":"n"},{"name":"v","type":"esriFieldTypeDouble","alias":"v"},{"name":"a","type":"esriFieldTypeDouble","alias":"a"}],"features":[{"attributes":{"ImprvStrata":"  A1","n":14,"v":822922.214285,"a":5315.214285}},{"attributes":{"ImprvStrata":"  C1","n":3275,"v":9902540.533435,"a":12239.454656}},{"attributes":{"ImprvStrata":"  E0","n":13,"v":6356522.923076,"a":12286.538461}},{"attributes":{"ImprvStrata":"  E1","n":517,"v":14947294.309477,"a":12442.796905}},{"attributes":{"ImprvStrata":"  E2","n":330,"v":2282075.842424,"a":8041.393939}},{"attributes":{"ImprvStrata":"  E3","n":30,"v":11751796.733333,"a":11230.233333}},{"attributes":{"ImprvStrata":"  E4","n":2,"v":1744288.5,"a":1718.0}},{"attributes":{"ImprvStrata":"  E5","n":6,"v":19126725.166666,"a":81650.0}},{"attributes":{"ImprvStrata":"  E6","n":163,"v":31812293.374233,"a":66252.84049}},{"attributes":{"ImprvStrata":"  E9","n":92,"v":104945138.5,"a":344250.532608}},{"attributes":{"ImprvStrata":"  H1","n":3,"v":1264935.333333,"a":4583.666666}},{"attributes":{"ImprvStrata":"  I1","n":1894,"v":13022897.591341,"a":43326.692713}},{"attributes":{"ImprvStrata":"  R1","n":9,"v":13747923.444444,"a":61397.0}},{"attributes":{"ImprvStrata":" 1  ","n":1,"v":138694.0,"a":72.0}},{"attributes":{"ImprvStrata":"A1  ","n":7020,"v":783092.22735,"a":2323.754985}},{"attributes":{"ImprvStrata":"A1A1","n":120,"v":9624883.0,"a":11692.666666}},{"attributes":{"ImprvStrata":"A1C1","n":12,"v":558484.833333,"a":4355.916666}},{"attributes":{"ImprvStrata":"A1I1","n":16,"v":1135380.0,"a":3461.0}},{"attributes":{"ImprvStrata":"C1  ","n":56,"v":554992.964285,"a":2645.785714}},{"attributes":{"ImprvStrata":"C1C1","n":142,"v":1595688.901408,"a":5088.429577}},{"attributes":{"ImprvStrata":"E1  ","n":57,"v":396773.859649,"a":1490.122807}},{"attributes":{"ImprvStrata":"E1E1","n":2,"v":5472321.0,"a":8648.0}},{"attributes":{"ImprvStrata":"E1E2","n":1,"v":1418586.0,"a":12775.0}},{"attributes":{"ImprvStrata":"E1E6","n":2,"v":7727637.0,"a":82984.0}},{"attributes":{"ImprvStrata":"E2  ","n":18,"v":515626.444444,"a":2145.055555}},{"attributes":{"ImprvStrata":"E2E1","n":1,"v":34213222.0,"a":58475.0}},{"attributes":{"ImprvStrata":"E2E2","n":9,"v":8391734.111111,"a":10647.0}},{"attributes":{"ImprvStrata":"E3  ","n":5,"v":249503.6,"a":1425.4}},{"attributes":{"ImprvStrata":"E6  ","n":2,"v":475513.0,"a":1890.0}},{"attributes":{"ImprvStrata":"E6E6","n":30,"v":34978116.0,"a":16603.0}},{"attributes":{"ImprvStrata":"I1  ","n":2,"v":396836.0,"a":1599.5}},{"attributes":{"ImprvStrata":"I1I1","n":4,"v":2468090.0,"a":22853.25}},{"attributes":{"ImprvStrata":"R1  ","n":38420,"v":365839.568349,"a":1893.893805}},{"attributes":{"ImprvStrata":"R1C1","n":9,"v":329209.111111,"a":3945.555555}},{"attributes":{"ImprvStrata":"R1E2","n":1,"v":521407.0,"a":3223.0}},{"attributes":{"ImprvStrata":"R1I1","n":1,"v":94249.0,"a":1656.0}},{"attributes":{"ImprvStrata":"R1R1","n":13,"v":534158.230769,"a":5966.461538}}]}'
-  parcel-like services: []
-  layers: []
-  feat: {"ImprvStrata": "  A1", "n": 14, "v": 822922.214285, "a": 5315.214285}
-  feat: {"ImprvStrata": "  C1", "n": 3275, "v": 9902540.533435, "a": 12239.454656}
-  feat: {"ImprvStrata": "  E0", "n": 13, "v": 6356522.923076, "a": 12286.538461}
-  feat: {"ImprvStrata": "  E1", "n": 517, "v": 14947294.309477, "a": 12442.796905}
-  feat: {"ImprvStrata": "  E2", "n": 330, "v": 2282075.842424, "a": 8041.393939}
-  feat: {"ImprvStrata": "  E3", "n": 30, "v": 11751796.733333, "a": 11230.233333}
-  feat: {"ImprvStrata": "  E4", "n": 2, "v": 1744288.5, "a": 1718.0}
-  feat: {"ImprvStrata": "  E5", "n": 6, "v": 19126725.166666, "a": 81650.0}
-  feat: {"ImprvStrata": "  E6", "n": 163, "v": 31812293.374233, "a": 66252.84049}
-  feat: {"ImprvStrata": "  E9", "n": 92, "v": 104945138.5, "a": 344250.532608}
-  feat: {"ImprvStrata": "  H1", "n": 3, "v": 1264935.333333, "a": 4583.666666}
-  feat: {"ImprvStrata": "  I1", "n": 1894, "v": 13022897.591341, "a": 43326.692713}
-  feat: {"ImprvStrata": "  R1", "n": 9, "v": 13747923.444444, "a": 61397.0}
-  feat: {"ImprvStrata": " 1  ", "n": 1, "v": 138694.0, "a": 72.0}
-  feat: {"ImprvStrata": "A1  ", "n": 7020, "v": 783092.22735, "a": 2323.754985}
-  feat: {"ImprvStrata": "A1A1", "n": 120, "v": 9624883.0, "a": 11692.666666}
-  feat: {"ImprvStrata": "A1C1", "n": 12, "v": 558484.833333, "a": 4355.916666}
-  feat: {"ImprvStrata": "A1I1", "n": 16, "v": 1135380.0, "a": 3461.0}
-  feat: {"ImprvStrata": "C1  ", "n": 56, "v": 554992.964285, "a": 2645.785714}
-  feat: {"ImprvStrata": "C1C1", "n": 142, "v": 1595688.901408, "a": 5088.429577}
-  feat: {"ImprvStrata": "E1  ", "n": 57, "v": 396773.859649, "a": 1490.122807}
-  feat: {"ImprvStrata": "E1E1", "n": 2, "v": 5472321.0, "a": 8648.0}
-  feat: {"ImprvStrata": "E1E2", "n": 1, "v": 1418586.0, "a": 12775.0}
-  feat: {"ImprvStrata": "E1E6", "n": 2, "v": 7727637.0, "a": 82984.0}
-  feat: {"ImprvStrata": "E2  ", "n": 18, "v": 515626.444444, "a": 2145.055555}
-  feat: {"ImprvStrata": "E2E1", "n": 1, "v": 34213222.0, "a": 58475.0}
-  feat: {"ImprvStrata": "E2E2", "n": 9, "v": 8391734.111111, "a": 10647.0}
-  feat: {"ImprvStrata": "E3  ", "n": 5, "v": 249503.6, "a": 1425.4}
-  feat: {"ImprvStrata": "E6  ", "n": 2, "v": 475513.0, "a": 1890.0}
-  feat: {"ImprvStrata": "E6E6", "n": 30, "v": 34978116.0, "a": 16603.0}
-  feat: {"ImprvStrata": "I1  ", "n": 2, "v": 396836.0, "a": 1599.5}
-  feat: {"ImprvStrata": "I1I1", "n": 4, "v": 2468090.0, "a": 22853.25}
-  feat: {"ImprvStrata": "R1  ", "n": 38420, "v": 365839.568349, "a": 1893.893805}
-  feat: {"ImprvStrata": "R1C1", "n": 9, "v": 329209.111111, "a": 3945.555555}
-  feat: {"ImprvStrata": "R1E2", "n": 1, "v": 521407.0, "a": 3223.0}
-  feat: {"ImprvStrata": "R1I1", "n": 1, "v": 94249.0, "a": 1656.0}
-  feat: {"ImprvStrata": "R1R1", "n": 13, "v": 534158.230769, "a": 5966.461538}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20KY%22%20owner%3AGDITAdmin
+  Parcels - KY - Boone County | Feature Service | https://secure.boonecountygis.com/server/rest/services/Cached/Parcel_Layers/MapServer/1 | GDITAdmin | d4d1c33af7a440f3b3f8d620b1091c73
+  Parcels - KY - Kenton County | Feature Service | https://maps.linkgis.org/server/rest/services/CC_KC_PCTheme/MapServer/15 | GDITAdmin | 8726a8fd869a4f86bc93fc1046fd262e
+  Parcels - KY - Campbell County | Feature Service | https://maps.linkgis.org/server/rest/services/CC_KC_PCTheme/MapServer/9 | GDITAdmin | c2768580ad4845f79ea4a532be30e793
+  Parcels - KY - Meade County | Feature Service | https://services1.arcgis.com/ufOeQWjwz5JyJXKQ/arcgis/rest/services/Meade_Co_KY_Addresses_Roads_Lot_Lines/FeatureServer/5 | GDITAdmin | 31f3aa4b8060470da8058558f1af0e06
+  Parcels - KY - Fayette County | Feature Service | https://services2.arcgis.com/69wIP0qirYLB9dPP/arcgis/rest/services/AmericanWater_FayettePVA_parcel/FeatureServer/0 | GDITAdmin | 946d26c6dc42418e9711b58edb1a1275
+  Parcels - KY - Pendleton County | Feature Service | https://maps.linkgis.org/server/rest/services/CC_KC_PCTheme/MapServer/18 | GDITAdmin | d3756f800abf4aeca4cd06ac235b0a4c
+  Parcels - KY - Jefferson County | Feature Service | https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/AllParcels/FeatureServer/0 | GDITAdmin | 5cd2d1744e764b91ab2089aefbfa8958
+  Parcels - KY - Webster County | Feature Service | https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_PVA_Webster_Parcels_WGS84WM/MapServer/1 | GDITAdmin | 95bd9aae56a549248adb3b94487dd523
+  Parcels - KY - Edmonson County | Feature Service | https://services9.arcgis.com/JDWFvM0V61PBXods/arcgis/rest/services/ECWD_online/FeatureServer/12 | GDITAdmin | a730827ee45542e2b89ad14eae02bda9
+  Parcels - KY - Warren County | Feature Service | https://gis.bgky.org/arcgis/rest/services/CCPC/CCPCReferencePub/MapServer/11 | GDITAdmin | d46e8ab8f2ee480eb855b005a37914ee
+  Parcels - KY - Boyle County | Feature Service | https://maps2.bgadd.org/arcgis/rest/services/Boyle/BoyleParcelBoundary/MapServer/0 | GDITAdmin | e778bcd879de428294a35827db9b25d6
+  Parcels - KY - Oldham County | Feature Service | https://services5.arcgis.com/4eBIYcSR3sVL9y0D/ArcGIS/rest/services/Parcels/FeatureServer/0 | GDITAdmin | 395f8f696db24923903b1c59f0289f97
+  Parcels - KY - Shelby County | Feature Service | https://services2.arcgis.com/VqPd1Ybcc46AvijK/arcgis/rest/services/Parcels_Service012422/FeatureServer/0 | GDITAdmin | 5ce052929e564f4b9617a727d5c54c4f
+  Parcels - KY - McCracken County | Feature Service | https://services1.arcgis.com/xkOPDyh2DVxtFEGe/arcgis/rest/services/CITY_PARCELS/FeatureServer/0 | GDITAdmin | ca69fa4b72ef4e8a8ea44303b56df711
+  Parcels - KY - Henderson County | Feature Service | https://services.arcgis.com/Iwwqwcdc5CWG2jt9/arcgis/rest/services/parcels220525/FeatureServer/2 | GDITAdmin | 25b7ec2452904c16bc44e3e7e0e5deb0
+  Parcels - KY - Scott County | Feature Service | https://gis.gscplanning.com/arcgis/rest/services/Parcels/MapServer/0 | GDITAdmin | 3301eef41c1e4cf481101a451c4dd3ce
+  Parcels - KY - Madison County | Feature Service | https://arcserver.madisoncountyky.us/arcgis/rest/services/County_Web_Maps/County_Parcels/MapServer/1 | GDITAdmin | f28ff6d3ba20436bbce9b7b39be01708
+  Parcels - KY - Franklin County | Feature Service | https://services2.arcgis.com/1Mn98EWnWi3Ezwj3/arcgis/rest/services/1319Parcels/FeatureServer/0 | GDITAdmin | e7c4ddb32f324ba4b2745e0ea0e5f794
+  Parcels - KY - Simpson County | Feature Service | https://services8.arcgis.com/D3RgmiBYTvYcNK2j/arcgis/rest/services/Parcel22_view/FeatureServer/0 | GDITAdmin | 1bdeb902bbc74dbd9bd15c717aa96e38
+  Parcels - KY - Clark County | Feature Service | https://gis.ccgisonline.com:6443/arcgis/rest/services/BASELAYERS/PARCELS/MapServer/0 | GDITAdmin | c9462cb7244841f7ac3d419028daad6a
 
-===== https://www.bartowgis.org/arcgis/rest/services/AGOServices/BartowLand/FeatureServer?f=json
- status 200 application/json; charset=UTF-8 3764
-  first bytes: b'{"currentVersion":11.3,"cimVersion":"3.3.0","serviceDescription":"","hasVersionedData":false,"hasArchivedData":false,"hasBranchVersionedData":false,"supportsDisconnectedEditing":false,"supportsDatumTransformation":true,"supportsReturnServiceEditsOption":true,"returnServiceEditsHaveSR":true,"supportsQueryDataElements":true,"datesInUnknownTimezone":false,"supportsRelationshipsResource":true,"syncEnabled":false,"syncCapabilities":{"supportsRegisterReplicaForServer":true,"supportsSyncDirectionControl":true,"supportsPerLayerSync":true,"supportsPerReplicaSync":true,"supportsAttachmentsSyncDirection":true,"supportsSyncModelNone":true,"supportsDurableUrlForSyncModelNone":false},"supportedExportFormats":"sqlite,filegdb,shapefile,csv,geojson","extractChangesCapabilities":{"supportsReturnIdsOnly":false,"supportsReturnExtentOnly":false,"supportsReturnAttachments":false,"supportsLayerQueries":false,"supportsGeometry":false,"supportsFeatureReturn":false,"supportsReturnHasGeometryUpdates":false,"supportsFieldsToCompare":false,"supportsServerGens":false},"supportedQueryFormats":"JSON","maxRecordCount":2000,"maxRecordCountFactor":1,"capabilities":"Query","description":"","copyrightText":"","advancedEditingCapabilities":{"supportsSplit":false,"supportsReturnServiceEditsInSourceSR":true,"supportsAsyncApplyEdits":true,"supportsApplyEditsbyUploadID":true,"supportedApplyEditsUploadIDFormats":"JSON","supportsMultipatchOptionForServiceEdits":true,"supportedApplyEditsOptions":{"supportedEditingOptions":0}},"spatialReference":{"wkid":102100,"latestWkid":3857,"xyTolerance":0.001,"zTolerance":0.001,"mTolerance":0.001,"falseX":-20037700,"falseY":-30241100,"xyUnits":10000,"falseZ":-100000,"zUnits":10000,"falseM":-100000,"mUnits":10000},"initialExtent":{"xmin":-9448106.119063256,"ymin":4057535.7885277974,"xmax":-9447532.63733551,"ymax":4058066.790127563,"spatialReference":{"wkid":102100,"latestWkid":3857,"xyTolerance":0.001,"zTolerance":0.001,"mTolerance":0.001,"falseX":-20037700,"falseY":-30241100,"xyUnits":10000,"falseZ":-100000,"zUnits":10000,"falseM":-100000,"mUnits":10000}},"fullExtent":{"xmin":-9467780.440947017,"ymin":4038877.857156785,"xmax":-9422322.024387015,"ymax":4084447.268662673,"spatialReference":{"wkid":102100,"latestWkid":3857,"xyTolerance":0.001,"zTolerance":0.001,"mTolerance":0.001,"falseX":-20037700,"falseY":-30241100,"xyUnits":10000,"falseZ":-100000,"zUnits":10000,"falseM":-100000,"mUnits":10000}},"allowGeometryUpdates":true,"allowTrueCurvesUpdates":true,"onlyAllowTrueCurveUpdatesByTrueCurveClients":true,"supportsApplyEditsWithGlobalIds":false,"supportsTrueCurve":true,"units":"esriMeters","documentInfo":{"Title":"Untitled.aprx","Author":"","Comments":"","Subject":"","Category":"","Keywords":"Bartow County Georgia"},"supportsQueryDomains":true,"supportsQueryContingentValues":true,"layers":[{"id":0,"name":"StructuralNumbers","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":15000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPoint"},{"id":1,"name":"Subdivisions","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":50000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon"},{"id":2,"name":"Tax Parcels","parentLayerId":-1,"defaultVisibility":true,"subLayerIds":null,"minScale":40000,"maxScale":0,"type":"Feature Layer","geometryType":"esriGeometryPolygon"}],"tables":[],"relationships":[],"enableZDefaults":false,"allowUpdateWithoutMValues":false,"supportsVCSProjection":true,"datumTransformations":[{"geoTransforms":[{"wkid":1515,"latestWkid":1515,"transformForward":true,"name":"NAD_1983_To_WGS_1984_5"}]},{"geoTransforms":[{"wkid":1515,"latestWkid":1515,"transformForward":false,"name":"NAD_1983_To_WGS_1984_5"}]}],"referenceScale":0}'
-  parcel-like services: []
-  layers: [(0, 'StructuralNumbers'), (1, 'Subdivisions'), (2, 'Tax Parcels')]
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20AL%22%20owner%3AGDITAdmin
+  Parcels - AL - Blount County | Feature Service | https://web2.kcsgis.com/kcsgis/rest/services/Blount/Public/MapServer/32 | GDITAdmin | 53da0b41998a4aa7ad388bb99706324d
+  Parcels - AL - St Clair County | Feature Service | https://map.stclairco.com/arcgis/rest/services/PublicParcelViewer/MapServer/57 | GDITAdmin | 05e5753cd13a48958b6f7abec023f912
+  Parcels - AL - Macon County | Feature Service | https://web5.kcsgis.com/kcsgis/rest/services/Macon/Public/MapServer/48 | GDITAdmin | 4f88b2ce52694ba9812c717e744fdb1c
+  Parcels - AL - Jefferson County | Feature Service | https://gis.jccal.org/arcgis/rest/services/Accela/AccelaParcels/MapServer/1 | GDITAdmin | b9049e84bc6e4898922da4ccc40a35e3
+  Parcels - AL - Cullman County | Feature Service | https://web2.kcsgis.com/kcsgis/rest/services/Cullman/Public/MapServer/107 | GDITAdmin | 636d9827d0714a4b944c37f58cc1c54c
+  Parcels - AL - Madison County | Feature Service | https://web2.kcsgis.com/kcsgis/rest/services/Madison/Public/MapServer/185 | GDITAdmin | 1ea9ba4e24bd47ef9dcf92a075900a3e
+  Parcels - AL - Morgan County | Feature Service | https://web2.kcsgis.com/kcsgis/rest/services/Morgan/Public/MapServer/118 | GDITAdmin | 7a36d85e29c2479a9c96c0e7be1631e4
+  Parcels - AL - Barbour County | Feature Service | https://maps.capturecama.com/arcgis/rest/services/Barbour/Barbour05202021/MapServer/146 | GDITAdmin | 70857329711f4e09b4cccac571da2645
+  Parcels - AL - Talladega County | Feature Service | https://web5.kcsgis.com/kcsgis/rest/services/Talladega/Public/MapServer/51 | GDITAdmin | 98106ec3feed43c89b2d906fb4015460
+  Parcels - AL - Autauga County | Feature Service | https://maps.capturecama.com/arcgis/rest/services/Autauga/Autauga05192021/MapServer/120 | GDITAdmin | 96edb4ae50694448a2f5e7b42f9ba9c2
+  Parcels - AL - Etowah County | Feature Service | https://web4.kcsgis.com/kcsgis/rest/services/Etowah/Public/MapServer/38 | GDITAdmin | a7b44b2a5d8b4316aaeb12d2c4445409
+  Parcels - AL - Montgomery County | Feature Service | https://web5.kcsgis.com/kcsgis/rest/services/Montgomery/Public/MapServer/29 | GDITAdmin | f50d9bf31dc24a04949678184673bc47
+  Parcels - AL - Elmore County | Feature Service | https://web5.kcsgis.com/kcsgis/rest/services/Elmore/Public/MapServer/133 | GDITAdmin | f3163ab190cd4284a4e90b310fd86022
+  Parcels - AL - Baldwin County | Feature Service | https://web2.kcsgis.com/kcsgis/rest/services/Baldwin/Public/MapServer/31 | GDITAdmin | 8c2abe59e352444882b66462596757a7
+  Parcels - AL - Colbert County | Feature Service | https://web5.kcsgis.com/kcsgis/rest/services/Colbert/Public/MapServer/43 | GDITAdmin | 9404d6fb750540f082858d4c96e1805e
+  Parcels - AL - Shelby County | Feature Service | https://maps.shelbyal.com/arcgis/rest/services/Basemaps/Cadastral_Current_Dynamic/MapServer/91 | GDITAdmin | 4eb418f4d22c45338576e0699ff55d75
+  Parcels - AL - Limestone County | Feature Service | https://web2.kcsgis.com/kcsgis/rest/services/Limestone/Public/MapServer/103 | GDITAdmin | c70558a500854bc1a134656e13756c10
+  Parcels - AL - Cleburne County | Feature Service | https://maps.capturecama.com/arcgis/rest/services/Cleburne/Cleburne06102021/MapServer/401 | GDITAdmin | c38c4a10379a43ba989aeb09b3c81560
+  Parcels - AL - Coosa County | Feature Service | https://maps.capturecama.com/arcgis/rest/services/Coosa/Coosa05262021/MapServer/169 | GDITAdmin | 1b789145c2ae4bf197436d45e930e383
+  Parcels - AL - Pike County | Feature Service | https://arcgis4.roktech.net/arcgis/rest/services/Pike/Virtual_Pike_County/MapServer/10 | GDITAdmin | 9f098a086cc248b0ac3650e35c353296
+  Parcels - AL - Lauderdale County | Feature Service | https://web5.kcsgis.com/kcsgis/rest/services/Lauderdale/Public/MapServer/120 | GDITAdmin | 68478188250e461ba694f2df9bd49bad
+  Parcels - AL - Marshall County | Feature Service | https://web2.kcsgis.com/kcsgis/rest/services/Marshall/Public/MapServer/37 | GDITAdmin | d118e72cbf8649ad9288a555762cf611
+  Parcels - AL - Lawrence County | Feature Service | https://web4.kcsgis.com/kcsgis/rest/services/Lawrence/Public/MapServer/49 | GDITAdmin | cf7000136d65432ab06be99578f5238b
+  Parcels - AL - Jackson County | Feature Service | https://web5.kcsgis.com/kcsgis/rest/services/Jackson/Public/MapServer/1 | GDITAdmin | c10002ad9fba4d92be5eb55055d38a60
+  Parcels - AL - Dallas County | Feature Service | https://services7.arcgis.com/deoj2Y8l1tBr7P5X/arcgis/rest/services/Dallas_Service/FeatureServer/2 | GDITAdmin | 93bffa1563d54a5fa4a64bff3199c2e7
+  Parcels - AL - Mobile County | Feature Service | https://maps.cityofmobile.org/arcgis/rest/services/BaseData_FS/MapServer/21 | GDITAdmin | e8131606f1db4fad87f7498f48bd9bd1
+  Parcels - AL - Monroe County | Feature Service | https://maps.capturecama.com/arcgis/rest/services/Monroe/Monroe05202021/MapServer/84 | GDITAdmin | 8d2beaef92f24343a2ed929d728762f8
+  Parcels - AL - Greene County | Feature Service | https://services7.arcgis.com/deoj2Y8l1tBr7P5X/arcgis/rest/services/GreeneAL/FeatureServer/5 | GDITAdmin | c15ce4c4ac244b88b47b59ffe72e65b9
+  Parcels - AL - Franklin County | Feature Service | https://web5.kcsgis.com/kcsgis/rest/services/Franklin/Public/MapServer/105 | GDITAdmin | 1b665ce8e7444d24a78920186760323e
+  Parcels - AL - Bullock County | Feature Service | https://web5.kcsgis.com/kcsgis/rest/services/Bullock/Public/MapServer/32 | GDITAdmin | cea03c12c29d42fcace7c40920fe5210
+  Parcels - AL - Cherokee County | Feature Service | https://web2.kcsgis.com/kcsgis/rest/services/Cherokee/Public2/MapServer/116 | GDITAdmin | 5e8b79f77b18472db5574cc722e21248
+  Parcels - AL - DeKalb County | Feature Service | https://web4.kcsgis.com/kcsgis/rest/services/Dekalb/Public/MapServer/48 | GDITAdmin | 74f73ff3d5584b2591e72d17f6dbcf51
+  Parcels - AL - Houston County | Feature Service | https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/Houston_County_Parcels/FeatureServer/0 | GDITAdmin | 902f31413168457895db582467b33126
+  Parcels - AL - Calhoun County | Feature Service | https://gis.calhouncounty.org/arcgis5/rest/services/ParcelViewerWM18/MapServer/142 | GDITAdmin | 50bea192b57349a6b582ae5f2984d23e
 
-===== https://services5.arcgis.com/Hg5aLg4LtSINzVWa/arcgis/rest/services?f=json
- status 200 application/json; charset=utf-8 7945
-  first bytes: b'{"currentVersion":12,"services":[{"name":"2017_CAMA","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/2017_CAMA/FeatureServer"},{"name":"2017_Cities_SPLOST_Projects","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/2017_Cities_SPLOST_Projects/FeatureServer"},{"name":"2017_County_SPLOST_Projects","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/2017_County_SPLOST_Projects/FeatureServer"},{"name":"Address_Points_shp","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Address_Points_shp/FeatureServer"},{"name":"AerialParcelsWithoutLabelsse","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/AerialParcelsWithoutLabelsse/FeatureServer"},{"name":"Appeals_of_Appeals_WFL1","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Appeals_of_Appeals_WFL1/FeatureServer"},{"name":"CommDistricts2022","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/CommDistricts2022/FeatureServer"},{"name":"CountyBoundary","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/CountyBoundary/FeatureServer"},{"name":"Creek_Road_Polygon","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Creek_Road_Polygon/FeatureServer"},{"name":"Creek_Road2_WFL1","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Creek_Road2_WFL1/FeatureServer"},{"name":"Dec_29_2017_Tax_Parcels","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Dec_29_2017_Tax_Parcels/FeatureServer"},{"name":"Detour","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Detour/FeatureServer"},{"name":"Detour_Location_Square","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Detour_Location_Square/FeatureServer"},{"name":"DetourItems","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/DetourItems/FeatureServer"},{"name":"FayetteCountyBoundary","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/FayetteCountyBoundary/FeatureServer"},{"name":"FireStations","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/FireStations/FeatureServer"},{"name":"FOURTH_LAND_SALE_2020_WFL1","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/FOURTH_LAND_SALE_2020_WFL1/FeatureServer"},{"name":"Golfview_WFL1","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Golfview_WFL1/FeatureServer"},{"name":"Hippocket_Subs_WFL1","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Hippocket_Subs_WFL1/FeatureServer"},{"name":"LAKE_PEACHTEE_2002_WFL1","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/LAKE_PEACHTEE_2002_WFL1/FeatureServer"},{"name":"Lake_PTC_Take_Two_WFL1","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Lake_PTC_Take_Two_WFL1/FeatureServer"},{"name":"MNGWPD_Floodplain_Existing","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/MNGWPD_Floodplain_Existing/FeatureServer"},{"name":"Parcels","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Parcels/FeatureServer"},{"name":"Parcels_Data_SAGES_UD2","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Parcels_Data_SAGES_UD2/FeatureServer"},{"name":"School_Commission_Districts","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/School_Commission_Districts/FeatureServer"},{"name":"School_Map_Data","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/School_Map_Data/FeatureServer"},{"name":"SchoolBoardDistricts","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/SchoolBoardDistricts/FeatureServer"},{"name":"SPLOST_2023","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/SPLOST_2023/FeatureServer"},{"name":"splost_easements","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/splost_easements/FeatureServer"},{"name":"SPLOST_Test_2","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/SPLOST_Test_2/FeatureServer"},{"name":"Streets_WFL1","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Streets_WFL1/FeatureServer"},{"name":"TaxParcels_public","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/TaxParcels_public/FeatureServer"},{"name":"VoterPrecincts","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/VoterPrecincts/FeatureServer"},{"name":"survey123_055bf6a6351c43da9b8747b3cdbb6ca3_form","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/survey123_055bf6a6351c43da9b8747b3cdbb6ca3_form/FeatureServer"},{"name":"survey123_055bf6a6351c43da9b8747b3cdbb6ca3_results","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/survey123_055bf6a6351c43da9b8747b3cdbb6ca3_results/FeatureServer"},{"name":"TaxParcel_5e04729658e04c9488fb3401f5ee29e9","type":"FeatureServer","url":"https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/TaxParcel_5e04729658e04c9488fb3401f5ee29e9/FeatureServer"}'
-  parcel-like services: ['2017_CAMA/FeatureServer', 'AerialParcelsWithoutLabelsse/FeatureServer', 'Dec_29_2017_Tax_Parcels/FeatureServer', 'Parcels/FeatureServer', 'Parcels_Data_SAGES_UD2/FeatureServer', 'TaxParcels_public/FeatureServer', 'TaxParcel_5e04729658e04c9488fb3401f5ee29e9/FeatureServer', 'AssessmentNeighborhood_5e04729658e04c9488fb3401f5ee29e9/FeatureServer', 'Parcels_Data_SAGES/FeatureServer']
-  layers: []
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/2017_CAMA/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/2017_Cities_SPLOST_Projects/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/2017_County_SPLOST_Projects/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Address_Points/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Address_Points_shp/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/AerialParcelsWithoutLabelsse/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/AgValues_5e04729658e04c9488fb3401f5ee29e9/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Appeals_of_Appeals_WFL1/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/AssessmentNeighborhood_5e04729658e04c9488fb3401f5ee29e9/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/City_Limits/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/CommDistricts2022/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/CountyBoundary/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Creek_Road2_WFL1/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Creek_Road_Polygon/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Creek_Road_To_Mallett/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Dec_29_2017_Tax_Parcels/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Detour/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/DetourItems/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Detour_Location_Square/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Easement_Area_To_Mallett_shp/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/FOURTH_LAND_SALE_2020_WFL1/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/FayetteCountyBoundary/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Fayette_County_Land_Sales/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/FireStations/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Golfview_WFL1/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Hippocket_Subs_WFL1/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/LAKE_PEACHTEE_2002_WFL1/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Lake_PTC_Take_Two_WFL1/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/MNGWPD_Floodplain_Existing/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Parcels/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Parcels_Data_SAGES/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Parcels_Data_SAGES_UD2/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Roads/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/SPLOST_2023/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/SPLOST_Test_2/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Sales_Analysis_5e04729658e04c9488fb3401f5ee29e9/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/SchoolBoardDistricts/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/School_Commission_Districts/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/School_Map_Data/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/Streets_WFL1/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/TaxParcel_5e04729658e04c9488fb3401f5ee29e9/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/TaxParcels_public/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/VoterPrecincts/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/city_limits_new8-26/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/splost_easements/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/survey123_055bf6a6351c43da9b8747b3cdbb6ca3_form/FeatureServer
-  service: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/ArcGIS/rest/services/survey123_055bf6a6351c43da9b8747b3cdbb6ca3_results/FeatureServer
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20KS%22%20owner%3AGDITAdmin
+  Parcels - KS - Pottawatomie County | Feature Service | https://www2.pottcounty.org/arcgis2/rest/services/ParcelsAll/MapServer/0 | GDITAdmin | b8ea93a6bf334074b6aade5763fb2580
+  Parcels - KS - Riley County | Feature Service | https://gis.rileycountyks.gov/arcgis/rest/services/BasemapWebV2_3/MapServer/17 | GDITAdmin | 6cff7ce17a6f40dcb473b459fa2bca06
+  Parcels - KS -Wyandotte County | Feature Service | https://services1.arcgis.com/Qo2HHQp8vgPs2wg3/ArcGIS/rest/services/Parcels/FeatureServer/0 | GDITAdmin | 267b066badf9475e8e1868159b5e1a3e
+  Parcels - KS - Sedgwick County | Feature Service | https://services9.arcgis.com/TuMyQVg8YRPEnbjv/arcgis/rest/services/Sedgwick_County_Parcels_2021/FeatureServer/0 | GDITAdmin | 32f4eb2fbd49438b968028a3bce7b817
+  Parcels - KS - Butler County | Feature Service | https://ww1.bucoks.com/bucogis1/rest/services/Parcel_Data/FeatureServer/0 | GDITAdmin | b626824358d442b68355572d11d61e83
+  Parcels - KS - Douglas County | Feature Service | https://services5.arcgis.com/wb2dkDj6yTkvZmS4/arcgis/rest/services/Tax_Parcel/FeatureServer/3 | GDITAdmin | 1ae6962a579547618bbe37912bd5e5a5
+  Parcels - KS - Finney County | Feature Service | https://utility.arcgis.com/usrsvcs/servers/855b2023d204499cba042fba06d1e7de/rest/services/FinneyCountyAppraisers/ParcelBoundaries/MapServer/0 | GDITAdmin | 371172edae8249dd9d2527e1f8799c7c
+  Parcels - KS - Shawnee County | Feature Service | https://gis.sncoapps.us/arcgis2/rest/services/Parcels/MapServer/0 | GDITAdmin | d928420d06f84a63bb5f73ca5b3e7c5c
+  Parcels - KS - Cowley County | Feature Service | https://gis.cowleycounty.org/clserver/rest/services/Public_Layers/CL_General2/MapServer/0 | GDITAdmin | f6859da2926c48aa9da7591de68ff32c
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20AR%22%20owner%3AGDITAdmin
+  Parcels - AR - Statewide | Feature Service | https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6 | GDITAdmin | 5312d9f8fd604dd198c4cf08333fa632
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20LA%22%20owner%3AGDITAdmin
+  Parcels - LA - Orleans Parish | Feature Service | https://gis.nola.gov/arcgis/rest/services/LGIM/TaxParcelQuery/MapServer/0 | GDITAdmin | 690c4731db534b7183e4773143b817a3
+  Parcels - LA - Assumption Parish | Feature Service | https://services6.arcgis.com/1fGAZVgZnPx4zcNH/ArcGIS/rest/services/Assumption_Parish_Parcels_2019/FeatureServer/0 | GDITAdmin | 16bde30a92e849e4ad9ca247b848b84e
+  Parcels - LA - Calcasieu Parish | Feature Service | https://gis2.totaland.com/ArcGIS/rest/services/CPPJ/CPPJ_Group2/MapServer/21 | GDITAdmin | e6da0eb6dba248799dd6e9341b8d8acf
+  Parcels - LA - Jefferson Parish | Feature Service | https://eweb.jeffparish.net/arcgis/rest/services/SCP/MPN/MapServer/3 | GDITAdmin | ed075e90bb3f48a293505bd09420b092
+  Parcels - LA - Vernon Parish | Feature Service | https://www.efsedge.com/arcgis/rest/services/Vernon_Parish/Vernon_Vector/MapServer/19 | GDITAdmin | cef0f4894fa94f61aa940a2dfd07db6b
+  Parcels - LA - St Tammany Parish | Feature Service | https://gisportal.stpgov.org/arcgis/rest/services/CarlData/MapServer/1 | GDITAdmin | 6991140d25ad49fc8af99a69ac088c72
+  Parcels - LA - East Baton Rouge Parish | Feature Service | https://maps.brla.gov/gis/rest/services/Cadastral/Tax_Parcel/MapServer/0 | GDITAdmin | 0630a8e536e943a8854df167f4f3ef7e
+  Parcels - LA - Rapides Parish | Feature Service | https://gissrv1.romlc.net/arcgis/rest/services/WebMaps/LA_Assessors/MapServer/0 | GDITAdmin | 8f673231466a4800a3bbab46185b6dd6
+  Parcels - LA - Caddo Parish | Feature Service | https://gissrv1.romlc.net/arcgis/rest/services/WebMaps/LA_Assessors/MapServer/3 | GDITAdmin | 59af0e79110e4dbd9abb8db152c8957d
+  Parcels - LA - Ascension Parish | Feature Service | https://geo.apgov.us/apgarc/rest/services/Maps/AscensionGeneralDetails/MapServer/5 | GDITAdmin | bf1527dec2f64172949f49fe48c8b7a8
+  Parcels - LA - Iberia Parish | Feature Service | https://gis.iberiagov.net/server/rest/services/Parcels/AssessorServiceMay2020/MapServer/0 | GDITAdmin | 3a621f1e4f1b40f6bd464ee54b3552b3
+  Parcels - LA - Bossier Parish | Feature Service | https://gissrv1.romlc.net/arcgis/rest/services/WebMaps/LA_Assessors/MapServer/7 | GDITAdmin | 13b416be40524eda95ed4fc76f3b70e1
+  Parcels - LA - Grant Parish | Feature Service | https://gissrv1.romlc.net/arcgis/rest/services/WebMaps/LA_Assessors/MapServer/9 | GDITAdmin | 892a0524fa314ce89ccd30b895424e66
+  Parcels - LA - Natchitoches Parish | Feature Service | https://gissrv1.romlc.net/arcgis/rest/services/WebMaps/LA_Assessors/MapServer/5 | GDITAdmin | 97ec44ead2614b7b9e34fd26fd05d001
+  Parcels - LA - East Feliciana Parish | Feature Service | https://services6.arcgis.com/KLV8PjHx4dhS4u83/arcgis/rest/services/EFAOParcelsPV/FeatureServer/0 | GDITAdmin | 2b87c5f1b1df43cb835e44e1ccf8232d
+  Parcels - LA - Terrebonne Parish | Feature Service | https://gis.tpcg.org/server/rest/services/SAS/webmap_public/MapServer/0 | GDITAdmin | 50567be6c18a4500add7dc9d107a9aa6
+  Parcels - LA - Iberville & West Baton Rouge Parishes | Feature Service | https://gissrv1.romlc.net/arcgis/rest/services/WebMaps/LA_Assessors/MapServer/1 | GDITAdmin | 12506815db984967a605cbb06e38b574
+  Parcels - LA - Plaquemines Parish | Feature Service | https://services1.arcgis.com/fe3XWHMASK948q2c/ArcGIS/rest/services/PlaqueminesParcelLayer/FeatureServer/0 | GDITAdmin | 879c2d23581f410a80e8d8afc9468353
+  Parcels - LA - St Landry Parish | Feature Service | https://services1.arcgis.com/fe3XWHMASK948q2c/ArcGIS/rest/services/StLandryParcels/FeatureServer/0 | GDITAdmin | 603909a0cc334a968b36f20e34d26cc8
+  Parcels - LA - Allen Parish | Feature Service | https://gis3.totaland.com/arcgis/rest/services/Allen/AllenReference2/MapServer/14 | GDITAdmin | f13010bf728b401891f17a61af88dda5
+  Parcels - LA - Acadia Parish | Feature Service | https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/MobileMXD/FeatureServer/0 | GDITAdmin | 4de685c86ff548599d26b47ce7cca736
+  Parcels - LA - Lincoln Parish | Feature Service | https://gissrv1.romlc.net/arcgis/rest/services/WebMaps/LA_Assessors/MapServer/4 | GDITAdmin | aac3b9ffac724a83af75759187536710
+  Parcels - LA - Lafayette Parish | Feature Service | https://webgis.lafayetteassessor.com/arcgis/rest/services/Sidwell/TaxParcelPublic/MapServer/0 | GDITAdmin | 6ca58dab8d754d6191a20ea5224d4af1
+  Parcels - LA - Tangipahoa Parish | Feature Service | https://services9.arcgis.com/GFjf8leC8Mas9DyE/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | 1e20a44e6bea46df9def77ebdd68ff50
+  Parcels - LA - Catahoula Parish | Feature Service | https://www.efsedge.com/arcgis/rest/services/Catahoula_Parish/Parcels/FeatureServer/1 | GDITAdmin | 6f850e11753646a8a803dcc111dec1ae
+  Parcels - LA - St Bernard Parish | Feature Service | https://lucity.sbpg.net/arcgis/rest/services/ComDev/Parcels3/MapServer/0 | GDITAdmin | ca83a8aea2044d8192745cca89409bcb
+  Parcels - LA - Statewide 2020 (minus 6 parishes) | Feature Service | https://services8.arcgis.com/g1eUGM6NUcD0Fk5p/arcgis/rest/services/LandGrid_Parcels/FeatureServer/0 | GDITAdmin | 385dabf315e345898dd37ca7a4c07495
+  Parcels - LA - Avoyelles Parish | Feature Service | https://gissrv1.romlc.net/arcgis/rest/services/WebMaps/LA_Assessors/MapServer/2 | GDITAdmin | 212fab4558524716bf10ed75799e1bee
+  Parcels - LA - Bienville Parish | Feature Service | https://services7.arcgis.com/rxjYSJmWllCcGWDd/arcgis/rest/services/Bienville(Parcels)(2018)/FeatureServer/0 | GDITAdmin | 2cb169913b414969949cf3ae96bbcaff
+  Parcels - LA - St James Parish | Feature Service | https://gisviewer.stjamesla.com/arcgis/rest/services/TaxViewer/MapServer/4 | GDITAdmin | f404b4874b5e44f2bb832aa56f5d5642
+  Parcels - LA - Richland Parish | Feature Service | https://services1.arcgis.com/fe3XWHMASK948q2c/ArcGIS/rest/services/RichlandParcels/FeatureServer/0 | GDITAdmin | 9401dbe2f27f4bfda87c825238265c51
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20MS%22%20owner%3AGDITAdmin
+  Parcels - MS - Warren County | Feature Service | https://ags.agdmaps.com/arcgis/rest/services/Warren/MapServer/166 | GDITAdmin | 101460fcd02b4ed0941248e8073714c0
+  Parcels - MS - Hinds County | Feature Service | https://gis.cmpdd.org/server/rest/services/Hosted/Hinds_County_Map/FeatureServer/13 | GDITAdmin | 7a750ffe68d84c199421f86c203cd08d
+  Parcels - MS - Panola County | Feature Service | https://services3.arcgis.com/I6c0KK3K6U5XeoUz/arcgis/rest/services/Panola_Service/FeatureServer/12 | GDITAdmin | d98d6d05bfa64efc8dd5b18a3af7a068
+  Parcels - MS - Lincoln County | Feature Service | https://ags.agdmaps.com/arcgis/rest/services/LincolnMS/MapServer/118 | GDITAdmin | aa0c0a02b1ea47808c4bb5746092f384
+  Parcels - MS - Pearl River County | Feature Service | https://services6.arcgis.com/9h5t9CkNYcgSXrCh/arcgis/rest/services/PARCELS_JAN21/FeatureServer/0 | GDITAdmin | f78301e4c32940b2a9fee36ce62ea491
+  Parcels - MS - Tunica County | Feature Service | https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Tunica_Service/FeatureServer/2 | GDITAdmin | 55dd0ca6bb1a4a5c9c4ccac1ae260805
+  Parcels - MS - Tate County | Feature Service | https://services8.arcgis.com/4Q5tnfM8I4zFzMlA/arcgis/rest/services/Tate_Service/FeatureServer/0 | GDITAdmin | 2b5d900867434480a2fd35ba76104de6
+  Parcels - MS - Lauderdale County | Feature Service | https://services7.arcgis.com/deoj2Y8l1tBr7P5X/arcgis/rest/services/LauderdaleService/FeatureServer/4 | GDITAdmin | 5a04e8da08864a19950f785dcb7901f2
+  Parcels - MS - Bolivar County | Feature Service | https://services3.arcgis.com/sFQLjv0V3W4Oeq4y/arcgis/rest/services/Bolivar_Service/FeatureServer/14 | GDITAdmin | cad606b1cafb4c15a7133d8d51ff21c8
+  Parcels - MS - Covington County | Feature Service | https://services8.arcgis.com/zEXKj9GaZJZhjLD3/arcgis/rest/services/Covington_Service/FeatureServer/0 | GDITAdmin | cf758d06aa5e40babdd22fac9acac9f4
+  Parcels - MS - Forrest County | Feature Service | https://services8.arcgis.com/LORmbCB5yqZHgkD7/arcgis/rest/services/Forrest_Service/FeatureServer/9 | GDITAdmin | cd9b102d60b24a068616cc3ffb504a57
+  Parcels - MS - Monroe County | Feature Service | https://services3.arcgis.com/4AaqjZXP6VsiwqAE/arcgis/rest/services/MonroeMS_Service/FeatureServer/8 | GDITAdmin | 32e9234e63f8484f90448200e0e22aad
+  Parcels - MS - Lafayette County | Feature Service | https://services3.arcgis.com/Z8bz0UY32UcDoe6G/arcgis/rest/services/Lafayette_Service/FeatureServer/7 | GDITAdmin | d357e7ce12e640f2a55337e144613ee5
+  Parcels - MS - Sunflower County | Feature Service | https://services3.arcgis.com/SFuZL5t619NQWAos/arcgis/rest/services/Sunflower_Service/FeatureServer/11 | GDITAdmin | 05544a45002c4f9985e5eedbd27a90df
+  Parcels - MS - DeSoto County | Feature Service | https://services6.arcgis.com/4Zxj9BGpFPVGgwpo/arcgis/rest/services/Landroll_Parcels_2020/FeatureServer/0 | GDITAdmin | b4c816ec501e4b99a4622e2a47d9fe3d
+  Parcels - MS - Copiah County | Feature Service | https://services8.arcgis.com/iqAQqfs1eYVq1Ugs/arcgis/rest/services/Copiah_Service/FeatureServer/8 | GDITAdmin | 424d2ce6e0c9476d80cb625749ff14ba
+  Parcels - MS - Alcorn County | Feature Service | https://services7.arcgis.com/rctJwRL1kWp2v5Fa/arcgis/rest/services/AlcornMS_Service/FeatureServer/7 | GDITAdmin | 9994f23ea99f41b6adf2612b7cede0ce
+  Parcels - MS - Yazoo County | Feature Service | https://gis.cmpdd.org/server/rest/services/Hosted/Yazoo_County_Feature_Layer/FeatureServer/3 | GDITAdmin | 4d1ca228452344968be2339a09a5e21e
+  Parcels - MS - Simpson County | Feature Service | https://services5.arcgis.com/Leo27bLmBYQ9pcCt/arcgis/rest/services/SimpsonService/FeatureServer/7 | GDITAdmin | 1e3ad579956542b396f8ebcdd6031810
+  Parcels - MS - Pike County | Feature Service | https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/PikeMS_Service/FeatureServer/2 | GDITAdmin | 881182ab0a57434199ab0100c529dc01
+  Parcels - MS - Holmes County | Feature Service | https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Holmes_Service/FeatureServer/8 | GDITAdmin | d0e6a888b7974e638ea9327028680315
+  Parcels - MS - Coahoma County | Feature Service | https://services3.arcgis.com/5G7jKR52EkSIM2EV/arcgis/rest/services/Coahoma_Service/FeatureServer/2 | GDITAdmin | 74120345dd9a47b084429104e2dd1efa
+  Parcels - MS - Lee County | Feature Service | https://services3.arcgis.com/j2GTvlDqmJmX3REZ/arcgis/rest/services/Lee_Service/FeatureServer/8 | GDITAdmin | 1ac3c1dd8e2441f4af4aba3021a0bc8b
+  Parcels - MS - Oktibbeha County | Feature Service | https://services3.arcgis.com/04ut98nBnbmQo8Q0/arcgis/rest/services/Oktibbeha_Service/FeatureServer/9 | GDITAdmin | 224ea869172e44b0a2e0442ec2e1db9f
+  Parcels - MS - Itawamba County | Feature Service | https://services3.arcgis.com/m3tPxSw4S8s3bcyg/arcgis/rest/services/Itawamba_parcels2020/FeatureServer/9 | GDITAdmin | d822956f5cd4454eadbf658a8067256e
+  Parcels - MS - Kemper County | Feature Service | https://services3.arcgis.com/4C6bpFAz4fV1m5BK/arcgis/rest/services/Kemper_Service/FeatureServer/2 | GDITAdmin | 3a680581797a4103a42069472a51e02f
+  Parcels - MS - Grenada County | Feature Service | https://services3.arcgis.com/YHsqEaxGSqCBZLEH/arcgis/rest/services/Grenada_Service/FeatureServer/8 | GDITAdmin | 6e00883869f747dca557bb1b74366419
+  Parcels - MS - Attala County | Feature Service | https://services3.arcgis.com/fVxu5uTGCZonSxhL/arcgis/rest/services/Attala_ParcelViewer_Service/FeatureServer/4 | GDITAdmin | 91554c7b459a4e2ab04d891d9f0e0108
+  Parcels - MS - Jones County | Feature Service | https://services3.arcgis.com/6NxMCfAXsHvWdtyt/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | f56e3e432efd481a89ee83265b389368
+  Parcels - MS - Adams County | Feature Service | https://services3.arcgis.com/zdj3Ms9rripySk0n/arcgis/rest/services/Adams_Service/FeatureServer/0 | GDITAdmin | a2dad76179e54499b8a00a26dc642078
+  Parcels - MS - Chickasaw County | Feature Service | https://services3.arcgis.com/wtSztI8X9HW88PUR/arcgis/rest/services/Chickasaw_Service/FeatureServer/8 | GDITAdmin | 2f579162026a4dc5afe8a5ca4d92f485
+  Parcels - MS - Clay County | Feature Service | https://services2.arcgis.com/kQPfxbSKhIDcSFXL/arcgis/rest/services/ClayCountyParcel/FeatureServer/6 | GDITAdmin | e836e019c59940c2aedecf8d5ce48198
+  Parcels - MS - Newton County | Feature Service | https://services3.arcgis.com/V4n00OYh74DKT1AA/arcgis/rest/services/Newton_Service/FeatureServer/10 | GDITAdmin | ad571bd87e4e4fcabdf4640da75b2238
+  Parcels - MS - Pontotoc County | Feature Service | https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/Pontotoc_Service/FeatureServer/7 | GDITAdmin | 5ab3b89c3e134c988457526bda6ec247
+  Parcels - MS - Leflore County | Feature Service | https://services8.arcgis.com/LjOIwJPFdUCsqx6B/arcgis/rest/services/Leflore_Service_GISsite/FeatureServer/8 | GDITAdmin | 11faf56646a641b6a1eafa0eb98d772e
+  Parcels - MS - Jefferson County | Feature Service | https://services5.arcgis.com/EjsUJgMlkj0y13HQ/arcgis/rest/services/JeffersonE911_Service/FeatureServer/1 | GDITAdmin | 6b217f915ab642b6a460c8d1cb02b37c
+  Parcels - MS - Amite County | Feature Service | https://services8.arcgis.com/bwkhoa15cu27wZz2/arcgis/rest/services/Amite_Service/FeatureServer/6 | GDITAdmin | 69ad44025d96426f82c1bfd3ab70d886
+  Parcels - MS - Noxubee County | Feature Service | https://services3.arcgis.com/dcmid0r7lFL6vKDX/arcgis/rest/services/NoxubeeService/FeatureServer/8 | GDITAdmin | afa138e91cfd47ceb4ca50a0cd1331b3
+  Parcels - MS - Montgomery County | Feature Service | https://services3.arcgis.com/6iBwXO2Rpo5ru2Jf/arcgis/rest/services/Montgomery_Service/FeatureServer/13 | GDITAdmin | 4556b458d3cc4a28a9a65af46c4270de
+  Parcels - MS - Marshall County | Feature Service | https://services3.arcgis.com/5WFWJTTvnXNLAngj/arcgis/rest/services/MarshallMS_Service/FeatureServer/13 | GDITAdmin | 3d7de87dcb404709954637b6a65919a7
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20NM%22%20owner%3AGDITAdmin
+  Parcels - NM - Bernalillo County | Feature Service | https://gismap.bernco.gov/arcgis/rest/services/Public_Advanced/MapServer/208 | GDITAdmin | 07c13b9612f3464998d4c166fc46562a
+  Parcels - NM - San Miguel County | Feature Service | https://gis.ose.state.nm.us/arcgis/rest/services/Parcels/County_Parcels_2021/MapServer/25 | GDITAdmin | a96d00ad00ae4c36aedc74775d453d83
+  Parcels - NM - Colfax County | Feature Service | https://gis.ose.state.nm.us/arcgis/rest/services/Parcels/County_Parcels_2021/MapServer/4 | GDITAdmin | ea9aee8b9de4467ab98d4bf7b2f5cced
+  Parcels - NM - Santa Fe County | Feature Service | https://sfcomaps.santafecountynm.gov/restsvc/rest/services/TaxParcelsDB/MapServer/0 | GDITAdmin | 12570f941cfb4069aefce22165514a0f
+  Parcels - NM - Dona Ana County | Feature Service | https://gis.donaanacounty.org/server/rest/services/Parcel/MapServer/0 | GDITAdmin | 602715982ec4459b8626030743b8caba
+  Parcels - NM - Rio Arriba County | Feature Service | https://services6.arcgis.com/6gDz3aQl2Pya7uIo/arcgis/rest/services/RAC_PARCELS_TAX_YEAR_2021/FeatureServer/0 | GDITAdmin | 9a0cce34f54247a094e757719cb98895
+  Parcels - NM - Catron County | Feature Service | https://services3.arcgis.com/fneA3L2J0387Pb3S/arcgis/rest/services/Tax_Parcels_Polygon/FeatureServer/0 | GDITAdmin | 4f7c4dc0771044dca9262f440e41624b
+  Parcels - NM - McKinley County | Feature Service | https://gis.ose.state.nm.us/arcgis/rest/services/Parcels/County_Parcels_2021/MapServer/17 | GDITAdmin | 8462b56ac0dd4ddb8bb56b8cb767fc3e
+  Parcels - NM - Curry County | Feature Service | https://maps.currycounty.org/arcgis/rest/services/Parcels/MapServer/0 | GDITAdmin | 0df0a0c54e0e46f0ab7c5a065ee45e0d
+  Parcels - NM - Chaves County | Feature Service | https://services3.arcgis.com/2P9mvTRBkjNHMsaa/arcgis/rest/services/Parcels/FeatureServer/28 | GDITAdmin | b5b5afa3edfc42f9a34d762b4155104c
+  Parcels - NM - Taos County | Feature Service | https://services1.arcgis.com/XSUObhM9CdLiddkA/arcgis/rest/services/Taos_County_Online_Assessor_Data/FeatureServer/0 | GDITAdmin | f4662432985d47969b417a486540f034
+  Parcels - NM - Luna County | Feature Service | https://services2.arcgis.com/K9P1N7Y1EilGjehZ/arcgis/rest/services/Luna_County/FeatureServer/0 | GDITAdmin | 94b5f8b54a25429e967a842810e52f04
+  Parcels - NM - Valencia County | Feature Service | https://arcgisce2.co.valencia.nm.us/arcgis/rest/services/OnlineMap/MapServer/0 | GDITAdmin | 0835fb3660494521a985265734dcd489
+  Parcels - NM - Lea County | Feature Service | https://services3.arcgis.com/haQkIWW9RWRd8Arf/arcgis/rest/services/Owner_Parcels/FeatureServer/22 | GDITAdmin | c1670bb1db1e41569ee1ebb18f18fa11
+  Parcels - NM - San Juan County | Feature Service | https://webmaps.sjcounty.net/arcgis/rest/services/Maps/CounterMap/MapServer/5 | GDITAdmin | e3d071014087420ba419637b5670353c
+  Parcels - NM - Roosevelt County | Feature Service | https://gis.ose.state.nm.us/arcgis/rest/services/Parcels/County_Parcels_2021/MapServer/22 | GDITAdmin | 1fc17ce77cca458e87ff76c90e4bd692
+  Parcels - NM - Otero County | Feature Service | https://services3.arcgis.com/iHv2akjE3QDYWb0T/arcgis/rest/services/Otero_County_Parcels_2021/FeatureServer/0 | GDITAdmin | 6a84ba2ca7ea4bb0bf597c68142af8b6
+  Parcels - NM - Sandoval County | Feature Service | https://services3.arcgis.com/CkhxOCyQmitz4nLa/arcgis/rest/services/Sandoval_County_Parcels/FeatureServer/0 | GDITAdmin | 3b4d93ec779f49efa5d09ae4f416cea3
+  Parcels - NM - Grant County | Feature Service | https://gis.ose.state.nm.us/arcgis/rest/services/Parcels/County_Parcels_2021/MapServer/9 | GDITAdmin | 0dc92334ed9a4672b84700e3b692ce26
+  Parcels - NM - Los Alamos County | Feature Service | https://gis.losalamosnm.us/securegis/rest/services/parcelviewer/ParcelViewerBaseLayers_AGOL/MapServer/2 | GDITAdmin | be9307f161884a38ba611c5537d7bb59
+  Parcels - NM - Harding County | Feature Service | https://gis.ose.state.nm.us/arcgis/rest/services/Parcels/County_Parcels_2021/MapServer/10 | GDITAdmin | 7c82dbbe3872454bb99bd3f0817355d4
+  Parcels - NM - Cibola County | Feature Service | https://gis.ose.state.nm.us/arcgis/rest/services/Parcels/County_Parcels_2021/MapServer/3 | GDITAdmin | 6a1e2fb70c1a4e3f99fc435e374a70ad
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20ID%22%20owner%3AGDITAdmin
+  Parcels - ID - Latah County | Feature Service | https://gis.latah.id.us/arcgis/rest/services/Appraiser_Data/MapServer/0 | GDITAdmin | fec4e026cca94d87937cfe624b7bbf4d
+  Parcels - ID - Madison County | Feature Service | https://madison.rexburg.org/mrgis/rest/services/Data/Parcels/MapServer/0 | GDITAdmin | 519cc385406343a580049b861b24148a
+  Parcels - ID - Clearwater County | Feature Service | https://gis3.clearwatercounty.org/arcgis2/rest/services/PublicServices/CadastralBase/MapServer/69 | GDITAdmin | 8d372afeee4741408eb4217e9a18f69d
+  Parcels - ID - Kootenai County | Feature Service | https://gis.kcgov.us/arcgis/rest/services/NewServices/Data_Layers/MapServer/8 | GDITAdmin | 5eafc57dc072477598bf77cf80587c40
+  Parcels - ID - Bannock County | Feature Service | https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0 | GDITAdmin | 133c1107f01e4dabb9b181f081a0efb2
+  Parcels - ID - Bingham County | Feature Service | https://www.co.bingham.id.us/arcgis/rest/services/General_Maps/Parcels_and_Ag_Use/MapServer/0 | GDITAdmin | 0aa36b6eb47d4d23bd1777ade4f2cc4b
+  Parcels - ID - Elmore County | Feature Service | https://services1.arcgis.com/Qqv4dYPC8Vv8e3c3/ArcGIS/rest/services/D3_Parcels/FeatureServer/3 | GDITAdmin | 204ebf7aba3d4cbda91a756ac6cd8758
+  Parcels - ID - Nez Perce County | Feature Service | https://gis.co.nezperce.id.us/arcgis/rest/services/Public/Operational/MapServer/1 | GDITAdmin | 4b78ae430bb74e1db08c3803636b2c0b
+  Parcels - ID - Idaho County | Feature Service | https://services7.arcgis.com/gqcDdwE7LMrYrEMJ/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | 6f613576107b43138b77a5a7e30c62f3
+  Parcels - ID - Jefferson County | Feature Service | https://grant.co.jefferson.id.us/arcgis/rest/services/Cadastre/MapServer/12 | GDITAdmin | 485e738dd6954660aad7e37982393c28
+  Parcels - ID - Ada County | Feature Service | https://adacountyassessor.org/arcgis/rest/services/External/ExternalMap/MapServer/24 | GDITAdmin | a4633cfe07104c60bda4fc9396c6316a
+  Parcels - ID - Caribou County | Feature Service | https://services1.arcgis.com/qnw9CxcuDG55fwTB/arcgis/rest/services/Caribou_Parcels_Webmap/FeatureServer/5 | GDITAdmin | f9c355ac25de401798be49cacc60b9e6
+  Parcels - ID - Valley County | Feature Service | https://services6.arcgis.com/ikurHvtarxfN6u3u/ArcGIS/rest/services/ParcelsForReporting/FeatureServer/19 | GDITAdmin | 45f2810abe134f82a04338fb7e17f6d0
+  Parcels - ID - Bonner County | Feature Service | https://cloudgis.bonnercountyid.gov/server/rest/services/Map_Services/Cadastral_Public/MapServer/0 | GDITAdmin | b0414f5b8aba4c1282408e664056da61
+  Parcels - ID - Blaine County | Feature Service | https://maps.co.blaine.id.us/server/rest/services/ParcelInfo/MapServer/5 | GDITAdmin | d1c52814c10445e6acbf40779e1411a5
+  Parcels - ID - Teton County | Feature Service | https://gisserver18.co.teton.id.us/arcgis/rest/services/PARCEL_ADDRESS_SEARCH/MapServer/5 | GDITAdmin | ef29baf2547b4e388b4b0feb586ac51c
+  Parcels - ID - Bonneville County | Feature Service | https://bonneville.esriemcs.com/arcgis/rest/services/ParcelViewer/MapServer/0 | GDITAdmin | 7b00a5062ed943b794543ff912cf6b06
+  Parcels - ID - Adams County | Feature Service | https://services9.arcgis.com/ab7oZGsZDc90ZJE2/arcgis/rest/services/Parcels/FeatureServer/0 | GDITAdmin | d4d6650e11c941a1a4c2b21ebb6cb01b
+  Parcels - MN - Hennepin County | Feature Service | https://gis.hennepin.us/arcgis/rest/services/HennepinData/LAND_PROPERTY/MapServer/1 | GDITAdmin | 213989fa0ada4b42b91967930f220b97
+  Parcels - ID - Boise County | WMS | https://maps.idahoparcels.us/cgi-bin/mapserv?SCALE=10414.059176942108&LAYER=parcels&MAP=/srv/geomoose/gm3-demo-data/./demo/parcels/boise/parcels.map | GDITAdmin | 251b5e0544e44bb8a15e98ecf42906d1
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22Parcels%20-%20SC%22%20owner%3AGDITAdmin
+  Parcels - SC - Clarendon County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/13 | GDITAdmin | c598440b0b964f1a91710a664ff71411
+  Parcels - SC - Anderson County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/3 | GDITAdmin | 634639d27496496ab15655b23c48d592
+  Parcels - SC - Dorchester County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/17 | GDITAdmin | efe5b34602424844a3c1a42c8932921f
+  Parcels - SC - Colleton County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/14 | GDITAdmin | d8cb319119a64acc931914a273cb3d56
+  Parcels - SC - Florence County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/20 | GDITAdmin | 71379aa40e4341dcbde293b4fba7fe68
+  Parcels - SC - Lexington County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/31 | GDITAdmin | 61082530b3a849979676442c15827abc
+  Parcels - SC - Orangeburg County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/37 | GDITAdmin | 8e3c7b0a033d4bb68c8a1efb34068fea
+  Parcels - SC - Bamberg County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/4 | GDITAdmin | bd3a2725864f4f179b3bf7abb6702508
+  Parcels - SC - Hampton County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/24 | GDITAdmin | a421a97d775849d5b526a64ac16c0389
+  Parcels - SC - Jasper County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/26 | GDITAdmin | ae9e346a40d3441e84b1030cbeee14be
+  Parcels - SC - Berkeley County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/7 | GDITAdmin | 59d7e15120604851b596c626e8cf6181
+  Parcels - SC - Charleston | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/9 | GDITAdmin | 41547634dfea42b588141b3d86cb6734
+  Parcels - SC - Williamsburg County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/44 | GDITAdmin | 6a397a90e752423b9ca577578a9f9c55
+  Parcels - SC - Chesterfield County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/12 | GDITAdmin | 8c9d263d79bc4b6abb5c0718080e29e9
+  Parcels - SC - Lancaster County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/28 | GDITAdmin | 35245a2bbd684305b30edf6fa6501343
+  Parcels - SC - Sumter County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/42 | GDITAdmin | 46b8b1107a7f44fe93e34fa0bec14c19
+  Parcels - SC - Kershaw County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/27 | GDITAdmin | 69a713d4626340ae848b9fab03ee6786
+  Parcels - SC - Lee County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/30 | GDITAdmin | e7a32f62b93f4ab2a783adbe72dc2ebb
+  Parcels - SC - Cherokee County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/10 | GDITAdmin | 135664e4fd214f2dbc7540bc4e486931
+  Parcels - SC - Darlington County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/15 | GDITAdmin | 210f3ddb51cf47f8b84e79c5fa0c54fa
+  Parcels - SC - Greenville County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/22 | GDITAdmin | e598af003f3f486eb10389f417ccae5e
+  Parcels - SC - Richland County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/39 | GDITAdmin | c7aab114e9714d67b114498b0770c2d7
+  Parcels - SC - Spartanburg County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/41 | GDITAdmin | 080c6c25e3154765ab7aca42d9054c08
+  Parcels - SC - Beaufort County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/6 | GDITAdmin | ed6ae7c4e4624a4282d65ee9d1498360
+  Parcels - SC - Pickens County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/38 | GDITAdmin | 330022126d4b4cc8be408aecf09f9ece
+  Parcels - SC - Aiken County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/1 | GDITAdmin | f6e4df7eb59e4223b4493c7a8c6db9ec
+  Parcels - SC - Horry County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/25 | GDITAdmin | d71b845614014fc084bb8b31d6ada216
+  Parcels - SC - Laurens County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/29 | GDITAdmin | 8adec60f77d04e96b5b0ecdcf23a8a36
+  Parcels - SC - McCormick County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/34 | GDITAdmin | 330b0ec78e434ea9a06898b18bee4942
+  Parcels - SC - Chester County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/11 | GDITAdmin | 0bd6a50ce3a6488887ea564e1abed49e
+  Parcels - SC - Newberry County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/35 | GDITAdmin | 22ee3304f59e4dcc9ddc91116c63acbf
+  Parcels - SC - Fairfield County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/19 | GDITAdmin | fc0606d78e214b37ac85553d82f75fe7
+  Parcels - SC - Greenwood County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/23 | GDITAdmin | 464d4d37f7984f5e9c2034123d4ef17d
+  Parcels - SC - Edgefield County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/18 | GDITAdmin | 5ffd0dd1feb94e7c81057e06714be8b4
+  Parcels - SC - Saluda County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/40 | GDITAdmin | 6f4553e8e8654dc395a8dd107ec81aa8
+  Parcels - SC - Georgetown County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/21 | GDITAdmin | e042d7b74b27434094cad759b3fa0d67
+  Parcels - SC - Abbeville County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/0 | GDITAdmin | bca08105b10e475e807cfa8913002a66
+  Parcels - SC - Marion County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/32 | GDITAdmin | 9aa086c4d6be4f2e8e1ba3573c98ef6e
+  Parcels - SC - Dillon County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/16 | GDITAdmin | 3599ac8000234aa6a3cd5ca8ecfec4e8
+  Parcels - SC - Union County | Feature Service | https://smpesri.scdot.org/arcgis/rest/services/GISMapping/SC_Parcels/MapServer/43 | GDITAdmin | 87a3580caaa94010a95d13ff3bd0ac30
