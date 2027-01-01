@@ -6266,6 +6266,7 @@ TN_EXPORTS = {
     "Tipton": ("https://services3.arcgis.com/dpcWjCfPyDdLMs5n/arcgis/rest/services/CAMAGISDATA/FeatureServer/0", "OID", True),
     "Washington": ("https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0", "FID", False),
     "Monroe": ("https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer/0", "FID", False),
+    "Maury": ("https://services6.arcgis.com/ubRvNDgGwwJuZMcL/ArcGIS/rest/services/Parcels/FeatureServer/1", "FID", False),
 }
 
 
