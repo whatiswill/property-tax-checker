@@ -1,156 +1,46 @@
 
-===== https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22SALEDATE%22%2C+%22outStatisticFieldName%22%3A+%22s%22%7D%2C+%7B%22statisticType%22%3A+%22max%22%2C+%22onStatisticField%22%3A+%22last_edited_date%22%2C+%22outStatisticFieldName%22%3A+%22e%22%7D%2C+%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&f=json
- status 200 application/json; charset=utf-8 771
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102729,"latestWkid":2272},"fields":[{"name":"s","type":"esriFieldTypeDate","alias":"s","sqlType":"sqlTypeDate","length":8,"domain":null,"defaultValue":null},{"name":"e","type":"esriFieldTypeDate","alias":"e","sqlType":"sqlTypeDate","length":8,"domain":null,"defaultValue":null},{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null}],"features":[{"attributes":{"s":1795996800000,"e":1797958530000,"n":104614}}]}\r\n'
-  parcel-like services: []
-  layers: []
-  feat: {"s": 1795996800000, "e": 1797958530000, "n": 104614}
+===== https://gis.luzernecounty.org/arcgis/rest/services/PublicMap/MapServer/1
+ FAILED <HTTPError 404: 'Not Found'>
 
-===== https://services1.arcgis.com/1Cfo0re3un0w6a30/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0/query?where=SQFT+%3E+0&outStatistics=%5B%7B%22statisticType%22%3A+%22count%22%2C+%22onStatisticField%22%3A+%22OBJECTID%22%2C+%22outStatisticFieldName%22%3A+%22n%22%7D%5D&groupByFieldsForStatistics=LUC&f=json
- status 200 application/json; charset=utf-8 9039
-  first bytes: b'{"objectIdFieldName":"OBJECTID","uniqueIdField":{"name":"OBJECTID","isSystemMaintained":true},"globalIdFieldName":"","geometryProperties":{"shapeAreaFieldName":"Shape__Area","shapeLengthFieldName":"Shape__Length","units":"esriFeet"},"geometryType":"esriGeometryPolygon","spatialReference":{"wkid":102729,"latestWkid":2272},"fields":[{"name":"n","type":"esriFieldTypeInteger","alias":"n","sqlType":"sqlTypeInteger","domain":null,"defaultValue":null},{"name":"LUC","type":"esriFieldTypeString","alias":"LUC","sqlType":"sqlTypeOther","length":255,"domain":null,"defaultValue":null}],"features":[{"attributes":{"n":281,"LUC":"Agricultural With Buildings (112)"}},{"attributes":{"n":195,"LUC":"Apartment - Townhouse Style (214)"}},{"attributes":{"n":710,"LUC":"Apartment Garden-3 Sty & Under (211)"}},{"attributes":{"n":164,"LUC":"Apt - Resident Conversion (5+) (202)"}},{"attributes":{"n":65,"LUC":"Auto Dealer - Full Service (331)"}},{"attributes":{"n":5,"LUC":"Auto Dealer - Sales Only (330)"}},{"attributes":{"n":118,"LUC":"Auto Service Garage (332)"}},{"attributes":{"n":1,"LUC":"Automobile Parts Manufacturing (414)"}},{"attributes":{"n":1,"LUC":"Auxiliary Improvement C/I (393)"}},{"attributes":{"n":4,"LUC":"Auxiliary Improvements (109)"}},{"attributes":{"n":1,"LUC":"Bakery (415)"}},{"attributes":{"n":72,"LUC":"Bank (351)"}},{"attributes":{"n":14,"LUC":"Bar/Lounge/Tavern (327)"}},{"attributes":{"n":1,"LUC":"Beauty Salon/Barbershop (312)"}},{"attributes":{"n":3,"LUC":"Bed And Breakfast (313)"}},{"attributes":{"n":19,"LUC":"Boarding/Rooming House/Frat (318)"}},{"attributes":{"n":1,"LUC":"Bottling Plant (416)"}},{"attributes":{"n":4,"LUC":"Bowling Alley (381)"}},{"attributes":{"n":13,"LUC":"Campground (304)"}},{"attributes":{"n":2,"LUC":"Candy Manufacturing (418)"}},{"attributes":{"n":14,"LUC":"Car Wash (Automatic) (337)"}},{"attributes":{"n":7,"LUC":"Car Wash (Manual) (336)"}},{"attributes":{"n":3,"LUC":"Cement Manufacturing (419)"}},{"attributes":{"n":4,"LUC":"Cemetery (601)"}},{"attributes":{"n":1,"LUC":"Cinema/Theater (365)"}},{"attributes":{"n":1900,"LUC":"Clean & Green: Ag Use-Improved (124)"}},{"attributes":{"n":3,"LUC":"Clean & Green: Ag Use-Vacant (125)"}},{"attributes":{"n":764,"LUC":"Clean & Green: Forest-Improved (128)"}},{"attributes":{"n":2,"LUC":"Clean & Green: Forest-Vacant (129)"}},{"attributes":{"n":185,"LUC":"Clean & Green: Reserve-Improvd (126)"}},{"attributes":{"n":2,"LUC":"Club House (388)"}},{"attributes":{"n":21,"LUC":"College And University (613)"}},{"attributes":{"n":4,"LUC":"Commercial - Mixed Use (320)"}},{"attributes":{"n":10,"LUC":"Community Shopping Center (342)"}},{"attributes":{"n":5,"LUC":"Condominium (Common Element) (106)"}},{"attributes":{"n":5694,"LUC":"Condominium (Fee Simple) (107)"}},{"attributes":{"n":75,"LUC":"Convenience Food Market (348)"}},{"attributes":{"n":1,"LUC":"Correctional (670)"}},{"attributes":{"n":3,"LUC":"Cultural Facilities (680)"}},{"attributes":{"n":2,"LUC":"Dairy (426)"}},{"attributes":{"n":27,"LUC":"Day Care Center (369)"}},{"attributes":{"n":4,"LUC":"Department Store (346)"}},{"attributes":{"n":7,"LUC":"Discount Department Store (345)"}},{"attributes":{"n":200,"LUC":"Downtown Row Type (371)"}},{"attributes":{"n":12,"LUC":"Electronic Components Manufac. (429)"}},{"attributes":{"n":41,"LUC":"Emergency Services (660)"}},{"attributes":{"n":4,"LUC":"Fast Food - General (325)"}},{"attributes":{"n":55,"LUC":"Fast Food - National Chain (324)"}},{"attributes":{"n":2,"LUC":"Feed And Flour Manufacturing (431)"}},{"attributes":{"n":2,"LUC":"Food Processing (433)"}},{"attributes":{"n":2,"LUC":"Food Stand (323)"}},{"attributes":{"n":15,"LUC":"Funeral Home (361)"}},{"attributes":{"n":379,"LUC":"General Commercial (303)"}},{"attributes":{"n":5,"LUC":"General Commercial Vacant Land (300)"}},{"attributes":{"n":1,"LUC":"Glass Manufacturing (434)"}},{"attributes":{"n":11,"LUC":"Golf Course (389)"}},{"attributes":{"n":4,"LUC":"Grain And Milling Products Man (436)"}},{"attributes":{"n":13,"LUC":"Graphic Arts Print Shop,Engrvg (457)"}},{"attributes":{"n":8,"LUC":"Greenhouse/Florist (370)"}},{"attributes":{"n":7,"LUC":"Health Spa (383)"}},{"attributes":{"n":15,"LUC":"High Rise Apartments (212)"}},{"attributes":{"n":8,"LUC":"Hospital (640)"}},{"attributes":{"n":13,"LUC":"Hotel/Motel High Rise (314)"}},{"attributes":{"n":34,"LUC":"Hotel/Motel Low Rise (315)"}},{"attributes":{"n":3,"LUC":"Laundry/Dry Cleaner (357)"}},{"attributes":{"n":2,"LUC":"Legitimate Theater (363)"}},{"attributes":{"n":10,"LUC":"Library (611)"}},{"attributes":{"n":2,"LUC":"Local Parks/Game Lands (608)"}},{"attributes":{"n":1,"LUC":"Logging, Cutting Of Timber (440)"}},{"attributes":{"n":3,"LUC":"Lumber Storage (392)"}},{"attributes":{"n":2,"LUC":"Machinery & Equipment Manufac. (441)"}},{"attributes":{"n":1,"LUC":"Maintenance Facility (394)"}},{"attributes":{"n":41,"LUC":"Manufacturing/Processing (401)"}},{"attributes":{"n":119,"LUC":"Medical Office (349)"}},{"attributes":{"n":14,"LUC":"Metal Working (443)"}},{"attributes":{"n":1,"LUC":"Mining, Strip (445)"}},{"attributes":{"n":37,"LUC":"Mini-Warehouse (396)"}},{"attributes":{"n":508,"LUC":"Mixed Commercial/Residential (319)"}},{"attributes":{"n":546,"LUC":"Mixed Residential/Commercial (105)"}},{"attributes":{"n":1377,"LUC":"Mobile Home (108)"}},{"attributes":{"n":23,"LUC":"Mobile Home Park (302)"}},{"attributes":{"n":38,"LUC":"Mountain 10+ Acres W/Building (117)"}},{"attributes":{"n":2,"LUC":"Newspaper Plant (448)"}},{"attributes":{"n":21,"LUC":"Non-Ag 10+ Acres With Building (115)"}},{"attributes":{"n":12,"LUC":"Nursing Home (316)"}},{"attributes":{"n":3,"LUC":"Office Building High Rise (5+) (354)"}},{"attributes":{"n":515,"LUC":"Office Building Low Rise (1-4) (353)"}},{"attributes":{"n":10,"LUC":"Office Condominium (355)"}},{"attributes":{"n":136,"LUC":"Office/Warehouse (397)"}},{"attributes":{"n":2,"LUC":"Oil & Gas Pipeline-Not Public (449)"}},{"attributes":{"n":1,"LUC":"Open Space (133)"}},{"attributes":{"n":396,"LUC":"Other Miscellaneous Exempt ('
-  parcel-like services: []
-  layers: []
-  feat: {"n": 281, "LUC": "Agricultural With Buildings (112)"}
-  feat: {"n": 195, "LUC": "Apartment - Townhouse Style (214)"}
-  feat: {"n": 710, "LUC": "Apartment Garden-3 Sty & Under (211)"}
-  feat: {"n": 164, "LUC": "Apt - Resident Conversion (5+) (202)"}
-  feat: {"n": 65, "LUC": "Auto Dealer - Full Service (331)"}
-  feat: {"n": 5, "LUC": "Auto Dealer - Sales Only (330)"}
-  feat: {"n": 118, "LUC": "Auto Service Garage (332)"}
-  feat: {"n": 1, "LUC": "Automobile Parts Manufacturing (414)"}
-  feat: {"n": 1, "LUC": "Auxiliary Improvement C/I (393)"}
-  feat: {"n": 4, "LUC": "Auxiliary Improvements (109)"}
-  feat: {"n": 1, "LUC": "Bakery (415)"}
-  feat: {"n": 72, "LUC": "Bank (351)"}
-  feat: {"n": 14, "LUC": "Bar/Lounge/Tavern (327)"}
-  feat: {"n": 1, "LUC": "Beauty Salon/Barbershop (312)"}
-  feat: {"n": 3, "LUC": "Bed And Breakfast (313)"}
-  feat: {"n": 19, "LUC": "Boarding/Rooming House/Frat (318)"}
-  feat: {"n": 1, "LUC": "Bottling Plant (416)"}
-  feat: {"n": 4, "LUC": "Bowling Alley (381)"}
-  feat: {"n": 13, "LUC": "Campground (304)"}
-  feat: {"n": 2, "LUC": "Candy Manufacturing (418)"}
-  feat: {"n": 14, "LUC": "Car Wash (Automatic) (337)"}
-  feat: {"n": 7, "LUC": "Car Wash (Manual) (336)"}
-  feat: {"n": 3, "LUC": "Cement Manufacturing (419)"}
-  feat: {"n": 4, "LUC": "Cemetery (601)"}
-  feat: {"n": 1, "LUC": "Cinema/Theater (365)"}
-  feat: {"n": 1900, "LUC": "Clean & Green: Ag Use-Improved (124)"}
-  feat: {"n": 3, "LUC": "Clean & Green: Ag Use-Vacant (125)"}
-  feat: {"n": 764, "LUC": "Clean & Green: Forest-Improved (128)"}
-  feat: {"n": 2, "LUC": "Clean & Green: Forest-Vacant (129)"}
-  feat: {"n": 185, "LUC": "Clean & Green: Reserve-Improvd (126)"}
-  feat: {"n": 2, "LUC": "Club House (388)"}
-  feat: {"n": 21, "LUC": "College And University (613)"}
-  feat: {"n": 4, "LUC": "Commercial - Mixed Use (320)"}
-  feat: {"n": 10, "LUC": "Community Shopping Center (342)"}
-  feat: {"n": 5, "LUC": "Condominium (Common Element) (106)"}
-  feat: {"n": 5694, "LUC": "Condominium (Fee Simple) (107)"}
-  feat: {"n": 75, "LUC": "Convenience Food Market (348)"}
-  feat: {"n": 1, "LUC": "Correctional (670)"}
-  feat: {"n": 3, "LUC": "Cultural Facilities (680)"}
-  feat: {"n": 2, "LUC": "Dairy (426)"}
-  feat: {"n": 27, "LUC": "Day Care Center (369)"}
-  feat: {"n": 4, "LUC": "Department Store (346)"}
-  feat: {"n": 7, "LUC": "Discount Department Store (345)"}
-  feat: {"n": 200, "LUC": "Downtown Row Type (371)"}
-  feat: {"n": 12, "LUC": "Electronic Components Manufac. (429)"}
-  feat: {"n": 41, "LUC": "Emergency Services (660)"}
-  feat: {"n": 4, "LUC": "Fast Food - General (325)"}
-  feat: {"n": 55, "LUC": "Fast Food - National Chain (324)"}
-  feat: {"n": 2, "LUC": "Feed And Flour Manufacturing (431)"}
-  feat: {"n": 2, "LUC": "Food Processing (433)"}
-  feat: {"n": 2, "LUC": "Food Stand (323)"}
-  feat: {"n": 15, "LUC": "Funeral Home (361)"}
-  feat: {"n": 379, "LUC": "General Commercial (303)"}
-  feat: {"n": 5, "LUC": "General Commercial Vacant Land (300)"}
-  feat: {"n": 1, "LUC": "Glass Manufacturing (434)"}
-  feat: {"n": 11, "LUC": "Golf Course (389)"}
-  feat: {"n": 4, "LUC": "Grain And Milling Products Man (436)"}
-  feat: {"n": 13, "LUC": "Graphic Arts Print Shop,Engrvg (457)"}
-  feat: {"n": 8, "LUC": "Greenhouse/Florist (370)"}
-  feat: {"n": 7, "LUC": "Health Spa (383)"}
-  feat: {"n": 15, "LUC": "High Rise Apartments (212)"}
-  feat: {"n": 8, "LUC": "Hospital (640)"}
-  feat: {"n": 13, "LUC": "Hotel/Motel High Rise (314)"}
-  feat: {"n": 34, "LUC": "Hotel/Motel Low Rise (315)"}
-  feat: {"n": 3, "LUC": "Laundry/Dry Cleaner (357)"}
-  feat: {"n": 2, "LUC": "Legitimate Theater (363)"}
-  feat: {"n": 10, "LUC": "Library (611)"}
-  feat: {"n": 2, "LUC": "Local Parks/Game Lands (608)"}
-  feat: {"n": 1, "LUC": "Logging, Cutting Of Timber (440)"}
-  feat: {"n": 3, "LUC": "Lumber Storage (392)"}
-  feat: {"n": 2, "LUC": "Machinery & Equipment Manufac. (441)"}
-  feat: {"n": 1, "LUC": "Maintenance Facility (394)"}
-  feat: {"n": 41, "LUC": "Manufacturing/Processing (401)"}
-  feat: {"n": 119, "LUC": "Medical Office (349)"}
-  feat: {"n": 14, "LUC": "Metal Working (443)"}
-  feat: {"n": 1, "LUC": "Mining, Strip (445)"}
-  feat: {"n": 37, "LUC": "Mini-Warehouse (396)"}
-  feat: {"n": 508, "LUC": "Mixed Commercial/Residential (319)"}
-  feat: {"n": 546, "LUC": "Mixed Residential/Commercial (105)"}
-  feat: {"n": 1377, "LUC": "Mobile Home (108)"}
-  feat: {"n": 23, "LUC": "Mobile Home Park (302)"}
-  feat: {"n": 38, "LUC": "Mountain 10+ Acres W/Building (117)"}
-  feat: {"n": 2, "LUC": "Newspaper Plant (448)"}
-  feat: {"n": 21, "LUC": "Non-Ag 10+ Acres With Building (115)"}
-  feat: {"n": 12, "LUC": "Nursing Home (316)"}
-  feat: {"n": 3, "LUC": "Office Building High Rise (5+) (354)"}
-  feat: {"n": 515, "LUC": "Office Building Low Rise (1-4) (353)"}
-  feat: {"n": 10, "LUC": "Office Condominium (355)"}
-  feat: {"n": 136, "LUC": "Office/Warehouse (397)"}
-  feat: {"n": 2, "LUC": "Oil & Gas Pipeline-Not Public (449)"}
-  feat: {"n": 1, "LUC": "Open Space (133)"}
-  feat: {"n": 396, "LUC": "Other Miscellaneous Exempt (604)"}
-  feat: {"n": 2, "LUC": "Parking Lot - Paved (339)"}
-  feat: {"n": 1, "LUC": "Petroleum Refinery (453)"}
-  feat: {"n": 1, "LUC": "Pipeline Manufacturing (454)"}
-  feat: {"n": 5, "LUC": "Planned Community (Common) (130)"}
-  feat: {"n": 1607, "LUC": "Planned Community (Fee Simple) (131)"}
-  feat: {"n": 1, "LUC": "Plastic Products-Special Tools (456)"}
-  feat: {"n": 3, "LUC": "Post Office (602)"}
-  feat: {"n": 1, "LUC": "Pulp And Paper (458)"}
-  feat: {"n": 1, "LUC": "Rail/Bus/Air Terminal (690)"}
-  feat: {"n": 1, "LUC": "Railroad Car Manufacturing (460)"}
-  feat: {"n": 28, "LUC": "Recreational/Health (610)"}
-  feat: {"n": 6, "LUC": "Recycling/Salvage/Junk Yard (402)"}
-  feat: {"n": 283, "LUC": "Religious (620)"}
-  feat: {"n": 1, "LUC": "Res. On Commercial Value Land (301)"}
-  feat: {"n": 16, "LUC": "Residental Apt Over A Garage (111)"}
-  feat: {"n": 72239, "LUC": "Residential 1 Family (101)"}
-  feat: {"n": 1637, "LUC": "Residential 2 Family (102)"}
-  feat: {"n": 313, "LUC": "Residential 3 Family (103)"}
-  feat: {"n": 2, "LUC": "Residential 4 Family (104)"}
-  feat: {"n": 71, "LUC": "Residential On Apt. Value Land (201)"}
-  feat: {"n": 44, "LUC": "Residential Vacant Land (100)"}
-  feat: {"n": 88, "LUC": "Restaurant - General (321)"}
-  feat: {"n": 19, "LUC": "Restaurant - National Chain (322)"}
-  feat: {"n": 28, "LUC": "Retail - Multiple Occupancy (374)"}
-  feat: {"n": 250, "LUC": "Retail - Single Occupancy (373)"}
-  feat: {"n": 8, "LUC": "Retail Condominium (356)"}
-  feat: {"n": 4, "LUC": "Retirement Community (317)"}
-  feat: {"n": 1, "LUC": "Rubber Manufact-Tire Recapping (461)"}
-  feat: {"n": 5, "LUC": "Savings Institution (352)"}
-  feat: {"n": 1, "LUC": "Saw Mills - Temporary (466)"}
-  feat: {"n": 65, "LUC": "School (612)"}
-  feat: {"n": 487, "LUC": "Seasonal Dwelling (121)"}
-  feat: {"n": 29, "LUC": "Service Station With Bays (333)"}
-  feat: {"n": 2, "LUC": "Service Station Without Bays (334)"}
-  feat: {"n": 1, "LUC": "Sewage Treatment (707)"}
-  feat: {"n": 3, "LUC": "Skating Rink (382)"}
-  feat: {"n": 18, "LUC": "Social/Fraternal Hall (367)"}
-  feat: {"n": 14, "LUC": "Stone,Gravel,Quarries,Shale,.. (459)"}
-  feat: {"n": 35, "LUC": "Strip Shopping Center (344)"}
-  feat: {"n": 10, "LUC": "Supermarket (347)"}
-  feat: {"n": 2, "LUC": "Textile Manufacturing (467)"}
-  feat: {"n": 4, "LUC": "Truck Stop (335)"}
-  feat: {"n": 19, "LUC": "Truck Terminal (395)"}
-  feat: {"n": 10, "LUC": "Unsound Residential Structure (110)"}
-  feat: {"n": 14, "LUC": "Vacant Exempt Land (600)"}
-  feat: {"n": 673, "LUC": "VETERAN, EXEMPT (614)"}
-  feat: {"n": 13, "LUC": "Veterinary Clinic (362)"}
-  feat: {"n": 137, "LUC": "Warehouse (398)"}
-  feat: {"n": 1, "LUC": "Warehouse, Pre-Fabricated (399)"}
-  feat: {"n": 1, "LUC": "Wireless SF With Land (722)"}
-  feat: {"n": 3, "LUC": "Woodworking Shop (469)"}
+===== https://gis.lyco.org/arcgis/rest/services/Parcels/MapServer/4
+ name: Parcels | max rows per page: 2000
+  fields: DBO.Parcels.OBJECTID | DBO.Parcels.TXID_NMBR | DBO.Parcels.PARCEL | DBO.ParcelAttributes.FULL_NAME | DBO.ParcelAttributes.OWNER_ADD | DBO.ParcelAttributes.OWNER_ADD2 | DBO.ParcelAttributes.OWNER_CITY | DBO.ParcelAttributes.OWNER_ST | DBO.ParcelAttributes.OWNER_ZIP | DBO.ParcelAttributes.MUNIC | DBO.ParcelAttributes.SITUS | DBO.ParcelAttributes.DEED | DBO.ParcelAttributes.DEED_ACRES | DBO.ParcelAttributes.LYCOONLINE | DBO.Parcels.Shape | DBO.Parcels.GlobalID
+ rows: 51453
+  columns: DBO.Parcels.OBJECTID | DBO.Parcels.TXID_NMBR | DBO.Parcels.PARCEL | DBO.ParcelAttributes.FULL_NAME | DBO.ParcelAttributes.OWNER_ADD | DBO.ParcelAttributes.OWNER_ADD2 | DBO.ParcelAttributes.OWNER_CITY | DBO.ParcelAttributes.OWNER_ST | DBO.ParcelAttributes.OWNER_ZIP | DBO.ParcelAttributes.MUNIC | DBO.ParcelAttributes.SITUS | DBO.ParcelAttributes.DEED | DBO.ParcelAttributes.DEED_ACRES | DBO.ParcelAttributes.LYCOONLINE | DBO.Parcels.Shape | DBO.Parcels.GlobalID
+  row: {"DBO.Parcels.OBJECTID": 152342, "DBO.Parcels.TXID_NMBR": "10-001-100", "DBO.Parcels.PARCEL": "10-0010010000000-", "DBO.ParcelAttributes.FULL_NAME": "(hidden)", "DBO.ParcelAttributes.OWNER_ADD": "(hidden)", "DBO.ParcelAttributes.OWNER_ADD2": "(hidden)", "DBO.ParcelAttributes.OWNER_CITY": "(hidden)", "DBO.ParcelAttributes.OWNER_ST": "(hidden)", "DBO.ParcelAttributes.OWNER_ZIP": "(hidden)", "DBO.ParcelAttributes.MUNIC": "Duboistown Boro", "DBO.ParcelAttributes.SITUS": "(words)", "DBO.ParcelAttributes.DEED": "-", "DBO.ParcelAttributes.DEED_ACRES": 3.5, "DBO.ParcelAttributes.LYCOONLINE": "https://propertyinfo.lyco.org/Datalets/Datalet.aspx?UseSearch=no&pin=10-0010010000000-", "DBO.Parcels.Shape": null, "DBO.Parcels.GlobalID": "{4D2B8022-2590-486B-BC71-D668E86C66EA}"}
+  row: {"DBO.Parcels.OBJECTID": 152343, "DBO.Parcels.TXID_NMBR": "10-001-200", "DBO.Parcels.PARCEL": "10-0010020000000-", "DBO.ParcelAttributes.FULL_NAME": "(hidden)", "DBO.ParcelAttributes.OWNER_ADD": "(hidden)", "DBO.ParcelAttributes.OWNER_ADD2": "(hidden)", "DBO.ParcelAttributes.OWNER_CITY": "(hidden)", "DBO.ParcelAttributes.OWNER_ST": "(hidden)", "DBO.ParcelAttributes.OWNER_ZIP": "(hidden)", "DBO.ParcelAttributes.MUNIC": "Duboistown Boro", "DBO.ParcelAttributes.SITUS": "(words)", "DBO.ParcelAttributes.DEED": "9380-0506", "DBO.ParcelAttributes.DEED_ACRES": 3.61, "DBO.ParcelAttributes.LYCOONLINE": "https://propertyinfo.lyco.org/Datalets/Datalet.aspx?UseSearch=no&pin=10-0010020000000-", "DBO.Parcels.Shape": null, "DBO.Parcels.GlobalID": "{E5622EF0-AEB3-4E13-9EF8-CEDB098C3E85}"}
+
+===== https://gis.blairco.org/arcgis/rest/services/BCWebMap/WebParcels/MapServer/0
+ FAILED URLError(TimeoutError('timed out'))
+
+===== https://mapping.adamscounty.us/arcgis/rest/services/AGOL/Parcel_Owners/FeatureServer/0
+ FAILED URLError(gaierror(-2, 'Name or service not known'))
+
+===== https://gis.mbakerintl.com/server/rest/services/InfoAtlas/Parcels/MapServer/9
+ FAILED URLError(TimeoutError('timed out'))
+
+===== https://gis.co.butler.pa.us/arcgis/rest/services/PAT/ButlerPA_PAT_Taxmap/MapServer/4
+ FAILED URLError(gaierror(-2, 'Name or service not known'))
+
+===== https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/mercer_county_pa_parcels/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://www.monroegis.org/webadaptor/rest/services/public/MapServer/3
+ name: Parcels | max rows per page: 1000
+  fields: OBJECTID | TOWNSHIP | MAPNUMBER | PARID | IAS_TAXYEAR | OWNER | LOCATION | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+ rows: 108873
+  columns: OBJECTID | TOWNSHIP | MAPNUMBER | PARID | IAS_TAXYEAR | OWNER | LOCATION | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+  row: {"OBJECTID": 2, "TOWNSHIP": "(hidden)", "MAPNUMBER": null, "PARID": null, "IAS_TAXYEAR": null, "OWNER": "(hidden)", "LOCATION": null, "SHAPE": null, "SHAPE.STArea()": 753707.9998779297, "SHAPE.STLength()": 10044.805841803984}
+  row: {"OBJECTID": 3, "TOWNSHIP": "(hidden)", "MAPNUMBER": null, "PARID": null, "IAS_TAXYEAR": null, "OWNER": "(hidden)", "LOCATION": null, "SHAPE": null, "SHAPE.STArea()": 977652.180847168, "SHAPE.STLength()": 20662.064299672107}
+
+===== https://services6.arcgis.com/0AlbvN7ye5x3v4IA/arcgis/rest/services/Parcels/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://wcsvrgis.washcopa.org/arcgis1051/rest/services/AGOL/Parcels_slim_attributes/MapServer/0
+ FAILED URLError(gaierror(-2, 'Name or service not known'))
