@@ -1,58 +1,7 @@
 
-===== https://services3.arcgis.com/bmrnS1GnJG9pdwm3/arcgis/rest/services/AGO_Public_gdb/FeatureServer/7
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/MapServer/0
- name: TaxlotOwners | max rows per page: 1000
-  fields: OBJECTID | Account_Num | MapTaxlot | Tax_Code_Area | ORTaxlot | Situs_Addr1 | Situs_City | Situs_State | Situs_Zip | Party_Name | In_Care_Of | Mail_Line1 | Mail_Line2 | Mail_City | Mail_State | Mail_Zip | MapNumber | Shape | Shape.STArea() | Shape.STLength()
- rows: 107915
-  columns: OBJECTID | Account_Num | MapTaxlot | Tax_Code_Area | ORTaxlot | Situs_Addr1 | Situs_City | Situs_State | Situs_Zip | Party_Name | In_Care_Of | Mail_Line1 | Mail_Line2 | Mail_City | Mail_State | Mail_Zip | MapNumber | Shape | Shape.STArea() | Shape.STLength()
-  row: {"OBJECTID": 1, "Account_Num": "000012", "MapTaxlot": "103290000100", "Tax_Code_Area": "0803", "ORTaxlot": "0210.00S03.00W2900--000000100", "Situs_Addr1": "UNASSIGNED", "Situs_City": "ALBANY", "Situs_State": "OR", "Situs_Zip": "97321", "Party_Name": "(hidden)", "In_Care_Of": null, "Mail_Line1": "(hidden)", "Mail_Line2": "(hidden)", "Mail_City": "(hidden)", "Mail_State": "(hidden)", "Mail_Zip": "(hidden)", "MapNumber": "10329", "Shape": null, "Shape.STArea()": 662769.9985351562, "Shape.STLength()": 3595.775560671159}
-  row: {"OBJECTID": 2, "Account_Num": "000012", "MapTaxlot": "103290000100", "Tax_Code_Area": "0803", "ORTaxlot": "0210.00S03.00W2900--000000100", "Situs_Addr1": "UNASSIGNED", "Situs_City": "ALBANY", "Situs_State": "OR", "Situs_Zip": "97321", "Party_Name": "(hidden)", "In_Care_Of": null, "Mail_Line1": "(hidden)", "Mail_Line2": "(hidden)", "Mail_City": "(hidden)", "Mail_State": "(hidden)", "Mail_Zip": "(hidden)", "MapNumber": "10329", "Shape": null, "Shape.STArea()": 662769.9985351562, "Shape.STLength()": 3595.775560671159}
-
-===== https://services6.arcgis.com/nxEeSkbuddqUS9zv/arcgis/rest/services/Douglas_County_Oregon_Base_Map/FeatureServer/7
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://services5.arcgis.com/W1uyphp8h2tna3qJ/arcgis/rest/services/Lincoln_County_Tax_Lots/FeatureServer/1
- name: taxlot21 | max rows per page: 2000
-  fields: FID | County | Town | TownPart | TownDir | Range | RangePart | RangeDir | SecNumber | Qtr | QtrQtr | Anomaly | MapSufType | MapNumber | ORMapNum | Taxlot | MapTaxlot | ORTaxlot | TaxlotAcre | ReliaCode | TaxLotFeet | MapClass | MapRelCode | MapSufNum | REFLink | SpecialInt | Shape__Area | Shape__Length
- rows: 46774
-  columns: FID | County | Town | TownPart | TownDir | Range | RangePart | RangeDir | SecNumber | Qtr | QtrQtr | Anomaly | MapSufType | MapNumber | ORMapNum | Taxlot | MapTaxlot | ORTaxlot | TaxlotAcre | ReliaCode | TaxLotFeet | MapClass | MapRelCode | MapSufNum | REFLink | SpecialInt | Shape__Area | Shape__Length
-  row: {"FID": 1, "County": 21, "Town": "(hidden)", "TownPart": "(hidden)", "TownDir": "(hidden)", "Range": 9, "RangePart": 0, "RangeDir": "W", "SecNumber": 0, "Qtr": "0", "QtrQtr": "0", "Anomaly": "--", "MapSufType": "0", "MapNumber": "06-09-00-00", "ORMapNum": "2106.00S09.00W0000--0000", "Taxlot": "400", "MapTaxlot": "06-09-00-00-00400-00", "ORTaxlot": "2106.00S09.00W0000--000000400", "TaxlotAcre": 103.21, "ReliaCode": 0, "TaxLotFeet": 0, "MapClass": " ", "MapRelCode": " ", "MapSufNum": 0, "REFLink": " ", "SpecialInt": " ", "Shape__Area": 824458.3046875, "Shape__Length": 5026.0360835663105}
-  row: {"FID": 2, "County": 21, "Town": "(hidden)", "TownPart": "(hidden)", "TownDir": "(hidden)", "Range": 9, "RangePart": 0, "RangeDir": "W", "SecNumber": 0, "Qtr": "0", "QtrQtr": "0", "Anomaly": "--", "MapSufType": "0", "MapNumber": "06-09-00-00", "ORMapNum": "2106.00S09.00W0000--0000", "Taxlot": "0ROAD", "MapTaxlot": "06-09-00-00-0ROAD-00", "ORTaxlot": "2106.00S09.00W0000--00000ROAD", "TaxlotAcre": 0, "ReliaCode": 0, "TaxLotFeet": 0, "MapClass": " ", "MapRelCode": " ", "MapSufNum": 0, "REFLink": " ", "SpecialInt": " ", "Shape__Area": 30088.3828125, "Shape__Length": 1253.1620113454421}
-
-===== https://delta.co.clatsop.or.us/server/rest/services/Taxlots/FeatureServer/1
- name: Taxlots | max rows per page: 5000
-  fields: OBJECTID | Taxlot | ORTaxlot | Shape__Area | TAXMAPKEY | TAXMAPNUM | TAXLOTKEY | PROPERTY_C | STAT_CLASS | YEAR_BUILT | OWNER_LINE | OWNER_LL_1 | STREET_ADD | OPTIONAL_A | OWNER_LL_2 | PO_BOX | UNIT_NUMBE | CITY | STATE | ZIP_CODE | SITUS_ADDR | SITUS_CITY | MA | NH | IN_CARE_OF | TAXCODE | MAPNUM | ACCOUNT_ID | SIMapTax | OwnSitLot | Labeling | SEPTIC_STATUS
- rows: 35473
-  columns: OBJECTID | Taxlot | ORTaxlot | Shape__Area | TAXMAPKEY | TAXMAPNUM | TAXLOTKEY | PROPERTY_C | STAT_CLASS | YEAR_BUILT | OWNER_LINE | OWNER_LL_1 | STREET_ADD | OPTIONAL_A | OWNER_LL_2 | PO_BOX | UNIT_NUMBE | CITY | STATE | ZIP_CODE | SITUS_ADDR | SITUS_CITY | MA | NH | IN_CARE_OF | TAXCODE | MAPNUM | ACCOUNT_ID | SIMapTax | OwnSitLot | Labeling | SEPTIC_STATUS
-  row: {"OBJECTID": 10622044, "Taxlot": "1200", "ORTaxlot": "0404.00N07.00W0000--000001200", "Shape__Area": 3715657.507479626, "TAXMAPKEY": "407000001200", "TAXMAPNUM": "4_7", "TAXLOTKEY": "407000001200", "PROPERTY_C": "661", "STAT_CLASS": "000", "YEAR_BUILT": null, "OWNER_LINE": "(hidden)", "OWNER_LL_1": "(hidden)", "STREET_ADD": "PO Box 19401", "OPTIONAL_A": null, "OWNER_LL_2": "(hidden)", "PO_BOX": "19401", "UNIT_NUMBE": null, "CITY": "Portland", "STATE": "OR", "ZIP_CODE": "97280", "SITUS_ADDR": null, "SITUS_CITY": null, "MA": "2", "NH": "J", "IN_CARE_OF": null, "TAXCODE": "0801", "MAPNUM": "4.7", "ACCOUNT_ID": 1057, "SIMapTax": "407000001200", "OwnSitLot": "(hidden)", "Labeling": "(words)", "SEPTIC_STATUS": null}
-  row: {"OBJECTID": 10622045, "Taxlot": "1200", "ORTaxlot": "0404.00N07.00W0000--000001200", "Shape__Area": 3715657.507479626, "TAXMAPKEY": "407000001200", "TAXMAPNUM": "4_7", "TAXLOTKEY": "407000001200", "PROPERTY_C": "661", "STAT_CLASS": "300", "YEAR_BUILT": 1948.0, "OWNER_LINE": "(hidden)", "OWNER_LL_1": "(hidden)", "STREET_ADD": "PO Box 19401", "OPTIONAL_A": null, "OWNER_LL_2": "(hidden)", "PO_BOX": "19401", "UNIT_NUMBE": null, "CITY": "Portland", "STATE": "OR", "ZIP_CODE": "97280", "SITUS_ADDR": null, "SITUS_CITY": null, "MA": "2", "NH": "J", "IN_CARE_OF": null, "TAXCODE": "0802", "MAPNUM": "4.7", "ACCOUNT_ID": 1058, "SIMapTax": "407000001200", "OwnSitLot": "(hidden)", "Labeling": "(words)", "SEPTIC_STATUS": null}
-
-===== https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0
- name: Taxlots | max rows per page: 999999
-  fields: SQFT | SIZE | GlobalID | OBJECTID | IMAGE2 | IMAGE | MAPNUM | ACCOUNT_ID | MAP_TAX | ACCELA_MT | OWNER | AGENT | M_ADDRESS | M_CITY | M_STATE | ZIP | PRIMARY_SI | PRIMARY_HO | PROPERTY_C | MA | SA | CODE | DESCRIPTIO | NUMHOUSES | NUMBUILDIN | UNIT_ID | UNIT_ID_CO | DWEL_HIS | ACRES | Shape | OBJECTID_1 | Shape.STArea() | Shape.STLength()
- rows: 28836
-  columns: SQFT | SIZE | GlobalID | OBJECTID | IMAGE2 | IMAGE | MAPNUM | ACCOUNT_ID | MAP_TAX | ACCELA_MT | OWNER | AGENT | M_ADDRESS | M_CITY | M_STATE | ZIP | PRIMARY_SI | PRIMARY_HO | PROPERTY_C | MA | SA | CODE | DESCRIPTIO | NUMHOUSES | NUMBUILDIN | UNIT_ID | UNIT_ID_CO | DWEL_HIS | ACRES | Shape | OBJECTID_1 | Shape.STArea() | Shape.STLength()
-  row: {"SQFT": 0, "SIZE": "63.63 ac", "GlobalID": "{481A4A37-C808-4517-B596-0784C94D973B}", "OBJECTID": null, "IMAGE2": "7410", "IMAGE": "7410.pdf", "MAPNUM": "7041000", "ACCOUNT_ID": 27838, "MAP_TAX": "7N4W1000 1001", "ACCELA_MT": "7410-00-01001", "OWNER": "(hidden)", "AGENT": " ", "M_ADDRESS": "(hidden)", "M_CITY": "(hidden)", "M_STATE": "(hidden)", "ZIP": "97016", "PRIMARY_SI": "19992 BEAVER FALLS RD CLATSKANIE OR 97016", "PRIMARY_HO": "19992", "PROPERTY_C": "649", "MA": "05", "SA": "51", "CODE": "014", "DESCRIPTIO": "(words)", "NUMHOUSES": "1", "NUMBUILDIN": "1", "UNIT_ID": "18114", "UNIT_ID_CO": "1", "DWEL_HIS": 0, "ACRES": 63.63, "Shape": null, "OBJECTID_1": 2015072, "Shape.STArea()": 1651.4397127370644, "Shape.STLength()": 214.20440430501762}
-  row: {"SQFT": 6945, "SIZE": "6945 sf", "GlobalID": "{AA8E3984-AA10-401A-8241-A3DBD34DCA28}", "OBJECTID": null, "IMAGE2": "7216BB", "IMAGE": "7216BB.pdf", "MAPNUM": "70216BB", "ACCOUNT_ID": 429084, "MAP_TAX": "7N2W16BB 3109", "ACCELA_MT": "7216-BB-03109", "OWNER": "(hidden)", "AGENT": " ", "M_ADDRESS": "(hidden)", "M_CITY": "(hidden)", "M_STATE": "(hidden)", "ZIP": "97048", "PRIMARY_SI": "909 KING DR RAINIER OR 97048", "PRIMARY_HO": "909", "PROPERTY_C": "101", "MA": "04", "SA": "00", "CODE": " ", "DESCRIPTIO": " ", "NUMHOUSES": "1", "NUMBUILDIN": "1", "UNIT_ID": "41373", "UNIT_ID_CO": "1", "DWEL_HIS": 0, "ACRES": 0.0, "Shape": null, "OBJECTID_1": 2015073, "Shape.STArea()": 6944.6399283597175, "Shape.STLength()": 385.20013547488236}
-
-===== https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Parcels/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://public.co.wasco.or.us/gisserver/rest/services/Taxlots/MapServer/0
- name: Taxlots | max rows per page: 100
-  fields: OBJECTID | AccountNum | MapTaxlot | Taxpayer | MailingAddress1 | MailingAddress2 | MailingAddress3 | MailingCity | MailingState | MailingZIP | CalculatedAcres | Shape
- rows: 15518
-  columns: OBJECTID | AccountNum | MapTaxlot | Taxpayer | MailingAddress1 | MailingAddress2 | MailingAddress3 | MailingCity | MailingState | MailingZIP | CalculatedAcres | Shape
-  row: {"OBJECTID": 6586199, "AccountNum": 145, "MapTaxlot": "1N 11E 0 100", "Taxpayer": "(hidden)", "MailingAddress1": "(hidden)", "MailingAddress2": "(hidden)", "MailingAddress3": "(hidden)", "MailingCity": "(hidden)", "MailingState": "(hidden)", "MailingZIP": "(hidden)", "CalculatedAcres": 1889.33283751, "Shape": null}
-  row: {"OBJECTID": 6586200, "AccountNum": 6884, "MapTaxlot": "1N 11E 0 1000", "Taxpayer": "(hidden)", "MailingAddress1": "(hidden)", "MailingAddress2": "(hidden)", "MailingAddress3": "(hidden)", "MailingCity": "(hidden)", "MailingState": "(hidden)", "MailingZIP": "(hidden)", "CalculatedAcres": 40.36504876, "Shape": null}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=5&q=%22Parcels%20-%20KY%22%20owner%3AGDITAdmin
+  Parcels - KY - Boone County | Feature Service | https://secure.boonecountygis.com/server/rest/services/Cached/Parcel_Layers/MapServer/1 | GDITAdmin | d4d1c33af7a440f3b3f8d620b1091c73
+  Parcels - KY - Kenton County | Feature Service | https://maps.linkgis.org/server/rest/services/CC_KC_PCTheme/MapServer/15 | GDITAdmin | 8726a8fd869a4f86bc93fc1046fd262e
+  Parcels - KY - Campbell County | Feature Service | https://maps.linkgis.org/server/rest/services/CC_KC_PCTheme/MapServer/9 | GDITAdmin | c2768580ad4845f79ea4a532be30e793
+  Parcels - KY - Meade County | Feature Service | https://services1.arcgis.com/ufOeQWjwz5JyJXKQ/arcgis/rest/services/Meade_Co_KY_Addresses_Roads_Lot_Lines/FeatureServer/5 | GDITAdmin | 31f3aa4b8060470da8058558f1af0e06
+  Parcels - KY - Fayette County | Feature Service | https://services2.arcgis.com/69wIP0qirYLB9dPP/arcgis/rest/services/AmericanWater_FayettePVA_parcel/FeatureServer/0 | GDITAdmin | 946d26c6dc42418e9711b58edb1a1275
