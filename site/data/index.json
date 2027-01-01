@@ -29979,6 +29979,55 @@
    "source": "Knox County Auditor"
   },
   {
+   "name": "La Plata",
+   "slug": "la-plata-co",
+   "state": "CO",
+   "cities": [
+    {
+     "name": "Bayfield",
+     "file": "bayfield.json",
+     "homes": 3353
+    },
+    {
+     "name": "Durango",
+     "file": "durango.json",
+     "homes": 12990
+    },
+    {
+     "name": "Hesperus",
+     "file": "hesperus.json",
+     "homes": 590
+    },
+    {
+     "name": "Ignacio",
+     "file": "ignacio.json",
+     "homes": 547
+    },
+    {
+     "name": "La Plata County",
+     "file": "la-plata-county.json",
+     "homes": 8
+    },
+    {
+     "name": "Mancos",
+     "file": "mancos.json",
+     "homes": 12
+    },
+    {
+     "name": "Marvel",
+     "file": "marvel.json",
+     "homes": 18
+    }
+   ],
+   "homes": 17518,
+   "with_size": 1.0,
+   "with_sale": 0.363,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2027,
+   "source": "La Plata County Assessor"
+  },
+  {
    "name": "Lafayette",
    "slug": "lafayette-fl",
    "state": "FL",

@@ -6825,6 +6825,33 @@
   "with_sale": 0.0,
   "with_size": 0.0
  },
+ "la-plata-co": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "SALE_VALUE": 0.36,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 17518,
+  "pay_year": 2027,
+  "rows": 17526,
+  "source": "La Plata County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    17526
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.363,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "lac-qui-parle": {
   "filled": {
    "ANUMBER": 0.44,
