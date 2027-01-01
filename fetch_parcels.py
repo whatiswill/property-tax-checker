@@ -4437,6 +4437,58 @@ def fetch_york_va(out: Path) -> int:
 STANDALONE["York VA"] = fetch_york_va
 
 
+# ---- Henrico County VA (suburbs around Richmond): the county's public "Tax Parcels and CAMA Data External" layer (one
+# row per parcel): tax year, current land + improvement value (Virginia assesses at full market value), finished
+# square feet, year built, use code, last sale with the county's sale classification (0 = the common open-market code),
+# site address and postal city. Owner and legal fields are never requested.
+HENRICO_VA = "https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0"
+HENRICO_HOME_USES = {"210": "single family", "223": "single family", "224": "single family", "225": "single family",
+                     "226": "single family", "227": "single family", "270": "single family", "280": "condo"}
+
+
+def fetch_henrico_va(out: Path) -> int:
+    from collections import Counter
+    from datetime import datetime, timezone
+    fields = ["PID", "GPIN", "CITY", "ZIP_CODE", "LAST_SALE_DATE", "LAST_SALE_PRICE", "USE_CODE", "TAX_YEAR",
+              "LAND_VALUE_CURRENT", "IMPROVEMENTS_VALUE_CURRENT", "HOUSE_NUMBER", "PRE_DIR", "ST_NAME", "ST_TYPE",
+              "SUF_DIR", "UNIT", "NUMBER_PROPERTY_CARDS", "SALE_CLASSIFICATION_CODE", "SQFT_FINISHED", "YEAR_BUILT",
+              "PARCEL_ACREAGE"]
+    years, codes, rows, seen = Counter(), Counter(), [], set()
+    for r in table_rows(HENRICO_VA, fields, where="RESIDENTIAL_COMMERCIAL = 'R'", page=2000, geom=True):
+        kind = HENRICO_HOME_USES.get(str(r.get("USE_CODE") or "").strip())
+        pin = str(r.get("PID") or "").strip()
+        num = str(r.get("HOUSE_NUMBER") or "").strip()
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("PRE_DIR", "ST_NAME", "ST_TYPE", "SUF_DIR")).upper().split())
+        land, imp = dollars(r.get("LAND_VALUE_CURRENT")), dollars(r.get("IMPROVEMENTS_VALUE_CURRENT"))
+        size = dollars(r.get("SQFT_FINISHED"))
+        if (not kind or not pin or pin in seen or not num.isdigit() or not street or imp <= 0 or size < 300
+                or not r.get("_pt") or (r.get("NUMBER_PROPERTY_CARDS") or 1) > 1):
+            continue
+        seen.add(pin)
+        years[str(r.get("TAX_YEAR") or "")] += 1
+        code = str(r.get("SALE_CLASSIFICATION_CODE") or "").strip()
+        codes[code] += 1
+        when = None
+        if isinstance(r.get("LAST_SALE_DATE"), (int, float)) and r["LAST_SALE_DATE"] > 0:
+            when = datetime.fromtimestamp(int(r["LAST_SALE_DATE"]) / 1000, timezone.utc).strftime("%Y-%m-%d")
+        price = dollars(r.get("LAST_SALE_PRICE"))
+        sale = (when, price) if when and price >= 10000 and code == "0" else None
+        city = re.sub(r"\s+VA$", "", " ".join(str(r.get("CITY") or "").split())).title()
+        rows.append(co_row("Henrico", pin, num, street, str(r.get("UNIT") or "").strip(), city,
+                           str(r.get("ZIP_CODE") or "").strip(), kind, land + imp, size, dollars(r.get("YEAR_BUILT")),
+                           sale, r["_pt"], int(years.most_common(1)[0][0] or 2026), land,
+                           float(r.get("PARCEL_ACREAGE") or 0) if kind == "single family" else 0))
+    year = int(years.most_common(1)[0][0] or 2026)
+    for r in rows:
+        r["VALUE_YEAR"] = year
+    print(f"  Henrico years {years.most_common(3)}; sale codes {codes.most_common(8)}")
+    print(f"  Henrico VA: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Henrico")))
+
+
+STANDALONE["Henrico VA"] = fetch_henrico_va
+
+
 # ---- Newport News VA: the city's operational parcel layer (one row per parcel): current land + improvement value,
 # residential floor area and year built, use, last sale, site address and a parcel point. No sale qualification code
 # (0.5-2x rule). Owner and mailing fields are never requested.
