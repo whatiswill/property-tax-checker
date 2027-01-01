@@ -6430,7 +6430,8 @@ def fetch_bradley_tn(out: Path) -> int:
     return write_rows(out, split_big_cities(tidy_cities(rows, "Bradley")))
 
 
-STANDALONE["Bradley TN"] = fetch_bradley_tn
+# Not registered: the layer holds Tax_Year 2018 values only (checked Jan 1 2027).
+# STANDALONE["Bradley TN"] = fetch_bradley_tn
 
 
 # ---- Hamilton County TN (Chattanooga): the Assessor of Property's free downloads (hamiltontn.gov/DownloadRecords.aspx,
