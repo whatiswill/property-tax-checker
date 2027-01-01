@@ -1,146 +1,95 @@
 
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/3
- name: Plats | max rows per page: 2000
-  fields: OBJECTID | Plat_Name | Shape | Shape.STArea() | Shape.STLength()
- rows: 6981
-  columns: OBJECTID | Plat_Name | Shape | Shape.STArea() | Shape.STLength()
-  row: {"OBJECTID": 1, "Plat_Name": "(hidden)", "Shape": null, "Shape.STArea()": 165051.95823428303, "Shape.STLength()": 1642.72376858997}
-  row: {"OBJECTID": 2, "Plat_Name": "(hidden)", "Shape": null, "Shape.STArea()": 177203.86999793097, "Shape.STLength()": 1714.2018176585195}
+===== https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/Parcels/FeatureServer/0
+ name: Parcels | max rows per page: 2000
+  fields: OBJECTID | PID_NUM | ACO_NUM | PIDMAP | parcel | exmp_code | exmp_amt | nbhd_code | nbhd_name | prop_use_code | prop_use_desc | tax_year | site_address | site_str_nbr | site_str_nbr_suf | site_str_dir | site_str_dir_suf | site_str_name | site_str_type | site_apartment | site_city | site_state | site_zip | soil_id | bldg_only_flag | vacant_land_flag | res_com_flag | appraiser_id | acreage | assessed_amt | taxable_amt | tax_code_area | inspection_cycle | parcel_location | land_value | asmt_year_exmp_code | asmt_year_exmp_amt | eff_from_date | eff_to_date | asmt_year | seg_status | Shape__Area | Shape__Length
+ rows: 214865
+  columns: OBJECTID | PID_NUM | ACO_NUM | PIDMAP | parcel | exmp_code | exmp_amt | nbhd_code | nbhd_name | prop_use_code | prop_use_desc | tax_year | site_address | site_str_nbr | site_str_nbr_suf | site_str_dir | site_str_dir_suf | site_str_name | site_str_type | site_apartment | site_city | site_state | site_zip | soil_id | bldg_only_flag | vacant_land_flag | res_com_flag | appraiser_id | acreage | assessed_amt | taxable_amt | tax_code_area | inspection_cycle | parcel_location | land_value | asmt_year_exmp_code | asmt_year_exmp_amt | eff_from_date | eff_to_date | asmt_year | seg_status | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "PID_NUM": "01013.9002", "ACO_NUM": " ", "PIDMAP": "3.9002", "parcel": "01013.9002", "exmp_code": null, "exmp_amt": null, "nbhd_code": "330110", "nbhd_name": "(hidden)", "prop_use_code": "83", "prop_use_desc": "Cur - Use - Ag", "tax_year": 2026, "site_address": "0 VACANT LAND", "site_str_nbr": null, "site_str_nbr_suf": null, "site_str_dir": null, "site_str_dir_suf": null, "site_str_name": "(hidden)", "site_str_type": null, "site_apartment": null, "site_city": "CHENEY", "site_state": "WA", "site_zip": null, "soil_id": "MULK ", "bldg_only_flag": "N", "vacant_land_flag": "Y", "res_com_flag": "R", "appraiser_id": "160", "acreage": 160, "assessed_amt": 48750, "taxable_amt": 48750, "tax_code_area": "1880", "inspection_cycle": "2", "parcel_location": "01013.9002", "land_value": 176000, "asmt_year_exmp_code": null, "asmt_year_exmp_amt": null, "eff_from_date": 315532800000, "eff_to_date": null, "asmt_year": 2027, "seg_status": "Active-Complete", "Shape__Area": 1441634.1796875, "Shape__Length": 4802.962130155997}
+  row: {"OBJECTID": 2, "PID_NUM": "01014.9005", "ACO_NUM": " ", "PIDMAP": "4.9005", "parcel": "01014.9005", "exmp_code": null, "exmp_amt": null, "nbhd_code": "330110", "nbhd_name": "(hidden)", "prop_use_code": "83", "prop_use_desc": "Cur - Use - Ag", "tax_year": 2026, "site_address": "36603 S MULLINIX RD", "site_str_nbr": 36603, "site_str_nbr_suf": null, "site_str_dir": "S ", "site_str_dir_suf": null, "site_str_name": "(hidden)", "site_str_type": "RD  ", "site_apartment": null, "site_city": "CHENEY", "site_state": "WA", "site_zip": null, "soil_id": "MULK ", "bldg_only_flag": "N", "vacant_land_flag": "Y", "res_com_flag": "R", "appraiser_id": "160", "acreage": 136.86, "assessed_amt": 32480, "taxable_amt": 32480, "tax_code_area": "1880", "inspection_cycle": "2", "parcel_location": "01014.9005", "land_value": 150550, "asmt_year_exmp_code": null, "asmt_year_exmp_amt": null, "eff_from_date": 315532800000, "eff_to_date": null, "asmt_year": 2027, "seg_status": "Active-Complete", "Shape__Area": 1231555.5234375, "Shape__Length": 4471.219928971344}
 
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/4
- name: Sales | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/5
- name: 2022 | max rows per page: 2000
-  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
- rows: 12231
-  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
-  row: {"OBJECTID": 1, "Parcel": "03021.9022", "vacant_land_flag": "Y", "excise_nbr": "202200406", "gross_sale_price": 50000.0, "document_date": 1641542400000, "prop_use_code": "91", "Shape": null, "Shape.STArea()": 221341.30183053168, "Shape.STLength()": 2008.0995491627423}
-  row: {"OBJECTID": 2, "Parcel": "03213.9040", "vacant_land_flag": "Y", "excise_nbr": "202200186", "gross_sale_price": 385000.0, "document_date": 1641283200000, "prop_use_code": "83", "Shape": null, "Shape.STArea()": 622800.8338534727, "Shape.STLength()": 3328.934989437778}
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/6
- name: 2016 | max rows per page: 2000
-  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | SHAPE | SHAPE.STArea() | SHAPE.STLength()
- rows: 14067
-  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | SHAPE | SHAPE.STArea() | SHAPE.STLength()
-  row: {"OBJECTID": 1, "Parcel": "45061.0415", "vacant_land_flag": "N", "excise_nbr": "201600111", "gross_sale_price": 130000.0, "document_date": 1451721600000, "SHAPE": null, "SHAPE.STArea()": 43521.34465794213, "SHAPE.STLength()": 1070.7796299130725}
-  row: {"OBJECTID": 2, "Parcel": "45202.0313", "vacant_land_flag": "N", "excise_nbr": "201600098", "gross_sale_price": 126000.0, "document_date": 1451635200000, "SHAPE": null, "SHAPE.STArea()": 6375.122848345119, "SHAPE.STLength()": 320.00775785440743}
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/7
- name: 2015 | max rows per page: 2000
-  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | SHAPE | SHAPE.STArea() | SHAPE.STLength()
- rows: 12216
-  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | SHAPE | SHAPE.STArea() | SHAPE.STLength()
-  row: {"OBJECTID": 1, "Parcel": "45353.1012", "vacant_land_flag": "N", "excise_nbr": "201508621", "gross_sale_price": 300000.0, "document_date": 1435046400000, "SHAPE": null, "SHAPE.STArea()": 19514.72003721276, "SHAPE.STLength()": 570.2494880339891}
-  row: {"OBJECTID": 2, "Parcel": "45351.1604", "vacant_land_flag": "N", "excise_nbr": "201507786", "gross_sale_price": 289900.0, "document_date": 1434355200000, "SHAPE": null, "SHAPE.STArea()": 37442.7606081901, "SHAPE.STLength()": 845.5205542073442}
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/8
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/9
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/10
- name: 2018 | max rows per page: 2000
-  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | Shape | Shape.STArea() | Shape.STLength() | prop_use_code
- rows: 14978
-  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | Shape | Shape.STArea() | Shape.STLength() | prop_use_code
-  row: {"OBJECTID": 2928, "Parcel": "35204.1515", "vacant_land_flag": null, "excise_nbr": "PLACEHOLDER", "gross_sale_price": 0.0, "document_date": null, "Shape": null, "Shape.STArea()": 34.558638851334045, "Shape.STLength()": 29.98548033223686, "prop_use_code": "91"}
-  row: {"OBJECTID": 2929, "Parcel": "35204.1515", "vacant_land_flag": null, "excise_nbr": "PLACEHOLDER", "gross_sale_price": 0.0, "document_date": null, "Shape": null, "Shape.STArea()": 34.55923786055269, "Shape.STLength()": 29.985838474973967, "prop_use_code": "1"}
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/11
- name: 2017 | max rows per page: 2000
-  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | GlobalID | prop_use_code | SHAPE | SHAPE.STArea() | SHAPE.STLength()
- rows: 14840
-  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | GlobalID | prop_use_code | SHAPE | SHAPE.STArea() | SHAPE.STLength()
-  row: {"OBJECTID": 1, "Parcel": "34031.2401", "vacant_land_flag": "N", "excise_nbr": "201700181", "gross_sale_price": 230000.0, "document_date": 1483430400000, "GlobalID": "{FBC160A5-8682-428A-B703-22C390CBBA1B}", "prop_use_code": "11", "SHAPE": null, "SHAPE.STArea()": 11584.827108611937, "SHAPE.STLength()": 425.81346736314174}
-  row: {"OBJECTID": 2, "Parcel": "36191.1212", "vacant_land_flag": "N", "excise_nbr": "201700174", "gross_sale_price": 228000.0, "document_date": 1483430400000, "GlobalID": "{0BCFEDA1-0055-48A4-96CE-BEB845D63CC3}", "prop_use_code": "12", "SHAPE": null, "SHAPE.STArea()": 13313.143212205456, "SHAPE.STLength()": 470.276982154739}
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/12
- name: Site Address Points | max rows per page: 2000
-  fields: OBJECTID | ADDRNUM | ADDRNUMSUF | UNITTYPE | UNITID | FULLNAME | PrefixDirection | PrefixType | StreetName | StreetType | FULLADDR | CITY | STATE | SHAPE
- rows: 236973
-  columns: OBJECTID | ADDRNUM | ADDRNUMSUF | UNITTYPE | UNITID | FULLNAME | PrefixDirection | PrefixType | StreetName | StreetType | FULLADDR | CITY | STATE | SHAPE
-  row: {"OBJECTID": 1, "ADDRNUM": "3923", "ADDRNUMSUF": null, "UNITTYPE": null, "UNITID": null, "FULLNAME": "(hidden)", "PrefixDirection": "S", "PrefixType": null, "StreetName": "(hidden)", "StreetType": "Rd", "FULLADDR": "3923 S Woodruff Rd", "CITY": "Spokane Valley", "STATE": "WA", "SHAPE": null}
-  row: {"OBJECTID": 2, "ADDRNUM": "18407", "ADDRNUMSUF": null, "UNITTYPE": null, "UNITID": null, "FULLNAME": "(hidden)", "PrefixDirection": "E", "PrefixType": null, "StreetName": "(hidden)", "StreetType": "Ave", "FULLADDR": "18407 E 9th Ave", "CITY": "Spokane Valley", "STATE": "WA", "SHAPE": null}
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/13
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/14
- name: 2019 | max rows per page: 2000
-  fields: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | GlobalID | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
- rows: 14702
-  columns: OBJECTID | Parcel | vacant_land_flag | excise_nbr | gross_sale_price | document_date | GlobalID | prop_use_code | Shape | Shape.STArea() | Shape.STLength()
-  row: {"OBJECTID": 28676, "Parcel": "45364.9095", "vacant_land_flag": "N", "excise_nbr": "201900144", "gross_sale_price": 565000.0, "document_date": 1546416000000, "GlobalID": "{20B283AF-1BAF-4212-9928-84C521597FC3}", "prop_use_code": "11", "Shape": null, "Shape.STArea()": 213324.7869341769, "Shape.STLength()": 2139.9988531772824}
-  row: {"OBJECTID": 28823, "Parcel": "56311.0210", "vacant_land_flag": "N", "excise_nbr": "201900138", "gross_sale_price": 419700.0, "document_date": 1546416000000, "GlobalID": "{A3CF3EC9-8DC9-413D-B108-E68F0A94E7C3}", "prop_use_code": "11", "Shape": null, "Shape.STArea()": 11920.877613462708, "Shape.STLength()": 444.6349780626082}
-
-===== https://gismo.spokanecounty.org/arcgis/rest/services/OpenData?f=json
- status 200 application/json;charset=UTF-8 None
-  first bytes: b'{"currentVersion":10.91,"folders":[],"services":[{"name":"OpenData/Boundary","type":"MapServer"},{"name":"OpenData/Environment","type":"MapServer"},{"name":"OpenData/Planning","type":"MapServer"},{"name":"OpenData/Property","type":"MapServer"},{"name":"OpenData/Transportation","type":"MapServer"}]}'
-  parcel-like services: ['OpenData/Boundary/MapServer', 'OpenData/Environment/MapServer', 'OpenData/Planning/MapServer', 'OpenData/Property/MapServer', 'OpenData/Transportation/MapServer']
+===== https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services?f=json
+ status 200 application/json; charset=utf-8 13880
+  first bytes: b'{"currentVersion":12,"services":[{"name":"2025_Proposed_APA","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/2025_Proposed_APA/FeatureServer"},{"name":"Active_Septic_Tanks_2008","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Active_Septic_Tanks_2008/FeatureServer"},{"name":"Adopt_A_Drain_WFL1","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Adopt_A_Drain_WFL1/FeatureServer"},{"name":"Adopted_2021_Districts","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Adopted_2021_Districts/FeatureServer"},{"name":"AgreementAreas","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/AgreementAreas/FeatureServer"},{"name":"APA_Funding_Projects","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/APA_Funding_Projects/FeatureServer"},{"name":"ApartmentParcelsOlderThan1940","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ApartmentParcelsOlderThan1940/FeatureServer"},{"name":"Aquifer_Protection_Area","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Aquifer_Protection_Area/FeatureServer"},{"name":"Blocked_Pipe_Locations_with_Roads","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Blocked_Pipe_Locations_with_Roads/FeatureServer"},{"name":"Buffer175","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Buffer175/FeatureServer"},{"name":"BuildingFootprints","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/BuildingFootprints/FeatureServer"},{"name":"Campus_Signs","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Campus_Signs/FeatureServer"},{"name":"Cemetery_Office","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Cemetery_Office/FeatureServer"},{"name":"CHB_Cells_WFL3","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CHB_Cells_WFL3/FeatureServer"},{"name":"CHB_Tree_Replanting_4_18_25_WFL1","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CHB_Tree_Replanting_4_18_25_WFL1/FeatureServer"},{"name":"City_Boundaries","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/City_Boundaries/FeatureServer"},{"name":"CivilDistricts","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CivilDistricts/FeatureServer"},{"name":"CountyBuildings_CitizenAccess","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CountyBuildings_CitizenAccess/FeatureServer"},{"name":"CulvertInventory_QuarterSections","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CulvertInventory_QuarterSections/FeatureServer"},{"name":"CulvertInventory_QuarterSections_2_view","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CulvertInventory_QuarterSections_2_view/FeatureServer"},{"name":"CulvertInventory_QuarterSections_view","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CulvertInventory_QuarterSections_view/FeatureServer"},{"name":"Current_Districts","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Current_Districts/FeatureServer"},{"name":"DeadPlants9_23_2024","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/DeadPlants9_23_2024/FeatureServer"},{"name":"Deer_Park","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Deer_Park/FeatureServer"},{"name":"DisabledAccess","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/DisabledAccess/FeatureServer"},{"name":"FAFB_15Mile_Buffer","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/FAFB_15Mile_Buffer/FeatureServer"},{"name":"FairgroundsAndExpoCenter_Test_V1_WFL1","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/FairgroundsAndExpoCenter_Test_V1_WFL1/FeatureServer"},{"name":"FairgroundsAndExpoCenter_V1","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/FairgroundsAndExpoCenter_V1/FeatureServer"},{"name":"Fire_District_8_Hydrants_Even_View","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Fire_District_8_Hydrants_Even_View/FeatureServer"},{"name":"Fire_District_8_Hydrants_Odd_View","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Fire_District_8_Hydrants_Odd_View/FeatureServer"},{"name":"Fire_District_Office","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Fire_District_Office/FeatureServer"},{"name":"Gates","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Gates/FeatureServer"},{"name":"Irrigation_District","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Irrigation_District/FeatureServer"},{"name":"LMI_Data_Dictionary","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/LMI_Data_Dictionary/FeatureServer"},{"name":"MJComplaintMapping_a0ba77b3e8fd4eaf881e6331df2a63f4","type":"FeatureServer","url":"https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/MJComplaintMapping_a0ba77b3e8fd4eaf881e6331df2a63f4/FeatureServer"},{"name":"MobileH'
+  parcel-like services: ['ApartmentParcelsOlderThan1940/FeatureServer', 'NEPDA_Parcels_WFL1/FeatureServer', 'Parcels_Test_Cori_2026/FeatureServer', 'ParcelsByADT/FeatureServer', 'ParcelsWithDwellingsBefore1978/FeatureServer', 'Parcels/FeatureServer']
   layers: []
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/2025_Proposed_APA/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/APA_Funding_Projects/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Active_Septic_Tanks_2008/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Adopt_A_Drain_WFL1/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Adopted_2021_Districts/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/AgreementAreas/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ApartmentParcelsOlderThan1940/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Aquifer_Protection_Area/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Blocked_Pipe_Locations_with_Roads/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Buffer175/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/BuildingFootprints/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CHB_Cells_WFL3/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CHB_Tree_Replanting_4_18_25_WFL1/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Campus_Signs/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Cemetery_Office/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/City_Boundaries/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CivilDistricts/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CountyBuildings_CitizenAccess/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CulvertInventory_QuarterSections/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CulvertInventory_QuarterSections_2_view/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/CulvertInventory_QuarterSections_view/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Current_Districts/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/DeadPlants9_23_2024/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Deer_Park/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/DisabledAccess/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/FAFB_15Mile_Buffer/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/FairgroundsAndExpoCenter_Test_V1_WFL1/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/FairgroundsAndExpoCenter_V1/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Fire_District_8_Hydrants_Even_View/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Fire_District_8_Hydrants_Odd_View/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Fire_District_Office/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Gates/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Irrigation_District/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/LMI_Data_Dictionary/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/MJComplaintMapping_a0ba77b3e8fd4eaf881e6331df2a63f4/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/MobileHomeLots/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/MontyEstablishmentsZipped/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/MontyRightOfWayOtherZipped/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/NEPDA_Parcels_WFL1/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Neighborhood_Segments/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Neighborhood_Watch_Captains_View/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Parcels/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ParcelsByADT/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ParcelsWithDwellingsBefore1978/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Parcels_Test_Cori_2026/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ParkingFeatures/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ParkingLots/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Possible_Culverts_WM_WFL1_2_view/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Possible_Culverts_WM_WFL1_view/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/RangeBuffers/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ResidentialCompSales/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/RightOfWayDeed/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/SVRPSiteData/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/SVRPSummary/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/SVRP_Median_Data/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/SewerServiceAreas_Merge/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/SewerViewer_WFL1/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/SpoCoSewerBasins2_shp/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/SpokaneCountyJailReentry10miBuffer/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Spokane_County_Zoning_District/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Surface_Transportation_Block_Grant_Projects_for_Funding_Consideration_Final_Hopefuly_WFL1/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/TestingPoints/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/UGA/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/UGA_Current/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/Upriver_Fire_Affected_Structures_2026/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ValueComparison/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_43ab114f455c4d5588d949108d583a5c_form/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_4405709204ca4dce877e163bb26fece6_fieldworker/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_487edebe3c9745ffbb4ddddaac2cb37c_form/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_564af7eb94ac4b6f8146d150558e020a_form/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_672d9f4d05c9481fb77f786164147886_form/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_672d9f4d05c9481fb77f786164147886_results/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_7377b2d795a34af1befa66e52f28b9d6_form/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_a72023bdb436470dab1b1bad2b4e9d90_form/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_bbf089346570474398b77818f49b08e1_fieldworker/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_d5a486a007c440acaf37dbe10f0c2510_form/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_e69c7b0ca17444caa6e6b668c102e59b_form/FeatureServer
+  service: https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/survey123_f68fbe9f12404830b4b7a0feabafaa2c_fieldworker/FeatureServer
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=50&q=owner:GISspokane
-  Open Data Site | Hub Site Application | https://gisdatacatalog-SpokaneCounty.opendata.arcgis.com | GISspokane | dbb036d8bfdd424eb49b81264e565123
-  Mobile Home Parcels | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/0 | GISspokane | f3c10efed2a54b4fa0d34f2fd0e5b824
-  Property Sales 2020 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/15 | GISspokane | eeea26f12ed1411da40158248ce69091
-  Property Sales 2025 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/19 | GISspokane | aa939954d7ab492a84b6a91b87b65db7
-  Property Sales 2024 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/18 | GISspokane | 6b389878478242a19b4f9da064eab719
-  Parcel Data Files | Hub Page |  | GISspokane | af9429c2afdd46729872ce1a439ade12
-  Property Sales 2019 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/14 | GISspokane | 690e116ed3e14919a66dd185c8b33cec
-  Vertical Unit Parcels | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/1 | GISspokane | 1163095f196e476d94c23cfa2c328bb4
-  BuildingAndPlanningPermits | Microsoft Excel | None | GISspokane | 3fcb39ac614d41af9fd22b87af8ff245
-  Property Sales 2017 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/11 | GISspokane | ffe10a176b16413b8c4b7de7b7017468
-  Property Sales 2018 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/10 | GISspokane | b3dad257f7d249e08a6d078d4bf34c9c
-  Property Sales 2015 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/7 | GISspokane | ac6dc60de5e247ba8caceccbb23a5d21
-  WA State Imagery (Current) | WMS | https://services.hxgncontent.com/streaming/wms | GISspokane | 2775a3334d124d08a476afb7da029824
-  Parcels | Feature Service | https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/Parcels/FeatureServer | GISspokane | 228db1be1d6940a3b5e3f2104e470134
-  Plats | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/3 | GISspokane | e6bbf00f37ec448c81500fc5b4b5fda1
-  Lots | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/2 | GISspokane | 85a80bf0dec44f84b14a59abff5bed42
-  Property Sales 2026 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/20 | GISspokane | 61267e473841408183b67e12ff784017
-  Quarter Sections | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/18 | GISspokane | d461a132f1424b23b00ecce03ecbb15c
-  Current Imagery | Web Map | None | GISspokane | 9518e65017b6483b9519a28b45cc7c13
-  Property Viewer | Web Map |  | GISspokane | f7c4a143388645fabf5c73be95033971
-  Sections | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/17 | GISspokane | ce1ea4bba8a148a9abb46a606dedd872
-  Sales | Map Service | https://gisappserv.spokanecounty.org/arcgis/rest/services/Assessor/Sales_VacancyStatus/MapServer | GISspokane | 27d2288562d7478bbdb7c2af4b5f1475
-  ParcelHistory-Complete | Web Map | None | GISspokane | cd4b369d1e4c402c8a10e26849693697
-  Townships | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/16 | GISspokane | 9f823518c17449e9b639ab4f002cf7d7
-  Signals | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Transportation/MapServer/3 | GISspokane | 07e825aae12d4bdfa12a35235b677300
-  Property Sales 2016 | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/6 | GISspokane | 670b61a23f7c4f03a180cc424d266a9f
-  2026 Spokane County  Imagery | Web Map |  | GISspokane | b8343bfbbec64950982aa8e1df7ae229
-  Addresses | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/12 | GISspokane | 7647df97a93745bb82a966269290c6b5
-  Data Categories | Hub Page |  | GISspokane | 9b564695c65c48ae8db137acf60c2711
-  All | CSV Collection | None | GISspokane | daae3a5c7d31471184f4013015b90c14
-  Flood Hazard Areas | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/14 | GISspokane | 764d5aac27ab48e489cb366a8d90bd2d
-  Public Safety Streets | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Transportation/MapServer/1 | GISspokane | 09f8298a3c5841e0b2e3733430ee2835
-  Engineering Roads | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Transportation/MapServer/0 | GISspokane | be28331d99c146bfb568833480d3b9c3
-  Mobile Home Point Editing | Web Map | None | GISspokane | 87b4870a6d954e5aa6999c555d630e20
-  2026 Spokane County Imagery w/Labels | Web Map |  | GISspokane | fd7722700be04d1585956e5e7249e89d
-  Parcel Data File Download Disclaimer | Hub Page |  | GISspokane | 0fe87bc6c62f4eddbc02661becd4d564
-  Voting Precincts | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/9 | GISspokane | c5beb68a353f45f58103b48e2a076b34
-  Signs | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Transportation/MapServer/5 | GISspokane | eeec2b46572244fe81120a9ff52def70
-  Appraisal Neighborhood Routing | Web Map | None | GISspokane | 5c1353840d2f4d76abb1cfed754af493
-  City Boundaries | Feature Service | https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/City_Boundaries/FeatureServer | GISspokane | 369abf88beec4c2da457c04e3e4f8849
-  BuildingFootprints | Map Service | https://GISMO.spokanecounty.org/arcgis/rest/services/ThirdPartySDE/BuildingFootprints/MapServer | GISspokane | b923e6c719954c70bb27a1ce1ad48fae
-  sale_info | CSV Collection | None | GISspokane | ace97f2396ac4688abaedea212e73361
-  Urban Growth Areas | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Planning/MapServer/1 | GISspokane | 5ab64b4ac9464be59774d1c1f05929dd
-  Fire Districts | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/1 | GISspokane | dc47a0f4b5234ff0912d1e12477d60c4
-  All | CSV Collection | None | GISspokane | 51c60d57e44949eca1a8e12a4ca29bbf
-  Municipal Boundaries | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Boundary/MapServer/3 | GISspokane | cd1b0240640d4cb4bd7d624d4b3b917a
-  Zoning District | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Planning/MapServer/0 | GISspokane | 21b64896929846099d0df5eb224ee09e
-  Water Lines | Feature Service | https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Environment/MapServer/1 | GISspokane | eca84abcc445421bae673b7cd7bc0535
-  ParcelHistory-Complete | Web Mapping Application | https://spokanecounty.maps.arcgis.com/apps/webappviewer/index.html?id=837689c30726474f8f1b6be7fa570d37 | GISspokane | 837689c30726474f8f1b6be7fa570d37
-  Tax Statements | CSV Collection | None | GISspokane | bd239ac5aa934a6fb491caec66d6a489
+===== https://gisappserv.spokanecounty.org/arcgis/rest/services/Assessor/Sales_VacancyStatus/MapServer/0
+ FAILED URLError(gaierror(-5, 'No address associated with hostname'))
