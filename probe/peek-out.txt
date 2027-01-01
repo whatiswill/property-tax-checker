@@ -1,144 +1,114 @@
 
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=50&q=CAMA%20parcels%20virginia
-  Tax Parcels and Property Records (Henrico County) | Feature Service | https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer | mattviverito_vivgeo | a725e39afe734da29860607864860778
-  Parcels - Middlesex Co. | Feature Service | https://services9.arcgis.com/UrElc2PRESEUr5jw/arcgis/rest/services/Parcels/FeatureServer | gnix | 29a5989e9d3a4c1786614657444498c9
-  Asmt_Parcels_2024 | Feature Service | https://services5.arcgis.com/BS7xAap9C8CqR5BC/arcgis/rest/services/Asmt_Parcels_2024/FeatureServer | geotisticsLLC | fede0466f129487e888d113342af7acf
-  Route 1 Addresses / Parcels Renamed (2022) | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/PatriotHWY_Addresses/FeatureServer | Spotsy_SiteAdmin | cd4782b382754c3a8d983d4bf02f3deb
-  Tax_Parcels_DL | Feature Service | https://services.arcgis.com/oAoeYJ1kqmAwcEC2/arcgis/rest/services/Tax_Parcels_DL/FeatureServer | fauquierGIS | 2bffa1330bcb4593929c7d65abbbd26b
-  Stafford County Atlas | Web Map |  | jamie_cvg | ea90c50f8cfc43fe81d93cf78bf08b12
-  Winchester Atlas | Web Map |  | jamie_cvg | 2e18fea60e59457688f6ef2852093af8
+===== https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer
+ status 200 text/html; charset=utf-8 6611
+  page: Tax_Map_Web_Map_2026_WFL1 (FeatureServer)
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services | Home
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer | Tax_Map_Web_Map_2026_WFL1 (FeatureServer)
+  link: http://resources.arcgis.com/en/help/arcgis-rest-api/ | API Reference
+  link: ?f=pjson | JSON
+  link: http://www.arcgis.com/apps/mapviewer/index.html?url=https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer&source=sd | Map Viewer
+  link: /Fs0uoy8dWAYsVfXh/arcgis/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/layers | All Layers and Tables
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/1 | RoadsOutsidetheCounty
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/2 | TaxMapIndex
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/3 | Cross Over
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/4 | CountiesRegion
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/5 | County Boundary
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/6 | Magisterial District
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/7 | Inserts
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/8 | Current Tax Map Insert Parcels
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/9 | Other Tax Map Parcels
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/10 | Current Double Circles
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/11 | Other Double Circles
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/12 | Current Blocks
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/13 | Other Blocks
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/14 | Roads
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/15 | Railroad
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/16 | Streams
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/17 | Swamps
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/18 | Waterbodies
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/19 | Parks
+  link: /Fs0uoy8dWAYsVfXh/ArcGIS/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/20 | National Park Service
+  link: /Fs0uoy8dWAYsVfXh/arcgis/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/info | Info
+  link: /Fs0uoy8dWAYsVfXh/arcgis/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/sharedTemplates | SharedTemplates
+  link: /Fs0uoy8dWAYsVfXh/arcgis/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/relationships | Relationships
+  link: /Fs0uoy8dWAYsVfXh/arcgis/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/query | Query
+  link: /Fs0uoy8dWAYsVfXh/arcgis/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/convertFormat | ConvertFormat
+  link: /Fs0uoy8dWAYsVfXh/arcgis/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer/getEstimates | Get Estimates
+  link: ?f=pjson&token= | JSON
+
+===== https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Hanover_county/FeatureServer/0
+ name: Hanover_county | max rows per page: 2000
+  fields: OBJECTID | CountyLink | Shape__Area | Shape__Length
+ rows: 1
+  columns: OBJECTID | CountyLink | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "CountyLink": "https://washlee.maps.arcgis.com/apps/mapviewer/index.html?webmap=3ee9f173f0a440b98b1d6643131d02ae", "Shape__Area": 7046628.56959343, "Shape__Length": 27480.873821441503}
+
+===== https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Spotsylvania_county/FeatureServer/0
+ name: Spotsylvania_county | max rows per page: 2000
+  fields: OBJECTID | VGIN_QPID | FIPS | LOCALITY | PARCELID | PTM_ID | LASTUPDATE | OBJECTID_1 | CAMA_Pin | MAP_Pin | MAP | MAP_Insert | MAPInsert | SECTION | BLOCK | LOT | SUBLOT | Parcel | GPIN | NEIGHBORHO | SUBDIVISIO | SUBDIVIS_1 | COMMENTS | EDITOR | DATE_MODIF | CentralVir | CivilWarPr | CountyPark | FedLand | NPSLand | PDRLand | StatePark | TNCLand | LASTEDITOR | LASTUPDATE_1 | CREATEDBY | CREATEDDAT | Shape__Are | Shape__Len | VGIN_QPID_1 | VGIN_Locality_Name | Shape__Area | Shape__Length
+ rows: 10
+  columns: OBJECTID | VGIN_QPID | FIPS | LOCALITY | PARCELID | PTM_ID | LASTUPDATE | OBJECTID_1 | CAMA_Pin | MAP_Pin | MAP | MAP_Insert | MAPInsert | SECTION | BLOCK | LOT | SUBLOT | Parcel | GPIN | NEIGHBORHO | SUBDIVISIO | SUBDIVIS_1 | COMMENTS | EDITOR | DATE_MODIF | CentralVir | CivilWarPr | CountyPark | FedLand | NPSLand | PDRLand | StatePark | TNCLand | LASTEDITOR | LASTUPDATE_1 | CREATEDBY | CREATEDDAT | Shape__Are | Shape__Len | VGIN_QPID_1 | VGIN_Locality_Name | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "VGIN_QPID": 5117700065339, "FIPS": "51177", "LOCALITY": "Spotsylvania County", "PARCELID": "7179-72-1639", "PTM_ID": "9-A-79", "LASTUPDATE": 1778126400000, "OBJECTID_1": 65339, "CAMA_Pin": "9- A - 79-", "MAP_Pin": "9-A-79", "MAP": "9", "MAP_Insert": "-", "MAPInsert": "9-", "SECTION": "A", "BLOCK": "-", "LOT": "79", "SUBLOT": "(hidden)", "Parcel": "9-A-79-", "GPIN": "7179-72-1639", "NEIGHBORHO": "2552", "SUBDIVISIO": "(hidden)", "SUBDIVIS_1": "(hidden)", "COMMENTS": " ", "EDITOR": "GISADMIN", "DATE_MODIF": 1579928400000, "CentralVir": " ", "CivilWarPr": " ", "CountyPark": " ", "FedLand": " ", "NPSLand": " ", "PDRLand": " ", "StatePark": " ", "TNCLand": " ", "LASTEDITOR": " ", "LASTUPDATE_1": null, "CREATEDBY": " ", "CREATEDDAT": null, "Shape__Are": 5428292.81029, "Shape__Len": 12352.5529478, "VGIN_QPID_1": 5117700065339, "VGIN_Locality_Name": "(hidden)", "Shape__Area": 504104.6363334656, "Shape__Length": 3764.310165427409}
+  row: {"OBJECTID": 2, "VGIN_QPID": 5117700025649, "FIPS": "51177", "LOCALITY": "Spotsylvania County", "PARCELID": "7176-82-4075", "PTM_ID": "31-A-24", "LASTUPDATE": 1778126400000, "OBJECTID_1": 25649, "CAMA_Pin": "31- A - 24-", "MAP_Pin": "31-A-24", "MAP": "31", "MAP_Insert": "-", "MAPInsert": "31-", "SECTION": "A", "BLOCK": "-", "LOT": "24", "SUBLOT": "(hidden)", "Parcel": "31-A-24-", "GPIN": "7176-82-4075", "NEIGHBORHO": "2891", "SUBDIVISIO": "(hidden)", "SUBDIVIS_1": "(hidden)", "COMMENTS": "06/01/21 Updated Neighborhood Code; 01/30/20 l#200001926", "EDITOR": "GISADMIN", "DATE_MODIF": 1579928400000, "CentralVir": " ", "CivilWarPr": " ", "CountyPark": " ", "FedLand": " ", "NPSLand": " ", "PDRLand": " ", "StatePark": " ", "TNCLand": " ", "LASTEDITOR": "ZCOLLIER", "LASTUPDATE_1": 1622520000000, "CREATEDBY": " ", "CREATEDDAT": null, "Shape__Are": 8922113.26071, "Shape__Len": 14270.937083, "VGIN_QPID_1": 5117700025649, "VGIN_Locality_Name": "(hidden)", "Shape__Area": 828547.284122467, "Shape__Length": 4348.878247201641}
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=60&q=owner:vcao_washlee
+  CampbellBoundary | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/CampbellBoundary/FeatureServer | vcao_washlee | e70508a98c1c4417b6bc39a4a6438974
+  Buckingham_Boundary | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Buckingham_Boundary/FeatureServer | vcao_washlee | 940949d6bb1e45bc86620620cd633019
+  Boundary | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Boundary/FeatureServer | vcao_washlee | 208fea231d844ba78782adf64d7dc2aa
+  RockbridgeCounty | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/RockbridgeCounty/FeatureServer | vcao_washlee | 9cbc6e7488724f68980eea9c1a28b81c
+  Rockbridge_final | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Rockbridge_final/FeatureServer | vcao_washlee | f535c600ded14891acdd77bf3506058d
+  Loudoun_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Loudoun_county/FeatureServer | vcao_washlee | 25ded20d302d4f27b4e4dd64241b9325
+  Craig | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Craig/FeatureServer | vcao_washlee | 21d1f8b298844b489de6e5aeb24df475
+  Richmond_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Richmond_county/FeatureServer | vcao_washlee | 842dbd58350746938328742f5abdcd39
+  Louisa | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Louisa/FeatureServer | vcao_washlee | e4fafebbb00e4269af3ad6b191cef696
+  Rockbridge_properti_Dissolve | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Rockbridge_properti_Dissolve/FeatureServer | vcao_washlee | da8cb58493c44750813d9cff6e4c31e5
+  Rockbridge_Boundary | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Rockbridge_Boundary/FeatureServer | vcao_washlee | 42b7a4a9942c48db90cc092c5dfe628d
+  Westmoreland_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Westmoreland_bound/FeatureServer | vcao_washlee | 08fb74eccc234cec812760144bd33df1
+  Caroline_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Caroline_bound/FeatureServer | vcao_washlee | 634ba46000c34d99b4d86f2ac51c7848
+  Halifax_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Halifax_bound/FeatureServer | vcao_washlee | bc0819411e56414b81bb07de785d5326
+  Charlotte_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Charlotte_bound/FeatureServer | vcao_washlee | c7ec560047004b379c322aa6877abcd1
+  Pittsylvania_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Pittsylvania_bound/FeatureServer | vcao_washlee | a304ab3b67004b1883ff4c443cf0a890
+  Bath_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Bath_bound/FeatureServer | vcao_washlee | 8a5a85b443a64ff8b633a532d8951951
+  Augusta_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Augusta_bound/FeatureServer | vcao_washlee | df129a9379d445b49aaac546c5bf6c22
+  Sussex_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Sussex_bound/FeatureServer | vcao_washlee | 542ed235a56f45e8959da1a23fb128db
+  Carroll_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Carroll_bound/FeatureServer | vcao_washlee | ebeec5520f634a6cbf20e17aa6bd79f0
+  Shenandoah_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Shenandoah_bound/FeatureServer | vcao_washlee | f7c1fe74c6dd4feabece8c7d6fa45d5f
+  Hanover_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Hanover_bound/FeatureServer | vcao_washlee | 891c0b3d0a134423b353d0a237f4b013
+  Covington_Bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Covington_Bound/FeatureServer | vcao_washlee | 28b5097554064c9896f95db4d4b11a8b
+  Westmoreland_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Westmoreland_county/FeatureServer | vcao_washlee | 36bc6fdf62b8410d8e4318533ee328fd
+  Frederick_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Frederick_bound/FeatureServer | vcao_washlee | 09e10610b04f47aba7bdc7e8dace65af
+  Franklin_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Franklin_bound/FeatureServer | vcao_washlee | 29170f17fba145cb9b8ba0964ad11391
+  Carroll_f | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Carroll_f/FeatureServer | vcao_washlee | 883214c81b34420292bff75bac806369
+  Buckingham_Dissolve | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Buckingham_Dissolve/FeatureServer | vcao_washlee | c3d3e4f2d03e4ed885529a0ec22cbe74
+  Caroline_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Caroline_county/FeatureServer | vcao_washlee | b9b531618fdd4286936bbf2f7d1ccb10
+  Mecklenburg_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Mecklenburg_county/FeatureServer | vcao_washlee | 3ee44ca5964548ffa1d8cb9dfc9bce47
+  Appomattox_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Appomattox_bound/FeatureServer | vcao_washlee | 8aea4bcf0e5241b9bcb2947caefffe8b
+  Fluvanna_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Fluvanna_bound/FeatureServer | vcao_washlee | 68dbebb5529f40128859b2cdd6c070eb
+  Highland_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Highland_bound/FeatureServer | vcao_washlee | dfbf1c9da6ae4e3b897a01355dbd869b
+  Amherst_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Amherst_county/FeatureServer | vcao_washlee | 67efa580ae2545819e8df6e3f87b8a10
+  Augusta_Dissolve | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Augusta_Dissolve/FeatureServer | vcao_washlee | a42ce330457747c9a607138f745098f6
+  Sussex_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Sussex_county/FeatureServer | vcao_washlee | f430a690e0fb43bda46a8553941ac2ce
+  Suffolk_city | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Suffolk_city/FeatureServer | vcao_washlee | 13bb0e0e62f14800bda1fefd734120fa
+  Cumberland_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Cumberland_county/FeatureServer | vcao_washlee | 15d25e9de38746bc853326b233b7d827
+  Nelson_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Nelson_county/FeatureServer | vcao_washlee | 9db7bfd450434e759958ab38972f3c99
+  Franklin_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Franklin_county/FeatureServer | vcao_washlee | 321792d3178645659b34b92eb9590e5b
+  Russell_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Russell_county/FeatureServer | vcao_washlee | ec08be88a7834a3083fece808ec6bf07
+  Southhampton_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Southhampton_county/FeatureServer | vcao_washlee | ddff308c7ac544da8681b54d6e7d3a2d
+  Halifax_Dissolve | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Halifax_Dissolve/FeatureServer | vcao_washlee | 585010e70cb948bca472e64504c88c15
   Spotsylvania_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Spotsylvania_county/FeatureServer | vcao_washlee | 2fedeb57b20640b2bfa04d04e3d33985
-  Accomack_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Accomack_county/FeatureServer | vcao_washlee | 14eb4e93c14a4dc085c7ed9142327742
-  CAMA Data External | Feature Service | https://portal.henrico.gov/mapping/rest/services/Layers/Data_Tables/MapServer/0 | GISOffice | 26e18bdde8324bc78016729315d5bd7f
-  GEOS315_Final_WFL1 | Feature Service | https://services8.arcgis.com/gNrBvIUXaCagAxJ2/arcgis/rest/services/GEOS315_Final_WFL1/FeatureServer | emwalls1@RADFORD.EDU_ru_geospatial | f137ea30e15a49bcbfd1873da5d48b9e
-  315_final_WFL1 | Feature Service | https://services8.arcgis.com/gNrBvIUXaCagAxJ2/arcgis/rest/services/315_final_WFL1/FeatureServer | emwalls1@RADFORD.EDU_ru_geospatial | f8c4128087974e4da7a1624869d1b955
-  Dinwiddie County Atlas | Web Map |  | jamie_cvg | 1e1bcd40fbe9473395691beeaf41ca2e
-  Data Viewer Data  | Feature Service | https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Layers_WFL1/FeatureServer | jkhangura@pecva.org_Piedmont | 993aef0b5b7249b283cac0068165abd2
-  KingWilliam_WL_D | Feature Service | https://services6.arcgis.com/CAnTNehFM9ZfvDpg/arcgis/rest/services/KingWilliam_WL_D/FeatureServer | bbrooks04 | 8ec158d25ebd49d29a9adb4f70033a52
-  Town Zoning | Feature Service | https://services.arcgis.com/oAoeYJ1kqmAwcEC2/arcgis/rest/services/Town_Zoning/FeatureServer | dan.stell | 9b1ba72ed2e94f288cac12d7f06fa055
-  CivQuest | Feature Service | https://services2.arcgis.com/wRTEaR3VIVeAhJdr/arcgis/rest/services/CivQuest/FeatureServer | MatthewTForbes | 6583555a62a64b578c34546abcd7773e
-  Dashboard Data_No raster | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Dashboard_Data_No_raster/FeatureServer | chad.phillips_cor | 9e8a908fc50d4d99b58d4e68bbb9fe64
-  Land Conservation Map_WFL1 | Feature Service | https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Land_Conservation_Map_WFL1/FeatureServer | jkhangura@pecva.org_Piedmont | fc9fc3fe2e154fe091faa00816418311
-  Tax Map Web Map 2026_WFL1 | Feature Service | https://services1.arcgis.com/Fs0uoy8dWAYsVfXh/arcgis/rest/services/Tax_Map_Web_Map_2026_WFL1/FeatureServer | AHobbs_SpotsyGIS | 0026e962a5694ed2941f80f724662510
-  Dinwiddie County DRAFT Future Land Use Map_WFL1 | Feature Service | https://services3.arcgis.com/huywprrMuISejVSA/arcgis/rest/services/Dinwiddie_County_DRAFT_Future_Land_Use_Map_WFL1/FeatureServer | caroline.vanterve_bgllc | ef9ae8be388047f995183e9f2f65546b
-  Bow Natural Resources Inventory Conserved Lands_WFL1 | Feature Service | https://services2.arcgis.com/Cgn6q9YGe3Zwzgkn/arcgis/rest/services/Bow_Natural_Resources_Inventory_Conserved_Lands_WFL1/FeatureServer | NHunter | 5002b7aa382e4443b8ef51c8cb176e6d
-  MapHarrison_WFL1 | Feature Service | https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/MapHarrison_WFL1/FeatureServer | harrison.baker_urichmond | 3a3841824a794b6d8d98c44e1ce6d4ef
-  Dinwiddie County Proposed FLUM _ V3_WFL1 | Feature Service | https://services3.arcgis.com/huywprrMuISejVSA/arcgis/rest/services/Dinwiddie_County_Proposed_FLUM___V3_WFL1/FeatureServer | caroline.vanterve_bgllc | e79d01bea3224e30a2c74dc5612f44a8
-  VNG_ProposalRoutes | Feature Service | https://services9.arcgis.com/Soc6pHfhHz1CJOTy/arcgis/rest/services/VNG_ProposalRoutes/FeatureServer | jgosselin_dawood | 8419fbc03a1a4b5ca6c21f605a587d70
-  Dinwiddie County Proposed FLUM _ V2_WFL1 | Feature Service | https://services3.arcgis.com/huywprrMuISejVSA/arcgis/rest/services/Dinwiddie_County_Proposed_FLUM___V2_WFL1/FeatureServer | caroline.vanterve_bgllc | ed5c9e35902c4acb8c4237d21bc1b68f
-  Fire_Rescue Layers_WFL1 | Feature Service | https://services8.arcgis.com/javH2x6lNvVqxMm3/arcgis/rest/services/Fire_Rescue_Layers_WFL1/FeatureServer | CarolineCountyGIS1 | 3596b238ff6245ddaba685c6ccf17519
-  Environmental AGOL_WFL1 | Feature Service | https://services8.arcgis.com/javH2x6lNvVqxMm3/arcgis/rest/services/Environmental_AGOL_WFL1/FeatureServer | CarolineCountyGIS1 | 7bba8ba7c60b43cda7e0a811c762aaf4
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=50&q=hanover%20county%20parcels
-  Hanover County VA Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/hanover_county_va_parcels/FeatureServer | wharcgisdeveloper | 2708abb944774e9fa0769e36d22d8721
-  SSMMA Delinquent Parcels | Feature Service | https://services1.arcgis.com/kZsOWCED80XbRyJ0/arcgis/rest/services/SSMMA_Delinquent_Parcels/FeatureServer | gdonahue_SSMMA | 87165b30c4bf4a2a94ccb20e0cb076f4
-  Hanover County Atlas | Web Map |  | jamie_cvg | 673e8984b4e34017a5ff082965c9c3ec
-  MOD4Parcels | Feature Service | https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/MOD4Parcels/FeatureServer | jstarkus_burlconj | 7e357c75469b4daca0c39bbe55323a2d
-  Parcels | Feature Service | https://gis.nhcgov.com/server/rest/services/Layers/Parcels/FeatureServer | tlockamy@nhcgov.com_nhcgov | aef2fe275af24317bc262628cbbd77ec
-  Burlington County NJ Parcels | Feature Service | https://services6.arcgis.com/drkDXByy6E3bYW3a/arcgis/rest/services/burlington_county_nj_parcels/FeatureServer | wharcgisdeveloper | 8c5266b4eb2c442fab2a35dd41638956
-  RCG_RCBC_20ftBuf_Parcels | Feature Service | https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/RCG_RCBC_20ftBuf_Parcels/FeatureServer | jstarkus_burlconj | 1b34cc00ab834e658abc9a2a1a160c25
-  Contours & Elevation | Web Map |  | tlockamy@nhcgov.com_nhcgov | c17b43f6d32d4ed2bb95b574d1a95959
-  Parcels | Feature Service | https://gis.nhcgov.com/server/rest/services/Layers/Parcels/FeatureServer | jeff.thomasilm | f5b0391a60bf4d5f8bf142c33d142d2d
-  RealPropertyOwnership | Map Service | https://geo.nhcgov.com/gis/rest/services/Layers/RealPropertyOwners/MapServer | markinson@nhcgov.com_nhcgov | c30cfb69635747d2ad3d27a773c7f111
-  egCSS | Feature Service | https://services1.arcgis.com/KHqZAAIdlp1670Ft/arcgis/rest/services/egCSS/FeatureServer | energov_nhcgov | 0c75f58d5263465db16b085cf93910f5
-  Wetland overlay of Hanover parcels | Web Map | None | TACWC_hanovercounty | 22e07f3ccdc44b72ba8b11e7d29e7ec6
-  PropertyOwners | Feature Service | https://gis.nhcgov.com/server/rest/services/Layers/PropertyOwners/FeatureServer | tlockamy@nhcgov.com_nhcgov | 00bb7cea12594c2690254ba213ad0bab
-  Hanover County Floodplain Parcels | Feature Service | https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/Hanover_County_Parcels/FeatureServer | hanovercounty | fa3235d579044344b5425b141a684ddc
-  Chesapeake Bay Resource Protection and Management Areas | Web Map |  | hanovercounty | 7ef8b1e3d3f14ac091ce1f8eda6dd5d0
-  NHC Owned Property 2017 | Web Map | None | markinson@nhcgov.com_nhcgov | 7cfedc121c9e403696ce3bcf87cdfc26
-  Parcels (NHC) | Feature Service | https://gis.nhcgov.com/server/rest/services/Layers/Parcels/FeatureServer | jeff.thomasilm | 906ed611f69c455a8a16034165c721ea
-  ParAnno | Map Service | https://geo.nhcgov.com/gis/rest/services/Layers/ParAnno/MapServer | markinson@nhcgov.com_nhcgov | 58ef4a79d4e64d4ebedbc423845ac4e8
-  Hanover County FEMA Flood Zone Changes | Web Map |  | hanovercounty | 899be14738ee47d8bd817b9834bc0152
-  Find A Parcel_exb | Web Map |  | jtownsend@nhcgov.com_nhcgov | 7d89f45289cd4591bb64fc30762cd296
-  Subdivisions | Map Service | https://gis.nhcgov.com/server/rest/services/Layers/Subdivisions/MapServer | tlockamy@nhcgov.com_nhcgov | f872550ed40b4796a63cc270410c94c8
-  WegmansParcel | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/WegmansParcel/FeatureServer | CSI_TEAM | 913b81d3e3264ef487994b23965396ae
-  Hanover 238821 Inspection_WFL1_No Edit | Feature Service | https://services1.arcgis.com/TPVJosmbQf0z7hdQ/arcgis/rest/services/Hanover_10306_Inspection_WFL1_No_Edit/FeatureServer | aarona_WesslerEng | e5d7f26e47c340338a48706f3158a863
+  Surry_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Surry_county/FeatureServer | vcao_washlee | 86051bffdbe84e3da6be697879793c69
+  Northumberland_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Northumberland_county/FeatureServer | vcao_washlee | f3e7d64882634b5790614279b58a1c18
+  Northampton_bound | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Northampton_bound/FeatureServer | vcao_washlee | 725994d5713748368dda2f4adf6bfdb9
   Hanover_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Hanover_county/FeatureServer | vcao_washlee | b943ba4c42c849cca689677bd82f22fd
-  Parcels of land in New Hanover County in 2024 that meet the criteria of having suitable subsoil to build a school and are not part of a floodplain or wetland. | Web Mapping Application | https://ncsu.maps.arcgis.com/apps/instant/sidebar/index.html?appid=5b34101e75d14131b26a6534a1339eae | rblee_NCSU | 5b34101e75d14131b26a6534a1339eae
-  HT Parcels | Feature Service | https://services7.arcgis.com/n33ZkGC2m9SnOfiy/arcgis/rest/services/HT_Parcels_01_2023/FeatureServer | Hanover2202 | e389141338de4178b6f2112d77b6410c
-  Find A Parcel | Web Mapping Application | https://nhcgov.maps.arcgis.com/apps/webappviewer/index.html?id=06539105dee84683be46bc47be3256ad | tlockamy@nhcgov.com_nhcgov | 06539105dee84683be46bc47be3256ad
-  WMPO Schools Point | Feature Service | https://services1.arcgis.com/GwaLJVJq0Y6voqEc/arcgis/rest/services/WMPO_Schools_Point/FeatureServer | halberta_wilmingtonnc | b2f03864d8ea447c8b9b3755236a5ac0
-  Borough Map _ Building List | Feature Service | https://services.arcgis.com/0hWR1h1PHFoPztOo/arcgis/rest/services/Borough_Map___Building_List/FeatureServer | kbriggs@gftinc.com_geodecisions | a224b55fc35e4f3fac30bd48136324a0
-  Brown Grove Area_Pollution Sources | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Brown_Grove_Area_Pollution_Sources/FeatureServer | CSI_TEAM | cab08db7987c47eda661adf90b6fa1fb
-  NC Statewide Voluntary Agricultural Districts VAD Parcels | Feature Service | https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NC_Statewide_Voluntary_Agricultural_Districts_VAD_Parcels/FeatureServer | Atlas.NCDOT.GOV | e84aa52f8a824a2799d75a95ba148172
-  Parcels of land in New Hanover County in 2024 that meet the criteria of having suitable subsoil to build a school and are not part of a floodplain or wetland. | Web Map |  | rblee_NCSU | c8af7efe1c2145a3a3b94023d9372992
-  Property Assessment New Hanover County, NC | Web Map |  | charles.staton.nearmap | 72341d74963c4037a158318aa02a0382
-  Hanover_M3_Parcels | Feature Service | https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Hanover_M3_Parcels/FeatureServer | Matt.Franklin@timmons.com_Timmons_Group | 21272d668c0d491ab7e37085b68fe94f
-  Hanover Shoe Farms Conserves 1,700 acres | StoryMap | https://storymaps.arcgis.com/stories/323bd057cf964e98927579d15d1108e4 | brewehj2 | 323bd057cf964e98927579d15d1108e4
-  WMPO Schools | Feature Service | https://services1.arcgis.com/GwaLJVJq0Y6voqEc/arcgis/rest/services/WMPO_Schools/FeatureServer | halberta_wilmingtonnc | 2d56b4be209543c884722f12bd2dc538
-  Yogaville | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Yogaville/FeatureServer | DPMC_GIS | b2b3b4a5ed10473aa5c53bf97298ebe8
-  Hanover College Basemap | Feature Service | https://services3.arcgis.com/fMN6jt9syV6oT40Y/arcgis/rest/services/Hanover_College_Basemap/FeatureServer | jacob_thewheatleygrp | bf467c7bd84946cb870bfe594567cfd0
-  DevelopmentActivity | Feature Service | https://gis.nhcgov.com/server/rest/services/Thematic/DevelopmentActivity/FeatureServer | tlockamy@nhcgov.com_nhcgov | 838ac3126f204997a96e8194ae71582a
-  Parcels | Feature Service | https://gis.wilmingtonnc.gov/arcgis/rest/services/BaseLayers/Parcels/MapServer/0 | wilmington | ce794eb9dadf495c9944cebd41e527e4
-  IASTAX | Feature Service | https://gis.nhcgov.com/server/rest/services/Layers/IASTAX/FeatureServer | jeff.thomasilm | 3c7a59ec7cf347d0b987a10a96bb140b
-  Wegmans_Site_Plan | Image Service | https://tiledimageservices6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/ReneringClipped/ImageServer | CSI_TEAM | 7edf85b134e84eeaa8146bbdb8b0204e
-  Natural Conservation Areas | Feature Service | https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/Natural_Conservation_Areas/FeatureServer | hanovercounty | c8de7f5e773c49868ed5cbf6b62b3123
-  New Subdivisions with RM_RS zoning | Feature Service | https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/New_Subdivisions_with_RM_RS_zoning/FeatureServer | hanovercounty | c58de36692b84a95a0b882eb091e83a8
-  Subdivisions | Feature Service | https://services1.arcgis.com/KHqZAAIdlp1670Ft/arcgis/rest/services/Subdivisions/FeatureServer | tlockamy@nhcgov.com_nhcgov | 6ea7a83691114c80976259b1fc887802
-  Contributing_Resources | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Historic_Other_Locations/FeatureServer | CSI_TEAM | d66ee2a5f71a41739e2b0a94e63e0e7a
-  Areas Suitable for High Density Development in Wilmington, North  Carolina | Web Mapping Application | https://ncsu.maps.arcgis.com/apps/instant/sidebar/index.html?appid=594a334d21844b169714632c4302cf65 | jsstrebl_NCSU | 594a334d21844b169714632c4302cf65
-  Contours & Elevation | Web Mapping Application | https://nhcgov.maps.arcgis.com/apps/webappviewer/index.html?id=89370134a4f94d2db1a8f8b655e4bfba | tlockamy@nhcgov.com_nhcgov | 89370134a4f94d2db1a8f8b655e4bfba
-  Hanover_M3_VAIR_Initial | Web Map | None | Matt.Franklin@timmons.com_Timmons_Group | b96083f650df476489d1913b8e827776
-  Contributing Resources_Structures | Feature Service | https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/Historic_Other_Locations/FeatureServer | CSI_TEAM | a4ebbe72adaf4b7ba73542daf8779cb2
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=50&q=real%20estate%20assessment%20%22year%20built%22%20virginia
-  Tax Administration Real Estate Dwelling Data | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Tax_Administration_Real_Estate_Dwelling_Data/FeatureServer | FX.AuthData | da6bb6ab92d44a80ba1e77dd32a0f3cb
-  2026 RESViewer | Web Experience | https://experience.arcgis.com/experience/381ccad314014a8590bace49001dc00a | FairfaxCounty | 381ccad314014a8590bace49001dc00a
-  Tax Parcels and Property Records (Henrico County) | Feature Service | https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer | mattviverito_vivgeo | a725e39afe734da29860607864860778
-  Tax Administration Real Estate Commercial Data | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Tax_Administration_Real_Estate_Commercial_Data/FeatureServer | FX.AuthData | b997cdc349e846338070726ef5ce89ec
-  ParkingDeckHillStreetConvocation | Feature Service | https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/ParkingDeckHillStreetConvocation/FeatureServer | eddie1975 | 63a8ef6e0cae477dbdf32e7f7228a857
-  BuildOut Base Map Online | Feature Service | https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/BuildOut_Base_Map_Online/FeatureServer | jmccleary@pwcgov.org | 535655b6e15d40f5958e09985aa058ab
-  Tax Administration's Real Estate - Dwelling Data (deprecated - do not use) | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/ArcGIS/rest/services/OpenData_A7/FeatureServer/2 | FairfaxCounty | 53ee1065351c4273ab91ba2e6cfbbc6d
-  OpenData_A7 (DEPRECATED - DO NOT USE) | Feature Service | https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/OpenData_A7/FeatureServer | FairfaxCounty | 4a24fdc7d73e45719123ea7db0aee80f
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=50&q=richmond%20city%20parcels%20assessment
-  Parcels | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Parcels/FeatureServer | richmondvagis | fbfce2aab2a44c05bc0abc2d6ea7e54a
-  City of Richmond Parcels (June 6 2025) | Feature Service | https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/City_of_Richmond_Parcels_(June_6_2025)/FeatureServer | riley.champine_urichmond | 0d05980f95754b3da6b9dbfac5bb7161
-  Parcels city 2022 | Feature Service | https://services9.arcgis.com/jTlmmXeorZzh2tX2/arcgis/rest/services/Parcels_city_2022/FeatureServer | clbrosch | 824d171a2f3a47d6acdfdd896028477c
-  Parcels_VCU_corrected_selection_2025 | Feature Service | https://services1.arcgis.com/acqg5b8xOcwTUl4z/arcgis/rest/services/Parcels_VCU_corrected_selection_2025/FeatureServer | asnicardm | 1cb1040c0f5a4180adb0551d83b99ca0
-  Parcels VCU corrected selection 2025 | Feature Service | https://services9.arcgis.com/jTlmmXeorZzh2tX2/arcgis/rest/services/Parcels_VCU_corrected_selection_2024/FeatureServer | clbrosch | 367664928f62499ba23e682606c33948
-  Parcels VCU corrected selection 2026 | Feature Service | https://services9.arcgis.com/jTlmmXeorZzh2tX2/arcgis/rest/services/Parcels_VCU_corrected_selection_2026/FeatureServer | clbrosch | cb0b76b5ed85472aafc7edf7cae8fd0a
-  Parcels VCU corrected selection 2025 | Feature Service | https://services9.arcgis.com/jTlmmXeorZzh2tX2/arcgis/rest/services/Parcels_VCU_corrected_selection_2025/FeatureServer | clbrosch | 1061e6a2504b49c692c7f3bb09280717
-  UHIhousingxSVIhigh_CopyFeatures | Feature Service | https://services1.arcgis.com/PwLrOgCfU0cYShcG/arcgis/rest/services/UHIhousingxSVIhigh_CopyFeatures/FeatureServer | mvidakov@unca.edu_unca | 63dd9deda02a4ecf98da1a82f05c56bb
-  HousingSubjecttoUHIselection_ExportFeatures | Feature Service | https://services1.arcgis.com/PwLrOgCfU0cYShcG/arcgis/rest/services/HousingSubjecttoUHIselection_ExportFeatures/FeatureServer | mvidakov@unca.edu_unca | 44775ea1bd5e47f18ee74b5685c78954
-  JW_PropertyOwner | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/JW_PropertyOwner/FeatureServer | brian.mercer_cor | 020851d346024091aa1d9b44df942ef2
-  CARE add RRHA  | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/CARE_add_RRHA_/FeatureServer | Jacquelyn.Teemer@rva.gov_cor | 12b2cc9df2604720b0381582be2d4978
-  Tax Exempt Parcels _2026_ | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Tax_Exempt_Parcels__2026_/FeatureServer | Rachel.Hightman1@rva.gov_cor | d236732422f344b4a361dd023e4130b2
-  parcels_mixeduse | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/parcels_mixeduse/FeatureServer | brian.mercer_cor | 3135cb9032be4a259f2e64a4930e44e9
-  NYS Tax Parcels Public | Feature Service | https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer | NYSGIS_GPO | 8af5cef967f8474a9f262684b8908737
-  City Blocks | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/CityBlock/FeatureServer | william.simmons@rva.gov_cor | 9d9390454b9f417581a27b53fdf73b62
-  SAD - Special Assessment Districts | Web Map |  | william.simmons@rva.gov_cor | 94857b9e19eb4ae3b03d0421e920b88d
-  Assessed Property Values and HOLC Layer for Story Map | Web Map | None | lgray_urichmond5 | 35cac92408434a0aab3bc36c1295b776
-  City Blocks | Service Definition |  | william.simmons@rva.gov_cor | e8b4a20ba53b4f4aab6b0068925c6712
-  Lake George Tax Parcels | Feature Service | https://services.arcgis.com/WaDY7IiSMLKvtZVX/arcgis/rest/services/Lake_George_Tax_Parcels/FeatureServer | susanws | baafc5aafc23494c9694a4eedf5cdab9
-  Development Potential Parcels | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Development_Potential_Parcels/FeatureServer | brian.mercer_cor | 94a5c7165e434e8b89bee0af349b118f
-  Selected Development Potential Parcels | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Selected_Development_Potential_Parcels/FeatureServer | brian.mercer_cor | 923fd769a3d9443891fa694812f87941
-  Parcels_lewis_feature | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Parcels_lewis_feature/FeatureServer | wbolsen | b6f6eb9684b440a8945e8c6672a46375
-  Office of the Assessor of Real Estate | Hub Site Application | https://office-of-the-assessor-of-real-estate-cor.hub.arcgis.com | william.simmons@rva.gov_cor | 72f293cc355d41b99bea3806d4d93377
-  Parcels_lewis_vector_tile | Feature Service | https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Parcels_lewis_vector_tile/FeatureServer | wbolsen | 60ae67ffa4a344a38314bbd95fc63fbe
-  Tax Value Per Acre | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Parcels/FeatureServer | climb-mountains | bbf11e291a8348708d0b968a7742e02c
-  Lake George Parcels_v2 | Feature Service | https://services.arcgis.com/WaDY7IiSMLKvtZVX/arcgis/rest/services/Lake_George_Parcels_v2/FeatureServer | susanws | 5a6c7b62a212447cb92ca09091e295b5
-  NYS Parcels Extra | Feature Service | https://services1.arcgis.com/4oMMDQGZOv7y40Xb/arcgis/rest/services/NYS_Parcels_Extra/FeatureServer | ascheer_bowmanconsulting | 1358d0038da54ae1a7069932b9ce2249
-  Potential Data Center Parcels - Common Ownership | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/Potential_Parcels___Data_Centers_Common_Ownership/FeatureServer | mherrman_AKRF | bfd782668ddf4688b6848124f78540f8
-  Potential BESS Parcels - Common Ownership | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/Potential_Parcels___Common_OwnershipBESS/FeatureServer | mherrman_AKRF | c6faac9387264567a79a657e31f042dc
-  StatenIsland_Richmond_NY_Public_Elem_Buffer | Feature Service | https://services9.arcgis.com/J0tsnoNKqR02vNPh/arcgis/rest/services/StatenIsland_Richmond_NY_Public_Elem_Buffer/FeatureServer | CannDevGIS | 95e938fa769a4003b0c5d51bac0eccda
-  StatenIsland_Richmond_NY_Public_MidHigh_Buffer | Feature Service | https://services9.arcgis.com/J0tsnoNKqR02vNPh/arcgis/rest/services/StatenIsland_Richmond_NY_Public_MidHigh_Buffer/FeatureServer | CannDevGIS | d42cbf12728e4f449efba0bdd4bcc6e7
-  StatenIsland_Richmond_NY_PrivateSchools_Buffer | Feature Service | https://services9.arcgis.com/J0tsnoNKqR02vNPh/arcgis/rest/services/StatenIsland_Richmond_NY_PrivateSchools_Buffer/FeatureServer | CannDevGIS | 3a9452a6db944c3cbcfdc65732440d1b
-  DUB_Parcels_ThreeRCs | Feature Service | https://services2.arcgis.com/Iru0GxDFgGL6jQqp/arcgis/rest/services/DUB_Parcels_ThreeRCs/FeatureServer | kpatel_scenichudson | 1d7941411925457dba87d730144ea10f
-  StatenIsland_Richmond_NY_CDParcels | Feature Service | https://services9.arcgis.com/J0tsnoNKqR02vNPh/arcgis/rest/services/StatenIsland_Richmond_NY_CDParcels/FeatureServer | CannDevGIS | 20f9c46e4a9943bf948f7e2b80b3a57e
-  StatenIsland_Richmond_NY_Church_Buffer | Feature Service | https://services9.arcgis.com/J0tsnoNKqR02vNPh/arcgis/rest/services/StatenIsland_Richmond_NY_Church_Buffer/FeatureServer | CannDevGIS | 262ce317bd224bd7bac1dbd1ab719f87
-  NYS_Tax_Parcels_Public | Map Service | https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer | CityOfCortland1 | 661a48cabb194f15b6dc57b27223069b
-  NFTA Bailey Ave _ Affected Parcels Shapefile (Updated 20250725) | Feature Service | https://services3.arcgis.com/9qXdejD95RJW2c9F/arcgis/rest/services/NFTA_Bailey_Ave___Affected_Parcels_Shapefile_(Updated_20250725)/FeatureServer | bfreiman_cmellp | d2b8d4c993f84ce4b600fc5a47ee2ac9
-  NYC Parcels | Feature Service | https://services3.arcgis.com/ImYoiBnIj5kSaAsi/arcgis/rest/services/NYC_Parcels/FeatureServer | blevine_ss | 7e3c605f749842ce9b02aafe948f12bd
-  NYS Tax Parcels_Public_DeRuyterWatershed_OnCort | Feature Service | https://services7.arcgis.com/TJV6ppOz4CURhO5F/arcgis/rest/services/NYS_Tax_Parcels_Public_DeRuyterWatershed_OnCort/FeatureServer | CNYRPDB | 9790d807486a40fb948da7c4eb7779e5
-  Parcels | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Parcels/FeatureServer | osolomon | 981741e009dc40ea8f763748cdcf112d
-  NYS_Tax_Parcels_Public | Map Service | https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer | Adaml@cortland.edu_SUNCortlandAdmin | 96ac236fb5774252b5eb0cf0165a30b0
-  NYS_Tax_Parcels_Public_Geneva | Feature Service | https://services3.arcgis.com/frmzxFY0KO1myZAB/arcgis/rest/services/NYS_Tax_Parcels_Public_Geneva/FeatureServer | whitney.campbell_arcadislcrr | dd35ceaf8e22413d88042c995a473f6c
-  NYS Tax Parcels (Public) | Feature Service | https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer | gregdebruin | 30e6ab9ec58a424dbbdfa2438fb8a61c
-  Orangetown Parcels | Feature Service | https://services7.arcgis.com/NbZxijYF6JgLi4dp/arcgis/rest/services/Parcels_Orangetown_2021_06/FeatureServer | mherrman_AKRF | bbe43fa6116d41b39a8caf5b9c008a71
-  Oneida_MVWA_Parcels | Feature Service | https://services2.arcgis.com/nb4uqzTWJlKyQgoA/arcgis/rest/services/Oneida_MVWA_Parcels/FeatureServer | rfrieman_MVWA | a6acaf39bd1d45ec9165998f71dccf10
-  Natural | Feature Service | https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Natural/FeatureServer | SustainabilityOffice_cor | 7d747955b25a410eb8f749c320852cc2
-  Line 67 Tax Parcels 24 | Feature Service | https://services1.arcgis.com/rsFAP6n5M97PsICl/arcgis/rest/services/Line_67_Tax_Parcels_24/FeatureServer | rbarber_TRC | 7b14d9332d9344178d6db81e36650370
-  ColdSpring_Parcels | Feature Service | https://services.arcgis.com/DLnibhup4q6cqLxj/arcgis/rest/services/ColdSpring_Parcels/FeatureServer | jlabate55 | 6f526f9d03ab4990be501ab5e3cee508
-  NFTA Bailey Ave _ Affected Parcels Shapefile (Updated 20250725) | Feature Service | https://services1.arcgis.com/NbEF7l0gBsrypoec/arcgis/rest/services/NFTA_Bailey_Ave___Affected_Parcels_Shapefile__Updated_20250725_/FeatureServer | bfreiman_CME | 690ffdb66e70453499d787546066898b
-  Parcels of Solar Application Corning PA | Feature Service | https://services2.arcgis.com/qO6xd1V1VbSyViir/arcgis/rest/services/Parcels_of_Solar_Application_Corning_PA/FeatureServer | stcrpdb | d301e95a38964d11adb767260bf5f2aa
+  Lunenburg_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Lunenburg_county/FeatureServer | vcao_washlee | 4d5903e6e9aa4a50834ec6124efa053b
+  Bath_Dissolve | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Bath_Dissolve/FeatureServer | vcao_washlee | cb9474a6f7294d4bbbd28211e243f2b4
+  Alleghany_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Alleghany_county/FeatureServer | vcao_washlee | 7f16e101785c4b2db5c430c84912d637
+  Wythe_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Wythe_county/FeatureServer | vcao_washlee | fef7c9a5096a43e8852ba83281469d06
+  Warren_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Warren_county/FeatureServer | vcao_washlee | fc3f1e3026f24f75b5bd89a4d20c0caf
+  Appomattox_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Appomattox_county/FeatureServer | vcao_washlee | 043d4cdddad44e319d6a992189a742be
+  Madison_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Madison_county/FeatureServer | vcao_washlee | c24a8846e43b4f5c9403ba5cee8e5ae6
+  Covington_city | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Covington_city/FeatureServer | vcao_washlee | 6fd8e548801e408fb9ae5adf41c7f0e7
+  KingWilliam_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/KingWilliam_county/FeatureServer | vcao_washlee | 45436e5f940d419bab5fc372a11a913c
+  Highland_Dissolve | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Highland_Dissolve/FeatureServer | vcao_washlee | 1bd5c7ae39954051bd87248c821bbfaa
+  Orange_couunty | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Orange_couunty/FeatureServer | vcao_washlee | d14a55995c034082accde58b431d9cee
+  Lancaster_county | Feature Service | https://services3.arcgis.com/B6CHJt1OHqqjBisS/arcgis/rest/services/Lancaster_county/FeatureServer | vcao_washlee | d7cdd86a3eb9409abac82d50c99de023
