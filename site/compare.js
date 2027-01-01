@@ -176,11 +176,11 @@ const SELLING=false,PRICE='$39',BUY_URL='https://buy.stripe.com/9B614m4e78We6d12
    offered only when the owner's own recent purchase was at least OH_MIN_GAP dollars below the auditor's value, or
    nearby similar homes (map-located) include at least OH_MIN_SALES recent sales AND their median sale rate puts
    this home at least OH_MIN_GAP dollars below the auditor's value. */
-const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh','lucas-oh','butler-oh','montgomery-oh','champaign-oh','morrow-oh','hocking-oh','lake-oh','fairfield-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
+const SELL_IN=['franklin-oh','cuyahoga-oh','summit-oh','stark-oh','union-oh','lorain-oh','clark-oh','erie-oh','muskingum-oh','ottawa-oh','carroll-oh','logan-oh','medina-oh','lucas-oh','butler-oh','montgomery-oh','champaign-oh','morrow-oh','hocking-oh','lake-oh','fairfield-oh','shelby-oh'],OH_MIN_SALES=3,OH_MIN_GAP=10000;
 /* Boards that say comparable sales without a formal appraisal generally do not show value: there the packet is offered
    only on the owner's own recent purchase, never on nearby sales (Will, December 20, 2026). Since that purchase is the
    whole case there, a price far from the home's value (oddSale: likely not an open-market sale) does not count. */
-const OWN_ONLY=['lake-oh','fairfield-oh'];
+const OWN_ONLY=['lake-oh','fairfield-oh','shelby-oh'];
 /* A rate on the comparison's own basis (building or total) turned into a figure for this home. */
 const atRate=(you,r,x)=>r.at?r.at(x):x*you.sqft,salePerOf=r=>r.salePer||(h=>h.price/h.sqft);
 const salesGap=(you,r)=>r&&r.saleMid>0?you.emv-atRate(you,r,r.saleMid):0;

@@ -634,11 +634,12 @@ ON_HOLD = ("waseca",)
 def extras_group(work: Path, store: Store, entries: list, table) -> None:
     import tarfile
     site = Path(__file__).resolve().parent.parent / "site" / "data"
-    if site.exists():
+    if ON_HOLD:   # held places' homes sit inside shared site files (search index, boxes), so skip the whole copy
+        print(f"  checker site data: skipped while on hold ({', '.join(ON_HOLD)})")
+    elif site.exists():
         dest = work / "checker-site-data.tar.gz"
         with tarfile.open(dest, "w:gz") as tar:
-            tar.add(site, arcname="site-data",
-                    filter=lambda ti: None if any(h in ti.name.lower() for h in ON_HOLD) else ti)
+            tar.add(site, arcname="site-data")
         digest = sha256(dest)
         key = f"raw/{digest}.tar.gz"
         fresh = not store.has(key)
