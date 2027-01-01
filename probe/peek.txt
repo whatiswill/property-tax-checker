@@ -1,3 +1,4 @@
-https://services7.arcgis.com/n2n27A5sWjEWTpfF/arcgis/rest/services/St_Charles_County_Parcels/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22SaleDate1%22%2C%22outStatisticFieldName%22%3A%22s%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Date%22%2C%22outStatisticFieldName%22%3A%22d%22%7D%2C%7B%22statisticType%22%3A%22min%22%2C%22onStatisticField%22%3A%22Date%22%2C%22outStatisticFieldName%22%3A%22d0%22%7D%5D&f=json
-https://gis.sccmo.org/scc_gis/rest/services/appservices?f=json
-https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=owner%3AGDITAdmin
+https://gis.nola.gov/arcgis/rest/services/LGIM/TaxParcelQuery/MapServer/0
+https://maps.co.kendall.il.us/server/rest/services/Hosted/Parcels___Tax_District_Join/FeatureServer/0
+https://services2.arcgis.com/ji2hJlB9RmHn0um4/arcgis/rest/services/Platte_City_MO_Property_view/FeatureServer/1
+https://www.arcgis.com/sharing/rest/search?f=json&num=100&start=31&q=owner%3AGDITAdmin%20Parcels
