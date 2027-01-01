@@ -1,38 +1,11 @@
 
-===== https://gis.apsu.edu/arcgis/rest/services/Cheatham/CheathamGIS/MapServer/9
- FAILED URLError(TimeoutError('timed out'))
+===== https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6
+ name: PARCEL_POLYGON_CAMP | max rows per page: 200
+  fields: objectid | countyfips | countyid | parcelid | parcellgl | sourceref | sourcedate | ownername | adrnum | predir | pstrnam | pstrtype | psufdir | adrcity | adrzip5 | adrlabel | parceltype | assessvalue | impvalue | landvalue | totalvalue | subdivision | nbhd | section | township | range | str | taxcode | taxarea | camakey | camaprov | county | dataprov | camadate | pubdate | natcoordsys | globalid | Shape__Area | Shape__Length
+ rows: 2149446
+  columns: objectid | countyfips | countyid | parcelid | parcellgl | sourceref | sourcedate | ownername | adrnum | predir | pstrnam | pstrtype | psufdir | adrcity | adrzip5 | adrlabel | parceltype | assessvalue | impvalue | landvalue | totalvalue | subdivision | nbhd | section | township | range | str | taxcode | taxarea | camakey | camaprov | county | dataprov | camadate | pubdate | natcoordsys | globalid | Shape__Area | Shape__Length
+  row: {"objectid": 1, "countyfips": "005", "countyid": "005-001-00352-008", "parcelid": "001-00352-008", "parcellgl": "PT SE SE AND PT SW SE 1.41 AC M/L", "sourceref": "2015/652", "sourcedate": 1409720400000, "ownername": "(hidden)", "adrnum": null, "predir": null, "pstrnam": "HAND COVE (1ST MH S OF CR 149)", "pstrtype": null, "psufdir": null, "adrcity": "ELIZABETH", "adrzip5": 72531, "adrlabel": "  HAND COVE (1ST MH S OF CR 149) ", "parceltype": "RI", "assessvalue": 8000.0, "impvalue": 25905.0, "landvalue": 14100.0, "totalvalue": 40005.0, "subdivision": "(hidden)", "nbhd": "1 - RE", "section": 7, "township": "(hidden)", "range": "11", "str": "07-19-11", "taxcode": "00515", "taxarea": 1.41, "camakey": 513.0, "camaprov": "AIS", "county": "Baxter", "dataprov": "(words)", "camadate": 1783314000000, "pubdate": 1790830800000, "natcoordsys": "North", "globalid": "{6D153C05-79F0-4585-B5D0-CA2D77A952FB}", "Shape__Area": 6116.406442715, "Shape__Length": 357.01510186705707}
+  row: {"objectid": 2, "countyfips": "005", "countyid": "005-001-00351-401", "parcelid": "001-00351-401", "parcellgl": "PT S 1/2 FRL. SW 0.02 ACRES", "sourceref": "94/05937", "sourcedate": 772866000000, "ownername": "(hidden)", "adrnum": null, "predir": null, "pstrnam": "CR 94", "pstrtype": null, "psufdir": null, "adrcity": "Rural", "adrzip5": 0, "adrlabel": "  CR 94 ", "parceltype": "PS", "assessvalue": 0.0, "impvalue": 0.0, "landvalue": 0.0, "totalvalue": 0.0, "subdivision": "(hidden)", "nbhd": "1 - RE", "section": 7, "township": "(hidden)", "range": "11", "str": "07-19-11", "taxcode": "00515", "taxarea": 0.02, "camakey": 504.0, "camaprov": "AIS", "county": "Baxter", "dataprov": "(words)", "camadate": 1783314000000, "pubdate": 1790830800000, "natcoordsys": "North", "globalid": "{9EBF8478-193E-4706-80C1-87ED90A6959A}", "Shape__Area": 83.560565585, "Shape__Length": 36.56458737029587}
 
-===== https://gis.apsu.edu/arcgis/rest/services?f=json
- FAILED URLError(TimeoutError(110, 'Connection timed out'))
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=montgomery%20county%20tennessee%20parcels
-  Tennessee Property Boundaries Public Use | Feature Service | https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer | tnmap_oir | e356f1a241844d6f9025f2fa4e977df3
-  Preliminary Subdivisions Montgomery County | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/PrelimSD/FeatureServer | cmcrpc | 353054e85a374ebb877c9fb6088df2d0
-  Final Subdivisions Montgomery County | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/FinalSD/FeatureServer | cmcrpc | bb8fb7566b9a4a5e8a4a2935efb08c0d
-  GrowthPlan2040 | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/GrowthPlan2040/FeatureServer | cmcrpc | 51fe7e0dda184e24ba93bbfc2ee3bd91
-  Tennessee Property Boundaries Public Use | Vector Tile Service | https://tiles.arcgis.com/tiles/YuVBSS7Y1of2Qud1/arcgis/rest/services/Property_Boundaries_86_Counties/VectorTileServer | tnmap_oir | 53ee269639334ad8b70bfea77bde7333
-  Growth_Plan | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/Growth_Plan/FeatureServer | cmcrpc | 79b710f4b7654eb0a771c1de96fb8a90
-  ClarksvilleBoundary2025 | Feature Service | https://services6.arcgis.com/H9ihyy27OU16MQR3/arcgis/rest/services/ClarksvilleBoundary2025/FeatureServer | gisadminstreets1 | d03a8393aefe47cc8d5772c275a906d1
-  State Owned Lands Public Map | Web Map |  | kwilliams_sts | ba8f89a0e20d4041ac575a27b2a2fa00
-  TN Property Viewer | Web Mapping Application | https://tnmap.tn.gov/assessment/ | tnmap_oir | 965d6fade7a842c8a89f9e1b8c9daa85
-  Current_Subdivisions | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/Current_Subdivisions/FeatureServer | cmcrpc | 1eefa4285d634ef9bce146296a300496
-  LH_Parcel_FP | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/LH_Parcel_FP/FeatureServer | BG26028@tn.gov_TDEC | 576b77fc3eca47f5bee3bad79820513d
-  State-Owned Lands | Web Experience | https://experience.arcgis.com/experience/3acb19c61dae4ce38096bf755daeba00 | kwilliams_sts | 3acb19c61dae4ce38096bf755daeba00
-  ActivePrelims | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/ActivePrelims/FeatureServer | cmcrpc | 75a2450db6444db6aad5bb392a1390c3
-  Clarksville City Limits | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/Clarksville_City_Limits/FeatureServer | cmcrpc | 47b094b7b20c462686bd929805140158
-  Mowing_Areas | Feature Service | https://services6.arcgis.com/H9ihyy27OU16MQR3/arcgis/rest/services/Mowing_Areas/FeatureServer | gisadminstreets1 | 1f700c1234a3418e833527800baa4d8a
-  Haston Point Gulf | Feature Service | https://services9.arcgis.com/ezefw4WiOWroiiQ0/arcgis/rest/services/Haston_Point_Gulf/FeatureServer | kim@tenngreen.org | 687bc2910fc24182bfe05b1bafbbe554
-  TNGeology | Web Mapping Application | https://ccim.maps.arcgis.com/apps/instant/3dviewer/index.html?appid=c2c20038bfab4d76bd911dbfeefe63eb | james.church@kwcommercial.com_CCIM | c2c20038bfab4d76bd911dbfeefe63eb
-  TNG | Web Scene |  | james.church@kwcommercial.com_CCIM | f5ec7c64d407489f9a42fe606878cbaa
-  152.86 /- Acres For Sale in Clarksville TN | Web Scene |  | james.church@kwcommercial.com_CCIM | 87f463c1fffd49ef8ab83817ec1e9462
-  1001 Dotsonville Rd. Clarksville TN | Web Scene |  | james.church@kwcommercial.com_CCIM | 5a28b80805e94bbaa2bb95581b40fd1a
-  GeoViewer | StoryMap | https://storymaps.arcgis.com/stories/0dd16ab79ca841a1b36bc6fea360ff04 | DerrickHughesTN | 0dd16ab79ca841a1b36bc6fea360ff04
-  CumminsParcels | Feature Service | https://services5.arcgis.com/bPacKTm9cauMXVfn/arcgis/rest/services/CumminsParcels/FeatureServer | andrew.mcdonagh | 47ffbaba3b94409fa255b884eff6a656
-  Columbia survey_WFL1 | Feature Service | https://services7.arcgis.com/JTAZ3WwabnbqJhaC/arcgis/rest/services/Columbia_survey_WFL1/FeatureServer | zada.law@mtsu.edu | 573d4cde15e445939227ed889b5637e3
-
-===== https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=clarksville%20parcels%20assessor
-  Clarksville City Limits | Feature Service | https://services8.arcgis.com/bsMxxAoaPLw5EHPS/arcgis/rest/services/Clarksville_City_Limits/FeatureServer | cmcrpc | 47b094b7b20c462686bd929805140158
-  ClarksvilleBoundary2025 | Feature Service | https://services6.arcgis.com/H9ihyy27OU16MQR3/arcgis/rest/services/ClarksvilleBoundary2025/FeatureServer | gisadminstreets1 | d03a8393aefe47cc8d5772c275a906d1
-  Mowing_Areas | Feature Service | https://services6.arcgis.com/H9ihyy27OU16MQR3/arcgis/rest/services/Mowing_Areas/FeatureServer | gisadminstreets1 | 1f700c1234a3418e833527800baa4d8a
-  TN Property Viewer | Web Mapping Application | https://tnmap.tn.gov/assessment/ | tnmap_oir | 965d6fade7a842c8a89f9e1b8c9daa85
-  County_Clip | Feature Service | https://services.arcgis.com/XaWc1MuAt1v6Ook0/arcgis/rest/services/County_Clip/FeatureServer | DougCat | f089488a79d04dc29364fdb8809be068
+===== https://eoc.iowa.gov/arcgis/rest/services/Public/parcels_da/MapServer/0
+ FAILED <HTTPError 500: 'Internal Server Error'>
