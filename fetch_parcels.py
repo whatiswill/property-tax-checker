@@ -6267,7 +6267,8 @@ TN_EXPORTS = {
     "Washington": ("https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Washington_County_Parcels_view/FeatureServer/0", "FID", False),
     "Monroe": ("https://services9.arcgis.com/ce7KWJtkyRqyMe6X/arcgis/rest/services/Parcels_CAMA_A/FeatureServer/0", "FID", False),
     "Maury": ("https://services6.arcgis.com/ubRvNDgGwwJuZMcL/ArcGIS/rest/services/Parcels/FeatureServer/1", "FID", False),
-    "Anderson": ("https://services8.arcgis.com/vL7QLF4BNi1wukPE/arcgis/rest/services/Cadastral/FeatureServer/37", "OBJECTID", False),
+    # Anderson (Cadastral/FeatureServer/37 on services8.arcgis.com/vL7QLF4BNi1wukPE) has the same columns but only TAXYR
+    # 2020 values: left out.
     "Jefferson": ("https://services7.arcgis.com/in9ruKxwZKI20efQ/arcgis/rest/services/Parcel_Upload/FeatureServer/0", "FID", False),
 }
 
@@ -6395,7 +6396,9 @@ def fetch_bradley_tn(out: Path) -> int:
     for r in table_rows(BRADLEY_TN, fields, where="BldSqFt > 0", oid="OBJECTID_1", geom=True):
         bt = str(r.get("BldType") or "").upper()
         kinds[(str(r.get("PropType") or ""), bt[:30])] += 1
-        kind = "condo" if "CONDO" in bt else "townhouse" if "TOWN" in bt else "single family" if "SINGLE" in bt else ""
+        res = str(r.get("PropType") or "").strip().startswith("00")
+        kind = ("condo" if "CONDO" in bt else "townhouse" if "ROW HOUSE" in bt or "TOWN" in bt
+                else "single family" if bt in ("RESID_STD", "SINGLE FAMILY") else "") if res else ""
         pin = " ".join(str(r.get("ParcelID") or "").split())
         num = str(r.get("AddrNum") or "").strip()
         street = " ".join(str(r.get("StName") or "").upper().split())
