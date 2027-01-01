@@ -5855,6 +5855,81 @@ def fetch_mesa_co(out: Path) -> int:
 STANDALONE["Mesa CO"] = fetch_mesa_co
 
 
+# La Plata County (Durango, Bayfield, Ignacio): the county's CityView parcel layer (gis.laplata.co.us JS_website/
+# CityViewGIS/MapServer/0): actual land and improvement values (2025 reappraisal), improvement square feet, year built,
+# building code (DOR 1212 single family, 1230 condominium), site address, city and ZIP, and the last sale price and date.
+# No sale qualification code: warranty deeds only, and co_row keeps a sale only at 0.5x to 2x the value. Owner, mailing and legal columns are
+# never requested.
+LAPLATA_CO = "https://gis.laplata.co.us/arcgis/rest/services/JS_website/CityViewGIS/MapServer/0"
+
+
+def fetch_laplata_co(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(LAPLATA_CO, ["APN", "STREET_NO", "STREET_DIR", "STREET_NM", "STREETSUF", "UNIT_NO", "SITE_CITY",
+                                     "SITE_ZIP", "YR_BLT", "IMPSQFT", "LANDACT", "IMPACT", "BUILDING_CODE", "SALEDT",
+                                     "SALEP", "DEEDTYPE", "ACRES"],
+                        where="BUILDING_CODE IN ('1212', '1230') AND IMPSQFT > 0", oid="OBJECTID", page=2000, geom=True):
+        pin = str(r.get("APN") or "").strip()
+        num = str(r.get("STREET_NO") or "").strip()
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("STREET_DIR", "STREET_NM", "STREETSUF")).upper().split())
+        land, value, size = dollars(r.get("LANDACT")), dollars(r.get("LANDACT")) + dollars(r.get("IMPACT")), \
+            dollars(r.get("IMPSQFT"))
+        if not pin or pin in seen or not num.isdigit() or not int(num) or not street or not r.get("_pt") \
+                or value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        d = epoch_date(r.get("SALEDT"))
+        deed = str(r.get("DEEDTYPE") or "").upper()
+        sale = (d, dollars(r.get("SALEP"))) if d and deed.endswith("WD") and dollars(r.get("SALEP")) >= 10000 else None
+        kind = "condo" if str(r.get("BUILDING_CODE")) == "1230" else "single family"
+        rows.append(co_row("La Plata", pin, str(int(num)), street, str(r.get("UNIT_NO") or "").strip(),
+                           str(r.get("SITE_CITY") or "").strip().title() or "La Plata County",
+                           str(r.get("SITE_ZIP") or "").strip(), kind, value, size, dollars(r.get("YR_BLT")), sale,
+                           r["_pt"], 2026, land if 0 < land < value else 0,
+                           float(r.get("ACRES") or 0) if kind == "single family" else 0))
+    print(f"  La Plata CO: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "La Plata")))
+
+
+STANDALONE["La Plata CO"] = fetch_laplata_co
+
+
+# Bannock County, Idaho (Pocatello, Chubbuck): the county's public parcel layer (maps.bannockcounty.us Parcels_Public/
+# MapServer/0) carries the current market value (land and improvements), the current year's tax charge, year built and
+# floor areas (first, second and third floor; BAS_SQFT is the basement and is not counted). The situs address holds the
+# city and ZIP ("450 SWANSON LOOP, POCATELLO, ID 83202"); the City/Zip5 columns are the owner's mailing address and are
+# never requested, nor are the owner, deed or legal columns. Idaho does not disclose sale prices: no sales. Parcels with
+# a house record (FIRST_SQFT > 0) are homes; the layer has no use code, so parcels over 10 acres are left out.
+BANNOCK_ID = "https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0"
+
+
+def fetch_bannock_id(out: Path) -> int:
+    rows, seen = [], set()
+    for r in table_rows(BANNOCK_ID, ["PARCEL_NO", "YEAR_BUILT", "FIRST_SQFT", "SECOND_SQF", "THIRD_SQFT", "SitusAddress",
+                                     "CurMktValueLand", "CurMktValue", "TaxChargeCurrentYear", "GIS_ACRES"],
+                        where="FIRST_SQFT > 0 AND CurMktValue > 0", oid="OBJECTID", page=2000, geom=True):
+        pin = str(r.get("PARCEL_NO") or "").strip()
+        m = re.match(r"^\s*(\d+)\s+([^,]+?)\s*,\s*([^,]+?)\s*,\s*ID\s*(\d{5})?", str(r.get("SitusAddress") or "").upper())
+        value, land = dollars(r.get("CurMktValue")), dollars(r.get("CurMktValueLand"))
+        size = sum(dollars(r.get(k)) for k in ("FIRST_SQFT", "SECOND_SQF", "THIRD_SQFT"))
+        acres = float(r.get("GIS_ACRES") or 0)
+        if not pin or pin in seen or not m or not int(m.group(1)) or not r.get("_pt") or value <= 0 or size < 300 \
+                or acres > 10:
+            continue
+        seen.add(pin)
+        city = {"Mcammon": "McCammon", "Mccammon": "McCammon"}.get(m.group(3).title(), m.group(3).title())
+        row = co_row("Bannock", pin, str(int(m.group(1))), " ".join(m.group(2).split()), "", city,
+                     m.group(4) or "", "single family", value, size, dollars(r.get("YEAR_BUILT")), None, r["_pt"], 2026,
+                     land if 0 < land < value else 0, acres)
+        row["TOTAL_TAX"] = round(float(r.get("TaxChargeCurrentYear") or 0))
+        rows.append(row)
+    print(f"  Bannock ID: {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Bannock")))
+
+
+STANDALONE["Bannock ID"] = fetch_bannock_id
+
+
 # Broomfield (City and County): its open data parcel layer (Parcels/FeatureServer/0): property use, living area, year
 # built, final actual value, tax year, last sale (price, date, document type), site address. Owner columns are never
 # requested. No sale qualification code: sales between half and twice the value only.
