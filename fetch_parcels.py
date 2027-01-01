@@ -7504,8 +7504,8 @@ STANDALONE["Deschutes OR"] = fetch_deschutes_or
 
 
 # Jackson County, Oregon (Medford, Ashland): the county's public property layers (jcportal.jacksoncountyor.gov):
-# Taxlots2 (site address, land and improvement real market value, property class, acres; its city/ZIP columns are the
-# owner's mailing address and are not used) and Improvements (total square feet, year built, stat class), by ACCOUNT.
+# Taxlots2 (site address, land real market value, property class, acres; its city/ZIP columns are the owner's mailing
+# address and are not used) and Improvements (building real market value, total square feet, year built), by ACCOUNT.
 JACKSON_OR = "https://jcportal.jacksoncountyor.gov/server/rest/services/Property"
 
 
@@ -7513,7 +7513,7 @@ def fetch_jackson_or(out: Path) -> int:
     from collections import Counter, defaultdict
     imps = defaultdict(list)
     for r in table_rows(f"{JACKSON_OR}/Improvements/FeatureServer/0", ["ACCOUNT", "STATCLASS", "YEARBUILT", "YEARBUILTEFFECTIVE",
-                                                                        "TOTALSF"]):
+                                                                        "TOTALSF", "RMV"]):
         if dollars(r.get("TOTALSF")) > 0:
             imps[str(r.get("ACCOUNT") or "").strip()].append(r)
     classes, why, rows, seen = Counter(), Counter(), [], set()
@@ -7531,7 +7531,9 @@ def fetch_jackson_or(out: Path) -> int:
             why[f"{min(len(b), 2)} buildings"] += 1
             continue
         m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("SITEADD") or "").upper().split()))
-        value = dollars(r.get("IMPRMV")) + dollars(r.get("LANDRMV"))
+        # The Improvements layer's RMV is the building's market value; Taxlots2's IMPRMV is often far lower (checked on
+        # sample Medford homes Jan 1 2027), so the value is the building RMV plus the lot's land RMV.
+        value = dollars(b[0].get("RMV")) + dollars(r.get("LANDRMV"))
         size = dollars(b[0].get("TOTALSF"))
         if not m or not r["_pt"] or value <= 0 or size < 300:
             why["no address, point, value or size"] += 1
