@@ -6,7 +6,7 @@ import ssl as _ssl
 _ctx = _ssl.create_default_context()
 _ctx.options |= getattr(_ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)  # some county servers still need legacy renegotiation
 urllib.request.install_opener(urllib.request.build_opener(urllib.request.HTTPSHandler(context=_ctx)))
-HIDE = re.compile(r"own|grant|mail|maddr|addressline|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", re.I)
+HIDE = re.compile(r"^m_|own|grant|mail|maddr|addressline|name|buyer|seller|payer|from$|to$|contact|attention|careof|deeded|lender|legal|sub", re.I)
 
 
 def show(header, rows):
