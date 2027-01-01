@@ -1,3 +1,8 @@
-https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=%28DOR_Code+IN+%28%271212%27%2C%271230%27%29%29+AND+OBJECTID+%3E+100000+AND+OBJECTID+%3C%3D+101000&outFields=PARCEL_ID%2CHeated_Area%2CMarket_Val%2CYr_Built&returnGeometry=false&f=json&resultRecordCount=3
-https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=OBJECTID+%3E+100000+AND+OBJECTID+%3C%3D+102000&outFields=PARCEL_ID%2CDOR_Code%2CHeated_Area%2CMarket_Val%2CYr_Built%2CSale_Date&returnGeometry=false&f=json&resultRecordCount=3
-https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Sale_Date%22%2C%22outStatisticFieldName%22%3A%22s%22%7D%5D&f=json
+https://gis.columbusga.org/arcgis/rest/services/TaxAssessors/CurrentYear/MapServer/20
+https://services5.arcgis.com/Hg5aLg4LtSINzVWa/arcgis/rest/services/TaxParcels_public/FeatureServer/0
+https://cccjcgiswa.coweta.ga.us/arcgis/rest/services/Parcels/FeatureServer/0
+https://webmap.hallcounty.org/server/rest/services/GHCGIS_WebData/MapServer/1
+https://www.bartowgis.org/arcgis/rest/services/AGOServices/BartowLand/FeatureServer/2
+https://services2.arcgis.com/xSEULKvB31odt3XQ/arcgis/rest/services/Parcel/FeatureServer/0
+https://www.valorgis.com/arcgis/rest/services/Valor/Parcels/MapServer/0
+https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Pueblo_Parcels__082725/FeatureServer/0
