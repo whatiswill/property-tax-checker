@@ -7454,11 +7454,16 @@ def fetch_deschutes_or(out: Path) -> int:
            if r["_pt"]}
     print(f"  Deschutes: {len(pts)} tax lot points")
     vals = {str(r.get("Taxlot") or "").strip(): r for r in table_rows(f"{DESCHUTES}/3", ["Taxlot", "RMV_Land", "RMV_Total"], page=1000)}
-    sales = {}
-    for r in table_rows(f"{DESCHUTES}/9", ["Taxlot", "Reject_Code_1", "Total_Sales_Price_1", "Sales_Date_1"], page=1000):
+    sales, codes = {}, Counter()
+    for r in table_rows(f"{DESCHUTES}/9", ["Taxlot", "Reject_Code_1", "Reject_Description_1", "Total_Sales_Price_1",
+                                           "Sales_Date_1"], page=1000):
         d, price = any_date(r.get("Sales_Date_1")), dollars(r.get("Total_Sales_Price_1"))
-        if d and price > 1000 and not str(r.get("Reject_Code_1") or "").strip():
-            sales[str(r.get("Taxlot") or "").strip()] = (d, price)
+        code = str(r.get("Reject_Code_1") or "").strip()
+        if d and price > 1000:
+            codes[(code, str(r.get("Reject_Description_1") or "")[:30])] += 1
+            if code in ("", "0", "00") or "VALID" in str(r.get("Reject_Description_1") or "").upper().replace("INVALID", ""):
+                sales[str(r.get("Taxlot") or "").strip()] = (d, price)
+    print(f"  Deschutes: sale codes {codes.most_common(12)}; {len(sales)} usable sales")
     addr = {str(r.get("TaxLot") or "").strip(): r for r in table_rows(
         f"{DESCHUTES}/1", ["TaxLot", "House_Number", "Direction", "Street_Name", "Street_Type", "Unit_Number", "City", "Zip"], page=1000)}
     classes, descs, why, rows = Counter(), Counter(), Counter(), []
