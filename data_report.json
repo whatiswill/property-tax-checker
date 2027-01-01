@@ -7928,21 +7928,25 @@
    "LAT": 1.0,
    "ST_NAME": 1.0,
    "YEAR_BUILT": 1.0,
-   "ZIP": 0.7
+   "ZIP": 1.0
   },
-  "homes": 48639,
+  "homes": 48840,
   "pay_year": 2026,
-  "rows": 49065,
+  "rows": 49302,
   "source": "Midland County appraisal district",
   "useclass_top": [
    [
     "Res single family",
-    49065
+    49078
+   ],
+   [
+    "Res condo",
+    224
    ]
   ],
   "value_year": 2026,
   "with_sale": 0.0,
-  "with_size": 0.999,
+  "with_size": 0.996,
   "year_basis": "Stated in the county's file."
  },
  "mille-lacs": {
