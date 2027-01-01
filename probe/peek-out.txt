@@ -1,42 +1,86 @@
 
-===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/25
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=15&q=garfield%20county%20colorado%20parcels
+  Garfield County Parcels | Map Service | https://maps.garfield-county.com/arcgis/rest/services/webmaps/parcels/FeatureServer | agrygo_GarCo | 58cac3e696b84002abad1326c29eb683
+  Garfield County Parcels | Feature Service | https://maps.garfield-county.com/arcgis/rest/services/webmaps/parcels/FeatureServer/0 | agrygo_GarCo | 43b3c123ae9d4dbbafefc765a7e5115f
+  Elk Springs HOA Forest Management Activities View Layer | Feature Service | https://services5.arcgis.com/w9DOCdl0fg7Skhhx/arcgis/rest/services/Elk_Springs_HOA_Forest_Management_Activities_View_Layer/FeatureServer | svsanitation | d98e5ceeab7c4147bc2cdd470f6e4d65
+  Evacuations Map Layers | Feature Service | https://services1.arcgis.com/nfpqZdY6vs2HwXa1/arcgis/rest/services/Dry_Creek_Fire_WFL1/FeatureServer | agrygo_GarCo | a117d80ed2fe4daeadf7dd827bf9fa43
+  Elk Springs HOA Forest Management Activities VIEWING Map | Web Map | None | svsanitation | 2b58176cd67d4068812c91b071f2a985
+  GarfieldParcels | Feature Service | https://services2.arcgis.com/jP6gDjVSyLWdfrAN/arcgis/rest/services/GarfieldParcels/FeatureServer | RFGS16 | 0757502b728d4ec99d6d666df502b187
+  TaxMill_WAB | Map Service | https://GIS.GARFIELD-COUNTY.COM/arcgis/rest/services/ASR/TaxMill_WAB/MapServer | agrygo_GarCo | 556483bfc51447bbb60153a080b75ec3
+  TaxAreas | Map Service | https://gis.garfield-county.com/arcgis/rest/services/ASR/TaxAreas/MapServer | agrygo_GarCo | 100e7de437544154b26ddc52cc96d12f
+  gc_voting_VT | Feature Service | https://services1.arcgis.com/nfpqZdY6vs2HwXa1/arcgis/rest/services/gc_voting_VT/FeatureServer | agrygo_GarCo | 21c1014c755840ca940af882dd2182f8
+  gc_voting_2022_precincts_nocolor | Feature Service | https://services1.arcgis.com/nfpqZdY6vs2HwXa1/arcgis/rest/services/gc_voting_2022_precincts_nocolor/FeatureServer | agrygo_GarCo | 601eb5a0fd2442038dd386e82577ed03
+  gc_voting_2022_subdivisions | Feature Service | https://services1.arcgis.com/nfpqZdY6vs2HwXa1/arcgis/rest/services/gc_voting_2022_subdivisions/FeatureServer | agrygo_GarCo | ffe31c4e599e46aead07ddfb96c3e074
+  Garfield County Parcels | Web Map | None | ttylGISadmin | 6ba93cb19bfc40d79e42448d32b508d7
+  GarfieldParcels | Service Definition |  | RFGS16 | c04d18f6ac3646e6a39ba0278fbcba95
+  gc_voting_2022_precincts | Feature Service | https://services1.arcgis.com/nfpqZdY6vs2HwXa1/arcgis/rest/services/gc_voting_2022_precincts/FeatureServer | agrygo_GarCo | 049f8b86e69c49a192f9b1e1a5dca2c7
+  CRVEDP_Advanced_Industry_Parcel_Suitability | Feature Service | https://services8.arcgis.com/KQDT6I4RJqihb2XD/arcgis/rest/services/CRVEDP_Advanced_Industry_Parcel_Suitability/FeatureServer | bgreer14 | 70ece9a0139b43f0b1682ca077175e2c
 
-===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/11
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=15&q=la%20plata%20county%20parcels
+  CDOT La Plata County Parcels_WFL1 | Feature Service | https://services.arcgis.com/yzB9WM8W0BO3Ql7d/arcgis/rest/services/CDOT_La_Plata_County_Parcels_WFL1/FeatureServer | cameron.petitt | 646875f77d37487eb4b5a03f4903823d
+  La Plata County Land Survey_WFL1 | Feature Service | https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/La_Plata_County_Land_Survey_WFL1/FeatureServer | miriam.salazar@tamu.edu_tamu | ad1d111f80b04b3d9040d90c6c4047e6
+  Parcels | Feature Service | https://services3.arcgis.com/R8eEyuFZUSEyoRLJ/arcgis/rest/services/Parcels/FeatureServer | Bstahl | b038c2723c1e4051a7a4dafe82d4b983
+  Zoning_Parcels | Feature Service | https://services3.arcgis.com/R8eEyuFZUSEyoRLJ/arcgis/rest/services/Zoning_Parcels/FeatureServer | Bstahl | 9410344f937b44d5986084b28c968ce2
+  CDOT La Plata County Parcels | Web Map |  | cameron.petitt | cbf6727f90c44dca8f6117476bb31c7b
+  Archuleta County Road Centerlines and Site Addresses | Feature Service | https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/Road_Centerlines_by_Maintenance/FeatureServer | sammontoia | 97f1b02884f147359e761ad5f01b77ea
+  La Plata County Parcels | Feature Service | https://gis.laplata.co.us/arcgis/rest/services/Map_LayersJS_Ent/MapServer/81 | JeromeBernard6 | 77eae65218184d66b68817e31728c5ff
+  La Plata County CO Parcels | Feature Service | https://gis.laplata.co.us/arcgis/rest/services/JS_website/CityViewGIS/MapServer/0 | AGOProdContent | 149d6ed0be6c4742bebbdaa50e939d84
+  TwnRng | Feature Service | https://services1.arcgis.com/xnOV358bj0tLwxji/arcgis/rest/services/TwnRng/FeatureServer | gcoutu | f8452fc0a7074825b1f0d28247d7304c
+  La Plata County Parcels for Novak Property | Feature Service | https://services3.arcgis.com/Pc99IDInqzgX1gjY/arcgis/rest/services/La_Plata_County_Parcels_for_Novak_Property/FeatureServer | fourcornersmapping | bfc712b95dc4487d90503ca3b571ef3a
+  Parcels | Feature Service | https://services1.arcgis.com/xnOV358bj0tLwxji/arcgis/rest/services/Parcels/FeatureServer | gcoutu | b302ea0b8db341b9bb13c1df7841940a
+  Parcel | Feature Service | https://services8.arcgis.com/0Bp8S1sIRsjEv7vA/arcgis/rest/services/Parcel/FeatureServer | BayfieldGISAdministrator | 45e70474b3b34362a5de73a2ef46d520
+  La Plata County_ CO | Feature Service | https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/La_Plata_County__CO/FeatureServer | jbarfknecht@tamu.edu_tamu | 6305f912f904498b814da2bf0bee8b99
+  Current Drought Map of La Plata County | Web Map |  | clay.miera_CityOfDurango | d46fc8e2b9e54ebd927cb5a2234e2607
+  La Plata County Parcels | Feature Service | https://services5.arcgis.com/ogaAxKQqNZVC8djG/arcgis/rest/services/La_Plata_County_Parcels/FeatureServer | SCC_Watershed | d72c72edd229487ba935798c285eab31
 
-===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/17
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=15&q=summit%20county%20colorado%20parcels
+  Parcel Addresses | Feature Service | https://services8.arcgis.com/C3LC7sBRBPKmkH93/arcgis/rest/services/Parcel_Addresses/FeatureServer | TOF_Admin | 416da41f6a2f4ae891819431543b3658
+  SummitCnty_Parcels_Pictometry | Feature Service | https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/SummitCnty_Parcels_Pictometry/FeatureServer | SummitCountyGIS | 3b4d32a9624b497aa09c598882d8148f
+  Public Notification Lists - Summit County Government, Colorado | Web Mapping Application | https://summitcountyco.maps.arcgis.com/apps/instant/notification/index.html?appid=2f58661eaebc48e989a7940863f947a1 | Suzanne_Kenney_SummitCountyCO | 2f58661eaebc48e989a7940863f947a1
+  Ten Mile Basin Buffer | Feature Service | https://services8.arcgis.com/C3LC7sBRBPKmkH93/arcgis/rest/services/Ten_Mile_Basin_Buffer/FeatureServer | TOF_Admin | 7f13ec6bc21f414f97deab8325c4b2b9
+  OST_CEbasemap | Feature Service | https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/OST_CEbasemap/FeatureServer | Jordan_Mead_SummitCountyCO | ea1ed912f38a4c2e856d88918626b3af
+  Mapping Prejudice Denver 1931 to 1935 | Feature Service | https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/Mapping_Prejudice_Denver_1931_to_1935/FeatureServer | 138676_geospatialDenver | 6ae4f3e6e6a444d4a219d3c672438b16
+  SAR_ShortTermRentals | Feature Service | https://services.arcgis.com/pgpW6qJ4VMq85bSI/arcgis/rest/services/SAR_ShortTermRentals/FeatureServer | MatrixGeneral | 3821095f2307406489560d0044415259
+  Address Points | Feature Service | https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/Address_Points/FeatureServer | SummitCountyGIS | e9dd1b2e79844f3e802ddd2474e56635
+  SummitCntyCO_Addresses_Pictometry | Feature Service | https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/SummitCntyCO_Addresses_Pictometry/FeatureServer | SummitCountyGIS | fe28a99b64784d1daf0406373a203b3f
+  PrISM_APParcelPts Public View Layer | Feature Service | https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/PrISM_APParcelPts_Public_View_Layer/FeatureServer | SummitCountyGIS | 1f8e23701df6413e96cd04e0c3a08f5c
+  Parcels_Public_Summit County Colorado | Feature Service | https://services8.arcgis.com/YKIZLV97YLZN6bol/arcgis/rest/services/Parcels_Public_Summit_County_Colorado/FeatureServer | mkane@segroup.com | 6cb57868e2144a1796d4f953dd8a7b30
+  Co_GDV | Feature Service | https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Co_GDV/FeatureServer | rjohnson_swca | 5839848a3f004b8c89df991b2f43e957
+  Parcels - CO - Summit County | Feature Service | https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/30 | GDITAdmin | 4b7b40bdb67d4fe3abc49c0e98960db5
+  Summit County FLU_WFL1 | Feature Service | https://services5.arcgis.com/gJAeEJVykiKW6D8d/arcgis/rest/services/Summit_County_FLU_WFL1/FeatureServer | boesterling_LoganSimpson | 2c50229d815a41019ebc4dcaf0c9810d
+  COSWAP_Priority_South | Feature Service | https://services8.arcgis.com/OcpsbB1t6G1k007e/arcgis/rest/services/COSWAP_Priority_South/FeatureServer | DWRF.margoles | d80d47fd3c0d4790ae05a0d36439f5b0
 
-===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/27
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=15&q=fremont%20county%20colorado%20parcels
 
-===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/30
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=15&q=montrose%20county%20parcels%20assessor
+  Montrose County Parcels | Feature Service | https://mcmap.montrosecounty.net/server/rest/services/MontroseCounty/FeatureServer/47 | GISAdmin_Montrose | ef12c57772164c61b2d6f447b49aee08
+  City of Montrose Parcels with Account Information | Feature Service | https://services5.arcgis.com/jUQNQLRsFay8U0v4/arcgis/rest/services/City_of_Montrose_Parcels__with_Account_Information/FeatureServer | tucker_lrewater | 2bf67783fabe4eabb3d808b5e4cfcc03
+  City of Montrose Parcels | Feature Service | https://services5.arcgis.com/jUQNQLRsFay8U0v4/arcgis/rest/services/City_of_Montrose_Parcels/FeatureServer | tucker_lrewater | 87567c51f16d418993260a8792394dbb
+  City of Montrose Parcels with Account Information | Service Definition |  | tucker_lrewater | e102ded184484d4d8ef20c3dc06b8146
+  City of Montrose Parcels | Service Definition |  | tucker_lrewater | 2a71e128d0784606bf3edfbb4eaeafa5
+  City  of Montrose Parcels with Account Information - Limited Field View | Feature Service | https://services5.arcgis.com/jUQNQLRsFay8U0v4/arcgis/rest/services/City_of_Montrose_Parcels_with_Account_Information_-_Limited_Field_View/FeatureServer | tucker_lrewater | 441c47f2e4514069a9e0b49025a5c49d
+  Los Angeles County Housing Element (2021-2029) - Rezoning - ALL Sites | Feature Service | https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/LA_County_Housing_Element_Rezoning_ALL/FeatureServer | dhoffman@planning.lacounty.gov_lacounty | c8c1506d35e841cbb424de72d75205a7
+  Open Space Easements Unincorporated - DRAFT | Feature Service | https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Open_Space_Easements___DRAFT/FeatureServer | dhoffman@planning.lacounty.gov_lacounty | 2659ec31565b49899601135ed4af86bf
+  SEA Proposed - Public and Open Space Lands | Feature Service | https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/SEA_Proposed_2026_AGOL_Clipped_Public_Ownership/FeatureServer | dhoffman@planning.lacounty.gov_lacounty | 158283de43294312a53a347396104c61
+  Parcel Map Viewer | Web Experience | https://experience.arcgis.com/experience/2ffbd2be5b514bcca32938cb47896839 | lisastone | 2ffbd2be5b514bcca32938cb47896839
+  Tax Area Viewer | Web Experience | https://experience.arcgis.com/experience/23b09b10d1ac426f80b02296467c2d7e | lisastone | 23b09b10d1ac426f80b02296467c2d7e
+  Imagery Viewer | Web Experience | https://experience.arcgis.com/experience/6779bf48bfba497c8378bb5cada991e4 | lisastone | 6779bf48bfba497c8378bb5cada991e4
+  Metro Overlay Zones | Feature Service | https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Metro_Overlay_Zones/FeatureServer | dhoffman@planning.lacounty.gov_lacounty | 5bbaf152c41e462a98b80ca59d5d2320
+  Water Resources Viewer | Web Experience | https://experience.arcgis.com/experience/0bfc71a49072424bb8f1a16a6dd4882b | lisastone | 0bfc71a49072424bb8f1a16a6dd4882b
 
-===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/21
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://gis.colorado.gov/public/rest/services/Parcels/Public_Parcel_Map_Services/MapServer/22
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=15&q=routt%20county%20parcels
+  Parcels | Feature Service | https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Parcels/FeatureServer | RouttGIS | e9f868486dd74d2581f16ccc0efe77a4
+  Routt County Parcels | Feature Service | https://services7.arcgis.com/wTA60oqxbJITlydz/arcgis/rest/services/Routt_County_Parcels/FeatureServer | Emily_Lowell | 663783b656834d26b392892a6a59507c
+  Routt County Addresses | Feature Service | https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Routt_County_Addresses/FeatureServer | RouttGIS | 3defa6aa794c488d9a64edb011fcb867
+  Conservation Easement Encumbrances | Feature Service | https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Conservation_Easement_Encumbrances/FeatureServer | RouttGIS | 20077bdd56b544cead1295f859ccad32
+  FPSE Job Reference Tool - Final Project GIS300 | Web Map | None | thomas.f.kelly@maine.edu | 1f8ed93ebe2747509c34825eaef8eb10
+  Routt_County_Parcels_2025 | Feature Service | https://services7.arcgis.com/wTA60oqxbJITlydz/arcgis/rest/services/Routt_County_Parcels_2025/FeatureServer | Emily_Lowell | d6487bcf555a4538928f31b78015365c
+  Public Parcels | Web Map |  | RouttGIS | b51e56df9d564ccb9e9d5f0774cdbdba
+  Public Parcels Enhanced Contrast | Web Map |  | RouttGIS | bda6fd90f9e94fde9f4ae5779a7f4e52
+  Parcels and Mobile Homes | Feature Service | https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Parcels_and_Mobile_Homes/FeatureServer | RouttGIS | 34b6e02c83fd470b985904a4ebcea7e5
+  FPSE Job Reference Tool _ Final Project GIS300_WFL1 | Feature Service | https://services1.arcgis.com/Hi6kEmQzn9cl2oYk/arcgis/rest/services/FPSE_Job_Reference_Tool___Final_Project_GIS300_WFL1/FeatureServer | thomas.f.kelly@maine.edu | 2260110af07f4b99876a1d1439e4e5f3
+  Clerk Document Lookup | Web Map |  | RouttGIS | 0550b41271e644349bae39a67145afb3
+  Clerk Document Lookup Enhanced Contrast | Web Map |  | RouttGIS | 0c129a477b2c433fa759f1b3c499cd42
+  Lots | Feature Service | https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Lots/FeatureServer | RouttGIS | c926cf87c6e54cdcb8d457245a9bae6b
+  Proposed BLM Competitive Oil/Gas Lease Parcels | Feature Service | https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/ProposedBLMCompetitiveOilGasLeaseParcels/FeatureServer | Ferrar@FracTracker.org | 1a986f3c3bc34944ab51c4e4c725142a
+  Subdivision Plat Lookup | Feature Service | https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Subdivision_Plat_Lookup/FeatureServer | RouttGIS | 4902d984ad3a4228b62fa2036167b5cf
