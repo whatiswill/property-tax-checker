@@ -5917,7 +5917,8 @@ def fetch_bannock_id(out: Path) -> int:
                 or acres > 10:
             continue
         seen.add(pin)
-        row = co_row("Bannock", pin, str(int(m.group(1))), " ".join(m.group(2).split()), "", m.group(3).title(),
+        city = {"Mcammon": "McCammon", "Mccammon": "McCammon"}.get(m.group(3).title(), m.group(3).title())
+        row = co_row("Bannock", pin, str(int(m.group(1))), " ".join(m.group(2).split()), "", city,
                      m.group(4) or "", "single family", value, size, dollars(r.get("YEAR_BUILT")), None, r["_pt"], 2026,
                      land if 0 < land < value else 0, acres)
         row["TOTAL_TAX"] = round(float(r.get("TaxChargeCurrentYear") or 0))
