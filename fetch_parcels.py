@@ -7442,6 +7442,62 @@ def fetch_rlis_or(county: str):
 STANDALONE.update({f"{name} OR": fetch_rlis_or(name) for name in RLIS_COUNTIES})
 
 
+# Deschutes County, Oregon (Bend, Redmond): the county's open assessor tables (maps.deschutes.org OpenData/TablesFD):
+# tax lot shapes (0), account site address (1), improvements with size and year built (2), real market values (3) and
+# the two newest sales with the county's reject code (9; seller and buyer columns never requested).
+DESCHUTES = "https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer"
+
+
+def fetch_deschutes_or(out: Path) -> int:
+    from collections import Counter
+    pts = {str(r.get("TAXLOT") or "").strip(): r["_pt"] for r in table_rows(f"{DESCHUTES}/0", ["TAXLOT"], geom=True, page=1000)
+           if r["_pt"]}
+    print(f"  Deschutes: {len(pts)} tax lot points")
+    vals = {str(r.get("Taxlot") or "").strip(): r for r in table_rows(f"{DESCHUTES}/3", ["Taxlot", "RMV_Land", "RMV_Total"], page=1000)}
+    sales = {}
+    for r in table_rows(f"{DESCHUTES}/9", ["Taxlot", "Reject_Code_1", "Total_Sales_Price_1", "Sales_Date_1"], page=1000):
+        d, price = any_date(r.get("Sales_Date_1")), dollars(r.get("Total_Sales_Price_1"))
+        if d and price > 1000 and not str(r.get("Reject_Code_1") or "").strip():
+            sales[str(r.get("Taxlot") or "").strip()] = (d, price)
+    addr = {str(r.get("TaxLot") or "").strip(): r for r in table_rows(
+        f"{DESCHUTES}/1", ["TaxLot", "House_Number", "Direction", "Street_Name", "Street_Type", "Unit_Number", "City", "Zip"], page=1000)}
+    classes, descs, why, rows = Counter(), Counter(), Counter(), []
+    for r in table_rows(f"{DESCHUTES}/2", ["Taxlot", "Land_Size_Acres", "Year_Appr", "Property_Class", "Stat_Class_Desc_1",
+                                          "Total_Sqft_1", "Year_Built_1", "impr_ID_2", "Total_Sqft_2"], page=1000):
+        lot = str(r.get("Taxlot") or "").strip()
+        pc = str(r.get("Property_Class") or "").strip()
+        desc = str(r.get("Stat_Class_Desc_1") or "").upper()
+        classes[pc] += 1
+        if not re.fullmatch(r"[14]\d1", pc):
+            why["not improved residential"] += 1
+            continue
+        descs[desc] += 1
+        if any(w in desc for w in ("MANUF", "MOBILE", "PLEX", "MULTI", "APART")) or dollars(r.get("Total_Sqft_2")) > 0:
+            why["manufactured, multi-unit or second house"] += 1
+            continue
+        a, v, pt = addr.get(lot), vals.get(lot), pts.get(lot)
+        size = dollars(r.get("Total_Sqft_1"))
+        if not a or not v or not pt or size < 300:
+            why["no address, value, point or size"] += 1
+            continue
+        num = str(a.get("House_Number") or "").strip()
+        street = " ".join(str(x or "").strip() for x in (a.get("Direction"), a.get("Street_Name"), a.get("Street_Type")) if str(x or "").strip()).upper()
+        if not num.isdigit() or not street:
+            why["no site address"] += 1
+            continue
+        kind = "condo" if "CONDO" in desc or "TOWN" in desc else "single family"
+        rows.append(co_row("Deschutes", lot, num, street, str(a.get("Unit_Number") or "").strip(),
+                           " ".join(str(a.get("City") or "").split()).title(), str(a.get("Zip") or ""), kind,
+                           dollars(v.get("RMV_Total")), size, dollars(r.get("Year_Built_1")), sales.get(lot), pt, 2026,
+                           dollars(v.get("RMV_Land")), float(r.get("Land_Size_Acres") or 0) if kind == "single family" else 0))
+    print(f"  Deschutes: classes {classes.most_common(12)}; types {descs.most_common(10)}; left out {dict(why)}")
+    print(f"  Deschutes OR: {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Deschutes")))
+
+
+STANDALONE["Deschutes OR"] = fetch_deschutes_or
+
+
 # Washoe County, Nevada (Reno, Sparks): the Assessor's GSA/CAMA parcel layer (gisweb.washoecounty.gov Assessor_GSACAMA
 # layer 0): taxable value for the current year with its land part, building square feet, year built, acres, site
 # address. Single-family residences (land use 200). Nevada taxable value is land at market plus building at cost less
