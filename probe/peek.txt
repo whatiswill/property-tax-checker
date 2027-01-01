@@ -1,4 +1,3 @@
-https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0
-https://gis.arapahoegov.com/arcgis/rest/services/OpenDataService/FeatureServer/0
-https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=pueblo%20county%20parcels%20assessor
-https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=%22Parcels%20-%20GA%22
+https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=%28DOR_Code+IN+%28%271212%27%2C%271230%27%29%29+AND+OBJECTID+%3E+100000+AND+OBJECTID+%3C%3D+101000&outFields=PARCEL_ID%2CHeated_Area%2CMarket_Val%2CYr_Built&returnGeometry=false&f=json&resultRecordCount=3
+https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=OBJECTID+%3E+100000+AND+OBJECTID+%3C%3D+102000&outFields=PARCEL_ID%2CDOR_Code%2CHeated_Area%2CMarket_Val%2CYr_Built%2CSale_Date&returnGeometry=false&f=json&resultRecordCount=3
+https://gis.arapahoegov.com/arcgis/rest/services/CustomCAMA_WM/MapServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22Sale_Date%22%2C%22outStatisticFieldName%22%3A%22s%22%7D%5D&f=json
