@@ -1,32 +1,36 @@
 
-===== https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/layers
- status 200 text/html; charset=utf-8 None
-  page: All Layers and Tables (OpenData/TaxlotandTables)
-  link: https://gis.crookcountyor.gov/server/login?returnUrl=https://gis.crookcountyor.gov/server/rest/services | Login
-  link: /server/rest/services | Home
-  link: /server/rest/services/OpenData | OpenData
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer | TaxlotandTables (MapServer)
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/layers | All Layers and Tables
-  link: https://gis.crookcountyor.gov/server/help/en/rest/router.html?f=rest/services/OpenData/TaxlotandTables/MapServer/layers | API Reference
-  link: ?f=pjson | JSON
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/0 | Taxlots
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/7 | Addresses
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/2 | Property General Information
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/9 | Property Taxes
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/4 | Land Information
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/5 | Owners
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/11 | Zones
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/1 | Property Classes
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/6 | Sales
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/10 | Values
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/8 | Tax Code Areas
-  link: /server/rest/services/OpenData/TaxlotandTables/MapServer/3 | Improvements
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Sedgwick%20county%20parcels%20appraised
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 
-===== https://services8.arcgis.com/8PAo5HGmvRMlF2eU/ArcGIS/rest/services/or_cadastral_wm/FeatureServer/4
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Tulsa%20county%20parcels%20assessor
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 
-===== https://www.arcgis.com/sharing/rest/search?q=improvements%20taxlot%20oregon%20county&num=40
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Oklahoma%20county%20parcels%20assessor
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Polk%20county%20Iowa%20assessor%20parcels
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Madison%20county%20Alabama%20parcels%20assessor
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Orleans%20parish%20assessor%20parcels
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Jefferson%20parish%20assessor%20parcels
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Cass%20county%20ND%20parcels
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Minnehaha%20parcels%20assessor
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Canyon%20county%20Idaho%20parcels
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Pulaski%20county%20Arkansas%20parcels%20assessor
+ FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+
+===== https://www.arcgis.com/sharing/rest/search?num=25&q=Lancaster%20county%20SC%20parcels
  FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
