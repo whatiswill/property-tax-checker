@@ -565,6 +565,32 @@
   "with_size": 0.974,
   "year_basis": "Stated in the county's file."
  },
+ "bannock-id": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 25305,
+  "pay_year": 2026,
+  "rows": 25314,
+  "source": "Bannock County Assessor",
+  "useclass_top": [
+   [
+    "Residential",
+    25314
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.998,
+  "year_basis": "Stated in the county's file."
+ },
  "barnstable-ma": {
   "filled": {
    "ANUMBER": 1.0,
