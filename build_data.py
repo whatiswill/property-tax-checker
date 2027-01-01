@@ -581,8 +581,8 @@ def source_name(stem: str, name: str, state: str) -> str:
     if state == "GA":
         return f"{name} County Board of Assessors"
     if state == "OR":
-        if name == "Deschutes":
-            return "Deschutes County Assessor's Office"
+        if name in ("Deschutes", "Jackson"):
+            return f"{name} County Assessor's Office"
         return f"{name} County Assessment and Taxation, via Metro's RLIS tax lot data"
     if state == "UT":
         return f"{name} County Assessor, via the Utah Geospatial Resource Center's parcel data"

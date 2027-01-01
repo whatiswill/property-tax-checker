@@ -7498,6 +7498,53 @@ def fetch_deschutes_or(out: Path) -> int:
 STANDALONE["Deschutes OR"] = fetch_deschutes_or
 
 
+# Jackson County, Oregon (Medford, Ashland): the county's public property layers (jcportal.jacksoncountyor.gov):
+# Taxlots2 (site address, land and improvement real market value, property class, acres; its city/ZIP columns are the
+# owner's mailing address and are not used) and Improvements (total square feet, year built, stat class), by ACCOUNT.
+JACKSON_OR = "https://jcportal.jacksoncountyor.gov/server/rest/services/Property"
+
+
+def fetch_jackson_or(out: Path) -> int:
+    from collections import Counter, defaultdict
+    imps = defaultdict(list)
+    for r in table_rows(f"{JACKSON_OR}/Improvements/FeatureServer/0", ["ACCOUNT", "STATCLASS", "YEARBUILT", "YEARBUILTEFFECTIVE",
+                                                                        "TOTALSF"]):
+        if dollars(r.get("TOTALSF")) > 0:
+            imps[str(r.get("ACCOUNT") or "").strip()].append(r)
+    classes, why, rows, seen = Counter(), Counter(), [], set()
+    for r in table_rows(f"{JACKSON_OR}/Taxlots2/FeatureServer/1", ["ACCOUNT", "PROPCLASS", "SITEADD", "ADDRESSNUM", "ACREAGE",
+                                                                    "IMPRMV", "LANDRMV"], geom=True):
+        acct = str(r.get("ACCOUNT") or "").strip()
+        pc = str(r.get("PROPCLASS") or "").strip()
+        classes[pc] += 1
+        if acct in seen or not re.fullmatch(r"[14]\d1", pc):
+            why["not improved residential"] += 1
+            continue
+        seen.add(acct)
+        b = imps.get(acct, [])
+        if len(b) != 1:
+            why[f"{min(len(b), 2)} buildings"] += 1
+            continue
+        m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("SITEADD") or "").upper().split()))
+        value = dollars(r.get("IMPRMV")) + dollars(r.get("LANDRMV"))
+        size = dollars(b[0].get("TOTALSF"))
+        if not m or not r["_pt"] or value <= 0 or size < 300:
+            why["no address, point, value or size"] += 1
+            continue
+        row = co_row("Jackson", acct, m.group(1), m.group(2), "", "", "", "single family", value, size,
+                     dollars(b[0].get("YEARBUILT")), None, r["_pt"], 2026, dollars(r.get("LANDRMV")), float(r.get("ACREAGE") or 0))
+        row["EFF_YEAR"] = eff_year(b[0].get("YEARBUILT"), b[0].get("YEARBUILTEFFECTIVE"))
+        rows.append(row)
+    pts = [(x["LON"], x["LAT"]) for x in rows]
+    for row, city, zc in zip(rows, places_at(pts, "41"), zips_at(pts)):
+        row["CTU_NAME"], row["ZIP"] = (city or "").title(), zc
+    print(f"  Jackson OR: classes {classes.most_common(12)}; left out {dict(why)}; {len(rows)} homes")
+    return write_rows(out, split_big_cities(tidy_cities(rows, "Jackson")))
+
+
+STANDALONE["Jackson OR"] = fetch_jackson_or
+
+
 # Washoe County, Nevada (Reno, Sparks): the Assessor's GSA/CAMA parcel layer (gisweb.washoecounty.gov Assessor_GSACAMA
 # layer 0): taxable value for the current year with its land part, building square feet, year built, acres, site
 # address. Single-family residences (land use 200). Nevada taxable value is land at market plus building at cost less
