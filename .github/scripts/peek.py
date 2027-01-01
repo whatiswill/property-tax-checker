@@ -322,6 +322,18 @@ for url in open(sys.argv[1]).read().split():
     if url.startswith("xlsxdump:"):
         xlsx_dump(url[9:])
         continue
+    if url.startswith("grep:"):
+        pat, _, u = url[5:].partition("|")
+        print("\n===== grep", pat, u)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120) as r:
+                html = r.read().decode("utf-8", "replace")
+            print(" bytes", len(html))
+            for m in list(re.finditer(pat, html, re.I))[:60]:
+                print("  ~", html[max(0, m.start() - 120):m.end() + 160].replace("\n", " "))
+        except Exception as e:
+            print(" FAILED", repr(e)[:300])
+        continue
     if url == "richland-layout":
         richland_layout()
         continue
