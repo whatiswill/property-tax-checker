@@ -1,17 +1,6 @@
 
-===== https://lubbockcad.org/Data-Exports
- status 200 text/html; charset=utf-8 None
-  page: Public Access > Data Exports
-  link: https://lubbockcad.org/ | Home
-  link: https://lubbockcad.org/Property-and-Tax-Information | Property and Tax Information
-  link: https://lubbockcad.org/Organization | Organization
-  link: https://lubbockcad.org/Forms | Forms
-  link: https://gis.bisclient.com/lubbockcad | GIS Maps
-  link: https://lubbockcad.org/FAQ | FAQ
-  link: https://lubbockcad.org/Data-Exports | Data Exports
-  link: https://lubbockcad.org/Reports | Reports
-  link: https://lubbockcad.org/Protest-Information | Protest Information
-  link: https://lubbockcad.org/Estimate-Taxes | Estimate Taxes
-  link: https://lubbockcad.org/BOARD-OF-DIRECTORS-ELECTION | BOARD OF DIRECTORS ELECTION
-  link: https://lubbockcad.org/Protest-Hearing-Database | Protest Hearing Database
-  link: /Advanced-Search | Advanced Search
+===== grep \.(zip txt|csv|xlsx?)|https://lubbockcad.org/Data-Exports
+ FAILED URLError('unknown url type: txt|csv|xlsx?)|https')
+
+===== grep (LinkClick fileticket|Portals/0/[^"]+)|https://lubbockcad.org/Data-Exports
+ FAILED ValueError('unknown url type: \'fileticket|Portals/0/[^"]+)|https://lubbockcad.org/Data-Exports\'')
