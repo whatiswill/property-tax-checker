@@ -1,16 +1,68 @@
 
-===== https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer/0
- name: TENNESSEE PROPERTY BOUNDARIES | max rows per page: 2000
-  fields: OBJECTID | COUNTY_ID | PARCEL_TYPE | GISLINK | PARCELID | CMAP | GP | PARCEL | ADDRESS | DEEDAC | OWNER | OWNER2 | SUBDIV | LOT | LINK_TPAD | LINK_TPV | COUNTY_NAME | GlobalID
- rows: 2145664
-  columns: OBJECTID | COUNTY_ID | PARCEL_TYPE | GISLINK | PARCELID | CMAP | GP | PARCEL | ADDRESS | DEEDAC | OWNER | OWNER2 | SUBDIV | LOT | LINK_TPAD | LINK_TPV | COUNTY_NAME | GlobalID
-  row: {"OBJECTID": 2161, "COUNTY_ID": 1, "PARCEL_TYPE": 1, "GISLINK": "001003    00100", "PARCELID": "001 003    00100 000 2026", "CMAP": "003", "GP": " ", "PARCEL": "001.00", "ADDRESS": "DUNCAN LN 419", "DEEDAC": 1.42, "OWNER": "(hidden)", "OWNER2": "(hidden)", "SUBDIV": "(hidden)", "LOT": "  11", "LINK_TPAD": "https://assessment.cot.tn.gov/TPAD/Parcel/GIS?gislink=001003%20%20%20%2000100", "LINK_TPV": "https://tnmap.tn.gov/assessment/#/parcel/001003%20%20%20%2000100", "COUNTY_NAME": "(hidden)", "GlobalID": "0d8a8410-5b3a-4326-9bb0-6fd542a42e69"}
-  row: {"OBJECTID": 2162, "COUNTY_ID": 1, "PARCEL_TYPE": 1, "GISLINK": "001003    00200", "PARCELID": "001 003    00200 000 2026", "CMAP": "003", "GP": " ", "PARCEL": "002.00", "ADDRESS": "(words)", "DEEDAC": 5.02, "OWNER": "(hidden)", "OWNER2": "(hidden)", "SUBDIV": "(hidden)", "LOT": "0083", "LINK_TPAD": "https://assessment.cot.tn.gov/TPAD/Parcel/GIS?gislink=001003%20%20%20%2000200", "LINK_TPV": "https://tnmap.tn.gov/assessment/#/parcel/001003%20%20%20%2000200", "COUNTY_NAME": "(hidden)", "GlobalID": "6a7a334d-899a-472f-89dd-5c7f842be74c"}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=st%20louis%20county%20missouri%20parcels%20assessor
+  Parcels_Current | Shapefile | None | mbetz_stlcogis | 6fdeb0baeb99452aaac5bbc455760b13
+  Pardata_Juris_Current | Web Map |  | mbetz_stlcogis | 914313f431a545c8bceeeab2d68d8378
+  MetroEastStoryMapFinal | Feature Service | https://services6.arcgis.com/27cTpg5KhGu0zyjv/arcgis/rest/services/MetroEastStoryMapFinal/FeatureServer | USACE_MVS_PS | 15a97b9adbf54e97909cbd23a861b84a
+  Spanish Lake Study Area Boundary | Feature Service | https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/Study_Area_WFL1/FeatureServer | MKohler2_stlcogis | b8e6507997b2425da8ef26fd5dfbdd33
 
-===== https://services8.arcgis.com/qJpn8feEWHB40aWm/arcgis/rest/services/Putnam_County_Parcels_VPA/FeatureServer/0
- name: Putnam County Parcels | max rows per page: 2000
-  fields: FID | CALC_ACRE | LAST_EDITE | LAST_EDI_1 | PARCELID | ADDRESS | OWNER | OWNER2 | ZONING | DEPR | LANDVAL | LANDUSEVAL | OBYVAL | IMPVAL | APPRAISAL | OSAP_NAME | Acres | VPA | Shape__Area | Shape__Length
- rows: 37134
-  columns: FID | CALC_ACRE | LAST_EDITE | LAST_EDI_1 | PARCELID | ADDRESS | OWNER | OWNER2 | ZONING | DEPR | LANDVAL | LANDUSEVAL | OBYVAL | IMPVAL | APPRAISAL | OSAP_NAME | Acres | VPA | Shape__Area | Shape__Length
-  row: {"FID": 1, "CALC_ACRE": 3.09205251, "LAST_EDITE": "TOM.ROMINE", "LAST_EDI_1": 1583280000000, "PARCELID": "071 004    00200 000 2020", "ADDRESS": "(words)", "OWNER": "(hidden)", "OWNER2": "(hidden)", "ZONING": " ", "DEPR": 0, "LANDVAL": 28000, "LANDUSEVAL": 0, "OBYVAL": 0, "IMPVAL": 0, "APPRAISAL": 28000, "OSAP_NAME": "(hidden)", "Acres": 3.09204977831, "VPA": 9055.48164082, "Shape__Area": 1.2555503872135887e-06, "Shape__Length": 0.004793989489406191}
-  row: {"FID": 2, "CALC_ACRE": 4.16777119, "LAST_EDITE": "TOM.ROMINE", "LAST_EDI_1": 1583280000000, "PARCELID": "071 004    00201 000 2020", "ADDRESS": "LYNN CHAPEL RD 9525", "OWNER": "(hidden)", "OWNER2": "(hidden)", "ZONING": " ", "DEPR": 1.25, "LANDVAL": 26500, "LANDUSEVAL": 0, "OBYVAL": 3970, "IMPVAL": 77400, "APPRAISAL": 103900, "OSAP_NAME": "(hidden)", "Acres": 4.16776750897, "VPA": 24929.4135953, "Shape__Area": 1.6923470411711605e-06, "Shape__Length": 0.006237811103641312}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=st%20charles%20county%20parcels
+  Address_Points | Feature Service | https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Address_Points/FeatureServer | Chuckwl | cf371d6a50414d66811f1ebeb3b77fc2
+  St_Charles_County_Parcels | Feature Service | https://services7.arcgis.com/n2n27A5sWjEWTpfF/arcgis/rest/services/St_Charles_County_Parcels/FeatureServer | grgstl | 6746d3f476de4792b58c3d617cc96c6d
+  Lincoln, Warren & St Charles Co; Parcels | Web Map | None | epeggs | c18630d0035542b196fd81ebc0e16409
+  MDOT-Owned Parcels in Howard, St. Mary's, Calvert, Charles, and Anne Arundel Counties | Web Mapping Application | https://maryland.maps.arcgis.com/apps/StoryMapBasic/index.html?appid=c69300380b5f44e5a38fc1f0454b24f6 | andrew.bernish | c69300380b5f44e5a38fc1f0454b24f6
+  Age of Buildings in St. Charles County | Web Map |  | stcharlescounty | 12f228e564f04d2d97e8086e7ac9d65e
+  Age of Buildings in St. Charles County | Dashboard |  | stcharlescounty | 7f6688c61e4b41278446d64865949def
+  St Charles Area Parcels | Feature Service | https://services6.arcgis.com/K7950S4bDbtsSspe/arcgis/rest/services/St_Charles_Area_Parcels/FeatureServer | agoadminSTC | af60148cdbe242409deb6471ee1ddf41
+  Related Parcel Search | Web Mapping Application | https://sccmo.maps.arcgis.com/apps/webappviewer/index.html?id=ace6649195834be6a2cc8764879a3f25 | stcharlescounty | ace6649195834be6a2cc8764879a3f25
+  Charleston County Parcels with Tax data joined 2025 | Feature Service | https://services7.arcgis.com/wooIevDLYznutGEM/arcgis/rest/services/CHS_Parcels_Taxdata2025/FeatureServer | kaufmanc_sac | 706d0ae473094dc18ce434854546f2d5
+  Charles Bannerman Deed - STA_Patent_FL0230___498 | Image | None | curtisma_tlcgis | f109dad766e64caca0aeed8ac0b06e39
+  Charles Bannerman Deed - STA_Patent_FL0060___371 | Image | None | curtisma_tlcgis | 48c9b095637948bcbd17f1c2ee788a86
+  Oxford_CriticalArea | Feature Service | https://services1.arcgis.com/r1R8Ngr5TIxz8w0M/arcgis/rest/services/Oxford_CriticalArea/FeatureServer | jwolf_ChesBay | 37d545201f2345b89d946b8ecbe0108a
+  St. Charles County Public Web Map | Document Link | https://maps.sccmo.org/public_web_map/ | mfrazier_umstlouis | 72dc1d93cf7046c88e93d0cfe035df54
+  [SCC] St Charles County Parcels | Feature Service | https://services7.arcgis.com/n2n27A5sWjEWTpfF/arcgis/rest/services/St_Charles_County_Parcels/FeatureServer | ccfrmapping | 9078c9d902a14465a1bb167984aad8e5
+  County owned parcels (09_06_21) | Feature Service | https://services1.arcgis.com/YuFpgTDhSxjvnQtm/arcgis/rest/services/County owned parcels (09_06_21)/FeatureServer | CD_Editor | d62a1e519f1e40c9a7abf4821071539d
+  St. Charles County Parcels Owned by Government | Web Mapping Application | https://sccmo.maps.arcgis.com/apps/webappviewer/index.html?id=8b3dbc44a2ac47a4bd98bd1318a93204 | CD_Editor | 8b3dbc44a2ac47a4bd98bd1318a93204
+  MDOT-Owned Parcels in Howard, St. Mary's, Calvert, Charles, and Anne Arundel Counties | Web Map | None | andrew.bernish | 7244534c12d64ddbb7917dc8587669ad
+  Wentzville Parcels | Feature Service | https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/Wentzville_Parcels/FeatureServer | Wentzville_GIS | 47be5dcb9125446293d1433325c632c7
+  Critical Areas Counties 21 | Feature Service | https://geodata.md.gov/imap/rest/services/Environment/MD_CriticalAreas/MapServer/1 | DoCoGo_PZ_1 | 9cabb6c965664eebb2c0338174c235ff
+  2019 Mobile Home Parks (editable) | Feature Service | https://services1.arcgis.com/YuFpgTDhSxjvnQtm/arcgis/rest/services/2019_Mobile_Home_Parks_(editable)/FeatureServer | CD_Editor | cf652b2247eb4509adf76c14246be18f
+  Address Point (Native) | Feature Service | https://baltegis.baltimorecity.gov/mapping/rest/services/Address_Points/AddressPoint_Native/FeatureServer | baltimore_city | d86a3d76c0984ee7a8d97d9604975bcf
+  National Park Service - Park Unit Boundaries - copy | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Park_Boundaries/FeatureServer | mtroutman_ClimateWest | b1ad596e08f0470c96fdbade0605245b
+  ca_pl_dissolve_080520 | Feature Service | https://services1.arcgis.com/r1R8Ngr5TIxz8w0M/arcgis/rest/services/ca_pl_dissolve_080520/FeatureServer | jwolf_ChesBay | ec9da32703194ecb8b3718a18b158a4b
+  National Park Service - Park Unit Boundaries - copy - copy | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Park_Boundaries/FeatureServer | NGL_SocialStudies | 2efa69e1e1884cf2bb528a5e6018e729
+  St. Charles County Unincorporated - Wineries/Restaurants | Web Mapping Application | https://sccmo.maps.arcgis.com/apps/webappviewer/index.html?id=24f4ff0f683f48fd883ded18bc66dea6 | CD_Editor | 24f4ff0f683f48fd883ded18bc66dea6
+  Point Reyes National Seashore | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Park_Boundaries/FeatureServer | ccherava | 9f63d08b972648459384ebea68b3d8a9
+  Address Point (Native) | Feature Service | https://baltegis.baltimorecity.gov/mapping/rest/services/Address_Points/AddressPoint_Native/FeatureServer | baltimore_city | 32fb0e527d994e749fbb4d01ac50af45
+  MDOT MD State Owned Parcels HowaStmaCharCalvAA | Feature Service | https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MDOT_MD_State_Owned_Parcels_HowaStmaCharCalvAA/FeatureServer | andrew.bernish | 530e5c21aa5f4763bdce7c8e25cd4393
+  Parcels - MO - St Charles County | Feature Service | https://gis.sccmo.org/scc_gis/rest/services/appservices/JS_parcel_info/MapServer/0 | GDITAdmin | ff0f82c705504fc58fb8d2cfd6f2534c
+  MDOT MD State Owned Parcels Howa StMa Char Calv AA Counties | WFS | https://dservices.arcgis.com/njFNhDsUCentVYJW/arcgis/services/MDOT_MD_State_Owned_Parcels_Howa_StMa_Char_Calv_AA_Counties/WFSServer | andrew.bernish | 23dc199520604d96be7670173ab68685
+  Sequoia | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Park_Boundaries/FeatureServer | ccherava | 10db6d12f5b9407cbe71503993b9b29e
+  YOSE | Feature Service | https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Park_Boundaries/FeatureServer | ccherava | 218bbf6d983841c6a83882aeaeac1216
+  National Park Service - Park Unit Centroids | Microsoft Excel | None | valmanning | 7bc1bbdb24524e268c5bbd12b6b6e48e
+  National Park Service - Park Unit Centroids | Microsoft Excel | None | valmanning | d189e4bfd8f544dcbcad3ff1f399bbdc
+  National Park Service - Park Unit Centroids | Microsoft Excel | None | valmanning | 2e5d42cb560f4113bd53785f85586901
+  National Park Service - Park Unit Centroids | Microsoft Excel | None | valmanning | 00a996e5231e4903b52368e054931e92
+  National Park Service - Park Unit Centroids | Microsoft Excel | None | valmanning | 7c326fc30aa04fcd85bb0bd8cc7a5739
+  National Park Service - Park Unit Centroids | Microsoft Excel | None | valmanning | e1e150202c6e47c5a181401d8ba86151
+  National Park Service - Park Unit Centroids | Microsoft Excel | None | valmanning | cc6b8d53a5304d8792373dc6bcdc3a08
+  National Park Service - Park Unit Centroids | Microsoft Excel | None | valmanning | 790b6a73984748c2852a5c86d30a1654
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=greene%20county%20missouri%20parcels
+  ARPA100200 | Feature Service | https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/ARPA100200/FeatureServer | tdyer_COSMO | 98dab5293a484a3cbee92bea0e38af69
+  GISviewer | Document Link | https://maps.springfieldmo.gov/GISviewer | tdyer_COSMO | 6848f3b217574599b9c815538f8f20dd
+  GISviewer | Web Mapping Application | https://cosmo.maps.arcgis.com/apps/webappviewer/index.html?id=039745f0fc374555906223e4c1e13bc5 | tdyer_COSMO | 039745f0fc374555906223e4c1e13bc5
+  Historical Annexation_WFL1 | Feature Service | https://services9.arcgis.com/hCj9MZObuBvNCBGv/arcgis/rest/services/Historical_Annexation_WFL1/FeatureServer | JimBot | 981400215f9b46f7b51f3a325cabc7f9
+  Newton Parcels v1 | Feature Service | https://services3.arcgis.com/g6eV2CrSSwCZj8Mc/arcgis/rest/services/Newton_Parcels_v1/FeatureServer | aroGeoAdmin | 8e4af1e9cd1e4ffca61e8986e7042a7e
+  Web App Basemap Layers_WFL1 | Feature Service | https://services5.arcgis.com/jZ5BrzylRcCMNevR/arcgis/rest/services/Web_App_Basemap_Layers_WFL1/FeatureServer | dssadmin | d99e3afa9d3f4ea88ceabe85c6ef9745
+  Web App Activity Centers_Base Map Layers_WFL1 | Feature Service | https://services5.arcgis.com/jZ5BrzylRcCMNevR/arcgis/rest/services/Web_App_Activity_Centers_Base_Map_Layers_WFL1/FeatureServer | dssadmin | a3ac7cad768f421e90fc2ba65f2e47e8
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=boone%20county%20missouri%20parcels
+  NicholasWV_AGOL | Feature Service | https://services6.arcgis.com/s9VeOyjwpVUa94lo/arcgis/rest/services/NicholasWV_AGOL/FeatureServer | nicholas_assessor | 27f6ddc173564df193fb2dbea5bb2e49
+  Mine Waste_WFL1 | Feature Service | https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/Mine_Waste_WFL1/FeatureServer | Davis_lnkinder | 8a05ba150a7a48a688420dd7c7d8deee
+  GBFW data 20240926 | Feature Service | https://services5.arcgis.com/PADY1WtQSQ4Ijq5k/arcgis/rest/services/GBFW_data_20240926/FeatureServer | hharper_Biohabitats | fff50a4159214c609d385ce81248fe1b
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=clay%20county%20missouri%20parcels
+  SB190 – Application Status Lookup | Web Experience | https://experience.arcgis.com/experience/ca8db598d748418c821bc19a8a1c78e9 | clayco_gisadmin | ca8db598d748418c821bc19a8a1c78e9
+  Clayton Parcels | Feature Service | https://services1.arcgis.com/ZPYKEpBdn7iNrHbF/arcgis/rest/services/Clayton_Parcels/FeatureServer | rhelle@claytonmo.gov_ClaytonMO | d0a1d4ca952a4065bbce91326a4e19b5
+  Clayton Parcels | Service Definition |  | rhelle@claytonmo.gov_ClaytonMO | 1178b9c3800e4855b9e0a6b829ed378c
+  MetroEastStoryMapFinal | Feature Service | https://services6.arcgis.com/27cTpg5KhGu0zyjv/arcgis/rest/services/MetroEastStoryMapFinal/FeatureServer | USACE_MVS_PS | 15a97b9adbf54e97909cbd23a861b84a
