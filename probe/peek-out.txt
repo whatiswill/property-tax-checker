@@ -1,66 +1,288 @@
 
-===== https://maps.deschutes.org/arcgis/rest/services/OpenData
- status 200 text/html;charset=utf-8 3513
-  page: Folder: OpenData
-  link: https://maps.deschutes.org/arcgis/rest/login | Login
-  link: https://maps.deschutes.org/arcgis/tokens/ | Get Token
-  link: /arcgis/rest/services | Home
-  link: /arcgis/rest/services/OpenData | OpenData
-  link: https://maps.deschutes.org/arcgis/sdk/rest/02ss/02ss00000057000000.htm | Help
-  link: https://maps.deschutes.org/arcgis/rest/services/OpenData?f=help | API Reference
-  link: ?f=pjson | JSON
-  link: https://maps.deschutes.org/arcgis/services/OpenData?wsdl | SOAP
-  link: http://www.arcgis.com/home/webmap/viewer.html?featurecollection=https%3A%2F%2Fmaps.deschutes.org%2Farcgis%2Frest%2Fservices%2FOpenData%3Ff%3Djson%26option%3Dfootprints&supportsProjection=true&supports | ArcGIS Online map viewer
-  link: /arcgis/rest/services/OpenData/CensusFD/MapServer | OpenData/CensusFD
-  link: /arcgis/rest/services/OpenData/EnvironmentFD/MapServer | OpenData/EnvironmentFD
-  link: /arcgis/rest/services/OpenData/LandFD/MapServer | OpenData/LandFD
-  link: /arcgis/rest/services/OpenData/PlaceFD/MapServer | OpenData/PlaceFD
-  link: /arcgis/rest/services/OpenData/PLSSFD/MapServer | OpenData/PLSSFD
-  link: /arcgis/rest/services/OpenData/TablesFD/MapServer | OpenData/TablesFD
-  link: /arcgis/rest/services/OpenData/TransportationFD/MapServer | OpenData/TransportationFD
-  link: /arcgis/rest/services/OpenData/UtilityFD/MapServer | OpenData/UtilityFD
-  link: /arcgis/rest/services/OpenData/WaterFD/MapServer | OpenData/WaterFD
-  link: https://maps.deschutes.org/arcgis/rest/services/OpenData?f=pjson | REST
-  link: https://maps.deschutes.org/arcgis/services?wsdl | SOAP
-  link: https://maps.deschutes.org/arcgis/rest/services/OpenData?f=sitemap | Sitemap
-  link: https://maps.deschutes.org/arcgis/rest/services/OpenData?f=geositemap | Geo Sitemap
+===== https://co.marion.or.us/AO/Pages/datacenter.aspx
+ status 200 text/html; charset=utf-8 170877
+  page: Reports &amp; Data
+  link: /PW/EmergencyManagement/Pages/alerts.aspx | Alerts &amp; Emergencies
+  link: javascript:void(null); | What's Happening
+  link: https://www.marioncountynews.org | Commissioners News
+  link: /County-News | County News
+  link: /Events | County Events
+  link: /SocialMedia | Social Media Center
+  link: / | 
+  link: /Pages/about.aspx | About the County
+  link: /Pages/mission.aspx | Our Mission
+  link: https://gis-marioncounty.opendata.arcgis.com | County Maps
+  link: /BOC/Pages/default.aspx | Board of Commissioners
+  link: /CO/elections/Pages/default.aspx | Elections
+  link: /FIN/budget/Pages/default.aspx | Budget
+  link: /HR/Pages/jobs.aspx | Job Opportunities
+  link: /Pages/disclaimer.aspx | Disclaimer &amp; Privacy Statement
+  link: /BOC/Pages/currentagenda.aspx | Board of Commissioners Meetings
+  link: /PW/BuildingInspection/Pages/default.aspx | Building Inspections
+  link: /FIN/Pages/contracts.aspx | Contracts &amp; RFPs
+  link: https://www.codepublishing.com/OR/MarionCounty/ | County Codes &amp; Ordinances
+  link: /CS/EconomicDevelopment/Pages/default.aspx | Economic Development Services
+  link: /PW/Planning/Pages/default.aspx | Planning &amp; Zoning
+  link: /PW/Pages/Report-A-Concern.aspx | Report a Pothole
+  link: https://inspections.myhealthdepartment.com/or-marion-county | Restaurant Inspections
+  link: /PW/Survey/Pages/default.aspx | Surveyor's Office
+  link: /HA/Pages/default.aspx | Affordable Housing Information
+  link: /CS/DogServices/Pages/default.aspx | Dog Services &amp; Shelter
+  link: /Alerts/ | Emergencies &amp; Alerts
+  link: /HLT/Pages/directory.aspx | Health Services
+  link: /JC/Pages/default.aspx | Justice Court
+  link: /JUV/Pages/default.aspx | Juvenile Services
+  link: /CO/records/Pages/marriage.aspx | Marriage Licenses
+  link: /SO/Pages/default.aspx | Public Safety
+  link: /PW/ES/disposal/Pages/default.aspx | Recycling &amp; Waste Management
+  link: /BOC/Veterans/Pages/default.aspx | Veteran Resources
+  link: /DA/victimassistance/Pages/default.aspx | Victim Assistance
+  link: /HR/VOL/Pages/default.aspx | Volunteer Opportunities
+  link: /Events/ | County Events
+  link: https://park-marioncounty.hub.arcgis.com/ | Marion County Parks
+  link: /Pages/pointsofinterest.aspx | Points of Interest
+  link: /PW/BuildingInspection/Pages/ApplicationsandBrochures.aspx | Building Permits
+  link: /SO/Operations/Pages/chl.aspx | Concealed Handgun License
+  link: /CS/DogServices/DogLicensing/Pages/default.aspx | Dog License
+  link: /HLT/PH/EHS/faqs/Pages/foodclass.aspx | Food Handler Permit
+  link: /CO/records/Pages/passports.aspx | Passport
+  link: /PW/Engineering/Pages/TranspPermits.aspx | Transportation Permits
+  link: /SO/Operations/Pages/CivilProcessUnit.aspx | Civil Process Fees
+  link: /CS/DogServices/DogLicensing/Pages/doglicenseinfo.aspx | Dog License Fees
+  link: /PW/Planning/Pages/fees.aspx | Planning Fees
+  link: /CO/records/Pages/default.aspx | Recording Fees
+  link: /PW/Engineering/sdc/Pages/default.aspx | System Development Charges
+  link: /CS/Fair/Pages/default.aspx | County Fair Information
+  link: /CS/DogServices/Pages/lostandfound.aspx | Lost Dog
+  link: https://apps.co.marion.or.us/recycle/ | Recycling Locations
+  link: /PW/Engineering/Projects/Pages/default.aspx | Road Projects
+  link: /HLT/vitals/Pages/default.aspx | Birth Certificate
+  link: /HLT/PH/Immunizations/Pages/default.aspx | Immunizations
+  link: https://mcasr.co.marion.or.us/ | Property Records
+  link: /BOC/Pages/Public-Records-Requests.aspx | Public Records
+  link: /PW/Survey/ | Survey Plats
+  link: /AO/TAX/Pages/paymentinfo.aspx | Property Taxes
+  link: /CO/elections/Pages/ElectionLinks.aspx | Vote
+  link: /Contact-Us/ | Feedback/Comments
+  link: /HLT/PH/Epid/Pages/default.aspx | Illness
+  link: /SO/Operations/CodeEnforcement/Pages/NoiseComplaints.aspx | Noise
+  link: /CS/DogServices/Pages/adoptinfo.aspx | Adoptable Dogs
+  link: /SO/Probation/Pages/offenderinfo.aspx | Adult in Custody Lookup
+  link: /AO/Pages/default.aspx | Assessor's Office
+  link: /BS/Pages/default.aspx | Business Services
+  link: /CO/Pages/default.aspx | Clerk's Office
+  link: /CS/Pages/default.aspx | Community and Economic Development
+  link: /DA/Pages/default.aspx | District Attorney
+  link: /FIN/Pages/default.aspx | Finance
+  link: /HLT/Pages/default.aspx | Health &amp; Human Services
+  link: /HR/Pages/default.aspx | Human Resources
+  link: /IT/Pages/default.aspx | Information Technology
+  link: /LC/Pages/default.aspx | Legal Counsel
+  link: /PW/Pages/default.aspx | Public Works
+  link: /TO/Pages/default.aspx | Treasurer's Office
+  link: /PW/EmergencyManagement/Pages/default.aspx | Emergency Contacts
+  link: /SocialMedia/ | Social Media Center
+  link: javascript: {} | 
+  link: /Pages/default.aspx | Home
+  link: /AO/Pages/contact.aspx | Contact Us
+  link: /AO/Pages/deferral.aspx | Deferrals
+  link: /AO/Pages/exemptions.aspx | Exemptions
+  link: /AO/Pages/Special-Assessment-Programs.aspx | Farm/Forest Programs
+  link: /AO/Pages/Forms.aspx | Forms &amp; Resources
+  link: /AO/Pages/faq.aspx | Frequently Asked Questions
+  link: /AO/Pages/Mailing-Address-Change.aspx | Mailing Address Change
+  link: /AO/Pages/datacenter.aspx | Reports &amp; Data Currently selected
+  link: /AO/Pages/Property Tax Appeals.aspx | Reviews &amp; Appeals
+  link: /AO/TAX/Pages/default.aspx | Tax Office
+  link: /AO/Documents/ReportsAndData/Sales/2022Sales.csv | 2022
+  link: /AO/Documents/ReportsAndData/Sales/2020sales.csv | 2020
+  link: /AO/Documents/ReportsAndData/Sales/2010-2019sales.zip | 2010-2019
+  link: /AO/Documents/ReportsAndData/Sales/2000-2009sales.zip | 2000-2009
+  link: /AO/Documents/ReportsAndData/Sales/1990-1999sales.zip | 1990-1999
+  link: /AO/Documents/ReportsAndData/Sales/1980-1989sales.zip | 1980-1989
+  link: /AO/Documents/ReportsAndData/Sales/19701979sales.xls | 1970-1979
+  link: /AO/Documents/ReportsAndData/Sales/19601969sales.xls | 1960-1969
+  link: /AO/Documents/ReportsAndData/Sales/19501959sales.xls | 1950-1959
+  link: /AO/Documents/ReportsAndData/Sales/19401949sales.xls | 1940-1949
+  link: /AO/Documents/ReportsAndData/Sales/excelhelp.pdf | Excel help
+  link: /AO/Documents/ReportsAndData/Keys/MaSaNhkey.xlsx | Maintenance Area, Study Area, Neighborhood
+  link: /AO/Documents/ReportsAndData/Keys/TaxCodeKey.pdf | Tax Codes
+  link: /AO/Documents/ReportsAndData/Keys/DeedType-Legacy.pdf | Deed Type (legacy)
+  link: /AO/Documents/ReportsAndData/Keys/MHhParkCode-Legacy.xls | MH Park Code (legacy)
+  link: /AO/Documents/ReportsAndData/Keys/PropertyClass-Legacy.pdf | Prop Class (legacy)
+  link: /AO/Documents/ReportsAndData/Keys/StatClass-Legacy.pdf | Prop Code/Stat Class (legacy)
+  link: /AO/Documents/ReportsAndData/Keys/salescodes.pdf | Sale Type (legacy)
+  link: /AO/Documents/ReportsAndData/Keys/SubdivisionNumber-Legacy.pdf | Subdivision Numbers (legacy)
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/202627strb.pdf | 2026
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/202526strb.pdf | 2025
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/202425strb.pdf | 2024
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/202324strb.pdf | 2023
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/202223strb.pdf | 2022
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/202122strb.pdf | 2021
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/202021strb.pdf | 2020
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201920strb.pdf | 2019
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201819strb.pdf | 2018
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201718strb.pdf | 2017
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201617strb.pdf | 2016
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201516strb.pdf | 2015
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201415strb.pdf | 2014
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201314strb.pdf | 2013
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201213strb.pdf | 2012
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201112strb.pdf | 2011
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/201011strb.pdf | 2010
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200910strb.pdf | 2009
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200809strb.pdf | 2008
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200708strb.pdf | 2007
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200607strb.pdf | 2006
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200506strb.pdf | 2005
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200405strb.pdf | 2004
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200304strb.pdf | 2003
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200203strb.pdf | 2002
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200102strb.pdf | 2001
+  link: /AO/Documents/ReportsAndData/SummaryOfTaxRoll/200001strb.pdf | 2000
+  link: /AO/Documents/ReportsAndData/TaxingDistrictHistory/taxingdistricthistory.pdf | 2017-2022
+  link: /AO/Documents/ReportsAndData/Sal/202627sal.zip | 2026
+  link: /AO/Documents/ReportsAndData/Sal/202526sal.zip | 2025
+  link: /AO/Documents/ReportsAndData/Sal/202425sal.zip | 2024
+  link: /AO/Documents/ReportsAndData/Sal/202324sal.zip | 2023
+  link: /AO/Documents/ReportsAndData/Sal/202223sal.zip | 2022
+  link: /AO/Documents/ReportsAndData/Sal/202122sal.zip | 2021
+  link: /AO/Documents/ReportsAndData/Sal/202021sal.zip | 2020
+  link: /AO/Documents/ReportsAndData/Sal/201920sal.zip | 2019
+  link: /AO/Documents/ReportsAndData/Sal/201819sal.zip | 2018
+  link: /AO/Documents/ReportsAndData/Sal/201718sal.zip | 2017
+  link: /AO/Documents/ReportsAndData/Sal/201617sal.zip | 2016
+  link: /AO/Documents/ReportsAndData/Sal/201516sal.zip | 2015
+  link: /AO/Documents/ReportsAndData/Sal/201415sal.zip | 2014
+  link: /AO/Documents/ReportsAndData/Sal/201314sal.zip | 2013
+  link: /AO/Documents/ReportsAndData/Sal/201213sal.zip | 2012
+  link: /AO/Documents/ReportsAndData/CPR/1997-2026cpr.pdf | CPR 1997-2026
+  link: /AO/Documents/ReportsAndData/Keys/propertyclass.pdf | Prop Class 2020-2026
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district50marioncounty.xlsx | 50&#160;Marion County
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district100aumsville.xlsx | 100&#160;Aumsville
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district101aurora.xlsx | 101&#160;Aurora
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district102detroit.xlsx | 102&#160;Detroit
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district103donald.xlsx | 103&#160;Donald
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district104gates.xlsx | 104&#160;Gates
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district105gervais.xlsx | 105&#160;Gervais
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district106hubbard.xlsx | 106&#160;Hubbard
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district107idanha.xlsx | 107&#160;Idanha
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district108jefferson.xlsx | 108&#160;Jefferson
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district109keizer.xlsx | 109&#160;Keizer
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district110millcity.xlsx | 110&#160;Mill City
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district111mtangel.xlsx | 111&#160;Mt. Angel
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district112stpaul.xlsx | 112&#160;St. Paul
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district113salem.xlsx | 113&#160;Salem
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district114scottsmills.xlsx | 114&#160;Scotts Mills
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district115silverton.xlsx | 115&#160;Silverton
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district116stayton.xlsx | 116&#160;Stayton
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district117sublimity.xlsx | 117&#160;Sublimity
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district118turner.xlsx | 118&#160;Turner
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district119woodburn.xlsx | 119&#160;Woodburn
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district418nmsd.xlsx | 418 N Marion SD
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district420skpsd.xlsx | 420 SKPSD
+  link: /AO/Documents/ReportsAndData/DistrictData/prospectus/district900transit.xlsx | 900 Salem Transit
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2026-27.zip | 2026-27
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2025-26.zip | 2025-26
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2024-25.zip | 2024-25
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2023-24.zip | 2023-24
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2022-23.zip | 2022-23
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2021-22.zip | 2021-22
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2020-21.zip | 2020-21
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2019-20.zip | 2019-20
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2018-19.zip | 2018-19
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2017-18.zip | 2017-18
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2016-17.zip | 2016-17
+  link: /AO/Documents/ReportsAndData/DistrictData/annexations/2015-16.zip | 2015-16
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2026taxratebycity.pdf | 2026
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2025taxratebycity.pdf | 2025
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2024taxratebycity.pdf | 2024
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2023taxratebycity.pdf | 2023
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2022taxratebycity.pdf | 2022
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2021taxratebycity.pdf | 2021
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2020taxratebycity.pdf | 2020
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2019taxratebycity.pdf | 2019
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2018taxratebycity.pdf | 2018
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2017taxratebycity.pdf | 2017
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2016taxratebycity.pdf | 2016
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2015taxratebycity.pdf | 2015
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2014taxratebycity.pdf | 2014
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2013taxratebycity.pdf | 2013
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2012taxratebycity.pdf | 2012
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2011taxratebycity.pdf | 2011
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2010taxratebycity.pdf | 2010
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2009taxratebycity.pdf | 2009
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2008taxratebycity.pdf | 2008
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2007taxratebycity.pdf | 2007
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2006taxratebycity.pdf | 2006
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2005taxratebycity.pdf | 2005
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2004taxratebycity.pdf | 2004
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2003taxratebycity.pdf | 2003
+  link: /AO/Documents/ReportsAndData/TaxRateByCity/2002taxratebycity.pdf | 2002
+  link: /AO/Documents/ReportsAndData/PTCS/202526ptcs.pdf | 2025-26
+  link: /AO/Documents/ReportsAndData/PTCS/202425ptcs.pdf | 2024-25
+  link: /AO/Documents/ReportsAndData/PTCS/202324ptcs.pdf | 2023-24
+  link: /AO/Documents/ReportsAndData/PTCS/202223ptcs.pdf | 2022-23
+  link: /AO/Documents/ReportsAndData/PTCS/202122ptcs.pdf | 2021-22
+  link: /AO/Documents/ReportsAndData/PTCS/202021ptcs.pdf | 2020-21
+  link: /AO/Documents/ReportsAndData/PTCS/201920ptcs.pdf | 2019-20
+  link: /AO/Documents/ReportsAndData/PTCS/201819ptcs.pdf | 2018-19
+  link: /AO/Documents/ReportsAndData/PTCS/201718ptcs.pdf | 2017-18
+  link: /AO/Documents/ReportsAndData/PTCS/201617ptcs.pdf | 2016-17
+  link: /AO/Documents/ReportsAndData/PTCS/201516ptcs.pdf | 2015-16
+  link: /AO/Documents/ReportsAndData/PTCS/201415ptcs.pdf | 2014-15
+  link: /AO/Documents/ReportsAndData/PTCS/201213ptcs.pdf | 2012-13
+  link: /AO/Documents/ReportsAndData/PTCS/201314ptcs.pdf | 2013-14
+  link: /AO/Documents/ReportsAndData/PTCS/201112ptcs.pdf | 2011-12
+  link: /AO/Documents/ReportsAndData/PTCS/201011ptcs.pdf | 2010-11
+  link: /AO/Documents/ReportsAndData/PTCS/200910ptcs.pdf | 2009-10
+  link: /AO/Documents/ReportsAndData/PTCS/200809ptcs.pdf | 2008-09
+  link: /AO/Documents/ReportsAndData/PTCS/200708ptcs.pdf | 2007-08
+  link: /AO/Documents/ReportsAndData/PTCS/200607ptcs.pdf | 2006-07
+  link: /AO/Documents/ReportsAndData/PTCS/200405ptcs.pdf | 2004-05
+  link: /AO/Documents/ReportsAndData/PTCS/200304ptcs.pdf | 2003-04
+  link: /AO/Documents/ReportsAndData/PTCS/200203ptcs.pdf | 2002-03
+  link: /AO/Documents/ReportsAndData/PTCS/200102ptcs.pdf | 2001-02
+  link: /AO/Documents/ReportsAndData/PTCS/200001ptcs.pdf | 2000-01
+  link: /AO/Documents/ReportsAndData/PTCS/199900ptcs.pdf | 1999-00
+  link: /AO/Documents/ReportsAndData/Distribution/2026distribution.pdf | 2026-27
+  link: /AO/Documents/ReportsAndData/Distribution/2025distribution.pdf | 2025-26
+  link: /AO/Documents/ReportsAndData/Distribution/2024distribution.pdf | 2024-25
+  link: /AO/Documents/ReportsAndData/Distribution/2023distribution.pdf | 2023-24
+  link: /AO/Documents/ReportsAndData/Distribution/2022distribution.pdf | 2022-23
+  link: /AO/Documents/ReportsAndData/Distribution/2021distribution.pdf | 2021-22
+  link: /AO/Documents/ReportsAndData/Distribution/2020distribution.pdf | 2020-21
 
-===== https://maps.deschutes.org/arcgis/rest/services
- status 200 text/html;charset=utf-8 4520
-  page: Folder: /
-  link: https://maps.deschutes.org/arcgis/rest/login | Login
-  link: https://maps.deschutes.org/arcgis/tokens/ | Get Token
-  link: /arcgis/rest/services | Home
-  link: https://maps.deschutes.org/arcgis/sdk/rest/02ss/02ss00000057000000.htm | Help
-  link: https://maps.deschutes.org/arcgis/rest/services?f=help | API Reference
+===== https://services.arcgis.com/XG15cJAlne2vxtgt/ArcGIS/rest/services/MarionCo_Parcels/FeatureServer/0
+ name: None | max rows per page: None
+  fields: 
+ rows: None
+  columns: 
+
+===== https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Improvements/FeatureServer/0
+ name: Improvements | max rows per page: 2000
+  fields: OBJECTID | YEAR | MAPNUMBER | MAPTAXLOT | DSMAPLOT | MAPLOT | TAXLOT | TOWNSHIP | RANGE | SECTION | QUARTER | QUARTERQUARTER | IMPROVEMENTID | ACCOUNT | FEEOWNER | CONTRACT | INCAREOF | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIP | SPECIALINTERESTTYPE | SPECIALINTERESTNUM | TAXCODE | STATCLASS | YEARBUILT | YEARBUILTEFFECTIVE | YEARREMODEL | TOTALSF | RMV | ASSESSEDVALUE | BEDROOMS | FIREPLACE | FULLBATHS | HALFBATHS | ATTIC | BASEMENT | CARPORT | FIRSTFLOOR | GARAGE | SECONDFLOOR | THIRDFLOOR | X_NUMBER | Shape__Area | Shape__Length
+ rows: 95886
+  columns: OBJECTID | YEAR | MAPNUMBER | MAPTAXLOT | DSMAPLOT | MAPLOT | TAXLOT | TOWNSHIP | RANGE | SECTION | QUARTER | QUARTERQUARTER | IMPROVEMENTID | ACCOUNT | FEEOWNER | CONTRACT | INCAREOF | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIP | SPECIALINTERESTTYPE | SPECIALINTERESTNUM | TAXCODE | STATCLASS | YEARBUILT | YEARBUILTEFFECTIVE | YEARREMODEL | TOTALSF | RMV | ASSESSEDVALUE | BEDROOMS | FIREPLACE | FULLBATHS | HALFBATHS | ATTIC | BASEMENT | CARPORT | FIRSTFLOOR | GARAGE | SECONDFLOOR | THIRDFLOOR | X_NUMBER | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "YEAR": null, "MAPNUMBER": "303E34", "MAPTAXLOT": "303E340000500", "DSMAPLOT": "30-3E-34-500", "MAPLOT": "303E34500", "TAXLOT": 500, "TOWNSHIP": "(hidden)", "RANGE": "3E", "SECTION": "34", "QUARTER": "0", "QUARTERQUARTER": "0", "IMPROVEMENTID": 51885, "ACCOUNT": 10507624, "FEEOWNER": "(hidden)", "CONTRACT": null, "INCAREOF": "(hidden)", "ADDRESS1": null, "ADDRESS2": null, "CITY": null, "STATE": null, "ZIP": null, "SPECIALINTERESTTYPE": null, "SPECIALINTERESTNUM": null, "TAXCODE": "5901", "STATCLASS": "128", "YEARBUILT": 1965, "YEARBUILTEFFECTIVE": 1965, "YEARREMODEL": 0, "TOTALSF": 552, "RMV": 351320, "ASSESSEDVALUE": 44220, "BEDROOMS": 2, "FIREPLACE": 1, "FULLBATHS": null, "HALFBATHS": null, "ATTIC": 120, "BASEMENT": null, "CARPORT": null, "FIRSTFLOOR": 432, "GARAGE": null, "SECONDFLOOR": null, "THIRDFLOOR": null, "X_NUMBER": null, "Shape__Area": 16102.524290732028, "Shape__Length": 547.1221577705893}
+  row: {"OBJECTID": 2, "YEAR": null, "MAPNUMBER": "303E34", "MAPTAXLOT": "303E340000700", "DSMAPLOT": "30-3E-34-700", "MAPLOT": "303E34700", "TAXLOT": 700, "TOWNSHIP": "(hidden)", "RANGE": "3E", "SECTION": "34", "QUARTER": "0", "QUARTERQUARTER": "0", "IMPROVEMENTID": 51883, "ACCOUNT": 10507641, "FEEOWNER": "(hidden)", "CONTRACT": null, "INCAREOF": "(hidden)", "ADDRESS1": null, "ADDRESS2": null, "CITY": null, "STATE": null, "ZIP": null, "SPECIALINTERESTTYPE": null, "SPECIALINTERESTNUM": null, "TAXCODE": "5901", "STATCLASS": "121", "YEARBUILT": 1950, "YEARBUILTEFFECTIVE": 1965, "YEARREMODEL": 0, "TOTALSF": 840, "RMV": 528130, "ASSESSEDVALUE": 60690, "BEDROOMS": 2, "FIREPLACE": 1, "FULLBATHS": 1, "HALFBATHS": null, "ATTIC": null, "BASEMENT": null, "CARPORT": null, "FIRSTFLOOR": 840, "GARAGE": null, "SECONDFLOOR": null, "THIRDFLOOR": null, "X_NUMBER": null, "Shape__Area": 21912.902668771112, "Shape__Length": 632.3214642684958}
+
+===== https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Taxlots2/FeatureServer/1
+ name: Taxlots2 | max rows per page: 2000
+  fields: OBJECTID | MAPNUMBER | MAPTAXLOT | DSMAPLOT | MAPLOT | TAXLOT | TOWNSHIP | RANGE | SECTION | QUARTER | QUARTERQUARTER | ACCOUNT | FEEOWNER | CONTRACT | INCAREOF | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIPCODE | ACREAGE | ASSESSEDVALUE | IMPRAV | LANDAV | IMPRMV | LANDRMV | ZONECLASS | LANDCLASS | MAINTENANCE | NEIGHBORHOOD | PROPCLASS | SPECIALINTEREST | STUDYAREA | TAXCODE | UNITID | SITEADD | ADDRESSNUM | STREETNAME | Shape__Area | Shape__Length
+ rows: 103827
+  columns: OBJECTID | MAPNUMBER | MAPTAXLOT | DSMAPLOT | MAPLOT | TAXLOT | TOWNSHIP | RANGE | SECTION | QUARTER | QUARTERQUARTER | ACCOUNT | FEEOWNER | CONTRACT | INCAREOF | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIPCODE | ACREAGE | ASSESSEDVALUE | IMPRAV | LANDAV | IMPRMV | LANDRMV | ZONECLASS | LANDCLASS | MAINTENANCE | NEIGHBORHOOD | PROPCLASS | SPECIALINTEREST | STUDYAREA | TAXCODE | UNITID | SITEADD | ADDRESSNUM | STREETNAME | Shape__Area | Shape__Length
+  row: {"OBJECTID": 1, "MAPNUMBER": "302E", "MAPTAXLOT": "302E000000100", "DSMAPLOT": "30-2E-100", "MAPLOT": "302E100", "TAXLOT": 100, "TOWNSHIP": "(hidden)", "RANGE": "2E", "SECTION": "00", "QUARTER": "0", "QUARTERQUARTER": "0", "ACCOUNT": 10212750, "FEEOWNER": "(hidden)", "CONTRACT": null, "INCAREOF": "(hidden)", "ADDRESS1": null, "ADDRESS2": null, "CITY": null, "STATE": null, "ZIPCODE": "0", "ACREAGE": 3169.09, "ASSESSEDVALUE": 0, "IMPRAV": 0, "LANDAV": 0, "IMPRMV": 0, "LANDRMV": 0, "ZONECLASS": "FR", "LANDCLASS": null, "MAINTENANCE": 1, "NEIGHBORHOOD": 0, "PROPCLASS": "970", "SPECIALINTEREST": null, "STUDYAREA": "01", "TAXCODE": "0902", "UNITID": 113381, "SITEADD": "ABBOTT CR RD", "ADDRESSNUM": null, "STREETNAME": "(hidden)", "Shape__Area": 139291135.66282168, "Shape__Length": 52921.7287160492}
+  row: {"OBJECTID": 2, "MAPNUMBER": "303E", "MAPTAXLOT": "303E000000100", "DSMAPLOT": "30-3E-100", "MAPLOT": "303E100", "TAXLOT": 100, "TOWNSHIP": "(hidden)", "RANGE": "3E", "SECTION": "00", "QUARTER": "0", "QUARTERQUARTER": "0", "ACCOUNT": 10507568, "FEEOWNER": "(hidden)", "CONTRACT": null, "INCAREOF": "(hidden)", "ADDRESS1": "PO BOX 5630", "ADDRESS2": null, "CITY": "CENTRAL POINT", "STATE": "OR", "ZIPCODE": "97502-0066", "ACREAGE": 0.0, "ASSESSEDVALUE": 25040, "IMPRAV": 25040, "LANDAV": 0, "IMPRMV": 25040, "LANDRMV": 0, "ZONECLASS": "FR", "LANDCLASS": null, "MAINTENANCE": 1, "NEIGHBORHOOD": 0, "PROPCLASS": "801", "SPECIALINTEREST": "A002", "STUDYAREA": "15", "TAXCODE": "5901", "UNITID": 113383, "SITEADD": "57889 HWY 230", "ADDRESSNUM": "57889", "STREETNAME": "(hidden)", "Shape__Area": 507615183.5646678, "Shape__Length": 182119.48464493264}
+
+===== https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Taxlots2/FeatureServer/layers
+ status 200 text/html; charset=utf-8 None
+  page: All Layers and Tables (Property/Taxlots2)
+  link: https://jcportal.jacksoncountyor.gov/server/login/?returnUrl=https://jcportal.jacksoncountyor.gov/server/rest/services&app=rest | Login
+  link: /server/rest/services | Home
+  link: /server/rest/services/Property | Property
+  link: /server/rest/services/Property/Taxlots2/FeatureServer | Taxlots2 (FeatureServer)
+  link: /server/rest/services/Property/Taxlots2/FeatureServer/layers | All Layers and Tables
+  link: https://jcportal.jacksoncountyor.gov/server/help/en/rest/router.html?f=rest/services/Property/Taxlots2/FeatureServer/layers | API Reference
   link: ?f=pjson | JSON
-  link: https://maps.deschutes.org/arcgis/services?wsdl | SOAP
-  link: http://www.arcgis.com/home/webmap/viewer.html?featurecollection=https%3A%2F%2Fmaps.deschutes.org%2Farcgis%2Frest%2Fservices%3Ff%3Djson%26option%3Dfootprints&supportsProjection=true&supportsJSONP=true | ArcGIS Online map viewer
-  link: /arcgis/rest/services/911 | 911
-  link: /arcgis/rest/services/AssessorDepartment | AssessorDepartment
-  link: /arcgis/rest/services/CDDDepartment | CDDDepartment
-  link: /arcgis/rest/services/Dial | Dial
-  link: /arcgis/rest/services/Elections | Elections
-  link: /arcgis/rest/services/EmergencyMgt_SAR | EmergencyMgt_SAR
-  link: /arcgis/rest/services/EmergencyOpsCenter | EmergencyOpsCenter
-  link: /arcgis/rest/services/FairExpo | FairExpo
-  link: /arcgis/rest/services/Forestry | Forestry
-  link: /arcgis/rest/services/GP_Services | GP_Services
-  link: /arcgis/rest/services/HealthDept | HealthDept
-  link: /arcgis/rest/services/MACC_Operations | MACC_Operations
-  link: /arcgis/rest/services/OpenData | OpenData
-  link: /arcgis/rest/services/PrintingTemplates | PrintingTemplates
-  link: /arcgis/rest/services/Property_Management | Property_Management
-  link: /arcgis/rest/services/RoadDepartment | RoadDepartment
-  link: /arcgis/rest/services/Surveyor | Surveyor
-  link: /arcgis/rest/services/tests | tests
-  link: /arcgis/rest/services/Utilities | Utilities
-  link: /arcgis/rest/services/DeschutesCounty_PublicUseFireRestrictions/MapServer | DeschutesCounty_PublicUseFireRestrictions
-  link: /arcgis/rest/services/Dial2_ReferenceMap/MapServer | Dial2_ReferenceMap
-  link: /arcgis/rest/services/Dial2_StreetMap/MapServer | Dial2_StreetMap
-  link: /arcgis/rest/services/Dial2_Taxlots/MapServer | Dial2_Taxlots
-  link: /arcgis/rest/services/Operational_Layers/MapServer | Operational_Layers
-  link: /arcgis/rest/services/Summary_Information/MapServer | Summary_Information
-  link: https://maps.deschutes.org/arcgis/rest/services/?f=pjson | REST
-  link: https://maps.deschutes.org/arcgis/rest/services/?f=sitemap | Sitemap
-  link: https://maps.deschutes.org/arcgis/rest/services/?f=geositemap | Geo Sitemap
+  link: /server/rest/services/Property/Taxlots2/FeatureServer/1 | Taxlots2
