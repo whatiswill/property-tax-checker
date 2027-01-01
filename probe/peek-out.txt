@@ -1,35 +1,6 @@
 
-===== https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Walker_Parcels/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=%22Parcels%20-%20NC%22%20owner%3AGDITAdmin
+  Parcels - NC - Statewide | Feature Service | https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/MapServer/1 | GDITAdmin | 6ea250f829ca4018b229dfa13e05bd9e
 
-===== https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/ArcGIS/rest/services/Carroll_Parcels/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://arcgis5.roktech.net/arcgis/rest/services/Paulding/GoMaps4/MapServer/36
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://weba.co.clayton.ga.us:5443/server/rest/services/TaxAssessor/Parcels/MapServer/0
- FAILED URLError(TimeoutError('timed out'))
-
-===== https://services2.arcgis.com/nV67H1IJR8GS6SAA/ArcGIS/rest/services/Current_Parcels/FeatureServer/3
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
-
-===== https://gis.whitfieldcountyga.com/server/rest/services/Parcels_and_Development/MapServer/5
- name: Land Lots | max rows per page: 1000
-  fields: Shape | OBJECTID | LL_No | District | Shape.area | Shape.len | DIST_LL | N_LL_NO | S_LL_NO | E_LLNO | W_LL_NO
- rows: 1236
-  columns: Shape | OBJECTID | LL_No | District | Shape.area | Shape.len | DIST_LL | N_LL_NO | S_LL_NO | E_LLNO | W_LL_NO
-  row: {"Shape": null, "OBJECTID": 1, "LL_No": "001", "District": "08", "Shape.area": 5844230.275253353, "Shape.len": 10675.99256586775, "DIST_LL": "08-001", "N_LL_NO": "09-324", "S_LL_NO": "08-036", "E_LLNO": "08-002", "W_LL_NO": "13-018"}
-  row: {"Shape": null, "OBJECTID": 2, "LL_No": "001", "District": "09", "Shape.area": 6983506.49682476, "Shape.len": 10571.57923572401, "DIST_LL": "09-001", "N_LL_NO": "10-324", "S_LL_NO": "09-036", "E_LLNO": "09-002", "W_LL_NO": "12-019"}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=%22Parcels%20-%20VA%22%20owner%3AGDITAdmin
+  Parcels - VA - Statewide | Feature Service | https://gismaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Parcels/MapServer/0 | GDITAdmin | 868c0b691fac4a128cd912d517381333
