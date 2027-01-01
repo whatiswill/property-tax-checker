@@ -1,6 +1,3 @@
-https://gis.latah.id.us/arcgis/rest/services/Appraiser_Data/MapServer/0
-https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0
-https://madison.rexburg.org/mrgis/rest/services/Data/Parcels/MapServer/0
-https://maps.co.blaine.id.us/server/rest/services/ParcelInfo/MapServer/5
-https://gis.co.nezperce.id.us/arcgis/rest/services/Public/Operational/MapServer/1
-https://www.co.bingham.id.us/arcgis/rest/services/General_Maps/Parcels_and_Ag_Use/MapServer/0
+https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0/query?where=FIRST_SQFT%3E0&outFields=PARCEL_NO,YEAR_BUILT,BAS_SQFT,FIRST_SQFT,SECOND_SQF,THIRD_SQFT,SitusAddress,CurMktValueLand,CurMktValueImpv,CurMktValue,MktValue,ValCurrentYear,TaxChargeCurrentYear,ValPriorYear,TaxChargePriorYear&resultRecordCount=6&returnGeometry=false&f=json
+https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0/query?where=FIRST_SQFT%3E0&returnCountOnly=true&f=json
+https://maps.bannockcounty.us/server/rest/services/Parcels_Public/MapServer/0/query?where=FIRST_SQFT%3E0&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=ValCurrentYear&f=json
