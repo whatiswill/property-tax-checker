@@ -1,50 +1,56 @@
 
-===== https://services3.arcgis.com/qwqIu50nUr6wRrbz/arcgis/rest/services/JoCo_Taxlot/FeatureServer/0
- name: JoCo_Taxlot | max rows per page: 2000
-  fields: FID | MapNum | MNX | SD | ACCOUNT | TWN | RNG | SEC | QQ | TAXLOT | TYPE | LOC_DESC | LOT | Lot_1 | BLOCK | NAME | ADDRESS | ADDR1 | ADDR2 | ADDR3 | City | State | ZIP | CSZ | SITUS | SITUS_CITY | SITUS_ST | SITUS_ZIP | ST_NO | SITUS_PREF | ST_NAME | SITUS_SUFF | SITUS_SUF0 | ACCTSTATUS | APPR_VALUE | ASSD_VALUE | IMP_VALUE | LAND_APPR | LAND_MKT | RMV | ACREAGE | LEGAL_ACRE | PROP_CLASS | BLDG_CLASS | CODE | MAINT | NBHD | YR_BLT | SQ_FT | LIVING_ARE | BEDRMS | Exempt | Zone | SPTB_CODES | MH_MAKE | MH_VALUE | COMP_MTL | Taxes | SALE_DATE | SALE_PRICE | DEED_TYPE | INST_NO | SALE_TYPE | Latitude | Longitude | GIS_Acres | SHAPE_STAr | SHAPE_STLe | Shape__Area | Shape__Length | GlobalID
- rows: 41768
-  columns: FID | MapNum | MNX | SD | ACCOUNT | TWN | RNG | SEC | QQ | TAXLOT | TYPE | LOC_DESC | LOT | Lot_1 | BLOCK | NAME | ADDRESS | ADDR1 | ADDR2 | ADDR3 | City | State | ZIP | CSZ | SITUS | SITUS_CITY | SITUS_ST | SITUS_ZIP | ST_NO | SITUS_PREF | ST_NAME | SITUS_SUFF | SITUS_SUF0 | ACCTSTATUS | APPR_VALUE | ASSD_VALUE | IMP_VALUE | LAND_APPR | LAND_MKT | RMV | ACREAGE | LEGAL_ACRE | PROP_CLASS | BLDG_CLASS | CODE | MAINT | NBHD | YR_BLT | SQ_FT | LIVING_ARE | BEDRMS | Exempt | Zone | SPTB_CODES | MH_MAKE | MH_VALUE | COMP_MTL | Taxes | SALE_DATE | SALE_PRICE | DEED_TYPE | INST_NO | SALE_TYPE | Latitude | Longitude | GIS_Acres | SHAPE_STAr | SHAPE_STLe | Shape__Area | Shape__Length | GlobalID
-  row: {"FID": 1, "MapNum": "34050700000408", "MNX": "3405070000040800", "SD": "3 RIVERS SCHOOL DISTRICT", "ACCOUNT": "R300814", "TWN": "34", "RNG": "05", "SEC": "07", "QQ": "00", "TAXLOT": "000408", "TYPE": "N", "LOC_DESC": " ", "LOT": " ", "Lot_1": " ", "BLOCK": " ", "NAME": "(hidden)", "ADDRESS": "PO BOX 304", "ADDR1": "PO BOX 304", "ADDR2": " ", "ADDR3": " ", "City": "WOLF CREEK", "State": "OR", "ZIP": "97497", "CSZ": "WOLF CREEK,OR,97497", "SITUS": "1776 PLACER RD", "SITUS_CITY": "WOLF CREEK", "SITUS_ST": "OR", "SITUS_ZIP": "97497", "ST_NO": "1776", "SITUS_PREF": " ", "ST_NAME": "(hidden)", "SITUS_SUFF": "RD", "SITUS_SUF0": 0, "ACCTSTATUS": "A", "APPR_VALUE": 548270, "ASSD_VALUE": 311830, "IMP_VALUE": 337940, "LAND_APPR": 210330, "LAND_MKT": 210330, "RMV": 548270, "ACREAGE": 6.85, "LEGAL_ACRE": "(hidden)", "PROP_CLASS": "401", "BLDG_CLASS": "141", "CODE": "08", "MAINT": "E", "NBHD": "0300", "YR_BLT": 1999, "SQ_FT": 1783, "LIVING_ARE": 1783, "BEDRMS": 2, "Exempt": 0, "Zone": "RR5", "SPTB_CODES": "SFP;SFPI", "MH_MAKE": " ", "MH_VALUE": 0, "COMP_MTL": 0, "Taxes": 2386.67, "SALE_DATE": 1086048000000, "SALE_PRICE": 350000, "DEED_TYPE": "WD", "INST_NO": "04-012657", "SALE_TYPE": "UC", "Latitude": 42.62910352, "Longitude": -123.3441595, "GIS_Acres": 6.80879026, "SHAPE_STAr": 296618.30987, "SHAPE_STLe": 2419.97292576, "Shape__Area": 50940.4296875, "Shape__Length": 1003.6504157508268, "GlobalID": "3855acfa-5359-4beb-9263-3b740b2c75b3"}
-  row: {"FID": 2, "MapNum": "34050700000409", "MNX": "3405070000040900", "SD": "3 RIVERS SCHOOL DISTRICT", "ACCOUNT": "R300815", "TWN": "34", "RNG": "05", "SEC": "07", "QQ": "00", "TAXLOT": "000409", "TYPE": "N", "LOC_DESC": " ", "LOT": " ", "Lot_1": " ", "BLOCK": " ", "NAME": "(hidden)", "ADDRESS": "1961 PLACER RD", "ADDR1": "1961 PLACER RD", "ADDR2": " ", "ADDR3": " ", "City": "WOLF CREEK", "State": "OR", "ZIP": "97497", "CSZ": "WOLF CREEK,OR,97497", "SITUS": "* PLACER RD", "SITUS_CITY": "WOLF CREEK", "SITUS_ST": "OR", "SITUS_ZIP": "97497", "ST_NO": "*", "SITUS_PREF": " ", "ST_NAME": "(hidden)", "SITUS_SUFF": "RD", "SITUS_SUF0": 0, "ACCTSTATUS": "A", "APPR_VALUE": 169800, "ASSD_VALUE": 14680, "IMP_VALUE": 0, "LAND_APPR": 169800, "LAND_MKT": 169800, "RMV": 169800, "ACREAGE": 5.31, "LEGAL_ACRE": "(hidden)", "PROP_CLASS": "640", "BLDG_CLASS": " ", "CODE": "08", "MAINT": "E", "NBHD": "0300", "YR_BLT": 0, "SQ_FT": 0, "LIVING_ARE": 0, "BEDRMS": 0, "Exempt": 0, "Zone": "RR5", "SPTB_CODES": "SFP", "MH_MAKE": " ", "MH_VALUE": 0, "COMP_MTL": 0, "Taxes": 128.51, "SALE_DATE": null, "SALE_PRICE": 0, "DEED_TYPE": " ", "INST_NO": " ", "SALE_TYPE": " ", "Latitude": 42.6272349, "Longitude": -123.34346229, "GIS_Acres": 5.88631792, "SHAPE_STAr": 256381.442966, "SHAPE_STLe": 2079.34587499, "Shape__Area": 44027.625, "Shape__Length": 861.3824425671781, "GlobalID": "c1e19230-6000-4551-9bcf-a39d85df7fde"}
+===== https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/0
+ name: Taxlots | max rows per page: 2000
+  fields: OBJECTID | MapNumber | MapTaxlot | ORTaxlot | TaxlotAcre | REFLink | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+ rows: 17596
+  columns: OBJECTID | MapNumber | MapTaxlot | ORTaxlot | TaxlotAcre | REFLink | SHAPE | SHAPE.STArea() | SHAPE.STLength()
+  row: {"OBJECTID": 1, "MapNumber": "14S17E", "MapTaxlot": "1417000002200", "ORTaxlot": "0714.00S17.00E0000--000002200", "TaxlotAcre": 159.99, "REFLink": "https://clerk.co.crook.or.us/PSO/search?searchOption=Map&searchValue=14170000 02200", "SHAPE": null, "SHAPE.STArea()": 6903430.2631904185, "SHAPE.STLength()": 13319.558992212453}
+  row: {"OBJECTID": 2, "MapNumber": "14S17E", "MapTaxlot": "1417000003000", "ORTaxlot": "0714.00S17.00E0000--000003000", "TaxlotAcre": 158.54, "REFLink": "https://clerk.co.crook.or.us/PSO/search?searchOption=Map&searchValue=14170000 03000", "SHAPE": null, "SHAPE.STArea()": 6958292.644388332, "SHAPE.STLength()": 13139.45467481955}
 
-===== https://services2.arcgis.com/pc4beVTMEhYHqerq/arcgis/rest/services/property_view/FeatureServer/0
- name: Subdivisions | max rows per page: 2000
-  fields: OBJECTID | DATE | NAME | PG | YEAR | GlobalID | created_user | created_date | last_edited_user | last_edited_date | DOC_LINK | DECADE | NOTES | Shape__Area | Shape__Length
- rows: 627
-  columns: OBJECTID | DATE | NAME | PG | YEAR | GlobalID | created_user | created_date | last_edited_user | last_edited_date | DOC_LINK | DECADE | NOTES | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "DATE": "08-11-2008", "NAME": "(hidden)", "PG": 705, "YEAR": "2008", "GlobalID": "82e225a8-46b4-4ad8-8858-e5b8582961ee", "created_user": "erose_GrantsPassOregon", "created_date": 1798741121914, "last_edited_user": "erose_GrantsPassOregon", "last_edited_date": 1798741121914, "DOC_LINK": "O:\\PDFS\\PLATS\\SEQUOIA VILLAGE PHASE 3.PDF", "DECADE": "2000", "NOTES": null, "Shape__Area": 7436.273650884628, "Shape__Length": 374.4064881843524}
-  row: {"OBJECTID": 2, "DATE": "06-28-1991", "NAME": "(hidden)", "PG": 29, "YEAR": "1991", "GlobalID": "99bcf0dc-c7f6-43bf-a700-934db93c9f01", "created_user": "erose_GrantsPassOregon", "created_date": 1798741121914, "last_edited_user": "erose_GrantsPassOregon", "last_edited_date": 1798741121914, "DOC_LINK": "O:\\PDFS\\PLATS\\MEADOW CREEK SUBDIVISION PHASE 3.PDF", "DECADE": "1990", "NOTES": null, "Shape__Area": 16493.473059892654, "Shape__Length": 522.1830020930765}
+===== https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/2
+ name: Property General Information | max rows per page: 2000
+  fields: OBJECTID | MAPTAXLOT | ROLL_TYPE | OWNER | M_ADDRESS | M_CITY | M_STATE | M_ZIP | M_COUNTRY | IN_CARE_OF | PROPERTY_CLASS | CLASS_DESCRIPTION | SUBDIVISION | BLOCK | LOT | LAND_SIZE_ACRES | ODF | CODE_AREA | ACCOUNT
+ rows: 20060
+  columns: OBJECTID | MAPTAXLOT | ROLL_TYPE | OWNER | M_ADDRESS | M_CITY | M_STATE | M_ZIP | M_COUNTRY | IN_CARE_OF | PROPERTY_CLASS | CLASS_DESCRIPTION | SUBDIVISION | BLOCK | LOT | LAND_SIZE_ACRES | ODF | CODE_AREA | ACCOUNT
+  row: {"OBJECTID": 1, "MAPTAXLOT": "161627C005800", "ROLL_TYPE": "R", "OWNER": "(hidden)", "M_ADDRESS": "16753 SE SNAKE RD", "M_CITY": "PRINEVILLE", "M_STATE": "OR", "M_ZIP": "97754", "M_COUNTRY": null, "IN_CARE_OF": null, "PROPERTY_CLASS": "101", "CLASS_DESCRIPTION": "Res Improved", "SUBDIVISION": "(hidden)", "BLOCK": "54", "LOT": "6", "LAND_SIZE_ACRES": 0.0, "ODF": null, "CODE_AREA": "0021", "ACCOUNT": "3984"}
+  row: {"OBJECTID": 2, "MAPTAXLOT": null, "ROLL_TYPE": "MS", "OWNER": "(hidden)", "M_ADDRESS": "19524 RIVER WOODS DR", "M_CITY": "BEND", "M_STATE": "OR", "M_ZIP": "97702", "M_COUNTRY": null, "IN_CARE_OF": null, "PROPERTY_CLASS": null, "CLASS_DESCRIPTION": null, "SUBDIVISION": "(hidden)", "BLOCK": "55", "LOT": "9", "LAND_SIZE_ACRES": 0.0, "ODF": null, "CODE_AREA": "0021", "ACCOUNT": "72024"}
 
-===== https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/Taxlots_and_Taxing_Districts/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/3
+ name: Improvements | max rows per page: 2000
+  fields: OBJECTID | MAPTAXLOT | IMPR_ID | IMPR_DESCRIPTION | STAT_CLASS | STAT_CLASS_DESC | STAT_CLASS_TYPE | TOTAL_SQFT | PHYSICAL_PERCENT | FUNCTIONAL_PERCENT | RMV | FLOOR_TYPE | FLOOR_SIZE_SQFT | FINISHED_CLASS | PERCENT_COMPLETE | PERCENT_FUNCTIONAL | LIVING_ROOM | DINING_ROOM | KITCHEN | NOOK | GREAT_ROOM | FAMILY_ROOM | BEDROOM | FULL_BATH | HALF_BATH | BONUS_ROOM | FIREPLACE_WOODSTOVE | UTILITY_ROOM | DEN | OTHER_ROOM | FINISHED_SIZE | ACCOUNT | YEAR_BUILT | EFF_YEAR_BUILT
+ rows: 37607
+  columns: OBJECTID | MAPTAXLOT | IMPR_ID | IMPR_DESCRIPTION | STAT_CLASS | STAT_CLASS_DESC | STAT_CLASS_TYPE | TOTAL_SQFT | PHYSICAL_PERCENT | FUNCTIONAL_PERCENT | RMV | FLOOR_TYPE | FLOOR_SIZE_SQFT | FINISHED_CLASS | PERCENT_COMPLETE | PERCENT_FUNCTIONAL | LIVING_ROOM | DINING_ROOM | KITCHEN | NOOK | GREAT_ROOM | FAMILY_ROOM | BEDROOM | FULL_BATH | HALF_BATH | BONUS_ROOM | FIREPLACE_WOODSTOVE | UTILITY_ROOM | DEN | OTHER_ROOM | FINISHED_SIZE | ACCOUNT | YEAR_BUILT | EFF_YEAR_BUILT
+  row: {"OBJECTID": 1, "MAPTAXLOT": "151605C012901", "IMPR_ID": 298, "IMPR_DESCRIPTION": "R01 DWELL ", "STAT_CLASS": 133, "STAT_CLASS_DESC": "RES Two story", "STAT_CLASS_TYPE": "RESIDENCE", "TOTAL_SQFT": 1672, "PHYSICAL_PERCENT": 73, "FUNCTIONAL_PERCENT": 100, "RMV": 249370, "FLOOR_TYPE": "First Floor", "FLOOR_SIZE_SQFT": 824.0, "FINISHED_CLASS": null, "PERCENT_COMPLETE": 100, "PERCENT_FUNCTIONAL": 100, "LIVING_ROOM": 1, "DINING_ROOM": 1, "KITCHEN": 1, "NOOK": null, "GREAT_ROOM": null, "FAMILY_ROOM": null, "BEDROOM": null, "FULL_BATH": 1, "HALF_BATH": 1, "BONUS_ROOM": null, "FIREPLACE_WOODSTOVE": null, "UTILITY_ROOM": null, "DEN": null, "OTHER_ROOM": 1, "FINISHED_SIZE": null, "ACCOUNT": "12064", "YEAR_BUILT": "1978", "EFF_YEAR_BUILT": "1985"}
+  row: {"OBJECTID": 2, "MAPTAXLOT": "151629A006800", "IMPR_ID": 30, "IMPR_DESCRIPTION": "R01 DWELL ", "STAT_CLASS": 131, "STAT_CLASS_DESC": "RES One story", "STAT_CLASS_TYPE": "RESIDENCE", "TOTAL_SQFT": 1624, "PHYSICAL_PERCENT": 78, "FUNCTIONAL_PERCENT": 100, "RMV": 223190, "FLOOR_TYPE": "First Floor", "FLOOR_SIZE_SQFT": 1624.0, "FINISHED_CLASS": null, "PERCENT_COMPLETE": 100, "PERCENT_FUNCTIONAL": 100, "LIVING_ROOM": 1, "DINING_ROOM": 1, "KITCHEN": 1, "NOOK": null, "GREAT_ROOM": null, "FAMILY_ROOM": null, "BEDROOM": 3, "FULL_BATH": 2, "HALF_BATH": null, "BONUS_ROOM": null, "FIREPLACE_WOODSTOVE": null, "UTILITY_ROOM": null, "DEN": null, "OTHER_ROOM": null, "FINISHED_SIZE": null, "ACCOUNT": "9974", "YEAR_BUILT": "1996", "EFF_YEAR_BUILT": "1996"}
 
-===== https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/ConnectExplorer_YAMHILL_COUNTY_PARCELS/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/6
+ name: Sales | max rows per page: 2000
+  fields: OBJECTID | MAPTAXLOT | SALES_DATE | SALES_PRICE | RATIO | GRANTOR_NAME | SALE_ID | GRANTEE_NAME | BOOK | NUMBER | ACCOUNT
+ rows: 41400
+  columns: OBJECTID | MAPTAXLOT | SALES_DATE | SALES_PRICE | RATIO | GRANTOR_NAME | SALE_ID | GRANTEE_NAME | BOOK | NUMBER | ACCOUNT
+  row: {"OBJECTID": 1, "MAPTAXLOT": "161622D003800", "SALES_DATE": 159148800000, "SALES_PRICE": 0.0, "RATIO": null, "GRANTOR_NAME": "(hidden)", "SALE_ID": "-31052", "GRANTEE_NAME": "(hidden)", "BOOK": 2004, "NUMBER": 25074, "ACCOUNT": "3266"}
+  row: {"OBJECTID": 2, "MAPTAXLOT": "161622D003800", "SALES_DATE": 205977600000, "SALES_PRICE": 0.0, "RATIO": null, "GRANTOR_NAME": "(hidden)", "SALE_ID": "-31051", "GRANTEE_NAME": "(hidden)", "BOOK": 2004, "NUMBER": 33482, "ACCOUNT": "3266"}
 
-===== https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/CDES_Marion/FeatureServer/0
- name: TaxCode | max rows per page: 2000
-  fields: OBJECTID | County | TaxCode | Shape__Area | Shape__Length
- rows: 409
-  columns: OBJECTID | County | TaxCode | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "County": 24, "TaxCode": "15610", "Shape__Area": 9732579.377929688, "Shape__Length": 19596.0095213748}
-  row: {"OBJECTID": 2, "County": 24, "TaxCode": "16560", "Shape__Area": 6654118.1142578125, "Shape__Length": 12572.146867340978}
+===== https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/7
+ name: Addresses | max rows per page: 2000
+  fields: OBJECTID | MAPTAXLOT | DIR | STREET | TYPE | UNIT | CITY | ZIP | FULL_ADDRESS | ACCOUNT | NUMBER
+ rows: 14266
+  columns: OBJECTID | MAPTAXLOT | DIR | STREET | TYPE | UNIT | CITY | ZIP | FULL_ADDRESS | ACCOUNT | NUMBER
+  row: {"OBJECTID": 1, "MAPTAXLOT": "141535BD01800", "DIR": "NW", "STREET": "HAPPY HOLLOW", "TYPE": "DR", "UNIT": "", "CITY": "PRINEVILLE", "ZIP": "97754", "FULL_ADDRESS": "4385 NW HAPPY HOLLOW DR PRINEVILLE, OR 97754", "ACCOUNT": "10740", "NUMBER": "4385"}
+  row: {"OBJECTID": 2, "MAPTAXLOT": "1616020000701", "DIR": "SE", "STREET": "BANTA", "TYPE": "LN", "UNIT": "", "CITY": "PRINEVILLE", "ZIP": "97754", "FULL_ADDRESS": "9616 SE BANTA LN PRINEVILLE, OR 97754", "ACCOUNT": "13015", "NUMBER": "9616"}
 
-===== https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Linn_Parcels/FeatureServer/0
- name: None | max rows per page: None
-  fields: 
- rows: None
-  columns: 
+===== https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/10
+ name: Values | max rows per page: 2000
+  fields: OBJECTID | MAPTAXLOT | ROLL_TYPE | RMV_LAND | RMV_IMPR | RMV_TOTAL | AV_TOTAL | ACCOUNT | TAX_YEAR
+ rows: 19838
+  columns: OBJECTID | MAPTAXLOT | ROLL_TYPE | RMV_LAND | RMV_IMPR | RMV_TOTAL | AV_TOTAL | ACCOUNT | TAX_YEAR
+  row: {"OBJECTID": 1, "MAPTAXLOT": "131534BC04100", "ROLL_TYPE": "R", "RMV_LAND": 47030, "RMV_IMPR": 0, "RMV_TOTAL": 47030, "AV_TOTAL": 21670, "ACCOUNT": "12330", "TAX_YEAR": "2026"}
+  row: {"OBJECTID": 2, "MAPTAXLOT": "141632DD09600", "ROLL_TYPE": "R", "RMV_LAND": 106390, "RMV_IMPR": 383370, "RMV_TOTAL": 489760, "AV_TOTAL": 206130, "ACCOUNT": "20890", "TAX_YEAR": "2026"}
 
-===== https://services1.arcgis.com/DwYBkWQPdaJNWrPG/arcgis/rest/services/Tax_Lots/FeatureServer/0
- name: Tax Lots | max rows per page: 2000
-  fields: OBJECTID | MAPNUMBER | MAPTAXLOT | DSMAPLOT | MAPLOT | TAXLOT | TOWNSHIP | RANGE | SECTION | QUARTER | QUARTERQUARTER | ACCOUNT | FEEOWNER | CONTRACT | INCAREOF | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIPCODE | ACREAGE | ASSESSEDVALUE | IMPRAV | LANDAV | IMPRMV | LANDRMV | ZONECLASS | LANDCLASS | MAINTENANCE | NEIGHBORHOOD | PROPCLASS | SPECIALINTEREST | STUDYAREA | TAXCODE | UNITID | SITEADD | ADDRESSNUM | STREETNAME | Shape__Area | Shape__Length
- rows: 103827
-  columns: OBJECTID | MAPNUMBER | MAPTAXLOT | DSMAPLOT | MAPLOT | TAXLOT | TOWNSHIP | RANGE | SECTION | QUARTER | QUARTERQUARTER | ACCOUNT | FEEOWNER | CONTRACT | INCAREOF | ADDRESS1 | ADDRESS2 | CITY | STATE | ZIPCODE | ACREAGE | ASSESSEDVALUE | IMPRAV | LANDAV | IMPRMV | LANDRMV | ZONECLASS | LANDCLASS | MAINTENANCE | NEIGHBORHOOD | PROPCLASS | SPECIALINTEREST | STUDYAREA | TAXCODE | UNITID | SITEADD | ADDRESSNUM | STREETNAME | Shape__Area | Shape__Length
-  row: {"OBJECTID": 1, "MAPNUMBER": "302E", "MAPTAXLOT": "302E000000100", "DSMAPLOT": "30-2E-100", "MAPLOT": "302E100", "TAXLOT": 100, "TOWNSHIP": "(hidden)", "RANGE": "2E", "SECTION": "00", "QUARTER": "0", "QUARTERQUARTER": "0", "ACCOUNT": 10212750, "FEEOWNER": "(hidden)", "CONTRACT": null, "INCAREOF": "(hidden)", "ADDRESS1": null, "ADDRESS2": null, "CITY": null, "STATE": null, "ZIPCODE": "0", "ACREAGE": 3169.09, "ASSESSEDVALUE": 0, "IMPRAV": 0, "LANDAV": 0, "IMPRMV": 0, "LANDRMV": 0, "ZONECLASS": "FR", "LANDCLASS": null, "MAINTENANCE": 1, "NEIGHBORHOOD": 0, "PROPCLASS": "970", "SPECIALINTEREST": null, "STUDYAREA": "01", "TAXCODE": "0902", "UNITID": 113381, "SITEADD": "ABBOTT CR RD", "ADDRESSNUM": null, "STREETNAME": "(hidden)", "Shape__Area": 139291135.66281128, "Shape__Length": 52921.728716056896}
-  row: {"OBJECTID": 2, "MAPNUMBER": "303E", "MAPTAXLOT": "303E000000100", "DSMAPLOT": "30-3E-100", "MAPLOT": "303E100", "TAXLOT": 100, "TOWNSHIP": "(hidden)", "RANGE": "3E", "SECTION": "00", "QUARTER": "0", "QUARTERQUARTER": "0", "ACCOUNT": 10507568, "FEEOWNER": "(hidden)", "CONTRACT": null, "INCAREOF": "(hidden)", "ADDRESS1": "PO BOX 5630", "ADDRESS2": null, "CITY": "CENTRAL POINT", "STATE": "OR", "ZIPCODE": "97502-0066", "ACREAGE": 0, "ASSESSEDVALUE": 25040, "IMPRAV": 25040, "LANDAV": 0, "IMPRMV": 25040, "LANDRMV": 0, "ZONECLASS": "FR", "LANDCLASS": null, "MAINTENANCE": 1, "NEIGHBORHOOD": 0, "PROPCLASS": "801", "SPECIALINTEREST": "A002", "STUDYAREA": "15", "TAXCODE": "5901", "UNITID": 113383, "SITEADD": "57889 HWY 230", "ADDRESSNUM": "57889", "STREETNAME": "(hidden)", "Shape__Area": 507615183.56474304, "Shape__Length": 182119.48464492682}
+===== https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/1
+ name: Property Classes | max rows per page: 2000
+  fields: OBJECTID | MAPTAXLOT | PROP_CLASS | PC_DESC | ACCOUNT
+ rows: 20101
+  columns: OBJECTID | MAPTAXLOT | PROP_CLASS | PC_DESC | ACCOUNT
+  row: {"OBJECTID": 1, "MAPTAXLOT": "141629DC07600", "PROP_CLASS": "101", "PC_DESC": "Res Improved", "ACCOUNT": "15881"}
+  row: {"OBJECTID": 2, "MAPTAXLOT": "1416170000304", "PROP_CLASS": "470", "PC_DESC": "Tract Land Perm FU Disq Unimp", "ACCOUNT": "19483"}
