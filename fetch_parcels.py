@@ -7597,9 +7597,9 @@ STANDALONE["Jackson OR"] = fetch_jackson_or
 
 # Josephine County, Oregon (Grants Pass): the county's public tax lot layer (services3.arcgis.com/qwqIu50nUr6wRrbz
 # JoCo_Taxlot): real market value with its land part, living area, year built, property class, site address, last sale.
-# Owner and mailing columns are never requested. No sale qualification code is used: sales between half and twice the
-# value only (as for the Portland-area counties).
+# Owner and mailing columns are never requested. Sales typed GS (good sale) only. The layer is not refreshed often.
 JOSEPHINE_OR = "https://services3.arcgis.com/qwqIu50nUr6wRrbz/arcgis/rest/services/JoCo_Taxlot/FeatureServer/0"
+JOSEPHINE_YEAR = 2024  # the layer's newest sale is Feb 2025 (checked Jan 1 2027): its values are the 2024-25 roll
 
 
 def fetch_josephine_or(out: Path) -> int:
@@ -7627,10 +7627,11 @@ def fetch_josephine_or(out: Path) -> int:
         d = any_date(r.get("SALE_DATE"))
         stypes[str(r.get("SALE_TYPE") or "").strip()] += 1
         newest = max(newest, d or "")
-        sale = (d, dollars(r.get("SALE_PRICE"))) if d and dollars(r.get("SALE_PRICE")) > 1000 else None
+        good = str(r.get("SALE_TYPE") or "").strip().upper() == "GS"
+        sale = (d, dollars(r.get("SALE_PRICE"))) if d and good and dollars(r.get("SALE_PRICE")) > 1000 else None
         rows.append(co_row("Josephine", acct, num, street, "", " ".join(str(r.get("SITUS_CITY") or "").split()).title(),
                            str(r.get("SITUS_ZIP") or ""), "single family", value, size, dollars(r.get("YR_BLT")), sale, pt,
-                           2026, dollars(r.get("LAND_MKT")), float(r.get("ACREAGE") or 0)))
+                           JOSEPHINE_YEAR, dollars(r.get("LAND_MKT")), float(r.get("ACREAGE") or 0)))
     print(f"  Josephine OR: classes {classes.most_common(10)}; sale types {stypes.most_common(8)}; newest sale {newest}; "
           f"left out {dict(why)}; {len(rows)} homes, {sum(1 for r in rows if r['SALE_DATE'])} with a sale")
     return write_rows(out, split_big_cities(tidy_cities(rows, "Josephine")))
