@@ -1,12 +1,18 @@
 
-===== https://maps.stlouisco.com/arcgis/rest/services/OpenData/OpenData/FeatureServer/7
+===== https://maps.stlouisco.com/arcgis/rest/services?f=json
  FAILED <HTTPError 404: 'Not Found'>
 
-===== https://maps.stlouisco.com/arcgis/rest/services/OpenData/OpenData/FeatureServer?f=json
- FAILED <HTTPError 404: 'Not Found'>
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=stlouisco%20parcels
+  OpenData-Parcels | Feature Service | https://maps.stlouisco.com/arcgis/rest/services/OpenData/OpenData/FeatureServer/7 | mmalick@claytonmo.gov_ClaytonMO | 6f30addd43c843548af0b165aa8aeb97
+  StLouisCounty | Feature Service | https://services2.arcgis.com/7QMLozViUIV7KGFq/arcgis/rest/services/StLouisCounty/FeatureServer | anna.bosch_mpca | 2ca4d9227d56493bb8527f3d00e99940
 
-===== https://webadaptor.glynncounty-ga.gov/webadaptor/rest/services/Parcels/Parcels/FeatureServer/0
- FAILED URLError(TimeoutError('timed out'))
-
-===== https://bryangis.bryan-county.org/arcgis/rest/services/PropertyDetails/MapServer/0
- FAILED URLError(TimeoutError('timed out'))
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=40&q=%22St.%20Louis%20County%22%20parcel%20assessment%20Missouri
+  St. Louis County Application and Property Assessment Summary | Feature Service | https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/Total_Applications_and_Dollar_Amount_WFL1/FeatureServer | cgibbs_stlcogis | b361688916ce4f518810ba5bec38ed23
+  STLCO 2050 ECR _ Home Values_WFL1 | Feature Service | https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/STLCO_2050_ECR___Home_Values_WFL1/FeatureServer | mwilson_stlcogis | a766d82757834cea8672280216aa7489
+  Wildwood Subdivisions (All) | Feature Service | https://services8.arcgis.com/rDXXA5lcGuU7OXIY/arcgis/rest/services/Wildwood_Pub_Pvt_Subdivisions/FeatureServer | dhoward_coww | e153372387b24a6a877963a985d2e482
+  STLCO 2050 _ Single Family_WFL1 | Feature Service | https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/STLCO_2050___Single_Family_WFL1/FeatureServer | mwilson_stlcogis | 89acb71fa29f4a8a8e2b0244550b1cf0
+  STLCO 2050 STC _ Duplex_Townhouse_WFL1 | Feature Service | https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/STLCO_2050_STC___Duplex_Townhouse_WFL1/FeatureServer | mwilson_stlcogis | 0ffe309a86984e7db025ef9324f2c022
+  STLCO 2050 STC _ Total Composite scores_WFL1 | Feature Service | https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/STLCO_2050_STC___Total_Composite_scores_WFL1/FeatureServer | mwilson_stlcogis | 88efd13ef1ba486f92f3750f7a5aeb6e
+  STLCO 2050 _ Industrial_WFL1 | Feature Service | https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/STLCO_2050___Industrial_WFL1/FeatureServer | mwilson_stlcogis | 43c0593c6e9a4e5693d3398ff87fb453
+  STLCO 2050 STC _ Multi Family_WFL1 | Feature Service | https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/STLCO_2050_STC___Multi_Family_WFL1/FeatureServer | mwilson_stlcogis | 14a4940ac65d4ba48265edc852ca8034
+  MetroEastStoryMapFinal | Feature Service | https://services6.arcgis.com/27cTpg5KhGu0zyjv/arcgis/rest/services/MetroEastStoryMapFinal/FeatureServer | USACE_MVS_PS | 15a97b9adbf54e97909cbd23a861b84a
