@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31",
+ "built": "2027-01-01",
  "fields": [
   "pin",
   "addr",
@@ -15321,6 +15321,50 @@
    "source": "City and County of Denver Assessor's Office"
   },
   {
+   "name": "Deschutes",
+   "slug": "deschutes-or",
+   "state": "OR",
+   "cities": [
+    {
+     "name": "Bend",
+     "file": "bend.json",
+     "homes": 35104
+    },
+    {
+     "name": "Deschutes County",
+     "file": "deschutes-county.json",
+     "homes": 3
+    },
+    {
+     "name": "La Pine",
+     "file": "la-pine.json",
+     "homes": 1996
+    },
+    {
+     "name": "Redmond",
+     "file": "redmond.json",
+     "homes": 11427
+    },
+    {
+     "name": "Sisters",
+     "file": "sisters.json",
+     "homes": 2528
+    },
+    {
+     "name": "Terrebonne",
+     "file": "terrebonne.json",
+     "homes": 623
+    }
+   ],
+   "homes": 51686,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Deschutes County Assessor's Office"
+  },
+  {
    "name": "Dixie",
    "slug": "dixie-fl",
    "state": "FL",
@@ -27045,6 +27089,110 @@
   },
   {
    "name": "Jackson",
+   "slug": "jackson-or",
+   "state": "OR",
+   "cities": [
+    {
+     "name": "Ashland",
+     "file": "ashland.json",
+     "homes": 6819
+    },
+    {
+     "name": "Butte Falls",
+     "file": "butte-falls.json",
+     "homes": 99
+    },
+    {
+     "name": "Central Point",
+     "file": "central-point.json",
+     "homes": 6518
+    },
+    {
+     "name": "Eagle Point",
+     "file": "eagle-point.json",
+     "homes": 3497
+    },
+    {
+     "name": "Foots Creek",
+     "file": "foots-creek.json",
+     "homes": 214
+    },
+    {
+     "name": "Gold Hill",
+     "file": "gold-hill.json",
+     "homes": 605
+    },
+    {
+     "name": "Jackson County",
+     "file": "jackson-county.json",
+     "homes": 2938
+    },
+    {
+     "name": "Jacksonville",
+     "file": "jacksonville.json",
+     "homes": 1636
+    },
+    {
+     "name": "Medford",
+     "file": "medford.json",
+     "homes": 25278
+    },
+    {
+     "name": "Phoenix",
+     "file": "phoenix.json",
+     "homes": 1543
+    },
+    {
+     "name": "Prospect",
+     "file": "prospect.json",
+     "homes": 106
+    },
+    {
+     "name": "Rogue River",
+     "file": "rogue-river.json",
+     "homes": 1051
+    },
+    {
+     "name": "Ruch",
+     "file": "ruch.json",
+     "homes": 245
+    },
+    {
+     "name": "Shady Cove",
+     "file": "shady-cove.json",
+     "homes": 705
+    },
+    {
+     "name": "Talent",
+     "file": "talent.json",
+     "homes": 1846
+    },
+    {
+     "name": "Trail",
+     "file": "trail.json",
+     "homes": 99
+    },
+    {
+     "name": "White City",
+     "file": "white-city.json",
+     "homes": 2490
+    },
+    {
+     "name": "Wimer",
+     "file": "wimer.json",
+     "homes": 346
+    }
+   ],
+   "homes": 56044,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Jackson County Assessor's Office"
+  },
+  {
+   "name": "Jackson",
    "slug": "jackson-fl",
    "state": "FL",
    "cities": [
@@ -35208,6 +35356,55 @@
     "Wilmington",
     "Woburn"
    ]
+  },
+  {
+   "name": "Midland",
+   "slug": "midland-tx",
+   "state": "TX",
+   "cities": [
+    {
+     "name": "Midland (79701)",
+     "file": "midland-79701.json",
+     "homes": 8113
+    },
+    {
+     "name": "Midland (79703)",
+     "file": "midland-79703.json",
+     "homes": 6459
+    },
+    {
+     "name": "Midland (79705)",
+     "file": "midland-79705.json",
+     "homes": 14695
+    },
+    {
+     "name": "Midland (79706)",
+     "file": "midland-79706.json",
+     "homes": 2970
+    },
+    {
+     "name": "Midland (79707)",
+     "file": "midland-79707.json",
+     "homes": 10719
+    },
+    {
+     "name": "Midland County",
+     "file": "midland-county.json",
+     "homes": 3945
+    },
+    {
+     "name": "Odessa",
+     "file": "odessa.json",
+     "homes": 1764
+    }
+   ],
+   "homes": 48840,
+   "with_size": 0.996,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Midland County appraisal district"
   },
   {
    "name": "Milwaukee",
@@ -56590,55 +56787,6 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "York County Real Estate Assessments"
-  },
-  {
-   "name": "Midland",
-   "slug": "midland-tx",
-   "state": "TX",
-   "cities": [
-    {
-     "name": "Midland (79701)",
-     "file": "midland-79701.json",
-     "homes": 8113
-    },
-    {
-     "name": "Midland (79703)",
-     "file": "midland-79703.json",
-     "homes": 6459
-    },
-    {
-     "name": "Midland (79705)",
-     "file": "midland-79705.json",
-     "homes": 14695
-    },
-    {
-     "name": "Midland (79706)",
-     "file": "midland-79706.json",
-     "homes": 2970
-    },
-    {
-     "name": "Midland (79707)",
-     "file": "midland-79707.json",
-     "homes": 10719
-    },
-    {
-     "name": "Midland County",
-     "file": "midland-county.json",
-     "homes": 3945
-    },
-    {
-     "name": "Odessa",
-     "file": "odessa.json",
-     "homes": 1764
-    }
-   ],
-   "homes": 48840,
-   "with_size": 0.996,
-   "with_sale": 0.0,
-   "value_year": 2026,
-   "year_basis": "Stated in the county's file.",
-   "pay_year": 2026,
-   "source": "Midland County appraisal district"
   }
  ],
  "skipped": [
