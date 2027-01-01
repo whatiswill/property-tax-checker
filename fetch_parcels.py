@@ -5151,7 +5151,7 @@ def fetch_skagit_wa(out: Path) -> int:
     for r in table_rows(SKAGIT_WA, fields, geom=True):
         use = str(r.get("LandUse") or "").strip()
         uses[use[:40]] += 1
-        code = (re.match(r"\d+", use) or [""])[0]
+        code = (re.search(r"\d+", use) or [""])[0]
         kind = "single family" if code.startswith("11") else "condo" if code.startswith("14") else None
         pid = str(r.get("PARCELID") or "").strip()
         num, value, size = str(r.get("SitusStNo") or "").strip(), dollars(r.get("TotalMktValue")), dollars(r.get("LivingArea"))
