@@ -16,7 +16,7 @@ about reuse, as seen when it was built. Will decided (Dec 18, 2026) that public 
 | Maryland (24) | opendata.maryland.gov ed4q-f8tm (owner names hidden) + MD_ComputerAssistedMassAppraisal | Maryland open data portal; terms not re-read; grantor columns never requested |
 | New York City | data.cityofnewyork.us 8y4t-faws (DOF), 64uk-42ks (PLUTO) | NYC Open Data portal; terms not re-read |
 | Washington DC | maps2.dcgis.dc.gov Property_and_Land 40 and 25 | DC GIS public map service; terms not re-read |
-| Utah (11) | UGRC Parcels_<County>_LIR | Layer disclaimer link (utah.gov/disclaimer.html) |
+| Utah (12: nine from Dec 2026 plus Uintah, Emery, San Juan added Jan 2 2027; Garfield copy dated Oct 2025 and Rich values far below market left out; 11 more counties mostly list sheds) | UGRC Parcels_<County>_LIR | Layer disclaimer link (utah.gov/disclaimer.html) |
 | Portland OR (3) | Metro RLIS Taxlots FeatureServer 3 | Metro RLIS public layer; terms not re-read |
 | Washoe NV | gisweb.washoecounty.gov Assessor_GSACAMA 0 | No terms on the layer; owner column never requested |
 | Madison WI | maps.cityofmadison.com OPEN_DATA2 0 | City open data |

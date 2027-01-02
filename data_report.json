@@ -3872,6 +3872,32 @@
   "with_size": 0.996,
   "year_basis": "Stated in the county's file."
  },
+ "emery-ut": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 2481,
+  "pay_year": 2026,
+  "rows": 2482,
+  "source": "Emery County Assessor, via the Utah Geospatial Resource Center's parcel data",
+  "useclass_top": [
+   [
+    "Residential",
+    2482
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "erie-ny": {
   "filled": {
    "ANUMBER": 1.0,
@@ -10875,6 +10901,32 @@
   "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
+ "san-juan-ut": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 0.98,
+   "ZIP": 1.0
+  },
+  "homes": 1271,
+  "pay_year": 2026,
+  "rows": 1271,
+  "source": "San Juan County Assessor, via the Utah Geospatial Resource Center's parcel data",
+  "useclass_top": [
+   [
+    "Residential",
+    1271
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 0.98,
+  "year_basis": "Stated in the county's file."
+ },
  "sanders-mt": {
   "filled": {
    "ANUMBER": 1.0,
@@ -12527,6 +12579,32 @@
   "value_year": 2025,
   "with_sale": 0.54,
   "with_size": 0.999,
+  "year_basis": "Stated in the county's file."
+ },
+ "uintah-ut": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 5043,
+  "pay_year": 2026,
+  "rows": 5043,
+  "source": "Uintah County Assessor, via the Utah Geospatial Resource Center's parcel data",
+  "useclass_top": [
+   [
+    "Residential",
+    5043
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
   "year_basis": "Stated in the county's file."
  },
  "ulster-ny": {

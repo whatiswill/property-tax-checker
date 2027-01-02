@@ -7809,7 +7809,11 @@ STANDALONE["Clark WA"] = fetch_clark_wa
 # Census ZIP areas). Values are as of January 1, 2026, for 2026 taxes.
 UTAH_LIR = "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_{}_LIR/FeatureServer/0"
 UTAH_COUNTIES = {"Salt Lake": "SaltLake", "Utah": "Utah", "Davis": "Davis", "Washington": "Washington",
-                 "Cache": "Cache", "Tooele": "Tooele", "Iron": "Iron", "Wasatch": "Wasatch", "Box Elder": "BoxElder"}
+                 "Cache": "Cache", "Tooele": "Tooele", "Iron": "Iron", "Wasatch": "Wasatch", "Box Elder": "BoxElder",
+                 "Uintah": "Uintah", "Emery": "Emery", "San Juan": "SanJuan"}
+# Added Jan 2 2027: Uintah, Emery, San Juan (under 15% of their residential rows are buildings under 600 sq ft).
+# Garfield (layer last updated Oct 2025) and Rich (values far below Bear Lake prices) passed that test but are left out. Left out for the same shed problem as Weber: Morgan, Beaver, Millard, Sanpete, Kane, Wayne, Daggett,
+# Sevier, Duchesne, Piute, Carbon (27-51% of rows under 600 sq ft); Juab and Grand have no building square feet.
 # Left out: Weber (its BLDG_SQFT is one row per outbuilding, mostly sheds and garages of 80-300 sq ft, not the house)
 # and Summit (no building square feet at all), checked Dec 19 2026.
 
@@ -7818,7 +7822,7 @@ def fetch_utah(county: str):
     def fetch(out: Path) -> int:
         from collections import Counter
         from datetime import datetime, timezone
-        rows, seen, types, asof = [], set(), Counter(), Counter()
+        rows, seen, types, asof = [], {}, Counter(), Counter()
         url = UTAH_LIR.format(UTAH_COUNTIES[county])
         have = {f["name"] for f in get_json(url, {"f": "json"}).get("fields", [])}  # PROP_TYPE: Salt Lake only
         for r in table_rows(url, [f for f in ["PARCEL_ID", "PARCEL_ADD", "PARCEL_CITY", "TOTAL_MKT_VALUE", "LAND_MKT_VALUE",
@@ -7832,16 +7836,22 @@ def fetch_utah(county: str):
             pin = str(r.get("PARCEL_ID") or "").strip()
             value, size = dollars(r.get("TOTAL_MKT_VALUE")), dollars(r.get("BLDG_SQFT"))
             m = re.match(r"(\d+)\s+(\S.*)$", " ".join(str(r.get("PARCEL_ADD") or "").upper().split()))
-            if pin in seen or not m or not r.get("_pt") or value <= 0 or size < 300 or str(r.get("HOUSE_CNT") or "1") not in ("1", "", "None") \
+            if not m or not r.get("_pt") or value <= 0 or size < 300 or str(r.get("HOUSE_CNT") or "1") not in ("1", "", "None") \
                     or any(w in ptype for w in ("DUPLEX", "APART", "MULTI", "MOBILE", "VACANT")):
                 continue
-            seen.add(pin)
+            if pin in seen:  # a parcel listed more than once: keep its largest building (the house, not a garage)
+                if size > rows[seen[pin]]["FIN_SQ_FT"]:
+                    rows[seen[pin]] = None
+                else:
+                    continue
             kind = "condo" if "CONDO" in ptype or "TOWN" in ptype else "single family"
             row = co_row(county, pin, m.group(1), m.group(2), "", " ".join(str(r.get("PARCEL_CITY") or "").split()).title(),
                          "", kind, value, size, dollars(r.get("BUILT_YR")), None, r["_pt"], 2026,
                          dollars(r.get("LAND_MKT_VALUE")), float(r.get("PARCEL_ACRES") or 0) if kind == "single family" else 0)
             row["EFF_YEAR"] = eff_year(r.get("BUILT_YR"), r.get("EFFBUILT_YR"))
+            seen[pin] = len(rows)
             rows.append(row)
+        rows = [r for r in rows if r is not None]
         for r, zc in zip(rows, zips_at([(r["LON"], r["LAT"]) for r in rows])):
             r["ZIP"] = zc
         print(f"  {county} UT types:", types.most_common(10), "as of:", asof.most_common(3))
