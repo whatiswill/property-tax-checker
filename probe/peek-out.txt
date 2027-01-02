@@ -1,62 +1,41 @@
 
-===== https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/3/query?where=ParcelNumber%20LIKE%20%2701-122-01-203%25%27&outFields=ParcelNumber,AssessmentYear,BuildingNumber,ResidentialType,BuildingStyle,TotalArea&resultRecordCount=5&f=json
- status 200 application/json; charset=UTF-8 1622
-  first bytes: b'{"displayFieldName":"ParcelNumber","fieldAliases":{"ParcelNumber":"ParcelNumber","AssessmentYear":"AssessmentYear","BuildingNumber":"BuildingNumber","ResidentialType":"ResidentialType","BuildingStyle":"BuildingStyle","TotalArea":"TotalArea"},"fields":[{"name":"ParcelNumber","type":"esriFieldTypeString","alias":"ParcelNumber","length":26},{"name":"AssessmentYear","type":"esriFieldTypeSmallInteger","alias":"AssessmentYear"},{"name":"BuildingNumber","type":"esriFieldTypeInteger","alias":"BuildingNumber"},{"name":"ResidentialType","type":"esriFieldTypeString","alias":"ResidentialType","length":50},{"name":"BuildingStyle","type":"esriFieldTypeString","alias":"BuildingStyle","length":50},{"name":"TotalArea","type":"esriFieldTypeInteger","alias":"TotalArea"}],"features":[{"attributes":{"ParcelNumber":"01-122-01-203-001","AssessmentYear":2025,"BuildingNumber":1,"ResidentialType":null,"BuildingStyle":null,"TotalArea":3658}},{"attributes":{"ParcelNumber":"01-122-01-203-002","AssessmentYear":2025,"BuildingNumber":1,"ResidentialType":null,"BuildingStyle":null,"TotalArea":4364}},{"attributes":{"ParcelNumber":"01-122-01-203-004","AssessmentYear":2025,"BuildingNumber":2,"ResidentialType":null,"BuildingStyle":"Det Garage - Frame","TotalArea":572}},{"attributes":{"ParcelNumber":"01-122-01-203-004","AssessmentYear":2025,"BuildingNumber":1,"ResidentialType":null,"BuildingStyle":"One Story Old Style","TotalArea":1056}},{"attributes":{"ParcelNumber":"01-122-01-203-005","AssessmentYear":2025,"BuildingNumber":2,"ResidentialType":null,"BuildingStyle":"Det Garage - Frame","TotalArea":360}}],"exceededTransferLimit":true}'
-  parcel-like services: []
-  layers: []
-  feat: {"ParcelNumber": "01-122-01-203-001", "AssessmentYear": 2025, "BuildingNumber": 1, "ResidentialType": null, "BuildingStyle": null, "TotalArea": 3658}
-  feat: {"ParcelNumber": "01-122-01-203-002", "AssessmentYear": 2025, "BuildingNumber": 1, "ResidentialType": null, "BuildingStyle": null, "TotalArea": 4364}
-  feat: {"ParcelNumber": "01-122-01-203-004", "AssessmentYear": 2025, "BuildingNumber": 2, "ResidentialType": null, "BuildingStyle": "Det Garage - Frame", "TotalArea": 572}
-  feat: {"ParcelNumber": "01-122-01-203-004", "AssessmentYear": 2025, "BuildingNumber": 1, "ResidentialType": null, "BuildingStyle": "One Story Old Style", "TotalArea": 1056}
-  feat: {"ParcelNumber": "01-122-01-203-005", "AssessmentYear": 2025, "BuildingNumber": 2, "ResidentialType": null, "BuildingStyle": "Det Garage - Frame", "TotalArea": 360}
+===== https://www.arcgis.com/sharing/rest/search?q=%22Parcels%20-%20WI%22%20owner%3AGDITAdmin&num=100&f=json
+  Parcels - WI - Statewide | Feature Service | https://mapservices.legis.wisconsin.gov/arcgis/rest/services/WLIP/Parcels/MapServer/0 | GDITAdmin | 232bb16dd8fe4176b98c02c5c0f2448c
 
-===== https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/3/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=AssessmentYear,ResidentialType&f=json
- status 200 application/json; charset=UTF-8 3261
-  first bytes: b'{"displayFieldName":"","fieldAliases":{"AssessmentYear":"AssessmentYear","ResidentialType":"ResidentialType","n":"n"},"fields":[{"name":"AssessmentYear","type":"esriFieldTypeSmallInteger","alias":"AssessmentYear"},{"name":"ResidentialType","type":"esriFieldTypeString","alias":"ResidentialType","length":50},{"name":"n","type":"esriFieldTypeInteger","alias":"n"}],"features":[{"attributes":{"AssessmentYear":2022,"ResidentialType":"Commercial","n":7}},{"attributes":{"AssessmentYear":2023,"ResidentialType":"Single Family Residential","n":12}},{"attributes":{"AssessmentYear":2024,"ResidentialType":"Commercial","n":1432}},{"attributes":{"AssessmentYear":2021,"ResidentialType":"Single Family Residential","n":10}},{"attributes":{"AssessmentYear":2015,"ResidentialType":"Not Assigned","n":1}},{"attributes":{"AssessmentYear":2021,"ResidentialType":null,"n":30}},{"attributes":{"AssessmentYear":2015,"ResidentialType":"Commercial","n":2}},{"attributes":{"AssessmentYear":2020,"ResidentialType":"Not Assigned","n":1}},{"attributes":{"AssessmentYear":2025,"ResidentialType":"Not Assigned","n":148}},{"attributes":{"AssessmentYear":2019,"ResidentialType":"Commercial","n":8}},{"attributes":{"AssessmentYear":2020,"ResidentialType":"Single Family Residential","n":10}},{"attributes":{"AssessmentYear":2023,"ResidentialType":null,"n":35}},{"attributes":{"AssessmentYear":2025,"ResidentialType":"Multi-Family Residential","n":19}},{"attributes":{"AssessmentYear":2018,"ResidentialType":"Not Assigned","n":1}},{"attributes":{"AssessmentYear":2018,"ResidentialType":"Single Family Residential","n":16}},{"attributes":{"AssessmentYear":2018,"ResidentialType":null,"n":80}},{"attributes":{"AssessmentYear":2023,"ResidentialType":"Not Assigned","n":16}},{"attributes":{"AssessmentYear":2025,"ResidentialType":"Single Family Residential","n":12326}},{"attributes":{"AssessmentYear":2025,"ResidentialType":null,"n":63256}},{"attributes":{"AssessmentYear":2021,"ResidentialType":"Not Assigned","n":2}},{"attributes":{"AssessmentYear":2020,"ResidentialType":null,"n":8}},{"attributes":{"AssessmentYear":2015,"ResidentialType":"Single Family Residential","n":4}},{"attributes":{"AssessmentYear":2015,"ResidentialType":null,"n":18}},{"attributes":{"AssessmentYear":2024,"ResidentialType":"Multi-Family Residential","n":195}},{"attributes":{"AssessmentYear":2023,"ResidentialType":"Commercial","n":14}},{"attributes":{"AssessmentYear":2019,"ResidentialType":"Not Assigned","n":8}},{"attributes":{"AssessmentYear":2022,"ResidentialType":"Single Family Residential","n":11}},{"attributes":{"AssessmentYear":2022,"ResidentialType":null,"n":19}},{"attributes":{"AssessmentYear":2025,"ResidentialType":"Commercial","n":1383}},{"attributes":{"AssessmentYear":2018,"ResidentialType":"Commercial","n":8}},{"attributes":{"AssessmentYear":2024,"ResidentialType":null,"n":19498}},{"attributes":{"AssessmentYear":2024,"ResidentialType":"Single Family Residential","n":13417}},{"attributes":{"AssessmentYear":2019,"ResidentialType":null,"n":55}},{"attributes":{"AssessmentYear":2020,"ResidentialType":"Commercial","n":8}},{"attributes":{"AssessmentYear":2019,"ResidentialType":"Single Family Residential","n":14}},{"attributes":{"AssessmentYear":2022,"ResidentialType":"Not Assigned","n":3}}]}'
-  parcel-like services: []
-  layers: []
-  feat: {"AssessmentYear": 2022, "ResidentialType": "Commercial", "n": 7}
-  feat: {"AssessmentYear": 2023, "ResidentialType": "Single Family Residential", "n": 12}
-  feat: {"AssessmentYear": 2024, "ResidentialType": "Commercial", "n": 1432}
-  feat: {"AssessmentYear": 2021, "ResidentialType": "Single Family Residential", "n": 10}
-  feat: {"AssessmentYear": 2015, "ResidentialType": "Not Assigned", "n": 1}
-  feat: {"AssessmentYear": 2021, "ResidentialType": null, "n": 30}
-  feat: {"AssessmentYear": 2015, "ResidentialType": "Commercial", "n": 2}
-  feat: {"AssessmentYear": 2020, "ResidentialType": "Not Assigned", "n": 1}
-  feat: {"AssessmentYear": 2025, "ResidentialType": "Not Assigned", "n": 148}
-  feat: {"AssessmentYear": 2019, "ResidentialType": "Commercial", "n": 8}
-  feat: {"AssessmentYear": 2020, "ResidentialType": "Single Family Residential", "n": 10}
-  feat: {"AssessmentYear": 2023, "ResidentialType": null, "n": 35}
-  feat: {"AssessmentYear": 2025, "ResidentialType": "Multi-Family Residential", "n": 19}
-  feat: {"AssessmentYear": 2018, "ResidentialType": "Not Assigned", "n": 1}
-  feat: {"AssessmentYear": 2018, "ResidentialType": "Single Family Residential", "n": 16}
-  feat: {"AssessmentYear": 2018, "ResidentialType": null, "n": 80}
-  feat: {"AssessmentYear": 2023, "ResidentialType": "Not Assigned", "n": 16}
-  feat: {"AssessmentYear": 2025, "ResidentialType": "Single Family Residential", "n": 12326}
-  feat: {"AssessmentYear": 2025, "ResidentialType": null, "n": 63256}
-  feat: {"AssessmentYear": 2021, "ResidentialType": "Not Assigned", "n": 2}
-  feat: {"AssessmentYear": 2020, "ResidentialType": null, "n": 8}
-  feat: {"AssessmentYear": 2015, "ResidentialType": "Single Family Residential", "n": 4}
-  feat: {"AssessmentYear": 2015, "ResidentialType": null, "n": 18}
-  feat: {"AssessmentYear": 2024, "ResidentialType": "Multi-Family Residential", "n": 195}
-  feat: {"AssessmentYear": 2023, "ResidentialType": "Commercial", "n": 14}
-  feat: {"AssessmentYear": 2019, "ResidentialType": "Not Assigned", "n": 8}
-  feat: {"AssessmentYear": 2022, "ResidentialType": "Single Family Residential", "n": 11}
-  feat: {"AssessmentYear": 2022, "ResidentialType": null, "n": 19}
-  feat: {"AssessmentYear": 2025, "ResidentialType": "Commercial", "n": 1383}
-  feat: {"AssessmentYear": 2018, "ResidentialType": "Commercial", "n": 8}
-  feat: {"AssessmentYear": 2024, "ResidentialType": null, "n": 19498}
-  feat: {"AssessmentYear": 2024, "ResidentialType": "Single Family Residential", "n": 13417}
-  feat: {"AssessmentYear": 2019, "ResidentialType": null, "n": 55}
-  feat: {"AssessmentYear": 2020, "ResidentialType": "Commercial", "n": 8}
-  feat: {"AssessmentYear": 2019, "ResidentialType": "Single Family Residential", "n": 14}
-  feat: {"AssessmentYear": 2022, "ResidentialType": "Not Assigned", "n": 3}
+===== https://www.arcgis.com/sharing/rest/search?q=Racine%20county%20parcels%20assessment%20type%3A%22Feature%20Service%22&num=30&f=json
+  Racine Parcels | Feature Service | https://services2.arcgis.com/qMyASiwzGmUEIsEl/arcgis/rest/services/Racine_Parcels/FeatureServer | craig.koller@ctt.com | ed455c91b2244a2b82e7fb9aa2ad5355
+  Child Safety Map 2025_WFL1 | Feature Service | https://services5.arcgis.com/WgCOhpTBP3tb7eDk/arcgis/rest/services/Child_Safety_Map_2025_WFL1/FeatureServer | MillerAma | 1697350d89d3400486ac0f3d7db93964
+  Child Safety Areas 2024_WFL1 | Feature Service | https://services5.arcgis.com/WgCOhpTBP3tb7eDk/arcgis/rest/services/Child_Safety_Areas_2024_WFL1/FeatureServer | MillerAma | 03847c414809405fa11ae0f701481380
 
-===== https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/0/query?where=ParcelNum%20LIKE%20%2701-122-01-203%25%27&outFields=ParcelNum,TaxYear&resultRecordCount=3&returnGeometry=false&f=json
- status 200 application/json; charset=UTF-8 491
-  first bytes: b'{"displayFieldName":"LastName","fieldAliases":{"ParcelNum":"ParcelNum","TaxYear":"TaxYear"},"fields":[{"name":"ParcelNum","type":"esriFieldTypeString","alias":"ParcelNum","length":26},{"name":"TaxYear","type":"esriFieldTypeSmallInteger","alias":"TaxYear"}],"features":[{"attributes":{"ParcelNum":"01-122-01-203-001","TaxYear":2026}},{"attributes":{"ParcelNum":"01-122-01-203-006","TaxYear":2026}},{"attributes":{"ParcelNum":"01-122-01-203-019","TaxYear":2026}}],"exceededTransferLimit":true}'
-  parcel-like services: []
-  layers: []
-  feat: {"ParcelNum": "01-122-01-203-001", "TaxYear": 2026}
-  feat: {"ParcelNum": "01-122-01-203-006", "TaxYear": 2026}
-  feat: {"ParcelNum": "01-122-01-203-019", "TaxYear": 2026}
+===== https://www.arcgis.com/sharing/rest/search?q=Walworth%20county%20parcels%20type%3A%22Feature%20Service%22&num=30&f=json
+  Tax Parcels | Feature Service | https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData/Parcel_Owner/FeatureServer | ddrayna_walco | 804969667c1f4f848463fedb97d4cd89
+  RockRiverARW_Walworth_for_Service | Feature Service | https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/RockRiverARW_Walworth_for_Service/FeatureServer | mcclintock | 2e67685f81614808a0b10c2661077c71
+  Walworth Co, Parcels | Feature Service | https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OneView/WALCOCadastral/MapServer/47 | VoDdpw323 | 8b8235c2e11b419ba986fd08e1c32fbd
+  Walworth Co, Tax Parcels | Feature Service | https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData/Parcel_Owner/MapServer/3 | Kyle.Belott@raSmith.com_raSmith | 6a97a7de80b24bbcb98a37c0bcf49404
+  Walworth Child Safety Areas [ROV] | Feature Service | https://services2.arcgis.com/1BOMy3PNdECswnJ5/arcgis/rest/services/Walworth_Child_Safety_Areas_ReadOnly/FeatureServer | Whitewater | f51cc37d88d04f04847a190d1d2f0362
+  Walworth Child Safety Zones [ROV] | Feature Service | https://services2.arcgis.com/1BOMy3PNdECswnJ5/arcgis/rest/services/Walworth_Child_Safety_Zones_ReadOnly/FeatureServer | Whitewater | aa699b0bab1446eebf242663089a3fe4
+  WALCO Parcels [LIVE] [FILTER City of Whitewater] | Feature Service | https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData/Parcel_Owner/MapServer/3 | Whitewater | 0bf2f9f6177047e4b14af57dfda1b95b
+  WALCO Parcels [Live] [FILTER City Owned] | Feature Service | https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData/Parcel_Owner/MapServer/3 | Whitewater | ba1f4c59e49c4dd3b3aae49e25c340d7
+  WALCO Parcels [Live] [FILTER UWW Owned] | Feature Service | https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData/Parcel_Owner/MapServer/3 | Whitewater | e2b1641495d64317b819bbbe592fee92
+  East_Troy_Airport_Setback_8_2021 | Feature Service | https://services8.arcgis.com/myp8bDxHJxM0bkMg/arcgis/rest/services/East_Troy_Airport_Setback_8_2021/FeatureServer | zhub_72B | e3c1bad9ed3b48a4af8530c108bbee83
+  WALCO Parcels [LIVE] [FILTER Whitewater Township] | Feature Service | https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData/Parcel_Owner/MapServer/3 | Whitewater | e2ce7b9f9a8d40e8845cd5b9982f483c
+  City of Whitewater Zoning 2024 | Feature Service | https://services2.arcgis.com/1BOMy3PNdECswnJ5/arcgis/rest/services/City_of_Whitewater_Zoning_May_2024/FeatureServer | Whitewater | 8577aa71b5de4c6ca0a22270c2386e6c
+  ParcelInfo2023 | Feature Service | https://services2.arcgis.com/1BOMy3PNdECswnJ5/arcgis/rest/services/ParcelInfo2023/FeatureServer | Whitewater | 664986142b094755bb369d82d7be81c8
+
+===== https://www.arcgis.com/sharing/rest/search?q=Brown%20county%20Wisconsin%20parcels%20type%3A%22Feature%20Service%22&num=30&f=json
+  Green Bay West High School Site | Feature Service | https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/Green_Bay_West_High_School_Site/FeatureServer | dahart@wisc.edu_UW_Mad | 720a38823865462ea83d41d5f95abb99
+  2020 Brown County Edit Layer | Feature Service | https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/2020_Brown_County_Edit_Layer/FeatureServer | Mark.Sarmiento_usdot | 2b0fef734a514f70a1d19223b0a06676
+  2020 Brown County Assessed Value | Feature Service | https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/2020_Brown_County_Assessed_Value/FeatureServer | Mark.Sarmiento_usdot | b3f2a7c2140d4579bf152a435f280834
+  2020 Brown County Property Class | Feature Service | https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/2020_Brown_County_Property_Class/FeatureServer | Mark.Sarmiento_usdot | 3d8700528346481399e8f2672ad6df91
+  2020 Brown County Estimated FMV | Feature Service | https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/2020_Brown_County_Estimated_FMV/FeatureServer | Mark.Sarmiento_usdot | decceb745afe4973a7aeb56437234835
+  Firearms Map_WFL1 | Feature Service | https://services7.arcgis.com/ad8q99MFlcZQ8ixH/arcgis/rest/services/Firearms_Map_WFL1/FeatureServer | RM_Suamico | 200291fab1614c83800f731467854d3a
+  Polished_BCPF_Master_Map_WFL1 | Feature Service | https://services7.arcgis.com/Js5OfCHnbdiBE1V0/arcgis/rest/services/Polished_BCPF_Master_Map_WFL1/FeatureServer | bairdcreek | 29b57c91e5b24e568d92fea5bdccd070
+  ESAs | Feature Service | https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/ESAs/FeatureServer | jmsteinberg2@wisc.edu_UW_Mad | a1357990a5544406be9c1c532c9e23c2
+  BrownDeerDevelopmentSites | Feature Service | https://services7.arcgis.com/67OiksmEKqKrWD25/arcgis/rest/services/BrownDeerDevelopmentSites/FeatureServer | BrownDeer_Consultant | e9f2fa3e9be3411e8d11593891ef1764
+  UWGBDrainagearea_WFL1 | Feature Service | https://services3.arcgis.com/oeMCUnVnU4LYYGKN/arcgis/rest/services/UWGBDrainagearea_WFL1/FeatureServer | joshs03_UWGB | c2f7acb28cf94dc9bc853b391a1747ae
+
+===== https://www.arcgis.com/sharing/rest/search?q=%22Parcels%20-%20UT%22%20owner%3AGDITAdmin&num=100&f=json
+  Parcels - UT - Statewide | Feature Service | https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahStatewideParcels/FeatureServer | GDITAdmin | 47c3d5edaef74a978f32c7b9cb5cbd2b
+
+===== https://www.arcgis.com/sharing/rest/search?q=%22Parcels%20-%20WA%22%20owner%3AGDITAdmin&num=100&f=json
+  Parcels - WA - Statewide | Feature Service | https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0 | GDITAdmin | e78de45712dd4732b3b2e8ef95657462
