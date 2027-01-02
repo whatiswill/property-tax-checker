@@ -1,94 +1,59 @@
 
-===== https://gis.rowancountync.gov/arcgis/rest/services/Public/RowanTaxParcels/MapServer/0
- name: Rowan Tax Parcels | max rows per page: 100000
-  fields: DEEDACRE | CALCACRE | DISTCODE | TWPCODE | LANDFMV | LANDLUV | IMP_FMV | TOT_VAL | DEEDYEAR | SALE_AMT | TAX_YEAR | ST | Shape.STArea() | Shape.STLength() | OBJECTID | PARCEL_ID | OWNNAME | TAXADD1 | TAXADD2 | CITY | STATE | ZIPCODE | OWN2 | TAX_DISTRICT | TOWNSHIP | NEIGCLAS | NEIGCODE | EX_CODE | DEEDBOOK | DEEDPAGE | BOOKPREV | PAGEPREV | PLATPAGE | DATESOLD | SALEINST | QUALCODE | LEG_DESC | PARENT_PIN | CKFLAG | ST_SUFFIX | PREDIR | ST_NAME | ST_TYPE | SUFDIR | UNIT | PHYSADDR | PHYSSTREET | PROP_ADDRESS | PIN | PLATBOOK | BALDUE | Shape
- rows: 84113
-  columns: DEEDACRE | CALCACRE | DISTCODE | TWPCODE | LANDFMV | LANDLUV | IMP_FMV | TOT_VAL | DEEDYEAR | SALE_AMT | TAX_YEAR | ST | Shape.STArea() | Shape.STLength() | OBJECTID | PARCEL_ID | OWNNAME | TAXADD1 | TAXADD2 | CITY | STATE | ZIPCODE | OWN2 | TAX_DISTRICT | TOWNSHIP | NEIGCLAS | NEIGCODE | EX_CODE | DEEDBOOK | DEEDPAGE | BOOKPREV | PAGEPREV | PLATPAGE | DATESOLD | SALEINST | QUALCODE | LEG_DESC | PARENT_PIN | CKFLAG | ST_SUFFIX | PREDIR | ST_NAME | ST_TYPE | SUFDIR | UNIT | PHYSADDR | PHYSSTREET | PROP_ADDRESS | PIN | PLATBOOK | BALDUE | Shape
-  row: {"DEEDACRE": 2.01, "CALCACRE": 2.12, "DISTCODE": 129.0, "TWPCODE": 12.0, "LANDFMV": 43105.0, "LANDLUV": 0.0, "IMP_FMV": 182150.0, "TOT_VAL": 225255.0, "DEEDYEAR": 2012.0, "SALE_AMT": 0.0, "TAX_YEAR": 2026.0, "ST": 130.0, "Shape.STArea()": 92437.5163845483, "Shape.STLength()": 1366.1733401988959, "OBJECTID": 1, "PARCEL_ID": "826 005", "OWNNAME": "(hidden)", "TAXADD1": "130 OLD US HIGHWAY 70", "TAXADD2": null, "CITY": "SALISBURY", "STATE": "NC", "ZIPCODE": "28147-8497", "OWN2": "(hidden)", "TAX_DISTRICT": "WOODLEAF FSD", "TOWNSHIP": "(hidden)", "NEIGCLAS": "01226", "NEIGCODE": "01226", "EX_CODE": null, "DEEDBOOK": "1192", "DEEDPAGE": "662", "BOOKPREV": null, "PAGEPREV": null, "PLATPAGE": null, "DATESOLD": 1329436800000, "SALEINST": "QCD", "QUALCODE": "C", "LEG_DESC": "2.01AC", "PARENT_PIN": " ", "CKFLAG": null, "ST_SUFFIX": null, "PREDIR": null, "ST_NAME": "(hidden)", "ST_TYPE": "HWY", "SUFDIR": null, "UNIT": null, "PHYSADDR": "130", "PHYSSTREET": "OLD US 70", "PROP_ADDRESS": "130 OLD US 70 HWY", "PIN": "5722-03-31-3386", "PLATBOOK": null, "BALDUE": "N", "Shape": null}
-  row: {"DEEDACRE": 1.65, "CALCACRE": 1.65, "DISTCODE": 129.0, "TWPCODE": 12.0, "LANDFMV": 42000.0, "LANDLUV": 0.0, "IMP_FMV": 383941.0, "TOT_VAL": 425941.0, "DEEDYEAR": 2020.0, "SALE_AMT": 0.0, "TAX_YEAR": 2026.0, "ST": 416.0, "Shape.STArea()": 71993.72508811926, "Shape.STLength()": 1149.3723435903423, "OBJECTID": 2, "PARCEL_ID": "825 064", "OWNNAME": "(hidden)", "TAXADD1": "416 TALON DR", "TAXADD2": null, "CITY": "SALISBURY", "STATE": "NC", "ZIPCODE": "28147", "OWN2": "(hidden)", "TAX_DISTRICT": "WOODLEAF FSD", "TOWNSHIP": "(hidden)", "NEIGCLAS": "01225", "NEIGCODE": "01225", "EX_CODE": null, "DEEDBOOK": "1356", "DEEDPAGE": "614", "BOOKPREV": "1023", "PAGEPREV": "341", "PLATPAGE": "4180", "DATESOLD": 1600214400000, "SALEINST": "QCD", "QUALCODE": "A", "LEG_DESC": "1.65AC  L24", "PARENT_PIN": " ", "CKFLAG": null, "ST_SUFFIX": null, "PREDIR": null, "ST_NAME": "(hidden)", "ST_TYPE": "DR", "SUFDIR": null, "UNIT": null, "PHYSADDR": "416", "PHYSSTREET": "TALON", "PROP_ADDRESS": "416 TALON DR", "PIN": "5722-04-84-3551", "PLATBOOK": "9995", "BALDUE": "N", "Shape": null}
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=10&q=green%20bay%20assessor%20parcels
+  Sonoma Developmental Center Perimeter | Feature Service | https://services4.arcgis.com/be9Cz90cCJehx3ON/arcgis/rest/services/Sonoma_Developmental_Center_Perimeter/FeatureServer | josephkinyon_rossbears | ab434d63b62a4aaf867b4929c963803a
+  GreenSpace_CRS | Feature Service | https://services5.arcgis.com/cA4ofagPaJJ7qhEz/arcgis/rest/services/GreenSpace_CRS/FeatureServer | fusili | 24f62bcafaaf419290cb0a27b3cdbe3f
+  Talbot County Flood Susceptible Cities_WFL1 | Feature Service | https://services2.arcgis.com/I9cUOJUZvdGAJncI/arcgis/rest/services/Talbot_County_Flood_Susceptible_Cities_WFL1/FeatureServer | dminor8_gtmaps | d12c1b6e1bd14f7e8881ae38202206d6
+  OPEN SPACE Properties 2020 | Feature Service | https://services.arcgis.com/lzJzbvlwrEzfH7f5/arcgis/rest/services/TownWide_ArcOnline2020/FeatureServer | ipswichmaopenspace2 | c6f1f52a3e5f4d4e9faf7c2a34b13009
+  23121_EJTechnicalSupport_Overview_WFL1 | Feature Service | https://services8.arcgis.com/3HJnCDaJt8fFyjQy/arcgis/rest/services/23121_EJTechnicalSupport_Overview_WFL1/FeatureServer | HWAdmin02 | a9a9b5070fa74f24946dc7bdcf0f724d
+  Concord MBTA Zoning_WFL1 | Feature Service | https://services8.arcgis.com/3HJnCDaJt8fFyjQy/arcgis/rest/services/Concord_MBTA_Zoning_WFL1/FeatureServer | HWAdmin02 | 52c5b1f745144feca54352406c32b9b0
+  RE Technology zones | Feature Service | https://services3.arcgis.com/iySljGn2o0mtZdB7/arcgis/rest/services/RE_Technology_zones_WFL1/FeatureServer | AspenGIS1 | f205daa20d22458c941f76c5d181dbf1
+  Housing Zoning Compliance_WFL1 | Feature Service | https://services5.arcgis.com/HrhX0iZc4Ri8HVtK/arcgis/rest/services/Housing_Zoning_Compliance_WFL1/FeatureServer | jwilkins-keene_ToNR | 97e679680ac049e682cdd90df186c289
+  Howard County Truck Parking Availability Analysis_WFL1 | Feature Service | https://services2.arcgis.com/V2PQwgZMTFfgM0Xu/arcgis/rest/services/Howard_County_Truck_Parking_Availability_Analysis_WFL1/FeatureServer | bell93_virginiatech | 40b9b4282ff542f19c40ae9c959602cd
+  Malden_TAP_Recommendations_03132023 | Feature Service | https://services5.arcgis.com/EkMvEZhTEvWPkuUC/arcgis/rest/services/Malden_TAP_Recommendations_03132023/FeatureServer | GISArcPro@mcmahonassociates.com | 0d224713e17e4dedb08e841f0f00aeeb
 
-===== https://services8.arcgis.com/TaX0xkzgvxdv4n56/arcgis/rest/services?f=json
- status 200 application/json; charset=utf-8 25718
-  first bytes: b'{"currentVersion":12,"services":[{"name":"5_Mile_Buffer_of_Libraries","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/5_Mile_Buffer_of_Libraries/FeatureServer"},{"name":"Available_Fire_Flow","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Available_Fire_Flow/FeatureServer"},{"name":"Building_Inspection_Zones","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Building_Inspection_Zones/FeatureServer"},{"name":"BuildingFootprints_Hwy150MainReplacemet","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/BuildingFootprints_Hwy150MainReplacemet/FeatureServer"},{"name":"CatsSquareChristmasParade","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CatsSquareChristmasParade/FeatureServer"},{"name":"CharterSchool_StudentAddresses","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CharterSchool_StudentAddresses/FeatureServer"},{"name":"Church_Property_Search_Area","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Church_Property_Search_Area/FeatureServer"},{"name":"CIP_Points","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CIP_Points/FeatureServer"},{"name":"CIP_Polygons","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CIP_Polygons/FeatureServer"},{"name":"CIP_StoryMap_Dec2018","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CIP_StoryMap_Dec2018/FeatureServer"},{"name":"city","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/city/FeatureServer"},{"name":"CommonOpenSpace_LincolnCounty","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CommonOpenSpace_LincolnCounty/FeatureServer"},{"name":"Conditional_Inventory","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Conditional_Inventory/FeatureServer"},{"name":"Contiguous_Vacant_Parcels___30_Acres_","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Contiguous_Vacant_Parcels___30_Acres_/FeatureServer"},{"name":"ConvenienceSites_BinStatus_Dashboard_WFL1","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/ConvenienceSites_BinStatus_Dashboard_WFL1/FeatureServer"},{"name":"County_Owned_Property","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/County_Owned_Property/FeatureServer"},{"name":"CountyWest_PropertySearch","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CountyWest_PropertySearch/FeatureServer"},{"name":"CountyZoning_2023","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CountyZoning_2023/FeatureServer"},{"name":"Damage_Assessment","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Damage_Assessment/FeatureServer"},{"name":"Downtown_Lincolnton_Vendors","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Downtown_Lincolnton_Vendors/FeatureServer"},{"name":"Downtown_Overlay","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Downtown_Overlay/FeatureServer"},{"name":"Drive_Time_Census_Blocks","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Drive_Time_Census_Blocks/FeatureServer"},{"name":"East_Lincoln_Christmas_Parade_2021","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/East_Lincoln_Christmas_Parade_2021/FeatureServer"},{"name":"East_Lincoln_Easement_Acquisition_Status","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/East_Lincoln_Easement_Acquisition_Status/FeatureServer"},{"name":"EastLincolnChristmasParade","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/EastLincolnChristmasParade/FeatureServer"},{"name":"EC Permit Density","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/EC Permit Density/FeatureServer"},{"name":"EL_BuildingFootprints_Within250ft","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/EL_BuildingFootprints_Within250ft/FeatureServer"},{"name":"EL_TransmissionLine_Extent","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/EL_TransmissionLine_Extent/FeatureServer"},{"name":"EMS_Facilities_20250116","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/EMS_Facilities_20250116/FeatureServer"},{"name":"Environmental_Health_WFL1","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Environmental_Health_WFL1/FeatureServer"},{"name":"ETJ_Web_Map_Overlay","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/ETJ_Web_Map_Overlay/FeatureServer"},{"name":"Family Care Homes Restriction Buffer","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Family Care Homes Restriction Buffer/FeatureServer"},{"name":"Family_Care_Homes","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Family_Care_Homes/FeatureServer"},{"name":"Fire_Department_Hydrant_View","type":"FeatureServer","url":"https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Fire_Department_Hydrant_View/FeatureServer"},{"name":"Fire_Service_Web_Map_WFL1","type":"F'
-  parcel-like services: ['Church_Property_Search_Area/FeatureServer', 'CommonOpenSpace_LincolnCounty/FeatureServer', 'Contiguous_Vacant_Parcels___30_Acres_/FeatureServer', 'County_Owned_Property/FeatureServer', 'CountyWest_PropertySearch/FeatureServer', 'Damage_Assessment/FeatureServer', 'Hwy_150_Parcels/FeatureServer', 'HWY_73_Parcel_Search/FeatureServer', 'Lincolnton_ETJ_Parcels/FeatureServer', 'Original_Riverbend_Parcel_Numbering/FeatureServer', 'Parcels61125/FeatureServer', 'parcels8425_shp/FeatureServer', 'Property_Search_Results/FeatureServer', 'Riverbend_Parcel_Acquisition_Status/FeatureServer', 'School_Boundaries_and_Tax_Districts/FeatureServer']
-  layers: []
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/5_Mile_Buffer_of_Libraries/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Available_Fire_Flow/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/BuildingFootprints_Hwy150MainReplacemet/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Building_Inspection_Zones/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CIP_Points/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CIP_Polygons/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CIP_StoryMap_Dec2018/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Catawba_County_Line_Rezoning/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CatsSquareChristmasParade/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CharterSchool_StudentAddresses/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Church_Property_Search_Area/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CommonOpenSpace_LincolnCounty/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Conditional_Inventory/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Contiguous_Vacant_Parcels___30_Acres_/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/ConvenienceSites_BinStatus_Dashboard_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CountyWest_PropertySearch/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/CountyZoning_2023/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/County_Owned_Property/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Damage_Assessment/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Development_Data/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Downtown_Lincolnton_Vendors/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Downtown_Overlay/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Drive_Time_Census_Blocks/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/EL_BuildingFootprints_Within250ft/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/EL_TransmissionLine_Extent/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/EMS_Facilities_20250116/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/ETJ_Web_Map_Overlay/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/EastLincolnChristmasParade/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/East_Lincoln_Christmas_Parade_2021/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/East_Lincoln_Easement_Acquisition_Status/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Environmental_Health_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Family_Care_Homes/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Fire_Department_Hydrant_View/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Fire_Service_Web_Map_2_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Fire_Service_Web_Map_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Floodplain_GPS/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/G2_Meter_and_Lateral_Line_Sharing/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/GPS_Fieldmap61125_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/General_GPS_Points/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/GolfCartOrdinanceRoads/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/HWY_73_Parcel_Search/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Handicap_Parking_Feature_Layer/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/HomelessCamps_Points/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/HowardsCreekDashboard/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Howards_Creek_Fire_Incident_Dashboard_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Hwy150WaterMainReplacement/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Hwy_150_Parcels/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Incident_Update_2023/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/KLB_LitterIndexBoundaries/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/KLB_LitterIndexRegions/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/KLCB_RoadsLayer/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LC_Water_Hydrant_OG_view_Layer/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LC_Water_Mains_60ft_Buffer_20260601/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LEDA_DPI_Map_Layers/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LUP_PublicInputPoints_AGOL/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Laboratory_Rd_Water_Line_Ext_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Laboratory_WL_Ext_Project/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LandUsePlan/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Library_Patrons_2021/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LincolnCountyAdministrationBuilding_Point/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LincolnCountyBoundaries/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LincolnCountyNC_UnknownServiceLines/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincoln_County_Cemeteries/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincoln_County_Daycares_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincoln_County_Landmarks/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincoln_County_Township/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincoln_County_Water_Supply_Watersheds/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincoln_Designated_HDs/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincoln_NCHPO_Site_Status_Inventory_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincoln___Catawba_Split_Structures_List_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LincolntonConditionalUses/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LincolntonElectricCAD/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LincolntonVotingWards_(3)/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/LincolntonZoningDistricts/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincolnton_Downtown_Parking/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincolnton_ETJ_Parcels/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincolnton_Voting_Wards4726_WFL1/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Lincolnton_Zoning_Archive/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Manufactured_Homes_May_2022/FeatureServer
-  service: https://services8.arcgis.com/TaX0xkzgvxdv4n56/ArcGIS/rest/services/Mobile_Home_Parks/FeatureServer
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=10&q=outagamie%20county%20parcels
+  OutagamieCountyParcels | Feature Service | https://services8.arcgis.com/QRGgMFUUVpQjjfGd/arcgis/rest/services/OutagamieCountyParcels/FeatureServer | pohlinger_FC | dd5baf9cfcb74a3ab522cd432fdb101b
+  Outagamie County, Wisconsin | Web Map | None | esri_db_services | f1fba2efaec2402eb065b4fb1394aa3f
+  Outagamie County Parcels | Feature Service | https://gis.outagamie.org/arcgis/rest/services/Parcels/Parcels_DOCNUM/MapServer/0 | pohlinger_FC | 95404cdc7a214e1599b6eda0491a4647
+  Base_Data_2_view | Feature Service | https://services3.arcgis.com/2uYtTu0NfV9zjs2i/arcgis/rest/services/Base_Data_2_view/FeatureServer | MPINCH34 | caf19f4eb64e4a0482b14edeee075b27
+  Fox Crossing Public GIS Map | Web Map |  | pohlinger_FC | 82ac3a68ec584aefaecc9fced5d95483
+  Tax Parcels | Feature Service | https://gis.outagamie.org/arcgis/rest/services/Parcels/Parcels_DOCNUM/MapServer/0 | GISOutagamie | 301b5fe342f447c6bce82a22ea186436
+  Parcel Map | Web Map | None | MPINCH34 | e260ed3588994ffbacf920a45bbd4916
+  NewtonBlackmourAdjacentParcels | Feature Service | https://services.arcgis.com/VJeP6MUQzbTKwSpv/arcgis/rest/services/NewtonBlackmourAdjacentParcels/FeatureServer | GISOutagamie | 4aae8e7b954b49a8b241dca19f3a00c3
+  Parcel Map App | Web Mapping Application | https://newlondonutility.maps.arcgis.com/apps/webappviewer/index.html?id=2dd6e99555514275adb760dcae91562f | MPINCH34 | 2dd6e99555514275adb760dcae91562f
+  County_Tax_Parcel_OpenData | Feature Service | https://services.arcgis.com/VJeP6MUQzbTKwSpv/arcgis/rest/services/County_Tax_Parcel_OpenData/FeatureServer | GISOutagamie | bb75d37119b1445b91321071ab11237c
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=10&q=winnebago%20county%20wisconsin%20parcels
+  Fox Crossing Public GIS Map | Web Map |  | pohlinger_FC | 82ac3a68ec584aefaecc9fced5d95483
+  Tornado Disaster Response Grid | Web Map |  | pohlinger_FC | 8b1687532e9b43d589125e3b6f844a2a
+  WI DNR Local Parks | Web Map | None | m.koutnik_gatheringwaters | 2d0638b315b9458193053ff847a36a90
+  data test | Web Map |  | c_api_publisher | cfb99297f96146f1a6d2f140dc6d3975
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=10&q=racine%20parcels%20assessor
+  Tax Bill Mailing Address Online Submission Form | Web Mapping Application | https://www.racinecounty.com/departments/register-of-deeds/change-tax-bill-mailing-address | kim7785 | 36f966e3f862432dbf555ec411d6226d
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=10&q=kenosha%20parcels%20assessment
+  Waukesha_Parcels_2019 | Feature Service | https://services6.arcgis.com/E4zmITc5k3J3fWRw/arcgis/rest/services/Waukesha_Parcels_2019/FeatureServer | rbodendorfer | 13f4f2e0da244e0cbc4f6d3e5c5d2c76
+  Assessment Neighborhoods | Web Map |  | mcallovi_CityofKenosha | a245803aa6b6420894b8ad7a6688245d
+  Property Assessments table | Feature Service | https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/2 | patricia.pendleton@kenoshacountywi.gov_kenoshacounty | ad595c5eb0e946b7a42c1cd16b4843e0
+  Tax Parcel Viewer | Web Map |  | patricia.pendleton@kenoshacountywi.gov_kenoshacounty | e3e9a8df0b41405e810c65d39d94f483
+  City of Shawano Parcels 2019 View Layer | Feature Service | https://services9.arcgis.com/gcJrJcPpHyVRGU0T/arcgis/rest/services/City_of_Shawano_Parcels_2019/FeatureServer | tbagley_SMU | dd9d8fb6e6e2413b9cd2aeb7f4f02b3f
+  Prior Week Property Sales table | Feature Service | https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/5 | patricia.pendleton@kenoshacountywi.gov_kenoshacounty | 2c879cc99362442793c12678b7e169f7
+  Tax Delinquencies table | Feature Service | https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/4 | patricia.pendleton@kenoshacountywi.gov_kenoshacounty | ccb23fdeffca4491ba7be71a368abe25
+  Property and Mailing Addresses table | Feature Service | https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/1 | patricia.pendleton@kenoshacountywi.gov_kenoshacounty | 4c0dd0fc3aec4ea6afd7977f28fa26aa
+  Buildings Information table | Feature Service | https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/3 | patricia.pendleton@kenoshacountywi.gov_kenoshacounty | d5476763d32f4b7596fe9baf5df46035
+  CityOwned_July2024 | Feature Service | https://services1.arcgis.com/dEWY7aW7h9zHrSP9/arcgis/rest/services/CityOwned_July2024/FeatureServer | mcallovi_CityofKenosha | 0926d6838fde4c52be75d717caaac0ab
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=10&q=la%20crosse%20county%20parcels
+  La Crosse County Interactive Webviewer | Web Experience | https://experience.arcgis.com/experience/57e4c53bbd5049b198059bf3d4707b40 | awright_LaCrosseCounty | 57e4c53bbd5049b198059bf3d4707b40
+  La Crosse County Interactive Map Viewer | Web Mapping Application | https://lacrossecounty.maps.arcgis.com/apps/webappviewer/index.html?id=dfb4ce4831654010bed9aa9d258d5ad0 | awright_LaCrosseCounty | dfb4ce4831654010bed9aa9d258d5ad0
+  La Crosse County Interactive Web Map | Web Map |  | awright_LaCrosseCounty | d3e87c414421492f913b19854a4ab0f1
+  FHSZ (Parcels Afftected) | Feature Service | https://services3.arcgis.com/iYP51zxNr6TITn6r/arcgis/rest/services/FHSZ_Parcels/FeatureServer | GISTech2_lamesaca | 689ec4909eb54eb5820490df776d04bc
+  County Owned Land | Web Mapping Application | https://lacrossecounty.maps.arcgis.com/apps/instant/basic/index.html?appid=9d24a3f8d50646a0aa1fba7fd52c09ed | awright_LaCrosseCounty | 9d24a3f8d50646a0aa1fba7fd52c09ed
+  ParksRec | Feature Service | https://services.arcgis.com/YTojcvpJ9GpgYxjF/arcgis/rest/services/ParksRec/FeatureServer | awright_LaCrosseCounty | d368a36576de4bd6bb60c9610ecf7a60
+  10 - Onalaska School District | Web Mapping Application | https://cityofonalaska.maps.arcgis.com/apps/webappviewer/index.html?id=157192e3d68743588b6e4a30cdb9851c | OnalaskaGIS | 157192e3d68743588b6e4a30cdb9851c
+  Lenawee Parcel Landhooks Public | Feature Service | https://services6.arcgis.com/mjEvhc9AE3ceAXtG/arcgis/rest/services/Lenawee_County_Parcel_Landhooks_Public/FeatureServer | DereckWilt | b8294b7eb76d468ea9840ea832d2096d
+  LaCrosseCountySchoolBoundaries | Feature Service | https://services.arcgis.com/YTojcvpJ9GpgYxjF/arcgis/rest/services/LaCrosseCountySchoolBoundaries/FeatureServer | awright_LaCrosseCounty | 62534de5631d4fa68161782a6da9a8d7
+  La Crosse County Interactive Web Map - Back-up | Web Map |  | awright_LaCrosseCounty | eb8d621331174a0e9d15e5906a8d228e
+
+===== https://www.arcgis.com/sharing/rest/search?f=json&num=10&q=eau%20claire%20parcels%20assessor
