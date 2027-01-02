@@ -863,8 +863,7 @@ html{background:#1f2125}body{min-height:100vh}
       <form class="save" id="saveBox" novalidate hidden>
         <label for="saveEmail"><b>Email me this result and my filing deadline</b><span>Not ready today? Get a link back to this result, your deadline and where to file.</span></label>
         <div class="save-row"><input id="saveEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit" id="saveGo">Send my result</button></div>
-        <label class="save-opt"><input type="checkbox" id="saveRemind"> Also email me one reminder before my deadline</label>
-        <p class="save-note" id="saveNote" role="status">One email, sent once. Unsubscribe with one tap.</p>
+        <p class="save-note" id="saveNote" role="status">Two emails: your result now, and one reminder before your deadline. Unsubscribe with one tap.</p>
       </form>
       <div class="stripbox">
         <h2>Your home among similar homes</h2>
@@ -1915,7 +1914,7 @@ function render(you,r,m){
     /* Tell Stripe which home this is, as hex (Stripe allows only letters, digits, - and _ here); the packet is then tied to it. */
     const ref=[...new TextEncoder().encode([cs,file,you.pin].join('|'))].map(b=>b.toString(16).padStart(2,'0')).join('');
     $('buyBtn').href=FAC.BUY_URL+'?client_reference_id='+ref+FAC.utmQuery()}
-  $('saveBox').hidden=!(offer&&(PREVIEW_HOST||(RESULT_FORM_URL&&RESULT_LIVE)));if(offer){$('saveNote').textContent='One email, sent once. Unsubscribe with one tap.';$('saveBox').dataset.due=$('buyDue').dataset.due||''}
+  $('saveBox').hidden=!(offer&&(PREVIEW_HOST||(RESULT_FORM_URL&&RESULT_LIVE)));if(offer){$('saveNote').textContent='Two emails: your result now, and one reminder before your deadline. Unsubscribe with one tap.';$('saveBox').dataset.due=$('buyDue').dataset.due||''}
   setReview(m.path.split('/')[0],m.county,m.city,m.path);
   $('result').style.display='block';drawStrip(r);drawMap(you,r);stickyFor(!!offer);
 }
@@ -1986,7 +1985,9 @@ for(const form of document.querySelectorAll('form[data-signup]')){
   });
 }
 
-/* Email me this result: one email with the link back, the deadline and where to file; a reminder only if the box is ticked. */
+/* Email me this result: one email now with the link back, the deadline and where to file, and one reminder before the
+   deadline (the form says so). Everyone who saves joins the reminder group too; people who saved before this wording
+   and did not tick the old box are not in it, so they get no reminder. */
 $('saveBox').addEventListener('submit',async e=>{e.preventDefault();
   const input=$('saveEmail'),note=$('saveNote'),btn=$('saveGo'),email=input.value.trim();
   if(!/^\S+@\S+\.\S+$/.test(email)){note.textContent='Please enter a valid email address.';input.focus();return}
@@ -1996,8 +1997,8 @@ $('saveBox').addEventListener('submit',async e=>{e.preventDefault();
   if(!RESULT_FORM_URL){note.textContent='Preview only: this box is not connected to email yet, so nothing was sent.';return}
   btn.disabled=true;const label=btn.textContent;btn.textContent='Sending…';
   try{await post(RESULT_FORM_URL,{result_link:location.origin+'/'+location.hash,deadline:$('saveBox').dataset.due||'',filing_link:how?how.href:''});
-    if($('saveRemind').checked)await post(SIGNUP_URL);
-    step('save');note.textContent='Sent. Check your inbox in a minute'+($('saveRemind').checked?', and we will remind you once before your deadline.':'.');input.value=''}
+    await post(SIGNUP_URL);
+    step('save');note.textContent='Sent. Check your inbox in a minute. We will remind you once before your deadline.';input.value=''}
   catch{note.textContent='That did not go through. Please try again in a minute.'}
   finally{btn.disabled=false;btn.textContent=label}});
 /* A shared link (#home=county/city/address) opens straight to that result. */
