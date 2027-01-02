@@ -29132,6 +29132,75 @@
    "source": "Kaufman County appraisal district"
   },
   {
+   "name": "Kenosha",
+   "slug": "kenosha-wi",
+   "state": "WI",
+   "cities": [
+    {
+     "name": "Brighton",
+     "file": "brighton.json",
+     "homes": 110
+    },
+    {
+     "name": "Bristol",
+     "file": "bristol.json",
+     "homes": 505
+    },
+    {
+     "name": "Paddock Lake",
+     "file": "paddock-lake.json",
+     "homes": 192
+    },
+    {
+     "name": "Paris",
+     "file": "paris.json",
+     "homes": 4
+    },
+    {
+     "name": "Pleasant Prairie",
+     "file": "pleasant-prairie.json",
+     "homes": 4102
+    },
+    {
+     "name": "Randall",
+     "file": "randall.json",
+     "homes": 775
+    },
+    {
+     "name": "Salem Lakes",
+     "file": "salem-lakes.json",
+     "homes": 2702
+    },
+    {
+     "name": "Somers",
+     "file": "somers.json",
+     "homes": 758
+    },
+    {
+     "name": "Somers (Town)",
+     "file": "somers-town.json",
+     "homes": 7
+    },
+    {
+     "name": "Twin Lakes",
+     "file": "twin-lakes.json",
+     "homes": 6
+    },
+    {
+     "name": "Wheatland",
+     "file": "wheatland.json",
+     "homes": 8
+    }
+   ],
+   "homes": 9177,
+   "with_size": 0.999,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Kenosha County's municipal assessment rolls, scaled to full value with the Wisconsin DOR's 2026 equalized values"
+  },
+  {
    "name": "Kent",
    "slug": "kent-md",
    "state": "MD",
@@ -57735,13 +57804,6 @@
   }
  ],
  "skipped": [
-  {
-   "name": "Kenosha",
-   "slug": "kenosha-wi",
-   "homes": 0,
-   "with_size": 0.0,
-   "with_sale": 0.0
-  },
   {
    "name": "Carter",
    "slug": "carter-mt",
