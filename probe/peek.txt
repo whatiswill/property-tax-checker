@@ -1,3 +1,6 @@
-https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/3/query?where=ParcelNumber%20LIKE%20%2701-122-01-203%25%27&outFields=ParcelNumber,AssessmentYear,BuildingNumber,ResidentialType,BuildingStyle,TotalArea&resultRecordCount=5&f=json
-https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/3/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=AssessmentYear,ResidentialType&f=json
-https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/0/query?where=ParcelNum%20LIKE%20%2701-122-01-203%25%27&outFields=ParcelNum,TaxYear&resultRecordCount=3&returnGeometry=false&f=json
+https://www.arcgis.com/sharing/rest/search?q=%22Parcels%20-%20WI%22%20owner%3AGDITAdmin&num=100&f=json
+https://www.arcgis.com/sharing/rest/search?q=Racine%20county%20parcels%20assessment%20type%3A%22Feature%20Service%22&num=30&f=json
+https://www.arcgis.com/sharing/rest/search?q=Walworth%20county%20parcels%20type%3A%22Feature%20Service%22&num=30&f=json
+https://www.arcgis.com/sharing/rest/search?q=Brown%20county%20Wisconsin%20parcels%20type%3A%22Feature%20Service%22&num=30&f=json
+https://www.arcgis.com/sharing/rest/search?q=%22Parcels%20-%20UT%22%20owner%3AGDITAdmin&num=100&f=json
+https://www.arcgis.com/sharing/rest/search?q=%22Parcels%20-%20WA%22%20owner%3AGDITAdmin&num=100&f=json
