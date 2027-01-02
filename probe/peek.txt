@@ -1,4 +1,2 @@
-https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/3
-https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/5
-https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/1
-https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/2/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=AssessmentYear,MunicipalityDescription&f=json
+https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/0
+https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/3/query?where=ResidentialType%20IS%20NOT%20NULL&outFields=ParcelNumber,AssessmentYear,BuildingNumber,YearBuilt,ResidentialType,BuildingStyle,TotalArea,NumberOfStories,FirstStoryFinished,AdditionalStoryFinished,HalfStoryFinished,AtticFinished,BasementFinished&resultRecordCount=6&f=json
