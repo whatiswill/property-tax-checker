@@ -6665,6 +6665,32 @@
   "with_size": 0.999,
   "year_basis": "Stated in the county's file."
  },
+ "kenosha-wi": {
+  "filled": {
+   "ANUMBER": 1.0,
+   "CTU_NAME": 1.0,
+   "EMV_TOTAL": 1.0,
+   "FIN_SQ_FT": 1.0,
+   "LAT": 1.0,
+   "ST_NAME": 1.0,
+   "YEAR_BUILT": 1.0,
+   "ZIP": 1.0
+  },
+  "homes": 41856,
+  "pay_year": 2026,
+  "rows": 41861,
+  "source": "Kenosha County's municipal assessment rolls, scaled to full value with the Wisconsin DOR's 2026 equalized values",
+  "useclass_top": [
+   [
+    "Residential",
+    41861
+   ]
+  ],
+  "value_year": 2026,
+  "with_sale": 0.0,
+  "with_size": 1.0,
+  "year_basis": "Stated in the county's file."
+ },
  "kent-md": {
   "filled": {
    "ANUMBER": 1.0,

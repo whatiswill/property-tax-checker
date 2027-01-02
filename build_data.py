@@ -577,6 +577,8 @@ def source_name(stem: str, name: str, state: str) -> str:
             return "Oakland County Equalization (parcel values), with SEMCOG's regional building file for year built"
         return "City of Detroit Office of the Assessor"
     if state == "WI":
+        if name == "Kenosha":
+            return "Kenosha County's municipal assessment rolls, scaled to full value with the Wisconsin DOR's 2026 equalized values"
         return "City of Milwaukee Assessor's Office" if name == "Milwaukee" else "City of Madison Assessor's Office"
     if state == "SC":
         return f"{name} County Assessor"

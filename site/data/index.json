@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01",
+ "built": "2027-01-02",
  "fields": [
   "pin",
   "addr",
@@ -29130,6 +29130,80 @@
    "year_basis": "Stated in the county's file.",
    "pay_year": 2026,
    "source": "Kaufman County appraisal district"
+  },
+  {
+   "name": "Kenosha",
+   "slug": "kenosha-wi",
+   "state": "WI",
+   "cities": [
+    {
+     "name": "Brighton",
+     "file": "brighton.json",
+     "homes": 293
+    },
+    {
+     "name": "Bristol",
+     "file": "bristol.json",
+     "homes": 932
+    },
+    {
+     "name": "Kenosha",
+     "file": "kenosha.json",
+     "homes": 25475
+    },
+    {
+     "name": "Paddock Lake",
+     "file": "paddock-lake.json",
+     "homes": 379
+    },
+    {
+     "name": "Paris",
+     "file": "paris.json",
+     "homes": 9
+    },
+    {
+     "name": "Pleasant Prairie",
+     "file": "pleasant-prairie.json",
+     "homes": 6696
+    },
+    {
+     "name": "Randall",
+     "file": "randall.json",
+     "homes": 1415
+    },
+    {
+     "name": "Salem Lakes",
+     "file": "salem-lakes.json",
+     "homes": 5275
+    },
+    {
+     "name": "Somers",
+     "file": "somers.json",
+     "homes": 1327
+    },
+    {
+     "name": "Somers (Town)",
+     "file": "somers-town.json",
+     "homes": 34
+    },
+    {
+     "name": "Twin Lakes",
+     "file": "twin-lakes.json",
+     "homes": 8
+    },
+    {
+     "name": "Wheatland",
+     "file": "wheatland.json",
+     "homes": 11
+    }
+   ],
+   "homes": 41856,
+   "with_size": 1.0,
+   "with_sale": 0.0,
+   "value_year": 2026,
+   "year_basis": "Stated in the county's file.",
+   "pay_year": 2026,
+   "source": "Kenosha County's municipal assessment rolls, scaled to full value with the Wisconsin DOR's 2026 equalized values"
   },
   {
    "name": "Kent",
