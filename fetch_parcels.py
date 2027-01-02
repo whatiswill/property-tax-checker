@@ -5981,15 +5981,19 @@ def fetch_kenosha_wi(out: Path) -> int:
         pin = str(r.get("ParcelNum") or "").strip()
         muni = " ".join(str(r.get("MunicipalityDescription") or "").upper().split())
         blds = houses.get(pin, [])
-        res = [b for b in blds if re.search(r"single family|condo", str(b.get("ResidentialType") or ""), re.I)
-               or (str(b.get("ResidentialType") or "") == "Not Assigned"
-                   and not re.search(r"commerc|apart|duplex|multi|mobile|office|store|warehouse|garage|barn",
-                                     str(b.get("BuildingStyle") or ""), re.I))]
+        kinds = [str(b.get("ResidentialType") or "") for b in blds]
+        styles = [str(b.get("BuildingStyle") or "") for b in blds]
+        outb = re.compile(r"garage|shed|barn|pole|carport|utility|green ?house|silo|pool|gazebo|boat|stable|bin", re.I)
+        res = [b for b, k, st in zip(blds, kinds, styles)
+               if (re.search(r"single family|condo", k, re.I) or (k in ("", "Not Assigned") and st and not outb.search(st)))
+               and not re.search(r"commerc|apart|duplex|multi|mobile|office|store|warehouse", st, re.I)]
+        if any(re.search(r"commerc|multi", k, re.I) for k in kinds):
+            res = []
         num = str(r.get("PropHouseNumber") or "").strip()
         street = " ".join(" ".join(str(r.get(k) or "") for k in ("PropPrefixDirection", "PropStreetname", "PropStreetType",
                                                                    "PropSuffixDirection")).upper().split())
-        if not pin or pin in seen or muni not in ratio or int(r.get("TaxYear") or 0) != 2026 or len(blds) != 1 \
-                or len(res) != 1 or not num.isdigit() or not int(num) or not street or not r.get("_pt"):
+        if not pin or pin in seen or muni not in ratio or int(r.get("TaxYear") or 0) != 2026 or len(res) != 1 \
+                or not num.isdigit() or not int(num) or not street or not r.get("_pt"):
             continue
         k = ratio[muni]
         value, land = round(dollars(r.get("TotalValue")) / k), round(dollars(r.get("LandValue")) / k)
