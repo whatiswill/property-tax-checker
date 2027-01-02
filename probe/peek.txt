@@ -1,3 +1,4 @@
-https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/2
-https://services.arcgis.com/VJeP6MUQzbTKwSpv/arcgis/rest/services/County_Tax_Parcel_OpenData/FeatureServer/0
-https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer?f=json
+https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/3
+https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/5
+https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/1
+https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/2/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&groupByFieldsForStatistics=AssessmentYear,MunicipalityDescription&f=json
