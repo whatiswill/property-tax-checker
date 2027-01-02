@@ -336,6 +336,18 @@ def usage_summary(lookups, purchases) -> None:
     print(f"  distinct homes shown the offer since {since}: {len(first)}")
     show(f"  ... by tagged link or source", Counter(tag(lk) for lk in first.values()))
     show("checks by tagged link (utm source/campaign) or source", Counter(tag(lk) for lk in real))
+    # Last 7 days, by place (county and town file, never the home): result, whether the offer showed, the visitor's
+    # state and the source. Shows where finished checks happen and why few of them reach the offer.
+    week = (datetime.utcnow() - timedelta(days=7, hours=6)).date().isoformat()
+    recent = [lk for lk in real if day(lk.get("t")) >= week]
+    def place(lk):
+        parts = (lk.get("home") or "").split("|")
+        return f"{parts[0]}/{parts[1].replace('.json', '')}" if len(parts) > 1 else "?"
+    print(f"  last 7 days: {len(recent)} checks of {len({lk.get('home') for lk in recent})} different homes")
+    show("  last 7 days, by place, result and offer", Counter(
+        f"{place(lk)} {lk.get('verdict') or '?'}{' OFFER' if lk.get('offer') else ''}" for lk in recent))
+    show("  last 7 days, by day, visitor state and source", Counter(
+        f"{day(lk.get('t'))} {lk.get('country') or '?'}-{lk.get('region') or '?'} {tag(lk)}" for lk in recent))
 
 def steps_summary(steps) -> None:
     """Counts only (public log): first-screen steps (land / type / nomatch) per Central day, state and source."""
