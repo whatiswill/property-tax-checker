@@ -1,6 +1,7 @@
-https://www.arcgis.com/sharing/rest/search?q=%22Parcels%20-%20WI%22%20owner%3AGDITAdmin&num=100&f=json
-https://www.arcgis.com/sharing/rest/search?q=Racine%20county%20parcels%20assessment%20type%3A%22Feature%20Service%22&num=30&f=json
-https://www.arcgis.com/sharing/rest/search?q=Walworth%20county%20parcels%20type%3A%22Feature%20Service%22&num=30&f=json
-https://www.arcgis.com/sharing/rest/search?q=Brown%20county%20Wisconsin%20parcels%20type%3A%22Feature%20Service%22&num=30&f=json
-https://www.arcgis.com/sharing/rest/search?q=%22Parcels%20-%20UT%22%20owner%3AGDITAdmin&num=100&f=json
-https://www.arcgis.com/sharing/rest/search?q=%22Parcels%20-%20WA%22%20owner%3AGDITAdmin&num=100&f=json
+https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData/Parcel_Owner/MapServer?f=json
+https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData/Parcel_Owner/MapServer/3?f=json
+https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData/Parcel_Owner/MapServer/3/query?where=1%3D1&outFields=*&resultRecordCount=3&returnGeometry=false&f=json
+https://gisinfo.co.walworth.wi.us/arcgis/rest/services?f=json
+https://gisinfo.co.walworth.wi.us/arcgis/rest/services/OpenData?f=json
+https://services2.arcgis.com/qMyASiwzGmUEIsEl/arcgis/rest/services/Racine_Parcels/FeatureServer/0?f=json
+https://services2.arcgis.com/qMyASiwzGmUEIsEl/arcgis/rest/services/Racine_Parcels/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=3&returnGeometry=false&f=json
