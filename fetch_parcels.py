@@ -5968,8 +5968,12 @@ def fetch_kenosha_wi(out: Path) -> int:
     ratio = {m: assessed[m] / eq for m, eq in KENOSHA_EQ_RE_2026.items() if eq >= 50_000_000 and assessed[m] > 0}
     print("  Kenosha WI assessment ratios:", {m: round(v, 3) for m, v in sorted(ratio.items())})
     houses = defaultdict(list)
-    for r in table_rows(KENOSHA_WI + "/3", ["ParcelNumber", "ResidentialType", "BuildingStyle", "YearBuilt", "TotalArea"]):
+    for r in table_rows(KENOSHA_WI + "/3", ["ParcelNumber", "AssessmentYear", "BuildingNumber", "ResidentialType",
+                                            "BuildingStyle", "YearBuilt", "TotalArea"]):
         houses[r.get("ParcelNumber")].append(r)
+    for pin, blds in houses.items():  # the table keeps a record per assessment year: use each parcel's newest year,
+        top = max(int(b.get("AssessmentYear") or 0) for b in blds)  # one row per building number
+        houses[pin] = list({b.get("BuildingNumber"): b for b in blds if int(b.get("AssessmentYear") or 0) == top}.values())
     rows, seen = [], set()
     for r in table_rows(KENOSHA_WI + "/0", ["ParcelNum", "MunicipalityDescription", "PropHouseNumber", "PropPrefixDirection",
                                             "PropStreetname", "PropStreetType", "PropSuffixDirection", "TaxYear",
