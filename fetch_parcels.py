@@ -7810,9 +7810,9 @@ STANDALONE["Clark WA"] = fetch_clark_wa
 UTAH_LIR = "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/Parcels_{}_LIR/FeatureServer/0"
 UTAH_COUNTIES = {"Salt Lake": "SaltLake", "Utah": "Utah", "Davis": "Davis", "Washington": "Washington",
                  "Cache": "Cache", "Tooele": "Tooele", "Iron": "Iron", "Wasatch": "Wasatch", "Box Elder": "BoxElder",
-                 "Uintah": "Uintah", "Emery": "Emery", "Garfield": "Garfield", "Rich": "Rich", "San Juan": "SanJuan"}
-# Added Jan 2 2027: Uintah, Emery, Garfield, Rich, San Juan (under 15% of their residential rows are buildings under
-# 600 sq ft). Left out for the same shed problem as Weber: Morgan, Beaver, Millard, Sanpete, Kane, Wayne, Daggett,
+                 "Uintah": "Uintah", "Emery": "Emery", "San Juan": "SanJuan"}
+# Added Jan 2 2027: Uintah, Emery, San Juan (under 15% of their residential rows are buildings under 600 sq ft).
+# Garfield (layer last updated Oct 2025) and Rich (values far below Bear Lake prices) passed that test but are left out. Left out for the same shed problem as Weber: Morgan, Beaver, Millard, Sanpete, Kane, Wayne, Daggett,
 # Sevier, Duchesne, Piute, Carbon (27-51% of rows under 600 sq ft); Juab and Grand have no building square feet.
 # Left out: Weber (its BLDG_SQFT is one row per outbuilding, mostly sheds and garages of 80-300 sq ft, not the house)
 # and Summit (no building square feet at all), checked Dec 19 2026.
