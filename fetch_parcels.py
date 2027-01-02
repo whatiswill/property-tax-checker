@@ -5930,6 +5930,81 @@ def fetch_bannock_id(out: Path) -> int:
 STANDALONE["Bannock ID"] = fetch_bannock_id
 
 
+# Kenosha County, Wisconsin: the county's public portal service (mapping.kenoshacountywi.gov SpecialAppData/PortalData/
+# MapServer): 0 parcels (site address parts, municipality, 2026 land/total assessed value, shape), 2 assessments (class
+# slots with land/improvement values, assessment year), 3 buildings (residential type, year built, total finished area).
+# Owner, mailing and legal columns are never requested. Wisconsin municipalities assess at different levels of full value,
+# so each municipality's 2026 assessments are scaled to full value: ratio = its residential assessed total (class 1 slots in
+# the assessments table) / its 2026 residential equalized value from the Wisconsin DOR's Statement of Equalized Values for
+# Kenosha County (dated 10/12/2026). The portal's sales table holds only the prior week: no sales.
+KENOSHA_WI = "https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer"
+KENOSHA_EQ_RES_2026 = {"TOWN OF BRIGHTON": 321548200, "TOWN OF PARIS": 283161200, "TOWN OF RANDALL": 962936600,
+                       "TOWN OF SOMERS": 114959900, "TOWN OF WHEATLAND": 621367700, "VILLAGE OF BRISTOL": 843160600,
+                       "VILLAGE OF GENOA CITY": 362000, "VILLAGE OF PADDOCK LAKE": 462783800,
+                       "VILLAGE OF PLEASANT PRAIRIE": 3265231400, "VILLAGE OF SALEM LAKES": 2380740600,
+                       "VILLAGE OF SOMERS": 1112246700, "VILLAGE OF TWIN LAKES": 1668811700, "CITY OF KENOSHA": 7944298900}
+
+
+def kenosha_place(muni: str) -> str:
+    m = " ".join(str(muni or "").split()).title()
+    for pre in ("City Of ", "Village Of ", "Town Of "):
+        if m.startswith(pre):
+            return m[len(pre):] + (" (town)" if pre == "Town Of " and m[len(pre):] == "Somers" else "")
+    return m or "Kenosha County"
+
+
+def fetch_kenosha_wi(out: Path) -> int:
+    from collections import defaultdict
+    assessed = defaultdict(int)
+    newest = {}
+    for r in table_rows(KENOSHA_WI + "/2", ["ParcelNumber", "MunicipalityDescription", "AssessmentYear"]
+                        + [f"{k}{n}" for n in range(1, 5) for k in ("ClassCode", "LandValue", "ImprovementValue")]):
+        pin, yr = r.get("ParcelNumber"), int(r.get("AssessmentYear") or 0)
+        if pin and yr >= newest.get(pin, (0,))[0]:
+            res = sum(dollars(r.get(f"LandValue{n}")) + dollars(r.get(f"ImprovementValue{n}")) for n in range(1, 5)
+                      if str(r.get(f"ClassCode{n}") or "").strip() == "1")
+            newest[pin] = (yr, " ".join(str(r.get("MunicipalityDescription") or "").upper().split()), res)
+    for yr, muni, res in newest.values():
+        if yr == 2026:
+            assessed[muni] += res
+    ratio = {m: assessed[m] / eq for m, eq in KENOSHA_EQ_RES_2026.items() if eq >= 50_000_000 and assessed[m] > 0}
+    print("  Kenosha WI assessment ratios:", {m: round(v, 3) for m, v in sorted(ratio.items())})
+    houses = defaultdict(list)
+    for r in table_rows(KENOSHA_WI + "/3", ["ParcelNumber", "ResidentialType", "YearBuilt", "TotalArea"]):
+        houses[r.get("ParcelNumber")].append(r)
+    rows, seen = [], set()
+    for r in table_rows(KENOSHA_WI + "/0", ["ParcelNum", "MunicipalityDescription", "PropHouseNumber", "PropPrefixDirection",
+                                            "PropStreetname", "PropStreetType", "PropSuffixDirection", "TaxYear",
+                                            "LandValue", "TotalValue", "Acres"], geom=True):
+        pin = str(r.get("ParcelNum") or "").strip()
+        muni = " ".join(str(r.get("MunicipalityDescription") or "").upper().split())
+        blds = houses.get(pin, [])
+        res = [b for b in blds if re.search(r"single family|condo", str(b.get("ResidentialType") or ""), re.I)]
+        num = str(r.get("PropHouseNumber") or "").strip()
+        street = " ".join(" ".join(str(r.get(k) or "") for k in ("PropPrefixDirection", "PropStreetname", "PropStreetType",
+                                                                   "PropSuffixDirection")).upper().split())
+        if not pin or pin in seen or muni not in ratio or int(r.get("TaxYear") or 0) != 2026 or len(blds) != 1 \
+                or len(res) != 1 or not num.isdigit() or not int(num) or not street or not r.get("_pt"):
+            continue
+        k = ratio[muni]
+        value, land = round(dollars(r.get("TotalValue")) / k), round(dollars(r.get("LandValue")) / k)
+        size = dollars(res[0].get("TotalArea"))
+        if value <= 0 or size < 300:
+            continue
+        seen.add(pin)
+        kind = "condo" if "condo" in str(res[0].get("ResidentialType")).lower() else "single family"
+        rows.append(co_row("Kenosha", pin, str(int(num)), street, "", kenosha_place(muni), "", kind, value, size,
+                           dollars(res[0].get("YearBuilt")), None, r["_pt"], 2026, land if 0 < land < value else 0,
+                           float(r.get("Acres") or 0) if kind == "single family" else 0))
+    for row, z in zip(rows, zips_at([(x["LON"], x["LAT"]) for x in rows])):
+        row["ZIP"] = z or ""
+    print(f"  Kenosha WI: {len(rows)} homes")
+    return write_rows(out, split_big_cities(rows))
+
+
+STANDALONE["Kenosha WI"] = fetch_kenosha_wi
+
+
 # Broomfield (City and County): its open data parcel layer (Parcels/FeatureServer/0): property use, living area, year
 # built, final actual value, tax year, last sale (price, date, document type), site address. Owner columns are never
 # requested. No sale qualification code: sales between half and twice the value only.
