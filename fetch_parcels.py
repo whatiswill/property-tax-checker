@@ -5934,15 +5934,15 @@ STANDALONE["Bannock ID"] = fetch_bannock_id
 # MapServer): 0 parcels (site address parts, municipality, 2026 land/total assessed value, shape), 2 assessments (class
 # slots with land/improvement values, assessment year), 3 buildings (residential type, year built, total finished area).
 # Owner, mailing and legal columns are never requested. Wisconsin municipalities assess at different levels of full value,
-# so each municipality's 2026 assessments are scaled to full value: ratio = its residential assessed total (class 1 slots in
-# the assessments table) / its 2026 residential equalized value from the Wisconsin DOR's Statement of Equalized Values for
-# Kenosha County (dated 10/12/2026). The portal's sales table holds only the prior week: no sales.
+# so each municipality's 2026 assessments are scaled to full value: ratio = its 2026 real estate assessed total (sum of
+# TotalAssessed in the assessments table; the table's class codes are empty) / its 2026 real estate equalized total from the
+# Wisconsin DOR's Statement of Equalized Values for Kenosha County (dated 10/12/2026). The portal's sales table holds only the prior week: no sales.
 KENOSHA_WI = "https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer"
-KENOSHA_EQ_RES_2026 = {"TOWN OF BRIGHTON": 321548200, "TOWN OF PARIS": 283161200, "TOWN OF RANDALL": 962936600,
-                       "TOWN OF SOMERS": 114959900, "TOWN OF WHEATLAND": 621367700, "VILLAGE OF BRISTOL": 843160600,
-                       "VILLAGE OF GENOA CITY": 362000, "VILLAGE OF PADDOCK LAKE": 462783800,
-                       "VILLAGE OF PLEASANT PRAIRIE": 3265231400, "VILLAGE OF SALEM LAKES": 2380740600,
-                       "VILLAGE OF SOMERS": 1112246700, "VILLAGE OF TWIN LAKES": 1668811700, "CITY OF KENOSHA": 7944298900}
+KENOSHA_EQ_RE_2026 = {"TOWN OF BRIGHTON": 364835900, "TOWN OF PARIS": 405919500, "TOWN OF RANDALL": 1018595300,
+                      "TOWN OF SOMERS": 137344800, "TOWN OF WHEATLAND": 682114900, "VILLAGE OF BRISTOL": 1579147500,
+                      "VILLAGE OF GENOA CITY": 540100, "VILLAGE OF PADDOCK LAKE": 541669400,
+                      "VILLAGE OF PLEASANT PRAIRIE": 6764878200, "VILLAGE OF SALEM LAKES": 2576337800,
+                      "VILLAGE OF SOMERS": 1897258000, "VILLAGE OF TWIN LAKES": 1770145500, "CITY OF KENOSHA": 13397436600}
 
 
 def kenosha_place(muni: str) -> str:
@@ -5957,20 +5957,18 @@ def fetch_kenosha_wi(out: Path) -> int:
     from collections import defaultdict
     assessed = defaultdict(int)
     newest = {}
-    for r in table_rows(KENOSHA_WI + "/2", ["ParcelNumber", "MunicipalityDescription", "AssessmentYear"]
-                        + [f"{k}{n}" for n in range(1, 5) for k in ("ClassCode", "LandValue", "ImprovementValue")]):
+    for r in table_rows(KENOSHA_WI + "/2", ["ParcelNumber", "MunicipalityDescription", "AssessmentYear", "TotalAssessed"]):
         pin, yr = r.get("ParcelNumber"), int(r.get("AssessmentYear") or 0)
         if pin and yr >= newest.get(pin, (0,))[0]:
-            res = sum(dollars(r.get(f"LandValue{n}")) + dollars(r.get(f"ImprovementValue{n}")) for n in range(1, 5)
-                      if str(r.get(f"ClassCode{n}") or "").strip() == "1")
-            newest[pin] = (yr, " ".join(str(r.get("MunicipalityDescription") or "").upper().split()), res)
-    for yr, muni, res in newest.values():
+            newest[pin] = (yr, " ".join(str(r.get("MunicipalityDescription") or "").upper().split()),
+                           dollars(r.get("TotalAssessed")))
+    for yr, muni, v in newest.values():
         if yr == 2026:
-            assessed[muni] += res
-    ratio = {m: assessed[m] / eq for m, eq in KENOSHA_EQ_RES_2026.items() if eq >= 50_000_000 and assessed[m] > 0}
+            assessed[muni] += v
+    ratio = {m: assessed[m] / eq for m, eq in KENOSHA_EQ_RE_2026.items() if eq >= 50_000_000 and assessed[m] > 0}
     print("  Kenosha WI assessment ratios:", {m: round(v, 3) for m, v in sorted(ratio.items())})
     houses = defaultdict(list)
-    for r in table_rows(KENOSHA_WI + "/3", ["ParcelNumber", "ResidentialType", "YearBuilt", "TotalArea"]):
+    for r in table_rows(KENOSHA_WI + "/3", ["ParcelNumber", "ResidentialType", "BuildingStyle", "YearBuilt", "TotalArea"]):
         houses[r.get("ParcelNumber")].append(r)
     rows, seen = [], set()
     for r in table_rows(KENOSHA_WI + "/0", ["ParcelNum", "MunicipalityDescription", "PropHouseNumber", "PropPrefixDirection",
@@ -5979,7 +5977,10 @@ def fetch_kenosha_wi(out: Path) -> int:
         pin = str(r.get("ParcelNum") or "").strip()
         muni = " ".join(str(r.get("MunicipalityDescription") or "").upper().split())
         blds = houses.get(pin, [])
-        res = [b for b in blds if re.search(r"single family|condo", str(b.get("ResidentialType") or ""), re.I)]
+        res = [b for b in blds if re.search(r"single family|condo", str(b.get("ResidentialType") or ""), re.I)
+               or (str(b.get("ResidentialType") or "") == "Not Assigned"
+                   and not re.search(r"commerc|apart|duplex|multi|mobile|office|store|warehouse|garage|barn",
+                                     str(b.get("BuildingStyle") or ""), re.I))]
         num = str(r.get("PropHouseNumber") or "").strip()
         street = " ".join(" ".join(str(r.get(k) or "") for k in ("PropPrefixDirection", "PropStreetname", "PropStreetType",
                                                                    "PropSuffixDirection")).upper().split())
